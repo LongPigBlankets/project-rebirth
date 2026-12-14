@@ -2,7 +2,10 @@ extends RefCounted
 ## Inspector controls for frontier objects; the model owns all mutations.
 static func show_panel(ui,kind: String,id: int) -> void:
 	ui._clear_inspector()
-	ui._label(ui.inspector,ui.state.Carts.display_name(ui.state.Carts.get_cart(ui.state,id)).to_upper() if kind=="cart" else {"ruin":"RUINED GARAGE","excavation":"EXCAVATION PATCH"}[kind],18,ui.GOLD)
+	var title := "EXCAVATION PATCH"
+	if kind == "cart": title = ui.state.Carts.display_name(ui.state.Carts.get_cart(ui.state,id)).to_upper()
+	if kind == "ruin": title = ui.state.Frontier.RUINS[id].name.to_upper()
+	ui._label(ui.inspector,title,18,ui.GOLD)
 	ui.live_details=ui._label(ui.inspector,"",14,ui.MUTED)
 	if kind=="cart":
 		var cart: Dictionary=ui.state.Carts.get_cart(ui.state,id)
@@ -36,8 +39,17 @@ static func show_panel(ui,kind: String,id: int) -> void:
 		ui._button(ui.inspector,"Unload at nearest Storage",func() -> void: ui._command("cart_unload",{"cart":id}))
 		ui._paragraph(ui.inspector,"Secondary-click ground to drive, or a deposit / workplace to wait there. Nearby workers deliver to the cart. At 50 items it unloads at the nearest reachable Storage and returns. The driver remains linked during food, water and sleep breaks.")
 		ui._paragraph(ui.inspector,"Out of fuel? Select a settler carrying Fuels and secondary-click the vehicle to refuel it. It can also refuel from stored Fuels near Storage or a Workshop. One fuel lasts 1km.")
+	elif kind=="ruin" and ui.state.Frontier.FACTORIES.has(id):
+		var shop := preload("res://scripts/machine_shop_panel.gd").new()
+		shop.name = "ShopInventory"
+		ui.inspector.add_child(shop)
+		shop.build(ui,ui.state.Frontier.FACTORIES[id])
 	elif kind=="ruin":
-		ui._paragraph(ui.inspector,"Select Mira (settler 3), or another settler with Survival, then secondary-click the ruin. Salvage is placed outside and must be hauled to Storage. The engine unlocks Ada's Inspect Car Engine recipe at the Rudimentary Workshop.")
+		ui._paragraph(ui.inspector,"Select Mira (settler 3), or another settler with Survival, then secondary-click the ruin. Salvage is placed outside and must be hauled to Storage.")
+		if ui.state.Frontier.supports_overgrowth(id):
+			ui._label(ui.inspector,"RUIN CONDITION",14,ui.GOLD)
+			preload("res://scripts/machine_shop_panel.gd").add_overgrowth(ui.inspector,ui,id)
+		if id == 0: ui._paragraph(ui.inspector,"The engine unlocks Ada's Inspect Car Engine recipe at the Rudimentary Workshop.")
 	else:
 		dig_controls(ui)
 		ui._paragraph(ui.inspector,"100 plots, each 1×1m. Build a Digsite within 5m of the edge. One worker digs 1m per eight effective work-hours; each assistant adds 25% speed to the shared shift. Hematite starts at 2m. Select Mine Hematite at the Digsite to extract one unit per shift with a Basic Tool.")
@@ -52,8 +64,16 @@ static func refresh(ui,kind: String,id: int) -> void:
 		for s in ui.state.settlers:
 			if s.id==int(cart.driver): driver=s.display_name+" · "+s.activity
 		ui.live_details.text="%s\nCargo %d / 50\n%s\nMode: %s\nDriving speed: 0.30m / game-second\nFuel range: %.0fm · 1 Fuel / km"%[driver,ui.state.Carts.count(cart),str(cart.cargo),cart.mode,DataSchema.number(cart.get("fuel_metres"))]
+	elif kind=="ruin" and ui.state.Frontier.FACTORIES.has(id):
+		ui.inspector.get_node("ShopInventory").refresh()
 	elif kind=="ruin":
-		ui.live_details.text="Salvaged — haul the goods to Storage" if ui.state.frontier.ruin_recovered else "Contains 1 Car Engine and 10 Fuels\nRequires Survival"
+		var recovered: bool = ui.state.frontier.ruin_recovered if id == 0 else id in ui.state.frontier.recovered_houses
+		var items := PackedStringArray()
+		var goods: Dictionary = ui.state.Frontier.RUINS[id].goods
+		for good in goods:
+			var unit := " kg" if Definitions.GOODS[good].unit == "kg" else ""
+			items.append("%s  ×  %d%s" % [Definitions.GOODS[good].name, goods[good], unit])
+		ui.live_details.text = "Salvaged — haul the goods to Storage" if recovered else "\n".join(items) + "\nRequires Survival"
 	elif kind=="excavation":
 		var exposed=0
 		var volume=0
@@ -117,20 +137,4 @@ static func furnace_controls(ui,b) -> void:
 			ui.distance=minf(ui.distance,40)
 			ui._update_camera())
 	if b.kind=="furnace":
-		ui._paragraph(ui.inspector,"Preheat / Cast Hematite require Metallurgy. Molten material remains in the furnace, not global Storage. A Crucible transfers it to another furnace. Workers learn Metallurgy after 20 cumulative days of actual furnace work.")
-	if b.kind!="crucible": return
-	var pickers: Array[OptionButton]=[]
-	for title in ["Source furnace","Destination furnace"]:
-		ui._label(ui.inspector,title,14)
-		var picker=OptionButton.new()
-		for furnace in ui.state.buildings:
-			if furnace.kind!="furnace": continue
-			picker.add_item("%s · #%d"%[furnace.display_name,furnace.id])
-			picker.set_item_metadata(picker.item_count-1,furnace.id)
-		ui.inspector.add_child(picker)
-		pickers.append(picker)
-	if pickers[1].item_count>1: pickers[1].select(1)
-	ui._button(ui.inspector,"Connect furnaces",func() -> void:
-		if pickers[0].item_count<2: return
-		var ok: bool=ui._command("connect_furnaces",{"building":b.id,"source":int(pickers[0].get_item_metadata(pickers[0].selected)),"destination":int(pickers[1].get_item_metadata(pickers[1].selected))}).ok
-		ui.message("Connected: 3 molten hematite per hour." if ok else "Choose two different furnaces without an existing conflicting connection."))
+		ui._paragraph(ui.inspector,"Preheat and Cast Hematite require Metallurgy. Cast molten material in the same furnace that preheated it. Workers learn Metallurgy after 20 cumulative days of furnace work.")

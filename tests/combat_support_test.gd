@@ -45,10 +45,13 @@ func _init() -> void:
 			for entry in recipe.produces: expect(w.Inventory.quantity(w.stock,entry.good,entry.grade,entry.grade)==entry.qty,"Recipe output "+recipe_id)
 	for id in Definitions.RECIPES:
 		for output in Definitions.RECIPES[id].produces: expect(output.good not in ["plastic","fabric","ranged_weapons"],"Cache-only goods have no manufacture recipe")
-	# One latrine visitor, 30 minutes, one waste, once/day, local bounded storage.
+	# Two latrine visitors, 30 minutes, one waste, once/day, local bounded storage.
 	w=world(); var latrine:=w.place_building("latrine",Vector2i(20,20),0, true); s=person(w); var other:=person(w,Vector2i(31,30))
 	expect(w.support.visit(w,s,latrine,"latrine"),"Reserve latrine")
-	expect(not w.support.visit(w,other,latrine,"latrine"),"Second visitor cannot reserve occupied latrine")
+	var second_visitor:=person(w,Vector2i(32,30))
+	expect(w.support.visit(w,second_visitor,latrine,"latrine"),"Second visitor reserves the other stall")
+	expect(not w.support.visit(w,other,latrine,"latrine"),"Third visitor cannot reserve a full latrine")
+	w.support.finish(w,second_visitor)
 	arrive(s); w.support.service(w,s,1799)
 	expect(latrine.inventory_buffers.get("biowaste",0)==0 and s.combat.in_latrine,"Visit lasts full thirty minutes")
 	w.support.service(w,s,1)
@@ -105,9 +108,17 @@ func _init() -> void:
 	expect(w.walkable(trap.tile),"Trap does not block passage")
 	e=enemy(w,Definitions.tile_center(trap.tile)); w.combat.step(w,2); w.combat.step(w,2)
 	expect(e.combat.hp==90 and trap.stats.sprung,"Trap applies damage only once until rearmed")
-	var wall:=w.place_building("palisade",Vector2i(20,20),0, true)
-	expect(w.place_building("palisade",Vector2i(21,20),0, true)!=null,"Palisades can form contiguous wall")
-	expect(not w.walkable(wall.tile),"Palisade obstructs traversal")
+	var wall:=w.place_building("fortification",Vector2i(20,20),0, true)
+	expect(w.place_building("fortification",Vector2i(21,20),0, true)!=null,"Ramparts can form a contiguous wall")
+	expect(not w.walkable(wall.tile),"Rampart obstructs traversal")
+	var rampart := w.place_building("fortification", Vector2i(22,20), 0, true)
+	var stockade := w.place_building("fortification_g2", Vector2i(23,20), 1, true)
+	expect(rampart != null and stockade != null, "Both fortifications join other barriers")
+	if stockade != null:
+		expect(stockade.entry_tiles().is_empty() and stockade.footprint() == Vector2i(2,3), "Rotated stockade has its full barrier footprint")
+		expect(not w.walkable(Vector2i(24,22)), "The far corner of the stockade blocks traversal")
+		var saved := BuildingData.from_dict(stockade.to_dict())
+		expect(saved.kind == stockade.kind and saved.footprint() == stockade.footprint(), "Stockade grade and orientation survive a save")
 	# Cheats reject malformed counts atomically, and can spawn actual attackers.
 	var count_before:=w.combat.enemies.size()
 	for command in ["spawn enemies -1","spawn enemies 0","spawn enemies 101","spawn enemies nope","spawn enemies 1.5"]:

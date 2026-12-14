@@ -57,9 +57,17 @@ func _init() -> void:
 		w._production_tick(furnace)
 		expect(furnace.batches==1 and w.stock.iron>0 and w.stock.scrap<30,"Furnace completes and delivers existing recipe output")
 		var second:=add(w,"furnace",Vector2i(52,30))
-		var crucible:=add(w,"crucible",Vector2i(47,34))
-		furnace.inventory_buffers.molten_hematite=3
-		expect(w.frontier.connect_furnaces(w,crucible,furnace.id,second.id),"Crucible still links furnace IDs")
+		s.skills.metallurgy=1
+		w.stock.hematite=3
+		expect(w.set_recipe(furnace,"preheat_hematite"),"Select preheat on the active furnace")
+		furnace.progress=Definitions.RECIPES.preheat_hematite.duration-1
+		w._production_tick(furnace)
+		expect(furnace.inventory_buffers.get("molten_hematite",0)==3 and w.stock.molten_hematite==0,"Preheat fills the local buffer")
 		for i in range(60): w.frontier.tick(w)
-		expect(is_equal_approx(second.inventory_buffers.molten_hematite,3) and is_zero_approx(furnace.inventory_buffers.molten_hematite),"Crucible conserves three units per hour")
+		expect(furnace.inventory_buffers.molten_hematite==3 and second.inventory_buffers.get("molten_hematite",0)==0,"Molten stock stays in its own furnace")
+		var before: float = w.stock.iron
+		expect(w.set_recipe(furnace,"cast_hematite"),"Switch the same furnace to casting")
+		furnace.progress=Definitions.RECIPES.cast_hematite.duration-1
+		w._production_tick(furnace)
+		expect(furnace.inventory_buffers.molten_hematite==0 and w.stock.iron==before+1,"Local casting still produces one iron")
 	print("BLAST_FURNACE_TEST: %d checks, %d failures"%[checks,failures]); quit(1 if failures else 0)

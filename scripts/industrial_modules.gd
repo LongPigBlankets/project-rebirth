@@ -3,6 +3,8 @@ extends RefCounted
 const Contract=preload("res://scripts/asset_contract.gd")
 const Inventory=preload("res://scripts/graded_inventory.gd")
 const DIRECTIONS={"north":Vector2i.UP,"east":Vector2i.RIGHT,"south":Vector2i.DOWN,"west":Vector2i.LEFT}
+const VENTILATION_GRADES := ["rudimentary_ventilation", "ventilation_g2", "ventilation_g3"]
+const VENTILATION_HOSTS := ["furnace", "furnace_g2", "furnace_g3", "exhaust_tower", "exhaust_chimneys"]
 var dirty:=true
 var links: Dictionary={}
 var flowing_water:Dictionary={} # Rebuilt with topology, not every simulation minute.
@@ -11,11 +13,9 @@ static func is_connectable(b) -> bool: return b!=null and (is_module(b) or not C
 static func ports_match(p: Dictionary,q: Dictionary) -> bool:
 	# Banked stubs require an individually routed connection; touching a neighbour cannot join the bank.
 	if p.get("connection_mode")=="routed" or q.get("connection_mode")=="routed": return false
-	if p.get("owner_kind")=="furnace" and q.get("owner_kind")!="rudimentary_ventilation": return false
-	if q.get("owner_kind")=="furnace" and p.get("owner_kind")!="rudimentary_ventilation": return false
-	# Exhaust towers attach exclusively to ventilation, not directly to machines.
-	if p.get("owner_kind") in ["exhaust_tower","exhaust_chimneys"] and q.get("owner_kind")!="rudimentary_ventilation": return false
-	if q.get("owner_kind") in ["exhaust_tower","exhaust_chimneys"] and p.get("owner_kind")!="rudimentary_ventilation": return false
+	# Only industrial ventilation can dock with a furnace or an exhaust stack.
+	if p.get("owner_kind") in VENTILATION_HOSTS and q.get("owner_kind") not in VENTILATION_GRADES: return false
+	if q.get("owner_kind") in VENTILATION_HOSTS and p.get("owner_kind") not in VENTILATION_GRADES: return false
 	# Two-way ports (shafts now, pipes and cables later) carry a flow either way, so they pair
 	# with inlets, outlets and each other. Connections must also meet at the same height.
 	var polarity: bool=(p.kind=="in" and q.kind=="out") or (p.kind=="out" and q.kind=="in") or (p.kind=="two_way" and q.kind in ["in","out","two_way"]) or (q.kind=="two_way" and p.kind in ["in","out"])
@@ -234,6 +234,7 @@ func supply(world,b) -> void:
 	var power: float=world.Skills.crew_speed(workers(world,b),"metallurgy")
 	operate(world,b,"metallurgy")
 	b.status="Producing "+Definitions.GOODS[output.good].name
+	b.note_recipe_work()
 	b.progress+=Definitions.TICK*power*b.condition
 	if b.progress<recipe.duration: return
 	Inventory.take(b.inventory_buffers,batch.inputs)
@@ -288,6 +289,7 @@ func smelt(world,b) -> void:
 	b.status="Processing · airflow %.1f / 6"%airflow
 	# Air supply limits chamber throughput; do not multiply staffing bonuses
 	# across modules. A powered vent can cover the chamber's full crew rate.
+	b.note_recipe_work()
 	b.progress+=Definitions.TICK*minf(airflow,world.Skills.crew_speed(workers(world,b),"metallurgy"))*b.condition
 	if b.progress<recipe.duration: return
 	for token in batch.inputs:
@@ -351,6 +353,7 @@ func finish_stage(world,b) -> void:
 	if not casting and not world.walkable(outlet(b,"steel")): b.status="Clear the Steel outlet"; return
 	b.status="Casting" if casting else "Cooling steel"
 	operate(world,b,"metallurgy")
+	b.note_recipe_work()
 	b.progress+=Definitions.TICK*world.Skills.crew_speed(workers(world,b),"metallurgy")*b.condition
 	if b.progress<recipe.duration: return
 	Inventory.take(b.inventory_buffers,batch.inputs)

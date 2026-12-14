@@ -5,6 +5,7 @@ extends Node3D
 var state:WorldSnapshot
 var people_nodes: Dictionary = {}
 var building_nodes: Dictionary = {}
+var operations := preload("res://scripts/operation_view.gd").new()
 var resource_nodes: Dictionary = {}
 var ground_good_nodes: Dictionary = {}
 var selection: Node3D
@@ -30,6 +31,7 @@ const RainView = preload("res://scripts/rain_view.gd")
 var rain_view: Node3D
 ## How much sky the tree crowns leave open over the ground (canopy_map.gd).
 var canopy: CanopyMap
+const BridgeView = preload("res://scripts/bridge_view.gd")
 const BridgeLayout = preload("res://scripts/bridge_layout.gd")
 const IndustrialView = preload("res://scripts/industrial_view.gd")
 const TentFactory = preload("res://scripts/tent_factory.gd")
@@ -101,7 +103,7 @@ func sphere(parent: Node3D, radius: float, pos: Vector3, color: Color) -> MeshIn
 	parent.add_child(instance)
 	return instance
 
-func _collider(parent: Node3D, size: Vector3, pos: Vector3, category: String, id: int) -> void:
+func _collider(parent: Node3D, size: Vector3, pos: Vector3, category: String, id: int) -> StaticBody3D:
 	var body = StaticBody3D.new()
 	body.set_meta("category", category)
 	body.set_meta("entity_id", id)
@@ -112,8 +114,10 @@ func _collider(parent: Node3D, size: Vector3, pos: Vector3, category: String, id
 	shape.position = pos
 	body.add_child(shape)
 	parent.add_child(body)
+	return body
 
 func build(model:WorldSnapshot) -> void:
+	add_child(operations)
 	state = model
 	for cache in state.caches:
 		if cache.discovered: seen_caches[cache.id]=true
@@ -424,42 +428,40 @@ func refresh_buildings() -> void:
 		buildings_root.remove_child(child)
 		child.queue_free()
 	building_nodes.clear()
+	var ramparts := {}
+	for building in state.buildings:
+		if building.kind == "fortification" and not building.under_construction:
+			ramparts[building.tile] = building
 	for b in state.buildings:
 		var node = Node3D.new()
 		node.position = b.world_position()
-		node.position.y=state.walking_surface_height(node.position) if b.kind!="bridge" else 0.0
+		node.position.y=state.walking_surface_height(node.position) if not BridgeLayout.supports(b.kind) else 0.0
 		buildings_root.add_child(node)
 		var visual = Node3D.new()
 		visual.rotation.y = -b.quarter_turns * PI * 0.5
 		node.add_child(visual)
 		var size: Vector2i = Definitions.BUILDINGS[b.kind].size
 		if b.kind=="furnace" and b.furnace_layout==1: size=Vector2i(3,3)
-		if b.kind=="bridge": size=Vector2i(b.bridge_span()+2,2)
+		if BridgeLayout.supports(b.kind): size.x = BridgeLayout.deck_tiles(b) + 2
+		if b.kind=="trap": size=b.footprint()
 		var width: float = size.x * 2.0 - 0.3
 		var depth: float = size.y * 2.0 - 0.3
 		var color: Color = Definitions.BUILDINGS[b.kind].color
 		node.set_meta("construction",b.under_construction)
+		if b.kind=="trap": node.set_meta("pit_open",b.hp>0)
 		if b.under_construction:
 			preload("res://scripts/construction_view.gd").build(self,visual,width,depth)
 		else:
-			if b.kind not in ["tent", "storage", "latrine", "workshop", "advanced_workshop", "oven", "kiln", "digsite", "pump", "campfire", "boiler"] and b.kind not in preload("res://scripts/retort_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/steel_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/power_factory.gd").SUPPORTED and preload("res://scripts/module_routes.gd").factory(b.kind).is_empty():
+			if b.kind not in ["tent", "storage", "workshop", "advanced_workshop", "oven", "kiln", "digsite", "pump", "campfire", "boiler"] and b.kind not in preload("res://scripts/retort_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/steel_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/power_factory.gd").SUPPORTED and preload("res://scripts/module_routes.gd").factory(b.kind).is_empty() and not Definitions.FORTIFICATION_HEIGHTS.has(b.kind) and not Definitions.ARMOURY_HEIGHTS.has(b.kind) and Definitions.visitor_slots(b.kind)==0 and b.kind not in Definitions.MEDICAL_STATIONS and b.kind not in Definitions.WATCHTOWERS and b.kind not in Definitions.TRAPS and not BridgeLayout.supports(b.kind):
 				box(visual, Vector3(width, 0.18, depth), Vector3(0, 0.09, 0), color.darkened(0.25))
 			if Definitions.BUILDING_TYPES[b.kind].get("module",false) or not preload("res://scripts/module_routes.gd").factory(b.kind).is_empty(): IndustrialView.build(self,visual,b)
 			if b.kind=="water_wheel": _set_wheel_river(node,visual,b)
-			preload("res://scripts/defence_view.gd").build(self,visual,b,width,depth)
+			preload("res://scripts/defence_view.gd").build(self,visual,b,width,depth,ramparts)
 			match b.kind:
 				"coking_furnace":
 					visual.add_child(preload("res://scripts/power_factory.gd").create(b.kind))
-				"bridge":
-					# Planks every half metre and a post about every 3 m, whatever the span.
-					var planks:=int(round(width/0.5))
-					for i in range(planks):
-						box(visual, Vector3(0.43, 0.12, depth), Vector3(-width / 2 + (i + 0.5) * width / planks, 0.2, 0), color.lightened(0.06 if i % 2 == 0 else 0))
-					var posts:=maxi(3,int(round(width/3.0))+1)
-					for z in [-depth * 0.46, depth * 0.46]:
-						box(visual, Vector3(width, 0.12, 0.12), Vector3(0, 1.05, z), color.darkened(0.15))
-						for i in range(posts):
-							box(visual, Vector3(0.15, 1.6, 0.15), Vector3(lerpf(-width * 0.46, width * 0.46, float(i) / (posts - 1)), 0.35, z), color.darkened(0.2))
+				"bridge", "bridge_g2", "bridge_g3", "bridge_g4":
+					visual.add_child(BridgeView.create(b))
 				"oven":
 					visual.add_child(preload("res://scripts/oven_factory.gd").create())
 				"campfire":
@@ -477,9 +479,6 @@ func refresh_buildings() -> void:
 					visual.add_child(preload("res://scripts/workshop_factory.gd").create(b.kind))
 				"digsite":
 					visual.add_child(preload("res://scripts/digsite_factory.gd").create())
-				"crucible":
-					cylinder(visual,0.7,0.6,Vector3(0,0.4,0),color,0.9)
-					cylinder(visual,0.75,0.05,Vector3(0,0.73,0),Color("d28c48"))
 				"pump":
 					visual.add_child(preload("res://scripts/pump_factory.gd").create())
 				"boiler":
@@ -488,7 +487,14 @@ func refresh_buildings() -> void:
 					visual.add_child(StorageFactory.create())
 		var footprint = b.footprint()
 		var hit_height: float = preload("res://scripts/building_height.gd").of(b.kind,b.furnace_layout)
-		_collider(node, Vector3(footprint.x * 2, hit_height, footprint.y * 2), Vector3(0, hit_height * 0.5, 0), "building", b.id)
+		if not b.under_construction and b.kind in Definitions.TRAPS:
+			var side := Definitions.trap_width(b)
+			var h: float = Definitions.BUILDING_TYPES[b.kind].hit_height
+			_collider(node, Vector3(side,h,side), Vector3(0,h*0.5,0), "building", b.id)
+		elif not b.under_construction and BridgeLayout.supports(b.kind):
+			BridgeView.add_colliders(self,visual,b)
+		else:
+			_collider(node, Vector3(footprint.x * 2, hit_height, footprint.y * 2), Vector3(0, hit_height * 0.5, 0), "building", b.id)
 		var markers=Node3D.new()
 		markers.name="AccessMarkers"
 		markers.visible=b.id==selected_access_building
@@ -524,18 +530,21 @@ func refresh_buildings() -> void:
 			meter.name="RecipeProgressBar"
 			meter.position.y=4.1
 			node.add_child(meter)
+	operations.prune(building_nodes)
 	_collect_emissives(buildings_root)
 	# The halls: their openings follow the ports of the buildings inside.
 	applied_enclosure_revision=state.enclosure_revision
 	enclosure_view.refresh(state)
 
-func update_people() -> void:
+func update_people(playback_delta: float = 0.0) -> void:
 	# Paths settlers wear into the meadow (WorldState.foot_traffic).
 	if state.foot_traffic_revision!=applied_traffic_revision:
 		applied_traffic_revision=state.foot_traffic_revision
 		map_layer.get_node("Terrain").update_wear(state.foot_traffic)
 	if state.enclosure_revision!=applied_enclosure_revision: refresh_buildings()
 	for b in state.buildings:
+		if b.kind=="trap" and building_nodes.has(b.id) and building_nodes[b.id].get_meta("pit_open")!=(b.hp>0):
+			refresh_buildings(); break
 		if building_nodes.has(b.id) and building_nodes[b.id].get_meta("construction",false)!=b.under_construction:
 			refresh_buildings(); break
 	for id in people_nodes.keys():
@@ -561,7 +570,11 @@ func update_people() -> void:
 	for s in state.settlers:
 		if not people_nodes.has(s.id): _add_person(s)
 		var node: Node3D = people_nodes[s.id]
-		node.visible=s.inside_building<0 and not s.combat.in_latrine
+		var in_cab := false
+		if s.driving:
+			var vehicle: Dictionary = state.Carts.get_cart(state, s.cart_id)
+			in_cab = vehicle.get("vehicle_kind") in ["pickup", "lorry"]
+		node.visible=s.inside_building<0 and not s.combat.in_latrine and not in_cab
 		for child in node.get_children():
 			if child is StaticBody3D: child.collision_layer=1 if node.visible else 0
 		if not node.visible: continue
@@ -604,6 +617,12 @@ func update_people() -> void:
 			if child is StaticBody3D: child.collision_layer=1 if pile.quantity>0 else 0
 	for b in state.buildings:
 		if building_nodes.has(b.id):
+			var visual: Node3D = building_nodes[b.id].get_child(0)
+			operations.sync(b, visual, playback_delta)
+			if visual.has_meta("field_lights"):
+				preload("res://scripts/defence_view.gd").sync_lights(self,visual,b)
+			if not b.under_construction and preload("res://scripts/data/g4_turret_slot.gd").supports(b.kind):
+				preload("res://scripts/defence_view.gd").sync_slot(self, visual, b)
 			building_nodes[b.id].visible=b.hp>0
 			for body in building_nodes[b.id].get_children():
 				if body is StaticBody3D: body.collision_layer=1 if b.hp>0 else 0
@@ -614,6 +633,9 @@ func update_people() -> void:
 				if b.under_construction: phase_state="construction"
 				elif b.mode!="production" or not state.usable_building(b): phase_state="disabled"
 				var cycles:=DataSchema.number(b.stats.get("power_phase"))/TAU if str(pose.spec.animation.driver)=="power_phase" else float(b.batches)+state.recipe_progress(b)
+				if pose.spec.animation.driver=="refrigeration":
+					# The store has no recipe. Use saved simulation time, which stops on pause.
+					cycles = fposmod(state.elapsed,Definitions.SECONDS_PER_HOUR)/Definitions.SECONDS_PER_HOUR if phase_state!="disabled" else 0.0
 				pose.sync(fposmod(cycles,1.0),phase_state,cycles)
 		if b.kind in preload("res://scripts/power_network.gd").KINDS and building_nodes.has(b.id):
 			var powered=building_nodes[b.id].find_child("DetailedPower_"+b.kind,true,false)
@@ -699,9 +721,13 @@ func outline(root: Node3D, size: Vector2, color: Color) -> void:
 		box(root, Vector3(size.x, 0.08, 0.09), Vector3(0, 0.1, side * size.y * 0.5), color)
 		box(root, Vector3(0.09, 0.08, size.y), Vector3(side * size.x * 0.5, 0.1, 0), color)
 
-func select_at(pos: Vector3, size: Vector2) -> void:
+func select_at(pos: Vector3, size: Vector2, building = null) -> void:
 	selection.visible = true
 	selection.position = pos
+	if building != null and not building.under_construction and BridgeLayout.supports(building.kind):
+		selection.position.y = 0
+		BridgeView.outline(self,selection,building,Color("f4d99a"),false)
+		return
 	selection.position.y=state.walking_surface_height(pos)
 	outline(selection, size, Color("f4d99a"))
 
@@ -715,16 +741,18 @@ func show_preview(kind: String, tile: Vector2i, rotation: int, valid: bool) -> v
 	b.kind = kind
 	b.tile = tile
 	b.quarter_turns = rotation
-	if kind == "bridge":
-		var span: int = BridgeLayout.span_at(state, tile, rotation)
-		b.stats.span = span if span > 0 else 4
+	if BridgeLayout.supports(kind):
+		BridgeLayout.fit(state,b)
 	preview.visible = true
 	preview.position = b.world_position()
-	preview.position.y=state.walking_surface_height(preview.position) if kind!="bridge" else 0.0
+	preview.position.y=state.walking_surface_height(preview.position) if not BridgeLayout.supports(kind) else 0.0
 	var color = Color("a2d2ac") if valid else Color("e88f7d")
-	outline(preview, Vector2(b.footprint()) * 2, color)
-	var floor_mesh = box(preview, Vector3(b.footprint().x * 2, 0.05, b.footprint().y * 2), Vector3(0, 0.02, 0), color.darkened(0.15))
-	floor_mesh.transparency = 0.45
+	var graded := BridgeLayout.supports(kind)
+	if graded: BridgeView.outline(self,preview,b,color,true)
+	else: outline(preview, Vector2(b.footprint()) * 2, color)
+	if not graded:
+		var floor_mesh = box(preview, Vector3(b.footprint().x * 2, 0.05, b.footprint().y * 2), Vector3(0, 0.02, 0), color.darkened(0.15))
+		floor_mesh.transparency = 0.45
 	if state.Industry.is_connectable(b): IndustrialView.port_markers(self,preview,b,preview.position,valid)
 	for entry in b.entry_tiles():
 		var marker=box(preview,Vector3(1.8,0.035,1.8),Definitions.tile_center(entry)-preview.position+Vector3(0,state.walking_surface_height(Definitions.tile_center(entry))+0.035,0),color)

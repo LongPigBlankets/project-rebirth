@@ -1,4 +1,5 @@
 extends RefCounted
+const BridgeLayout = preload("res://scripts/bridge_layout.gd")
 ## Small, swept steps and deterministic side-stepping prevent tunnelling at the top speed.
 const SEPARATION := 1.0 # Covers the cuboid settlers' shoulders and hands.
 const LOOKAHEAD_SECONDS:=2.0 # Same horizon as the largest swept movement step.
@@ -15,8 +16,30 @@ static func nearby(world,point:Vector3,radius:float) -> Array[SettlerData]:
 		if s.inside_building<0 and point.distance_squared_to(s.position)<=radius*radius: result.append(s)
 	return result
 
+# Each vehicle reserves a full lane, each pedestrian half. Only check
+# admission at the boundary so a full deck never blocks people leaving.
+static func can_enter(world, person: SettlerData, point: Vector3) -> bool:
+	if world.bridge_tiles.is_empty(): return true
+	var dest := Definitions.world_tile(point)
+	var start := Definitions.world_tile(person.position)
+	if start == dest: return true
+	var b = world.bridge_tiles.get(dest)
+	if b == null or b == world.bridge_tiles.get(start): return true
+	var free := int(BridgeLayout.spec(b.kind).pedestrian_capacity) - (2 if person.driving else 1)
+	var driven := {}
+	for other in world.movement_people():
+		if other.driving: driven[other.cart_id] = true
+		if other == person or other.inside_building >= 0: continue
+		if world.bridge_tiles.get(Definitions.world_tile(other.position)) == b:
+			free -= 2 if other.driving else 1
+	for cart in world.frontier.carts:
+		if not driven.has(int(cart.id)) and world.bridge_tiles.get(Definitions.world_tile(world.Carts.position(cart))) == b:
+			free -= 2
+	return free >= 0
+
 static func clear_position(world, person: SettlerData, point: Vector3) -> bool:
 	if not world.walkable(Definitions.world_tile(point)): return false
+	if not can_enter(world,person,point): return false
 	for other in nearby(world,point,SEPARATION):
 		if other != person and other.inside_building<0 and point.distance_squared_to(other.position)<SEPARATION*SEPARATION: return false
 	return true
@@ -31,8 +54,11 @@ static func clear_segment(world, start: Vector3, finish: Vector3) -> bool:
 	return true
 
 static func uphill(world,start: Vector3,finish: Vector3) -> bool:
-	if world.terrain_heights.is_empty(): return false
 	var probe: Vector3=start+(finish-start).limit_length(0.05)
+	var deck = world.bridge_tiles.get(Definitions.world_tile(start))
+	if deck != null:
+		return BridgeLayout.height_at(deck,probe) > BridgeLayout.height_at(deck,start)+0.000001
+	if world.terrain_heights.is_empty(): return false
 	return world.Elevation.height_at(world.terrain_heights,probe)>world.Elevation.height_at(world.terrain_heights,start)+0.000001
 
 static func travel_speed(world,s: SettlerData,goal: Vector3) -> float:
@@ -58,6 +84,7 @@ static func route_around_people(world, s: SettlerData) -> bool:
 	var route := PackedVector3Array()
 	if not clear_segment(world,s.position,Definitions.tile_center(cells[1])): route.append(Definitions.tile_center(start))
 	for i in range(1,cells.size()): route.append(Definitions.tile_center(cells[i]))
+	if s.driving: BridgeLayout.align_vehicles(world.bridge_tiles, route, s.position)
 	if route==s.path: return false
 	s.path=route
 	return true
@@ -117,6 +144,7 @@ static func advance(world, delta: float) -> void:
 			var next: Vector3 = s.position+direction*budget
 			var neighbours:=nearby(world,s.position,detection_radius(s.walking_speed(),world.movement_index.max_speed))
 			var shuffled:=false
+			if not can_enter(world,s,next): continue
 			if not clear_move(world,s,next,neighbours):
 				if s.avoidance_retry<=0:
 					s.avoidance_retry=20.0
@@ -143,7 +171,7 @@ static func advance(world, delta: float) -> void:
 					var trial_budget: float=minf(travel_speed(world,s,s.position+heading)*step,distance)
 					if s.driving: trial_budget=minf(trial_budget,budget)
 					var trial: Vector3 = s.position+heading.normalized()*trial_budget
-					if clear_move(world,s,trial,neighbours):
+					if can_enter(world,s,trial) and clear_move(world,s,trial,neighbours):
 						next = trial
 						moved = true
 						shuffled = true

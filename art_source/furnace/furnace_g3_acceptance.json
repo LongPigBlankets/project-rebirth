@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "asset_id": "furnace_g3",
+  "approval": "Owner approved ventilation and furnaces for installation.",
+  "accepted_at": "2026-12-13",
+  "staged_sha256": {
+    "furnace_g3.glb": "af5ec8334ae747291080992a289da643664d98bb168f03b01c2538168d20b7e7",
+    "furnace_g3.blend": "0b6455675901769765aa5dc4086e770ba7ff75c25cc0a9c5cc02ce17ced201f6"
+  },
+  "accepted_sha256": {
+    "assets/buildings/furnace/furnace_g3.glb": "c45bfc81927f5c2706c3a6331f5cf80b0adac8a2b0131988de8c17257cee0150",
+    "art_source/furnace/furnace_g3.blend": "0b6455675901769765aa5dc4086e770ba7ff75c25cc0a9c5cc02ce17ced201f6",
+    "art_source/furnace/furnace_g3_metrics.json": "e9fcdec90741c6709245750b91285ac387d4ff8b868bf69ce07bc4c18481d9ba"
+  },
+  "installed_dependencies_sha256": {
+    "assets/buildings/gas_storage/gas_storage_g1_WorkingSteel_normal.png": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9",
+    "assets/buildings/gas_storage/gas_storage_g3_DarkAlloy_color.png": "3ddf5e4feeedd5222f4708ca9867781b091df875c1980446e6cc2fb66742453d",
+    "assets/buildings/gas_storage/gas_storage_g3_DarkAlloy_roughness.png": "0dae564cedca7e93cd3d904f38776c29eb604688cb540e8a06bb80771ae1554e",
+    "assets/buildings/storage/storage_g3_SheetGrey_normal.png": "ea4dc6f64479e94944c2f931e7bcec59b26dac328388898553ede0a76272c46b",
+    "assets/buildings/gas_storage/gas_storage_g2_CleanEnamel_color.png": "f64239970f4b27a6a01ae99a6308975f9082e11ad84f29c73d634119858983fc",
+    "assets/buildings/gas_storage/gas_storage_g2_CleanEnamel_roughness.png": "dec43461336491e4c832d95521fe58cdb4809ba576df798027bdb0d0f05a637c",
+    "assets/buildings/storage/storage_g3_SatinSteel_color.png": "d75a5c9af90592d90a14e59607c866b8e500cb07b10e2619d0a42adb6b12ec84",
+    "assets/buildings/storage/storage_g3_SatinSteel_roughness.png": "75ec1b4fb65aa89c2e97210572d2a7563f7ff8e80235d4f0b697407c45d78294",
+    "assets/buildings/storage/storage_g3_SheetGrey_color.png": "a96b87407dc161dd63d5f5d5f3d62d56bbaebd0271f504addc14bc6f768aa2eb",
+    "assets/buildings/storage/storage_g3_SheetGrey_roughness.png": "d02ca58137736e2220aaf8e9a2890797180759c6dfd840f8ecf91fb1a6201b64",
+    "assets/buildings/steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory_normal.png": "11d8e5fdb31fee25c98154e539819764278d24b5984087c621f9dab048b8855f",
+    "assets/buildings/steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory_color.png": "dfe8684be5b5e662a96b074bab93a9108fcf4ca53fb2087a5a169c3cab1f832a",
+    "assets/buildings/steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick_roughness.png": "8d2ee351689eee02a60c60f0b91dfe198cd0e0d89b7a2ebf242025409c5d6e7d",
+    "assets/buildings/storage/storage_g3_FineConcrete_normal.png": "4cf390b7b537829aacc7fccbe9d687c62e8cfc8ee91cbfb8930a5abd2b68e556",
+    "assets/buildings/storage/storage_g3_FineConcrete_color.png": "866f11094ef75921f56408f555255445618a2b48c233e999aba1830c6fe2446e",
+    "assets/buildings/storage/storage_g3_FineConcrete_roughness.png": "1fbda0510513eb192a69528b7577a0cfba4d4d8019d6adc66c6c373136280d00",
+    "assets/buildings/gas_storage/gas_storage_g3_PolishedMetal_color.png": "baf1006288712b1093901f1c6b35786fda604997a01325d95d80989d1658fd44",
+    "assets/buildings/gas_storage/gas_storage_g3_PolishedMetal_roughness.png": "8c7d987bdf568efd15aed760104b560540841ba069fc2396da85b341a4ff500e",
+    "assets/buildings/storage/storage_g2_ForgedIron_normal.png": "1ea7e9ef6bec8307d5887da4a688f72f1453f291aa532ed741d4d4f0874b8844",
+    "assets/buildings/storage/storage_g2_ForgedIron_color.png": "42aaddc04d4e9a8e2ed1ce8d10e9f5f952b3b8f5c256cd473d79a0a0bbb81425",
+    "assets/buildings/storage/storage_g2_ForgedIron_roughness.png": "34178e6d538b50e3504a1656a3a3223f87c36877cf4c9ddba0e04415739a70f3",
+    "assets/buildings/gas_storage/gas_storage_g2_CoatedCabinet_color.png": "bc9c8fc2a512caf569e34fc4d1f84589aa8ccf37fe7b894e82dea775fe9d6efe",
+    "assets/buildings/gas_storage/gas_storage_g2_CoatedCabinet_roughness.png": "5b733897ee9fcd473fb907e02f64e95a2e873c80caf63865ed0103b014db9037",
+    "assets/buildings/ventilation/ventilation_g2_InsulationLagging_normal.png": "76ae35984218162bc5bd8f0bdb229867e1b67a734535bb3eeb7623adb54757c4",
+    "assets/buildings/ventilation/ventilation_g2_InsulationLagging_color.png": "fc8b11697acddab4d5756b5ac3e973fe64b1212040dc2bd9a8e1eeea842bb81b",
+    "assets/buildings/ventilation/ventilation_g2_InsulationLagging_roughness.png": "51e151b9551e5a7f1b3527fa7e0415681fa481c5c85ac49e60b310d233dfab72"
+  },
+  "review": "furnace-g3",
+  "revision": "build-v6",
+  "manifest_sha256": "b4a0bbfe3aacd64981ad4bc237e06fb47cf91ad955b8f86fc5b54c95b11bbe68"
+}

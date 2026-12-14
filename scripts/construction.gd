@@ -17,7 +17,6 @@ static func tick(world,b,delta: float) -> bool:
 	b.status="Constructing · %.1f / %.0f h · 2/2 builders"%[b.construction_progress/3600.0,duration(b.kind)/3600.0]
 	if b.construction_progress>=duration(b.kind):
 		b.under_construction=false; b.status="Construction complete"
-		if b.kind=="furnace": world.research.record("furnaces_built",1)
 		for s in builders:
 			s.working=false
 			if b.worker_capacity()==0: world.assign(s,"Idle")

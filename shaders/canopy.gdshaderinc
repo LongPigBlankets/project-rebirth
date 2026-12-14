@@ -12,7 +12,7 @@ float canopy_sky(vec2 xz) {
 uniform sampler2D canopy_open : hint_default_white, filter_linear, repeat_disable;
 
 float canopy_sky(vec2 xz) {
-	return texture(canopy_open, (xz - vec2(-100.0, -50.0)) / vec2(350.0, 250.0)).r;
+	return texture(canopy_open, (xz - vec2(-260.0, -150.0)) / vec2(510.0, 350.0)).r;
 }
 #endif
 

@@ -1,4 +1,5 @@
 extends RefCounted
+const TurretSlot = preload("res://scripts/data/g4_turret_slot.gd")
 const Combat=preload("res://scripts/combat_system.gd")
 static func person(ui,s) -> void:
 	var text=ui._paragraph(ui.inspector,"",ui.GOLD); text.name="CombatDetails"
@@ -17,14 +18,30 @@ static func person(ui,s) -> void:
 	ui._paragraph(ui.inspector,"Secondary-click a spotted attacker to pursue it. Settlers defend themselves when enemies enter weapon reach. Move or reassign to cancel pursuit. All valid attacks hit; armour reduces damage.")
 	refresh(ui)
 static func building(ui,b) -> void:
-	if b.kind=="armoury": ui._paragraph(ui.inspector,"Select a settler and choose equipment in their Combat section. They collect it here from Storage. No workers required.")
-	if b.kind=="latrine":
+	if TurretSlot.supports(b.kind) and not b.under_construction:
+		var installed := TurretSlot.occupied(b)
+		ui._label(ui.inspector, "ROOF SLOT   ·   %d / 1" % int(installed), 13, ui.GOLD)
+		var manned: bool = b.kind == TurretSlot.MANNED_TOWER
+		var text := ("Remove " if installed else "Place ") + ("manned turret" if manned else "automated turret")
+		var button: Button = ui._button(ui.inspector, text, func():
+			var action := "remove_turret" if installed else "place_turret"
+			var result: Dictionary = ui._command(action, {"building": b.id})
+			if not result.ok:
+				ui.message(result.message)
+				return
+			ui._show_building(ui.state.get_building(b.id)))
+		button.name = "TurretAction"
+		button.tooltip_text = "One tower worker appears on the roof when staffed. Visual only." if manned else "One automated turret per bunker. Free to place and remove. Visual only."
+	if Definitions.ARMOURY_HEIGHTS.has(b.kind): ui._paragraph(ui.inspector,"Select a settler and choose equipment in their Combat section. They collect it here from Storage. No workers required.")
+	if Definitions.visitor_slots(b.kind)>0:
 		var text=ui._paragraph(ui.inspector,"",ui.GOLD); text.name="ServiceDetails"
-	if b.kind=="medical_station": ui._paragraph(ui.inspector,"Injured settlers return here automatically when staff and a patient slot are available. One patient at a time. Jonah (settler 4) starts with Medical.")
-	if b.kind=="watchtower":
+	if b.kind in Definitions.MEDICAL_STATIONS: ui._paragraph(ui.inspector,"Injured settlers return here automatically when staff and a patient slot are available. One patient at a time. Jonah (settler 4) starts with Medical.")
+	if b.kind=="watchtower_g4":
+		ui._paragraph(ui.inspector,"Automated lookout with a fixed cosmetic turret. No workers required. Does not attract refugees.")
+	elif b.kind in Definitions.WATCHTOWERS:
 		var text=ui._paragraph(ui.inspector,"",ui.GOLD); text.name="ServiceDetails"
 		ui._paragraph(ui.inspector,"Must have an operator present. Reveals all caches and attackers within 200m. Within 50m of a usable tent, attracts 3–5 refugees per three staffed days; multiple towers do not multiply arrivals.")
-	if b.kind=="trap": ui._button(ui.inspector,"Re-arm trap",func(): ui._command("rearm_trap",{"building":b.id}))
+	if b.kind in Definitions.TRAPS: ui._button(ui.inspector,"Re-arm trap",func(): ui._command("rearm_trap",{"building":b.id}))
 static func refresh(ui) -> void:
 	if ui.selected_kind=="settler":
 		var s=ui.state.get_settler(ui.selected_id)
@@ -36,8 +53,10 @@ static func refresh(ui) -> void:
 		var b=ui.state.get_building(ui.selected_id)
 		var label=ui.inspector.get_node_or_null("ServiceDetails")
 		if b==null or label==null: return
-		if b.kind=="latrine": label.text="BIOWASTE · %.0f / 1000\n%s"%[DataSchema.number(b.inventory_buffers.get("biowaste")),b.status]
-		if b.kind=="watchtower": label.text="Next refugee group: %.1f / 72 staffed hours\n%s"%[ui.state.refuge_seconds/3600.0,ui.state.last_refugees]
+		if Definitions.visitor_slots(b.kind)>0:
+			var used := preload("res://scripts/settlement_support.gd").reserved(ui.state,b)
+			label.text="VISITOR SLOTS · %d / %d reserved\nBIOWASTE · %.0f / %d\n%s" % [used,Definitions.visitor_slots(b.kind),DataSchema.number(b.inventory_buffers.get("biowaste")),Definitions.BUILDING_TYPES[b.kind].storage_capacity,b.status.get_slice(" · ",0)]
+		if b.kind in Definitions.WATCHTOWERS: label.text="Next refugee group: %.1f / 72 staffed hours\n%s"%[ui.state.refuge_seconds/3600.0,ui.state.last_refugees]
 static func show_enemy(ui,id: int) -> void:
 	ui._clear_inspector()
 	ui._label(ui.inspector,"ATTACKER",18,ui.GOLD)

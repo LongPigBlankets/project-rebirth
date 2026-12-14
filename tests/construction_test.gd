@@ -21,11 +21,21 @@ func cache_signature(w) -> String:
 func _init() -> void:
 	var exact: Dictionary={"furnace":{"brick":15},"oven":{"brick":15},"kiln":{"brick":15},"workshop":{"brick":5,"wood":10},"tent":{"plastic":5,"leather":5},"latrine":{"wood":5},"pump":{"wood":10,"brick":5,"scrap":5},"armoury":{"brick":5,"iron":5,"wood":5},"watchtower":{"wood":10},"trap":{"wood":5,"scrap":2}}
 	for id in exact: expect(C.cost(id)==exact[id],"Exact requested cost: "+id)
+	# The original steelworks set shares a bill. Upgraded equipment has its own.
+	var basic_modules := ["heat_source", "carbon_feeder", "process_chamber", "rudimentary_ventilation",
+		"casting_mould", "cooling", "exhaust_tower", "exhaust_chimneys"]
+	var fan_cost := {"electrical_components": 10, "concrete": 5, "steel": 5, "piping": 5,
+		"moving_parts": 5, "steel_parts": 5, "motor": 1}
 	for id in Definitions.BUILDING_TYPES:
 		expect(not C.cost(id).is_empty(),"All constructed buildings have materials: "+id)
-		if Definitions.BUILDING_TYPES[id].module: expect(C.cost(id)=={"brick":10,"iron":10,"concrete":10},"Steel module costs: "+id)
+		if Definitions.BUILDING_TYPES[id].module:
+			var bill: Dictionary = Definitions.BUILDING_TYPES[id].construction_cost
+			if id in basic_modules: bill = {"brick": 10, "iron": 10, "concrete": 10}
+			if id in ["ventilation_g2", "ventilation_g3"]: bill = fan_cost
+			var charged: Dictionary = C.cost(id)
+			expect(charged.size() == bill.size() and bill.keys().all(func(g): return charged.get(g, 0) == bill[g]), "Module bill charged in full: " + id)
 		if id!="tent": expect(not C.cost(id).has("plastic") and not C.cost(id).has("leather"),"Only tents cost Plastic/Leather: "+id)
-	for id in ["digsite","storage","palisade"]: expect(C.cost(id).keys()==["wood"],"Wood-only: "+id)
+	for id in ["digsite","storage"]: expect(C.cost(id).keys()==["wood"],"Wood-only: "+id)
 	var w:=clean_world(); var before:=w.next_id
 	expect(w.place_building("kiln",Vector2i(20,20),0)==null,"Unfunded building rejected")
 	expect(w.next_id==before and w.buildings.is_empty(),"Failed purchase creates nothing and consumes no ID")
@@ -53,7 +63,7 @@ func _init() -> void:
 		if p.carried_amount>0: found[p.carried_good]=found.get(p.carried_good,0)+p.carried_amount
 	expect(found.size()==manifest.size() and manifest.keys().all(func(good): return found.get(good,0)==int(manifest[good])) and cargo==90 and capacity==100,"Exact 90 starting items across 100 carrying slots: "+str(found))
 	expect(w.stock.values().all(func(q): return q==0),"No extra communal starting stock")
-	expect(w.buildings.size()==1 and w.buildings[0].kind=="bridge","Scenario bridge remains; not charged to founders")
+	expect(w.buildings.size()==1 and w.buildings[0].kind=="bridge_g2","Scenario bridge remains; not charged to founders")
 	expect(w.placement_error("tent",Vector2i(40,40),0)=="","Founders can afford first tent without Storage")
 	b=w.place_building("tent",Vector2i(40,40),0)
 	expect(b!=null and C.available(w).plastic==15 and C.available(w).leather==5,"First tent consumes five of each carried material")

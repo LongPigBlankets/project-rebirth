@@ -1,4 +1,5 @@
 extends Node3D
+const BridgeLayout = preload("res://scripts/bridge_layout.gd")
 
 const Accordion = preload("res://scripts/settler_accordion.gd")
 const CameraRig = preload("res://scenes/camera_rig.tscn")
@@ -177,7 +178,7 @@ func _physics_process(delta: float) -> void:
 	if speed > 0:
 		simulation.advance_real_seconds(delta, speed)
 		_sync_snapshot()
-	view.update_people()
+	view.update_people(delta if speed > 0 else 0.0)
 	if not game_menu.visible: view.update_lighting(speed)
 	shadow_settings.update_distance(view,distance)
 	if selected_kind == "settler":
@@ -376,6 +377,8 @@ func _context_order(screen: Vector2, force_move: bool = false) -> void:
 		if category in ["building", "resource", "ground_good", "cart", "ruin", "excavation"]:
 			target = {"kind": category, "id": int(collider.get_meta("entity_id", -1))}
 	var point: Variant = _ground_point(screen)
+	if not hit.is_empty() and hit.collider.has_meta("bridge_deck"):
+		point = hit.position
 	if not force_move and target.is_empty() and point != null:
 		target = state.nearby_work_target(point)
 	if selected_kind=="cart":
@@ -384,7 +387,7 @@ func _context_order(screen: Vector2, force_move: bool = false) -> void:
 		var tile=Definitions.world_tile(point)
 		if target.get("kind")=="building":
 			var building=state.get_building(int(target.id))
-			tile=building.entrance_tile()
+			if not BridgeLayout.supports(building.kind): tile=building.entrance_tile()
 			if building.kind=="storage":
 				_command("cart_unload",{"cart":selected_id})
 				return
@@ -393,6 +396,8 @@ func _context_order(screen: Vector2, force_move: bool = false) -> void:
 				if state.walkable(candidate):
 					tile=candidate
 					break
+		if target.get("kind")=="ruin" and state.Frontier.FACTORIES.has(target.id):
+			tile=state.Frontier.Factory.dock(state.Frontier.FACTORIES[target.id],cart)
 		message("Cart destination assigned." if _command("cart_order",{"cart":selected_id,"tile":tile,"site":not target.is_empty()}).ok else "Assign a driver and choose a reachable destination.")
 		return
 	if not target.is_empty():
@@ -407,7 +412,12 @@ func _context_order(screen: Vector2, force_move: bool = false) -> void:
 				else: message("Driver assigned." if _command("cart_driver",{"cart":int(target.id),"settler":s.id}).ok else "Cart already staffed or unreachable.")
 			return
 		if target.kind=="ruin":
-			if s!=null: message("Exploring the ruined garage." if _command("recover_ruin",{"settler":s.id}).ok else "Requires Survival, or this ruin has already been salvaged.")
+			if s != null:
+				var order = _command("recover_ruin", {"settler":s.id,"ruin":target.id})
+				if state.Frontier.FACTORIES.has(target.id):
+					message("Surveying the %s." % state.Frontier.FACTORIES[target.id].title if order.ok else "Select the ruin to check sections and assign a free Survival settler.")
+					return
+				message("Exploring the %s." % state.Frontier.RUINS[target.id].name.to_lower() if order.ok else "Requires Survival and an accessible, unsalvaged ruin.")
 			return
 		if target.kind=="excavation":
 			message("Build a Digsite within 5m of this patch and assign workers to it.")
@@ -420,7 +430,7 @@ func _context_order(screen: Vector2, force_move: bool = false) -> void:
 			message("Our settlers don't know how to recover this. They might need better tools.")
 			return
 		if s == null: return
-		if target.kind == "building" and state.get_building(int(target.id)).kind == "bridge" and not state.get_building(int(target.id)).under_construction:
+		if target.kind == "building" and BridgeLayout.supports(state.get_building(int(target.id)).kind) and not state.get_building(int(target.id)).under_construction:
 			if point != null and _command("move",{"settler":s.id,"tile":Definitions.world_tile(point)}).ok:
 				message(s.display_name + " is walking onto the bridge.")
 			else: message("That bridge crossing is unavailable.")
@@ -472,8 +482,13 @@ func _select(kind: String, id: int) -> void:
 		"cart", "ruin", "excavation":
 			var point=Vector3(143,0,105)
 			if kind=="cart": point=state.Carts.position(state.Carts.get_cart(state,id))
-			elif kind=="ruin": point=Definitions.tile_center(state.Frontier.RUIN)
-			view.select_at(point,Vector2(2,3) if kind=="cart" else Vector2(10,10))
+			elif kind=="ruin": point=state.Frontier.ruin_center(id,state.frontier.omitted_houses)
+			var size := Vector2(2,3) if kind=="cart" else Vector2(10,10)
+			if kind=="ruin": size = Vector2(state.Frontier.RUINS[id].area.size) * Definitions.TILE_SIZE
+			if kind=="ruin" and state.Frontier.RUINS[id].has("wing"):
+				view.frontier_view.select_wings(point,size,state.Frontier.RUINS[id].wing*Definitions.TILE_SIZE,state.Frontier.RUINS[id].get("east",false))
+			else:
+				view.select_at(point,size)
 			preload("res://scripts/frontier_panel.gd").show_panel(self,kind,id)
 		"settler":
 			var s = _selected_settler()
@@ -486,7 +501,7 @@ func _select(kind: String, id: int) -> void:
 			roster.select_id(id)
 		"building":
 			var b = state.get_building(id)
-			view.select_at(b.world_position(), Vector2(b.footprint()) * 2)
+			view.select_at(b.world_position(), Vector2(b.footprint()) * 2, b)
 			_show_building(b)
 		"enclosure":
 			var hall: Dictionary = Enclosures.get_hall(state, id)
@@ -1252,7 +1267,7 @@ func _show_building(b) -> void:
 	_paragraph(inspector,"Construction: "+preload("res://scripts/construction.gd").description(b.kind))
 	if b.under_construction: _paragraph(inspector,"UNDER CONSTRUCTION · %.0f active crew-hours\nRequires 2 builders present. Pauses with fewer than two; materials already paid."%(preload("res://scripts/construction.gd").duration(b.kind)/3600.0),GOLD)
 	preload("res://scripts/defence_panel.gd").building(self,b)
-	if not b.under_construction and b.worker_capacity()>0 and not state.Industry.is_module(b) and b.kind!="watchtower":
+	if not b.under_construction and b.worker_capacity()>0 and not state.Industry.is_module(b) and b.kind not in Definitions.WATCHTOWERS:
 		_paragraph(inspector,"1 worker operates at full speed; each extra present worker adds 25%. Health and skill modifiers apply.")
 	var skill_recipe:=Definitions.recipe_for(b.kind,b.current_recipe)
 	if not skill_recipe.knowledge_domain.is_empty() and not state.Industry.is_module(b):

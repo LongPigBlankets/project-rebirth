@@ -62,6 +62,10 @@ static func populate(world) -> void:
 		cove_fishing.site_type = "river"
 		cove_fishing.regen_rate = 2.0
 		cove_fishing.capacity = 300.0
+	preload("res://scripts/outer_rivers.gd").populate(world)
+	var refinery = world.Frontier.Refinery
+	if refinery.ID not in world.frontier.omitted_houses and not refinery.clear_site(world):
+		world.frontier.omitted_houses.append(refinery.ID)
 	world.terrain_heights=world.Elevation.generate(world)
 
 ## Where the widened river covers a woodland spot, its tree takes the nearest free spot

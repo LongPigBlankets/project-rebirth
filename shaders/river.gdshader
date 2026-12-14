@@ -32,8 +32,8 @@ uniform vec2 detail_texels = vec2(1.0);
 varying vec3 world;
 // Default lighting, with the clouds' shadows on the sun (sunlight.gdshaderinc).
 #include "res://shaders/sunlight.gdshaderinc"
-// Filtered water fraction at 2 m tile corners from world -160 m (terrain_layer.gd).
-vec2 shore_uv(vec2 p) { return ((p+160.0)*0.5+0.5)/261.0; }
+// Filtered water fraction at 2 m tile corners from the field origin (terrain_layer.gd).
+vec2 shore_uv(vec2 p) { return ((p-field_rect.xy)*0.5+0.5)/(field_rect.zw*0.5+1.0); }
 vec2 field_uv(vec2 p) { return (p-field_rect.xy)/field_rect.zw; }
 vec2 detail_uv(vec2 p) { return ((p-detail_rect.xy)/0.25+0.5)/detail_texels; }
 // None at the patch's edge and all of it 1.5 m in (rapid_detail.gd weight()).

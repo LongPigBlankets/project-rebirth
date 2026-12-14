@@ -27,6 +27,7 @@ static func available(world,s: SettlerData,tiles: Array[Vector2i]) -> Vector2i:
 
 static func exit_tent(world,s: SettlerData,spread: bool=false) -> bool:
 	var b=world.get_building(s.inside_building)
+	if b!=null and Definitions.visitor_slots(b.kind)>0: spread=true
 	var tiles: Array[Vector2i]=b.entry_tiles() if b!=null else [world.depot]
 	if spread and not tiles.is_empty():
 		var entry:=tiles[0]

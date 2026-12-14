@@ -51,8 +51,8 @@ var terrain_revision: int = 0
 ## Foot traffic: how much settlers have walked each half-metre square of the map, 0-255
 ## (a pass across a square adds about four). Worn ground loses its grass and shows bare
 ## earth (terrain_layer.gd update_wear); it grows back about 7% a day.
-const TRAFFIC_ORIGIN:=Vector2(-100.0,-50.0)
-const TRAFFIC_CELLS:=Vector2i(700,500)
+const TRAFFIC_ORIGIN:=Vector2(-260.0,-150.0)
+const TRAFFIC_CELLS:=Vector2i(1020,700)
 const TRAFFIC_CELL:=0.5
 const TRAFFIC_RECOVERY:=0.93
 var foot_traffic:=PackedByteArray()
@@ -129,7 +129,7 @@ func create_map(seed_value: int=0, fresh: bool=true) -> void:
 			if DataSchema.normalize("recipe", Definitions.RECIPES[recipe_id]).remembered:
 				settler.remembered_recipes.append(recipe_id)
 		settlers.append(settler)
-	place_building("bridge", Vector2i(19, 50), 0, true)
+	place_building("bridge_g2", Vector2i(19, 49), 0, true)
 	combat.ensure_caches(self)
 	if fresh:
 		cache_seed=seed_value if seed_value!=0 else int(randi())
@@ -173,7 +173,10 @@ func knowledge_domain(id: String) -> Dictionary:
 	for settler in settlers: domain.aggregate_level += maxf(0, DataSchema.number(settler.skills.get(id)))
 	return domain
 
+var bridge_tiles: Dictionary = {}
+
 func rebuild_navigation() -> void:
+	bridge_tiles.clear()
 	navigation_revision+=1
 	industry.dirty=true
 	retire_deposits()
@@ -183,9 +186,12 @@ func rebuild_navigation() -> void:
 	navigation.set_walls(Enclosures.wall_edges(self))
 	# update() does not clear points unless dirty; explicitly clear occupied cells.
 	navigation.fill_solid_region(navigation.region, false)
-	navigation.fill_solid_region(Rect2i(-50,-25,50,75),true)
+	navigation.fill_solid_region(Definitions.NORTHWEST_GAP,true)
 	navigation.fill_solid_region(Frontier.PATCH_TILES,true)
-	navigation.fill_solid_region(Rect2i(Frontier.RUIN-Vector2i.ONE,Vector2i(3,3)),true)
+	for id in Frontier.RUINS:
+		if id not in frontier.omitted_houses:
+			for block in Frontier.ruin_blocks(id,frontier.omitted_houses):
+				navigation.fill_solid_region(block, true)
 	for tile in water_tiles:
 		navigation.set_point_solid(tile, true)
 	for bridge in fixed_bridges:
@@ -194,9 +200,16 @@ func rebuild_navigation() -> void:
 		if int(r.quantity) > 0:
 			navigation.set_point_solid(r.cell, true)
 	for building in buildings:
-		var open_bridge: bool = building.kind == "bridge" and usable_building(building)
-		navigation.fill_solid_region(Rect2i(building.tile, building.footprint()), not open_bridge and building.kind!="trap" and building.hp>0)
-		if building.kind == "bridge": building.stats.navigation_open = open_bridge
+		var open_bridge: bool = BridgeLayout.supports(building.kind) and usable_building(building)
+		if BridgeLayout.supports(building.kind):
+			building.stats.navigation_open = open_bridge
+			if building.hp <= 0: continue # Keep the underlying river blocked.
+			if open_bridge:
+				var deck := Rect2i(building.tile, building.footprint())
+				for x in range(deck.position.x, deck.end.x):
+					for z in range(deck.position.y, deck.end.y):
+						bridge_tiles[Vector2i(x,z)] = building
+		navigation.fill_solid_region(Rect2i(building.tile, building.footprint()), not open_bridge and building.kind not in Definitions.TRAPS and building.hp>0)
 	Enclosures.apply_stands(self)
 
 func walkable(tile: Vector2i) -> bool:
@@ -248,7 +261,7 @@ func _site_range(rect: Rect2i) -> Vector2:
 ## Levels a new building's footprint and access ring at the median of the ground there,
 ## on the half-metre lattice. Water, trees and other buildings' ground keep their height.
 func _flatten_site(b: BuildingData) -> void:
-	if b.kind == "bridge": return
+	if BridgeLayout.supports(b.kind): return
 	var rect:=Rect2i(b.tile,b.footprint())
 	var heights:=PackedFloat32Array()
 	for z in range(rect.position.y-1,rect.end.y+1):
@@ -287,7 +300,7 @@ func walking_surface_height(position: Vector3) -> float:
 	for bridge in fixed_bridges:
 		if bridge.rect.has_point(tile): return float(bridge.deck)
 	for building in buildings:
-		if building.kind == "bridge" and usable_building(building) and Rect2i(building.tile, building.footprint()).has_point(tile): return 0.27
+		if BridgeLayout.supports(building.kind) and usable_building(building) and Rect2i(building.tile, building.footprint()).has_point(tile): return BridgeLayout.height_at(building,position)
 	return Elevation.height_at(terrain_heights,position)
 
 func terrain_edge_allowed(a: Vector2i,b: Vector2i) -> bool:
@@ -322,28 +335,31 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 	if kind == "oven" and not research.unlocked("oven"): return "Unlock Oven research by digging 10 clay."
 	var candidate := BuildingData.new()
 	candidate.kind = kind
+	if kind=="trap" and ignore_id>=0:
+		var previous := get_building(ignore_id)
+		if previous!=null: candidate.stats.compact_pit=previous.stats.get("compact_pit",false)
 	candidate.under_construction=ignore_id<0 and not scenario
 	candidate.tile = tile
 	candidate.quarter_turns = rotation
 	# A bridge's length follows the water it spans.
-	if kind == "bridge": candidate.stats.span = BridgeLayout.span_at(self, tile, rotation)
-	var rect := Rect2i(tile, candidate.footprint())
+	if BridgeLayout.supports(kind): BridgeLayout.fit(self, candidate, ignore_id)
+	var rect := Rect2i(candidate.tile, candidate.footprint())
 	if not navigation.region.encloses(rect):
 		return "Keep the footprint inside the map."
-	if rect.intersects(Rect2i(-50,-25,50,75)): return "Keep the footprint inside the western annex."
+	if rect.intersects(Definitions.NORTHWEST_GAP): return "Keep the footprint inside the western annex."
 	if rect.has_point(depot):
 		return "The communal stockpile must remain accessible."
 	for bridge in fixed_bridges:
 		if rect.intersects(bridge.rect): return "The concrete bridge stands here."
 	var hall_error:=Enclosures.building_error(self,kind,rect,candidate)
 	if not hall_error.is_empty(): return hall_error
-	if kind!="bridge":
+	if not BridgeLayout.supports(kind):
 		var site:=_site_range(rect)
 		if site.y-site.x>FLATTEN_LIMIT+0.001: return "The ground here varies by more than 1 m. Flatten it first."
 	for y in range(rect.position.y, rect.end.y):
 		for x in range(rect.position.x, rect.end.x):
 			var cell := Vector2i(x, y)
-			if water_tiles.has(cell) and kind not in ["bridge","water_wheel"]:
+			if water_tiles.has(cell) and not BridgeLayout.supports(kind) and kind not in ["water_wheel"]:
 				return "Build on dry land."
 			if NorthSwamp.boggy(cell): return "Too boggy to build here."
 			for r in resources:
@@ -354,9 +370,9 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 			if Industry.is_connectable(candidate) and Industry.is_connectable(b):
 				if rect.intersects(Rect2i(b.tile,b.footprint())): return "A module occupies this space."
 				continue
-			if rect.intersects(Rect2i(b.tile, b.footprint())) or (b.kind not in ["palisade","fortification","trap"] and rect.has_point(b.entrance_tile())):
+			if rect.intersects(Rect2i(b.tile, b.footprint())) or (not Definitions.is_field_defence(b.kind) and rect.has_point(b.entrance_tile())):
 				return "A building or its entrance occupies this space."
-			if b.kind not in ["bridge","palisade","fortification","trap"]:
+			if not BridgeLayout.supports(b.kind) and not Definitions.is_field_defence(b.kind):
 				for access in b.entry_tiles()+b.work_tiles():
 					if rect.has_point(access): return "Keep building entry areas and worker slots clear."
 	for cart in frontier.carts:
@@ -365,15 +381,19 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 	for s in settlers:
 		if rect.has_point(Definitions.world_tile(s.position)):
 			return "A settler is standing in the footprint."
-	if kind in ["trap","palisade","fortification"]: return ""
+	if Definitions.is_field_defence(kind): return ""
 	if kind=="water_wheel":
 		var shore_error:=preload("res://scripts/power_network.gd").shore_error(self,candidate)
 		if not shore_error.is_empty(): return shore_error
 	if Industry.is_connectable(candidate): return Industry.placement_error(self,candidate,ignore_id)
 	var entrance := candidate.entrance_tile()
-	if kind == "bridge":
+	if BridgeLayout.supports(kind):
 		var error := BridgeLayout.placement_error(self, candidate)
 		if not error.is_empty(): return error
+		if not scenario:
+			for stand in candidate.work_tiles():
+				if not walkable(stand) or water_tiles.has(stand):
+					return "Clear space for two builders on the bank or rotate twice to use the opposite bank."
 	if not navigation.is_in_boundsv(entrance) or water_tiles.has(entrance):
 		return "The entrance needs a clear land tile."
 	for r in resources:
@@ -382,7 +402,7 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 	for b in buildings:
 		if b.id != ignore_id and Rect2i(b.tile, b.footprint()).has_point(entrance):
 			return "A building blocks the entrance."
-	if kind!="bridge":
+	if not BridgeLayout.supports(kind):
 		for access in candidate.entry_tiles()+candidate.work_tiles():
 			if not navigation.is_in_boundsv(access) or water_tiles.has(access): return "Entry areas and worker slots need clear land."
 			for resource in resources:
@@ -390,7 +410,7 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 			for existing in buildings:
 				if existing.id==ignore_id: continue
 				if Rect2i(existing.tile,existing.footprint()).has_point(access): return "A building blocks the entry area or worker slots."
-				if existing.kind!="bridge" and access in existing.entry_tiles()+existing.work_tiles(): return "Building access areas must not overlap."
+				if not BridgeLayout.supports(existing.kind) and access in existing.entry_tiles()+existing.work_tiles(): return "Building access areas must not overlap."
 	if kind == "pump":
 		var near_water: bool = false
 		for water in water_tiles:
@@ -411,6 +431,7 @@ func place_building(kind: String, tile: Vector2i, rotation: int, scenario: bool=
 	b.id = next_id
 	next_id += 1
 	b.kind = kind
+	if kind=="trap": b.stats.compact_pit=false
 	b.under_construction=not scenario
 	b.status="Construction needs 2 builders present · 0/2" if b.under_construction else "Unstaffed"
 	b.current_recipe = Definitions.recipe_for(kind).id
@@ -418,11 +439,9 @@ func place_building(kind: String, tile: Vector2i, rotation: int, scenario: bool=
 	b.display_name = Definitions.BUILDINGS[kind].name
 	b.tile = tile
 	b.quarter_turns = rotation
-	if kind == "bridge": b.stats.span = BridgeLayout.span_at(self, tile, rotation)
+	if BridgeLayout.supports(kind): BridgeLayout.fit(self, b, b.id)
 	buildings.append(b)
 	_flatten_site(b)
-	if kind=="furnace" and scenario:
-		research.record("furnaces_built",1)
 	rebuild_navigation()
 	_replan_paths()
 	DebugLog.write("INFO", "building_placed", b.to_dict(), elapsed)
@@ -496,7 +515,7 @@ func relocate_building(b: BuildingData, tile: Vector2i, rotation: int) -> String
 		return error
 	b.tile = tile
 	b.quarter_turns = rotation
-	if b.kind == "bridge": b.stats.span = BridgeLayout.span_at(self, tile, rotation)
+	if BridgeLayout.supports(b.kind): BridgeLayout.fit(self, b, b.id)
 	_flatten_site(b)
 	rebuild_navigation()
 	_replan_paths()
@@ -565,6 +584,7 @@ func command_move(s: SettlerData, tile: Vector2i, clear_job: bool = true) -> boo
 		s.path.append(Definitions.tile_center(cell))
 		trip+=at.distance_to(s.path[-1])
 		at=s.path[-1]
+	if s.driving: BridgeLayout.align_vehicles(bridge_tiles, s.path, s.position)
 	trip_lengths[s.id]=trip
 	s.activity = "Walking"
 	return true
@@ -659,7 +679,7 @@ func assign(s: SettlerData, job: String, workplace_id: int = -1) -> bool:
 	return true
 
 func assign_rest(s: SettlerData, building: BuildingData) -> bool:
-	if building != null and building.kind == "bridge": return false
+	if building != null and BridgeLayout.supports(building.kind): return false
 	if not usable_building(building): return false
 	if not command_move(s, building.entrance_tile(), false): return false
 	support.cancel(self,s)
@@ -739,6 +759,8 @@ func set_recipe(building: BuildingData, recipe_id: String) -> bool:
 	if building.current_recipe != recipe_id:
 		building.current_recipe = recipe_id
 		building.progress = 0.0
+		building.operation_batch = -1
+		building.operation_working = false
 		for s in settlers:
 			if assigned_to(s,building.id):
 				s.task_progress=0
@@ -759,7 +781,7 @@ func _begin_tick() -> void:
 	apply_research()
 	Access.discover(self)
 	for bridge in buildings:
-		if bridge.kind == "bridge" and bridge.stats.get("navigation_open") != usable_building(bridge):
+		if BridgeLayout.supports(bridge.kind) and bridge.stats.get("navigation_open") != usable_building(bridge):
 			rebuild_navigation()
 			_replan_paths()
 			break
@@ -988,12 +1010,19 @@ func _decode_foot_traffic(saved:Variant) -> void:
 	worn_cells=PackedInt32Array()
 	if not saved is Dictionary: return
 	var size:=DataSchema.array(saved.get("cells"))
-	if size.size()!=2 or int(size[0])!=TRAFFIC_CELLS.x or int(size[1])!=TRAFFIC_CELLS.y: return
-	var raw:=Marshalls.base64_to_raw(str(saved.get("zstd",""))).decompress(TRAFFIC_CELLS.x*TRAFFIC_CELLS.y,FileAccess.COMPRESSION_ZSTD)
-	if raw.size()!=TRAFFIC_CELLS.x*TRAFFIC_CELLS.y: return
-	foot_traffic=raw
+	if size.size()!=2: return
+	var cells := Vector2i(int(size[0]),int(size[1]))
+	if cells not in [TRAFFIC_CELLS,Vector2i(700,500)]: return
+	var raw:=Marshalls.base64_to_raw(str(saved.get("zstd",""))).decompress(cells.x*cells.y,FileAccess.COMPRESSION_ZSTD)
+	if raw.size()!=cells.x*cells.y: return
+	# Both grids end at the same south-east corner.
+	var shift := TRAFFIC_CELLS-cells
+	foot_traffic.resize(TRAFFIC_CELLS.x*TRAFFIC_CELLS.y)
 	for i in range(raw.size()):
-		if raw[i]>0: worn_cells.append(i)
+		if raw[i]==0: continue
+		var index := (i/cells.x+shift.y)*TRAFFIC_CELLS.x+i%cells.x+shift.x
+		foot_traffic[index]=raw[i]
+		worn_cells.append(index)
 	foot_traffic_revision+=1
 
 ## A settler walked from one point to another: wear the squares along the way.
@@ -1069,7 +1098,9 @@ func _tick() -> void:
 		elif s.path.is_empty():
 			s.activity = "Resting at workplace"
 	var poses_before:={}
-	for b in buildings: poses_before[b.id]=[b.progress,b.batches]
+	for b in buildings:
+		b.operation_working = false
+		poses_before[b.id]=[b.progress,b.batches]
 	for b in prioritized_buildings():
 		var previous_status: String = b.status
 		_production_tick(b)
@@ -1202,10 +1233,12 @@ func _production_tick(b: BuildingData) -> void:
 	if support.building_tick(self,b): return
 	if Industry.is_module(b): return
 	if b.kind=="digsite": frontier.dig_tick(self,b); return
-	if b.kind=="crucible": return
 	var recipe := Definitions.recipe_for(b.kind,b.current_recipe)
 	b.status="Idle"
 	if not usable_building(b): b.status="Unavailable"; return
+	if preload("res://scripts/module_routes.gd").prototype(b.kind):
+		b.status="Processing not configured · %s prototype"%Definitions.BUILDINGS[b.kind].name
+		return
 	if not recipe_unlocked(b.current_recipe): b.status="Research required"; return
 	if recipe.placeholder or recipe.duration<=0 or recipe.produces.is_empty(): b.status="Unconfigured recipe"; return
 	if b.mode!="production": b.status="Research mode pending"; return
@@ -1262,6 +1295,7 @@ func _production_tick(b: BuildingData) -> void:
 		s.working=true; s.activity="Working at "+b.display_name
 		Skills.record(self,s,recipe.knowledge_domain,Definitions.TICK)
 		if b.kind=="furnace": s.furnace_seconds+=Definitions.TICK
+	b.note_recipe_work()
 	b.progress+=Definitions.TICK*Skills.crew_speed(workers,recipe.knowledge_domain)*b.condition
 	if b.kind=="kiln": research.record("kiln_seconds",int(Definitions.TICK))
 	b.status="Producing · %d worker%s"%[workers.size(),"s" if workers.size()>1 else ""]
@@ -1327,7 +1361,7 @@ func save_to(path: String) -> Error:
 	if file == null:
 		DebugLog.write("ERROR", "save_failed", {"path": path, "error": FileAccess.get_open_error()}, elapsed)
 		return FileAccess.get_open_error()
-	file.store_string(JSON.stringify({"version": DataSchema.VERSION,"cache_seed":cache_seed,"combat":combat.to_dict(),"terrain_heights":Elevation.encode(terrain_heights),"goods_history":goods_history,"cheats":{"unlock_all":research.cheat_unlock_all},"frontier":frontier.to_dict(), "research_extracted": research.extracted, "settlers": people, "buildings": structures, "resources": deposits, "ground_goods": dropped, "cells": cell_records, "caches": caches, "events": events, "stock": stock, "elapsed": elapsed, "tick_remainder": tick_remainder, "pending_seconds":pending_seconds, "next_id": next_id, "needs_enabled": needs_enabled, "foot_traffic": _encode_foot_traffic(), "enclosures": enclosures}, "\t"))
+	file.store_string(JSON.stringify({"version": DataSchema.VERSION,"cache_seed":cache_seed,"combat":combat.to_dict(),"outer_rivers":true,"terrain_heights":Elevation.encode(terrain_heights),"goods_history":goods_history,"cheats":{"unlock_all":research.cheat_unlock_all},"frontier":frontier.to_dict(), "research_extracted": research.extracted, "settlers": people, "buildings": structures, "resources": deposits, "ground_goods": dropped, "cells": cell_records, "caches": caches, "events": events, "stock": stock, "elapsed": elapsed, "tick_remainder": tick_remainder, "pending_seconds":pending_seconds, "next_id": next_id, "needs_enabled": needs_enabled, "foot_traffic": _encode_foot_traffic(), "enclosures": enclosures}, "\t"))
 	file.flush()
 	var write_error:=file.get_error()
 	file.close()
@@ -1352,6 +1386,10 @@ static func load_from(path: String) -> WorldState:
 	state.create_map(state.cache_seed,false)
 	state.settlers.clear()
 	state.buildings.clear()
+	var new_woods := []
+	if not d.has("outer_rivers"):
+		for resource in state.resources:
+			if resource.cell.x < -50 or resource.cell.y < -25: new_woods.append(resource)
 	state.resources.clear()
 	state.ground_goods.clear()
 	state.caches.clear()
@@ -1366,6 +1404,25 @@ static func load_from(path: String) -> WorldState:
 		if not entry is Dictionary: continue
 		entry = entry.duplicate(true)
 		entry.schema_version = d.version
+		# Migrate retired kinds before the unknown-building fallback creates a tent.
+		var legacy_kind := DataSchema.string_value(entry.get("building_type"),DataSchema.string_value(entry.get("kind")))
+		if legacy_kind == "crucible":
+			# The link owned no goods. Each furnace keeps its own molten buffer.
+			var retired_id := int(DataSchema.number(entry.get("id"),-1))
+			if retired_id < 0: continue
+			for worker in state.settlers:
+				if int(worker.suspended_task.get("workplace",-1)) == retired_id:
+					worker.suspended_task.clear()
+				if worker.workplace_id == retired_id:
+					worker.workplace_id = -1
+					worker.job = "Idle"
+					worker.working = false
+					worker.path.clear()
+			continue
+		if legacy_kind == "palisade":
+			entry.kind = "fortification"
+			entry.building_type = "fortification"
+			if entry.get("name") == "Palisade": entry.name = Definitions.BUILDINGS.fortification.name
 		var building := BuildingData.from_dict(entry)
 		if state.navigation.region.encloses(Rect2i(building.tile, building.footprint())): state.buildings.append(building)
 	for entry in DataSchema.array(d.get("resources")):
@@ -1421,7 +1478,10 @@ static func load_from(path: String) -> WorldState:
 	if not d.has("frontier") and state.settlers.size()>2: state.settlers[2].skills.survival=1
 	state.needs_enabled = d.get("needs_enabled") != false
 	state._decode_foot_traffic(d.get("foot_traffic"))
+	for resource in new_woods:
+		state._add_resource(resource.good,resource.cell,resource.quantity)
 	state.terrain_heights=Elevation.decode(d.terrain_heights,state.navigation.region) if d.get("terrain_heights") is Array else Elevation.generate(state)
+	if not d.has("outer_rivers"): Elevation.grade_west_bank(state.terrain_heights)
 	if int(d.version) < 4:
 		state.tick_remainder = 0
 		for s in state.settlers:
@@ -1442,6 +1502,10 @@ static func load_from(path: String) -> WorldState:
 		state.drop_goods("broken_tools",20,Vector2i(2,2))
 		state.caches.append(DataSchema.normalize("cache",{"id":"northwest_tools","location":[2,2],"discovered":true,"contents":[{"good":"broken_tools","qty":20}]}))
 	if int(d.version)<7: preload("res://scripts/map_expansion.gd").populate(state)
+	var saved_frontier := DataSchema.dictionary(d.get("frontier"))
+	var previous_count := int(DataSchema.number(saved_frontier.get("ruin_count"), Frontier.FIRST_WAREHOUSE if saved_frontier.has("omitted_houses") else 1))
+	if previous_count < Frontier.RUINS.size():
+		state.frontier.preserve_occupied_sites(state, maxi(1,previous_count))
 	state.rebuild_navigation()
 	var drivers: Dictionary={}
 	for cart in state.frontier.carts:
@@ -1456,6 +1520,12 @@ static func load_from(path: String) -> WorldState:
 			if s.job=="Cart": s.job="Idle"
 	if int(d.version)<6 and state.settlers.size()>1: state.settlers[1].skills.exploration=1
 	for s in state.settlers:
+		if s.need_task=="latrine" and s.combat.in_latrine:
+			# Existing saves kept the visitor at the door. Restore the interior slot.
+			s.inside_building=int(s.combat.service_building)
+			s.eating=true
+			s.path.clear()
+			continue
 		if s.inside_building>=0:
 			s.need_task="sleep"
 			s.eating=true

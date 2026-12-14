@@ -60,6 +60,21 @@ static func generate(world) -> Dictionary:
 				var distance:=Vector2(tile).distance_to(Vector2(tile).clamp(pad.position,pad.end))
 				h=minf(h,floorf(distance)*STEP)
 			if h>0: result[tile]=maxf(float(result.get(tile,0)),h)
+	grade_west_bank(result)
+	# Leave the G4 approach on the east bank level through its first
+	# builder tile. Blend the cut back into the upland in half-metre steps.
+	var crossing := preload("res://scripts/outer_rivers.gd")
+	var bank := crossing.WEST.x+1+crossing.WEST_WIDTH
+	var road: Dictionary = Definitions.Catalog.index("buildings").bridge_g4
+	var edge := bank+ceili(road.bank_reach_m/Definitions.TILE_SIZE)
+	var last := crossing.WEST.y+2*int(road.lanes)-1
+	for y in range(crossing.WEST.y-6,last+7):
+		for x in range(bank,edge+15):
+			var cell := Vector2i(x,y)
+			if not result.has(cell) or world.water_tiles.has(cell): continue
+			var cut := maxf(0.0,x-edge)*STEP+absf(y-clampi(y,crossing.WEST.y,last))*STEP
+			if cut==0: result.erase(cell)
+			else: result[cell]=minf(result[cell],cut)
 	# The concrete bridge's deck is the walking height across its whole footprint.
 	var bridge:=RiverCourse.west_bridge_rect()
 	var deck:=RiverCourse.west_bridge_deck()
@@ -123,3 +138,11 @@ static func raycast(heights: Dictionary,origin: Vector3,direction: Vector3) -> V
 		previous=point
 		above=next_above
 	return null
+
+# Join the former western edge to the new floodplain at a walkable grade.
+static func grade_west_bank(heights: Dictionary) -> void:
+	for y in range(50,100):
+		var h := float(heights.get(Vector2i(-50,y),0))
+		for i in range(1,17):
+			if h <= i*STEP: break
+			heights[Vector2i(-50-i,y)] = h-i*STEP

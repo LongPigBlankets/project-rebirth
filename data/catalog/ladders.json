@@ -269,8 +269,371 @@
         {"grade": 2, "building": "electric_injection_lance", "tech_level": 4, "type_name": "Electric arc lance", "contract_delta": {"reason": "The arc needs electricity.", "add_ports": [{"id": "electricity_in", "offset": [1, 2], "direction": "south", "kind": "in", "transport_class": "electricity", "height": 1.05}]}}
       ]
     },
+    {"id": "dry_storage", "name": "Dry Storage", "role": "dry_storage", "industry": "civic", "archetype": "building", "contract": {"footprint": [3, 3], "ports": []}, "anchor": "Covered goods store", "tall_element": "Gabled sack hoist", "rungs": [{"grade": 1, "building": "storage", "tech_level": 1, "type_name": "Timber storehouse"}, {"grade": 2, "building": "storage_g2", "tech_level": 2, "type_name": "Hoist granary"}, {"grade": 3, "building": "storage_g3", "tech_level": 4, "type_name": "Industrial dry storage", "contract_delta": {"reason": "Clear-span racking and two powered pallet transfers require an 8 × 10 m plot.", "footprint": [4, 5], "add_ports": [{"id": "goods_in", "offset": [0, 2], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "steel_parts", "basic_tools", "fertiliser", "preserved_vegetables"]}, {"id": "goods_out", "offset": [3, 2], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "steel_parts", "basic_tools", "fertiliser", "preserved_vegetables"]}]}}, {"grade": 4, "building": "storage_g4", "tech_level": 5, "type_name": "Automated high-bay warehouse", "contract_delta": {"reason": "A 12 × 15 m automated pallet warehouse occupies six by eight whole tiles. Both transfer tables align with the dispatch hall.", "footprint": [6, 8], "change_ports": {"goods_in": {"offset": [0, 5]}, "goods_out": {"offset": [5, 5]}}}}]},
     {"id": "gas_storage", "name": "Gas storage", "role": "gas_storage", "industry": "chemistry", "archetype": "plant", "contract": {"footprint": [5, 5], "ports": [{"id": "gas_in", "offset": [2, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45, "carries": ["coal_gas", "fuel_gas"]}, {"id": "gas_out", "offset": [2, 4], "direction": "south", "kind": "out", "transport_class": "gas", "height": 0.45, "carries": ["coal_gas", "fuel_gas"]}]}, "anchor": "Authoritative ports and connector areas in the scoped pilot packet.", "tall_element": "The relief vent riser: a 0.2 m stainless header collecting the relief valves of all three spheres, carried up a braced mast at the north-east of the compound to a weather cap at 14.8 m with a beacon-red obstruction lamp under it. It is the only thing above the sphere crowns and the visible proof that the vessels are under pressure.", "capability": {}, "multipliers": "doubling", "rungs": [{"grade": 1, "building": "gas_storage_g1", "tech_level": 2, "type_name": "Gasholder"}, {"grade": 2, "building": "gas_storage_g2", "tech_level": 3, "type_name": "Large telescopic holder", "contract_delta": {"reason": "Preserve the authoritative batch-2 geometry and connections at this grade.", "footprint": [6, 6], "change_ports": {"gas_in": {"id": "gas_in", "offset": [2, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45, "carries": ["coal_gas", "fuel_gas", "methane"]}, "gas_out": {"id": "gas_out", "offset": [2, 5], "direction": "south", "kind": "out", "transport_class": "gas", "height": 0.45, "carries": ["coal_gas", "fuel_gas", "methane"]}}}}, {"grade": 3, "building": "gas_storage_g3", "tech_level": 4, "type_name": "Industrial pressure spheres", "contract_delta": {"reason": "Preserve the authoritative batch-2 geometry and connections at this grade.", "change_ports": {"gas_in": {"id": "gas_in", "offset": [2, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45, "carries": ["fuel_gas", "methane", "hydrogen", "oxygen", "carbon_dioxide"]}, "gas_out": {"id": "gas_out", "offset": [2, 5], "direction": "south", "kind": "out", "transport_class": "gas", "height": 0.45, "carries": ["fuel_gas", "methane", "hydrogen", "oxygen", "carbon_dioxide"]}}}}]},
     {"id": "machine_tool", "name": "Machine tools", "role": "machine_tool", "industry": "manufacturing", "archetype": "plant", "contract": {"footprint": [5, 3], "ports": [{"id": "stock_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["steel", "iron", "iron_parts", "steel_parts", "frame"]}, {"id": "mechanical_in", "offset": [2, 0], "direction": "north", "kind": "in", "transport_class": "mechanical", "height": 1.05, "carries": ["mechanical_power"]}, {"id": "coolant_in", "offset": [1, 2], "direction": "south", "kind": "in", "transport_class": "liquid", "height": 0.65, "carries": ["water", "lubricant", "solvent"]}, {"id": "product_out", "offset": [4, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["moving_parts", "tool", "fastener", "steel_parts", "iron_parts"]}, {"id": "swarf_out", "offset": [3, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["waste_metal", "scrap"]}]}, "anchor": "Authoritative ports and connector areas in the scoped pilot packet.", "tall_element": "The mist extraction stack and beacon mast at the north-east: a 0.35 m stainless duct from both machine roofs rising to a cowl at 5.20 m, with a mast above carrying the three-lens stack light and a vertical LED strip, top at 6.00 m.", "capability": {}, "multipliers": "doubling", "rungs": [{"grade": 1, "building": "machine_tool_g1", "tech_level": 2, "type_name": "Lathe and drill"}, {"grade": 2, "building": "machine_tool_g2", "tech_level": 3, "type_name": "Milling machine"}, {"grade": 3, "building": "machine_tool_g3", "tech_level": 4, "type_name": "Precision grinder", "contract_delta": {"reason": "Preserve the authoritative batch-2 geometry and connections at this grade.", "remove_ports": ["mechanical_in"]}}, {"grade": 4, "building": "machine_tool_g4", "tech_level": 5, "type_name": "CNC and EDM cell"}]},
-    {"id": "particulate_filter", "name": "Particulate filters", "role": "particulate_filter", "industry": "chemistry", "archetype": "plant", "contract": {"footprint": [3, 3], "ports": [{"id": "gas_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "gas", "height": 0.45, "carries": ["coal_gas"]}, {"id": "gas_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "gas", "height": 0.45, "carries": ["coal_gas"]}, {"id": "dust_out", "offset": [1, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["new:fly_ash"]}]}, "anchor": "Authoritative ports and connector areas in the scoped pilot packet.", "tall_element": "The outlet duct and beacon mast: a 0.5 m duct leaving the casing top, rising to a bend at 10.4 m before it drops down the east face, with a teal band and a slim beacon carried to 11.0 m alongside it.", "capability": {}, "multipliers": "doubling", "rungs": [{"grade": 1, "building": "particulate_filter_g1", "tech_level": 2, "type_name": "Baffle and settling chamber"}, {"grade": 2, "building": "particulate_filter_g2", "tech_level": 3, "type_name": "Cyclone"}, {"grade": 3, "building": "particulate_filter_g3", "tech_level": 4, "type_name": "Bag house"}, {"grade": 4, "building": "particulate_filter_g4", "tech_level": 5, "type_name": "Electrostatic precipitator"}]}
+    {"id": "particulate_filter", "name": "Particulate filters", "role": "particulate_filter", "industry": "chemistry", "archetype": "plant", "contract": {"footprint": [3, 3], "ports": [{"id": "gas_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "gas", "height": 0.45, "carries": ["coal_gas"]}, {"id": "gas_out", "offset": [2, 1], "direction": "east", "kind": "out", "transport_class": "gas", "height": 0.45, "carries": ["coal_gas"]}, {"id": "dust_out", "offset": [1, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["new:fly_ash"]}]}, "anchor": "Authoritative ports and connector areas in the scoped pilot packet.", "tall_element": "The outlet duct and beacon mast: a 0.5 m duct leaving the casing top, rising to a bend at 10.4 m before it drops down the east face, with a teal band and a slim beacon carried to 11.0 m alongside it.", "capability": {}, "multipliers": "doubling", "rungs": [{"grade": 1, "building": "particulate_filter_g1", "tech_level": 2, "type_name": "Baffle and settling chamber"}, {"grade": 2, "building": "particulate_filter_g2", "tech_level": 3, "type_name": "Cyclone"}, {"grade": 3, "building": "particulate_filter_g3", "tech_level": 4, "type_name": "Bag house"}, {"grade": 4, "building": "particulate_filter_g4", "tech_level": 5, "type_name": "Electrostatic precipitator"}]},
+    {
+      "id": "ventilation",
+      "name": "Ventilation",
+      "industry": "metallurgy",
+      "role": "air",
+      "contract": {
+        "footprint": [
+          3,
+          3
+        ],
+        "ports": [
+          {
+            "id": "air",
+            "offset": [
+              0,
+              1
+            ],
+            "direction": "west",
+            "kind": "out",
+            "transport_class": "air",
+            "height": 1.05
+          },
+          {
+            "id": "exhaust",
+            "offset": [
+              1,
+              0
+            ],
+            "direction": "north",
+            "kind": "out",
+            "transport_class": "exhaust",
+            "height": 3.2
+          }
+        ]
+      },
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "rudimentary_ventilation",
+          "tech_level": 2,
+          "type_name": "Mechanical blower"
+        },
+        {
+          "grade": 2,
+          "building": "ventilation_g2",
+          "tech_level": 4,
+          "type_name": "Electric fan set"
+        },
+        {
+          "grade": 3,
+          "building": "ventilation_g3",
+          "tech_level": 5,
+          "type_name": "Vacuum pump set"
+        }
+      ]
+    },
+    {
+      "id": "furnace",
+      "name": "Furnace",
+      "industry": "metallurgy",
+      "role": "smelting",
+      "contract": {
+        "footprint": [
+          6,
+          3
+        ],
+        "ports": [
+          {
+            "id": "air",
+            "offset": [
+              5,
+              1
+            ],
+            "direction": "east",
+            "kind": "in",
+            "transport_class": "air",
+            "height": 1.05
+          }
+        ]
+      },
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "furnace",
+          "tech_level": 2,
+          "type_name": "Blast furnace"
+        },
+        {
+          "grade": 2,
+          "building": "furnace_g2",
+          "tech_level": 3,
+          "type_name": "Hot-blast furnace",
+          "contract_delta": {
+            "reason": "The hot-blast stoves need a square five-tile footprint. Realign the east air inlet.",
+            "footprint": [
+              5,
+              5
+            ],
+            "change_ports": {
+              "air": {
+                "id": "air",
+                "offset": [
+                  4,
+                  2
+                ],
+                "direction": "east",
+                "kind": "in",
+                "transport_class": "air",
+                "height": 1.05
+              }
+            }
+          }
+        },
+        {
+          "grade": 3,
+          "building": "furnace_g3",
+          "tech_level": 4,
+          "type_name": "Twin electric arc furnace",
+          "contract_delta": {
+            "reason": "Allow one extra tile to the west for the second shell. Keep the east air inlet aligned.",
+            "footprint": [
+              6,
+              5
+            ],
+            "change_ports": {
+              "air": {
+                "id": "air",
+                "offset": [
+                  5,
+                  2
+                ],
+                "direction": "east",
+                "kind": "in",
+                "transport_class": "air",
+                "height": 1.05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "waste_sink",
+      "name": "Sanitation",
+      "role": "sanitation",
+      "industry": "civic",
+      "contract": {
+        "footprint": [
+          1,
+          1
+        ],
+        "ports": []
+      },
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "latrine",
+          "tech_level": 1,
+          "type_name": "Timber latrines"
+        },
+        {
+          "grade": 2,
+          "building": "public_toilets",
+          "tech_level": 3,
+          "type_name": "Public toilets",
+          "contract_delta": {
+            "footprint": [
+              4,
+              3
+            ],
+            "reason": "Allow space for 10 visitors and additional entrances."
+          }
+        },
+        {
+          "grade": 3,
+          "building": "public_toilets_g3",
+          "tech_level": 4,
+          "type_name": "Modern public toilets",
+          "contract_delta": {
+            "footprint": [
+              8,
+              5
+            ],
+            "reason": "Allow space for 30 visitors and additional entrances."
+          }
+        }
+      ]
+    },
+    {
+      "id": "surveillance",
+      "name": "Watchtower",
+      "role": "surveillance",
+      "industry": "civic",
+      "contract": {
+        "footprint": [
+          2,
+          2
+        ],
+        "ports": []
+      },
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "watchtower",
+          "tech_level": 1,
+          "type_name": "Timber Watchtower"
+        },
+        {
+          "grade": 2,
+          "building": "watchtower_g2",
+          "tech_level": 3,
+          "type_name": "Metal Outpost"
+        },
+        {
+          "grade": 3,
+          "building": "watchtower_g3",
+          "tech_level": 4,
+          "type_name": "Reinforced Tower"
+        },
+        {
+          "grade": 4,
+          "building": "watchtower_g4",
+          "tech_level": 5,
+          "type_name": "Automated Surveillance Tower"
+        }
+      ]
+    },
+    {
+      "id": "medical_care",
+      "name": "Medical Care",
+      "role": "medical",
+      "industry": "civic",
+      "contract": {
+        "footprint": [
+          3,
+          2
+        ],
+        "ports": []
+      },
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "medical_station",
+          "tech_level": 1,
+          "type_name": "Improvised Medical Station"
+        },
+        {
+          "grade": 2,
+          "building": "medical_station_g2",
+          "tech_level": 3,
+          "type_name": "Community Clinic",
+          "contract_delta": {
+            "footprint": [
+              5,
+              3
+            ],
+            "reason": "Enclosed treatment rooms and accessible front ramp."
+          }
+        },
+        {
+          "grade": 3,
+          "building": "medical_station_g3",
+          "tech_level": 4,
+          "type_name": "Medical Centre",
+          "contract_delta": {
+            "footprint": [
+              8,
+              5
+            ],
+            "reason": "Separate stretcher entrance and covered pickup ambulance bay."
+          }
+        }
+      ]
+    },
+    {
+      "id": "frozen_storage",
+      "name": "Frozen Storage",
+      "role": "frozen_storage",
+      "industry": "civic",
+      "archetype": "building",
+      "contract": {
+        "footprint": [
+          6,
+          5
+        ],
+        "ports": [
+          {
+            "id": "goods_in",
+            "offset": [
+              0,
+              2
+            ],
+            "direction": "west",
+            "kind": "in",
+            "transport_class": "palletized",
+            "height": 0.8,
+            "carries": [
+              "frozen_raw_food",
+              "frozen_cooked_food",
+              "vaccines",
+              "medicine",
+              "preserved_fish"
+            ]
+          },
+          {
+            "id": "goods_out",
+            "offset": [
+              5,
+              2
+            ],
+            "direction": "east",
+            "kind": "out",
+            "transport_class": "palletized",
+            "height": 0.8,
+            "carries": [
+              "frozen_raw_food",
+              "frozen_cooked_food",
+              "vaccines",
+              "medicine",
+              "preserved_fish"
+            ]
+          }
+        ]
+      },
+      "anchor": "Insulated cold store and raised loading dock",
+      "tall_element": "Refrigeration alarm mast",
+      "rungs": [
+        {
+          "grade": 1,
+          "building": "frozen_storage_g1",
+          "tech_level": 4,
+          "type_name": "Cold store"
+        },
+        {
+          "grade": 2,
+          "building": "frozen_storage_g2",
+          "tech_level": 5,
+          "type_name": "Automated high-bay cold store",
+          "contract_delta": {
+            "reason": "Three sealed loading bays and a larger refrigeration deck. Pallet ports line up with the centres of the side walls.",
+            "footprint": [
+              8,
+              7
+            ],
+            "change_ports": {
+              "goods_in": {
+                "offset": [
+                  0,
+                  3
+                ]
+              },
+              "goods_out": {
+                "offset": [
+                  7,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
   ]
 }

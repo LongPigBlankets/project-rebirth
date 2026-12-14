@@ -1,0 +1,189 @@
+extends VBoxContainer
+## All stock changes go through SimulationSession, including while paused.
+const Factory := preload("res://scripts/factory_salvage.gd")
+var site: Dictionary
+var ui
+var damage := OptionButton.new()
+var sections := OptionButton.new()
+var workers := OptionButton.new()
+var vehicles := OptionButton.new()
+var goods := OptionButton.new()
+var survey: Button
+var hand: Button
+var load_one: Button
+var fill: Button
+var dispatch: Button
+var unload: Button
+var worker_status: Label
+var vehicle_status: Label
+var contents: Label
+var key := ""
+
+func picker(node: OptionButton, title: String) -> void:
+	node.name = title
+	node.fit_to_longest_item = false
+	node.clip_text = true
+	node.custom_minimum_size.y = 33
+	add_child(node)
+	node.item_selected.connect(func(_index): refresh())
+
+func option(node: OptionButton, title: String, value: Variant) -> void:
+	node.add_item(title)
+	node.set_item_metadata(node.item_count-1,value)
+
+func build(owner_ui, factory: Dictionary) -> void:
+	site = factory
+	ui = owner_ui
+	add_theme_constant_override("separation",6)
+	picker(sections,"Section")
+	for section in site.stock:
+		option(sections,site.titles[section],section)
+	for i in sections.item_count:
+		if sections.get_item_metadata(i) not in ui.state.frontier[site.surveys]:
+			sections.select(i)
+			break
+	key = ""
+	picker(workers,"Worker")
+	for s in ui.state.settlers:
+		if s.cart_id>=0: continue
+		var skilled: bool = s.skills.get("survival",0)>=1
+		option(workers,s.display_name+(" · Survival" if skilled else ""),s.id)
+		if skilled: workers.select(workers.item_count-1)
+	worker_status = ui._paragraph(self,"")
+	survey = ui._button(self,"Survey section",send_worker)
+	contents = ui._paragraph(self,"",ui.CREAM)
+	picker(goods,"Goods")
+	hand = ui._button(self,"Collect by hand",func(): collect(false,false))
+	ui._label(self,"VEHICLE LOADING",14,ui.GOLD)
+	picker(vehicles,"Vehicles")
+	for cart in ui.state.frontier.carts:
+		if cart.get("broken",false): continue
+		option(vehicles,ui.state.Carts.display_name(cart)+" #"+str(int(cart.id)),int(cart.id))
+		if int(cart.driver)>=0: vehicles.select(vehicles.item_count-1)
+	vehicle_status = ui._paragraph(self,"")
+	dispatch = ui._button(self,"Send to loading bay",func(): vehicle_order(false))
+	load_one = ui._button(self,"Load selected goods",func(): collect(true,false))
+	fill = ui._button(self,"Fill from surveyed sections",func(): collect(true,true))
+	unload = ui._button(self,"Unload at Storage",func(): vehicle_order(true))
+	ui._label(self,"RUIN CONDITION",14,ui.GOLD)
+	picker(damage,"Damage")
+	var masonry := "concrete blocks" if Factory.foundation_good(site)=="concrete_block" else "bricks"
+	for title in ["Original ruin","Heavily damaged","Shelled foundation · %s only"%masonry]: damage.add_item(title)
+	damage.select(ui.state.frontier.factory_damage.get(str(site.id),0))
+	if site.get("overgrowth",false):
+		add_overgrowth(self,ui,site.id)
+	ui._paragraph(self,"This foundation yields only %s. Taking the last pile clears the site in every condition."%masonry)
+	damage.item_selected.connect(func(level):
+		ui._command("factory_damage",{"ruin":site.id,"level":level})
+		ui.view.frontier_view.update_live()
+		refresh())
+	refresh()
+
+static func add_overgrowth(parent: Control, screen, id: int) -> void:
+	var vegetation := CheckButton.new()
+	vegetation.name = "Overgrowth"
+	vegetation.text = "Overgrown"
+	vegetation.button_pressed = screen.state.frontier.ruin_overgrowth.get(str(id),true)
+	parent.add_child(vegetation)
+	vegetation.toggled.connect(func(enabled):
+		screen._command("ruin_overgrowth",{"ruin":id,"enabled":enabled})
+		screen.view.frontier_view.update_live())
+
+func worker_id() -> int:
+	return int(workers.get_item_metadata(workers.selected)) if workers.selected>=0 else -1
+
+func vehicle_id() -> int:
+	return int(vehicles.get_item_metadata(vehicles.selected)) if vehicles.selected>=0 else -1
+
+func send_worker() -> void:
+	var done: bool = key in ui.state.frontier[site.surveys]
+	var result: Dictionary
+	if done:
+		result = ui._command("move",{"settler":worker_id(),"tile":Factory.door(site,key)})
+	else:
+		result = ui._command("recover_ruin",{"settler":worker_id(),"ruin":site.id,"section":key})
+	ui.message("Heading to "+site.titles[key]+"." if result.ok else "Choose a free Survival settler and a reachable section.")
+	refresh()
+
+func vehicle_order(deliver: bool) -> void:
+	var cart: Dictionary = ui.state.Carts.get_cart(ui.state,vehicle_id())
+	if cart.is_empty(): return
+	var result: Dictionary
+	if deliver:
+		result = ui._command("cart_unload",{"cart":vehicle_id()})
+	else:
+		result = ui._command("cart_order",{"cart":vehicle_id(),"tile":Factory.dock(site,cart),"site":true})
+	ui.message(("Returning to Storage." if deliver else "Heading to the loading bay.") if result.ok else "Assign a driver and clear the route.")
+	refresh()
+
+func collect(vehicle: bool, all_sections: bool) -> void:
+	var section := key
+	if all_sections and section not in ui.state.frontier[site.surveys]:
+		if ui.state.frontier[site.surveys].is_empty(): return
+		section = ui.state.frontier[site.surveys][0]
+	var args := {"ruin":site.id,"section":section,"good":"" if all_sections else goods.get_item_metadata(goods.selected),"all":all_sections}
+	args["cart" if vehicle else "settler"] = vehicle_id() if vehicle else worker_id()
+	var result: Dictionary = ui._command("factory_collect",args)
+	ui.message(result.message)
+	ui.view.frontier_view.update_live()
+	refresh()
+
+func good_name(good: String) -> String:
+	return Definitions.grade_name(good,1) if good=="diesel" else Definitions.GOODS[good].name
+
+func refresh() -> void:
+	var f = ui.state.frontier
+	var inventory := Factory.available(site,f)
+	var left := Factory.total(inventory)
+	ui.live_details.text = "%d units left · %d/%d surveyed" % [left,f[site.surveys].size(),site.stock.size()] if left else "Salvaged · All sections cleared"
+	for i in sections.item_count:
+		var area: String = sections.get_item_metadata(i)
+		var qty := Factory.total({area:inventory[area]})
+		var status := "%d left"%qty if area in f[site.surveys] else "Unsurveyed"
+		var title: String = site.titles[area]+" · "+status
+		if sections.get_item_text(i)!=title: sections.set_item_text(i,title)
+	var selected: String = sections.get_item_metadata(sections.selected)
+	if selected!=key or goods.item_count!=inventory[selected].size() or not inventory[selected].has(goods.get_item_metadata(0)):
+		key = selected
+		goods.clear()
+		for item in inventory[key]:
+			option(goods,good_name(item),item)
+	var surveyed: bool = key in f[site.surveys]
+	var stock: Dictionary = inventory[key]
+	var item: String = goods.get_item_metadata(goods.selected)
+	var person = ui.state.get_settler(worker_id())
+	var here := Factory.can_collect(site,person,key)
+	survey.text = "Send to section" if surveyed else "Survey section"
+	survey.disabled = person==null or person.cart_id>=0 or (here if surveyed else person.skills.get("survival",0)<1 or person.job=="ExploreRuin")
+	worker_status.text = "Survey with a Survival settler." if not surveyed else "Send a settler here to collect by hand."
+	if person!=null:
+		if person.job=="ExploreRuin": worker_status.text = "Travelling to survey a section."
+		elif here: worker_status.text = "At the section · hands free"
+		if person.carried_amount>0: worker_status.text += "\nCarrying %d %s"%[person.carried_amount,Definitions.GOODS[person.carried_good].name]
+	var lines := PackedStringArray()
+	if surveyed:
+		for good in stock:
+			if stock[good]>0:
+				var unit: String = Definitions.GOODS[good].unit
+				lines.append("%s  ×  %d%s"%[good_name(good),stock[good]," "+unit if unit in ["kg","L"] else ""])
+	contents.text = "\n".join(lines) if not lines.is_empty() else "Section cleared" if surveyed else "Survey to identify the goods here."
+	goods.visible = surveyed and not lines.is_empty()
+	hand.visible = goods.visible
+	var can_carry: bool = person!=null and person.can_carry(item)
+	hand.text = "Collect by hand" if can_carry else "Vehicle required"
+	hand.disabled = not here or not can_carry or stock[item]==0 or (person.carried_amount>0 and (person.carried_good!=item or person.carried_amount>=person.cargo_capacity()))
+	var cart: Dictionary = ui.state.Carts.get_cart(ui.state,vehicle_id())
+	var parked := Factory.parked(site,ui.state,cart)
+	var staffed := not cart.is_empty() and int(cart.driver)>=0
+	var count: int = ui.state.Carts.count(cart) if not cart.is_empty() else 0
+	var capacity: int = ui.state.Carts.capacity(cart)
+	vehicle_status.text = "Assign a driver at the vehicle."
+	if staffed:
+		var status := "Parked" if parked else "Unloading" if cart.mode=="unload" else "Away"
+		vehicle_status.text = "%s · %d / %d units"%[status,count,capacity]
+		if not parked and float(cart.fuel_metres)<=0: vehicle_status.text += "\nCheck fuel before departure."
+	dispatch.disabled = not staffed or parked or cart.mode=="unload"
+	unload.disabled = not staffed or count==0 or cart.mode=="unload"
+	load_one.visible = goods.visible
+	load_one.disabled = not parked or count>=capacity or stock[item]==0
+	fill.disabled = not parked or count>=capacity or not f[site.surveys].any(func(k): return Factory.total({k:inventory[k]})>0)

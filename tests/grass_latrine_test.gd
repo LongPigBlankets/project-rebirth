@@ -31,15 +31,21 @@ func run() -> void:
 	var fractions:=Vector3(accepted)/40000.0
 	expect(valid_ranks,"Deterministic ranks are valid probabilities")
 	expect(absf(fractions.x-0.55)<0.015 and absf(fractions.y-0.10)<0.01 and absf(fractions.z-0.03)<0.005,"Spatial thinning preserves requested proportions")
-	var first:=Latrine.create(); var second:=Latrine.create()
+	var a:=Latrine.create(); var b:=Latrine.create()
+	var first:=a.find_child("SanitationG1_near",true,false) as MeshInstance3D
+	var second:=b.find_child("SanitationG1_near",true,false) as MeshInstance3D
 	expect(first.mesh==second.mesh,"Latrines share one cached mesh")
 	expect(first.mesh.get_surface_count()==2,"Latrine has only two material surfaces")
 	expect(first.mesh.get_faces().size()/3<1200,"Latrine triangle budget below 1200")
 	var bounds:=first.get_aabb()
 	expect(bounds.position.x>=-1 and bounds.end.x<=1 and bounds.position.z>=-1 and bounds.end.z<=1,"Latrine fits existing 2m footprint")
 	expect(bounds.position.y>=0 and bounds.end.y<3,"Latrine is grounded and fits collider")
-	expect(Latrine.wood.albedo_color.r<0.7 and Latrine.wood.normal_enabled,"Dark textured timber material")
-	first.free(); second.free()
+	var timber := false
+	for i in first.mesh.get_surface_count():
+		var mat := first.mesh.surface_get_material(i) as StandardMaterial3D
+		if mat.resource_name=="Sanitation_wood": timber = mat.albedo_texture!=null and mat.normal_enabled
+	expect(timber,"Textured timber with normal map")
+	a.free(); b.free()
 	app=load("res://scenes/main.tscn").instantiate(); root.add_child(app)
 	app.speed=0; app.set_process(false); app.set_physics_process(false)
 	root.content_scale_size=Vector2i(1920,1080); root.content_scale_mode=Window.CONTENT_SCALE_MODE_VIEWPORT

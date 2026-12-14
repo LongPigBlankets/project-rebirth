@@ -30,7 +30,7 @@ const POSTER_SIZE:=4.0
 const POSTER_BOTTOM:=1.15
 const POSTER_EAVE_GAP:=0.3
 ## The western annex, which no hall may enter (WorldState keeps it solid).
-const ANNEX:=Rect2i(-50,-25,50,75)
+const ANNEX:=Definitions.NORTHWEST_GAP
 
 static func kit(kind: String) -> Dictionary:
 	return Catalog.index("enclosures").get(kind,{})
@@ -170,7 +170,7 @@ static func error(world, kind: String, r: Rect2i, ignore_id: int=-1, scenario: b
 	if not world.navigation.region.encloses(r.grow(1)): return "Keep the hall inside the map."
 	if r.grow(1).intersects(ANNEX): return "Keep the hall out of the western annex."
 	if r.has_point(world.depot): return "The communal stockpile must remain accessible."
-	if r.grow(1).intersects(Frontier.PATCH_TILES) or r.grow(1).intersects(Rect2i(Frontier.RUIN-Vector2i.ONE,Vector2i(3,3))): return "Leave the dig sites open."
+	if r.grow(1).intersects(Frontier.PATCH_TILES) or Frontier.overlaps_ruin(r.grow(1),world.frontier.omitted_houses): return "Leave the dig sites open."
 	for bridge in world.fixed_bridges:
 		if r.grow(1).intersects(bridge.rect): return "The concrete bridge stands here."
 	for other in world.enclosures:
@@ -193,11 +193,11 @@ static func error(world, kind: String, r: Rect2i, ignore_id: int=-1, scenario: b
 		var footprint:=building_rect(b)
 		var inside:=r.encloses(footprint)
 		if footprint.intersects(r) and not inside: return "%s would stand across the wall."%b.display_name
-		if inside and b.kind in ["bridge","water_wheel"]: return "%s cannot be roofed over."%b.display_name
+		if inside and b.kind in ["bridge","bridge_g2","bridge_g3","bridge_g4","water_wheel"]: return "%s cannot be roofed over."%b.display_name
 		if inside and BuildingHeight.of(b.kind,b.furnace_layout)>eave-0.4: return "%s is too tall for the roof; leave it outside."%b.display_name
 		if not footprint.grow(1).intersects(r): continue
 		# Staff keep stands on their own side of the wall, and doors stay on it.
-		if b.worker_capacity()>0 and not b.kind in ["trap","palisade","fortification"]:
+		if b.worker_capacity()>0 and not Definitions.is_field_defence(b.kind):
 			var open:=0
 			for t in b.stands():
 				if r.has_point(t)==inside and world.walkable(t): open+=1
@@ -221,9 +221,9 @@ static func building_error(world, kind: String, footprint: Rect2i, b=null) -> St
 			if footprint.has_point(d[0]) or footprint.has_point(d[0]+d[1]): return "Keep the hall's doorways clear."
 		if not footprint.intersects(r): continue
 		if not r.encloses(footprint): return "It would stand across a hall's wall."
-		if kind in ["bridge","water_wheel"] or BuildingHeight.of(kind,b.furnace_layout if b!=null else 2)>float(kit(e.kind).get("eave_height",5.6))-0.4: return "Too tall for the hall's roof."
+		if kind in ["bridge","bridge_g2","bridge_g3","bridge_g4","water_wheel"] or BuildingHeight.of(kind,b.furnace_layout if b!=null else 2)>float(kit(e.kind).get("eave_height",5.6))-0.4: return "Too tall for the hall's roof."
 		home=int(e.id)
-	if b==null or world.enclosures.is_empty() or kind in ["trap","palisade","fortification"]: return ""
+	if b==null or world.enclosures.is_empty() or Definitions.is_field_defence(kind): return ""
 	if not Definitions.BUILDING_TYPES[kind].get("module",false) and not b.entry_tiles().is_empty() and hall_at(world,b.entrance_tile())!=home: return "Its entrance would face a hall's wall."
 	if b.worker_capacity()>0:
 		var near:=0

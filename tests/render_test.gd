@@ -241,7 +241,7 @@ func _test_oven_and_bridge() -> void:
 	app._close_overlays()
 	var bridge: BuildingData
 	for building in app.simulation._world.buildings:
-		if building.kind == "bridge": bridge = building
+		if building.kind == "bridge_g2": bridge = building
 	check(bridge != null, "Bridge is present in the rendered starting map")
 	var person: SettlerData = app.simulation._world.settlers[0]
 	person.path.clear()

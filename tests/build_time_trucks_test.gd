@@ -14,8 +14,9 @@ func builder(w,b) -> SettlerData:
 	var s:=person(w,Vector2i(35+w.settlers.size(),35)); expect(w.assign(s,"Work",b.id),"Builder assigned to "+b.kind)
 	s.need_task=""; s.position=Definitions.tile_center(s.work_tile); s.path.clear(); return s
 func _init() -> void:
+	var hours := {"tent": 2, "latrine": 6, "bridge_g2": 120, "bridge_g3": 360, "bridge_g4": 720}
 	for kind in Definitions.BUILDING_TYPES:
-		var expected:=2 if kind=="tent" else 6 if kind=="latrine" else 48
+		var expected: int = hours.get(kind, 48)
 		expect(preload("res://scripts/construction.gd").duration(kind)==expected*3600,"Duration: "+kind)
 	for kind in ["tent","latrine","kiln","storage","trap"]:
 		var w:=world(); var before: float=w.stock.wood
@@ -83,4 +84,14 @@ func _init() -> void:
 	w.save_to("/private/tmp/rebirth-pickup-save.json"); loaded=WorldState.load_from("/private/tmp/rebirth-pickup-save.json")
 	expect(loaded.frontier.carts.size()==1 and loaded.frontier.carts[0].vehicle_kind=="pickup" and not loaded.frontier.carts[0].broken,"Truck save/load does not respawn salvaged wreck")
 	expect(loaded.frontier.carts[0].cargo.wood==50 and is_equal_approx(loaded.frontier.carts[0].fuel_metres,truck.fuel_metres),"Truck cargo and remaining fuel persist")
+	var session := SimulationSession.new(loaded)
+	var spawn := session.submit("cheat", {"command": "spawn lorry"})
+	expect(spawn.ok and session.snapshot.frontier.carts.size() == 2, "Terminal spawns a lorry in the settlement")
+	if spawn.ok:
+		var lorry: Dictionary = session.snapshot.frontier.carts.back()
+		var save_path := "/private/tmp/rebirth-lorry-%d.json" % OS.get_process_id()
+		expect(lorry.vehicle_kind == "lorry" and session.save_to(save_path) == OK and session.load_from(save_path), "Lorry can be saved and loaded")
+		lorry = session.snapshot.frontier.carts.back()
+		expect(lorry.vehicle_kind == "lorry" and w.Carts.display_name(lorry) == "Lorry", "Lorry keeps its model kind after a save round trip")
+		if FileAccess.file_exists(save_path): DirAccess.remove_absolute(save_path)
 	print("BUILD_TIME_TRUCKS_TEST: %d checks, %d failures"%[checks,failures]); quit(1 if failures else 0)

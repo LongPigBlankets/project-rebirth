@@ -1,5 +1,6 @@
 class_name SimulationSession
 extends RefCounted
+const TurretSlot = preload("res://scripts/data/g4_turret_slot.gd")
 ## Single owner of mutable state. Commands run serially between fixed steps.
 const Snapshot=preload("res://scripts/world_snapshot.gd")
 var _world:WorldState
@@ -84,9 +85,9 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 			if s!=null: ok=_world.support.request_equipment(_world,s,str(a.get("good","")),int(a.get("grade",1)))
 			message="Going to Armoury to collect equipment." if ok else "Needs available equipment, an accessible Armoury and a settler not busy meeting needs."
 		"medical_visit":
-			if s!=null and b!=null and b.kind=="medical_station": ok=_world.support.visit(_world,s,b,"medical")
+			if s!=null and b!=null and b.kind in Definitions.MEDICAL_STATIONS: ok=_world.support.visit(_world,s,b,"medical")
 		"rearm_trap":
-			if b!=null and b.kind=="trap" and _world.usable_building(b): b.stats.sprung=false; ok=true
+			if b!=null and b.kind in Definitions.TRAPS and _world.usable_building(b): b.stats.sprung=false; ok=true
 		"move":
 			if s!=null: ok=_world.command_move(s,DataSchema.vector2i_value(a.get("tile")))
 		"assign":
@@ -134,6 +135,9 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 			if b!=null: ok=_world.set_recipe(b,str(a.get("recipe","")))
 		"edit_settler":
 			if s!=null: ok=_edit_settler(s,a)
+		"place_turret", "remove_turret":
+			message = TurretSlot.change(b, kind == "place_turret")
+			ok = message.is_empty()
 		"edit_building":
 			if b!=null:
 				match str(a.get("field","")):
@@ -144,8 +148,24 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 					"hp": b.hp=clampf(DataSchema.number(a.get("value")),0,Definitions.BUILDING_TYPES[b.kind].max_hp); ok=true
 		"focus_dig":
 			ok=_world.frontier.toggle_plot(int(a.get("plot",-1))) if a.get("toggle")==true else _world.frontier.focus_plot(int(a.get("plot",-1)))
+		"ruin_overgrowth":
+			id = int(a.get("ruin",-1))
+			if _world.Frontier.supports_overgrowth(id) and id not in _world.frontier.omitted_houses and a.get("enabled") is bool:
+				_world.frontier.ruin_overgrowth[str(id)] = a.enabled
+				ok=true
+		"factory_damage":
+			id = int(a.get("ruin",-1))
+			var level := int(a.get("level",-1))
+			if _world.Frontier.FACTORIES.has(id) and id not in _world.frontier.omitted_houses and level in [0,1,2]:
+				_world.frontier.factory_damage[str(id)] = level
+				ok=true
+		"shop_collect", "factory_collect":
+			var ruin_id := _world.Frontier.Shop.ID if kind=="shop_collect" else int(a.get("ruin",-1))
+			if _world.Frontier.FACTORIES.has(ruin_id):
+				return _world.Frontier.Factory.collect(_world.Frontier.FACTORIES[ruin_id],_world,a,s,cart)
+			message="Unknown salvage site."
 		"recover_ruin":
-			if s!=null: ok=_world.frontier.recover_ruin(_world,s)
+			if s!=null: ok=_world.frontier.recover_ruin(_world,s,int(a.get("ruin",0)),str(a.get("section","")))
 		"cart_salvage":
 			if s!=null and not cart.is_empty(): ok=_world.Carts.assign_salvage(_world,cart,s)
 			message="Walking to dismantle the broken pickup for 30 Scrap." if ok else "This vehicle cannot be salvaged, or the settler cannot reach it."
@@ -161,8 +181,6 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 			if not cart.is_empty(): ok=_world.Carts.order(_world,cart,DataSchema.vector2i_value(a.get("tile")),a.get("site")==true)
 		"ventilation_engine":
 			ok=_world.Industry.install_engine(_world,b,a.get("install",true)==true)
-		"connect_furnaces":
-			if b!=null: ok=_world.frontier.connect_furnaces(_world,b,int(a.get("source",-1)),int(a.get("destination",-1)))
 		"cheat":
 			message=preload("res://scripts/cheats.gd").execute(_world,str(a.get("command","")))
 			ok=not message.begins_with("Unknown") and not message.begins_with("Error:")

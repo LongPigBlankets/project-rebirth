@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "asset_id": "gas_storage_g1",
+  "approval": "Owner approved gas storage and dry storage for installation.",
+  "accepted_at": "2026-12-13",
+  "staged_sha256": {
+    "gas_storage_g1.blend": "4d32632283ae56374e70f1ab8d83b9c358d2ffd270b8dd70ee9a2ff7001f7f83",
+    "gas_storage_g1.glb": "a58dce541530a17292bb44d7d4c134fafa3b70f2cb2fdf23e275bd619bf0eaef"
+  },
+  "accepted_sha256": {
+    "assets/buildings/gas_storage/gas_storage_g1.glb": "c279b30bfc895830df4073c2c7eaf8af2893c92c5fde384211e21435fc89a988",
+    "art_source/gas_storage/gas_storage_g1.blend": "4d32632283ae56374e70f1ab8d83b9c358d2ffd270b8dd70ee9a2ff7001f7f83",
+    "art_source/gas_storage/gas_storage_g1_metrics.json": "a2f0860afff6e0558c43597e088ab0e3eabca8d64385d3fb274cf28ddf648fa6"
+  },
+  "installed_dependencies_sha256": {
+    "assets/buildings/storage/storage_g2_ForgedIron_normal.png": "1ea7e9ef6bec8307d5887da4a688f72f1453f291aa532ed741d4d4f0874b8844",
+    "assets/buildings/storage/storage_g2_ForgedIron_color.png": "42aaddc04d4e9a8e2ed1ce8d10e9f5f952b3b8f5c256cd473d79a0a0bbb81425",
+    "assets/buildings/storage/storage_g2_ForgedIron_roughness.png": "34178e6d538b50e3504a1656a3a3223f87c36877cf4c9ddba0e04415739a70f3",
+    "assets/buildings/steelworks/chamber/process_chamber_industrial_Pilot_Chamber_BlueShell_normal.png": "d49531fb73287764ada28f3f4f0661279a896fcdace098d650cf0973790bd47d",
+    "assets/buildings/steelworks/chamber/process_chamber_industrial_Pilot_Chamber_BlueShell_color.png": "ab7da69f2828a0ed0a1a09bbf5db4a59bf3f150dc48721734228d22bb86d25db",
+    "assets/buildings/steelworks/chamber/process_chamber_industrial_Pilot_Chamber_BlueShell_roughness.png": "926612c5ac6561c9f51add991fe484cc614f7c5cd22873a96eec5f8422b31cbe",
+    "assets/buildings/gas_storage/gas_storage_g1_WorkingSteel_normal.png": "4cf778d2b7caca1818b0f8a9a7ed67cb003ff3e7a880a1565181a9ac75d436f9",
+    "assets/buildings/gas_storage/gas_storage_g1_WorkingSteel_color.png": "24aa89cd9cddd76eda1ea3001c00bb28843aa7c0c2a9c6fa71af69b9a2785394",
+    "assets/buildings/gas_storage/gas_storage_g1_WorkingSteel_roughness.png": "fa29380165b38d0227c8e1de59fbc8e5247d6529585d10170d1a3716f350c79b",
+    "assets/buildings/steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick_normal.png": "cfe6358fe51b399cfe52dba9a72069e31a2df04b5067e128e5e5de2006c1a15d",
+    "assets/buildings/steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick_color.png": "96f6593aedbfedfc91c4f395ec30c4204227183ce059b14ed13c92c7dceb89c1",
+    "assets/buildings/steelworks/octagonal/heat_source_octagonal_Pilot_Kiln_Brick_roughness.png": "8d2ee351689eee02a60c60f0b91dfe198cd0e0d89b7a2ebf242025409c5d6e7d",
+    "assets/buildings/storage/storage_g3_FineConcrete_normal.png": "4cf390b7b537829aacc7fccbe9d687c62e8cfc8ee91cbfb8930a5abd2b68e556",
+    "assets/buildings/storage/storage_g3_FineConcrete_color.png": "866f11094ef75921f56408f555255445618a2b48c233e999aba1830c6fe2446e",
+    "assets/buildings/storage/storage_g3_FineConcrete_roughness.png": "1fbda0510513eb192a69528b7577a0cfba4d4d8019d6adc66c6c373136280d00",
+    "assets/buildings/steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory_normal.png": "11d8e5fdb31fee25c98154e539819764278d24b5984087c621f9dab048b8855f",
+    "assets/buildings/steelworks/chamber/process_chamber_industrial_Pilot_Chamber_Refractory_color.png": "dfe8684be5b5e662a96b074bab93a9108fcf4ca53fb2087a5a169c3cab1f832a",
+    "assets/buildings/storage/timber_storage_Storage_Timber_Normal.png": "291f311b7c477e9d00752eeea43d3625a9a6650400830306d4a352176c17ea6b",
+    "assets/buildings/storage/timber_storage_Storage_Timber_Color.png": "135d93dd4cc1fa004ce80464a80064e624341fa866385c79399750dc6a70f485",
+    "assets/buildings/storage/timber_storage_Storage_Timber_Roughness.png": "80bd474dfbbb54f0f00eab5be7e98381a1f519b142ebc2c16fd361f207be387e"
+  },
+  "manifest_sha256": "e7d9fd9278c6ef726c7c19943e5c2db218811cc25dccb9f36d7ce5e4603d6973",
+  "geometry_parity": {
+    "near": {
+      "baseline_triangles": 11314,
+      "max_vertex_error_m": 0.0,
+      "geometry_preserved": true
+    },
+    "medium": {
+      "baseline_triangles": 4742,
+      "max_vertex_error_m": 0.0,
+      "geometry_preserved": true
+    },
+    "far": {
+      "baseline_triangles": 2454,
+      "max_vertex_error_m": 0.0,
+      "geometry_preserved": true
+    }
+  },
+  "production_surface_gate": true
+}

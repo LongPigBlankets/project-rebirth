@@ -2,7 +2,7 @@
 
 New `furnace` buildings occupy 6×3 tiles (12×6 metres), with the long axis
 rotatable. Preserves the 15-brick cost, staffing, recipe list, output rates and
-Crucible transfers. This is a blast-furnace-inspired game-scale design, not an
+local molten storage. This is a blast-furnace-inspired game-scale design, not an
 engineering simulation. The earlier three-route production rebalance remains
 separate work.
 
@@ -57,7 +57,7 @@ saved furnace into its neighbours. New layout uses [5,1]; both rotate correctly.
 The compact GLB is the preserved previous model, not a scaled long model.
 
 `is_connectable` separates physical connections from module-owned production:
-the furnace continues to use normal recipe workers/skills and Crucibles. The
+the furnace continues to use normal recipe workers and skills. The
 blower can connect, run manually or by engine, report airflow in the furnace
 inspector and route its exhaust through its own optional tower. Existing
 furnace production is not gated or accelerated by airflow in this asset pass.
@@ -74,4 +74,4 @@ DIR --project REPO` arguments.
 Validation: `blast_furnace_test.gd`, `steel_asset_test.gd`,
 `blast_furnace_render_test.gd`, `furnace_lift_asset_test.gd`, plus industry,
 exhaust, construction and metal-spec regressions. The furnace regression also
-checks normal recipe outputs and Crucible transfers.
+checks normal recipe outputs and local molten storage.

@@ -58,12 +58,12 @@ func _init() -> void:
 	expect(west_banks>=8,"Settlers can drink at the western river's beaches: %d banks" % west_banks)
 	# Crossings and wheels.
 	var bridge:=BuildingData.new()
-	bridge.kind="bridge"
+	bridge.kind="bridge_g2"
 	bridge.quarter_turns=0
 	var span60:=RiverCourse.west_span(60)
 	bridge.tile=Vector2i(span60.x-1,60)
-	bridge.stats.span=Bridges.span_at(w,bridge.tile,0)
-	expect(bridge.stats.span>0 and Bridges.placement_error(w,bridge).contains("floodplain"),"Wooden bridges stay off the western gorge")
+	bridge.stats.span=Bridges.span_at(w,bridge.tile,0,bridge.kind)
+	expect(bridge.stats.span>0 and Bridges.placement_error(w,bridge).contains("floodplain"),"Player bridges stay off the western gorge")
 	# The concrete bridge: a fixed landmark joining the west strip to the east upland.
 	expect(w.fixed_bridges.size()==1,"The western gorge has its concrete bridge")
 	var concrete:Dictionary=w.fixed_bridges[0]
@@ -119,12 +119,18 @@ func _init() -> void:
 	var terrain=preload("res://scripts/terrain_layer.gd").new()
 	root.add_child(terrain)
 	terrain.build(w)
+	var garage: Rect2i = w.Frontier.ruin_area(0)
+	var slab_level := Elevation.level(w.terrain_heights, w.Frontier.RUIN)
 	for y in range(50,100):
 		for x in range(-50,0):
 			var tile:=Vector2i(x,y)
 			if w.water_tiles.has(tile): continue
 			var height:float=terrain.surface_height(x*2+1,y*2+1)
 			var expected:float=Elevation.level(w.terrain_heights,tile)
+			# The blocked garage footprint is graded to a single slab level.
+			if garage.has_point(tile):
+				expect(not w.walkable(tile), "No path through the garage pad: %s" % tile)
+				expected = slab_level
 			expect(height>=expected-0.08 and height<=expected+0.001,"Dry annex tile agrees with simulation elevation: %s %.2f vs %.2f" % [tile,height,expected])
 	var field=terrain.water_field
 	# Continuity sets the speed: slower through the deep pools, faster down the rapids.

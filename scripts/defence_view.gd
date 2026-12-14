@@ -1,38 +1,100 @@
 extends Node3D
+const DETAIL_RANGES := {"near": Vector2(0,45), "medium": Vector2(45,110), "far": Vector2(110,0)}
+const TurretSlot = preload("res://scripts/data/g4_turret_slot.gd")
 ## Lightweight shared-material shapes and labels. No extra lights or shadow maps.
 var view: WorldView
 var enemy_nodes: Dictionary={}
-static func build(view,root,b,width: float,depth: float) -> void:
-	var timber:=Color("695239"); var iron:=Color("667477")
+static func build(view,root,b,_width: float,_depth: float,ramparts: Dictionary = {}) -> void:
+	if Definitions.FORTIFICATION_HEIGHTS.has(b.kind):
+		var model: PackedScene = load(Definitions.BUILDING_TYPES[b.kind].asset)
+		var instance := model.instantiate() as Node3D
+		root.add_child(instance)
+		if TurretSlot.supports(b.kind) and not b.under_construction:
+			var slot := preload("res://scripts/g4_turret_view.gd").new()
+			root.add_child(slot)
+			slot.setup(view, b)
+		if b.kind == "fortification" and view.map_layer != null:
+			preload("res://scripts/rampart_view.gd").dress(instance, b, ramparts, view)
+		return
 	match b.kind:
-		"trap":
-			view.box(root,Vector3(1.5,0.1,1.5),Vector3(0,0.1,0),timber)
-			for x in [-0.45,0,0.45]:
-				var spike=view.cylinder(root,0.09,0.7,Vector3(x,0.45,0),iron,0.0)
-				spike.rotation.x=0.3
-		"palisade","fortification":
-			for x in [-0.7,-0.35,0,0.35,0.7]: view.cylinder(root,0.2,2.7,Vector3(x,1.4,0),timber,0.02)
-			for h in [0.6,1.9]: view.box(root,Vector3(1.9,0.17,0.18),Vector3(0,h,0.3),iron if b.kind=="fortification" else timber)
-			if b.kind=="fortification": view.box(root,Vector3(1.8,1.1,0.7),Vector3(0,0.6,-0.15),Color("767c73"))
-		"watchtower":
-			for x in [-1.25,1.25]:
-				for z in [-1.25,1.25]: view.box(root,Vector3(0.25,6.5,0.25),Vector3(x,3.3,z),timber)
-			view.box(root,Vector3(3.2,0.25,3.2),Vector3(0,5.2,0),timber)
-			view.cylinder(root,2.4,1.6,Vector3(0,7.2,0),Color("565c44"),0.0)
-			for z in [-1.4,1.4]: view.box(root,Vector3(3,0.18,0.18),Vector3(0,6.1,z),timber)
-			for i in range(12): view.box(root,Vector3(0.7,0.09,0.13),Vector3(0,float(i)*0.42+0.3,1.1),timber)
-		"latrine":
-			root.add_child(preload("res://scripts/latrine_factory.gd").create())
-		"armoury","medical_station":
-			for x in [-width*0.43,width*0.43]:
-				for z in [-depth*0.43,depth*0.43]: view.box(root,Vector3(0.18,2.8,0.18),Vector3(x,1.4,z),timber)
-			view.box(root,Vector3(width,0.15,depth),Vector3(0,2.8,0),Color("a7aa8c") if b.kind=="medical_station" else Color("68735d"))
-			if b.kind=="medical_station":
-				view.box(root,Vector3(2.8,0.65,1.1),Vector3(0,0.5,0),Color("beb9a1"))
-				view.box(root,Vector3(0.9,0.2,0.15),Vector3(0,2,depth*0.44),Color("d5b662"))
-				view.box(root,Vector3(0.2,0.9,0.15),Vector3(0,2,depth*0.44),Color("d5b662"))
-			else:
-				for x in [-1.5,-0.75,0,0.75,1.5]: view.box(root,Vector3(0.15,1.8,0.2),Vector3(x,1.1,0),iron)
+		"latrine", "public_toilets", "public_toilets_g3":
+			root.add_child(preload("res://scripts/latrine_factory.gd").create(b.kind))
+		_ when b.kind in Definitions.WATCHTOWERS or Definitions.ARMOURY_HEIGHTS.has(b.kind) or b.kind in Definitions.MEDICAL_STATIONS or b.kind in Definitions.TRAPS:
+			var scene: PackedScene = load(Definitions.BUILDING_TYPES[b.kind].asset)
+			var model_root := scene.instantiate() as Node3D
+			root.add_child(model_root)
+			if b.kind in Definitions.TRAPS:
+				if b.kind=="trap":
+					var factor := Definitions.trap_width(b)/3.0
+					model_root.scale=Vector3.ONE*factor
+					model_root.position.y=-1.2*factor
+				else:
+					root.set_meta("field_lights",model_root.get_node("Lights"))
+					add_halos(model_root)
+					sync_lights(view,root,b)
+			if b.kind == TurretSlot.MANNED_TOWER:
+				model_root.name = "TurretSlot"
+				model_root.get_node("MannedTurret").visible = TurretSlot.occupied(b)
+			if b.kind=="medical_station_g3" and not b.under_construction:
+				var ambulance := preload("res://assets/vehicles/pickups/ambulance.tscn").instantiate() as Node3D
+				ambulance.position = Vector3(6.14, 0.121, 2.52)
+				model_root.add_child(ambulance)
+			for mesh in model_root.find_children("*", "MeshInstance3D", true, false):
+				var level := str(mesh.name).rsplit("_", true, 1)[-1]
+				var limits: Vector2 = DETAIL_RANGES[level]
+				mesh.visibility_range_begin = limits.x
+				mesh.visibility_range_end = limits.y
+				mesh.visibility_range_begin_margin = 2 if limits.x > 0 else 0
+				mesh.visibility_range_end_margin = 2 if limits.y > 0 else 0
+
+# All five glows share one instanced surface. Anchor positions come from the GLB.
+static func add_halos(model: Node3D) -> void:
+	var markers := model.find_children("Glow*", "Node3D", false, false)
+	var quad := QuadMesh.new()
+	quad.size = Vector2.ONE*.85
+	var mat := ShaderMaterial.new()
+	mat.shader=preload("res://shaders/field_glow.gdshader")
+	quad.material=mat
+	var batch := MultiMesh.new()
+	batch.transform_format=MultiMesh.TRANSFORM_3D
+	batch.mesh=quad
+	batch.instance_count=markers.size()
+	for i in markers.size(): batch.set_instance_transform(i,markers[i].transform)
+	var node := MultiMeshInstance3D.new()
+	node.multimesh=batch
+	node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	node.visibility_range_end=110
+	model.get_node("Lights").add_child(node)
+
+static func sync_lights(view, visual: Node3D, b) -> void:
+	var lamps: Node3D=visual.get_meta("field_lights")
+	lamps.visible=view.state.usable_building(b) and not b.stats.get("sprung",false)
+
+static func sync_slot(view, visual: Node3D, b) -> void:
+	var slot := visual.get_node_or_null("TurretSlot")
+	if slot == null: return
+	if b.kind == TurretSlot.MANNED_TOWER:
+		slot.get_node("MannedTurret").visible = TurretSlot.occupied(b)
+	else:
+		slot.sync(view, b)
+
+func _show_operator(node: Node3D, s, taken: Dictionary) -> void:
+	if not s.working or s.job != "Work" or taken.has(s.workplace_id) or not node.visible: return
+	if not s.path.is_empty() or not s.need_task.is_empty() or s.eating or s.driving or s.combat.engaged: return
+	var b = view.state.get_building(s.workplace_id)
+	if b == null or b.kind != TurretSlot.MANNED_TOWER or not TurretSlot.occupied(b): return
+	if b.mode != "production" or not view.state.usable_building(b) or not view.building_nodes.has(b.id): return
+	var visual: Node3D = view.building_nodes[b.id].get_child(0)
+	var stand := visual.get_node_or_null("TurretSlot/OperatorStand") as Node3D
+	if stand == null: return
+	# Move the existing actor only for this frame. Simulation positions stay on the map.
+	taken[b.id] = true
+	node.global_position = stand.global_position
+	node.global_rotation.y = stand.global_rotation.y + PI
+	node.get_node("Waist").rotation.x = -.09
+	for arm in ["LeftArm","RightArm"]:
+		node.get_node("Waist/"+arm).rotation.x = 1.28
+
 func hp_label(parent: Node3D) -> Label3D:
 	var label:=Label3D.new(); label.name="CombatHP"; label.position.y=2.7
 	label.font_size=26; label.pixel_size=0.01; label.billboard=BaseMaterial3D.BILLBOARD_ENABLED
@@ -53,9 +115,11 @@ func update_live() -> void:
 			var direction: Vector3=s.path[0]-s.position
 			if direction.length_squared()>0.01: node.rotation.y=atan2(-direction.x,-direction.z)
 		view._animate_settler(node,s)
+	var taken := {}
 	for s in view.state.settlers:
 		if not view.people_nodes.has(s.id): continue
 		var node: Node3D=view.people_nodes[s.id]
+		_show_operator(node,s,taken)
 		var signature: String="%s:%d:%d"%[s.combat.weapon,s.combat.weapon_grade,s.combat.armour_grade]
 		if node.get_meta("combat_equipment","")!=signature:
 			node.set_meta("combat_equipment",signature)

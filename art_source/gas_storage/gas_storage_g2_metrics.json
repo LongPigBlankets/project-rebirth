@@ -1,0 +1,318 @@
+{
+  "id": "gas_storage_g2",
+  "family": "gas_storage",
+  "factory": "power",
+  "footprint": [
+    6,
+    6
+  ],
+  "height_max": 14.2,
+  "style": {
+    "tech_level": 3,
+    "industry": "chemistry",
+    "enforcement": "strict",
+    "materials": {
+      "Power_Blue": "Shared_BlueShell",
+      "Power_Brass": "Accent_Brass",
+      "Power_Brick": "Shared_Brick",
+      "Power_CabinetGrey": "Accent_CabinetGrey",
+      "Power_CableBlack": "Accent_CableBlack",
+      "Power_Concrete": "Shared_Concrete",
+      "Power_Iron": "Shared_Iron",
+      "Power_PortBand": "Port_Band",
+      "Power_Roof": "Shared_Roof",
+      "Power_Soot": "Shared_Soot",
+      "Power_Stone": "Shared_Refractory",
+      "Power_Timber": "Shared_Timber",
+      "Power_Water": "Local_Water"
+    },
+    "accents": [
+      "brass",
+      "cabinet_grey",
+      "cable_black"
+    ],
+    "problems": []
+  },
+  "port_fittings": {
+    "gas_in": {
+      "node": "PortFitting_gas_in_in",
+      "class": "gas",
+      "kind": "in",
+      "fitting": "flange",
+      "own_body": false,
+      "own_body_width": null
+    },
+    "gas_out": {
+      "node": "PortFitting_gas_out_out",
+      "class": "gas",
+      "kind": "out",
+      "fitting": "flange",
+      "own_body": false,
+      "own_body_width": null
+    }
+  },
+  "design": {
+    "hero": {
+      "min": [
+        -4.159999847412109,
+        0.10000014305114746,
+        -4.159999847412109
+      ],
+      "max": [
+        4.159999847412109,
+        11.600000381469727,
+        4.159999847412109
+      ],
+      "size": [
+        8.319999694824219,
+        11.500000238418579,
+        8.319999694824219
+      ],
+      "objects": [
+        "Hero_OuterLift_lower",
+        "Hero_OuterLift_green_course",
+        "Hero_OuterLift_water_cup",
+        "Hero_OuterLift_plate_lap",
+        "Hero_OuterLift_plate_lap_rivet",
+        "Hero_OuterLift_plate_lap_rivet.001",
+        "Hero_OuterLift_plate_lap_rivet.002",
+        "Hero_OuterLift_plate_lap_rivet.003",
+        "Hero_OuterLift_plate_lap_rivet.004",
+        "Hero_OuterLift_plate_lap_rivet.005",
+        "Hero_OuterLift_plate_lap_rivet.006",
+        "Hero_OuterLift_plate_lap_rivet.007",
+        "Hero_OuterLift_plate_lap_rivet.008",
+        "Hero_OuterLift_plate_lap_rivet.009",
+        "Hero_OuterLift_plate_lap_rivet.010",
+        "Hero_OuterLift_plate_lap_rivet.011",
+        "Hero_OuterLift_plate_lap_rivet.012",
+        "Hero_OuterLift_plate_lap_rivet.013",
+        "Hero_OuterLift_plate_lap_rivet.014",
+        "Hero_OuterLift_plate_lap_rivet.015",
+        "Hero_OuterLift_plate_lap_rivet.016",
+        "Hero_OuterLift_plate_lap_rivet.017",
+        "Hero_OuterLift_plate_lap_rivet.018",
+        "Hero_OuterLift_plate_lap_rivet.019",
+        "Hero_OuterLift_plate_lap_rivet.020",
+        "Hero_OuterLift_plate_lap_rivet.021",
+        "Hero_OuterLift_plate_lap_rivet.022",
+        "Hero_OuterLift_plate_lap_rivet.023",
+        "Hero_OuterLift_plate_lap_rivet.024",
+        "Hero_OuterLift_plate_lap_rivet.025",
+        "Hero_OuterLift_plate_lap_rivet.026",
+        "Hero_OuterLift_plate_lap_rivet.027",
+        "Hero_OuterLift_plate_lap_rivet.028",
+        "Hero_OuterLift_plate_lap_rivet.029",
+        "Hero_OuterLift_plate_lap_rivet.030",
+        "Hero_OuterLift_plate_lap_rivet.031",
+        "Hero_OuterLift_plate_lap.001",
+        "Hero_OuterLift_plate_lap_rivet.032",
+        "Hero_OuterLift_plate_lap_rivet.033",
+        "Hero_OuterLift_plate_lap_rivet.034",
+        "Hero_OuterLift_plate_lap_rivet.035",
+        "Hero_OuterLift_plate_lap_rivet.036",
+        "Hero_OuterLift_plate_lap_rivet.037",
+        "Hero_OuterLift_plate_lap_rivet.038",
+        "Hero_OuterLift_plate_lap_rivet.039",
+        "Hero_OuterLift_plate_lap_rivet.040",
+        "Hero_OuterLift_plate_lap_rivet.041",
+        "Hero_OuterLift_plate_lap_rivet.042",
+        "Hero_OuterLift_plate_lap_rivet.043",
+        "Hero_OuterLift_plate_lap_rivet.044",
+        "Hero_OuterLift_plate_lap_rivet.045",
+        "Hero_OuterLift_plate_lap_rivet.046",
+        "Hero_OuterLift_plate_lap_rivet.047",
+        "Hero_OuterLift_plate_lap_rivet.048",
+        "Hero_OuterLift_plate_lap_rivet.049",
+        "Hero_OuterLift_plate_lap_rivet.050",
+        "Hero_OuterLift_plate_lap_rivet.051",
+        "Hero_OuterLift_plate_lap_rivet.052",
+        "Hero_OuterLift_plate_lap_rivet.053",
+        "Hero_OuterLift_plate_lap_rivet.054",
+        "Hero_OuterLift_plate_lap_rivet.055",
+        "Hero_OuterLift_plate_lap_rivet.056",
+        "Hero_OuterLift_plate_lap_rivet.057",
+        "Hero_OuterLift_plate_lap_rivet.058",
+        "Hero_OuterLift_plate_lap_rivet.059",
+        "Hero_OuterLift_plate_lap_rivet.060",
+        "Hero_OuterLift_plate_lap_rivet.061",
+        "Hero_OuterLift_plate_lap_rivet.062",
+        "Hero_OuterLift_plate_lap_rivet.063",
+        "Hero_OuterLift_plate_lap.002",
+        "Hero_OuterLift_plate_lap_rivet.064",
+        "Hero_OuterLift_plate_lap_rivet.065",
+        "Hero_OuterLift_plate_lap_rivet.066",
+        "Hero_OuterLift_plate_lap_rivet.067",
+        "Hero_OuterLift_plate_lap_rivet.068",
+        "Hero_OuterLift_plate_lap_rivet.069",
+        "Hero_OuterLift_plate_lap_rivet.070",
+        "Hero_OuterLift_plate_lap_rivet.071",
+        "Hero_OuterLift_plate_lap_rivet.072",
+        "Hero_OuterLift_plate_lap_rivet.073",
+        "Hero_OuterLift_plate_lap_rivet.074",
+        "Hero_OuterLift_plate_lap_rivet.075",
+        "Hero_OuterLift_plate_lap_rivet.076",
+        "Hero_OuterLift_plate_lap_rivet.077",
+        "Hero_OuterLift_plate_lap_rivet.078",
+        "Hero_OuterLift_plate_lap_rivet.079",
+        "Hero_OuterLift_plate_lap_rivet.080",
+        "Hero_OuterLift_plate_lap_rivet.081",
+        "Hero_OuterLift_plate_lap_rivet.082",
+        "Hero_OuterLift_plate_lap_rivet.083",
+        "Hero_OuterLift_plate_lap_rivet.084",
+        "Hero_OuterLift_plate_lap_rivet.085",
+        "Hero_OuterLift_plate_lap_rivet.086",
+        "Hero_OuterLift_plate_lap_rivet.087",
+        "Hero_OuterLift_plate_lap_rivet.088",
+        "Hero_OuterLift_plate_lap_rivet.089",
+        "Hero_OuterLift_plate_lap_rivet.090",
+        "Hero_OuterLift_plate_lap_rivet.091",
+        "Hero_OuterLift_plate_lap_rivet.092",
+        "Hero_OuterLift_plate_lap_rivet.093",
+        "Hero_OuterLift_plate_lap_rivet.094",
+        "Hero_OuterLift_plate_lap_rivet.095",
+        "Hero_InnerLift_lower",
+        "Hero_InnerLift_green_course",
+        "Hero_InnerLift_green_crown",
+        "Hero_InnerLift_grip"
+      ],
+      "measure_m": 11.500000238418579
+    },
+    "accent_count": 3
+  },
+  "motion_check": {
+    "status": "not_animated",
+    "scope": "rest pose only"
+  },
+  "animation": {},
+  "mount": null,
+  "sockets": [],
+  "acceptance": {
+    "triangle_multiplier": 1.0,
+    "exclude_port_band_surface": false,
+    "legibility": "strict"
+  },
+  "kind": "building",
+  "motion": "articulated",
+  "port_areas": [],
+  "budget": {
+    "near": 32000,
+    "medium": 16000,
+    "far": 8000,
+    "surfaces": 24
+  },
+  "markers": {
+    "Port_gas_in": [
+      -1.0,
+      0.45,
+      -6.0
+    ],
+    "Port_gas_out": [
+      -1.0,
+      0.45,
+      6.0
+    ]
+  },
+  "pivots": {
+    "OuterLift": [
+      0,
+      0.1,
+      0
+    ],
+    "InnerLift": [
+      0,
+      5.7,
+      0
+    ],
+    "MakeUpPump": [
+      3.52,
+      0.62,
+      4.92
+    ],
+    "RecorderChart": [
+      4.38,
+      1.72,
+      3.68
+    ],
+    "BoardingLadder": [
+      5.05,
+      13.15,
+      3.78
+    ]
+  },
+  "near": {
+    "triangles": 14254,
+    "fitting_triangles": 852,
+    "surfaces": 23,
+    "groups": {
+      "Static": 9232,
+      "OuterLift": 3248,
+      "InnerLift": 1350,
+      "MakeUpPump": 168,
+      "RecorderChart": 68,
+      "BoardingLadder": 188
+    },
+    "bounds": {
+      "min": [
+        -5.218,
+        -5.5,
+        -6.005
+      ],
+      "max": [
+        5.73,
+        14.2,
+        6.0
+      ]
+    }
+  },
+  "medium": {
+    "triangles": 6118,
+    "fitting_triangles": 556,
+    "surfaces": 23,
+    "groups": {
+      "Static": 4696,
+      "OuterLift": 400,
+      "InnerLift": 714,
+      "MakeUpPump": 100,
+      "RecorderChart": 36,
+      "BoardingLadder": 172
+    },
+    "bounds": {
+      "min": [
+        -5.218,
+        -5.5,
+        -6.0
+      ],
+      "max": [
+        5.72,
+        14.2,
+        6.0
+      ]
+    }
+  },
+  "far": {
+    "triangles": 3054,
+    "fitting_triangles": 152,
+    "surfaces": 22,
+    "groups": {
+      "Static": 2440,
+      "OuterLift": 216,
+      "InnerLift": 274,
+      "MakeUpPump": 60,
+      "RecorderChart": 20,
+      "BoardingLadder": 44
+    },
+    "bounds": {
+      "min": [
+        -5.218,
+        -5.5,
+        -6.0
+      ],
+      "max": [
+        5.72,
+        14.2,
+        6.0
+      ]
+    }
+  }
+}

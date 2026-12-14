@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-13",
+  "approval": "Owner approved the three mockups for modelling and installation with 2, 10 and 30 concurrent visitors.",
+  "concept_sha256": "44d497ed27cf4ae5e7647aa85e2f6e786beb54f9ddd89f8ebf1b1bb975abaf6e",
+  "builder": "tools/asset-build sanitation",
+  "test": "tests/sanitation_test.gd",
+  "grades": [
+    {
+      "id": "latrine",
+      "grade": 1,
+      "visitor_slots": 2,
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": {
+        "assets/buildings/sanitation/toilets_g1.glb": "f2ec236e4cf9a8fe3fee173580c445508f967f5551c39a1938d173dfc2860372",
+        "art_source/sanitation/toilets_g1.blend": "911175fb27886741728f31859afd36ae4fc11405e1b433994a10e06103b00da6"
+      }
+    },
+    {
+      "id": "public_toilets",
+      "grade": 2,
+      "visitor_slots": 10,
+      "footprint": [
+        4,
+        3
+      ],
+      "sha256": {
+        "assets/buildings/sanitation/toilets_g2.glb": "98a36c234d6d42444e1dc2d2cbc437341b3d3c724cf20f15302462facc8c9567",
+        "art_source/sanitation/toilets_g2.blend": "b8965d92b37a6045741517b0308e9f109ff94a2c3bed8536c26ce9da4f5e911c"
+      }
+    },
+    {
+      "id": "public_toilets_g3",
+      "grade": 3,
+      "visitor_slots": 30,
+      "footprint": [
+        8,
+        5
+      ],
+      "sha256": {
+        "assets/buildings/sanitation/toilets_g3.glb": "bb097e919b68da061f2a38133002b520a7417ef81e095f705f93bc3dcb8e5bcf",
+        "art_source/sanitation/toilets_g3.blend": "0651de79ce126cdf572e4b0e62af13d8b6e4eb3132d6e8d2313ca2c243118c26"
+      }
+    }
+  ]
+}

@@ -103,16 +103,50 @@ def build(lod):
         B('Wooden_catch',(1.15,-.29,.48),(.14,.055,.09))
     return col
 report={}; cols=[]; runtime=[]
-for lod in ['near','medium','far']:
-    col=build(lod); cols.append(col); bpy.ops.object.select_all(action='DESELECT'); copies=[]
+# Keep the existing lever and rod geometry in pivot-local groups across all LODs.
+pivots = {}
+for name, position in [('LeverAssembly', (0, .60, 1.45)), ('Piston', (0, .35, 1.51))]:
+    pivot = bpy.data.objects.new(name, None)
+    scene.collection.objects.link(pivot)
+    pivot.location = position
+    pivots[name] = pivot
+    runtime.append(pivot)
+
+for lod in ['near', 'medium', 'far']:
+    col = build(lod)
+    cols.append(col)
+    groups = {'Pump': [], 'LeverAssembly': [], 'Piston': []}
     for source in col.objects:
-        ob=source.copy(); ob.data=source.data.copy(); scene.collection.objects.link(ob); ob.select_set(True); copies.append(ob)
-    bpy.context.view_layer.objects.active=copies[0]; bpy.ops.object.join(); ob=bpy.context.object; ob.name='Pump_'+lod
-    bpy.ops.object.transform_apply(location=True,rotation=True,scale=True); ob.data.calc_loop_triangles()
-    report[lod]={'triangles':len(ob.data.loop_triangles),'surfaces':len(ob.data.materials),'parts':len(col.objects)}
-    assert report[lod]['triangles']<{'near':15000,'medium':5000,'far':2000}[lod],report[lod]
-    assert all(-2<v.co.x<2 and -2<v.co.y<2 and -.001<=v.co.z<4 for v in ob.data.vertices)
-    runtime.append(ob)
+        part = source.name.split('.')[0]
+        group = 'Pump'
+        if part in ('Lever', 'Hand_grip', 'Piston_link'):
+            group = 'LeverAssembly'
+        elif part == 'Piston_rod':
+            group = 'Piston'
+        ob = source.copy()
+        ob.data = source.data.copy()
+        scene.collection.objects.link(ob)
+        groups[group].append(ob)
+    triangles = 0
+    for name, pieces in groups.items():
+        bpy.ops.object.select_all(action='DESELECT')
+        for ob in pieces:
+            ob.select_set(True)
+        bpy.context.view_layer.objects.active = pieces[0]
+        bpy.ops.object.join()
+        ob = bpy.context.object
+        ob.name = name + '_' + lod
+        bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+        ob.data.calc_loop_triangles()
+        triangles += len(ob.data.loop_triangles)
+        assert all(-2 < v.co.x < 2 and -2 < v.co.y < 2 and -.001 <= v.co.z < 4 for v in ob.data.vertices)
+        if name in pivots:
+            for v in ob.data.vertices:
+                v.co -= pivots[name].location
+            ob.parent = pivots[name]
+        runtime.append(ob)
+    report[lod] = {'triangles': triangles, 'surfaces': 3, 'parts': len(col.objects)}
+    assert triangles < {'near':15000, 'medium':5000, 'far':2000}[lod], report[lod]
 bpy.ops.object.select_all(action='DESELECT')
 for ob in runtime: ob.select_set(True)
 bpy.context.view_layer.objects.active=runtime[0]
@@ -141,7 +175,7 @@ for mat,prefix,tint,strength in [(wood,'storage/timber_storage_Storage_Timber',(
             multiply=nodes.new('ShaderNodeMixRGB'); multiply.blend_type='MULTIPLY'; multiply.inputs[0].default_value=1; multiply.inputs[2].default_value=(*tint,1)
             links.new(mix.outputs[0],multiply.inputs[1]); links.new(multiply.outputs[0],bs.inputs['Base Color'])
         else: links.new(tex.outputs['Color'],bs.inputs['Roughness'])
-for ob in runtime: bpy.data.objects.remove(ob,do_unlink=True)
+for ob in reversed(runtime): bpy.data.objects.remove(ob,do_unlink=True)
 for col in cols[1:]: col.hide_render=True; col.hide_viewport=True
 scene.render.engine='CYCLES'; scene.cycles.samples=32; scene.cycles.use_denoising=True; scene.view_settings.view_transform='AgX'
 scene.world.use_nodes=True; scene.world.node_tree.nodes['Background'].inputs[0].default_value=(.35,.40,.48,1); scene.world.node_tree.nodes['Background'].inputs[1].default_value=.45

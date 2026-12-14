@@ -13,7 +13,8 @@ func _init() -> void:
 	w.create_map()
 	expect(w.river_banks.size()>100,"River has many possible drinking spots")
 	for tile in w.river_banks:
-		expect(tile.x<40,"Pond is not treated as river drinking access")
+		expect(tile.y<0 or tile.x<40,"Pond is not treated as river drinking access")
+	expect(Vector2i(76,-57) in w.river_banks and Vector2i(-111,74) in w.river_banks,"Both new rivers provide drinking access")
 	w.advance(9*3600)
 	var thirsty:=0
 	for s in w.settlers:

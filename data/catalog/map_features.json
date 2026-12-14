@@ -1,15 +1,15 @@
 {
   "bounds_tiles": [
-    -50,
-    -25,
-    175,
-    125
+    -130,
+    -75,
+    255,
+    175
   ],
   "main_bounds_tiles": [
     0,
-    -25,
+    -75,
     125,
-    125
+    175
   ],
   "cache": {
     "id": "northeast_weapons",

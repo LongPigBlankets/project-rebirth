@@ -1,0 +1,50 @@
+{
+  "approved": "2026-12-13",
+  "scope": "Install the approved G2 and G3 industrial ventilation and furnace models. G1 and legacy layouts are unchanged. New grades use the existing placeable prototype rules. The twin furnace retains all service anchors in the model, with only the east air dock enabled for direct connections.",
+  "assets": {
+    "ventilation_g2": {
+      "reviewed": {
+        "ventilation_g2.glb": "29f03e28bd53d6d2f52cc02f92c1f3b9c0050527d6db335374d3d8606ecad6f4",
+        "ventilation_g2.blend": "c950b73ce991dad0012531a801b35a47d307899ed28d3bdbcfbe3f4160457d32"
+      },
+      "installed": {
+        "assets/buildings/ventilation/ventilation_g2.glb": "d5e0ab13250a2f64c991ae5704ff4c204600535c5f676aacac0879bebf400089",
+        "art_source/ventilation/ventilation_g2.blend": "c950b73ce991dad0012531a801b35a47d307899ed28d3bdbcfbe3f4160457d32",
+        "art_source/ventilation/ventilation_g2_metrics.json": "1739dbbaade423228cb8223fedbd6384c537fc4384b1c8a7ea2aeef85c1b86ab"
+      }
+    },
+    "ventilation_g3": {
+      "reviewed": {
+        "ventilation_g3.glb": "01fbf9566c0415e9e27ab990e34f7142df6113cb24ba8a90aa037d29f511c0ad",
+        "ventilation_g3.blend": "933213edca5184ccb3c62775b54480803517a60ebcfb4c6dd2dfae8bb0a84aad"
+      },
+      "installed": {
+        "assets/buildings/ventilation/ventilation_g3.glb": "774cccc98c81091f461b092f1200539d141980801bd5337858a8722dfd31ca98",
+        "art_source/ventilation/ventilation_g3.blend": "933213edca5184ccb3c62775b54480803517a60ebcfb4c6dd2dfae8bb0a84aad",
+        "art_source/ventilation/ventilation_g3_metrics.json": "d5e33bf6b72b79c5b4fb457103877503aafdcb03532ec77c3cfbdb146b7d23e5"
+      }
+    },
+    "furnace_g2": {
+      "reviewed": {
+        "furnace_g2.glb": "f40968132b88183f8660a317b1b36923847f064e455dd6b7ca3c169bfd5b2d73",
+        "furnace_g2.blend": "3f54a81fe22e29f6ae37555f8b268ca212d190bae1c34a3648abfffd588d24d1"
+      },
+      "installed": {
+        "assets/buildings/furnace/furnace_g2.glb": "520869e493f00f2d05b022b2872b61a5ff75a55f84e3e800a1d6f9950a4ef772",
+        "art_source/furnace/furnace_g2.blend": "3f54a81fe22e29f6ae37555f8b268ca212d190bae1c34a3648abfffd588d24d1",
+        "art_source/furnace/furnace_g2_metrics.json": "2a643f1744cc2df6ea19f3e4874b8a23947e29475e345155cb82d5e9c9fb9daf"
+      }
+    },
+    "furnace_g3": {
+      "reviewed": {
+        "furnace_g3.glb": "af5ec8334ae747291080992a289da643664d98bb168f03b01c2538168d20b7e7",
+        "furnace_g3.blend": "0b6455675901769765aa5dc4086e770ba7ff75c25cc0a9c5cc02ce17ced201f6"
+      },
+      "installed": {
+        "assets/buildings/furnace/furnace_g3.glb": "c45bfc81927f5c2706c3a6331f5cf80b0adac8a2b0131988de8c17257cee0150",
+        "art_source/furnace/furnace_g3.blend": "0b6455675901769765aa5dc4086e770ba7ff75c25cc0a9c5cc02ce17ced201f6",
+        "art_source/furnace/furnace_g3_metrics.json": "e9fcdec90741c6709245750b91285ac387d4ff8b868bf69ce07bc4c18481d9ba"
+      }
+    }
+  }
+}

@@ -1,0 +1,154 @@
+extends RefCounted
+## Section surveys, dock access and finite inventory for the ruined factories.
+## Each site binds a distinct pair of stock and survey keys in Frontier and saves.
+
+static func total(stock: Dictionary) -> int:
+	var n := 0
+	for contents in stock.values():
+		for amount in contents.values(): n += int(amount)
+	return n
+
+# The legacy save field foundation_bricks stores quantities per section.
+# Keeping it preserves depleted piles when a tower changes to concrete blocks.
+static func foundation_good(site: Dictionary) -> String:
+	return site.get("foundation_good","brick")
+
+static func foundation_limit(site: Dictionary, section: String) -> int:
+	var size: Vector2i = site.area.size
+	var share := ceili(2.0*(size.x+size.y)*Definitions.TILE_SIZE/site.stock.size())
+	return site.stock[section].get(foundation_good(site),share)
+
+static func available(site: Dictionary, frontier) -> Dictionary:
+	var stock: Dictionary = frontier[site.inventory]
+	var id := str(site.id)
+	if frontier.factory_damage.get(id,0)!=2: return stock
+	var piles: Dictionary = frontier.foundation_bricks.get(id,{})
+	var result_stock := {}
+	var material := foundation_good(site)
+	for key in site.stock:
+		var n: int = stock[key].get(material,piles.get(key,foundation_limit(site,key)))
+		result_stock[key]={material:0 if site.id in frontier.recovered_houses else n}
+	return result_stock
+
+static func restore(site: Dictionary, frontier, data: Dictionary) -> void:
+	frontier[site.surveys].clear()
+	frontier[site.inventory] = site.stock.duplicate(true)
+	var saved := DataSchema.dictionary(data.get(site.inventory))
+	var piles := DataSchema.dictionary(DataSchema.dictionary(data.get("foundation_bricks")).get(str(site.id)))
+	var remaining_piles := {}
+	for section in site.stock:
+		var contents := DataSchema.dictionary(saved.get(section))
+		if not site.stock[section].has(foundation_good(site)) and piles.has(section):
+			var limit := foundation_limit(site,section)
+			remaining_piles[section] = clampi(int(DataSchema.number(piles[section],limit)),0,limit)
+		for good in site.stock[section]:
+			var initial: int = site.stock[section][good]
+			var n := clampi(int(DataSchema.number(contents.get(good),initial)),0,initial)
+			frontier[site.inventory][section][good] = 0 if site.id in frontier.recovered_houses else n
+		if section in DataSchema.array(data.get(site.surveys)):
+			frontier[site.surveys].append(section)
+	if not remaining_piles.is_empty(): frontier.foundation_bricks[str(site.id)] = remaining_piles
+	if total(frontier[site.inventory])==0 and site.id not in frontier.recovered_houses:
+		frontier.recovered_houses.append(site.id)
+
+static func door(site: Dictionary, section: String) -> Vector2i:
+	var point = site.doors[section]
+	if point is Vector2i: return site.area.position + point
+	return Vector2i(site.area.position.x+point,site.area.end.y)
+
+# The long flatbed needs its centre further back from the wall.
+static func dock(site: Dictionary, cart: Dictionary) -> Vector2i:
+	var depth := 4 if cart.get("vehicle_kind")=="lorry" else 2 if cart.get("vehicle_kind")=="pickup" else 1
+	return Vector2i(site.lane.position)+Vector2i.DOWN*depth
+
+static func next_section(site: Dictionary, world, requested: String) -> String:
+	for key in site.stock:
+		if (requested!="" and key!=requested) or key in world.frontier[site.surveys]: continue
+		var tile := door(site,key)
+		if world.settlers.any(func(p): return p.job=="ExploreRuin" and p.work_tile==tile): continue
+		return key
+	return ""
+
+static func finish_survey(site: Dictionary, world, tile: Vector2i) -> bool:
+	for key in site.stock:
+		if door(site,key)!=tile: continue
+		if site.id not in world.frontier.omitted_houses and key not in world.frontier[site.surveys]:
+			world.frontier[site.surveys].append(key)
+		return true
+	return false
+
+static func parked(site: Dictionary, world, cart: Dictionary) -> bool:
+	if cart.is_empty() or cart.get("broken",false) or cart.mode=="unload": return false
+	var here: Vector2i = Definitions.world_tile(world.Carts.position(cart))
+	if here != dock(site,cart): return false
+	for driver in world.settlers:
+		if driver.id==int(cart.driver):
+			return driver.driving and driver.path.is_empty() and driver.need_task.is_empty() and driver.cart_id==int(cart.id)
+	return false
+
+static func can_collect(site: Dictionary, person, section: String) -> bool:
+	return person!=null and person.cart_id<0 and person.inside_building<0 and person.job=="Idle" and person.need_task.is_empty() and person.path.is_empty() and Definitions.world_tile(person.position)==door(site,section)
+
+static func result(site: Dictionary, amount: int, message: String) -> Dictionary:
+	return {"ok":amount>0,"message":message,"amount":amount,"id":site.id}
+
+# Commands run serially. Check capacity and deduct the amount accepted in one command.
+# No outstanding reservations or uncollectable piles, even if two orders arrive in one tick.
+static func collect(site: Dictionary, world, args: Dictionary, person, cart: Dictionary) -> Dictionary:
+	var f = world.frontier
+	var section := str(args.get("section",""))
+	var item := str(args.get("good",""))
+	if site.id in f.omitted_houses or site.id in f.recovered_houses:
+		return result(site,0,"There is no stock here.")
+	# Use exactly the same filtered stock for manual, selected and mixed loads.
+	var stock := available(site,f)
+	if not stock.has(section) or section not in f[site.surveys]:
+		return result(site,0,"Survey this section first.")
+	if item!="" and not stock[section].has(item):
+		return result(site,0,"Choose goods from this section.")
+	var by_vehicle := args.has("cart")
+	if by_vehicle:
+		if not parked(site,world,cart): return result(site,0,"Send a staffed vehicle to the loading bay first.")
+	elif not can_collect(site,person,section):
+		return result(site,0,"Send an idle settler to this section first.")
+	var sections := [section]
+	if by_vehicle and item=="" and args.get("all")==true:
+		for other in f[site.surveys]:
+			if other!=section: sections.append(other)
+	var moved := 0
+	for key in sections:
+		for good in stock[key]:
+			if item!="" and good!=item: continue
+			var remaining: int = stock[key][good]
+			if remaining<=0: continue
+			var accepted := 0
+			if by_vehicle:
+				if not Definitions.can_transport(good,"cart"): continue
+				accepted = world.Carts.load_cargo(cart,good,remaining)
+			else:
+				if person.carried_amount>0 and (person.carried_good!=good or person.carried_grade!=1 or person.cheat_cargo): continue
+				accepted = mini(remaining,maxi(0,person.carry_capacity(good)-person.carried_amount))
+				if accepted>0:
+					person.carried_good = good
+					person.carried_grade = 1
+					person.cheat_cargo = false
+					person.carried_amount += accepted
+					person.manual_wait = true
+			if accepted==0: continue
+			if good==foundation_good(site) and not site.stock[key].has(good):
+				var id := str(site.id)
+				if not f.foundation_bricks.has(id): f.foundation_bricks[id]={}
+				f.foundation_bricks[id][key]=remaining-accepted
+			else:
+				f[site.inventory][key][good] -= accepted
+			moved += accepted
+	if moved==0:
+		return result(site,0,"No space or stock left." if by_vehicle else "Check stock and free hands. Heavy equipment needs a vehicle.")
+	var left := total(available(site,f))
+	# Clearing the last pile finishes this site just like a regular recovery.
+	# Never let an appearance change or a reload respawn a cleared factory.
+	if left==0:
+		f.recovered_houses.append(site.id)
+		for contents in f[site.inventory].values():
+			for good in contents: contents[good]=0
+	return result(site,moved,"Loaded %d units. %d remain in the %s." % [moved,left,site.title])

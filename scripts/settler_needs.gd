@@ -262,11 +262,11 @@ static func advance(world,s: SettlerData,delta: float) -> void:
 	s.uphill_seconds=0
 	s.fear=0
 	if s.hold_arrived: s.hold_seconds=maxf(0,s.hold_seconds-delta)
-	if s.inside_building>=0: s.sleep_progress+=delta
+	if s.inside_building>=0 and not s.combat.in_latrine: s.sleep_progress+=delta
 	if not world.needs_enabled: return
 	s.food_seconds=maxf(0,s.food_seconds-drain)
 	s.water_seconds=maxf(0,s.water_seconds-drain)
-	if s.inside_building<0: s.sleep_seconds=maxf(0,s.sleep_seconds-drain)
+	if s.inside_building<0 or s.combat.in_latrine: s.sleep_seconds=maxf(0,s.sleep_seconds-drain)
 	if s.water_seconds<=0 and s.bottle=="bottled_water":
 		s.bottle="bottles"
 		world.GoodsAccounting.record(world,"bottled_water",0,1)

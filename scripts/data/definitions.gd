@@ -3,6 +3,19 @@ extends RefCounted
 const RecipeSource = preload("res://scripts/data/recipe_def.gd")
 const Catalog = preload("res://scripts/data/catalog.gd")
 
+# Built fortifications have no entry apron. The original save ID is the G1 rampart.
+const FORTIFICATION_HEIGHTS := {
+	"fortification": 1.0, "fortification_g2": 4.2, "fortification_g2_long": 5.03,
+	"fortification_g3": 4.45, "fortification_g3_tower": 4.66,
+	"fortification_g4": 3.09, "fortification_g4_tower": 5.98,
+}
+
+# The original Armoury retains its building ID and 3 × 2 footprint.
+const ARMOURY_HEIGHTS := {"armoury": 3.4, "armoury_g2": 5.6, "armoury_g3": 8.0, "armoury_g4": 10.6}
+
+const WATCHTOWERS := ["watchtower", "watchtower_g2", "watchtower_g3", "watchtower_g4"]
+const MEDICAL_STATIONS := ["medical_station", "medical_station_g2", "medical_station_g3"]
+
 const TILE_SIZE: float = 2.0
 const MAP_SIZE: int = 100
 const TICK: float = 60.0 # One simulation minute.
@@ -43,6 +56,19 @@ const RESOURCE_TYPES: Dictionary = {
 	"fish": {"name": "Pond fishing", "color": Color("669aa0")},
 	"wild_game": {"name": "Wild Game", "color": Color("9d825f")}
 }
+
+static func visitor_slots(kind: String) -> int:
+	return int(BUILDING_TYPES.get(kind, {}).get("visitor_slots", 0))
+
+const TRAPS := ["trap", "trap_g2"]
+
+# One-tile traps in older saves keep their original reservation.
+static func trap_width(b) -> float:
+	if b.kind == "trap_g2": return 10.0
+	return 1.8 if b.stats.get("compact_pit",false) else 3.0
+
+static func is_field_defence(kind: String) -> bool:
+	return kind in TRAPS or FORTIFICATION_HEIGHTS.has(kind)
 
 static func tile_center(tile: Vector2i) -> Vector3:
 	return Vector3((tile.x + 0.5) * TILE_SIZE, 0, (tile.y + 0.5) * TILE_SIZE)
@@ -110,9 +136,11 @@ static func _transport_classes() -> Dictionary:
 		result[id] = DataSchema.normalize("transport_class",{"id":id,"name":id.capitalize()})
 	return result
 
+const NORTHWEST_GAP := Rect2i(-130,-75,130,125)
+
 static func map_region() -> Rect2i:
-	var a: Array = Catalog.document("map_features").get("bounds_tiles",[-50,-25,175,125])
+	var a: Array = Catalog.document("map_features").get("bounds_tiles",[-130,-75,255,175])
 	return Rect2i(int(a[0]),int(a[1]),int(a[2]),int(a[3]))
 
 static func on_map(tile: Vector2i) -> bool:
-	return map_region().has_point(tile) and not (tile.x < 0 and tile.y < 50)
+	return map_region().has_point(tile) and not NORTHWEST_GAP.has_point(tile)

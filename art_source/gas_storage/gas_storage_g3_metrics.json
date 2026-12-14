@@ -1,0 +1,208 @@
+{
+  "id": "gas_storage_g3",
+  "family": "gas_storage",
+  "factory": "power",
+  "footprint": [
+    6,
+    6
+  ],
+  "height_max": 14.8,
+  "style": {
+    "tech_level": 4,
+    "industry": "chemistry",
+    "enforcement": "strict",
+    "materials": {
+      "Power_BeaconRed": "Emissive_BeaconRed",
+      "Power_Blue": "Shared_BlueShell",
+      "Power_CabinetGrey": "Accent_CabinetGrey",
+      "Power_CableBlack": "Accent_CableBlack",
+      "Power_Concrete": "Shared_Concrete",
+      "Power_Iron": "Shared_Iron",
+      "Power_PortBand": "Port_Band",
+      "Power_SafetyYellow": "Accent_SafetyYellow",
+      "Power_SignalRed": "Accent_SignalRed",
+      "Power_Soot": "Shared_Soot",
+      "Power_Stainless": "Shared_Stainless",
+      "Power_Stone": "Shared_Refractory"
+    },
+    "accents": [
+      "cabinet_grey",
+      "cable_black",
+      "safety_yellow",
+      "signal_red",
+      "stack_light"
+    ],
+    "problems": []
+  },
+  "port_fittings": {
+    "gas_in": {
+      "node": "PortFitting_gas_in_in",
+      "class": "gas",
+      "kind": "in",
+      "fitting": "flange",
+      "own_body": false,
+      "own_body_width": null
+    },
+    "gas_out": {
+      "node": "PortFitting_gas_out_out",
+      "class": "gas",
+      "kind": "out",
+      "fitting": "flange",
+      "own_body": false,
+      "own_body_width": null
+    }
+  },
+  "design": {
+    "hero": {
+      "min": [
+        -4.599999904632568,
+        2.5999999046325684,
+        -3.9000000953674316
+      ],
+      "max": [
+        4.599999904632568,
+        6.800000190734863,
+        4.630000114440918
+      ],
+      "size": [
+        9.199999809265137,
+        4.200000286102295,
+        8.53000020980835
+      ],
+      "objects": [
+        "Hero_Sphere_1",
+        "Hero_Sphere_2",
+        "Hero_Sphere_3"
+      ],
+      "measure_m": 9.199999809265137
+    },
+    "accent_count": 4
+  },
+  "motion_check": {
+    "status": "not_animated",
+    "scope": "rest pose only"
+  },
+  "animation": {},
+  "mount": null,
+  "sockets": [],
+  "acceptance": {
+    "triangle_multiplier": 1.0,
+    "exclude_port_band_surface": false,
+    "legibility": "strict"
+  },
+  "kind": "building",
+  "motion": "articulated",
+  "port_areas": [],
+  "budget": {
+    "near": 32000,
+    "medium": 16000,
+    "far": 8000,
+    "surfaces": 24
+  },
+  "markers": {
+    "Port_gas_in": [
+      -1.0,
+      0.45,
+      -6.0
+    ],
+    "Port_gas_out": [
+      -1.0,
+      0.45,
+      6.0
+    ]
+  },
+  "pivots": {
+    "CompressorFlywheel": [
+      -3.98,
+      1.34,
+      2.34
+    ],
+    "RegulatorDiaphragm": [
+      4.1,
+      1.35,
+      3.72
+    ],
+    "MOVActuator": [
+      -3.04,
+      1.1,
+      0.3
+    ],
+    "ReliefValves": [
+      0,
+      7.32,
+      0
+    ]
+  },
+  "near": {
+    "triangles": 16304,
+    "fitting_triangles": 852,
+    "surfaces": 18,
+    "groups": {
+      "Static": 15120,
+      "CompressorFlywheel": 468,
+      "RegulatorDiaphragm": 72,
+      "MOVActuator": 68,
+      "ReliefValves": 576
+    },
+    "bounds": {
+      "min": [
+        -5.59,
+        -0.495,
+        -6.005
+      ],
+      "max": [
+        5.54,
+        14.8,
+        6.0
+      ]
+    }
+  },
+  "medium": {
+    "triangles": 7792,
+    "fitting_triangles": 556,
+    "surfaces": 18,
+    "groups": {
+      "Static": 7008,
+      "CompressorFlywheel": 308,
+      "RegulatorDiaphragm": 44,
+      "MOVActuator": 48,
+      "ReliefValves": 384
+    },
+    "bounds": {
+      "min": [
+        -5.59,
+        -0.495,
+        -6.0
+      ],
+      "max": [
+        5.54,
+        14.8,
+        6.0
+      ]
+    }
+  },
+  "far": {
+    "triangles": 3808,
+    "fitting_triangles": 152,
+    "surfaces": 18,
+    "groups": {
+      "Static": 3312,
+      "CompressorFlywheel": 196,
+      "RegulatorDiaphragm": 28,
+      "MOVActuator": 32,
+      "ReliefValves": 240
+    },
+    "bounds": {
+      "min": [
+        -5.59,
+        -0.495,
+        -6.0
+      ],
+      "max": [
+        5.519,
+        14.8,
+        6.0
+      ]
+    }
+  }
+}

@@ -31,8 +31,8 @@ func _process(delta: float) -> void:
 
 func pan(amount: Vector2) -> void:
 	target += Vector3(cos(yaw), 0, -sin(yaw)) * amount.x + Vector3(sin(yaw), 0, cos(yaw)) * amount.y
-	target.x = clampf(target.x, -100, 250)
-	target.z = clampf(target.z, -50, 200)
+	target.x = clampf(target.x, -260, 250)
+	target.z = clampf(target.z, -150, 200)
 
 func handle_input(event: InputEvent) -> void:
 	if input_blocked: return

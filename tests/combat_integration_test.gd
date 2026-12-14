@@ -57,9 +57,9 @@ func _init() -> void:
 	s.position=Definitions.tile_center(Vector2i(35,35)); w.support.visit(w,s,b,"medical"); w.practice_jobs.clear(); w.support.building_tick(w,b)
 	expect(w.practice_jobs.is_empty(),"Doctor receives no practice while patient is travelling")
 	# Walls take deterministic attacks and release their blocked tile on destruction.
-	w=world(); b=w.place_building("palisade",Vector2i(20,20),0, true); b.hp=1; e=enemy(w,Definitions.tile_center(Vector2i(19,20)))
+	w=world(); b=w.place_building("fortification",Vector2i(20,20),0, true); b.hp=1; e=enemy(w,Definitions.tile_center(Vector2i(19,20)))
 	w.combat.plan(w); w.combat.step(w,2)
-	expect(b.hp==0 and w.walkable(b.tile),"Enemy destroys blocking palisade and navigation opens")
+	expect(b.hp==0 and w.walkable(b.tile),"Enemy destroys blocking rampart and navigation opens")
 	# All three refugee group sizes and the presence gate.
 	w=world(); b=w.place_building("watchtower",Vector2i(45,45),0, true); w.place_building("tent",Vector2i(49,49),0, true)
 	s=person(w); w.assign(s,"Work",b.id); s.position=Definitions.tile_center(s.work_tile); s.path.clear()

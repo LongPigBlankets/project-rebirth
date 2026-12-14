@@ -35,8 +35,11 @@ func get_enemy(id: int) -> SettlerData:
 	return null
 func staff(world,b) -> Array:
 	return world.settlers.filter(func(s): return s.job=="Work" and s.workplace_id==b.id and s.need_task.is_empty() and not s.eating and not s.combat.engaged and world.at_building(s,b))
+func tower_active(world, b, people: Array) -> bool:
+	return world.usable_building(b) and b.mode=="production" and (b.kind=="watchtower_g4" or not people.is_empty())
+
 func towers(world) -> Array:
-	return world.buildings.filter(func(b): return b.kind=="watchtower" and world.usable_building(b) and b.mode=="production" and not staff(world,b).is_empty())
+	return world.buildings.filter(func(b): return b.kind in Definitions.WATCHTOWERS and tower_active(world,b,[] if b.kind=="watchtower_g4" else staff(world,b)))
 func discover(world) -> void:
 	var watch:=towers(world)
 	for b in watch:
@@ -66,7 +69,7 @@ func can_hit(world,a,b) -> bool:
 	for i in range(1,maxi(2,ceili(distance/0.4))):
 		var p: Vector3=a.position.lerp(b.position,float(i)/maxi(2,ceili(distance/0.4)))
 		for building in world.buildings:
-			if building.kind!="trap" and world.usable_building(building) and Rect2i(building.tile,building.footprint()).has_point(Definitions.world_tile(p)): return false
+			if building.kind not in Definitions.TRAPS and world.usable_building(building) and Rect2i(building.tile,building.footprint()).has_point(Definitions.world_tile(p)): return false
 	return true
 func order_attack(world,s,id: int) -> bool:
 	var enemy:=get_enemy(id)
@@ -129,7 +132,7 @@ func building_reach(s,b) -> bool:
 	var point:=Vector3(clampf(s.position.x,low.x,high.x),0,clampf(s.position.z,low.z,high.z))
 	return s.position.distance_to(point)<=1.05+float(weapon(s).range)
 func siege(world,s) -> void:
-	var buildings: Array=world.buildings.filter(func(b): return b.hp>0 and b.kind!="trap")
+	var buildings: Array=world.buildings.filter(func(b): return b.hp>0 and b.kind not in Definitions.TRAPS)
 	buildings.sort_custom(func(a,b): return s.position.distance_squared_to(a.world_position())<s.position.distance_squared_to(b.world_position()))
 	for b in buildings:
 		if building_reach(s,b):
@@ -163,9 +166,12 @@ func step(world,delta: float) -> void:
 		hit[1].combat.hp=maxf(0,float(hit[1].combat.hp)-float(hit[2]))
 		DebugLog.write("INFO","combat_hit",{"attacker":hit[0].id,"target":hit[1].id,"damage":hit[2],"hp":hit[1].combat.hp},world.elapsed)
 	for b in world.buildings:
-		if b.kind!="trap" or not world.usable_building(b) or b.stats.get("sprung",false): continue
+		if b.kind not in Definitions.TRAPS or not world.usable_building(b) or b.stats.get("sprung",false): continue
+		var centre: Vector3=b.world_position()
+		var half:=Definitions.trap_width(b)*0.5
 		for enemy in enemies:
-			if Rect2i(b.tile,b.footprint()).has_point(Definitions.world_tile(enemy.position)):
+			var offset: Vector3=enemy.position-centre
+			if absf(offset.x)<=half and absf(offset.z)<=half:
 				enemy.combat.hp=maxf(0,float(enemy.combat.hp)-10); b.stats.sprung=true; b.status="Sprung — re-arm"; break
 	remove_dead(world)
 func remove_dead(world) -> void:
@@ -207,9 +213,12 @@ func spawn_enemies(world,count: int) -> bool:
 func watch_tick(world,delta: float) -> void:
 	var base_staffed:=false
 	for b in world.buildings:
-		if b.kind!="watchtower" or b.under_construction: continue
-		var people:=staff(world,b)
-		var active: bool=world.usable_building(b) and b.mode=="production" and not people.is_empty()
+		if b.kind not in Definitions.WATCHTOWERS or b.under_construction: continue
+		var people := [] if b.kind=="watchtower_g4" else staff(world,b)
+		var active := tower_active(world,b,people)
+		if b.kind=="watchtower_g4":
+			b.status = "Automated watch" if active else "Offline"
+			continue # No crew or refugee attraction.
 		b.status="Watching · 200m detection" if active else "Needs 1 worker present"
 		if not active: continue
 		for s in people: s.working=true; s.activity="Watching for threats and refugees"; world.Skills.record(world,s,"exploration",delta)

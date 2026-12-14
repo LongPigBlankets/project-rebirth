@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/vehicles/pickups/pickup_regular.glb" id="1_pickup"]
+[ext_resource type="PackedScene" path="res://assets/buildings/medical/ambulance_kit.glb" id="2_kit"]
+
+[node name="PickupAmbulance" type="Node3D"]
+
+[node name="Pickup" parent="." instance=ExtResource("1_pickup")]
+
+[node name="PatientCompartment" parent="." instance=ExtResource("2_kit")]
