@@ -165,7 +165,7 @@ void fragment() {
 	// mean colour of far blades without shimmer.
 	vec3 vegetation=grass.rgb*meadow_variation(world.xz,macro,patch)*meadow_tint;
 	// One baked, domain-warped coverage field; no extra geometry or runtime scatter.
-	vec4 mosaic=texture(ground_mosaic,(world.xz+vec2(160.0))/520.0);
+	vec4 mosaic=texture(ground_mosaic,1.0-abs(mod((world.xz+vec2(160.0))/520.0,2.0)-1.0));
 	float green_shift=(mosaic.a-0.5)*ground_detail_amount*mix(0.2,0.1,meadow_lod);
 	vegetation*=vec3(1.0+green_shift*0.7,1.0+green_shift,1.0+green_shift*0.6);
 	// Far off and seen low, a meadow is clumps and tussocks, their shaded sides between
@@ -252,7 +252,7 @@ void fragment() {
 	float trampled=0.0;
 	float tread_core=0.0;
 #if CURRENT_RENDERER != RENDERER_COMPATIBILITY
-	vec2 wear_uv=(world.xz-vec2(-260.0,-150.0))/vec2(510.0,350.0);
+	vec2 wear_uv=(world.xz-vec2(-260.0,-150.0))/vec2(510.0,670.0);
 	float wear=mix(textureLod(ground_wear,wear_uv,0.0).r,textureLod(ground_wear,wear_uv,1.4).r,0.6);
 	float edge_noise=noise(world.xz*6.0)-0.5+(noise(world.xz*17.0)-0.5)*0.4;
 	// A fine grain frays the edge over a hand's breadth, where pixels are small enough.
@@ -287,7 +287,7 @@ void fragment() {
 	// 37 degrees, bare by 57); in the valley, rock shows from 25 degrees, as on the gorge
 	// walls and cut banks. (meadow.gdshader's outside_map, the same shape.)
 	vec2 main_d=abs(world.xz-vec2(125.0,25.0))-vec2(125.0,175.0);
-	vec2 annex_d=abs(world.xz-vec2(-130.0,150.0))-vec2(130.0,50.0);
+	vec2 annex_d=abs(world.xz-vec2(-130.0,310.0))-vec2(130.0,210.0);
 	float outside=min(length(max(main_d,vec2(0.0)))+min(max(main_d.x,main_d.y),0.0),length(max(annex_d,vec2(0.0)))+min(max(annex_d.x,annex_d.y),0.0));
 	float hills=smoothstep(0.0,20.0,outside);
 	float rock=max(smoothstep(mix(0.09,0.2,hills),mix(0.38,0.45,hills),slope),meadow_high_rock(world.y,patch));

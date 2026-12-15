@@ -8,8 +8,8 @@ static func coverage(x:float,z:float) -> Color:
 		image=MAP.get_image()
 		if image.is_compressed(): image.decompress()
 	# Match normalized, linear-filtered GPU texture coordinates (texel-centre offset).
-	var px:=clampf((x+160.0)/520.0*image.get_width()-0.5,0,image.get_width()-1)
-	var pz:=clampf((z+160.0)/520.0*image.get_height()-0.5,0,image.get_height()-1)
+	var px:=clampf(pingpong(x+160.0,520.0)/520.0*image.get_width()-0.5,0,image.get_width()-1)
+	var pz:=clampf(pingpong(z+160.0,520.0)/520.0*image.get_height()-0.5,0,image.get_height()-1)
 	var ix:=floori(px); var iz:=floori(pz)
 	var nx:=mini(ix+1,image.get_width()-1); var nz:=mini(iz+1,image.get_height()-1)
 	return image.get_pixel(ix,iz).lerp(image.get_pixel(nx,iz),px-ix).lerp(image.get_pixel(ix,nz).lerp(image.get_pixel(nx,nz),px-ix),pz-iz)

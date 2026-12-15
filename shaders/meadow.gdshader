@@ -90,7 +90,7 @@ void vertex() {
 	// How far outside the map (grass_field.gd outside_map: the main square and the
 	// western annex).
 	vec2 main_d=abs(origin.xz-vec2(125.0,25.0))-vec2(125.0,175.0);
-	vec2 annex_d=abs(origin.xz-vec2(-130.0,150.0))-vec2(130.0,50.0);
+	vec2 annex_d=abs(origin.xz-vec2(-130.0,310.0))-vec2(130.0,210.0);
 	float outside=min(length(max(main_d,vec2(0.0)))+min(max(main_d.x,main_d.y),0.0),length(max(annex_d,vec2(0.0)))+min(max(annex_d.x,annex_d.y),0.0));
 	// Far off, each tuft sinks into the baked ground at its own distance: the lowest ranks
 	// (first in a cell's buffer) reach furthest, so no line shows where the tufts end.
@@ -107,22 +107,22 @@ void vertex() {
 	float macro=meadow_macro(origin.xz);
 	float patch=meadow_patch(origin.xz,macro);
 	tuft*=1.0-smoothstep(0.25,0.55,meadow_high_rock(origin.y,patch));
-	vec2 clear_uv=(origin.xz+vec2(260.0,150.0))/vec2(510.0,350.0);
+	vec2 clear_uv=(origin.xz+vec2(260.0,150.0))/vec2(510.0,670.0);
 	if (!raised_turf) tuft*=step(textureLod(building_clearings,clear_uv,0.0).r,0.5);
 	// Flowers on stems above the grass (willowherb, wild carrot, ragwort, hawkbit) keep
 	// 45 cm clear of stones and buildings: their heads would otherwise stand over the rock.
 	int variant=int(INSTANCE_CUSTOM.a+0.5);
 	if(variant>=16 && variant<=19) {
-		vec2 r=vec2(0.45)/vec2(510.0,350.0);
+		vec2 r=vec2(0.45)/vec2(510.0,670.0);
 		float near_stone=max(max(textureLod(building_clearings,clear_uv+vec2(r.x,0.0),0.0).r,textureLod(building_clearings,clear_uv-vec2(r.x,0.0),0.0).r),max(textureLod(building_clearings,clear_uv+vec2(0.0,r.y),0.0).r,textureLod(building_clearings,clear_uv-vec2(0.0,r.y),0.0).r));
 		tuft*=step(near_stone,0.5);
 	}
 	// Settlers' paths: light wear flattens and yellows the tufts; near a worn tread
 	// (0.22 m, give or take 0.1 m per tuft) they thin out, lowest ranks first, and those
 	// left at its edge lean out over it.
-	vec2 wear_uv=(origin.xz-vec2(-260.0,-150.0))/vec2(510.0,350.0);
+	vec2 wear_uv=(origin.xz-vec2(-260.0,-150.0))/vec2(510.0,670.0);
 	float here=textureLod(ground_wear,wear_uv,0.0).r;
-	vec2 reach=vec2(0.22+(fract(INSTANCE_CUSTOM.b*37.0)-0.5)*0.2)/vec2(510.0,350.0);
+	vec2 reach=vec2(0.22+(fract(INSTANCE_CUSTOM.b*37.0)-0.5)*0.2)/vec2(510.0,670.0);
 	float east=textureLod(ground_wear,wear_uv+vec2(reach.x,0.0),0.0).r;
 	float west=textureLod(ground_wear,wear_uv-vec2(reach.x,0.0),0.0).r;
 	float south=textureLod(ground_wear,wear_uv+vec2(0.0,reach.y),0.0).r;

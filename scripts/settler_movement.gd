@@ -84,7 +84,9 @@ static func route_around_people(world, s: SettlerData) -> bool:
 	var route := PackedVector3Array()
 	if not clear_segment(world,s.position,Definitions.tile_center(cells[1])): route.append(Definitions.tile_center(start))
 	for i in range(1,cells.size()): route.append(Definitions.tile_center(cells[i]))
-	if s.driving: BridgeLayout.align_vehicles(world.bridge_tiles, route, s.position)
+	if s.driving:
+		BridgeLayout.align_vehicles(world.bridge_tiles, route, s.position)
+		world.Frontier.District.Streets.align_vehicles(route,world)
 	if route==s.path: return false
 	s.path=route
 	return true

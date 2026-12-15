@@ -12,7 +12,7 @@ extends RefCounted
 ## away again exactly (a felled tree).
 const Trees=preload("res://scripts/tree_library.gd")
 const ORIGIN:=Vector2(-260.0,-150.0)
-const SIZE:=Vector2i(510,350)
+const SIZE:=Vector2i(510,670)
 ## Crowns reach this many radii out.
 const REACH:=2.6
 ## Never darker than this under the deepest wood (bounce light from the crowns).

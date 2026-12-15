@@ -120,6 +120,9 @@ var log_revision: int = -1
 func _ready() -> void:
 	var log_error = DebugLog.start()
 	if log_error != OK: push_warning("Could not open diagnostic log: " + error_string(log_error))
+	if "--neighbourhood" in OS.get_cmdline_user_args():
+		camera_target=Vector3(-130,0,360)
+		distance=195
 	simulation.create_map()
 	shadow_settings.load_preferences()
 	_create_view()
@@ -396,8 +399,8 @@ func _context_order(screen: Vector2, force_move: bool = false) -> void:
 				if state.walkable(candidate):
 					tile=candidate
 					break
-		if target.get("kind")=="ruin" and state.Frontier.FACTORIES.has(target.id):
-			tile=state.Frontier.Factory.dock(state.Frontier.FACTORIES[target.id],cart)
+		if target.get("kind")=="ruin" and state.Frontier.SALVAGE_SITES.has(target.id):
+			tile=state.Frontier.Factory.dock(state.Frontier.SALVAGE_SITES[target.id],cart)
 		message("Cart destination assigned." if _command("cart_order",{"cart":selected_id,"tile":tile,"site":not target.is_empty()}).ok else "Assign a driver and choose a reachable destination.")
 		return
 	if not target.is_empty():
@@ -414,8 +417,11 @@ func _context_order(screen: Vector2, force_move: bool = false) -> void:
 		if target.kind=="ruin":
 			if s != null:
 				var order = _command("recover_ruin", {"settler":s.id,"ruin":target.id})
-				if state.Frontier.FACTORIES.has(target.id):
-					message("Surveying the %s." % state.Frontier.FACTORIES[target.id].title if order.ok else "Select the ruin to check sections and assign a free Survival settler.")
+				if state.Frontier.RUINS[target.id].has("wreck"):
+					message("Surveying the wreck." if order.ok else "Select the wreck to collect surveyed goods or assign a Survival settler.")
+					return
+				if state.Frontier.SALVAGE_SITES.has(target.id):
+					message("Surveying the %s." % state.Frontier.SALVAGE_SITES[target.id].title if order.ok else "Select the ruin to check sections and assign a free Survival settler.")
 					return
 				message("Exploring the %s." % state.Frontier.RUINS[target.id].name.to_lower() if order.ok else "Requires Survival and an accessible, unsalvaged ruin.")
 			return

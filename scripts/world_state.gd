@@ -52,7 +52,7 @@ var terrain_revision: int = 0
 ## (a pass across a square adds about four). Worn ground loses its grass and shows bare
 ## earth (terrain_layer.gd update_wear); it grows back about 7% a day.
 const TRAFFIC_ORIGIN:=Vector2(-260.0,-150.0)
-const TRAFFIC_CELLS:=Vector2i(1020,700)
+const TRAFFIC_CELLS:=Vector2i(1020,1340)
 const TRAFFIC_CELL:=0.5
 const TRAFFIC_RECOVERY:=0.93
 var foot_traffic:=PackedByteArray()
@@ -112,6 +112,7 @@ func _init(initialize_navigation:bool=true) -> void:
 
 func create_map(seed_value: int=0, fresh: bool=true) -> void:
 	MapGenerator.populate(self)
+	Frontier.District.populate(self)
 	rebuild_navigation()
 	var names := ["Ada", "Rowan", "Mira", "Jonah", "Iris", "Finn", "Nadia", "Ash", "Leila", "Theo", "Ruth", "Eli", "Freya", "Omar", "Cora", "Leon", "Sana", "Hugo", "Mae", "Ezra"]
 	for i in range(20):
@@ -183,12 +184,19 @@ func rebuild_navigation() -> void:
 	Water.rebuild_banks(self)
 	navigation.update()
 	navigation.configure(terrain_heights)
-	navigation.set_walls(Enclosures.wall_edges(self))
+	var edges:Dictionary=Enclosures.wall_edges(self)
+	Frontier.District.Streets.add_medians(edges)
+	edges.merge(Frontier.District.fences(Frontier.RUINS))
+	navigation.set_walls(edges)
 	# update() does not clear points unless dirty; explicitly clear occupied cells.
 	navigation.fill_solid_region(navigation.region, false)
 	navigation.fill_solid_region(Definitions.NORTHWEST_GAP,true)
+	navigation.fill_solid_region(Definitions.SOUTHEAST_GAP,true)
+	for crater in Frontier.District.Streets.CRATERS:
+		navigation.fill_solid_region(Frontier.District.Streets.global_rect(crater),true)
 	navigation.fill_solid_region(Frontier.PATCH_TILES,true)
 	for id in Frontier.RUINS:
+		if Frontier.RUINS[id].has("wreck") and id in frontier.recovered_houses: continue
 		if id not in frontier.omitted_houses:
 			for block in Frontier.ruin_blocks(id,frontier.omitted_houses):
 				navigation.fill_solid_region(block, true)
@@ -346,7 +354,7 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 	var rect := Rect2i(candidate.tile, candidate.footprint())
 	if not navigation.region.encloses(rect):
 		return "Keep the footprint inside the map."
-	if rect.intersects(Definitions.NORTHWEST_GAP): return "Keep the footprint inside the western annex."
+	if rect.intersects(Definitions.NORTHWEST_GAP) or rect.intersects(Definitions.SOUTHEAST_GAP): return "Keep the footprint inside the western annex."
 	if rect.has_point(depot):
 		return "The communal stockpile must remain accessible."
 	for bridge in fixed_bridges:
@@ -394,7 +402,7 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 			for stand in candidate.work_tiles():
 				if not walkable(stand) or water_tiles.has(stand):
 					return "Clear space for two builders on the bank or rotate twice to use the opposite bank."
-	if not navigation.is_in_boundsv(entrance) or water_tiles.has(entrance):
+	if not Definitions.on_map(entrance) or water_tiles.has(entrance):
 		return "The entrance needs a clear land tile."
 	for r in resources:
 		if r.cell == entrance and int(r.quantity)>0:
@@ -404,7 +412,7 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 			return "A building blocks the entrance."
 	if not BridgeLayout.supports(kind):
 		for access in candidate.entry_tiles()+candidate.work_tiles():
-			if not navigation.is_in_boundsv(access) or water_tiles.has(access): return "Entry areas and worker slots need clear land."
+			if not Definitions.on_map(access) or water_tiles.has(access): return "Entry areas and worker slots need clear land."
 			for resource in resources:
 				if resource.cell==access and int(resource.quantity)>0: return "Clear resources from the entry area and worker slots."
 			for existing in buildings:
@@ -584,7 +592,9 @@ func command_move(s: SettlerData, tile: Vector2i, clear_job: bool = true) -> boo
 		s.path.append(Definitions.tile_center(cell))
 		trip+=at.distance_to(s.path[-1])
 		at=s.path[-1]
-	if s.driving: BridgeLayout.align_vehicles(bridge_tiles, s.path, s.position)
+	if s.driving:
+		BridgeLayout.align_vehicles(bridge_tiles, s.path, s.position)
+		Frontier.District.Streets.align_vehicles(s.path,self)
 	trip_lengths[s.id]=trip
 	s.activity = "Walking"
 	return true
@@ -1012,11 +1022,11 @@ func _decode_foot_traffic(saved:Variant) -> void:
 	var size:=DataSchema.array(saved.get("cells"))
 	if size.size()!=2: return
 	var cells := Vector2i(int(size[0]),int(size[1]))
-	if cells not in [TRAFFIC_CELLS,Vector2i(700,500)]: return
+	if cells not in [TRAFFIC_CELLS,Vector2i(1020,700),Vector2i(700,500)]: return
 	var raw:=Marshalls.base64_to_raw(str(saved.get("zstd",""))).decompress(cells.x*cells.y,FileAccess.COMPRESSION_ZSTD)
 	if raw.size()!=cells.x*cells.y: return
-	# Both grids end at the same south-east corner.
-	var shift := TRAFFIC_CELLS-cells
+	# The first expansion moved the origin. The southwest extension only adds rows.
+	var shift := Vector2i(320,200) if cells.x==700 else Vector2i.ZERO
 	foot_traffic.resize(TRAFFIC_CELLS.x*TRAFFIC_CELLS.y)
 	for i in range(raw.size()):
 		if raw[i]==0: continue
@@ -1375,6 +1385,8 @@ static func load_from(path: String) -> WorldState:
 	if not decoded is Dictionary:
 		return null
 	var d: Dictionary = decoded
+	if d.get("neighbourhood",false): # Retired preview reused valley IDs and terrain.
+		return null
 	if int(DataSchema.number(d.get("version"))) not in [1, 2, 3, 4, 5, 6, DataSchema.VERSION]:
 		return null
 	var state := WorldState.new()
@@ -1387,9 +1399,13 @@ static func load_from(path: String) -> WorldState:
 	state.settlers.clear()
 	state.buildings.clear()
 	var new_woods := []
-	if not d.has("outer_rivers"):
-		for resource in state.resources:
-			if resource.cell.x < -50 or resource.cell.y < -25: new_woods.append(resource)
+	var add_district:=DataSchema.number(DataSchema.dictionary(d.get("frontier")).get("ruin_count"))<=Frontier.District.FIRST_FLAT
+	if add_district: state.frontier.factory_damage.merge(Frontier.District.DAMAGE)
+	for resource in state.resources:
+		if resource.cell.y>=100:
+			if add_district: new_woods.append(resource)
+		elif not d.has("outer_rivers") and (resource.cell.x < -50 or resource.cell.y < -25):
+			new_woods.append(resource)
 	state.resources.clear()
 	state.ground_goods.clear()
 	state.caches.clear()

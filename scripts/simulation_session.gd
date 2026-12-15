@@ -161,8 +161,8 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 				ok=true
 		"shop_collect", "factory_collect":
 			var ruin_id := _world.Frontier.Shop.ID if kind=="shop_collect" else int(a.get("ruin",-1))
-			if _world.Frontier.FACTORIES.has(ruin_id):
-				return _world.Frontier.Factory.collect(_world.Frontier.FACTORIES[ruin_id],_world,a,s,cart)
+			if _world.Frontier.SALVAGE_SITES.has(ruin_id):
+				return _world.Frontier.Factory.collect(_world.Frontier.SALVAGE_SITES[ruin_id],_world,a,s,cart)
 			message="Unknown salvage site."
 		"recover_ruin":
 			if s!=null: ok=_world.frontier.recover_ruin(_world,s,int(a.get("ruin",0)),str(a.get("section","")))

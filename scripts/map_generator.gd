@@ -66,6 +66,10 @@ static func populate(world) -> void:
 	var refinery = world.Frontier.Refinery
 	if refinery.ID not in world.frontier.omitted_houses and not refinery.clear_site(world):
 		world.frontier.omitted_houses.append(refinery.ID)
+	for site in world.Frontier.FACTORIES.values():
+		if site.has("woodland") and site.id not in world.frontier.omitted_houses:
+			if not world.Frontier.Factory.clear_trees(world,site.area,site.woodland,site.lane.grow(1)):
+				world.frontier.omitted_houses.append(site.id)
 	world.terrain_heights=world.Elevation.generate(world)
 
 ## Where the widened river covers a woodland spot, its tree takes the nearest free spot

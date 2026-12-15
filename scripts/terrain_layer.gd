@@ -145,7 +145,7 @@ func _baked_texture(id: String) -> ImageTexture:
 ## The meadow's ground (tools/bake_meadow_ground.gd): each family's colour and surface bakes as
 ## layers of two arrays, and where each family grows, from the tufts' own variant rules.
 const MEADOW_FAMILIES:=["meadow","dry","sward","flowers","rank"]
-const MEADOW_FAMILY_RECT:=Rect2(-160.0,-160.0,520.0,520.0)
+const MEADOW_FAMILY_RECT:=Rect2(-400.0,-160.0,800.0,780.0)
 func _bind_meadow(material:ShaderMaterial) -> void:
 	for kind in ["color","surface"]:
 		var layers:Array[Image]=[]
@@ -219,11 +219,11 @@ func _channel_at(z: float) -> Vector4:
 func surface_height(x: float, z: float) -> float:
 	var outside := maxf(maxf(-x,x-250.0),maxf(-150.0-z,z-200.0))
 	# The expanded western annex joins the southwest half without moving the old camp.
-	var annex_outside:=maxf(maxf(-260.0-x,x),maxf(100.0-z,z-200.0))
+	var annex_outside:=maxf(maxf(-260.0-x,x),maxf(100.0-z,z-520.0))
 	outside=minf(outside,annex_outside)
 	var wet := wetness(x,z)
 	var hills := 0.0
-	var west := x < WEST_SIDE and x >= -100.0
+	var west := x < WEST_SIDE and x >= -100.0 and z<=200.
 	if outside > 0:
 		var valley := 1.0
 		# Both rivers run on through the hills beyond the map in their own valleys.
@@ -492,13 +492,12 @@ func _collect_visual_water(model) -> void:
 	visual_water.clear()
 	for tile in model.water_tiles: visual_water[tile]=model.water_level(tile)
 	preload("res://scripts/outer_rivers.gd").channels(visual_water,WaterField.FLAT_LEVEL,true)
-	var region:=Definitions.map_region()
 	for y in range(-80,180):
-		if y>=region.end.y:
+		if y>=100:
 			var span:=RiverCourse.main_span(y)
 			for x in range(span.x,span.y+1): visual_water[Vector2i(x,y)]=WaterField.FLAT_LEVEL
-		# The western river comes down from the hills north of the annex and leaves south.
-		if y<50 or y>=100:
+		# The western river comes down from the hills north of the annex.
+		if y<50:
 			var west:=RiverCourse.west_span(y)
 			for x in range(west.x,west.y+1): visual_water[Vector2i(x,y)]=RiverCourse.west_level(y*2.0+1.0)
 
@@ -533,7 +532,7 @@ func _smooth_scenery_banks() -> void:
 		# Rows where each river is gameplay water: the whole map for the floodplain river,
 		# the annex for the western river.
 		var north:float=RiverCourse.WEST_FIRST_Z if western else region.position.y*2.0
-		var south:float=RiverCourse.WEST_LAST_Z if western else region.end.y*2.0
+		var south:float=520.0 if western else 200.0
 		for j in range(MASK_SIZE):
 			var z:=MASK_ORIGIN.y+j*2.0
 			var beyond:=maxf(north-z,z-south)
@@ -556,6 +555,11 @@ static func _bank_profile(d: float) -> float:
 	return 0.0
 
 func build(model) -> void:
+	street_regions=model.Frontier.District.Streets.regions()
+	var streets:=preload("res://scripts/street_view.gd").new()
+	streets.build(model.Frontier.District.Streets.RUNS,model)
+	street_regions.append_array(streets.sidewalks)
+	add_child(streets)
 	terrain_heights=model.terrain_heights.duplicate()
 	garage_pad = Definitions.tile_center(model.Frontier.RUIN)
 	garage_pad.y = Elevation.height_at(terrain_heights, garage_pad)
@@ -985,8 +989,8 @@ func _cell_step(x: float, z: float) -> float:
 	elif absf(centre.x-RiverCourse.main_centre(centre.y)) < RiverCourse.main_half_width(centre.y)+10.0: return 1.0
 	return 2.0
 
-const RING_ORIGIN:=-300
-const RING_POINTS:=331
+const RING_ORIGIN:=Vector2i(-540,-300)
+const RING_POINTS:=505
 
 ## The landscape around the detailed squares: a 2 m lattice (1 m along the rivers)
 ## sampled once per point, with shared vertices so normals are smooth.
@@ -997,9 +1001,9 @@ func _ring_mesh() -> ArrayMesh:
 	var wets:=PackedFloat32Array()
 	wets.resize(n*n)
 	for j in range(n):
-		var z:=RING_ORIGIN+j*2.0
+		var z:=RING_ORIGIN.y+j*2.0
 		for i in range(n):
-			var x:=RING_ORIGIN+i*2.0
+			var x:=RING_ORIGIN.x+i*2.0
 			# Points inside the detailed areas belong to no ring cell.
 			if (x>0.0 and x<250.0 and z>-50.0 and z<200.0) or (x>-100.0 and x<=0.0 and z>100.0 and z<200.0): continue
 			heights[j*n+i]=surface_height(x,z)
@@ -1007,7 +1011,7 @@ func _ring_mesh() -> ArrayMesh:
 	var steps:=PackedFloat32Array()
 	steps.resize((n-1)*(n-1))
 	for j in range(n-1):
-		for i in range(n-1): steps[j*(n-1)+i]=_cell_step(RING_ORIGIN+i*2.0,RING_ORIGIN+j*2.0)
+		for i in range(n-1): steps[j*(n-1)+i]=_cell_step(RING_ORIGIN.x+i*2.0,RING_ORIGIN.y+j*2.0)
 	var st:=SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for j in range(n-1):
@@ -1020,7 +1024,7 @@ func _ring_mesh() -> ArrayMesh:
 			for corner in [Vector2i(0,0),Vector2i(1,0),Vector2i(1,1),Vector2i(0,0),Vector2i(1,1),Vector2i(0,1)]:
 				var k:int=(j+corner.y)*n+i+corner.x
 				st.set_color(Color(wets[k],0,0))
-				st.add_vertex(Vector3(RING_ORIGIN+(i+corner.x)*2.0,heights[k],RING_ORIGIN+(j+corner.y)*2.0))
+				st.add_vertex(Vector3(RING_ORIGIN.x+(i+corner.x)*2.0,heights[k],RING_ORIGIN.y+(j+corner.y)*2.0))
 	# Share ring vertices before generating normals: no flat-shaded grid facets.
 	st.index()
 	st.generate_normals()
@@ -1031,8 +1035,8 @@ func _ring_mesh() -> ArrayMesh:
 ## cracks.
 func _add_river_cell(st: SurfaceTool, i: int, j: int, lattice: PackedFloat32Array, lattice_wets: PackedFloat32Array, steps: PackedFloat32Array) -> void:
 	var n:=RING_POINTS
-	var x:=RING_ORIGIN+i*2
-	var z:=RING_ORIGIN+j*2
+	var x:=RING_ORIGIN.x+i*2
+	var z:=RING_ORIGIN.y+j*2
 	var corners:=PackedFloat32Array([lattice[j*n+i],lattice[j*n+i+1],lattice[(j+1)*n+i],lattice[(j+1)*n+i+1]])
 	var corner_wets:=PackedFloat32Array([lattice_wets[j*n+i],lattice_wets[j*n+i+1],lattice_wets[(j+1)*n+i],lattice_wets[(j+1)*n+i+1]])
 	var heights:=PackedFloat32Array()
@@ -1397,7 +1401,7 @@ func _details(model) -> void:
 ## Grass grows to within half a metre of a building's walls, so it has its own mask:
 ## four texels per metre over the grass fields (the area meadow.gdshader samples).
 const GRASS_MASK_ORIGIN:=Vector2(-260.0,-150.0)
-const GRASS_MASK_SIZE:=Vector2i(510,350)
+const GRASS_MASK_SIZE:=Vector2i(510,670)
 const GRASS_MASK_TEXELS:=4
 ## Tufts stand at least this far outside a footprint: their blades reach the walls.
 const GRASS_CLEARANCE:=0.25
@@ -1423,14 +1427,17 @@ func _pit_openings(buildings) -> void:
 	ground_material.set_shader_parameter("has_pits",any_open)
 	if any_open: material_textures.meadow_families.update_layer(pit_layer,1)
 
+var street_regions:Array[Rect2i]=[]
+
 func update_clearings(model) -> void:
 	_pit_openings(model.buildings)
 	# Includes the western annex, excavation, entrances and work areas. GPU mask
 	# updates only on structural changes, never in simulation/movement hot loops.
-	var clearings:=Image.create(255,175,false,Image.FORMAT_R8)
+	var clearings:=Image.create(255,335,false,Image.FORMAT_R8)
 	var regions:Array[Rect2i]=[Rect2i(68,49,7,7),Rect2i(model.Frontier.RUIN-Vector2i(3,3),Vector2i(7,7))]
+	regions.append_array(street_regions)
 	for id in model.Frontier.RUINS:
-		if id != 0 and id not in model.frontier.omitted_houses:
+		if id != 0 and id not in model.frontier.omitted_houses and not model.Frontier.RUINS[id].has("wreck"):
 			regions.append(model.Frontier.ruin_area(id,model.frontier.omitted_houses).grow(1))
 			if model.Frontier.FACTORIES.has(id): regions.append(model.Frontier.FACTORIES[id].lane.grow(1))
 	# The concrete bridge's deck and the coves' paths stay clear of grass and stones.
@@ -1505,7 +1512,7 @@ func set_canopy(texture:Texture2D) -> void:
 
 func _paint_clearings(clearings:Image,regions:Array[Rect2i]) -> void:
 	for region in regions:
-		for z in range(maxi(-75,region.position.y),mini(100,region.end.y)):
+		for z in range(maxi(-75,region.position.y),mini(260,region.end.y)):
 			for x in range(maxi(-130,region.position.x),mini(125,region.end.x)):
 				clearings.set_pixel(x+130,z+75,Color.WHITE)
 

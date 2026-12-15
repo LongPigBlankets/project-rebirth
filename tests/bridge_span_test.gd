@@ -26,6 +26,8 @@ func _init() -> void:
 
 func check_grade(kind: String, metres: int, lanes: int, turn: int) -> void:
 	var w := WorldState.new()
+	# The artificial river crosses the hypermarket plot.
+	w.frontier.omitted_houses.append(w.Frontier.Hypermarket.ID)
 	var origin := Vector2i(14,13)
 	var along := Vector2i.RIGHT if turn == 0 else Vector2i.DOWN
 	var across := Vector2i.DOWN if turn == 0 else Vector2i.RIGHT
@@ -175,6 +177,8 @@ func check_narrow(kind: String, run: float, rise: float) -> void:
 
 func check_obstruction() -> void:
 	var w := WorldState.new()
+	# The artificial river crosses the hypermarket plot.
+	w.frontier.omitted_houses.append(w.Frontier.Hypermarket.ID)
 	for x in range(40,55):
 		for y in range(20,28): w.water_tiles[Vector2i(x,y)] = true
 	w.terrain_heights[Vector2i(36,22)] = 1.0

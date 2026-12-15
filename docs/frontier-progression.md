@@ -186,6 +186,24 @@ The original and heavily damaged versions share the remaining inventory.
 Visible stock shrinks as you load it. Shelled foundations yield only bricks,
 up to 56 at the store, 93 at the blending plant and 132 at the tank farm.
 
+### Ruined supermarkets
+
+Send a settler with Survival to survey each section from the south. Park a
+staffed vehicle in the loading lane and use **Fill from surveyed sections**.
+Each store has its own stock. Crates, shelf contents and machinery disappear
+as the corresponding sections empty.
+
+| Store | Survey tiles | Contents | Cargo units |
+| --- | --- | --- | ---: |
+| Neighbourhood grocery, 12 × 10 m | (83, 63), (86, 63) | Preserved fruit and vegetables, sugar, tea and coffee, bottles | 100 |
+| Supermarket, 26 × 18 m | (66, 86), (71, 86), (74, 86) | Preserved meat and fish, cleaning products, toiletries, rice, flour | 300 |
+| Hypermarket, 48 × 32 m | (40, 28), (51, 28), (54, 28), (58, 28) | Grains, vegetable oil, bottled water, clothing, bandages, batteries, piping, electrical components, compressors and motors | 800 |
+
+The original and heavily damaged ruins share their remaining goods. Shelled
+foundations contain only bricks, up to 44, 90 and 160 respectively. Clearing
+a site exhausts it across all conditions. **Overgrown** starts on and can
+be changed independently for each shop under **Ruin condition**.
+
 ### Ruined apartment block
 
 The apartment starts overgrown. Use **Overgrown** under **Ruin condition**

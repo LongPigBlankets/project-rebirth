@@ -27,6 +27,9 @@ const RUIN_SCENES := [
 	preload("res://assets/buildings/ruins/ruined_apartment.glb"),
 	preload("res://assets/buildings/ruins/ruined_tower.glb"),
 	preload("res://assets/buildings/ruins/ruined_garden_tower.glb"),
+	preload("res://assets/buildings/ruins/ruined_grocery.glb"),
+	preload("res://assets/buildings/ruins/ruined_supermarket.glb"),
+	preload("res://assets/buildings/ruins/ruined_hypermarket.glb"),
 ]
 const DAMAGE_SCENES := {
 	10:[preload("res://assets/buildings/ruins/ruined_machine_shop_damaged.glb"),
@@ -53,6 +56,12 @@ const DAMAGE_SCENES := {
 		preload("res://assets/buildings/ruins/ruined_tower_foundation.glb")],
 	21:[preload("res://assets/buildings/ruins/ruined_garden_tower_damaged.glb"),
 		preload("res://assets/buildings/ruins/ruined_garden_tower_foundation.glb")],
+	22:[preload("res://assets/buildings/ruins/ruined_grocery_damaged.glb"),
+		preload("res://assets/buildings/ruins/ruined_grocery_foundation.glb")],
+	23:[preload("res://assets/buildings/ruins/ruined_supermarket_damaged.glb"),
+		preload("res://assets/buildings/ruins/ruined_supermarket_foundation.glb")],
+	24:[preload("res://assets/buildings/ruins/ruined_hypermarket_damaged.glb"),
+		preload("res://assets/buildings/ruins/ruined_hypermarket_foundation.glb")],
 }
 var factory_models := {}
 var damage_levels := {}
@@ -64,6 +73,7 @@ var view: WorldView
 var ruin_salvage := {}
 var ruin_vegetation := {}
 var ruin_labels := {}
+var wreck_colliders:Dictionary={}
 const Shop = preload("res://scripts/machine_shop.gd")
 const Mill = preload("res://scripts/textile_mill.gd")
 const Factory = preload("res://scripts/factory_salvage.gd")
@@ -132,6 +142,14 @@ func _build_ruins() -> void:
 	for id in view.state.Frontier.RUINS:
 		if id in view.state.frontier.omitted_houses: continue
 		var site: Dictionary = view.state.Frontier.RUINS[id]
+		if site.has("wreck"):
+			var wreck:Node3D=view.map_layer.get_node("Terrain/OldStreets").wreck_nodes[id]
+			var size:=Vector2(site.area.size)*Definitions.TILE_SIZE
+			wreck_colliders[id]=view._collider(wreck,Vector3(size.x,site.height,size.y),Vector3.UP*site.height*.5,"ruin",id)
+			ruin_labels[id]=label(wreck,"",Vector3.UP*(site.height+.55))
+			ruin_labels[id].visibility_range_end=39
+			_update_wreck(id)
+			continue
 		var ruin := Node3D.new()
 		ruin.name = "RuinedGarage" if id == 0 else "RuinedHouse%d" % id
 		if id == Shop.ID:
@@ -140,17 +158,19 @@ func _build_ruins() -> void:
 			ruin.name = "RuinedTextileMill"
 		elif view.state.Frontier.FACTORIES.has(id):
 			ruin.name = site.name.capitalize().replace(" ","")
-		elif id >= view.state.Frontier.FIRST_WAREHOUSE:
+		elif site.get("model",id) >= view.state.Frontier.FIRST_WAREHOUSE:
 			ruin.name = "RuinedWarehouse%d" % (id-view.state.Frontier.FIRST_WAREHOUSE+1)
 		ruin.position = view.state.Frontier.ruin_center(id,view.state.frontier.omitted_houses)
 		ruin.position.y = view.state.walking_surface_height(ruin.position)
 		add_child(ruin)
-		if not DAMAGE_SCENES.has(id):
-			var model := _mount(ruin,RUIN_SCENES[id])
+		var asset:int=site.get("model",id)
+		if not DAMAGE_SCENES.has(asset):
+			var model := _mount(ruin,RUIN_SCENES[asset])
 			ruin_salvage[id] = model.get_node("Salvage")
 			if site.get("overgrowth",false):
 				ruin_vegetation[id] = model.get_node("Overgrowth")
 		ruin_labels[id] = label(ruin, site.name.to_upper()+" · SURVIVAL", Vector3(0,site.height+0.6,0))
+		if id>=view.state.Frontier.District.FIRST_FLAT: ruin_labels[id].visibility_range_end=47
 		for block in view.state.Frontier.ruin_blocks(id,view.state.frontier.omitted_houses):
 			var size := Vector2(block.size) * Definitions.TILE_SIZE
 			var center := Vector2(block.position) * Definitions.TILE_SIZE + size * 0.5
@@ -182,7 +202,8 @@ func _update_factory(id: int, site: Dictionary) -> void:
 			var old: Node3D = factory_models[id]
 			ruin.remove_child(old)
 			old.queue_free()
-		var scene: PackedScene = RUIN_SCENES[id] if level==0 else DAMAGE_SCENES[id][level-1]
+		var asset:int=view.state.Frontier.RUINS[id].get("model",id)
+		var scene: PackedScene = RUIN_SCENES[asset] if level==0 else DAMAGE_SCENES[asset][level-1]
 		factory_models[id] = _mount(ruin,scene)
 		damage_levels[id] = level
 		last_stock.erase(id)
@@ -310,7 +331,20 @@ func _update_mill() -> void:
 	mill_model.get_node("Crates1").visible = stores.clothing>0
 	mill_model.get_node("Crates2").visible = switches.electrical_components+switches.conductive_alloy+switches.printed_circuit_board>0
 
+func _update_wreck(id:int) -> void:
+	var site:Dictionary=view.state.Frontier.RUINS[id]
+	var frontier=view.state.frontier
+	var marker:Label3D=ruin_labels[id]
+	var empty:bool=id in frontier.recovered_houses
+	marker.get_parent().visible=not empty
+	wreck_colliders[id].collision_layer=0 if empty else 1
+	if empty: return
+	var surveyed:=not Factory.surveys(site,frontier).is_empty()
+	var status:="%d LEFT"%Factory.total(Factory.available(site,frontier)) if surveyed else "SURVIVAL"
+	marker.text=site.name.to_upper()+" · "+status
+
 func update_live() -> void:
+	for id in wreck_colliders: _update_wreck(id)
 	for id in view.state.Frontier.FACTORIES:
 		if ruin_labels.has(id): _update_factory(id,view.state.Frontier.FACTORIES[id])
 	for id in ruin_vegetation:

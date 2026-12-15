@@ -1,0 +1,119 @@
+extends RefCounted
+## Stable site IDs follow the valley ruins. Coordinates are local two-metre
+## tiles. Each parcel gives its valley prototype and north-west corner.
+const Streets=preload("res://scripts/street_plan.gd")
+const FIRST_FLAT:=25
+const FLATS:=[
+	Vector3i(19,38,27),Vector3i(20,51,26),Vector3i(19,4,94),
+	Vector3i(21,64,26),Vector3i(19,18,94),Vector3i(20,38,93),
+	Vector3i(21,51,93),Vector3i(19,64,94),
+]
+const COMMERCE:=[
+	Vector3i(24,5,17),Vector3i(14,87,5),Vector3i(23,86,91),Vector3i(22,102,95),
+]
+const DEPOTS:=[Vector3i(8,86,60),Vector3i(9,102,60),Vector3i(6,112,94)]
+const FIRST_HOME:=40
+const HOMES:=[
+	Vector3i(1,4,5),Vector3i(2,14,6),Vector3i(5,23,4),
+	Vector3i(3,39,5),Vector3i(1,49,6),Vector3i(4,59,4),Vector3i(2,69,5),
+	Vector3i(3,3,61),Vector3i(2,14,60),Vector3i(4,24,61),
+	Vector3i(5,39,60),Vector3i(3,49,60),Vector3i(2,60,61),Vector3i(1,68,62),
+	Vector3i(5,6,78),Vector3i(1,17,78),Vector3i(4,26,79),
+	Vector3i(2,40,80),Vector3i(1,52,79),Vector3i(3,65,79),
+]
+const DAMAGE:={"25":1,"27":1,"28":1,"29":2,"32":1,"35":1}
+
+# Grade 1 throughout, including stale diesel. Even a lorry fits in one
+# empty 50-unit vehicle load. Each wreck owns a separate stock at runtime.
+const SALVAGE:={
+	"car":{"wire":2,"diesel":1,"scrap":4,"broken_glass":1,"electrical_components":1},
+	"pickup":{"wire":4,"diesel":3,"scrap":8,"broken_glass":2,"electrical_components":2},
+	"lorry":{"wire":8,"diesel":10,"scrap":20,"broken_glass":4,"electrical_components":4},
+}
+
+static func wreck_site(id:int) -> Dictionary:
+	var spec:Array=Streets.WRECKS[id]
+	var area:=Streets.global_rect(spec[0])
+	var kind:String=spec[1]
+	var side:Vector2i=spec[2]
+	var access:=area.size/2
+	var axis:=0 if side.x!=0 else 1
+	access[axis]=-1 if side[axis]<0 else area.size[axis]
+	var title:="abandoned "+kind
+	return {"id":id,"wreck":kind,"name":title.capitalize(),"title":title,"area":area,
+		"height":{"car":1.45,"pickup":2.05,"lorry":4.1}[kind],
+		"doors":{"vehicle":access},"dock":area.position+access+side,
+		"titles":{"vehicle":"Vehicle"},"stock":{"vehicle":SALVAGE[kind]},
+		"inventory":"stock","surveys":"surveyed"}
+
+static func salvage_sites(factories:Dictionary,ruins:Dictionary) -> Dictionary:
+	var sites:=factories.duplicate()
+	for id in Streets.WRECKS: sites[id]=ruins[id]
+	sites.make_read_only()
+	return sites
+
+static func lots(valley:Dictionary) -> Dictionary:
+	assert(valley.size()==FIRST_FLAT)
+	var result:=valley.duplicate(true)
+	for parcel in FLATS+COMMERCE+DEPOTS+HOMES:
+		var lot:Dictionary=valley[parcel.x].duplicate(true)
+		lot.model=parcel.x
+		lot.area=Rect2i(Streets.ORIGIN+Vector2i(parcel.y,parcel.z),lot.area.size)
+		result[result.size()]=lot
+	for id in Streets.WRECKS:
+		assert(not result.has(id))
+		result[id]=wreck_site(id)
+	result.make_read_only()
+	return result
+
+static func sections(valley:Dictionary,ruins:Dictionary) -> Dictionary:
+	var result:=valley.duplicate(true)
+	for id in range(FIRST_FLAT,FIRST_FLAT+FLATS.size()+COMMERCE.size()):
+		var site:Dictionary=valley[ruins[id].model].duplicate(true)
+		site.id=id
+		var prefix:="flats" if id<FIRST_FLAT+FLATS.size() else "store"
+		site.inventory="%s_%d_stock"%[prefix,id]
+		site.surveys="%s_%d_surveyed"%[prefix,id]
+		var offset:Vector2i=ruins[id].area.position-site.area.position
+		site.area=ruins[id].area
+		site.lane=Rect2i(site.lane.position+offset,site.lane.size)
+		site.erase("woodland")
+		result[id]=site
+	result.make_read_only()
+	return result
+
+static func populate(world) -> void:
+	var rng:=RandomNumberGenerator.new()
+	rng.seed=15122026
+	# Shelter belts, the riverside and the back of each garden.
+	for parcel in HOMES:
+		world._add_resource("wood",Streets.ORIGIN+Vector2i(parcel.y-1,parcel.z-2),16)
+	for strip in [Rect2i(0,-9,69,10),Rect2i(0,116,120,11),Rect2i(2,18,2,23),
+			Rect2i(38,17,36,7),Rect2i(85,0,34,4),Rect2i(0,73,30,3),Rect2i(38,73,36,3),
+			Rect2i(0,89,30,3),Rect2i(38,89,36,3),Rect2i(120,0,4,115),Rect2i(-5,0,5,115),Rect2i(0,-27,32,18),
+			Rect2i(51,-25,56,14),Rect2i(115,-25,9,22)]:
+		for y in range(strip.position.y,strip.end.y):
+			for x in range(strip.position.x,strip.end.x):
+				var p:=Streets.ORIGIN+Vector2i(x,y)
+				if rng.randf()<.065 and not world.water_tiles.has(p) and not Streets.overlaps(Rect2i(p,Vector2i.ONE).grow(1)):
+					world._add_resource("wood",p,rng.randi_range(9,23))
+
+
+# A two-metre gate faces the path to the door. Missing panels also open
+# routes through the side or back of the plot.
+static func fences(ruins:Dictionary) -> Dictionary:
+	var edges:={}
+	for id in range(FIRST_HOME,FIRST_HOME+HOMES.size()):
+		var house:Rect2i=ruins[id].area
+		var left:=house.position.x-1
+		var right:=house.end.x+1
+		var back:=house.position.y-2
+		var front:=house.end.y+1
+		for x in range(left,right):
+			if x!=house.position.x+ruins[id].door:
+				edges[Vector4i(x,front-1,x,front)]=true
+			if (id+x)%6!=0: edges[Vector4i(x,back-1,x,back)]=true
+		for z in range(back,front):
+			for x in [left,right]:
+				if (z+id+x)%7!=0: edges[Vector4i(x-1,z,x,z)]=true
+	return edges

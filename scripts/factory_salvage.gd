@@ -2,6 +2,15 @@ extends RefCounted
 ## Section surveys, dock access and finite inventory for the ruined factories.
 ## Each site binds a distinct pair of stock and survey keys in Frontier and saves.
 
+# Building inventories are legacy Frontier fields. Vehicle records are
+# nested by persistent ID so adding a wreck needs no new save fields.
+static func record(site:Dictionary,frontier):
+	if site.has("wreck"): return frontier.wrecks[str(site.id)]
+	return frontier
+
+static func surveys(site:Dictionary,frontier) -> Array:
+	return record(site,frontier)[site.surveys]
+
 static func total(stock: Dictionary) -> int:
 	var n := 0
 	for contents in stock.values():
@@ -19,7 +28,8 @@ static func foundation_limit(site: Dictionary, section: String) -> int:
 	return site.stock[section].get(foundation_good(site),share)
 
 static func available(site: Dictionary, frontier) -> Dictionary:
-	var stock: Dictionary = frontier[site.inventory]
+	var stock: Dictionary = record(site,frontier)[site.inventory]
+	if site.has("wreck"): return stock
 	var id := str(site.id)
 	if frontier.factory_damage.get(id,0)!=2: return stock
 	var piles: Dictionary = frontier.foundation_bricks.get(id,{})
@@ -31,8 +41,9 @@ static func available(site: Dictionary, frontier) -> Dictionary:
 	return result_stock
 
 static func restore(site: Dictionary, frontier, data: Dictionary) -> void:
-	frontier[site.surveys].clear()
-	frontier[site.inventory] = site.stock.duplicate(true)
+	var state=record(site,frontier)
+	state[site.surveys].clear()
+	state[site.inventory] = site.stock.duplicate(true)
 	var saved := DataSchema.dictionary(data.get(site.inventory))
 	var piles := DataSchema.dictionary(DataSchema.dictionary(data.get("foundation_bricks")).get(str(site.id)))
 	var remaining_piles := {}
@@ -44,11 +55,11 @@ static func restore(site: Dictionary, frontier, data: Dictionary) -> void:
 		for good in site.stock[section]:
 			var initial: int = site.stock[section][good]
 			var n := clampi(int(DataSchema.number(contents.get(good),initial)),0,initial)
-			frontier[site.inventory][section][good] = 0 if site.id in frontier.recovered_houses else n
+			state[site.inventory][section][good] = 0 if site.id in frontier.recovered_houses else n
 		if section in DataSchema.array(data.get(site.surveys)):
-			frontier[site.surveys].append(section)
+			state[site.surveys].append(section)
 	if not remaining_piles.is_empty(): frontier.foundation_bricks[str(site.id)] = remaining_piles
-	if total(frontier[site.inventory])==0 and site.id not in frontier.recovered_houses:
+	if total(state[site.inventory])==0 and site.id not in frontier.recovered_houses:
 		frontier.recovered_houses.append(site.id)
 
 static func door(site: Dictionary, section: String) -> Vector2i:
@@ -58,12 +69,13 @@ static func door(site: Dictionary, section: String) -> Vector2i:
 
 # The long flatbed needs its centre further back from the wall.
 static func dock(site: Dictionary, cart: Dictionary) -> Vector2i:
+	if site.has("wreck"): return site.dock
 	var depth := 4 if cart.get("vehicle_kind")=="lorry" else 2 if cart.get("vehicle_kind")=="pickup" else 1
 	return Vector2i(site.lane.position)+Vector2i.DOWN*depth
 
 static func next_section(site: Dictionary, world, requested: String) -> String:
 	for key in site.stock:
-		if (requested!="" and key!=requested) or key in world.frontier[site.surveys]: continue
+		if (requested!="" and key!=requested) or key in surveys(site,world.frontier): continue
 		var tile := door(site,key)
 		if world.settlers.any(func(p): return p.job=="ExploreRuin" and p.work_tile==tile): continue
 		return key
@@ -72,8 +84,8 @@ static func next_section(site: Dictionary, world, requested: String) -> String:
 static func finish_survey(site: Dictionary, world, tile: Vector2i) -> bool:
 	for key in site.stock:
 		if door(site,key)!=tile: continue
-		if site.id not in world.frontier.omitted_houses and key not in world.frontier[site.surveys]:
-			world.frontier[site.surveys].append(key)
+		if site.id not in world.frontier.omitted_houses and key not in surveys(site,world.frontier):
+			surveys(site,world.frontier).append(key)
 		return true
 	return false
 
@@ -102,7 +114,7 @@ static func collect(site: Dictionary, world, args: Dictionary, person, cart: Dic
 		return result(site,0,"There is no stock here.")
 	# Use exactly the same filtered stock for manual, selected and mixed loads.
 	var stock := available(site,f)
-	if not stock.has(section) or section not in f[site.surveys]:
+	if not stock.has(section) or section not in surveys(site,f):
 		return result(site,0,"Survey this section first.")
 	if item!="" and not stock[section].has(item):
 		return result(site,0,"Choose goods from this section.")
@@ -113,7 +125,7 @@ static func collect(site: Dictionary, world, args: Dictionary, person, cart: Dic
 		return result(site,0,"Send an idle settler to this section first.")
 	var sections := [section]
 	if by_vehicle and item=="" and args.get("all")==true:
-		for other in f[site.surveys]:
+		for other in surveys(site,f):
 			if other!=section: sections.append(other)
 	var moved := 0
 	for key in sections:
@@ -140,7 +152,7 @@ static func collect(site: Dictionary, world, args: Dictionary, person, cart: Dic
 				if not f.foundation_bricks.has(id): f.foundation_bricks[id]={}
 				f.foundation_bricks[id][key]=remaining-accepted
 			else:
-				f[site.inventory][key][good] -= accepted
+				record(site,f)[site.inventory][key][good] -= accepted
 			moved += accepted
 	if moved==0:
 		return result(site,0,"No space or stock left." if by_vehicle else "Check stock and free hands. Heavy equipment needs a vehicle.")
@@ -149,6 +161,41 @@ static func collect(site: Dictionary, world, args: Dictionary, person, cart: Dic
 	# Never let an appearance change or a reload respawn a cleared factory.
 	if left==0:
 		f.recovered_houses.append(site.id)
-		for contents in f[site.inventory].values():
+		for contents in record(site,f)[site.inventory].values():
 			for good in contents: contents[good]=0
+		if site.has("wreck"): world.rebuild_navigation()
 	return result(site,moved,"Loaded %d units. %d remain in the %s." % [moved,left,site.title])
+
+# Move only idle trees and keep their IDs, quantities and generation order.
+# Plan the entire relocation before moving any resource in an older settlement.
+static func clear_trees(world, area: Rect2i, woodland: Rect2i, lane := Rect2i()) -> bool:
+	var trees := []
+	var used := {}
+	for resource in world.resources:
+		used[resource.cell] = true
+		if (area.has_point(resource.cell) or lane.has_point(resource.cell)) and resource.quantity>0:
+			if resource.good!="wood": return false
+			trees.append(resource)
+	if trees.is_empty(): return true
+	for person in world.settlers:
+		if trees.any(func(tree): return tree.id==person.resource_id): return false
+		used[Definitions.world_tile(person.position)] = true
+	for cache in world.caches: used[DataSchema.vector2i_value(cache.location)] = true
+	for pile in world.ground_goods: used[pile.cell] = true
+	for cart in world.frontier.carts: used[Definitions.world_tile(world.Carts.position(cart))] = true
+	var spots := []
+	for y in range(woodland.position.y,woodland.end.y):
+		for x in range(woodland.position.x,woodland.end.x):
+			var tile := Vector2i(x,y)
+			if used.has(tile) or world.water_tiles.has(tile): continue
+			if world.Frontier.overlaps_ruin(Rect2i(tile,Vector2i.ONE).grow(1),world.frontier.omitted_houses): continue
+			# Keep paths and the existing cache approach free.
+			if x%4==0 or y%4==0 or tile.distance_to(Vector2i(115,-15))<4: continue
+			if world.buildings.any(func(b): return Rect2i(b.tile,b.footprint()).grow(1).has_point(tile)): continue
+			if world.enclosures.any(func(h): return world.Enclosures.rect(h).grow(1).has_point(tile)): continue
+			spots.append(tile)
+	if spots.size()<trees.size(): return false
+	# Disperse the moved trees without advancing the map generation RNG.
+	spots.sort_custom(func(a,b): return hash(a)<hash(b))
+	for i in trees.size(): trees[i].cell=spots[i]
+	return true

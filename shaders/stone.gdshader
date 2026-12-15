@@ -43,7 +43,7 @@ float surface_noise(vec3 p,vec3 w) {
 
 void vertex() {
 	vec3 origin=MODEL_MATRIX[3].xyz;
-	vec2 clear_uv=(origin.xz+vec2(260.0,150.0))/vec2(510.0,350.0);
+	vec2 clear_uv=(origin.xz+vec2(260.0,150.0))/vec2(510.0,670.0);
 	float inside=step(0.0,clear_uv.x)*step(clear_uv.x,1.0)*step(0.0,clear_uv.y)*step(clear_uv.y,1.0);
 	float keep=1.0-texture(building_clearings,clear_uv).r*inside;
 	keep*=1.0-smoothstep(fade_start,fade_end,distance(CAMERA_POSITION_WORLD,origin));

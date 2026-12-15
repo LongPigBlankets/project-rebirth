@@ -19,13 +19,23 @@ static func channels(water: Dictionary, level, apron := false) -> void:
 		if apron and x >= 0 and x < 125: continue
 		var bank := north_bank(x)
 		for y in range(bank,bank+NORTH_WIDTH): water[Vector2i(x,y)] = level
-	for y in range(-150 if apron else 50,180 if apron else 100):
+	for y in range(-150 if apron else 50,100):
 		if apron and y >= 50 and y < 100: continue
 		var bank := west_bank(y)
 		for x in range(bank,bank+WEST_WIDTH): water[Vector2i(x,y)] = level
 
 static func populate(world) -> void:
 	channels(world.water_tiles,true)
+	# The two western channels join in a broad pool above the town.
+	for j in range(20):
+		var half:=roundi(sqrt(400.-j*j))
+		var centre:=west_bank(100+j)+20
+		for x in range(centre-half,centre+half):
+			world.water_tiles[Vector2i(x,100+j)]=true
+	for i in range(36):
+		var y:=roundi(100.+12.*sin(i*PI/63.))
+		for z in range(maxi(100,y-3),y+4):
+			world.water_tiles[Vector2i(-42-i,z)]=true
 	# Join the original river mouth to the new channel in both map variants.
 	for x in range(12,35):
 		if not world.water_tiles.has(Vector2i(x,-25)): continue

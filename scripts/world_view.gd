@@ -365,6 +365,8 @@ func _resource_visual(r: Dictionary) -> Node3D:
 	if r.good == "wood":
 		var site:=TreeFactory.site(state,r)
 		var tree = TreeFactory.create(int(r.id),site.x,site.y)
+		if r.cell.y>=100:
+			tree.scale*=.53+.07*(int(r.id)%3)
 		node.add_child(tree)
 		# Picking follows actual branches/leaves, not an invisible box hiding neighbours.
 		var body = StaticBody3D.new()

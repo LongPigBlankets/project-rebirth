@@ -136,11 +136,12 @@ static func _transport_classes() -> Dictionary:
 		result[id] = DataSchema.normalize("transport_class",{"id":id,"name":id.capitalize()})
 	return result
 
+const SOUTHEAST_GAP := Rect2i(0,100,125,160)
 const NORTHWEST_GAP := Rect2i(-130,-75,130,125)
 
 static func map_region() -> Rect2i:
-	var a: Array = Catalog.document("map_features").get("bounds_tiles",[-130,-75,255,175])
+	var a: Array = Catalog.document("map_features").get("bounds_tiles",[-130,-75,255,335])
 	return Rect2i(int(a[0]),int(a[1]),int(a[2]),int(a[3]))
 
 static func on_map(tile: Vector2i) -> bool:
-	return map_region().has_point(tile) and not NORTHWEST_GAP.has_point(tile)
+	return map_region().has_point(tile) and not NORTHWEST_GAP.has_point(tile) and not SOUTHEAST_GAP.has_point(tile)

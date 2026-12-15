@@ -39,11 +39,11 @@ static func show_panel(ui,kind: String,id: int) -> void:
 		ui._button(ui.inspector,"Unload at nearest Storage",func() -> void: ui._command("cart_unload",{"cart":id}))
 		ui._paragraph(ui.inspector,"Secondary-click ground to drive, or a deposit / workplace to wait there. Nearby workers deliver to the cart. At 50 items it unloads at the nearest reachable Storage and returns. The driver remains linked during food, water and sleep breaks.")
 		ui._paragraph(ui.inspector,"Out of fuel? Select a settler carrying Fuels and secondary-click the vehicle to refuel it. It can also refuel from stored Fuels near Storage or a Workshop. One fuel lasts 1km.")
-	elif kind=="ruin" and ui.state.Frontier.FACTORIES.has(id):
+	elif kind=="ruin" and ui.state.Frontier.SALVAGE_SITES.has(id):
 		var shop := preload("res://scripts/machine_shop_panel.gd").new()
 		shop.name = "ShopInventory"
 		ui.inspector.add_child(shop)
-		shop.build(ui,ui.state.Frontier.FACTORIES[id])
+		shop.build(ui,ui.state.Frontier.SALVAGE_SITES[id])
 	elif kind=="ruin":
 		ui._paragraph(ui.inspector,"Select Mira (settler 3), or another settler with Survival, then secondary-click the ruin. Salvage is placed outside and must be hauled to Storage.")
 		if ui.state.Frontier.supports_overgrowth(id):
@@ -64,7 +64,7 @@ static func refresh(ui,kind: String,id: int) -> void:
 		for s in ui.state.settlers:
 			if s.id==int(cart.driver): driver=s.display_name+" · "+s.activity
 		ui.live_details.text="%s\nCargo %d / 50\n%s\nMode: %s\nDriving speed: 0.30m / game-second\nFuel range: %.0fm · 1 Fuel / km"%[driver,ui.state.Carts.count(cart),str(cart.cargo),cart.mode,DataSchema.number(cart.get("fuel_metres"))]
-	elif kind=="ruin" and ui.state.Frontier.FACTORIES.has(id):
+	elif kind=="ruin" and ui.state.Frontier.SALVAGE_SITES.has(id):
 		ui.inspector.get_node("ShopInventory").refresh()
 	elif kind=="ruin":
 		var recovered: bool = ui.state.frontier.ruin_recovered if id == 0 else id in ui.state.frontier.recovered_houses
