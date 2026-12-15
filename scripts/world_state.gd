@@ -113,6 +113,7 @@ func _init(initialize_navigation:bool=true) -> void:
 func create_map(seed_value: int=0, fresh: bool=true) -> void:
 	MapGenerator.populate(self)
 	Frontier.District.populate(self)
+	Frontier.Station.site(self)
 	rebuild_navigation()
 	var names := ["Ada", "Rowan", "Mira", "Jonah", "Iris", "Finn", "Nadia", "Ash", "Leila", "Theo", "Ruth", "Eli", "Freya", "Omar", "Cora", "Leon", "Sana", "Hugo", "Mae", "Ezra"]
 	for i in range(20):
@@ -195,6 +196,7 @@ func rebuild_navigation() -> void:
 	for crater in Frontier.District.Streets.CRATERS:
 		navigation.fill_solid_region(Frontier.District.Streets.global_rect(crater),true)
 	navigation.fill_solid_region(Frontier.PATCH_TILES,true)
+	navigation.fill_solid_region(Frontier.Station.area(frontier.station),true)
 	for id in Frontier.RUINS:
 		if Frontier.RUINS[id].has("wreck") and id in frontier.recovered_houses: continue
 		if id not in frontier.omitted_houses:
@@ -333,9 +335,6 @@ func staff_counts(b: BuildingData) -> Vector2i:
 func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int = -1, scenario: bool=false) -> String:
 	if not Definitions.BUILDING_TYPES.has(kind): return "Unknown building type."
 	if not Definitions.BUILDING_TYPES[kind].get("placeable",true): return "This part mounts on a compatible host."
-	if ignore_id<0 and not scenario:
-		var shortage:=Construction.shortage(self,kind)
-		if not shortage.is_empty(): return shortage
 	var unlocked_by: String=Definitions.BUILDING_TYPES[kind].get("research","")
 	if not unlocked_by.is_empty() and not research.unlocked(unlocked_by): return "Research required: "+research.TOPICS[unlocked_by].name
 	var frontier_error:=frontier.placement_error(self,kind,tile,rotation,ignore_id)
@@ -352,6 +351,11 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 	# A bridge's length follows the water it spans.
 	if BridgeLayout.supports(kind): BridgeLayout.fit(self, candidate, ignore_id)
 	var rect := Rect2i(candidate.tile, candidate.footprint())
+	var region_error:=Frontier.Station.placement_error(frontier.station,kind,rect)
+	if not region_error.is_empty(): return region_error
+	if ignore_id<0 and not scenario:
+		var shortage:=Construction.shortage(self,kind)
+		if not shortage.is_empty(): return shortage
 	if not navigation.region.encloses(rect):
 		return "Keep the footprint inside the map."
 	if rect.intersects(Definitions.NORTHWEST_GAP) or rect.intersects(Definitions.SOUTHEAST_GAP): return "Keep the footprint inside the western annex."
@@ -1103,10 +1107,12 @@ func _tick() -> void:
 			continue
 		if s.job not in ["Idle", "Rest"]:
 			s.record_work(elapsed - Definitions.TICK, elapsed)
+		if s.job in [Frontier.Station.REPAIR,Frontier.Station.DELIVERY]: continue
 		if s.workplace_id < 0:
 			_gather_tick(s)
 		elif s.path.is_empty():
 			s.activity = "Resting at workplace"
+	Frontier.Station.tick(self,Definitions.TICK)
 	var poses_before:={}
 	for b in buildings:
 		b.operation_working = false
@@ -1522,6 +1528,7 @@ static func load_from(path: String) -> WorldState:
 	var previous_count := int(DataSchema.number(saved_frontier.get("ruin_count"), Frontier.FIRST_WAREHOUSE if saved_frontier.has("omitted_houses") else 1))
 	if previous_count < Frontier.RUINS.size():
 		state.frontier.preserve_occupied_sites(state, maxi(1,previous_count))
+	if not saved_frontier.has("station"): Frontier.Station.site(state)
 	state.rebuild_navigation()
 	var drivers: Dictionary={}
 	for cart in state.frontier.carts:

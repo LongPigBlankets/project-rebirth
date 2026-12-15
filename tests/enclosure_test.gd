@@ -18,8 +18,15 @@ const MILL:={"process_chamber":Vector2i(40,30),"heat_source":Vector2i(37,31),"ca
 	"rudimentary_ventilation":Vector2i(45,31),"casting_mould":Vector2i(41,35),"cooling":Vector2i(41,38),"exhaust_chimneys":Vector2i(45,28)}
 const HALL:=Rect2i(36,26,9,15)
 
+# The open-ground fixture predates the hypermarket, whose south edge now
+# overlaps the documented steelworks. Keep the real placement checks intact.
+func open_ground() -> WorldState:
+	var world:=WorldState.new()
+	world.frontier.omitted_houses.append(world.Frontier.Hypermarket.ID)
+	return world
+
 func steelworks() -> WorldState:
-	var w:=WorldState.new()
+	var w:=open_ground()
 	w.research.cheat_unlock_all=true
 	for kind in MILL: check(w.place_building(kind,MILL[kind],0,true)!=null,"%s placed"%kind)
 	w.industry.rebuild(w)
@@ -56,6 +63,7 @@ func placement_checks() -> void:
 
 func hall_checks() -> void:
 	var w:=steelworks()
+	var prior_walls:=w.navigation.walls.duplicate()
 	var id:=w.build_enclosure("steel_hall",HALL,true)
 	check(id>=0,"The hall stands")
 	var hall:=Enclosures.get_hall(w,id)
@@ -133,7 +141,7 @@ func hall_checks() -> void:
 	check(session.snapshot.enclosures.size()==1 and session.snapshot.enclosure_revision==w.enclosure_revision,"The snapshot carries the hall")
 	check(not session.snapshot.walkable(Vector2i(40,30)) and session.snapshot._query.navigation.crosses_wall(Vector2i(36,30),Vector2i(35,30)),"The snapshot's navigation has the walls")
 	# Taking it down opens the walls.
-	check(w.remove_enclosure(id) and w.enclosures.is_empty() and w.navigation.walls.is_empty(),"The hall comes down")
+	check(w.remove_enclosure(id) and w.enclosures.is_empty() and w.navigation.walls==prior_walls,"Removing the hall preserves existing neighbourhood fences and medians")
 	check(Vector2i(45,30) in chamber.work_tiles(),"Then the chamber's east stands are usable again")
 
 func command_checks() -> void:
@@ -153,7 +161,7 @@ func command_checks() -> void:
 
 func cheat_checks() -> void:
 	var cheats:=load("res://scripts/cheats.gd")
-	var w:=WorldState.new()
+	var w:=open_ground()
 	check(cheats.execute(w,"steel mill").begins_with("Error"),"The steel mill cheat needs Steelmaking")
 	check(w.buildings.is_empty() and w.enclosures.is_empty(),"And builds nothing without it")
 	w.research.cheat_unlock_all=true
@@ -243,7 +251,7 @@ func poster_checks() -> void:
 	check(not refused.ok and "Another poster" in refused.message,"Not over another: "+refused.message)
 	check(session.submit("place_poster",{"hall":id,"face":"wall","side":[0,1],"at":1}).ok,"And on the south wall")
 	check(hall.posters.size()==2,"The hall carries both")
-	var small:=WorldState.new()
+	var small:=open_ground()
 	small.research.cheat_unlock_all=true
 	var little:=small.build_enclosure("steel_hall",Rect2i(36,26,5,3),true)
 	check(little>=0 and "too small" in small.poster_error(little,roof.call(Vector2i.UP,0)),"A narrow hall's roof is too small for one")

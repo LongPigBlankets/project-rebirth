@@ -14,6 +14,7 @@ var load_one: Button
 var fill: Button
 var dispatch: Button
 var unload: Button
+var supply: Button
 var worker_status: Label
 var vehicle_status: Label
 var contents: Label
@@ -65,6 +66,11 @@ func build(owner_ui, factory: Dictionary) -> void:
 	load_one = ui._button(self,"Load selected goods",func(): collect(true,false))
 	fill = ui._button(self,"Fill from surveyed sections",func(): collect(true,true))
 	unload = ui._button(self,"Unload at Storage",func(): vehicle_order(true))
+	supply = ui._button(self,"Load parts and deliver to substation",func():
+		ui.message(ui._command("station_salvage",{"ruin":site.id,"cart":vehicle_id()}).message)
+		ui.view.frontier_view.update_live()
+		refresh())
+	supply.tooltip_text="Collect only outstanding repair parts from surveyed sections. Surplus stays at the site."
 	if site.has("wreck"):
 		sections.hide()
 		dispatch.text="Send to wreck"
@@ -195,6 +201,12 @@ func refresh() -> void:
 		if not parked and float(cart.fuel_metres)<=0: vehicle_status.text += "\nCheck fuel before departure."
 	dispatch.disabled = not staffed or parked or cart.mode=="unload"
 	unload.disabled = not staffed or count==0 or cart.mode=="unload"
+	supply.visible=false
+	if not ui.state.Frontier.Station.ready(f.station):
+		for section in Factory.surveys(site,f):
+			for good in inventory[section]:
+				if inventory[section][good]>0 and ui.state.Frontier.Station.missing(f.station,good)>0: supply.visible=true
+	supply.disabled=not parked or count>=capacity
 	load_one.visible = goods.visible
 	load_one.disabled = not parked or count>=capacity or stock[item]==0
 	fill.disabled = not parked or count>=capacity or not Factory.surveys(site,f).any(func(k): return Factory.total({k:inventory[k]})>0)

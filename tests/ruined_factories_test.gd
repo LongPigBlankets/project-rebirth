@@ -584,7 +584,7 @@ func test_foundation(site: Dictionary) -> void:
 	var piles:=Factory.available(site,f)
 	var initial:=Factory.total(piles)
 	if site.id==Frontier.Refinery.ID: expect(initial==216,"Refinery has 36 bricks per section")
-	var material: String="concrete_block" if Frontier.RUINS[site.id].get("model",site.id) in TOWERS else "brick"
+	var material: String="concrete_block" if Frontier.RUINS[site.id].get("model",site.id) in TOWERS or site.id in [81,82] else "brick"
 	if Frontier.RUINS[site.id].get("model",site.id) in TOWERS:
 		expect(initial==72,"Tower foundations have 24 kg of concrete blocks per section")
 		for key in piles:

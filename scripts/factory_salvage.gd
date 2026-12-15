@@ -132,6 +132,9 @@ static func collect(site: Dictionary, world, args: Dictionary, person, cart: Dic
 		for good in stock[key]:
 			if item!="" and good!=item: continue
 			var remaining: int = stock[key][good]
+			if by_vehicle and args.get("substation")==true:
+				var needed:int=world.Frontier.Station.missing(f.station,good)
+				remaining=mini(remaining,needed-int(world.Inventory.quantity(cart.cargo,good)))
 			if remaining<=0: continue
 			var accepted := 0
 			if by_vehicle:

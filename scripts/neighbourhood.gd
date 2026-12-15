@@ -12,6 +12,12 @@ const COMMERCE:=[
 	Vector3i(24,5,17),Vector3i(14,87,5),Vector3i(23,86,91),Vector3i(22,102,95),
 ]
 const DEPOTS:=[Vector3i(8,86,60),Vector3i(9,102,60),Vector3i(6,112,94)]
+# Offices on the north approach. Model indices follow the valley prototypes.
+const OFFICES:={
+	80:["municipal office",Rect2i(39,-8,8,7),13.6,{"scrap":45,"salvaged_plastic":15,"broken_glass":12},{"wire":25,"electrical_components":3}],
+	81:["courtyard headquarters",Rect2i(50,-10,12,9),26.5,{"steel_parts":38,"broken_glass":72,"window_hardware":20},{"wire":90,"electrical_components":25,"computers":5}],
+	82:["office tower",Rect2i(65,-9,9,8),45.6,{"broken_glass":145,"alloy_scrap":70,"window_hardware":35},{"wire":120,"electrical_components":52,"printed_circuit_board":18,"computers":10}],
+}
 const FIRST_HOME:=40
 const HOMES:=[
 	Vector3i(1,4,5),Vector3i(2,14,6),Vector3i(5,23,4),
@@ -63,6 +69,10 @@ static func lots(valley:Dictionary) -> Dictionary:
 	for id in Streets.WRECKS:
 		assert(not result.has(id))
 		result[id]=wreck_site(id)
+	for id in OFFICES:
+		var spec:Array=OFFICES[id]
+		result[id]={"name":"Ruined "+spec[0],"area":Streets.global_rect(spec[1]),
+			"door":spec[1].size.x/2,"height":spec[2],"model":25+id-80}
 	result.make_read_only()
 	return result
 
@@ -79,6 +89,15 @@ static func sections(valley:Dictionary,ruins:Dictionary) -> Dictionary:
 		site.lane=Rect2i(site.lane.position+offset,site.lane.size)
 		site.erase("woodland")
 		result[id]=site
+	for id in OFFICES:
+		var spec:Array=OFFICES[id]
+		var area:Rect2i=ruins[id].area
+		result[id]={"id":id,"title":spec[0],"area":area,"overgrowth":true,
+			"lane":Rect2i(area.position+Vector2i(area.size.x/2,area.size.y),Vector2i(1,5)),
+			"doors":{"west":1,"east":area.size.x-2},"titles":{"west":"Records and fittings","east":"IT and services"},
+			"stock":{"west":spec[3],"east":spec[4]},"foundation_good":"brick" if id==80 else "concrete_block",
+			"inventory":"office_%d_stock"%id,"surveys":"office_%d_surveyed"%id,
+			"woodland":Streets.global_rect(Rect2i(85,-25,19,8))}
 	result.make_read_only()
 	return result
 
@@ -97,6 +116,9 @@ static func populate(world) -> void:
 				var p:=Streets.ORIGIN+Vector2i(x,y)
 				if rng.randf()<.065 and not world.water_tiles.has(p) and not Streets.overlaps(Rect2i(p,Vector2i.ONE).grow(1)):
 					world._add_resource("wood",p,rng.randi_range(9,23))
+	for id in OFFICES:
+		var site:Dictionary=world.Frontier.FACTORIES[id]
+		world.Frontier.Factory.clear_trees(world,site.area.grow(1),site.woodland,site.lane.grow(1))
 
 
 # A two-metre gate faces the path to the door. Missing panels also open

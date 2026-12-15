@@ -31,6 +31,14 @@ func _init():
 		check(id not in w.frontier.omitted_houses,"Missing site %d"%id)
 		var asset:int=Frontier.RUINS[id].get("model",id)
 		var area:=Frontier.ruin_area(id)
+		if id in District.OFFICES:
+			for y in range(area.position.y,area.end.y):
+				for x in range(area.position.x,area.end.x):
+					check(not w.water_tiles.has(Vector2i(x,y)),"Dry office footprint %s"%id)
+			var office:Dictionary=Frontier.FACTORIES[id]
+			for section in office.stock:
+				for good in office.stock[section]:
+					check(Definitions.GOODS.has(good) and Definitions.can_transport(good,"cart"),"Office salvage "+good)
 		if asset in [22,23,24]: counts[0]+=1
 		if asset in [6,7,8,9]: counts[1]+=1
 		if asset==14: counts[2]+=1
@@ -99,7 +107,7 @@ func _init():
 	w.frontier.tick(w)
 	check(house in w.frontier.recovered_houses and 1 not in w.frontier.recovered_houses,"Independent bungalow salvage")
 	check(not w.placement_error("storage",Plan.ORIGIN+Vector2i(70,46),0,-1,true).is_empty(),"Road protected against construction")
-	for id in [19,25,26,27,28,29]:
+	for id in [19,25,26,27,28,29,80,81,82]:
 		var site:Dictionary=Frontier.FACTORIES[id]
 		var key:String=site.stock.keys()[0]
 		check(w.frontier.recover_ruin(w,worker,id,key),"Survey flat %d"%id)
@@ -107,6 +115,7 @@ func _init():
 		worker.path.clear()
 		w.frontier.tick(w)
 		check(key in w.frontier[site.surveys],"Independent survey %d"%id)
+	w.frontier.office_81_stock.east.computers=2
 	w.frontier.flats_25_stock.flats.fabric=8
 	w.frontier.ruin_overgrowth["28"]=false
 	check(w.frontier.apartment_stock.flats.fabric==32 and w.frontier.flats_27_stock.flats.fabric==32,"Independent flat stock")
@@ -114,6 +123,7 @@ func _init():
 	var restored:=WorldState.load_from(SAVE)
 	check(restored!=null,"Load")
 	if restored:
+		check(restored.frontier.office_81_stock.east.computers==2 and restored.frontier.office_81_surveyed==["west"],"Office stock and survey persisted")
 		check(restored.frontier.flats_25_stock.flats.fabric==8,"Stock persisted")
 		check(restored.frontier.flats_27_surveyed.size()==1,"Survey persisted")
 		check(restored.frontier.ruin_overgrowth["28"]==false,"Vegetation persisted")

@@ -21,6 +21,8 @@ func run() -> void:
 	var w:=WorldState.new()
 	w.create_map(812)
 	w.needs_enabled=false
+	# The local Storage in this scenario belongs to an established settlement.
+	w.frontier.station=Frontier.Station.restore({"delivered":Frontier.Station.BILL,"seconds":Frontier.Station.DURATION,"claimed":true})
 	var survivor:=w.settlers[2]
 	var driver:=w.settlers[0]
 	w._empty_hands(survivor)

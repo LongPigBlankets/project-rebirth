@@ -1,0 +1,28 @@
+# Claiming the southwest neighbourhood
+
+The settlement starts with the valley. Click the flag in the top right to centre the camera on the southwest substation. The flag counts regions held. You can explore, salvage, drive, pitch tents and light campfires in the southwest immediately. A permanent building or hall needs a claim if any part of its footprint crosses into the neighbourhood.
+
+## Supply the site
+
+| Part | Amount |
+| --- | ---: |
+| Wire | 150 |
+| Conductive alloy | 60 kg |
+| Steel parts | 50 |
+| Electrical components | 30 |
+| Printed circuit boards | 8 |
+| Transformers | 2 |
+
+The assembly works has enough in its electrical stores and conveyor hall. Survey both with a settler trained in Survival. Send a staffed, fuelled vehicle to the loading bay. **Load parts and deliver to substation** takes just the missing parts available in surveyed sections. The vehicle waits at the substation after unloading. Send it back to the works for each new trip. With an empty vehicle this takes six 50-unit loads. Plan for refuelling.
+
+A vehicle parked at an operating Storage entrance can also collect missing parts from communal stock. Use **Deliver by vehicle** in the substation panel. For parts a worker can carry, select **Deliver carried materials**, or select the carrier and secondary-click the substation. Goods count only on arrival. Remaining cargo stays with the carrier.
+
+## Repair and claim
+
+Assign three different settlers through the substation panel. Each must have at least level 1 in their assigned skill. Mechanical, Metallurgy and Survival are all required. A crew can arrive before the materials. All three must be present and available together for 24 game hours of work. Travel, breaks and combat pause the clock. Progress and delivered supplies persist in saves.
+
+When repairs finish, click **Claim neighbourhood**. The flag changes from 1/2 to 2/2. Normal costs, research, access and terrain rules still apply. The substation is a claim objective and does not add electrical generation.
+
+## Office row
+
+The three-storey municipal office, six-storey courtyard headquarters and twelve-storey office tower have independent west and east survey points. Their initial stock totals are 100, 250 and 450 units. Changing damage or overgrowth does not replenish stock. Municipal foundations yield only bricks. The headquarters and tower foundations yield only concrete blocks.

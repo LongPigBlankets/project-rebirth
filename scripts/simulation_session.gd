@@ -148,6 +148,25 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 					"hp": b.hp=clampf(DataSchema.number(a.get("value")),0,Definitions.BUILDING_TYPES[b.kind].max_hp); ok=true
 		"focus_dig":
 			ok=_world.frontier.toggle_plot(int(a.get("plot",-1))) if a.get("toggle")==true else _world.frontier.focus_plot(int(a.get("plot",-1)))
+		"station_salvage":
+			id=int(a.get("ruin",-1))
+			if not _world.Frontier.SALVAGE_SITES.has(id) or cart.is_empty():
+				return _world.Frontier.Station.result(false,"Choose a salvage site and vehicle.")
+			var site:Dictionary=_world.Frontier.SALVAGE_SITES[id]
+			var surveyed:Array=_world.Frontier.Factory.surveys(site,_world.frontier)
+			if surveyed.is_empty() or not _world.Frontier.Factory.parked(site,_world,cart):
+				return _world.Frontier.Station.result(false,"Survey a section and park a staffed vehicle first.")
+			var bay:=_world.Frontier.Station.dock(_world.frontier.station)
+			if _world.navigation.get_id_path(Definitions.world_tile(_world.Carts.position(cart)),bay).is_empty():
+				return _world.Frontier.Station.result(false,"No route to the substation bay.")
+			var load_args:={"cart":cart.id,"section":surveyed[0],"all":true,"substation":true}
+			var loaded:=_world.Frontier.Factory.collect(site,_world,load_args,null,cart)
+			if not loaded.ok: return _world.Frontier.Station.result(false,"No missing parts available or vehicle full.")
+			return _world.Frontier.Station.dispatch(_world,cart)
+		"station_vehicle": return _world.Frontier.Station.dispatch(_world,cart)
+		"station_delivery": return _world.Frontier.Station.send(_world,s,-1)
+		"station_repair": return _world.Frontier.Station.send(_world,s,int(a.get("role",-2)))
+		"station_claim": return _world.Frontier.Station.claim(_world.frontier.station)
 		"ruin_overgrowth":
 			id = int(a.get("ruin",-1))
 			if _world.Frontier.supports_overgrowth(id) and id not in _world.frontier.omitted_houses and a.get("enabled") is bool:

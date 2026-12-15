@@ -30,8 +30,17 @@ const RUIN_SCENES := [
 	preload("res://assets/buildings/ruins/ruined_grocery.glb"),
 	preload("res://assets/buildings/ruins/ruined_supermarket.glb"),
 	preload("res://assets/buildings/ruins/ruined_hypermarket.glb"),
+	preload("res://assets/buildings/ruins/ruined_municipal_office.glb"),
+	preload("res://assets/buildings/ruins/ruined_headquarters.glb"),
+	preload("res://assets/buildings/ruins/ruined_office_tower.glb"),
 ]
 const DAMAGE_SCENES := {
+	25:[preload("res://assets/buildings/ruins/ruined_municipal_office_damaged.glb"),
+		preload("res://assets/buildings/ruins/ruined_municipal_office_foundation.glb")],
+	26:[preload("res://assets/buildings/ruins/ruined_headquarters_damaged.glb"),
+		preload("res://assets/buildings/ruins/ruined_headquarters_foundation.glb")],
+	27:[preload("res://assets/buildings/ruins/ruined_office_tower_damaged.glb"),
+		preload("res://assets/buildings/ruins/ruined_office_tower_foundation.glb")],
 	10:[preload("res://assets/buildings/ruins/ruined_machine_shop_damaged.glb"),
 		preload("res://assets/buildings/ruins/ruined_machine_shop_foundation.glb")],
 	11:[preload("res://assets/buildings/ruins/ruined_textile_mill_damaged.glb"),
@@ -70,6 +79,7 @@ var last_stock := {}
 const DETAIL_RANGES := {"near": Vector2(0,45), "medium": Vector2(45,110), "far": Vector2(110,0)}
 
 var view: WorldView
+var station:=preload("res://scripts/substation_view.gd").new()
 var ruin_salvage := {}
 var ruin_vegetation := {}
 var ruin_labels := {}
@@ -117,6 +127,8 @@ func build(owner_view: WorldView) -> void:
 	label(self,"EXCAVATION · HEMATITE AT 2m",Vector3(143,2,105))
 	view._collider(self,Vector3(10,0.1,10),Vector3(143,0,105),"excavation",0)
 	_build_ruins()
+	add_child(station)
+	station.build(self,RUIN_SCENES[Mill.ID])
 	update_live()
 
 func select_wings(center: Vector3, size: Vector2, depth: float, east := false) -> void:
@@ -344,6 +356,7 @@ func _update_wreck(id:int) -> void:
 	marker.text=site.name.to_upper()+" · "+status
 
 func update_live() -> void:
+	station.update_status(view.state.frontier.station)
 	for id in wreck_colliders: _update_wreck(id)
 	for id in view.state.Frontier.FACTORIES:
 		if ruin_labels.has(id): _update_factory(id,view.state.Frontier.FACTORIES[id])

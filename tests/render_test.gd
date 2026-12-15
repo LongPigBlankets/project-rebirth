@@ -39,7 +39,7 @@ func _run() -> void:
 	check(app.ui.size == Vector2(1920, 1080), "HUD uses the 1920 × 1080 design viewport in fullscreen")
 	check(app.top_bar.size.x < 960 and app.top_right.size.x < 960 and app.top_bar.position.x < 40 and app.top_right.get_global_rect().end.x > 1880, "Two corner clusters instead of a full-width top bar")
 	check(app.top_bar.is_ancestor_of(app.metrics) and app.top_bar.is_ancestor_of(app.food_stat) and app.top_bar.is_ancestor_of(app.water_stat) and app.top_bar.is_ancestor_of(app.needs_stat), "Top left: people, food, water and other needs")
-	check(app.top_right.is_ancestor_of(app.power_stat) and app.region_stat.text == "100%" and app.top_right.is_ancestor_of(app.loyalty_stat) and app.top_right.is_ancestor_of(app.menu_button), "Top right: power, region control (100%), loyalty and the menu")
+	check(app.top_right.is_ancestor_of(app.power_stat) and app.region_stat.text == "1/2" and app.top_right.is_ancestor_of(app.loyalty_stat) and app.top_right.is_ancestor_of(app.menu_button), "Top right: power, region control (home valley), loyalty and the menu")
 	check(not tree_contains_text(app.top_bar, "WOOD") and not tree_contains_text(app.top_bar, "FOOD"), "The corners name no goods")
 	check(not tree_contains_text(app.inspector, "PROTOTYPE RULES"), "Prototype rules block is removed")
 	await capture("01-overview")

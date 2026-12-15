@@ -187,6 +187,13 @@ static func tick(world) -> void:
 			if not s.path.is_empty() and driving_budget(world,s,0)<=0 and DataSchema.number(cart.get("fuel_metres"))<=0.0001:
 				s.activity="Out of fuel — deliver Fuels to cart"
 				s.working=false
+			if cart.mode=="substation":
+				var bay:Vector2i=world.Frontier.Station.dock(world.frontier.station)
+				if p.distance_to(Definitions.tile_center(bay))<1.5:
+					world.Frontier.Station.transfer(world,cart)
+					cart.mode="manual"
+				elif s.path.is_empty(): world.command_move(s,bay,false)
+				continue
 			if count(cart)>=capacity(cart): cart.mode="unload"
 			if cart.mode=="unload":
 				var target: Dictionary=world._delivery_target(s)

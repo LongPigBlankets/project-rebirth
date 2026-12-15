@@ -1,0 +1,193 @@
+extends SceneTree
+const Station=preload("res://scripts/substation.gd")
+const SAVE:="res://test-results/substation-test.json"
+var checks:=0
+var failures:=0
+func check(ok:bool,label:String):
+	checks+=1
+	if not ok:
+		failures+=1
+		push_error(label)
+
+func _init(): run.call_deferred()
+
+func run():
+	DirAccess.make_dir_recursive_absolute("res://test-results")
+	var w:=WorldState.new()
+	w.create_map(812)
+	w.needs_enabled=false
+	var session:=SimulationSession.new(w)
+	var st:=w.frontier.station
+	var bay:=Station.dock(st)
+	var plot:=Vector2i(-34,216)
+	print("Substation ",Station.area(st)," delivery bay ",bay)
+	check(not w.walkable(Station.area(st).position),"Site occupied")
+	check(w.walkable(bay),"Bay clear")
+	check(w.placement_error("storage",plot,0,-1,true).contains("claim"),"Permanent construction locked")
+	check(w.placement_error("tent",plot,0,-1,true)=="","Temporary camp")
+	check(w.placement_error("campfire",plot,0,-1,true)=="","Temporary fire")
+	check(Station.placement_error(st,"storage",Rect2i(-40,99,4,3)).contains("claim"),"Straddling boundary")
+	w.research.cheat_unlock_all=true
+	check(w.enclosure_error("steel_hall",Rect2i(plot,Vector2i(4,4)),true).contains("claim"),"Hall gate")
+	check(not session.submit("station_claim").ok,"No early claim")
+	check(not session.submit("station_repair",{"settler":w.settlers[4].id,"role":1}).ok,"No unskilled worker")
+	var courier:=w.settlers[5]
+	courier.position=Definitions.tile_center(bay+Vector2i.LEFT)
+	courier.carried_good="wire"
+	courier.carried_grade=2
+	courier.carried_amount=3
+	check(session.submit("station_delivery",{"settler":courier.id}).ok,"Manual delivery dispatched")
+	check(st.delivered.is_empty(),"No instant delivery")
+	w.Movement.advance(w,180)
+	w._tick()
+	check(st.delivered.get("wire")==3 and courier.carried_amount==0,"Grade 2 wire arrives")
+	var driver:=w.settlers[4]
+	var source:Vector2i=bay+Vector2i.LEFT*5
+	driver.position=Definitions.tile_center(source)
+	var cart:=w.Carts.create(w,source,"lorry")
+	cart.fuel_metres=1000.
+	check(w.Carts.assign_driver(w,cart,driver),"Staff lorry")
+	driver.path.clear()
+	driver.driving=true
+	w.stock.wire=300
+	check(not session.submit("station_vehicle",{"cart":cart.id}).ok and w.stock.wire==300,"No remote loading")
+	cart.cargo={"wire":50}
+	var dispatch:=session.submit("station_vehicle",{"cart":cart.id})
+	check(dispatch.ok,"Send a full vehicle")
+	w.Carts.tick(w)
+	check(cart.mode=="substation" and st.delivered.wire==3,"Full vehicle keeps the substation order")
+	check(session.save_to(SAVE)==OK and session.load_from(SAVE),"Reload dispatch")
+	w=session._world
+	st=w.frontier.station
+	cart=w.Carts.get_cart(w,int(cart.id))
+	check(cart.mode=="substation","Route saved")
+	for i in 20:
+		w.Movement.advance(w,15)
+		w.Carts.tick(w)
+		if cart.mode=="manual": break
+	check(cart.cargo.is_empty() and st.delivered.wire==53,"Lorry unloaded at bay")
+	cart.cargo={"wire":10,"wood":2}
+	check(Station.transfer(w,cart)==10 and cart.cargo=={"wood":2},"Unrelated goods kept")
+	var people:=[w.settlers[0],w.settlers[1],w.settlers[2]]
+	people[1].skills.metallurgy=1
+	for i in 3:
+		var p=people[i]
+		p.position=Definitions.tile_center(Station.work_tile(st,i)+Vector2i.DOWN)
+		check(session.submit("station_repair",{"settler":p.id,"role":i}).ok,"Assign "+Station.ROLES[i])
+		check(not session.submit("station_repair",{"settler":p.id,"role":i}).ok,"Duplicate refused")
+	w.Movement.advance(w,180)
+	w._tick()
+	check(st.seconds==0,"No work without parts")
+	for good in Station.BILL:
+		var left:=Station.missing(st,good)
+		while left>0:
+			cart.cargo={good:mini(50,left+1)}
+			var used:=Station.transfer(w,cart)
+			check(used==mini(50,left),"Capped delivery "+good)
+			if used<=0: break
+			left-=used
+		check(cart.cargo.get(good,0)==(0 if Station.BILL[good]==50 else 1),"Extra stock remains "+good)
+	check(Station.ready(st),"All materials on site")
+	w._tick()
+	check(st.seconds==Definitions.TICK,"All three crew working")
+	people[0].combat.engaged=true
+	Station.tick(w,3600)
+	check(st.seconds==Definitions.TICK,"Combat pauses repairs")
+	people[0].combat.engaged=false
+	people[1].need_task="sleep"
+	Station.tick(w,3600)
+	check(st.seconds==Definitions.TICK,"Break pauses repairs")
+	people[1].need_task=""
+	Station.tick(w,12*3600)
+	check(session.save_to(SAVE)==OK and session.load_from(SAVE),"Reload work in progress")
+	w=session._world
+	st=w.frontier.station
+	check(st.seconds==12*3600+Definitions.TICK and not st.claimed,"Crew hours persisted")
+	Station.tick(w,12*3600)
+	check(st.seconds==Station.DURATION and not st.claimed,"Complete but awaiting player")
+	check(w.placement_error("storage",plot,0,-1,true).contains("claim"),"Still locked")
+	check(session.submit("station_claim").ok and session.snapshot.frontier.station.claimed,"Explicit claim")
+	check(not session.submit("station_claim").ok,"No repeat claims")
+	check(w.place_building("storage",plot,0,true)!=null,"Permanent construction after claim")
+	check(session.save_to(SAVE)==OK and session.load_from(SAVE) and session.snapshot.frontier.station.claimed,"Claim persisted")
+	check(not Station.restore({"claimed":true,"seconds":999999}).claimed,"Incomplete save cannot grant ownership")
+	round_trips()
+	storage_trip()
+	print("SUBSTATION_TEST ",checks," checks, ",failures," failures")
+	quit(1 if failures else 0)
+
+
+func travel(w:WorldState,cart:Dictionary,tile:Vector2i) -> bool:
+	for step in 90:
+		if cart.fuel_metres<=.0001:
+			var helper:=w.settlers[9]
+			helper.position=w.Carts.position(cart)
+			helper.carried_good="fuels"
+			helper.carried_amount=1
+			check(w.Carts.assign_delivery(w,cart,helper),"Refuel a supply run")
+			w.Carts.tick(w)
+			helper.position=Definitions.tile_center(w.depot)
+		w.Movement.advance(w,15)
+		w.Carts.tick(w)
+		if w.Carts.position(cart).distance_to(Definitions.tile_center(tile))<.3 and cart.mode!="substation": return true
+	return false
+
+func round_trips():
+	var w:=WorldState.new()
+	w.create_map(812)
+	w.needs_enabled=false
+	var session:=SimulationSession.new(w)
+	var works:Dictionary=w.Frontier.FACTORIES[34]
+	var driver:=w.settlers[7]
+	var origin:Vector2i=w.Frontier.Factory.dock(works,{"vehicle_kind":"pickup"})
+	var cart:=w.Carts.create(w,origin,"pickup")
+	driver.position=Definitions.tile_center(origin)
+	cart.fuel_metres=1000.0
+	check(w.Carts.assign_driver(w,cart,driver),"Assign pickup at assembly plant")
+	driver.driving=true
+	driver.path.clear()
+	var order:={"ruin":34,"cart":cart.id}
+	check(not session.submit("station_salvage",order).ok,"No automatic survey")
+	var initial:=w.Frontier.Factory.total(w.frontier.store_34_stock)
+	w.frontier.store_34_surveyed.append("electrical_stores")
+	w.frontier.store_34_surveyed.append("conveyor_hall")
+	for trip in 6:
+		var sent:=session.submit("station_salvage",order)
+		check(sent.ok,"Dispatch %d %s"%[trip,sent.message])
+		if not sent.ok: return
+		check(w.Carts.count(cart)==50,"Full supply run %d"%trip)
+		check(travel(w,cart,Station.dock(w.frontier.station)),"Real drive to station %d"%trip)
+		check(w.Carts.count(cart)==0,"No unrelated stock loaded")
+		if trip<5:
+			check(w.Carts.order(w,cart,origin,true),"Return trip")
+			check(travel(w,cart,origin),"Real drive back %d"%trip)
+	check(Station.ready(w.frontier.station),"Six truckloads complete the bill")
+	check(initial-w.Frontier.Factory.total(w.frontier.store_34_stock)==300,"Exactly 300 deducted from works")
+	print("Six supply runs ",cart.distance_driven," metres")
+	check(cart.distance_driven>0 and cart.fuel_metres<1000,"Fuel is required on supply runs")
+
+
+func storage_trip():
+	var w:=WorldState.new()
+	w.research.cheat_unlock_all=true
+	var store:=w.place_building("storage",Vector2i(39,42),0,true)
+	check(store!=null,"Storage in home territory")
+	if store==null: return
+	var driver:=SettlerData.new()
+	driver.id=w.next_id
+	w.next_id+=1
+	driver.position=Definitions.tile_center(store.entrance_tile())
+	w.settlers.append(driver)
+	var cart:=w.Carts.create(w,store.entrance_tile(),"pickup")
+	check(w.Carts.assign_driver(w,cart,driver),"Staff storage pickup")
+	driver.path.clear()
+	driver.driving=true
+	w.stock.wire=43
+	w.stock["wire@2"]=12
+	w.stock.steel_parts=20
+	var session:=SimulationSession.new(w)
+	check(session.submit("station_vehicle",{"cart":cart.id}).ok,"Load directly at a Storage entrance")
+	check(w.stock.wire==0 and w.stock["wire@2"]==5 and w.stock.steel_parts==20,"Debit only loaded grades")
+	check(cart.cargo=={"wire":43,"wire@2":7},"Physical graded load")
+	check(w.frontier.station.delivered.is_empty(),"Nothing credited before travel")
+	check(w.relocate_building(store,Vector2i(-34,216),0).contains("claim"),"Relocation cannot bypass claim")

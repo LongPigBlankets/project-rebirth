@@ -1,4 +1,5 @@
 extends Node3D
+const Station=preload("res://scripts/substation.gd")
 const BridgeLayout = preload("res://scripts/bridge_layout.gd")
 
 const Accordion = preload("res://scripts/settler_accordion.gd")
@@ -393,7 +394,7 @@ func _context_order(screen: Vector2, force_move: bool = false) -> void:
 	if not force_move and not hit.is_empty():
 		var collider: Object = hit.collider
 		var category: String = str(collider.get_meta("category", ""))
-		if category in ["building", "resource", "ground_good", "cart", "ruin", "excavation"]:
+		if category in ["building", "resource", "ground_good", "cart", "ruin", "excavation", "substation"]:
 			target = {"kind": category, "id": int(collider.get_meta("entity_id", -1))}
 	var point: Variant = _ground_point(screen)
 	if not hit.is_empty() and hit.collider.has_meta("bridge_deck"):
@@ -404,6 +405,9 @@ func _context_order(screen: Vector2, force_move: bool = false) -> void:
 		var cart=state.Carts.get_cart(state,selected_id)
 		if point==null or cart.is_empty(): return
 		var tile=Definitions.world_tile(point)
+		if target.get("kind")=="substation":
+			message(_command("station_vehicle",{"cart":selected_id}).message)
+			return
 		if target.get("kind")=="building":
 			var building=state.get_building(int(target.id))
 			if not BridgeLayout.supports(building.kind): tile=building.entrance_tile()
@@ -422,6 +426,10 @@ func _context_order(screen: Vector2, force_move: bool = false) -> void:
 	if not target.is_empty():
 		if target.kind=="enemy":
 			if s!=null: message("Attacking." if _command("attack",{"settler":s.id,"enemy":int(target.id)}).ok else "Cannot attack this target.")
+			return
+		if target.kind=="substation":
+			if s!=null and s.carried_amount>0: message(_command("station_delivery",{"settler":s.id}).message)
+			else: _select("substation",0)
 			return
 		if target.kind=="cart":
 			if s!=null:
@@ -501,6 +509,13 @@ func _select(kind: String, id: int) -> void:
 			preload("res://scripts/defence_panel.gd").show_enemy(self,id)
 			for enemy in state.enemies:
 				if enemy.id==id: view.select_at(enemy.position,Vector2(1.3,1.3))
+		"substation":
+			view.select_at(Station.centre(state.frontier.station),Vector2(20,10))
+			_clear_inspector()
+			var panel:=preload("res://scripts/substation_panel.gd").new()
+			panel.name="Substation"
+			inspector.add_child(panel)
+			panel.build(self)
 		"cart", "ruin", "excavation":
 			var point=Vector3(143,0,105)
 			if kind=="cart": point=state.Carts.position(state.Carts.get_cart(state,id))
@@ -996,7 +1011,11 @@ func _create_ui() -> void:
 	top_right = _corner(true)
 	var state_row: HBoxContainer = top_right.get_child(0)
 	power_stat = _stat(state_row, "power", Callable())
-	region_stat = _stat(state_row, "region", Callable())
+	region_stat = _stat(state_row, "region", func():
+		camera_target=Station.centre(state.frontier.station)
+		distance=42.0
+		_update_camera()
+		_select("substation",0))
 	loyalty_stat = _stat(state_row, "loyalty", _show_settlers_panel)
 	menu_button = _stat(state_row, "menu", _open_menu)
 	menu_button.name = "MenuButton"
@@ -1147,7 +1166,7 @@ func _set_build_panel(open: bool) -> void:
 	build_panel.visible = open
 	founders_panel.visible = not open
 	if is_instance_valid(building_panel):
-		building_panel.visible=not open and selected_kind=="building"
+		building_panel.visible=not open and selected_kind in ["building","substation"]
 		if building_panel.visible: founders_panel.hide()
 	build_toggle.tooltip_text = "Close build · B" if open else "Build · B"
 	build_toggle.button_pressed = open
@@ -1208,9 +1227,11 @@ func _create_log_panel() -> void:
 
 func _clear_inspector() -> void:
 	if is_instance_valid(building_panel):
-		inspector=building_panel.content if selected_kind=="building" else settler_inspector
-		building_panel.visible=selected_kind=="building"
-		founders_panel.visible=selected_kind!="building"
+		var operations:=selected_kind in ["building","substation"]
+		inspector=building_panel.content if operations else settler_inspector
+		building_panel.priority_button.visible=selected_kind=="building"
+		building_panel.visible=operations
+		founders_panel.visible=not operations
 	skills_label=null
 	building_facts={}
 	settler_facts={}
@@ -1516,6 +1537,9 @@ func _refresh_live_details() -> void:
 		return
 	if live_details == null: return
 	preload("res://scripts/frontier_panel.gd").update_dig_grid(self)
+	if selected_kind=="substation":
+		inspector.get_node("Substation").refresh()
+		return
 	if selected_kind in ["cart","ruin","excavation"]:
 		preload("res://scripts/frontier_panel.gd").refresh(self,selected_kind,selected_id)
 		if selected_kind=="cart": view.selection.position=state.Carts.position(state.Carts.get_cart(state,selected_id))
@@ -1646,9 +1670,9 @@ func _refresh_summary() -> void:
 		electric += DataSchema.number(b.stats.get("electrical_kw")) if b.kind in Power.CONSUMERS else 0.0
 	power_stat.text = "%d kW" % int(round(shaft))
 	power_stat.tooltip_text = "Power · %.0f kW shaft · %.0f kW electric" % [shaft, electric]
-	# Region control has no rules yet: 100% until it does (owner, 11 December 2026).
-	region_stat.text = "100%"
-	region_stat.tooltip_text = "Region control"
+	var st:Dictionary=state.frontier.station
+	region_stat.text = "2/2" if st.claimed else "1/2"
+	region_stat.tooltip_text = "Regions held · Valley and Southwest" if st.claimed else ("Claim the southwest neighbourhood" if st.seconds>=Station.DURATION else "Valley held · Locate the southwest substation")
 	loyalty_stat.text = "%d%%" % int(round(100.0 * loyalty / maxi(1, people)))
 	loyalty_stat.tooltip_text = "Loyalty · settlers' average"
 	pause_button.icon = HudIcons.icon("play" if speed == 0 else "pause")

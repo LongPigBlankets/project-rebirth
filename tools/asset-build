@@ -182,9 +182,10 @@ PREVIEW[_name] = {"kinds": [], "tests": ["ruined_textile_mill_test"]}
 
 # Rebuild both additional damage levels alongside each new shell. The original
 # machine shop and mill retain their bespoke builders and salvage nodes.
+_offices = ("municipal_office", "headquarters", "office_tower")
 _markets = ("grocery", "supermarket", "hypermarket")
 _chemical_sites = ("chemical_store","solvent_plant","tank_farm")
-for _site in ("machine_shop", "textile_mill", "bottling_plant", "foundry", "assembly_works", "refinery", "apartment", "tower", "garden_tower", *_chemical_sites, *_markets):
+for _site in ("machine_shop", "textile_mill", "bottling_plant", "foundry", "assembly_works", "refinery", "apartment", "tower", "garden_tower", *_chemical_sites, *_markets, *_offices):
     _old = _site in ("machine_shop", "textile_mill")
     _name = "ruined_" + _site + ("_damaged" if _old else "")
     INSTALLS[_name] = {"ruined_" + _site + suffix + ext: folder + "/ruins/ruined_" + _site + suffix + ext
@@ -210,6 +211,7 @@ for _site in ("machine_shop", "textile_mill", "bottling_plant", "foundry", "asse
                 texture = f"{prefix}_{surface}_{layer}.png"
                 INSTALLS[_name][texture] = "assets/buildings/ruins/" + texture
     _builder = f"ruined_{_site}.py" if _site in ("refinery", "apartment") else "factory_ruins.py"
+    if _site in _offices: _builder = "offices.py"
     if _site in _markets: _builder = "supermarkets.py"
     if _site in ("tower", "garden_tower"): _builder = "apartment_towers.py"
     EXAMPLES[_name] = ("chemical_ruins.py" if _site in _chemical_sites else _builder, _name, list(INSTALLS[_name]))

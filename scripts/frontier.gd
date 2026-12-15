@@ -71,6 +71,8 @@ const VALLEY_RUINS := {
 static var RUINS:Dictionary=District.lots(VALLEY_RUINS)
 static var FACTORIES:Dictionary=District.sections(VALLEY_FACTORIES,RUINS)
 static var SALVAGE_SITES:Dictionary=District.salvage_sites(FACTORIES,RUINS)
+const Station=preload("res://scripts/substation.gd")
+var station:=Station.fresh()
 var wrecks:Dictionary={}
 
 # If an old settlement cannot fit the works or the hangar's new site, the
@@ -185,6 +187,12 @@ var store_35_stock:Dictionary={}
 var store_35_surveyed:Array[String]=[]
 var store_36_stock:Dictionary={}
 var store_36_surveyed:Array[String]=[]
+var office_80_stock:Dictionary={}
+var office_80_surveyed:Array[String]=[]
+var office_81_stock:Dictionary={}
+var office_81_surveyed:Array[String]=[]
+var office_82_stock:Dictionary={}
+var office_82_surveyed:Array[String]=[]
 
 func _init() -> void:
 	for id in FACTORIES:
@@ -405,6 +413,7 @@ func tick(world) -> void:
 func to_dict() -> Dictionary:
 	var data := {"depths":depths,"hematite_mined":hematite_mined,"focused_plots":focused_plots,"focused_plot":focused_plot,"ruin_recovered":ruin_recovered,"recovered_houses":recovered_houses,"omitted_houses":omitted_houses,"ruin_count":RUINS.size(),"factory_damage":factory_damage,"foundation_bricks":foundation_bricks,"refugees_arrived":refugees_arrived,"carts":carts}
 	data["ruin_overgrowth"]=ruin_overgrowth
+	data["station"]=station
 	data["wrecks"]=wrecks
 	for site in FACTORIES.values():
 		data[site.inventory]=self[site.inventory]
@@ -413,6 +422,7 @@ func to_dict() -> Dictionary:
 
 func restore(value: Variant) -> void:
 	var d:=DataSchema.dictionary(value)
+	station=Station.restore(d.get("station"))
 	focused_plots.clear()
 	if d.get("focused_plots") is Array:
 		for value_index in d.focused_plots:
@@ -471,7 +481,7 @@ func restore(value: Variant) -> void:
 		if p.size()!=3: p=[0,0,0]
 		var site:=DataSchema.vector2i_value(entry.get("site"))
 		var mode:=DataSchema.string_value(entry.get("mode"),"manual")
-		if mode not in ["site","manual","unload"]: mode="manual"
+		if mode not in ["site","manual","unload","substation"]: mode="manual"
 		var cargo: Dictionary={}
 		var capacity:=50
 		for good in DataSchema.dictionary(entry.get("cargo")):

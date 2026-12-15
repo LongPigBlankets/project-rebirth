@@ -5,7 +5,7 @@ const LANES := [1,2,4,6]
 const ORIGIN:=Vector2i(-125,130)
 const RUNS := [
 	Vector4i(0,44,120,6),Vector4i(76,-2,-120,4),
-	Vector4i(76,-6,38,2),Vector4i(110,-30,-24,2),
+	Vector4i(32,0,44,1),Vector4i(76,-6,38,2),Vector4i(110,-30,-24,2),
 	Vector4i(32,0,-118,2),Vector4i(0,12,76,2),
 	Vector4i(0,68,76,2),Vector4i(0,86,76,1),
 	Vector4i(84,80,36,2),Vector4i(0,111,120,2),
