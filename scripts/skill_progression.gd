@@ -88,6 +88,6 @@ static func describe(s) -> String:
 			var mode: String=s.practice_mode.get(domain,"solo")
 			var target: float=HOURS.get(mode,480.0)
 			lines.append("%s · L0 · %.1f / %.0f credited h (%s)"%[str(domain).capitalize(),progress(s,domain)*target,target,mode])
-	lines.append("Solo 480h · peers 360h · mentor 180h.\nOnly active colleagues within 10m count. Mixed work retains proportional credit.")
-	lines.append("Metallurgy: advanced furnace recipes.\nSurvival: recover ruins. Exploration: reveal caches.\nWeaponry: doubles weapon and unarmed damage.\nMedical: 30 HP/hour treatment instead of 10.")
 	return "\n".join(lines)
+## How skills are learnt and what they unlock: for the inspector's ⓘ, not its visible text.
+const NOTES:="Skills: solo 480h · peers 360h · mentor 180h. Only active colleagues within 10m count. Mixed work retains proportional credit. Metallurgy: advanced furnace recipes. Survival: recover ruins. Exploration: reveal caches. Weaponry: doubles weapon and unarmed damage. Medical: 30 HP/hour treatment instead of 10."

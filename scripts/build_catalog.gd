@@ -3,6 +3,7 @@ extends VBoxContainer
 ## section lists its buildings, and may list hall kits (data/catalog/enclosures.json) as
 ## "enclosures", drawn by dragging a rectangle (main.gd).
 const Catalog=preload("res://scripts/data/catalog.gd")
+const GoodsButton=preload("res://scripts/goods_tooltip_button.gd")
 var sections: Dictionary={}
 var place_buttons: Dictionary={}
 ## Hall kit -> its button, and the poster's button (a section with "posters": true).
@@ -29,14 +30,14 @@ static func grouped_buildings() -> Dictionary:
 		for kind in Definitions.BUILDINGS:
 			if not assigned.has(kind) and Definitions.BUILDING_TYPES[kind].get("placeable",true): result[fallback].append(kind)
 	return result
-## Amounts of goods, fractions kept ("1 Brick + 0.5 Iron").
-static func rates(amounts: Dictionary) -> String:
-	var parts:=PackedStringArray()
+## Goods are named only on hover: costs show in the hover panel as icons (scripts/good_icons.gd).
+static func known(amounts: Dictionary) -> Dictionary:
+	var result: Dictionary={}
 	for good in amounts:
-		if Definitions.GOODS.has(good): parts.append("%s %s"%[str(snappedf(float(amounts[good]),0.01)),Definitions.GOODS[good].name])
-	return " + ".join(parts)
+		if Definitions.GOODS.has(good): result[good]=amounts[good]
+	return result
 func compact_button(text: String) -> Button:
-	var button:=Button.new()
+	var button:=GoodsButton.new()
 	button.text=text
 	button.custom_minimum_size.y=34
 	button.focus_mode=Control.FOCUS_NONE
@@ -110,14 +111,15 @@ func populate(ui) -> void:
 			var kit: Dictionary=preload("res://scripts/enclosures.gd").kit(kind)
 			var raise:=compact_button(str(kit.get("name",kind)))
 			raise.name=kind
-			raise.tooltip_text="%s\n%s\nCost: %s per 2 m of wall, %s per roofed tile (a 6 × 6 hall: %s), from Storage and carried loads\nDrag a rectangle %d to %d tiles a side · right-click cancels"%[kit.get("name",kind),kit.get("description",""),rates(kit.get("wall_cost",{})),rates(kit.get("roof_cost",{})),preload("res://scripts/construction.gd").describe(preload("res://scripts/enclosures.gd").cost(kind,Rect2i(0,0,6,6))),int(kit.get("min_side",3)),int(kit.get("max_side",24))]
+			raise.tooltip_text="%s\n%d–%d tiles a side"%[kit.get("name",kind),int(kit.get("min_side",3)),int(kit.get("max_side",24))]
+			raise.goods_lines=[["Per 2 m of wall",known(kit.get("wall_cost",{}))],["Per roofed tile",known(kit.get("roof_cost",{}))],["A 6 × 6 hall",preload("res://scripts/enclosures.gd").cost(kind,Rect2i(0,0,6,6))]]
 			raise.pressed.connect(ui._begin_enclosure.bind(kind))
 			content.add_child(raise)
 			enclosure_buttons[kind]=raise
 		if posters:
 			poster_button=compact_button("Poster")
 			poster_button.name="Poster"
-			poster_button.tooltip_text="Poster\nA 2 × 2-tile board for a hall's roof or one of its walls, showing what the hall makes (Iron, Steel…).\nFree · point at a hall and click to hang it · right-click cancels"
+			poster_button.tooltip_text="Poster\n2 × 2 tiles · on a hall's roof or wall · free"
 			poster_button.pressed.connect(ui._begin_poster)
 			content.add_child(poster_button)
 		if groups[id].is_empty() and kits.is_empty() and not posters:
@@ -127,7 +129,8 @@ func populate(ui) -> void:
 			var definition: Dictionary=Definitions.BUILDINGS[kind]
 			var place:=compact_button(definition.name)
 			place.name=kind
-			place.tooltip_text="%s\n%d × %d tiles · %d worker slots\n%s\nClick to place · R rotates · right-click cancels"%[definition.name,definition.size.x,definition.size.y,definition.workers,definition.description+"\nCost: "+preload("res://scripts/construction.gd").description(kind)+" (Storage + carried loads)\nBuild: %.0f hours with 2 builders"%(preload("res://scripts/construction.gd").duration(kind)/3600.0)]
+			place.tooltip_text="%s\n%d × %d tiles · %d workers · %.0f h to build"%[definition.name,definition.size.x,definition.size.y,definition.workers,preload("res://scripts/construction.gd").duration(kind)/3600.0]
+			place.goods_lines=[["Cost",preload("res://scripts/construction.gd").cost(kind)]]
 			place.pressed.connect(ui._begin_build.bind(kind))
 			content.add_child(place)
 			place_buttons[kind]=place

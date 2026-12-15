@@ -95,49 +95,51 @@ static func port_markers(view,parent,b,origin: Vector3,valid: bool=true) -> void
 		label.billboard=BaseMaterial3D.BILLBOARD_ENABLED; label.position=point+Vector3.UP*0.65; parent.add_child(label)
 static func controls(ui,b) -> void:
 	if b.kind=="boiler":
-		ui._paragraph(ui.inspector,"West entry face: fuel IN + raised steam OUT · South: water IN · North: hot water OUT. Rotate with R. Select one product and fuel in the recipe menu. Inputs/hot water still use settlement storage; automatic pipe transfer and steam consumers are not implemented yet.")
-		ui._paragraph(ui.inspector,"Steam is kept in the boiler buffer (8 kg maximum), not carried by settlers. A full buffer stops steam production without consuming more fuel. See Resources → Steam for the live quantity.")
+		ui._hint(ui.inspector,"West entry face: fuel IN + raised steam OUT · South: water IN · North: hot water OUT. Rotate with R. Select one product and fuel in the recipe menu. Inputs/hot water still use settlement storage; automatic pipe transfer and steam consumers are not implemented yet.")
+		ui._hint(ui.inspector,"Steam is kept in the boiler buffer (8 kg maximum), not carried by settlers. A full buffer stops steam production without consuming more fuel. See Resources → Steam for the live quantity.")
 		return
 	if b.kind in ["condenser", "coolant_valve"]:
-		ui._paragraph(ui.inspector,"Rotate with R when placing; matching ports flash green. Construction needs two builders for 48 hours.")
+		ui._hint(ui.inspector,"Rotate with R when placing; matching ports flash green. Construction needs two builders for 48 hours.")
 		return
 	if b.kind in preload("res://scripts/retort_factory.gd").RETORTS:
-		ui._paragraph(ui.inspector,"%s · processing not configured yet. The east gas outlet is 45 cm above ground and joins a Condenser; rotate with R when placing. It does not produce or consume goods until a recipe is defined. This building doesn't need workers in this prototype; construction still needs two builders."%Definitions.BUILDINGS[b.kind].name)
+		ui._hint(ui.inspector,"%s · processing not configured yet. The east gas outlet is 45 cm above ground and joins a Condenser; rotate with R when placing. It does not produce or consume goods until a recipe is defined. This building doesn't need workers in this prototype; construction still needs two builders."%Definitions.BUILDINGS[b.kind].name)
 		return
 	if preload("res://scripts/module_routes.gd").prototype(b.kind):
-		ui._paragraph(ui.inspector,"%s · processing not configured yet. Ports: %s. Rotate with R when placing; matching ports flash green. It does not produce or consume goods until a recipe is defined. This building doesn't need workers. Construction needs two builders for 48 hours; cost and research are provisional."%[Definitions.BUILDINGS[b.kind].name,preload("res://scripts/module_routes.gd").port_summary(b.kind)])
+		ui._hint(ui.inspector,"%s · processing not configured yet. Ports: %s. Rotate with R when placing; matching ports flash green. It does not produce or consume goods until a recipe is defined. This building doesn't need workers. Construction needs two builders for 48 hours; cost and research are provisional."%[Definitions.BUILDINGS[b.kind].name,preload("res://scripts/module_routes.gd").port_summary(b.kind)])
 		return
 	if b.kind in preload("res://scripts/power_factory.gd").BURNERS:
-		ui._paragraph(ui.inspector,"%s · processing not configured yet. Fuel gas enters on the north edge at 45 cm and combustion air or oxygen beside it at 1.05 m; the square east heat outlet sits at 1.05 m and joins a Process Chamber. Rotate with R when placing. It does not produce or consume goods until a recipe is defined. This building doesn't need workers in this prototype; construction still needs two builders."%Definitions.BUILDINGS[b.kind].name)
+		ui._hint(ui.inspector,"%s · processing not configured yet. Fuel gas enters on the north edge at 45 cm and combustion air or oxygen beside it at 1.05 m; the square east heat outlet sits at 1.05 m and joins a Process Chamber. Rotate with R when placing. It does not produce or consume goods until a recipe is defined. This building doesn't need workers in this prototype; construction still needs two builders."%Definitions.BUILDINGS[b.kind].name)
 		return
 	if b.kind in preload("res://scripts/power_factory.gd").CHAMBERS:
-		ui._paragraph(ui.inspector,"%s · processing not configured yet. Iron, heat, carbon and air meet the same edges as the Process Chamber, so a rung drops into an existing line, and the south molten outlet stays at 80 cm. Rotate with R when placing. It does not produce or consume goods until a recipe is defined. This building doesn't need workers in this prototype; construction still needs two builders."%Definitions.BUILDINGS[b.kind].name)
+		ui._hint(ui.inspector,"%s · processing not configured yet. Iron, heat, carbon and air meet the same edges as the Process Chamber, so a rung drops into an existing line, and the south molten outlet stays at 80 cm. Rotate with R when placing. It does not produce or consume goods until a recipe is defined. This building doesn't need workers in this prototype; construction still needs two builders."%Definitions.BUILDINGS[b.kind].name)
 		return
 	if b.kind in preload("res://scripts/power_factory.gd").LANCES:
-		ui._paragraph(ui.inspector,"%s · processing not configured yet. The west lance outlet sits at 1.05 m and docks with a Process Chamber's east air inlet; blast air arrives from the east and carbon powder from the north at 1.2 m. Rotate with R when placing. It does not produce or consume goods until a recipe is defined. This building doesn't need workers in this prototype; construction still needs two builders."%Definitions.BUILDINGS[b.kind].name)
+		ui._hint(ui.inspector,"%s · processing not configured yet. The west lance outlet sits at 1.05 m and docks with a Process Chamber's east air inlet; blast air arrives from the east and carbon powder from the north at 1.2 m. Rotate with R when placing. It does not produce or consume goods until a recipe is defined. This building doesn't need workers in this prototype; construction still needs two builders."%Definitions.BUILDINGS[b.kind].name)
 		return
 	if b.kind in preload("res://scripts/power_network.gd").KINDS:
-		ui._paragraph(ui.inspector,"This building doesn't need workers. Gold ports carry shaft power, and shaft pieces work in either direction; yellow ports output electricity. Match opposite-facing ports; green flashes confirm alignment. Everything joined by shafts shares one pool of power: wheels add up and generators split it. Continuous recipe quantities are MWh per game-hour, not stored goods.")
+		ui._paragraph(ui.inspector,"This building doesn't need workers")
+		ui._hint(ui.inspector,"Gold ports carry shaft power, and shaft pieces work in either direction; yellow ports output electricity. Match opposite-facing ports; green flashes confirm alignment. Everything joined by shafts shares one pool of power: wheels add up and generators split it. Continuous recipe quantities are MWh per game-hour, not stored goods.")
 		return
 	if b.kind=="furnace":
-		ui._paragraph(ui.inspector,"One east air intake connects only to Ventilation. Green flashing ports confirm alignment. The charging hopper, fuel hearth and tap runner are integrated parts, not extra module sockets. Ventilation airflow is reported; this asset pass does not change recipe speed or require a blower.")
+		ui._hint(ui.inspector,"One east air intake connects only to Ventilation. Green flashing ports confirm alignment. The charging hopper, fuel hearth and tap runner are integrated parts, not extra module sockets. Ventilation airflow is reported; this asset pass does not change recipe speed or require a blower.")
 		return
 	if not Modules.is_connectable(b): return
-	ui._paragraph(ui.inspector,"This building doesn't need workers" if b.worker_capacity()==0 else "Requires 1 worker present. A second adds 25% throughput, adjusted for health and skills. Green flashing ports confirm a matching input/output connection.")
-	if not Definitions.BUILDING_TYPES[b.kind].get("port_areas",[]).is_empty(): ui._paragraph(ui.inspector,"Each connector-bank stub is a separate connection for a routed pipe, belt or chute. Rotate with R while placing.")
-	else: ui._paragraph(ui.inspector,"Ports connect automatically when matching edge squares touch and face one another. Orange: heat · tan: carbon · blue: air. Rotate with R while placing.")
+	if b.worker_capacity()==0: ui._paragraph(ui.inspector,"This building doesn't need workers")
+	else: ui._hint(ui.inspector,"Requires 1 worker present. A second adds 25% throughput, adjusted for health and skills. Green flashing ports confirm a matching input/output connection.")
+	if not Definitions.BUILDING_TYPES[b.kind].get("port_areas",[]).is_empty(): ui._hint(ui.inspector,"Each connector-bank stub is a separate connection for a routed pipe, belt or chute. Rotate with R while placing.")
+	else: ui._hint(ui.inspector,"Ports connect automatically when matching edge squares touch and face one another. Orange: heat · tan: carbon · blue: air. Rotate with R while placing.")
 	if b.kind=="rudimentary_ventilation":
-		ui._paragraph(ui.inspector,"North exhaust outlet → Rudimentary Exhaust or Exhaust Chimneys. Optional: without a connected, available tower it vents locally, preserving existing compounds. The tower does not filter pollution or grant a speed bonus.")
+		ui._hint(ui.inspector,"North exhaust outlet → Rudimentary Exhaust or Exhaust Chimneys. Optional: without a connected, available tower it vents locally, preserving existing compounds. The tower does not filter pollution or grant a speed bonus.")
 		var installed: bool=DataSchema.number(b.inventory_buffers.get("car_engine"))>=1
 		ui._button(ui.inspector,"Remove Car Engine" if installed else "Install Car Engine · replaces 6 crank workers",func():
 			var result: Dictionary=ui._command("ventilation_engine",{"building":b.id,"install":not installed})
 			ui.message("Ventilation engine updated." if result.ok else "Deliver a Car Engine to Storage first.")
 			ui._show_building.call_deferred(ui.state.get_building(b.id)))
-		ui._paragraph(ui.inspector,"Manual: one worker required; a second adds 25% airflow. Engine supplies 6 airflow without workers. Airflow limits chamber speed; it does not multiply the chamber's worker bonus. Engine running fuel is not charged in this first implementation.")
+		ui._hint(ui.inspector,"Manual: one worker required; a second adds 25% airflow. Engine supplies 6 airflow without workers. Airflow limits chamber speed; it does not multiply the chamber's worker bonus. Engine running fuel is not charged in this first implementation.")
 	if b.kind=="process_chamber":
-		ui._paragraph(ui.inspector,"Iron comes from storage. Heat and Carbon come only from connected module buffers. Either Coal or Charcoal can supply both source modules. Refine Iron G2 at a Basic Furnace.")
-		ui._paragraph(ui.inspector,"Exhaust leaves through the chamber's built-in open flue. No additional exhaust connection is required; the separate air inlet still needs Ventilation.")
-	if b.kind in ["heat_source","carbon_feeder"]: ui._paragraph(ui.inspector,"Choose Coal or Charcoal in the recipe dropdown. Output stays inside the building and transfers only through matching module connections. No hauling, pipes or conveyor belts.")
-	if b.kind in ["casting_mould","cooling"]: ui._paragraph(ui.inspector,"One worker processes the incoming steel grade; a second adds 25% speed. Cooling releases finished steel at its out-port for hauling.")
-	if b.kind=="cooling": ui._paragraph(ui.inspector,"Spray cooling reserves Water from Storage alongside each batch of Hot Cast Steel; quantities are shown in the recipe row. Deliver pumped Water to Storage first. Without Water the batch waits; paused or unstaffed work stops the spray and pump. The narrow conveyor retains its existing placement footprint for saved compounds.")
-	if b.kind in ["exhaust_tower","exhaust_chimneys"]: ui._paragraph(ui.inspector,"One south intake connects exclusively to Ventilation at 3.2m height. Its three stacks can vent Smoke, Steam and Other exhausts supplied by that ventilation system. Capacity: 12 nominal duct-load units/hour at full condition. No workers, fuel or electricity. This is an outlet, not a scrubber: pollutants are not removed. Unconnected or excess exhaust vents locally. Future electric ventilation bonuses are separate upgrades.")
+		ui._hint(ui.inspector,"Iron comes from storage. Heat and Carbon come only from connected module buffers. Either Coal or Charcoal can supply both source modules. Refine Iron G2 at a Basic Furnace.")
+		ui._hint(ui.inspector,"Exhaust leaves through the chamber's built-in open flue. No additional exhaust connection is required; the separate air inlet still needs Ventilation.")
+	if b.kind in ["heat_source","carbon_feeder"]: ui._hint(ui.inspector,"Choose Coal or Charcoal in the recipe dropdown. Output stays inside the building and transfers only through matching module connections. No hauling, pipes or conveyor belts.")
+	if b.kind in ["casting_mould","cooling"]: ui._hint(ui.inspector,"One worker processes the incoming steel grade; a second adds 25% speed. Cooling releases finished steel at its out-port for hauling.")
+	if b.kind=="cooling": ui._hint(ui.inspector,"Spray cooling reserves Water from Storage alongside each batch of Hot Cast Steel; quantities are shown in the recipe row. Deliver pumped Water to Storage first. Without Water the batch waits; paused or unstaffed work stops the spray and pump. The narrow conveyor retains its existing placement footprint for saved compounds.")
+	if b.kind in ["exhaust_tower","exhaust_chimneys"]: ui._hint(ui.inspector,"One south intake connects exclusively to Ventilation at 3.2m height. Its three stacks can vent Smoke, Steam and Other exhausts supplied by that ventilation system. Capacity: 12 nominal duct-load units/hour at full condition. No workers, fuel or electricity. This is an outlet, not a scrubber: pollutants are not removed. Unconnected or excess exhaust vents locally. Future electric ventilation bonuses are separate upgrades.")

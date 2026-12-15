@@ -38,7 +38,7 @@ func run() -> void:
 	app._sync_snapshot()
 	app.view.update_people()
 	app._refresh_live_details()
-	expect(app.live_details.text.contains("Carrying  3 / 3 iron"),"Selected settler shows the cheat cargo and correct capacity")
+	expect(app.settler_facts.carry.tooltip_text.contains("Carrying 3 / 3"),"Selected settler shows the cheat cargo and correct capacity")
 	expect(app.carry_goods_control.get_item_metadata(app.carry_goods_control.selected)=="iron","Existing inspector updates its goods dropdown after pickup")
 	expect(app.view.people_nodes[s.id].get_node("CarryVisual").visible,"Previously unsupported cheat cargo renders in settler hands")
 	expect(app.state.goods_report.iron.quantity==5 and app.state.goods_report.iron.produced==0,"Resource browser counts total grant without production")

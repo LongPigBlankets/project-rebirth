@@ -76,6 +76,8 @@ var build_kind: String = ""
 var build_rotation: int = 0
 var last_preview: String = ""
 const Enclosures = preload("res://scripts/enclosures.gd")
+## Goods show as 60 px icons, named only on hover (owner, 10 December 2026).
+const Icons = preload("res://scripts/good_icons.gd")
 ## Drawing a hall (enclosures.gd): its kind, and the corner tile the drag began on.
 var enclosure_kind: String = ""
 var enclosure_anchor: Variant = null
@@ -91,7 +93,6 @@ var inspector: VBoxContainer
 var roster: Accordion
 var goods_graph: GoodsGraph
 var research_panel: ResearchPanel
-var stock_label: Label
 var food_button: Button
 var food_popup: PanelContainer
 var metrics: Button
@@ -101,6 +102,22 @@ var build_hint: Label
 var live_details: Label
 var recipe_row: HBoxContainer
 var top_bar: PanelContainer
+## The top-right cluster, and the corner figures (owner, 11 December 2026).
+var top_right: PanelContainer
+var food_stat: Button
+var water_stat: Button
+var needs_stat: Button
+var power_stat: Button
+var region_stat: Button
+var loyalty_stat: Button
+var pause_button: Button
+## The selected building's fact chips: icon, figure, meaning on hover (staff, build, beds, size, power).
+var building_facts: Dictionary = {}
+## The selected settler's fact chips (food, water, sleep, warmth, carrying, work, walking).
+var settler_facts: Dictionary = {}
+const HudIcons = preload("res://scripts/hud_icons.gd")
+const Power = preload("res://scripts/power_network.gd")
+const AMBER = Color("e5b66a")
 var happy_slider: HSlider
 var health_slider: HSlider
 var access_sliders: Dictionary = {}
@@ -160,7 +177,6 @@ func _ready() -> void:
 	_refresh_roster()
 	_refresh_summary()
 	_show_overview()
-	message("Welcome to the valley. Place a communal tent to begin.")
 	if "--smoke-test" in OS.get_cmdline_user_args():
 		_smoke_test.call_deferred()
 
@@ -246,7 +262,7 @@ func _input(event: InputEvent) -> void:
 	if food_popup!=null and food_popup.visible:
 		if event is InputEventMouseButton and event.pressed:
 			var point=ui.get_global_mouse_position()
-			if not food_popup.get_global_rect().has_point(point) and not food_button.get_global_rect().has_point(point) and not stock_label.get_global_rect().has_point(point): food_popup.hide()
+			if not food_popup.get_global_rect().has_point(point) and not food_button.get_global_rect().has_point(point): food_popup.hide()
 		elif event is InputEventKey and event.pressed and event.physical_keycode==KEY_ESCAPE:
 			food_popup.hide()
 			get_viewport().set_input_as_handled()
@@ -524,9 +540,9 @@ func _select(kind: String, id: int) -> void:
 			view.select_at(Definitions.tile_center(pile.cell),Vector2(1.4,1.4))
 			_clear_inspector()
 			_label(inspector,"LOOSE GOODS",13,GOLD)
-			_label(inspector,str(pile.good).capitalize(),20)
+			inspector.add_child(Icons.term(str(pile.good)))
 			live_details=_label(inspector,"",14,MUTED)
-			_paragraph(inspector,"Select a settler, then secondary-click this pile to pick it up and wait. Secondary-click Storage to deliver carried goods.")
+			_hint(inspector,"Select a settler, then secondary-click this pile to pick it up and wait. Secondary-click Storage to deliver carried goods.")
 			_refresh_live_details()
 
 func _selected_settler() :
@@ -578,7 +594,7 @@ func _cancel_build() -> void:
 	last_preview = ""
 	view.preview.visible = false
 	if build_hint != null:
-		build_hint.text = "Construction · storage + carried materials · 1 tile = 2 m"
+		build_hint.text = ""
 
 func _begin_build(kind: String) -> void:
 	view.show_access_markers()
@@ -588,7 +604,6 @@ func _begin_build(kind: String) -> void:
 	build_kind = kind
 	build_rotation = 0
 	last_preview = ""
-	message("Place %s on clear land. R rotates the entrance." % Definitions.BUILDINGS[kind].name)
 
 func _focus_selected() -> void:
 	var s = _selected_settler()
@@ -631,7 +646,7 @@ func _update_enclosure_preview(screen: Vector2) -> void:
 		if hover == last_preview: return
 		last_preview = hover
 		view.show_enclosure_preview(Rect2i(tile, Vector2i.ONE), [], [], true)
-		build_hint.text = "%s · press on a corner and drag to the opposite one · right-click cancels" % kit.get("name", "Hall")
+		build_hint.text = "%s · drag from corner to corner" % kit.get("name", "Hall")
 		return
 	var r: Rect2i = _drag_rect(enclosure_anchor, tile)
 	var error: String = state.enclosure_error(enclosure_kind, r)
@@ -667,7 +682,7 @@ func _show_enclosure(hall: Dictionary) -> void:
 	var kit: Dictionary = Enclosures.kit(hall.kind)
 	_label(inspector, "HALL  /  %03d" % int(hall.id), 13, GOLD)
 	_label(inspector, str(hall.name), 20)
-	_paragraph(inspector, str(kit.get("description", "")), CREAM)
+	_hint(inspector, str(kit.get("description", "")))
 	_paragraph(inspector, "%d × %d tiles (%d × %d m) · %d doors · eaves %.1f m" % [r.size.x, r.size.y, r.size.x * 2, r.size.y * 2, hall.doors.size(), float(kit.get("eave_height", 5.6))])
 	var sheltered := PackedStringArray()
 	for b in state.buildings:
@@ -676,17 +691,20 @@ func _show_enclosure(hall: Dictionary) -> void:
 	var through := PackedStringArray()
 	for o in Enclosures.openings(state, r): through.append(str(o.transport).capitalize())
 	if not through.is_empty(): _paragraph(inspector, "Openings in the walls for: " + ", ".join(through))
-	var cost: String = preload("res://scripts/construction.gd").describe(Enclosures.cost(hall.kind, r))
-	_paragraph(inspector, "Cost: " + cost + (" · refunded in full when taken down" if hall.get("paid", false) else " · raised free, so nothing is refunded"))
-	_paragraph(inspector, "Its roof lifts away while it, or anything inside, is selected. Untick Show roofs in the view menu (the eye, bottom left), or press H, to open every hall.")
+	_goods_line("Cost", Enclosures.cost(hall.kind, r))
+	_hint(inspector, "Refunded in full when taken down." if hall.get("paid", false) else "Raised free, so nothing is refunded.")
+	_hint(inspector, "Its roof lifts away while it, or anything inside, is selected. Untick Show roofs in the view menu (the eye, bottom left), or press H, to open every hall.")
 	_label(inspector, "POSTERS", 13, GOLD)
-	var text: String = Enclosures.poster_text(state, hall).replace("\n", " · ")
+	var made: Array = Enclosures.products(state, hall).slice(0, 3)
 	var posters: Array = hall.get("posters", [])
-	if posters.is_empty(): _paragraph(inspector, "None yet. A poster is a 2 × 2-tile board for the roof or a wall that shows what the hall makes.")
+	if posters.is_empty():
+		_paragraph(inspector, "None yet.")
+		_hint(inspector, "A poster is a 2 × 2-tile board for the roof or a wall that shows what the hall makes.")
 	for i in range(posters.size()):
 		var row := _row(inspector)
-		var place := _label(row, "%s · %s" % [Enclosures.poster_place(posters[i]).capitalize(), text if not text.is_empty() else "nothing made yet"], 13)
-		place.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_label(row, Enclosures.poster_place(posters[i]).capitalize() + ("" if not made.is_empty() else " · nothing made yet"), 13)
+		for good in made: row.add_child(Icons.term(str(good)))
+		var gap := Control.new(); gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL; row.add_child(gap)
 		_button(row, "Remove poster", func() -> void:
 			if _command("remove_poster", {"hall": int(hall.id), "index": i}).ok:
 				view.refresh_buildings()
@@ -736,7 +754,7 @@ func _update_poster_preview(screen: Vector2) -> void:
 		if last_preview != "none":
 			last_preview = "none"
 			view.preview.visible = false
-			build_hint.text = "Poster · point at a hall's roof or wall · right-click cancels"
+			build_hint.text = "Poster · point at a hall's roof or wall"
 		return
 	var poster: Dictionary = {"face": hit.face, "side": hit.side, "at": hit.at}
 	var error: String = state.poster_error(hit.hall, poster)
@@ -834,6 +852,100 @@ func _button(parent: Node, text: String, callback: Callable) -> Button:
 	parent.add_child(button)
 	return button
 
+## A labelled line of goods in the inspector: "Construction  5 [icon] + 5 [icon]".
+func _goods_line(heading: String, amounts: Dictionary) -> HBoxContainer:
+	var row := _row(inspector)
+	row.name = heading.to_pascal_case() + "Goods"
+	var label := _label(row, heading, 14, MUTED)
+	label.custom_minimum_size.y = Icons.size()
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	var goods := Icons.sum(amounts, true)
+	goods.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(goods)
+	return row
+
+## A good in a drop-down: its 60 px icon, with the name only on hover.
+func _good_item(picker: OptionButton, good: String) -> void:
+	picker.add_icon_item(Icons.icon(good), "")
+	picker.set_item_metadata(picker.item_count - 1, good)
+	picker.get_popup().set_item_tooltip(picker.item_count - 1, Icons.name_of(good))
+	picker.add_theme_constant_override("icon_max_width", Icons.size())
+	picker.get_popup().add_theme_constant_override("icon_max_width", Icons.size())
+
+## A corner cluster: a panel at the top left or top right, holding one row of icon buttons.
+func _corner(right: bool) -> PanelContainer:
+	var panel := PanelContainer.new()
+	panel.name = "TopRight" if right else "TopLeft"
+	var style := _style(Color("1c2b29"))
+	style.set_content_margin_all(6)
+	panel.add_theme_stylebox_override("panel", style)
+	if right:
+		panel.anchor_left = 1.0; panel.anchor_right = 1.0
+		panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		panel.offset_right = -18; panel.offset_left = -18
+	else:
+		panel.offset_left = 18
+	panel.offset_top = 12
+	ui.add_child(panel)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 4)
+	panel.add_child(row)
+	return panel
+
+## A corner button: an icon and its figure; what it means is on hover.
+func _stat(parent: Node, icon: String, callback: Callable) -> Button:
+	var button := Button.new()
+	button.name = icon.capitalize() + "Stat"
+	button.icon = HudIcons.icon(icon)
+	button.add_theme_constant_override("icon_max_width", HudIcons.SIZE)
+	button.add_theme_constant_override("h_separation", 8)
+	button.add_theme_font_size_override("font_size", 18)
+	button.custom_minimum_size = Vector2(52, 52)
+	button.focus_mode = Control.FOCUS_NONE
+	if callback.is_valid(): button.pressed.connect(callback)
+	else: button.mouse_default_cursor_shape = Control.CURSOR_ARROW
+	parent.add_child(button)
+	return button
+
+## A bottom-bar tool: an icon only, its name on hover.
+func _tool(parent: Node, icon: String, tooltip: String, callback: Callable) -> Button:
+	var button := _button(parent, "", callback)
+	button.name = icon.capitalize() + "Tool"
+	button.icon = HudIcons.icon(icon)
+	button.add_theme_constant_override("icon_max_width", 24)
+	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.custom_minimum_size = Vector2(44, 34)
+	button.tooltip_text = tooltip
+	return button
+
+## Explanations and how-tos go behind one ⓘ under the panel's title, shown on hover (owner, 11 December
+## 2026: less text, less tutorial). Status and warnings stay as visible lines.
+func _hint(parent: Node, text: String) -> Button:
+	var hint: Button = parent.find_child("Hints", true, false)
+	if hint == null:
+		hint = preload("res://scripts/hint_button.gd").new()
+		hint.add_theme_font_size_override("font_size", 16)
+		hint.custom_minimum_size = Vector2(28, 0)
+		# Beside the panel's heading (its first label), not on a line of its own.
+		var heading: Label = null
+		for child in parent.get_children():
+			if child is Label: heading = child; break
+		if heading == null:
+			parent.add_child(hint)
+			parent.move_child(hint, 0)
+		else:
+			var row := HBoxContainer.new()
+			row.name = "HeadingRow"
+			row.add_theme_constant_override("separation", 6)
+			parent.add_child(row)
+			parent.move_child(row, heading.get_index())
+			heading.reparent(row)
+			heading.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			row.add_child(hint)
+	hint.add_note(text)
+	return hint
+
 func _row(parent: Node) -> HBoxContainer:
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
@@ -872,55 +984,27 @@ func _create_ui() -> void:
 	theme.set_stylebox("selected", "ItemList", _style(Color("435a48"), 4))
 	theme.set_color("font_color", "ItemList", CREAM)
 	ui.theme = theme
-	var top = _panel(Rect2(0, 0, 1920, 80))
-	top_bar = top.get_parent()
-	top_bar.anchor_left = 0.0
-	top_bar.anchor_top = 0.0
-	top_bar.anchor_right = 1.0
-	top_bar.anchor_bottom = 0.0
-	top_bar.offset_left = 0.0
-	top_bar.offset_top = 0.0
-	top_bar.offset_right = 0.0
-	top_bar.offset_bottom = 80.0
-	var heading = _row(top)
-	metrics = _button(heading, "", _show_settlers_panel)
-	metrics.name="SettlersSummaryButton"
-	metrics.flat=true
-	metrics.alignment=HORIZONTAL_ALIGNMENT_LEFT
-	metrics.add_theme_font_size_override("font_size",12)
-	metrics.tooltip_text="Open settlers panel"
-	metrics.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var stock = VBoxContainer.new()
-	stock.custom_minimum_size.x = 560
-	stock.add_theme_constant_override("separation", 1)
-	heading.add_child(stock)
-	stock_label = _label(stock, "", 12)
-	stock_label.mouse_filter=Control.MOUSE_FILTER_STOP
-	stock_label.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
-	stock_label.gui_input.connect(func(event):
-		if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
-			_toggle_resources()
-			stock_label.accept_event())
-	food_button = _button(stock,"Resources ▾",_toggle_resources)
-	food_button.name="FoodBreakdownButton"
-	food_button.custom_minimum_size.y=0
-	food_button.flat=true
-	food_button.add_theme_font_size_override("font_size",11)
-	food_button.add_theme_stylebox_override("normal",StyleBoxEmpty.new())
-	food_button.add_theme_stylebox_override("hover",StyleBoxEmpty.new())
-	food_button.add_theme_stylebox_override("pressed",StyleBoxEmpty.new())
+	# No full-width bar (owner, 11 December 2026): two corner clusters of icon buttons, each with one
+	# figure; the details are on hover.
+	top_bar = _corner(false)
+	var people_row: HBoxContainer = top_bar.get_child(0)
+	metrics = _stat(people_row, "people", _show_settlers_panel)
+	metrics.name = "SettlersSummaryButton"
+	food_stat = _stat(people_row, "food", _toggle_resources)
+	water_stat = _stat(people_row, "water", _toggle_resources)
+	needs_stat = _stat(people_row, "needs", _show_settlers_panel)
+	top_right = _corner(true)
+	var state_row: HBoxContainer = top_right.get_child(0)
+	power_stat = _stat(state_row, "power", Callable())
+	region_stat = _stat(state_row, "region", Callable())
+	loyalty_stat = _stat(state_row, "loyalty", _show_settlers_panel)
+	menu_button = _stat(state_row, "menu", _open_menu)
+	menu_button.name = "MenuButton"
+	menu_button.tooltip_text = "Menu · Esc"
 	food_popup=preload("res://scripts/resources_panel.gd").new()
 	food_popup.add_theme_stylebox_override("panel",_style(Color("1c2b29")))
 	ui.add_child(food_popup)
 	food_popup.hide()
-	clock_label = _label(heading, "", 13, GOLD)
-	_button(heading, "Pause / play", _toggle_pause)
-	for rate in Definitions.SPEED_LEVELS:
-		_button(heading, "%d×"%int(rate), func() -> void: speed = rate; previous_speed = rate)
-	menu_button=_button(heading,"☰",_open_menu)
-	menu_button.name="MenuButton"
-	menu_button.tooltip_text="Menu · Esc"
-	menu_button.add_theme_font_size_override("font_size",24)
 	var left = _panel(Rect2(18, 96, 330, 812))
 	founders_panel = left.get_parent()
 	founders_panel.anchor_bottom = 1.0
@@ -982,12 +1066,15 @@ func _create_ui() -> void:
 	var actions:=HBoxContainer.new()
 	actions.add_theme_constant_override("separation",6)
 	bottom_panel.add_child(actions)
-	build_toggle = _button(actions, "Build · B", func() -> void: _set_build_panel(not build_panel.visible))
-	_button(actions, "Founders", _show_settlers_panel)
-	_button(actions, "Debug log", func() -> void: log_panel.visible = not log_panel.visible)
-	_button(actions,"Terminal · F12",_toggle_terminal)
-	_button(actions, "Goods Graph · G", func() -> void: _toggle_overlay("goods"))
-	_button(actions, "Research · T", func() -> void: _toggle_overlay("research"))
+	build_toggle = _tool(actions, "build", "Build · B", func() -> void: _set_build_panel(not build_panel.visible))
+	build_toggle.toggle_mode = true
+	build_toggle.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
+	food_button = _tool(actions, "resources", "Resources · all goods, grades and 24 h activity", _toggle_resources)
+	food_button.name = "FoodBreakdownButton"
+	_tool(actions, "graph", "Goods graph · G", func() -> void: _toggle_overlay("goods"))
+	_tool(actions, "research", "Research · T", func() -> void: _toggle_overlay("research"))
+	_tool(actions, "log", "Debug log", func() -> void: log_panel.visible = not log_panel.visible)
+	_tool(actions, "terminal", "Terminal · F12", _toggle_terminal)
 	view_menu = preload("res://scripts/view_menu.gd").new()
 	ui.add_child(view_menu)
 	view_menu.populate(self, actions)
@@ -1000,11 +1087,20 @@ func _create_ui() -> void:
 			compact_style.content_margin_top=4
 			compact_style.content_margin_bottom=4
 			button.add_theme_stylebox_override(state_name,compact_style)
-	build_hint=_label(actions,"Construction · storage + carried materials · 1 tile = 2 m",12,GOLD)
+	# Placement status only while placing; empty otherwise.
+	build_hint=_label(actions,"",12,GOLD)
 	build_hint.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	build_hint.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	build_hint.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
 	build_hint.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+	# Time, bottom right: day and hour, pause and the three speeds.
+	clock_label = _label(actions, "", 13, GOLD)
+	clock_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	pause_button = _tool(actions, "pause", "Pause / play · Space", _toggle_pause)
+	for rate in Definitions.SPEED_LEVELS:
+		var speed_button := _button(actions, "%d×"%int(rate), func() -> void: speed = rate; previous_speed = rate)
+		speed_button.custom_minimum_size = Vector2(44, 34)
+		speed_button.tooltip_text = "%d× speed" % int(rate)
 	_create_build_panel()
 	_create_log_panel()
 	goods_graph = GoodsGraph.new()
@@ -1053,7 +1149,8 @@ func _set_build_panel(open: bool) -> void:
 	if is_instance_valid(building_panel):
 		building_panel.visible=not open and selected_kind=="building"
 		if building_panel.visible: founders_panel.hide()
-	build_toggle.text = "Close build · B" if open else "Build · B"
+	build_toggle.tooltip_text = "Close build · B" if open else "Build · B"
+	build_toggle.button_pressed = open
 	if not open: _cancel_build()
 	DebugLog.write("DEBUG", "build_panel", {"open": open}, state.elapsed)
 
@@ -1115,6 +1212,8 @@ func _clear_inspector() -> void:
 		building_panel.visible=selected_kind=="building"
 		founders_panel.visible=selected_kind!="building"
 	skills_label=null
+	building_facts={}
+	settler_facts={}
 	building_progress_bar=null
 	recipe_row=null
 	happy_slider = null
@@ -1130,7 +1229,7 @@ func _clear_inspector() -> void:
 
 func _show_overview() -> void:
 	_clear_inspector()
-	_paragraph(inspector, "Select a settler, building or deposit to inspect it. Open Build (B) to make camp.")
+	_hint(inspector, "Select a settler, building or deposit to inspect it. Open Build (B) to make camp.")
 
 func _name_field(value: String, callback: Callable) -> void:
 	var edit = LineEdit.new()
@@ -1177,6 +1276,15 @@ func _show_settler(s) -> void:
 	_label(inspector, "SETTLER  /  %03d" % s.id, 13, GOLD)
 	s=state.get_settler(s.id)
 	_name_field(s.display_name, func(value: String) -> void: _edit_settler(s.id,"display_name",value); _refresh_roster())
+	# The settler's state as icon chips instead of a block of text (owner, 11 December 2026).
+	var facts := HFlowContainer.new()
+	facts.name = "SettlerFacts"
+	facts.add_theme_constant_override("h_separation", 4)
+	facts.add_theme_constant_override("v_separation", 4)
+	inspector.add_child(facts)
+	for id in ["food", "water", "sleep", "warmth", "carry", "work", "walk"]:
+		settler_facts[id] = _fact(facts, "resources" if id == "carry" else id)
+	live_details = _label(inspector, "", 13, MUTED)
 	preload("res://scripts/defence_panel.gd").person(self,s)
 	skills_label=_paragraph(inspector,"",GOLD)
 	for component in ["food","water","sleep"]:
@@ -1188,7 +1296,7 @@ func _show_settler(s) -> void:
 	fear_slider.editable=false
 	fear_slider.get_meta("value_label").text="0%"
 	inspector.move_child(skills_label,-1)
-	live_details = _label(inspector, "", 13, MUTED)
+	_hint(inspector, preload("res://scripts/skill_progression.gd").NOTES)
 	_button(inspector, "Focus on settler · F", _focus_selected)
 	_button(inspector,"Drink water · river / storage",func() -> void:
 		message(_command("drink",{"settler":s.id}).message))
@@ -1224,10 +1332,9 @@ func _show_settler(s) -> void:
 	for component in ["warmth", "pollution", "disease"]:
 		component_sliders[component] = _slider(component.capitalize(), s.health_components[component], 0, 1, func(v: float) -> void: _edit_settler(s.id,component,v))
 		if component in ["food","water","sleep"]: component_sliders[component].editable=false
-	_label(inspector,"Tools: "+("G%d equipped"%s.tool_grade if s.basic_tool else "none")+" · "+s.bottle,12)
 	access_sliders["hot_water_access"] = _slider("Hot water comfort", s.hot_water_access, 0, 1, func(v: float) -> void: _edit_settler(s.id,"hot_water_access",v))
 	access_sliders["entertainment_access"] = _slider("Entertainment access", s.entertainment_access, 0, 1, func(v: float) -> void: _edit_settler(s.id,"entertainment_access",v))
-	_paragraph(inspector, "Food lasts 24h, water 6h (24h bottled), rest 24h awake. Normal sleep is 22:00–06:00 inside a tent. Below 20% rest, settlers return for 8h recovery sleep. Move orders hold for 6h after arrival unless rest falls below 20%. Rowan has Exploration: search the far northwest within 10m to reveal a hidden cache. Repairing tools requires Mechanical skill.")
+	_hint(inspector, "Food lasts 24h, water 6h (24h bottled), rest 24h awake. Normal sleep is 22:00–06:00 inside a tent. Below 20% rest, settlers return for 8h recovery sleep. Move orders hold for 6h after arrival unless rest falls below 20%. Rowan has Exploration: search the far northwest within 10m to reveal a hidden cache. Repairing tools requires Mechanical skill.")
 	_label(inspector, "CARRIED GOODS", 13, GOLD)
 	var carry_row = _row(inspector)
 	var goods = OptionButton.new()
@@ -1235,9 +1342,8 @@ func _show_settler(s) -> void:
 	goods.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for good in state.stock:
 		if not s.can_carry(good) and not (s.cheat_cargo and s.carried_good==good): continue
-		goods.add_item(good.capitalize())
-		goods.set_item_metadata(goods.item_count - 1, good)
-		if s.carried_good == good: goods.select(goods.item_count - 1)
+		_good_item(goods, good)
+		if s.carried_good == good: goods.select(goods.item_count - 1); goods.tooltip_text = Icons.name_of(good)
 	carry_row.add_child(goods)
 	goods.item_selected.connect(func(index: int) -> void:
 		_edit_settler(s.id,"carried_good",goods.get_item_metadata(index))
@@ -1268,16 +1374,31 @@ func _show_building(b) -> void:
 	var d: Dictionary = Definitions.BUILDINGS[b.kind]
 	_label(inspector, "BUILDING  /  %03d" % b.id, 13, GOLD)
 	_name_field(b.display_name, func(value: String) -> void: _edit_building(b.id,"display_name",value))
+	# The building's facts as icon chips instead of lines of text (owner, 11 December 2026).
+	var facts := HFlowContainer.new()
+	facts.name = "BuildingFacts"
+	facts.add_theme_constant_override("h_separation", 4)
+	facts.add_theme_constant_override("v_separation", 4)
+	inspector.add_child(facts)
+	if b.under_construction: building_facts.build = _fact(facts, "build")
+	if b.worker_capacity() > 0: building_facts.staff = _fact(facts, "people")
+	if b.kind == "tent": building_facts.beds = _fact(facts, "bed")
+	if b.kind in Power.KINDS: building_facts.power = _fact(facts, "power")
+	building_facts.size = _fact(facts, "footprint")
+	building_facts.size.text = "%d×%d" % [b.footprint().x, b.footprint().y]
+	building_facts.size.tooltip_text = "Footprint · %d × %d tiles (1 tile = 2 m)" % [b.footprint().x, b.footprint().y]
 	if not b.under_construction: _recipe_controls(b)
-	_paragraph(inspector, d.description, CREAM)
-	_paragraph(inspector,"Construction: "+preload("res://scripts/construction.gd").description(b.kind))
-	if b.under_construction: _paragraph(inspector,"UNDER CONSTRUCTION · %.0f active crew-hours\nRequires 2 builders present. Pauses with fewer than two; materials already paid."%(preload("res://scripts/construction.gd").duration(b.kind)/3600.0),GOLD)
+	_hint(inspector, d.description)
+	_goods_line("Construction", preload("res://scripts/construction.gd").cost(b.kind))
+	if b.under_construction: _hint(inspector,"Requires 2 builders present. Pauses with fewer than two; materials already paid.")
 	preload("res://scripts/defence_panel.gd").building(self,b)
 	if not b.under_construction and b.worker_capacity()>0 and not state.Industry.is_module(b) and b.kind not in Definitions.WATCHTOWERS:
-		_paragraph(inspector,"1 worker operates at full speed; each extra present worker adds 25%. Health and skill modifiers apply.")
+		_hint(inspector,"1 worker operates at full speed; each extra present worker adds 25%. Health and skill modifiers apply.")
 	var skill_recipe:=Definitions.recipe_for(b.kind,b.current_recipe)
 	if not skill_recipe.knowledge_domain.is_empty() and not state.Industry.is_module(b):
-		_paragraph(inspector,"Skill: "+skill_recipe.knowledge_domain.capitalize()+" · level 1 works 10% faster.")
+		var skill := _fact(facts, "skill")
+		skill.text = skill_recipe.knowledge_domain.capitalize()
+		skill.tooltip_text = "Skill · each level works 10% faster"
 		for need in skill_recipe.labour:
 			if need.min_skill>0: _paragraph(inspector,"Required: %s level %d"%[need.domain.capitalize(),need.min_skill],GOLD)
 	live_details = _label(inspector, "", 13, MUTED)
@@ -1377,8 +1498,8 @@ func _show_resource(r: Dictionary) -> void:
 				message(s.display_name + " assigned to gather " + r.good + ".")
 				return
 		message("No idle settler available."))
-	_paragraph(inspector, "Gatherers collect up to 5 units. They deliver to Storage or leave a visible ground pile beside a tent when no Storage exists.")
-	_paragraph(inspector, "Renewable deposits replenish over each in-game day. Other deposits are finite.")
+	_hint(inspector, "Gatherers collect up to 5 units. They deliver to Storage or leave a visible ground pile beside a tent when no Storage exists.")
+	_hint(inspector, "Renewable deposits replenish over each in-game day. Other deposits are finite.")
 	_refresh_live_details()
 
 func _refresh_live_details() -> void:
@@ -1406,11 +1527,8 @@ func _refresh_live_details() -> void:
 			return
 		if is_instance_valid(skills_label):
 			skills_label.text=preload("res://scripts/skill_progression.gd").describe(s)
-		live_details.text = "%s%s\nPosition  %.2f, %.2f, %.2f m\nTile  %d, %d  ·  speed %.2f m/game-s\nWork speed  %.0f%%\nCarrying  %d / %d %s\nMeal today  %s\nWarm today  %.1f / 12 h\nWorked  %.1f h / preceding week" % [s.activity, " · STARVING" if s.starving else "", s.position.x, s.position.y, s.position.z, Definitions.world_tile(s.position).x, Definitions.world_tile(s.position).y, s.walking_speed(), s.working_speed * 100, s.carried_amount, s.cargo_capacity(), s.carried_good, "eaten" if s.last_eaten_day == state.day_index() else "pending", s.warmth_seconds / Definitions.SECONDS_PER_HOUR, s.work_hours(state.elapsed)]
-		live_details.text+="\nFood %.1fh · Water %.1fh\nSleep %.1fh · Tool %s\nBottle: %s" % [s.food_seconds/3600,s.water_seconds/3600,s.sleep_seconds/3600,"G%d"%s.tool_grade if s.basic_tool else "none",s.bottle if not s.bottle.is_empty() else "none"]
-		var skill_system=preload("res://scripts/skill_progression.gd")
-		var domain: String=skill_system.active_domain(state,s)
-		if not domain.is_empty(): live_details.text+="\n%s effective work speed: %.0f%%"%[domain.capitalize(),skill_system.speed(s,domain)*100]
+		live_details.text = s.activity + (" · STARVING" if s.starving else "")
+		_refresh_settler_facts(s)
 		for pair in [[happy_slider, s.happiness], [health_slider, s.health]]:
 			var slider: HSlider = pair[0]
 			if slider != null and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
@@ -1432,11 +1550,11 @@ func _refresh_live_details() -> void:
 				for index in range(carry_goods_control.item_count):
 					if carry_goods_control.get_item_metadata(index)==s.carried_good: known=true
 				if not known and s.cheat_cargo:
-					carry_goods_control.add_item(s.carried_good.capitalize())
-					carry_goods_control.set_item_metadata(carry_goods_control.item_count-1,s.carried_good)
+					_good_item(carry_goods_control, s.carried_good)
 				for index in range(carry_goods_control.item_count):
 					if carry_goods_control.get_item_metadata(index) == s.carried_good:
 						carry_goods_control.select(index)
+						carry_goods_control.tooltip_text = Icons.name_of(s.carried_good)
 	elif selected_kind == "building":
 		var b = state.get_building(selected_id)
 		if is_instance_valid(recipe_row): recipe_row.refresh(state,b)
@@ -1444,12 +1562,8 @@ func _refresh_live_details() -> void:
 			_show_building.call_deferred(b); return
 		var count=state.staff_counts(b)
 		if is_instance_valid(building_progress_bar): building_progress_bar.value=state.recipe_progress(b)*100
-		live_details.text = "%s\nFootprint  %d × %d tiles\nStaff  %d / %d (%d working) · batches %d" % [b.status,b.footprint().x,b.footprint().y,count.x,b.worker_capacity(),count.y,b.batches]
-		if b.under_construction: live_details.text+="\nConstruction %.1f / %.0f hours · 2 builders must be present"%[b.construction_progress/3600.0,preload("res://scripts/construction.gd").duration(b.kind)/3600.0]
-		if b.kind=="tent": live_details.text+="\nBeds reserved / occupied: %d / %d"%[state.Access.beds_used(state,b),state.Access.sleep_capacity(b)]
-		if b.kind in preload("res://scripts/power_network.gd").KINDS:
-			live_details.text+="\nMechanical: %.2f kW · Electric: %.2f kW"%[DataSchema.number(b.stats.get("mechanical_kw")),DataSchema.number(b.stats.get("electrical_kw"))]
-			if b.kind=="electric_turbine": live_details.text+="\nGenerated: %.3f MWh total\nNo electrical consumers or batteries yet; output is not stockpiled."%DataSchema.number(b.stats.get("generated_mwh"))
+		live_details.text = b.status
+		_refresh_facts(b, count)
 		if state.Industry.is_module(b):
 			live_details.text+="\nThis building doesn't need workers" if b.worker_capacity()==0 else "\nPresent operators: %d / %d slots · minimum 1"%[int(b.stats.get("workers_present",0)),b.worker_capacity()]
 			if b.kind in ["exhaust_tower","exhaust_chimneys"]:
@@ -1486,7 +1600,7 @@ func _refresh_live_details() -> void:
 		live_details.text+="Tile  %d, %d"%[r.cell.x,r.cell.y]
 	elif selected_kind == "ground_good":
 		var pile: Dictionary = state.ground_goods[selected_id]
-		live_details.text="%s G%d · %d units on the ground"%[Definitions.GOODS[pile.good].name,int(pile.get("grade",1)),int(pile.quantity)]
+		live_details.text="%d units on the ground · G%d"%[int(pile.quantity),int(pile.get("grade",1))]
 
 func _refresh_roster() -> void:
 	roster.refresh(state.settlers)
@@ -1498,7 +1612,8 @@ func _refresh_summary() -> void:
 	for s in state.settlers:
 		happiness += s.happiness
 		health += s.health
-	var counts = [0,0,0,0,0,0]
+	var counts = [0,0,0,0,0,0,0]
+	var loyalty := 0.0
 	for person in state.settlers:
 		if person.working: counts[0]+=1
 		if person.job in ["Idle","Rest"]: counts[1]+=1
@@ -1506,26 +1621,113 @@ func _refresh_summary() -> void:
 		if person.water_seconds/person.water_capacity<0.2: counts[3]+=1
 		if person.sleep_seconds/86400.0<0.2: counts[4]+=1
 		if person.fear>0.8: counts[5]+=1
-	metrics.text = "%d settlers · Working %d · Idle %d\nHungry %d · Thirsty %d · Tired %d · Afraid %d" % ([state.settlers.size()]+counts)
-	var carried_items:=0
-	for person in state.settlers: carried_items+=person.carried_amount
-	metrics.tooltip_text="Carried supplies: %d / %d slots. Construction can use these or Storage. Click All resources for the full inventory."%[carried_items,state.settlers.size()*SettlerData.CARRY_CAPACITY]
+		if DataSchema.number(person.health_components.get("warmth", 1.0)) < 1.0: counts[6]+=1
+		loyalty += person.loyalty
+	var people: int = state.settlers.size()
+	metrics.text = str(people)
+	metrics.tooltip_text = "Settlers %d · working %d · idle %d" % [people, counts[0], counts[1]]
+	food_stat.text = str(int(state.food_total()))
+	food_stat.tooltip_text = "Food in store · %d hungry" % counts[2]
+	_warn(food_stat, counts[2] > 0)
+	var water: float = state.Water.total_stored(state) + DataSchema.number(state.stock.get("bottled_water"))
+	water_stat.text = str(int(water))
+	water_stat.tooltip_text = "Water in store · %d thirsty" % counts[3]
+	_warn(water_stat, counts[3] > 0)
+	var unmet: int = 0
+	for person in state.settlers:
+		if person.sleep_seconds/86400.0<0.2 or person.fear>0.8 or DataSchema.number(person.health_components.get("warmth", 1.0)) < 1.0: unmet += 1
+	needs_stat.text = str(unmet)
+	needs_stat.tooltip_text = "Other needs · %d tired · %d afraid · %d cold" % [counts[4], counts[5], counts[6]]
+	_warn(needs_stat, unmet > 0)
+	var shaft := 0.0
+	var electric := 0.0
+	for b in state.buildings:
+		shaft += DataSchema.number(b.stats.get("mechanical_kw")) if b.kind in Power.SOURCES else 0.0
+		electric += DataSchema.number(b.stats.get("electrical_kw")) if b.kind in Power.CONSUMERS else 0.0
+	power_stat.text = "%d kW" % int(round(shaft))
+	power_stat.tooltip_text = "Power · %.0f kW shaft · %.0f kW electric" % [shaft, electric]
+	# Region control has no rules yet: 100% until it does (owner, 11 December 2026).
+	region_stat.text = "100%"
+	region_stat.tooltip_text = "Region control"
+	loyalty_stat.text = "%d%%" % int(round(100.0 * loyalty / maxi(1, people)))
+	loyalty_stat.tooltip_text = "Loyalty · settlers' average"
+	pause_button.icon = HudIcons.icon("play" if speed == 0 else "pause")
 	var minutes = floori(state.hour_of_day() * 60.0 + 0.000001) % 1440
 	clock_label.text = "DAY %02d · %02d:%02d\n%s" % [1 + state.day_index(), minutes / 60, minutes % 60, "PAUSED" if speed == 0 else "%d× speed"%int(speed)]
-	var carried=state.carried_bottles()
-	stock_label.text = "WOOD %d  COAL %d  SCRAP %d  SHARDS %d  GLASS %d  CLAY %d  HEMATITE %d\nBRICKS %d  PARTS %d  IRON %d  STEEL %d  WASTE %d  WATER %d  BOTTLES %d (+%d carried)" % [state.stock.wood,state.stock.coal,state.stock.scrap,state.stock.broken_glass,state.stock.glass,state.stock.clay,state.stock.hematite,state.stock.brick,state.stock.parts,state.Inventory.quantity(state.stock,"iron"),state.Inventory.quantity(state.stock,"steel"),state.stock.waste_metal,state.Water.total_stored(state),state.stock.bottles,carried.x+carried.y]
-	var food_details = PackedStringArray()
-	for good in ["berries", "mushrooms", "wild_game", "fish", "cooked_mushrooms", "cooked_meat", "cooked_fish"]:
-		food_details.append("%s: %.1f" % [good.capitalize(), DataSchema.number(state.stock.get(good))])
-	stock_label.tooltip_text = "\n".join(food_details) + "\nWild Game must be cooked before eating."
-	food_button.text="FOOD %d ▾   TOOLS %d   BROKEN TOOLS %d   BOTTLED WATER %d" % [state.food_total(),preload("res://scripts/graded_inventory.gd").quantity(state.stock,"basic_tools"),state.stock.broken_tools,state.stock.bottled_water]
-	var ore: Dictionary=state.goods_report.get("hematite",{})
-	var loose_ore: float=DataSchema.number(ore.get("quantity"))-DataSchema.number(state.stock.get("hematite"))
-	if loose_ore>0: stock_label.text+="  · HEMATITE +%s outside storage"%str(loose_ore)
-	stock_label.tooltip_text="Click to browse ALL goods, grades and 24h activity.\n"+stock_label.tooltip_text
-	food_button.text+="   · All resources ▾"
-	food_button.text+="   · CARRIED %d/%d"%[carried_items,state.settlers.size()*SettlerData.CARRY_CAPACITY]
 	if food_popup.visible: food_popup.refresh(state.goods_report)
+
+## One fact chip: an icon and a short figure; its meaning is on hover.
+func _fact(parent: Node, icon: String) -> Button:
+	var chip := Button.new()
+	chip.name = icon.capitalize() + "Fact"
+	chip.flat = true
+	chip.focus_mode = Control.FOCUS_NONE
+	chip.mouse_default_cursor_shape = Control.CURSOR_ARROW
+	chip.icon = HudIcons.icon(icon)
+	chip.add_theme_constant_override("icon_max_width", 22)
+	chip.add_theme_constant_override("h_separation", 6)
+	chip.add_theme_font_size_override("font_size", 15)
+	for state_name in ["normal", "hover", "pressed"]:
+		var chip_style := StyleBoxEmpty.new()
+		chip_style.content_margin_left = 2; chip_style.content_margin_right = 6
+		chip_style.content_margin_top = 2; chip_style.content_margin_bottom = 2
+		chip.add_theme_stylebox_override(state_name, chip_style)
+	parent.add_child(chip)
+	return chip
+
+func _refresh_facts(b, count: Vector2i) -> void:
+	var chip: Button = building_facts.get("staff")
+	if is_instance_valid(chip):
+		chip.text = "%d/%d" % [count.x, b.worker_capacity()]
+		chip.tooltip_text = "Staff %d / %d · %d working · %d batches made" % [count.x, b.worker_capacity(), count.y, b.batches]
+	chip = building_facts.get("build")
+	if is_instance_valid(chip):
+		var hours: float = preload("res://scripts/construction.gd").duration(b.kind) / 3600.0
+		chip.text = "%.1f/%.0f h" % [b.construction_progress / 3600.0, hours]
+		chip.tooltip_text = "Construction %.1f / %.0f hours · 2 builders must be present" % [b.construction_progress / 3600.0, hours]
+	chip = building_facts.get("beds")
+	if is_instance_valid(chip):
+		chip.text = "%d/%d" % [state.Access.beds_used(state, b), state.Access.sleep_capacity(b)]
+		chip.tooltip_text = "Beds reserved / occupied · %s" % chip.text
+	chip = building_facts.get("power")
+	if is_instance_valid(chip):
+		var mechanical: float = DataSchema.number(b.stats.get("mechanical_kw"))
+		var electric: float = DataSchema.number(b.stats.get("electrical_kw"))
+		chip.text = "%.1f kW" % (electric if b.kind in Power.CONSUMERS else mechanical)
+		chip.tooltip_text = "Shaft %.2f kW · electric %.2f kW" % [mechanical, electric]
+		if b.kind == "electric_turbine": chip.tooltip_text += " · %.3f MWh made, not stored" % DataSchema.number(b.stats.get("generated_mwh"))
+
+func _refresh_settler_facts(s) -> void:
+	if settler_facts.is_empty(): return
+	var f := settler_facts
+	f.food.text = "%.0f h" % (s.food_seconds / 3600.0)
+	f.food.tooltip_text = "Food lasts %.1f h · meal today %s" % [s.food_seconds / 3600.0, "eaten" if s.last_eaten_day == state.day_index() else "pending"]
+	f.water.text = "%.0f h" % (s.water_seconds / 3600.0)
+	f.water.tooltip_text = "Water lasts %.1f h · bottle %s" % [s.water_seconds / 3600.0, s.bottle if not s.bottle.is_empty() else "none"]
+	f.sleep.text = "%.0f h" % (s.sleep_seconds / 3600.0)
+	f.sleep.tooltip_text = "Awake for %.1f h more" % (s.sleep_seconds / 3600.0)
+	f.warmth.text = "%.1f/12 h" % (s.warmth_seconds / Definitions.SECONDS_PER_HOUR)
+	f.warmth.tooltip_text = "Warm today %.1f / 12 h" % (s.warmth_seconds / Definitions.SECONDS_PER_HOUR)
+	f.carry.text = "%d/%d" % [s.carried_amount, s.cargo_capacity()]
+	f.carry.tooltip_text = "Carrying %d / %d · tool %s" % [s.carried_amount, s.cargo_capacity(), "G%d" % s.tool_grade if s.basic_tool else "none"]
+	f.work.text = "%.0f%%" % (s.working_speed * 100)
+	f.work.tooltip_text = "Work speed %.0f%% · worked %.1f h in the preceding week" % [s.working_speed * 100, s.work_hours(state.elapsed)]
+	var skill_system = preload("res://scripts/skill_progression.gd")
+	var domain: String = skill_system.active_domain(state, s)
+	if not domain.is_empty(): f.work.tooltip_text += " · %s %.0f%%" % [domain.capitalize(), skill_system.speed(s, domain) * 100]
+	var tile: Vector2i = Definitions.world_tile(s.position)
+	f.walk.text = "%.2f m/s" % s.walking_speed()
+	f.walk.tooltip_text = "Speed %.2f m/game-s · tile %d, %d · at %.2f, %.2f, %.2f m" % [s.walking_speed(), tile.x, tile.y, s.position.x, s.position.y, s.position.z]
+	for id in ["food", "water", "sleep"]:
+		var seconds: float = s.get(id + "_seconds")
+		var full: float = s.water_capacity if id == "water" else 86400.0
+		if seconds / full < 0.2: f[id].add_theme_color_override("font_color", AMBER)
+		else: f[id].remove_theme_color_override("font_color")
+
+## A corner figure turns amber while someone goes without.
+func _warn(button: Button, on: bool) -> void:
+	if on: button.add_theme_color_override("font_color", AMBER)
+	else: button.remove_theme_color_override("font_color")
 
 func message(text: String) -> void:
 	DebugLog.write("INFO", "ui_notice", {"message": text}, state.elapsed)

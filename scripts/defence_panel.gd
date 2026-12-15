@@ -2,7 +2,8 @@ extends RefCounted
 const TurretSlot = preload("res://scripts/data/g4_turret_slot.gd")
 const Combat=preload("res://scripts/combat_system.gd")
 static func person(ui,s) -> void:
-	var text=ui._paragraph(ui.inspector,"",ui.GOLD); text.name="CombatDetails"
+	# Combat HP is a chip in the settler's facts row; weapon, armour and reach are on hover.
+	var chip: Button=ui._fact(ui.inspector.find_child("SettlerFacts",true,false),"combat"); chip.name="CombatDetails"
 	var gear:=OptionButton.new(); gear.name="CombatEquipment"
 	gear.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	gear.add_item("Unequip weapons and armour"); gear.set_item_metadata(0,{"good":"","grade":1})
@@ -15,7 +16,7 @@ static func person(ui,s) -> void:
 	ui._button(ui.inspector,"Collect equipment at Armoury",func():
 		var request: Dictionary=gear.get_item_metadata(gear.selected).duplicate(); request.settler=s.id
 		ui.message(ui._command("equip_combat",request).message))
-	ui._paragraph(ui.inspector,"Secondary-click a spotted attacker to pursue it. Settlers defend themselves when enemies enter weapon reach. Move or reassign to cancel pursuit. All valid attacks hit; armour reduces damage.")
+	ui._hint(ui.inspector,"Secondary-click a spotted attacker to pursue it. Settlers defend themselves when enemies enter weapon reach. Move or reassign to cancel pursuit. All valid attacks hit; armour reduces damage.")
 	refresh(ui)
 static func building(ui,b) -> void:
 	if TurretSlot.supports(b.kind) and not b.under_construction:
@@ -32,23 +33,24 @@ static func building(ui,b) -> void:
 			ui._show_building(ui.state.get_building(b.id)))
 		button.name = "TurretAction"
 		button.tooltip_text = "One tower worker appears on the roof when staffed. Visual only." if manned else "One automated turret per bunker. Free to place and remove. Visual only."
-	if Definitions.ARMOURY_HEIGHTS.has(b.kind): ui._paragraph(ui.inspector,"Select a settler and choose equipment in their Combat section. They collect it here from Storage. No workers required.")
+	if Definitions.ARMOURY_HEIGHTS.has(b.kind): ui._hint(ui.inspector,"Select a settler and choose equipment in their Combat section. They collect it here from Storage. No workers required.")
 	if Definitions.visitor_slots(b.kind)>0:
 		var text=ui._paragraph(ui.inspector,"",ui.GOLD); text.name="ServiceDetails"
-	if b.kind in Definitions.MEDICAL_STATIONS: ui._paragraph(ui.inspector,"Injured settlers return here automatically when staff and a patient slot are available. One patient at a time. Jonah (settler 4) starts with Medical.")
+	if b.kind in Definitions.MEDICAL_STATIONS: ui._hint(ui.inspector,"Injured settlers return here automatically when staff and a patient slot are available. One patient at a time. Jonah (settler 4) starts with Medical.")
 	if b.kind=="watchtower_g4":
-		ui._paragraph(ui.inspector,"Automated lookout with a fixed cosmetic turret. No workers required. Does not attract refugees.")
+		ui._hint(ui.inspector,"Automated lookout with a fixed cosmetic turret. No workers required. Does not attract refugees.")
 	elif b.kind in Definitions.WATCHTOWERS:
 		var text=ui._paragraph(ui.inspector,"",ui.GOLD); text.name="ServiceDetails"
-		ui._paragraph(ui.inspector,"Must have an operator present. Reveals all caches and attackers within 200m. Within 50m of a usable tent, attracts 3–5 refugees per three staffed days; multiple towers do not multiply arrivals.")
+		ui._hint(ui.inspector,"Must have an operator present. Reveals all caches and attackers within 200m. Within 50m of a usable tent, attracts 3–5 refugees per three staffed days; multiple towers do not multiply arrivals.")
 	if b.kind in Definitions.TRAPS: ui._button(ui.inspector,"Re-arm trap",func(): ui._command("rearm_trap",{"building":b.id}))
 static func refresh(ui) -> void:
 	if ui.selected_kind=="settler":
 		var s=ui.state.get_settler(ui.selected_id)
-		var label=ui.inspector.get_node_or_null("CombatDetails")
+		var label=ui.inspector.find_child("CombatDetails",true,false)
 		if s==null or label==null: return
 		var stats:=Combat.weapon(s)
-		label.text="COMBAT HP · %.1f / 100\n%s · damage %.0f · %.0f attacks/min · reach %.1fm\nArmour G%d · %.0f%% reduction\nDaily latrine visit: %s"%[s.combat.hp,"Unarmed" if s.combat.weapon.is_empty() else Definitions.GOODS[s.combat.weapon].name+" G"+str(s.combat.weapon_grade),float(stats.damage)*(2 if preload("res://scripts/skill_progression.gd").level(s,"weaponry")>=1 else 1),stats.attacks_per_minute,stats.range,s.combat.armour_grade,Combat.armour(s)*100,"done" if int(s.combat.last_latrine_day)>=ui.state.day_index() else "pending"]
+		label.text="%.1f / 100"%s.combat.hp
+		label.tooltip_text="Combat HP %.1f / 100 · %s · damage %.0f · %.0f attacks/min · reach %.1fm · armour G%d, %.0f%% reduction · daily latrine visit %s"%[s.combat.hp,"Unarmed" if s.combat.weapon.is_empty() else Definitions.GOODS[s.combat.weapon].name+" G"+str(s.combat.weapon_grade),float(stats.damage)*(2 if preload("res://scripts/skill_progression.gd").level(s,"weaponry")>=1 else 1),stats.attacks_per_minute,stats.range,s.combat.armour_grade,Combat.armour(s)*100,"done" if int(s.combat.last_latrine_day)>=ui.state.day_index() else "pending"]
 	elif ui.selected_kind=="building":
 		var b=ui.state.get_building(ui.selected_id)
 		var label=ui.inspector.get_node_or_null("ServiceDetails")

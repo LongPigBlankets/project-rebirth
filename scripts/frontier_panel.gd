@@ -17,7 +17,7 @@ static func show_panel(ui,kind: String,id: int) -> void:
 			ui.inspector.add_child(picker)
 			ui._button(ui.inspector,"Salvage for 30 Scrap",func():
 				if picker.selected>=0: ui.message(ui._command("cart_salvage",{"cart":id,"settler":int(picker.get_item_metadata(picker.selected))}).message))
-			ui._paragraph(ui.inspector,"Cannot be repaired, driven or refuelled. A settler dismantles it on arrival; 30 Scrap is left as a pickup pile. No tool required.")
+			ui._hint(ui.inspector,"Cannot be repaired, driven or refuelled. A settler dismantles it on arrival; 30 Scrap is left as a pickup pile. No tool required.")
 			refresh(ui,kind,id); return
 		if int(cart.driver)<0:
 			var picker=OptionButton.new()
@@ -37,7 +37,7 @@ static func show_panel(ui,kind: String,id: int) -> void:
 				ui._command("cart_release",{"cart":id})
 				ui._select("cart",id))
 		ui._button(ui.inspector,"Unload at nearest Storage",func() -> void: ui._command("cart_unload",{"cart":id}))
-		ui._paragraph(ui.inspector,"Secondary-click ground to drive, or a deposit / workplace to wait there. Nearby workers deliver to the cart. At 50 items it unloads at the nearest reachable Storage and returns. The driver remains linked during food, water and sleep breaks.")
+		ui._hint(ui.inspector,"Secondary-click ground to drive, or a deposit / workplace to wait there. Nearby workers deliver to the cart. At 50 items it unloads at the nearest reachable Storage and returns. The driver remains linked during food, water and sleep breaks.")
 		ui._paragraph(ui.inspector,"Out of fuel? Select a settler carrying Fuels and secondary-click the vehicle to refuel it. It can also refuel from stored Fuels near Storage or a Workshop. One fuel lasts 1km.")
 	elif kind=="ruin" and ui.state.Frontier.SALVAGE_SITES.has(id):
 		var shop := preload("res://scripts/machine_shop_panel.gd").new()
@@ -45,14 +45,14 @@ static func show_panel(ui,kind: String,id: int) -> void:
 		ui.inspector.add_child(shop)
 		shop.build(ui,ui.state.Frontier.SALVAGE_SITES[id])
 	elif kind=="ruin":
-		ui._paragraph(ui.inspector,"Select Mira (settler 3), or another settler with Survival, then secondary-click the ruin. Salvage is placed outside and must be hauled to Storage.")
+		ui._hint(ui.inspector,"Select Mira (settler 3), or another settler with Survival, then secondary-click the ruin. Salvage is placed outside and must be hauled to Storage.")
 		if ui.state.Frontier.supports_overgrowth(id):
 			ui._label(ui.inspector,"RUIN CONDITION",14,ui.GOLD)
 			preload("res://scripts/machine_shop_panel.gd").add_overgrowth(ui.inspector,ui,id)
-		if id == 0: ui._paragraph(ui.inspector,"The engine unlocks Ada's Inspect Car Engine recipe at the Rudimentary Workshop.")
+		if id == 0: ui._hint(ui.inspector,"The engine unlocks Ada's Inspect Car Engine recipe at the Rudimentary Workshop.")
 	else:
 		dig_controls(ui)
-		ui._paragraph(ui.inspector,"100 plots, each 1×1m. Build a Digsite within 5m of the edge. One worker digs 1m per eight effective work-hours; each assistant adds 25% speed to the shared shift. Hematite starts at 2m. Select Mine Hematite at the Digsite to extract one unit per shift with a Basic Tool.")
+		ui._hint(ui.inspector,"100 plots, each 1×1m. Build a Digsite within 5m of the edge. One worker digs 1m per eight effective work-hours; each assistant adds 25% speed to the shared shift. Hematite starts at 2m. Select Mine Hematite at the Digsite to extract one unit per shift with a Basic Tool.")
 	refresh(ui,kind,id)
 
 static func refresh(ui,kind: String,id: int) -> void:
@@ -114,7 +114,7 @@ static func dig_controls(ui) -> void:
 	ui._button(ui.inspector,"Clear focus · dig whole patch",func() -> void:
 		ui._command("focus_dig",{"plot":-1})
 		refresh(ui,"excavation",0))
-	ui._paragraph(ui.inspector,"North ↑ · numbers show depth in metres. Click to toggle squares; gold marks your selection. Both Dig and Mine Hematite use selected plots, shallowest first. No selection = whole patch. Hover an exposed plot for hematite remaining in its current block.")
+	ui._hint(ui.inspector,"North ↑ · numbers show depth in metres. Click to toggle squares; gold marks your selection. Both Dig and Mine Hematite use selected plots, shallowest first. No selection = whole patch. Hover an exposed plot for hematite remaining in its current block.")
 	update_dig_grid(ui)
 
 static func update_dig_grid(ui) -> void:
@@ -137,4 +137,4 @@ static func furnace_controls(ui,b) -> void:
 			ui.distance=minf(ui.distance,40)
 			ui._update_camera())
 	if b.kind=="furnace":
-		ui._paragraph(ui.inspector,"Preheat and Cast Hematite require Metallurgy. Cast molten material in the same furnace that preheated it. Workers learn Metallurgy after 20 cumulative days of furnace work.")
+		ui._hint(ui.inspector,"Preheat and Cast Hematite require Metallurgy. Cast molten material in the same furnace that preheated it. Workers learn Metallurgy after 20 cumulative days of furnace work.")

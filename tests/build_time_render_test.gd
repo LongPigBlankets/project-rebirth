@@ -18,7 +18,7 @@ func run() -> void:
 	var b: BuildingData=w.get_building(result.id)
 	app.view.refresh_buildings(); app._select("building",b.id)
 	expect(app.inspector.get_node_or_null("WorkerPicker")!=null,"Tent construction exposes builder assignment despite zero operational workers")
-	expect(app.building_progress_bar!=null and app.live_details.text.contains("2 builders must be present"),"Construction bar and crew feedback shown")
+	expect(app.building_progress_bar!=null and app.building_facts.build.tooltip_text.contains("2 builders must be present"),"Construction bar and crew feedback shown")
 	expect(app.view.building_nodes[b.id].get_meta("construction")==true,"Construction scaffolding replaces finished tent")
 	for s in [w.settlers[-1],w.settlers[-2]]:
 		expect(app._command("assign",{"settler":s.id,"job":"Work","building":b.id}).ok,"Assign through command boundary")
