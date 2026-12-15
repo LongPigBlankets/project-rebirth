@@ -128,7 +128,7 @@ func build(owner_view: WorldView) -> void:
 	view._collider(self,Vector3(10,0.1,10),Vector3(143,0,105),"excavation",0)
 	_build_ruins()
 	add_child(station)
-	station.build(self,RUIN_SCENES[Mill.ID])
+	station.build(self)
 	update_live()
 
 func select_wings(center: Vector3, size: Vector2, depth: float, east := false) -> void:

@@ -21,7 +21,17 @@ func run():
 	var bay:=Station.dock(st)
 	var plot:=Vector2i(-34,216)
 	print("Substation ",Station.area(st)," delivery bay ",bay)
-	check(not w.walkable(Station.area(st).position),"Site occupied")
+	var yard:=Station.area(st)
+	check(yard==Rect2i(-39,109,22,14),"Full yard at the northern entrance")
+	check(not w.Frontier.District.Streets.overlaps(yard),"Yard is off the street")
+	check(not w.walkable(yard.position),"Site occupied")
+	check(yard.has_point(bay),"Unload inside fence")
+	var road:=bay+Vector2i.DOWN*5
+	var gate:=yard.position+Vector2i(9,13)
+	for i in 3:
+		var tile:=Station.work_tile(st,i)
+		check(yard.has_point(tile) and w.navigation.get_id_path(road,tile).has(gate),"Crew %d uses pedestrian gate"%i)
+	check(not w.navigation.get_id_path(road,bay).has(gate),"Truck uses wide gate")
 	check(w.walkable(bay),"Bay clear")
 	check(w.placement_error("storage",plot,0,-1,true).contains("claim"),"Permanent construction locked")
 	check(w.placement_error("tent",plot,0,-1,true)=="","Temporary camp")
@@ -42,7 +52,7 @@ func run():
 	w._tick()
 	check(st.delivered.get("wire")==3 and courier.carried_amount==0,"Grade 2 wire arrives")
 	var driver:=w.settlers[4]
-	var source:Vector2i=bay+Vector2i.LEFT*5
+	var source:Vector2i=road
 	driver.position=Definitions.tile_center(source)
 	var cart:=w.Carts.create(w,source,"lorry")
 	cart.fuel_metres=1000.
@@ -60,7 +70,7 @@ func run():
 	w=session._world
 	st=w.frontier.station
 	cart=w.Carts.get_cart(w,int(cart.id))
-	check(cart.mode=="substation","Route saved")
+	check(cart.mode=="substation" and Station.dock(st)==bay,"Route saved")
 	for i in 20:
 		w.Movement.advance(w,15)
 		w.Carts.tick(w)
@@ -102,6 +112,7 @@ func run():
 	check(session.save_to(SAVE)==OK and session.load_from(SAVE),"Reload work in progress")
 	w=session._world
 	st=w.frontier.station
+	check(Station.area(st)==yard,"Occupied yard stays put after reload")
 	check(st.seconds==12*3600+Definitions.TICK and not st.claimed,"Crew hours persisted")
 	Station.tick(w,12*3600)
 	check(st.seconds==Station.DURATION and not st.claimed,"Complete but awaiting player")
@@ -111,11 +122,49 @@ func run():
 	check(w.place_building("storage",plot,0,true)!=null,"Permanent construction after claim")
 	check(session.save_to(SAVE)==OK and session.load_from(SAVE) and session.snapshot.frontier.station.claimed,"Claim persisted")
 	check(not Station.restore({"claimed":true,"seconds":999999}).claimed,"Incomplete save cannot grant ownership")
+	legacy_yard()
 	round_trips()
 	storage_trip()
 	print("SUBSTATION_TEST ",checks," checks, ",failures," failures")
 	quit(1 if failures else 0)
 
+
+func legacy_yard():
+	var w:=WorldState.new()
+	w.create_map(812)
+	var st:=w.frontier.station
+	st.large=false
+	st.x=-38
+	st.delivered=Station.BILL.duplicate()
+	st.seconds=3600.
+	for i in 3:
+		var person:=w.settlers[i]
+		person.work_tile=Station.work_tile(st,i)
+		person.position=Definitions.tile_center(person.work_tile)
+		person.job=Station.REPAIR
+		person.skills[Station.ROLES[i]]=1
+	var vehicle:=w.Carts.create(w,Station.dock(st),"pickup")
+	vehicle.mode="substation"
+	# Reproduce the station record that predates the yard.
+	st.erase("large")
+	check(w.save_to(SAVE)==OK,"Save legacy repairs")
+	w=WorldState.load_from(SAVE)
+	st=w.frontier.station
+	check(st.large and st.seconds==3600. and Station.ready(st),"Legacy progress retained")
+	check(DataSchema.vector2i_value(w.frontier.carts.back().site)==Station.dock(st),"Old order follows new gate")
+	for i in 3:
+		check(Station.assigned(st,w.settlers[i],i),"Old crew moved to new slot %d"%i)
+	Station.tick(w,60)
+	w.Movement.advance(w,600)
+	Station.tick(w,60)
+	check(st.seconds==3660.,"Crew can enter the new gate and resume")
+	# A player already using the expansion strip keeps the old plot.
+	w=WorldState.load_from(SAVE)
+	w.drop_goods("wire",1,Vector2i(-31,112))
+	w.frontier.station.x=-38
+	for i in 3: w.settlers[i].position=Definitions.tile_center(Vector2i(-37+2*i,123))
+	Station.migrate(w,{"x":-38})
+	check(Station.area(w.frontier.station)==Rect2i(-38,118,10,5),"Existing land use preserved")
 
 func travel(w:WorldState,cart:Dictionary,tile:Vector2i) -> bool:
 	for step in 90:

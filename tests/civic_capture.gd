@@ -23,10 +23,56 @@ func run():
 	var panel=app.inspector.get_node("Substation")
 	assert(app.region_stat.text=="1/2" and not panel.claim_button.visible)
 	await capture("substation")
-	world.frontier.station=Station.restore({"seconds":Station.DURATION,"delivered":Station.BILL})
+	var st:=world.frontier.station
+	var yard=app.view.frontier_view.station
+	assert(yard.damaged.is_visible_in_tree() and not yard.restored.visible)
+	var camera:=Camera3D.new()
+	root.add_child(camera)
+	camera.projection=Camera3D.PROJECTION_ORTHOGONAL
+	var focus:=Station.centre(st)+Vector3.UP*4.8
+	camera.size=36.5
+	camera.position=focus+Vector3(3,24,29)
+	camera.look_at(focus)
+	camera.current=true
+	app.ui.hide()
+	app.view.selection.hide()
+	yard.marker.hide()
+	await capture("yard-damaged")
+	var near_position:=camera.position
+	camera.position=focus+Vector3(3,24,29)*4
+	camera.size=92
+	await capture("yard-district")
+	camera.position=near_position
+	camera.size=36.5
+	world.Carts.create(world,Station.dock(st),"pickup")
+	for i in 3:
+		world.settlers[i].position=Definitions.tile_center(Station.work_tile(st,i))
+	st.delivered=Station.BILL.duplicate()
+	for stage in [1,2,3]:
+		st.seconds=stage*Station.DURATION/3.
+		app.simulation.publish()
+		app._sync_snapshot()
+		app.view.update_people()
+		assert(yard.restored.get_node("Transformer0").is_visible_in_tree())
+		assert(yard.restored.get_node("Tower2").is_visible_in_tree()==(stage>=2))
+		assert(yard.work_light.visible==(stage==3))
+		assert(yard.damaged.get_node("Bay2").is_visible_in_tree()==(stage<3))
+		for marker in app.view.find_children("*","Label3D",true,false): marker.hide()
+		await capture("yard-"+["","transformer","gantry","restored"][stage])
+	world.elapsed=22.25*Definitions.SECONDS_PER_HOUR
+	app.simulation.publish()
+	app._sync_snapshot()
+	app.view.update_lighting(1)
+	await capture("yard-night")
+	world.elapsed=10.25*Definitions.SECONDS_PER_HOUR
+	app.camera_controller.camera.current=true
+	app.ui.show()
+	app.view.selection.show()
+	yard.marker.show()
 	app.simulation.publish()
 	app._sync_snapshot()
 	app.view.update_people()
+	app.view.update_lighting(1)
 	app._refresh_live_details()
 	assert(panel.claim_button.visible)
 	panel.claim_button.pressed.emit()
@@ -40,9 +86,6 @@ func run():
 	app.ui.hide()
 	app.view.selection.hide()
 	for marker in app.view.find_children("*","Label3D",true,false): marker.hide()
-	var camera:=Camera3D.new()
-	root.add_child(camera)
-	camera.projection=Camera3D.PROJECTION_ORTHOGONAL
 	camera.current=true
 	for level in range(3):
 		for id in world.Frontier.District.OFFICES:

@@ -218,6 +218,15 @@ for _site in ("machine_shop", "textile_mill", "bottling_plant", "foundry", "asse
     PREVIEW[_name] = {"kinds": [], "tests": ["ruined_factories_test"]}
 
 
+INSTALLS["substation"] = {
+    name + ext: folder + "/power/" + name + ext
+    for name in ("substation_damaged", "substation_restored")
+    for ext, folder in ((".glb", "assets/buildings"), (".blend", "art_source"))
+}
+EXAMPLES["substation"] = ("substation.py", "substation", list(INSTALLS["substation"]))
+PREVIEW["substation"] = {"kinds": [], "tests": ["substation_test"]}
+
+
 for _name in ("trap_g1", "trap_g2"):
     INSTALLS[_name] = {_name + ext: folder + "/traps/" + _name + ext
                        for ext, folder in ((".glb", "assets/buildings"), (".blend", "art_source"))}

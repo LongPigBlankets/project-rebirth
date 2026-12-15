@@ -510,7 +510,7 @@ func _select(kind: String, id: int) -> void:
 			for enemy in state.enemies:
 				if enemy.id==id: view.select_at(enemy.position,Vector2(1.3,1.3))
 		"substation":
-			view.select_at(Station.centre(state.frontier.station),Vector2(20,10))
+			view.select_at(Station.centre(state.frontier.station),Vector2(Station.area(state.frontier.station).size)*Definitions.TILE_SIZE)
 			_clear_inspector()
 			var panel:=preload("res://scripts/substation_panel.gd").new()
 			panel.name="Substation"
@@ -1013,7 +1013,10 @@ func _create_ui() -> void:
 	power_stat = _stat(state_row, "power", Callable())
 	region_stat = _stat(state_row, "region", func():
 		camera_target=Station.centre(state.frontier.station)
-		distance=42.0
+		if state.frontier.station.large:
+			# Leave room for the left inspector and the rear towers.
+			camera_target-=Vector3(cos(yaw),0,-sin(yaw))*10.0+Vector3(sin(yaw),0,cos(yaw))*5.0
+		distance=71.0 if state.frontier.station.large else 42.0
 		_update_camera()
 		_select("substation",0))
 	loyalty_stat = _stat(state_row, "loyalty", _show_settlers_panel)

@@ -113,7 +113,7 @@ func _init(initialize_navigation:bool=true) -> void:
 func create_map(seed_value: int=0, fresh: bool=true) -> void:
 	MapGenerator.populate(self)
 	Frontier.District.populate(self)
-	Frontier.Station.site(self)
+	if fresh: Frontier.Station.site(self)
 	rebuild_navigation()
 	var names := ["Ada", "Rowan", "Mira", "Jonah", "Iris", "Finn", "Nadia", "Ash", "Leila", "Theo", "Ruth", "Eli", "Freya", "Omar", "Cora", "Leon", "Sana", "Hugo", "Mae", "Ezra"]
 	for i in range(20):
@@ -196,7 +196,7 @@ func rebuild_navigation() -> void:
 	for crater in Frontier.District.Streets.CRATERS:
 		navigation.fill_solid_region(Frontier.District.Streets.global_rect(crater),true)
 	navigation.fill_solid_region(Frontier.PATCH_TILES,true)
-	navigation.fill_solid_region(Frontier.Station.area(frontier.station),true)
+	Frontier.Station.reserve(navigation,frontier.station)
 	for id in Frontier.RUINS:
 		if Frontier.RUINS[id].has("wreck") and id in frontier.recovered_houses: continue
 		if id not in frontier.omitted_houses:
@@ -1528,7 +1528,7 @@ static func load_from(path: String) -> WorldState:
 	var previous_count := int(DataSchema.number(saved_frontier.get("ruin_count"), Frontier.FIRST_WAREHOUSE if saved_frontier.has("omitted_houses") else 1))
 	if previous_count < Frontier.RUINS.size():
 		state.frontier.preserve_occupied_sites(state, maxi(1,previous_count))
-	if not saved_frontier.has("station"): Frontier.Station.site(state)
+	Frontier.Station.migrate(state,DataSchema.dictionary(saved_frontier.get("station")))
 	state.rebuild_navigation()
 	var drivers: Dictionary={}
 	for cart in state.frontier.carts:

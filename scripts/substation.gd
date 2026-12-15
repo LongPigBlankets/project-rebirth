@@ -12,20 +12,40 @@ const Inventory=preload("res://scripts/graded_inventory.gd")
 const Skills=preload("res://scripts/skill_progression.gd")
 const Streets=preload("res://scripts/street_plan.gd")
 
+const YARD:=Vector2i(22,14)
+const APPROACH:=109
+const HOME_X:=-39
+
 static func fresh() -> Dictionary:
-	return {"x":-38,"delivered":{},"seconds":0.0,"claimed":false}
+	return {"x":HOME_X,"large":true,"delivered":{},"seconds":0.0,"claimed":false}
 
 static func area(st:Dictionary) -> Rect2i:
-	return Rect2i(st.x,118,10,5)
+	if not st.large: return Rect2i(st.x,118,10,5)
+	return Rect2i(Vector2i(st.x,APPROACH),YARD)
 
 static func centre(st:Dictionary) -> Vector3:
-	return Vector3(st.x*2+10,0,241)
+	var r:=area(st)
+	var mid:=Vector2(r.position)+Vector2(r.size)*.5
+	return Vector3(mid.x,0,mid.y)*Definitions.TILE_SIZE
 
 static func dock(st:Dictionary) -> Vector2i:
-	return Vector2i(st.x+8,124)
+	if not st.large: return Vector2i(st.x+8,124)
+	return area(st).position+Vector2i(17,11)
 
 static func work_tile(st:Dictionary,index:int) -> Vector2i:
-	return Vector2i(st.x+1+2*index,123)
+	if not st.large: return Vector2i(st.x+1+2*index,123)
+	return area(st).position+Vector2i(9+2*index,10)
+
+static func reserve(nav,st:Dictionary) -> void:
+	var r:=area(st)
+	nav.fill_solid_region(r,true)
+	if not st.large: return
+	# The switch cabinets face the crew aisle. The delivery stacks separate
+	# it from the apron so trucks always enter via the wide gate.
+	nav.fill_solid_region(Rect2i(r.position+Vector2i(8,10),Vector2i(6,3)),false)
+	nav.set_point_solid(r.position+Vector2i(9,13),false)
+	nav.fill_solid_region(Rect2i(r.position+Vector2i(16,10),Vector2i(4,3)),false)
+	nav.fill_solid_region(Rect2i(r.position+Vector2i(16,13),Vector2i(3,1)),false)
 
 static func ready(st:Dictionary) -> bool:
 	for good in BILL:
@@ -35,7 +55,9 @@ static func ready(st:Dictionary) -> bool:
 static func restore(data:Variant) -> Dictionary:
 	var st:=fresh()
 	var saved:=DataSchema.dictionary(data)
-	st.x=clampi(int(DataSchema.number(saved.get("x"),-38)),-128,-28)
+	st.large=saved.get("large",true)==true
+	var x:=int(DataSchema.number(saved.get("x"),HOME_X))
+	st.x=clampi(x,-40,-38) if st.large and saved.has("large") else clampi(x,-128,-28)
 	var delivered:=DataSchema.dictionary(saved.get("delivered"))
 	for good in BILL:
 		st.delivered[good]=clampi(int(DataSchema.number(delivered.get(good))),0,BILL[good])
@@ -44,22 +66,55 @@ static func restore(data:Variant) -> Dictionary:
 		st.claimed=st.seconds>=DURATION and saved.get("claimed")==true
 	return st
 
-## Find a clear plot along the northern approach, including on pre-station saves.
+## Prefer the plot facing the approach road. Move idle trees to the belt
+## behind it only once every other occupancy check has passed.
 static func site(world) -> void:
 	var st:Dictionary=world.frontier.station
-	for x in [-38]+range(-28,-129,-1):
-		st.x=x
-		var r:=area(st).grow(1)
-		if world.water_tiles.keys().any(func(tile): return r.has_point(tile)): continue
-		if Streets.overlaps(r) or world.Frontier.overlaps_ruin(r,world.frontier.omitted_houses): continue
-		if world.resources.any(func(res): return res.quantity>0 and r.has_point(res.cell)): continue
-		if world.buildings.any(func(b): return r.intersects(Rect2i(b.tile,b.footprint()))): continue
-		if world.enclosures.any(func(h): return r.intersects(world.Enclosures.rect(h))): continue
-		if world.settlers.any(func(s): return r.has_point(Definitions.world_tile(s.position))): continue
-		if world.ground_goods.any(func(p): return r.has_point(p.cell)): continue
-		if world.frontier.carts.any(func(c): return r.has_point(Definitions.world_tile(world.Carts.position(c)))): continue
-		return
+	var old_x:int=st.x
+	for large in [true,false]:
+		st.large=large
+		var candidates:=[HOME_X,-38,-40] if large else [old_x]+range(-28,-129,-1)
+		for x in candidates:
+			st.x=x
+			var r:=area(st).grow(1)
+			if world.water_tiles.keys().any(func(tile): return r.has_point(tile)): continue
+			if Streets.overlaps(r) or world.Frontier.overlaps_ruin(r,world.frontier.omitted_houses): continue
+			if world.buildings.any(func(b): return r.intersects(Rect2i(b.tile,b.footprint()))): continue
+			if world.enclosures.any(func(h): return r.intersects(world.Enclosures.rect(h))): continue
+			if world.settlers.any(func(s): return area(st).has_point(Definitions.world_tile(s.position))): continue
+			if world.ground_goods.any(func(p): return r.has_point(p.cell)): continue
+			if world.caches.any(func(c): return area(st).has_point(DataSchema.vector2i_value(c.location))): continue
+			if world.frontier.carts.any(func(c): return area(st).has_point(Definitions.world_tile(world.Carts.position(c)))): continue
+			if not world.Frontier.Factory.clear_trees(world,r,Rect2i(-40,100,23,8)): continue
+			return
 	push_error("No unoccupied substation site on the northern approach.")
+
+## A previous save can have a crew at the old fence and a truck en route.
+## Keep its compact plot if the surrounding land has already been built on.
+static func migrate(world,saved:Dictionary) -> void:
+	if saved.has("large"): return
+	var st:Dictionary=world.frontier.station
+	var previous:=st.duplicate()
+	previous.large=false
+	site(world)
+	if saved.is_empty(): return
+	for s in world.settlers:
+		var job:String=s.suspended_task.get("job",s.job)
+		if job==REPAIR:
+			for i in ROLES.size():
+				if s.work_tile==work_tile(previous,i):
+					s.work_tile=work_tile(st,i)
+					break
+		elif job==DELIVERY: s.work_tile=dock(st)+Vector2i.UP
+		else: continue
+		if s.job==job: s.path.clear()
+		else: s.suspended_task.erase("destination")
+	for cart in world.frontier.carts:
+		if cart.mode!="substation": continue
+		var tile:=dock(st)
+		cart.site=[tile.x,tile.y]
+		for s in world.settlers:
+			if s.id==cart.driver and s.driving and s.need_task.is_empty(): s.path.clear()
 
 static func placement_error(st:Dictionary,kind:String,r:Rect2i) -> String:
 	if not REGION.intersects(r): return ""
