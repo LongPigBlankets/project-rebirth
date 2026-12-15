@@ -1,5 +1,6 @@
 extends PanelContainer
 ## Inventory presentation only: consumes a frozen report, never the live simulation.
+## Each good is its 60 px icon with no text beside it; its name shows on hover (owner, 10 December 2026).
 const Icons=preload("res://scripts/good_icons.gd")
 signal closed
 var tree:=Tree.new()
@@ -32,7 +33,7 @@ func _ready() -> void:
 	close.pressed.connect(func(): hide(); closed.emit())
 	heading.add_child(close)
 	var note:=Label.new()
-	note.text="Quantity includes storage, loose goods, equipment and carts. Hover a row for locations.\nRolling 24 game-hours: gathering / recipes / use, not hauling. Existing saves start tracking now."
+	note.text="Quantity includes storage, loose goods, equipment and carts. Hover a row for the good's name and locations.\nRolling 24 game-hours: gathering / recipes / use, not hauling. Existing saves start tracking now."
 	note.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	note.add_theme_font_size_override("font_size",13)
 	column.add_child(note)
@@ -63,21 +64,24 @@ func _ready() -> void:
 	var titles: Array=["Good / grade","Quantity","Production · 24h","Consumption · 24h","Net · 24h"]
 	for i in range(5):
 		tree.set_column_title(i,titles[i])
-		tree.set_column_custom_minimum_width(i,220 if i==0 else (145 if i in [2,3] else 95))
-		tree.set_column_expand(i,true)
+		tree.set_column_custom_minimum_width(i,Icons.size()+56 if i==0 else (145 if i in [2,3] else 95))
+		tree.set_column_expand(i,i!=0)
 	var root:=tree.create_item()
 	var goods: Array=Definitions.GOODS.keys()
 	goods.sort_custom(func(a,b): return str(Definitions.GOODS[a].name).naturalnocasecmp_to(str(Definitions.GOODS[b].name))<0)
 	for good in goods:
 		var row:=tree.create_item(root)
-		row.set_text(0,Definitions.GOODS[good].name)
 		row.set_icon(0,Icons.icon(good))
-		row.set_icon_max_width(0,27)
+		row.set_icon_max_width(0,Icons.size())
+		row.set_tooltip_text(0,Definitions.GOODS[good].name)
 		row.collapsed=true
 		rows[good]=row
 		grade_rows[good]={}
 
 func refresh(report: Dictionary) -> void:
+	# Icons never under 60 screen pixels: follow the window's scale.
+	tree.set_column_custom_minimum_width(0,Icons.size()+56)
+	for good in rows: rows[good].set_icon_max_width(0,Icons.size())
 	for good in rows:
 		var data: Dictionary=report.get(good,{})
 		active[good]=DataSchema.number(data.get("quantity"))>0 or DataSchema.number(data.get("produced"))>0 or DataSchema.number(data.get("consumed"))>0
@@ -85,7 +89,7 @@ func refresh(report: Dictionary) -> void:
 		var locations:=PackedStringArray()
 		for location in DataSchema.dictionary(data.get("locations")):
 			locations.append("%s: %s"%[location,_number(data.locations[location])])
-		var tooltip: String="\n".join(locations) if not locations.is_empty() else "None in the settlement. Unmined deposits are not inventory."
+		var tooltip: String=str(Definitions.GOODS[good].name)+"\n"+("\n".join(locations) if not locations.is_empty() else "None in the settlement. Unmined deposits are not inventory.")
 		for i in range(5): rows[good].set_tooltip_text(i,tooltip)
 		for grade in DataSchema.dictionary(data.get("grades")):
 			if not grade_rows[good].has(grade):
@@ -93,7 +97,8 @@ func refresh(report: Dictionary) -> void:
 				var grade_name: String="Standard" if grade=="1" else ""
 				for definition in Definitions.GOOD_GRADES:
 					if definition.good_id==good and str(definition.level)==grade: grade_name=str(definition.name)
-				row.set_text(0,"G%s · %s"%[grade,grade_name])
+				row.set_text(0,"G%s"%grade)
+				row.set_tooltip_text(0,"%s · G%s · %s"%[Definitions.GOODS[good].name,grade,grade_name])
 				row.set_custom_color(0,Color("b1c3af"))
 				grade_rows[good][grade]=row
 			_set_values(grade_rows[good][grade],data.grades[grade])
@@ -112,7 +117,7 @@ func _filter() -> void:
 	var wanted:=search.text.strip_edges().to_lower()
 	for good in rows:
 		var listed:bool=show_all.button_pressed or not wanted.is_empty() or active.get(good,false) or "catalogue" not in DataSchema.array(Definitions.GOODS[good].get("tags"))
-		rows[good].visible=listed and (wanted.is_empty() or rows[good].get_text(0).to_lower().contains(wanted))
+		rows[good].visible=listed and (wanted.is_empty() or str(Definitions.GOODS[good].name).to_lower().contains(wanted))
 
 static func _number(value: float) -> String:
 	return str(roundi(value)) if is_equal_approx(value,roundf(value)) else ("%.2f"%value).trim_suffix("0").trim_suffix("0").trim_suffix(".")

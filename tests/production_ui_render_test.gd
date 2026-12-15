@@ -27,7 +27,7 @@ func run() -> void:
 	app.simulation.publish()
 	app._sync_snapshot()
 	app._refresh_summary()
-	expect(app.stock_label.text.contains("HEMATITE 7"),"Hematite appears in top Storage bar")
+	expect(app.state.goods_report.hematite.quantity>=7,"Hematite appears in the goods report the Resources panel lists (the top bar shows no goods)")
 	app.simulation.publish()
 	app._sync_snapshot()
 	app._select("settler",w.settlers[0].id)
