@@ -37,7 +37,17 @@ func run():
 	app.ui.hide()
 	app.view.selection.hide()
 	yard.marker.hide()
+	var crash:Node3D=yard.damaged.get_node("CrashHitch/CrashedLorry")
+	assert(crash.is_visible_in_tree())
 	await capture("yard-damaged")
+	var crash_focus:=focus+Vector3(-13,-2.5,7)
+	camera.position=crash_focus+Vector3(10,12,16)
+	camera.look_at(crash_focus)
+	camera.size=14
+	await capture("yard-crash")
+	camera.position=focus+Vector3(3,24,29)
+	camera.look_at(focus)
+	camera.size=36.5
 	var near_position:=camera.position
 	camera.position=focus+Vector3(3,24,29)*4
 	camera.size=92
@@ -54,6 +64,8 @@ func run():
 		app._sync_snapshot()
 		app.view.update_people()
 		assert(yard.restored.get_node("Transformer0").is_visible_in_tree())
+		assert(yard.restored.get_node("Transformer1").is_visible_in_tree())
+		assert(crash.is_visible_in_tree()==(stage<3))
 		assert(yard.restored.get_node("Tower2").is_visible_in_tree()==(stage>=2))
 		assert(yard.work_light.visible==(stage==3))
 		assert(yard.damaged.get_node("Bay2").is_visible_in_tree()==(stage<3))

@@ -20,6 +20,16 @@ func build(layer) -> void:
 	if not st.large: yard.scale=Vector3(20./44.,.42,10./28.)
 	damaged=layer._mount(yard,DAMAGED)
 	restored=layer._mount(yard,RESTORED)
+	# The flatbed is part of the ruin. It clears with the damaged control
+	# room and never enters the player's fleet or the road salvage list.
+	var hitch:Node3D=damaged.get_node("CrashHitch")
+	var nose:Node3D=damaged.get_node("CrashNose")
+	var truck:Node3D=layer.FLATBED.instantiate()
+	truck.name="CrashedLorry"
+	hitch.add_child(truck)
+	var heading:=nose.position-hitch.position
+	truck.rotation.y=atan2(heading.x,heading.z)
+	preload("res://scripts/street_view.gd").weather_lorry(truck)
 	yard.position.y=-.12 if st.large else -.02
 	# Low apron collider leaves workers and vehicles selectable.
 	view._collider(yard,Vector3(44,.24,28),Vector3(0,.12,0),"substation",0)
@@ -53,7 +63,7 @@ func update_status(st:Dictionary) -> void:
 		restored.visible=phase>0
 		for part in restored.get_children():
 			var stage:=3
-			if part.name=="Transformer0": stage=1
+			if part.name in [&"Transformer0",&"Transformer1"]: stage=1
 			elif part.name in [&"Tower2",&"Span1",&"Span2",&"Lines"]: stage=2
 			part.visible=phase>=stage
 			damaged.get_node(NodePath(part.name)).visible=phase<stage

@@ -444,6 +444,21 @@ func _crater(rect:Rect2i) -> void:
 			_quad(flake-axis,flake+side,flake+axis+Vector3.UP*size*.81,flake-side,IRON.darkened(rng.randf()*.67))
 
 
+static func weather_lorry(model:Node3D) -> void:
+	for wheel in model.find_children("Wheel_Steer_L_pivot","Node3D",true,false): wheel.hide()
+	# Scorched metal and opaque glazing on the stranded flatbeds.
+	var finishes:={}
+	for mesh in model.find_children("*","MeshInstance3D",true,false):
+		for i in mesh.mesh.get_surface_count():
+			var paint:Material=mesh.mesh.surface_get_material(i)
+			if not paint is StandardMaterial3D: continue
+			if not finishes.has(paint):
+				var worn:StandardMaterial3D=paint.duplicate()
+				worn.albedo_color=Color("965e44") if i==0 else Color("322b25")
+				worn.roughness=1.
+				finishes[paint]=worn
+			mesh.set_surface_override_material(i,finishes[paint])
+
 func _wreck(id:int,rect:Rect2i,kind:String) -> void:
 	var saved:=origin
 	var street_trim:=trim
@@ -471,19 +486,7 @@ func _wreck(id:int,rect:Rect2i,kind:String) -> void:
 		model.position=origin+Vector3.DOWN*.108
 		if kind=="lorry":
 			model.position+=crosswise*4.35
-			for wheel in model.find_children("Wheel_Steer_L_pivot","Node3D",true,false): wheel.hide()
-			# Scorched metal and opaque glazing on the stranded flatbeds.
-			var finishes:={}
-			for mesh in model.find_children("*","MeshInstance3D",true,false):
-				for i in mesh.mesh.get_surface_count():
-					var paint:Material=mesh.mesh.surface_get_material(i)
-					if not paint is StandardMaterial3D: continue
-					if not finishes.has(paint):
-						var worn:StandardMaterial3D=paint.duplicate()
-						worn.albedo_color=Color("965e44") if i==0 else Color("322b25")
-						worn.roughness=1.
-						finishes[paint]=worn
-					mesh.set_surface_override_material(i,finishes[paint])
+			weather_lorry(model)
 			_bar(_at(-1.54,7.45,.18),_at(1.25,7.91,.68),.19,RUST)
 			_grass(-1.33,6.36,.02)
 	if trim!=street_trim:
