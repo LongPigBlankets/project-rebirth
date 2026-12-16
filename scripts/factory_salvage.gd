@@ -5,6 +5,7 @@ extends RefCounted
 # Building inventories are legacy Frontier fields. Vehicle records are
 # nested by persistent ID so adding a wreck needs no new save fields.
 static func record(site:Dictionary,frontier):
+	if site.has("station_lorry"): return frontier.station.lorry
 	if site.has("wreck"): return frontier.wrecks[str(site.id)]
 	return frontier
 
@@ -162,6 +163,8 @@ static func collect(site: Dictionary, world, args: Dictionary, person, cart: Dic
 	var left := total(available(site,f))
 	# Clearing the last pile finishes this site just like a regular recovery.
 	# Never let an appearance change or a reload respawn a cleared factory.
+	if left==0 and site.has("station_lorry"):
+		return result(site,moved,"Lorry cleared. Substation repairs are now available.")
 	if left==0:
 		f.recovered_houses.append(site.id)
 		for contents in record(site,f)[site.inventory].values():

@@ -9,6 +9,14 @@ var damaged:Node3D
 var restored:Node3D
 var work_light:OmniLight3D
 var phase:=-1
+var truck:Node3D
+var wreck_bodies:Array[StaticBody3D]=[]
+var room_body:StaticBody3D
+
+func select_lorry(view) -> void:
+	var centre:=truck.to_global(Vector3(0,0,-4.36))
+	var size:=Vector2(15,12) if view.state.frontier.station.large else Vector2(7,4.5)
+	view.select_at(centre,size)
 
 func build(layer) -> void:
 	var view=layer.view
@@ -20,21 +28,28 @@ func build(layer) -> void:
 	if not st.large: yard.scale=Vector3(20./44.,.42,10./28.)
 	damaged=layer._mount(yard,DAMAGED)
 	restored=layer._mount(yard,RESTORED)
-	# The flatbed is part of the ruin. It clears with the damaged control
-	# room and never enters the player's fleet or the road salvage list.
+	# The cab and trailer share one salvage inventory and never enter the fleet.
 	var hitch:Node3D=damaged.get_node("CrashHitch")
 	var nose:Node3D=damaged.get_node("CrashNose")
-	var truck:Node3D=layer.FLATBED.instantiate()
+	truck=layer.FLATBED.instantiate()
 	truck.name="CrashedLorry"
 	hitch.add_child(truck)
 	var heading:=nose.position-hitch.position
 	truck.rotation.y=atan2(heading.x,heading.z)
 	preload("res://scripts/street_view.gd").weather_lorry(truck)
+	wreck_bodies.append(view._collider(truck,Vector3(2.85,4.1,3.7),Vector3(0,2.05,1.82),"ruin",Station.LORRY_ID))
+	wreck_bodies.append(view._collider(truck,Vector3(2.65,1.85,12.38),Vector3(0,.93,-6.19),"ruin",Station.LORRY_ID))
 	yard.position.y=-.12 if st.large else -.02
 	# Low apron collider leaves workers and vehicles selectable.
 	view._collider(yard,Vector3(44,.24,28),Vector3(0,.12,0),"substation",0)
-	view._collider(yard,Vector3(10.66,7.5,9),Vector3(-13.26,3.85,5.2),"substation",0)
-	view._collider(yard,Vector3(41,5,12),Vector3(0,2.6,-.7),"substation",0)
+	room_body=view._collider(yard,Vector3(10.66,7.5,9),Vector3(-13.26,3.85,5.2),"substation",0)
+	room_body.collision_layer=0
+	# Keep the breach pickable. A single box over the room would mask the cab.
+	view._collider(yard,Vector3(4.2,7.5,2),Vector3(-16.5,3.85,8.75),"substation",0)
+	view._collider(yard,Vector3(10.6,7.5,.75),Vector3(-13.3,3.85,1.07),"substation",0)
+	view._collider(yard,Vector3(.55,7.5,4.3),Vector3(-8.23,3.85,3.15),"substation",0)
+	view._collider(yard,Vector3(41,5,6.7),Vector3(0,2.6,-3.35),"substation",0)
+	view._collider(yard,Vector3(26,5,5.3),Vector3(7.5,2.6,2.65),"substation",0)
 	view._collider(yard,Vector3(39,1.5,1.3),Vector3(0,13,-10.8),"substation",0)
 	for x in [-19,-5.5,5.5,19]:
 		view._collider(yard,Vector3(1.6,13,1.6),Vector3(x,6.6,-10.8),"substation",0)
@@ -53,6 +68,13 @@ func build(layer) -> void:
 func update_status(st:Dictionary) -> void:
 	var complete:bool=st.seconds>=Station.DURATION
 	var status:="CLAIMED" if st.claimed else ("READY TO CLAIM" if complete else ("REPAIRS %d%%"%int(100*st.seconds/Station.DURATION) if Station.ready(st) else "PARTS REQUIRED"))
+	var wreck:=not Station.cleared(st)
+	if wreck: status="CLEAR CRASHED LORRY"
+	if truck.visible!=wreck:
+		truck.visible=wreck
+		room_body.collision_layer=0 if wreck else 1
+		damaged.get_node("LorryDebris").visible=wreck
+		for body in wreck_bodies: body.collision_layer=1 if wreck else 0
 	marker.text="SOUTHWEST SUBSTATION · "+status
 	marker.modulate=Color("a4efbd") if complete else Color("ffe3a6")
 	var next_phase:=int(st.seconds*3.0/Station.DURATION)

@@ -75,6 +75,10 @@ const Station=preload("res://scripts/substation.gd")
 var station:=Station.fresh()
 var wrecks:Dictionary={}
 
+static func salvage_site(id:int,st:Dictionary) -> Dictionary:
+	if id==Station.LORRY_ID: return Station.lorry_site(st)
+	return SALVAGE_SITES.get(id,{})
+
 # If an old settlement cannot fit the works or the hangar's new site, the
 # hangar stays in its original yard. Its salvage ID never changes.
 static func ruin_area(id: int, omitted: Array = []) -> Rect2i:
@@ -348,14 +352,18 @@ func preserve_occupied_sites(world, first_id: int = 1) -> void:
 		elif occupied: omitted_houses.append(id)
 
 func recover_ruin(world, s: SettlerData, id: int = 0, section: String = "") -> bool:
-	if not RUINS.has(id) or id in omitted_houses: return false
+	var site:=salvage_site(id,station)
+	if (site.is_empty() and not RUINS.has(id)) or id in omitted_houses: return false
+	if id==Station.LORRY_ID and Station.cleared(station): return false
 	if (ruin_recovered if id == 0 else id in recovered_houses): return false
 	if DataSchema.number(s.skills.get("survival")) < 1: return false
-	var approach := ruin_approach(id,omitted_houses)
-	if SALVAGE_SITES.has(id):
-		var key := Factory.next_section(SALVAGE_SITES[id],world,section)
+	var approach:Vector2i
+	if site.is_empty():
+		approach=ruin_approach(id,omitted_houses)
+	else:
+		var key := Factory.next_section(site,world,section)
 		if key.is_empty() or s.job=="ExploreRuin": return false
-		approach = Factory.door(SALVAGE_SITES[id],key)
+		approach = Factory.door(site,key)
 	if not world.assign(s, "ExploreRuin"): return false
 	if not s.need_task.is_empty():
 		var destination := Definitions.tile_center(approach)
@@ -371,7 +379,7 @@ func _recover_on_arrival(world, s: SettlerData) -> void:
 	var tile := ruin_approach(0) if s.work_tile == Vector2i(-1,-1) else s.work_tile
 	if s.position.distance_to(Definitions.tile_center(tile)) >= 1.5: return
 	if DataSchema.number(s.skills.get("survival")) >= 1:
-		for site in SALVAGE_SITES.values():
+		for site in SALVAGE_SITES.values()+[Station.lorry_site(station)]:
 			if Factory.finish_survey(site,world,tile):
 				world.assign(s,"Idle")
 				s.manual_wait = true

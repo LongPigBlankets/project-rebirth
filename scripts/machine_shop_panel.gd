@@ -75,7 +75,11 @@ func build(owner_ui, factory: Dictionary) -> void:
 		sections.hide()
 		dispatch.text="Send to wreck"
 		fill.text="Load all salvage"
-		ui._paragraph(self,"Use a vehicle to collect stale diesel. Taking the last goods clears the wreck from the road.")
+		if site.has("station_lorry"):
+			ui._paragraph(self,"Clear all goods to unlock repairs. Stale diesel needs a vehicle.").name="ClearanceHint"
+			ui._button(self,"Back to substation",func(): ui._select("substation",0))
+		else:
+			ui._paragraph(self,"Use a vehicle to collect stale diesel. Taking the last goods clears the wreck from the road.")
 		refresh()
 		return
 	ui._label(self,"RUIN CONDITION",14,ui.GOLD)
@@ -175,7 +179,7 @@ func refresh() -> void:
 	worker_status.text = "Survey with a Survival settler." if not surveyed else "Send a settler here to collect by hand."
 	if person!=null:
 		if person.job=="ExploreRuin": worker_status.text = "Travelling to survey a section."
-		elif here: worker_status.text = "At the section · hands free"
+		elif here: worker_status.text = "At the section" if person.carried_amount>0 else "At the section · hands free"
 		if person.carried_amount>0: worker_status.text += "\nCarrying %d %s"%[person.carried_amount,Definitions.GOODS[person.carried_good].name]
 	var lines := PackedStringArray()
 	if surveyed:
@@ -212,13 +216,15 @@ func refresh() -> void:
 	fill.disabled = not parked or count>=capacity or not Factory.surveys(site,f).any(func(k): return Factory.total({k:inventory[k]})>0)
 
 	if site.has("wreck"):
-		ui.live_details.text="Road cleared" if not left else "%d units left"%left if surveyed else "Requires Survival"
+		var cleared:="Lorry cleared · Repairs unlocked" if site.has("station_lorry") else "Road cleared"
+		ui.live_details.text=cleared if not left else "%d units left"%left if surveyed else "Requires Survival"
 		dispatch.visible=left>0 and not parked
 		survey.visible=left>0 and not (surveyed and here)
 		fill.visible=surveyed and left>0
 		survey.text="Send to wreck" if surveyed else "Survey wreck"
 		survey.disabled=survey.disabled or not left
 		if not left:
+			if site.has("station_lorry"): get_node("ClearanceHint").hide()
 			contents.text="Salvaged"
 			worker_status.text=""
 			dispatch.disabled=true

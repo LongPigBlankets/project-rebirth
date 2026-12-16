@@ -15,9 +15,27 @@ const Streets=preload("res://scripts/street_plan.gd")
 const YARD:=Vector2i(22,14)
 const APPROACH:=109
 const HOME_X:=-39
+# This wreck follows the saved station plot, outside the fixed ruin ID range.
+const LORRY_ID:=-2
+const SALVAGE:=preload("res://scripts/neighbourhood.gd").SALVAGE.lorry
+const Factory=preload("res://scripts/factory_salvage.gd")
 
 static func fresh() -> Dictionary:
-	return {"x":HOME_X,"large":true,"delivered":{},"seconds":0.0,"claimed":false}
+	return {"x":HOME_X,"large":true,"delivered":{},"seconds":0.0,"claimed":false,
+		"lorry":{"stock":{"vehicle":SALVAGE.duplicate()},"surveyed":[]}}
+
+static func cleared(st:Dictionary) -> bool:
+	return Factory.total(st.lorry.stock)==0
+
+static func lorry_site(st:Dictionary) -> Dictionary:
+	# The tail faces the pavement. Collectors stand beside the vehicle,
+	# leaving the separate delivery apron and the crew aisle accessible.
+	var yard:=area(st)
+	var access:=Vector2i(8 if st.large else 3,yard.size.y)
+	return {"id":LORRY_ID,"station_lorry":true,"wreck":"lorry","name":"Crashed lorry",
+		"title":"substation lorry","area":yard,"doors":{"vehicle":access},
+		"dock":yard.position+access+Vector2i.DOWN,"titles":{"vehicle":"Vehicle"},
+		"stock":{"vehicle":SALVAGE},"inventory":"stock","surveys":"surveyed"}
 
 static func area(st:Dictionary) -> Rect2i:
 	if not st.large: return Rect2i(st.x,118,10,5)
@@ -61,7 +79,16 @@ static func restore(data:Variant) -> Dictionary:
 	var delivered:=DataSchema.dictionary(saved.get("delivered"))
 	for good in BILL:
 		st.delivered[good]=clampi(int(DataSchema.number(delivered.get(good))),0,BILL[good])
-	if ready(st):
+	var lorry:=DataSchema.dictionary(saved.get("lorry"))
+	var contents:=DataSchema.dictionary(DataSchema.dictionary(lorry.get("stock")).get("vehicle"))
+	# Older saves with repairs already underway have already passed this step.
+	var legacy_clear:=not saved.has("lorry") and ready(st) and DataSchema.number(saved.get("seconds"))>0
+	for good in SALVAGE:
+		var limit:int=SALVAGE[good]
+		st.lorry.stock.vehicle[good]=0 if legacy_clear else clampi(int(DataSchema.number(contents.get(good),limit)),0,limit)
+	if "vehicle" in DataSchema.array(lorry.get("surveyed")) or cleared(st):
+		st.lorry.surveyed.append("vehicle")
+	if ready(st) and cleared(st):
 		st.seconds=clampf(DataSchema.number(saved.get("seconds")),0,DURATION)
 		st.claimed=st.seconds>=DURATION and saved.get("claimed")==true
 	return st
@@ -196,6 +223,7 @@ static func send(world,s,index:int) -> Dictionary:
 		if index<0 or index>=ROLES.size() or Skills.level(s,ROLES[index])<1:
 			return result(false,"Choose a settler with the required skill.")
 		if st.seconds>=DURATION: return result(false,"Repairs are complete.")
+		if not cleared(st): return result(false,"Salvage all goods from the crashed lorry before assigning repairs.")
 		if world.settlers.any(func(p): return assigned(st,p,index) or (p.id==s.id and p.job==REPAIR)):
 			return result(false,"This role or worker is already assigned.")
 		tile=work_tile(st,index)
@@ -210,7 +238,7 @@ static func send(world,s,index:int) -> Dictionary:
 
 static func claim(st:Dictionary) -> Dictionary:
 	if st.claimed: return result(false,"The neighbourhood is already yours.")
-	if st.seconds<DURATION or not ready(st): return result(false,"Finish substation repairs before claiming the neighbourhood.")
+	if st.seconds<DURATION or not ready(st) or not cleared(st): return result(false,"Finish substation repairs before claiming the neighbourhood.")
 	st.claimed=true
 	return result(true,"Southwest claimed. Permanent construction is now available.")
 
@@ -229,6 +257,9 @@ static func tick(world,seconds:float) -> void:
 				if s.carried_amount==0: world._empty_hands(s)
 			world.assign(s,"Idle")
 			s.manual_wait=true
+			continue
+		if not cleared(st):
+			s.activity="Waiting for lorry clearance"
 			continue
 		s.activity="Waiting for crew" if ready(st) else "Waiting for substation supplies"
 		for i in ROLES.size():

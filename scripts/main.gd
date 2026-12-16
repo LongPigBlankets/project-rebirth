@@ -419,8 +419,9 @@ func _context_order(screen: Vector2, force_move: bool = false) -> void:
 				if state.walkable(candidate):
 					tile=candidate
 					break
-		if target.get("kind")=="ruin" and state.Frontier.SALVAGE_SITES.has(target.id):
-			tile=state.Frontier.Factory.dock(state.Frontier.SALVAGE_SITES[target.id],cart)
+		if target.get("kind")=="ruin":
+			var site:=state.Frontier.salvage_site(target.id,state.frontier.station)
+			if not site.is_empty(): tile=state.Frontier.Factory.dock(site,cart)
 		message("Cart destination assigned." if _command("cart_order",{"cart":selected_id,"tile":tile,"site":not target.is_empty()}).ok else "Assign a driver and choose a reachable destination.")
 		return
 	if not target.is_empty():
@@ -441,7 +442,7 @@ func _context_order(screen: Vector2, force_move: bool = false) -> void:
 		if target.kind=="ruin":
 			if s != null:
 				var order = _command("recover_ruin", {"settler":s.id,"ruin":target.id})
-				if state.Frontier.RUINS[target.id].has("wreck"):
+				if target.id==Station.LORRY_ID or state.Frontier.RUINS[target.id].has("wreck"):
 					message("Surveying the wreck." if order.ok else "Select the wreck to collect surveyed goods or assign a Survival settler.")
 					return
 				if state.Frontier.SALVAGE_SITES.has(target.id):
@@ -517,6 +518,10 @@ func _select(kind: String, id: int) -> void:
 			inspector.add_child(panel)
 			panel.build(self)
 		"cart", "ruin", "excavation":
+			if kind=="ruin" and id==Station.LORRY_ID:
+				view.frontier_view.station.select_lorry(view)
+				preload("res://scripts/frontier_panel.gd").show_panel(self,kind,id)
+				return
 			var point=Vector3(143,0,105)
 			if kind=="cart": point=state.Carts.position(state.Carts.get_cart(state,id))
 			elif kind=="ruin": point=state.Frontier.ruin_center(id,state.frontier.omitted_houses)
@@ -1165,11 +1170,14 @@ func _layout_build_menu() -> void:
 	build_panel.offset_left=-width/2
 	build_panel.offset_right=width/2
 
+func _uses_building_panel() -> bool:
+	return selected_kind in ["building","substation"] or (selected_kind=="ruin" and selected_id==Station.LORRY_ID)
+
 func _set_build_panel(open: bool) -> void:
 	build_panel.visible = open
 	founders_panel.visible = not open
 	if is_instance_valid(building_panel):
-		building_panel.visible=not open and selected_kind in ["building","substation"]
+		building_panel.visible=not open and _uses_building_panel()
 		if building_panel.visible: founders_panel.hide()
 	build_toggle.tooltip_text = "Close build · B" if open else "Build · B"
 	build_toggle.button_pressed = open
@@ -1230,7 +1238,7 @@ func _create_log_panel() -> void:
 
 func _clear_inspector() -> void:
 	if is_instance_valid(building_panel):
-		var operations:=selected_kind in ["building","substation"]
+		var operations:=_uses_building_panel()
 		inspector=building_panel.content if operations else settler_inspector
 		building_panel.priority_button.visible=selected_kind=="building"
 		building_panel.visible=operations

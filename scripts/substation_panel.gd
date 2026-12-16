@@ -6,6 +6,7 @@ var inventory:Label
 var repair:ProgressBar
 var crew:Label
 var claim_button:Button
+var salvage:Button
 var vehicles:OptionButton
 var workers:OptionButton
 var roles:OptionButton
@@ -38,6 +39,7 @@ func build(owner_ui) -> void:
 	repair.max_value=Station.DURATION
 	add_child(repair)
 	claim_button=ui._button(self,"Claim neighbourhood",func(): order("station_claim",{}))
+	salvage=ui._button(self,"Salvage crashed lorry",func(): ui._select("ruin",Station.LORRY_ID))
 	operations=VBoxContainer.new()
 	operations.add_theme_constant_override("separation",10)
 	add_child(operations)
@@ -77,6 +79,15 @@ func refresh() -> void:
 	var st:Dictionary=ui.state.frontier.station
 	var finished:bool=st.seconds>=Station.DURATION
 	repair.value=st.seconds
+	var blocked:=not Station.cleared(st)
+	salvage.visible=blocked
+	if blocked:
+		var left:=Station.Factory.total(st.lorry.stock)
+		salvage.text="Salvage crashed lorry" if st.lorry.surveyed.is_empty() else "Salvage crashed lorry · %d left"%left
+	for i in Station.ROLES.size(): roles.set_item_disabled(i,blocked)
+	if blocked and roles.selected!=Station.ROLES.size():
+		roles.select(Station.ROLES.size())
+		populate_workers()
 	claim_button.visible=finished and not st.claimed
 	operations.visible=not finished
 	if finished:
@@ -100,6 +111,7 @@ func refresh() -> void:
 		lines.append(Station.ROLES[i].capitalize()+"   "+status)
 	crew.text="\n".join(lines)
 	var status:="Deliver materials" if not Station.ready(st) else ("Repairing" if count==3 else "Waiting for crew")
+	if blocked: status="Clear the lorry first"
 	ui.live_details.text="%s · %d/3 present · %.1f / 24 h"%[status,count,st.seconds/3600.0]
 	var ids:Array=ui.state.settlers.map(func(p):return [p.id,p.job,p.cart_id,p.carried_good,p.carried_amount,Skills.level(p,"mechanical"),Skills.level(p,"metallurgy"),Skills.level(p,"survival")])
 	if ids!=roster_ids:

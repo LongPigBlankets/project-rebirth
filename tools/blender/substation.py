@@ -448,24 +448,31 @@ def impact(m):
     m.slab(-12.53,-10.69,-6.98,-3.91,lambda x,y: .75+(y+6.98)*.79+.18*(x+12.53),.3,STONE)
     beam(m,(-14.56,-9.44,5.23),(-13.27,-7.47,2.14),.21,STONE)
     beam(m,(-8.15,-5.44,4.43),(-9.81,-6.86,.43),.14,RUST)
-    if not m.far:
+    # Low remains of the front right corner and masonry across the deck.
+    for i in range(7):
+        m.box(-8.27,-6.46-i*.42,F,.49,.41,2.73-i*.36,BRICK)
+    for i in range(4):
+        fracture(m,-9.62+i*.83,-12.71,F+.021,1.16,.63+i*.41,m.rng)
+
+
+def rubble(m,on_lorry):
+    if on_lorry and not m.far:
         # The bumper is pushed askew and loose brick chips sit on the cab.
         beam(m,(-17.72,-1.81,1.12),(-18.70,-2.75,.71),.15,IRON)
         beam(m,(-18.70,-2.75,.71),(-19.56,-3.73,.99),.14,GALV)
         for i in range(9):
             u,v=m.rng.uniform(-.48,.48),m.rng.uniform(-.42,.42)
             m.box(-17.44+u,-3.72+v,4.27,.27,.16,.13,STONE if i%2 else 'brick_A15837',.029)
-    # Low remains of the front right corner and masonry across the deck.
-    for i in range(7):
-        m.box(-8.27,-6.46-i*.42,F,.49,.41,2.73-i*.36,BRICK)
     for x,y,z,w,d,h in ((-11.48,-8.19,1.72,1.63,.71,.28),(-9.71,-9.54,1.72,1.36,.73,.39),
                          (-9.22,-6.27,F,1.14,.78,.34),(-12.42,-11.19,F,.83,.62,.31)):
+        if (z>F)!=on_lorry: continue
         start=len(m.vertices)
         m.box(x,y,z,w,d,h,STONE,.08)
         turn(m,start,x,y,-.43)
     if m.far: return
     for x,y,r,z in ((-13.58,-9.87,.85,F),(-11.53,-11.98,1.12,F),(-7.44,-8.11,1.11,F),
                     (-9.56,-6.68,1.25,F),(-19.33,-3.61,.83,F),(-11.48,-8.19,.5,1.99)):
+        if (z>F)!=on_lorry: continue
         for j in range(42 if m.near else 12):
             a=m.rng.random()*tau
             t=m.rng.random()**.62
@@ -474,8 +481,6 @@ def impact(m):
             m.box(u,v,z,.21+m.rng.random()*.31,.23,.14+m.rng.random()*.13+.41*(1-t)**2,
                   m.rng.choice(('brick_B45537','brick_95472E',STONE,'brick_C96F4C',EDGE,IRON)),.032)
             turn(m,start,u,v,a)
-    for i in range(4):
-        fracture(m,-9.62+i*.83,-12.71,F+.021,1.16,.63+i*.41,m.rng)
 
 
 def control(m):
@@ -610,6 +615,8 @@ def build(root,out,broken):
     if broken:
         add('Control',breached_room)
         add('Impact',impact)
+        add('FloorRubble',rubble,False)
+        add('LorryDebris',rubble,True)
         markers=[('CrashHitch',HITCH),('CrashNose',NOSE)]
     else:
         add('Control',room,control)

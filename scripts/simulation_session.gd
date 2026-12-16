@@ -150,9 +150,9 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 			ok=_world.frontier.toggle_plot(int(a.get("plot",-1))) if a.get("toggle")==true else _world.frontier.focus_plot(int(a.get("plot",-1)))
 		"station_salvage":
 			id=int(a.get("ruin",-1))
-			if not _world.Frontier.SALVAGE_SITES.has(id) or cart.is_empty():
+			var site:=_world.Frontier.salvage_site(id,_world.frontier.station)
+			if site.is_empty() or cart.is_empty():
 				return _world.Frontier.Station.result(false,"Choose a salvage site and vehicle.")
-			var site:Dictionary=_world.Frontier.SALVAGE_SITES[id]
 			var surveyed:Array=_world.Frontier.Factory.surveys(site,_world.frontier)
 			if surveyed.is_empty() or not _world.Frontier.Factory.parked(site,_world,cart):
 				return _world.Frontier.Station.result(false,"Survey a section and park a staffed vehicle first.")
@@ -180,8 +180,9 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 				ok=true
 		"shop_collect", "factory_collect":
 			var ruin_id := _world.Frontier.Shop.ID if kind=="shop_collect" else int(a.get("ruin",-1))
-			if _world.Frontier.SALVAGE_SITES.has(ruin_id):
-				return _world.Frontier.Factory.collect(_world.Frontier.SALVAGE_SITES[ruin_id],_world,a,s,cart)
+			var site:=_world.Frontier.salvage_site(ruin_id,_world.frontier.station)
+			if not site.is_empty():
+				return _world.Frontier.Factory.collect(site,_world,a,s,cart)
 			message="Unknown salvage site."
 		"recover_ruin":
 			if s!=null: ok=_world.frontier.recover_ruin(_world,s,int(a.get("ruin",0)),str(a.get("section","")))

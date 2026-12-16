@@ -77,6 +77,54 @@ func run():
 	await capture("yard-district")
 	camera.position=near_position
 	camera.size=36.5
+	# Hit the trailer with the real camera, then survey and unload through
+	# the same inspector used for roadside wrecks.
+	var site:=Station.lorry_site(st)
+	var driver:=world.settlers[4]
+	var pickup:=world.Carts.create(world,site.dock,"pickup")
+	driver.position=world.Carts.position(pickup)
+	assert(world.Carts.assign_driver(world,pickup,driver))
+	driver.path.clear()
+	driver.driving=true
+	var worker:=world.settlers[2]
+	world._empty_hands(worker)
+	worker.position=Definitions.tile_center(Station.Factory.door(site,"vehicle"))
+	app.simulation.publish()
+	app._sync_snapshot()
+	app.view.update_people()
+	app.camera.current=true
+	app.ui.show()
+	assert(panel.salvage.visible and panel.roles.is_item_disabled(0))
+	panel.salvage.pressed.emit()
+	assert(app.selected_id==Station.LORRY_ID and app.building_panel.visible)
+	app._select("substation",0)
+	app._pick(app.camera.unproject_position(crash.to_global(Vector3(0,1.4,-9))))
+	assert(app.selected_kind=="ruin" and app.selected_id==Station.LORRY_ID)
+	var wreck=app.inspector.get_node("ShopInventory")
+	assert(wreck.worker_id()==worker.id and wreck.vehicle_id()==pickup.id)
+	wreck.survey.pressed.emit()
+	world.Movement.advance(world,60)
+	world.frontier.tick(world)
+	app.simulation.publish()
+	app._sync_snapshot()
+	app.view.update_people()
+	app._refresh_live_details()
+	assert(wreck.fill.visible and not wreck.fill.disabled)
+	await capture("yard-salvage")
+	wreck.fill.pressed.emit()
+	assert(Station.cleared(st) and world.Carts.count(pickup)==46)
+	assert(not crash.is_visible_in_tree() and not yard.damaged.get_node("LorryDebris").visible)
+	assert(yard.damaged.get_node("FloorRubble").is_visible_in_tree())
+	for body in yard.wreck_bodies: assert(body.collision_layer==0)
+	assert(yard.room_body.collision_layer!=0)
+	app._select("substation",0)
+	panel=app.inspector.get_node("Substation")
+	assert(not panel.salvage.visible and not panel.roles.is_item_disabled(0))
+	camera.current=true
+	app.ui.hide()
+	app.view.selection.hide()
+	for marker in app.view.find_children("*","Label3D",true,false): marker.hide()
+	await capture("yard-cleared")
 	world.Carts.create(world,Station.dock(st),"pickup")
 	for i in 3:
 		world.settlers[i].position=Definitions.tile_center(Station.work_tile(st,i))
@@ -88,7 +136,7 @@ func run():
 		app.view.update_people()
 		assert(yard.restored.get_node("Transformer0").is_visible_in_tree())
 		assert(yard.restored.get_node("Transformer1").is_visible_in_tree())
-		assert(crash.is_visible_in_tree()==(stage<3))
+		assert(not crash.is_visible_in_tree())
 		for part in ["Fence0","Fence1","Gates"]:
 			assert(yard.restored.get_node(part).is_visible_in_tree()==(stage==3))
 		assert(yard.restored.get_node("Tower2").is_visible_in_tree()==(stage>=2))

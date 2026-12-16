@@ -78,6 +78,45 @@ func run():
 	check(cart.cargo.is_empty() and st.delivered.wire==53,"Lorry unloaded at bay")
 	cart.cargo={"wire":10,"wood":2}
 	check(Station.transfer(w,cart)==10 and cart.cargo=={"wood":2},"Unrelated goods kept")
+	check(not session.submit("station_repair",{"settler":w.settlers[0].id,"role":0}).ok,"Clear the lorry before repairs")
+	var survivor:=w.settlers[2]
+	var site:=Station.lorry_site(st)
+	var access:=Station.Factory.door(site,"vehicle")
+	var survey:={"settler":survivor.id,"ruin":Station.LORRY_ID,"section":"vehicle"}
+	var load_wreck:={"cart":cart.id,"ruin":Station.LORRY_ID,"section":"vehicle","all":true}
+	check(w.walkable(access) and w.walkable(site.dock),"Lorry survey and loading points clear")
+	survivor.position=Definitions.tile_center(access+Vector2i.LEFT)
+	w._empty_hands(survivor)
+	check(session.submit("recover_ruin",survey).ok,"Send Survival specialist to the crash")
+	check(st.lorry.surveyed.is_empty(),"No remote survey")
+	check(not session.submit("factory_collect",load_wreck).ok,"No remote collection")
+	w.Movement.advance(w,120.)
+	w.frontier.tick(w)
+	check(st.lorry.surveyed==["vehicle"],"Surveyed on arrival")
+	check(not session.submit("factory_collect",load_wreck).ok,"Vehicle must park beside the wreck")
+	var hand:=survey.duplicate()
+	hand.good="diesel"
+	check(not session.submit("factory_collect",hand).ok,"Stale diesel needs a vehicle")
+	hand.good="wire"
+	var carried:int=session.submit("factory_collect",hand).amount
+	check(carried>0 and not Station.cleared(st),"Partial salvage keeps the wreck")
+	check(session.save_to(SAVE)==OK and session.load_from(SAVE),"Save partial station wreck")
+	w=session._world
+	st=w.frontier.station
+	cart=w.Carts.get_cart(w,int(cart.id))
+	check(st.lorry.surveyed==["vehicle"] and Station.Factory.total(st.lorry.stock)==46-carried,"Partial stock and survey persisted")
+	check(not session.submit("station_repair",{"settler":w.settlers[0].id,"role":0}).ok,"Partial salvage cannot unlock repair")
+	check(w.Carts.order(w,cart,site.dock,true) and travel(w,cart,site.dock),"Drive from the yard to the wreck")
+	check(session.submit("factory_collect",load_wreck).amount==46-carried,"Load the last of the salvage")
+	check(Station.cleared(st) and Station.cleared(session.snapshot.frontier.station),"Wreck cleared in world and snapshot")
+	check(cart.cargo.diesel==10 and cart.cargo.scrap==20 and cart.cargo.broken_glass==4 and cart.cargo.electrical_components==4,"Lorry quantities recovered")
+	check(not session.submit("factory_collect",load_wreck).ok and not session.submit("recover_ruin",survey).ok,"No duplicate salvage")
+	check(session.save_to(SAVE)==OK and session.load_from(SAVE),"Reload cleared lorry")
+	w=session._world
+	st=w.frontier.station
+	cart=w.Carts.get_cart(w,int(cart.id))
+	check(Station.cleared(st) and st.seconds==0,"Clearance persists before work starts")
+	check(w.Carts.order(w,cart,bay,true) and travel(w,cart,bay),"Return to the delivery bay")
 	var people:=[w.settlers[0],w.settlers[1],w.settlers[2]]
 	people[1].skills.metallurgy=1
 	for i in 3:
@@ -98,6 +137,12 @@ func run():
 			left-=used
 		check(cart.cargo.get(good,0)==(0 if Station.BILL[good]==50 else 1),"Extra stock remains "+good)
 	check(Station.ready(st),"All materials on site")
+	# A save from before the clearance requirement can have a crew already assigned.
+	var cleared_lorry:Dictionary=st.lorry
+	st.lorry=Station.fresh().lorry
+	Station.tick(w,3600)
+	check(st.seconds==0,"A full crew with every part still waits for lorry clearance")
+	st.lorry=cleared_lorry
 	w._tick()
 	check(st.seconds==Definitions.TICK,"All three crew working")
 	people[0].combat.engaged=true
@@ -122,6 +167,11 @@ func run():
 	check(w.place_building("storage",plot,0,true)!=null,"Permanent construction after claim")
 	check(session.save_to(SAVE)==OK and session.load_from(SAVE) and session.snapshot.frontier.station.claimed,"Claim persisted")
 	check(not Station.restore({"claimed":true,"seconds":999999}).claimed,"Incomplete save cannot grant ownership")
+	var blocked:=Station.fresh()
+	blocked.delivered=Station.BILL.duplicate()
+	blocked.seconds=Station.DURATION
+	check(not Station.claim(blocked).ok and Station.restore(blocked).seconds==0,"No claim or saved progress with lorry present")
+	check(not Station.cleared(Station.restore({"delivered":Station.BILL})),"Unstarted legacy repairs require clearance")
 	legacy_yard()
 	round_trips()
 	storage_trip()
@@ -147,10 +197,11 @@ func legacy_yard():
 	vehicle.mode="substation"
 	# Reproduce the station record that predates the yard.
 	st.erase("large")
+	st.erase("lorry")
 	check(w.save_to(SAVE)==OK,"Save legacy repairs")
 	w=WorldState.load_from(SAVE)
 	st=w.frontier.station
-	check(st.large and st.seconds==3600. and Station.ready(st),"Legacy progress retained")
+	check(st.large and st.seconds==3600. and Station.ready(st) and Station.cleared(st),"Legacy progress retained")
 	check(DataSchema.vector2i_value(w.frontier.carts.back().site)==Station.dock(st),"Old order follows new gate")
 	for i in 3:
 		check(Station.assigned(st,w.settlers[i],i),"Old crew moved to new slot %d"%i)
