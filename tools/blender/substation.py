@@ -285,22 +285,39 @@ def rack(m,x,y,broken):
     m.box(x+.65,y-.94,1.53,.21,.07,.19,YELLOW)
 
 
-def fence(m,x,y,u,v,broken,impact_side=False):
+def torn_mesh(m,post,side):
+    """A strip of chain link hangs from the last standing post."""
+    def point(t,h):
+        x,y,z=post(.19+2.19*h)
+        return (x+side*t*(1.71-.46*h),y+.92*t*t,z-(z-F-.19)*.79*t)
+    beam(m,point(0,1),point(.6,1),.068,IRON)
+    beam(m,point(.6,1),point(1,1),.068,RUST)
+    beam(m,point(0,0),point(.87,0),.069,IRON)
+    if m.far: return
+    n=8 if m.near else 4
+    for j in range(n):
+        for i in range(5-j%3):
+            for a,b in ((0,1),(1,0)):
+                beam(m,point(i/5,(j+a)/n),point((i+1)/5,(j+b)/n),.022,GALV if i%2 else IRON)
+
+
+def fence(m,x,y,u,v,breach=0):
     n=ceil((abs(u-x)+abs(v-y))/3.9)
     dx,dy=(u-x)/n,(v-y)/n
+    # Omit entire bays on either side of the destroyed pedestrian gate.
+    # Keep the surviving posts at their original spacing in every LOD.
+    first=1 if breach<0 else 0
+    last=n-2 if breach>0 else n
     def point(t,h):
-        if impact_side:
-            # The trailer has folded the roadside mesh into the yard.
-            at=x+t*dx
-            bend=min(1,max(0,(3.5-abs(at+7.52))/1.25))
-            return (at,y+1.05*bend*h/2.67,F+h*(1-.91*bend))
-        bend=max(0,1-abs(t-1)) if broken else 0
+        bend=max(0,1-abs(t-1)) if breach<0 else 0
         return (x+t*dx,y+t*dy+.48*bend*h/2,F+h*(1-.59*bend))
-    for k in range(n+1):
+    if breach:
+        torn_mesh(m,lambda h: point(last if breach>0 else first,h),breach)
+    for k in range(first,last+1):
         a,b,c=point(k,0)
         m.box(a,b,c,.33,.33,min(.51,point(k,2.67)[2]-F),STONE)
         beam(m,point(k,.1),point(k,2.67),.133,EDGE if k%3==0 else GALV)
-        if k==n: break
+        if k==last: break
         for h in (.19,2.38):
             beam(m,point(k,h),point(k+1,h),.066,IRON)
         if m.far: continue
@@ -315,8 +332,26 @@ def fence(m,x,y,u,v,broken,impact_side=False):
                 beam(m,p,q,.016 if m.near else .024,IRON if i%4 else GALV)
 
 
-def gates(m):
+def gates(m,broken):
+    if broken:
+        # The lorry sheared the pedestrian gate off its hinges. The frame
+        # and the snapped concrete post lie to either side of its tracks.
+        beam(m,(-11.45,-13.14,.51),(-8.88,-12.46,.44),.24,STONE)
+        beam(m,(-9.08,-12.49,.47),(-8.56,-12.33,.52),.044,RUST)
+        a,b,c,d=(.14,-12.36,.39),(2.22,-12.58,.39),(2.66,-13.26,.73),(.65,-13.08,.47)
+        for p,q in ((a,b),(b,c),(c,d),(d,a),(a,c)):
+            beam(m,p,q,.078,RUST)
+        if not m.far:
+            for i in range(1,7):
+                t=i/7
+                beam(m,tuple(u+t*(v-u) for u,v in zip(a,b)),
+                     tuple(u+t*(v-u) for u,v in zip(d,c)),.043,IRON)
+            for x in (-9.06,-.21):
+                for i in range(13):
+                    m.box(x+m.rng.uniform(-.53,.53),m.rng.uniform(-13.68,-12.51),F,
+                          m.rng.uniform(.09,.3),.18,m.rng.uniform(.09,.23),STONE if i%3 else EDGE,.04)
     for left,right in ((-4,-2),(10,16)):
+        if broken and left==-4: continue
         for x in (left,right):
             m.box(x,-13.53,F,.47,.47,2.89,STONE,.054)
             m.box(x,-13.53,3.11,.56,.56,.12,EDGE)
@@ -579,10 +614,10 @@ def build(root,out,broken):
     else:
         add('Control',room,control)
     add('Stairs',room,stairs)
-    add('Gates',gates)
+    add('Gates',gates,broken)
     for i,span in enumerate(((-21.6,-13.53,-4,-13.53),(-2,-13.53,10,-13.53),(16,-13.53,21.6,-13.53),
                              (-21.6,-13.53,-21.6,13.53),(21.6,-13.53,21.6,13.53),(-21.6,13.53,21.6,13.53))):
-        add('Fence%d'%i,fence,*span,broken and i==1,broken and i==0)
+        add('Fence%d'%i,fence,*span,{0:1,1:-1}.get(i,0) if broken else 0)
     for i,(x,offset) in enumerate(BANKS):
         add('Transformer%d'%i,transformer,x,offset,broken)
     for i,(x,y) in enumerate(((-3,-3.93),(1,-3.93),(5,-3.93),(10.5,-3.93),(16,-3.93),

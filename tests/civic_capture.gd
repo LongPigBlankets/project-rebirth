@@ -42,18 +42,32 @@ func run():
 	var crash:Node3D=yard.damaged.get_node("CrashHitch/CrashedLorry")
 	assert(crash.is_visible_in_tree())
 	# The flatbed faces +Z locally. Its cab belongs inside the room, with
-	# the rear of the trailer at the roadside and clear of the staff gate.
+	# the rear of the trailer at the breach in the roadside fence.
 	var hitch:=crash.get_parent_node_3d().position
 	var nose:=hitch+crash.basis.z*3.64
 	var tail:=hitch-crash.basis.z*12.38
 	assert(Rect2(-18.6,.7,10.7,9.1).has_point(Vector2(nose.x,nose.z)))
 	assert(tail.z>10 and tail.z<14 and tail.x<-5.3)
+	# All three detail levels must leave a continuous gap from the
+	# trailer to the pedestrian entrance until the site is restored.
+	for tier in ["near","medium","far"]:
+		var left:MeshInstance3D=yard.damaged.get_node("Fence0/Fence0_"+tier)
+		var right:MeshInstance3D=yard.damaged.get_node("Fence1/Fence1_"+tier)
+		var gates:MeshInstance3D=yard.damaged.get_node("Gates/Gates_"+tier)
+		assert(left.get_aabb().end.x < -8 and right.get_aabb().position.x > -1)
+		for vertex in gates.mesh.get_faces():
+			assert(vertex.x < -8 or vertex.x > -1)
 	await capture("yard-damaged")
 	var crash_focus:=focus+Vector3(-13,-2.5,7)
 	camera.position=crash_focus+Vector3(5,31,16)
 	camera.look_at(crash_focus)
 	camera.size=19
 	await capture("yard-crash")
+	var entry:=Station.centre(st)+Vector3(-6,1.1,12)
+	camera.position=entry+Vector3(-3,9,17)
+	camera.look_at(entry)
+	camera.size=10.5
+	await capture("yard-breach")
 	camera.position=focus+Vector3(3,24,29)
 	camera.look_at(focus)
 	camera.size=36.5
@@ -75,6 +89,8 @@ func run():
 		assert(yard.restored.get_node("Transformer0").is_visible_in_tree())
 		assert(yard.restored.get_node("Transformer1").is_visible_in_tree())
 		assert(crash.is_visible_in_tree()==(stage<3))
+		for part in ["Fence0","Fence1","Gates"]:
+			assert(yard.restored.get_node(part).is_visible_in_tree()==(stage==3))
 		assert(yard.restored.get_node("Tower2").is_visible_in_tree()==(stage>=2))
 		assert(yard.work_light.visible==(stage==3))
 		assert(yard.damaged.get_node("Bay2").is_visible_in_tree()==(stage<3))
