@@ -8,6 +8,8 @@ func run():
 	root.add_child(app)
 	app.speed=0
 	app.set_process(false)
+	app.set_process_input(false)
+	app.set_process_unhandled_input(false)
 	app.set_physics_process(false)
 	root.content_scale_size=Vector2i(1920,1080)
 	root.content_scale_mode=Window.CONTENT_SCALE_MODE_VIEWPORT
@@ -39,11 +41,18 @@ func run():
 	yard.marker.hide()
 	var crash:Node3D=yard.damaged.get_node("CrashHitch/CrashedLorry")
 	assert(crash.is_visible_in_tree())
+	# The flatbed faces +Z locally. Its cab belongs inside the room, with
+	# the rear of the trailer at the roadside and clear of the staff gate.
+	var hitch:=crash.get_parent_node_3d().position
+	var nose:=hitch+crash.basis.z*3.64
+	var tail:=hitch-crash.basis.z*12.38
+	assert(Rect2(-18.6,.7,10.7,9.1).has_point(Vector2(nose.x,nose.z)))
+	assert(tail.z>10 and tail.z<14 and tail.x<-5.3)
 	await capture("yard-damaged")
 	var crash_focus:=focus+Vector3(-13,-2.5,7)
-	camera.position=crash_focus+Vector3(10,12,16)
+	camera.position=crash_focus+Vector3(5,31,16)
 	camera.look_at(crash_focus)
-	camera.size=14
+	camera.size=19
 	await capture("yard-crash")
 	camera.position=focus+Vector3(3,24,29)
 	camera.look_at(focus)
@@ -86,6 +95,7 @@ func run():
 	app.view.update_people()
 	app.view.update_lighting(1)
 	app._refresh_live_details()
+	assert(app.selected_kind=="substation")
 	assert(panel.claim_button.visible)
 	panel.claim_button.pressed.emit()
 	assert(app.region_stat.text=="2/2" and app.state.frontier.station.claimed)

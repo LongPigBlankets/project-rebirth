@@ -290,12 +290,10 @@ def fence(m,x,y,u,v,broken,impact_side=False):
     dx,dy=(u-x)/n,(v-y)/n
     def point(t,h):
         if impact_side:
-            # Flatten the entry panels behind the trailer and buckle the
-            # front mesh outwards below the nose, keeping the crew gate open.
-            at=x+t*dx if dx else y+t*dy
-            bend=min(1,max(0,(4.2-abs(at+8.1))/1.33)) if dx else min(1,max(0,(4.5-abs(at+1.65))/1.8))
-            return (x+t*dx+(0 if dx else 1.3*bend*h/2.67),
-                    y+t*dy-(.29*bend*h/2.67 if dx else 0),F+h*(1-.89*bend))
+            # The trailer has folded the roadside mesh into the yard.
+            at=x+t*dx
+            bend=min(1,max(0,(3.5-abs(at+7.52))/1.25))
+            return (at,y+1.05*bend*h/2.67,F+h*(1-.91*bend))
         bend=max(0,1-abs(t-1)) if broken else 0
         return (x+t*dx,y+t*dy+.48*bend*h/2,F+h*(1-.59*bend))
     for k in range(n+1):
@@ -331,16 +329,16 @@ def gates(m):
             beam(m,(x,-13.51,.53),(x,-13.51+lng,2.62),.068,GALV)
 
 
-# Front and fifth-wheel anchors share the flatbed's existing 3.64 m offset.
-# The deck runs back through the open floor to the breach in the west wall.
-HITCH=(-10.66,-9.89,F)
-NOSE=(-7.748,-12.074,F)
+# The cab is lodged in the west wall. The unscaled flatbed extends
+# back towards the road along the same diagonal as the breach.
+NOSE=(-18.52,-2.91,F)
+HITCH=(NOSE[0]+.8*3.64,NOSE[1]-.6*3.64,F)
 
 
 def breached_room(m):
     m.box(-13.26,-5.2,F,10.62,9.13,.047,STONE)
     # Two surviving returns brace the remaining stairwell and rear parapet.
-    for x,y,w,d in ((-16.48,-8.22,4.19,3.1),(-13.31,-1.07,10.55,.69),
+    for x,y,w,d in ((-16.48,-8.75,4.19,2.04),(-13.31,-1.07,10.55,.69),
                     (-8.23,-3.15,.49,4.34),(-18.4,-7.85,.42,3.52)):
         m.box(x,y,F,w,d,6.81,BRICK)
         for z,h in ((F,.48),(3.52,.57),(6.96,.49)):
@@ -350,6 +348,7 @@ def breached_room(m):
     for i in range(10):
         x=-18.03+i*1.035
         depth=(.16+.28*i)+m.rng.uniform(.19,.66)
+        if i<4: depth=.22+.072*i
         for z in (3.58,6.99):
             m.box(x,-1.4-depth/2,z,1.033,depth,.39,STONE)
             if z>6: m.box(x,-1.4-depth/2,z+.39,1.03,depth,.19,FELT)
@@ -391,10 +390,13 @@ def impact(m):
             w=.15+m.rng.uniform(.19,.85)*(1-t*.86)
             m.box(x+dx*w*.5,y+dy*w*.5,F+i*h/n,w if dx else .41,.41 if dx else w,
                   h/n,BRICK if i%3 else 'brick_B76847')
+    # The crumpled nose has punched out the lower courses of the west wall.
+    for i in range(9):
+        m.box(-18.52,-1.64-.51*i,F,.44,.51,.71+.31*cos(i*1.8),BRICK)
     # Twisted reinforcement and the sheared edge of the upstairs floor.
     beam(m,(-14.48,-9.65,7.13),(-12.59,-9.14,5.57),.24,STONE)
     beam(m,(-8.26,-5.21,6.98),(-10.12,-7.22,2.15),.24,STONE)
-    beam(m,(-14.54,-8.11,3.83),(-14.09,-6.02,1.73),.21,GALV)
+    beam(m,(-14.54,-8.11,3.83),(-14.25,-6.68,1.74),.21,GALV)
     for i in range(5):
         u=-8.34-i*.48
         beam(m,(u,-4.61,7.12),(u+.16,-5.59-i*.23,5.46-i*.44),.056,RUST)
@@ -413,22 +415,22 @@ def impact(m):
     beam(m,(-8.15,-5.44,4.43),(-9.81,-6.86,.43),.14,RUST)
     if not m.far:
         # The bumper is pushed askew and loose brick chips sit on the cab.
-        beam(m,(-8.55,-13.18,1.12),(-7.57,-12.23,.71),.15,IRON)
-        beam(m,(-7.57,-12.23,.71),(-6.71,-11.25,.99),.14,GALV)
+        beam(m,(-17.72,-1.81,1.12),(-18.70,-2.75,.71),.15,IRON)
+        beam(m,(-18.70,-2.75,.71),(-19.56,-3.73,.99),.14,GALV)
         for i in range(9):
             u,v=m.rng.uniform(-.48,.48),m.rng.uniform(-.42,.42)
-            m.box(-8.83+u,-11.27+v,4.27,.27,.16,.13,STONE if i%2 else 'brick_A15837',.029)
+            m.box(-17.44+u,-3.72+v,4.27,.27,.16,.13,STONE if i%2 else 'brick_A15837',.029)
     # Low remains of the front right corner and masonry across the deck.
     for i in range(7):
         m.box(-8.27,-6.46-i*.42,F,.49,.41,2.73-i*.36,BRICK)
-    for x,y,z,w,d,h in ((-12.44,-8.62,1.72,1.63,.71,.28),(-15.42,-6.41,1.72,1.36,.73,.39),
+    for x,y,z,w,d,h in ((-11.48,-8.19,1.72,1.63,.71,.28),(-9.71,-9.54,1.72,1.36,.73,.39),
                          (-9.22,-6.27,F,1.14,.78,.34),(-12.42,-11.19,F,.83,.62,.31)):
         start=len(m.vertices)
         m.box(x,y,z,w,d,h,STONE,.08)
         turn(m,start,x,y,-.43)
     if m.far: return
     for x,y,r,z in ((-13.58,-9.87,.85,F),(-11.53,-11.98,1.12,F),(-7.44,-8.11,1.11,F),
-                    (-9.56,-6.68,1.25,F),(-16.37,-6.04,.83,1.73),(-12.48,-8.41,.73,1.91)):
+                    (-9.56,-6.68,1.25,F),(-19.33,-3.61,.83,F),(-11.48,-8.19,.5,1.99)):
         for j in range(42 if m.near else 12):
             a=m.rng.random()*tau
             t=m.rng.random()**.62
@@ -580,7 +582,7 @@ def build(root,out,broken):
     add('Gates',gates)
     for i,span in enumerate(((-21.6,-13.53,-4,-13.53),(-2,-13.53,10,-13.53),(16,-13.53,21.6,-13.53),
                              (-21.6,-13.53,-21.6,13.53),(21.6,-13.53,21.6,13.53),(-21.6,13.53,21.6,13.53))):
-        add('Fence%d'%i,fence,*span,broken and i==1,broken and i in (0,3))
+        add('Fence%d'%i,fence,*span,broken and i==1,broken and i==0)
     for i,(x,offset) in enumerate(BANKS):
         add('Transformer%d'%i,transformer,x,offset,broken)
     for i,(x,y) in enumerate(((-3,-3.93),(1,-3.93),(5,-3.93),(10.5,-3.93),(16,-3.93),
