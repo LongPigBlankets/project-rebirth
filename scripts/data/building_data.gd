@@ -223,7 +223,7 @@ static func from_dict(source: Variant) -> BuildingData:
 		if b.display_name=="Trap": b.display_name=Definitions.BUILDINGS.trap.name
 	b.progress = maxf(0, DataSchema.number(d.get("progress")))
 	b.batches = maxi(0, int(DataSchema.number(d.get("batches"))))
-	b.operation_batch = int(d.get("operation_batch", b.batches if b.progress > 0 else -1))
+	b.operation_batch = int(DataSchema.number(d.get("operation_batch"), b.batches if b.progress > 0 else -1))
 	b.under_construction=d.get("under_construction")==true
 	b.construction_progress=clampf(DataSchema.number(d.get("construction_progress")),0,preload("res://scripts/construction.gd").duration(b.kind))
 	return b

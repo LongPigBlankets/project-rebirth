@@ -24,7 +24,7 @@ func _init() -> void:
 	expect(w.settlers[2].skills.get("survival")==1,"Third settler starts with Survival")
 	expect(w.walkable(Vector2i(-20,51)) and not w.walkable(Vector2i(-20,49)),"Western annex adds exactly a 100m square")
 	expect(not w.walkable(Vector2i(70,51)),"Excavation is not a walk-through pit")
-	var workshop:=w.place_building("workshop",Vector2i(40,40),0)
+	var workshop:=w.place_building("workshop",Vector2i(40,40),0,true)
 	var s:=w.settlers[0]
 	expect(w.assign(s,"Work",workshop.id),"Worker assigned before sleep")
 	w.Needs.interrupt(w,s,"sleep")
@@ -48,15 +48,16 @@ func _init() -> void:
 	workshop.progress=28800-60
 	w._production_tick(workshop)
 	expect(w.stock.car_engine==1 and w.research.unlocked("motorised_cart"),"Ada inspects without consuming engine, unlocking cart research")
+	var start_count:=w.frontier.carts.size()
 	w.set_recipe(workshop,"build_cart")
 	workshop.progress=28800-60
 	w._production_tick(workshop)
-	expect(w.stock.car_engine==0 and w.frontier.carts.size()==1,"Build Cart consumes exactly one engine and creates vehicle")
+	expect(w.stock.car_engine==0 and w.frontier.carts.size()==start_count+1,"Build Cart consumes exactly one engine and creates vehicle")
 	# Each plot is one metre square, excavated one metre per worker-shift.
 	w=WorldState.new()
 	w.needs_enabled=false
 	expect(not w.placement_error("digsite",Vector2i(10,10),0).is_empty(),"Digsite rejects remote placement")
-	var dig:=w.place_building("digsite",Vector2i(69,56),0)
+	var dig:=w.place_building("digsite",Vector2i(69,56),0,true)
 	expect(dig!=null,"Digsite accepted within five metres of patch")
 	s=worker(w,dig,1)
 	dig.progress=28800-60
@@ -84,7 +85,7 @@ func _init() -> void:
 	expect(not w.placement_error("furnace",Vector2i(20,20),0).is_empty(),"Furnace locked before five kiln days")
 	w.research.record("kiln_seconds",1)
 	var a:=w.place_building("furnace",Vector2i(20,20),0)
-	var b:=w.place_building("furnace",Vector2i(30,20),0)
+	var b:=w.place_building("furnace",Vector2i(10,20),0)
 	expect(a!=null and b!=null and w.stock.brick==20,"Two furnaces cost thirty bricks")
 	a.under_construction=false
 	b.under_construction=false
@@ -130,8 +131,8 @@ func _init() -> void:
 	# Simultaneous kiln operation contributes wall-clock time per building.
 	w=WorldState.new()
 	w.needs_enabled=false
-	var kiln_a:=w.place_building("kiln",Vector2i(20,20),0)
-	var kiln_b:=w.place_building("kiln",Vector2i(30,20),0)
+	var kiln_a:=w.place_building("kiln",Vector2i(20,20),0,true)
+	var kiln_b:=w.place_building("kiln",Vector2i(10,20),0,true)
 	worker(w,kiln_a,1)
 	worker(w,kiln_b,2)
 	w.research.record("kiln_seconds",432000-120)
@@ -146,7 +147,7 @@ func _init() -> void:
 func _test_cart() -> void:
 	var w:=WorldState.new()
 	w.needs_enabled=false
-	var storage:=w.place_building("storage",Vector2i(20,20),0)
+	var storage:=w.place_building("storage",Vector2i(20,20),0,true)
 	var cart:=w.Carts.create(w,storage.entrance_tile())
 	var s:=person(w,100,storage.entrance_tile())
 	expect(w.Carts.assign_driver(w,cart,s),"Cart accepts one driver")
