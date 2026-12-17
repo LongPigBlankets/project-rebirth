@@ -254,7 +254,7 @@ func _goods_visual(parent: Node3D, good: String, amount: int, scale_factor: floa
 
 func _update_carried_goods(node: Node3D, s) -> void:
 	var visual: Node3D = node.get_node("CarryVisual")
-	var amount: int = s.carried_amount if s.cargo_capacity()>0 else 0
+	var amount: int = s.carried_amount if s.cargo_capacity()>0 and not s.pushing else 0
 	var signature = "%s:%d:%d" % [s.carried_good, s.carried_grade, amount]
 	if visual.get_meta("signature", "") == signature: return
 	visual.set_meta("signature", signature)
@@ -586,7 +586,7 @@ func update_people(playback_delta: float = 0.0) -> void:
 		for child in node.get_children():
 			if child is StaticBody3D: child.collision_layer=1 if node.visible else 0
 		if not node.visible: continue
-		node.position = s.position + Vector3.UP * (state.walking_surface_height(s.position)+(0.65 if s.driving else 0.0))
+		node.position = s.position + Vector3.UP * (state.walking_surface_height(s.position)+(0.65 if s.driving and not s.pushing else 0.0))
 		_update_carried_goods(node, s)
 		if not s.path.is_empty() and not s.eating:
 			var direction: Vector3 = s.path[0] - s.position
@@ -599,6 +599,11 @@ func update_people(playback_delta: float = 0.0) -> void:
 			elif s.resource_id >= 0 and s.resource_id < state.resources.size(): target = Definitions.tile_center(state.resources[s.resource_id].cell)
 			var direction = target - s.position
 			if direction.length_squared() > 0.001: node.rotation.y = atan2(-direction.x, -direction.z)
+		if s.driving and s.pushing:
+			var barrow:Node3D=frontier_view.cart_nodes[s.cart_id]
+			node.rotation.y=barrow.rotation.y
+			node.position=barrow.position+barrow.basis.z*1.105
+			node.position.y=state.walking_surface_height(node.position)
 		_animate_settler(node, s)
 	if defence_view!=null: defence_view.update_live()
 	for r in state.resources:
@@ -725,6 +730,11 @@ func _animate_settler(node: Node3D, s) -> void:
 		waist.rotation.x = -0.25
 		left_arm.rotation.x = 1.05 + reach
 		right_arm.rotation.x = 1.05 - reach
+	if s.pushing and s.driving:
+		waist.rotation.x=0
+		left_arm.rotation.x=.60
+		right_arm.rotation.x=.60
+		return
 	if s.eating or (s.working and s.path.is_empty()): return
 	if s.carried_amount > 0 and s.cargo_capacity() > 0 and CargoVisual.supports(s.carried_good):
 		if s.carried_good in CargoVisual.MODELS:

@@ -48,7 +48,7 @@ func _init() -> void:
 	w.stock.brick=15; before=w.next_id
 	expect(w.place_building("oven",Vector2i(20,20),0)==null and w.stock.brick==15 and w.next_id==before,"Invalid footprint never consumes materials")
 	expect(w.relocate_building(b,Vector2i(26,20),0)=="" and w.stock.brick==15,"Relocation does not charge construction twice")
-	w=clean_world(); var s:=person(w); s.carried_good="wood"; s.carried_amount=5; w.stock.wood=5
+	w=clean_world(); var s:=person(w); s.carried_good="wood"; s.carried_amount=2; w.stock.wood=8
 	b=w.place_building("storage",Vector2i(20,20),0)
 	expect(b!=null and s.carried_amount==0 and w.stock.wood==0,"Storage can bootstrap using stock plus carried wood")
 	w=clean_world(); w.Inventory.add(w.stock,"wood",5,2)
@@ -59,14 +59,19 @@ func _init() -> void:
 	var found: Dictionary={}; var cargo:=0; var capacity:=0
 	for p in w.settlers:
 		capacity+=SettlerData.CARRY_CAPACITY; cargo+=p.carried_amount
-		expect(p.carried_amount<=5,"Founder cargo within five slots")
+		expect(p.carried_amount<=2,"Founder cargo within two slots")
 		if p.carried_amount>0: found[p.carried_good]=found.get(p.carried_good,0)+p.carried_amount
-	expect(found.size()==manifest.size() and manifest.keys().all(func(good): return found.get(good,0)==int(manifest[good])) and cargo==90 and capacity==100,"Exact 90 starting items across 100 carrying slots: "+str(found))
+	for pile in w.ground_goods:
+		expect(w.walkable(pile.cell) and not w.navigation.get_id_path(w.depot,pile.cell).is_empty(),"Starter pile is reachable")
+		found[pile.good]=found.get(pile.good,0)+pile.quantity
+	expect(found.size()==manifest.size() and manifest.keys().all(func(good): return found.get(good,0)==int(manifest[good])) and cargo==40 and capacity==40,"Exact 90 starting items across carriers and piles: "+str(found))
 	expect(w.stock.values().all(func(q): return q==0),"No extra communal starting stock")
 	expect(w.buildings.size()==1 and w.buildings[0].kind=="bridge_g2","Scenario bridge remains; not charged to founders")
 	expect(w.placement_error("tent",Vector2i(40,40),0)=="","Founders can afford first tent without Storage")
+	expect(w.placement_error("storage",Vector2i(40,40),0)=="","Enough wood to bootstrap Storage")
+	var carried:=C.available(w)
 	b=w.place_building("tent",Vector2i(40,40),0)
-	expect(b!=null and C.available(w).plastic==15 and C.available(w).leather==5,"First tent consumes five of each carried material")
+	expect(b!=null and C.available(w).plastic==carried.plastic-5 and C.available(w).leather==carried.leather-5,"First tent consumes five of each carried material")
 	# Seeded caches remain reproducible, physical, reachable and exactly ten each.
 	var caches: Array=w.caches.filter(func(c): return str(c.id).begins_with("seeded_salvage_"))
 	expect(caches.size()==24,"24 seeded salvage caches")
@@ -87,7 +92,7 @@ func _init() -> void:
 	w.save_to("/private/tmp/rebirth-construction-save.json")
 	var loaded:=WorldState.load_from("/private/tmp/rebirth-construction-save.json")
 	expect(loaded.cache_seed==12345 and cache_signature(loaded)==signature,"Cache seed and exact contents/locations survive load")
-	expect(C.available(loaded)==original,"Loading neither duplicates supplies nor clamps five-unit cargo to three")
+	expect(C.available(loaded)==original and loaded.ground_goods.size()==w.ground_goods.size(),"Loading retains supplies without duplicating starter piles")
 	var cache: Dictionary=caches[0]
 	var explorer: SettlerData=w.settlers[1]; explorer.position=Definitions.tile_center(DataSchema.vector2i_value(cache.location))
 	w.Access.discover(w); var pile_count:=w.ground_goods.size(); w.Access.discover(w)
@@ -106,12 +111,12 @@ func _init() -> void:
 	var leaving: SettlerData=w.settlers[0]; leaving.sleep_progress=28800; w.Needs.service(w,leaving)
 	expect(leaving.inside_building<0,"Completed sleeper exits")
 	w.Needs.interrupt(w,s,"sleep"); expect(s.resting_building_id==b.id,"Freed bed becomes available")
-	# Five-unit normal and special pickups preserve resource restrictions.
-	expect(s.carry_capacity("wood")==5 and s.carry_capacity("medicine")==5,"Cargo capacity is five")
+	# Two-unit normal and special pickups preserve resource restrictions.
+	expect(s.carry_capacity("wood")==2 and s.carry_capacity("medicine")==2,"Cargo capacity is two")
 	expect(s.carry_capacity("heat")==0 and s.carry_capacity("carbon")==0,"Building-only utilities remain uncarryable")
 	w.drop_goods("wood",10,Vector2i(45,45)); s.carried_amount=0; s.need_task=""; s.inside_building=-1
 	w.assign_pickup(s,w.ground_goods.size()-1); s.position=Definitions.tile_center(Vector2i(45,45)); s.path.clear(); w._loose_tick(s)
-	expect(s.carried_amount==5 and w.ground_goods[-1].quantity==5,"Pickup transfers five, leaving five")
+	expect(s.carried_amount==2 and w.ground_goods[-1].quantity==8,"Pickup transfers two, leaving eight")
 	# Legacy overcrowded tents migrate without losing people or overlapping exits.
 	w=clean_world(); b=w.place_building("tent",Vector2i(40,40),0,true)
 	for i in range(8):

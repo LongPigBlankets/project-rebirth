@@ -143,7 +143,7 @@ func run() -> void:
 			expect(not heavy.ok and w.frontier.shop_stock.beds.motor==6,"Vehicle required for motor")
 		if section=="bin":
 			panel.hand.pressed.emit()
-			expect(w.frontier.shop_stock.bin.steel==265 and survivor.carried_amount==5,"Hand load")
+			expect(w.frontier.shop_stock.bin.steel==268 and survivor.carried_amount==2,"Hand load")
 	expect(not w.frontier.ruin_recovered and not w.recipe_unlocked("inspect_engine"),"Garage separate")
 	var storage:=w.place_building("storage",Shop.AREA.position+Vector2i(-3,7),0,true)
 	expect(storage!=null,"Accessible storage near the lane")
@@ -172,11 +172,11 @@ func run() -> void:
 		await capture("inspector")
 		app.ui.hide()
 	var first:=Shop.total(w.frontier.shop_stock)
-	expect(first==1989,"Two distinct collections")
+	expect(first==1992,"Two distinct collections")
 	expect(w.save_to(SAVE)==OK,"Save in progress")
 	var restored:=WorldState.load_from(SAVE)
 	if restored:
-		expect(Shop.total(restored.frontier.shop_stock)==1989,"Restore remaining")
+		expect(Shop.total(restored.frontier.shop_stock)==1992,"Restore remaining")
 		expect(restored.frontier.shop_surveyed.size()==4,"Restore surveys")
 		expect(restored.Carts.get_cart(restored,int(cart.id)).cargo.get("motor")==6,"Restored cargo")
 	else: expect(false,"Can reload")

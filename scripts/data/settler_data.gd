@@ -2,7 +2,7 @@ class_name SettlerData
 extends Resource
 ## Authoritative person record. Rendering nodes never own simulation state.
 
-const CARRY_CAPACITY: int = 5
+const CARRY_CAPACITY: int = 2
 const EMPTY_SPEED: float = 0.06
 const CARRY_SPEED: float = 0.04
 var manual_wait: bool = false
@@ -32,6 +32,7 @@ var scheduled_wake_at: float = -1.0
 var suspended_task: Dictionary = {}
 var cart_id: int=-1
 var driving: bool=false
+var pushing: bool=false # Derived from the linked vehicle when the driver boards.
 var furnace_seconds: float=0.0
 var delivery_cart_id: int=-1
 var recovery_goods: Array[String] = [] # Derived from settlement research.
@@ -88,7 +89,7 @@ func health_target() -> float:
 	return -10.0 + 20.0 * total / 6.0
 
 func walking_speed() -> float:
-	if driving and need_task.is_empty(): return EMPTY_SPEED*5.0*(0.5 if starving else 1.0)
+	if driving and need_task.is_empty(): return (CARRY_SPEED if pushing else EMPTY_SPEED*5.0)*(0.5 if starving else 1.0)
 	return (CARRY_SPEED if carried_amount > 0 else EMPTY_SPEED) * (0.5 if starving else 1.0)
 
 func carry_capacity(good: String) -> int:

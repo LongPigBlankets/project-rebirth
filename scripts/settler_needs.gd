@@ -33,6 +33,7 @@ static func equip_water(world,s: SettlerData) -> bool:
 static func interrupt(world,s: SettlerData, task: String) -> void:
 	if s.need_task in world.support.TASKS and task!=s.need_task: world.support.cancel(world,s)
 	s.driving=false
+	s.pushing=false
 	if task!="sleep" or s.need_task!="sleep": s.scheduled_wake_at=-1.0
 	if s.need_task.is_empty():
 		s.suspended_task={"job":s.job,"workplace":s.workplace_id,"rest":s.resting_building_id,"preferred":s.preferred_resource_id,"resource":s.resource_id,"auto":s.auto_task,"manual":s.manual_wait,"loose":s.loose_target,"progress":s.task_progress}

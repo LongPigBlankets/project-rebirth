@@ -30,13 +30,14 @@ func _init() -> void:
 	w.Needs.interrupt(w,s,"sleep")
 	expect(w.staff_counts(workshop)==Vector2i(1,0),"Sleeping worker remains assigned, not actively working")
 	# Recovery is physical and once-only; engine is not granted remotely.
+	var pile_count:=w.ground_goods.size()
 	var survivor:=w.settlers[2]
 	expect(w.frontier.recover_ruin(w,survivor),"Survival settler can route to western ruin")
 	expect(not w.frontier.ruin_recovered and w.stock.car_engine==0,"Travelling to ruin does not grant salvage")
 	survivor.position=Definitions.tile_center(w.Frontier.RUIN+Vector2i(0,2))
 	survivor.path.clear()
 	w.frontier.tick(w)
-	expect(w.frontier.ruin_recovered and w.ground_goods.size()==2,"Ruin exposes engine and fuels as haulable salvage")
+	expect(w.frontier.ruin_recovered and w.ground_goods.size()==pile_count+2,"Ruin exposes engine and fuels as haulable salvage")
 	expect(not w.frontier.recover_ruin(w,survivor),"Ruin cannot duplicate salvage")
 	expect(w.recipe_unlocked("inspect_engine"),"Ruin recovery unlocks Inspect Car Engine")
 	w.stock.car_engine=1
@@ -53,6 +54,12 @@ func _init() -> void:
 	workshop.progress=28800-60
 	w._production_tick(workshop)
 	expect(w.stock.car_engine==0 and w.frontier.carts.size()==start_count+1,"Build Cart consumes exactly one engine and creates vehicle")
+	w.stock.wood=3
+	expect(w.set_recipe(workshop,"build_wheelbarrow"),"Wheelbarrow recipe at the rudimentary workshop")
+	workshop.progress=14400-60
+	w._production_tick(workshop)
+	expect(w.stock.wood==0 and w.frontier.carts.back().vehicle_kind=="wheelbarrow","Workshop deploys a barrow for three wood")
+	test_wheelbarrow()
 	# Each plot is one metre square, excavated one metre per worker-shift.
 	w=WorldState.new()
 	w.needs_enabled=false
@@ -173,16 +180,16 @@ func _test_cart() -> void:
 	cart.site=[Definitions.world_tile(s.position).x,Definitions.world_tile(s.position).y]
 	var hauler:=person(w,101,Definitions.world_tile(s.position)+Vector2i(1,0))
 	hauler.carried_good="wood"
-	hauler.carried_amount=3
+	hauler.carried_amount=2
 	cart.cargo.wood=19
 	var target:=w.Carts.delivery_target(w,hauler)
 	w.Carts.deposit(w,hauler,target)
-	expect(w.Carts.count(cart)==20 and hauler.carried_amount==2,"Cart capacity is exactly twenty; excess stays with hauler")
+	expect(w.Carts.count(cart)==20 and hauler.carried_amount==1,"Cart capacity is exactly twenty; excess stays with hauler")
 	w.Carts.tick(w)
 	expect(cart.mode=="unload","Full cart automatically returns to Storage")
 	var total: float=w.stock.wood
 	w.advance(3600)
-	expect(w.stock.wood==total+20 and w.Carts.count(cart)==2 and hauler.carried_amount==0 and cart.mode=="site","Cart unloads twenty once, returns and receives remaining two from hauler")
+	expect(w.stock.wood==total+20 and w.Carts.count(cart)==1 and hauler.carried_amount==0 and cart.mode=="site","Cart unloads twenty once, returns and receives remaining unit from hauler")
 	w.save_to("/private/tmp/rebirth-cart-save.json")
 	var loaded:=WorldState.load_from("/private/tmp/rebirth-cart-save.json")
 	expect(loaded.frontier.carts.size()==1 and is_equal_approx(loaded.frontier.carts[0].fuel_metres,cart.fuel_metres),"Cart cargo, driver and fractional fuel range persist")
@@ -215,3 +222,38 @@ func _test_cart() -> void:
 	expect(w.Carts.count(old_cart)==50 and w.Carts.load_cargo(old_cart,"wood",1)==0,"Legacy cart keeps cargo without accepting extra units")
 	old_cart.cargo.clear()
 	expect(w.Carts.load_cargo(old_cart,"wood",50)==20,"Legacy cart uses new limit after unloading")
+
+func test_wheelbarrow() -> void:
+	var w:=WorldState.new()
+	w.needs_enabled=false
+	w.stock.fuels=0
+	var storage:=w.place_building("storage",Vector2i(20,20),0,true)
+	var tile:=storage.entrance_tile()+Vector2i.DOWN*4
+	var barrow:=w.Carts.create(w,tile,"wheelbarrow")
+	var pusher:=person(w,100,tile)
+	var helper:=person(w,101,tile+Vector2i.RIGHT)
+	expect(w.Carts.assign_driver(w,barrow,pusher),"Assign wheelbarrow")
+	w.Carts.tick(w)
+	expect(pusher.pushing and pusher.walking_speed()==SettlerData.CARRY_SPEED,"Walking pace")
+	helper.carried_good="fuels"
+	helper.carried_amount=2
+	expect(w.Carts.assign_delivery(w,barrow,helper),"Accept fuel as ordinary goods")
+	helper.position=pusher.position+Vector3.RIGHT*1.1
+	helper.path.clear()
+	w.Carts.tick(w)
+	expect(barrow.cargo.get("fuels")==2 and barrow.fuel_metres==0,"No fuel consumed by barrow")
+	expect(w.Carts.load_cargo(barrow,"wood",10)==4 and w.Carts.count(barrow)==6,"Six units separate from personal capacity")
+	var restored:=w.Frontier.new()
+	restored.restore(w.frontier.to_dict().duplicate(true))
+	var saved:Dictionary=restored.carts[0]
+	expect(saved.vehicle_kind=="wheelbarrow" and saved.cargo==barrow.cargo and w.Carts.capacity(saved)==6,"Wheelbarrow survives save boundary")
+	var wood:float=w.stock.wood
+	w.Carts.tick(w)
+	for step in 24:
+		w.Movement.advance(w,30)
+		w.Carts.tick(w)
+		if barrow.mode=="site" and pusher.path.is_empty(): break
+	expect(barrow.cargo.is_empty() and w.stock.wood==wood+4 and w.stock.fuels==2,"Full barrow reaches Storage without fuel")
+	expect(barrow.distance_driven>0 and pusher.position.distance_to(Definitions.tile_center(tile))<1.2,"Returns to worksite on foot")
+	w.Carts.release(w,barrow)
+	expect(not pusher.pushing and pusher.carry_capacity("wood")==2,"Release restores ordinary movement and two-unit load")

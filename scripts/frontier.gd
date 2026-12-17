@@ -504,7 +504,7 @@ func restore(value: Variant) -> void:
 			cargo[good]=amount
 			capacity-=amount
 		var vehicle_kind := str(entry.get("vehicle_kind", "cart"))
-		if vehicle_kind not in ["pickup", "lorry"]: vehicle_kind = "cart"
+		if vehicle_kind not in ["pickup", "lorry", "wheelbarrow"]: vehicle_kind = "cart"
 		# Preserve parking positions in both arms of the expanded map.
 		var x:=DataSchema.number(p[0])
 		var z:=DataSchema.number(p[2])

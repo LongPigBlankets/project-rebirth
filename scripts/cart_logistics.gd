@@ -19,9 +19,13 @@ static func count(cart: Dictionary) -> int:
 
 static func capacity(cart: Dictionary) -> int:
 	match cart.get("vehicle_kind"):
+		"wheelbarrow": return 6
 		"pickup": return 60
 		"lorry": return 200
 		_: return 20
+
+static func hand_pushed(cart: Dictionary) -> bool:
+	return cart.get("vehicle_kind")=="wheelbarrow"
 
 static func single_good(cart: Dictionary) -> bool:
 	return cart.get("vehicle_kind") in ["pickup","lorry"]
@@ -49,6 +53,7 @@ static func create(world,tile: Vector2i,kind: String = "cart") -> Dictionary:
 	return cart
 
 static func display_name(cart: Dictionary) -> String:
+	if hand_pushed(cart): return "Wheelbarrow"
 	if cart.get("vehicle_kind") == "lorry": return "Lorry"
 	return ("Broken Pickup Truck" if cart.get("broken",false) else "Pickup Truck") if cart.get("vehicle_kind")=="pickup" else "Motorised Cart"
 
@@ -82,6 +87,7 @@ static func release(world,cart: Dictionary) -> void:
 		if s.id!=int(cart.driver): continue
 		s.cart_id=-1
 		s.driving=false
+		s.pushing=false
 		if s.need_task.is_empty(): world.assign(s,"Idle")
 		else: s.suspended_task={"job":"Idle"}
 	cart.driver=-1
@@ -125,7 +131,7 @@ static func assign_delivery(world,cart: Dictionary,s: SettlerData) -> bool:
 	if cart.is_empty() or cart.get("broken",false): return false
 	if not Definitions.can_transport(s.carried_good,"cart"): return false
 	# A stranded truck can always receive one unit directly into its tank.
-	var refuel := s.carried_good=="fuels" and DataSchema.number(cart.get("fuel_metres"))<=0.0001
+	var refuel := not hand_pushed(cart) and s.carried_good=="fuels" and DataSchema.number(cart.get("fuel_metres"))<=0.0001
 	if not refuel and (count(cart)>=capacity(cart) or not compatible(cart,s.carried_good)): return false
 	if s.carried_amount<=0 or not world.assign(s,"DeliverCart"): return false
 	s.delivery_cart_id=int(cart.id)
@@ -134,6 +140,7 @@ static func assign_delivery(world,cart: Dictionary,s: SettlerData) -> bool:
 static func driving_budget(world,s: SettlerData,wanted: float) -> float:
 	var cart:=get_cart(world,s.cart_id)
 	if cart.is_empty() or cart.get("broken",false): return 0.0
+	if hand_pushed(cart): return wanted
 	var remaining:=DataSchema.number(cart.get("fuel_metres"))
 	if remaining<=0.0001: # Float32 world positions can leave sub-millimetre residue.
 		var near_supply: bool=s.position.distance_to(Definitions.tile_center(world.depot))<=5
@@ -184,7 +191,7 @@ static func tick(world) -> void:
 		if s.position.distance_to(position(target))>=1.5:
 			if s.path.is_empty(): world.command_move(s,Definitions.world_tile(position(target)),false)
 			continue
-		if s.carried_good=="fuels" and s.carried_amount>0 and DataSchema.number(target.get("fuel_metres"))<=0.0001:
+		if not hand_pushed(target) and s.carried_good=="fuels" and s.carried_amount>0 and DataSchema.number(target.get("fuel_metres"))<=0.0001:
 			s.carried_amount-=1
 			target.fuel_metres=1000.0
 			world.GoodsAccounting.record(world,"fuels",0,1)
@@ -197,17 +204,19 @@ static func tick(world) -> void:
 			if s.id!=int(cart.driver): continue
 			if not s.need_task.is_empty() or s.inside_building>=0:
 				s.driving=false
+				s.pushing=false
 				continue
 			if not s.driving:
 				if s.position.distance_to(position(cart))>1.2:
 					if s.path.is_empty(): world.command_move(s,Definitions.world_tile(position(cart)),false)
 					continue
 				s.driving=true
+			s.pushing=hand_pushed(cart)
 			var p: Vector3=s.position
 			cart.position=[p.x,0,p.z]
 			s.working=not s.path.is_empty()
-			s.activity=("Driving " if s.working else "Waiting with ")+display_name(cart)
-			if not s.path.is_empty() and driving_budget(world,s,0)<=0 and DataSchema.number(cart.get("fuel_metres"))<=0.0001:
+			s.activity=(("Pushing " if s.pushing else "Driving ") if s.working else "Waiting with ")+display_name(cart)
+			if not s.pushing and not s.path.is_empty() and driving_budget(world,s,0)<=0 and DataSchema.number(cart.get("fuel_metres"))<=0.0001:
 				s.activity="Out of fuel — deliver Fuels to cart"
 				s.working=false
 			if cart.mode=="substation":

@@ -76,7 +76,7 @@ static func report(world) -> Dictionary:
 		if b.kind=="storage": continue
 		for token in b.inventory_buffers: add_quantity(result,world.Inventory.good(token),DataSchema.number(b.inventory_buffers[token]),"Building buffers",world.Inventory.grade(token))
 	for cart in world.frontier.carts:
-		var good: String = {"pickup": "pickup_truck", "lorry": "truck"}.get(cart.get("vehicle_kind"), "motorised_cart")
+		var good: String = {"pickup": "pickup_truck", "lorry": "truck", "wheelbarrow": "wheelbarrow"}.get(cart.get("vehicle_kind"), "motorised_cart")
 		add_quantity(result, good, 1, "Deployed")
 		for token in cart.cargo: add_quantity(result,world.Inventory.good(token),DataSchema.number(cart.cargo[token]),"Cart cargo",world.Inventory.grade(token))
 	for key in world.goods_totals:

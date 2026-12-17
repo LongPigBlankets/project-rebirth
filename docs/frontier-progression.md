@@ -262,7 +262,14 @@ Secondary-click ground to drive, or a deposit/workplace to establish its waiting
 site. **Release settler** restores ordinary assignments. Needs breaks park the
 cart and return the same driver afterwards.
 
-Driving speed is 0.30m/game-second (five times normal unencumbered speed), subject
+A settler carries 2 units by hand. Build a **Wheelbarrow** in either workshop
+with 3 wood and 4 hours of work, or use `spawn wheelbarrow` near a tent or bridge.
+Assign a settler and send it to a worksite. Its tray holds 6 units, including
+mixed goods. The settler pushes it at loaded walking pace without fuel. It takes
+one pedestrian space on bridges and uses the same loading and Storage orders as
+the motorised cart.
+
+Motor vehicle driving speed is 0.30m/game-second (five times normal unencumbered speed), subject
 to the usual starvation penalty. A motorised cart holds 20 units, a pickup holds 60 and a lorry holds 200. Pickups and lorries carry
 one good at a time. Grades of the same good can travel together. Unload before
 switching goods. Motorised carts can still carry mixed loads. Workers within 12m

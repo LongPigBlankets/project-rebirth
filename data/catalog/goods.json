@@ -247,6 +247,12 @@
   {
     "category": "count",
     "display_unit": "piece",
+    "id": "wheelbarrow",
+    "name": "Wheelbarrow"
+  },
+  {
+    "category": "count",
+    "display_unit": "piece",
     "id": "motorised_cart",
     "name": "Motorised Cart"
   },

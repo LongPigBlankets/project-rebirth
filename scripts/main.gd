@@ -1533,7 +1533,7 @@ func _show_resource(r: Dictionary) -> void:
 				message(s.display_name + " assigned to gather " + r.good + ".")
 				return
 		message("No idle settler available."))
-	_hint(inspector, "Gatherers collect up to 5 units. They deliver to Storage or leave a visible ground pile beside a tent when no Storage exists.")
+	_hint(inspector, "Gatherers collect up to %d units. They deliver to Storage or leave a visible ground pile beside a tent when no Storage exists." % SettlerData.CARRY_CAPACITY)
 	_hint(inspector, "Renewable deposits replenish over each in-game day. Other deposits are finite.")
 	_refresh_live_details()
 
@@ -1622,7 +1622,7 @@ func _refresh_live_details() -> void:
 				stored.append("%s G%d: %.1f"%[Definitions.GOODS[state.Inventory.good(token)].name,state.Inventory.grade(token),b.inventory_buffers[token]])
 			if not stored.is_empty(): live_details.text+="\nBuffers: "+" · ".join(stored)
 		if b.kind=="storage": live_details.text+="\nWater delivered here: %d\nUsable for drinking and bottle refills\nSettlement stock: Hematite %d\nCar Engines %d · Fuels %d" % [state.Water.stored(b),state.stock.hematite,state.stock.car_engine,state.stock.fuels]
-		if b.kind=="pump": live_details.text+="\nOutput must be hauled to storage.\nIdle settlers carry up to 3 water per trip."
+		if b.kind=="pump": live_details.text+="\nOutput must be hauled to storage.\nIdle settlers carry up to %d water per trip." % SettlerData.CARRY_CAPACITY
 		if b.kind=="furnace":
 			live_details.text+="\nMolten Hematite in furnace: %.2f"%DataSchema.number(b.inventory_buffers.get("molten_hematite"))
 			var vent=state.get_building(int(DataSchema.dictionary(b.stats.get("connections")).get("air",-1)))

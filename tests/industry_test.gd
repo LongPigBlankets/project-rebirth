@@ -24,7 +24,7 @@ func network(w) -> Dictionary:
 	var offsets={"process_chamber":Vector2i(0,0),"heat_source":Vector2i(-3,1),"carbon_feeder":Vector2i(1,-3),"rudimentary_ventilation":Vector2i(5,1),"casting_mould":Vector2i(1,5),"cooling":Vector2i(1,8)}
 	var result: Dictionary={}
 	for kind in offsets:
-		var tile: Vector2i=Vector2i(40,30)+offsets[kind]
+		var tile: Vector2i=Vector2i(26,46)+offsets[kind]
 		expect(w.placement_error(kind,tile,0,-1,true).is_empty(),"Place completed module "+kind+": "+w.placement_error(kind,tile,0,-1,true))
 		result[kind]=w.place_building(kind,tile,0,true)
 		if kind=="carbon_feeder": w.set_recipe(result[kind],"carbon_charcoal")
@@ -135,12 +135,12 @@ func _test_grades_and_cache() -> void:
 	w.drop_goods("basic_tools",3,Vector2i(25,25),false,3)
 	expect(w.assign_pickup(s,w.ground_goods[0].id),"Graded tool pile can be collected")
 	s.path.clear(); w._loose_tick(s)
-	expect(s.carried_grade==3 and s.carried_amount==3,"Pickup preserves Tools G3")
+	expect(s.carried_grade==3 and s.carried_amount==2 and w.ground_goods[0].quantity==1,"Pickup preserves Tools G3")
 	w.assign(s,"Work",storage.id); s.position=Definitions.tile_center(storage.entrance_tile()); s.path.clear(); w._loose_tick(s)
-	expect(Inventory.quantity(w.stock,"basic_tools",3,3)==3,"Storage delivery preserves grade")
+	expect(Inventory.quantity(w.stock,"basic_tools",3,3)==2,"Storage delivery preserves grade")
 	expect(Inventory.equip(w,s) and s.tool_grade==3,"Tool pickup selects real available grade")
 	w.save_to("/private/tmp/rebirth-industry-grades.json"); var restored:=WorldState.load_from("/private/tmp/rebirth-industry-grades.json")
-	expect(restored.settlers[0].tool_grade==3 and Inventory.quantity(restored.stock,"basic_tools",3,3)==2,"Equipped and stored grades survive save/load")
+	expect(restored.settlers[0].tool_grade==3 and Inventory.quantity(restored.stock,"basic_tools",3,3)==1,"Equipped and stored grades survive save/load")
 	w=WorldState.new(); w.create_map(); w.needs_enabled=false
 	expect(Definitions.on_map(Vector2i(124,-25)) and not Definitions.on_map(Vector2i(125,-25)),"Map extends fifty metres north and east")
 	var cache: Dictionary={}
@@ -209,7 +209,7 @@ func _test_rotations_and_migration() -> void:
 			for point in [offsets[kind],offsets[kind]+Vector2i(size.x-1,0),offsets[kind]+size-Vector2i.ONE,offsets[kind]+Vector2i(0,size.y-1)]:
 				var rotated:=w.Industry.rotate(point,turns)
 				corner=Vector2i(mini(corner.x,rotated.x),mini(corner.y,rotated.y))
-			var tile:=Vector2i(40,40)+corner
+			var tile:=Vector2i(26,46)+corner
 			expect(w.placement_error(kind,tile,turns,-1,true).is_empty(),"Whole network rotated: "+kind+" turn "+str(turns))
 			n[kind]=w.place_building(kind,tile,turns,true)
 		w.industry.rebuild(w)

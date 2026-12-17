@@ -46,6 +46,7 @@ const Carts := preload("res://scripts/cart_logistics.gd")
 # Rows start at the cab and run along local +Z. Measured after the vehicle
 # rotations and the flatbed's fifth-wheel offset in FrontierView.
 const BEDS := {
+	"wheelbarrow": {"columns":2, "rows":2, "floor":0.62, "first":-0.19, "spacing":0.38},
 	"pickup": {"columns":2, "rows":4, "floor":0.835, "first":0.63, "spacing":0.51},
 	"lorry": {"columns":4, "rows":22, "floor":1.49, "first":-3.30, "spacing":0.52},
 	"cart": {"columns":2, "rows":2, "floor":1.277, "first":0.24, "spacing":0.52},
@@ -175,6 +176,9 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 	for i in range(plan.size()):
 		var item := create(Inventory.good(plan[i]),Inventory.grade(plan[i]))
 		var x := (i%columns-(columns-1)*0.5)*0.55
+		if kind=="wheelbarrow":
+			item.scale*=.6
+			x*=.6
 		item.position = Vector3(x,bed.floor,bed.first+floori(float(i)/columns)*bed.spacing)
 		if plan[i] == "scrap":
 			# Turn loose pieces without moving them outside their deck space.

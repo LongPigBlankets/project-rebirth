@@ -47,12 +47,12 @@ func run():
 	courier.position=Definitions.tile_center(bay+Vector2i.LEFT)
 	courier.carried_good="wire"
 	courier.carried_grade=2
-	courier.carried_amount=3
+	courier.carried_amount=2
 	check(session.submit("station_delivery",{"settler":courier.id}).ok,"Manual delivery dispatched")
 	check(st.delivered.is_empty(),"No instant delivery")
 	w.Movement.advance(w,180)
 	w._tick()
-	check(st.delivered.get("wire")==3 and courier.carried_amount==0,"Grade 2 wire arrives")
+	check(st.delivered.get("wire")==2 and courier.carried_amount==0,"Grade 2 wire arrives")
 	var driver:=w.settlers[4]
 	var source:Vector2i=road
 	driver.position=Definitions.tile_center(source)
@@ -67,7 +67,7 @@ func run():
 	var dispatch:=session.submit("station_vehicle",{"cart":cart.id})
 	check(dispatch.ok,"Send a full vehicle")
 	w.Carts.tick(w)
-	check(cart.mode=="substation" and st.delivered.wire==3,"Full vehicle keeps the substation order")
+	check(cart.mode=="substation" and st.delivered.wire==2,"Full vehicle keeps the substation order")
 	check(session.save_to(SAVE)==OK and session.load_from(SAVE),"Reload dispatch")
 	w=session._world
 	st=w.frontier.station
@@ -77,7 +77,7 @@ func run():
 		w.Movement.advance(w,15)
 		w.Carts.tick(w)
 		if cart.mode=="manual": break
-	check(cart.cargo.is_empty() and st.delivered.wire==53,"Lorry unloaded at bay")
+	check(cart.cargo.is_empty() and st.delivered.wire==52,"Lorry unloaded at bay")
 	cart.cargo={"wire":10,"wood":2}
 	check(Station.transfer(w,cart)==10 and cart.cargo=={"wood":2},"Unrelated goods kept")
 	check(not session.submit("station_repair",{"settler":w.settlers[0].id,"role":0}).ok,"Clear the lorry before repairs")

@@ -210,7 +210,7 @@ func refresh() -> void:
 						var good:String=ui.state.Inventory.good(token)
 						vehicle_status.text+=" · "+(Definitions.GOODS[good].name if ui.state.Carts.compatible(cart,good) else "Mixed · unload first")
 						break
-		if not parked and float(cart.fuel_metres)<=0: vehicle_status.text += "\nCheck fuel before departure."
+		if not parked and not ui.state.Carts.hand_pushed(cart) and float(cart.fuel_metres)<=0: vehicle_status.text += "\nCheck fuel before departure."
 	dispatch.disabled = not staffed or parked or cart.mode=="unload"
 	unload.disabled = not staffed or count==0 or cart.mode=="unload"
 	var can_fill:=false

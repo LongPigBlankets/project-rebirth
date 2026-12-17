@@ -25,16 +25,16 @@ static func can_enter(world, person: SettlerData, point: Vector3) -> bool:
 	if start == dest: return true
 	var b = world.bridge_tiles.get(dest)
 	if b == null or b == world.bridge_tiles.get(start): return true
-	var free := int(BridgeLayout.spec(b.kind).pedestrian_capacity) - (2 if person.driving else 1)
+	var free := int(BridgeLayout.spec(b.kind).pedestrian_capacity) - (2 if person.driving and not person.pushing else 1)
 	var driven := {}
 	for other in world.movement_people():
 		if other.driving: driven[other.cart_id] = true
 		if other == person or other.inside_building >= 0: continue
 		if world.bridge_tiles.get(Definitions.world_tile(other.position)) == b:
-			free -= 2 if other.driving else 1
+			free -= 2 if other.driving and not other.pushing else 1
 	for cart in world.frontier.carts:
 		if not driven.has(int(cart.id)) and world.bridge_tiles.get(Definitions.world_tile(world.Carts.position(cart))) == b:
-			free -= 2
+			free -= 1 if world.Carts.hand_pushed(cart) else 2
 	return free >= 0
 
 static func clear_position(world, person: SettlerData, point: Vector3) -> bool:
@@ -84,7 +84,7 @@ static func route_around_people(world, s: SettlerData) -> bool:
 	var route := PackedVector3Array()
 	if not clear_segment(world,s.position,Definitions.tile_center(cells[1])): route.append(Definitions.tile_center(start))
 	for i in range(1,cells.size()): route.append(Definitions.tile_center(cells[i]))
-	if s.driving:
+	if s.driving and not s.pushing:
 		BridgeLayout.align_vehicles(world.bridge_tiles, route, s.position)
 		world.Frontier.District.Streets.align_vehicles(route,world)
 	if route==s.path: return false

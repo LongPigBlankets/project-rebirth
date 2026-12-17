@@ -658,6 +658,40 @@
     "building_type": "workshop",
     "consumes": [
       {
+        "good": "wood",
+        "min_grade": 1,
+        "optional": false,
+        "optional_penalty": 0.5,
+        "qty": 3
+      }
+    ],
+    "duration": 14400,
+    "id": "build_wheelbarrow",
+    "knowledge_domain": "mechanical",
+    "labour": [
+      {
+        "count": 1,
+        "domain": "mechanical",
+        "min_skill": 0,
+        "role": "labourer"
+      }
+    ],
+    "labour_profile": {
+      "general": 1
+    },
+    "name": "Build Wheelbarrow",
+    "produces": [
+      {
+        "good": "wheelbarrow",
+        "grade": 1,
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "building_type": "workshop",
+    "consumes": [
+      {
         "good": "car_engine",
         "min_grade": 1,
         "optional": false,

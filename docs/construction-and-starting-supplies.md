@@ -53,10 +53,11 @@ overflow settlers to distinct reachable spots outside, without deleting people.
 
 ## New-game inventory
 
-Each settler has five cargo slots (unchanged restrictions on extracting locked
-resources and carrying building-only utilities). Twenty founders have 100 slots.
-The requested manifest totals **90**, not 100; eighteen founders carry five items
-each and two begin with empty hands. No additional resources are hidden in stock.
+Each settler carries up to **2 units** of one good. The 20 founders carry 40 of
+the 90 starting units. They keep enough wood for Storage and enough plastic and
+leather for a tent. The other 50 units start in loose piles beside camp. Haul
+these to Storage or pick them up by hand to use them for construction.
+Communal stock starts empty.
 
 | Good | Quantity |
 | --- | ---: |
@@ -70,7 +71,7 @@ each and two begin with empty hands. No additional resources are hidden in stock
 
 These are cargo, not automatically equipped weapons/bottles. Starting Metal Scrap can
 be transported even before metal scrap extraction is unlocked; this does not unlock
-mining. Normal and cheat pickups now take up to five. The top bar shows a carried
+mining. Normal and cheat pickups both take up to two units. The top bar shows a carried
 items/capacity total, and All resources includes the individual cargo goods.
 
 Concrete and Medicine are physical, haulable catalogue goods, initially salvage

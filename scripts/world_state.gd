@@ -596,7 +596,7 @@ func command_move(s: SettlerData, tile: Vector2i, clear_job: bool = true) -> boo
 		s.path.append(Definitions.tile_center(cell))
 		trip+=at.distance_to(s.path[-1])
 		at=s.path[-1]
-	if s.driving:
+	if s.driving and not s.pushing:
 		BridgeLayout.align_vehicles(bridge_tiles, s.path, s.position)
 		Frontier.District.Streets.align_vehicles(s.path,self)
 	trip_lengths[s.id]=trip
@@ -1331,6 +1331,7 @@ func _production_tick(b: BuildingData) -> void:
 			"molten_hematite": Inventory.add(b.inventory_buffers,entry.good,amount,entry.grade)
 			"engine_knowledge": research.record("engines_inspected",1)
 			"motorised_cart": Carts.create(self,b.entrance_tile())
+			"wheelbarrow": Carts.create(self,b.entrance_tile(),"wheelbarrow")
 			"water":
 				if b.kind=="pump": drop_goods("water",int(amount),b.entrance_tile(),false,entry.grade)
 				else: Inventory.add(stock,entry.good,amount,entry.grade)
@@ -1415,11 +1416,15 @@ static func load_from(path: String) -> WorldState:
 	state.resources.clear()
 	state.ground_goods.clear()
 	state.caches.clear()
+	var overflow:=[]
 	for entry in DataSchema.array(d.get("settlers")):
 		if not entry is Dictionary: continue
 		var person := SettlerData.from_dict(entry)
 		person.recovery_goods = state.research.goods()
-		person.carried_amount = clampi(int(DataSchema.number(entry.get("amount"))), 0, person.cargo_capacity())
+		var saved_amount:=int(DataSchema.number(entry.get("amount")))
+		person.carried_amount = clampi(saved_amount, 0, person.cargo_capacity())
+		if person.combat.hp>0 and person.carried_amount>0 and saved_amount>person.carried_amount and saved_amount<=5:
+			overflow.append([person,saved_amount-person.carried_amount])
 		if person.combat.hp>0: state.settlers.append(person)
 		if not d.has("combat") and person.id==4: person.skills.medical=maxf(1,DataSchema.number(person.skills.get("medical")))
 	for entry in DataSchema.array(d.get("buildings")):
@@ -1474,6 +1479,12 @@ static func load_from(path: String) -> WorldState:
 		if Definitions.GOODS.has(pile.good) and (pile.get("cheat_spawned")==true or SettlerData.new().can_carry(pile.good) or pile.good in state.research.goods()) and pile.quantity >= 0 and state.navigation.region.has_point(pile.cell):
 			pile.id = state.ground_goods.size()
 			state.ground_goods.append(pile)
+	# Append excess from old five-unit loads after restoring pile IDs used by active orders.
+	for load in overflow:
+		var carrier:SettlerData=load[0]
+		var building:=state.get_building(carrier.inside_building)
+		var tile:=building.entrance_tile() if building!=null else Definitions.world_tile(carrier.position)
+		state.drop_goods(carrier.carried_good,load[1],tile,carrier.cheat_cargo,carrier.carried_grade)
 	for entry in DataSchema.array(d.get("cells")):
 		var cell := DataSchema.normalize("cell", entry)
 		state.cells[DataSchema.vector2i_value(cell.position)] = cell

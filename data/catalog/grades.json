@@ -176,6 +176,13 @@
     "value_mult": 1
   },
   {
+    "good_id": "wheelbarrow",
+    "icon_modifier": "",
+    "level": 1,
+    "name": "Standard",
+    "value_mult": 1
+  },
+  {
     "good_id": "motorised_cart",
     "icon_modifier": "",
     "level": 1,

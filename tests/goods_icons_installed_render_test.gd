@@ -40,6 +40,13 @@ func run() -> void:
 	app.set_process(false)
 	await process_frame
 	var w: WorldState = app.simulation._world
+	if "--wheelbarrow" in OS.get_cmdline_user_args():
+		w.elapsed=12*3600
+		await check_wheelbarrow(w)
+		app.queue_free()
+		await process_frame
+		quit(1 if failures else 0)
+		return
 	await check_starting_supplies(w)
 	w.research.cheat_unlock_all = true
 	w.needs_enabled = false
@@ -98,6 +105,7 @@ func run() -> void:
 	await capture("recipe-scrap-tools")
 	await check_drops(w)
 	await check_vehicles(w)
+	await check_wheelbarrow(w)
 	print("GOODS_ICONS_INSTALLED_RENDER_TESTS: %d failures"%failures)
 	app.queue_free()
 	await process_frame
@@ -182,6 +190,34 @@ func check_drops(w:WorldState) -> void:
 	app.distance=11.0
 	app._update_camera()
 	await capture("starting-piles")
+
+func check_wheelbarrow(w:WorldState) -> void:
+	var tile:=Vector2i(51,41)
+	var barrow:=w.Carts.create(w,tile,"wheelbarrow")
+	var pusher:=w.settlers[0]
+	w._empty_hands(pusher)
+	pusher.position=w.Carts.position(barrow)
+	expect(w.Carts.assign_driver(w,barrow,pusher),"Assign pusher")
+	pusher.path.clear()
+	w.Carts.tick(w)
+	w.Carts.load_cargo(barrow,"wood",6)
+	sync_cargo()
+	var vehicle:Node3D=app.view.frontier_view.cart_nodes[barrow.id]
+	var rig:Node3D=app.view.people_nodes[pusher.id]
+	expect(vehicle.get_node("Cargo").get_child_count()==4,"Full wheelbarrow tray")
+	for arm in ["LeftArm","RightArm"]:
+		var grip:=vehicle.to_local(rig.get_node("Waist/"+arm+"/Hand").global_position)
+		expect(absf(absf(grip.x)-.36)<.03 and absf(grip.y-.825)<.06 and absf(grip.z-.79)<.04,"Both hands reach barrow handles")
+	app._select("cart",barrow.id)
+	expect(app.live_details.text.contains("6 / 6") and not app.live_details.text.contains("Fuel"),"Wheelbarrow inspector")
+	app._close_left_panel()
+	app.view.selection.hide()
+	app.camera_target=vehicle.position+Vector3(0,1.02,.25)
+	app.distance=6.0
+	app.yaw=1.1
+	app.tilt=0.5
+	app._update_camera()
+	await capture("loaded-wheelbarrow")
 
 func check_vehicles(w:WorldState) -> void:
 	var pickup:=w.Carts.create(w,Vector2i(49,41),"pickup")

@@ -17,7 +17,7 @@ func _init() -> void:
 	var bridge_pile: Dictionary=w.ground_goods[-1]
 	expect(bridge_pile.good=="hematite" and bridge_pile.quantity==1 and bridge_pile.cheat_spawned,"Hematite spawns as an explicitly marked pickup pile")
 	expect(w.walkable(bridge_pile.cell) and not w.water_tiles.has(bridge_pile.cell) and bridge_pile.cell.distance_to(Vector2i(24,50))<5,"No tent: spawn on accessible dry ground beside bridge")
-	var tent:=w.place_building("tent",Vector2i(42,40),0)
+	var tent:=w.place_building("tent",Vector2i(42,40),0,true)
 	expect(tent!=null,"Tent fixture places successfully")
 	expect(Cheats.execute(w,"  ADD\tWOOD   5 ").begins_with("Added 5 Wood"),"Case and repeated whitespace normalize")
 	var pile: Dictionary=w.ground_goods[-1]
@@ -51,26 +51,27 @@ func _init() -> void:
 	for p in w.ground_goods:
 		if p.good=="iron": iron=p
 	var s: SettlerData=w.settlers[0]
+	w._empty_hands(s)
 	expect(s.can_carry("iron"),"Iron is haulable in the graded-tools catalogue")
 	expect(w.assign_pickup(s,iron.id),"Settler can be ordered to pick cheat iron")
 	s.position=Definitions.tile_center(iron.cell)
 	s.path.clear()
 	w._loose_tick(s)
-	expect(s.carried_good=="iron" and s.carried_amount==3 and s.cheat_cargo and iron.quantity==2,"Pickup respects three-unit capacity and leaves remainder")
+	expect(s.carried_good=="iron" and s.carried_amount==2 and s.cheat_cargo and iron.quantity==3,"Pickup respects two-unit capacity and leaves remainder")
 	expect(s.manual_wait and s.job=="Idle","Manual pickup waits for further instructions")
 	expect(not w.can_recover("coal") and not w.assign(s,"coal"),"Cheat cargo does not enable locked resource extraction")
 	var save_path: String="/private/tmp/rebirth-add-cheat-save.json"
 	expect(w.save_to(save_path)==OK,"Spawned piles save")
 	var loaded:=WorldState.load_from(save_path)
 	var restored: SettlerData=loaded.settlers[0]
-	expect(restored.cheat_cargo and restored.carried_good=="iron" and restored.carried_amount==3,"Cheat cargo survives loading without disappearing")
-	expect(loaded.ground_goods[iron.id].cheat_spawned and loaded.ground_goods[iron.id].quantity==2,"Unsupported loose cheat goods survive loading")
-	var storage:=w.place_building("storage",Vector2i(43,54),0)
+	expect(restored.cheat_cargo and restored.carried_good=="iron" and restored.carried_amount==2,"Cheat cargo survives loading without disappearing")
+	expect(loaded.ground_goods[iron.id].cheat_spawned and loaded.ground_goods[iron.id].quantity==3,"Unsupported loose cheat goods survive loading")
+	var storage:=w.place_building("storage",Vector2i(43,54),0,true)
 	expect(w.assign(s,"Work",storage.id),"Carried cheat goods can be delivered to storage")
 	s.path.clear()
 	s.position=Definitions.tile_center(storage.entrance_tile())
 	w._loose_tick(s)
-	expect(w.stock.iron==3 and s.carried_amount==0 and not s.cheat_cargo,"Delivery conserves items and clears temporary cheat cargo flag")
+	expect(w.stock.iron==2 and s.carried_amount==0 and not s.cheat_cargo,"Delivery conserves items and clears temporary cheat cargo flag")
 	expect(w.goods_history.is_empty(),"Cheat pickup/delivery never counts as production")
 	for other in w.settlers: other.manual_wait=true
 	s.manual_wait=false
@@ -84,7 +85,7 @@ func _init() -> void:
 	# All four tent orientations select the front, not a blocked footprint.
 	for rotation in range(4):
 		var small:=WorldState.new()
-		var shelter:=small.place_building("tent",Vector2i(50,50),rotation)
+		var shelter:=small.place_building("tent",Vector2i(50,50),rotation,true)
 		var outward: Vector2i=[Vector2i.DOWN,Vector2i.RIGHT,Vector2i.UP,Vector2i.LEFT][rotation]
 		expect(Cheats.spawn_location(small).tile==shelter.entrance_tile()+outward,"Spawn follows rotated tent entrance")
 		var first: Vector2i=Cheats.spawn_location(small).tile

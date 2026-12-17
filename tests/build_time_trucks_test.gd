@@ -23,13 +23,13 @@ func check_cargo_rules() -> void:
 		truck.driver=999
 		truck.mode="site"
 		worker.carried_good="wood"
-		worker.carried_amount=5
+		worker.carried_amount=2
 		expect(w.Carts.assign_delivery(w,truck,worker),"Empty "+kind+" accepts a delivery")
 		expect(w.Carts.load_cargo(truck,"wire@2",7)==7,"First load selects wire")
 		expect(w.Carts.load_cargo(truck,"wire",2)==2,"Grades of wire can share a load")
 		expect(w.Carts.load_cargo(truck,"wood",1)==0,"Reject another good on "+kind)
 		w.Carts.tick(w)
-		expect(worker.carried_amount==5 and truck.cargo=={"wire@2":7,"wire":2},"Recheck at arrival without losing goods")
+		expect(worker.carried_amount==2 and truck.cargo=={"wire@2":7,"wire":2},"Recheck at arrival without losing goods")
 		var refused:=SimulationSession.new(w).submit("cart_deliver",{"cart":truck.id,"settler":worker.id})
 		expect(not refused.ok and refused.message==w.Carts.UNLOAD_FIRST and worker.job=="Idle","Explain incompatible orders before assigning")
 		expect(w.Carts.delivery_target(w,worker).is_empty(),"Skip incompatible automatic targets")
@@ -38,7 +38,7 @@ func check_cargo_rules() -> void:
 		worker.carried_good="fuels"
 		expect(w.Carts.assign_delivery(w,truck,worker),"Refuel a loaded "+kind)
 		w.Carts.tick(w)
-		expect(truck.fuel_metres==1000 and worker.carried_amount==4 and w.Carts.count(truck)==9,"Only the tank receives fuel")
+		expect(truck.fuel_metres==1000 and worker.carried_amount==1 and w.Carts.count(truck)==9,"Only the tank receives fuel")
 		truck.cargo={"wire":1,"wood":1}
 		expect(w.Carts.load_cargo(truck,"wood",2)==0 and w.Carts.count(truck)==2,"Preserve legacy mixed loads for unloading")
 		truck.cargo={"wire":0}

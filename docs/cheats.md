@@ -12,6 +12,7 @@ add Basic Tools 5
 add "Cooked Mushrooms" 10
 spawn settler
 spawn settler 10
+spawn wheelbarrow
 spawn enemies
 spawn enemies 10
 steel mill
@@ -31,7 +32,7 @@ never spawn inside buildings, in water or on an inaccessible island. If neither
 site has a valid position, the command reports an error. Repeated grants of the
 same good at the same spot merge into the pile.
 
-Right-click the pile with a selected settler to take up to three units and wait
+Right-click the pile with a selected settler to take up to two units and wait
 for another order. Right-click Storage to deliver. Idle haulers also collect
 these piles when storage is available. Explicit cheat piles permit pickup of
 any physical catalogue good, without changing normal extraction or research permissions.
@@ -42,6 +43,8 @@ The pile/cargo marker survives save/load, and is cleared when hands are emptied.
 Grants count toward owned inventory, but not production, consumption or research
 milestones. Spawning a good such as Motorised Cart creates a stock item, not a
 deployed building or vehicle. Use the normal construction recipe to create those.
+
+`spawn wheelbarrow` places a six-unit wheelbarrow near a tent or bridge. Assign a settler to push it. It needs no fuel.
 
 `spawn settler [count]` creates ordinary, idle settlers with full food, water and
 rest. Count defaults to one; the maximum is 100 per command to prevent accidental

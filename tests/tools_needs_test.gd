@@ -10,7 +10,7 @@ func expect(ok: bool,message: String) -> void:
 func _init() -> void:
 	var w:=WorldState.new()
 	w.create_map()
-	expect(w.ground_goods.is_empty() and w.caches[0].contents[0].qty==20,"NW cache contains 20 hidden broken tools")
+	expect(not w.ground_goods.any(func(p): return p.cell==Vector2i(2,2)) and w.caches[0].contents[0].qty==20,"NW cache contains 20 hidden broken tools")
 	expect(w.settlers[0].skills.mechanical==1,"Ada has Mechanical skill")
 	w=WorldState.new()
 	var s:=SettlerData.new()
@@ -21,7 +21,7 @@ func _init() -> void:
 	expect(is_equal_approx(s.water_seconds/21600.0,0.5),"Water decreases linearly over 6h")
 	expect(is_equal_approx(s.sleep_seconds/86400.0,0.875) and s.fear==0,"Sleep decreases over 24h; fear stays zero")
 	w.stock.bottles=1
-	var water_store:=w.place_building("storage",Vector2i(10,10),0)
+	var water_store:=w.place_building("storage",Vector2i(10,10),0,true)
 	water_store.inventory_buffers.water=20
 	s.position=Definitions.tile_center(water_store.entrance_tile())
 	expect(Needs.equip_water(w,s),"Automatically fills bottle from water")
@@ -56,7 +56,7 @@ func _init() -> void:
 	expect(s.basic_tool and w.stock.basic_tools==0 and s.job=="scrap" and s.preferred_resource_id==0,"Tool equipped once and exact deposit assignment restored")
 	w=WorldState.new()
 	w.needs_enabled=false
-	var b:=w.place_building("workshop",Vector2i(10,10),0)
+	var b:=w.place_building("workshop",Vector2i(10,10),0,true)
 	s=SettlerData.new()
 	s.id=1
 	s.position=Definitions.tile_center(b.work_tiles()[0])
@@ -73,7 +73,7 @@ func _init() -> void:
 		w._production_tick(b)
 	expect(w.stock.basic_tools==5 and w.stock.broken_tools==0,"Five repairs consume 15 broken tools and make 5 tools")
 	expect(w.research.unlocked("digging_mining") and w.can_recover("broken_glass"),"Producing five tools unlocks both recovery jobs")
-	var kiln:=w.place_building("kiln",Vector2i(20,20),0)
+	var kiln:=w.place_building("kiln",Vector2i(20,20),0,true)
 	expect(not w.set_recipe(kiln,"melt_glass"),"Glass recipe locked before milestone")
 	w.research.record("broken_glass",20)
 	expect(w.set_recipe(kiln,"melt_glass"),"Gathering twenty shards unlocks glass")
@@ -97,17 +97,18 @@ func _init() -> void:
 	w.assign(s,"Work",b.id)
 	s.position=Definitions.tile_center(b.work_tiles()[0])
 	s.path.clear()
+	w.stock["iron@2"]=1
 	for id in ["make_tools","make_bottles","bottle_water"]:
 		w.stock.glass=3
 		w.set_recipe(b,id)
 		b.progress=Definitions.WORK_CYCLE_SECONDS-Definitions.TICK
 		w._production_tick(b)
-	expect(w.stock.basic_tools==5 and w.stock["basic_tools@2"]==1 and w.stock.iron==0,"Iron G1 and wood create Tools G2 without downgrading")
+	expect(w.stock.basic_tools==5 and w.stock["basic_tools@2"]==1 and w.stock["iron@2"]==0 and w.stock.iron==1,"Forgeable iron and wood create Tools G2 and leave G1 iron intact")
 	expect(w.stock.bottled_water==1 and w.stock.bottles==0,"Workshop produces bottle then bottled water")
 	w.needs_enabled=true
 	s.sleep_seconds=0
 	s.water_seconds=86400
-	var tent:=w.place_building("tent",Vector2i(30,30),0)
+	var tent:=w.place_building("tent",Vector2i(30,30),0,true)
 	Needs.begin(w,s)
 	s.position=Definitions.tile_center(tent.entrance_tile())
 	s.path.clear()
@@ -127,14 +128,16 @@ func _init() -> void:
 	w.needs_enabled=false
 	w.settlers.resize(1)
 	s=w.settlers[0]
+	w._empty_hands(s)
 	s.position=Definitions.tile_center(Vector2i(2,2))
 	s.skills.exploration=1
 	w.Access.discover(w)
-	expect(w.assign_pickup(s,0),"NW cache can be picked up")
+	var tools:=w.ground_goods.filter(func(p): return p.cell==Vector2i(2,2) and p.good=="broken_tools")
+	expect(tools.size()==1 and w.assign_pickup(s,tools[0].id),"NW cache can be picked up")
 	w.advance(60)
-	expect(s.carried_good=="broken_tools" and s.carried_amount==3 and w.caches[0].contents[0].qty==17,"Cache pickup keeps authoritative contents synchronized")
+	expect(s.carried_good=="broken_tools" and s.carried_amount==2 and w.caches[0].contents[0].qty==18,"Cache pickup keeps authoritative contents synchronized")
 	w.save_to("/tmp/rebirth-cache-save.json")
 	loaded=WorldState.load_from("/tmp/rebirth-cache-save.json")
-	expect(loaded.ground_goods.size()==1 and loaded.ground_goods[0].quantity==17 and loaded.caches.size()==w.caches.size(),"Loading neither duplicates nor refills the cache")
+	expect(loaded.ground_goods.size()==w.ground_goods.size() and loaded.ground_goods[tools[0].id].quantity==18 and loaded.caches.size()==w.caches.size(),"Loading neither duplicates nor refills the cache")
 	print("TOOLS_NEEDS_TESTS: %d checks, %d failures"%[checks,failures])
 	quit(1 if failures else 0)

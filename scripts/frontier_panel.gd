@@ -27,7 +27,7 @@ static func show_panel(ui,kind: String,id: int) -> void:
 				picker.add_item(s.display_name)
 				picker.set_item_metadata(picker.item_count-1,s.id)
 			ui.inspector.add_child(picker)
-			ui._button(ui.inspector,"Assign driver",func() -> void:
+			ui._button(ui.inspector,"Assign settler" if ui.state.Carts.hand_pushed(cart) else "Assign driver",func() -> void:
 				if picker.item_count==0: return
 				for s in ui.state.settlers:
 					if s.id==picker.get_item_metadata(picker.selected):
@@ -40,6 +40,10 @@ static func show_panel(ui,kind: String,id: int) -> void:
 		if ui.state.Carts.single_good(cart):
 			ui._paragraph(ui.inspector,"One good per load. Unload before switching goods.")
 		ui._button(ui.inspector,"Unload at nearest Storage",func() -> void: ui._command("cart_unload",{"cart":id}))
+		if ui.state.Carts.hand_pushed(cart):
+			ui._hint(ui.inspector,"Secondary-click to push the wheelbarrow or wait at a worksite. Nearby workers can load it. When full it returns to Storage and comes back. No fuel needed.")
+			refresh(ui,kind,id)
+			return
 		ui._hint(ui.inspector,"Secondary-click ground to drive, or a deposit / workplace to wait there. Nearby workers deliver to the cart. When full it unloads at the nearest reachable Storage and returns. The driver remains linked during food, water and sleep breaks.")
 		ui._paragraph(ui.inspector,"Out of fuel? Select a settler carrying Fuels and secondary-click the vehicle to refuel it. It can also refuel from stored Fuels near Storage or a Workshop. One fuel lasts 1km.")
 	elif not site.is_empty():
@@ -71,7 +75,11 @@ static func refresh(ui,kind: String,id: int) -> void:
 			if cart.cargo[token]<=0: continue
 			var good:String=ui.state.Inventory.good(token)
 			contents.append("%s G%d × %d"%[Definitions.GOODS[good].name,ui.state.Inventory.grade(token),cart.cargo[token]])
-		ui.live_details.text="%s\nCargo %d / %d\n%s\nMode: %s\nDriving speed: 0.30m / game-second\nFuel range: %.0fm · 1 Fuel / km"%[driver,ui.state.Carts.count(cart),ui.state.Carts.capacity(cart),"\n".join(contents),cart.mode,DataSchema.number(cart.get("fuel_metres"))]
+		ui.live_details.text="%s\nCargo %d / %d\n%s\nMode: %s"%[driver,ui.state.Carts.count(cart),ui.state.Carts.capacity(cart),"\n".join(contents),cart.mode]
+		if ui.state.Carts.hand_pushed(cart):
+			ui.live_details.text+="\nHand-pushed · %.2fm / game-second"%SettlerData.CARRY_SPEED
+		else:
+			ui.live_details.text+="\nDriving speed: 0.30m / game-second\nFuel range: %.0fm · 1 Fuel / km"%DataSchema.number(cart.get("fuel_metres"))
 	elif kind=="ruin" and ui.inspector.has_node("ShopInventory"):
 		ui.inspector.get_node("ShopInventory").refresh()
 	elif kind=="ruin":
