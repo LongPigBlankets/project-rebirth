@@ -57,7 +57,7 @@
       "armour_scrap"
     ],
     "color": "64685d",
-    "description": "Rudimentary Workshop: repair Broken Tools or craft Tools G1 from Metal Scrap; use Iron/Steel G1 for Tools G2, or Iron/Steel G2+ for Tools G3. Also bottles, parts and engine inspection.",
+    "description": "Rudimentary Workshop: repair Broken Tools or craft Tools G1 from Metal Scrap; use Iron/Steel G1 for Tools G2, or Iron/Steel G2+ for Tools G3. Also makes small containers and parts and supports engine inspection.",
     "footprint": [
       4,
       4

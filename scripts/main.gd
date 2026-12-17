@@ -1621,7 +1621,7 @@ func _refresh_live_details() -> void:
 				if DataSchema.number(b.inventory_buffers[token])<=0: continue
 				stored.append("%s G%d: %.1f"%[Definitions.GOODS[state.Inventory.good(token)].name,state.Inventory.grade(token),b.inventory_buffers[token]])
 			if not stored.is_empty(): live_details.text+="\nBuffers: "+" · ".join(stored)
-		if b.kind=="storage": live_details.text+="\nWater delivered here: %d\nUsable for drinking and bottle refills\nSettlement stock: Hematite %d\nCar Engines %d · Fuels %d" % [state.Water.stored(b),state.stock.hematite,state.stock.car_engine,state.stock.fuels]
+		if b.kind=="storage": live_details.text+="\nWater delivered here: %d\nUsable for drinking and refilling small containers\nSettlement stock: Hematite %d\nCar Engines %d · Fuels %d" % [state.Water.stored(b),state.stock.hematite,state.stock.car_engine,state.stock.fuels]
 		if b.kind=="pump": live_details.text+="\nOutput must be hauled to storage.\nIdle settlers carry up to %d water per trip." % SettlerData.CARRY_CAPACITY
 		if b.kind=="furnace":
 			live_details.text+="\nMolten Hematite in furnace: %.2f"%DataSchema.number(b.inventory_buffers.get("molten_hematite"))
@@ -1630,7 +1630,7 @@ func _refresh_live_details() -> void:
 			live_details.text+="\nAirflow: %.1f · current recipe rate unchanged"%DataSchema.number(b.stats.get("ventilation_airflow"))
 		if b.current_recipe=="make_bottles":
 			var carried=state.carried_bottles()
-			live_details.text+="\nBottles produced here: %d\nEmpty in Storage: %d\nCarried: %d empty, %d filled\nSettlers automatically take and fill bottles."%[int(DataSchema.dictionary(b.stats.get("recipe_runs")).get("make_bottles",0)),state.stock.bottles,carried.x,carried.y]
+			live_details.text+="\nSmall Containers produced here: %d\nEmpty in Storage: %d\nCarried: %d empty, %d filled\nSettlers automatically take and fill small containers."%[int(DataSchema.dictionary(b.stats.get("recipe_runs")).get("make_bottles",0)),state.stock.bottles,carried.x,carried.y]
 	elif selected_kind == "resource":
 		var r: Dictionary = state.resources[selected_id]
 		live_details.text = "Permanently exhausted" if r.get("exhausted",false) else "%.2f units remaining\nReplenishment  %.1f units / day while active\n" % [r.quantity,r.regen_rate]
@@ -1741,7 +1741,7 @@ func _refresh_settler_facts(s) -> void:
 	f.food.text = "%.0f h" % (s.food_seconds / 3600.0)
 	f.food.tooltip_text = "Food lasts %.1f h · meal today %s" % [s.food_seconds / 3600.0, "eaten" if s.last_eaten_day == state.day_index() else "pending"]
 	f.water.text = "%.0f h" % (s.water_seconds / 3600.0)
-	f.water.tooltip_text = "Water lasts %.1f h · bottle %s" % [s.water_seconds / 3600.0, s.bottle if not s.bottle.is_empty() else "none"]
+	f.water.tooltip_text = "Water lasts %.1f h · %s" % [s.water_seconds / 3600.0, Icons.name_of(s.bottle) if not s.bottle.is_empty() else "No container"]
 	f.sleep.text = "%.0f h" % (s.sleep_seconds / 3600.0)
 	f.sleep.tooltip_text = "Awake for %.1f h more" % (s.sleep_seconds / 3600.0)
 	f.warmth.text = "%.1f/12 h" % (s.warmth_seconds / Definitions.SECONDS_PER_HOUR)

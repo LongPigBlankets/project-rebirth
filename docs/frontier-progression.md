@@ -56,7 +56,7 @@ Only the garage unlocks engine inspection.
 
 | House | Footprint | Pickup tile (x, z) | Goods |
 | --- | --- | --- | --- |
-| Bungalow | 10 × 8 m | −10, 56 | 3 kg fabric, 3 bottles, 5 kg roof tiles |
+| Bungalow | 10 × 8 m | −10, 56 | 3 kg fabric, 3 small containers, 5 kg roof tiles |
 | Brick house | 8 × 8 m | −5, 67 | 9 bricks, 3 clothing |
 | L-shaped house | 12 × 8 m | −12, 97 | 8 kg sawn lumber, 3 kg preserved vegetables |
 | Solar house | 8 × 8 m | −4, 97 | 1 battery, 6 wire |
@@ -196,7 +196,7 @@ as the corresponding sections empty.
 
 | Store | Survey tiles | Contents | Cargo units |
 | --- | --- | --- | ---: |
-| Neighbourhood grocery, 12 × 10 m | (83, 63), (86, 63) | Preserved fruit and vegetables, sugar, tea and coffee, bottles | 100 |
+| Neighbourhood grocery, 12 × 10 m | (83, 63), (86, 63) | Preserved fruit and vegetables, sugar, tea and coffee, small containers | 100 |
 | Supermarket, 26 × 18 m | (66, 86), (71, 86), (74, 86) | Preserved meat and fish, cleaning products, toiletries, rice, flour | 300 |
 | Hypermarket, 48 × 32 m | (40, 28), (51, 28), (54, 28), (58, 28) | Grains, vegetable oil, bottled water, clothing, bandages, batteries, piping, electrical components, compressors and motors | 800 |
 
@@ -218,7 +218,7 @@ south and send a settler with Survival to survey the three sections.
 | --- | --- | --- |
 | West flats | 33, 90 | 32 kg fabric, 18 clothing and 10 toiletries |
 | Building services | 36, 90 | 50 wire, 30 piping and 10 electrical components |
-| East kitchens | 39, 90 | 20 kg preserved vegetables, 12 bottles, 10 cleaning products and 8 window hardware |
+| East kitchens | 39, 90 | 20 kg preserved vegetables, 12 small containers, 10 cleaning products and 8 window hardware |
 
 The original and heavily damaged versions share 200 cargo units. Collect
 goods by hand or park a staffed vehicle south of the steps and use

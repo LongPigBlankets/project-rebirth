@@ -1,9 +1,11 @@
 extends RefCounted
 ## The same cargo travels in settlers' hands, on the ground and in vehicle beds.
 const FreightCrate := preload("res://scripts/freight_crate.gd")
-const BOXED := ["blunt_weapons","medicine"]
+const BOXED := ["medicine"]
 # Only goods with an authored in-world model belong here. Never infer cargo from a UI texture.
 const MODELS := {
+	"blunt_weapons": preload("res://assets/goods/props/loose_blunt_weapons.glb"),
+	"bottles": preload("res://assets/goods/props/loose_bottles.glb"),
 	"scrap": preload("res://assets/goods/props/metal_scrap.glb"),
 	"salvaged_plastic": preload("res://assets/goods/props/loose_plastic.glb"),
 	"slag": preload("res://assets/goods/props/slag_lod0.glb"),
@@ -56,29 +58,28 @@ const PILE_UNITS := 10
 const PILE_MAX := 3
 
 static func supports(good: String) -> bool:
-	return good in MODELS or good in BOXED or good in ["wood","bottles"]
+	return good in MODELS or good in BOXED or good == "wood"
 
-# Reuse the original log and bottle silhouettes. Cache the three meshes so
-# a full lorry shares geometry and materials across all its loads.
-static var _cylinders: Dictionary = {}
+# Share a single log mesh across all the loads on a vehicle.
+static var _log_mesh: CylinderMesh
 
-static func _part(parent: Node3D,kind: String,radius: float,height: float,color: Color,pos: Vector3) -> MeshInstance3D:
-	if not _cylinders.has(kind):
-		var mesh := CylinderMesh.new()
-		mesh.top_radius = radius
-		mesh.bottom_radius = radius
-		mesh.height = height
-		mesh.radial_segments = 10
+static func _add_logs(item: Node3D) -> void:
+	if not _log_mesh:
+		_log_mesh = CylinderMesh.new()
+		_log_mesh.top_radius = 0.105
+		_log_mesh.bottom_radius = 0.105
+		_log_mesh.height = 0.54
+		_log_mesh.radial_segments = 10
 		var material := StandardMaterial3D.new()
-		material.albedo_color = color
+		material.albedo_color = Color("714a2d")
 		material.roughness = 0.9
-		mesh.material = material
-		_cylinders[kind] = mesh
-	var part := MeshInstance3D.new()
-	part.mesh = _cylinders[kind]
-	part.position = pos
-	parent.add_child(part)
-	return part
+		_log_mesh.material = material
+	for pos in [Vector3(0,0.105,-0.106),Vector3(0,0.105,0.106),Vector3(0,0.287,0)]:
+		var log_piece := MeshInstance3D.new()
+		log_piece.mesh = _log_mesh
+		log_piece.position = pos
+		log_piece.rotation.z = PI/2
+		item.add_child(log_piece)
 
 static func create(good: String,grade: int = 1) -> Node3D:
 	if good in BOXED: return FreightCrate.create(good)
@@ -91,16 +92,8 @@ static func create(good: String,grade: int = 1) -> Node3D:
 		# The source slag heap covers an entire pickup bed.
 		if good == "slag": model.scale = Vector3.ONE*0.225
 		item.add_child(model)
-		return item
-	match good:
-		"wood":
-			for pos in [Vector3(0,0.105,-0.106),Vector3(0,0.105,0.106),Vector3(0,0.287,0)]:
-				var log_piece := _part(item,"log",0.105,0.54,Color("714a2d"),pos)
-				log_piece.rotation.z = PI/2
-		"bottles":
-			for x in [-0.135,0.135]:
-				_part(item,"body",0.132,0.33,Color("a1c0b6"),Vector3(x,0.165,0))
-				_part(item,"neck",0.058,0.124,Color("a1c0b6"),Vector3(x,0.392,0))
+	elif good == "wood":
+		_add_logs(item)
 	return item
 
 ## Loose goods spread across the ground. Only boxed cargo stacks.

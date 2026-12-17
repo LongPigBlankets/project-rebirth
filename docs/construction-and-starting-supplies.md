@@ -66,10 +66,10 @@ Communal stock starts empty.
 | Metal Scrap | 20 |
 | Plastic | 20 |
 | Leather | 10 |
-| Bottles | 5 |
+| Small Containers | 5 |
 | Medicine | 10 |
 
-These are cargo, not automatically equipped weapons/bottles. Starting Metal Scrap can
+These are cargo, not automatically equipped weapons or containers. Starting Metal Scrap can
 be transported even before metal scrap extraction is unlocked; this does not unlock
 mining. Normal and cheat pickups both take up to two units. The top bar shows a carried
 items/capacity total, and All resources includes the individual cargo goods.

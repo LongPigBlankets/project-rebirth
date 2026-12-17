@@ -23,7 +23,8 @@ args.out.mkdir(parents=True,exist_ok=True)
 KIT = GAME/'art_source/goods_icons/kit/loose'
 PARTS = {p.stem[3:]: p for p in KIT.glob('rb_*.py')}
 PARTS['stale_diesel'] = KIT/'stale_diesel_kit.py'
-SCENES = {'broken_glass': 'broken_glass.blend', 'plastic': 'broken_glass.blend',
+SCENES = {'bottles': 'small_containers.blend', 'blunt_weapons': 'blunt_weapons.blend',
+          'broken_glass': 'broken_glass.blend', 'plastic': 'broken_glass.blend',
           'hematite': 'hematite.blend', 'sulfur': 'sulfur.blend'}
 BOTTLES = ['diesel', 'bottled_water', 'milk', 'vinegar', 'vegetable_oil', 'carbonated_beverage',
            'beer', 'wine', 'ultrapure_water', 'kerosene', 'solvent']
@@ -129,7 +130,9 @@ def build_scene(good):
     objects = [o for o in bpy.context.scene.objects if o.type=='MESH']
     for obj in objects:
         mesh = obj.data
-        if good in ('broken_glass','plastic'):
+        if good in ('bottles','blunt_weapons'):
+            colors = [mesh.materials[f.material_index].diffuse_color[:] for f in mesh.polygons]
+        elif good in ('broken_glass','plastic'):
             if good == 'plastic':
                 # Keep the glass pile's existing shards. Compress them into flakes and
                 # use the salvaged-plastic illustration's teal, red and cream.

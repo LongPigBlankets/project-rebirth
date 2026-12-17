@@ -2332,6 +2332,17 @@
    "version": 1,
    "status": "draft",
    "modified": "2026-11-29 23:25"
+  },
+  {
+   "id": "bottles",
+   "name": "Small Containers",
+   "version": 1,
+   "status": "approved",
+   "category": "Starting goods",
+   "file": "small_containers.png",
+   "source": "Built-in ImageGen",
+   "kind": "generated",
+   "modified": "2026-12-17 21:19"
   }
  ]
 }

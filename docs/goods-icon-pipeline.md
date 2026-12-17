@@ -47,9 +47,9 @@ marks), then rendered by the standard.
 
 The game uses `scripts/good_icons.gd` to load and cache installed icons. Missing icons use
 vector silhouettes. In the world, `scripts/cargo_visual.gd` selects the same model for settlers,
-dropped piles and vehicle beds. Metal Scrap, Wood, Bottles, Leather and Plastic travel loose.
-Blunt Weapons and Medicine use the existing timber freight crate from commit `048a8b6`,
-with their matching artwork printed on the sides and lid by `scripts/freight_crate.gd`.
+dropped piles and vehicle beds. Metal Scrap, Wood, Small Containers, Blunt Weapons, Leather and Plastic
+travel loose. Medicine uses the timber freight crate from commit `048a8b6` with its artwork
+printed on the sides and lid by `scripts/freight_crate.gd`.
 
 The Metal Scrap prop uses the approved v3 spanner, torn bar and copper wires from the
 `tripo-studio-mcp-setup-a9c1ff` checkout. The packed scene and palette live in
@@ -67,6 +67,8 @@ used by the icon renderer and gives each model a single lit surface with vertex 
 
 | Goods | Source and presentation |
 | --- | --- |
+| Small Containers (`bottles`) | A faceted blue-green bottle beside an ivory tub with an orange snap lid. The original ID keeps saved inventories and water recipes compatible. |
+| Blunt Weapons | A bound club with a steel head crossed with a curved crowbar |
 | Leather | Five curled sheets traced from the installed hide silhouette |
 | Broken Glass, Plastic, Salvaged Plastic | The glass scene supplies the loose fragments. Both plastics share a lower pile with the colours of the plastic icon and keep separate inventory IDs. |
 | Hematite, Sulfur | The matching ore scenes. Other ore names without catalogue entries remain unmapped. |
@@ -74,6 +76,15 @@ used by the icon renderer and gives each model a single lit surface with vertex 
 | Wire, Fastener, Frame, Sheet, Moving Parts, Insulator, Vessel, Tool, Piping | Eight saved part builders and the v2 piping builder from the part review |
 | Diesel | The stale can for grade 1 and the clean can for higher grades |
 | Solvent, Kerosene, Bottled Water, Ultrapure Water, Milk, Vinegar, Vegetable Oil, Carbonated Beverage, Beer, Wine | The existing liquid container builders |
+
+The editable scenes for these two camp goods are `small_containers.blend` and
+`blunt_weapons.blend` in the loose kit. The first command regenerates both sources,
+overwriting manual edits. Run only the second command to export edits made in Blender.
+
+```sh
+blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/build_camp_props.py
+blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/export_loose.py -- bottles blunt_weapons
+```
 
 Loads fill pickups (2 × 4), flatbed lorries (4 × 22) and carts (2 × 2) from the cab back.
 Pickups hold 60 units and lorries hold 200. They accept one good per load across grades. Motorised carts hold 20 units and wheelbarrows hold 6. Both can mix goods.
@@ -86,12 +97,13 @@ vehicle capacities unchanged.
 | Game good | Existing artwork |
 | --- | --- |
 | Metal Scrap (`scrap`) | `assets/goods/scrap.png` |
+| Small Containers (`bottles`) | `art_source/goods_icons/ai/small_containers.png` |
 | Blunt Weapons | `art_source/goods_icons/ai/melee_weapons.png` |
 | Leather | `art_source/goods_icons/ai/leather.png` |
 | Plastic | `art_source/goods_icons/ai/salvaged_plastic.png` |
 | Medicine | `art_source/goods_icons/ai/antibiotics.png` |
 
-The four source illustrations are copied unchanged to `assets/goods/<good>.png` under their starting
+The five source illustrations are copied unchanged to `assets/goods/<good>.png` under their starting
 goods IDs. Shared artwork does not merge inventories, recipes or grades.
 
 ## Running it

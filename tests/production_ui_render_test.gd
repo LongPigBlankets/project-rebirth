@@ -7,8 +7,8 @@ func expect(ok: bool,label: String) -> void:
 		push_error(label)
 func _init() -> void: run.call_deferred()
 func capture(name: String) -> void:
-	await process_frame
-	await process_frame
+	# Let the terrain and newly selected building finish drawing before readback.
+	for frame in 9: await process_frame
 	RenderingServer.force_draw(false)
 	expect(root.get_texture().get_image().save_png("res://test-results/production-ui/"+name+".png")==OK,"Screenshot saved")
 func run() -> void:
@@ -33,7 +33,7 @@ func run() -> void:
 	app._select("settler",w.settlers[0].id)
 	expect(app.skills_label.text.contains("Mechanical") and app.skills_label.text.contains("level 1"),"Selected settler visibly lists skill names and levels")
 	await capture("01-skills-and-stock")
-	var workshop:=w.place_building("workshop",Vector2i(54,42),0)
+	var workshop:=w.place_building("workshop",Vector2i(54,42),0,true)
 	w.set_recipe(workshop,"make_bottles")
 	workshop.progress=14400
 	workshop.stats.recipe_runs={"make_bottles":4}
@@ -50,12 +50,12 @@ func run() -> void:
 	expect(app.building_progress_bar.value==50,"Inspector reports fifty percent recipe progress")
 	var bar: Node3D=app.view.building_nodes[workshop.id].get_node("RecipeProgressBar")
 	expect(bar.last_progress==0.5 and bar.fill.visible,"World-space recipe progress bar fills")
-	expect(app.live_details.text.contains("Bottles produced here: 4") and app.live_details.text.contains("1 filled"),"Bottle output and personal equipment remain visible")
+	expect(app.live_details.text.contains("Small Containers produced here: 4") and app.live_details.text.contains("1 filled"),"Container output and personal equipment remain visible")
 	app.camera_target=workshop.world_position()
 	app.distance=35
 	app._update_camera()
 	await capture("02-building-progress-and-bottles")
-	var dig:=w.place_building("digsite",Vector2i(69,56),0)
+	var dig:=w.place_building("digsite",Vector2i(69,56),0,true)
 	app.simulation.publish()
 	app._sync_snapshot()
 	app.view.refresh_buildings()

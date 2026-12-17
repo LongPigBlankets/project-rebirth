@@ -515,7 +515,7 @@
     "labour_profile": {
       "general": 1
     },
-    "name": "Make Bottles",
+    "name": "Make Small Containers",
     "produces": [
       {
         "good": "bottles",

@@ -27,6 +27,22 @@ func run() -> void:
 		expect(bounds.position.y>=-0.01 and bounds.position.y<=0.01,good+" rests on the deck")
 		expect(bounds.position.x>=-0.27 and bounds.end.x<=0.27 and bounds.position.z>=-0.25 and bounds.end.z<=0.25,good+" fits a slot")
 		model.free()
+	for good in ["bottles","blunt_weapons"]:
+		var ground:=Node3D.new()
+		Cargo.pile(ground,good,21)
+		var positions: Array[Vector3] = []
+		for item in ground.get_children():
+			expect(item.get_child(0).scene_file_path==Cargo.MODELS[good].resource_path,good+" lies loose")
+			expect(is_zero_approx(item.position.y) and item.position not in positions,good+" spreads across the ground")
+			positions.append(item.position)
+		expect(positions.size()==3,good+" shows three loose loads")
+		ground.free()
+		for kind in Cargo.BEDS:
+			var vehicle:=Node3D.new()
+			Cargo.update_vehicle(vehicle,{"vehicle_kind":kind,"cargo":{good:1}})
+			var load_item:=vehicle.get_node("Cargo").get_child(0)
+			expect(load_item.get_child(0).scene_file_path==Cargo.MODELS[good].resource_path,kind+" carries loose "+good)
+			vehicle.free()
 	var pickup:=Node3D.new()
 	Cargo.update_vehicle(pickup,{"vehicle_kind":"pickup","cargo":{"diesel":10,"diesel@2":10}})
 	var cans:=pickup.get_node("Cargo")

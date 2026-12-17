@@ -4,7 +4,7 @@ extends SceneTree
 const Icons := preload("res://scripts/good_icons.gd")
 const Cargo := preload("res://scripts/cargo_visual.gd")
 const Crates := preload("res://scripts/freight_crate.gd")
-const STARTER_ART := ["scrap","plastic","leather","blunt_weapons","medicine"]
+const STARTER_ART := ["scrap","plastic","leather","blunt_weapons","bottles","medicine"]
 const GOODS := ["scrap","wire","broken_glass","car"]
 const FILES := ["mixed_scrap","broken_glass","car","e_waste","broken_electronics","stale_diesel","broken_car","wire","fastener","frame","insulator","moving_parts","sheet","tool","vessel"]
 var app
@@ -113,6 +113,7 @@ func run() -> void:
 
 func check_starting_supplies(w:WorldState) -> void:
 	var manifest:Dictionary=preload("res://scripts/data/catalog.gd").document("starting_supplies")
+	expect(Icons.name_of("bottles")=="Small Containers" and Icons.name_of("bottled_water")=="Bottled Water","Empty containers and bottled water remain distinct")
 	expect(Icons.name_of("scrap")=="Metal Scrap" and Icons.name_of("alloy_scrap")=="Alloy Scrap","Metal and alloy scrap remain distinct")
 	app.view.update_people()
 	app.food_button.pressed.emit()
@@ -152,13 +153,13 @@ func check_starting_supplies(w:WorldState) -> void:
 	await capture("starting-carriers")
 
 func check_item(crate:Node3D,good:String) -> void:
-	if good in ["scrap","wood","bottles","plastic","leather"]:
+	if good in ["scrap","wood","bottles","blunt_weapons","plastic","leather"]:
 		# Godot assigns unique names to sibling props in a full truck bed.
 		expect(crate.get_meta("good")==good,"Loose "+good)
 		if good in Cargo.MODELS:
 			expect(crate.get_child(0).scene_file_path==Cargo.MODELS[good].resource_path,"Loose model for "+good)
 		else:
-			expect(crate.get_child(0).mesh is CylinderMesh,"Loose log or bottle")
+			expect(crate.get_child(0).mesh is CylinderMesh,"Loose log")
 		return
 	expect(crate!=null and crate.get_meta("good")==good,"Freight crate for "+good)
 	if crate==null: return
@@ -269,9 +270,9 @@ func check_vehicles(w:WorldState) -> void:
 	expect(not small.has_node("Cargo") and not large.has_node("Cargo"),"Unloading clears both beds")
 
 	# Check every loose model on the same patch of cleared terrain.
-	var goods:=["leather","plastic","broken_glass","wire","scrap","salvaged_plastic","hematite","sulfur","slag","sheet","tool","frame","vessel","moving_parts","fastener","piping","insulator","diesel","diesel@2","solvent","kerosene","bottled_water","milk","wine","beer","vinegar","carbonated_beverage","ultrapure_water","vegetable_oil"]
+	var goods:=["leather","plastic","broken_glass","wire","scrap","salvaged_plastic","hematite","sulfur","slag","sheet","tool","frame","vessel","moving_parts","fastener","piping","insulator","diesel","diesel@2","solvent","kerosene","bottled_water","milk","wine","beer","vinegar","carbonated_beverage","ultrapure_water","vegetable_oil","bottles","blunt_weapons"]
 	app.yaw=0
-	for page in 2:
+	for page in ceili(goods.size()/15.0):
 		var first:=w.ground_goods.size()
 		for i in mini(15,goods.size()-page*15):
 			var token:String=goods[i+page*15]
