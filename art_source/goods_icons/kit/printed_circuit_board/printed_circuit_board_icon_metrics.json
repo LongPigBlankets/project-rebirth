@@ -1,0 +1,80 @@
+{
+  "revision": "printed_circuit_board_v1",
+  "objects": 85,
+  "structural_hosts": [
+    "pcb"
+  ],
+  "topology": "Notched green circuit board with plated holes, gold edge contacts and empty IC footprint",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "printed_circuit_board",
+  "camera_degrees": [
+    22.999999501668448,
+    0.0,
+    -24.000000667860846
+  ],
+  "validation": [
+    "bbox world 1.89 x 2.11 x 0.08"
+  ],
+  "mesh_checks": {
+    "pcb": {
+      "vertices": 323,
+      "faces": 173,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.76,
+    "target": [
+      -0.032,
+      0.011,
+      0.05
+    ]
+  }
+}

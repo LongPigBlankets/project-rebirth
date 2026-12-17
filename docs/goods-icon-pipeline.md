@@ -108,6 +108,32 @@ Mineral Salts, Pigment and Toiletries) and four from `tripo-studio-mcp-setup-a9c
 (Hematite, Meat, Piping v2 and Sulfur). The 2048 px masters and render metrics are
 stored alongside the other goods in the kit.
 
+### Electrical goods
+
+The eight electrical goods use the approved illustrations in `art_source/goods_icons/ai/`.
+The builders in `tools/goods_icons/goods/electrical.py` supply both the icons and the loose
+models. The terminal strip sits closer to the fuses in cargo mode. The editable Blender
+scenes, 2048 px masters and metrics live in `art_source/goods_icons/kit/<good>/`.
+
+To rebuild the batch from the repository root, choose an output folder for the icons.
+The last command updates the game models in `assets/goods/props/`.
+
+```sh
+out="$(mktemp -d)"
+set -- electrical_components printed_circuit_board transformer battery chips computers motor lighting
+for good in "$@"; do
+    blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/render.py -- "$out" "$good"
+    python3 tools/goods_icons/export.py "$out/${good}_raw.png" "$out/$good.png"
+done
+blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/export_loose.py -- "$@"
+```
+
+Install each 512 px PNG in `assets/goods/`. Copy the scene, `_super.png` and `_metrics.json`
+to the kit folder as `<good>.blend`, `<good>_2048.png` and `<good>_icon_metrics.json`.
+Run `godot --headless --import`, then run the freight crate and installed icon tests.
+
+### Cargo capacity
+
 Standard loose loads fill pickups (2 × 4), flatbed lorries (4 × 22) and carts (2 × 2) from the cab back.
 Pickups hold 60 units and lorries hold 200. They accept one good per load across grades. Motorised carts hold 20 units and wheelbarrows hold 6. Both can mix goods.
 The visible share rounds to the nearest quarter of the live cargo capacity, with a minimum of one

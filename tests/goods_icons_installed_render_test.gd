@@ -6,7 +6,10 @@ const Cargo := preload("res://scripts/cargo_visual.gd")
 const Crates := preload("res://scripts/freight_crate.gd")
 const STARTER_ART := ["scrap","plastic","leather","blunt_weapons","bottles","medicine"]
 const GOODS := ["scrap","wire","broken_glass","car"]
-const FILES := ["alkali","cleaning_products","explosive","fertiliser","flux","hematite","industrial_salt","lime","limestone","lithium_salt","meat","mineral_salts","pigment","piping","sulfur","toiletries","mixed_scrap","broken_glass","car","e_waste","broken_electronics","stale_diesel","broken_car","wire","fastener","frame","insulator","moving_parts","sheet","tool","vessel"]
+const ELECTRICAL := ["electrical_components","printed_circuit_board","transformer","battery",
+	"chips","computers","motor","lighting"]
+const RESTORED := ["alkali","cleaning_products","explosive","fertiliser","flux","hematite","industrial_salt","lime","limestone","lithium_salt","meat","mineral_salts","pigment","piping","sulfur","toiletries"]
+const FILES := ["mixed_scrap","broken_glass","car","e_waste","broken_electronics","stale_diesel","broken_car","wire","fastener","frame","insulator","moving_parts","sheet","tool","vessel"]
 var app
 var failures := 0
 
@@ -28,7 +31,7 @@ func capture(label: String) -> void:
 
 func run() -> void:
 	DirAccess.make_dir_recursive_absolute("res://test-results/goods-icons")
-	for file in FILES+STARTER_ART:
+	for file in FILES+STARTER_ART+RESTORED+ELECTRICAL:
 		var icon: Texture2D = Icons.icon(file)
 		expect(ResourceLoader.exists(Icons.INSTALLED%file) and icon!=null and icon.get_size()==Vector2(Icons.INSTALLED_SIZE,Icons.INSTALLED_SIZE),"Installed icon is used, scaled once: "+file)
 		expect(Icons.icon(file)==icon,"Installed icon is cached: "+file)
@@ -272,6 +275,7 @@ func check_vehicles(w:WorldState) -> void:
 
 	# Check every loose model on the same patch of cleared terrain.
 	var goods:=["leather","plastic","broken_glass","wire","scrap","salvaged_plastic","hematite","sulfur","slag","sheet","tool","frame","vessel","moving_parts","fastener","piping","insulator","diesel","diesel@2","solvent","kerosene","bottled_water","milk","wine","beer","vinegar","carbonated_beverage","ultrapure_water","vegetable_oil","bottles","blunt_weapons"]
+	goods.append_array(ELECTRICAL)
 	app.yaw=0
 	for page in ceili(goods.size()/15.0):
 		var first:=w.ground_goods.size()

@@ -1,0 +1,107 @@
+{
+  "revision": "transformer_v1",
+  "objects": 83,
+  "structural_hosts": [
+    "foot",
+    "foot.001",
+    "oil_tank",
+    "cover"
+  ],
+  "topology": "Cream transformer with copper cooling fins, three ribbed bushings, taps and drilled feet",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "transformer",
+  "camera_degrees": [
+    69.99999967119774,
+    0.0,
+    -27.00000075134345
+  ],
+  "validation": [
+    "bbox world 2.13 x 1.27 x 1.89"
+  ],
+  "mesh_checks": {
+    "foot": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "foot.001": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "oil_tank": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "cover": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.502,
+    "target": [
+      -0.083,
+      -0.133,
+      0.909
+    ]
+  }
+}

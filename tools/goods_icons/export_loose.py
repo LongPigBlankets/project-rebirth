@@ -26,6 +26,8 @@ PARTS['stale_diesel'] = KIT/'stale_diesel_kit.py'
 SCENES = {'bottles': 'small_containers.blend', 'blunt_weapons': 'blunt_weapons.blend',
           'broken_glass': 'broken_glass.blend', 'plastic': 'broken_glass.blend',
           'hematite': 'hematite.blend', 'sulfur': 'sulfur.blend'}
+ELECTRICAL = ['electrical_components', 'printed_circuit_board', 'transformer', 'battery',
+              'chips', 'computers', 'motor', 'lighting']
 BOTTLES = ['diesel', 'bottled_water', 'milk', 'vinegar', 'vegetable_oil', 'carbonated_beverage',
            'beer', 'wine', 'ultrapure_water', 'kerosene', 'solvent']
 
@@ -60,6 +62,7 @@ def build_part(good):
         path = PARTS[good]
         exec(compile(path.read_text(),str(path),'exec'),env)
     # Icon-only depth offsets pull the liquid, labels and tumblers apart in 3D.
+    env['RB_CARGO'] = True
     env['rb_toward'] = lambda obj, distance: obj
     env['build_'+good]()
     bpy.context.view_layer.update()
@@ -228,6 +231,6 @@ def export(good,objects):
     bpy.ops.export_scene.gltf(filepath=str(args.out/('loose_'+good+'.glb')),
                               use_selection=True,export_format='GLB',export_extras=False)
 
-for good in args.goods or ['leather',*SCENES,*sorted(PARTS),*BOTTLES]:
+for good in args.goods or ['leather',*SCENES,*sorted(PARTS),*BOTTLES,*ELECTRICAL]:
     print('BUILD',good,flush=True)
     export(good, build_scene(good) if good in SCENES or good=="leather" else build_part(good))

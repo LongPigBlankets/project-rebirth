@@ -4,6 +4,14 @@ const FreightCrate := preload("res://scripts/freight_crate.gd")
 const BOXED := ["medicine"]
 # Only goods with an authored in-world model belong here. Never infer cargo from a UI texture.
 const MODELS := {
+	"electrical_components": preload("res://assets/goods/props/loose_electrical_components.glb"),
+	"printed_circuit_board": preload("res://assets/goods/props/loose_printed_circuit_board.glb"),
+	"transformer": preload("res://assets/goods/props/loose_transformer.glb"),
+	"battery": preload("res://assets/goods/props/loose_battery.glb"),
+	"chips": preload("res://assets/goods/props/loose_chips.glb"),
+	"computers": preload("res://assets/goods/props/loose_computers.glb"),
+	"motor": preload("res://assets/goods/props/loose_motor.glb"),
+	"lighting": preload("res://assets/goods/props/loose_lighting.glb"),
 	"acetylene": preload("res://assets/goods/props/acetylene_lod0.glb"),
 	"acid": preload("res://assets/goods/props/acid_lod0.glb"),
 	"air_gas": preload("res://assets/goods/props/air_gas_compressed_air_lod0.glb"),

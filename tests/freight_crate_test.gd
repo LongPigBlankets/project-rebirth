@@ -34,7 +34,8 @@ func run() -> void:
 	check_freight()
 	check_containers()
 	check_leather()
-	for good in ["bottles","blunt_weapons"]:
+	for good in ["bottles","blunt_weapons","electrical_components","printed_circuit_board","transformer","battery",
+		"chips","computers","motor","lighting"]:
 		var ground:=Node3D.new()
 		Cargo.pile(ground,good,21)
 		var positions: Array[Vector3] = []
