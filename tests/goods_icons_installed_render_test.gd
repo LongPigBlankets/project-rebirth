@@ -6,7 +6,7 @@ const Cargo := preload("res://scripts/cargo_visual.gd")
 const Crates := preload("res://scripts/freight_crate.gd")
 const STARTER_ART := ["scrap","plastic","leather","blunt_weapons","bottles","medicine"]
 const GOODS := ["scrap","wire","broken_glass","car"]
-const FILES := ["mixed_scrap","broken_glass","car","e_waste","broken_electronics","stale_diesel","broken_car","wire","fastener","frame","insulator","moving_parts","sheet","tool","vessel"]
+const FILES := ["alkali","cleaning_products","explosive","fertiliser","flux","hematite","industrial_salt","lime","limestone","lithium_salt","meat","mineral_salts","pigment","piping","sulfur","toiletries","mixed_scrap","broken_glass","car","e_waste","broken_electronics","stale_diesel","broken_car","wire","fastener","frame","insulator","moving_parts","sheet","tool","vessel"]
 var app
 var failures := 0
 

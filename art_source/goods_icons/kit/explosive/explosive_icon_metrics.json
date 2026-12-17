@@ -1,0 +1,212 @@
+{
+  "revision": "explosive_v3",
+  "objects": 18,
+  "structural_hosts": [
+    "rb_dynamite_stick_0",
+    "rb_dynamite_end_0_-1",
+    "rb_dynamite_end_0_1",
+    "rb_dynamite_stick_1",
+    "rb_dynamite_end_1_-1",
+    "rb_dynamite_end_1_1",
+    "rb_dynamite_stick_2",
+    "rb_dynamite_end_2_-1",
+    "rb_dynamite_end_2_1",
+    "rb_dynamite_stick_3",
+    "rb_dynamite_end_3_-1",
+    "rb_dynamite_end_3_1",
+    "rb_dynamite_stick_4",
+    "rb_dynamite_end_4_-1",
+    "rb_dynamite_end_4_1",
+    "rb_dynamite_tape_0",
+    "rb_dynamite_tape_1",
+    "rb_dynamite_fuse"
+  ],
+  "topology": "a bundle of five red sticks of dynamite with cream paper ends, taped with two dark bands, a fuse curling up from one end",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "dynamite",
+  "dimensions": {
+    "part": {
+      "stick_D_by_long": [
+        1.0,
+        6.2
+      ],
+      "sticks": 5,
+      "fuse_from": 4
+    }
+  },
+  "camera_degrees": [
+    45.999999003336896,
+    0.0,
+    -61.99999717184774
+  ],
+  "validation": [
+    "bbox world 7.23 x 3.10 x 3.99"
+  ],
+  "mesh_checks": {
+    "rb_dynamite_stick_0": {
+      "vertices": 192,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_dynamite_end_0_-1": {
+      "vertices": 192,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_dynamite_end_0_1": {
+      "vertices": 192,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_dynamite_stick_1": {
+      "vertices": 192,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_dynamite_end_1_-1": {
+      "vertices": 192,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_dynamite_end_1_1": {
+      "vertices": 192,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_dynamite_stick_2": {
+      "vertices": 192,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_dynamite_end_2_-1": {
+      "vertices": 192,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_dynamite_end_2_1": {
+      "vertices": 192,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_dynamite_stick_3": {
+      "vertices": 192,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_dynamite_end_3_-1": {
+      "vertices": 192,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_dynamite_end_3_1": {
+      "vertices": 192,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_dynamite_stick_4": {
+      "vertices": 192,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_dynamite_end_4_-1": {
+      "vertices": 192,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_dynamite_end_4_1": {
+      "vertices": 192,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_dynamite_tape_0": {
+      "vertices": 104,
+      "faces": 54,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_dynamite_tape_1": {
+      "vertices": 104,
+      "faces": 54,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_dynamite_fuse": {
+      "vertices": 848,
+      "faces": 834,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 6.502,
+    "target": [
+      -0.507,
+      -0.13,
+      1.361
+    ]
+  }
+}

@@ -4,6 +4,67 @@ const FreightCrate := preload("res://scripts/freight_crate.gd")
 const BOXED := ["medicine"]
 # Only goods with an authored in-world model belong here. Never infer cargo from a UI texture.
 const MODELS := {
+	"acetylene": preload("res://assets/goods/props/acetylene_lod0.glb"),
+	"acid": preload("res://assets/goods/props/acid_lod0.glb"),
+	"air_gas": preload("res://assets/goods/props/air_gas_compressed_air_lod0.glb"),
+	"alloy_scrap": preload("res://assets/goods/props/alloy_scrap_lod0.glb"),
+	"aluminium": preload("res://assets/goods/props/aluminium_lod0.glb"),
+	"amine": preload("res://assets/goods/props/amine_lod0.glb"),
+	"ammonia": preload("res://assets/goods/props/ammonia_lod0.glb"),
+	"ammonia_liquor": preload("res://assets/goods/props/ammonia_liquor_lod0.glb"),
+	"aromatics": preload("res://assets/goods/props/aromatics_lod0.glb"),
+	"black_water": preload("res://assets/goods/props/black_water_lod0.glb"),
+	"calcium_carbide": preload("res://assets/goods/props/calcium_carbide_lod0.glb"),
+	"carbon_dioxide": preload("res://assets/goods/props/carbon_dioxide_lod0.glb"),
+	"carbon_monoxide": preload("res://assets/goods/props/carbon_monoxide_lod0.glb"),
+	"chlorine": preload("res://assets/goods/props/chlorine_lod0.glb"),
+	"coal_gas": preload("res://assets/goods/props/coal_gas_lod0.glb"),
+	"cobalt": preload("res://assets/goods/props/cobalt_lod0.glb"),
+	"conductive_alloy": preload("res://assets/goods/props/conductive_alloy_lod0.glb"),
+	"copper": preload("res://assets/goods/props/copper_lod0.glb"),
+	"crude_oil": preload("res://assets/goods/props/crude_oil_lod0.glb"),
+	"durable_alloy": preload("res://assets/goods/props/durable_alloy_lod0.glb"),
+	"ethane": preload("res://assets/goods/props/ethane_lod0.glb"),
+	"ethanol": preload("res://assets/goods/props/ethanol_lod0.glb"),
+	"ferrochrome": preload("res://assets/goods/props/ferrochrome_lod0.glb"),
+	"ferromanganese": preload("res://assets/goods/props/ferromanganese_lod0.glb"),
+	"flexible_alloy": preload("res://assets/goods/props/flexible_alloy_lod0.glb"),
+	"fluorine": preload("res://assets/goods/props/fluorine_lod0.glb"),
+	"formaldehyde": preload("res://assets/goods/props/formaldehyde_lod0.glb"),
+	"fuel_gas": preload("res://assets/goods/props/fuel_gas_lod0.glb"),
+	"gold": preload("res://assets/goods/props/gold_lod0.glb"),
+	"heavy_oil_fraction": preload("res://assets/goods/props/heavy_oil_fraction_lod0.glb"),
+	"high_temperature_alloy": preload("res://assets/goods/props/high_temperature_alloy_lod0.glb"),
+	"hydrogen": preload("res://assets/goods/props/hydrogen_lod0.glb"),
+	"lead": preload("res://assets/goods/props/lead_lod0.glb"),
+	"light_oil": preload("res://assets/goods/props/light_oil_lod0.glb"),
+	"lightweight_alloy": preload("res://assets/goods/props/lightweight_alloy_lod0.glb"),
+	"lithium": preload("res://assets/goods/props/lithium_lod0.glb"),
+	"lubricant": preload("res://assets/goods/props/lubricant_lod0.glb"),
+	"magnesium": preload("res://assets/goods/props/magnesium_lod0.glb"),
+	"magnetic_core": preload("res://assets/goods/props/magnetic_core_lod0.glb"),
+	"medium_oil_fraction": preload("res://assets/goods/props/medium_oil_fraction_lod0.glb"),
+	"methane": preload("res://assets/goods/props/methane_lod0.glb"),
+	"methanol": preload("res://assets/goods/props/methanol_lod0.glb"),
+	"molybdenum": preload("res://assets/goods/props/molybdenum_lod0.glb"),
+	"naphtha": preload("res://assets/goods/props/naphtha_lod0.glb"),
+	"nickel": preload("res://assets/goods/props/nickel_lod0.glb"),
+	"nitrogen": preload("res://assets/goods/props/nitrogen_lod0.glb"),
+	"oil_waste": preload("res://assets/goods/props/oil_waste_lod0.glb"),
+	"olefins": preload("res://assets/goods/props/olefins_lod0.glb"),
+	"oxygen": preload("res://assets/goods/props/oxygen_lod0.glb"),
+	"phosgene": preload("res://assets/goods/props/phosgene_lod0.glb"),
+	"platinum_group_metals": preload("res://assets/goods/props/platinum_group_metals_lod0.glb"),
+	"rare_earths": preload("res://assets/goods/props/rare_earths_lod0.glb"),
+	"silicon": preload("res://assets/goods/props/silicon_lod0.glb"),
+	"silver": preload("res://assets/goods/props/silver_lod0.glb"),
+	"sodium_metal": preload("res://assets/goods/props/sodium_metal_lod0.glb"),
+	"sour_water": preload("res://assets/goods/props/sour_water_lod0.glb"),
+	"tar": preload("res://assets/goods/props/tar_lod0.glb"),
+	"tin": preload("res://assets/goods/props/tin_lod0.glb"),
+	"titanium": preload("res://assets/goods/props/titanium_lod0.glb"),
+	"vacuum_residue": preload("res://assets/goods/props/vacuum_residue_lod0.glb"),
+	"zinc": preload("res://assets/goods/props/zinc_lod0.glb"),
 	"blunt_weapons": preload("res://assets/goods/props/loose_blunt_weapons.glb"),
 	"bottles": preload("res://assets/goods/props/loose_bottles.glb"),
 	"scrap": preload("res://assets/goods/props/metal_scrap.glb"),
@@ -42,6 +103,7 @@ const SLAG_LOADS := [
 	preload("res://assets/goods/props/slag_fill75_lod0.glb"),
 	MODELS.slag,
 ]
+const Freight := preload("res://scripts/goods_loads.gd")
 const Inventory := preload("res://scripts/graded_inventory.gd")
 const Carts := preload("res://scripts/cart_logistics.gd")
 
@@ -88,9 +150,11 @@ static func create(good: String,grade: int = 1) -> Node3D:
 	item.set_meta("good",good)
 	if good in MODELS:
 		var scene: PackedScene = STALE_DIESEL if good == "diesel" and grade == 1 else MODELS[good]
+		if good=="air_gas": scene=Freight.air(grade,0)
 		var model := scene.instantiate() as Node3D
 		# The source slag heap covers an entire pickup bed.
 		if good == "slag": model.scale = Vector3.ONE*0.225
+		elif good in Freight.SHAPES: model.scale *= Freight.CARRY_SCALE[Freight.SHAPES[good]]
 		item.add_child(model)
 	elif good == "wood":
 		_add_logs(item)
@@ -162,6 +226,7 @@ static func load_plan(cargo: Dictionary,slots: int,capacity: int) -> Array[Strin
 		if amount > 0 and supports(good):
 			# G1 is stale diesel. All higher grades share the clean can.
 			if good == "diesel" and Inventory.grade(str(token)) > 1: good = "diesel@2"
+			if good=="air_gas": good=Inventory.key(good,Inventory.grade(str(token)))
 			amounts[good] = amounts.get(good,0)+amount
 			total += amount
 	var plan: Array[String] = []
@@ -228,6 +293,10 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 		var heap := SLAG_LOADS[int(plan.size()/2)-1].instantiate() as Node3D
 		heap.position = Vector3(0,bed.floor,1.4)
 		load_root.add_child(heap)
+		return
+	var first := Inventory.good(plan[0])
+	if kind in ["pickup","lorry"] and first in Freight.SHAPES and plan.all(func(id): return Inventory.good(id)==first):
+		Freight.load_truck(load_root,kind,bed,first,MODELS[first],plan)
 		return
 	var columns: int = bed.columns
 	for i in range(plan.size()):

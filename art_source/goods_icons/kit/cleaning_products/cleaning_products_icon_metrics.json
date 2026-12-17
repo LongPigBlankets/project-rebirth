@@ -1,0 +1,226 @@
+{
+  "revision": "cleaning_products_v2",
+  "objects": 58,
+  "structural_hosts": [
+    "rb_can",
+    "rb_can_neck",
+    "rb_can_seal",
+    "rb_can_cap",
+    "rb_clean_amber",
+    "rb_clean_amber_top",
+    "rb_clean_amber_cap",
+    "rb_clean_blue",
+    "rb_clean_blue_neck",
+    "rb_clean_blue_cap",
+    "rb_clean_foam",
+    "rb_clean_scourer"
+  ],
+  "topology": "a cream jug with a red cap, an amber bottle of washing-up liquid, a blue toilet-cleaner bottle and a sponge in front",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "above",
+  "dimensions": {
+    "part": {
+      "came_forward": {
+        "amber": 90.0,
+        "sponge": 143.0
+      },
+      "boxes": {
+        "jug": [
+          [
+            -233,
+            1
+          ],
+          [
+            -29,
+            179
+          ],
+          [
+            0,
+            294
+          ]
+        ],
+        "amber": [
+          [
+            -41,
+            85
+          ],
+          [
+            -83,
+            43
+          ],
+          [
+            0,
+            343
+          ]
+        ],
+        "blue": [
+          [
+            75,
+            205
+          ],
+          [
+            26,
+            124
+          ],
+          [
+            0,
+            333
+          ]
+        ],
+        "sponge": [
+          [
+            -113,
+            133
+          ],
+          [
+            -220,
+            -66
+          ],
+          [
+            0,
+            70
+          ]
+        ]
+      }
+    }
+  },
+  "camera_degrees": [
+    60.000001669652114,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 2.19 x 1.99 x 1.72"
+  ],
+  "mesh_checks": {
+    "rb_can": {
+      "vertices": 107168,
+      "faces": 107168,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_can_neck": {
+      "vertices": 258,
+      "faces": 384,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_can_seal": {
+      "vertices": 258,
+      "faces": 384,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_can_cap": {
+      "vertices": 386,
+      "faces": 512,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_clean_amber": {
+      "vertices": 1602,
+      "faces": 1760,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_clean_amber_top": {
+      "vertices": 802,
+      "faces": 960,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_clean_amber_cap": {
+      "vertices": 1602,
+      "faces": 1760,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_clean_blue": {
+      "vertices": 1344,
+      "faces": 1250,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_clean_blue_neck": {
+      "vertices": 2624,
+      "faces": 2562,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_clean_blue_cap": {
+      "vertices": 192,
+      "faces": 130,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_clean_foam": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_clean_scourer": {
+      "vertices": 152,
+      "faces": 150,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.455,
+    "target": [
+      -0.071,
+      0.247,
+      0.503
+    ]
+  }
+}

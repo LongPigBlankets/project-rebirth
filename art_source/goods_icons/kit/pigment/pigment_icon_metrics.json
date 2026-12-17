@@ -1,0 +1,174 @@
+{
+  "revision": "pigment_v1",
+  "objects": 10,
+  "structural_hosts": [
+    "rb_pigment_dish_blue",
+    "rb_pigment_dish_blue_lip",
+    "rb_pigment_blue",
+    "rb_pigment_dish_red",
+    "rb_pigment_dish_red_lip",
+    "rb_pigment_red",
+    "rb_pigment_dish_white",
+    "rb_pigment_dish_white_lip",
+    "rb_pigment_white",
+    "rb_pigment_rag"
+  ],
+  "topology": "three steel dishes heaped with blue, red and white powder pigment, and a rag smeared with red and blue",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "raised",
+  "dimensions": {
+    "part": {
+      "blue": {
+        "at": [
+          0.036,
+          1.734
+        ],
+        "D": 0.952
+      },
+      "red": {
+        "at": [
+          -0.373,
+          0.715
+        ],
+        "D": 0.881
+      },
+      "white": {
+        "at": [
+          0.337,
+          0.0
+        ],
+        "D": 1.0
+      },
+      "moved_back": {
+        "red": 0.227
+      }
+    }
+  },
+  "camera_degrees": [
+    72.00000200358254,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.71 x 2.87 x 0.55"
+  ],
+  "mesh_checks": {
+    "rb_pigment_dish_blue": {
+      "vertices": 7522,
+      "faces": 7680,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_pigment_dish_blue_lip": {
+      "vertices": 2576,
+      "faces": 2562,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_pigment_blue": {
+      "vertices": 6402,
+      "faces": 6560,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_pigment_dish_red": {
+      "vertices": 7522,
+      "faces": 7680,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_pigment_dish_red_lip": {
+      "vertices": 2576,
+      "faces": 2562,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_pigment_red": {
+      "vertices": 6402,
+      "faces": 6560,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_pigment_dish_white": {
+      "vertices": 7522,
+      "faces": 7680,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_pigment_dish_white_lip": {
+      "vertices": 2576,
+      "faces": 2562,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_pigment_white": {
+      "vertices": 6402,
+      "faces": 6560,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_pigment_rag": {
+      "vertices": 2486,
+      "faces": 4826,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.916,
+    "target": [
+      0.003,
+      0.765,
+      0.176
+    ]
+  }
+}

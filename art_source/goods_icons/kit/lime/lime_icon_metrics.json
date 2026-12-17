@@ -1,0 +1,103 @@
+{
+  "revision": "lime_v1",
+  "objects": 3,
+  "structural_hosts": [
+    "rb_lime_0",
+    "rb_lime_1",
+    "rb_lime_2"
+  ],
+  "topology": "three chalky white lumps of quicklime, pitted",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "group",
+  "dimensions": {
+    "part": {
+      "traced_from": "lime.png",
+      "pits": [
+        11,
+        11,
+        22
+      ]
+    }
+  },
+  "camera_degrees": [
+    69.99999967119774,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 2.19 x 3.53 x 0.97"
+  ],
+  "mesh_checks": {
+    "rb_lime_0": {
+      "vertices": 21515,
+      "faces": 26942,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_lime_1": {
+      "vertices": 19662,
+      "faces": 23340,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_lime_2": {
+      "vertices": 39085,
+      "faces": 46004,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.452,
+    "target": [
+      -0.025,
+      1.464,
+      0.422
+    ]
+  }
+}

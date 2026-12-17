@@ -95,10 +95,23 @@ blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/bui
 blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/export_loose.py -- bottles blunt_weapons
 ```
 
-Loads fill pickups (2 × 4), flatbed lorries (4 × 22) and carts (2 × 2) from the cab back.
+The 61 metre-scale cargo exports registered in `scripts/goods_loads.gd` retain the pickup
+layouts from `tools/goods_icons/loads.py`. Each quarter fills the appropriate rows, or
+changes the mesh for Alloy Scrap, Amine and Aromatics. Cylinder valves turn diagonally
+to clear the pickup rails. Lorries use the full-size models in rows sized to the deck.
+Handheld loads, piles, carts and wheelbarrows use smaller versions of the same models.
+Air Gas follows the catalogue grades, with neon, krypton and xenon sharing grade 3.
+
+The 16 restored Blender icons include twelve from `festive-swartz-0a66da` (Alkali,
+Cleaning Products, Explosive, Fertiliser, Flux, Industrial Salt, Lime, Limestone, Lithium Salt,
+Mineral Salts, Pigment and Toiletries) and four from `tripo-studio-mcp-setup-a9c1ff`
+(Hematite, Meat, Piping v2 and Sulfur). The 2048 px masters and render metrics are
+stored alongside the other goods in the kit.
+
+Standard loose loads fill pickups (2 × 4), flatbed lorries (4 × 22) and carts (2 × 2) from the cab back.
 Pickups hold 60 units and lorries hold 200. They accept one good per load across grades. Motorised carts hold 20 units and wheelbarrows hold 6. Both can mix goods.
 The visible share rounds to the nearest quarter of the live cargo capacity, with a minimum of one
-quarter for a nonempty supported load. Grades share a model except for diesel. The display leaves item counts and
+quarter for a nonempty supported load. Grades share a model except for Diesel and Air Gas. The display leaves item counts and
 vehicle capacities unchanged.
 
 ### Starting goods artwork

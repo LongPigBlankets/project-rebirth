@@ -1,0 +1,136 @@
+{
+  "revision": "limestone_v1",
+  "objects": 5,
+  "structural_hosts": [
+    "rb_ls_slab_0",
+    "rb_ls_block4_0",
+    "rb_ls_block3_0",
+    "rb_ls_block2_0",
+    "rb_ls_block1_0"
+  ],
+  "topology": "four pale buff limestone blocks heaped on a broad slab",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "group",
+  "dimensions": {
+    "part": {
+      "traced_from": "limestone.png (scaled to 512)",
+      "seated": {
+        "4": [
+          0.0,
+          -0.855,
+          0.311
+        ],
+        "3": [
+          0.0,
+          -1.4,
+          0.51
+        ],
+        "2": [
+          0.0,
+          -0.724,
+          0.318
+        ],
+        "1": [
+          0.0,
+          -3.759,
+          1.368
+        ]
+      }
+    }
+  },
+  "camera_degrees": [
+    69.99999967119774,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 2.32 x 3.13 x 1.86"
+  ],
+  "mesh_checks": {
+    "rb_ls_slab_0": {
+      "vertices": 5354,
+      "faces": 10588,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_ls_block4_0": {
+      "vertices": 1139,
+      "faces": 2214,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_ls_block3_0": {
+      "vertices": 1659,
+      "faces": 3246,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_ls_block2_0": {
+      "vertices": 1687,
+      "faces": 3314,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_ls_block1_0": {
+      "vertices": 1731,
+      "faces": 3400,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.598,
+    "target": [
+      -0.01,
+      0.409,
+      0.652
+    ]
+  }
+}

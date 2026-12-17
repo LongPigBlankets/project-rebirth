@@ -1,0 +1,154 @@
+{
+  "revision": "alkali_v1",
+  "objects": 9,
+  "structural_hosts": [
+    "rb_alkali_scoop_0",
+    "rb_alkali_bottle_0",
+    "rb_alkali_ring_0",
+    "rb_alkali_plug_0",
+    "rb_alkali_knob_0",
+    "rb_alkali_flake_right_0",
+    "rb_alkali_flake_left_0",
+    "rb_alkali_flake_top_0",
+    "rb_alkali_flake_bottom_0"
+  ],
+  "topology": "a steel scoop of white alkali flakes beside a stoppered glass bottle of grey lye",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "group",
+  "dimensions": {
+    "part": {
+      "traced_from": "alkali.png (scoop, flakes, bottle)",
+      "rested": {
+        "bottle_back": 0.0,
+        "ring": 2.008,
+        "plug": 2.344,
+        "knob": 2.66,
+        "flake_right": 0.76,
+        "flake_left": 1.16,
+        "flake_top": 1.444,
+        "flake_bottom": 0.728
+      }
+    }
+  },
+  "camera_degrees": [
+    69.99999967119774,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.65 x 2.61 x 1.11"
+  ],
+  "mesh_checks": {
+    "rb_alkali_scoop_0": {
+      "vertices": 4451,
+      "faces": 8832,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_alkali_bottle_0": {
+      "vertices": 2634,
+      "faces": 5228,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_alkali_ring_0": {
+      "vertices": 455,
+      "faces": 876,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_alkali_plug_0": {
+      "vertices": 426,
+      "faces": 830,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_alkali_knob_0": {
+      "vertices": 694,
+      "faces": 1354,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_alkali_flake_right_0": {
+      "vertices": 314,
+      "faces": 602,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_alkali_flake_left_0": {
+      "vertices": 391,
+      "faces": 750,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_alkali_flake_top_0": {
+      "vertices": 831,
+      "faces": 1614,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_alkali_flake_bottom_0": {
+      "vertices": 762,
+      "faces": 1476,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.859,
+    "target": [
+      -0.242,
+      0.87,
+      0.567
+    ]
+  }
+}

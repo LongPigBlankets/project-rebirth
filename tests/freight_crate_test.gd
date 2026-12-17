@@ -20,7 +20,7 @@ func run() -> void:
 
 	for good in Cargo.MODELS:
 		expect(Definitions.GOODS.has(good),"Registered good: "+good)
-		var model:=Cargo.create(good,2)
+		var model:=Cargo.create(good,1 if good=="air_gas" else 2)
 		expect(model.get_child(0).scene_file_path==Cargo.MODELS[good].resource_path,"Correct loose prop for "+good)
 		var mesh:MeshInstance3D=model.find_children("*","MeshInstance3D",true,false)[0]
 		var bounds: AABB = model.get_child(0).transform*mesh.get_aabb()
@@ -31,6 +31,7 @@ func run() -> void:
 		else:
 			expect(bounds.position.x>=-0.27 and bounds.end.x<=0.27 and bounds.position.z>=-0.25 and bounds.end.z<=0.25,good+" fits a slot")
 		model.free()
+	check_freight()
 	check_containers()
 	check_leather()
 	for good in ["bottles","blunt_weapons"]:
@@ -158,3 +159,55 @@ func check_bed(kind:String,slots:int,bed:Rect2,floor_y:float) -> void:
 	Cargo.update_vehicle(vehicle,cart)
 	expect(not vehicle.has_node("Cargo"),kind+" wreck has no visible load")
 	vehicle.free()
+
+func check_freight() -> void:
+	var rotated_bounds:Dictionary={}
+	var freight:=Cargo.Freight.SHAPES
+	expect(freight.size()==61,"All 61 metre-scale exports registered")
+	for good in freight:
+		expect(Cargo.supports(good) and good in Cargo.MODELS,"Registered freight "+good)
+		var ground:=Node3D.new()
+		Cargo.pile(ground,good,1)
+		expect(ground.get_child(0).get_child(0).scene_file_path==Cargo.MODELS[good].resource_path,good+" on the ground")
+		ground.free()
+		for kind in Cargo.BEDS:
+			var vehicle:=Node3D.new()
+			var cart:={"vehicle_kind":kind,"cargo":{}}
+			var capacity:=Cargo.Carts.capacity(cart)
+			for quarter in range(1,5):
+				cart.cargo[good]=roundi(capacity*quarter/4.0)
+				Cargo.update_vehicle(vehicle,cart)
+				var items:=vehicle.get_node("Cargo").get_children()
+				expect(not items.is_empty(),kind+" carries "+good)
+				if kind=="pickup":
+					expect(items.size()==Cargo.Freight.PICKUP_COUNT[freight[good]][quarter-1],"Pickup count for "+good)
+				var expected:PackedScene=Cargo.MODELS[good]
+				if kind=="pickup" and good in Cargo.Freight.FILL: expected=Cargo.Freight.FILL[good][quarter-1]
+				for entry in items:
+					var scene:Node3D=entry if kind in ["lorry","pickup"] else entry.get_child(0)
+					expect(scene.scene_file_path==expected.resource_path,kind+" shows correct "+good)
+					if scene!=entry: continue
+					var mesh:MeshInstance3D=entry.find_children("*","MeshInstance3D",true,false)[0]
+					var box:AABB=entry.transform*mesh.get_aabb()
+					if not is_zero_approx(scene.rotation.y):
+						# Rotating the bounding box includes empty space around a round cylinder.
+						if not rotated_bounds.has(good):
+							var local:=AABB()
+							for vertex in mesh.mesh.get_faces(): local=local.expand(scene.basis*vertex)
+							rotated_bounds[good]=local
+						box=rotated_bounds[good]
+						box.position+=scene.position
+					var pickup:bool=kind=="pickup"
+					var half_width:=0.8 if pickup else 1.15
+					var front:=0.36 if pickup else -3.63
+					var back:=2.44 if pickup else 7.95
+					expect(absf(box.position.y-Cargo.BEDS[kind].floor)<0.01,kind+" rests on deck "+good)
+					expect(box.position.x>=-half_width-0.001 and box.end.x<=half_width+0.001 and box.position.z>=front-0.01 and box.end.z<=back+0.01,kind+" inside bed "+good)
+			vehicle.free()
+	var gas:=Node3D.new()
+	for grade in range(1,5):
+		Cargo.update_vehicle(gas,{"vehicle_kind":"pickup","cargo":{Cargo.Inventory.key("air_gas",grade):60}})
+		var bottles:=gas.get_node("Cargo").get_children()
+		for i in bottles.size():
+			expect(bottles[i].scene_file_path==Cargo.Freight.air(grade,i).resource_path,"Air gas grade %d"%grade)
+	gas.free()
