@@ -166,7 +166,7 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 		"station_vehicle": return _world.Frontier.Station.dispatch(_world,cart)
 		"station_delivery": return _world.Frontier.Station.send(_world,s,-1)
 		"station_repair": return _world.Frontier.Station.send(_world,s,int(a.get("role",-2)))
-		"station_claim": return _world.Frontier.Station.claim(_world.frontier.station)
+		"station_start_repair": return _world.Frontier.Station.start_repair(_world.frontier.station)
 		"ruin_overgrowth":
 			id = int(a.get("ruin",-1))
 			if _world.Frontier.supports_overgrowth(id) and id not in _world.frontier.omitted_houses and a.get("enabled") is bool:

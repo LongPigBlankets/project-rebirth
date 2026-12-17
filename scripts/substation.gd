@@ -1,5 +1,8 @@
 extends RefCounted
 ## The original valley is home territory. The southern extension is a second region.
+# Region IDs are stable array indices. Append new regions after the existing ones.
+const REGIONS:=["Valley","Southwest"]
+const REGION_ID:=1
 const REGION:=Rect2i(-130,100,130,160)
 const BILL:={"wire":150,"conductive_alloy":60,"steel_parts":50,"electrical_components":30,
 	"printed_circuit_board":8,"transformer":2}
@@ -21,18 +24,44 @@ const SALVAGE:=preload("res://scripts/neighbourhood.gd").SALVAGE.lorry
 const Factory=preload("res://scripts/factory_salvage.gd")
 
 static func fresh() -> Dictionary:
-	return {"x":HOME_X,"large":true,"delivered":{},"seconds":0.0,"claimed":false,
+	return {"x":HOME_X,"large":true,"delivered":{},"seconds":0.0,"repair_started":false,"modifiers":{},
 		"lorry":{"stock":{"vehicle":SALVAGE.duplicate()},"surveyed":[]}}
 
+static func region_label(id:int) -> String:
+	return "Region %d · %s"%[id,REGIONS[id]]
+
+static func claim_label(id:int=REGION_ID) -> String:
+	return "Region %d claimed"%id
+
+static func claimed(st:Dictionary,id:int=REGION_ID) -> bool:
+	return id==0 or st.modifiers.has(claim_label(id))
+
+static func held_count(st:Dictionary) -> int:
+	var held:=0
+	for id in REGIONS.size():
+		if claimed(st,id): held+=1
+	return held
+
+static func region_summary(st:Dictionary) -> String:
+	var labels:=PackedStringArray()
+	for id in REGIONS.size():
+		labels.append(region_label(id)+(" · Held" if claimed(st,id) else " · Unclaimed"))
+	return "\n".join(labels)
+
+# A Survival settler clears the loose rubble while surveying the crash.
+# The lorry itself leaves only when the final load is taken.
+static func rubble_cleared(st:Dictionary) -> bool:
+	return "vehicle" in st.lorry.surveyed
+
 static func cleared(st:Dictionary) -> bool:
-	return Factory.total(st.lorry.stock)==0
+	return rubble_cleared(st) and Factory.total(st.lorry.stock)==0
 
 static func lorry_site(st:Dictionary) -> Dictionary:
 	# The tail faces the pavement. Collectors stand beside the vehicle,
 	# leaving the separate delivery apron and the crew aisle accessible.
 	var yard:=area(st)
 	var access:=Vector2i(8 if st.large else 3,yard.size.y)
-	return {"id":LORRY_ID,"station_lorry":true,"wreck":"lorry","name":"Crashed lorry",
+	return {"id":LORRY_ID,"station_lorry":true,"wreck":"lorry","name":"Clear debris · Crashed lorry",
 		"title":"substation lorry","area":yard,"doors":{"vehicle":access},
 		"dock":yard.position+access+Vector2i.DOWN,"titles":{"vehicle":"Vehicle"},
 		"stock":{"vehicle":SALVAGE},"inventory":"stock","surveys":"surveyed"}
@@ -86,11 +115,15 @@ static func restore(data:Variant) -> Dictionary:
 	for good in SALVAGE:
 		var limit:int=SALVAGE[good]
 		st.lorry.stock.vehicle[good]=0 if legacy_clear else clampi(int(DataSchema.number(contents.get(good),limit)),0,limit)
-	if "vehicle" in DataSchema.array(lorry.get("surveyed")) or cleared(st):
+	if "vehicle" in DataSchema.array(lorry.get("surveyed")) or Factory.total(st.lorry.stock)==0:
 		st.lorry.surveyed.append("vehicle")
-	if ready(st) and cleared(st):
-		st.seconds=clampf(DataSchema.number(saved.get("seconds")),0,DURATION)
-		st.claimed=st.seconds>=DURATION and saved.get("claimed")==true
+	# Rebuild the empty modifier from verified progress, including old saves
+	# which finished repairs but had not yet pressed the manual claim button.
+	if cleared(st):
+		st.repair_started=saved.get("repair_started",DataSchema.number(saved.get("seconds"))>0)==true
+		if ready(st) and st.repair_started:
+			st.seconds=clampf(DataSchema.number(saved.get("seconds")),0,DURATION)
+			if st.seconds>=DURATION: st.modifiers[claim_label()]={}
 	return st
 
 ## Prefer the plot facing the approach road. Move idle trees to the belt
@@ -146,8 +179,8 @@ static func migrate(world,saved:Dictionary) -> void:
 static func placement_error(st:Dictionary,kind:String,r:Rect2i) -> String:
 	if not REGION.intersects(r): return ""
 	if r.intersects(area(st).grow(1)) or r.has_point(dock(st)): return "Keep the substation and delivery bay clear."
-	if not st.claimed and kind not in ["tent","campfire"]:
-		return "Repair the southwest substation and claim the neighbourhood first. Only tents and campfires are temporary."
+	if not claimed(st) and kind not in ["tent","campfire"]:
+		return "Repair the southwest substation to claim the neighbourhood. Only tents and campfires are temporary."
 	return ""
 
 static func missing(st:Dictionary,good:String) -> int:
@@ -223,7 +256,8 @@ static func send(world,s,index:int) -> Dictionary:
 		if index<0 or index>=ROLES.size() or Skills.level(s,ROLES[index])<1:
 			return result(false,"Choose a settler with the required skill.")
 		if st.seconds>=DURATION: return result(false,"Repairs are complete.")
-		if not cleared(st): return result(false,"Salvage all goods from the crashed lorry before assigning repairs.")
+		if not cleared(st): return result(false,"Clear the debris and salvage the lorry first.")
+		if not st.repair_started: return result(false,"Select Repair substation before assigning the crew.")
 		if world.settlers.any(func(p): return assigned(st,p,index) or (p.id==s.id and p.job==REPAIR)):
 			return result(false,"This role or worker is already assigned.")
 		tile=work_tile(st,index)
@@ -236,11 +270,11 @@ static func send(world,s,index:int) -> Dictionary:
 	s.work_tile=tile
 	return result(true,s.display_name+" is heading to the substation.")
 
-static func claim(st:Dictionary) -> Dictionary:
-	if st.claimed: return result(false,"The neighbourhood is already yours.")
-	if st.seconds<DURATION or not ready(st) or not cleared(st): return result(false,"Finish substation repairs before claiming the neighbourhood.")
-	st.claimed=true
-	return result(true,"Southwest claimed. Permanent construction is now available.")
+static func start_repair(st:Dictionary) -> Dictionary:
+	if not cleared(st): return result(false,"Clear the debris and salvage the lorry first.")
+	if st.repair_started: return result(false,"Repairs already ordered.")
+	st.repair_started=true
+	return result(true,"Repair order placed. Bring the listed parts and assign all three specialists.")
 
 static func tick(world,seconds:float) -> void:
 	var st:Dictionary=world.frontier.station
@@ -258,14 +292,16 @@ static func tick(world,seconds:float) -> void:
 			world.assign(s,"Idle")
 			s.manual_wait=true
 			continue
-		if not cleared(st):
-			s.activity="Waiting for lorry clearance"
+		if not cleared(st) or not st.repair_started:
+			s.activity="Waiting for clearance" if not cleared(st) else "Waiting for repair order"
 			continue
 		s.activity="Waiting for crew" if ready(st) else "Waiting for substation supplies"
 		for i in ROLES.size():
 			if present(st,s,i): crew[i]=s
 	if crew.size()!=ROLES.size() or not ready(st) or st.seconds>=DURATION: return
 	st.seconds=minf(DURATION,st.seconds+seconds)
+	if st.seconds>=DURATION:
+		st.modifiers[claim_label()]={}
 	for i in crew:
 		var s=crew[i]
 		s.working=true
@@ -273,4 +309,4 @@ static func tick(world,seconds:float) -> void:
 		if st.seconds>=DURATION:
 			world.assign(s,"Idle")
 			s.manual_wait=true
-			s.activity="Substation ready to claim"
+			s.activity=claim_label()

@@ -67,15 +67,18 @@ func build(layer) -> void:
 
 func update_status(st:Dictionary) -> void:
 	var complete:bool=st.seconds>=Station.DURATION
-	var status:="CLAIMED" if st.claimed else ("READY TO CLAIM" if complete else ("REPAIRS %d%%"%int(100*st.seconds/Station.DURATION) if Station.ready(st) else "PARTS REQUIRED"))
+	var status:="REPAIR SUBSTATION"
 	var wreck:=not Station.cleared(st)
-	if wreck: status="CLEAR CRASHED LORRY"
+	if complete: status="CLAIMED"
+	elif wreck: status="SALVAGE LORRY" if Station.rubble_cleared(st) else "CLEAR DEBRIS"
+	elif st.repair_started: status="REPAIRS %d%%"%int(100*st.seconds/Station.DURATION) if Station.ready(st) else "PARTS REQUIRED"
+	damaged.get_node("FloorRubble").visible=not Station.rubble_cleared(st)
 	if truck.visible!=wreck:
 		truck.visible=wreck
 		room_body.collision_layer=0 if wreck else 1
 		damaged.get_node("LorryDebris").visible=wreck
 		for body in wreck_bodies: body.collision_layer=1 if wreck else 0
-	marker.text="SOUTHWEST SUBSTATION · "+status
+	marker.text=Station.region_label(Station.REGION_ID).to_upper()+" SUBSTATION · "+status
 	marker.modulate=Color("a4efbd") if complete else Color("ffe3a6")
 	var next_phase:=int(st.seconds*3.0/Station.DURATION)
 	if phase!=next_phase:

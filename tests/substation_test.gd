@@ -39,7 +39,9 @@ func run():
 	check(Station.placement_error(st,"storage",Rect2i(-40,99,4,3)).contains("claim"),"Straddling boundary")
 	w.research.cheat_unlock_all=true
 	check(w.enclosure_error("steel_hall",Rect2i(plot,Vector2i(4,4)),true).contains("claim"),"Hall gate")
-	check(not session.submit("station_claim").ok,"No early claim")
+	check(Station.held_count(st)==1 and Station.claimed(st,0) and not Station.claimed(st,1),"Only Region 0 held")
+	check(st.modifiers.is_empty() and not st.repair_started,"No starting claim modifier or order")
+	check(not session.submit("station_start_repair").ok,"No repair order before clearance")
 	check(not session.submit("station_repair",{"settler":w.settlers[4].id,"role":1}).ok,"No unskilled worker")
 	var courier:=w.settlers[5]
 	courier.position=Definitions.tile_center(bay+Vector2i.LEFT)
@@ -88,11 +90,11 @@ func run():
 	survivor.position=Definitions.tile_center(access+Vector2i.LEFT)
 	w._empty_hands(survivor)
 	check(session.submit("recover_ruin",survey).ok,"Send Survival specialist to the crash")
-	check(st.lorry.surveyed.is_empty(),"No remote survey")
+	check(not Station.rubble_cleared(st),"No remote clearance")
 	check(not session.submit("factory_collect",load_wreck).ok,"No remote collection")
 	w.Movement.advance(w,120.)
 	w.frontier.tick(w)
-	check(st.lorry.surveyed==["vehicle"],"Surveyed on arrival")
+	check(Station.rubble_cleared(st) and not Station.cleared(st),"Rubble cleared on arrival, but lorry still blocks repairs")
 	check(not session.submit("factory_collect",load_wreck).ok,"Vehicle must park beside the wreck")
 	var hand:=survey.duplicate()
 	hand.good="diesel"
@@ -105,7 +107,8 @@ func run():
 	st=w.frontier.station
 	cart=w.Carts.get_cart(w,int(cart.id))
 	check(st.lorry.surveyed==["vehicle"] and Station.Factory.total(st.lorry.stock)==46-carried,"Partial stock and survey persisted")
-	check(not session.submit("station_repair",{"settler":w.settlers[0].id,"role":0}).ok,"Partial salvage cannot unlock repair")
+	check(not session.submit("station_start_repair").ok,"Partial salvage cannot unlock repair")
+	check(not session.submit("station_repair",{"settler":w.settlers[0].id,"role":0}).ok,"Partial salvage cannot assign crew")
 	check(w.Carts.order(w,cart,site.dock,true) and travel(w,cart,site.dock),"Drive from the yard to the wreck")
 	check(session.submit("factory_collect",load_wreck).amount==46-carried,"Load the last of the salvage")
 	check(Station.cleared(st) and Station.cleared(session.snapshot.frontier.station),"Wreck cleared in world and snapshot")
@@ -115,7 +118,15 @@ func run():
 	w=session._world
 	st=w.frontier.station
 	cart=w.Carts.get_cart(w,int(cart.id))
-	check(Station.cleared(st) and st.seconds==0,"Clearance persists before work starts")
+	check(Station.cleared(st) and not st.repair_started and st.seconds==0,"Clearance persists without auto-starting repairs")
+	check(not session.submit("station_repair",{"settler":w.settlers[0].id,"role":0}).ok,"Order required before assignment")
+	check(session.submit("station_start_repair").ok and session.snapshot.frontier.station.repair_started,"Order repairs")
+	check(not session.submit("station_start_repair").ok,"No repeat order")
+	check(session.save_to(SAVE)==OK and session.load_from(SAVE),"Reload pending order")
+	w=session._world
+	st=w.frontier.station
+	cart=w.Carts.get_cart(w,int(cart.id))
+	check(st.repair_started and st.seconds==0,"Order persists before supplies arrive")
 	check(w.Carts.order(w,cart,bay,true) and travel(w,cart,bay),"Return to the delivery bay")
 	var people:=[w.settlers[0],w.settlers[1],w.settlers[2]]
 	people[1].skills.metallurgy=1
@@ -143,6 +154,10 @@ func run():
 	Station.tick(w,3600)
 	check(st.seconds==0,"A full crew with every part still waits for lorry clearance")
 	st.lorry=cleared_lorry
+	st.repair_started=false
+	Station.tick(w,3600)
+	check(st.seconds==0,"A fully supplied crew still waits for an order")
+	check(session.submit("station_start_repair").ok,"Start with workers already present")
 	w._tick()
 	check(st.seconds==Definitions.TICK,"All three crew working")
 	people[0].combat.engaged=true
@@ -158,19 +173,23 @@ func run():
 	w=session._world
 	st=w.frontier.station
 	check(Station.area(st)==yard,"Occupied yard stays put after reload")
-	check(st.seconds==12*3600+Definitions.TICK and not st.claimed,"Crew hours persisted")
+	check(st.seconds==12*3600+Definitions.TICK and not Station.claimed(st),"Crew hours persisted")
 	Station.tick(w,12*3600)
-	check(st.seconds==Station.DURATION and not st.claimed,"Complete but awaiting player")
-	check(w.placement_error("storage",plot,0,-1,true).contains("claim"),"Still locked")
-	check(session.submit("station_claim").ok and session.snapshot.frontier.station.claimed,"Explicit claim")
-	check(not session.submit("station_claim").ok,"No repeat claims")
+	session.publish()
+	check(st.seconds==Station.DURATION and Station.claimed(st),"Final repair tick claims the region")
+	check(session.snapshot.frontier.station.modifiers=={"Region 1 claimed":{}},"One empty region modifier")
+	check(Station.held_count(st)==2 and Station.claimed(st,1),"Region 1 increments held count")
+	Station.tick(w,3600)
+	check(not session.submit("station_start_repair").ok and st.modifiers.size()==1,"No duplicate claim")
 	check(w.place_building("storage",plot,0,true)!=null,"Permanent construction after claim")
-	check(session.save_to(SAVE)==OK and session.load_from(SAVE) and session.snapshot.frontier.station.claimed,"Claim persisted")
-	check(not Station.restore({"claimed":true,"seconds":999999}).claimed,"Incomplete save cannot grant ownership")
+	check(session.save_to(SAVE)==OK and session.load_from(SAVE) and session.snapshot.frontier.station.modifiers=={"Region 1 claimed":{}},"Claim persisted")
+	check(not Station.claimed(Station.restore({"claimed":true,"modifiers":{"Region 1 claimed":{}},"seconds":999999})),"Incomplete save cannot grant ownership")
+	var legacy:=Station.restore({"delivered":Station.BILL,"seconds":Station.DURATION,"claimed":false})
+	check(Station.claimed(legacy) and legacy.repair_started,"Legacy completed repairs gain the claim")
 	var blocked:=Station.fresh()
 	blocked.delivered=Station.BILL.duplicate()
 	blocked.seconds=Station.DURATION
-	check(not Station.claim(blocked).ok and Station.restore(blocked).seconds==0,"No claim or saved progress with lorry present")
+	check(not Station.start_repair(blocked).ok and Station.restore(blocked).seconds==0,"No claim or saved progress with lorry present")
 	check(not Station.cleared(Station.restore({"delivered":Station.BILL})),"Unstarted legacy repairs require clearance")
 	legacy_yard()
 	round_trips()
@@ -198,6 +217,8 @@ func legacy_yard():
 	# Reproduce the station record that predates the yard.
 	st.erase("large")
 	st.erase("lorry")
+	st.erase("repair_started")
+	st.erase("modifiers")
 	check(w.save_to(SAVE)==OK,"Save legacy repairs")
 	w=WorldState.load_from(SAVE)
 	st=w.frontier.station

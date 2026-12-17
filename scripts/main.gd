@@ -35,7 +35,10 @@ func _command(kind:String,args:Dictionary={}) -> Dictionary:
 	return result
 
 func _sync_snapshot() -> void:
-	if is_instance_valid(view): view.state=state
+	if is_instance_valid(view):
+		if view.state!=null and Station.claimed(state.frontier.station) and not Station.claimed(view.state.frontier.station):
+			message(Station.claim_label()+" · Permanent construction unlocked")
+		view.state=state
 	if is_instance_valid(research_panel): research_panel.model=state.research
 	if is_instance_valid(goods_graph): goods_graph.model=state
 	if state!=null and int(state.combat_alert_revision)>combat_alert_seen:
@@ -1682,8 +1685,8 @@ func _refresh_summary() -> void:
 	power_stat.text = "%d kW" % int(round(shaft))
 	power_stat.tooltip_text = "Power · %.0f kW shaft · %.0f kW electric" % [shaft, electric]
 	var st:Dictionary=state.frontier.station
-	region_stat.text = "2/2" if st.claimed else "1/2"
-	region_stat.tooltip_text = "Regions held · Valley and Southwest" if st.claimed else ("Claim the southwest neighbourhood" if st.seconds>=Station.DURATION else "Valley held · Locate the southwest substation")
+	region_stat.text = "%d/%d"%[Station.held_count(st),Station.REGIONS.size()]
+	region_stat.tooltip_text = Station.region_summary(st)+"\nShow southwest substation"
 	loyalty_stat.text = "%d%%" % int(round(100.0 * loyalty / maxi(1, people)))
 	loyalty_stat.tooltip_text = "Loyalty · settlers' average"
 	pause_button.icon = HudIcons.icon("play" if speed == 0 else "pause")

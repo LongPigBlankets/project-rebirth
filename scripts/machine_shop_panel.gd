@@ -76,7 +76,7 @@ func build(owner_ui, factory: Dictionary) -> void:
 		dispatch.text="Send to wreck"
 		fill.text="Load all salvage"
 		if site.has("station_lorry"):
-			ui._paragraph(self,"Clear all goods to unlock repairs. Stale diesel needs a vehicle.").name="ClearanceHint"
+			ui._paragraph(self,"Recover all goods to clear the lorry. Stale diesel needs a vehicle.").name="ClearanceHint"
 			ui._button(self,"Back to substation",func(): ui._select("substation",0))
 		else:
 			ui._paragraph(self,"Use a vehicle to collect stale diesel. Taking the last goods clears the wreck from the road.")
@@ -216,7 +216,7 @@ func refresh() -> void:
 	fill.disabled = not parked or count>=capacity or not Factory.surveys(site,f).any(func(k): return Factory.total({k:inventory[k]})>0)
 
 	if site.has("wreck"):
-		var cleared:="Lorry cleared · Repairs unlocked" if site.has("station_lorry") else "Road cleared"
+		var cleared:="Debris cleared · Ready for repair" if site.has("station_lorry") else "Road cleared"
 		ui.live_details.text=cleared if not left else "%d units left"%left if surveyed else "Requires Survival"
 		dispatch.visible=left>0 and not parked
 		survey.visible=left>0 and not (surveyed and here)
@@ -231,7 +231,12 @@ func refresh() -> void:
 			ui.view.selection.hide()
 		elif not surveyed:
 			if person!=null and person.job=="ExploreRuin": worker_status.text="Travelling to survey the wreck."
-			contents.text="Survey the wreck to identify its contents."
+			if site.has("station_lorry"):
+				survey.text="Clear rubble and survey lorry"
+				if here: worker_status.text="At the wreck"
+				contents.text="A Survival settler clears the loose rubble on arrival."
+			else:
+				contents.text="Survey the wreck to identify its contents."
 		elif here:
 			worker_status.text=worker_status.text.replace("At the section","At the wreck")
 		else:

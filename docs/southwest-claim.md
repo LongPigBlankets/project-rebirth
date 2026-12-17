@@ -1,8 +1,16 @@
 # Claiming the southwest neighbourhood
 
-The settlement starts with the valley. Click the flag in the top right to centre the camera on the southwest substation. The flag counts regions held. You can explore, salvage, drive, pitch tents and light campfires in the southwest immediately. A permanent building or hall needs a claim if any part of its footprint crosses into the neighbourhood.
+The settlement starts in **Region 0 · Valley**. Hover over the flag in the top right to see each region’s ID and ownership. Click it to centre the camera on the substation in **Region 1 · Southwest**. You can explore, salvage, drive, pitch tents and light campfires in the southwest immediately. A permanent building or hall needs a claim if any part of its footprint crosses into the neighbourhood.
 
-## Supply the site
+## 1. Clear debris
+
+Select **Clear debris** at the substation or click the crashed lorry. Choose a settler trained in Survival and select **Clear rubble and survey lorry**. The settler clears loose rubble on arrival and reveals 46 units of salvage. Send a staffed pickup or lorry to the wreck and use **Load all salvage**. A vehicle is required for stale diesel. A partial load leaves the wreck in place. The last load clears it and unlocks the repair order.
+
+## 2. Repair substation
+
+Choose **Back to substation**, then **Repair substation** to open crew assignments. You can deliver supplies before clearance. Both the clearance and the repair order are required before anyone can start work.
+
+### Supply the site
 
 | Part | Amount |
 | --- | ---: |
@@ -17,11 +25,11 @@ The assembly works has enough in its electrical stores and conveyor hall. Survey
 
 A vehicle parked at an operating Storage entrance can also collect missing parts from communal stock. Use **Deliver by vehicle** in the substation panel. For parts a worker can carry, select **Deliver carried materials**, or select the carrier and secondary-click the substation. Goods count only on arrival. Remaining cargo stays with the carrier.
 
-## Repair and claim
+### Assign the crew
 
 Assign three different settlers through the substation panel. Each must have at least level 1 in their assigned skill. Mechanical, Metallurgy and Survival are all required. A crew can arrive before the materials. All three must be present and available together for 24 game hours of work. Travel, breaks and combat pause the clock. Progress and delivered supplies persist in saves.
 
-When repairs finish, click **Claim neighbourhood**. The flag changes from 1/2 to 2/2. Normal costs, research, access and terrain rules still apply. The substation is a claim objective and does not add electrical generation.
+Finishing the repairs automatically grants **Region 1 claimed** and changes the flag from 1/2 to 2/2. This empty modifier records ownership and unlocks permanent construction. It adds no bonuses or electricity. Normal costs, research, access and terrain rules still apply. Older saves retain repair progress and receive the claim if repairs were already complete.
 
 ## Office row
 

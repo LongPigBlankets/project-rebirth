@@ -164,7 +164,7 @@ static func collect(site: Dictionary, world, args: Dictionary, person, cart: Dic
 	# Clearing the last pile finishes this site just like a regular recovery.
 	# Never let an appearance change or a reload respawn a cleared factory.
 	if left==0 and site.has("station_lorry"):
-		return result(site,moved,"Lorry cleared. Substation repairs are now available.")
+		return result(site,moved,"Debris cleared. Select Repair substation to begin.")
 	if left==0:
 		f.recovered_houses.append(site.id)
 		for contents in record(site,f)[site.inventory].values():
