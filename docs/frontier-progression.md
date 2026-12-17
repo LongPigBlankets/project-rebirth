@@ -102,11 +102,12 @@ section. Surveying reveals the stock and leaves it in the workshop.
 Send an empty-handed settler to the section to collect portable goods. For machinery
 or a full load, assign a driver, refuel and send the vehicle to the loading bay from
 the shop inspector. Select a good to prioritise it, or **Fill from surveyed sections**
-to start with the current section and continue through the others. A full vehicle
+to start with the current section and continue through the others. Pickups and lorries
+load the first available good and collect more of it from other sections. A full vehicle
 automatically seeks Storage. **Unload at Storage** sends a partial load. The driver
 returns to the loading bay, ready for another order. This map uses 50 units per vehicle.
 
-The 2,000 units are finite. Stock is deducted only on transfer. The empty shell
+A pickup or lorry needs 47 trips to haul all 2,000 units. Stock is deducted only on transfer. The empty shell
 remains after all four sections are cleared. An industrial engine is distinct from
 the garage car engine used in the research chain.
 
@@ -126,7 +127,7 @@ settler and choose a specific good, or fill a vehicle from surveyed sections.
 
 The loading lane runs south from tile (91, −3). Send a staffed vehicle via
 the mill inspector to collect motors, compressors, transformers and engines.
-At 50 units per vehicle, a full clear-out needs 80 loads.
+A pickup or lorry needs 85 trips to clear the mill.
 The cloth rolls, drive trays, looms and cable reels disappear in stages.
 Partial quantities, surveys and the cleared state persist when you save.
 
@@ -135,7 +136,7 @@ Partial quantities, surveys and the cleared state persist when you save.
 Look north of the textile mill, on the south bank of the northern river.
 The 60 × 48 m refinery centres on tile (100, −25). Send a Survival settler
 to survey each area. A staffed vehicle can load liquids in the central lane.
-Use **Fill from surveyed sections** to combine goods in one load.
+Use **Fill from surveyed sections** to collect one good across all surveyed sections.
 
 | Section | Survey tile | Contents |
 | --- | --- | --- |
@@ -146,7 +147,7 @@ Use **Fill from surveyed sections** to combine goods in one load.
 | Electrical room | 102, −23 | 1,500 wire and 500 electrical components |
 | Dispatch dock | 102, −18 | 800 kg alkali, 900 kg industrial salt and 300 kg pigment |
 
-The 20,000 units take 400 loads with the 50-unit vehicle capacity. Stale diesel goes into
+A pickup or lorry needs 401 trips for the 20,000 units, including separate partial loads of motors and compressors. Stale diesel goes into
 Storage as grade 1 diesel. Vehicles still consume Fuels. The normal and
 heavily damaged ruins share their remaining stock. The shelled foundation
 yields only bricks, up to 36 per section. Emptying the last section clears
@@ -262,16 +263,18 @@ site. **Release settler** restores ordinary assignments. Needs breaks park the
 cart and return the same driver afterwards.
 
 Driving speed is 0.30m/game-second (five times normal unencumbered speed), subject
-to the usual starvation penalty. Cargo capacity is 50 mixed items. Workers
-within 12m of a cart waiting at its assigned site prefer it over Storage. A full
-cart unloads at the nearest reachable Storage and returns. Partial deliveries
-leave excess goods with the hauler; explicit unloading is also available.
+to the usual starvation penalty. Each vehicle holds 50 units. Pickups and lorries carry
+one good at a time. Grades of the same good can travel together. Unload before
+switching goods. Motorised carts can still carry mixed loads. Workers within 12m
+prefer a compatible vehicle waiting at its assigned site over Storage. A full
+vehicle unloads at the nearest reachable Storage and returns. Partial deliveries
+leave excess goods with the hauler. You can also unload early.
 
 Each Fuel grants 1000m of actual travel, including avoidance and return trips.
 Remaining range persists across saves and driver changes. Refuelling draws from
 cargo first, or communal stock within 5m of Storage, a workshop entrance or
 starting supplies. An empty tank stops the cart. Carry Fuels to a stranded cart
-and secondary-click it to refuel, including when its cargo is full.
+and secondary-click it to put one unit directly in the tank, even with a full or incompatible load.
 
 ## Furnace progression
 

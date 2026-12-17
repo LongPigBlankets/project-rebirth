@@ -13,7 +13,42 @@ func person(w,tile:=Vector2i(35,35)) -> SettlerData:
 func builder(w,b) -> SettlerData:
 	var s:=person(w,Vector2i(35+w.settlers.size(),35)); expect(w.assign(s,"Work",b.id),"Builder assigned to "+b.kind)
 	s.need_task=""; s.position=Definitions.tile_center(s.work_tile); s.path.clear(); return s
+
+func check_cargo_rules() -> void:
+	var w:=world()
+	var tile:=Vector2i(35,35)
+	var worker:=person(w,tile)
+	for kind in ["pickup","lorry"]:
+		var truck:=w.Carts.create(w,tile,kind)
+		truck.driver=999
+		truck.mode="site"
+		worker.carried_good="wood"
+		worker.carried_amount=5
+		expect(w.Carts.assign_delivery(w,truck,worker),"Empty "+kind+" accepts a delivery")
+		expect(w.Carts.load_cargo(truck,"wire@2",7)==7,"First load selects wire")
+		expect(w.Carts.load_cargo(truck,"wire",2)==2,"Grades of wire can share a load")
+		expect(w.Carts.load_cargo(truck,"wood",1)==0,"Reject another good on "+kind)
+		w.Carts.tick(w)
+		expect(worker.carried_amount==5 and truck.cargo=={"wire@2":7,"wire":2},"Recheck at arrival without losing goods")
+		var refused:=SimulationSession.new(w).submit("cart_deliver",{"cart":truck.id,"settler":worker.id})
+		expect(not refused.ok and refused.message==w.Carts.UNLOAD_FIRST and worker.job=="Idle","Explain incompatible orders before assigning")
+		expect(w.Carts.delivery_target(w,worker).is_empty(),"Skip incompatible automatic targets")
+		worker.carried_good="wire"
+		expect(w.Carts.delivery_target(w,worker).get("cart")==truck.id,"Accept matching automatic deliveries")
+		worker.carried_good="fuels"
+		expect(w.Carts.assign_delivery(w,truck,worker),"Refuel a loaded "+kind)
+		w.Carts.tick(w)
+		expect(truck.fuel_metres==1000 and worker.carried_amount==4 and w.Carts.count(truck)==9,"Only the tank receives fuel")
+		truck.cargo={"wire":1,"wood":1}
+		expect(w.Carts.load_cargo(truck,"wood",2)==0 and w.Carts.count(truck)==2,"Preserve legacy mixed loads for unloading")
+		truck.cargo={"wire":0}
+		expect(w.Carts.load_cargo(truck,"wood",60)==50,"Zero balances do not lock the bed")
+		truck.mode="manual"
+	var cart:=w.Carts.create(w,tile)
+	expect(w.Carts.load_cargo(cart,"wood",20)==20 and w.Carts.load_cargo(cart,"wire",30)==30,"Motorised cart can still mix goods")
+
 func _init() -> void:
+	check_cargo_rules()
 	var hours := {"tent": 2, "latrine": 6, "bridge_g2": 120, "bridge_g3": 360, "bridge_g4": 720}
 	for kind in Definitions.BUILDING_TYPES:
 		var expected: int = hours.get(kind, 48)

@@ -161,7 +161,7 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 				return _world.Frontier.Station.result(false,"No route to the substation bay.")
 			var load_args:={"cart":cart.id,"section":surveyed[0],"all":true,"substation":true}
 			var loaded:=_world.Frontier.Factory.collect(site,_world,load_args,null,cart)
-			if not loaded.ok: return _world.Frontier.Station.result(false,"No missing parts available or vehicle full.")
+			if not loaded.ok: return _world.Frontier.Station.result(false,loaded.message)
 			return _world.Frontier.Station.dispatch(_world,cart)
 		"station_vehicle": return _world.Frontier.Station.dispatch(_world,cart)
 		"station_delivery": return _world.Frontier.Station.send(_world,s,-1)
@@ -192,7 +192,10 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 		"cart_driver":
 			if s!=null and not cart.is_empty(): ok=_world.Carts.assign_driver(_world,cart,s)
 		"cart_deliver":
-			if s!=null and not cart.is_empty(): ok=_world.Carts.assign_delivery(_world,cart,s)
+			if s!=null and not cart.is_empty():
+				ok=_world.Carts.assign_delivery(_world,cart,s)
+				if not ok and not _world.Carts.compatible(cart,s.carried_good): message=_world.Carts.UNLOAD_FIRST
+			if message.is_empty(): message="Taking goods to vehicle." if ok else "Cannot deliver to this vehicle."
 		"cart_release":
 			if not cart.is_empty(): _world.Carts.release(_world,cart); ok=true
 		"cart_unload":

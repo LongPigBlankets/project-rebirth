@@ -115,8 +115,17 @@ func run():
 	assert(wreck.fill.visible and not wreck.fill.disabled)
 	assert(not yard.damaged.get_node("FloorRubble").visible and crash.is_visible_in_tree())
 	await capture("yard-salvage")
-	wreck.fill.pressed.emit()
-	assert(Station.cleared(st) and world.Carts.count(pickup)==46)
+	var recovered:={}
+	for trip in Station.SALVAGE.size():
+		pickup.cargo.clear()
+		app.simulation.publish()
+		app._sync_snapshot()
+		wreck.refresh()
+		assert(not wreck.fill.disabled)
+		wreck.fill.pressed.emit()
+		assert(pickup.cargo.size()==1)
+		recovered.merge(pickup.cargo)
+	assert(Station.cleared(st) and recovered==Station.SALVAGE)
 	assert(not crash.is_visible_in_tree() and not yard.damaged.get_node("LorryDebris").visible)
 	assert(not yard.damaged.get_node("FloorRubble").visible)
 	for body in yard.wreck_bodies: assert(body.collision_layer==0)
@@ -213,6 +222,7 @@ func run():
 	quit()
 
 func capture(label:String):
+	if DisplayServer.get_name()=="headless": return
 	for i in 6: await process_frame
 	RenderingServer.force_draw(false)
 	var file:="res://test-results/%s.jpg"%label

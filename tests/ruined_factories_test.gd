@@ -631,7 +631,7 @@ func test_foundation(site: Dictionary) -> void:
 	for trip in 40:
 		if site.id in f.recovered_houses: break
 		var load_result:=Factory.collect(site,w,args,null,cart)
-		expect(load_result.ok and cart.cargo.keys()==[material],"Mixed load contains only "+material)
+		expect(load_result.ok and cart.cargo.keys()==[material],"Foundation load contains only "+material)
 		if not load_result.ok: break
 		delivered+=int(cart.cargo[material])
 		cart.cargo.clear()
@@ -679,15 +679,15 @@ func test_round_trips(id: int, kind: String) -> void:
 	w.frontier[site.surveys].assign(site.stock.keys())
 	expect(not Factory.collect(site,w,args,null,cart).ok,"No remote loading")
 	expect(w.Carts.order(w,cart,Factory.dock(site,cart),true),"Route to factory")
+	var manifest:=preload("res://tests/salvage_manifest.gd").new(site.stock,w.Carts.capacity(cart))
 	var trips:=0
-	while Factory.total(w.frontier[site.inventory])>0 and trips<=ceili(float(TOTALS[id-10])/w.Carts.capacity(cart)):
+	while Factory.total(w.frontier[site.inventory])>0 and trips<manifest.trips:
 		if not travel(w,cart,site):
 			expect(false,"Could not park "+kind+" mode "+str(cart.mode))
 			return
 		cart.fuel_metres=1000.0 # Isolate loading from fuel errands on long runs.
-		var n:=Factory.total(w.frontier[site.inventory])
 		var result:=Factory.collect(site,w,args,null,cart)
-		expect(result.ok and result.amount==mini(n,w.Carts.capacity(cart)),"Load fits")
+		expect(result.ok and manifest.accept(cart.cargo,result.amount),"Full or final load of one good")
 		if not result.ok: return
 		expect(not Factory.collect(site,w,args,null,cart).ok,"No double load")
 		cart.mode="unload"
@@ -697,7 +697,7 @@ func test_round_trips(id: int, kind: String) -> void:
 			return
 		trips+=1
 		expect(w.Carts.count(cart)==0,"Reaches storage and empties")
-	expect(trips==ceili(float(TOTALS[id-10])/w.Carts.capacity(cart)) and trips>=(1 if id>=Frontier.Apartment.ID else 2),"Trip count")
+	expect(trips==manifest.trips and trips>=(1 if id>=Frontier.Apartment.ID else 2),"Trip count")
 	for group in site.stock.values():
 		for good in group:
 			expect(w.stock[good]==expected[good],"Conserved "+good)

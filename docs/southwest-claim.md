@@ -4,7 +4,7 @@ The settlement starts in **Region 0 · Valley**. Hover over the flag in the top 
 
 ## 1. Clear debris
 
-Select **Clear debris** at the substation or click the crashed lorry. Choose a settler trained in Survival and select **Clear rubble and survey lorry**. The settler clears loose rubble on arrival and reveals 46 units of salvage. Send a staffed pickup or lorry to the wreck and use **Load all salvage**. A vehicle is required for stale diesel. A partial load leaves the wreck in place. The last load clears it and unlocks the repair order.
+Select **Clear debris** at the substation or click the crashed lorry. Choose a settler trained in Survival and select **Clear rubble and survey lorry**. The settler clears loose rubble on arrival and reveals 46 units of salvage. Send a staffed pickup or lorry to the wreck and use **Load next good**, then **Unload at Storage**. Repeat for each of the five goods. A vehicle is required for stale diesel. A partial load leaves the wreck in place. The last load clears it and unlocks the repair order.
 
 ## 2. Repair substation
 
@@ -21,7 +21,7 @@ Choose **Back to substation**, then **Repair substation** to open crew assignmen
 | Printed circuit boards | 8 |
 | Transformers | 2 |
 
-The assembly works has enough in its electrical stores and conveyor hall. Survey both with a settler trained in Survival. Send a staffed, fuelled vehicle to the loading bay. **Load parts and deliver to substation** takes just the missing parts available in surveyed sections. The vehicle waits at the substation after unloading. Send it back to the works for each new trip. With an empty vehicle this takes six 50-unit loads. Plan for refuelling.
+The assembly works has enough in its electrical stores and conveyor hall. Survey both with a settler trained in Survival. Send a staffed, fuelled vehicle to the loading bay. **Load parts and deliver to substation** takes just the missing parts available in surveyed sections. The vehicle waits at the substation after unloading. Send it back to the works for each new trip. An empty pickup or lorry needs nine trips at 50 units per load. Wire takes three trips, conductive alloy takes two and each remaining good takes one. Plan for refuelling.
 
 A vehicle parked at an operating Storage entrance can also collect missing parts from communal stock. Use **Deliver by vehicle** in the substation panel. For parts a worker can carry, select **Deliver carried materials**, or select the carrier and secondary-click the substation. Goods count only on arrival. Remaining cargo stays with the carrier.
 

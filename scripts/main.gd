@@ -439,7 +439,7 @@ func _context_order(screen: Vector2, force_move: bool = false) -> void:
 			if s!=null:
 				var cart=state.Carts.get_cart(state,int(target.id))
 				if cart.get("broken",false): message(_command("cart_salvage",{"cart":int(target.id),"settler":s.id}).message)
-				elif s.carried_amount>0: message("Taking goods to cart." if _command("cart_deliver",{"cart":int(target.id),"settler":s.id}).ok else "Cannot deliver to this cart.")
+				elif s.carried_amount>0: message(_command("cart_deliver",{"cart":int(target.id),"settler":s.id}).message)
 				else: message("Driver assigned." if _command("cart_driver",{"cart":int(target.id),"settler":s.id}).ok else "Cart already staffed or unreachable.")
 			return
 		if target.kind=="ruin":

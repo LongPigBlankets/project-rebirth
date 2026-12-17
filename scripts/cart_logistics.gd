@@ -1,5 +1,8 @@
 extends RefCounted
 ## A cart keeps its cargo and assignment while its linked driver meets needs.
+const Inventory := preload("res://scripts/graded_inventory.gd")
+const UNLOAD_FIRST := "Pickups and lorries carry one good at a time. Unload before switching goods."
+
 static func get_cart(world,id: int) -> Dictionary:
 	for cart in world.frontier.carts:
 		if int(cart.id)==id: return cart
@@ -17,8 +20,20 @@ static func count(cart: Dictionary) -> int:
 static func capacity(_cart: Dictionary) -> int:
 	return 50
 
+static func single_good(cart: Dictionary) -> bool:
+	return cart.get("vehicle_kind") in ["pickup","lorry"]
+
+## Compare base IDs so grades keep their own quantities. An older mixed
+## save can unload normally, but cannot add to the mixed load.
+static func compatible(cart: Dictionary,good: String) -> bool:
+	if not single_good(cart): return true
+	for token in cart.cargo:
+		if cart.cargo[token]>0 and Inventory.good(token)!=good: return false
+	return true
+
 static func load_cargo(cart: Dictionary,token:String,available:int) -> int:
-	if cart.is_empty() or cart.get("broken",false):return 0
+	if cart.is_empty() or cart.get("broken",false) or available<=0: return 0
+	if not compatible(cart,Inventory.good(token)): return 0
 	var amount:=mini(available,maxi(0,capacity(cart)-count(cart)))
 	if amount>0:cart.cargo[token]=int(cart.cargo.get(token,0))+amount
 	return amount
@@ -83,7 +98,8 @@ static func delivery_target(world,s: SettlerData) -> Dictionary:
 	var nearest: Dictionary={}
 	var distance:=12.0
 	for cart in world.frontier.carts:
-		if int(cart.driver)<0 or cart.mode!="site" or count(cart)>=capacity(cart): continue
+		if int(cart.driver)<0 or cart.mode!="site" or cart.get("broken",false) or count(cart)>=capacity(cart): continue
+		if not compatible(cart,s.carried_good): continue
 		var p:=position(cart)
 		if p.distance_to(Definitions.tile_center(DataSchema.vector2i_value(cart.site)))>1.5: continue
 		var gap:=s.position.distance_to(p)
@@ -103,8 +119,11 @@ static func deposit(world,s: SettlerData,target: Dictionary) -> void:
 	if s.carried_amount==0: world._empty_hands(s)
 
 static func assign_delivery(world,cart: Dictionary,s: SettlerData) -> bool:
-	if cart.get("broken",false): return false
+	if cart.is_empty() or cart.get("broken",false): return false
 	if not Definitions.can_transport(s.carried_good,"cart"): return false
+	# A stranded truck can always receive one unit directly into its tank.
+	var refuel := s.carried_good=="fuels" and DataSchema.number(cart.get("fuel_metres"))<=0.0001
+	if not refuel and (count(cart)>=capacity(cart) or not compatible(cart,s.carried_good)): return false
 	if s.carried_amount<=0 or not world.assign(s,"DeliverCart"): return false
 	s.delivery_cart_id=int(cart.id)
 	return world.command_move(s,Definitions.world_tile(position(cart)),false)
@@ -119,6 +138,7 @@ static func driving_budget(world,s: SettlerData,wanted: float) -> float:
 			if b.kind in ["storage","workshop","advanced_workshop"] and world.usable_building(b) and s.position.distance_to(Definitions.tile_center(b.entrance_tile()))<=5: near_supply=true
 		if int(cart.cargo.get("fuels",0))>0:
 			cart.cargo.fuels-=1
+			if cart.cargo.fuels==0: cart.cargo.erase("fuels")
 			remaining=1000.0
 		elif near_supply and DataSchema.number(world.stock.get("fuels"))>=1:
 			world.stock.fuels-=1

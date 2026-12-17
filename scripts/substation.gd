@@ -224,6 +224,7 @@ static func dispatch(world,cart:Dictionary) -> Dictionary:
 		if int(cart.cargo[token])>0 and missing(st,Inventory.good(token))>0: useful=true
 	if space>0 and not useful and world.buildings.any(func(b): return b.kind=="storage" and world.usable_building(b) and p.distance_to(Definitions.tile_center(b.entrance_tile()))<3.0):
 		for good in BILL:
+			if not world.Carts.compatible(cart,good): continue
 			var left:=missing(st,good)-int(Inventory.quantity(cart.cargo,good))
 			var n:=mini(space,mini(left,int(Inventory.quantity(world.stock,good))))
 			if n<=0: continue
@@ -231,6 +232,9 @@ static func dispatch(world,cart:Dictionary) -> Dictionary:
 			if not plan.ok: continue
 			pickup.merge(plan.items)
 			space-=n
+			if world.Carts.single_good(cart): break
+	if not useful and world.Carts.single_good(cart) and world.Carts.count(cart)>0:
+		return result(false,world.Carts.UNLOAD_FIRST)
 	if not useful and pickup.is_empty(): return result(false,"Load required parts at a salvage site or park at stocked Storage.")
 	if not world.Carts.order(world,cart,bay,true): return result(false,"No route to the substation bay.")
 	for token in pickup:

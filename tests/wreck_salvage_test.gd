@@ -54,6 +54,9 @@ func run() -> void:
 	check(taken>0 and survivor.carried_good=="wire","Recover wire by hand")
 	check(Factory.total(Factory.available(lorry,w.frontier))==46-taken,"Hand load deducted")
 	cart.cargo.wood=45
+	check(not session.submit("factory_collect",load_args).ok,"Cannot mix salvage into wood")
+	check(Factory.total(Factory.available(lorry,w.frontier))==46-taken,"Incompatible loading preserves stock")
+	cart.cargo={"scrap":45}
 	check(session.submit("factory_collect",load_args).amount==5,"Partial load limited by capacity")
 	check(not session.submit("factory_collect",load_args).ok,"Full pickup cannot load again")
 	check(not w.walkable(lorry.area.position),"Partial wreck blocks lane")
@@ -70,7 +73,19 @@ func run() -> void:
 		w.Carts.tick(w)
 		if Factory.parked(lorry,w,cart): break
 	check(w.Carts.count(cart)==0 and Factory.parked(lorry,w,cart),"Unload at Storage and return to wreck")
-	check(session.submit("factory_collect",load_args).amount==41-taken,"Load rest")
+	for trip in lorry.stock.vehicle.size():
+		cart.fuel_metres=1000.
+		var result:=session.submit("factory_collect",load_args)
+		check(result.ok and cart.cargo.size()==1,"One good per wreck trip")
+		if not result.ok or Factory.total(Factory.available(lorry,w.frontier))==0: break
+		check(not w.walkable(lorry.area.position),"Lane blocked until final load")
+		check(session.submit("cart_unload",{"cart":cart.id}).ok,"Request partial unload")
+		w.Carts.tick(w)
+		for i in 80:
+			w.Movement.advance(w,30.)
+			w.Carts.tick(w)
+			if Factory.parked(lorry,w,cart): break
+		check(w.Carts.count(cart)==0 and Factory.parked(lorry,w,cart),"Return after each good")
 	check(w.walkable(lorry.area.position) and session.snapshot.walkable(lorry.area.position),"Cleared lane opens")
 	check(not session.submit("factory_collect",load_args).ok,"No double loading")
 	check(session.save_to(SAVE)==OK and session.load_from(SAVE),"Reload cleared road")
@@ -84,7 +99,7 @@ func run() -> void:
 		w.Carts.tick(w)
 		if Factory.parked(lorry,w,cart): break
 	for good in lorry.stock.vehicle:
-		check(w.stock[good]==lorry.stock.vehicle[good]-(taken if good=="wire" else 0),"Delivered "+good)
+		check(w.stock[good]==lorry.stock.vehicle[good]-(taken if good=="wire" else 0)+(45 if good=="scrap" else 0),"Delivered "+good)
 	var restored:=Frontier.new()
 	restored.restore({})
 	var amounts:={"car":9,"pickup":19,"lorry":46}
@@ -103,10 +118,13 @@ func run() -> void:
 		var pos:=Definitions.tile_center(site.dock)
 		pickup.position=[pos.x,0,pos.z]
 		w.settlers[0].position=pos
-		var result:=Factory.collect(site,w,load_args,null,pickup)
-		check(result.ok and result.amount==amounts[site.wreck],"Loaded %d"%id)
-		for good in ["scrap","broken_glass","wire","diesel","electrical_components"]:
-			check(pickup.cargo.get(good)==site.stock.vehicle[good],"Correct grade-one cargo "+good)
+		var recovered:={}
+		for trip in site.stock.vehicle.size():
+			pickup.cargo.clear()
+			var result:=Factory.collect(site,w,load_args,null,pickup)
+			check(result.ok and pickup.cargo.size()==1,"Single-good load %d"%id)
+			recovered.merge(pickup.cargo)
+		check(recovered==site.stock.vehicle,"Correct grade-one cargo %d"%id)
 		check(w.walkable(site.area.position),"Clear road %d"%id)
 	for crater in Streets.CRATERS:
 		check(not w.walkable(Streets.global_rect(crater).position),"Crater stays blocked")

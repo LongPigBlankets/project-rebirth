@@ -110,9 +110,17 @@ func run():
 	check(not session.submit("station_start_repair").ok,"Partial salvage cannot unlock repair")
 	check(not session.submit("station_repair",{"settler":w.settlers[0].id,"role":0}).ok,"Partial salvage cannot assign crew")
 	check(w.Carts.order(w,cart,site.dock,true) and travel(w,cart,site.dock),"Drive from the yard to the wreck")
-	check(session.submit("factory_collect",load_wreck).amount==46-carried,"Load the last of the salvage")
+	check(not session.submit("factory_collect",load_wreck).ok,"Unload the leftover wood before collecting wreckage")
+	var recovered:={}
+	for trip in Station.SALVAGE.size():
+		cart.cargo.clear()
+		var load_result:=session.submit("factory_collect",load_wreck)
+		check(load_result.ok and cart.cargo.size()==1,"Salvage one good per trip")
+		recovered.merge(cart.cargo)
+	var expected:=Station.SALVAGE.duplicate()
+	expected.wire-=carried
+	check(expected==recovered,"Recovered all remaining lorry goods")
 	check(Station.cleared(st) and Station.cleared(session.snapshot.frontier.station),"Wreck cleared in world and snapshot")
-	check(cart.cargo.diesel==10 and cart.cargo.scrap==20 and cart.cargo.broken_glass==4 and cart.cargo.electrical_components==4,"Lorry quantities recovered")
 	check(not session.submit("factory_collect",load_wreck).ok and not session.submit("recover_ruin",survey).ok,"No duplicate salvage")
 	check(session.save_to(SAVE)==OK and session.load_from(SAVE),"Reload cleared lorry")
 	w=session._world
@@ -272,19 +280,19 @@ func round_trips():
 	var initial:=w.Frontier.Factory.total(w.frontier.store_34_stock)
 	w.frontier.store_34_surveyed.append("electrical_stores")
 	w.frontier.store_34_surveyed.append("conveyor_hall")
-	for trip in 6:
+	for trip in 9:
 		var sent:=session.submit("station_salvage",order)
 		check(sent.ok,"Dispatch %d %s"%[trip,sent.message])
 		if not sent.ok: return
-		check(w.Carts.count(cart)==50,"Full supply run %d"%trip)
+		check(cart.cargo.size()==1 and w.Carts.count(cart)<=50,"One repair part per run %d"%trip)
 		check(travel(w,cart,Station.dock(w.frontier.station)),"Real drive to station %d"%trip)
 		check(w.Carts.count(cart)==0,"No unrelated stock loaded")
-		if trip<5:
+		if trip<8:
 			check(w.Carts.order(w,cart,origin,true),"Return trip")
 			check(travel(w,cart,origin),"Real drive back %d"%trip)
-	check(Station.ready(w.frontier.station),"Six truckloads complete the bill")
+	check(Station.ready(w.frontier.station),"Nine truckloads complete the bill")
 	check(initial-w.Frontier.Factory.total(w.frontier.store_34_stock)==300,"Exactly 300 deducted from works")
-	print("Six supply runs ",cart.distance_driven," metres")
+	print("Nine supply runs ",cart.distance_driven," metres")
 	check(cart.distance_driven>0 and cart.fuel_metres<1000,"Fuel is required on supply runs")
 
 
@@ -311,4 +319,9 @@ func storage_trip():
 	check(w.stock.wire==0 and w.stock["wire@2"]==5 and w.stock.steel_parts==20,"Debit only loaded grades")
 	check(cart.cargo=={"wire":43,"wire@2":7},"Physical graded load")
 	check(w.frontier.station.delivered.is_empty(),"Nothing credited before travel")
+	cart.cargo.clear()
+	check(session.submit("station_vehicle",{"cart":cart.id}).ok,"Dispatch a partial load from storage")
+	check(cart.cargo=={"wire@2":5} and w.stock.steel_parts==20,"Spare space cannot mix in steel parts")
+	cart.cargo={"wood":1}
+	check(not session.submit("station_vehicle",{"cart":cart.id}).ok and w.stock.steel_parts==20,"Incompatible dispatch keeps storage stock")
 	check(w.relocate_building(store,Vector2i(-34,216),0).contains("claim"),"Relocation cannot bypass claim")

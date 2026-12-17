@@ -113,7 +113,7 @@ static func collect(site: Dictionary, world, args: Dictionary, person, cart: Dic
 	var item := str(args.get("good",""))
 	if site.id in f.omitted_houses or site.id in f.recovered_houses:
 		return result(site,0,"There is no stock here.")
-	# Use exactly the same filtered stock for manual, selected and mixed loads.
+	# Use exactly the same filtered stock for manual, selected and automatic loads.
 	var stock := available(site,f)
 	if not stock.has(section) or section not in surveys(site,f):
 		return result(site,0,"Survey this section first.")
@@ -122,6 +122,7 @@ static func collect(site: Dictionary, world, args: Dictionary, person, cart: Dic
 	var by_vehicle := args.has("cart")
 	if by_vehicle:
 		if not parked(site,world,cart): return result(site,0,"Send a staffed vehicle to the loading bay first.")
+		if item!="" and not world.Carts.compatible(cart,item): return result(site,0,world.Carts.UNLOAD_FIRST)
 	elif not can_collect(site,person,section):
 		return result(site,0,"Send an idle settler to this section first.")
 	var sections := [section]
@@ -159,6 +160,8 @@ static func collect(site: Dictionary, world, args: Dictionary, person, cart: Dic
 				record(site,f)[site.inventory][key][good] -= accepted
 			moved += accepted
 	if moved==0:
+		if by_vehicle and world.Carts.single_good(cart) and world.Carts.count(cart)>0:
+			return result(site,0,"No more of this good can be loaded here. Unload before switching goods.")
 		return result(site,0,"No space or stock left." if by_vehicle else "Check stock and free hands. Heavy equipment needs a vehicle.")
 	var left := total(available(site,f))
 	# Clearing the last pile finishes this site just like a regular recovery.

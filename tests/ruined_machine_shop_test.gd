@@ -64,14 +64,14 @@ func test_round_trips(kind: String) -> void:
 	w.frontier.shop_surveyed.assign(Shop.STOCK.keys())
 	expect(not Shop.collect(w,args,null,cart).ok,"No remote loading")
 	expect(w.Carts.order(w,cart,Shop.dock(cart),true),"Route to shop")
+	var manifest:=preload("res://tests/salvage_manifest.gd").new(Shop.STOCK,w.Carts.capacity(cart))
 	var trips:=0
-	while Shop.total(w.frontier.shop_stock)>0 and trips<41:
+	while Shop.total(w.frontier.shop_stock)>0 and trips<manifest.trips:
 		if not travel(w,cart):
 			expect(false,"Could not park "+kind+" mode "+str(cart.mode))
 			return
-		var n:=Shop.total(w.frontier.shop_stock)
 		var result:=Shop.collect(w,args,null,cart)
-		expect(result.ok and result.amount==mini(n,w.Carts.capacity(cart)),"Load fits")
+		expect(result.ok and manifest.accept(cart.cargo,result.amount),"Full or final load of one good")
 		if not result.ok: return
 		expect(not Shop.collect(w,args,null,cart).ok,"No double load")
 		cart.mode="unload"
@@ -81,7 +81,7 @@ func test_round_trips(kind: String) -> void:
 			return
 		trips+=1
 		expect(w.Carts.count(cart)==0,"Reaches storage and empties")
-	expect(trips==ceili(2000.0/w.Carts.capacity(cart)) and trips>=2,"Trip count")
+	expect(trips==manifest.trips and trips>=2,"Trip count")
 	for group in Shop.STOCK.values():
 		for good in group:
 			expect(w.stock[good]==before[good]+group[good],"Conserved "+good)
@@ -180,6 +180,13 @@ func run() -> void:
 		expect(restored.frontier.shop_surveyed.size()==4,"Restore surveys")
 		expect(restored.Carts.get_cart(restored,int(cart.id)).cargo.get("motor")==6,"Restored cargo")
 	else: expect(false,"Can reload")
+	panel.goods.select(1)
+	panel.refresh()
+	expect(panel.load_one.disabled and panel.fill.disabled and not panel.unload.disabled,"Unload motors before changing goods")
+	var rejected:Dictionary=app._command("shop_collect",{"cart":int(cart.id),"section":"beds","good":panel.goods.get_item_metadata(1)})
+	expect(not rejected.ok and rejected.message==w.Carts.UNLOAD_FIRST and cart.cargo=={"motor":6},"Reject selected cargo without changing load")
+	cart.mode="unload"
+	expect(travel(w,cart),"Deliver motors before changing goods")
 	for section in ["beds","bench","tools","bin"]:
 		for n in 24:
 			var result: Dictionary=app._command("shop_collect",{"cart":int(cart.id),"section":section})

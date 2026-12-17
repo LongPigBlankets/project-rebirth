@@ -65,14 +65,14 @@ func test_round_trips(kind: String) -> void:
 	w.frontier.mill_surveyed.assign(Mill.STOCK.keys())
 	expect(not Factory.collect(Mill.SITE,w,args,null,cart).ok,"No remote loading")
 	expect(w.Carts.order(w,cart,Factory.dock(Mill.SITE,cart),true),"Route to mill")
+	var manifest:=preload("res://tests/salvage_manifest.gd").new(Mill.STOCK,w.Carts.capacity(cart))
 	var trips:=0
-	while Factory.total(w.frontier.mill_stock)>0 and trips<81:
+	while Factory.total(w.frontier.mill_stock)>0 and trips<manifest.trips:
 		if not travel(w,cart):
 			expect(false,"Could not park "+kind+" mode "+str(cart.mode))
 			return
-		var n:=Factory.total(w.frontier.mill_stock)
 		var result:=Factory.collect(Mill.SITE,w,args,null,cart)
-		expect(result.ok and result.amount==mini(n,w.Carts.capacity(cart)),"Load fits")
+		expect(result.ok and manifest.accept(cart.cargo,result.amount),"Full or final load of one good")
 		if not result.ok: return
 		expect(not Factory.collect(Mill.SITE,w,args,null,cart).ok,"No double load")
 		cart.mode="unload"
@@ -82,7 +82,7 @@ func test_round_trips(kind: String) -> void:
 			return
 		trips+=1
 		expect(w.Carts.count(cart)==0,"Reaches storage and empties")
-	expect(trips==ceili(4000.0/w.Carts.capacity(cart)) and trips>=2,"Trip count")
+	expect(trips==manifest.trips and trips>=2,"Trip count")
 	for group in Mill.STOCK.values():
 		for good in group:
 			expect(w.stock[good]==before[good]+group[good],"Conserved "+good)
@@ -186,6 +186,8 @@ func run() -> void:
 		expect(restored.frontier.mill_surveyed.size()==4,"Restore surveys")
 		expect(restored.Carts.get_cart(restored,int(cart.id)).cargo.get("motor")==32,"Restored cargo")
 	else: expect(false,"Can reload")
+	cart.mode="unload"
+	expect(travel(w,cart),"Deliver motors before changing goods")
 	for section in ["drives","switches","stores","maintenance"]:
 		for n in 33:
 			var result: Dictionary=app._command("factory_collect",{"ruin":Mill.ID,"cart":int(cart.id),"section":section})

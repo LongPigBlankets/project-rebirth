@@ -1,6 +1,6 @@
 extends SceneTree
 ## Icons installed in assets/goods/ as the game draws them: in the Resources panel and in a
-## recipe row. Needs a window; saves captures to test-results/goods-icons/.
+## recipe row. With a renderer, saves captures to test-results/goods-icons/.
 const Icons := preload("res://scripts/good_icons.gd")
 const Cargo := preload("res://scripts/cargo_visual.gd")
 const Crates := preload("res://scripts/freight_crate.gd")
@@ -22,6 +22,7 @@ func settle() -> void:
 
 func capture(label: String) -> void:
 	await settle()
+	if DisplayServer.get_name()=="headless": return
 	RenderingServer.force_draw(false)
 	expect(root.get_texture().get_image().save_png("res://test-results/goods-icons/"+label+".png")==OK,"Saved "+label)
 
@@ -144,7 +145,8 @@ func check_starting_supplies(w:WorldState) -> void:
 
 func check_item(crate:Node3D,good:String) -> void:
 	if good in ["scrap","wood","bottles","plastic","leather"]:
-		expect(crate.name=="LooseCargo" and crate.get_meta("good")==good,"Loose "+good)
+		# Godot assigns unique names to sibling props in a full truck bed.
+		expect(crate.get_meta("good")==good,"Loose "+good)
 		if good in Cargo.MODELS:
 			expect(crate.get_child(0).scene_file_path==Cargo.MODELS[good].resource_path,"Loose model for "+good)
 		else:
@@ -189,17 +191,19 @@ func check_vehicles(w:WorldState) -> void:
 			s.position=Vector3(100.9,0,84.2)
 			app.view.people_nodes[s.id].rotation.y=PI+0.65
 			break
-	pickup.cargo={"scrap":25,"medicine":25}
-	lorry.cargo={"scrap@2":10,"scrap":10,"wood":5}
+	w.Carts.load_cargo(pickup,"scrap",50)
+	w.Carts.load_cargo(lorry,"scrap@2",10)
+	w.Carts.load_cargo(lorry,"scrap",15)
 	sync_cargo()
 	var vehicles:Dictionary=app.view.frontier_view.cart_nodes
 	var small:Node3D=vehicles[pickup.id]
 	var large:Node3D=vehicles[lorry.id]
 	expect(small.get_node("Cargo").get_child_count()==8,"Pickup bed full")
 	expect(large.get_node("Cargo").get_child_count()==44,"Lorry bed half full")
-	check_item(small.get_node("Cargo").get_child(0),"medicine")
-	check_item(small.get_node("Cargo").get_child(1),"scrap")
-	check_item(large.get_node("Cargo").get_child(0),"scrap")
+	for vehicle in [small,large]:
+		var bed:Node=vehicle.get_node("Cargo")
+		expect(bed.get_child(0).name=="LooseCargo","Loose scrap fills the bed")
+		for item in bed.get_children(): check_item(item,"scrap")
 	app.camera_target=Vector3(95,0,81.5)
 	app.yaw=1.27
 	app.distance=20.5
@@ -214,8 +218,10 @@ func check_vehicles(w:WorldState) -> void:
 		if s.carried_good=="scrap":
 			s.carried_good="leather"
 			break
-	pickup.cargo={"leather":15,"broken_glass":10,"plastic":15,"wire":10}
+	pickup.cargo.clear()
+	w.Carts.load_cargo(pickup,"leather",50)
 	sync_cargo()
+	for item in small.get_node("Cargo").get_children(): check_item(item,"leather")
 	app.camera_target=Vector3(99.5,0,84.1)
 	app.distance=6.1
 	app.yaw=0.43

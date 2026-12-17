@@ -60,7 +60,7 @@ func build(owner_ui) -> void:
 	inventory=ui._label(deliveries,"",16)
 	vehicles=picker(deliveries)
 	ui._button(deliveries,"Deliver by vehicle",func(): order("station_vehicle",{"cart":selected(vehicles)}))
-	ui._hint(self,"Load parts at the assembly works or park at a Storage entrance to collect missing supplies. Assign a driver and supply fuel. The vehicle unloads required goods at the substation and keeps any surplus.")
+	ui._hint(self,"Load parts at the assembly works or park at a Storage entrance to collect missing supplies. Assign a driver and supply fuel. Pickups and lorries carry one good per trip. The vehicle unloads required goods at the substation and keeps any surplus.")
 	crew=ui._label(operations,"",16)
 	roles=picker(operations)
 	for role in Station.ROLES: roles.add_item(role.capitalize()+"  ·  Level 1+")
