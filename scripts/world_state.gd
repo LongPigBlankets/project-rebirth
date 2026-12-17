@@ -1158,7 +1158,7 @@ func _gather_tick(s: SettlerData) -> void:
 	if not Definitions.RESOURCE_TYPES.has(s.job):
 		return
 	if not s.can_carry(s.job):
-		s.activity = "Cannot carry " + s.job
+		s.activity = "Cannot carry " + Definitions.GOODS[s.job].name
 		return
 	if s.carried_amount > 0:
 		var target := _delivery_target(s,true)
@@ -1212,7 +1212,7 @@ func _gather_tick(s: SettlerData) -> void:
 				return
 		s.activity = "No reachable resource"
 		return
-	s.activity = "Gathering " + s.job
+	s.activity = "Gathering " + Definitions.GOODS[s.job].name
 	s.working = true
 	var domain:=Skills.gathering_domain(s.job)
 	s.task_progress += Definitions.TICK * Skills.speed(s,domain)

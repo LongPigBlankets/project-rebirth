@@ -31,7 +31,7 @@ The layout is defined in `scripts/neighbourhood.gd` and `scripts/street_plan.gd`
 
 Select an abandoned vehicle, choose a settler with Survival and use **Survey wreck**. Once surveyed, eligible goods can be collected by hand. For a mixed load including stale diesel, assign a driver to a vehicle, select it in the wreck inspector and use **Send to wreck**, **Load all salvage** and **Unload at Storage**.
 
-| Vehicle | Wire | Stale diesel | Scrap | Broken glass | Electrical components |
+| Vehicle | Wire | Stale diesel | Metal Scrap | Broken glass | Electrical components |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Car | 2 | 1 L | 4 kg | 1 kg | 1 |
 | Pickup | 4 | 3 L | 8 kg | 2 kg | 2 |

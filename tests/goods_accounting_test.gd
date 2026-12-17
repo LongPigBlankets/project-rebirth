@@ -18,7 +18,7 @@ func worker(w: WorldState,b: BuildingData) -> SettlerData:
 func _init() -> void:
 	var w:=WorldState.new()
 	w.needs_enabled=false
-	var dig:=w.place_building("digsite",Vector2i(69,56),0)
+	var dig:=w.place_building("digsite",Vector2i(69,56),0,true)
 	var miner:=worker(w,dig)
 	miner.basic_tool=true
 	w.frontier.depths[0]=2
@@ -28,7 +28,7 @@ func _init() -> void:
 	var report:=Ledger.report(w)
 	expect(report.hematite.quantity==1 and report.hematite.produced==1 and report.hematite.locations["Loose on ground"]==1,"Mined hematite is immediately visible outside storage")
 	expect(report.hematite.grades["1"].quantity==1,"Hematite has its own grade row")
-	var store:=w.place_building("storage",Vector2i(20,20),0)
+	var store:=w.place_building("storage",Vector2i(20,20),0,true)
 	var hauler:=worker(w,store)
 	expect(w.assign_pickup(hauler,0),"Settlers can pick up mined hematite")
 	hauler.path.clear()
@@ -42,7 +42,7 @@ func _init() -> void:
 	w._loose_tick(hauler)
 	report=Ledger.report(w)
 	expect(w.stock.hematite==1 and report.hematite.quantity==1 and report.hematite.produced==1,"Delivery conserves quantity and daily production")
-	var workshop:=w.place_building("workshop",Vector2i(30,30),0)
+	var workshop:=w.place_building("workshop",Vector2i(40,40),0,true)
 	var mechanic:=worker(w,workshop)
 	mechanic.skills.mechanical=1
 	w.stock.broken_tools=3
@@ -84,7 +84,7 @@ func _init() -> void:
 	gatherer.position=Definitions.tile_center(gatherer.work_tile)
 	gatherer.task_progress=Definitions.GATHER_CYCLE_SECONDS-60
 	w._gather_tick(gatherer)
-	expect(Ledger.report(w).berries.produced==3,"Gathered food records production at extraction")
+	expect(Ledger.report(w).berries.produced==SettlerData.CARRY_CAPACITY,"Gathered food records production at extraction")
 	gatherer.carried_amount=0
 	gatherer.position=Definitions.tile_center(w.depot)
 	gatherer.need_task="food"
@@ -94,7 +94,7 @@ func _init() -> void:
 	w.research.cheat_unlock_all=true
 	w.stock.brick=50
 	var furnace:=w.place_building("furnace",Vector2i(20,20),0)
-	var second:=w.place_building("furnace",Vector2i(30,20),0)
+	var second:=w.place_building("furnace",Vector2i(10,20),0)
 	expect(Ledger.report(w).brick.consumed==30,"Furnace construction records brick use")
 	furnace.under_construction=false
 	second.under_construction=false

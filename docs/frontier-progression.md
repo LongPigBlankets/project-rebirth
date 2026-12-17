@@ -280,7 +280,7 @@ Five combined days of actual kiln operation unlock Basic Furnace; each costs
 
 | Recipe | Inputs | Outputs | Skill |
 |---|---|---|---|
-| Melt Scrap | 3 Scrap | 1 Iron + 1 Waste Metal | Any |
+| Melt Metal Scrap | 3 Metal Scrap | 1 Iron + 1 Waste Metal | Any |
 | Melt Hematite | 5 Hematite | 1 Iron + 2 Waste Metal | Any |
 | Preheat Hematite | 3 Hematite | 3 Molten Hematite | Metallurgy |
 | Cast Hematite | 3 Molten Hematite | 1 Iron | Metallurgy |

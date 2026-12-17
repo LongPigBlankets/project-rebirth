@@ -45,8 +45,20 @@ marks), then rendered by the standard.
 | `art_source/goods_icons/kit/<good>/` | 2048 px master in the flat style (Coal Gas also has the stepped one), build metrics |
 | `art_source/goods_icons/ai/` | The AI icons, latest version of each, with `manifest.json`, the prompt record and the style references |
 
-Nothing in the game loads these yet. `scripts/good_icons.gd` still draws its vector placeholders;
-wiring `assets/goods/` into it is separate work.
+The game uses `scripts/good_icons.gd` to load and cache installed icons. Missing icons use
+vector silhouettes. For starting cargo, `WorldView` also uses the cached textures as camera-facing
+sprites in settlers’ hands and in dropped piles. Wood and empty bottles keep their existing models.
+
+| Game good | Existing artwork |
+| --- | --- |
+| Metal Scrap (`scrap`) | `assets/goods/scrap.png` |
+| Blunt Weapons | `art_source/goods_icons/ai/melee_weapons.png` |
+| Leather | `art_source/goods_icons/ai/leather.png` |
+| Plastic | `art_source/goods_icons/ai/salvaged_plastic.png` |
+| Medicine | `art_source/goods_icons/ai/antibiotics.png` |
+
+The four source illustrations are copied unchanged to `assets/goods/<good>.png` under their starting
+goods IDs. Shared artwork does not merge inventories, recipes or grades.
 
 ## Running it
 

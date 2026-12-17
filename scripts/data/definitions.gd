@@ -48,7 +48,7 @@ static var KNOWLEDGE_DOMAINS: Dictionary = {}
 const RESOURCE_TYPES: Dictionary = {
 	"wood": {"name": "Trees", "color": Color("42664b")},
 	"coal": {"name": "Bog coal", "color": Color("4a4844")},
-	"scrap": {"name": "Scrap iron", "color": Color("9a6550")},
+	"scrap": {"name": "Metal Scrap", "color": Color("9a6550")},
 	"broken_glass": {"name": "Broken glass", "color": Color("96c1bf")},
 	"clay": {"name": "Clay bank", "color": Color("b99165")},
 	"berries": {"name": "Wild berries", "color": Color("a56379")},

@@ -31,11 +31,11 @@ old buildings and the scenario bridge start completed, not as new sites.
 | Every steelworks module (six modules) | 10 Bricks + 10 Iron + 10 Concrete each |
 | Tent | 5 Plastic + 5 Leather |
 | Latrine | 5 Wood |
-| Water Pump | 10 Wood + 5 Bricks + 5 Scrap |
+| Water Pump | 10 Wood + 5 Bricks + 5 Metal Scrap |
 | Digsite | 10 Wood |
 | Storage | 10 Wood |
-| Spike Pit G1 | 5 Wood + 2 Scrap |
-| Minefield G2 | 10 Scrap + 5 Iron |
+| Spike Pit G1 | 5 Wood + 2 Metal Scrap |
+| Minefield G2 | 10 Metal Scrap + 5 Iron |
 | Armoury | 5 Bricks + 5 Iron + 5 Wood |
 | Watchtower | 10 Wood |
 | Campfire | 5 Wood |
@@ -62,14 +62,14 @@ each and two begin with empty hands. No additional resources are hidden in stock
 | --- | ---: |
 | Wood | 20 |
 | Blunt Weapons G1 | 5 |
-| Scrap | 20 |
+| Metal Scrap | 20 |
 | Plastic | 20 |
 | Leather | 10 |
 | Bottles | 5 |
 | Medicine | 10 |
 
-These are cargo, not automatically equipped weapons/bottles. Starting Scrap can
-be transported even before scrap extraction is unlocked; this does not unlock
+These are cargo, not automatically equipped weapons/bottles. Starting Metal Scrap can
+be transported even before metal scrap extraction is unlocked; this does not unlock
 mining. Normal and cheat pickups now take up to five. The top bar shows a carried
 items/capacity total, and All resources includes the individual cargo goods.
 
@@ -88,7 +88,7 @@ refuel from stock near Storage/Workshop; no free fuel is granted.
 
 The broken pickup cannot be repaired, driven or used as storage. Use its Salvage
 button, or secondary-click it with a selected settler. On arrival the settler
-dismantles it into one 30-Scrap ground pile (no tool/skill requirement or additional
+dismantles it into one pile of 30 Metal Scrap (no tool/skill requirement or additional
 timed salvage task). The pile must be picked up/transported. The wreck disappears,
 and save/load never respawns it. Existing saves do not receive new arrival trucks.
 

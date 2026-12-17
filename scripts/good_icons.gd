@@ -104,6 +104,7 @@ static func installed(good: String) -> Texture2D:
 	if image==null or image.is_empty(): return texture # headless runs have no pixels to scale
 	if image.is_compressed(): image.decompress()
 	image.resize(INSTALLED_SIZE,INSTALLED_SIZE,Image.INTERPOLATE_LANCZOS)
+	image.generate_mipmaps() # The same textures also appear on small world sprites.
 	return ImageTexture.create_from_image(image)
 static func icon(good: String) -> Texture2D:
 	if cache.has(good): return cache[good]

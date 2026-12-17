@@ -23,6 +23,10 @@ const WaterLook=preload("res://scripts/water_look.gd")
 var water_lighting_revision:int=-1
 var selected_access_building:int=-1
 const MapLayer = preload("res://scenes/map_layer.tscn")
+const Icons = preload("res://scripts/good_icons.gd")
+# These existing goods illustrations replace the generic grey load. Wood
+# and empty bottles already have dedicated meshes.
+const CARGO_SPRITES := ["blunt_weapons","scrap","plastic","leather","medicine"]
 const TreeFactory = preload("res://scripts/tree_factory.gd")
 const CanopyMap = preload("res://scripts/canopy_map.gd")
 const CloudShade = preload("res://scripts/cloud_shade.gd")
@@ -206,7 +210,19 @@ func _is_food(good: String) -> bool:
 	return Definitions.GOODS.has(good) and "food" in DataSchema.array(Definitions.GOODS[good].get("tags"))
 
 func _goods_visual(parent: Node3D, good: String, amount: int, scale_factor: float = 1.0) -> void:
-	if good == "wood":
+	if good in CARGO_SPRITES:
+		var sprite:=Sprite3D.new()
+		sprite.name="CargoSprite"
+		sprite.texture=Icons.icon(good)
+		var side:=scale_factor*(0.58+0.04*mini(amount,SettlerData.CARRY_CAPACITY))
+		sprite.pixel_size=side/sprite.texture.get_width()
+		sprite.position.y=side*0.5
+		sprite.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+		sprite.shaded=true
+		sprite.alpha_cut=SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS
+		sprite.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		parent.add_child(sprite)
+	elif good == "wood":
 		for i in range(mini(3, amount)):
 			var log = cylinder(parent, 0.09 * scale_factor, 0.62 * scale_factor, Vector3(0, i * 0.15, 0), Color("714a2d"))
 			log.rotation.z = PI * 0.5
@@ -288,6 +304,12 @@ func _add_ground_goods(pile: Dictionary) -> void:
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.font_size = 24
 	label.pixel_size = 0.022
+	if pile.good in CARGO_SPRITES:
+		# Keep the caption above the billboard at any camera tilt.
+		label.text="%s\nG%d × %d"%[Definitions.GOODS[pile.good].name,int(pile.get("grade",1)),int(pile.quantity)]
+		label.pixel_size=0.008
+		label.position.y=node.get_node("CargoSprite").position.y
+		label.offset.y=label.position.y/label.pixel_size+36
 	label.modulate = Color("fff0cc")
 	node.add_child(label)
 	ground_good_nodes[pile.id] = node

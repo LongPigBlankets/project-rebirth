@@ -9,10 +9,17 @@ func run() -> void:
 	var w: WorldState=app.simulation._world; w.needs_enabled=false
 	app.view.update_people()
 	expect(app.view.frontier_view.cart_nodes.size()==2,"Two pickup models rendered beside founders")
+	var pickup:Dictionary=w.frontier.carts.filter(func(c): return not c.broken)[0]
+	pickup.cargo={"scrap":5}
+	app.simulation.publish()
+	app._sync_snapshot()
+	app._select("cart",pickup.id)
+	expect(app.live_details.text.contains("Metal Scrap G1 × 5"),"Pickup cargo uses the catalogue name")
+	pickup.cargo.clear()
 	var wreck: Dictionary=w.frontier.carts.filter(func(c): return c.broken)[0]
 	app._select("cart",wreck.id)
 	expect(app.inspector.get_node_or_null("SalvageWorker")!=null,"Wreck offers salvage worker control")
-	expect(app.live_details.text.contains("30 Scrap"),"Wreck shows salvage yield")
+	expect(app.live_details.text.contains("30 Metal Scrap"),"Wreck shows salvage yield")
 	var result: Dictionary=app._command("place_building",{"kind":"tent","tile":Vector2i(40,40)})
 	expect(result.ok,"Paid tent site is placeable")
 	var b: BuildingData=w.get_building(result.id)

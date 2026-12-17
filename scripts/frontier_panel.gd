@@ -16,9 +16,9 @@ static func show_panel(ui,kind: String,id: int) -> void:
 				if s.cart_id>=0: continue
 				picker.add_item(s.display_name); picker.set_item_metadata(picker.item_count-1,s.id)
 			ui.inspector.add_child(picker)
-			ui._button(ui.inspector,"Salvage for 30 Scrap",func():
+			ui._button(ui.inspector,"Salvage for 30 Metal Scrap",func():
 				if picker.selected>=0: ui.message(ui._command("cart_salvage",{"cart":id,"settler":int(picker.get_item_metadata(picker.selected))}).message))
-			ui._hint(ui.inspector,"Cannot be repaired, driven or refuelled. A settler dismantles it on arrival; 30 Scrap is left as a pickup pile. No tool required.")
+			ui._hint(ui.inspector,"Cannot be repaired, driven or refuelled. A settler dismantles it on arrival; 30 Metal Scrap is left as a pickup pile. No tool required.")
 			refresh(ui,kind,id); return
 		if int(cart.driver)<0:
 			var picker=OptionButton.new()
@@ -59,12 +59,16 @@ static func show_panel(ui,kind: String,id: int) -> void:
 static func refresh(ui,kind: String,id: int) -> void:
 	if kind=="cart":
 		var cart: Dictionary=ui.state.Carts.get_cart(ui.state,id)
-		if cart.is_empty(): ui.live_details.text="Salvaged · 30 Scrap left for collection"; return
-		if cart.get("broken",false): ui.live_details.text="Broken pickup · scrap only\nSalvage yield: 30 Scrap"; return
+		if cart.is_empty(): ui.live_details.text="Salvaged · 30 Metal Scrap left for collection"; return
+		if cart.get("broken",false): ui.live_details.text="Broken pickup · salvage only\nSalvage yield: 30 Metal Scrap"; return
 		var driver: String="Unassigned"
 		for s in ui.state.settlers:
 			if s.id==int(cart.driver): driver=s.display_name+" · "+s.activity
-		ui.live_details.text="%s\nCargo %d / 50\n%s\nMode: %s\nDriving speed: 0.30m / game-second\nFuel range: %.0fm · 1 Fuel / km"%[driver,ui.state.Carts.count(cart),str(cart.cargo),cart.mode,DataSchema.number(cart.get("fuel_metres"))]
+		var contents:=PackedStringArray()
+		for token in cart.cargo:
+			var good:String=ui.state.Inventory.good(token)
+			contents.append("%s G%d × %d"%[Definitions.GOODS[good].name,ui.state.Inventory.grade(token),cart.cargo[token]])
+		ui.live_details.text="%s\nCargo %d / 50\n%s\nMode: %s\nDriving speed: 0.30m / game-second\nFuel range: %.0fm · 1 Fuel / km"%[driver,ui.state.Carts.count(cart),"\n".join(contents),cart.mode,DataSchema.number(cart.get("fuel_metres"))]
 	elif kind=="ruin" and ui.inspector.has_node("ShopInventory"):
 		ui.inspector.get_node("ShopInventory").refresh()
 	elif kind=="ruin":

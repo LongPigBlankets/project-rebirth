@@ -188,7 +188,7 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 			if s!=null: ok=_world.frontier.recover_ruin(_world,s,int(a.get("ruin",0)),str(a.get("section","")))
 		"cart_salvage":
 			if s!=null and not cart.is_empty(): ok=_world.Carts.assign_salvage(_world,cart,s)
-			message="Walking to dismantle the broken pickup for 30 Scrap." if ok else "This vehicle cannot be salvaged, or the settler cannot reach it."
+			message="Walking to dismantle the broken pickup for 30 Metal Scrap." if ok else "This vehicle cannot be salvaged, or the settler cannot reach it."
 		"cart_driver":
 			if s!=null and not cart.is_empty(): ok=_world.Carts.assign_driver(_world,cart,s)
 		"cart_deliver":

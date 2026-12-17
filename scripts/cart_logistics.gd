@@ -150,7 +150,7 @@ static func tick(world) -> void:
 		world.GoodsAccounting.record(world,"scrap",30,0)
 		world.frontier.carts.erase(wreck)
 		world.assign(s,"Idle")
-		s.activity="Salvaged broken pickup · collect 30 Scrap"
+		s.activity="Salvaged broken pickup · collect 30 Metal Scrap"
 		DebugLog.write("INFO","pickup_salvaged",{"settler":s.id,"scrap":30},world.elapsed)
 	for s in world.settlers:
 		if s.job!="DeliverCart" or not s.need_task.is_empty(): continue

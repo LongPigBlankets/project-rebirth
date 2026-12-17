@@ -55,7 +55,7 @@
   },
   {
     "dependencies": [],
-    "effect": "Recover scrap and broken glass with an equipped Basic Tool.",
+    "effect": "Recover Metal Scrap and broken glass with an equipped Basic Tool.",
     "good": "tools_produced",
     "id": "digging_mining",
     "name": "Digging and Mining",
@@ -77,10 +77,10 @@
   },
   {
     "dependencies": [],
-    "effect": "Kiln: 3 scrap \u2192 1 Iron + 1 Waste Metal.",
+    "effect": "Kiln: 3 Metal Scrap \u2192 1 Iron + 1 Waste Metal.",
     "good": "kiln_seconds",
     "id": "scrap_smelting",
-    "name": "Basic scrap smelting",
+    "name": "Basic metal scrap smelting",
     "required": 259200,
     "task": "Run kilns for 3 cumulative days (seconds)",
     "unlocks": "smelt_scrap"

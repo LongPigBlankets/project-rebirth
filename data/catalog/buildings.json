@@ -56,7 +56,7 @@
       "armour_scrap"
     ],
     "color": "64685d",
-    "description": "Rudimentary Workshop: repair Broken Tools or craft Tools G1 from Scrap; use Iron/Steel G1 for Tools G2, or Iron/Steel G2+ for Tools G3. Also bottles, parts and engine inspection.",
+    "description": "Rudimentary Workshop: repair Broken Tools or craft Tools G1 from Metal Scrap; use Iron/Steel G1 for Tools G2, or Iron/Steel G2+ for Tools G3. Also bottles, parts and engine inspection.",
     "footprint": [
       4,
       4
@@ -294,7 +294,7 @@
       "refine_iron"
     ],
     "color": "855447",
-    "description": "Long blast-furnace-style plant with an inclined enclosed lift, capped shaft and exhaust return to its single east Ventilation dock. Costs 15 bricks. Unlock: run kilns for 5 combined days. Melt scrap or hematite. Metallurgists can preheat and cast hematite; molten output stays inside the furnace. Airflow is reported; current recipe rates are unchanged.",
+    "description": "Long blast-furnace-style plant with an inclined enclosed lift, capped shaft and exhaust return to its single east Ventilation dock. Costs 15 bricks. Unlock: run kilns for 5 combined days. Melt Metal Scrap or hematite. Metallurgists can preheat and cast hematite; molten output stays inside the furnace. Airflow is reported; current recipe rates are unchanged.",
     "footprint": [
       6,
       3

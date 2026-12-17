@@ -1747,7 +1747,10 @@ func _refresh_settler_facts(s) -> void:
 	f.warmth.text = "%.1f/12 h" % (s.warmth_seconds / Definitions.SECONDS_PER_HOUR)
 	f.warmth.tooltip_text = "Warm today %.1f / 12 h" % (s.warmth_seconds / Definitions.SECONDS_PER_HOUR)
 	f.carry.text = "%d/%d" % [s.carried_amount, s.cargo_capacity()]
-	f.carry.tooltip_text = "Carrying %d / %d · tool %s" % [s.carried_amount, s.cargo_capacity(), "G%d" % s.tool_grade if s.basic_tool else "none"]
+	var loaded:bool=s.carried_amount>0 and not s.carried_good.is_empty()
+	f.carry.icon=Icons.icon(s.carried_good) if loaded else HudIcons.icon("resources")
+	var cargo:=Icons.name_of(s.carried_good)+" G%d"%s.carried_grade if loaded else "Empty"
+	f.carry.tooltip_text = "%s · Carrying %d / %d · tool %s" % [cargo, s.carried_amount, s.cargo_capacity(), "G%d" % s.tool_grade if s.basic_tool else "none"]
 	f.work.text = "%.0f%%" % (s.working_speed * 100)
 	f.work.tooltip_text = "Work speed %.0f%% · worked %.1f h in the preceding week" % [s.working_speed * 100, s.work_hours(state.elapsed)]
 	var skill_system = preload("res://scripts/skill_progression.gd")

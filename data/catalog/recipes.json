@@ -439,7 +439,7 @@
     "labour_profile": {
       "general": 1
     },
-    "name": "Smelt Scrap",
+    "name": "Smelt Metal Scrap",
     "produces": [
       {
         "good": "iron",
@@ -713,7 +713,7 @@
     "labour_profile": {
       "general": 1
     },
-    "name": "Remelt Scrap into Cast Iron",
+    "name": "Remelt Metal Scrap into Cast Iron",
     "produces": [
       {
         "good": "iron",
@@ -836,7 +836,7 @@
   },
   {
     "id": "scrap_tools",
-    "name": "Tools G1 from Scrap",
+    "name": "Tools G1 from Metal Scrap",
     "building_type": "workshop",
     "consumes": [
       {
@@ -1728,7 +1728,7 @@
   },
   {
     "id": "blunt_from_scrap",
-    "name": "Blunt Weapons G1 from Scrap",
+    "name": "Blunt Weapons G1 from Metal Scrap",
     "building_type": "workshop",
     "consumes": [
       {
