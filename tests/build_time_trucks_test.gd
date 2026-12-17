@@ -42,10 +42,12 @@ func check_cargo_rules() -> void:
 		truck.cargo={"wire":1,"wood":1}
 		expect(w.Carts.load_cargo(truck,"wood",2)==0 and w.Carts.count(truck)==2,"Preserve legacy mixed loads for unloading")
 		truck.cargo={"wire":0}
-		expect(w.Carts.load_cargo(truck,"wood",60)==50,"Zero balances do not lock the bed")
+		var limit:=60 if kind=="pickup" else 200
+		expect(w.Carts.capacity(truck)==limit and w.Carts.load_cargo(truck,"wood",250)==limit,"Fill "+kind+" to its limit despite zero balances")
+		expect(w.Carts.load_cargo(truck,"wood",1)==0,"No overfill on "+kind)
 		truck.mode="manual"
 	var cart:=w.Carts.create(w,tile)
-	expect(w.Carts.load_cargo(cart,"wood",20)==20 and w.Carts.load_cargo(cart,"wire",30)==30,"Motorised cart can still mix goods")
+	expect(w.Carts.capacity(cart)==20 and w.Carts.load_cargo(cart,"wood",12)==12 and w.Carts.load_cargo(cart,"wire",30)==8,"Motorised cart can still mix goods")
 
 func _init() -> void:
 	check_cargo_rules()
@@ -114,19 +116,21 @@ func _init() -> void:
 	fueler.position+=Vector3(5,0,0); w.advance(60)
 	expect(s.position.distance_to(start)>1 and truck.fuel_metres<1000,"Fuelled pickup actually drives")
 	expect(is_equal_approx(truck.distance_driven,1000-truck.fuel_metres),"Fuel consumed by metres driven")
-	truck.cargo={"wood":50}; w.Carts.tick(w); expect(truck.mode=="unload","Full pickup automatically seeks storage")
+	truck.cargo={"wood":60}; w.Carts.tick(w); expect(truck.mode=="unload","Full pickup automatically seeks storage")
 	w.Carts.release(w,truck); expect(s.cart_id<0 and truck.driver<0,"Release settler unlinks pickup driver")
 	w.save_to("/private/tmp/rebirth-pickup-save.json"); loaded=WorldState.load_from("/private/tmp/rebirth-pickup-save.json")
 	expect(loaded.frontier.carts.size()==1 and loaded.frontier.carts[0].vehicle_kind=="pickup" and not loaded.frontier.carts[0].broken,"Truck save/load does not respawn salvaged wreck")
-	expect(loaded.frontier.carts[0].cargo.wood==50 and is_equal_approx(loaded.frontier.carts[0].fuel_metres,truck.fuel_metres),"Truck cargo and remaining fuel persist")
+	expect(loaded.frontier.carts[0].cargo.wood==60 and is_equal_approx(loaded.frontier.carts[0].fuel_metres,truck.fuel_metres),"Truck cargo and remaining fuel persist")
 	var session := SimulationSession.new(loaded)
 	var spawn := session.submit("cheat", {"command": "spawn lorry"})
 	expect(spawn.ok and session.snapshot.frontier.carts.size() == 2, "Terminal spawns a lorry in the settlement")
 	if spawn.ok:
 		var lorry: Dictionary = session.snapshot.frontier.carts.back()
+		expect(loaded.Carts.load_cargo(loaded.frontier.carts.back(),"wire",200)==200,"Load a full lorry")
 		var save_path := "/private/tmp/rebirth-lorry-%d.json" % OS.get_process_id()
 		expect(lorry.vehicle_kind == "lorry" and session.save_to(save_path) == OK and session.load_from(save_path), "Lorry can be saved and loaded")
 		lorry = session.snapshot.frontier.carts.back()
+		expect(lorry.cargo=={"wire":200},"All 200 units survive save and reload")
 		expect(lorry.vehicle_kind == "lorry" and w.Carts.display_name(lorry) == "Lorry", "Lorry keeps its model kind after a save round trip")
 		if FileAccess.file_exists(save_path): DirAccess.remove_absolute(save_path)
 	print("BUILD_TIME_TRUCKS_TEST: %d checks, %d failures"%[checks,failures]); quit(1 if failures else 0)

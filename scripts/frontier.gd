@@ -4,6 +4,7 @@ const PATCH:=Rect2(Vector2(138,100),Vector2(10,10))
 const PATCH_TILES:=Rect2i(69,50,5,5)
 const RUIN:=Vector2i(-24,93)
 # Stable save and selection IDs. Zero retains the original garage and research flag.
+const Carts := preload("res://scripts/cart_logistics.gd")
 const Shop := preload("res://scripts/machine_shop.gd")
 const Mill := preload("res://scripts/textile_mill.gd")
 const Factory := preload("res://scripts/factory_salvage.gd")
@@ -491,7 +492,12 @@ func restore(value: Variant) -> void:
 		var mode:=DataSchema.string_value(entry.get("mode"),"manual")
 		if mode not in ["site","manual","unload","substation"]: mode="manual"
 		var cargo: Dictionary={}
-		var capacity:=50
+		var capacity:=Carts.capacity(entry)
+		# Preserve valid loads from when motorised carts held 50 units.
+		# Normal loading stays blocked until the cart is below its new limit.
+		if entry.get("vehicle_kind","cart")=="cart":
+			var saved_count:=Carts.count(entry)
+			if saved_count>capacity and saved_count<=50: capacity=saved_count
 		for good in DataSchema.dictionary(entry.get("cargo")):
 			if not Definitions.GOODS.has(preload("res://scripts/graded_inventory.gd").good(good)): continue
 			var amount:=clampi(int(DataSchema.number(entry.cargo[good])),0,capacity)

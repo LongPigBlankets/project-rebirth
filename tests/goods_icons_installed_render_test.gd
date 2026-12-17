@@ -191,9 +191,9 @@ func check_vehicles(w:WorldState) -> void:
 			s.position=Vector3(100.9,0,84.2)
 			app.view.people_nodes[s.id].rotation.y=PI+0.65
 			break
-	w.Carts.load_cargo(pickup,"scrap",50)
-	w.Carts.load_cargo(lorry,"scrap@2",10)
-	w.Carts.load_cargo(lorry,"scrap",15)
+	w.Carts.load_cargo(pickup,"scrap",60)
+	w.Carts.load_cargo(lorry,"scrap@2",40)
+	w.Carts.load_cargo(lorry,"scrap",60)
 	sync_cargo()
 	var vehicles:Dictionary=app.view.frontier_view.cart_nodes
 	var small:Node3D=vehicles[pickup.id]
@@ -219,7 +219,7 @@ func check_vehicles(w:WorldState) -> void:
 			s.carried_good="leather"
 			break
 	pickup.cargo.clear()
-	w.Carts.load_cargo(pickup,"leather",50)
+	w.Carts.load_cargo(pickup,"leather",60)
 	sync_cargo()
 	for item in small.get_node("Cargo").get_children(): check_item(item,"leather")
 	app.camera_target=Vector3(99.5,0,84.1)

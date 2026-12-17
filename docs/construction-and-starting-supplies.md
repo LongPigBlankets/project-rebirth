@@ -80,7 +80,7 @@ only. Medicine is stored for future use; healing does not consume it yet.
 
 New games place two pickups immediately beside the founders. The intact pickup
 starts with no fuel or cargo and uses the motorised-cart system: one linked driver,
-50-item cargo limit, 0.30m/game-second (5× ordinary movement), terrain restrictions,
+60 units of one good per load, 0.30m/game-second (5× ordinary movement), terrain restrictions,
 one Fuel per kilometre, automatic unloading at reachable Storage when full, then
 returning to its assigned site. Nearby workers can deliver to it. Its panel provides
 Assign driver, Release settler and Unload controls. Deliver fuel with a settler, or

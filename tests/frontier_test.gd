@@ -174,15 +174,15 @@ func _test_cart() -> void:
 	var hauler:=person(w,101,Definitions.world_tile(s.position)+Vector2i(1,0))
 	hauler.carried_good="wood"
 	hauler.carried_amount=3
-	cart.cargo.wood=49
+	cart.cargo.wood=19
 	var target:=w.Carts.delivery_target(w,hauler)
 	w.Carts.deposit(w,hauler,target)
-	expect(w.Carts.count(cart)==50 and hauler.carried_amount==2,"Cart capacity is exactly fifty; excess stays with hauler")
+	expect(w.Carts.count(cart)==20 and hauler.carried_amount==2,"Cart capacity is exactly twenty; excess stays with hauler")
 	w.Carts.tick(w)
 	expect(cart.mode=="unload","Full cart automatically returns to Storage")
 	var total: float=w.stock.wood
 	w.advance(3600)
-	expect(w.stock.wood==total+50 and w.Carts.count(cart)==2 and hauler.carried_amount==0 and cart.mode=="site","Cart unloads fifty once, returns and receives remaining two from hauler")
+	expect(w.stock.wood==total+20 and w.Carts.count(cart)==2 and hauler.carried_amount==0 and cart.mode=="site","Cart unloads twenty once, returns and receives remaining two from hauler")
 	w.save_to("/private/tmp/rebirth-cart-save.json")
 	var loaded:=WorldState.load_from("/private/tmp/rebirth-cart-save.json")
 	expect(loaded.frontier.carts.size()==1 and is_equal_approx(loaded.frontier.carts[0].fuel_metres,cart.fuel_metres),"Cart cargo, driver and fractional fuel range persist")
@@ -191,7 +191,7 @@ func _test_cart() -> void:
 	s.path.clear()
 	cart.position=[s.position.x,0,s.position.z]
 	cart.fuel_metres=0
-	cart.cargo={"wood":50}
+	cart.cargo={"wood":20}
 	w.Carts.order(w,cart,Vector2i(45,40),true)
 	var stopped:=s.position
 	w.Movement.advance(w,60)
@@ -202,11 +202,16 @@ func _test_cart() -> void:
 	w.Carts.assign_delivery(w,cart,hauler)
 	hauler.path.clear()
 	w.Carts.tick(w)
-	expect(cart.fuel_metres==1000 and hauler.carried_amount==0 and w.Carts.count(cart)==50,"Fuel delivery restarts even a full stranded cart without overfilling cargo")
+	expect(cart.fuel_metres==1000 and hauler.carried_amount==0 and w.Carts.count(cart)==20,"Fuel delivery restarts even a full stranded cart without overfilling cargo")
 	w.Needs.interrupt(w,s,"water")
 	expect(not s.driving and s.cart_id==cart.id,"Needs break parks cart without releasing its driver")
 	w.Needs.resume(w,s)
 	expect(s.job=="Cart" and s.cart_id==cart.id,"Driver returns to linked cart after needs break")
 	var empty:=w.Frontier.new()
 	empty.restore({"depths":[null],"carts":[null,{"id":1,"position":null,"cargo":{"wood":90,"fuels":null},"fuel_metres":null}]})
-	expect(empty.depths[0]==0 and w.Carts.count(empty.carts[0])==50 and empty.carts[0].fuel_metres==0,"Optional frontier fields are null-safe and cargo clamps to fifty")
+	expect(empty.depths[0]==0 and w.Carts.count(empty.carts[0])==20 and empty.carts[0].fuel_metres==0,"Optional frontier fields are null-safe and cargo clamps to twenty")
+	empty.restore({"carts":[{"id":1,"vehicle_kind":"cart","cargo":{"wood":30,"wire@2":20}}]})
+	var old_cart:Dictionary=empty.carts[0]
+	expect(w.Carts.count(old_cart)==50 and w.Carts.load_cargo(old_cart,"wood",1)==0,"Legacy cart keeps cargo without accepting extra units")
+	old_cart.cargo.clear()
+	expect(w.Carts.load_cargo(old_cart,"wood",50)==20,"Legacy cart uses new limit after unloading")

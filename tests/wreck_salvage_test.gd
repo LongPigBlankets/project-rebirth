@@ -53,10 +53,10 @@ func run() -> void:
 	var taken:int=session.submit("factory_collect",hand).amount
 	check(taken>0 and survivor.carried_good=="wire","Recover wire by hand")
 	check(Factory.total(Factory.available(lorry,w.frontier))==46-taken,"Hand load deducted")
-	cart.cargo.wood=45
+	cart.cargo.wood=55
 	check(not session.submit("factory_collect",load_args).ok,"Cannot mix salvage into wood")
 	check(Factory.total(Factory.available(lorry,w.frontier))==46-taken,"Incompatible loading preserves stock")
-	cart.cargo={"scrap":45}
+	cart.cargo={"scrap":55}
 	check(session.submit("factory_collect",load_args).amount==5,"Partial load limited by capacity")
 	check(not session.submit("factory_collect",load_args).ok,"Full pickup cannot load again")
 	check(not w.walkable(lorry.area.position),"Partial wreck blocks lane")
@@ -66,7 +66,7 @@ func run() -> void:
 	check(Definitions.world_tile(w.Carts.position(cart))==lorry.dock,"Vehicle remains beside wreck")
 	check(Factory.total(Factory.available(lorry,w.frontier))==41-taken,"Partial stock survives")
 	check(Factory.total(Factory.available(Frontier.RUINS[67],w.frontier))==46,"Other lorry independent")
-	check(w.Carts.count(cart)==50,"Cargo survives reload")
+	check(w.Carts.count(cart)==60,"Cargo survives reload")
 	w.Carts.tick(w)
 	for i in 80:
 		w.Movement.advance(w,30.)
@@ -99,7 +99,7 @@ func run() -> void:
 		w.Carts.tick(w)
 		if Factory.parked(lorry,w,cart): break
 	for good in lorry.stock.vehicle:
-		check(w.stock[good]==lorry.stock.vehicle[good]-(taken if good=="wire" else 0)+(45 if good=="scrap" else 0),"Delivered "+good)
+		check(w.stock[good]==lorry.stock.vehicle[good]-(taken if good=="wire" else 0)+(55 if good=="scrap" else 0),"Delivered "+good)
 	var restored:=Frontier.new()
 	restored.restore({})
 	var amounts:={"car":9,"pickup":19,"lorry":46}

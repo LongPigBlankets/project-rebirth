@@ -17,8 +17,11 @@ static func count(cart: Dictionary) -> int:
 	for amount in DataSchema.dictionary(cart.get("cargo")).values(): total+=int(DataSchema.number(amount))
 	return total
 
-static func capacity(_cart: Dictionary) -> int:
-	return 50
+static func capacity(cart: Dictionary) -> int:
+	match cart.get("vehicle_kind"):
+		"pickup": return 60
+		"lorry": return 200
+		_: return 20
 
 static func single_good(cart: Dictionary) -> bool:
 	return cart.get("vehicle_kind") in ["pickup","lorry"]

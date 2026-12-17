@@ -149,12 +149,12 @@ func run():
 	for good in Station.BILL:
 		var left:=Station.missing(st,good)
 		while left>0:
-			cart.cargo={good:mini(50,left+1)}
+			cart.cargo={good:mini(w.Carts.capacity(cart),left+1)}
 			var used:=Station.transfer(w,cart)
-			check(used==mini(50,left),"Capped delivery "+good)
+			check(used==mini(w.Carts.capacity(cart),left),"Capped delivery "+good)
 			if used<=0: break
 			left-=used
-		check(cart.cargo.get(good,0)==(0 if Station.BILL[good]==50 else 1),"Extra stock remains "+good)
+		check(cart.cargo.get(good,0)==1,"Extra stock remains "+good)
 	check(Station.ready(st),"All materials on site")
 	# A save from before the clearance requirement can have a crew already assigned.
 	var cleared_lorry:Dictionary=st.lorry
@@ -200,7 +200,8 @@ func run():
 	check(not Station.start_repair(blocked).ok and Station.restore(blocked).seconds==0,"No claim or saved progress with lorry present")
 	check(not Station.cleared(Station.restore({"delivered":Station.BILL})),"Unstarted legacy repairs require clearance")
 	legacy_yard()
-	round_trips()
+	round_trips("pickup",8)
+	round_trips("lorry",6)
 	storage_trip()
 	print("SUBSTATION_TEST ",checks," checks, ",failures," failures")
 	quit(1 if failures else 0)
@@ -261,18 +262,18 @@ func travel(w:WorldState,cart:Dictionary,tile:Vector2i) -> bool:
 		if w.Carts.position(cart).distance_to(Definitions.tile_center(tile))<.3 and cart.mode!="substation": return true
 	return false
 
-func round_trips():
+func round_trips(kind:String,trips:int):
 	var w:=WorldState.new()
 	w.create_map(812)
 	w.needs_enabled=false
 	var session:=SimulationSession.new(w)
 	var works:Dictionary=w.Frontier.FACTORIES[34]
 	var driver:=w.settlers[7]
-	var origin:Vector2i=w.Frontier.Factory.dock(works,{"vehicle_kind":"pickup"})
-	var cart:=w.Carts.create(w,origin,"pickup")
+	var origin:Vector2i=w.Frontier.Factory.dock(works,{"vehicle_kind":kind})
+	var cart:=w.Carts.create(w,origin,kind)
 	driver.position=Definitions.tile_center(origin)
 	cart.fuel_metres=1000.0
-	check(w.Carts.assign_driver(w,cart,driver),"Assign pickup at assembly plant")
+	check(w.Carts.assign_driver(w,cart,driver),"Assign "+kind+" at assembly plant")
 	driver.driving=true
 	driver.path.clear()
 	var order:={"ruin":34,"cart":cart.id}
@@ -280,19 +281,19 @@ func round_trips():
 	var initial:=w.Frontier.Factory.total(w.frontier.store_34_stock)
 	w.frontier.store_34_surveyed.append("electrical_stores")
 	w.frontier.store_34_surveyed.append("conveyor_hall")
-	for trip in 9:
+	for trip in trips:
 		var sent:=session.submit("station_salvage",order)
 		check(sent.ok,"Dispatch %d %s"%[trip,sent.message])
 		if not sent.ok: return
-		check(cart.cargo.size()==1 and w.Carts.count(cart)<=50,"One repair part per run %d"%trip)
+		check(cart.cargo.size()==1 and w.Carts.count(cart)<=w.Carts.capacity(cart),"One repair part per run %d"%trip)
 		check(travel(w,cart,Station.dock(w.frontier.station)),"Real drive to station %d"%trip)
 		check(w.Carts.count(cart)==0,"No unrelated stock loaded")
-		if trip<8:
+		if trip+1<trips:
 			check(w.Carts.order(w,cart,origin,true),"Return trip")
 			check(travel(w,cart,origin),"Real drive back %d"%trip)
-	check(Station.ready(w.frontier.station),"Nine truckloads complete the bill")
+	check(Station.ready(w.frontier.station),"%d %s trips complete the bill"%[trips,kind])
 	check(initial-w.Frontier.Factory.total(w.frontier.store_34_stock)==300,"Exactly 300 deducted from works")
-	print("Nine supply runs ",cart.distance_driven," metres")
+	print(trips," ",kind," supply runs ",cart.distance_driven," metres")
 	check(cart.distance_driven>0 and cart.fuel_metres<1000,"Fuel is required on supply runs")
 
 
@@ -312,12 +313,12 @@ func storage_trip():
 	driver.path.clear()
 	driver.driving=true
 	w.stock.wire=43
-	w.stock["wire@2"]=12
+	w.stock["wire@2"]=22
 	w.stock.steel_parts=20
 	var session:=SimulationSession.new(w)
 	check(session.submit("station_vehicle",{"cart":cart.id}).ok,"Load directly at a Storage entrance")
 	check(w.stock.wire==0 and w.stock["wire@2"]==5 and w.stock.steel_parts==20,"Debit only loaded grades")
-	check(cart.cargo=={"wire":43,"wire@2":7},"Physical graded load")
+	check(cart.cargo=={"wire":43,"wire@2":17},"Physical graded load")
 	check(w.frontier.station.delivered.is_empty(),"Nothing credited before travel")
 	cart.cargo.clear()
 	check(session.submit("station_vehicle",{"cart":cart.id}).ok,"Dispatch a partial load from storage")

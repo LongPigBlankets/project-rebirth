@@ -199,8 +199,8 @@ buildings,Farm,5,Farm + specialist crops,,3,agriculture,not-started,,,,P4,Plus b
 buildings,Digester,1,Digester,,2,agriculture,not-started,,,,P4,
 buildings,Brewery / Distillery,1,Brewery,,2,agriculture,not-started,,,,P4,
 buildings,Smithy,1,Crude smithy / anvil,,1,manufacturing,not-started,,,,P4,Becomes Forge attachment on Workshop
-vehicles,Cart,1,Motorised cart (recovered),,2,civic,installed-placeholder,2.4x1.4 m,driver-snapped; 50 items; 1 fuel per km,Wheel_FL/FR/RL/RR; Cargo_*,P2,Boxes + cylinders today (frontier_view.gd)
-vehicles,Truck,2,Pickup truck (+ wreck variant),,3,civic,installed-placeholder,4.8x1.9 m,arrival vehicles,Wheel_*; Cargo_*; Wreck,P2,pickup_view.gd placeholder
+vehicles,Cart,1,Motorised cart (recovered),,2,civic,installed-placeholder,2.4x1.4 m,driver-snapped; 20 units; 1 fuel per km,Wheel_FL/FR/RL/RR; Cargo_*,P2,Boxes + cylinders today (frontier_view.gd)
+vehicles,Truck,2,Pickup truck (+ wreck variant),,3,civic,installed-placeholder,4.8x1.9 m,arrival vehicles; 60 units,Wheel_*; Cargo_*; Wreck,P2,pickup_view.gd placeholder
 vehicles,Truck,1,Recovered truck,,2,civic,not-started,,,,P4,
 vehicles,Truck,3,Large van,,4,civic,not-started,,,,P4,
 vehicles,Truck,4,Lorry,,4,civic,not-started,,,,P4,

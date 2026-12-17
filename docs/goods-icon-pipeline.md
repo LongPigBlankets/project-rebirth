@@ -76,7 +76,7 @@ used by the icon renderer and gives each model a single lit surface with vertex 
 | Solvent, Kerosene, Bottled Water, Ultrapure Water, Milk, Vinegar, Vegetable Oil, Carbonated Beverage, Beer, Wine | The existing liquid container builders |
 
 Loads fill pickups (2 × 4), flatbed lorries (4 × 22) and carts (2 × 2) from the cab back.
-Pickups and lorries accept one good per load across grades. Motorised carts can mix goods.
+Pickups hold 60 units and lorries hold 200. They accept one good per load across grades. Motorised carts hold 20 units and can mix goods.
 The visible share rounds to the nearest quarter of the live cargo capacity, with a minimum of one
 quarter for a nonempty supported load. Grades share a model except for diesel. The display leaves item counts and
 vehicle capacities unchanged.

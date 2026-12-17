@@ -11,6 +11,8 @@ func expect(value: bool, text: String) -> void:
 func _init() -> void:
 	var world := WorldState.new()
 	world.needs_enabled = false
+	var limit := world.Carts.capacity({"vehicle_kind":"cart"})
+	expect(preload("res://scripts/research.gd").TOPICS.motorised_cart.effect.contains("%d units" % limit), "Cart research shows the live carrying capacity")
 	var person := SettlerData.new()
 	person.position = Definitions.tile_center(Vector2i(20, 21))
 	world.settlers.append(person)
@@ -43,6 +45,6 @@ func _init() -> void:
 	var restored := WorldState.load_from("res://test-results/research.json")
 	expect(restored.research.unlocked("clay_digging") and restored.research.progress("wood") == 20, "Research progress survives reload")
 	expect(restored.settlers[0].carried_amount == 3 and restored.settlers[0].can_carry("coal"), "Researched carried material survives reload")
-	expect(restored.ground_goods[0].good == "clay", "Researched ground goods survive reload")
+	expect(restored.ground_goods.any(func(pile): return pile.good == "clay" and pile.cell == Vector2i(12, 15) and pile.quantity == 3), "Researched ground goods survive reload")
 	print("RESEARCH_TESTS: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)

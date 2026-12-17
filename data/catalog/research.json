@@ -1,7 +1,7 @@
 [
   {
     "dependencies": [],
-    "effect": "Workshop: convert a Car Engine into a 50-item motorised cart.",
+    "effect": "Convert a Car Engine into a motorised cart at the Workshop. It carries 20 units.",
     "good": "engines_inspected",
     "id": "motorised_cart",
     "name": "Motorised Cart",

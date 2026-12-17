@@ -11,12 +11,12 @@ func expect(ok: bool,label: String) -> void:
 func _init() -> void: run.call_deferred()
 
 func run() -> void:
-	expect(Cargo.load_plan({"water":50,"scrap":0},8,50).is_empty(),"Unrelated and spent cargo are skipped")
-	for pair in [[1,2],[18,2],[19,4],[31,4],[32,6],[43,6],[44,8],[50,8],[51,8]]:
-		expect(Cargo.load_plan({"scrap":pair[0]},8,50).size()==pair[1],"Quarter load for %d units"%pair[0])
+	expect(Cargo.load_plan({"water":60,"scrap":0},8,60).is_empty(),"Unrelated and spent cargo are skipped")
+	for pair in [[1,2],[22,2],[23,4],[37,4],[38,6],[52,6],[53,8],[60,8],[61,8]]:
+		expect(Cargo.load_plan({"scrap":pair[0]},8,60).size()==pair[1],"Quarter load for %d units"%pair[0])
 	var mixed:=Cargo.load_plan({"wood":5,"scrap":5,"scrap@2":10},8,20)
 	expect(mixed.count("wood")==2 and mixed.count("scrap")==6,"Grades share their proportional allocation")
-	expect(Cargo.load_plan({"wood":1,"plastic":2,"medicine":3},8,50)==["medicine","plastic"],"Largest loads take scarce slots")
+	expect(Cargo.load_plan({"wood":1,"plastic":2,"medicine":3},8,20)==["medicine","plastic"],"Largest loads take scarce slots")
 
 	for good in Cargo.MODELS:
 		expect(Definitions.GOODS.has(good),"Registered good: "+good)
@@ -33,7 +33,7 @@ func run() -> void:
 	expect(cans.get_child(0).get_child(0).scene_file_path==Cargo.STALE_DIESEL.resource_path,"G1 uses the stale can")
 	expect(cans.get_child(1).get_child(0).scene_file_path==Cargo.MODELS.diesel.resource_path,"Fresh diesel keeps its clean can")
 	for step in 4:
-		Cargo.update_vehicle(pickup,{"vehicle_kind":"pickup","cargo":{"slag":12*(step+1)}})
+		Cargo.update_vehicle(pickup,{"vehicle_kind":"pickup","cargo":{"slag":15*(step+1)}})
 		expect(pickup.get_node("Cargo").get_child(0).scene_file_path==Cargo.SLAG_LOADS[step].resource_path,"Slag heap matches fill level")
 	pickup.free()
 
@@ -61,7 +61,8 @@ func run() -> void:
 
 func check_bed(kind:String,slots:int,bed:Rect2,floor_y:float) -> void:
 	var vehicle:=Node3D.new()
-	var cart:={"vehicle_kind":kind,"cargo":{"scrap":50}}
+	var cart:={"vehicle_kind":kind,"cargo":{}}
+	cart.cargo.scrap=Cargo.Carts.capacity(cart)
 	Cargo.update_vehicle(vehicle,cart)
 	var crates:=vehicle.get_node("Cargo")
 	expect(crates.get_child_count()==slots,kind+" full bed")
@@ -73,7 +74,7 @@ func check_bed(kind:String,slots:int,bed:Rect2,floor_y:float) -> void:
 		expect(bed.encloses(area) and absf(p.y-floor_y)<0.005,kind+" within bed on deck")
 		for other in placed: expect(not other.intersects(area),kind+" loads stand clear of each other")
 		placed.append(area)
-	cart.cargo.scrap=49
+	cart.cargo.scrap-=1
 	Cargo.update_vehicle(vehicle,cart)
 	expect(vehicle.get_node("Cargo")==crates,kind+" keeps unchanged display")
 	cart.broken=true
