@@ -111,6 +111,7 @@ const SLAG_LOADS := [
 	preload("res://assets/goods/props/slag_fill75_lod0.glb"),
 	MODELS.slag,
 ]
+const Electrical := preload("res://scripts/electrical_loads.gd")
 const Freight := preload("res://scripts/goods_loads.gd")
 const Inventory := preload("res://scripts/graded_inventory.gd")
 const Carts := preload("res://scripts/cart_logistics.gd")
@@ -151,7 +152,7 @@ static func _add_logs(item: Node3D) -> void:
 		log_piece.rotation.z = PI/2
 		item.add_child(log_piece)
 
-static func create(good: String,grade: int = 1) -> Node3D:
+static func create(good: String,grade: int = 1,compact: bool = true) -> Node3D:
 	if good in BOXED: return FreightCrate.create(good)
 	var item := Node3D.new()
 	item.name = "LooseCargo"
@@ -162,6 +163,7 @@ static func create(good: String,grade: int = 1) -> Node3D:
 		var model := scene.instantiate() as Node3D
 		# The source slag heap covers an entire pickup bed.
 		if good == "slag": model.scale = Vector3.ONE*0.225
+		elif compact and good in Electrical.CARRY: model.scale *= Electrical.CARRY[good]
 		elif good in Freight.SHAPES: model.scale *= Freight.CARRY_SCALE[Freight.SHAPES[good]]
 		item.add_child(model)
 	elif good == "wood":
@@ -214,8 +216,16 @@ static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void
 	if good=="leather":
 		var back := -0.35 if count==3 else 0.0
 		spots = [Vector3(-0.37,0,back),Vector3(0.37,0,back),Vector3(0,0,0.35)]
+	var electrical := good in Electrical.LAYOUT
+	if electrical:
+		var step:float = Electrical.GROUND[good]
+		var z := -step*0.45 if count==3 else 0.0
+		spots = [Vector3(-step/2,0,z),Vector3(step/2,0,z),Vector3(0,0,step*0.55)]
 	for i in range(count):
-		var item := create(good,grade)
+		var item := create(good,grade,not electrical)
+		if electrical:
+			var seed_value := hash([good,Vector3i(parent.position.floor()),i])
+			Electrical.arrange(item.get_child(0),good,Vector2.ONE*Electrical.GROUND[good],seed_value)
 		if count > 1: item.position = spots[i]
 		if good == "scrap": item.rotation.y = -PI/4 + i*2.4
 		if good == "bottles":
@@ -306,20 +316,36 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 	if kind in ["pickup","lorry"] and first in Freight.SHAPES and plan.all(func(id): return Inventory.good(id)==first):
 		Freight.load_truck(load_root,kind,bed,first,MODELS[first],plan)
 		return
+	var vehicle_id:=int(cart.get("id",0))
+	if kind in ["pickup","lorry"] and first in Electrical.LAYOUT and plan.all(func(id): return Inventory.good(id)==first):
+		var quarter:=roundi(4.0*plan.size()/(bed.rows*bed.columns))
+		var spaces:=Electrical.truck_spaces(first,kind,quarter)
+		for i in spaces.size():
+			var item:=create(first,1,false)
+			var centre:=spaces[i].get_center()
+			item.position=Vector3(centre.x,bed.floor,centre.y)
+			Electrical.arrange(item.get_child(0),first,spaces[i].size,hash([first,vehicle_id,i]))
+			load_root.add_child(item)
+		return
 	var columns: int = bed.columns
 	for i in range(plan.size()):
-		var item := create(Inventory.good(plan[i]),Inventory.grade(plan[i]))
+		var token := plan[i]
+		var good := Inventory.good(token)
+		var item := create(good,Inventory.grade(token))
 		var x := (i%columns-(columns-1)*0.5)*0.55
 		if kind=="wheelbarrow":
 			item.scale*=.6
 			x*=.6
 		item.position = Vector3(x,bed.floor,bed.first+floori(float(i)/columns)*bed.spacing)
-		if plan[i] == "leather":
+		if good in Electrical.LAYOUT:
+			var model:Node3D=item.get_child(0)
+			Electrical.arrange(model,good,Vector2(0.54,0.50)/model.scale.x,hash([good,vehicle_id,i]))
+		if token == "leather":
 			# Fold mixed-cart hides into half the area with twice the thickness.
 			item.scale *= Vector3(1.0/sqrt(2),2,1.0/sqrt(2))
-		if plan[i] == "bottles":
+		if token == "bottles":
 			_pack_containers(item,hash(Vector2i(int(cart.get("id",0)),i)))
-		if plan[i] == "scrap":
+		if token == "scrap":
 			# Turn loose pieces without moving them outside their deck space.
 			item.rotation.y = deg_to_rad(hash(i)%360)
 		load_root.add_child(item)

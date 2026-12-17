@@ -26,22 +26,25 @@ PARTS['stale_diesel'] = KIT/'stale_diesel_kit.py'
 SCENES = {'bottles': 'small_containers.blend', 'blunt_weapons': 'blunt_weapons.blend',
           'broken_glass': 'broken_glass.blend', 'plastic': 'broken_glass.blend',
           'hematite': 'hematite.blend', 'sulfur': 'sulfur.blend'}
-ELECTRICAL = ['electrical_components', 'printed_circuit_board', 'transformer', 'battery',
-              'chips', 'computers', 'motor', 'lighting']
+# Longest horizontal dimension in metres for a loose item or group. The icon
+# camera frames each subject separately and gives no indication of relative scale.
+ELECTRICAL = {'chips': .145, 'printed_circuit_board': .265, 'electrical_components': .36,
+              'battery': .316, 'lighting': .417, 'motor': .74, 'computers': .70,
+              'transformer': .75}
 BOTTLES = ['diesel', 'bottled_water', 'milk', 'vinegar', 'vegetable_oil', 'carbonated_beverage',
            'beer', 'wine', 'ultrapure_water', 'kerosene', 'solvent']
 
 def rgb(hex_rgb):
     return tuple(((v/255+0.055)/1.055)**2.4 for v in bytes.fromhex(hex_rgb)) + (1.,)
 
-def paint(mesh, colors):
+def paint(mesh, colors, gain=0.48):
     # Discard icon-only shader attributes such as the wash bottle's light_step.
     while mesh.color_attributes:
         mesh.color_attributes.remove(mesh.color_attributes[0])
     attr = mesh.color_attributes.new(name='Color', type='BYTE_COLOR', domain='CORNER')
     for face, color in zip(mesh.polygons, colors, strict=True):
         for i in face.loop_indices:
-            attr.data[i].color = (*[v*0.48 for v in color[:3]],1.0)
+            attr.data[i].color = (*[v*gain for v in color[:3]],1.0)
     mesh.materials.clear()
     while mesh.uv_layers:
         mesh.uv_layers.remove(mesh.uv_layers[0])
@@ -70,7 +73,19 @@ def build_part(good):
     for obj in objects:
         mesh = obj.data
         colors = [kit_color(m) for m in mesh.materials]
-        paint(mesh, [colors[f.material_index] for f in mesh.polygons])
+        # Electrical goods use the kit's midtones directly. Dark solder mask and
+        # narrow traces need more contrast under the vehicle's ambient occlusion.
+        if good == 'printed_circuit_board':
+            if obj.name == 'pcb':
+                colors[0] = rgb('208d60')
+            elif obj.name.startswith('trace'):
+                colors[0] = rgb('c7e876')
+        if good in ELECTRICAL:
+            # Preserve hue but leave headroom on pale enamel in direct sunlight.
+            colors = [tuple(v*min(1.0, .66/max(.001,max(c[:3]))) for v in c) for c in colors]
+            paint(mesh, [colors[f.material_index] for f in mesh.polygons], gain=1.0)
+        else:
+            paint(mesh, [colors[f.material_index] for f in mesh.polygons])
     return objects
 
 def leather():
@@ -167,7 +182,7 @@ def build_scene(good):
         paint(mesh,colors)
     return objects
 
-def join_piece(objects):
+def join_piece(objects, budget=3000):
     bpy.ops.object.select_all(action='DESELECT')
     for obj in objects:
         obj.select_set(True)
@@ -179,16 +194,21 @@ def join_piece(objects):
     # Icon builders tessellate for 2048 px close-ups. Simplify for a half-metre cargo slot.
     mesh = obj.data
     tris = sum(len(f.vertices)-2 for f in mesh.polygons)
-    if tris > 3000:
+    if tris > budget:
         mod = obj.modifiers.new('Carry detail','DECIMATE')
-        mod.ratio = 3000/tris
+        mod.ratio = budget/tris
         bpy.ops.object.modifier_apply(modifier=mod.name)
     bpy.context.view_layer.update()
     return obj
 
 
 def export(good,objects):
-    if good == 'bottles':
+    if 'cargo_piece' in objects[0]:
+        groups = {}
+        for obj in objects:
+            groups.setdefault(obj['cargo_piece'], []).append(obj)
+        parts = {key: join_piece(group, 3000//len(groups)) for key,group in groups.items()}
+    elif good == 'bottles':
         # Keep a pivot at each base so the game can lay the bottle down independently.
         tub = [o for o in objects if o.name.startswith('Tub ')]
         bottle = [o for o in objects if o not in tub]
@@ -202,7 +222,9 @@ def export(good,objects):
     centre.z = lo.z
     dims = hi-lo
     factor = min(0.515/dims.x,0.48/dims.y,0.46/dims.z)
-    if good == 'bottles':
+    if good in ELECTRICAL:
+        factor = ELECTRICAL[good]/max(dims.x,dims.y)
+    elif good == 'bottles':
         factor *= 0.7
     mat = bpy.data.materials.new(good)
     mat.use_nodes = True

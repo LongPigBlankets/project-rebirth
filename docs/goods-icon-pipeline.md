@@ -112,8 +112,22 @@ stored alongside the other goods in the kit.
 
 The eight electrical goods use the approved illustrations in `art_source/goods_icons/ai/`.
 The builders in `tools/goods_icons/goods/electrical.py` supply both the icons and the loose
-models. The terminal strip sits closer to the fuses in cargo mode. The editable Blender
-scenes, 2048 px masters and metrics live in `art_source/goods_icons/kit/<good>/`.
+models. The editable Blender scenes, 2048 px masters and metrics live in
+`art_source/goods_icons/kit/<good>/`.
+
+The `ELECTRICAL` table in `export_loose.py` sets the longest horizontal dimension in
+metres before scattering. Each processor is roughly 7–8 cm across. The pair occupies
+14.5 cm in its handheld pose. A board is 26.5 cm long, a motor is 74 cm long and
+the desktop set spans 70 cm. The exporter preserves the electrical midtones, limits
+the brightest enamel and uses a lighter green solder mask for daylight and shadow.
+
+`scripts/electrical_loads.gd` places the individual pieces by their rotated bounds.
+The vehicle ID or ground cell seeds the arrangement. A fuller load adds pieces in
+new spaces without moving the earlier ones. The four fill steps represent the share
+of capacity in use, so the number of visible pieces depends on the size of the good.
+Pickups and lorries use world scale. Hands and small vehicles scale down bulky items
+to fit. Keep each movable piece's base at its pivot and check clearance against the
+pickup wheel arches when changing dimensions.
 
 To rebuild the batch from the repository root, choose an output folder for the icons.
 The last command updates the game models in `assets/goods/props/`.

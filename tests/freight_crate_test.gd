@@ -23,7 +23,10 @@ func run() -> void:
 		var model:=Cargo.create(good,1 if good=="air_gas" else 2)
 		expect(model.get_child(0).scene_file_path==Cargo.MODELS[good].resource_path,"Correct loose prop for "+good)
 		var mesh:MeshInstance3D=model.find_children("*","MeshInstance3D",true,false)[0]
-		var bounds: AABB = model.get_child(0).transform*mesh.get_aabb()
+		var scene:Node3D=model.get_child(0)
+		var bounds: AABB = scene.transform*mesh.transform*mesh.get_aabb()
+		for other in scene.find_children("*","MeshInstance3D",true,false):
+			bounds=bounds.merge(scene.transform*other.transform*other.get_aabb())
 		expect(bounds.position.y>=-0.01 and bounds.position.y<=0.01,good+" rests on the deck")
 		if good=="leather":
 			expect(absf(bounds.size.x*bounds.size.z-2*0.51227*0.48)<0.001,"Double hide area")
@@ -33,9 +36,9 @@ func run() -> void:
 		model.free()
 	check_freight()
 	check_containers()
+	check_electrical()
 	check_leather()
-	for good in ["bottles","blunt_weapons","electrical_components","printed_circuit_board","transformer","battery",
-		"chips","computers","motor","lighting"]:
+	for good in ["bottles","blunt_weapons"]+Cargo.Electrical.LAYOUT.keys():
 		var ground:=Node3D.new()
 		Cargo.pile(ground,good,21)
 		var positions: Array[Vector3] = []
@@ -212,3 +215,53 @@ func check_freight() -> void:
 		for i in bottles.size():
 			expect(bottles[i].scene_file_path==Cargo.Freight.air(grade,i).resource_path,"Air gas grade %d"%grade)
 	gas.free()
+
+func check_electrical() -> void:
+	var sizes:={"chips":0.145,"printed_circuit_board":0.265,"motor":0.74,"computers":0.70}
+	for good in sizes:
+		var raw:Node3D=Cargo.MODELS[good].instantiate()
+		var first:MeshInstance3D=raw.get_child(0)
+		var box:=first.transform*first.get_aabb()
+		for part in raw.get_children():
+			box=box.merge(part.transform*part.get_aabb())
+		expect(absf(maxf(box.size.x,box.size.z)-sizes[good])<0.003,good+" world scale")
+		if good=="printed_circuit_board":
+			var green:=0
+			for color in first.mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR]:
+				if color.g>0.2 and color.r<0.06 and color.b<color.g: green+=1
+			expect(green>100,"Green solder mask survives export and import")
+		raw.free()
+
+	var vehicle:=Node3D.new()
+	for good in Cargo.Electrical.LAYOUT:
+		for kind in Cargo.BEDS:
+			var bed:Dictionary=Cargo.BEDS[kind]
+			var cart:={"vehicle_kind":kind,"id":73,"cargo":{}}
+			var previous:Array[Transform3D]=[]
+			for quarter in range(1,5):
+				cart.cargo[good]=roundi(Cargo.Carts.capacity(cart)*quarter/4.0)
+				Cargo.update_vehicle(vehicle,cart)
+				var pieces:Array[Transform3D]=[]
+				var occupied:Array[Rect2]=[]
+				var width:float={"pickup":1.60,"lorry":2.30,"cart":1.30,"wheelbarrow":0.66}[kind]
+				var deck:=Rect2(-width/2,bed.first-bed.spacing/2,width,bed.rows*bed.spacing)
+				if kind=="pickup": deck=Rect2(-0.80,0.36,1.60,2.08)
+				for item in vehicle.get_node("Cargo").get_children():
+					var model:Node3D=item.get_child(0)
+					for part in model.get_children():
+						var t:Transform3D=item.transform*model.transform*part.transform
+						var box:AABB=t*part.get_aabb()
+						var rect:=Rect2(box.position.x,box.position.z,box.size.x,box.size.z)
+						expect(deck.grow(0.001).encloses(rect) and absf(box.position.y-bed.floor)<0.002,kind+" supports "+good)
+						if kind=="pickup" and rect.position.y<1.82 and rect.end.y>1.04:
+							expect(rect.position.x>=-0.55 and rect.end.x<=0.55,good+" clears wheel arches")
+						for other in occupied: expect(not rect.intersects(other),kind+" no overlap "+good)
+						occupied.append(rect)
+						pieces.append(t)
+				expect(pieces.size()>previous.size(),kind+" adds "+good+" each quarter")
+				for i in previous.size():
+					expect(previous[i].is_equal_approx(pieces[i]),kind+" stable "+good+" as it fills")
+				previous=pieces
+			var first_basis:=previous[0].basis
+			expect(previous.any(func(t): return not t.basis.is_equal_approx(first_basis)),kind+" varies "+good+" orientation")
+	vehicle.free()

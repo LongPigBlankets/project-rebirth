@@ -39,6 +39,11 @@ class Electrical:
         return self.part(self.k.cyl(name, *centre, r, length, self.mat(tone),
                                     axis=axis, segments=n, smooth=n>=12), label)
 
+    def group(self, objects, name):
+        if globals().get('RB_CARGO'):
+            for ob in objects:
+                ob['cargo_piece'] = name
+
     def turn(self, objects, centre, angle):
         p = Vector(centre)
         rotate = Matrix.Translation(p) @ Matrix.Rotation(math.radians(angle),4,'Z') @ Matrix.Translation(-p)
@@ -68,6 +73,7 @@ def build_electrical_components():
     for side in (-1,1):
         e.pin('lid_hole',(x+.30*side,y,.94),.038,.012,'enamel_black',2)
     e.turn(list(e.k.col.objects),(x,y,0),19)
+    e.group(e.k.col.objects,'Fuses')
     # Trip switch in a two-piece bakelite shell.
     before=set(e.k.col.objects)
     x,y=.55,.27
@@ -87,6 +93,8 @@ def build_electrical_components():
         for z in (.16,.94):
             e.pin('bolt',(x+dx,y-.23,z),.031,.032,'steel',7,'Y',8)
     e.turn(set(e.k.col.objects)-before,(x,y,0),-18)
+    e.group(set(e.k.col.objects)-before,'Switch')
+    before=set(e.k.col.objects)
     # Three-post terminal strip, in front of both upright assemblies.
     strip = -.622 if globals().get('RB_CARGO') else -1.18
     e.block('mount',(0,strip,.034),(1.58,.46,.068),'plastic_ivory',11,.024,True)
@@ -98,6 +106,7 @@ def build_electrical_components():
         e.pin('nut',(x,strip,.373),.122,.071,'cream',14,'Z',6)
         e.pin('stud',(x,strip,.462),.061,.124,'wire_copper',13)
         e.pin('tip',(x,strip,.524),.058,.009,'steel',14)
+    e.group(set(e.k.col.objects)-before,'Strip')
     return e.finish('Two ceramic cartridge fuses, a red trip switch and a three-post terminal strip')
 
 
@@ -174,6 +183,9 @@ def build_transformer():
         x=(i-7.5)*.103
         e.block('cooling_fin',(x,-.508,.604),(.052,.211,.94),'enamel_brown',5,.014)
         e.block('rolled_edge',(x,-.615,.604),(.048,.009,.91),'alloy_copper',6)
+    if globals().get('RB_CARGO'):
+        for i in range(12):
+            e.block('rear_fin',((i-5.5)*.114,.527,.576),(.056,.162,.854),'enamel_brown',5)
     # Three stepped porcelain bushings, rear terminals and front taps.
     for x in (-.604,0,.604):
         e.pin('base_flange',(x,.104,1.227),.139,.079,'steel',7)
@@ -200,6 +212,7 @@ def build_battery():
     for dx,dz,w,h in [(0,.108,.067,.129),(-.13,-.072,.146,.063),(.13,-.072,.146,.063)]:
         e.block('socket_slot',(.472+dx,-.031,.718+dz),(w,.015,h),'enamel_black',3,.005)
     e.turn(list(e.k.col.objects),(.047,.40,0),8)
+    e.group(e.k.col.objects,'Backup')
     before=set(e.k.col.objects)
     x,y=-.618,-.376
     e.block('cell',(x,y,.476),(.529,.351,.917),'enamel_gold',5,.061,True)
@@ -210,6 +223,7 @@ def build_battery():
     e.pin('positive_tip',(x-.138,y,1.073),.065,.029,'cream',4)
     e.part(e.k.washer('negative',(x+.101,y,1.027),(0,0,1),.071,.099,.095,e.mat('steel'),seg=8),8)
     e.turn(set(e.k.col.objects)-before,(x,y,0),14)
+    e.group(set(e.k.col.objects)-before,'Cell')
     before=set(e.k.col.objects)
     x,y=.352,-.688
     e.block('removable_pack',(x,y,.104),(.806,1.216,.208),'enamel_black',3,.048,True)
@@ -218,6 +232,7 @@ def build_battery():
         e.block('gold_pad',(x+.049+i*.103,y+.528,.209),(.071,.121,.013),'wire_gold',10)
     e.block('latch_slot',(x,y-.607,.09),(.268,.016,.042),'steel_dark',6)
     e.turn(set(e.k.col.objects)-before,(x,y,0),-19)
+    e.group(set(e.k.col.objects)-before,'Pack')
     return e.finish('Mains backup pack with UK socket, snap-terminal cell and teal removable battery')
 
 
@@ -229,11 +244,19 @@ def build_chips():
         for j in range(16):
             if 5 <= i <= 10 and 5 <= j <= 10:
                 continue
-            e.block('contact',(.353+(i-7.5)*.068,.388+(j-7.5)*.068,.097),
-                    (.05,.05,.013),'brass',2)
+            x,y=.353+(i-7.5)*.068,.388+(j-7.5)*.068
+            if globals().get('RB_CARGO'):
+                # A single face per contact keeps a whole truckload affordable.
+                mesh=bpy.data.meshes.new('Pad')
+                mesh.from_pydata([(x+a*.025,y+b*.025,.1035) for a,b in
+                                  [(-1,-1),(1,-1),(1,1),(-1,1)]],[],[(0,1,2,3)])
+                e.part(e.k.obj('contact',mesh,e.mat('brass')),2)
+            else:
+                e.block('contact',(x,y,.097),(.05,.05,.013),'brass',2)
     for x,y in [(.261,.491),(.261,.343),(.417,.412)]:
         e.block('capacitor',(x,y,.113),(.091,.052,.049),'wire_gold',3)
     e.turn(list(e.k.col.objects),(.353,.388,0),-14)
+    e.group(e.k.col.objects,'Pins')
     before=set(e.k.col.objects)
     x,y=-.337,-.43
     e.block('carrier',(x,y,.141),(1.33,1.33,.074),'tin_teal',1,.033,True)
@@ -241,6 +264,7 @@ def build_chips():
     e.block('heat_spreader',(x,y,.258),(1.157,1.157,.142),'steel',5,.069,True)
     e.pin('index',(x-.566,y-.566,.182),.043,.013,'brass',2,n=3)
     e.turn(set(e.k.col.objects)-before,(x,y,0),-18)
+    e.group(set(e.k.col.objects)-before,'Cap')
     return e.finish('Two processors, one showing its metal cap and the other its gold contact grid')
 
 
@@ -270,6 +294,14 @@ def build_computers():
     e.part(e.k.obj('lettering',mesh,e.mat('cream')),3)
     for ob in set(e.k.col.objects)-screen_start:
         ob.data.transform(Matrix.Translation((0,0,.335)))
+    if globals().get('RB_CARGO'):
+        # Rotated loads expose the monitor mount and its rear cooling slots.
+        e.block('rear_housing',(-.286,.12,1.132),(1.04,.116,.625),'alloy_dark',4,.042)
+        e.block('hinge',(-.286,.186,.9),(.313,.119,.324),'pan_steel',5,.023)
+        for i in range(11):
+            e.block('vent',(-.286+(i-5)*.074,.183,1.326),(.037,.018,.12),'enamel_black',2)
+        e.block('rating_plate',(.034,.182,1.031),(.237,.015,.108),'steel',6)
+    e.group(e.k.col.objects,'Screen')
     before=set(e.k.col.objects)
     x,y=.853,.085
     e.block('tower',(x,y,.53),(.384,.782,1.06),'alloy_dark',4,.038,True)
@@ -282,7 +314,16 @@ def build_computers():
         e.block('usb_inner',(x,y-.435,z),(.114,.012,.042),'enamel_black',2)
     for i in range(4):
         e.block('intake',(x,y-.427,.164+i*.048),(.25,.016,.021),'enamel_black',2)
+    if globals().get('RB_CARGO'):
+        e.pin('fan',(x,y+.395,.823),.133,.016,'enamel_black',2,'Y')
+        for i in range(-2,3):
+            e.block('grille',(x,y+.411,.823+.048*i),(.254,.018,.016),'steel_dark',5)
+        e.block('ports',(x,y+.398,.479),(.248,.021,.252),'steel',6)
+        for i in range(3):
+            e.block('port',(x,y+.414,.414+i*.065),(.163,.019,.034),'enamel_black',2)
     e.turn(set(e.k.col.objects)-before,(x,y,0),-17)
+    e.group(set(e.k.col.objects)-before,'Tower')
+    before=set(e.k.col.objects)
     e.block('keyboard',(-.286,-1.304,.042),(1.453,.532,.084),'steel_dark',5,.038,True)
     for row in range(4):
         for col in range(12):
@@ -291,8 +332,11 @@ def build_computers():
             space=not row and col==3
             e.block('key',(-.286+(col-5.5)*.114+(.285 if space else 0),-1.481+row*.118,.098),
                     (.665 if space else .093,.096,.039),'alloy_dark',5,.009)
+    e.group(set(e.k.col.objects)-before,'Keyboard')
+    before=set(e.k.col.objects)
     e.block('mouse',(.763,-1.271,.088),(.308,.49,.173),'steel_dark',5,.082,True)
     e.block('wheel',(.763,-1.192,.178),(.037,.116,.036),'enamel_black',2,.015)
+    e.group(set(e.k.col.objects)-before,'Mouse')
     return e.finish('Rebirth desktop with tower, keyboard and mouse')
 
 
@@ -315,6 +359,12 @@ def build_motor():
         ('outer_race',-.768,.349,.052,'alloy_dark',4),('bearing',-.819,.22,.085,'steel',3),
         ('recess',-.86,.152,.025,'enamel_black',5),('shaft',-1.077,.113,.456,'steel',3)]:
         e.pin(name,(0,y,.747),r,d,tone,label,'Y',32)
+    if globals().get('RB_CARGO'):
+        e.pin('fan_recess',(0,.866,.747),.509,.025,'enamel_black',5,'Y',28)
+        for i in range(-4,5):
+            width=2*math.sqrt(.526**2-(i*.108)**2)
+            e.block('guard',(0,.885,.747+i*.108),(width,.034,.049),'enamel_teal',2)
+        e.pin('fan_hub',(0,.914,.747),.132,.027,'steel',3,'Y')
     e.block('key',(0,-1.083,.858),(.063,.308,.028),'steel_dark',4,.009)
     e.block('junction',(0,.062,1.437),(.507,.602,.298),'enamel_teal',2,.043,True)
     e.block('cover',(0,.062,1.574),(.543,.632,.094),'rack_teal',1,.034)
@@ -346,6 +396,8 @@ def build_lighting():
     e.block('base',(x,y,.064),(1.464,.251,.128),'rack_teal',2,.053,True)
     e.pin('mount',(x,y,.131),.068,.009,'enamel_black',5)
     e.turn(list(e.k.col.objects),(x,y,0),-31)
+    e.group(e.k.col.objects,'Lamp')
+    before=set(e.k.col.objects)
     # The bulb and indicator pair sit clear of the mounting bracket.
     x,y=-.787,-.711
     e.pin('contact',(x,y,.036),.066,.072,'steel_dark',3)
@@ -353,6 +405,8 @@ def build_lighting():
         e.pin('thread',(x,y,.078+i*.043),.096 if i%2 else .109,.045,'steel',4)
     e.part(e.k.cone('neck',x,y,.339,.091,.195,.255,e.mat('plastic_ivory')),8)
     e.part(e.k.sphere('bulb',x,y,.584,.243,e.mat('plastic_ivory')),8,True)
+    e.group(set(e.k.col.objects)-before,'Bulb')
+    before=set(e.k.col.objects)
     for x,tone,label in [(-.41,'cap_red',9),(-.233,'enamel_green',10)]:
         y=-.914
         for dx in (-.031,.031):
@@ -360,4 +414,5 @@ def build_lighting():
         e.pin('lip',(x,y,.131),.078,.028,tone,label)
         e.pin('led',(x,y,.177),.067,.095,tone,label)
         e.part(e.k.sphere('lens',x,y,.219,.067,e.mat(tone)),label)
+    e.group(set(e.k.col.objects)-before,'Indicators')
     return e.finish('Floodlight on a tilting bracket with screw bulb and two coloured indicator LEDs')
