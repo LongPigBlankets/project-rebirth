@@ -23,10 +23,7 @@ const WaterLook=preload("res://scripts/water_look.gd")
 var water_lighting_revision:int=-1
 var selected_access_building:int=-1
 const MapLayer = preload("res://scenes/map_layer.tscn")
-const Icons = preload("res://scripts/good_icons.gd")
-# These existing goods illustrations replace the generic grey load. Wood
-# and empty bottles already have dedicated meshes.
-const CARGO_SPRITES := ["blunt_weapons","scrap","plastic","leather","medicine"]
+const FreightCrate = preload("res://scripts/freight_crate.gd")
 const TreeFactory = preload("res://scripts/tree_factory.gd")
 const CanopyMap = preload("res://scripts/canopy_map.gd")
 const CloudShade = preload("res://scripts/cloud_shade.gd")
@@ -210,22 +207,8 @@ func _is_food(good: String) -> bool:
 	return Definitions.GOODS.has(good) and "food" in DataSchema.array(Definitions.GOODS[good].get("tags"))
 
 func _goods_visual(parent: Node3D, good: String, amount: int, scale_factor: float = 1.0) -> void:
-	if good in CARGO_SPRITES:
-		var sprite:=Sprite3D.new()
-		sprite.name="CargoSprite"
-		sprite.texture=Icons.icon(good)
-		var side:=scale_factor*(0.58+0.04*mini(amount,SettlerData.CARRY_CAPACITY))
-		sprite.pixel_size=side/sprite.texture.get_width()
-		sprite.position.y=side*0.5
-		sprite.billboard=BaseMaterial3D.BILLBOARD_ENABLED
-		sprite.shaded=true
-		sprite.alpha_cut=SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS
-		sprite.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		parent.add_child(sprite)
-	elif good == "wood":
-		for i in range(mini(3, amount)):
-			var log = cylinder(parent, 0.09 * scale_factor, 0.62 * scale_factor, Vector3(0, i * 0.15, 0), Color("714a2d"))
-			log.rotation.z = PI * 0.5
+	if FreightCrate.boxes(good):
+		FreightCrate.pile(parent,good,amount)
 	elif _is_food(good):
 		for i in range(5):
 			var x = (i % 3 - 1) * 0.15 * scale_factor
@@ -272,21 +255,22 @@ func _goods_visual(parent: Node3D, good: String, amount: int, scale_factor: floa
 			var anchor=Vector3((i-1)*0.25,0.45 if amount>3 else 0.12,0)*scale_factor
 			box(parent,Vector3(0.07,0.07,0.5)*scale_factor,anchor,Color("765136"))
 			box(parent,Vector3(0.24,0.12,0.12)*scale_factor,anchor+Vector3(0,0,0.2)*scale_factor,Color("87654e") if good=="broken_tools" else Color("9ca5a8"))
-	elif good in ["bottles","bottled_water"]:
-		cylinder(parent,0.16*scale_factor,0.4*scale_factor,Vector3(0,0.22,0)*scale_factor,Color("49a8b2") if good=="bottled_water" else Color("a1c0b6"))
+	elif good == "bottled_water":
+		cylinder(parent,0.16*scale_factor,0.4*scale_factor,Vector3(0,0.22,0)*scale_factor,Color("49a8b2"))
 		cylinder(parent,0.07*scale_factor,0.15*scale_factor,Vector3(0,0.49,0)*scale_factor,Color("a1c0b6"))
 	else:
 		box(parent,Vector3(0.4,0.2,0.3)*scale_factor,Vector3(0,0.1,0),Color("899d97"))
 
 func _update_carried_goods(node: Node3D, s) -> void:
 	var visual: Node3D = node.get_node("CarryVisual")
-	var signature = "%s:%d" % [s.carried_good, s.carried_amount]
+	var amount: int = s.carried_amount if s.cargo_capacity()>0 else 0
+	var signature = "%s:%d" % [s.carried_good, amount]
 	if visual.get_meta("signature", "") == signature: return
 	visual.set_meta("signature", signature)
 	for child in visual.get_children():
 		visual.remove_child(child)
 		child.queue_free()
-	visual.visible = s.carried_amount > 0 and s.cargo_capacity()>0
+	visual.visible = amount > 0
 	if visual.visible: _goods_visual(visual, s.carried_good, s.carried_amount, 0.8)
 
 func _add_ground_goods(pile: Dictionary) -> void:
@@ -304,12 +288,11 @@ func _add_ground_goods(pile: Dictionary) -> void:
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.font_size = 24
 	label.pixel_size = 0.022
-	if pile.good in CARGO_SPRITES:
-		# Keep the caption above the billboard at any camera tilt.
+	if FreightCrate.boxes(pile.good):
 		label.text="%s\nG%d × %d"%[Definitions.GOODS[pile.good].name,int(pile.get("grade",1)),int(pile.quantity)]
 		label.pixel_size=0.008
-		label.position.y=node.get_node("CargoSprite").position.y
-		label.offset.y=label.position.y/label.pixel_size+36
+		label.position.y=FreightCrate.SIZE.y*(2 if pile.quantity>2*FreightCrate.PILE_UNITS else 1)
+		label.offset.y=72
 	label.modulate = Color("fff0cc")
 	node.add_child(label)
 	ground_good_nodes[pile.id] = node
@@ -736,6 +719,11 @@ func _animate_settler(node: Node3D, s) -> void:
 		waist.rotation.x = -0.25
 		left_arm.rotation.x = 1.05 + reach
 		right_arm.rotation.x = 1.05 - reach
+	if s.eating or (s.working and s.path.is_empty()): return
+	if s.carried_amount > 0 and s.cargo_capacity() > 0 and FreightCrate.boxes(s.carried_good):
+		# Rest both hands on the sides of the crate, including during a stride.
+		left_arm.rotation.x = 1.11
+		right_arm.rotation.x = 1.11
 
 func outline(root: Node3D, size: Vector2, color: Color) -> void:
 	for child in root.get_children():

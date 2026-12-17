@@ -335,6 +335,8 @@ func _test_rig_and_lighting() -> void:
 		check(rig.get_node(path).mesh is BoxMesh, "Cuboid limb exists: " + path)
 	s.eating = false
 	s.working = false
+	var previous_amount := s.carried_amount
+	s.carried_amount = 0
 	s.path = PackedVector3Array([s.position + Vector3(0, 0, 5)])
 	s.animation_distance = 0.2
 	app.view._animate_settler(rig, s)
@@ -348,6 +350,7 @@ func _test_rig_and_lighting() -> void:
 	app.view._animate_settler(rig, s)
 	check(right_leg.rotation.x > 0 and is_equal_approx(right_leg.rotation.x, left_arm.rotation.x), "Next half-stride advances right foot and left hand")
 	s.path.clear()
+	s.carried_amount = previous_amount
 	s.working = true
 	s.work_animation_time = 0.15
 	app.view._animate_settler(rig, s)
@@ -405,7 +408,7 @@ func _test_rig_and_lighting() -> void:
 	app._sync_snapshot()
 	app.view.update_people()
 	var carried: Node3D = app.view.people_nodes[s.id].get_node("CarryVisual")
-	check(carried.get_child_count() == 3 and carried.get_child(0).mesh is CylinderMesh, "Full wood load is three brown logs")
+	check(carried.has_node("Crate/Lod0") and carried.get_node("Crate").get_meta("good") == "wood", "Wood uses the shared freight crate")
 	s.carried_good = "berries"
 	app.simulation.publish()
 	app._sync_snapshot()

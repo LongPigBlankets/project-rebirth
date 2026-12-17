@@ -46,8 +46,15 @@ marks), then rendered by the standard.
 | `art_source/goods_icons/ai/` | The AI icons, latest version of each, with `manifest.json`, the prompt record and the style references |
 
 The game uses `scripts/good_icons.gd` to load and cache installed icons. Missing icons use
-vector silhouettes. For starting cargo, `WorldView` also uses the cached textures as camera-facing
-sprites in settlers’ hands and in dropped piles. Wood and empty bottles keep their existing models.
+vector silhouettes. In the world, the seven starting goods use the timber freight crate from
+Project Rebirth commit `048a8b6`. The three existing `freight_crate_lod*.glb` meshes are unchanged.
+`scripts/freight_crate.gd` prints the matching artwork on the sides and lid, including the existing
+silhouettes for wood and empty bottles. Settlers carry one crate and piles show up to three.
+
+The same crates fill pickups (2 × 4), flatbed lorries (4 × 22) and carts (2 × 2) from the cab back.
+The visible share rounds to the nearest quarter of the live cargo capacity, with a minimum of one
+quarter for a nonempty boxed load. Grades share a label. The display leaves item counts and
+vehicle capacities unchanged.
 
 | Game good | Existing artwork |
 | --- | --- |
@@ -1022,9 +1029,8 @@ At the far LOD each pile is one surface that passes over everything under it. Tw
 and the older props still rebuild byte-identical.
 
 **Tantalum and Tungsten** travel as boxed goods in the shared freight crate with their icons printed on it, as
-agreed. The crate (`scripts/freight_crate.gd`) is only on the `claude/tripo-studio-mcp-setup-a9c1ff` line so far,
-so nothing is built for them here. Once that line is merged, each needs one line in the crate's `ICONS`:
-`"tantalum": preload("res://assets/goods/tantalum.png")` and `"tungsten": preload("res://assets/goods/tungsten.png")`.
+agreed. The runtime currently selects the starting supplies in `FreightCrate.boxes()`. Tantalum and
+Tungsten still need to be added there to display their own labels.
 
 The sheets below show version 1, before the owner's rule about filling the frame.
 

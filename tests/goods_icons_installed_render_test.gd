@@ -2,6 +2,7 @@ extends SceneTree
 ## Icons installed in assets/goods/ as the game draws them: in the Resources panel and in a
 ## recipe row. Needs a window; saves captures to test-results/goods-icons/.
 const Icons := preload("res://scripts/good_icons.gd")
+const Crates := preload("res://scripts/freight_crate.gd")
 const STARTER_ART := ["scrap","plastic","leather","blunt_weapons","medicine"]
 const GOODS := ["scrap","wire","broken_glass","car"]
 const FILES := ["mixed_scrap","broken_glass","car","e_waste","broken_electronics","stale_diesel","broken_car","wire","fastener","frame","insulator","moving_parts","sheet","tool","vessel"]
@@ -94,6 +95,7 @@ func run() -> void:
 		expect(shown.size()>0 and shown[0].texture==Icons.icon("scrap"),"The recipe row shows the installed scrap icon")
 	await capture("recipe-scrap-tools")
 	await check_drops(w)
+	await check_vehicles(w)
 	print("GOODS_ICONS_INSTALLED_RENDER_TESTS: %d failures"%failures)
 	app.queue_free()
 	await process_frame
@@ -117,11 +119,12 @@ func check_starting_supplies(w:WorldState) -> void:
 			continue
 		var good:String=s.carried_good
 		expect(carry.visible,"Carrying "+good)
-		if good in STARTER_ART:
-			var sprite:=carry.get_node_or_null("CargoSprite") as Sprite3D
-			expect(sprite!=null and sprite.texture==Icons.icon(good),"Matching cargo sprite for "+good)
-		else:
-			expect(carry.get_child(0).mesh is CylinderMesh,"Keep existing log and empty bottle models")
+		check_crate(carry.get_node_or_null("Crate"),good)
+		var rig:Node3D=app.view.people_nodes[s.id]
+		for arm in ["LeftArm","RightArm"]:
+			var hand:Node3D=rig.get_node("Waist/"+arm+"/Hand")
+			var grip:=carry.to_local(hand.global_position)
+			expect(absf(absf(grip.x)-Crates.SIZE.x/2-0.09)<0.01 and absf(grip.y-Crates.SIZE.y/2)<0.03 and absf(grip.z)<0.03,"Hands touch the crate")
 		if checked.has(good): continue
 		checked[good]=true
 		app._select("settler",s.id)
@@ -135,21 +138,67 @@ func check_starting_supplies(w:WorldState) -> void:
 	app._update_camera()
 	await capture("starting-carriers")
 
-func check_drops(w:WorldState) -> void:
-	var first:=w.ground_goods.size()
-	for i in STARTER_ART.size():
-		w.drop_goods(STARTER_ART[i],5,Vector2i(44+i,44),true)
+func check_crate(crate:Node3D,good:String) -> void:
+	expect(crate!=null and crate.get_meta("good")==good,"Freight crate for "+good)
+	if crate==null: return
+	for level in 3:
+		var part:MeshInstance3D=crate.get_node("Lod%d"%level)
+		var printed:=false
+		for surface in part.mesh.get_surface_count():
+			if part.get_active_material(surface)==Crates.material(good): printed=true
+		expect(printed and Crates.material(good).albedo_texture!=null,"Printed label for %s LOD %d"%[good,level])
+
+func sync_cargo() -> void:
 	app.simulation.publish()
 	app._sync_snapshot()
 	app.view.update_people()
-	for i in STARTER_ART.size():
+
+func check_drops(w:WorldState) -> void:
+	var goods:Array=preload("res://scripts/data/catalog.gd").document("starting_supplies").keys()
+	var first:=w.ground_goods.size()
+	for i in goods.size():
+		w.drop_goods(goods[i],5,Vector2i(43+i,44),true)
+	sync_cargo()
+	for i in goods.size():
 		var node:Node3D=app.view.ground_good_nodes[first+i]
-		var sprite:=node.get_node_or_null("CargoSprite") as Sprite3D
-		expect(sprite!=null and sprite.texture==Icons.icon(STARTER_ART[i]),"Matching dropped sprite for "+STARTER_ART[i])
+		check_crate(node.get_node_or_null("Crate"),goods[i])
 	app._close_left_panel()
 	app.view.selection.hide()
 	app.camera_target=Vector3(93,0,89)
 	app.yaw=0.0
-	app.distance=9.0
+	app.distance=11.0
 	app._update_camera()
 	await capture("starting-piles")
+
+func check_vehicles(w:WorldState) -> void:
+	var pickup:=w.Carts.create(w,Vector2i(49,41),"pickup")
+	var lorry:=w.Carts.create(w,Vector2i(46,39),"lorry")
+	for s in w.settlers:
+		if s.carried_good=="scrap":
+			s.position=Vector3(100.9,0,84.2)
+			app.view.people_nodes[s.id].rotation.y=PI+0.65
+			break
+	pickup.cargo={"scrap":25,"medicine":25}
+	lorry.cargo={"scrap@2":10,"scrap":10,"wood":5}
+	sync_cargo()
+	var vehicles:Dictionary=app.view.frontier_view.cart_nodes
+	var small:Node3D=vehicles[pickup.id]
+	var large:Node3D=vehicles[lorry.id]
+	expect(small.get_node("Crates").get_child_count()==8,"Pickup bed full")
+	expect(large.get_node("Crates").get_child_count()==44,"Lorry bed half full")
+	check_crate(small.get_node("Crates").get_child(0),"medicine")
+	check_crate(large.get_node("Crates").get_child(0),"scrap")
+	app.camera_target=Vector3(95,0,81.5)
+	app.yaw=1.27
+	app.distance=20.5
+	app._update_camera()
+	await capture("starting-freight")
+	app.camera_target=Vector3(99.7,0,84)
+	app.distance=7.5
+	app.yaw=0.54
+	app._update_camera()
+	await capture("starting-pickup")
+	pickup.cargo.clear()
+	lorry.cargo.clear()
+	sync_cargo()
+	expect(not small.has_node("Crates") and not large.has_node("Crates"),"Unloading clears both beds")
