@@ -47,8 +47,8 @@ marks), then rendered by the standard.
 
 The game uses `scripts/good_icons.gd` to load and cache installed icons. Missing icons use
 vector silhouettes. In the world, `scripts/cargo_visual.gd` selects the same model for settlers,
-dropped piles and vehicle beds. Metal Scrap, Wood and Bottles travel loose. Blunt Weapons,
-Medicine, Leather and Plastic use the existing timber freight crate from commit `048a8b6`,
+dropped piles and vehicle beds. Metal Scrap, Wood, Bottles, Leather and Plastic travel loose.
+Blunt Weapons and Medicine use the existing timber freight crate from commit `048a8b6`,
 with their matching artwork printed on the sides and lid by `scripts/freight_crate.gd`.
 
 The Metal Scrap prop uses the approved v3 spanner, torn bar and copper wires from the
@@ -57,10 +57,30 @@ The Metal Scrap prop uses the approved v3 spanner, torn bar and copper wires fro
 command in `tools/goods_icons/export_metal_scrap.py`. The exporter retains the paint
 masks, reduces wire geometry and leaves lighting to the game. Alloy Scrap has a separate bin.
 
+### Loose goods
+
+The exported `assets/goods/props/loose_*.glb` models are ready to use without the source checkout.
+To rebuild them, use the command in `tools/goods_icons/export_loose.py`. The original scene files
+and builders from `tripo-studio-mcp-setup-a9c1ff` are in `art_source/goods_icons/kit/loose/`. The exporter reads
+the packed scenes, the part builders and the existing bottle kit. It removes the camera offsets
+used by the icon renderer and gives each model a single lit surface with vertex colours.
+
+| Goods | Source and presentation |
+| --- | --- |
+| Leather | Five curled sheets traced from the installed hide silhouette |
+| Broken Glass, Plastic, Salvaged Plastic | The glass scene supplies the loose fragments. Both plastics share a lower pile with the colours of the plastic icon and keep separate inventory IDs. |
+| Hematite, Sulfur | The matching ore scenes. Other ore names without catalogue entries remain unmapped. |
+| Slag | A pickup carrying only slag uses the four existing heap sizes. Smaller loads and mixed cargo use a scaled heap per occupied slot. |
+| Wire, Fastener, Frame, Sheet, Moving Parts, Insulator, Vessel, Tool, Piping | Eight saved part builders and the v2 piping builder from the part review |
+| Diesel | The stale can for grade 1 and the clean can for higher grades |
+| Solvent, Kerosene, Bottled Water, Ultrapure Water, Milk, Vinegar, Vegetable Oil, Carbonated Beverage, Beer, Wine | The existing liquid container builders |
+
 Loads fill pickups (2 × 4), flatbed lorries (4 × 22) and carts (2 × 2) from the cab back.
 The visible share rounds to the nearest quarter of the live cargo capacity, with a minimum of one
-quarter for a nonempty supported load. Grades share a model. The display leaves item counts and
+quarter for a nonempty supported load. Grades share a model except for diesel. The display leaves item counts and
 vehicle capacities unchanged.
+
+### Starting goods artwork
 
 | Game good | Existing artwork |
 | --- | --- |

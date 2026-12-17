@@ -125,8 +125,8 @@ func check_starting_supplies(w:WorldState) -> void:
 		for arm in ["LeftArm","RightArm"]:
 			var hand:Node3D=rig.get_node("Waist/"+arm+"/Hand")
 			var grip:=carry.to_local(hand.global_position)
-			if good=="scrap":
-				expect(absf(grip.x)<0.20 and absf(grip.y+0.09)<0.02 and absf(grip.z)<0.03,"Palms support loose metal scrap")
+			if good in Cargo.MODELS:
+				expect(absf(grip.x)<0.20 and absf(grip.y+0.09)<0.02 and absf(grip.z)<0.03,"Palms support "+good)
 				continue
 			expect(absf(absf(grip.x)-Crates.SIZE.x/2-0.09)<0.01 and absf(grip.y-Crates.SIZE.y/2)<0.03 and absf(grip.z)<0.03,"Hands touch the load")
 		if checked.has(good): continue
@@ -143,10 +143,10 @@ func check_starting_supplies(w:WorldState) -> void:
 	await capture("starting-carriers")
 
 func check_item(crate:Node3D,good:String) -> void:
-	if good in ["scrap","wood","bottles"]:
+	if good in ["scrap","wood","bottles","plastic","leather"]:
 		expect(crate.name=="LooseCargo" and crate.get_meta("good")==good,"Loose "+good)
-		if good=="scrap":
-			expect(crate.get_child(0).scene_file_path==Cargo.METAL_SCRAP.resource_path,"Loose scrap uses the spanner, bar and wire model")
+		if good in Cargo.MODELS:
+			expect(crate.get_child(0).scene_file_path==Cargo.MODELS[good].resource_path,"Loose model for "+good)
 		else:
 			expect(crate.get_child(0).mesh is CylinderMesh,"Loose log or bottle")
 		return
@@ -210,7 +210,41 @@ func check_vehicles(w:WorldState) -> void:
 	app.yaw=0.54
 	app._update_camera()
 	await capture("starting-pickup")
+	for s in w.settlers:
+		if s.carried_good=="scrap":
+			s.carried_good="leather"
+			break
+	pickup.cargo={"leather":15,"broken_glass":10,"plastic":15,"wire":10}
+	sync_cargo()
+	app.camera_target=Vector3(99.5,0,84.1)
+	app.distance=6.1
+	app.yaw=0.43
+	app._update_camera()
+	await capture("loose-pickup")
 	pickup.cargo.clear()
 	lorry.cargo.clear()
 	sync_cargo()
 	expect(not small.has_node("Cargo") and not large.has_node("Cargo"),"Unloading clears both beds")
+
+	# Check every loose model on the same patch of cleared terrain.
+	var goods:=["leather","plastic","broken_glass","wire","scrap","salvaged_plastic","hematite","sulfur","slag","sheet","tool","frame","vessel","moving_parts","fastener","piping","insulator","diesel","diesel@2","solvent","kerosene","bottled_water","milk","wine","beer","vinegar","carbonated_beverage","ultrapure_water","vegetable_oil"]
+	app.yaw=0
+	for page in 2:
+		var first:=w.ground_goods.size()
+		for i in mini(15,goods.size()-page*15):
+			var token:String=goods[i+page*15]
+			w.drop_goods(w.Inventory.good(token),5,Vector2i(51+i%5,40+floori(i/5.0)),true,w.Inventory.grade(token))
+			if page==0 and i==2:
+				sync_cargo()
+				app.camera_target=Vector3(105,0,80.5)
+				app.distance=5.2
+				app.tilt=0.63
+				app._update_camera()
+				await capture("loose-materials")
+		sync_cargo()
+		app.distance=9.7
+		app.tilt=0.98
+		app.camera_target=Vector3(107,0,82.5)
+		app._update_camera()
+		await capture("loose-goods-%d"%page)
+		for i in range(first,w.ground_goods.size()): w.ground_goods[i].quantity=0

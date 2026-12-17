@@ -32,6 +32,17 @@ func run() -> void:
 	var terrain:=Terrain.new()
 	root.add_child(terrain)
 	terrain.build(w)
+	var location:=Vector2i(51,40)
+	var center:=Vector2(103,81)
+	var before:=grass_mask(terrain,center)
+	var loads:=[{"cell":location,"quantity":5},{"cell":location,"quantity":3}]
+	terrain.update_pile_clearings(loads)
+	check(grass_mask(terrain,center)>0.9,"Loose goods clear the grass under them")
+	loads[0].quantity=0
+	terrain.update_pile_clearings(loads)
+	check(grass_mask(terrain,center)>0.9,"A second pile keeps the same patch clear")
+	terrain.update_pile_clearings(w.ground_goods)
+	check(grass_mask(terrain,center)==before,"Taking the last pile restores its ground cover")
 	var grass=terrain.get_node("MeadowTufts")
 	var rocks=terrain.get_node("FieldRocks")
 	# Nine spots per square metre, thinned where the ground mosaic shows bare material.

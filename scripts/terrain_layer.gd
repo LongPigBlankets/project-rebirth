@@ -69,6 +69,7 @@ var clearing_image:Image
 var grass_clearing_texture:ImageTexture
 var pit_layer:Image
 var grass_clearing_image:Image
+var pile_patches:Dictionary={}
 const DetailBatch=preload("res://scripts/detail_batch.gd")
 var detail_batches:Array[Node3D]=[]
 var last_detail_camera:=Transform3D()
@@ -1484,9 +1485,9 @@ func update_clearings(model) -> void:
 			for tx in range(floori(centre.x-r),ceili(centre.x+r)+1):
 				if tx<0 or ty<0 or tx>=grass_clearing_image.get_width() or ty>=grass_clearing_image.get_height(): continue
 				if Vector2(tx+0.5,ty+0.5).distance_to(centre)<=r: grass_clearing_image.set_pixel(tx,ty,Color.WHITE)
-	if grass_clearing_texture==null: grass_clearing_texture=ImageTexture.create_from_image(grass_clearing_image)
-	else: grass_clearing_texture.update(grass_clearing_image)
-	# Grass grows beneath deposits/supplies; rocks still leave them readable.
+	pile_patches.clear()
+	update_pile_clearings(model.ground_goods)
+	# Deposits and the supply area keep their own clearance from field rocks.
 	regions.assign([Rect2i(model.depot-Vector2i(2,2),Vector2i(5,5))])
 	for resource in model.resources:
 		if resource.good!="wood": regions.append(Rect2i(DataSchema.vector2i_value(resource.cell)-Vector2i.ONE,Vector2i(3,3)))
@@ -1500,6 +1501,25 @@ func update_clearings(model) -> void:
 		for label in ["RiverBoulders","ShoreDriftwood","RiverReeds","LilyPads","LilyFlowers"]:
 			get_node(label).material_override.set_shader_parameter("building_clearings",clearing_texture)
 		river_details.update_clearings(clearings)
+
+## Drop sites cover a metre of grass. Save just the underlying 4x4 mask
+## patches, so collection restores any overlapping building or stone clearings.
+func update_pile_clearings(piles: Array) -> void:
+	for corner in pile_patches:
+		var patch: Image = pile_patches[corner]
+		grass_clearing_image.blit_rect(patch,Rect2i(Vector2i.ZERO,patch.get_size()),corner)
+	pile_patches.clear()
+	for pile in piles:
+		if pile.quantity <= 0: continue
+		var center := Definitions.tile_center(pile.cell)
+		var corner := Vector2i((Vector2(center.x,center.z)-GRASS_MASK_ORIGIN-Vector2.ONE*0.5)*GRASS_MASK_TEXELS)
+		if pile_patches.has(corner): continue
+		var area := Rect2i(corner,Vector2i.ONE*GRASS_MASK_TEXELS)
+		if not Rect2i(Vector2i.ZERO,grass_clearing_image.get_size()).encloses(area): continue
+		pile_patches[corner] = grass_clearing_image.get_region(area)
+		grass_clearing_image.fill_rect(area,Color.WHITE)
+	if grass_clearing_texture==null: grass_clearing_texture=ImageTexture.create_from_image(grass_clearing_image)
+	else: grass_clearing_texture.update(grass_clearing_image)
 
 ## The sky the tree crowns leave open (canopy_map.gd) for the ground, the grass and the
 ## stones (shaders/canopy.gdshaderinc).

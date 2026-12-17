@@ -206,9 +206,9 @@ func _add_person(s) -> void:
 func _is_food(good: String) -> bool:
 	return Definitions.GOODS.has(good) and "food" in DataSchema.array(Definitions.GOODS[good].get("tags"))
 
-func _goods_visual(parent: Node3D, good: String, amount: int, scale_factor: float = 1.0) -> void:
+func _goods_visual(parent: Node3D, good: String, amount: int, scale_factor: float = 1.0, grade: int = 1) -> void:
 	if CargoVisual.supports(good):
-		CargoVisual.pile(parent,good,amount)
+		CargoVisual.pile(parent,good,amount,grade)
 	elif _is_food(good):
 		for i in range(5):
 			var x = (i % 3 - 1) * 0.15 * scale_factor
@@ -228,12 +228,6 @@ func _goods_visual(parent: Node3D, good: String, amount: int, scale_factor: floa
 		rim_instance.material_override = material(Color("765136"))
 		rim_instance.position.y = 0.48 * scale_factor
 		parent.add_child(rim_instance)
-	elif good == "hematite":
-		# Distinct rust-red, angular ore rather than the fallback cargo box.
-		for i in range(mini(amount,5)):
-			var ore=box(parent,Vector3(0.36,0.30,0.29)*scale_factor,Vector3((i%3-1)*0.27,0.17+(i/3)*0.22,(i%2)*0.18)*scale_factor,Color("854337").lightened(i*0.045))
-			ore.rotation=Vector3(0.15*i,0.7*i,0.2)
-			box(ore,Vector3(0.19,0.035,0.14)*scale_factor,Vector3(0,0.15,0)*scale_factor,Color("454440"))
 	elif good in ["coal", "clay"]:
 		for i in range(mini(amount, 3)):
 			sphere(parent, 0.14 * scale_factor, Vector3((i - 1) * 0.2, 0.15, 0) * scale_factor, Color("393936") if good == "coal" else Color("b99165"))
@@ -255,16 +249,13 @@ func _goods_visual(parent: Node3D, good: String, amount: int, scale_factor: floa
 			var anchor=Vector3((i-1)*0.25,0.45 if amount>3 else 0.12,0)*scale_factor
 			box(parent,Vector3(0.07,0.07,0.5)*scale_factor,anchor,Color("765136"))
 			box(parent,Vector3(0.24,0.12,0.12)*scale_factor,anchor+Vector3(0,0,0.2)*scale_factor,Color("87654e") if good=="broken_tools" else Color("9ca5a8"))
-	elif good == "bottled_water":
-		cylinder(parent,0.16*scale_factor,0.4*scale_factor,Vector3(0,0.22,0)*scale_factor,Color("49a8b2"))
-		cylinder(parent,0.07*scale_factor,0.15*scale_factor,Vector3(0,0.49,0)*scale_factor,Color("a1c0b6"))
 	else:
 		box(parent,Vector3(0.4,0.2,0.3)*scale_factor,Vector3(0,0.1,0),Color("899d97"))
 
 func _update_carried_goods(node: Node3D, s) -> void:
 	var visual: Node3D = node.get_node("CarryVisual")
 	var amount: int = s.carried_amount if s.cargo_capacity()>0 else 0
-	var signature = "%s:%d" % [s.carried_good, amount]
+	var signature = "%s:%d:%d" % [s.carried_good, s.carried_grade, amount]
 	if visual.get_meta("signature", "") == signature: return
 	visual.set_meta("signature", signature)
 	for child in visual.get_children():
@@ -272,10 +263,11 @@ func _update_carried_goods(node: Node3D, s) -> void:
 		child.queue_free()
 	visual.visible = amount > 0
 	if not visual.visible: return
-	visual.position.y = 1.18 if s.carried_good == "scrap" else 0.85
+	visual.position.y = 1.18 if s.carried_good in CargoVisual.MODELS else 0.85
 	if CargoVisual.supports(s.carried_good):
-		var item := CargoVisual.create(s.carried_good)
-		if s.carried_good == "scrap": item.rotation.y = 3*PI/4
+		var item := CargoVisual.create(s.carried_good,s.carried_grade)
+		if s.carried_good in CargoVisual.MODELS: item.rotation.y = PI
+		if s.carried_good == "scrap": item.rotation.y -= PI/4
 		visual.add_child(item)
 	else:
 		_goods_visual(visual, s.carried_good, amount, 0.8)
@@ -287,7 +279,7 @@ func _add_ground_goods(pile: Dictionary) -> void:
 	node.position = Definitions.tile_center(pile.cell) + Vector3(0, 0.05, 0)
 	node.position.y+=state.walking_surface_height(node.position)
 	add_child(node)
-	_goods_visual(node, pile.good, int(pile.quantity), 1.35)
+	_goods_visual(node, pile.good, int(pile.quantity), 1.35, int(pile.get("grade",1)))
 	_collider(node,Vector3(1.4,0.9,1.4),Vector3(0,0.45,0),"ground_good",pile.id)
 	var label = Label3D.new()
 	label.text = "%s G%d × %d" % [Definitions.GOODS[pile.good].name,int(pile.get("grade",1)),int(pile.quantity)]
@@ -621,8 +613,12 @@ func update_people(playback_delta: float = 0.0) -> void:
 			if changed.has_area(): canopy.refresh(changed)
 		for body in deposit_node.find_children("*","StaticBody3D",true,false):
 			body.collision_layer=1 if deposit_node.visible and (r.good!="wood" or trees_shown) else 0
+	var piles_changed := false
 	for pile in state.ground_goods:
-		if ground_good_nodes.has(pile.id) and ground_good_nodes[pile.id].get_meta("quantity",-1)!=int(pile.quantity):
+		var previous := 0
+		if ground_good_nodes.has(pile.id): previous = int(ground_good_nodes[pile.id].get_meta("quantity"))
+		if (previous > 0) != (pile.quantity > 0): piles_changed = true
+		if ground_good_nodes.has(pile.id) and previous != int(pile.quantity):
 			var old: Node3D = ground_good_nodes[pile.id]
 			remove_child(old)
 			old.queue_free()
@@ -631,6 +627,7 @@ func update_people(playback_delta: float = 0.0) -> void:
 		ground_good_nodes[pile.id].visible=pile.quantity>0
 		for child in ground_good_nodes[pile.id].get_children():
 			if child is StaticBody3D: child.collision_layer=1 if pile.quantity>0 else 0
+	if piles_changed: map_layer.get_node("Terrain").update_pile_clearings(state.ground_goods)
 	for b in state.buildings:
 		if building_nodes.has(b.id):
 			var visual: Node3D = building_nodes[b.id].get_child(0)
@@ -730,7 +727,7 @@ func _animate_settler(node: Node3D, s) -> void:
 		right_arm.rotation.x = 1.05 - reach
 	if s.eating or (s.working and s.path.is_empty()): return
 	if s.carried_amount > 0 and s.cargo_capacity() > 0 and CargoVisual.supports(s.carried_good):
-		if s.carried_good == "scrap":
+		if s.carried_good in CargoVisual.MODELS:
 			# Bring the palms together under the loose pieces.
 			left_arm.rotation = Vector3(1.16,0,0.35)
 			right_arm.rotation = Vector3(1.16,0,-0.35)

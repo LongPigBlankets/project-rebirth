@@ -18,11 +18,30 @@ func run() -> void:
 	expect(mixed.count("wood")==2 and mixed.count("scrap")==6,"Grades share their proportional allocation")
 	expect(Cargo.load_plan({"wood":1,"plastic":2,"medicine":3},8,50)==["medicine","plastic"],"Largest loads take scarce slots")
 
+	for good in Cargo.MODELS:
+		expect(Definitions.GOODS.has(good),"Registered good: "+good)
+		var model:=Cargo.create(good,2)
+		expect(model.get_child(0).scene_file_path==Cargo.MODELS[good].resource_path,"Correct loose prop for "+good)
+		var mesh:MeshInstance3D=model.find_children("*","MeshInstance3D",true,false)[0]
+		var bounds: AABB = model.get_child(0).transform*mesh.get_aabb()
+		expect(bounds.position.y>=-0.01 and bounds.position.y<=0.01,good+" rests on the deck")
+		expect(bounds.position.x>=-0.27 and bounds.end.x<=0.27 and bounds.position.z>=-0.25 and bounds.end.z<=0.25,good+" fits a slot")
+		model.free()
+	var pickup:=Node3D.new()
+	Cargo.update_vehicle(pickup,{"vehicle_kind":"pickup","cargo":{"diesel":10,"diesel@2":10}})
+	var cans:=pickup.get_node("Cargo")
+	expect(cans.get_child(0).get_child(0).scene_file_path==Cargo.STALE_DIESEL.resource_path,"G1 uses the stale can")
+	expect(cans.get_child(1).get_child(0).scene_file_path==Cargo.MODELS.diesel.resource_path,"Fresh diesel keeps its clean can")
+	for step in 4:
+		Cargo.update_vehicle(pickup,{"vehicle_kind":"pickup","cargo":{"slag":12*(step+1)}})
+		expect(pickup.get_node("Cargo").get_child(0).scene_file_path==Cargo.SLAG_LOADS[step].resource_path,"Slag heap matches fill level")
+	pickup.free()
+
 	var loose:=Node3D.new()
 	Cargo.pile(loose,"scrap",21)
 	expect(loose.get_child_count()==3,"Large scrap piles show three loads")
 	for item in loose.get_children():
-		expect(is_zero_approx(item.position.y) and item.get_child(0).scene_file_path==Cargo.METAL_SCRAP.resource_path,"Scrap spreads across the ground")
+		expect(is_zero_approx(item.position.y) and item.get_child(0).scene_file_path==Cargo.MODELS.scrap.resource_path,"Scrap spreads across the ground")
 	var scrap:MeshInstance3D=loose.find_children("*","MeshInstance3D",true,false)[0]
 	var radius:=0.0
 	for vertex in scrap.mesh.get_faces():
