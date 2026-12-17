@@ -79,9 +79,14 @@ used by the icon renderer and gives each movable piece a single lit surface with
 
 Small Containers export at 70% of the usual cargo size. Settlers hold the upright pair. On the
 ground and in vehicles, the bottle and tub turn independently and some bottles rest on their
-sides. Each slot keeps its arrangement when more cargo arrives.
+sides. Each slot holds two pairs and keeps its arrangement when more cargo arrives.
+A single dropped unit shows one pair.
 
-The editable scenes for these two camp goods are `small_containers.blend` and
+Leather sheets measure about 72 × 68 cm unfolded, twice their original area at the same
+thickness. Trucks carry stacks one across in a pickup and three across in a lorry.
+Mixed loads in carts and wheelbarrows show folded hides to leave room for other goods.
+
+The editable scenes for Small Containers and Blunt Weapons are `small_containers.blend` and
 `blunt_weapons.blend` in the loose kit. The first command regenerates both sources,
 overwriting manual edits. Run only the second command to export edits made in Blender.
 

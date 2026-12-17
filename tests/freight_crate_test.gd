@@ -25,9 +25,14 @@ func run() -> void:
 		var mesh:MeshInstance3D=model.find_children("*","MeshInstance3D",true,false)[0]
 		var bounds: AABB = model.get_child(0).transform*mesh.get_aabb()
 		expect(bounds.position.y>=-0.01 and bounds.position.y<=0.01,good+" rests on the deck")
-		expect(bounds.position.x>=-0.27 and bounds.end.x<=0.27 and bounds.position.z>=-0.25 and bounds.end.z<=0.25,good+" fits a slot")
+		if good=="leather":
+			expect(absf(bounds.size.x*bounds.size.z-2*0.51227*0.48)<0.001,"Double hide area")
+			expect(absf(bounds.size.y-0.11678)<0.001,"Unchanged hide thickness")
+		else:
+			expect(bounds.position.x>=-0.27 and bounds.end.x<=0.27 and bounds.position.z>=-0.25 and bounds.end.z<=0.25,good+" fits a slot")
 		model.free()
 	check_containers()
+	check_leather()
 	for good in ["bottles","blunt_weapons"]:
 		var ground:=Node3D.new()
 		Cargo.pile(ground,good,21)
@@ -76,6 +81,27 @@ func run() -> void:
 	print("FREIGHT_CRATE_TESTS: %d failures"%failures)
 	quit(1 if failures else 0)
 
+func check_leather() -> void:
+	for kind in Cargo.BEDS:
+		var vehicle:=Node3D.new()
+		var bed:Dictionary=Cargo.BEDS[kind]
+		var cart:={"vehicle_kind":kind,"cargo":{}}
+		cart.cargo.leather=Cargo.Carts.capacity(cart)
+		Cargo.update_vehicle(vehicle,cart)
+		var width:float=bed.columns*0.55*(0.6 if kind=="wheelbarrow" else 1.0)
+		var start:float=bed.first-bed.spacing/2
+		var deck:=Rect2(-width/2,start,width,bed.rows*bed.spacing)
+		var placed:Array[AABB]=[]
+		for item in vehicle.get_node("Cargo").get_children():
+			var mesh:MeshInstance3D=item.find_children("*","MeshInstance3D",true,false)[0]
+			var box:AABB=item.transform*mesh.get_aabb()
+			var area:=Rect2(box.position.x,box.position.z,box.size.x,box.size.z)
+			expect(deck.encloses(area),kind+" hides fit on deck")
+			for other in placed: expect(not box.intersects(other),kind+" hide stacks do not overlap")
+			placed.append(box)
+		expect(placed.size()==bed.rows*bed.columns,kind+" keeps the full leather load")
+		vehicle.free()
+
 func check_containers() -> void:
 	var held:=Cargo.create("bottles")
 	var pair:Node3D=held.get_child(0)
@@ -95,15 +121,19 @@ func check_containers() -> void:
 	expect(first.is_equal_approx(loads[0].get_child(0).transform),"Adding cargo preserves container placement")
 	var tipped:=0
 	for item in loads:
-		pair=item.get_child(0)
-		bottle=pair.get_node("Bottle")
-		tub=pair.get_node("Tub")
-		if not is_zero_approx(bottle.rotation.x): tipped+=1
-		for part in [bottle,tub]:
-			var box:AABB=pair.transform*part.transform*part.get_aabb()
-			expect(absf(box.position.y)<0.001,"Each container rests on the deck")
-			expect(box.position.x>=-0.271 and box.end.x<=0.271 and box.position.z>=-0.251 and box.end.z<=0.251,"Containers stay within their slots")
-	expect(tipped>0 and tipped<loads.size(),"Full load mixes upright and fallen bottles")
+		expect(item.get_child_count()==2,"Two pairs per slot")
+		var used:Array[AABB]=[]
+		for packed in item.get_children():
+			bottle=packed.get_node("Bottle")
+			tub=packed.get_node("Tub")
+			if not is_zero_approx(bottle.rotation.x): tipped+=1
+			for part in [bottle,tub]:
+				var box:AABB=packed.transform*part.transform*part.get_aabb()
+				expect(absf(box.position.y)<0.001,"Each container rests on the deck")
+				expect(box.position.x>=-0.271 and box.end.x<=0.271 and box.position.z>=-0.251 and box.end.z<=0.251,"Containers stay within their slots")
+				for other in used: expect(not box.intersects(other),"Packed pieces do not intersect")
+				used.append(box)
+	expect(tipped>0 and tipped<2*loads.size(),"Full load mixes upright and fallen bottles")
 	vehicle.free()
 
 func check_bed(kind:String,slots:int,bed:Rect2,floor_y:float) -> void:

@@ -214,11 +214,16 @@ def export(good,objects):
         pivot.z = lower.z
         for v in obj.data.vertices:
             v.co = (v.co-pivot)*factor
+            if good == 'leather':
+                # Double the hide area without stretching the thickness or the curled edges vertically.
+                v.co.xy *= math.sqrt(2)
         obj.data.update()
         obj.location = (pivot-centre)*factor
         obj.data.materials.append(mat)
         obj.name = obj.data.name = name
         obj.select_set(True)
+    if good == 'leather':
+        dims.xy *= math.sqrt(2)
     print('EXPORT',good,sum(len(o.data.polygons) for o in parts.values()),dims*factor,flush=True)
     bpy.ops.export_scene.gltf(filepath=str(args.out/('loose_'+good+'.glb')),
                               use_selection=True,export_format='GLB',export_extras=False)
