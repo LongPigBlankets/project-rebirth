@@ -1,7 +1,7 @@
 """Export physical goods from the Rebirth mesh kit and approved part builders.
 
 blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/export_loose.py -- [--out FOLDER] [good ...]
-Game exports use one lit vertex-colour surface per good.
+Game exports use one lit vertex-colour surface per movable piece.
 """
 from pathlib import Path
 import argparse
@@ -164,7 +164,7 @@ def build_scene(good):
         paint(mesh,colors)
     return objects
 
-def export(good,objects):
+def join_piece(objects):
     bpy.ops.object.select_all(action='DESELECT')
     for obj in objects:
         obj.select_set(True)
@@ -181,14 +181,26 @@ def export(good,objects):
         mod.ratio = 3000/tris
         bpy.ops.object.modifier_apply(modifier=mod.name)
     bpy.context.view_layer.update()
-    lo,hi = Vector(obj.bound_box[0]),Vector(obj.bound_box[6])
+    return obj
+
+
+def export(good,objects):
+    if good == 'bottles':
+        # Keep a pivot at each base so the game can lay the bottle down independently.
+        tub = [o for o in objects if o.name.startswith('Tub ')]
+        bottle = [o for o in objects if o not in tub]
+        parts = {'Bottle': join_piece(bottle), 'Tub': join_piece(tub)}
+    else:
+        parts = {good: join_piece(objects)}
+    bounds = [(Vector(obj.bound_box[0]),Vector(obj.bound_box[6])) for obj in parts.values()]
+    lo = Vector(min(a[i] for a,b in bounds) for i in range(3))
+    hi = Vector(max(b[i] for a,b in bounds) for i in range(3))
     centre = (lo+hi)/2
     centre.z = lo.z
     dims = hi-lo
     factor = min(0.515/dims.x,0.48/dims.y,0.46/dims.z)
-    for v in mesh.vertices:
-        v.co = (v.co-centre)*factor
-    mesh.update()
+    if good == 'bottles':
+        factor *= 0.7
     mat = bpy.data.materials.new(good)
     mat.use_nodes = True
     nodes = mat.node_tree.nodes
@@ -197,9 +209,17 @@ def export(good,objects):
     shader = nodes['Principled BSDF']
     mat.node_tree.links.new(color.outputs[0],shader.inputs['Base Color'])
     shader.inputs['Roughness'].default_value = 0.24 if good=='broken_glass' else 0.68
-    mesh.materials.append(mat)
-    obj.name = mesh.name = good
-    print('EXPORT',good,len(mesh.polygons),dims*factor,flush=True)
+    for (name,obj),(lower,upper) in zip(parts.items(),bounds):
+        pivot = (lower+upper)/2
+        pivot.z = lower.z
+        for v in obj.data.vertices:
+            v.co = (v.co-pivot)*factor
+        obj.data.update()
+        obj.location = (pivot-centre)*factor
+        obj.data.materials.append(mat)
+        obj.name = obj.data.name = name
+        obj.select_set(True)
+    print('EXPORT',good,sum(len(o.data.polygons) for o in parts.values()),dims*factor,flush=True)
     bpy.ops.export_scene.gltf(filepath=str(args.out/('loose_'+good+'.glb')),
                               use_selection=True,export_format='GLB',export_extras=False)
 

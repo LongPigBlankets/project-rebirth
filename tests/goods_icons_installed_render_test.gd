@@ -136,6 +136,7 @@ func check_starting_supplies(w:WorldState) -> void:
 			var hand:Node3D=rig.get_node("Waist/"+arm+"/Hand")
 			var grip:=carry.to_local(hand.global_position)
 			if good in Cargo.MODELS:
+				if good=="bottles": expect(absf(grip.x)<0.12,"Hands close under the smaller containers")
 				expect(absf(grip.x)<0.20 and absf(grip.y+0.09)<0.02 and absf(grip.z)<0.03,"Palms support "+good)
 				continue
 			expect(absf(absf(grip.x)-Crates.SIZE.x/2-0.09)<0.01 and absf(grip.y-Crates.SIZE.y/2)<0.03 and absf(grip.z)<0.03,"Hands touch the load")

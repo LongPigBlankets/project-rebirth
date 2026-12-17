@@ -63,7 +63,7 @@ The exported `assets/goods/props/loose_*.glb` models are ready to use without th
 To rebuild them, use the command in `tools/goods_icons/export_loose.py`. The original scene files
 and builders from `tripo-studio-mcp-setup-a9c1ff` are in `art_source/goods_icons/kit/loose/`. The exporter reads
 the packed scenes, the part builders and the existing bottle kit. It removes the camera offsets
-used by the icon renderer and gives each model a single lit surface with vertex colours.
+used by the icon renderer and gives each movable piece a single lit surface with vertex colours.
 
 | Goods | Source and presentation |
 | --- | --- |
@@ -76,6 +76,10 @@ used by the icon renderer and gives each model a single lit surface with vertex 
 | Wire, Fastener, Frame, Sheet, Moving Parts, Insulator, Vessel, Tool, Piping | Eight saved part builders and the v2 piping builder from the part review |
 | Diesel | The stale can for grade 1 and the clean can for higher grades |
 | Solvent, Kerosene, Bottled Water, Ultrapure Water, Milk, Vinegar, Vegetable Oil, Carbonated Beverage, Beer, Wine | The existing liquid container builders |
+
+Small Containers export at 70% of the usual cargo size. Settlers hold the upright pair. On the
+ground and in vehicles, the bottle and tub turn independently and some bottles rest on their
+sides. Each slot keeps its arrangement when more cargo arrives.
 
 The editable scenes for these two camp goods are `small_containers.blend` and
 `blunt_weapons.blend` in the loose kit. The first command regenerates both sources,

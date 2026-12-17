@@ -739,8 +739,9 @@ func _animate_settler(node: Node3D, s) -> void:
 	if s.carried_amount > 0 and s.cargo_capacity() > 0 and CargoVisual.supports(s.carried_good):
 		if s.carried_good in CargoVisual.MODELS:
 			# Bring the palms together under the loose pieces.
-			left_arm.rotation = Vector3(1.16,0,0.35)
-			right_arm.rotation = Vector3(1.16,0,-0.35)
+			var grip := 0.48 if s.carried_good == "bottles" else 0.35
+			left_arm.rotation = Vector3(1.16,0,grip)
+			right_arm.rotation = Vector3(1.16,0,-grip)
 		else:
 			left_arm.rotation.x = 1.11
 			right_arm.rotation.x = 1.11

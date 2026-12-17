@@ -96,6 +96,29 @@ static func create(good: String,grade: int = 1) -> Node3D:
 		_add_logs(item)
 	return item
 
+# Settle each pair inside its own slot. A local seed keeps existing pieces still
+# when the next row loads and avoids touching the simulation's random stream.
+static func _scatter_containers(item: Node3D,seed_value: int) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_value
+	var pair: Node3D = item.get_child(0)
+	var bottle: MeshInstance3D = pair.get_node("Bottle")
+	var tub: MeshInstance3D = pair.get_node("Tub")
+	pair.rotation.y = rng.randf_range(-PI,PI)
+	tub.rotation.y = rng.randf_range(-PI,PI)
+	tub.position = Vector3(0.08,0,rng.randf_range(-0.05,0.05))
+	bottle.position = Vector3(-0.137,0,rng.randf_range(-0.085,0.085))
+	if rng.randf() < 0.45:
+		bottle.rotation.x = PI/2 if rng.randf() < 0.5 else -PI/2
+		var side := bottle.transform * bottle.get_aabb()
+		bottle.position.y -= side.position.y
+		bottle.position.z -= side.get_center().z
+	# Offset the rotated pieces using the space left on the narrowest deck.
+	var bounds := pair.transform * bottle.transform * bottle.get_aabb()
+	bounds = bounds.merge(pair.transform * tub.transform * tub.get_aabb())
+	pair.position.x = rng.randf_range(-0.27-bounds.position.x,0.27-bounds.end.x)
+	pair.position.z = rng.randf_range(-0.25-bounds.position.z,0.25-bounds.end.z)
+
 ## Loose goods spread across the ground. Only boxed cargo stacks.
 static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void:
 	var count := clampi(ceili(float(amount)/PILE_UNITS),1,PILE_MAX)
@@ -105,6 +128,9 @@ static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void
 		var item := create(good,grade)
 		if count > 1: item.position = spots[i]
 		if good == "scrap": item.rotation.y = -PI/4 + i*2.4
+		if good == "bottles":
+			var cell := Vector3i(parent.position.floor())
+			_scatter_containers(item,hash(Vector3i(cell.x,i,cell.z)))
 		parent.add_child(item)
 
 ## Match loads.fill_step, using the live vehicle capacity. A partial load
@@ -173,6 +199,8 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 			item.scale*=.6
 			x*=.6
 		item.position = Vector3(x,bed.floor,bed.first+floori(float(i)/columns)*bed.spacing)
+		if plan[i] == "bottles":
+			_scatter_containers(item,hash(Vector2i(int(cart.get("id",0)),i)))
 		if plan[i] == "scrap":
 			# Turn loose pieces without moving them outside their deck space.
 			item.rotation.y = deg_to_rad(hash(i)%360)

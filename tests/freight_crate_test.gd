@@ -27,6 +27,7 @@ func run() -> void:
 		expect(bounds.position.y>=-0.01 and bounds.position.y<=0.01,good+" rests on the deck")
 		expect(bounds.position.x>=-0.27 and bounds.end.x<=0.27 and bounds.position.z>=-0.25 and bounds.end.z<=0.25,good+" fits a slot")
 		model.free()
+	check_containers()
 	for good in ["bottles","blunt_weapons"]:
 		var ground:=Node3D.new()
 		Cargo.pile(ground,good,21)
@@ -74,6 +75,36 @@ func run() -> void:
 	pile.free()
 	print("FREIGHT_CRATE_TESTS: %d failures"%failures)
 	quit(1 if failures else 0)
+
+func check_containers() -> void:
+	var held:=Cargo.create("bottles")
+	var pair:Node3D=held.get_child(0)
+	var bottle:MeshInstance3D=pair.get_node("Bottle")
+	var tub:MeshInstance3D=pair.get_node("Tub")
+	var size:Vector3=(bottle.transform*bottle.get_aabb()).merge(tub.transform*tub.get_aabb()).size
+	expect(size.distance_to(Vector3(0.515,0.4041,0.3538)*0.7)<0.001,"Handheld containers are 30% smaller")
+	held.free()
+
+	var vehicle:=Node3D.new()
+	var cart:={"vehicle_kind":"lorry","cargo":{"bottles":50},"id":7}
+	Cargo.update_vehicle(vehicle,cart)
+	var first:Transform3D=vehicle.get_node("Cargo").get_child(0).get_child(0).transform
+	cart.cargo.bottles=200
+	Cargo.update_vehicle(vehicle,cart)
+	var loads:=vehicle.get_node("Cargo").get_children()
+	expect(first.is_equal_approx(loads[0].get_child(0).transform),"Adding cargo preserves container placement")
+	var tipped:=0
+	for item in loads:
+		pair=item.get_child(0)
+		bottle=pair.get_node("Bottle")
+		tub=pair.get_node("Tub")
+		if not is_zero_approx(bottle.rotation.x): tipped+=1
+		for part in [bottle,tub]:
+			var box:AABB=pair.transform*part.transform*part.get_aabb()
+			expect(absf(box.position.y)<0.001,"Each container rests on the deck")
+			expect(box.position.x>=-0.271 and box.end.x<=0.271 and box.position.z>=-0.251 and box.end.z<=0.251,"Containers stay within their slots")
+	expect(tipped>0 and tipped<loads.size(),"Full load mixes upright and fallen bottles")
+	vehicle.free()
 
 func check_bed(kind:String,slots:int,bed:Rect2,floor_y:float) -> void:
 	var vehicle:=Node3D.new()
