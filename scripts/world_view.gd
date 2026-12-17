@@ -23,7 +23,7 @@ const WaterLook=preload("res://scripts/water_look.gd")
 var water_lighting_revision:int=-1
 var selected_access_building:int=-1
 const MapLayer = preload("res://scenes/map_layer.tscn")
-const FreightCrate = preload("res://scripts/freight_crate.gd")
+const CargoVisual = preload("res://scripts/cargo_visual.gd")
 const TreeFactory = preload("res://scripts/tree_factory.gd")
 const CanopyMap = preload("res://scripts/canopy_map.gd")
 const CloudShade = preload("res://scripts/cloud_shade.gd")
@@ -207,8 +207,8 @@ func _is_food(good: String) -> bool:
 	return Definitions.GOODS.has(good) and "food" in DataSchema.array(Definitions.GOODS[good].get("tags"))
 
 func _goods_visual(parent: Node3D, good: String, amount: int, scale_factor: float = 1.0) -> void:
-	if FreightCrate.boxes(good):
-		FreightCrate.pile(parent,good,amount)
+	if CargoVisual.supports(good):
+		CargoVisual.pile(parent,good,amount)
 	elif _is_food(good):
 		for i in range(5):
 			var x = (i % 3 - 1) * 0.15 * scale_factor
@@ -271,7 +271,14 @@ func _update_carried_goods(node: Node3D, s) -> void:
 		visual.remove_child(child)
 		child.queue_free()
 	visual.visible = amount > 0
-	if visual.visible: _goods_visual(visual, s.carried_good, s.carried_amount, 0.8)
+	if not visual.visible: return
+	visual.position.y = 1.18 if s.carried_good == "scrap" else 0.85
+	if CargoVisual.supports(s.carried_good):
+		var item := CargoVisual.create(s.carried_good)
+		if s.carried_good == "scrap": item.rotation.y = 3*PI/4
+		visual.add_child(item)
+	else:
+		_goods_visual(visual, s.carried_good, amount, 0.8)
 
 func _add_ground_goods(pile: Dictionary) -> void:
 	var node = Node3D.new()
@@ -288,10 +295,12 @@ func _add_ground_goods(pile: Dictionary) -> void:
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.font_size = 24
 	label.pixel_size = 0.022
-	if FreightCrate.boxes(pile.good):
+	if CargoVisual.supports(pile.good):
 		label.text="%s\nG%d × %d"%[Definitions.GOODS[pile.good].name,int(pile.get("grade",1)),int(pile.quantity)]
 		label.pixel_size=0.008
-		label.position.y=FreightCrate.SIZE.y*(2 if pile.quantity>2*FreightCrate.PILE_UNITS else 1)
+		label.position.y=0.42
+		if pile.good in CargoVisual.BOXED and pile.quantity>2*CargoVisual.PILE_UNITS:
+			label.position.y *= 2
 		label.offset.y=72
 	label.modulate = Color("fff0cc")
 	node.add_child(label)
@@ -701,8 +710,8 @@ func _animate_settler(node: Node3D, s) -> void:
 	var left_leg: Node3D = node.get_node("LeftLeg")
 	var right_leg: Node3D = node.get_node("RightLeg")
 	waist.rotation.x = 0
-	left_arm.rotation.x = 0
-	right_arm.rotation.x = 0
+	left_arm.rotation = Vector3.ZERO
+	right_arm.rotation = Vector3.ZERO
 	left_leg.rotation.x = 0
 	right_leg.rotation.x = 0
 	if s.eating:
@@ -720,10 +729,14 @@ func _animate_settler(node: Node3D, s) -> void:
 		left_arm.rotation.x = 1.05 + reach
 		right_arm.rotation.x = 1.05 - reach
 	if s.eating or (s.working and s.path.is_empty()): return
-	if s.carried_amount > 0 and s.cargo_capacity() > 0 and FreightCrate.boxes(s.carried_good):
-		# Rest both hands on the sides of the crate, including during a stride.
-		left_arm.rotation.x = 1.11
-		right_arm.rotation.x = 1.11
+	if s.carried_amount > 0 and s.cargo_capacity() > 0 and CargoVisual.supports(s.carried_good):
+		if s.carried_good == "scrap":
+			# Bring the palms together under the loose pieces.
+			left_arm.rotation = Vector3(1.16,0,0.35)
+			right_arm.rotation = Vector3(1.16,0,-0.35)
+		else:
+			left_arm.rotation.x = 1.11
+			right_arm.rotation.x = 1.11
 
 func outline(root: Node3D, size: Vector2, color: Color) -> void:
 	for child in root.get_children():

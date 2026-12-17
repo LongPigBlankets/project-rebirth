@@ -2,6 +2,7 @@ extends SceneTree
 ## Icons installed in assets/goods/ as the game draws them: in the Resources panel and in a
 ## recipe row. Needs a window; saves captures to test-results/goods-icons/.
 const Icons := preload("res://scripts/good_icons.gd")
+const Cargo := preload("res://scripts/cargo_visual.gd")
 const Crates := preload("res://scripts/freight_crate.gd")
 const STARTER_ART := ["scrap","plastic","leather","blunt_weapons","medicine"]
 const GOODS := ["scrap","wire","broken_glass","car"]
@@ -119,12 +120,15 @@ func check_starting_supplies(w:WorldState) -> void:
 			continue
 		var good:String=s.carried_good
 		expect(carry.visible,"Carrying "+good)
-		check_crate(carry.get_node_or_null("Crate"),good)
+		check_item(carry.get_child(0),good)
 		var rig:Node3D=app.view.people_nodes[s.id]
 		for arm in ["LeftArm","RightArm"]:
 			var hand:Node3D=rig.get_node("Waist/"+arm+"/Hand")
 			var grip:=carry.to_local(hand.global_position)
-			expect(absf(absf(grip.x)-Crates.SIZE.x/2-0.09)<0.01 and absf(grip.y-Crates.SIZE.y/2)<0.03 and absf(grip.z)<0.03,"Hands touch the crate")
+			if good=="scrap":
+				expect(absf(grip.x)<0.20 and absf(grip.y+0.09)<0.02 and absf(grip.z)<0.03,"Palms support loose metal scrap")
+				continue
+			expect(absf(absf(grip.x)-Crates.SIZE.x/2-0.09)<0.01 and absf(grip.y-Crates.SIZE.y/2)<0.03 and absf(grip.z)<0.03,"Hands touch the load")
 		if checked.has(good): continue
 		checked[good]=true
 		app._select("settler",s.id)
@@ -138,7 +142,14 @@ func check_starting_supplies(w:WorldState) -> void:
 	app._update_camera()
 	await capture("starting-carriers")
 
-func check_crate(crate:Node3D,good:String) -> void:
+func check_item(crate:Node3D,good:String) -> void:
+	if good in ["scrap","wood","bottles"]:
+		expect(crate.name=="LooseCargo" and crate.get_meta("good")==good,"Loose "+good)
+		if good=="scrap":
+			expect(crate.get_child(0).scene_file_path==Cargo.METAL_SCRAP.resource_path,"Loose scrap uses the spanner, bar and wire model")
+		else:
+			expect(crate.get_child(0).mesh is CylinderMesh,"Loose log or bottle")
+		return
 	expect(crate!=null and crate.get_meta("good")==good,"Freight crate for "+good)
 	if crate==null: return
 	for level in 3:
@@ -161,7 +172,7 @@ func check_drops(w:WorldState) -> void:
 	sync_cargo()
 	for i in goods.size():
 		var node:Node3D=app.view.ground_good_nodes[first+i]
-		check_crate(node.get_node_or_null("Crate"),goods[i])
+		check_item(node.get_child(0),goods[i])
 	app._close_left_panel()
 	app.view.selection.hide()
 	app.camera_target=Vector3(93,0,89)
@@ -184,10 +195,11 @@ func check_vehicles(w:WorldState) -> void:
 	var vehicles:Dictionary=app.view.frontier_view.cart_nodes
 	var small:Node3D=vehicles[pickup.id]
 	var large:Node3D=vehicles[lorry.id]
-	expect(small.get_node("Crates").get_child_count()==8,"Pickup bed full")
-	expect(large.get_node("Crates").get_child_count()==44,"Lorry bed half full")
-	check_crate(small.get_node("Crates").get_child(0),"medicine")
-	check_crate(large.get_node("Crates").get_child(0),"scrap")
+	expect(small.get_node("Cargo").get_child_count()==8,"Pickup bed full")
+	expect(large.get_node("Cargo").get_child_count()==44,"Lorry bed half full")
+	check_item(small.get_node("Cargo").get_child(0),"medicine")
+	check_item(small.get_node("Cargo").get_child(1),"scrap")
+	check_item(large.get_node("Cargo").get_child(0),"scrap")
 	app.camera_target=Vector3(95,0,81.5)
 	app.yaw=1.27
 	app.distance=20.5
@@ -201,4 +213,4 @@ func check_vehicles(w:WorldState) -> void:
 	pickup.cargo.clear()
 	lorry.cargo.clear()
 	sync_cargo()
-	expect(not small.has_node("Crates") and not large.has_node("Crates"),"Unloading clears both beds")
+	expect(not small.has_node("Cargo") and not large.has_node("Cargo"),"Unloading clears both beds")

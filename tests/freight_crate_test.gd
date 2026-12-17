@@ -1,4 +1,5 @@
 extends SceneTree
+const Cargo := preload("res://scripts/cargo_visual.gd")
 const Crate := preload("res://scripts/freight_crate.gd")
 var failures := 0
 
@@ -10,18 +11,30 @@ func expect(ok: bool,label: String) -> void:
 func _init() -> void: run.call_deferred()
 
 func run() -> void:
-	expect(Crate.load_plan({"water":50,"scrap":0},8,50).is_empty(),"Only positive boxed loads get crates")
+	expect(Cargo.load_plan({"water":50,"scrap":0},8,50).is_empty(),"Unrelated and spent cargo are skipped")
 	for pair in [[1,2],[18,2],[19,4],[31,4],[32,6],[43,6],[44,8],[50,8],[51,8]]:
-		expect(Crate.load_plan({"scrap":pair[0]},8,50).size()==pair[1],"Quarter load for %d units"%pair[0])
-	var mixed:=Crate.load_plan({"wood":5,"scrap":5,"scrap@2":10},8,20)
+		expect(Cargo.load_plan({"scrap":pair[0]},8,50).size()==pair[1],"Quarter load for %d units"%pair[0])
+	var mixed:=Cargo.load_plan({"wood":5,"scrap":5,"scrap@2":10},8,20)
 	expect(mixed.count("wood")==2 and mixed.count("scrap")==6,"Grades share their proportional allocation")
-	expect(Crate.load_plan({"wood":1,"plastic":2,"medicine":3},8,50)==["medicine","plastic"],"Largest loads take scarce slots")
+	expect(Cargo.load_plan({"wood":1,"plastic":2,"medicine":3},8,50)==["medicine","plastic"],"Largest loads take scarce slots")
+
+	var loose:=Node3D.new()
+	Cargo.pile(loose,"scrap",21)
+	expect(loose.get_child_count()==3,"Large scrap piles show three loads")
+	for item in loose.get_children():
+		expect(is_zero_approx(item.position.y) and item.get_child(0).scene_file_path==Cargo.METAL_SCRAP.resource_path,"Scrap spreads across the ground")
+	var scrap:MeshInstance3D=loose.find_children("*","MeshInstance3D",true,false)[0]
+	var radius:=0.0
+	for vertex in scrap.mesh.get_faces():
+		radius=maxf(radius,Vector2(vertex.x,vertex.z).length())
+	expect(radius<0.25,"The scrap fits a deck slot at every rotation")
+	loose.free()
 
 	check_bed("pickup",8,Rect2(-0.55,0.36,1.10,2.08),0.832)
 	check_bed("lorry",88,Rect2(-1.15,-3.63,2.30,11.58),1.49)
 	check_bed("cart",4,Rect2(-0.65,-0.15,1.30,1.30),1.275)
 	var pile:=Node3D.new()
-	Crate.pile(pile,"medicine",21)
+	Cargo.pile(pile,"medicine",21)
 	expect(pile.get_child_count()==3 and is_equal_approx(pile.get_child(2).position.y,Crate.SIZE.y),"Third crate stacks on the first two")
 	pile.free()
 	print("FREIGHT_CRATE_TESTS: %d failures"%failures)
@@ -30,8 +43,8 @@ func run() -> void:
 func check_bed(kind:String,slots:int,bed:Rect2,floor_y:float) -> void:
 	var vehicle:=Node3D.new()
 	var cart:={"vehicle_kind":kind,"cargo":{"scrap":50}}
-	Crate.update_vehicle(vehicle,cart)
-	var crates:=vehicle.get_node("Crates")
+	Cargo.update_vehicle(vehicle,cart)
+	var crates:=vehicle.get_node("Cargo")
 	expect(crates.get_child_count()==slots,kind+" full bed")
 	var placed:Array[Rect2]=[]
 	var footprint:=Vector2(Crate.SIZE.x,Crate.SIZE.z)
@@ -39,12 +52,12 @@ func check_bed(kind:String,slots:int,bed:Rect2,floor_y:float) -> void:
 		var p:Vector3=crate.position
 		var area:=Rect2(Vector2(p.x,p.z)-footprint/2,footprint)
 		expect(bed.encloses(area) and absf(p.y-floor_y)<0.005,kind+" within bed on deck")
-		for other in placed: expect(not other.intersects(area),kind+" crates stand clear of each other")
+		for other in placed: expect(not other.intersects(area),kind+" loads stand clear of each other")
 		placed.append(area)
 	cart.cargo.scrap=49
-	Crate.update_vehicle(vehicle,cart)
-	expect(vehicle.get_node("Crates")==crates,kind+" keeps unchanged display")
+	Cargo.update_vehicle(vehicle,cart)
+	expect(vehicle.get_node("Cargo")==crates,kind+" keeps unchanged display")
 	cart.broken=true
-	Crate.update_vehicle(vehicle,cart)
-	expect(not vehicle.has_node("Crates"),kind+" wreck has no visible load")
+	Cargo.update_vehicle(vehicle,cart)
+	expect(not vehicle.has_node("Cargo"),kind+" wreck has no visible load")
 	vehicle.free()

@@ -46,14 +46,20 @@ marks), then rendered by the standard.
 | `art_source/goods_icons/ai/` | The AI icons, latest version of each, with `manifest.json`, the prompt record and the style references |
 
 The game uses `scripts/good_icons.gd` to load and cache installed icons. Missing icons use
-vector silhouettes. In the world, the seven starting goods use the timber freight crate from
-Project Rebirth commit `048a8b6`. The three existing `freight_crate_lod*.glb` meshes are unchanged.
-`scripts/freight_crate.gd` prints the matching artwork on the sides and lid, including the existing
-silhouettes for wood and empty bottles. Settlers carry one crate and piles show up to three.
+vector silhouettes. In the world, `scripts/cargo_visual.gd` selects the same model for settlers,
+dropped piles and vehicle beds. Metal Scrap, Wood and Bottles travel loose. Blunt Weapons,
+Medicine, Leather and Plastic use the existing timber freight crate from commit `048a8b6`,
+with their matching artwork printed on the sides and lid by `scripts/freight_crate.gd`.
 
-The same crates fill pickups (2 × 4), flatbed lorries (4 × 22) and carts (2 × 2) from the cab back.
+The Metal Scrap prop uses the approved v3 spanner, torn bar and copper wires from the
+`tripo-studio-mcp-setup-a9c1ff` checkout. The packed scene and palette live in
+`art_source/goods_icons/kit/metal_scrap/`. To refresh the game export, run the background
+command in `tools/goods_icons/export_metal_scrap.py`. The exporter retains the paint
+masks, reduces wire geometry and leaves lighting to the game. Alloy Scrap has a separate bin.
+
+Loads fill pickups (2 × 4), flatbed lorries (4 × 22) and carts (2 × 2) from the cab back.
 The visible share rounds to the nearest quarter of the live cargo capacity, with a minimum of one
-quarter for a nonempty boxed load. Grades share a label. The display leaves item counts and
+quarter for a nonempty supported load. Grades share a model. The display leaves item counts and
 vehicle capacities unchanged.
 
 | Game good | Existing artwork |
@@ -1029,8 +1035,7 @@ At the far LOD each pile is one surface that passes over everything under it. Tw
 and the older props still rebuild byte-identical.
 
 **Tantalum and Tungsten** travel as boxed goods in the shared freight crate with their icons printed on it, as
-agreed. The runtime currently selects the starting supplies in `FreightCrate.boxes()`. Tantalum and
-Tungsten still need to be added there to display their own labels.
+agreed. Tantalum and Tungsten still need to be added to `CargoVisual.BOXED` to display their own labels.
 
 The sheets below show version 1, before the owner's rule about filling the frame.
 

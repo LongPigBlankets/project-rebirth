@@ -4,9 +4,6 @@ extends RefCounted
 ## moved or set down: on vehicles, in a settler's hands and in piles on the ground.
 
 const Icons := preload("res://scripts/good_icons.gd")
-const Catalog := preload("res://scripts/data/catalog.gd")
-const Inventory := preload("res://scripts/graded_inventory.gd")
-const Carts := preload("res://scripts/cart_logistics.gd")
 const LODS := [
 	preload("res://assets/goods/props/freight_crate_lod0.glb"),
 	preload("res://assets/goods/props/freight_crate_lod1.glb"),
@@ -18,17 +15,6 @@ const RANGES := [Vector2(0,25),Vector2(24.9,60),Vector2(59.9,0)]
 const SIZE := Vector3(0.54,0.42,0.50)
 const POSTER_MATERIAL := "crate_poster"
 
-# Rows start at the cab and run along local +Z. Measured after the vehicle
-# rotations and the flatbed's fifth-wheel offset in FrontierView.
-const BEDS := {
-	"pickup": {"columns":2, "rows":4, "floor":0.835, "first":0.63, "spacing":0.51},
-	"lorry": {"columns":4, "rows":22, "floor":1.49, "first":-3.30, "spacing":0.52},
-	"cart": {"columns":2, "rows":2, "floor":1.277, "first":0.24, "spacing":0.52},
-}
-## A pile on the ground shows one crate for each of these many units, up to PILE_MAX.
-const PILE_UNITS := 10
-const PILE_MAX := 3
-
 # The printed sheet, as on the packaged-solids trailer: cream paper, a thin border line.
 const POSTER_PIXELS := 512
 const PAPER := Color("f6ecd0")
@@ -39,9 +25,6 @@ const ART_SHARE := 0.88
 
 static var _meshes: Array[Mesh] = []
 static var _materials: Dictionary = {}
-
-static func boxes(good: String) -> bool:
-	return Catalog.document("starting_supplies").has(good)
 
 ## The good's icon printed on a sheet. Opaque, so clouds shade it like the crate's wood
 ## (cloud_shade.gd leaves transparent materials alone).
@@ -106,70 +89,3 @@ static func create(good: String) -> Node3D:
 		part.visibility_range_end = RANGES[level].y
 		crate.add_child(part)
 	return crate
-
-## A load in someone's hands (one crate) or a pile on the ground (up to three, the third on top).
-static func pile(parent: Node3D,good: String,amount: int) -> void:
-	var count := clampi(ceili(float(amount)/PILE_UNITS),1,PILE_MAX)
-	var spots := [Vector3(-0.29,0,0),Vector3(0.29,0,0),Vector3(0,SIZE.y,0)]
-	for i in range(count):
-		var crate := create(good)
-		if count > 1: crate.position = spots[i]
-		parent.add_child(crate)
-
-## Match loads.fill_step, using the live vehicle capacity. A partial load
-## rounds to the nearest quarter, with ties going to the fuller load.
-static func load_plan(cargo: Dictionary,slots: int,capacity: int) -> Array[String]:
-	var amounts := {}
-	var total := 0
-	for token in cargo:
-		var good := Inventory.good(str(token))
-		var amount := int(DataSchema.number(cargo[token]))
-		if amount > 0 and boxes(good):
-			amounts[good] = amounts.get(good,0)+amount
-			total += amount
-	var plan: Array[String] = []
-	if total == 0 or capacity <= 0: return plan
-	var quarters := clampi(roundi(4.0*total/capacity),1,4)
-	var count := roundi(slots*quarters/4.0)
-	# Share the visible slots proportionally. Start with the largest loads
-	# when there are more kinds than visible crates.
-	var goods := amounts.keys()
-	goods.sort_custom(func(a,b): return amounts[a] > amounts[b] or (amounts[a] == amounts[b] and a < b))
-	var shown := {}
-	for good in goods:
-		if plan.size() == count: return plan
-		plan.append(good)
-		shown[good] = 1
-	while plan.size() < count:
-		var next: String = goods[0]
-		for good in goods:
-			if amounts[good]*count-shown[good]*total > amounts[next]*count-shown[next]*total:
-				next = good
-		plan.append(next)
-		shown[next] += 1
-	return plan
-
-static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
-	var kind: String = cart.get("vehicle_kind","cart")
-	if not BEDS.has(kind): return
-	var cargo: Dictionary = {} if cart.get("broken",false) else DataSchema.dictionary(cart.get("cargo"))
-	if node.get_meta("crate_cargo",{}) == cargo: return
-	node.set_meta("crate_cargo",cargo.duplicate())
-	var bed: Dictionary = BEDS[kind]
-	var plan := load_plan(cargo,bed.rows*bed.columns,Carts.capacity(cart))
-	if node.get_meta("crate_plan",[]) == plan: return
-	node.set_meta("crate_plan",plan)
-	var old := node.get_node_or_null("Crates")
-	if old != null:
-		node.remove_child(old)
-		old.queue_free()
-	if plan.is_empty(): return
-	var load_root := Node3D.new()
-	load_root.name = "Crates"
-	node.add_child(load_root)
-	var columns: int = bed.columns
-	for i in range(plan.size()):
-		var crate := create(plan[i])
-		var x := (i%columns-(columns-1)*0.5)*0.55
-		crate.position = Vector3(x,bed.floor,bed.first+floori(float(i)/columns)*bed.spacing)
-		load_root.add_child(crate)

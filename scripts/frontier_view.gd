@@ -1,6 +1,6 @@
 extends Node3D
 ## Live excavation, ruin and vehicle presentation.
-const FreightCrate := preload("res://scripts/freight_crate.gd")
+const CargoVisual := preload("res://scripts/cargo_visual.gd")
 const PICKUP = preload("res://scripts/pickup_view.gd")
 const FLATBED := preload("res://assets/vehicles/trailer_trucks/flatbed_regular.glb")
 const VEHICLE_BOUNDS := {"pickup": Vector3(2.45, 2.05, 5.4), "lorry": Vector3(3.4, 4.1, 16.2)}
@@ -435,7 +435,7 @@ func update_live() -> void:
 			view._collider(node, size, Vector3.UP * size.y * 0.5, "cart", int(cart.id))
 			cart_nodes[cart.id]=node
 		var node: Node3D=cart_nodes[cart.id]
-		FreightCrate.update_vehicle(node,cart)
+		CargoVisual.update_vehicle(node,cart)
 		node.position=view.state.Carts.position(cart)
 		for s in view.state.settlers:
 			if s.id==int(cart.driver) and s.driving and s.need_task.is_empty():

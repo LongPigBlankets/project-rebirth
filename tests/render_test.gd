@@ -408,7 +408,7 @@ func _test_rig_and_lighting() -> void:
 	app._sync_snapshot()
 	app.view.update_people()
 	var carried: Node3D = app.view.people_nodes[s.id].get_node("CarryVisual")
-	check(carried.has_node("Crate/Lod0") and carried.get_node("Crate").get_meta("good") == "wood", "Wood uses the shared freight crate")
+	check(carried.has_node("LooseCargo") and carried.get_node("LooseCargo").get_child_count() == 3, "Wood travels as three loose logs")
 	s.carried_good = "berries"
 	app.simulation.publish()
 	app._sync_snapshot()
