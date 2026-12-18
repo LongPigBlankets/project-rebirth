@@ -138,6 +138,12 @@ RB_STIPPLE_ON_DARK = {'below_luma': 72, 'rgb': (158, 166, 178), 'strength': 0.62
 RB_GLOSS_SHADE_BELOW = 0.66
 RB_THREE_TONE = (0.66, 0.935)           # three-tone materials: shade below the first value, lit above the second
 RB_PALETTE = {
+    'rice_white':    {'ramp': ((209, 185, 146), (246, 232, 205), (255, 250, 234)), 'gloss': False},
+    'grain_husk':    {'ramp': ((173, 97, 21), (239, 169, 59), (255, 215, 119)), 'gloss': False},
+    'wheat_light':   {'ramp': ((199, 131, 34), (251, 197, 89), (255, 229, 155)), 'gloss': False},
+    'jute':          {'ramp': ((107, 63, 34), (178, 119, 65), (223, 170, 104)), 'gloss': False},
+    'jute_light':    {'ramp': ((149, 91, 47), (206, 152, 89), (246, 202, 138)), 'gloss': False},
+    'flour_white':   {'ramp': ((190, 162, 125), (237, 218, 184), (255, 244, 222)), 'gloss': False},
     'cured_ham':     {'ramp': ((160, 54, 51), (227, 111, 97), (254, 159, 135)), 'gloss': False},
     'smoked_skin':   {'ramp': ((97, 30, 21), (163, 51, 21), (213, 85, 30)), 'gloss': True},
     'terracotta':    {'ramp': ((109, 39, 22), (190, 73, 35), (237, 130, 75)), 'gloss': True},

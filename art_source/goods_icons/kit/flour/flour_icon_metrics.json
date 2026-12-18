@@ -1,0 +1,122 @@
+{
+  "revision": "flour_v1",
+  "objects": 21,
+  "structural_hosts": [
+    "tied_sack",
+    "open_sack",
+    "turned_lip",
+    "milled_flour",
+    "paper_bag",
+    "paper_bag.001"
+  ],
+  "topology": "Tied burlap, open flour sack and two paper bags with wheat stamp",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "flour",
+  "camera_degrees": [
+    71.00000083739013,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.53 x 1.39 x 1.23"
+  ],
+  "mesh_checks": {
+    "tied_sack": {
+      "vertices": 240,
+      "faces": 202,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "open_sack": {
+      "vertices": 200,
+      "faces": 162,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "turned_lip": {
+      "vertices": 160,
+      "faces": 122,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "milled_flour": {
+      "vertices": 160,
+      "faces": 122,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "paper_bag": {
+      "vertices": 160,
+      "faces": 122,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "paper_bag.001": {
+      "vertices": 160,
+      "faces": 122,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.735,
+    "target": [
+      -0.022,
+      -0.383,
+      0.721
+    ]
+  }
+}

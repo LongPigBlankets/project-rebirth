@@ -1,0 +1,86 @@
+{
+  "revision": "rice_v1",
+  "objects": 94,
+  "structural_hosts": [
+    "rice"
+  ],
+  "topology": "Loose ivory rice grains under a ripe, arching rice panicle",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "rice",
+  "camera_degrees": [
+    75.99999983816295,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.51 x 0.66 x 1.40"
+  ],
+  "mesh_checks": {
+    "rice": {
+      "vertices": 362,
+      "faces": 384,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.691,
+    "target": [
+      0.009,
+      -0.047,
+      0.691
+    ]
+  }
+}

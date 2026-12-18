@@ -2,11 +2,16 @@ extends RefCounted
 ## The same cargo travels in settlers' hands, on the ground and in vehicle beds.
 const FreightCrate := preload("res://scripts/freight_crate.gd")
 const DROP_SIDES := preload("res://assets/vehicles/trailer_trucks/lorry_sides.glb")
+const Staples := preload("res://scripts/staple_loads.gd")
 const Textiles := preload("res://scripts/textile_loads.gd")
 const BOXED := ["thread","clothing","medicine","electrical_components","battery",
 	"preserved_fruit","preserved_vegetables","preserved_meat","preserved_fish"]
 # Only goods with an authored in-world model belong here. Never infer cargo from a UI texture.
 const MODELS := {
+	"sugar": preload("res://assets/goods/props/loose_sugar.glb"),
+	"rice": preload("res://assets/goods/props/loose_rice.glb"),
+	"grains": preload("res://assets/goods/props/loose_grains.glb"),
+	"flour": preload("res://assets/goods/props/loose_flour.glb"),
 	"wool": preload("res://assets/goods/props/loose_wool.glb"),
 	"thread": preload("res://assets/goods/props/loose_thread.glb"),
 	"fabric": preload("res://assets/goods/props/loose_fabric.glb"),
@@ -221,6 +226,14 @@ static func _pack_containers(item: Node3D,seed_value: int,extra: bool = true) ->
 
 ## Loose loads spread across the ground. Boards stack within each load.
 static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void:
+	if good in Staples.BULK:
+		var heap:=create(good,grade)
+		heap.scale=Staples.heap_scale(mini(amount,60),false)
+		parent.add_child(heap)
+		return
+	if good in Staples.SACKS:
+		Staples.ground_sacks(parent,good,amount,MODELS[good])
+		return
 	var count := clampi(ceili(float(amount)/Textiles.PACK.get(good,PILE_UNITS)),1,PILE_MAX)
 	if good=="wool":
 		# Loose balls, with a small irregular gap between windings.
@@ -367,7 +380,10 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 	# Individual machines and boards can change within a quarter-load step.
 	var machinery:=not plan.is_empty() and plan[0] in Machinery.PICKUP
 	var textile:=not container and not plan.is_empty() and plan[0] in Textiles.PACK
-	var exact_counts:=Vector2i(boards,Carts.count(cart) if machinery or textile else int(Inventory.quantity(cargo,"transformer")))
+	var staple:=Carts.single_good(cart) and not plan.is_empty() and (plan[0] in Staples.SACKS or plan[0] in Staples.BULK)
+	var exact_counts:=Vector2i(boards,Carts.count(cart) if machinery or textile or staple else int(Inventory.quantity(cargo,"transformer")))
+	if staple and plan[0] in Staples.SACKS:
+		exact_counts.y=ceili(float(exact_counts.y)/Staples.SACK_KG)
 	if same_bed and node.get_meta("cargo_plan",[]) == plan and node.get_meta("exact_counts",Vector2i.ZERO)==exact_counts: return
 	node.set_meta("exact_counts",exact_counts)
 	node.set_meta("cargo_plan",plan)
@@ -379,6 +395,9 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 		if yarn:
 			yarn.multimesh.visible_instance_count=mini(Carts.count(cart),yarn.multimesh.instance_count)
 			return
+	if same_bed and old!=null and staple and plan[0] in Staples.BULK and old.get_meta("bulk","")==plan[0] and Carts.compatible(cart,plan[0]):
+		old.get_node("Heap").scale=Staples.heap_scale(mini(Carts.count(cart),Carts.capacity(cart)),true)
+		return
 	if old != null:
 		node.remove_child(old)
 		old.queue_free()
@@ -400,6 +419,13 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 		load_root.add_child(heap)
 		return
 	var first := Inventory.good(plan[0])
+	if staple and Carts.compatible(cart,first):
+		if first in Staples.BULK:
+			load_root.set_meta("bulk",first)
+			Staples.load_heap(load_root,kind,mini(Carts.count(cart),Carts.capacity(cart)),bed.floor,MODELS[first])
+		else:
+			Staples.load_sacks(load_root,kind,first,Carts.count(cart),bed.floor,MODELS[first])
+		return
 	if (textile or machinery) and Carts.single_good(cart) and Carts.compatible(cart,first):
 		var units:=mini(int(Inventory.quantity(cargo,first)),Carts.deck_limit(cart,first))
 		if first=="wool":

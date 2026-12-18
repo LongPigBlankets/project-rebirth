@@ -195,6 +195,34 @@ Rebuild with `blender -b --factory-startup --python tools/blender/lorry_sides.py
 Move `lorry_sides.glb` into `assets/vehicles/trailer_trucks/` beside the flatbed
 albedo it references, then import and test as above.
 
+### Flour, grains, rice and sugar
+
+Rebuild with the electrical render and loose export steps above using
+`set -- flour grains rice sugar`. The builders are in `tools/goods_icons/goods/staples.py`.
+Keep the shared `burlap.png` beside both sack GLBs. The flour sack has a blue wheat
+stamp. The flatter sugar sack has three white cubes on a red patch.
+
+`scripts/staple_loads.gd` uses 10 kg sacks. Each partial sack occupies a full slot.
+A pickup fits rows of 5, 3, 3 and 5 lengthwise sacks around the wheel arches.
+The lorry takes 36 rows of five crosswise sacks. The table shows the layouts
+checked against all three truck detail levels, including the lorry gates.
+
+| Good | Full-size sack | Pickup fit | Lorry fit |
+| --- | --- | --- | --- |
+| Flour | 47 × 31 × 15 cm | 3 layers of 16 | 5 layers of 180 |
+| Sugar | 47 × 31 × 11.5 cm | 4 layers of 16 | 7 layers of 180 |
+
+Each loose grain or rice model represents 8 kg in a 44 cm wide heap.
+The volume of one centred heap tracks the load in kilograms. On trucks it
+spreads 1.5 times as far lengthwise with a corresponding reduction in height.
+The grain and rice heaps reach the pickup wheel arches above 116 and 115 kg
+respectively. Both reach the lorry sides above 1,377 kg. These figures apply
+to one heap of the authored shape. Ground displays stop growing at 60 kg.
+
+All four goods retain a transport weight of one per kg. The pickup reaches its
+payload at 60 kg and the lorry at 1,000 kg, equivalent to 6 and 100 sacks.
+Sacks load in pairs starting at the cab on pickups and near the centre on lorries.
+
 ### Preserved foods
 
 `tools/goods_icons/goods/preserves.py` builds the peach and jam jars, pickles and cabbage,

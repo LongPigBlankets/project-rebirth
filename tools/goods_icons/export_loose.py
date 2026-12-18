@@ -34,7 +34,8 @@ ELECTRICAL = {'chips': .145, 'printed_circuit_board': .265, 'electrical_componen
 # Oversize salvage, keyed separately from the compact handheld exports.
 MACHINERY = {'compressor': 1.162, 'engine': 1.12, 'hydraulic_equipment': 1.20}
 TEXTILES = {'fabric': 1.04, 'thread': .54, 'wool': .245}
-WORLD_SIZES = {**ELECTRICAL, **MACHINERY, **TEXTILES}
+STAPLES = {'flour': .47, 'grains': .44, 'rice': .44, 'sugar': .47}
+WORLD_SIZES = {**ELECTRICAL, **MACHINERY, **TEXTILES, **STAPLES}
 BOTTLES = ['diesel', 'bottled_water', 'milk', 'vinegar', 'vegetable_oil', 'carbonated_beverage',
            'beer', 'wine', 'ultrapure_water', 'kerosene', 'solvent']
 
@@ -84,6 +85,12 @@ def build_part(good):
                 colors[0] = rgb('208d60')
             elif obj.name.startswith('trace'):
                 colors[0] = rgb('c7e876')
+        elif good == 'rice':
+            colors = [rgb(c) for c in ('ded5b8','e6dfca','e9e4d8','c9bea2')]
+        elif good == 'grains':
+            colors = [rgb(c) for c in ('dcc05e','ecd176','c6a34c','f2dc8a')]
+        elif good in STAPLES and obj.name.startswith(('burlap','tuck','fold','weave')):
+            colors[0] = rgb('ca9e68' if obj.name.startswith(('fold','weave')) else 'a77e51')
         elif good == 'wool':
             # Keep the crossed strands readable in shadow and on the truck bed.
             if obj.name.startswith(('yarn.', 'yarn_0')) or obj.name == 'yarn':
@@ -229,6 +236,29 @@ def join_piece(objects, budget=3000):
     return obj
 
 
+def burlap(obj, shader, mat):
+    # A tiny repeating basket weave. Project in the dominant plane of each
+    # face so the grain follows the long sides as well as the top.
+    mesh = obj.data
+    uv = mesh.uv_layers.new(name='Sack weave')
+    for face in mesh.polygons:
+        axis = max(range(3), key=lambda i: abs(face.normal[i]))
+        u,v = [(1,2),(0,2),(0,1)][axis]
+        for loop in face.loop_indices:
+            p = mesh.vertices[mesh.loops[loop].vertex_index].co
+            uv.data[loop].uv = (p[u]*8,p[v]*8)
+    tile = bpy.data.images.new('burlap',width=128,height=128)
+    y,x = np.mgrid[:128,:128]
+    warp = np.where((x//8+y//8)%2==0,x,y)
+    value = .53 + .45*np.sin((warp%8+.5)*math.pi/8)
+    value += np.random.default_rng(73).uniform(-.085,.085,value.shape)
+    tile.pixels[:] = np.stack([value,value,value,np.ones_like(value)],axis=2).ravel()
+    tile.pack()
+    tex = mat.node_tree.nodes.new('ShaderNodeTexImage')
+    tex.image = tile
+    mat.node_tree.links.new(tex.outputs[0],shader.inputs['Base Color'])
+
+
 def export(good,objects):
     if 'cargo_piece' in objects[0]:
         groups = {}
@@ -241,7 +271,8 @@ def export(good,objects):
         bottle = [o for o in objects if o not in tub]
         parts = {'Bottle': join_piece(bottle), 'Tub': join_piece(tub)}
     else:
-        parts = {good: join_piece(objects, 1250 if good=='wool' else 3000)}
+        budget = {'wool':1250, 'grains':14000, 'rice':14000}.get(good,3000)
+        parts = {good: join_piece(objects, budget)}
     bounds = [(Vector(obj.bound_box[0]),Vector(obj.bound_box[6])) for obj in parts.values()]
     lo = Vector(min(a[i] for a,b in bounds) for i in range(3))
     hi = Vector(max(b[i] for a,b in bounds) for i in range(3))
@@ -277,8 +308,21 @@ def export(good,objects):
     if good == 'leather':
         dims.xy *= math.sqrt(2)
     print('EXPORT',good,sum(len(o.data.polygons) for o in parts.values()),dims*factor,flush=True)
+    sacks = good in ('flour','sugar')
+    if sacks:
+        burlap(parts[good],shader,mat)
     bpy.ops.export_scene.gltf(filepath=str(args.out/('loose_'+good+'.glb')),
-                              use_selection=True,export_format='GLB',export_extras=False)
+                              use_selection=True,export_format='GLB',export_extras=False,
+                              export_vertex_color='ACTIVE' if sacks else 'MATERIAL')
+    if sacks:
+        # Both prints share one external swatch in the game.
+        sys.path.insert(0,str(TOOLS.parent))
+        from dedupe_textures import read_glb, embedded_images, externalise, write_glb
+        path = args.out/('loose_'+good+'.glb')
+        doc, buf = read_glb(path)
+        tile = args.out/'burlap.png'
+        tile.write_bytes(embedded_images(doc,buf)[0][2])
+        write_glb(path,*externalise(doc,buf,{0:tile.name}))
 
 for good in args.goods or ['leather',*SCENES,*sorted(PARTS),*BOTTLES,*WORLD_SIZES]:
     print('BUILD',good,flush=True)

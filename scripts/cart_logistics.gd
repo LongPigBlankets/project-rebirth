@@ -1,5 +1,6 @@
 extends RefCounted
 ## A cart keeps its cargo and assignment while its linked driver meets needs.
+const Staples := preload("res://scripts/staple_loads.gd")
 const Textiles := preload("res://scripts/textile_loads.gd")
 const Machinery := preload("res://scripts/machinery_loads.gd")
 const Inventory := preload("res://scripts/graded_inventory.gd")
@@ -34,6 +35,7 @@ static func deck_limit(cart:Dictionary,good:String) -> int:
 	if not single_good(cart): return -1
 	if good=="transformer" and cart.vehicle_kind=="lorry": return TRANSFORMER_LIMIT
 	if good in Machinery.PICKUP: return Machinery.limit(good,cart.vehicle_kind)
+	if good in Staples.SACKS: return Staples.sack_slots(good,cart.vehicle_kind)*Staples.SACK_KG
 	if good in Textiles.PACK: return Textiles.limit(good,cart.vehicle_kind)
 	return -1
 

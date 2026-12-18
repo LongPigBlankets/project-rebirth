@@ -40,6 +40,7 @@ func run() -> void:
 	check_machinery()
 	check_textiles()
 	check_preserves()
+	check_staples()
 	check_drop_sides()
 	check_leather()
 	for good in ["bottles","blunt_weapons"]+Cargo.Electrical.GROUND.keys():
@@ -312,6 +313,42 @@ func check_textiles() -> void:
 					for other in occupied: expect(not area.intersects(other),good+" clear of neighbours")
 					occupied.append(area)
 			vehicle.free()
+
+func check_staples() -> void:
+	for good in ["flour","grains","rice","sugar"]:
+		var loose:bool=good in ["grains","rice"]
+		var pile:=Node3D.new()
+		Cargo.pile(pile,good,21)
+		expect(pile.get_child_count()==(1 if loose else 3),good+" ground pile")
+		pile.free()
+		for kind in ["pickup","lorry"]:
+			var truck:=Node3D.new()
+			var cart:={"vehicle_kind":kind,"cargo":{}}
+			var limit:=60 if kind=="pickup" else 1000
+			expect(Cargo.Carts.load_cargo(cart,good,10)==10,good+" first ten kg")
+			Cargo.update_vehicle(truck,cart)
+			var first:Node3D=truck.get_node("Cargo").get_child(0)
+			expect(first.scene_file_path==Cargo.MODELS[good].resource_path,"Unboxed "+good)
+			var volume:=first.scale.x*first.scale.y*first.scale.z
+			expect(Cargo.Carts.load_cargo(cart,good+"@2",1)==1,"Add second grade")
+			Cargo.update_vehicle(truck,cart)
+			expect(truck.get_node("Cargo").get_child_count()==(1 if loose else 2),good+" at 11 kg")
+			expect(Cargo.Carts.load_cargo(cart,good,limit)==limit-11 and Cargo.Carts.full(cart),"Weight limits "+kind+" "+good)
+			Cargo.update_vehicle(truck,cart)
+			var load_root:=truck.get_node("Cargo")
+			expect(truck.has_node("DropSides")==(kind=="lorry"),"Retain "+good+" on lorry")
+			if loose:
+				expect(load_root.get_child_count()==1 and load_root.get_child(0)==first,"One growing "+good+" heap")
+				expect(is_equal_approx(first.scale.x*first.scale.y*first.scale.z/volume,limit/10.0),"Volume tracks "+good+" quantity")
+			else:
+				expect(load_root.get_child_count()==limit/10,"One sack for each 10 kg")
+				expect(load_root.get_child(1).position.y>load_root.get_child(0).position.y,"Stack "+good)
+				for sack in load_root.get_children():
+					expect(sack.scale.is_equal_approx(Vector3.ONE),good+" stays full size")
+			cart.cargo.clear()
+			Cargo.update_vehicle(truck,cart)
+			expect(not truck.has_node("Cargo") and not truck.has_node("DropSides"),"Unload "+good)
+			truck.free()
 
 func check_preserves() -> void:
 	for good in ["preserved_fruit","preserved_vegetables","preserved_meat","preserved_fish"]:
