@@ -5,7 +5,8 @@ const DROP_SIDES := preload("res://assets/vehicles/trailer_trucks/lorry_sides.gl
 const Staples := preload("res://scripts/staple_loads.gd")
 const Textiles := preload("res://scripts/textile_loads.gd")
 const BOXED := ["thread","clothing","medicine","electrical_components","battery",
-	"preserved_fruit","preserved_vegetables","preserved_meat","preserved_fish"]
+	"preserved_fruit","preserved_vegetables","preserved_meat","preserved_fish",
+	"bread","cooked_food","cooked_rice"]
 # Only goods with an authored in-world model belong here. Never infer cargo from a UI texture.
 const MODELS := {
 	"sugar": preload("res://assets/goods/props/loose_sugar.glb"),

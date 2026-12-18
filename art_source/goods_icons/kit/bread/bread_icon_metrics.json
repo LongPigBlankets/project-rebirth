@@ -1,0 +1,87 @@
+{
+  "revision": "bread_v1",
+  "objects": 20,
+  "structural_hosts": [
+    "boule",
+    "flatbread"
+  ],
+  "topology": "Scored country loaf with rolled oats, blistered flatbread and a cut heel",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "bread",
+  "camera_degrees": [
+    61.000002835844505,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.47 x 1.78 x 1.02"
+  ],
+  "mesh_checks": {
+    "boule": {
+      "vertices": 18946,
+      "faces": 18944,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "flatbread": {
+      "vertices": 4162,
+      "faces": 4160,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.648,
+    "target": [
+      -0.021,
+      0.053,
+      0.42
+    ]
+  }
+}

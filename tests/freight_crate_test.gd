@@ -39,7 +39,7 @@ func run() -> void:
 	check_electrical()
 	check_machinery()
 	check_textiles()
-	check_preserves()
+	check_boxed_foods()
 	check_staples()
 	check_drop_sides()
 	check_leather()
@@ -350,8 +350,9 @@ func check_staples() -> void:
 			expect(not truck.has_node("Cargo") and not truck.has_node("DropSides"),"Unload "+good)
 			truck.free()
 
-func check_preserves() -> void:
-	for good in ["preserved_fruit","preserved_vegetables","preserved_meat","preserved_fish"]:
+func check_boxed_foods() -> void:
+	for good in ["preserved_fruit","preserved_vegetables","preserved_meat","preserved_fish",
+		"bread","cooked_food","cooked_rice"]:
 		var pickup:=Node3D.new()
 		var cart:={"vehicle_kind":"pickup","cargo":{}}
 		expect(good in Cargo.BOXED and Cargo.supports(good),good+" registered as boxed cargo")
