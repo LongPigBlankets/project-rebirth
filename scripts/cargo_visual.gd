@@ -11,6 +11,11 @@ const BOXED := ["window_hardware","thread","clothing","medicine","electrical_com
 	"bread","cooked_food","cooked_rice","vegetables","fruit"]
 # Only goods with an authored in-world model belong here. Never infer cargo from a UI texture.
 const MODELS := {
+	"wood": preload("res://assets/goods/props/loose_wood.glb"),
+	"solid_biofuel": preload("res://assets/goods/props/loose_solid_biofuel.glb"),
+	"agricultural_waste": preload("res://assets/goods/props/loose_agricultural_waste.glb"),
+	"forestry_waste": preload("res://assets/goods/props/loose_forestry_waste.glb"),
+	"lignin": preload("res://assets/goods/props/loose_lignin.glb"),
 	"window_frame": Joinery.FRAME,
 	"window_glazing": Joinery.GLAZING,
 	"insulation": preload("res://assets/goods/props/loose_insulation.glb"),
@@ -164,34 +169,14 @@ const BEDS := {
 }
 # Dedicated loose piles grow in volume instead of repeating slot-sized models.
 const GROUND_HEAPS := ["silicon","coal","fuel_coal","limestone","bog_iron_oxide","dirt","clay",
-	"spoil","sand","gypsum","charcoal","coke","waste_metal","starch_roots"]
+	"spoil","sand","gypsum","charcoal","coke","waste_metal","starch_roots",
+	"solid_biofuel","agricultural_waste","forestry_waste","lignin"]
 ## A pile on the ground shows one load for each of these many units, up to PILE_MAX.
 const PILE_UNITS := 10
 const PILE_MAX := 3
 
 static func supports(good: String) -> bool:
-	return good in MODELS or good in BOXED or good == "wood"
-
-# Share a single log mesh across all the loads on a vehicle.
-static var _log_mesh: CylinderMesh
-
-static func _add_logs(item: Node3D) -> void:
-	if not _log_mesh:
-		_log_mesh = CylinderMesh.new()
-		_log_mesh.top_radius = 0.105
-		_log_mesh.bottom_radius = 0.105
-		_log_mesh.height = 0.54
-		_log_mesh.radial_segments = 10
-		var material := StandardMaterial3D.new()
-		material.albedo_color = Color("714a2d")
-		material.roughness = 0.9
-		_log_mesh.material = material
-	for pos in [Vector3(0,0.105,-0.106),Vector3(0,0.105,0.106),Vector3(0,0.287,0)]:
-		var log_piece := MeshInstance3D.new()
-		log_piece.mesh = _log_mesh
-		log_piece.position = pos
-		log_piece.rotation.z = PI/2
-		item.add_child(log_piece)
+	return good in MODELS or good in BOXED
 
 static func create(good: String,grade: int = 1,compact: bool = true, amount:int = 1) -> Node3D:
 	if good in BOXED and good not in MODELS: return FreightCrate.create(good)
@@ -213,8 +198,6 @@ static func create(good: String,grade: int = 1,compact: bool = true, amount:int 
 		elif compact and good in Electrical.CARRY: model.scale *= Electrical.CARRY[good]
 		elif good in Freight.SHAPES: model.scale *= Freight.CARRY_SCALE[Freight.SHAPES[good]]
 		item.add_child(model)
-	elif good == "wood":
-		_add_logs(item)
 	return item
 
 # Each slot has two bands. Fit the pieces by their rotated extents and divide
@@ -312,6 +295,9 @@ static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void
 		return
 	var top := Vector3(0,FreightCrate.SIZE.y,0) if good in BOXED else Vector3(0,0,0.51)
 	var spots := [Vector3(-0.29,0,0),Vector3(0.29,0,0),top]
+	if good=="wood" and count>1:
+		# Interlock the third group between the two rows of roundwood.
+		spots = [Vector3(-.224,0,-.026),Vector3(.224,0,.043),Vector3(0,.369,.009)]
 	if good=="leather":
 		var back := -0.35 if count==3 else 0.0
 		spots = [Vector3(-0.37,0,back),Vector3(0.37,0,back),Vector3(0,0,0.35)]
@@ -337,6 +323,9 @@ static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void
 			if good=="printed_circuit_board":
 				Electrical.stack_boards(item.get_child(0),mini(PILE_UNITS,amount-i*PILE_UNITS))
 		if count > 1: item.position = spots[i]
+		if good=="wood":
+			item.rotation.y = .039*cos(i*3.0)
+			if i==1: item.rotation.y += PI
 		if good == "scrap": item.rotation.y = -PI/4 + i*2.4
 		if good == "bottles":
 			var cell := Vector3i(parent.position.floor())
@@ -572,6 +561,15 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 				Electrical.stack_boards(model,amount)
 				boards-=amount
 				layers-=1
+		if good=="wood":
+			# Vary the cuts within the slot, keeping the same layout on reload.
+			var logs := item.get_child(0) as Node3D
+			var rng := RandomNumberGenerator.new()
+			rng.seed = hash(Vector2i(vehicle_id,i))
+			logs.rotation.y = (PI if rng.randf()<.5 else 0.)+rng.randf_range(-.042,.042)
+			var diameter := rng.randf_range(.93,1.10)
+			logs.scale *= Vector3(diameter,diameter,rng.randf_range(.85,1.))
+			logs.position.x = rng.randf_range(-.022,.022)
 		if token == "leather":
 			# Fold mixed-cart hides into half the area with twice the thickness.
 			item.scale *= Vector3(1.0/sqrt(2),2,1.0/sqrt(2))

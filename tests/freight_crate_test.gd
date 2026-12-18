@@ -46,13 +46,14 @@ func run() -> void:
 	check_joinery()
 	check_drop_sides()
 	check_leather()
-	for good in ["bottles","blunt_weapons"]+Cargo.Electrical.GROUND.keys():
+	for good in ["wood","bottles","blunt_weapons"]+Cargo.Electrical.GROUND.keys():
 		var ground:=Node3D.new()
 		Cargo.pile(ground,good,21)
 		var positions: Array[Vector3] = []
 		for item in ground.get_children():
 			expect(item.get_child(0).scene_file_path==Cargo.MODELS[good].resource_path,good+" lies loose")
-			expect(is_zero_approx(item.position.y) and item.position not in positions,good+" spreads across the ground")
+			var height:=.369 if good=="wood" and positions.size()==2 else 0.
+			expect(is_equal_approx(item.position.y,height) and item.position not in positions,good+" stacks on the ground")
 			positions.append(item.position)
 		expect(positions.size()==(2 if good=="transformer" else 3),good+" fits one ground tile")
 		ground.free()
@@ -270,8 +271,9 @@ func check_hopper_good(good: String, kind: String) -> void:
 func check_freight() -> void:
 	var rotated_bounds:Dictionary={}
 	var freight:=Cargo.Freight.SHAPES
-	expect(freight.size()==78,"All 78 metre-scale exports registered")
-	var heaps:=["coal","fuel_coal","limestone","bog_iron_oxide","dirt","clay","spoil","sand","gypsum","charcoal","coke","waste_metal","starch_roots"]
+	expect(freight.size()==82,"All 82 metre-scale exports registered")
+	var heaps:=["coal","fuel_coal","limestone","bog_iron_oxide","dirt","clay","spoil","sand","gypsum","charcoal","coke","waste_metal","starch_roots",
+		"solid_biofuel","agricultural_waste","forestry_waste","lignin"]
 	for good in heaps+["silicon","hematite","slag","ferrochrome","ferromanganese","scrap","alloy_scrap","broken_glass"]:
 		expect(freight.get(good)=="ore",good+" uses loose truck loads")
 	for good in freight:

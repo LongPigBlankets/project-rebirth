@@ -1,0 +1,206 @@
+{
+  "revision": "solid_biofuel_v1",
+  "objects": 126,
+  "structural_hosts": [
+    "split_stem",
+    "split_stem.001",
+    "split_stem.002",
+    "split_stem.003",
+    "split_stem.004",
+    "split_stem.005",
+    "split_stem.006",
+    "split_stem.007",
+    "split_stem.008",
+    "split_stem.009",
+    "split_stem.010",
+    "split_stem.011",
+    "split_stem.012",
+    "split_stem.013",
+    "split_stem.014",
+    "split_stem.015",
+    "split_stem.016",
+    "split_stem.017",
+    "split_stem.018"
+  ],
+  "topology": "Split kindling, twisted rope, dry leaves and a wood chip",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0026,
+    "spacing_fraction": 0.015,
+    "strength": 0.29,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "solid_biofuel",
+  "camera_degrees": [
+    56.000000419977106,
+    0.0,
+    36.99999875288908
+  ],
+  "validation": [
+    "bbox world 1.50 x 2.02 x 1.02"
+  ],
+  "mesh_checks": {
+    "split_stem": {
+      "vertices": 28,
+      "faces": 23,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "split_stem.001": {
+      "vertices": 28,
+      "faces": 23,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "split_stem.002": {
+      "vertices": 20,
+      "faces": 17,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "split_stem.003": {
+      "vertices": 24,
+      "faces": 20,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "split_stem.004": {
+      "vertices": 20,
+      "faces": 17,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "split_stem.005": {
+      "vertices": 24,
+      "faces": 20,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "split_stem.006": {
+      "vertices": 20,
+      "faces": 17,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "split_stem.007": {
+      "vertices": 20,
+      "faces": 17,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "split_stem.008": {
+      "vertices": 28,
+      "faces": 23,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "split_stem.009": {
+      "vertices": 28,
+      "faces": 23,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "split_stem.010": {
+      "vertices": 24,
+      "faces": 20,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "split_stem.011": {
+      "vertices": 28,
+      "faces": 23,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "split_stem.012": {
+      "vertices": 28,
+      "faces": 23,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "split_stem.013": {
+      "vertices": 24,
+      "faces": 20,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "split_stem.014": {
+      "vertices": 20,
+      "faces": 17,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "split_stem.015": {
+      "vertices": 20,
+      "faces": 17,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "split_stem.016": {
+      "vertices": 28,
+      "faces": 23,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "split_stem.017": {
+      "vertices": 20,
+      "faces": 17,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "split_stem.018": {
+      "vertices": 20,
+      "faces": 17,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.982,
+    "target": [
+      0.061,
+      -0.027,
+      0.532
+    ]
+  }
+}

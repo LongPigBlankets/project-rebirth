@@ -1,0 +1,86 @@
+{
+  "revision": "forestry_waste_v1",
+  "objects": 93,
+  "structural_hosts": [
+    "bark_curl",
+    "granules"
+  ],
+  "topology": "A curl of red bark, clipped branch, split wood and sawdust",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0026,
+    "spacing_fraction": 0.015,
+    "strength": 0.29,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          4
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "forestry_waste",
+  "camera_degrees": [
+    78.00000217054775,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 2.10 x 1.85 x 2.02"
+  ],
+  "mesh_checks": {
+    "bark_curl": {
+      "vertices": 1914,
+      "faces": 1850,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "granules": {
+      "vertices": 4754,
+      "faces": 4752,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.354,
+    "target": [
+      0.135,
+      -0.201,
+      0.973
+    ]
+  }
+}

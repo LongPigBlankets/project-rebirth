@@ -324,7 +324,7 @@ def soil_surface(builder, rnd, tri, tones):
     granular_surface(builder, rnd, tri, tones, soil=True)
 
 
-FINE_SURFACES = {'sand': granular_surface, 'dirt': soil_surface}
+FINE_SURFACES = {'sand': granular_surface, 'dirt': soil_surface, 'lignin': soil_surface}
 
 
 def charcoal(rnd):
@@ -382,7 +382,82 @@ def waste_metal(rnd):
     yield row, tint(shade,1.44)
 
 
+def stem(rnd, length, radius, colour, *, y=0., z=0., sides=5, split=False):
+    # Long axis along X. The pale ends stand out at normal play distance.
+    points = [(math.cos(i*math.tau/sides),math.sin(i*math.tau/sides)) for i in range(sides)]
+    ends = [[(s*length*.5,y+radius*u,z+radius*v*(.69 if split else 1.)) for u,v in points]
+            for s in (-1,1)]
+    for i in range(sides):
+        yield [ends[0][i-1],ends[0][i],ends[1][i],ends[1][i-1]], tint(colour,rnd.uniform(.83,1.12))
+    for ring in (ends[0][::-1],ends[1]):
+        yield ring, kit.lin((234,183,109) if split else (207,157,83))
+
+
+def dry_leaf(rnd):
+    base = rnd.choice(((107,109,43),(137,129,46),(145,85,34),(155,111,42)))
+    outline = [(-.48,0),(-.24,-.18),(.17,-.17),(.5,.02),(.16,.22),(-.27,.13)]
+    yield from plate(outline,.044,base,(94,71,35))
+    yield [(-.46,-.015,.045),(.43,0,.045),(-.46,.015,.045)],kit.lin((215,177,80))
+
+
+def solid_biofuel(rnd):
+    if rnd.random()<.17:
+        yield from dry_leaf(rnd)
+        return
+    # A compact sheaf of split kindling. Two narrow dark bands across the centre.
+    for y,z in [(-.115,0),(.115,0),(0,.143)]:
+        base = rnd.choice(((199,120,38),(172,97,27),(223,154,52)))
+        yield from stem(rnd,rnd.uniform(.79,1.08),.125,base,y=y,z=z,sides=4,split=True)
+    for x in (-.046,.046):
+        for face,colour in stem(rnd,.068,.253,(87,54,32),z=.041,sides=7):
+            if len(face)==4:
+                yield [(u+x,v,w*.84) for u,v,w in face],colour
+
+
+def agricultural_waste(rnd):
+    pick = rnd.random()
+    if pick<.24:
+        yield from dry_leaf(rnd)
+    elif pick<.45:
+        yield from stem(rnd,.79,.186,(191,113,32),sides=6)
+    else:
+        # Chopped crop stems with a range of lengths and broken tips.
+        for j in range(3):
+            colour = rnd.choice(((189,154,73),(211,182,96),(157,139,60),(199,171,84)))
+            tilt = rnd.uniform(-.42,.42)
+            for face,c in stem(rnd,rnd.uniform(.61,1.04),.05,colour,sides=4):
+                yield [(x,y+x*tilt+.124*(j-1),z+.071*j) for x,y,z in face],c
+
+
+def forestry_waste(rnd):
+    pick = rnd.random()
+    if pick<.27:
+        yield from stem(rnd,1.,.128,(96,58,36),sides=6)
+    elif pick<.64:
+        # Dark curled bark with a warm cut edge.
+        last = None
+        for i in range(5):
+            a = (i-2)*.64
+            row = [(x,r*math.sin(a),r*math.cos(a)) for x,r in
+                   [(-.53,.22),(.46,.22),(.52,.29),(-.46,.29)]]
+            if last is None:
+                yield row,kit.lin((172,107,55))
+            else:
+                for j,c in enumerate(((172,107,55),(96,47,28),(183,109,61),(123,50,28))):
+                    yield [last[j-1],row[j-1],row[j],last[j]],tint(c,rnd.uniform(.87,1.08))
+            last = row
+        yield last[::-1],kit.lin((172,107,55))
+    else:
+        colour = rnd.choice(((197,135,79),(166,87,36),(219,157,93),(121,69,39)))
+        yield from plate([(-.55,-.161),(.23,-.2),(.51,.026),(.35,.123),(-.31,.255)],
+                         rnd.uniform(.10,.18),colour,(92,54,28))
+
+
 LOOSE_GOODS = {
+    'solid_biofuel': (solid_biofuel, 971, 1.55, .83, ((103,58,20),(147,82,26),(168,105,41),(112,78,33))),
+    'agricultural_waste': (agricultural_waste, 993, 1.5, 1.14, ((118,93,40),(147,118,50),(158,133,61),(135,116,54))),
+    'forestry_waste': (forestry_waste, 1012, 1.45, 1., ((75,43,25),(115,59,35),(146,84,40),(92,54,28))),
+    'lignin': (None, 1063, 0., 1.13, ((57,24,15),(75,32,22),(137,62,33),(171,89,53))),
     'starch_roots': (starch_roots, 929, 1.16, .94, ((80,49,27),(115,76,44),(94,57,33),(106,65,47))),
     'charcoal': (charcoal, 757, 1.34, .84, ((18,20,19),(33,33,30),(38,38,35),(24,23,22))),
     'coke': (coke, 803, 1.28, .65, ((45,48,53),(51,60,67),(65,70,75),(39,44,51))),
@@ -459,7 +534,12 @@ def ground_heap(good, seed, make_piece, tones):
     for a,c in zip(rim,rim[1:]+rim[:1]):
         b.face([a,c,(0,0,.115)],kit.lin(rnd.choice(tones)))
     piece = scatter(lambda rng: starch_roots(rng,close=True)) if good=="starch_roots" else scatter(make_piece)
-    for ring, number, size, z in ((.175,15,.079,0),(.103,9,.132,.014),(.04,4,.13,.062)):
+    layers = ((.175,15,.079,0),(.103,9,.132,.014),(.04,4,.13,.062))
+    if good=='agricultural_waste':
+        # Thin stalks and leaves need a denser cover along the slope of the pile.
+        layers = ((.17,22,.086,.004),(.128,18,.118,.026),
+                  (.089,14,.112,.048),(.049,9,.125,.073),(.02,4,.13,.093))
+    for ring, number, size, z in layers:
         for i in range(number):
             angle = math.tau*(i+rnd.random()*.45)/number
             pos = (ring*math.cos(angle),.88*ring*math.sin(angle),z)
@@ -470,7 +550,7 @@ def ground_heap(good, seed, make_piece, tones):
 def build(good, out):
     make_piece, seed, size, density, tones = MATERIALS[good]
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    if good in ('sand','clay','dirt','starch_roots'):
+    if good in ('sand','clay','dirt','starch_roots','lignin','solid_biofuel','forestry_waste','agricultural_waste'):
         kit.game_material().node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .91
     if good in LOOSE_GOODS:
         prop = ground_heap(good,seed,make_piece,tones)

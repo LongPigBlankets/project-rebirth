@@ -4,7 +4,8 @@ extends SceneTree
 const Icons := preload("res://scripts/good_icons.gd")
 const Cargo := preload("res://scripts/cargo_visual.gd")
 const Crates := preload("res://scripts/freight_crate.gd")
-const STARTER_ART := ["scrap","plastic","leather","blunt_weapons","bottles","medicine"]
+const BIOMASS := ["solid_biofuel","agricultural_waste","forestry_waste","lignin"]
+const STARTER_ART := ["wood","scrap","plastic","leather","blunt_weapons","bottles","medicine"]
 const GOODS := ["scrap","wire","broken_glass","car"]
 const CONSTRUCTION := ["cement","rebar","concrete_block","roof_tiles","window_frame","sawn_lumber",
 	"insulation","window_glazing","window_hardware","copper_plates","sand","gypsum"]
@@ -39,11 +40,11 @@ func capture(label: String) -> void:
 
 func run() -> void:
 	DirAccess.make_dir_recursive_absolute("res://test-results/goods-icons")
-	for file in FILES+STARTER_ART+RESTORED+ELECTRICAL+MACHINERY+TEXTILES+PRESERVES+PREPARED+STAPLES+PRODUCE+CONSTRUCTION:
+	for file in FILES+STARTER_ART+RESTORED+ELECTRICAL+MACHINERY+TEXTILES+PRESERVES+PREPARED+STAPLES+PRODUCE+CONSTRUCTION+BIOMASS:
 		var icon: Texture2D = Icons.icon(file)
 		expect(ResourceLoader.exists(Icons.INSTALLED%file) and icon!=null and icon.get_size()==Vector2(Icons.INSTALLED_SIZE,Icons.INSTALLED_SIZE),"Installed icon is used, scaled once: "+file)
 		expect(Icons.icon(file)==icon,"Installed icon is cached: "+file)
-	expect(Icons.installed("wood")==null and Icons.icon("wood").get_size()==Vector2(Icons.INSTALLED_SIZE,Icons.INSTALLED_SIZE),"A good with no installed icon keeps its silhouette")
+	expect(Icons.installed("heat")==null and Icons.icon("heat").get_size()==Vector2(Icons.INSTALLED_SIZE,Icons.INSTALLED_SIZE),"A good with no installed icon keeps its silhouette")
 
 	app = load("res://scenes/main.tscn").instantiate()
 	root.add_child(app)
@@ -132,6 +133,13 @@ func check_starting_supplies(w:WorldState) -> void:
 		var row:TreeItem=app.food_popup.rows[good]
 		expect(row.visible and row.get_icon(0)==Icons.icon(good) and row.get_text(1)==str(int(manifest[good])),"Starting inventory matches "+good)
 	await capture("starting-inventory")
+	var panel = app.food_popup
+	panel.search.text = "wood"
+	panel.search.text_changed.emit("wood")
+	expect(panel.rows.wood.visible,"Wood appears in the starting inventory search")
+	await capture("starting-wood")
+	panel.search.text = ""
+	panel.search.text_changed.emit("")
 	app.food_button.pressed.emit()
 	var checked:={}
 	for s in w.settlers:
@@ -168,10 +176,7 @@ func check_item(crate:Node3D,good:String) -> void:
 	if good in ["scrap","wood","bottles","blunt_weapons","plastic","leather"]:
 		# Godot assigns unique names to sibling props in a full truck bed.
 		expect(crate.get_meta("good")==good,"Loose "+good)
-		if good in Cargo.MODELS:
-			expect(crate.get_child(0).scene_file_path==Cargo.MODELS[good].resource_path,"Loose model for "+good)
-		else:
-			expect(crate.get_child(0).mesh is CylinderMesh,"Loose log")
+		expect(crate.get_child(0).scene_file_path==Cargo.MODELS[good].resource_path,"Loose model for "+good)
 		return
 	expect(crate!=null and crate.get_meta("good")==good,"Freight crate for "+good)
 	if crate==null: return
@@ -332,11 +337,28 @@ func check_vehicles(w:WorldState) -> void:
 		lorry.cargo.clear()
 		sync_cargo()
 
+	for good in ["wood"]+BIOMASS:
+		w.Carts.load_cargo(pickup,good,60)
+		w.Carts.load_cargo(lorry,good,1000)
+		sync_cargo()
+		if good=="wood":
+			check_item(small.get_node("Cargo").get_child(0),good)
+			check_item(large.get_node("Cargo").get_child(0),good)
+			expect(not large.has_node("Cargo/OreHopper"),"Logs stay on the flatbed")
+		else:
+			expect(small.get_node("Cargo/BulkHeap").get_meta("good")==good,"Loose pickup "+good)
+			expect(large.has_node("Cargo/OreHopper") and large.get_node("Cargo/BulkHeap").get_meta("good")==good,"Hopper "+good)
+		await capture("biomass-"+good)
+		pickup.cargo.clear()
+		lorry.cargo.clear()
+		sync_cargo()
+
 	# Check every loose model on the same patch of cleared terrain.
 	var goods:=["leather","plastic","broken_glass","wire","scrap","salvaged_plastic","hematite","sulfur","slag","sheet","tool","frame","vessel","moving_parts","fastener","piping","insulator","diesel","diesel@2","solvent","kerosene","bottled_water","milk","wine","beer","vinegar","carbonated_beverage","ultrapure_water","vegetable_oil","bottles","blunt_weapons"]
 	goods.append_array(ELECTRICAL)
 	goods.append_array(MACHINERY)
 	goods.append_array(TEXTILES)
+	goods.append_array(BIOMASS)
 	app.yaw=0
 	for page in ceili(goods.size()/15.0):
 		var first:=w.ground_goods.size()

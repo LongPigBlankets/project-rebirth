@@ -257,6 +257,36 @@ variation and small grains. The vehicle mounds represent payload fractions.
 The installed goods render test captures Vegetables and Starch Roots in
 `harvest-vegetables.png`, then Dirt and Fruit in `harvest-dirt.png`.
 
+### Wood, solid biofuel and residues
+
+The existing Wood good uses three bark-on logs with end grain. Its portable mesh
+comes from the icon builder in `tools/goods_icons/goods/biomass.py`. Ground piles
+stack a third bundle across two others. Vehicles keep the logs lengthwise, varying
+their cuts within the existing cargo slots. Sawn Lumber uses its own plank model.
+
+Solid Biofuel, Agricultural Waste, Forestry Waste and Lignin use the same bulk
+transport rules as other loose heaps. The fuel has bound kindling, crop residues
+have stems and leaves, forestry residues have bark and chips, and lignin has
+a fine powder surface. Each good has a portable pile, four pickup loads and
+four hopper loads. The scoop appears only on the Lignin icon.
+
+```sh
+out="$(mktemp -d)"
+set -- solid_biofuel agricultural_waste forestry_waste lignin
+for good in wood "$@"; do
+    blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/render.py -- "$out" "$good"
+    python3 tools/goods_icons/export.py "$out/${good}_raw.png" "$out/$good.png"
+done
+blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/export_loose.py -- wood
+for good in "$@"; do
+    ./tools/asset-build "${good}_freight" --output ".asset-image/builds/${good}-freight" --execute
+done
+```
+
+Install the icons as above. Copy bulk GLBs to `assets/goods/props/` and the freight
+scenes to `art_source/goods_icons/kit/loose/`. Run the headless Godot import,
+then `tests/freight_crate_test.gd` and `tests/goods_icons_installed_render_test.gd`.
+
 ### Cement and rebar
 
 The existing posters in `art_source/goods_icons/ai/` guide the sack, powder spill
