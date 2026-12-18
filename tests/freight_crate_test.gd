@@ -438,7 +438,13 @@ func check_staples() -> void:
 			expect(not truck.has_node("Cargo") and not truck.has_node("DropSides"),"Unload "+good)
 			truck.free()
 
-func check_joinery() -> void:
+func check_windows(good:String) -> void:
+	for quantity in [1,3]:
+		var pile:=Node3D.new()
+		Cargo.pile(pile,good,quantity)
+		var scene:PackedScene=Cargo.MODELS[good] if quantity==1 else Cargo.Joinery.RACK
+		expect(pile.get_child(0).scene_file_path==scene.resource_path,good+" single and racked stock")
+		pile.free()
 	for kind in ["pickup","lorry"]:
 		var truck:=Node3D.new()
 		var cart:={"vehicle_kind":kind,"cargo":{}}
@@ -446,11 +452,11 @@ func check_joinery() -> void:
 		var deck:=Rect2(-.49,.36,.98,2.08) if pickup else Rect2(-1.15,-3.63,2.30,11.58)
 		var limit:=8 if pickup else 128
 		var floor_y:float=Cargo.BEDS[kind].floor
-		expect(Cargo.Carts.room_for(cart,"window_frame")==limit,kind+" rack capacity")
-		Cargo.Carts.load_cargo(cart,"window_frame",1)
+		expect(Cargo.Carts.room_for(cart,good)==limit,kind+" rack capacity")
+		Cargo.Carts.load_cargo(cart,good,1)
 		Cargo.update_vehicle(truck,cart)
 		expect(truck.get_node("Cargo").get_child_count()==1,"First frame brings its rack")
-		expect(Cargo.Carts.load_cargo(cart,"window_frame@2",1000)==limit-1,"Grades share rack space")
+		expect(Cargo.Carts.load_cargo(cart,good+"@2",1000)==limit-1,"Grades share rack space")
 		expect(Cargo.Carts.full(cart) and Cargo.Carts.deck_full(cart),"Frame rack limit applies before weight")
 		Cargo.update_vehicle(truck,cart)
 		var racks:Array[Rect2]=[]
@@ -466,20 +472,31 @@ func check_joinery() -> void:
 			for frame in rack.get_children():
 				if frame is MeshInstance3D: continue
 				frames+=1
+				expect(frame.scene_file_path==Cargo.MODELS[good].resource_path,good+" rack model")
 				var rail:MeshInstance3D=frame.get_child(0)
 				var bounds:AABB=rack.transform*frame.transform*rail.transform*rail.get_aabb()
 				var footprint:=Rect2(bounds.position.x,bounds.position.z,bounds.size.x,bounds.size.z)
 				expect(area.encloses(footprint) and absf(bounds.position.y-floor_y-.08)<.001,"Frame rests on rack pads")
-				expect(absf(bounds.size.z-1.2)<.001 and frame.scale.is_equal_approx(Vector3.ONE),"Full-size frame")
+				expect(absf(bounds.size.z-(1.04 if good=="window_glazing" else 1.20))<.001 and frame.scale.is_equal_approx(Vector3.ONE),"Full-size frame")
 				var side:int=int(frame.position.x>0)
 				for other in sides[side]:
 					var separation:float=absf(frame.basis.z.dot(frame.position-other.position))
 					expect(separation>rail.get_aabb().size.z,"Frames clear one another on each inclined face")
 				sides[side].append(frame)
 		expect(frames==limit and racks.size()*8==limit,"Every window visible")
-		cart.cargo={"window_frame":limit+1}
+		cart.cargo={good:limit+1}
 		Cargo.update_vehicle(truck,cart)
 		expect(Cargo.Carts.count(cart)==limit+1 and truck.get_node("Cargo").get_child_count()==racks.size(),"Keep oversized save quantities")
+		truck.free()
+
+func check_joinery() -> void:
+	check_windows("window_frame")
+	check_windows("window_glazing")
+	for kind in ["pickup","lorry"]:
+		var truck:=Node3D.new()
+		var cart:={"vehicle_kind":kind,"cargo":{}}
+		var pickup:bool=kind=="pickup"
+		var deck:=Rect2(-.49,.36,.98,2.08) if pickup else Rect2(-1.15,-3.63,2.30,11.58)
 		var capacity:=Cargo.Carts.capacity(cart)
 		var origin:=Vector3.ZERO
 		for kg in [1,10,11,floori(capacity*.5),capacity,capacity+1]:
@@ -560,13 +577,12 @@ func check_masonry() -> void:
 	for pack in mixed.get_node("Cargo").get_children():
 		expect(pack.scene_file_path==Cargo.Masonry.CLAY.resource_path,"Same weight with a different roof grade refreshes the load")
 	mixed.free()
-	for good in ["concrete_block","roof_tiles"]:
-		var blocks:bool=good=="concrete_block"
-		var kg:=15 if blocks else 10
+	for good in ["concrete_block","roof_tiles","insulation","copper_plates"]:
+		var units:int={"concrete_block":15,"roof_tiles":10,"insulation":5,"copper_plates":5}[good]
 		var pile:=Node3D.new()
-		Cargo.pile(pile,good,kg+1)
+		Cargo.pile(pile,good,units+1)
 		expect(pile.get_child_count()==2,good+" partial pack on the ground")
-		if not blocks:
+		if good=="roof_tiles":
 			expect(pile.get_child(0).scene_file_path==Cargo.Masonry.SHINGLES.resource_path,"Timber shingles for G1")
 		pile.free()
 		for kind in ["pickup","lorry"]:
@@ -574,12 +590,15 @@ func check_masonry() -> void:
 			var cart:={"vehicle_kind":kind,"cargo":{}}
 			var pickup:bool=kind=="pickup"
 			var limit:=Cargo.Carts.capacity(cart)
-			for amount in [1,kg,kg+1,limit]:
-				cart.cargo={good:mini(kg,amount),good+"@2":maxi(0,amount-kg)}
+			for amount in [1,units,units+1,limit]:
+				cart.cargo={good:amount}
+				if good!="copper_plates" and amount>units:
+					cart.cargo={good:units,good+"@2":amount-units}
 				Cargo.update_vehicle(truck,cart)
 				var cargo:=truck.get_node("Cargo")
-				var packs:=ceili(float(amount)/kg)
-				var pallets:=ceili(float(packs)/(24 if blocks else 20))
+				var packs:=ceili(float(amount)/units)
+				var per_pallet:={"concrete_block":24,"roof_tiles":20,"insulation":10,"copper_plates":24}
+				var pallets:=ceili(float(packs)/per_pallet[good])
 				expect(cargo.get_child_count()==(packs if pickup else pallets),kind+" "+good+" display count")
 				expect(not truck.has_node("DropSides"),"Open bed for "+good)
 				var seen:=0
@@ -592,7 +611,8 @@ func check_masonry() -> void:
 					for pack in base.get_children():
 						if pack is MeshInstance3D: continue # Pallet deck mesh.
 						if pack.scene_file_path==Cargo.Masonry.SHINGLES.resource_path: timber+=1
-						elif not blocks: expect(pack.scene_file_path==Cargo.Masonry.CLAY.resource_path,"G2 freight uses wavy clay tiles")
+						elif good=="roof_tiles": expect(pack.scene_file_path==Cargo.Masonry.CLAY.resource_path,"G2 freight uses wavy clay tiles")
+						else: expect(pack.scene_file_path==Cargo.MODELS[good].resource_path,good+" on pallet")
 						var mesh:MeshInstance3D=pack.get_child(0)
 						var bounds:AABB=base.transform*pack.transform*mesh.transform*mesh.get_aabb()
 						var floor_y:float=Cargo.BEDS[kind].floor+(0. if pickup else .112)
@@ -602,13 +622,17 @@ func check_masonry() -> void:
 							var above:=other.position+Vector3.UP*other.size.y
 							if above.distance_to(bounds.position)<.002: supported=true
 						expect(supported,good+" pack supported")
-						expect(bounds.position.x>=-.42 and bounds.end.x<=.42,good+" between arches or inside pallet")
+						var x:float=base.position.x
+						expect(bounds.position.x>=x-.42 and bounds.end.x<=x+.42,good+" between arches or inside pallet")
+						expect(absf(x)+.42<=(.49 if pickup else 1.15),good+" across deck")
 						var centre:float=1.4 if pickup else base.position.z
-						expect(bounds.position.z>=centre-.42 and bounds.end.z<=centre+.42,good+" stack fits its base")
+						var half_depth:=.84 if pickup and good=="insulation" else .42
+						expect(bounds.position.z>=centre-half_depth and bounds.end.z<=centre+half_depth,good+" stack fits its base")
+						expect(bounds.position.z>=-3.63 and bounds.end.z<=7.95,good+" along deck")
 						placed.append(bounds)
 						seen+=1
 				expect(seen==packs,good+" full and partial packs")
-				expect(timber==(0 if blocks else 1),kind+" preserves grade mix")
+				expect(timber==(1 if good=="roof_tiles" else 0),kind+" preserves grade mix")
 			cart.cargo.clear()
 			Cargo.update_vehicle(truck,cart)
 			expect(not truck.has_node("Cargo"),good+" pallets clear on unload")

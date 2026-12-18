@@ -1,6 +1,8 @@
 extends RefCounted
 ## Full-sized materials on the open deck. Dimensions are in metres.
 const FRAME := preload("res://assets/goods/props/loose_window_frame.glb")
+const GLAZING := preload("res://assets/goods/props/loose_window_glazing.glb")
+const WINDOWS := {"window_frame": FRAME, "window_glazing": GLAZING}
 const RACK := preload("res://assets/goods/props/loose_window_rack.glb")
 const PER_RACK := 8
 const LORRY_ROWS := 8
@@ -11,43 +13,43 @@ const GROUND_BUNDLE_KG := 10
 const STACKS := {"pickup":Vector3i(6,7,1),"lorry":Vector3i(14,25,5)}
 const PLANK_PITCH := Vector3(.154,.0404,2.09)
 const BEARER_HEIGHT := .054
-const COMPACT := {"window_frame":.44,"sawn_lumber":.26}
+const COMPACT := {"window_glazing":.5,"window_frame":.44,"sawn_lumber":.26}
 
 static func frame_limit(kind:String) -> int:
 	return PER_RACK if kind=="pickup" else PER_RACK*2*LORRY_ROWS
 
-static func frame_rack(parent:Node3D,base:Vector3,count:int) -> void:
+static func frame_rack(parent:Node3D,good:String,base:Vector3,count:int) -> void:
 	var rack:=RACK.instantiate() as Node3D
 	rack.position=base
 	parent.add_child(rack)
 	# Alternate sides, leaning the top rails inwards along the A-frame.
 	for i in count:
 		var side:float=-1. if i%2==0 else 1.
-		var frame:=FRAME.instantiate() as Node3D
+		var frame:=WINDOWS[good].instantiate() as Node3D
 		frame.basis=Basis(Vector3.BACK,side*.096)*Basis(Vector3.UP,side*PI/2)
-		frame.position=Vector3(side*(.19+.08*floori(i*.5)),.0836,0)
+		frame.position=Vector3(side*(.19+.08*floori(i*.5)),.0825 if good=="window_glazing" else .0836,0)
 		rack.add_child(frame)
 
-static func ground_frames(parent:Node3D,count:int) -> void:
+static func ground_frames(parent:Node3D,good:String,count:int) -> void:
 	if count>1:
-		frame_rack(parent,Vector3.ZERO,mini(count,PER_RACK))
+		frame_rack(parent,good,Vector3.ZERO,mini(count,PER_RACK))
 	elif count==1:
-		var frame:=FRAME.instantiate() as Node3D
+		var frame:=WINDOWS[good].instantiate() as Node3D
 		frame.rotation.x=PI/2
-		frame.position=Vector3(0,.0368,-.55)
+		frame.position=Vector3(0,.026,-.485) if good=="window_glazing" else Vector3(0,.0368,-.55)
 		parent.add_child(frame)
 
-static func load_frames(parent:Node3D,kind:String,count:int,floor_y:float) -> void:
+static func load_frames(parent:Node3D,good:String,kind:String,count:int,floor_y:float) -> void:
 	count=mini(count,frame_limit(kind))
 	if kind=="pickup":
-		frame_rack(parent,Vector3(0,floor_y,1.4),count)
+		frame_rack(parent,good,Vector3(0,floor_y,1.4),count)
 		return
 	var racks:=ceili(float(count)/PER_RACK)
 	var rows:=ceili(racks*.5)
 	for i in racks:
 		var x:=0. if i==racks-1 and racks%2==1 else (i%2-.5)*1.08
 		var z:=2.2065+(floori(i*.5)-(rows-1)*.5)*1.42
-		frame_rack(parent,Vector3(x,floor_y,z),mini(PER_RACK,count-i*PER_RACK))
+		frame_rack(parent,good,Vector3(x,floor_y,z),mini(PER_RACK,count-i*PER_RACK))
 
 static func ground_lumber(parent:Node3D,kg:int) -> void:
 	var count:=mini(ceili(float(kg)/GROUND_BUNDLE_KG),18)

@@ -1,0 +1,76 @@
+{
+  "revision": "gypsum_v1",
+  "objects": 16,
+  "structural_hosts": [
+    "selenite"
+  ],
+  "topology": "Pale gypsum with chipped ends and long cleavage planes",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "gypsum",
+  "camera_degrees": [
+    71.00000083739013,
+    0.0,
+    -31.999999752116263
+  ],
+  "validation": [
+    "bbox world 2.27 x 0.71 x 0.56"
+  ],
+  "mesh_checks": {
+    "selenite": {
+      "vertices": 63,
+      "faces": 56,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.369,
+    "target": [
+      -0.076,
+      -0.199,
+      0.337
+    ]
+  }
+}

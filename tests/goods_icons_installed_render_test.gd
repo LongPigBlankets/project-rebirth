@@ -6,7 +6,8 @@ const Cargo := preload("res://scripts/cargo_visual.gd")
 const Crates := preload("res://scripts/freight_crate.gd")
 const STARTER_ART := ["scrap","plastic","leather","blunt_weapons","bottles","medicine"]
 const GOODS := ["scrap","wire","broken_glass","car"]
-const CONSTRUCTION := ["cement","rebar","concrete_block","roof_tiles","window_frame","sawn_lumber"]
+const CONSTRUCTION := ["cement","rebar","concrete_block","roof_tiles","window_frame","sawn_lumber",
+	"insulation","window_glazing","window_hardware","copper_plates","sand","gypsum"]
 const STAPLES := ["flour","grains","rice","sugar"]
 const PRESERVES := ["preserved_fruit","preserved_vegetables","preserved_meat","preserved_fish"]
 const PRODUCE := ["vegetables","fruit","starch_roots"]
@@ -313,10 +314,14 @@ func check_vehicles(w:WorldState) -> void:
 		sync_cargo()
 
 	# Crates and hoppers must both clear when switching to construction goods.
-	var pickup_items:={"cement":6,"rebar":4,"concrete_block":4,"roof_tiles":6,"roof_tiles@2":6,"window_frame":1,"sawn_lumber":1}
-	var lorry_items:={"cement":100,"rebar":10,"concrete_block":3,"roof_tiles@2":5,"window_frame":16,"sawn_lumber":5}
+	var pickup_items:={"cement":6,"rebar":4,"concrete_block":4,"roof_tiles":6,"roof_tiles@2":6,"window_frame":1,"sawn_lumber":1,
+		"insulation":12,"window_glazing":1,"window_hardware":8,"copper_plates":12}
+	var lorry_items:={"cement":100,"rebar":10,"concrete_block":3,"roof_tiles@2":5,"window_frame":16,"sawn_lumber":5,
+		"insulation":20,"window_glazing":16,"window_hardware":1,"copper_plates":9}
 	for pair in [["cement","rebar"],["rebar","cement"],["concrete_block","roof_tiles@2"],["roof_tiles","concrete_block"],["roof_tiles@2","concrete_block"],
-			["window_frame","sawn_lumber"],["sawn_lumber","window_frame"]]:
+			["window_frame","sawn_lumber"],["sawn_lumber","window_frame"],
+			["insulation","insulation"],["window_glazing","window_glazing"],
+			["window_hardware","window_hardware"],["copper_plates","copper_plates"]]:
 		w.Carts.load_cargo(pickup,pair[0],60)
 		w.Carts.load_cargo(lorry,pair[1],1000)
 		sync_cargo()

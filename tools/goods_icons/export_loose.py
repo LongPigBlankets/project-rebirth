@@ -35,7 +35,8 @@ ELECTRICAL = {'chips': .145, 'printed_circuit_board': .265, 'electrical_componen
 MACHINERY = {'compressor': 1.162, 'engine': 1.12, 'hydraulic_equipment': 1.20}
 TEXTILES = {'fabric': 1.04, 'thread': .54, 'wool': .245}
 STAPLES = {'flour': .47, 'grains': .44, 'rice': .44, 'sugar': .47}
-CONSTRUCTION = {'window_frame': 1.20, 'window_rack': 1.36, 'sawn_lumber': 1.90, 'lumber_plank': 1.90,
+CONSTRUCTION = {'insulation': .80, 'window_glazing': 1.04, 'copper_plates': .39,
+                'window_frame': 1.20, 'window_rack': 1.36, 'sawn_lumber': 1.90, 'lumber_plank': 1.90,
                 'concrete_block': .39, 'masonry_pallet': .84, 'roof_tiles': .39, 'roof_shingles': .39, 'roof_slate': .39,
                 'cement': .47, 'rebar': .47, 'rebar_pickup': 1.90, 'rebar_lorry': 9.50}
 WORLD_SIZES = {**CONSTRUCTION, **ELECTRICAL, **MACHINERY, **TEXTILES, **STAPLES}

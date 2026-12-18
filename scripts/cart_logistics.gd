@@ -34,7 +34,7 @@ static func weight(cart: Dictionary) -> float:
 
 static func deck_limit(cart:Dictionary,good:String) -> int:
 	if not single_good(cart): return -1
-	if good=="window_frame": return Joinery.frame_limit(cart.vehicle_kind)
+	if good in Joinery.WINDOWS: return Joinery.frame_limit(cart.vehicle_kind)
 	if good=="transformer" and cart.vehicle_kind=="lorry": return TRANSFORMER_LIMIT
 	if good in Machinery.PICKUP: return Machinery.limit(good,cart.vehicle_kind)
 	if good in Staples.SACKS: return Staples.sack_slots(good,cart.vehicle_kind)*Staples.SACK_KG

@@ -336,6 +336,32 @@ mesh and batches the fittings separately.
 Review `construction-window_frame.png` and `construction-sawn_lumber.png`
 from the installed render test. The filename identifies the pickup load.
 
+### Insulation, glazing, hardware, copper plates, sand and gypsum
+
+Use the icon steps with
+`set -- insulation window_glazing window_hardware copper_plates sand gypsum`.
+The builders are in `tools/goods_icons/goods/building_supplies.py`.
+Only three need new loose exports. Run
+`blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/export_loose.py -- insulation window_glazing copper_plates`.
+
+| Good | Display unit | Full pickup | Full lorry |
+| --- | --- | --- | --- |
+| Insulation | 5 kg banded pack with foam facings | 12 packs, 2 by 2 by 3 high | 200 packs on 20 pallets, two abreast |
+| Window glazing | 1.04 m pane with corner protectors | 8 panes on one rack | 128 panes on 16 racks |
+| Window hardware | Labelled crate or container | 8 crates | 1 shipping container at any fill |
+| Copper plates | 5 plates per banded pack | 12 packs | 200 packs on 9 pallets |
+| Sand and gypsum | Existing loose heap | Filled bed | Open hopper |
+
+Round up partial packs for display only. Glazing uses the same physical
+rack limits as frames. One pane on the ground lies flat, and multiple panes
+stand on the rack. Frame and glazing loads stay separate. All grades of
+each new good share their respective art. Sand and gypsum have new icons
+and retain their existing heap models.
+
+The installed render test captures both vehicles under
+`construction-insulation.png`, `construction-window_glazing.png`,
+`construction-window_hardware.png` and `construction-copper_plates.png`.
+
 ### Industrial machinery
 
 Use the electrical rebuild steps above with `set -- compressor engine hydraulic_equipment`.

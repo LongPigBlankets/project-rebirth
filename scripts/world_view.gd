@@ -236,8 +236,6 @@ func _goods_visual(parent: Node3D, good: String, amount: int, scale_factor: floa
 			var p:=Vector3((i-1.5)*0.2,0.12,0)*scale_factor
 			box(parent,Vector3(0.08,0.07,0.8)*scale_factor,p,Color("ad9d79"))
 			box(parent,Vector3(0.13,0.08,0.45)*scale_factor,p+Vector3(0,0,0.12)*scale_factor,Color("9f7660") if good=="broken_weapons" else Color("bac8c8"))
-	elif good=="copper_plates":
-		for i in range(mini(amount,4)): box(parent,Vector3(.75,.065,.52)*scale_factor,Vector3(0,.08+i*.085,0)*scale_factor,Color("b87b51"))
 	elif good in ["steel","iron_parts","steel_parts"]:
 		for i in range(mini(amount,3)): box(parent,Vector3(0.65,0.16,0.24)*scale_factor,Vector3(0,0.15+i*0.17,0)*scale_factor,Color("8fabae") if good!="iron_parts" else Color("8c9390"))
 	elif good in ["broken_tools","basic_tools"]:
