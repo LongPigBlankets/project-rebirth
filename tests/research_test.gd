@@ -10,6 +10,8 @@ func expect(value: bool, text: String) -> void:
 
 func _init() -> void:
 	var world := WorldState.new()
+	expect(Definitions.GOODS.coal.name=="Metallurgical Coal" and Definitions.RESOURCE_TYPES.coal.name==Definitions.GOODS.coal.name, "Deposit and inventory agree on Metallurgical Coal")
+	expect(Definitions.GOODS.fuel_coal.name=="Fuel Coal", "Fuel Coal stays separate")
 	world.needs_enabled = false
 	var limit := world.Carts.capacity({"vehicle_kind":"cart"})
 	expect(preload("res://scripts/research.gd").TOPICS.motorised_cart.effect.contains("%d units" % limit), "Cart research shows the live carrying capacity")
@@ -28,7 +30,7 @@ func _init() -> void:
 	world.research.restore(null)
 	expect(world.assign_resource(person, 0), "Wood gathering starts")
 	world.advance(12 * Definitions.SECONDS_PER_HOUR)
-	expect(world.research.progress("wood") == 20 and world.research.unlocked("coal_mining"), "Chopping twenty wood unlocks Coal Mining")
+	expect(world.research.progress("wood") == 20 and world.research.unlocked("coal_mining"), "Chopping twenty wood unlocks Metallurgical Coal Mining")
 	expect(person.can_carry("coal") and not person.can_carry("clay"), "Only coal recovery is enabled at first milestone")
 	expect(world.assign_resource(person, 1), "Unlocked coal deposit can be assigned")
 	world.advance(8 * Definitions.SECONDS_PER_HOUR)

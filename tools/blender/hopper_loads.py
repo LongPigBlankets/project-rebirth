@@ -230,11 +230,35 @@ def bog_iron_oxide(rnd):
     yield from porous(rnd, base, (37,22,17), .58, size=.52)
 
 
-def dirt(rnd):
-    # Dark topsoil, with a few lighter clods and small pebbles.
-    base = rnd.choice(((84,56,34),(103,74,49),(83,54,37),(111,84,56),(69,47,28)))
-    for f,n in rock(rnd,10,.91,.71):
-        yield f,tint(base,.9+.11*n.z)
+def starch_roots(rnd, close=False):
+    # Rounded, pale potatoes mixed with narrower, bent red sweet potatoes.
+    sweet = rnd.random() < .31
+    skin = rnd.choice(((130,53,45),(142,68,53),(112,50,40)) if sweet else
+                      ((164,115,69),(178,133,84),(194,146,97),(151,103,62)))
+    width = rnd.uniform(.205,.27) if sweet else rnd.uniform(.32,.42)
+    profile = ((-.54,.25),(-.21,1),(.19,.89),(.55,.14)) if sweet else (
+              (-.5,.43),(-.22,1),(.22,.98),(.49,.42))
+    # Ground piles have few enough tubers to round the ends at close zoom.
+    sides = 12 if close else 6
+    if close:
+        profile = ((-.55,.07),(-.46,.59),(-.32,.88),(-.11,1),(.13,.92),(.33,.64),
+                   (.46,.32),(.55,.084)) if sweet else (
+                   (-.51,.12),(-.462,.56),(-.33,.865),(-.12,1),(.145,.99),(.349,.818),
+                   (.469,.46),(.5,.12))
+    rings = []
+    for x,r in profile:
+        bend = .49*x*x if sweet else -.085*x
+        ring = []
+        for i in range(sides):
+            a = math.tau*i/sides
+            radius = width*r*rnd.uniform(.966,1.035)
+            ring.append((x,bend+radius*math.cos(a),.94*radius*math.sin(a)))
+        rings.append(ring)
+    yield rings[0][::-1],tint(skin,.86)
+    for left,right in zip(rings,rings[1:]):
+        for j in range(sides):
+            yield [left[j-1],left[j],right[j],right[j-1]],tint(skin,rnd.uniform(.94,1.05))
+    yield rings[-1],tint(skin,.88)
 
 
 def clay(rnd):
@@ -266,22 +290,41 @@ def gypsum(rnd):
     yield from stratified(rnd,base,width=rnd.uniform(.23,.52),height=.27,bands=3,sides=6,ragged=.05)
 
 
-def sand_surface(builder, rnd, tri, tones):
+def granular_surface(builder, rnd, tri, tones, *, soil=False):
     # Sample the actual triangle for each fleck so it sits flush on the slope.
     pts = [Vector(p) for p in tri]
     def shade(p):
         t = .49+.30*math.sin(4*p.x+2*p.y)+.15*math.sin(7*p.y-p.x)
+        if soil:
+            # Mottled earth on a continuous surface. Sample in world space to
+            # keep neighbouring triangles the same colour along their edges.
+            t = .49+.19*math.sin(6*p.x+2*p.y)+.16*math.sin(9*p.y-p.x)
+            t += .09*math.cos(19*p.x-15*p.y)+.06*math.sin(37*p.y+11*p.x)
         return kit.lin(tuple(a+(b-a)*t for a,b in zip(tones[1],tones[2])))
     builder.face(tri,[shade(p) for p in pts])
     a,b,c = pts
-    for _ in range(3):
+    for _ in range(5 if soil else 3):
         u,v = rnd.random(),rnd.random()
         if u+v>1:
             u,v = 1-u,1-v
         centre = a+(b-a)*u+(c-a)*v
-        radius = rnd.uniform(.052,.153)
+        radius = rnd.uniform(.042,.126) if soil else rnd.uniform(.052,.153)
         fleck = [centre.lerp(p,radius)+Vector((0,0,.0014)) for p in pts]
-        builder.face(fleck, kit.lin(rnd.choice((tones[0],tones[3]))))
+        if soil and rnd.random()<.22:
+            # Sparse grains rise just a few millimetres above the fine soil.
+            peak = centre + Vector((0,0,rnd.uniform(.002,.005)))
+            tone = rnd.choice(tones)
+            for i in range(3):
+                builder.face((fleck[i-1],fleck[i],peak),tint(tone,.89+.06*i))
+        else:
+            builder.face(fleck, kit.lin(rnd.choice((tones[0],tones[3]))))
+
+
+def soil_surface(builder, rnd, tri, tones):
+    granular_surface(builder, rnd, tri, tones, soil=True)
+
+
+FINE_SURFACES = {'sand': granular_surface, 'dirt': soil_surface}
 
 
 def charcoal(rnd):
@@ -340,10 +383,11 @@ def waste_metal(rnd):
 
 
 LOOSE_GOODS = {
+    'starch_roots': (starch_roots, 929, 1.16, .94, ((80,49,27),(115,76,44),(94,57,33),(106,65,47))),
     'charcoal': (charcoal, 757, 1.34, .84, ((18,20,19),(33,33,30),(38,38,35),(24,23,22))),
     'coke': (coke, 803, 1.28, .65, ((45,48,53),(51,60,67),(65,70,75),(39,44,51))),
     'waste_metal': (waste_metal, 846, 1.17, .79, ((53,55,55),(71,66,59),(62,66,68),(73,80,81))),
-    'dirt': (dirt, 546, .51, 1.05, ((78,54,37),(92,63,42),(86,60,40),(96,69,45))),
+    'dirt': (None, 546, 0., 1.24, ((52,33,19),(71,45,28),(108,76,51),(131,101,73))),
     'clay': (clay, 598, .94, .84, ((112,65,42),(145,85,49),(147,95,62),(122,68,45))),
     'spoil': (spoil, 631, .93, .87, ((81,72,64),(89,75,59),(91,90,85),(102,90,78))),
     'sand': (None, 684, 0., 1.27, ((116,91,58),(165,127,77),(184,151,97),(202,169,116))),
@@ -392,28 +436,29 @@ def ground_heap(good, seed, make_piece, tones):
     rnd = random.Random(seed)
     b = kit.Builder()
     b.wound = True
-    b.sharp_deg = 1
+    b.sharp_deg = 76 if good=='starch_roots' else 1
     count = 16
     rim = []
     for i in range(count):
         a = math.tau*i/count
         radius = rnd.uniform(.178,.207)
         rim.append((radius*math.cos(a),radius*.88*math.sin(a),0))
-    if good == 'sand':
+    if good in FINE_SURFACES:
+        surface = FINE_SURFACES[good]
         b.sharp_deg = 55
         last = rim
         for r,z in ((.76,.026),(.53,.062),(.31,.096),(.13,.113)):
             row = [(x*r+.024*(1-r), y*r, z+rnd.uniform(-.004,.004)) for x,y,_ in rim]
             for i in range(count):
-                sand_surface(b,rnd,(last[i-1],last[i],row[i]),tones)
-                sand_surface(b,rnd,(last[i-1],row[i],row[i-1]),tones)
+                surface(b,rnd,(last[i-1],last[i],row[i]),tones)
+                surface(b,rnd,(last[i-1],row[i],row[i-1]),tones)
             last = row
         for i in range(count):
-            sand_surface(b,rnd,(last[i-1],last[i],(.026,0,.119)),tones)
+            surface(b,rnd,(last[i-1],last[i],(.026,0,.119)),tones)
         return b.finish('loose_'+good,1.)
     for a,c in zip(rim,rim[1:]+rim[:1]):
         b.face([a,c,(0,0,.115)],kit.lin(rnd.choice(tones)))
-    piece = scatter(make_piece)
+    piece = scatter(lambda rng: starch_roots(rng,close=True)) if good=="starch_roots" else scatter(make_piece)
     for ring, number, size, z in ((.175,15,.079,0),(.103,9,.132,.014),(.04,4,.13,.062)):
         for i in range(number):
             angle = math.tau*(i+rnd.random()*.45)/number
@@ -425,7 +470,7 @@ def ground_heap(good, seed, make_piece, tones):
 def build(good, out):
     make_piece, seed, size, density, tones = MATERIALS[good]
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    if good in ('sand','clay'):
+    if good in ('sand','clay','dirt','starch_roots'):
         kit.game_material().node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .91
     if good in LOOSE_GOODS:
         prop = ground_heap(good,seed,make_piece,tones)
@@ -435,7 +480,7 @@ def build(good, out):
     for vehicle in ('pickup','lorry'):
         for step in range(4):
             obj = carrier.load(vehicle, step, good=good, seed=seed, fragment=scatter(make_piece) if make_piece else None,
-                               fine_surface=sand_surface if good=='sand' else None,
+                               fine_surface=FINE_SURFACES.get(good),
                                size_scale=size, density=density, tones=tones)
             carrier.export(obj, out)
             obj.hide_render = vehicle != 'lorry' or step != 3

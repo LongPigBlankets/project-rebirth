@@ -105,7 +105,7 @@
       "boiler", "boiler_wood", "boiler_steam", "boiler_steam_wood"
     ],
     "color": "59666e",
-    "description": "Internally fired boiler. Select hot water or Steam; coal and wood recipes are available. West entry face: fuel in and raised steam out; south: water in; north: hot water out. Inputs and hot water still use settlement storage. Steam stays in an 8 kg local buffer; steam consumers and automatic pipe transfer are not implemented yet.",
+    "description": "Internally fired boiler. Select hot water or Steam; metallurgical coal and wood recipes are available. West entry face: fuel in and raised steam out; south: water in; north: hot water out. Inputs and hot water still use settlement storage. Steam stays in an 8 kg local buffer; steam consumers and automatic pipe transfer are not implemented yet.",
     "footprint": [
       3,
       2
@@ -676,7 +676,7 @@
     ],
     "worker_slots": 2,
     "color": "786253",
-    "description": "Requires one worker; a second adds 25% speed. Convert Coal or Charcoal into Heat. Heat stays inside modules and can only pass through matching heat connections; no hauling, pipes or belts.",
+    "description": "Requires one worker; a second adds 25% speed. Convert Metallurgical Coal or Charcoal into Heat. Heat stays inside modules and can only pass through matching heat connections; no hauling, pipes or belts.",
     "module": true,
     "ports": [
       {
@@ -841,7 +841,7 @@
     ],
     "worker_slots": 2,
     "color": "786253",
-    "description": "Requires one worker; a second adds 25% speed. Convert Coal or Charcoal into Carbon. Carbon stays inside modules and can only pass through matching carbon connections.",
+    "description": "Requires one worker; a second adds 25% speed. Convert Metallurgical Coal or Charcoal into Carbon. Carbon stays inside modules and can only pass through matching carbon connections.",
     "module": true,
     "ports": [
       {
@@ -889,7 +889,7 @@
     ],
     "worker_slots": 2,
     "color": "786253",
-    "description": "Requires one worker; a second adds 25% speed. Smelts Iron G2+ with Heat and Carbon from connected modules. Both source modules can use Coal or Charcoal. Connect the molten outlet to Casting Mould and Cooling.",
+    "description": "Requires one worker; a second adds 25% speed. Smelts Iron G2+ with Heat and Carbon from connected modules. Both source modules can use Metallurgical Coal or Charcoal. Connect the molten outlet to Casting Mould and Cooling.",
     "module": true,
     "ports": [
       {
@@ -1975,7 +1975,7 @@
       "brick": 15
     },
     "construction_hours": 48,
-    "description": "3 Charcoal OR 3 Coal G1 \u2192 1 Coal G2 in 8 work-hours. One operator required; second adds 25%.",
+    "description": "3 Charcoal OR 3 Metallurgical Coal G1 \u2192 1 Metallurgical Coal G2 in 8 work-hours. One operator required; second adds 25%.",
     "research": "basic_furnace",
     "module": false,
     "worker_slots": 2,

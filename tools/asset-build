@@ -248,7 +248,7 @@ EXAMPLES["silicon_freight"] = ("silicon_freight.py", "silicon_freight", list(INS
 PREVIEW["silicon_freight"] = {"kinds": [], "tests": ["freight_crate_test"]}
 
 
-_loose_goods = ("coal", "fuel_coal", "limestone", "bog_iron_oxide", "dirt", "clay",
+_loose_goods = ("starch_roots", "coal", "fuel_coal", "limestone", "bog_iron_oxide", "dirt", "clay",
                 "spoil", "sand", "gypsum", "charcoal", "coke", "waste_metal")
 for _good in _loose_goods + ("hematite", "slag", "ferrochrome", "ferromanganese", "scrap", "alloy_scrap", "broken_glass"):
     _name = _good + "_freight"

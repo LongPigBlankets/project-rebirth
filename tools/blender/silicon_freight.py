@@ -201,7 +201,7 @@ def load(kind, step, *, good='silicon', seed=817, fragment=kit.silicon_chunk, si
     rnd = random.Random(seed + step)
     b = kit.Builder()
     b.wound = True
-    b.sharp_deg = 1
+    b.sharp_deg = 76 if good=='starch_roots' else 1
     if fine_surface:
         b.sharp_deg = 58
     level = (.26, .605, .95, 1.265)[step] if lorry else (.032, .116, .222, .292)[step]
@@ -220,7 +220,7 @@ def load(kind, step, *, good='silicon', seed=817, fragment=kit.silicon_chunk, si
         ridge = max(0, 1-abs(u-.08*math.sin(v*8))**1.3) * (1-abs(v)**3)
         wave = .82 + .14*math.cos(v*13+u) + .09*math.sin(v*23-u*3)
         if fine_surface:
-            # A broader, softer crest at each sand pour, with a shallow saddle between pours.
+            # A broader, softer crest at each pour of fine material, with a shallow saddle between pours.
             ridge = max(0, 1-abs(u-.14*math.sin(5*v))**1.35)*(1-v**4)
             wave = (1.13+.37*math.sin(10*v+.4)+.12*math.cos(18*v+u)) if lorry else (1.23-.31*v)
         x, y = wx*u, wy*v
@@ -271,7 +271,10 @@ def load(kind, step, *, good='silicon', seed=817, fragment=kit.silicon_chunk, si
         u = 2*(k%nx+rnd.random())/nx-1
         v = 2*(k//nx+rnd.random())/ny-1
         size = rnd.uniform(.125,.277) if lorry else rnd.uniform(.072,.171)
-        if abs(u)<.56 and abs(v)<.93 and rnd.random()<.18:
+        if good == 'starch_roots':
+            # Tubers vary less than broken rock and never form boulder-sized pieces.
+            size = rnd.uniform(.15,.252) if lorry else rnd.uniform(.105,.167)
+        elif abs(u)<.56 and abs(v)<.93 and rnd.random()<.18:
             size = rnd.uniform(.34,.51) if lorry else rnd.uniform(.18,.264)
         size *= size_scale
         x, y, z = surface(u*(1-.61*size/wx), v*(1-.61*size/wy))

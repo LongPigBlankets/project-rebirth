@@ -1,0 +1,96 @@
+{
+  "revision": "starch_roots_v1",
+  "objects": 14,
+  "structural_hosts": [
+    "carrot",
+    "potato",
+    "sweet_potato"
+  ],
+  "topology": "Dimpled potato with a leafy carrot and a cut orange-fleshed sweet potato",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "starch_roots",
+  "camera_degrees": [
+    61.000002835844505,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.67 x 1.29 x 1.52"
+  ],
+  "mesh_checks": {
+    "carrot": {
+      "vertices": 1442,
+      "faces": 1440,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "potato": {
+      "vertices": 1442,
+      "faces": 1440,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "sweet_potato": {
+      "vertices": 1634,
+      "faces": 1632,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.873,
+    "target": [
+      -0.104,
+      -0.2,
+      0.736
+    ]
+  }
+}

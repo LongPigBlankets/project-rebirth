@@ -13,7 +13,7 @@
     "dependencies": [
       "scrap_smelting"
     ],
-    "effect": "Unlock Basic Furnace, Coking Furnace, Copper Retort, Condenser and Coolant Valve. The Retort costs 10 Copper Plates. Coking upgrades Charcoal or Coal G1 to Coal G2. Retort and condenser processing recipes are not configured yet.",
+    "effect": "Unlock Basic Furnace, Coking Furnace, Copper Retort, Condenser and Coolant Valve. The Retort costs 10 Copper Plates. Coking upgrades Charcoal or Metallurgical Coal G1 to Metallurgical Coal G2. Retort and condenser processing recipes are not configured yet.",
     "good": "kiln_seconds",
     "id": "basic_furnace",
     "name": "Basic Furnace",
@@ -25,7 +25,7 @@
     "dependencies": [],
     "good": "wood",
     "id": "coal_mining",
-    "name": "Coal Mining",
+    "name": "Metallurgical Coal Mining",
     "required": 20,
     "task": "Chop 20 wood",
     "unlocks": "coal"
@@ -38,7 +38,7 @@
     "id": "clay_digging",
     "name": "Clay Digging",
     "required": 10,
-    "task": "Mine 10 coal",
+    "task": "Mine 10 metallurgical coal",
     "unlocks": "clay"
   },
   {

@@ -250,7 +250,7 @@ func supply(world,b) -> void:
 	var batch:=DataSchema.dictionary(b.stats.get("industrial_batch"))
 	if batch.is_empty():
 		var plan:=Inventory.plan(world.stock,recipe.consumes)
-		if not plan.ok: b.status="Needs "+plan.missing+" — choose Coal or Charcoal recipe"; return
+		if not plan.ok: b.status="Needs "+plan.missing+" — choose Metallurgical Coal or Charcoal recipe"; return
 		Inventory.take(world.stock,plan.items)
 		for token in plan.items: Inventory.add(b.inventory_buffers,Inventory.good(token),plan.items[token],Inventory.grade(token))
 		batch={"recipe":recipe.id,"inputs":plan.items}; b.stats.industrial_batch=batch

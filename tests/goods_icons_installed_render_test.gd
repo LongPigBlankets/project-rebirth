@@ -8,6 +8,7 @@ const STARTER_ART := ["scrap","plastic","leather","blunt_weapons","bottles","med
 const GOODS := ["scrap","wire","broken_glass","car"]
 const STAPLES := ["flour","grains","rice","sugar"]
 const PRESERVES := ["preserved_fruit","preserved_vegetables","preserved_meat","preserved_fish"]
+const PRODUCE := ["vegetables","fruit","starch_roots"]
 const PREPARED := ["bread","cooked_food","cooked_rice"]
 const TEXTILES := ["clothing","fabric","thread","wool"]
 const MACHINERY := ["compressor","engine","hydraulic_equipment"]
@@ -36,7 +37,7 @@ func capture(label: String) -> void:
 
 func run() -> void:
 	DirAccess.make_dir_recursive_absolute("res://test-results/goods-icons")
-	for file in FILES+STARTER_ART+RESTORED+ELECTRICAL+MACHINERY+TEXTILES+PRESERVES+PREPARED+STAPLES:
+	for file in FILES+STARTER_ART+RESTORED+ELECTRICAL+MACHINERY+TEXTILES+PRESERVES+PREPARED+STAPLES+PRODUCE:
 		var icon: Texture2D = Icons.icon(file)
 		expect(ResourceLoader.exists(Icons.INSTALLED%file) and icon!=null and icon.get_size()==Vector2(Icons.INSTALLED_SIZE,Icons.INSTALLED_SIZE),"Installed icon is used, scaled once: "+file)
 		expect(Icons.icon(file)==icon,"Installed icon is cached: "+file)
@@ -287,7 +288,7 @@ func check_vehicles(w:WorldState) -> void:
 	w.Carts.load_cargo(pickup,"coal",60)
 	w.Carts.load_cargo(lorry,"clay",1000)
 	sync_cargo()
-	expect(small.get_node("Cargo/BulkHeap").get_meta("good")=="coal","Coal fills the pickup")
+	expect(small.get_node("Cargo/BulkHeap").get_meta("good")=="coal","Metallurgical Coal fills the pickup")
 	expect(large.has_node("Cargo/OreHopper") and large.get_node("Cargo/BulkHeap").get_meta("good")=="clay","Clay uses hopper")
 	app.camera_target=Vector3(95,0,81.5)
 	app.distance=20.5
@@ -297,6 +298,18 @@ func check_vehicles(w:WorldState) -> void:
 	pickup.cargo.clear()
 	lorry.cargo.clear()
 	sync_cargo()
+
+	# Switch both vehicles between the two kinds of harvest freight.
+	for pair in [["vegetables","starch_roots"],["dirt","fruit"]]:
+		w.Carts.load_cargo(pickup,pair[0],60)
+		w.Carts.load_cargo(lorry,pair[1],1000)
+		sync_cargo()
+		expect(small.has_node("Cargo/BulkHeap")==(pair[0]=="dirt"),"Pickup bed for "+pair[0])
+		expect(large.has_node("Cargo/OreHopper")==(pair[1]=="starch_roots"),"Lorry body for "+pair[1])
+		await capture("harvest-"+pair[0])
+		pickup.cargo.clear()
+		lorry.cargo.clear()
+		sync_cargo()
 
 	# Check every loose model on the same patch of cleared terrain.
 	var goods:=["leather","plastic","broken_glass","wire","scrap","salvaged_plastic","hematite","sulfur","slag","sheet","tool","frame","vessel","moving_parts","fastener","piping","insulator","diesel","diesel@2","solvent","kerosene","bottled_water","milk","wine","beer","vinegar","carbonated_beverage","ultrapure_water","vegetable_oil","bottles","blunt_weapons"]

@@ -8,13 +8,13 @@ and four load levels per vehicle.
 
 | Good ID | Identifying features |
 |---|---|
-| coal | Warm dark lumps with dull shale seams |
+| coal | Metallurgical Coal with warm dark lumps with dull shale seams |
 | fuel_coal | Blue-black fractured faces and sharp highlights |
 | charcoal | Long, splintered pieces of charred wood |
 | coke | Pitted grey lumps with lighter rims |
 | limestone | Chunky cream and ochre blocks |
 | bog_iron_oxide | Rust-coloured nodules with dark cavities |
-| dirt | Earthy clods mixed with fine soil |
+| dirt | Continuous soil mounds with mottled shading and fine grains |
 | clay | Terracotta flakes and broken chunks |
 | spoil | Broken grey rock mixed with earth |
 | sand | Soft golden ridges with scattered grains |

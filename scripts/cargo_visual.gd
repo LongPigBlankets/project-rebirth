@@ -6,9 +6,10 @@ const Staples := preload("res://scripts/staple_loads.gd")
 const Textiles := preload("res://scripts/textile_loads.gd")
 const BOXED := ["thread","clothing","medicine","electrical_components","battery",
 	"preserved_fruit","preserved_vegetables","preserved_meat","preserved_fish",
-	"bread","cooked_food","cooked_rice"]
+	"bread","cooked_food","cooked_rice","vegetables","fruit"]
 # Only goods with an authored in-world model belong here. Never infer cargo from a UI texture.
 const MODELS := {
+	"starch_roots": preload("res://assets/goods/props/loose_starch_roots.glb"),
 	"waste_metal": preload("res://assets/goods/props/loose_waste_metal.glb"),
 	"coke": preload("res://assets/goods/props/loose_coke.glb"),
 	"charcoal": preload("res://assets/goods/props/loose_charcoal.glb"),
@@ -146,7 +147,7 @@ const BEDS := {
 }
 # Dedicated loose piles grow in volume instead of repeating slot-sized models.
 const GROUND_HEAPS := ["silicon","coal","fuel_coal","limestone","bog_iron_oxide","dirt","clay",
-	"spoil","sand","gypsum","charcoal","coke","waste_metal"]
+	"spoil","sand","gypsum","charcoal","coke","waste_metal","starch_roots"]
 ## A pile on the ground shows one load for each of these many units, up to PILE_MAX.
 const PILE_UNITS := 10
 const PILE_MAX := 3

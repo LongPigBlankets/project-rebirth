@@ -321,7 +321,7 @@
     "labour_profile": {
       "general": 2
     },
-    "name": "Heat water · Coal",
+    "name": "Heat water · Metallurgical Coal",
     "produces": [
       {
         "good": "hot_water",
@@ -339,7 +339,7 @@
     "labour":[{"role":"labourer","domain":"mechanical","count":1,"min_skill":0}]
   },
   {
-    "id":"boiler_steam", "name":"Raise steam · Coal", "building_type":"boiler",
+    "id":"boiler_steam", "name":"Raise steam · Metallurgical Coal", "building_type":"boiler",
     "consumes":[{"good":"water","min_grade":1,"qty":2},{"good":"coal","min_grade":1,"qty":1}],
     "produces":[{"good":"steam","grade":1,"qty":2}],
     "duration":28800,"knowledge_domain":"mechanical","remembered":true,
@@ -2038,7 +2038,7 @@
   },
   {
     "id": "heat_coal",
-    "name": "Generate Heat \u00b7 Coal",
+    "name": "Generate Heat \u00b7 Metallurgical Coal",
     "building_type": "heat_source",
     "consumes": [
       {
@@ -2088,7 +2088,7 @@
   },
   {
     "id": "carbon_coal",
-    "name": "Prepare Carbon \u00b7 Coal",
+    "name": "Prepare Carbon \u00b7 Metallurgical Coal",
     "building_type": "carbon_feeder",
     "consumes": [
       {
@@ -2366,7 +2366,7 @@
   },
   {
     "id": "coke_coal",
-    "name": "Upgrade Coal G1",
+    "name": "Upgrade Metallurgical Coal G1",
     "building_type": "coking_furnace",
     "consumes": [
       {

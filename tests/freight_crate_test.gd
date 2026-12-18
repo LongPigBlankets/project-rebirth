@@ -267,8 +267,8 @@ func check_hopper_good(good: String, kind: String) -> void:
 func check_freight() -> void:
 	var rotated_bounds:Dictionary={}
 	var freight:=Cargo.Freight.SHAPES
-	expect(freight.size()==77,"All 77 metre-scale exports registered")
-	var heaps:=["coal","fuel_coal","limestone","bog_iron_oxide","dirt","clay","spoil","sand","gypsum","charcoal","coke","waste_metal"]
+	expect(freight.size()==78,"All 78 metre-scale exports registered")
+	var heaps:=["coal","fuel_coal","limestone","bog_iron_oxide","dirt","clay","spoil","sand","gypsum","charcoal","coke","waste_metal","starch_roots"]
 	for good in heaps+["silicon","hematite","slag","ferrochrome","ferromanganese","scrap","alloy_scrap","broken_glass"]:
 		expect(freight.get(good)=="ore",good+" uses loose truck loads")
 	for good in freight:
@@ -437,7 +437,7 @@ func check_staples() -> void:
 
 func check_boxed_foods() -> void:
 	for good in ["preserved_fruit","preserved_vegetables","preserved_meat","preserved_fish",
-		"bread","cooked_food","cooked_rice"]:
+		"bread","cooked_food","cooked_rice","vegetables","fruit"]:
 		var pickup:=Node3D.new()
 		var cart:={"vehicle_kind":"pickup","cargo":{}}
 		expect(Definitions.GOODS[good].transport_class=="palletized",good+" is palletised freight")

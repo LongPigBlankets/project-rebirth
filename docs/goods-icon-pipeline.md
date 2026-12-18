@@ -49,7 +49,7 @@ The game uses `scripts/good_icons.gd` to load and cache installed icons. Missing
 vector silhouettes. In the world, `scripts/cargo_visual.gd` selects the same model for settlers,
 dropped piles and vehicle beds. Metal Scrap, Wood, Small Containers, Blunt Weapons, Leather and Plastic
 travel loose. Clothing, Medicine, Electrical Components, Battery, the four preserved foods,
-Bread, Cooked Food and Cooked Rice use the timber freight crate with each good’s icon
+Bread, Cooked Food, Cooked Rice, Vegetables and Fruit use the timber freight crate with each good’s icon
 printed on the sides and lid by `scripts/freight_crate.gd`. Thread travels in an open box. Lorries use a single shipping container for each of these goods.
 
 The Metal Scrap prop uses the approved v3 spanner, torn bar and copper wires from the
@@ -237,6 +237,25 @@ Install the icons, masters, metrics and Blender scenes. Skip the loose model exp
 Each food uses the shared printed crate in hands, on the ground and on pickups.
 A pickup shows two, four, six or eight crates as the payload grows. A lorry uses
 one labelled container from the first unit to the full 1,000-unit load.
+
+### Garden harvests
+
+Use the icon render and export steps with `set -- vegetables fruit starch_roots`.
+`tools/goods_icons/goods/produce.py` models the three reference posters in
+`art_source/goods_icons/ai/`. The kit directories contain the editable scenes,
+2048 px masters and mesh checks. Vegetables and Fruit share the printed crate and
+long shipping container. Starch Roots use loose potatoes and red sweet potatoes
+like those grown in the garden.
+
+Rebuild the root piles with
+`./tools/asset-build starch_roots_freight --output .asset-image/builds/roots-review --execute`
+in a fresh directory. Use `dirt_freight` for soil. Each produces an editable
+scene, one small pile and four pickup and four hopper fills. The root pile uses
+rounder tubers at hand scale. Dirt uses a continuous surface with colour
+variation and small grains. The vehicle mounds represent payload fractions.
+
+The installed goods render test captures Vegetables and Starch Roots in
+`harvest-vegetables.png`, then Dirt and Fruit in `harvest-dirt.png`.
 
 ### Industrial machinery
 

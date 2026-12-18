@@ -1,0 +1,98 @@
+{
+  "revision": "fruit_v1",
+  "objects": 15,
+  "structural_hosts": [
+    "pear",
+    "apple"
+  ],
+  "topology": "Stemmed red apple, golden pear with a curled leaf and a bunch of purple grapes",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "fruit",
+  "camera_degrees": [
+    69.99999967119774,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.77 x 1.76 x 1.49"
+  ],
+  "mesh_checks": {
+    "pear": {
+      "vertices": 2018,
+      "faces": 2016,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "apple": {
+      "vertices": 2018,
+      "faces": 2016,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.984,
+    "target": [
+      0.038,
+      -0.122,
+      0.683
+    ]
+  }
+}
