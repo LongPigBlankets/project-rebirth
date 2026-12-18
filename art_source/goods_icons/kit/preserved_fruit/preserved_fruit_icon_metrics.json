@@ -1,6 +1,6 @@
 {
   "revision": "preserved_fruit_v1",
-  "objects": 104,
+  "objects": 103,
   "structural_hosts": [
     "preserve",
     "preserve.001"
@@ -67,24 +67,24 @@
   ],
   "mesh_checks": {
     "preserve": {
-      "vertices": 448,
-      "faces": 386,
+      "vertices": 1634,
+      "faces": 1632,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     },
     "preserve.001": {
-      "vertices": 448,
-      "faces": 386,
+      "vertices": 1634,
+      "faces": 1632,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.781,
+    "span": 1.776,
     "target": [
       0.093,
-      -0.13,
-      0.691
+      -0.104,
+      0.688
     ]
   }
 }

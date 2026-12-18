@@ -4,8 +4,8 @@ from math import cos, sin, pi
 
 class Preserve(Machine):
     def lathe(self, name, x, y, profile, tone, label):
-        return self.loft(name, [[(x+r*cos(i*pi/32), y+r*sin(i*pi/32), z)
-                                 for i in range(64)] for z, r in profile], tone, label)
+        return self.soft_loft(name, [[(x+r*cos(i*pi/24), y+r*sin(i*pi/24), z)
+                                      for i in range(48)] for z,r in profile],tone,label,1)
 
     def oval(self, name, pos, sizes, tone, label, angle=0):
         ob = self.k.sphere(name, 0, 0, 0, 1, self.mat(tone))
@@ -13,51 +13,78 @@ class Preserve(Machine):
                           @ Matrix.Diagonal((*sizes, 1)))
         return self.part(ob, label)
 
+    def glint(self, x, y, profile, tone, label):
+        """A tapered reflection wrapping across a curved surface."""
+        loops = []
+        for z,r,a,w in profile:
+            loops.append([(x+(r+d)*sin(a+t*w),y-(r+d)*cos(a+t*w),z)
+                          for d,order in [(-.003,range(-3,4)),(.003,range(3,-4,-1))]
+                          for j in order for t in [j/3]])
+        self.soft_loft('reflection',loops,tone,label,1)
+
     def jar(self, x, y, r, h, fill, cap, label):
         neck = h-.18
-        self.lathe('glass_foot', x, y, [(0,.81*r),(.018,.94*r),(.066,.994*r)],
-                   'glass_clear', label+1)
-        body = self.lathe('preserve', x, y, [(.043,.89*r),(.07,.98*r),(.13,r),
-                          (neck-.14,r),(neck-.085,.964*r),(neck-.03,.841*r),
-                          (neck,.83*r)], fill, label)
+        self.lathe('glass_foot',x,y,[(0,.76*r),(.006,.89*r),(.03,.98*r),
+                   (.064,r),(.108,r),(.115,.97*r)],'glass_clear',label+1)
+        body = self.lathe('preserve',x,y,[(.038,.86*r),(.051,.95*r),(.092,r),
+                          (.131,r),(neck-.19,r),(neck-.118,r),(neck-.072,.962*r),
+                          (neck-.04,.878*r),(neck-.006,.831*r)],fill,label)
         self.hosts.append(body.name)
-        self.pin('lip', (x,y,neck), .856*r, .043, 'glass_clear', label+1, n=64)
-        self.lathe('twist_cap', x, y, [(neck+.016,.84*r),(neck+.034,.89*r),
-                   (h-.023,.89*r),(h,.844*r)], cap, label+2)
-        self.ring('rolled_edge', (x,y,neck+.046), (0,0,1), .85*r, .91*r, .024, cap, label+2)
-        for i in range(40):
-            a = i*pi/20
-            self.pin('grip', (x+.888*r*cos(a),y+.888*r*sin(a),h-.072),
-                     .009, .066, cap, label+2, n=8)
-        self.ring('seal', (x,y,h), (0,0,1), .72*r, .754*r, .009, cap, label+2)
-        self.oval('reflection', (x-.716*r,y-.705*r,neck-.265),
-                  (.026,.024,.182), 'cream', label, .063)
+        self.lathe('lip',x,y,[(neck-.064,.90*r),(neck-.033,.854*r),(neck,.825*r),
+                   (neck+.009,.862*r),(neck+.04,.874*r)],'glass_clear',label+1)
+        # Rolled rim, recessed centre and contrasting knurling on each metal cap.
+        shade,shine = {'cap_gold':('enamel_brown','label_paper'),
+                       'cap_wine':('vinegar_red','thread_red'),
+                       'cap_cream':('glass_clear','rice_white')}[cap]
+        top = label+2
+        self.lathe('twist_cap',x,y,[(h-.156,.85*r),(h-.144,.92*r),(h-.114,.922*r),
+                   (h-.105,.883*r),(h-.03,.885*r),(h-.007,.898*r),(h,.85*r),
+                   (h,.779*r),(h-.009,.755*r),(h-.012,.714*r)],cap,top)
+        self.lathe('lower_bead',x,y,[(h-.146,.906*r),(h-.13,.927*r),
+                   (h-.11,.918*r),(h-.106,.881*r)],shade,top)
+        for i in range(36):
+            a = i*pi/18
+            self.pin('grip',(x+.883*r*cos(a),y+.883*r*sin(a),h-.065),
+                     .009,.051,shade,top,n=12)
+        self.glint(x,y,[(h-.143,.929*r,-.6,.09),(h-.133,.934*r,-.51,.42),
+                        (h-.119,.932*r,-.49,.27)],shine,top)
+        # Keep the specular band in front of the contents as the shoulder curves.
+        self.glint(x,y,[(neck-.117-.30*(neck-.1),1.045*r,-.805,.022),
+                        (neck-.216,1.049*r,-.799,.088),(neck-.126,1.048*r,-.736,.124),
+                        (neck-.073,1.003*r,-.683,.122),(neck-.037,.909*r,-.655,.105),
+                        (neck-.014,.863*r,-.62,.08)],'rice_white',label)
+        self.glint(x,y,[(.024,.981*r,-.46,.02),(.041,1.005*r,-.59,.37),
+                        (.057,1.012*r,-.69,.22)],'cream',label+1)
 
-    def slice(self, x, y, r, angle, z, width, height, lean, tone, label, power=.55):
+    def slice(self, x, y, r, angle, z, width, height, lean, tone, label, power=.435):
         # A curved patch seen through the glass. Keep the pulp within the jar silhouette.
         loops = []
-        for j in range(17):
-            v = (j-8)/8.1
+        for j in range(21):
+            v = -cos(j*pi/20)*.998
             w = width*(1-v*v)**power
             a = angle+lean*v
+            if self.good == 'preserved_fruit':
+                a += (.096 if lean>0 else -.096)*v*v
+                w *= 1-.055*v
+            else:
+                a += .086*v*v+.014*sin(11*v+angle)
+                w *= 1+.035*cos(24*v+angle)
             arcs = [[(x+radius*sin(t),y-radius*cos(t),z+v*height)
                      for t in (a+w*(k-4)/4 for k in range(9))]
                     for radius in (r-.024,r)]
             loops.append(arcs[0]+arcs[1][::-1])
-        piece = self.loft('fruit_slice', loops, tone, label)
-        for face in piece.data.polygons:
-            face.use_smooth = True
-        return piece
+        return self.soft_loft('produce',loops,tone,label,1)
 
 
 def build_preserved_fruit():
     e = Preserve('preserved_fruit', 0, 10)
     x, y = -.30, .21
     e.jar(x,y,.394,1.38,'vinegar_amber','cap_gold',1)
-    for a,z,w,h,s in [(-.49,.337,.59,.219,-.26),(.62,.333,.54,.224,.31),
-                      (-.68,.815,.54,.243,.26),(.30,.838,.47,.249,.27),(1.19,.82,.33,.20,-.1)]:
-        e.slice(x,y,.397,a,z,w,h,s,'enamel_orange',1)
-        e.slice(x,y,.400,a-.092,z+.019,w*.80,h*.86,s*.86,'enamel_yellow',1)
+    for a,z,w,h,s in [(-.56,.341,.56,.236,-.32),(.51,.341,.53,.231,-.37),
+                      (-.73,.822,.55,.234,.274),(.29,.813,.49,.261,.33),(1.19,.82,.33,.20,-.1)]:
+        e.slice(x,y,.399,a,z,w,h,s,'enamel_orange',1)
+        e.slice(x,y,.404,a-.07,z+.018,w*.78,h*.87,s*.94,'enamel_yellow',1)
+        e.slice(x,y,.408,a-.21,z+.059,w*.26,h*.54,s*.54,'wheat_light',1)
     e.jar(.425,-.42,.455,.891,'vinegar_red','cap_wine',5)
     return e.finish('Peaches in amber syrup and red jam under ribbed twist caps')
 
@@ -68,37 +95,51 @@ def build_preserved_vegetables():
     e.jar(x,y,.386,1.39,'enamel_olive','cap_cream',1)
     # Gherkins curve around the inside of the glass, with raised skin flecks.
     for j, a in enumerate((-.79,-.098,.645)):
-        label = 4+j
-        lean = .118 if j < 2 else -.035
-        e.slice(x,y,.39,a,.565,.365,.452,lean,'enamel_forest',label,.32)
-        e.slice(x,y,.394,a-.042,.586,.31,.419,lean,'cap_olive',label,.32)
-        for i in range(8):
-            t = a-.106+lean*(i-4)/4+.083*cos(i*2.6)
-            e.oval('fleck', (x+.395*sin(t),y-.395*cos(t),.256+.086*i),
-                   (.017,.014,.025), 'enamel_lime' if i%3 else 'enamel_forest', label, .3)
+        lean = (.166,.145,-.047)[j]
+        height = (.434,.452,.425)[j]
+        e.slice(x,y,.391,a,.567,.361,height,lean,'enamel_forest',1,.34)
+        e.slice(x,y,.395,a-.038,.575,.319,height-.021,lean,'cap_olive',1,.34)
+        e.slice(x,y,.399,a-.199,.611,.076,height-.077,lean,'enamel_lime',1,.37)
+        for i in range(15):
+            v = (i-7)/9
+            t = a+lean*v+.086*v*v+.144*cos(i*2.48+2*j)
+            e.oval('fleck',(x+.402*sin(t),y-.402*cos(t),.568+height*v+.014*cos(j+2*i)),
+                   (.012,.011,.019+.006*cos(5*i)),'enamel_lime' if i%3 else 'enamel_forest',1,.36)
     x, y = .403, -.50
-    e.lathe('crock',x,y,[(0,.395),(.029,.47),(.09,.505),(.223,.519),
-             (.374,.482),(.44,.455),(.463,.507),(.501,.50)],'terracotta',7)
-    e.ring('glazed_rim',(x,y,.50),(0,0,1),.451,.516,.058,'enamel_orange',8)
-    e.pin('brine',(x,y,.516),.456,.012,'residue_brown',7,n=48)
-    # Wide, wavy strips of cabbage with a few narrower carrot shreds.
-    for i in range(13):
-        depth = (i-6)*.063
-        length = (.448**2-depth**2)**.5
-        rise = .244-.46*abs(depth)
+    e.lathe('crock',x,y,[(0,.37),(.009,.451),(.044,.495),(.133,.519),(.228,.52),
+             (.34,.496),(.423,.457),(.472,.468),(.486,.491)],'terracotta',7)
+    e.lathe('glazed_rim',x,y,[(.434,.459),(.447,.502),(.471,.521),(.51,.517),
+             (.535,.49),(.532,.453),(.507,.44)],'smoked_skin',8)
+    e.glint(x,y,[(.074,.515,-.8,.021),(.098,.523,-.809,.122),(.275,.522,-.787,.089),
+                 (.372,.492,-.74,.107),(.409,.48,-.676,.07)],'enamel_orange',7)
+    e.glint(x,y,[(.478,.524,-.87,.23),(.495,.525,-.8,.497),(.512,.517,-.69,.205)],
+            'terracotta',8)
+    e.pin('brine',(x,y,.516),.454,.012,'residue_brown',8,n=64)
+    # Cross the ribbons in loose folds. Keep each colour together in the ink pass.
+    e.oval('cabbage',(x,y,.501),(.429,.429,.228),'wheat_light',9)
+    for i in range(18):
+        depth = ((i*7)%18-8.5)*.044
+        length = (.439**2-depth**2)**.5
+        rise = .233-.47*depth**2+.039*sin(8*i)
         loops = []
-        for k in range(25):
-            t = (k-12)/12
-            u = x+length*t
-            v = y+depth+.032*sin(5*t+i)
-            h = .531+rise*(1-t*t)+.042*cos(7*t+i*4)
-            dz = .025*sin(i+4*t)
-            loops.append([(u,v-.031,h-dz),(u,v+.031,h+dz),
-                          (u,v+.031,h+dz+.035),(u,v-.031,h-dz+.035)])
-        tone = 'soda_orange' if i in (3,9) else ('label_paper' if i%2 else 'cream')
-        e.loft('kraut',loops,tone,9+i%3)
-    e.pipe('carrot',[(x+.09,y-.14,.719),(x-.075,y-.338,.639),
-                     (x-.187,y-.49,.537),(x-.22,y-.482,.341)],.032,'soda_orange',12)
+        angle = .82*sin(i*2.78)
+        for k in range(24):
+            t = 2*k/23-1
+            u = length*t
+            v = depth+.033*sin(6*t+i)*(1-t*t)
+            h = .52+rise*(1-t*t)+.041*cos((6+i%4)*t+i*4)
+            twist = sin(i+6*t)
+            w = (.052 if i%5 else .034)*(1-.24*twist**2)
+            loops.append([(x+u*cos(angle)-(v+s*w)*sin(angle),
+                           y+u*sin(angle)+(v+s*w)*cos(angle),h+s*.04*twist+dz)
+                          for s,dz in [(-1,0),(1,0),(1,.027),(-1,.027)]])
+        tone = 'soda_orange' if i%5==0 else ('flour_white' if i%2 else 'label_paper')
+        e.soft_loft('kraut',loops,tone,9,1)
+    e.soft_loft('carrot',[[(x+u+.032*cos(a),y+v+.016*sin(a),z+.015*sin(a))
+                for a in (j*pi/5 for j in range(10))] for u,v,z in
+                [(-.009,-.162,.732),(-.072,-.274,.776),(-.175,-.36,.744),
+                 (-.202,-.47,.603),(-.189,-.502,.439),(-.242,-.501,.352)]],
+                'soda_orange',9)
     return e.finish('Three gherkins in brine with a glazed crock of cabbage and carrots')
 
 
@@ -106,15 +147,15 @@ def preserve_fish(e, centre, scale, angle, smoked, label):
     """Side of a fish lying on the tray. A pale belly, dark back and forked tail."""
     before = set(e.k.col.objects)
     flank, back, fin = ('canvas_gold','tin_gold','enamel_brown') if smoked else (
-        'cream','denim_light','denim')
-    profile = [(-.71,.012,.008),(-.627,.091,.059),(-.52,.129,.083),(-.39,.139,.09),
-               (-.08,.125,.087),(.235,.083,.065),(.453,.031,.029),(.53,.028,.019)]
+        'cream','denim','denim')
+    profile = [(-.715,.011,.006),(-.691,.063,.042),(-.611,.111,.071),
+               (-.52,.134,.083),(-.357,.15,.092),(-.104,.141,.089),
+               (.099,.122,.081),(.278,.081,.061),(.416,.042,.027),(.503,.031,.023)]
     if smoked:
         profile = [(-.724,.009,.006),(-.695,.048,.037),(-.608,.113,.067),
                    (-.513,.146,.092),(-.287,.177,.112),(-.082,.154,.098),
                    (.143,.124,.076),(.371,.05,.039),(.455,.039,.028),(.54,.029,.018)]
-    loft = e.soft_loft if smoked else e.loft
-    body = loft('flank', [[(x,w*cos(i*pi/16),h*sin(i*pi/16))
+    body = e.soft_loft('flank', [[(x,w*cos(i*pi/16),h*sin(i*pi/16))
                       for i in range(32)] for x,w,h in profile],flank,label)
     # Give the upper flank and the spine separate bands of colour.
     body.data.materials.append(e.mat(back))
@@ -125,16 +166,17 @@ def preserve_fish(e, centre, scale, angle, smoked, label):
             edge = y+.067*x+.005*cos(53*x)
             if edge > .021:
                 face.material_index = 2 if edge > .072 else 1
-        elif face.center.y > .006:
-            face.material_index = 2 if face.center.y > .061 else 1
+        elif face.center.y > 0:
+            face.material_index = 2 if face.center.y > .081 else 1
     def fan(name, outline):
         e.loft(name, [[(x,y,z) for x,y in outline] for z in (-.019,.025)],fin,label)
+    for side in (-1,1):
+        spread = side*(1 if smoked else .66)
+        e.soft_loft('tail',[[(x,spread*y+w*cos(a),.021*sin(a))
+                    for a in (i*pi/6 for i in range(12))]
+                    for x,y,w in [(.413,.008,.018),(.49,.01,.037),(.588,.051,.051),
+                                  (.66,.113,.031),(.703,.15,.006)]],fin,label)
     if smoked:
-        for side in (-1,1):
-            e.soft_loft('tail',[[(x,side*y+w*cos(a),.021*sin(a))
-                        for a in (i*pi/6 for i in range(12))]
-                        for x,y,w in [(.413,.008,.018),(.49,.01,.037),(.588,.051,.051),
-                                      (.66,.113,.031),(.703,.15,.006)]],fin,label)
         fan('spine',[(-.313,.142),(-.22,.198),(-.16,.197),(-.066,.17),(.024,.131)])
         fan('ventral',[(-.18,-.139),(-.128,-.18),(-.032,-.184),(.024,-.159),(-.066,-.127)])
         for x,y,r in [(-.347,.049,.021),(-.289,.058,.012),(-.24,.041,.017),
@@ -149,18 +191,27 @@ def preserve_fish(e, centre, scale, angle, smoked, label):
                     [(-.381,-.044,.005,.11),(-.329,-.061,.032,.115),
                      (-.248,-.084,.026,.11),(-.169,-.095,.003,.103)]],fin,label)
     else:
-        fan('fork',[(.42,0),(.682,.122),(.614,0),(.682,-.122)])
-        fan('dorsal', [(-.24,.098),(-.125,.172),(-.005,.108)])
-    e.oval('gill',(-.517,0,.049),(.135,.115,.05),flank,label+1)
+        # A silver lateral stripe and pectoral fin sit just above the curved flank.
+        for name,paint,points in [
+            ('stripe','lamp_steel',[(-.46,.043,.004,.089),(-.371,.017,.04,.099),
+                               (-.096,.044,.042,.096),(.169,.017,.038,.088),
+                               (.31,.009,.026,.062),(.449,.002,.003,.034)]),
+            ('fin',fin,[(-.361,-.038,.006,.091),(-.318,-.055,.038,.096),
+                        (-.217,-.05,.024,.094),(-.148,-.032,.002,.093)])]:
+            e.soft_loft(name,[[(x,y+w*cos(a),z+.007*sin(a))
+                        for a in (i*pi/6 for i in range(12))] for x,y,w,z in points],paint,label)
+        e.pipe('gill_arc',[(-.469+.077*cos(a),.114*sin(a),.097-.032*sin(a)**2)
+               for a in (pi*(i-9)/20 for i in range(19))],.009,fin,label)
+    e.oval('gill',(-.517,0,.049),(.135,.115,.05),flank,label+1 if smoked else label)
     e.oval('eye',(-.535,.007,.101),(.046,.046,.014),'enamel_black',label+1)
     e.oval('iris',(-.535,.007,.114),(.028,.028,.006),'cream',label+1)
     e.oval('pupil',(-.539,.007,.119),(.017,.017,.005),'enamel_black',label+1)
     e.pipe('jaw',[(-.704,0,.023),(-.663,-.023,.065),(-.59,-.062,.101)],
-           .008,'enamel_black',label+1)
-    if not smoked:
-        e.loft('fin', [[(-.37,-.043,z),(-.29,-.096,z),(-.141,-.077,z)]
-                       for z in (.076,.088)],fin,label)
+           .008,'enamel_black',label+1 if smoked else label)
     for ob in set(e.k.col.objects)-before:
+        if not smoked:
+            for v in ob.data.vertices:
+                v.co.y += .027*sin(6*v.co.x+angle)
         ob.data.transform(Matrix.Translation(centre) @ Matrix.Rotation(math.radians(angle),4,'Z')
                           @ Matrix.Scale(scale,4))
 
@@ -277,29 +328,36 @@ def build_preserved_meat():
 
 
 def build_preserved_fish():
-    e = Preserve('preserved_fish', -43, 64)
+    e = Preserve('preserved_fish', -46, 57)
 
     def rim(z, radius):
         return [(x+radius*cos(a),y+radius*sin(a),z)
                 for corner,(x,y) in enumerate(((.555,.301),(-.555,.301),(-.555,-.301),(.555,-.301)))
                 for i in range(13) for a in [(corner+i/12)*pi/2]]
 
-    shell = e.loft('sardine_tin',[rim(0,.234),rim(.042,.267),rim(.294,.27),
-                                  rim(.312,.244),rim(.291,.22),rim(.072,.22)],'steel',1)
+    shell = e.soft_loft('sardine_tin',[rim(0,.211),rim(.005,.244),rim(.034,.265),
+                         rim(.083,.267),rim(.276,.27),rim(.308,.26),
+                         rim(.31,.24),rim(.291,.22),rim(.072,.22)],'steel',1)
     e.hosts.append(shell.name)
-    e.loft('hem',[rim(.282,.269),rim(.301,.283),rim(.323,.281),
-                  rim(.335,.254),rim(.32,.224),rim(.288,.222)],'cream',2)
-    e.loft('oil',[rim(.085,.216),rim(.300,.221)],'enamel_black',3)
+    e.soft_loft('hem',[rim(.275,.253),rim(.286,.282),rim(.308,.29),rim(.336,.279),
+                       rim(.345,.254),rim(.34,.225),rim(.319,.213),rim(.27,.213)],'cream',2)
+    e.loft('oil',[rim(.085,.216),rim(.302,.221)],'denim_dark',3)
     for i in range(3):
-        preserve_fish(e,(-.029 if i!=1 else -.059,(i-1)*.312,.322),.973,0,False,4+2*i)
+        preserve_fish(e,(-.03 if i!=1 else -.054,(i-1)*.319,.328),.968,
+                      (1.2,-1.3,.5)[i],False,4+2*i)
     # Roll a continuous strip of the lid back on itself at the right end.
     loops = []
     for i in range(81):
         a = -pi/2+2.94*pi*i/80
-        r = .171-.115*i/80
-        loops.append([(.737+s*cos(a),y,.506+s*sin(a))
+        r = .204-.144*i/80
+        loops.append([(.737+s*cos(a),y,.539+s*sin(a))
                       for y,s in [(-.452,r),(.452,r),(.452,r-.021),(-.452,r-.021)]])
-    e.loft('rolled_lid', loops, 'steel',10)
+    lid = e.loft('rolled_lid',loops,'steel',10)
+    lid.data.materials.append(e.mat('cream'))
+    for face in lid.data.polygons:
+        face.use_smooth = True
+        if .19 < face.normal.x < .56 and face.normal.z > .76:
+            face.material_index = 1
     for sign in (-1,1):
         e.pipe('bright_seam',[loop[0 if sign<0 else 1] for loop in loops],.013,'cream',11)
     return e.finish('An open tin holding three silver-blue sardines beneath a curled lid')

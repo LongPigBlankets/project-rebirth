@@ -13,21 +13,6 @@ class Staple(Machine):
                           @ Matrix.Diagonal((*size,1)))
         return self.part(ob,label)
 
-    def cloth(self, name, x, y, profile, paint, label, square=.66):
-        loops = []
-        for h,w,d,crease in profile:
-            row = []
-            for i in range(40):
-                a = i*pi/20
-                r = 1+crease*(.58*cos(7*a+h)+.42*sin(12*a-h))
-                row.append((x+w*signed_power(cos(a),square)*r,
-                            y+d*signed_power(sin(a),square)*r,
-                            h+min(h,.024)*crease*6*sin(5*a)))
-            loops.append(row)
-        ob = self.loft(name,loops,paint,label)
-        self.hosts.append(ob.name)
-        return ob
-
     def wheat_print(self, x, y, z, scale, paint, label):
         self.pipe('stem',[(x,y,z-.17*scale),(x,y,z+.117*scale)],.009*scale,paint,label)
         for hand in (-1,1):
@@ -231,27 +216,69 @@ def build_grains():
         loose_heap(e,['grain_husk','wheat_light','canvas_gold','enamel_gold'],.010,.0038,.212)
         return e.finish('Loose golden grain with irregular crest and separate kernels')
 
-    def ear(x, y, z, tilt, size, awn, label):
+    def ear(x, y, z, tilt, slim, label):
         start = set(e.k.col.objects)
-        e.pipe('straw',[(0,0,0),(-.025,0,.27),(0,0,1.25)],.022,'canvas_gold',label)
-        for side in (-1,1):
-            for i in range(5):
-                h = .395+i*.18+.066*side
-                r = (.094-i*.004)*size
-                e.oval('husk',(side*.085,0,h),(r,.09,.165),'grain_husk',label+i%2,side*.56)
-                e.oval('kernel',(side*.078,-.056,h+.009),
-                       (r*.71,.056,.125),'wheat_light',label+i%2,side*.56)
-                e.pipe('awn',[(side*.127,0,h+.078),(side*.191,0,h+.17),
-                       (side*(.195+awn),0,h+.223+awn)],.009,'canvas_gold',label)
-        e.hosts.append(e.oval('crown',(0,0,1.28),(.084,.079,.15),'wheat_light',label+2).name)
+        def axis(h):
+            return .086*h*h-.048*h
+        e.pipe('straw',[(axis(t),0,t) for t in (j/16 for j in range(21))],
+               .026,'grain_husk',label)
+        e.soft_loft('rachis',[[(axis(t)+.056*cos(a),.038*sin(a),t)
+                    for a in (j*pi/6 for j in range(12))]
+                    for t in (.317,.45,.88,1.129,1.23)],'canvas_gold',label)
+        e.pipe('fibre',[(axis(t)-.009,-.024,t) for t in (j/24 for j in range(11))],
+               .007,'wheat_light',label)
+        for i in range(11):
+            side = -1 if i%2==0 else 1
+            h = .268+i*.089
+            w = (.095+.011*sin(.57*i)-.0013*i)*slim
+            tilt_husk = side*(.59+.107*sin(3.5*i)-.009*i)*slim+.058*h
+            if i==10:
+                tilt_husk = .144
+            origin = Matrix.Translation((axis(h),-.006*i,h))
+            pose = origin @ Matrix.Rotation(tilt_husk,4,'Y')
+            mark = label+i%2
+            # The glumes taper at both ends, with a bowed keel catching the light.
+            for name,profile,shade in [
+                ('glume',[(0,.071),(.06,.53),(.137,1),(.215,.92),(.278,.59),
+                          (.308,.14),(.338,.02)],'grain_husk'),
+                ('keel',[(.061,.02),(.124,.26),(.186,.472),(.253,.286),(.29,.025)],'wheat_light')]:
+                loops = []
+                for t,r in profile:
+                    u = side*.021*sin(15*t)
+                    v = 0
+                    if name=='keel':
+                        u -= .22*w
+                        v = -.78*w*sin(9.4*t)
+                    loops.append([(u+w*r*cos(a),v+w*r*.89*sin(a),t)
+                                  for a in (pi*j/8 for j in range(16))])
+                ob = e.soft_loft(name,loops,shade,mark)
+                ob.data.transform(pose)
+                if i==10 and name=='glume':
+                    e.hosts.append(ob.name)
+            if i>=7 or (slim<1 and i in (2,5)):
+                length = (.115 if slim==1 else .222)+.05*sin(5*i)
+                tip = e.soft_loft('awn',[[(-side*.027+side*.052*t*t+w*cos(a),w*sin(a),.289+t*length)
+                                  for a in (pi*j/5 for j in range(10))]
+                                  for t,w in [(0,.019),(.37,.014),(.69,.009),(1,.002)]],
+                                  'grain_husk',mark)
+                tip.data.transform(pose)
         for ob in set(e.k.col.objects)-start:
             ob.data.transform(Matrix.Translation((x,y,z)) @ Matrix.Rotation(tilt,4,'Y'))
-    ear(-.622,.109,.03,.48,1,0,1)
-    ear(-.643,-.069,.026,.915,.85,.064,4)
-    for i,(x,z,t) in enumerate([(-.161,.101,1.27),(.124,.135,1.18),(.392,.096,1.84),(.46,.213,1.28)]):
-        e.oval('wheat',(x,-.213,z),(.078,.086,.151),'grain_husk',8+i,t)
-        e.pipe('groove',[(x+sin(t)*j,-.297+.274*j*j,z+cos(t)*j) for j in (-.117,0,.117)],
-               .009,'enamel_brown',8+i)
+    ear(-.59,.104,.052,.437,1,1)
+    ear(-.66,-.082,.104,.945,.786,4)
+    for i,(x,y,z,t,length) in enumerate([(-.23,-.151,.117,1.14,.126),(.091,-.111,.15,1.19,.141),
+                 (.388,-.125,.171,1.36,.127),(-.018,-.3,.139,1.16,.157),(.266,-.281,.084,1.84,.112)]):
+        pose = Matrix.Translation((x,y,z)) @ Matrix.Rotation(t,4,'Y')
+        grain = e.soft_loft('wheat',[[(w*cos(a),w*sin(a),length*u)
+                            for a in (pi*j/8 for j in range(16))] for u,w in
+                            [(-1,.017),(-.79,.061),(-.18,.081),(.42,.078),(.91,.046),(1,.012)]],
+                            'grain_husk',8+i)
+        grain.data.transform(pose)
+        groove = e.soft_loft('groove',[[(-.009*sin(u*4)+r*cos(a),y0+.004*sin(a),length*u)
+                             for a in (pi*j/5 for j in range(10))] for u,y0,r in
+                             [(-.99,-.03,.002),(-.73,-.07,.008),(-.12,-.086,.012),
+                              (.49,-.082,.009),(.88,-.054,.002)]],'enamel_brown',8+i)
+        groove.data.transform(pose)
     return e.finish('Two ears of wheat with golden husks, awns and loose grains')
 
 
@@ -262,38 +289,67 @@ def build_rice():
         loose_heap(e,['rice_white','cream','milk','label_paper'],.012,.0028,.194)
         return e.finish('Cream rice mound with slender loose kernels')
 
-    # An arching panicle with drooping side branches.
+    # Sweep a tapered hull or a polished grain between two points in the picture.
+    def kernel(start,end,width,tone,label,hull=False):
+        axis = Vector(end)-Vector(start)
+        lateral = Vector((-axis.z,0,axis.x)).normalized()
+        loops = []
+        for j in range(13):
+            t = .5-.498*cos(pi*j/12)
+            c = Vector(start)+axis*t+lateral*(.34*width*sin(pi*t))
+            w = width*(4*t*(1-t))**(.86 if hull else .56)
+            loops.append([c+lateral*(w*cos(a))+Vector((0,-1.12*w*sin(a),0))
+                         for a in (pi*k/8 for k in range(16))])
+        grain = e.loft('paddy' if hull else 'long_grain',loops,tone,label)
+        for face in grain.data.polygons:
+            face.use_smooth = True
+
+    # The weight of the seeds bends the stem and each smaller branch.
     def stem(t):
-        return (-.606+1.243*t,.176,.115+3.60*t-3.114*t*t)
-    e.pipe('stalk',[stem(i/36) for i in range(37)],.015,'canvas_gold',1)
-    e.loft('blade',[[(-.609+.33*t+hand*.058*sin(t*pi),y,.11+t)
-                     for hand,y in [(-1,.181),(1,.181),(1,.201),(-1,.201)]]
-                    for i in range(14) for t in [(i+.15)/13.3]],'cap_olive',2)
-    for i in range(6):
-        x,y,z = stem(.252+i*.124)
-        side = .091 if i%2 else -.132
-        path = [(x+.205*t, y-.038, z+side*t-.244*t*t) for j in range(11) for t in [j*.1]]
-        e.pipe('branch',path,.009,'enamel_gold',3)
-        for j in (3,7,10):
+        return (-.584+1.202*t,.176,.016+3.744*t-3.39*t*t)
+    e.pipe('stalk',[stem(i/40) for i in range(41)],.014,'canvas_gold',1)
+    e.soft_loft('blade',[[(-.597+.082*t+.202*t**4+w*cos(a),.2+.024*sin(a),.022+1.026*t)
+                         for a in (pi*j/8 for j in range(16))] for t,w in
+                         [(0,.008),(.32,.051),(.59,.069),(.86,.041),(1,.002)]],'cap_olive',2)
+    for i,(t0,span,rise,drop) in enumerate([
+            (.178,.187,.219,.213),(.294,.312,.128,.332),(.421,.192,.074,.275),
+            (.541,.226,.141,.07),(.605,.118,-.046,.319),(.763,.187,.001,.115),
+            (.896,.112,-.119,.096)]):
+        x,y,z = stem(t0)
+        path = [(x+span*t,y-.021*i,z+rise*t-drop*t*t) for t in (j/20 for j in range(21))]
+        e.pipe('branch',path,.008,'grain_husk',3)
+        for j in ((7,20) if i in (0,3,4) else (7,14,20)):
             a,b,c = path[j]
-            tilt = -.68+.18*(j-3)/7
-            e.oval('paddy',(a+.036,b,c-.055),(.029,.032,.078),'grain_husk',4+i%2,tilt)
-    # The kernel silhouettes obscure the backing mound at the edges.
+            tilt = (.16 if j==7 else .42 if j==14 else 1.14)+.32*cos(i*1.7)-.07*i
+            kernel((a,b,c),(a+.15*sin(tilt),b-.011,c-.152*cos(tilt)),.033,
+                   'grain_husk' if j!=20 else 'wheat_light',4+i%2,True)
+    # Break up the rows with mixed grain lengths and crosswise kernels, over
+    # an ivory core that closes any pinholes between adjacent grains.
     rng = Random(5401)
-    pile = e.oval('rice',(-.026,-.06,.179),(.454,.146,.144),'cream',6)
+    pile = e.soft_loft('rice',[[(-.052+w*cos(a),-.128+d*sin(a),h)
+                       for a in (pi*j/16 for j in range(32))] for w,d,h in
+                       [(.573,.084,.029),(.651,.112,.093),(.345,.091,.275),
+                        (.191,.081,.419),(.028,.039,.467)]],'flour_white',6)
     e.hosts.append(pile.name)
     for i in range(8):
-        n = 15-i*2
-        for j in range(n):
-            x = (j-(n-1)*.5)*.091+rng.uniform(-.016,.016)
-            z = .082+i*.061+rng.uniform(-.012,.012)
-            tilt = rng.uniform(.81,1.32)*(1 if x<0 else -1)
-            e.oval('long_grain',(x,-.221+.019*i+rng.uniform(-.042,.042),z),
-                   (.032,.044,.105),rng.choice(('rice_white','flour_white','cream')),6,tilt)
-    for i,(x,t) in enumerate([(-.024,1.24),(.224,1.34),(.468,1.68)]):
-        e.oval('foreground',(x,-.42,.068),(.034,.044,.136),'rice_white',7+i,t)
+        for j in range(15-i*2):
+            x = -.046+(j-7+i)*.088+rng.uniform(-.03,.03)
+            z = .087+i*.055+rng.uniform(-.017,.017)
+            y = -.31+.013*i+rng.uniform(-.04,.011)
+            tilt = rng.uniform(.83,1.51)*(1 if x<0 else -1)
+            if rng.random()<.31:
+                tilt *= -1
+            if i==0:
+                tilt = 1.37+.25*sin(j*2)
+            half = rng.uniform(.081,.127)
+            dx,dz = half*sin(tilt),half*cos(tilt)
+            kernel((x-dx,y,z-dz),(x+dx,y,z+dz),rng.uniform(.027,.042),
+                   rng.choice(('rice_white','flour_white','cream')),6)
+    for i,(x,t) in enumerate([(-.024,1.24),(.19,1.34),(.419,1.78)]):
+        dx,dz = .136*sin(t),.136*cos(t)
+        kernel((x-dx,-.45,.064-dz),(x+dx,-.45,.064+dz),.039,'rice_white',7+i)
     for ob in e.k.col.objects:
-        ob.data.transform(Matrix.Diagonal((1,1,1.20,1)))
+        ob.data.transform(Matrix.Diagonal((1,1,1.206,1)))
     return e.finish('Loose ivory rice grains under a ripe, arching rice panicle')
 
 
@@ -302,27 +358,49 @@ def build_sugar():
     if globals().get('RB_CARGO'):
         e.sack(.111,'cap_wine')
         return e.finish('Brown sewn sugar sack with red stripes and three white cubes')
-    # A shallow, dished spoon. The handle widens to a rounded end.
-    profile = [(-.211,.019,.062),(-.164,.134,.019),(-.07,.18,-.015),
-               (.05,.177,-.013),(.165,.126,.018),(.214,.055,.052),
-               (.306,.036,.072),(.614,.052,.098),(.883,.087,.111),
-               (.947,.068,.114),(.997,.015,.116)]
-    loops = []
+    # Narrow the dished bowl into a round-edged handle. Give the polished
+    # strip its own taper so it runs continuously into the flared end.
+    profile = [(-.218,.011,.066),(-.209,.082,.05),(-.162,.148,.031),(-.07,.186,.012),
+               (.036,.18,.019),(.131,.133,.057),(.186,.073,.071),(.223,.039,.076),
+               (.298,.032,.089),(.491,.041,.114),(.681,.064,.13),(.822,.098,.14),
+               (.898,.101,.142),(.962,.078,.143),(.994,.036,.142),(.998,.007,.141)]
+    loops,glint = [],[]
     for z,w,y in profile:
+        depth = min(.096,w*.65)
         def strip(offset):
-            return [(w*t, y+offset-min(.08,w*.59)*t*t, z) for i in range(13)
-                    for t in [(i-6)/6]]
-        loops.append(strip(0)+strip(.026)[::-1])
-    spoon = e.loft('silver_spoon',loops,'steel',1)
+            return [(w*t,y+offset-depth*t*t,z) for t in (j/8 for j in range(-8,9))]
+        loops.append(strip(0)+strip(.022)[::-1])
+        if z>.13:
+            glint.append([(w*t,y-depth*t*t-.007+.004*sin(a),z)
+                          for a in (i*pi/6 for i in range(12))
+                          for t in [-.57+(.234 if z>.298 else .152)*cos(a)]])
+    spoon = e.soft_loft('silver_spoon',loops,'steel',1)
     e.hosts.append(spoon.name)
-    e.pipe('handle_glint', [(-w*.57,y-min(.08,w*.59)*.36-.006,z)
-                            for z,w,y in profile[5:-1]],.009,'cream',1)
+    highlight = e.soft_loft('handle_glint',glint,'rice_white',1)
+    highlight.data.materials[0] = rb_flat('cream_print')
     for ob in e.k.col.objects:
-        ob.data.transform(Matrix.Translation((.099,.041,.38)) @ Matrix.Rotation(.607,4,'Y'))
-    e.cloth('sugar_mound',.025,0,[(0,.609,.344,0),(.023,.619,.36,.068),
-            (.097,.525,.33,.082),(.245,.36,.264,.105),(.349,.228,.19,.078),
-            (.38,.125,.106,.056),(.402,.053,.055,.06)],'rice_white',2,.89)
+        ob.data.transform(Matrix.Translation((.091,.052,.379)) @ Matrix.Rotation(.607,4,'Y'))
+
+    # A low ridge of poured sugar with uneven shoulders and a spreading foot.
+    loops = []
+    for h,w,d,shift in [(.003,.552,.326,.034),(.015,.634,.355,.019),
+                        (.053,.591,.363,.041),(.117,.486,.311,.03),
+                        (.212,.392,.275,.015),(.323,.271,.207,-.006),
+                        (.406,.155,.124,-.047),(.468,.095,.073,-.083),(.482,.034,.032,-.09)]:
+        row = []
+        for i in range(40):
+            a = i*pi/20
+            r = 1+.033*cos(7*a+13*h)+.05*sin(4*a-9*h)+.022*sin(11*a+h)
+            row.append((shift+w*r*cos(a),-.009+d*r*sin(a),
+                        h+min(h*.57,.015)*(.65*cos(3*a+7*h)+.33*sin(9*a))))
+        loops.append(row)
+    mound = e.soft_loft('sugar_mound',loops,'rice_white',2)
+    e.hosts.append(mound.name)
     for i,(x,y,z) in enumerate([(-.535,-.331,.097),(-.328,-.35,.097),(-.445,-.341,.294)]):
-        cube = e.block('sugar_cube',(x,y,z),(.191,.187,.194),'flour_white' if i==1 else 'rice_white',3+i,.009,True)
-        e.turn([cube],(x,y,z),[-9,6,17][i])
-    return e.finish('Three sugar cubes and a polished spoon set in a mound of sugar')
+        cube = e.block('sugar_cube',(x,y,z),(.191,.187,.194),
+                       'flour_white' if i==1 else 'rice_white',3+i,.015,True)
+        e.turn([cube],(x,y,z),[-9,6,12][i])
+    info = e.finish('Three sugar cubes and a polished spoon set in a mound of sugar')
+    # Keep the reflected band unbroken at inventory scale.
+    info['stipple']['groups'][0]['labels'].remove(1)
+    return info

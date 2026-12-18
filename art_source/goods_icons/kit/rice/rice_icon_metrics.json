@@ -1,6 +1,6 @@
 {
   "revision": "rice_v1",
-  "objects": 94,
+  "objects": 95,
   "structural_hosts": [
     "rice"
   ],
@@ -65,22 +65,22 @@
     0.0
   ],
   "validation": [
-    "bbox world 1.51 x 0.66 x 1.40"
+    "bbox world 1.46 x 0.72 x 1.35"
   ],
   "mesh_checks": {
     "rice": {
-      "vertices": 362,
-      "faces": 384,
+      "vertices": 2306,
+      "faces": 2304,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.691,
+    "span": 1.637,
     "target": [
-      0.009,
-      -0.047,
-      0.691
+      -0.043,
+      -0.097,
+      0.671
     ]
   }
 }

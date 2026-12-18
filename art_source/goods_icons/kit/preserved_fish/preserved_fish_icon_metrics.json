@@ -1,6 +1,6 @@
 {
   "revision": "preserved_fish_v1",
-  "objects": 33,
+  "objects": 39,
   "structural_hosts": [
     "sardine_tin"
   ],
@@ -62,27 +62,27 @@
   "standard": "rebirth_goods_v11",
   "view": "preserved_fish",
   "camera_degrees": [
-    25.999999585151052,
+    33.000000918308665,
     0.0,
-    -42.99999891985429
+    -45.999999003336896
   ],
   "validation": [
-    "bbox world 1.74 x 1.17 x 0.65"
+    "bbox world 1.77 x 1.18 x 0.71"
   ],
   "mesh_checks": {
     "sardine_tin": {
-      "vertices": 312,
-      "faces": 262,
+      "vertices": 7074,
+      "faces": 7072,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 2.089,
+    "span": 2.086,
     "target": [
-      0.01,
-      -0.046,
-      0.435
+      0.048,
+      -0.014,
+      0.367
     ]
   }
 }
