@@ -1,0 +1,85 @@
+{
+  "revision": "preserved_meat_v1",
+  "objects": 29,
+  "structural_hosts": [
+    "hock"
+  ],
+  "topology": "Cut ham with a fat cap, two cured sausages and a golden smoked fish",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "preserved_meat",
+  "camera_degrees": [
+    42.00000116875648,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.60 x 1.68 x 0.99"
+  ],
+  "mesh_checks": {
+    "hock": {
+      "vertices": 336,
+      "faces": 290,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.8,
+    "target": [
+      0.053,
+      -0.146,
+      0.431
+    ]
+  }
+}

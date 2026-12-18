@@ -39,6 +39,7 @@ func run() -> void:
 	check_electrical()
 	check_machinery()
 	check_textiles()
+	check_preserves()
 	check_drop_sides()
 	check_leather()
 	for good in ["bottles","blunt_weapons"]+Cargo.Electrical.GROUND.keys():
@@ -82,7 +83,8 @@ func run() -> void:
 	check_bed("pickup",8,Rect2(-0.55,0.36,1.10,2.08),0.832)
 	check_bed("lorry",88,Rect2(-1.15,-3.63,2.30,11.58),1.49)
 	check_bed("cart",4,Rect2(-0.65,-0.15,1.30,1.30),1.275)
-	for good in ["medicine","electrical_components","battery","clothing"]:
+	for good in Cargo.BOXED:
+		if good=="thread": continue # Open spool box has its own pickup layout.
 		var held:=Cargo.create(good)
 		check_label(held,good)
 		held.free()
@@ -241,7 +243,7 @@ func check_freight() -> void:
 	gas.free()
 
 func check_textiles() -> void:
-	for good in ["clothing","thread","medicine","electrical_components","battery"]:
+	for good in Cargo.BOXED:
 		var truck:=Node3D.new()
 		var cart:={"vehicle_kind":"lorry","cargo":{}}
 		expect(Cargo.Carts.load_cargo(cart,good,1)==1,"First boxed unit")
@@ -310,6 +312,21 @@ func check_textiles() -> void:
 					for other in occupied: expect(not area.intersects(other),good+" clear of neighbours")
 					occupied.append(area)
 			vehicle.free()
+
+func check_preserves() -> void:
+	for good in ["preserved_fruit","preserved_vegetables","preserved_meat","preserved_fish"]:
+		var pickup:=Node3D.new()
+		var cart:={"vehicle_kind":"pickup","cargo":{}}
+		expect(good in Cargo.BOXED and Cargo.supports(good),good+" registered as boxed cargo")
+		for amount in [1,30,45,60]:
+			var token:String=good if amount==1 else good+"@2"
+			Cargo.Carts.load_cargo(cart,token,amount-Cargo.Carts.count(cart))
+			Cargo.update_vehicle(pickup,cart)
+			var crates:=pickup.get_node("Cargo")
+			expect(crates.get_child_count()==maxi(1,amount/15)*2,good+" fills the pickup in pairs")
+			for crate in crates.get_children(): check_label(crate,good)
+		expect(Cargo.Carts.full(cart),good+" fills pickup across grades")
+		pickup.free()
 
 func check_drop_sides() -> void:
 	var truck := Node3D.new()

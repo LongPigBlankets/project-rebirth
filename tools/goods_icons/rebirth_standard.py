@@ -138,6 +138,9 @@ RB_STIPPLE_ON_DARK = {'below_luma': 72, 'rgb': (158, 166, 178), 'strength': 0.62
 RB_GLOSS_SHADE_BELOW = 0.66
 RB_THREE_TONE = (0.66, 0.935)           # three-tone materials: shade below the first value, lit above the second
 RB_PALETTE = {
+    'cured_ham':     {'ramp': ((160, 54, 51), (227, 111, 97), (254, 159, 135)), 'gloss': False},
+    'smoked_skin':   {'ramp': ((97, 30, 21), (163, 51, 21), (213, 85, 30)), 'gloss': True},
+    'terracotta':    {'ramp': ((109, 39, 22), (190, 73, 35), (237, 130, 75)), 'gloss': True},
     'yarn_teal':     {'ramp': ((23, 59, 75), (60, 111, 125), (128, 174, 172)), 'gloss': False},
     'yarn_dark':     {'ramp': ((12, 37, 55), (28, 64, 80), (68, 110, 119)), 'gloss': False},
     'yarn_high':     {'ramp': ((40, 86, 106), (99, 153, 155), (199, 214, 186)), 'gloss': False},

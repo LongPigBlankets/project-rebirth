@@ -48,7 +48,7 @@ marks), then rendered by the standard.
 The game uses `scripts/good_icons.gd` to load and cache installed icons. Missing icons use
 vector silhouettes. In the world, `scripts/cargo_visual.gd` selects the same model for settlers,
 dropped piles and vehicle beds. Metal Scrap, Wood, Small Containers, Blunt Weapons, Leather and Plastic
-travel loose. Clothing, Medicine, Electrical Components and Battery use the timber freight crate with each good’s icon
+travel loose. Clothing, Medicine, Electrical Components, Battery and the four preserved foods use the timber freight crate with each good’s icon
 printed on the sides and lid by `scripts/freight_crate.gd`. Thread travels in an open box. Lorries use a single shipping container for each of these goods.
 
 The Metal Scrap prop uses the approved v3 spanner, torn bar and copper wires from the
@@ -194,6 +194,16 @@ They leave the full deck clear and do not change payload limits.
 Rebuild with `blender -b --factory-startup --python tools/blender/lorry_sides.py -- art_source/goods_icons/kit/loose`.
 Move `lorry_sides.glb` into `assets/vehicles/trailer_trucks/` beside the flatbed
 albedo it references, then import and test as above.
+
+### Preserved foods
+
+`tools/goods_icons/goods/preserves.py` builds the peach and jam jars, pickles and cabbage,
+cured meat platter and open sardine tin. Use the icon render and export commands above with
+`set -- preserved_fruit preserved_vegetables preserved_meat preserved_fish`.
+Install the four icons, masters, metrics and Blender scenes. Skip the loose model export.
+Each food uses the shared printed crate in hands, on the ground and on pickups.
+A pickup shows two, four, six or eight crates as the payload grows. A lorry uses
+one labelled container from the first unit to the full 1,000-unit load.
 
 ### Industrial machinery
 

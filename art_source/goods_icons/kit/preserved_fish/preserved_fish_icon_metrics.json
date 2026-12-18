@@ -1,0 +1,88 @@
+{
+  "revision": "preserved_fish_v1",
+  "objects": 33,
+  "structural_hosts": [
+    "sardine_tin"
+  ],
+  "topology": "An open tin holding three silver-blue sardines beneath a curled lid",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "preserved_fish",
+  "camera_degrees": [
+    25.999999585151052,
+    0.0,
+    -42.99999891985429
+  ],
+  "validation": [
+    "bbox world 1.74 x 1.17 x 0.65"
+  ],
+  "mesh_checks": {
+    "sardine_tin": {
+      "vertices": 312,
+      "faces": 262,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.089,
+    "target": [
+      0.01,
+      -0.046,
+      0.435
+    ]
+  }
+}

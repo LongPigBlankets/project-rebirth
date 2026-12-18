@@ -6,6 +6,7 @@ const Cargo := preload("res://scripts/cargo_visual.gd")
 const Crates := preload("res://scripts/freight_crate.gd")
 const STARTER_ART := ["scrap","plastic","leather","blunt_weapons","bottles","medicine"]
 const GOODS := ["scrap","wire","broken_glass","car"]
+const PRESERVES := ["preserved_fruit","preserved_vegetables","preserved_meat","preserved_fish"]
 const TEXTILES := ["clothing","fabric","thread","wool"]
 const MACHINERY := ["compressor","engine","hydraulic_equipment"]
 const ELECTRICAL := ["electrical_components","printed_circuit_board","transformer","battery",
@@ -33,7 +34,7 @@ func capture(label: String) -> void:
 
 func run() -> void:
 	DirAccess.make_dir_recursive_absolute("res://test-results/goods-icons")
-	for file in FILES+STARTER_ART+RESTORED+ELECTRICAL+MACHINERY+TEXTILES:
+	for file in FILES+STARTER_ART+RESTORED+ELECTRICAL+MACHINERY+TEXTILES+PRESERVES:
 		var icon: Texture2D = Icons.icon(file)
 		expect(ResourceLoader.exists(Icons.INSTALLED%file) and icon!=null and icon.get_size()==Vector2(Icons.INSTALLED_SIZE,Icons.INSTALLED_SIZE),"Installed icon is used, scaled once: "+file)
 		expect(Icons.icon(file)==icon,"Installed icon is cached: "+file)
