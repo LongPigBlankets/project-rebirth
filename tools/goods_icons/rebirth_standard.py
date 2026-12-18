@@ -138,6 +138,11 @@ RB_STIPPLE_ON_DARK = {'below_luma': 72, 'rgb': (158, 166, 178), 'strength': 0.62
 RB_GLOSS_SHADE_BELOW = 0.66
 RB_THREE_TONE = (0.66, 0.935)           # three-tone materials: shade below the first value, lit above the second
 RB_PALETTE = {
+    'tile_clay': {'ramp': ((140,46,27),(197,66,31),(246,124,61)), 'gloss': False},
+    'tile_burnt': {'ramp': ((125,41,26),(179,58,29),(227,103,48)), 'gloss': False},
+    'clay_crest': {'ramp': ((190,73,35),(254,142,68),(255,175,95)), 'gloss': False},
+    'clay_edge': {'ramp': ((120,41,28),(161,49,25),(201,69,33)), 'gloss': False},
+    'tile_lip': {'ramp': ((95,36,26),(129,46,26),(183,76,39)), 'gloss': False},
     'cedar_grain':   {'ramp': ((93, 46, 30), (153, 74, 26), (188, 89, 34)), 'gloss': False},
     'slate_cleft':   {'ramp': ((33, 49, 69), (49, 67, 91), (56, 75, 98)), 'gloss': False},
     'slate_edge':    {'ramp': ((54, 71, 90), (75, 94, 121), (88, 109, 133)), 'gloss': False},

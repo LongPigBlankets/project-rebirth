@@ -313,9 +313,9 @@ func check_vehicles(w:WorldState) -> void:
 		sync_cargo()
 
 	# Crates and hoppers must both clear when switching to construction goods.
-	var pickup_items:={"cement":6,"rebar":4,"concrete_block":4,"roof_tiles":6}
+	var pickup_items:={"cement":6,"rebar":4,"concrete_block":4,"roof_tiles":6,"roof_tiles@2":6}
 	var lorry_items:={"cement":100,"rebar":10,"concrete_block":3,"roof_tiles@2":5}
-	for pair in [["cement","rebar"],["rebar","cement"],["concrete_block","roof_tiles@2"],["roof_tiles","concrete_block"]]:
+	for pair in [["cement","rebar"],["rebar","cement"],["concrete_block","roof_tiles@2"],["roof_tiles","concrete_block"],["roof_tiles@2","concrete_block"]]:
 		w.Carts.load_cargo(pickup,pair[0],60)
 		w.Carts.load_cargo(lorry,pair[1],1000)
 		sync_cargo()

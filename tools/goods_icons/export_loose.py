@@ -35,7 +35,7 @@ ELECTRICAL = {'chips': .145, 'printed_circuit_board': .265, 'electrical_componen
 MACHINERY = {'compressor': 1.162, 'engine': 1.12, 'hydraulic_equipment': 1.20}
 TEXTILES = {'fabric': 1.04, 'thread': .54, 'wool': .245}
 STAPLES = {'flour': .47, 'grains': .44, 'rice': .44, 'sugar': .47}
-CONSTRUCTION = {'concrete_block': .39, 'masonry_pallet': .84, 'roof_tiles': .39, 'roof_shingles': .39,
+CONSTRUCTION = {'concrete_block': .39, 'masonry_pallet': .84, 'roof_tiles': .39, 'roof_shingles': .39, 'roof_slate': .39,
                 'cement': .47, 'rebar': .47, 'rebar_pickup': 1.90, 'rebar_lorry': 9.50}
 WORLD_SIZES = {**CONSTRUCTION, **ELECTRICAL, **MACHINERY, **TEXTILES, **STAPLES}
 BOTTLES = ['diesel', 'bottled_water', 'milk', 'vinegar', 'vegetable_oil', 'carbonated_beverage',
@@ -87,6 +87,9 @@ def build_part(good):
                 colors[0] = rgb('208d60')
             elif obj.name.startswith('trace'):
                 colors[0] = rgb('c7e876')
+        elif good == 'roof_tiles' and obj.name.startswith('pantile'):
+            # Keep the fired orange of the sunlit icon on the vehicle and in hand.
+            colors[0] = rgb('cd612c' if 'tile_clay' in mesh.materials[0].name else 'bb4e22')
         elif good == 'cement':
             if obj.name.startswith(('kraft','gusset','seal')):
                 colors[0] = rgb('ab895f' if obj.name.startswith('kraft') else '926d47')

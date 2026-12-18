@@ -1,6 +1,8 @@
 extends RefCounted
 ## Display packs only. The inventory and payload limits remain in kilograms.
 const PALLET := preload("res://assets/goods/props/loose_masonry_pallet.glb")
+const CLAY := preload("res://assets/goods/props/loose_roof_tiles.glb")
+const SLATE := preload("res://assets/goods/props/loose_roof_slate.glb")
 const SHINGLES := preload("res://assets/goods/props/loose_roof_shingles.glb")
 const PACK_KG := {"concrete_block":15,"roof_tiles":10}
 # Two columns per 840 mm pallet. Y is the rise per course, Z the row pitch.
@@ -10,26 +12,41 @@ const PER_PALLET := {"concrete_block":24,"roof_tiles":20}
 static func packs(good:String,kg:int) -> int:
 	return ceili(float(kg)/PACK_KG[good])
 
-static func stack(parent:Node3D,good:String,scene:PackedScene,count:int,base:Vector3,shingles:int=0) -> void:
+static func roof_model(grade:int) -> PackedScene:
+	if grade==1: return SHINGLES
+	return CLAY if grade==2 else SLATE
+
+static func ground(parent:Node3D,good:String,scene:PackedScene,kg:int) -> void:
+	var items:Array[PackedScene]=[]
+	items.resize(mini(packs(good,kg),PER_PALLET[good]))
+	items.fill(scene)
+	if good=="concrete_block" and items.size()==3:
+		# Bridge the lower pair with the third block, as in the inventory icon.
+		for offset in [Vector3(-.2,0,0),Vector3(.2,0,0),Vector3(0,.191,0)]:
+			var block:=scene.instantiate() as Node3D
+			block.position=offset
+			parent.add_child(block)
+		return
+	stack(parent,good,items,Vector3.ZERO)
+
+static func stack(parent:Node3D,good:String,items:Array[PackedScene],base:Vector3) -> void:
 	var pitch:Vector3=PITCH[good]
-	var rows:=mini(floori(.84/pitch.z),ceili(count*.5))
-	for i in count:
-		var pack:=(SHINGLES if i<shingles else scene).instantiate() as Node3D
+	var rows:=mini(floori(.84/pitch.z),ceili(items.size()*.5))
+	for i in items.size():
+		var pack:=items[i].instantiate() as Node3D
 		var row:=floori(i*.5)
-		var x:=0. if count==1 else (i%2-.5)*pitch.x
+		var x:=0. if items.size()==1 else (i%2-.5)*pitch.x
 		pack.position=base+Vector3(x,floori(float(row)/rows)*pitch.y,(row%rows-(rows-1)*.5)*pitch.z)
 		parent.add_child(pack)
 
-static func load_truck(parent:Node3D,kind:String,good:String,scene:PackedScene,counts:Vector2i,floor_y:float) -> void:
-	# X counts timber bundles within the total number of display packs in Y.
-	var count:=counts.y
+static func load_truck(parent:Node3D,kind:String,good:String,items:Array[PackedScene],floor_y:float) -> void:
 	if kind=="pickup":
-		stack(parent,good,scene,count,Vector3(0,floor_y,1.4),counts.x)
+		stack(parent,good,items,Vector3(0,floor_y,1.4))
 		return
 	var capacity:int=PER_PALLET[good]
-	var pallets:=ceili(float(count)/capacity)
+	var pallets:=ceili(float(items.size())/capacity)
 	for i in pallets:
 		var pallet:=PALLET.instantiate() as Node3D
 		pallet.position=Vector3(0,floor_y,2.2065+(i-(pallets-1)*.5)*.91)
 		parent.add_child(pallet)
-		stack(pallet,good,scene,mini(capacity,count-i*capacity),Vector3(0,.112,0),counts.x-i*capacity)
+		stack(pallet,good,items.slice(i*capacity,(i+1)*capacity),Vector3(0,.112,0))

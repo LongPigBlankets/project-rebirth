@@ -438,6 +438,30 @@ func check_staples() -> void:
 			truck.free()
 
 func check_masonry() -> void:
+	var blocks_pile:=Node3D.new()
+	Cargo.pile(blocks_pile,"concrete_block",45)
+	expect(blocks_pile.get_child_count()==3,"45 kg shows three breeze blocks")
+	expect(blocks_pile.get_child(2).position.is_equal_approx(Vector3(0,.191,0)),"Third block spans the base pair")
+	blocks_pile.free()
+	var roofs:=[Cargo.Masonry.SHINGLES,Cargo.Masonry.CLAY,Cargo.Masonry.SLATE,Cargo.Masonry.SLATE]
+	for i in roofs.size():
+		var held:=Cargo.create("roof_tiles",i+1)
+		var ground:=Node3D.new()
+		Cargo.pile(ground,"roof_tiles",10,i+1)
+		for host in [held,ground]:
+			expect(host.get_child(0).scene_file_path==roofs[i].resource_path,"Roof grade %d in hand and on ground"%(i+1))
+			host.free()
+	var mixed:=Node3D.new()
+	var roofing:={"vehicle_kind":"pickup","cargo":{"roof_tiles":10,"roof_tiles@2":10,"roof_tiles@3":10}}
+	Cargo.update_vehicle(mixed,roofing)
+	var paths:=mixed.get_node("Cargo").get_children().map(func(item): return item.scene_file_path)
+	for model in roofs.slice(0,3):
+		expect(paths.count(model.resource_path)==1,"One bundle of each roofing material")
+	roofing.cargo={"roof_tiles@2":30}
+	Cargo.update_vehicle(mixed,roofing)
+	for pack in mixed.get_node("Cargo").get_children():
+		expect(pack.scene_file_path==Cargo.Masonry.CLAY.resource_path,"Same weight with a different roof grade refreshes the load")
+	mixed.free()
 	for good in ["concrete_block","roof_tiles"]:
 		var blocks:bool=good=="concrete_block"
 		var kg:=15 if blocks else 10
@@ -470,6 +494,7 @@ func check_masonry() -> void:
 					for pack in base.get_children():
 						if pack is MeshInstance3D: continue # Pallet deck mesh.
 						if pack.scene_file_path==Cargo.Masonry.SHINGLES.resource_path: timber+=1
+						elif not blocks: expect(pack.scene_file_path==Cargo.Masonry.CLAY.resource_path,"G2 freight uses wavy clay tiles")
 						var mesh:MeshInstance3D=pack.get_child(0)
 						var bounds:AABB=base.transform*pack.transform*mesh.transform*mesh.get_aabb()
 						var floor_y:float=Cargo.BEDS[kind].floor+(0. if pickup else .112)

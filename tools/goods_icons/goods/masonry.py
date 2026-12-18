@@ -97,48 +97,25 @@ def build_masonry_pallet():
 def roof_piece(e, slate, x, y, z, label, detail=True):
     """A tapered split shingle or a chipped slate, with grain on the exposed face."""
     rnd = random.Random(200+label)
-    cargo = globals().get('RB_CARGO')
     w = .094
     d = .155
     bevel = .004 if slate else .002
     def point(u,v,h):
-        # The two roof samples recede slightly at the ridge in the illustration.
-        scale = 1 if cargo else 1-(y+v)*.32
-        centre = 0 if cargo else (.346 if slate else -.346)
-        return (centre+(x-centre+u)*scale,y+v,z+h)
+        return (x+u,y+v,z+h)
     outline = [(-w+bevel,-d),(-.03,-d+.002),(.04,-d+.0007),(w-bevel,-d),
                (w,-d+bevel),(w,d-.013),(w-.011,d),(-w+.011,d),(-w,d-.013),(-w,-d+bevel)]
-    height = .017 if cargo else .028
+    height = .017
     rings = [[point(u*k,v*k,h) for u,v in outline]
              for k,h in [(.978,0),(1,.002),(1,height-.004),(.96,height)]]
     body = e.loft('slate' if slate else 'shingle',rings,'roof_slate' if slate else 'cedar',label)
     e.hosts.append(body.name)
-    if not cargo:
-        body.data.materials.append(e.mat('steel_dark' if slate else 'jute'))
-        body.data.materials.append(e.mat('cap_steel' if slate else 'grain_husk'))
-        for face in body.data.polygons:
-            if face.normal.z<.01:
-                face.material_index = 1
-            elif face.normal.z<.99:
-                face.material_index = 2
-        if slate:
-            # Glints on the raised arris and the broken leading edge.
-            for path in [[(-.084,.113),(-.066,.143),(-.059,.143),(-.084,.103)],
-                         [(-.087,-.145),(-.033,-.138),(.021,-.144),(.082,-.141),
-                          (.079,-.145),(.023,-.148),(-.031,-.142)]]:
-                e.loft('arris',[[point(u,v,height+h) for u,v in path]
-                                for h in [.0007,.001]],'steel',label)
-        if y>0:
-            e.loft('overlap',[[point(u,v,h) for u,v in
-                       [(-.09,-.17),(.09,-.17),(.09,-.15),(-.09,-.15)]]
-                       for h in [-.002,.0005]],'denim_dark' if slate else 'residue_brown',label)
     if not detail:
         return
     # Taper the facets at either end. Keep the cleft edges on the slate
     # diagonal, and the sapwood streaks along the length of the shingle.
     verts, faces, tones = [], [], []
     n = 7 if slate else 17
-    steps = 7 if cargo else 18
+    steps = 7
     for line in range(n):
         if slate:
             offset = (line-3)*.066+rnd.uniform(-.016,.016)
@@ -208,23 +185,96 @@ def roof_gutter(e, centre):
     e.pin('socket',(x,y,z-.066),.033,.019,'steel',15,'Z')
 
 
+def build_roof_slate():
+    return roof_bundle(Machine('roof_slate',0,57),True)
+
+
+def pantile_profile(t):
+    """Two raised rolls per tile, with broad channels in between."""
+    return (.5+.5*cos(tau*2*t))**1.6
+
+
+def pantile_bundle(e):
+    """Two stacks of nested clay tiles in the same envelope as the timber packs."""
+    # Four 13 mm shells nest on a 15 mm pitch. The steel bands bear on
+    # the crests and run under the troughs to give the next pack a flat seat.
+    n = 24
+    for layer in range(4):
+        for col in range(2):
+            label = 1+col+layer*2
+            x = (col-.5)*.19
+            def point(i,y,z):
+                t = i/n
+                return (x+(t-.5)*.188,y,.015*layer+.044*pantile_profile(t)+z)
+            sections = []
+            for y,lip in [(-.155,.002),(-.152,0),(.152,0),(.155,.002)]:
+                sections.append([point(i,y,.013-lip) for i in range(n+1)] +
+                                [point(i,y,lip) for i in range(n,-1,-1)])
+            tone = 'tile_clay' if (col+layer)%2 else 'tile_burnt'
+            tile = e.loft('pantile',sections,tone,label)
+            e.hosts.append(tile.name)
+            tile.data.materials.append(e.mat('tile_lip'))
+            for f in tile.data.polygons:
+                if f.normal.z<0 or abs(f.normal.x)>.99:
+                    f.material_index = 1
+                elif abs(f.normal.y)<.001:
+                    f.use_smooth = True
+    for y in (-.094,.094):
+        e.block('band',(0,y,-.001625),(.384,.018,.00325),'steel_dark',13)
+        # End the two top runs at the clasp, keeping its face clear of the band.
+        for start,end in [(-.192,.0355),(.0685,.192)]:
+            e.block('band',((start+end)*.5,y,.103625),(end-start,.018,.00325),'steel_dark',13)
+        for x in (-.1905,.1905):
+            e.block('band_return',(x,y,.051),(.003,.018,.102),'steel_dark',13)
+        e.block('clasp',(.052,y,.103625),(.033,.022,.00325),'steel',14)
+    return e.finish('Banded, nested terracotta pantiles')
+
+
 def build_roof_tiles():
-    e = Machine('roof_tiles',-12,39)
+    e = Machine('roof_tiles',-19,25)
     if globals().get('RB_CARGO'):
-        return roof_bundle(e,True)
-    for slate in (False,True):
-        for row in range(2):
-            for col in range(3):
-                x = (.346 if slate else -.346)+(col-1)*.196
-                roof_piece(e,slate,x,(row-.5)*.244,row*.028,1+col+3*row+6*slate)
-    # Pitch the roof about the eaves, leaving the drainage channels level.
-    pitch = Matrix.Translation((0,-.277,0)) @ Matrix.Rotation(math.radians(13),4,'X') @ Matrix.Translation((0,.277,0))
+        return pantile_bundle(e)
+    # The wavy section runs from eave to ridge. Two adjoining pans per tile.
+    def tile(col,row):
+        n=64
+        label=1+col+4*row
+        pitch=.156
+        centre=(col-1.5)*pitch
+        low=-.277+row*.153
+        length=.189
+        def pt(i,y,above,inset=0):
+            t=i/n
+            h=.042*pantile_profile(t)
+            return (centre+(t-.5)*(pitch-inset*2),low+y,h+row*.022+above)
+        loops=[]
+        for y,th,ins in [(0,.004,.001),(.001,.006,.0004),(.004,.007,0),(.141,.007,0),(length-.002,.007,0),(length,.005,.001)]:
+            loops.append([pt(i,y,th,ins) for i in range(n+1)]+[pt(i,y,-th,ins) for i in range(n,-1,-1)])
+        body=e.loft('pantile',loops,'tile_clay' if (col+row*3)%4!=0 else 'tile_burnt',label)
+        e.hosts.append(body.name)
+        body.data.materials.append(e.mat('tile_lip'))
+        body.data.materials.append(e.mat('clay_crest'))
+        body.data.materials.append(e.mat('clay_edge'))
+        for f in body.data.polygons:
+            if f.normal.y<-.65 or f.normal.z<0 or (row<2 and f.center.y>low+.141):
+                f.material_index=1
+            elif abs(f.normal.y)<.001:
+                f.use_smooth=True
+                t=((f.center.x-centre)/pitch*2)%1
+                if .81<t<.924: f.material_index=2
+                if .11<t<.27: f.material_index=3
+    for row in range(3):
+        for col in range(4):
+            tile(col,row)
+    pitch = Matrix.Translation((0,-.277,.012)) @ Matrix.Rotation(math.radians(18),4,'X') @ Matrix.Translation((0,.277,0))
     for ob in e.k.col.objects:
         ob.data.transform(pitch)
-    for centre in (-.346,.346):
-        roof_gutter(e,centre)
+    e.block('fascia',(0,-.245,-.027),(.627,.052,.064),'steel_dark',13,.004)
+    before=set(e.k.col.objects)
+    roof_gutter(e,0)
+    for ob in set(e.k.col.objects)-before:
+        ob.data.transform(Matrix.Translation((0,-.045,.01)) @ Matrix.Diagonal((1,.78,.8,1)))
     for ob in e.k.col.objects:
         ob.data.transform(Matrix.Translation((0,0,.125)))
-    info = e.finish('Pitched cedar and slate roofs with half-round metal gutters')
-    info['stipple']['groups'][0]['labels'] = []
+    info=e.finish('Wavy interlocking terracotta roof tiles with a half-round metal gutter')
+    info['stipple']['groups'][0]['labels']=[]
     return info

@@ -284,12 +284,14 @@ is darker than the icon to keep the print visible in direct sun.
 
 Use the icon steps with `set -- concrete_block roof_tiles`. Rebuild the cargo
 from `goods/masonry.py` with
-`blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/export_loose.py -- concrete_block masonry_pallet roof_tiles roof_shingles`.
+`blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/export_loose.py -- concrete_block masonry_pallet roof_tiles roof_shingles roof_slate`.
 
-The icon shows three stacked breeze blocks. Each has the same two open cores
-as the individual cargo model. Gutters appear only in the roof illustration. Roof freight shows timber shingles for G1
-and uses the same slate bundle for G2 and above. The illustrated roof samples
-show the overlapping courses after installation.
+The three-block ground pile matches the icon, with the third block spanning
+the lower pair. Each block has two open cores. The roof icon uses twelve
+interlocking clay tiles in three courses over a half-round gutter. The G2
+cargo model uses the same double wave profile, with two stacks of four tiles
+held together by steel bands. G1 retains the timber shingles and G3 and G4
+share the previous grey bundle. The gutter appears only in the icon.
 
 | Good | Display unit | Full pickup | Full lorry |
 | --- | --- | --- | --- |
@@ -297,11 +299,12 @@ show the overlapping courses after installation.
 | Roof tiles | 10 kg per banded bundle | 6 bundles | 100 bundles on 5 pallets |
 
 Round up the last partial display unit. The 60 kg and 1,000 kg payloads
-and inventory totals are unchanged. When a load includes both roof materials,
-show both as soon as at least two bundles are visible. Ground stacks stop at
-one pallet's worth of material. In the render test, `construction-concrete_block.png`
-shows a pickup of blocks and a lorry of slate. `construction-roof_tiles.png`
-shows the shingles and palletised blocks.
+and inventory totals are unchanged. Mixed roof grades share the visible
+bundles proportionally, showing each material when enough bundles fit.
+Ground stacks stop at one pallet's worth of material. In the render test,
+`construction-concrete_block.png` shows a pickup of blocks and a lorry of
+clay tiles. `construction-roof_tiles.png` and `construction-roof_tiles@2.png`
+show timber shingles and clay bundles respectively on the pickup.
 
 ### Industrial machinery
 
