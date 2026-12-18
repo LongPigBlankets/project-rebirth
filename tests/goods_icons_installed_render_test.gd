@@ -6,7 +6,7 @@ const Cargo := preload("res://scripts/cargo_visual.gd")
 const Crates := preload("res://scripts/freight_crate.gd")
 const STARTER_ART := ["scrap","plastic","leather","blunt_weapons","bottles","medicine"]
 const GOODS := ["scrap","wire","broken_glass","car"]
-const CONSTRUCTION := ["cement","rebar"]
+const CONSTRUCTION := ["cement","rebar","concrete_block","roof_tiles"]
 const STAPLES := ["flour","grains","rice","sugar"]
 const PRESERVES := ["preserved_fruit","preserved_vegetables","preserved_meat","preserved_fish"]
 const PRODUCE := ["vegetables","fruit","starch_roots"]
@@ -313,12 +313,14 @@ func check_vehicles(w:WorldState) -> void:
 		sync_cargo()
 
 	# Crates and hoppers must both clear when switching to construction goods.
-	for pair in [["cement","rebar"],["rebar","cement"]]:
+	var pickup_items:={"cement":6,"rebar":4,"concrete_block":4,"roof_tiles":6}
+	var lorry_items:={"cement":100,"rebar":10,"concrete_block":3,"roof_tiles@2":5}
+	for pair in [["cement","rebar"],["rebar","cement"],["concrete_block","roof_tiles@2"],["roof_tiles","concrete_block"]]:
 		w.Carts.load_cargo(pickup,pair[0],60)
 		w.Carts.load_cargo(lorry,pair[1],1000)
 		sync_cargo()
-		expect(small.get_node("Cargo").get_child_count()==(6 if pair[0]=="cement" else 4),"Pickup "+pair[0])
-		expect(large.get_node("Cargo").get_child_count()==(100 if pair[1]=="cement" else 10),"Lorry "+pair[1])
+		expect(small.get_node("Cargo").get_child_count()==pickup_items[pair[0]],"Pickup "+pair[0])
+		expect(large.get_node("Cargo").get_child_count()==lorry_items[pair[1]],"Lorry "+pair[1])
 		await capture("construction-"+pair[0])
 		pickup.cargo.clear()
 		lorry.cargo.clear()

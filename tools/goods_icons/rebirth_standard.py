@@ -138,6 +138,13 @@ RB_STIPPLE_ON_DARK = {'below_luma': 72, 'rgb': (158, 166, 178), 'strength': 0.62
 RB_GLOSS_SHADE_BELOW = 0.66
 RB_THREE_TONE = (0.66, 0.935)           # three-tone materials: shade below the first value, lit above the second
 RB_PALETTE = {
+    'cedar_grain':   {'ramp': ((93, 46, 30), (153, 74, 26), (188, 89, 34)), 'gloss': False},
+    'slate_cleft':   {'ramp': ((33, 49, 69), (49, 67, 91), (56, 75, 98)), 'gloss': False},
+    'slate_edge':    {'ramp': ((54, 71, 90), (75, 94, 121), (88, 109, 133)), 'gloss': False},
+    'cedar':         {'ramp': ((142, 68, 29), (224, 131, 52), (244, 159, 69)), 'gloss': False},
+    'roof_slate':    {'ramp': ((40, 53, 74), (62, 82, 103), (69, 91, 113)), 'gloss': False},
+    'cast_concrete': {'ramp': ((155, 143, 130), (209, 195, 175), (247, 231, 204)), 'gloss': False},
+    'concrete_core': {'ramp': ((43, 54, 66), (77, 82, 87), (109, 108, 100)), 'gloss': False},
     'kraft_shadow':  {'ramp': ((161, 118, 79), (190, 143, 99), (212, 160, 106)), 'gloss': False},
     'kraft_paper':   {'ramp': ((173, 122, 76), (247, 199, 136), (255, 219, 168)), 'gloss': False},
     'cement_shade':  {'ramp': ((101, 99, 98), (140, 137, 134), (164, 159, 152)), 'gloss': False},

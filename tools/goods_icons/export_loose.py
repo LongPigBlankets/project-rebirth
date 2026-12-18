@@ -35,7 +35,8 @@ ELECTRICAL = {'chips': .145, 'printed_circuit_board': .265, 'electrical_componen
 MACHINERY = {'compressor': 1.162, 'engine': 1.12, 'hydraulic_equipment': 1.20}
 TEXTILES = {'fabric': 1.04, 'thread': .54, 'wool': .245}
 STAPLES = {'flour': .47, 'grains': .44, 'rice': .44, 'sugar': .47}
-CONSTRUCTION = {'cement': .47, 'rebar': .47, 'rebar_pickup': 1.90, 'rebar_lorry': 9.50}
+CONSTRUCTION = {'concrete_block': .39, 'masonry_pallet': .84, 'roof_tiles': .39, 'roof_shingles': .39,
+                'cement': .47, 'rebar': .47, 'rebar_pickup': 1.90, 'rebar_lorry': 9.50}
 WORLD_SIZES = {**CONSTRUCTION, **ELECTRICAL, **MACHINERY, **TEXTILES, **STAPLES}
 BOTTLES = ['diesel', 'bottled_water', 'milk', 'vinegar', 'vegetable_oil', 'carbonated_beverage',
            'beer', 'wine', 'ultrapure_water', 'kerosene', 'solvent']

@@ -280,6 +280,29 @@ In the installed render test, `construction-cement.png` and
 vehicles in daylight. The ribs are staggered across bars and the paper
 is darker than the icon to keep the print visible in direct sun.
 
+### Concrete blocks and roof tiles
+
+Use the icon steps with `set -- concrete_block roof_tiles`. Rebuild the cargo
+from `goods/masonry.py` with
+`blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/export_loose.py -- concrete_block masonry_pallet roof_tiles roof_shingles`.
+
+The funnel, pour and gutters belong to the inventory illustrations. The block
+has two open cores in both versions. Roof freight shows timber shingles for G1
+and uses the same slate bundle for G2 and above. The illustrated roof samples
+show the overlapping courses after installation.
+
+| Good | Display unit | Full pickup | Full lorry |
+| --- | --- | --- | --- |
+| Concrete block | 15 kg per 390 × 190 × 190 mm block | 4 blocks | 67 blocks on 3 pallets |
+| Roof tiles | 10 kg per banded bundle | 6 bundles | 100 bundles on 5 pallets |
+
+Round up the last partial display unit. The 60 kg and 1,000 kg payloads
+and inventory totals are unchanged. When a load includes both roof materials,
+show both as soon as at least two bundles are visible. Ground stacks stop at
+one pallet's worth of material. In the render test, `construction-concrete_block.png`
+shows a pickup of blocks and a lorry of slate. `construction-roof_tiles.png`
+shows the shingles and palletised blocks.
+
 ### Industrial machinery
 
 Use the electrical rebuild steps above with `set -- compressor engine hydraulic_equipment`.

@@ -1,0 +1,153 @@
+{
+  "revision": "roof_tiles_v1",
+  "objects": 66,
+  "structural_hosts": [
+    "shingle",
+    "shingle.001",
+    "shingle.002",
+    "shingle.003",
+    "shingle.004",
+    "shingle.005",
+    "slate",
+    "slate.001",
+    "slate.002",
+    "slate.003",
+    "slate.004",
+    "slate.005"
+  ],
+  "topology": "Pitched cedar and slate roofs with half-round metal gutters",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "roof_tiles",
+  "camera_degrees": [
+    51.000001419204295,
+    0.0,
+    -12.000000333930423
+  ],
+  "validation": [
+    "bbox world 1.35 x 0.63 x 0.30"
+  ],
+  "mesh_checks": {
+    "shingle": {
+      "vertices": 40,
+      "faces": 32,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "shingle.001": {
+      "vertices": 40,
+      "faces": 32,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "shingle.002": {
+      "vertices": 40,
+      "faces": 32,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "shingle.003": {
+      "vertices": 40,
+      "faces": 32,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "shingle.004": {
+      "vertices": 40,
+      "faces": 32,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "shingle.005": {
+      "vertices": 40,
+      "faces": 32,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "slate": {
+      "vertices": 40,
+      "faces": 32,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "slate.001": {
+      "vertices": 40,
+      "faces": 32,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "slate.002": {
+      "vertices": 40,
+      "faces": 32,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "slate.003": {
+      "vertices": 40,
+      "faces": 32,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "slate.004": {
+      "vertices": 40,
+      "faces": 32,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "slate.005": {
+      "vertices": 40,
+      "faces": 32,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.554,
+    "target": [
+      0.026,
+      -0.095,
+      0.206
+    ]
+  }
+}

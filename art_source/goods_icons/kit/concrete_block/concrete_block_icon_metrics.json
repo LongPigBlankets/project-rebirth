@@ -1,0 +1,106 @@
+{
+  "revision": "concrete_block_v1",
+  "objects": 141,
+  "structural_hosts": [
+    "hollow_block",
+    "hollow_block.001",
+    "hollow_block.002",
+    "funnel",
+    "wet_mix"
+  ],
+  "topology": "Three hollow concrete blocks with concrete pouring from a steel funnel",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          4
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "concrete_block",
+  "camera_degrees": [
+    67.99999733881295,
+    0.0,
+    -33.99999866940647
+  ],
+  "validation": [
+    "bbox world 2.74 x 0.90 x 1.03"
+  ],
+  "mesh_checks": {
+    "hollow_block": {
+      "vertices": 336,
+      "faces": 350,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "hollow_block.001": {
+      "vertices": 336,
+      "faces": 350,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "hollow_block.002": {
+      "vertices": 336,
+      "faces": 350,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "funnel": {
+      "vertices": 2402,
+      "faces": 2400,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "wet_mix": {
+      "vertices": 1090,
+      "faces": 1088,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.788,
+    "target": [
+      0.668,
+      0.892,
+      0.35
+    ]
+  }
+}

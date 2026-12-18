@@ -42,6 +42,7 @@ func run() -> void:
 	check_boxed_foods()
 	check_staples()
 	check_rebar()
+	check_masonry()
 	check_drop_sides()
 	check_leather()
 	for good in ["bottles","blunt_weapons"]+Cargo.Electrical.GROUND.keys():
@@ -434,6 +435,60 @@ func check_staples() -> void:
 			cart.cargo.clear()
 			Cargo.update_vehicle(truck,cart)
 			expect(not truck.has_node("Cargo") and not truck.has_node("DropSides"),"Unload "+good)
+			truck.free()
+
+func check_masonry() -> void:
+	for good in ["concrete_block","roof_tiles"]:
+		var blocks:bool=good=="concrete_block"
+		var kg:=15 if blocks else 10
+		var pile:=Node3D.new()
+		Cargo.pile(pile,good,kg+1)
+		expect(pile.get_child_count()==2,good+" partial pack on the ground")
+		if not blocks:
+			expect(pile.get_child(0).scene_file_path==Cargo.Masonry.SHINGLES.resource_path,"Timber shingles for G1")
+		pile.free()
+		for kind in ["pickup","lorry"]:
+			var truck:=Node3D.new()
+			var cart:={"vehicle_kind":kind,"cargo":{}}
+			var pickup:bool=kind=="pickup"
+			var limit:=Cargo.Carts.capacity(cart)
+			for amount in [1,kg,kg+1,limit]:
+				cart.cargo={good:mini(kg,amount),good+"@2":maxi(0,amount-kg)}
+				Cargo.update_vehicle(truck,cart)
+				var cargo:=truck.get_node("Cargo")
+				var packs:=ceili(float(amount)/kg)
+				var pallets:=ceili(float(packs)/(24 if blocks else 20))
+				expect(cargo.get_child_count()==(packs if pickup else pallets),kind+" "+good+" display count")
+				expect(not truck.has_node("DropSides"),"Open bed for "+good)
+				var seen:=0
+				var timber:=0
+				var placed:Array[AABB]=[]
+				for base in ([cargo] if pickup else cargo.get_children()):
+					if not pickup:
+						expect(base.scene_file_path==Cargo.Masonry.PALLET.resource_path,"Timber pallet")
+						expect(absf(base.position.y-Cargo.BEDS.lorry.floor)<.001,"Pallet rests on deck")
+					for pack in base.get_children():
+						if pack is MeshInstance3D: continue # Pallet deck mesh.
+						if pack.scene_file_path==Cargo.Masonry.SHINGLES.resource_path: timber+=1
+						var mesh:MeshInstance3D=pack.get_child(0)
+						var bounds:AABB=base.transform*pack.transform*mesh.transform*mesh.get_aabb()
+						var floor_y:float=Cargo.BEDS[kind].floor+(0. if pickup else .112)
+						var supported:=absf(bounds.position.y-floor_y)<.002
+						for other in placed:
+							expect(not bounds.intersects(other),good+" clear of neighbouring packs")
+							var above:=other.position+Vector3.UP*other.size.y
+							if above.distance_to(bounds.position)<.002: supported=true
+						expect(supported,good+" pack supported")
+						expect(bounds.position.x>=-.42 and bounds.end.x<=.42,good+" between arches or inside pallet")
+						var centre:float=1.4 if pickup else base.position.z
+						expect(bounds.position.z>=centre-.42 and bounds.end.z<=centre+.42,good+" stack fits its base")
+						placed.append(bounds)
+						seen+=1
+				expect(seen==packs,good+" full and partial packs")
+				expect(timber==(0 if blocks else 1),kind+" preserves grade mix")
+			cart.cargo.clear()
+			Cargo.update_vehicle(truck,cart)
+			expect(not truck.has_node("Cargo"),good+" pallets clear on unload")
 			truck.free()
 
 func check_rebar() -> void:
