@@ -400,18 +400,50 @@ def dry_leaf(rnd):
     yield [(-.46,-.015,.045),(.43,0,.045),(-.46,.015,.045)],kit.lin((215,177,80))
 
 
-def solid_biofuel(rnd):
-    if rnd.random()<.17:
-        yield from dry_leaf(rnd)
-        return
-    # A compact sheaf of split kindling. Two narrow dark bands across the centre.
-    for y,z in [(-.115,0),(.115,0),(0,.143)]:
-        base = rnd.choice(((199,120,38),(172,97,27),(223,154,52)))
-        yield from stem(rnd,rnd.uniform(.79,1.08),.125,base,y=y,z=z,sides=4,split=True)
-    for x in (-.046,.046):
-        for face,colour in stem(rnd,.068,.253,(87,54,32),z=.041,sides=7):
-            if len(face)==4:
-                yield [(u+x,v,w*.84) for u,v,w in face],colour
+def solid_biofuel(rnd, close=False):
+    # One die-pressed slab. Uneven bevels catch the light around the compacted
+    # strata. Keep the fibre colours visible even on the smaller freight meshes.
+    base = rnd.choice(((131,80,35),(127,70,34),(150,101,47),(100,64,32),(135,99,48)))
+    corners = [(-.45,-.307),(.45,-.307),(.5,-.261),(.5,.261),
+               (.45,.307),(-.45,.307),(-.5,.261),(-.5,-.261)]
+    height = .254
+    last = None
+    for t,scale in [(0,.932),(.034,1.),(.127,.988),(.225,1.),(height,.933)]:
+        row = [(x*scale+rnd.uniform(-.007,.007),y*scale+rnd.uniform(-.005,.005),t) for x,y in corners]
+        if last is None:
+            yield row[::-1],tint(base,.55)
+        else:
+            for i in range(8):
+                yield [last[i-1],last[i],row[i],row[i-1]],tint(base,rnd.uniform(.71,1.08))
+        last = row
+    yield last,tint(base,1.01)
+    straw = ((233,178,92),(89,105,29),(65,42,22),(123,129,41),(211,142,57),(74,86,25))
+    # Flattened chaff, bark and leaf flakes on the top and the compressed edges.
+    for side in range(5 if close else 1):
+        for j in range((113 if close else 14) if not side else 43):
+            angle = rnd.uniform(-math.pi,math.pi) if not side else rnd.uniform(-.17,.17)
+            a = rnd.uniform(-.36,.36) if side<3 else rnd.uniform(-.18,.18)
+            b = rnd.uniform(-.202,.202) if not side else rnd.uniform(.057,.202)
+            length = rnd.uniform(.024,.096 if close else .124)
+            width = rnd.uniform(.011,.04 if close else .063) if not side else rnd.uniform(.004,.018)
+            depth = rnd.uniform(.001,.005)
+            face = []
+            for u,v in [(-1,-.35),(-.23,-1),(1,.24),(.22,1)]:
+                x = a+u*length*math.cos(angle)-v*width*math.sin(angle)
+                y = b+u*length*math.sin(angle)+v*width*math.cos(angle)
+                face.append(((x,y,height+depth),(x,-.313-depth,y),(-x,.313+depth,y),
+                             (.507+depth,x,y),(-.507-depth,-x,y))[side])
+            yield face,kit.lin(rnd.choice(straw))
+
+
+def biofuel_stack(rnd):
+    b = kit.Builder()
+    b.wound = True
+    for i,(x,y,turn) in enumerate([(0,0,-.08),(-.009,.008,.085),(.014,-.005,-.032)]):
+        rotate = Euler((0,0,turn)).to_matrix()
+        for face,colour in solid_biofuel(rnd,close=True):
+            b.face([rotate @ Vector(p)*.378+Vector((x,y,.254*.378*i)) for p in face],colour)
+    return b.finish('loose_solid_biofuel',1.)
 
 
 def agricultural_waste(rnd):
@@ -454,7 +486,7 @@ def forestry_waste(rnd):
 
 
 LOOSE_GOODS = {
-    'solid_biofuel': (solid_biofuel, 971, 1.55, .83, ((103,58,20),(147,82,26),(168,105,41),(112,78,33))),
+    'solid_biofuel': (solid_biofuel, 971, 1.76, .61, ((79,47,22),(112,67,31),(136,84,36),(104,57,29))),
     'agricultural_waste': (agricultural_waste, 993, 1.5, 1.14, ((118,93,40),(147,118,50),(158,133,61),(135,116,54))),
     'forestry_waste': (forestry_waste, 1012, 1.45, 1., ((75,43,25),(115,59,35),(146,84,40),(92,54,28))),
     'lignin': (None, 1063, 0., 1.13, ((57,24,15),(75,32,22),(137,62,33),(171,89,53))),
@@ -509,6 +541,8 @@ def scatter(make_piece):
 def ground_heap(good, seed, make_piece, tones):
     """One compact pile for a hand, cart slot or ground stack."""
     rnd = random.Random(seed)
+    if good=='solid_biofuel':
+        return biofuel_stack(rnd)
     b = kit.Builder()
     b.wound = True
     b.sharp_deg = 76 if good=='starch_roots' else 1

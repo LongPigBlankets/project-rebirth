@@ -11,6 +11,8 @@ const WORLD_SOURCES:={
 	"rice":"supermarket dry groceries",
 	"flour":"supermarket dry groceries",
 	"hides":"hunting wild game (world_state.gd)",
+	"forestry_waste":"felling trees (world_state.gd)",
+	"agricultural_waste":"harvesting backyard plots (world_state.gd)",
 	"brick":"seeded salvage caches (starting_supplies.gd)",
 	"concrete":"seeded salvage caches (starting_supplies.gd)",
 	"iron":"seeded salvage caches (starting_supplies.gd)",

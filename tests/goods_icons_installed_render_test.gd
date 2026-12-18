@@ -115,6 +115,13 @@ func run() -> void:
 		var shown: Array = term.find_children("*","TextureRect",true,false)
 		expect(shown.size()>0 and shown[0].texture==Icons.icon("scrap"),"The recipe row shows the installed scrap icon")
 	await capture("recipe-scrap-tools")
+	for feedstock in ["agricultural_waste","forestry_waste"]:
+		expect(w.set_recipe(b,"press_"+feedstock),"Select biofuel feedstock "+feedstock)
+		sync_cargo()
+		app._select("building",b.id)
+		await capture("recipe-press-"+feedstock)
+		for key in ["Input_"+feedstock,"Output_solid_biofuel","Output_lignin"]:
+			expect(app.recipe_row.equation.has_node(key),"Press equation shows "+key)
 	await check_drops(w)
 	await check_vehicles(w)
 	await check_wheelbarrow(w)

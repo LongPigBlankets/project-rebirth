@@ -145,6 +145,8 @@ func grade(i:int) -> void:
 		b.progress=Definitions.DAY_SECONDS-1
 		w._production_tick(b)
 		check(b.operation_working and w.stock.get(crop,0)==[1,4,16,100][i],"Yield "+id)
+		check(w.stock.agricultural_waste==[1,1,4,25][i],"Agricultural residue "+id)
+		w.stock.agricultural_waste=0
 		check(w.stock.water==0 and b.inventory_buffers.get("water",0)==0,"Water consumed "+id)
 		w.stock[crop]=0
 	if i==3:

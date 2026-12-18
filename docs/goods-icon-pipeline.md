@@ -265,10 +265,12 @@ stack a third bundle across two others. Vehicles keep the logs lengthwise, varyi
 their cuts within the existing cargo slots. Sawn Lumber uses its own plank model.
 
 Solid Biofuel, Agricultural Waste, Forestry Waste and Lignin use the same bulk
-transport rules as other loose heaps. The fuel has bound kindling, crop residues
-have stems and leaves, forestry residues have bark and chips, and lignin has
-a fine powder surface. Each good has a portable pile, four pickup loads and
-four hopper loads. The scoop appears only on the Lignin icon.
+transport rules as other loose heaps. The Solid Biofuel icon and portable mesh
+show three compressed slabs with wood chips, straw and olive leaf fragments.
+The vehicles carry loose slabs. Crop residues have stems and leaves, forestry
+residues have bark and chips, and lignin has a fine powder surface. Each good
+has a portable pile, four pickup loads and four hopper loads. The scoop appears
+only on the Lignin icon.
 
 ```sh
 out="$(mktemp -d)"

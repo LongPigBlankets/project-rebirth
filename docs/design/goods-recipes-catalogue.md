@@ -35,6 +35,19 @@ G2 Agricultural & forestry waste — bark, sawdust, prunings, husks
 G3 Wood — forges, charcoal feed, wood-gas producers
 G4 Dense lignin matter — boiler co-fire, gasifier
 
+**G2 compressed slabs** (in game)
+
+Both the Rudimentary Workshop and Workshop offer two pressing recipes. One
+worker takes four base hours to turn 5 kg of either Agricultural Waste or
+Forestry Waste into 4 kg of Solid Biofuel G2 and 1 kg of Lignin G1.
+
+- Gardens G1–G4 add 1, 1, 4 and 25 kg of Agricultural Waste per harvest to
+  storage alongside vegetables, starch roots or fruit.
+- Gathering from backyard vegetable plots leaves trimmings on the ground as
+  each group of four is cleared, including a partial group.
+- The final cut of each tree leaves 5 kg of Forestry Waste at the stump.
+  Haul ground residues into storage before pressing them.
+
 **G4 recipes** (two eras)
 - Torrefaction: Biofuel G2/G3 + Heat → Biofuel G4 · *Retort G1, low heat.* Net energy loss, bought for density
 - Pulping/fermentation residue: byproduct of wood ethanol or pulp
@@ -959,7 +972,7 @@ What everything becomes when decay finishes. Not a dead end — it is the input 
 |---|---|---|
 | **Agricultural Waste** | Straw, stalks, husks, tops, bagasse | Solid Biofuel G2, Animal Feed G1, compost, wood-sugar hydrolysis |
 | **Forestry Waste** | Bark, sawdust, prunings, offcuts | Solid Biofuel G2, particleboard, hydrolysis feed |
-| **Lignin** | Residue from wood hydrolysis and pulping | **Solid Biofuel G4** (dense lignin matter), Pure Carbon G2 (hard carbon) feedstock, binder |
+| **Lignin** | Byproduct of pressing biomass, wood hydrolysis and pulping | **Solid Biofuel G4** (dense lignin matter), Pure Carbon G2 (hard carbon) feedstock, binder |
 
 *This is the loop that makes agriculture worth the investment beyond calories: waste streams feed fuel, carbon and chemistry. The wood ethanol route consumes Acid G2 and returns Lignin — so the food chain and the plastics chain share a plant.*
 

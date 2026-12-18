@@ -1,28 +1,12 @@
 {
   "revision": "solid_biofuel_v1",
-  "objects": 126,
+  "objects": 603,
   "structural_hosts": [
-    "split_stem",
-    "split_stem.001",
-    "split_stem.002",
-    "split_stem.003",
-    "split_stem.004",
-    "split_stem.005",
-    "split_stem.006",
-    "split_stem.007",
-    "split_stem.008",
-    "split_stem.009",
-    "split_stem.010",
-    "split_stem.011",
-    "split_stem.012",
-    "split_stem.013",
-    "split_stem.014",
-    "split_stem.015",
-    "split_stem.016",
-    "split_stem.017",
-    "split_stem.018"
+    "pressing",
+    "pressing.001",
+    "pressing.002"
   ],
-  "topology": "Split kindling, twisted rope, dry leaves and a wood chip",
+  "topology": "Stacked compressed biomass slabs with wood, straw and leaf fragments",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -74,133 +58,37 @@
   "camera_degrees": [
     56.000000419977106,
     0.0,
-    36.99999875288908
+    31.999999752116263
   ],
   "validation": [
-    "bbox world 1.50 x 2.02 x 1.02"
+    "bbox world 1.70 x 1.14 x 1.23"
   ],
   "mesh_checks": {
-    "split_stem": {
-      "vertices": 28,
-      "faces": 23,
+    "pressing": {
+      "vertices": 546,
+      "faces": 470,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     },
-    "split_stem.001": {
-      "vertices": 28,
-      "faces": 23,
+    "pressing.001": {
+      "vertices": 546,
+      "faces": 470,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     },
-    "split_stem.002": {
-      "vertices": 20,
-      "faces": 17,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "split_stem.003": {
-      "vertices": 24,
-      "faces": 20,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "split_stem.004": {
-      "vertices": 20,
-      "faces": 17,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "split_stem.005": {
-      "vertices": 24,
-      "faces": 20,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "split_stem.006": {
-      "vertices": 20,
-      "faces": 17,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "split_stem.007": {
-      "vertices": 20,
-      "faces": 17,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "split_stem.008": {
-      "vertices": 28,
-      "faces": 23,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "split_stem.009": {
-      "vertices": 28,
-      "faces": 23,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "split_stem.010": {
-      "vertices": 24,
-      "faces": 20,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "split_stem.011": {
-      "vertices": 28,
-      "faces": 23,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "split_stem.012": {
-      "vertices": 28,
-      "faces": 23,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "split_stem.013": {
-      "vertices": 24,
-      "faces": 20,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "split_stem.014": {
-      "vertices": 20,
-      "faces": 17,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "split_stem.015": {
-      "vertices": 20,
-      "faces": 17,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "split_stem.016": {
-      "vertices": 28,
-      "faces": 23,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "split_stem.017": {
-      "vertices": 20,
-      "faces": 17,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "split_stem.018": {
-      "vertices": 20,
-      "faces": 17,
+    "pressing.002": {
+      "vertices": 546,
+      "faces": 470,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.982,
+    "span": 2.05,
     "target": [
-      0.061,
-      -0.027,
-      0.532
+      0.148,
+      -0.2,
+      0.749
     ]
   }
 }

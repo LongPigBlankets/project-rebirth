@@ -159,55 +159,80 @@ def leaf_blade(e,origin,tip,width,arch,tone,label,ruffle=0):
 
 
 def build_solid_biofuel():
-    e = biomass('solid_biofuel',37,34)
-    rng = random.Random(56)
-    # Short split stems splay slightly beyond a pair of twisted bindings.
-    for i in range(19):
-        n = 12 if i<12 else 6
-        a = i*tau/n
-        r = .283 if i<12 else .143 if i<18 else 0
-        sides = rng.choice((5,6,7))
-        outline = [(cos(j*tau/sides+a),sin(j*tau/sides+a)) for j in range(sides)]
-        loops = []
-        for t in [-rng.uniform(.76,1.),-.12,.12,rng.uniform(.79,1.04)]:
-            radius = r*(1+.24*abs(t))
-            loops.append([(radius*cos(a)+dx*.083,t,.59+radius*sin(a)+dz*.086)
-                          for dx,dz in outline])
-        cane = e.loft('split_stem',loops,rng.choice(['straw','straw','stalk']),1+i%3)
-        e.hosts.append(cane.name)
-        cane.data.materials.append(e.mat('chaff'))
-        cane.data.materials.append(e.mat('stalk'))
-        for f in cane.data.polygons:
-            if f.index<2 or f.index%sides==1:
-                f.material_index=1
-            elif f.index%sides==3:
-                f.material_index=2
-        # Slivers of split sapwood taper away on the upper and outer faces.
-        for j in range(sides):
-            if outline[j][0]+outline[j][1]<.49:
-                continue
-            for front,back in [(loops[0],loops[1]),(loops[2],loops[3])]:
-                rows = []
-                for t,w in [(.025,.013),(.42,.151),(.8,.065),(.976,.009)]:
-                    p,q = (Vector(front[k]).lerp(Vector(back[k]),t) for k in [j,(j+1)%sides])
-                    normal = Vector((outline[j][0],0,outline[j][1]))
-                    rows.append([p.lerp(q,.47+u*w+.2*t)+normal*v for u,v in
-                                 [(-1,-.002),(-1,.003),(1,.003),(1,-.002)]])
-                e.loft('grain',rows,'sap' if j%2 else 'stalk',1+i%3)
-    for y in (-.057,.057):
-        for strand in range(3):
-            points = []
-            for j in range(241):
-                a = tau*j/240
-                turn = 14*a+strand*tau/3
-                r = .409+.022*cos(turn)
-                points.append((r*cos(a),y+.022*sin(turn),.59+r*sin(a)))
-            e.pipe('twine',points,.024,'bast' if strand else 'rind',4)
-    leaf_blade(e,(.35,-.84,.03),(.63,-.31,.405),.207,.125,'olive',5)
-    leaf_blade(e,(.58,-.28,.22),(1.04,.06,.47),.168,.136,'bast',6)
-    e.loft('splinter',[[(x+u,y,z+v) for u,v in [(-.079,0),(.044,-.02),(.064,.058),(-.033,.101)]]
-                       for x,y,z in [(.7,-.56,.108),(.76,-.4,.13),(.88,-.097,.238)]],'straw',7)
-    return finish_biomass(e,'Split kindling, twisted rope, dry leaves and a wood chip',[1,2,3])
+    """Compressed biomass with a chipped edge and fibres embedded in each face."""
+    e = biomass('solid_biofuel',32,34)
+    supply_paint(e,'pressed','6b391d','a9602e','cd8840')
+    supply_paint(e,'flake','865224','bf8035','e5a857')
+    supply_paint(e,'herb','4a441a','787328','a3a738')
+    rng = random.Random(249)
+    half_x,half_y,h = .77,.485,.401
+    for label,(x,y,yaw) in enumerate([(0,0,-6),(-.036,.02,6),(.061,-.015,-2)],1):
+        z=(label-1)*h
+        before=set(e.k.col.objects)
+        corners=[(-half_x+.08,-half_y),(half_x-.08,-half_y),(half_x,-half_y+.08),
+                 (half_x,half_y-.08),(half_x-.08,half_y),(-half_x+.08,half_y),
+                 (-half_x,half_y-.08),(-half_x,-half_y+.08)]
+        outline=[]
+        for i,p in enumerate(corners):
+            a,b=Vector(p),Vector(corners[(i+1)%8])
+            n=round((b-a).length/.063)
+            for j in range(n):
+                outline.append(a.lerp(b,j/n))
+        loops=[]
+        for k,(t,inset) in enumerate([(0,.953),(.043,.993),(.11,1),(.184,.994),(.336,1),(.376,.992),(h,.952)]):
+            row=[]
+            for p in outline:
+                u,v=p*(inset+rng.uniform(-.011,.01))
+                row.append((u,v,t+(rng.uniform(-.012,.012) if k not in (0,6) else 0)))
+            loops.append(row)
+        slab=e.loft('pressing',loops,'pressed',label)
+        e.hosts.append(slab.name)
+        for tone in ('bast','flake','stalk'):
+            slab.data.materials.append(e.mat(tone))
+        for f in slab.data.polygons:
+            if f.index<2: continue
+            level=(f.index-2)//len(outline)
+            f.material_index=rng.choice(([1,1,0] if level==0 else [0,0,2,3] if level==5 else [0,0,0,1,2]))
+
+        def flecks(origin,u,v,normal,w,d,top):
+            def uv(a,b,t):
+                return Vector(origin)+u*a+v*b+normal*t
+            for j in range(153 if top else round(65*w)):
+                a=rng.uniform(-w*.45,w*.45)
+                b=rng.uniform(-d*.4,d*.4)
+                angle=rng.uniform(-pi,pi) if top else rng.uniform(-.24,.24)
+                length=rng.uniform(.018,.119 if top else .132)
+                width=rng.uniform(.006,.035 if top else .017)
+                tone=rng.choice(['bast','chaff','stalk','sap','rind','olive','herb','flake'])
+                if tone in ('olive','herb'): width*=1.55
+                shape=[(-1,-.2),(-.55,-.95),(.41,-.66),(1,.32),(.32,1),(-.72,.65)]
+                def point(p,q,t):
+                    return uv(a+length*p*cos(angle)-width*q*sin(angle),
+                              b+length*p*sin(angle)+width*q*cos(angle),t)
+                e.loft('compressed_fibre',[[point(p,q,t) for p,q in shape]
+                         for t in (-.012,.005+rng.random()*.005)],tone,label)
+        X,Y,Z=Vector((1,0,0)),Vector((0,1,0)),Vector((0,0,1))
+        flecks((0,-half_y,h/2),X,Z,-Y,1.38,.342,False)
+        flecks((half_x,0,h/2),Y,Z,X,.80,.342,False)
+        if label==3:
+            flecks((0,0,h),X,Y,Z,1.48,.916,True)
+            # Broken leaf impressions on the top surface of the briquette.
+            for a,b,angle,r in [(-.318,-.159,.56,.254),(.36,.098,-.73,.195),(-.282,.258,2.85,.142)]:
+                def leaf_point(t,v,d):
+                    u=r*(2*t-1)
+                    w=r*(.11*sin(t*pi)+v*(.01+.402*sin(t*pi)**.83))
+                    return (a+u*cos(angle)-w*sin(angle),b+u*sin(angle)+w*cos(angle),h+d)
+                e.loft('leaf_flake',[[leaf_point(k/14,v,t) for v,t in
+                       [(-1,.002),(-1,.014),(0,.019),(1,.013),(1,.002)]] for k in range(15)],'herb',label)
+                stick(e,'vein',[leaf_point(k/12,0,.02) for k in range(13)],[.008-.005*k/12 for k in range(13)],'chaff',label,sides=6)
+                for k in range(5):
+                    t=.1+.12*k
+                    stick(e,'vein',[leaf_point(t,0,.02),leaf_point(t+.189,.8*(-1)**k,.017)],
+                          [.005,.002],'vein',label,sides=5)
+        trans=Matrix.Translation((x,y,z)) @ Matrix.Rotation(yaw*pi/180,4,'Z')
+        for ob in set(e.k.col.objects)-before:
+            ob.data.transform(trans)
+    return finish_biomass(e,'Stacked compressed biomass slabs with wood, straw and leaf fragments',[1,2,3])
 
 
 def broken_stem(e, a, b, radius, label, cob=False):

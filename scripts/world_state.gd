@@ -1224,9 +1224,22 @@ func _gather_tick(s: SettlerData) -> void:
 		r.quantity = float(r.quantity) - amount
 		research.record(s.job, amount)
 		GoodsAccounting.record(self,s.job,amount,0,int(r.get("grade",1)))
+		# Gathering byproducts stay at the site for hauling. The worker's full
+		# hand load and the original resource yield are unchanged.
 		if s.job=="wild_game" and amount>0:
 			drop_goods("hides",amount,r.cell)
-			GoodsAccounting.record(self,"hides",amount,0)
+			record_product("hides",amount)
+		elif s.job=="wood" and amount>0 and int(r.quantity)==0:
+			# One batch of bark and branches only when the tree is felled.
+			drop_goods("forestry_waste",5,r.cell)
+			record_product("forestry_waste",5)
+		elif s.job=="vegetables" and amount>0:
+			# Backyard plots leave trimmings as each group of four is cleared.
+			var remaining:=int(r.quantity)
+			var trimmings:=ceili((remaining+amount)/4.0)-ceili(remaining/4.0)
+			if trimmings>0:
+				drop_goods("agricultural_waste",trimmings,r.cell)
+				record_product("agricultural_waste",trimmings)
 		apply_research()
 		r.depletion_state = "depleted" if r.quantity <= 0 else "available"
 		s.carried_good = s.job
