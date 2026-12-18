@@ -480,28 +480,56 @@ func check_joinery() -> void:
 		cart.cargo={"window_frame":limit+1}
 		Cargo.update_vehicle(truck,cart)
 		expect(Cargo.Carts.count(cart)==limit+1 and truck.get_node("Cargo").get_child_count()==racks.size(),"Keep oversized save quantities")
-		cart.cargo={"sawn_lumber":10}
-		Cargo.update_vehicle(truck,cart)
-		expect(truck.get_node("Cargo").get_child_count()==1,"First 10 kg in one pack")
-		Cargo.Carts.load_cargo(cart,"sawn_lumber",1)
-		Cargo.update_vehicle(truck,cart)
-		expect(truck.get_node("Cargo").get_child_count()==2,"Partial bundle updates inside a quarter")
-		Cargo.Carts.load_cargo(cart,"sawn_lumber",1000)
-		Cargo.update_vehicle(truck,cart)
-		var bundles:=truck.get_node("Cargo")
-		expect(bundles.get_child_count()==(6 if pickup else 100),"Full lumber load")
-		var placed:Array[AABB]=[]
-		for item in bundles.get_children():
-			var mesh:MeshInstance3D=item.get_child(0)
-			var box:AABB=item.transform*mesh.transform*mesh.get_aabb()
-			var area:=Rect2(box.position.x,box.position.z,box.size.x,box.size.z)
-			expect(deck.encloses(area) and absf(box.size.z-1.90)<.001,"Full boards clear the tailgate")
-			var supported:=absf(box.position.y-floor_y)<.001
-			for other in placed:
-				expect(not box.grow(-.0001).intersects(other),"Bundles clear neighbours")
-				if (other.position+Vector3.UP*other.size.y).distance_to(box.position)<.001: supported=true
-			expect(supported,"Timber supported by deck or bundle below")
-			placed.append(box)
+		var capacity:=Cargo.Carts.capacity(cart)
+		var origin:=Vector3.ZERO
+		for kg in [1,10,11,floori(capacity*.5),capacity,capacity+1]:
+			cart.cargo={"sawn_lumber":kg}
+			Cargo.update_vehicle(truck,cart)
+			var stacks:=truck.get_node("Cargo")
+			var visible:=ceili(mini(kg,capacity)*.7)
+			expect(stacks.get_child_count()==ceili(visible/(42. if pickup else 140.)),"Timber stack count")
+			if kg==1: origin=stacks.get_child(0).position
+			expect(stacks.get_child(0).position==origin,"First strapped stack stays centred")
+			var total:=0
+			var bays:Array[Rect2]=[]
+			for stack in stacks.get_children():
+				var timber:MultiMesh=stack.multimesh
+				var ties:MultiMesh=stack.get_node("TieDowns").multimesh
+				var plank:=timber.mesh.get_aabb()
+				expect(absf(plank.size.z-1.90)<.001,"Full board length")
+				total+=timber.instance_count
+				var courses:={}
+				var bounds:=AABB()
+				# Headless Godot discards GPU instance transforms. Check the source layout there.
+				var headless:=DisplayServer.get_name()=="headless"
+				for j in timber.instance_count:
+					var seed_value:=hash(Vector2i(stack.get_index(),j))
+					var pose:=Cargo.Joinery.plank_pose(kind,timber.instance_count,j,seed_value) if headless else timber.get_instance_transform(j)
+					var board:=pose*plank
+					var level:=roundi(board.position.y*1000)
+					courses[level]=courses.get(level,0)+1
+					bounds=board if j==0 else bounds.merge(board)
+				if kg>=capacity:
+					expect(courses.size()==(7 if pickup else 10),"Full timber stack height")
+					for width in courses.values():
+						expect(width==(6 if pickup else 14),"Every course filled")
+				var area:=Rect2(bounds.position.x,stack.position.z+bounds.position.z,bounds.size.x,bounds.size.z)
+				expect(deck.encloses(area),"Timber clears arches, cab and tailgate")
+				for bay in bays: expect(not area.intersects(bay),"No overlapping stacks")
+				bays.append(area)
+				var straps:=0
+				var feet:=0
+				var fittings:=Cargo.Joinery.stack_ties(kind,timber.instance_count)
+				expect(fittings.poses.size()==ties.instance_count,"All tie-down parts rendered")
+				for j in ties.instance_count:
+					var pose:=fittings.poses[j] if headless else ties.get_instance_transform(j)
+					var part:=pose*ties.mesh.get_aabb()
+					if absf(part.size.z-.082)<.001 and absf(part.size.y-.012)<.001:
+						expect(absf(part.position.y-bounds.end.y)<.001,"Strap sits on top course")
+						straps+=1
+					if absf(part.size.z-.112)<.001 and absf(part.position.y)<.001: feet+=1
+				expect(straps==2 and feet==4,"Both straps reach deck anchors")
+			expect(total==visible and Cargo.Carts.count(cart)==kg,"Planks follow partial loads without changing inventory")
 		cart.cargo.clear()
 		Cargo.update_vehicle(truck,cart)
 		expect(not truck.has_node("Cargo"),"Unload all joinery")

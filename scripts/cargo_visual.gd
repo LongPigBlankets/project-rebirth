@@ -255,7 +255,7 @@ static func _pack_containers(item: Node3D,seed_value: int,extra: bool = true) ->
 ## Loose loads spread across the ground. Boards stack within each load.
 static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void:
 	if good=="sawn_lumber":
-		Joinery.place_lumber(parent,mini(Joinery.bundles(amount),18),Vector3.ZERO)
+		Joinery.ground_lumber(parent,amount)
 		return
 	if good=="window_frame":
 		Joinery.ground_frames(parent,amount)
@@ -459,7 +459,7 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 	var exact_counts:=Vector2i(boards,Carts.count(cart) if machinery or textile or staple else int(Inventory.quantity(cargo,"transformer")))
 	if joinery:
 		if first=="sawn_lumber":
-			exact_counts.y=Joinery.bundles(mini(Carts.count(cart),Carts.capacity(cart)))
+			exact_counts.y=Joinery.plank_count(kind,Carts.count(cart),Carts.capacity(cart))
 		else:
 			exact_counts.y=mini(Carts.count(cart),Carts.deck_limit(cart,first))
 	if rebar:
@@ -498,7 +498,7 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 		return
 	if joinery:
 		if first=="sawn_lumber":
-			Joinery.place_lumber(load_root,exact_counts.y,Vector3(0,bed.floor,1.4 if kind=="pickup" else 2.2065),kind=="lorry")
+			Joinery.load_lumber(load_root,kind,exact_counts.y,bed.floor)
 		else:
 			Joinery.load_frames(load_root,kind,exact_counts.y,bed.floor)
 		return

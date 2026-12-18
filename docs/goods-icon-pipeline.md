@@ -311,7 +311,7 @@ show timber shingles and clay bundles respectively on the pickup.
 Run the icon steps with `set -- window_frame sawn_lumber`. The editable
 scenes are in the corresponding kit directories. Rebuild the cargo from
 `goods/joinery.py` with
-`blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/export_loose.py -- window_frame window_rack sawn_lumber`.
+`blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/export_loose.py -- window_frame window_rack sawn_lumber lumber_plank`.
 
 The window icon shows a mitred corner with open extrusion chambers,
 drainage slots and a lock recess. All grades share a 1.20 × 1.10 m
@@ -321,12 +321,17 @@ fits one 0.96 × 1.36 m rack. The lorry fits two racks across and eight rows
 along the deck. The deck limits are 8 and 128 pieces respectively. Existing
 saves keep any excess inventory until unloaded.
 
-The lumber icon uses three staggered sample cuts. One banded bundle of
-three 1.90 m boards represents up to 10 kg of stock. The pickup takes six
-bundles between its wheel arches. The lorry takes ten across, five rows
-long and two layers high. These display packs preserve the 60 kg and
-1,000 kg vehicle limits. A ground tile shows up to three layers of six.
-Only hand and small-cart models use compact scaling in normal play.
+The lumber icon uses three staggered sample cuts. A ground pile shows a
+banded bundle per 10 kg, up to three layers of six. The hand and small-cart
+models use compact scaling.
+
+Trucks display individual 1.90 m planks. A full pickup shows 6 across and
+7 high between the wheel arches. The lorry carries five stacks, each 14
+across and 10 high. These are visual counts. Inventory still uses kilograms
+and the payload limits remain 60 kg and 1,000 kg. Stacks fill from the
+centre of the trailer outwards. Two bearers support each stack, and two
+straps follow its top course down to the deck. Each stack shares a plank
+mesh and batches the fittings separately.
 
 Review `construction-window_frame.png` and `construction-sawn_lumber.png`
 from the installed render test. The filename identifies the pickup load.

@@ -134,7 +134,7 @@ def plank_marks(e,label,name,ribbons,tone):
     e.part(e.k.obj(name,mesh,e.mat(tone)),label)
 
 
-def sawn_plank(e,layer,cargo):
+def sawn_plank(e,layer,cargo,truck=False):
     # Broader, shorter sample cuts make the grain visible on a small icon.
     width,length,height=(.148,1.899,.04) if cargo else (.45,1.80,.155)
     a,b=width/2,length/2-(0 if cargo else .06*layer)
@@ -156,6 +156,10 @@ def sawn_plank(e,layer,cargo):
         if abs(face.normal.y)>.99: face.material_index=2
         elif abs(face.normal.x)>.99 or face.normal.z<0: face.material_index=1
         elif face.normal.z<.98: face.material_index=3
+    if truck:
+        # Keep each course readable from the end, even when stacked tightly.
+        for sign in (-1,1):
+            e.block('saw_line',(0,sign*(b+.00015),.002),(.14,.00025,.004),'pine_shadow',label)
     if not cargo:
         e.block('cut_highlight',(x,y-b-.001,z+height-.012),(width-.012,.002,.015),'cream',label)
         e.block('planed_edge',(x+a-.019,y,z+height+.0004),(.017,length-.12*layer,.0008),'cream',label)
@@ -163,9 +167,9 @@ def sawn_plank(e,layer,cargo):
     for end in (-1,1):
         curves=[]
         origin=-.90 if layer==0 else .90
-        for j in range(6):
+        for j in (range(1,6,2) if truck else range(6)):
             ribbon=[]
-            steps=6 if cargo else 18
+            steps=3 if truck else (6 if cargo else 18)
             radius=.21+.286*j
             # Clip the rings to the board height. Stop the small arcs at the pith.
             start=math.asin(.080/radius)
@@ -184,18 +188,18 @@ def sawn_plank(e,layer,cargo):
         stripes=[]
         for j in range(2):
             stripe=[]
-            steps=9 if cargo else 26
+            steps=3 if truck else (9 if cargo else 26)
             for i in range(steps+1):
                 t=i/steps
                 h=.33+j*.35+.063*sin(8*t+layer+j)+.031*sin(t*17+layer*2)
                 stripe.append([point(side*(a+.0003),b*(t*1.96-.98),height*(h+d)) for d in (-.052,.052)])
             stripes.append(stripe[::-1] if side==1 else stripe)
         plank_marks(e,label,'edge_grain',stripes,'pine_shadow')
-    if layer!=2: return
+    if layer!=2 and not truck: return
     # Grain bends around a single brown knot.
     lines=[]
-    steps=18 if cargo else 60
-    for j in range(4):
+    steps=8 if truck else (18 if cargo else 60)
+    for j in (range(1,3) if truck else range(4)):
         line=[]
         for i in range(steps+1):
             t=i/steps
@@ -206,6 +210,7 @@ def sawn_plank(e,layer,cargo):
             line.append([point((u+d)*a,(t*1.996-.998)*b,height+.0003) for d in (-vein,vein)])
         lines.append(line)
     plank_marks(e,label,'grain',lines,'pine_ring')
+    if truck: return
     for i,(radius,tone) in enumerate([(.232,'pine_ring'),(.115,'pine_shadow')]):
         e.loft('knot',[[point((cos(t)*radius+.12)*a,(.32+sin(t)*radius*.37)*b,h)
                        for t in (tau*j/20 for j in range(20))]
@@ -227,3 +232,10 @@ def build_sawn_lumber():
     info=e.finish('Three sawn boards with exposed end grain and a knot')
     info['stipple']['groups'][0]['labels']=[]
     return info
+
+
+def build_lumber_plank():
+    # Each truck shares one board mesh. The lashings follow the loaded height.
+    e=Machine('lumber_plank',32,18)
+    sawn_plank(e,0,True,truck=True)
+    return e.finish('Single 1.90 m sawn board for stacked loads')
