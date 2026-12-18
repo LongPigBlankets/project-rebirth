@@ -43,7 +43,7 @@ static func capacity(cart: Dictionary) -> int:
 	match cart.get("vehicle_kind"):
 		"wheelbarrow": return 6
 		"pickup": return 60
-		"lorry": return 200
+		"lorry": return 1000
 		_: return 20
 
 static func hand_pushed(cart: Dictionary) -> bool:

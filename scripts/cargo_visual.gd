@@ -305,8 +305,11 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 	var bed: Dictionary = BEDS[kind]
 	var plan := load_plan(cargo,bed.rows*bed.columns,Carts.capacity(cart))
 	var boards:=int(Inventory.quantity(cargo,"printed_circuit_board"))
-	if same_bed and node.get_meta("cargo_plan",[]) == plan and node.get_meta("board_count",0)==boards: return
-	node.set_meta("board_count",boards)
+	# These two loads show individual units, even within the same quarter.
+	var transformers:=int(Inventory.quantity(cargo,"transformer"))
+	var exact_counts:=Vector2i(boards,transformers)
+	if same_bed and node.get_meta("cargo_plan",[]) == plan and node.get_meta("exact_counts",Vector2i.ZERO)==exact_counts: return
+	node.set_meta("exact_counts",exact_counts)
 	node.set_meta("cargo_plan",plan)
 	var old := node.get_node_or_null("Cargo")
 	if old != null:
@@ -339,7 +342,7 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 			item.position=Vector3(centre.x,bed.floor,centre.y)
 			Electrical.arrange(item.get_child(0),first,spaces[i].size,hash([first,vehicle_id,i]))
 			if first=="printed_circuit_board":
-				var limit:=Electrical.BOARD_STACK
+				var limit:int=Electrical.BOARD_STACK[kind]
 				Electrical.stack_boards(item.get_child(0),mini(limit,boards-i*limit))
 			load_root.add_child(item)
 		return

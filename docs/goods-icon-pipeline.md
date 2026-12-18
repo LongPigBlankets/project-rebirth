@@ -125,12 +125,14 @@ the brightest enamel and uses a lighter green solder mask for daylight and shado
 The vehicle ID or ground cell seeds the arrangement. A fuller load adds pieces in
 new spaces without moving the earlier ones. The four fill steps represent the share
 of capacity in use, so the number of visible pieces depends on the size of the good.
-Pickups and lorries use world scale. A transformer spans 1.65 m, lengthwise on a
-pickup and crosswise on a lorry. Electrical components and batteries use the
+The pickup carries one 1.65 m transformer lengthwise at world scale. On a lorry
+the model scales to fit two across in ten rows, showing every unit loaded.
+Electrical components and batteries use the
 shared closed timber crate and its printed posters at all three detail levels.
 Each board is a separate instance with small offsets between layers.
 A pickup holds 120 circuit boards in four rows of three stacks, ten boards high.
-A lorry holds 400 in forty stacks of ten. Hands and small vehicles scale down eligible bulky items to fit.
+A lorry holds 2,000 boards in twenty rows of five stacks, twenty boards high.
+Hands and small vehicles scale down eligible bulky items to fit.
 Keep each movable piece's base at its pivot and check clearance against the
 pickup wheel arches when changing dimensions.
 
@@ -158,7 +160,7 @@ Capacity is measured in weight units. Each good has a positive `weight` per
 inventory unit, defaulting to 1 in the goods schema. Circuit boards weigh 0.5 each and
 transformers weigh 50 each.
 A pickup has 60 weight units of capacity and can carry one transformer. A lorry
-has 200 and can carry four. Both accept one good per load across grades. Motorised
+has 1,000 and can carry twenty. Both accept one good per load across grades. Motorised
 carts hold 20 weight units, wheelbarrows hold 6 and settlers hold 2. Inventory,
 salvage and repair bills still count items. Existing overweight vehicles can unload
 their cargo and cannot add to it while overweight.

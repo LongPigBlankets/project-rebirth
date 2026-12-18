@@ -239,8 +239,8 @@ func check_vehicles(w:WorldState) -> void:
 			app.view.people_nodes[s.id].rotation.y=PI+0.65
 			break
 	w.Carts.load_cargo(pickup,"scrap",60)
-	w.Carts.load_cargo(lorry,"scrap@2",40)
-	w.Carts.load_cargo(lorry,"scrap",60)
+	w.Carts.load_cargo(lorry,"scrap@2",200)
+	w.Carts.load_cargo(lorry,"scrap",300)
 	sync_cargo()
 	var vehicles:Dictionary=app.view.frontier_view.cart_nodes
 	var small:Node3D=vehicles[pickup.id]

@@ -42,17 +42,17 @@ func check_cargo_rules() -> void:
 		truck.cargo={"wire":1,"wood":1}
 		expect(w.Carts.load_cargo(truck,"wood",2)==0 and w.Carts.count(truck)==2,"Preserve legacy mixed loads for unloading")
 		truck.cargo={"wire":0}
-		var limit:=60 if kind=="pickup" else 200
-		expect(w.Carts.capacity(truck)==limit and w.Carts.load_cargo(truck,"wood",250)==limit,"Fill "+kind+" to its limit despite zero balances")
+		var limit:=60 if kind=="pickup" else 1000
+		expect(w.Carts.capacity(truck)==limit and w.Carts.load_cargo(truck,"wood",limit+1)==limit,"Fill "+kind+" to its limit despite zero balances")
 		expect(w.Carts.load_cargo(truck,"wood",1)==0,"No overfill on "+kind)
 		truck.cargo.clear()
-		var maximum:=1 if kind=="pickup" else 4
+		var maximum:=1 if kind=="pickup" else 20
 		expect(w.Carts.load_cargo(truck,"transformer",1)==1,"First transformer")
-		expect(w.Carts.load_cargo(truck,"transformer@2",9)==maximum-1,kind+" shares the weight limit across grades")
+		expect(w.Carts.load_cargo(truck,"transformer@2",maximum)==maximum-1,kind+" shares the weight limit across grades")
 		expect(w.Carts.count(truck)==maximum and w.Carts.weight(truck)==50*maximum and w.Carts.full(truck),"Full transformer load on "+kind)
 		expect(w.Carts.load_cargo(truck,"transformer",1)==0,"No part units above weight limit")
 		truck.cargo.clear()
-		var boards:=120 if kind=="pickup" else 400
+		var boards:=120 if kind=="pickup" else 2000
 		expect(w.Carts.load_cargo(truck,"printed_circuit_board",1)==1 and w.Carts.weight(truck)==0.5,"Half a weight unit for one circuit board")
 		expect(w.Carts.load_cargo(truck,"printed_circuit_board@2",boards)==boards-1,kind+" shares board capacity across grades")
 		expect(w.Carts.full(truck) and w.Carts.weight(truck)==limit and w.Carts.load_cargo(truck,"printed_circuit_board",1)==0,"No extra board on a full "+kind)
@@ -144,11 +144,11 @@ func _init() -> void:
 	expect(spawn.ok and session.snapshot.frontier.carts.size() == 2, "Terminal spawns a lorry in the settlement")
 	if spawn.ok:
 		var lorry: Dictionary = session.snapshot.frontier.carts.back()
-		expect(loaded.Carts.load_cargo(loaded.frontier.carts.back(),"wire",200)==200,"Load a full lorry")
+		expect(loaded.Carts.load_cargo(loaded.frontier.carts.back(),"wire",1000)==1000,"Load a full lorry")
 		var save_path := "/private/tmp/rebirth-lorry-%d.json" % OS.get_process_id()
 		expect(lorry.vehicle_kind == "lorry" and session.save_to(save_path) == OK and session.load_from(save_path), "Lorry can be saved and loaded")
 		lorry = session.snapshot.frontier.carts.back()
-		expect(lorry.cargo=={"wire":200},"All 200 units survive save and reload")
+		expect(lorry.cargo=={"wire":1000},"All 1000 units survive save and reload")
 		expect(lorry.vehicle_kind == "lorry" and w.Carts.display_name(lorry) == "Lorry", "Lorry keeps its model kind after a save round trip")
 		if FileAccess.file_exists(save_path): DirAccess.remove_absolute(save_path)
 	print("BUILD_TIME_TRUCKS_TEST: %d checks, %d failures"%[checks,failures]); quit(1 if failures else 0)

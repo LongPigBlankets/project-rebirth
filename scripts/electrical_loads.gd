@@ -1,16 +1,16 @@
 extends RefCounted
-## Bed layouts at full load. Each cell holds one asset, sometimes several loose
-## pieces. A compact scale is also kept for legacy heavy loads on small carts.
+## Bed layouts at full load. Each cell holds one asset or a stack of boards.
+## A compact scale is also kept for legacy heavy loads on small carts.
 # Columns × rows on a pickup, then on a lorry.
 const LAYOUT := {
 	"chips": Vector4i(4,9,8,25),
-	"printed_circuit_board": Vector4i(3,4,4,10),
+	"printed_circuit_board": Vector4i(3,4,5,20),
 	"lighting": Vector4i(2,4,4,22),
 	"motor": Vector4i(2,2,4,13),
 	"computers": Vector4i(1,4,3,15),
-	"transformer": Vector4i(1,1,1,4),
+	"transformer": Vector4i(1,1,2,10),
 }
-const BOARD_STACK := 10
+const BOARD_STACK := {"pickup":10, "lorry":20}
 const CARRY := {"motor":0.61, "computers":0.69, "transformer":0.31}
 const GROUND := {
 	"chips":0.26, "printed_circuit_board":0.37,
@@ -27,8 +27,8 @@ static func truck_spaces(good:String,kind:String,quarter:int,units:int) -> Array
 	var depth:=(2.04 if pickup else 11.44)/rows
 	var spaces:Array[Rect2]=[]
 	var count:=roundi(columns*rows*quarter/4.0)
-	if good=="transformer": count=mini(units,rows)
-	if good=="printed_circuit_board": count=mini(ceili(float(units)/BOARD_STACK),rows*columns)
+	if good=="transformer": count=mini(units,rows*columns)
+	if good=="printed_circuit_board": count=mini(ceili(float(units)/BOARD_STACK[kind]),rows*columns)
 	for i in count:
 		var z:float=(0.38 if pickup else -3.56)+floori(float(i)/columns)*depth
 		var width:=2.24
@@ -97,8 +97,12 @@ static func arrange(model:Node3D,good:String,space:Vector2,seed_value:int) -> vo
 			_place(model.get_node("Tower"),side[0],rng)
 			_place(model.get_node("Mouse"),side[1],rng)
 		"transformer":
-			# Lengthwise between the pickup arches, transverse on the flatbed.
-			model.rotation.y=PI/2 if space.x<model.get_child(0).get_aabb().size.x else 0.0
+			# Keep the pickup at full scale. Fit the longer side along the deck
+			# when the lorry holds two units abreast.
+			var length:float=model.get_child(0).get_aabb().size.x
+			if space.x<length:
+				model.rotation.y=PI/2
+				model.scale*=minf(1.0,(space.y-0.02)/length)
 		"printed_circuit_board":
 			_place(model.get_child(0),area.grow(-.02),rng)
 		_:

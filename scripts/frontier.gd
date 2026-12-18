@@ -494,7 +494,7 @@ func restore(value: Variant) -> void:
 		var cargo: Dictionary={}
 		# Restore by weight, preserving heavy loads allowed under old unit limits.
 		var capacity:=Carts.capacity(entry)
-		var legacy_limit:=50 if entry.get("vehicle_kind","cart")=="cart" else capacity
+		var legacy_limit:int={"cart":50,"lorry":200}.get(entry.get("vehicle_kind","cart"),capacity)
 		var free_weight:=float(capacity)
 		if Carts.count(entry)<=legacy_limit:
 			free_weight=maxf(free_weight,Carts.weight(entry))

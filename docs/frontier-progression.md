@@ -107,7 +107,7 @@ load the first available good and collect more of it from other sections. A full
 automatically seeks Storage. **Unload at Storage** sends a partial load. The driver
 returns to the loading bay, ready for another order.
 
-Hauling all 2,000 units takes 42 pickup trips or 21 lorry trips. Stock is deducted only on transfer. The empty shell
+Hauling all 2,000 units takes 42 pickup trips or 16 lorry trips. Stock is deducted only on transfer. The empty shell
 remains after all four sections are cleared. An industrial engine is distinct from
 the garage car engine used in the research chain.
 
@@ -127,7 +127,7 @@ settler and choose a specific good, or fill a vehicle from surveyed sections.
 
 The loading lane runs south from tile (91, −3). Send a staffed vehicle via
 the mill inspector to collect motors, compressors, transformers and engines.
-Hauling all 4,000 units takes 75 pickup trips or 30 lorry trips.
+Hauling all 4,000 units takes 76 pickup trips or 18 lorry trips.
 The cloth rolls, drive trays, looms and cable reels disappear in stages.
 Partial quantities, surveys and the cleared state persist when you save.
 
@@ -147,7 +147,7 @@ Use **Fill from surveyed sections** to collect one good across all surveyed sect
 | Electrical room | 102, −23 | 1,500 wire and 500 electrical components |
 | Dispatch dock | 102, −18 | 800 kg alkali, 900 kg industrial salt and 300 kg pigment |
 
-Hauling all 20,000 units takes 338 pickup trips or 105 lorry trips. Stale diesel goes into
+Hauling all 20,000 units takes 338 pickup trips or 25 lorry trips. Stale diesel goes into
 Storage as grade 1 diesel. Vehicles still consume Fuels. The normal and
 heavily damaged ruins share their remaining stock. The shelled foundation
 yields only bricks, up to 36 per section. Emptying the last section clears
@@ -181,7 +181,7 @@ enters storage as grade 1 diesel.
 | Fuel tank farm | Pump shed | 68, 5 | 500 L lubricant |
 
 The three sites hold 2,000, 4,000 and 8,000 cargo units respectively.
-Clearing these sites takes 36, 69 and 134 pickup trips respectively, or 12, 21 and 41 lorry trips.
+Clearing these sites takes 36, 69 and 134 pickup trips respectively, or 5, 6 and 9 lorry trips.
 
 The original and heavily damaged versions share the remaining inventory.
 Visible stock shrinks as you load it. Shelled foundations yield only bricks,
@@ -264,13 +264,13 @@ cart and return the same driver afterwards.
 
 A settler carries 2 units by hand. Build a **Wheelbarrow** in either workshop
 with 3 wood and 4 hours of work, or use `spawn wheelbarrow` near a tent or bridge.
-Assign a settler and send it to a worksite. Its tray holds 6 units, including
+Assign a settler and send it to a worksite. Its tray holds 6 weight units, including
 mixed goods. The settler pushes it at loaded walking pace without fuel. It takes
 one pedestrian space on bridges and uses the same loading and Storage orders as
 the motorised cart.
 
 Motor vehicle driving speed is 0.30m/game-second (five times normal unencumbered speed), subject
-to the usual starvation penalty. A motorised cart holds 20 units, a pickup holds 60 and a lorry holds 200. Pickups and lorries carry
+to the usual starvation penalty. A motorised cart holds 20 weight units, a pickup holds 60 and a lorry holds 1,000. Pickups and lorries carry
 one good at a time. Grades of the same good can travel together. Unload before
 switching goods. Motorised carts can still carry mixed loads. Workers within 12m
 prefer a compatible vehicle waiting at its assigned site over Storage. A full
