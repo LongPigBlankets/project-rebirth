@@ -4,6 +4,9 @@ const FreightCrate := preload("res://scripts/freight_crate.gd")
 const BOXED := ["medicine","electrical_components","battery"]
 # Only goods with an authored in-world model belong here. Never infer cargo from a UI texture.
 const MODELS := {
+	"hydraulic_equipment": preload("res://assets/goods/props/loose_hydraulic_equipment.glb"),
+	"engine": preload("res://assets/goods/props/loose_engine.glb"),
+	"compressor": preload("res://assets/goods/props/loose_compressor.glb"),
 	"printed_circuit_board": preload("res://assets/goods/props/loose_printed_circuit_board.glb"),
 	"transformer": preload("res://assets/goods/props/loose_transformer.glb"),
 	"chips": preload("res://assets/goods/props/loose_chips.glb"),
@@ -112,6 +115,7 @@ const SLAG_LOADS := [
 const Electrical := preload("res://scripts/electrical_loads.gd")
 const Freight := preload("res://scripts/goods_loads.gd")
 const Inventory := preload("res://scripts/graded_inventory.gd")
+const Machinery := preload("res://scripts/machinery_loads.gd")
 const Carts := preload("res://scripts/cart_logistics.gd")
 
 # Rows start at the cab and run along local +Z. Measured after the vehicle
@@ -161,6 +165,7 @@ static func create(good: String,grade: int = 1,compact: bool = true) -> Node3D:
 		var model := scene.instantiate() as Node3D
 		# The source slag heap covers an entire pickup bed.
 		if good == "slag": model.scale = Vector3.ONE*0.225
+		elif compact and good in Machinery.COMPACT: model.scale *= Machinery.COMPACT[good]
 		elif compact and good in Electrical.CARRY: model.scale *= Electrical.CARRY[good]
 		elif good in Freight.SHAPES: model.scale *= Freight.CARRY_SCALE[Freight.SHAPES[good]]
 		item.add_child(model)
@@ -214,11 +219,13 @@ static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void
 	if good=="leather":
 		var back := -0.35 if count==3 else 0.0
 		spots = [Vector3(-0.37,0,back),Vector3(0.37,0,back),Vector3(0,0,0.35)]
-	# At world scale two transformers just fit on a two-metre tile.
-	if good=="transformer":
+	# Two large units fit on a two-metre ground tile.
+	if good=="transformer" or good in Machinery.PICKUP:
 		for i in mini(2,amount):
 			var unit:=create(good,grade,false)
-			unit.position.z=0.0 if amount==1 else (i-0.5)*0.995
+			var offset:=0.0 if amount==1 else (i-0.5)*0.995
+			if good=="hydraulic_equipment": unit.position.x=offset
+			else: unit.position.z=offset
 			parent.add_child(unit)
 		return
 	var electrical := good in Electrical.LAYOUT
@@ -305,9 +312,9 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 	var bed: Dictionary = BEDS[kind]
 	var plan := load_plan(cargo,bed.rows*bed.columns,Carts.capacity(cart))
 	var boards:=int(Inventory.quantity(cargo,"printed_circuit_board"))
-	# These two loads show individual units, even within the same quarter.
-	var transformers:=int(Inventory.quantity(cargo,"transformer"))
-	var exact_counts:=Vector2i(boards,transformers)
+	# Individual machines and boards can change within a quarter-load step.
+	var machinery:=not plan.is_empty() and plan[0] in Machinery.PICKUP
+	var exact_counts:=Vector2i(boards,Carts.count(cart) if machinery else int(Inventory.quantity(cargo,"transformer")))
 	if same_bed and node.get_meta("cargo_plan",[]) == plan and node.get_meta("exact_counts",Vector2i.ZERO)==exact_counts: return
 	node.set_meta("exact_counts",exact_counts)
 	node.set_meta("cargo_plan",plan)
@@ -328,6 +335,15 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 		load_root.add_child(heap)
 		return
 	var first := Inventory.good(plan[0])
+	if machinery and Carts.single_good(cart) and plan.all(func(id): return id==first):
+		var units:=mini(int(Inventory.quantity(cargo,first)),Machinery.limit(first,kind))
+		for i in units:
+			var slot:=Machinery.slot(first,kind,i)
+			var item:=create(first,1,false)
+			item.position=Vector3(slot.x,bed.floor,slot.y)
+			item.rotation.y=slot.z
+			load_root.add_child(item)
+		return
 	if kind in ["pickup","lorry"] and first in Freight.SHAPES and plan.all(func(id): return Inventory.good(id)==first):
 		Freight.load_truck(load_root,kind,bed,first,MODELS[first],plan)
 		return

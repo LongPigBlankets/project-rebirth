@@ -37,6 +37,7 @@ func run() -> void:
 	check_freight()
 	check_containers()
 	check_electrical()
+	check_machinery()
 	check_leather()
 	for good in ["bottles","blunt_weapons"]+Cargo.Electrical.LAYOUT.keys():
 		var ground:=Node3D.new()
@@ -236,6 +237,55 @@ func check_freight() -> void:
 			expect(bottles[i].scene_file_path==Cargo.Freight.air(grade,i).resource_path,"Air gas grade %d"%grade)
 	gas.free()
 
+func check_machinery() -> void:
+	# Expected pickup/lorry capacities and full-size footprint in metres.
+	var loads:={"compressor":[2,32,Vector2(1.162,.718)],"engine":[2,24,Vector2(1.12,.958)],
+		"hydraulic_equipment":[3,32,Vector2(.699,1.20)]}
+	for good in loads:
+		var ground:=Node3D.new()
+		Cargo.pile(ground,good,12)
+		expect(ground.get_child_count()==2,good+" ground units")
+		check_machines(ground,good,loads[good][2],Rect2(-1,-1,2,2),0.0)
+		ground.free()
+		for kind in ["pickup","lorry"]:
+			var vehicle:=Node3D.new()
+			var cart:={"vehicle_kind":kind,"cargo":{}}
+			var limit:int=loads[good][0 if kind=="pickup" else 1]
+			var deck:=Rect2(-.8,.329,1.6,2.135) if kind=="pickup" else Rect2(-1.223,-3.613,2.446,11.639)
+			expect(Cargo.Carts.room_for(cart,good)==limit,kind+" fits "+good)
+			expect(Cargo.Carts.load_cargo(cart,good,1)==1,"Load first "+good)
+			Cargo.update_vehicle(vehicle,cart)
+			expect(vehicle.get_node("Cargo").get_child_count()==1,"One visible "+good)
+			expect(Cargo.Carts.load_cargo(cart,good+"@2",1001)==limit-1,"Shared space across grades")
+			expect(Cargo.Carts.full(cart) and Cargo.Carts.deck_full(cart),"Full bed of "+good)
+			expect(Cargo.Carts.load_cargo(cart,good,1)==0,"Cannot overfill "+good)
+			Cargo.update_vehicle(vehicle,cart)
+			var cargo:=vehicle.get_node("Cargo")
+			expect(cargo.get_child_count()==limit,kind+" shows each "+good)
+			check_machines(cargo,good,loads[good][2],deck,Cargo.BEDS[kind].floor)
+			cart.cargo[good]+=1 # Previously saved overweight or oversized load.
+			Cargo.update_vehicle(vehicle,cart)
+			expect(Cargo.Carts.count(cart)==limit+1 and vehicle.get_node("Cargo").get_child_count()==limit,"Preserve old inventory without overhang")
+			cart.cargo.clear()
+			Cargo.update_vehicle(vehicle,cart)
+			expect(not vehicle.has_node("Cargo") and Cargo.Carts.room_for(cart,good)==limit,"Empty bed after unloading")
+			vehicle.free()
+
+func check_machines(parent:Node,good:String,size:Vector2,deck:Rect2,floor_y:float) -> void:
+	var occupied:Array[Rect2]=[]
+	for item in parent.get_children():
+		var model:Node3D=item.get_child(0)
+		var mesh:MeshInstance3D=model.get_child(0)
+		var pose:Transform3D=item.transform*model.transform*mesh.transform
+		var box:=pose*mesh.get_aabb()
+		var footprint:=Rect2(box.position.x,box.position.z,box.size.x,box.size.z)
+		expect(pose.basis.get_scale().is_equal_approx(Vector3.ONE),good+" unchanged scale")
+		expect(footprint.size.distance_to(size)<.002 or footprint.size.distance_to(Vector2(size.y,size.x))<.002,good+" full dimensions")
+		expect(deck.encloses(footprint) and absf(box.position.y-floor_y)<.001,good+" sits inside deck")
+		for other in occupied:
+			expect(not other.intersects(footprint),good+" clear of neighbours")
+		occupied.append(footprint)
+
 func check_electrical() -> void:
 	var sizes:={"transformer":1.65,"chips":0.145,"printed_circuit_board":0.265,"motor":0.74,"computers":0.70}
 	for good in sizes:
@@ -286,6 +336,8 @@ func check_electrical() -> void:
 						var t:Transform3D=item.transform*model.transform*part.transform
 						var box:AABB=t*part.get_aabb()
 						var rect:=Rect2(box.position.x,box.position.z,box.size.x,box.size.z)
+						if good=="motor":
+							expect(t.basis.z.normalized().z<-.9,kind+" motor shafts run lengthwise toward the cab")
 						if good=="transformer":
 							expect(t.basis.get_scale().is_equal_approx(Vector3.ONE),kind+" retains full transformer scale")
 							if kind=="lorry":

@@ -31,6 +31,9 @@ SCENES = {'bottles': 'small_containers.blend', 'blunt_weapons': 'blunt_weapons.b
 ELECTRICAL = {'chips': .145, 'printed_circuit_board': .265, 'electrical_components': .36,
               'battery': .316, 'lighting': .417, 'motor': .74, 'computers': .70,
               'transformer': 1.65}
+# Oversize salvage, keyed separately from the compact handheld exports.
+MACHINERY = {'compressor': 1.162, 'engine': 1.12, 'hydraulic_equipment': 1.20}
+WORLD_SIZES = {**ELECTRICAL, **MACHINERY}
 BOTTLES = ['diesel', 'bottled_water', 'milk', 'vinegar', 'vegetable_oil', 'carbonated_beverage',
            'beer', 'wine', 'ultrapure_water', 'kerosene', 'solvent']
 
@@ -80,7 +83,13 @@ def build_part(good):
                 colors[0] = rgb('208d60')
             elif obj.name.startswith('trace'):
                 colors[0] = rgb('c7e876')
-        if good in ELECTRICAL:
+        elif good == 'motor':
+            # Keep the narrow green ribs legible in the shadow of the cab.
+            if obj.name.startswith(('stator','bracket')):
+                colors[0] = rgb('2d6944')
+            elif obj.name.startswith(('fin','front_plate','junction','foot')):
+                colors[0] = rgb('508857')
+        if good in WORLD_SIZES:
             # Preserve hue but leave headroom on pale enamel in direct sunlight.
             colors = [tuple(v*min(1.0, .66/max(.001,max(c[:3]))) for v in c) for c in colors]
             paint(mesh, [colors[f.material_index] for f in mesh.polygons], gain=1.0)
@@ -222,8 +231,8 @@ def export(good,objects):
     centre.z = lo.z
     dims = hi-lo
     factor = min(0.515/dims.x,0.48/dims.y,0.46/dims.z)
-    if good in ELECTRICAL:
-        factor = ELECTRICAL[good]/max(dims.x,dims.y)
+    if good in WORLD_SIZES:
+        factor = WORLD_SIZES[good]/max(dims.x,dims.y)
     elif good == 'bottles':
         factor *= 0.7
     mat = bpy.data.materials.new(good)
@@ -253,6 +262,6 @@ def export(good,objects):
     bpy.ops.export_scene.gltf(filepath=str(args.out/('loose_'+good+'.glb')),
                               use_selection=True,export_format='GLB',export_extras=False)
 
-for good in args.goods or ['leather',*SCENES,*sorted(PARTS),*BOTTLES,*ELECTRICAL]:
+for good in args.goods or ['leather',*SCENES,*sorted(PARTS),*BOTTLES,*WORLD_SIZES]:
     print('BUILD',good,flush=True)
     export(good, build_scene(good) if good in SCENES or good=="leather" else build_part(good))

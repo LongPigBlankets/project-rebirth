@@ -118,7 +118,9 @@ models. The editable Blender scenes, 2048 px masters and metrics live in
 The `ELECTRICAL` table in `export_loose.py` sets the longest horizontal dimension in
 metres before scattering. Each processor is roughly 7–8 cm across. The pair occupies
 14.5 cm in its handheld pose. A board is 26.5 cm long, a motor is 74 cm long and
-the desktop set spans 70 cm. The exporter preserves the electrical midtones, limits
+the desktop set spans 70 cm. The motor uses dark green fins and silver end plates.
+Its drive shaft faces the cab, perpendicular to the larger teal compressor.
+The exporter preserves the electrical midtones, limits
 the brightest enamel and uses a lighter green solder mask for daylight and shadow.
 
 `scripts/electrical_loads.gd` places the individual pieces by their rotated bounds.
@@ -155,6 +157,29 @@ Install each 512 px PNG in `assets/goods/`. Copy the scene, `_super.png` and `_m
 to the kit folder as `<good>.blend`, `<good>_2048.png` and `<good>_icon_metrics.json`.
 Run `godot --headless --import`, then run the freight crate and installed icon tests.
 
+### Industrial machinery
+
+Use the electrical rebuild steps above with `set -- compressor engine hydraulic_equipment`.
+The kit in `tools/goods_icons/goods/machinery.py` shares castings between icon and cargo.
+Only the icon includes the hand bellows. For transport the hydraulic ram sits on stands
+beside the pump with enough clearance for the pickup wheel arches.
+
+The compressor and engine follow the ruined machine shop's scale. The hydraulic set
+uses an assumed 1.20 m overall length. Dimensions below are the exported models before
+rotation, measured in metres. Ground units and truck cargo retain this scale.
+
+| Good | Width × depth × height | Pickup | Lorry |
+| --- | --- | --- | --- |
+| Compressor | 1.162 × 0.718 × 0.976 | 2 | 2 × 16 |
+| Engine | 1.120 × 0.958 × 1.028 | 2 | 2 × 12 |
+| Hydraulic equipment | 0.699 × 1.200 × 0.402 | 3 transverse | 2 × 16 transverse |
+
+`scripts/machinery_loads.gd` defines the single-layer slots used for both bed limits and
+rendering. Each machine occupies one slot across all grades. Older loads keep any excess
+in inventory until unloaded. Handheld and small cart models use the compact representation.
+Run `godot --headless --script res://tests/freight_crate_test.gd` to check dimensions,
+deck edges, spacing, counts and unloading after changing an export or layout.
+
 ### Cargo capacity
 
 Standard loose loads fill pickups (2 × 4), flatbed lorries (4 × 22) and carts (2 × 2) from the cab back.
@@ -167,7 +192,7 @@ Both accept one good per load across grades. Motorised
 carts hold 20 weight units, wheelbarrows hold 6 and settlers hold 2. Inventory,
 salvage and repair bills still count items. Existing overweight vehicles can unload
 their cargo and cannot add to it while overweight.
-The visible share rounds to the nearest quarter of the live cargo capacity, with a minimum of one
+For standard loads the visible share rounds to the nearest quarter of the live cargo capacity, with a minimum of one
 quarter for a nonempty supported load. Grades share a model except for Diesel and Air Gas. The display leaves item counts and
 vehicle capacities unchanged.
 

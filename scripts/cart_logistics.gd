@@ -1,5 +1,6 @@
 extends RefCounted
 ## A cart keeps its cargo and assignment while its linked driver meets needs.
+const Machinery := preload("res://scripts/machinery_loads.gd")
 const Inventory := preload("res://scripts/graded_inventory.gd")
 # Full-size transformers stand upright in a single layer on the flatbed.
 const LORRY_TRANSFORMERS := Vector2i(2,7)
@@ -33,10 +34,18 @@ static func room_for(cart: Dictionary,good: String) -> int:
 	var room:=Definitions.units_that_fit(good,capacity(cart)-weight(cart))
 	if good=="transformer" and cart.get("vehicle_kind")=="lorry":
 		room=mini(room,maxi(0,TRANSFORMER_LIMIT-count(cart)))
+	elif good in Machinery.PICKUP and single_good(cart):
+		room=mini(room,maxi(0,Machinery.limit(good,cart.vehicle_kind)-count(cart)))
 	return room
 
 static func deck_full(cart: Dictionary) -> bool:
-	return cart.get("vehicle_kind")=="lorry" and Inventory.quantity(cart.cargo,"transformer")>=TRANSFORMER_LIMIT
+	if not single_good(cart): return false
+	for token in cart.cargo:
+		if cart.cargo[token]<=0: continue
+		var good:=Inventory.good(token)
+		if good in Machinery.PICKUP:
+			return Inventory.quantity(cart.cargo,good)>=Machinery.limit(good,cart.vehicle_kind)
+	return cart.vehicle_kind=="lorry" and Inventory.quantity(cart.cargo,"transformer")>=TRANSFORMER_LIMIT
 
 static func full(cart: Dictionary) -> bool:
 	# A single-good truck can run out of deck space or lack room for another

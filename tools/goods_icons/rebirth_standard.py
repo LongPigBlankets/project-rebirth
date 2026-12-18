@@ -146,6 +146,7 @@ RB_PALETTE = {
     # apart at 60 px.
     'enamel_yellow': {'ramp': ((206, 140, 8), (252, 188, 10), (255, 222, 120)), 'gloss': True},
     'enamel_brown':  {'ramp': ((84, 46, 26), (122, 70, 38), (182, 128, 88)), 'gloss': True},
+    'enamel_forest': {'ramp': ((20, 59, 39), (42, 97, 58), (94, 144, 100)), 'gloss': True},
     'enamel_green':  {'ramp': ((50, 104, 34), (82, 148, 46), (158, 206, 112)), 'gloss': True},
     'enamel_blue':   {'ramp': ((10, 88, 148), (20, 126, 194), (116, 190, 232)), 'gloss': True},
     'enamel_orange': {'ramp': ((180, 76, 14), (236, 112, 26), (252, 178, 112)), 'gloss': True},

@@ -9,7 +9,7 @@
     "foot.002",
     "foot.003"
   ],
-  "topology": "Finned induction motor with steel drive shaft, terminal box and four feet",
+  "topology": "Dark green finned induction motor with silver fan shroud, steel drive shaft, terminal box and four feet",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -63,7 +63,7 @@
   "camera_degrees": [
     66.00000183661733,
     0.0,
-    37.999999919081475
+    -37.999999919081475
   ],
   "validation": [
     "bbox world 1.42 x 2.16 x 1.62"
@@ -109,7 +109,7 @@
   "frame": {
     "span": 2.215,
     "target": [
-      0.065,
+      -0.065,
       0.02,
       0.737
     ]

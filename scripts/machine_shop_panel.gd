@@ -210,7 +210,7 @@ func refresh() -> void:
 						var good:String=ui.state.Inventory.good(token)
 						vehicle_status.text+=" · "+(Definitions.GOODS[good].name if ui.state.Carts.compatible(cart,good) else "Mixed · unload first")
 						break
-		if ui.state.Carts.deck_full(cart): vehicle_status.text+=" · Flatbed full"
+		if ui.state.Carts.deck_full(cart): vehicle_status.text+=" · Cargo bed full"
 		if not parked and not ui.state.Carts.hand_pushed(cart) and float(cart.fuel_metres)<=0: vehicle_status.text += "\nCheck fuel before departure."
 	dispatch.disabled = not staffed or parked or cart.mode=="unload"
 	unload.disabled = not staffed or weight==0 or cart.mode=="unload"
@@ -235,7 +235,7 @@ func refresh() -> void:
 	load_one.disabled = not parked or room==0 or stock[item]==0
 	load_one.tooltip_text="" if matches else ui.state.Carts.UNLOAD_FIRST
 	if matches and room==0:
-		load_one.tooltip_text="No space left on the flatbed." if ui.state.Carts.deck_full(cart) else "Not enough carrying capacity for this item."
+		load_one.tooltip_text="No space left on the cargo bed." if ui.state.Carts.deck_full(cart) else "Not enough carrying capacity for this item."
 	fill.text="Fill from surveyed sections"
 	if site.has("wreck"): fill.text="Load next good" if single else "Load all salvage"
 	fill.tooltip_text="Load one good across surveyed sections. Unload before changing goods." if single else ""

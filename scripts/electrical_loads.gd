@@ -52,15 +52,14 @@ static func truck_spaces(good:String,kind:String,quarter:int,units:int) -> Array
 
 # Choose a heading and place the actual rotated mesh anywhere inside its allotted
 # area. Fall back to an axis-aligned turn for close fits. Keep the base on the deck.
-static func _place(part:MeshInstance3D,area:Rect2,rng:RandomNumberGenerator,tip:bool=false) -> void:
+static func _place(part:MeshInstance3D,area:Rect2,rng:RandomNumberGenerator,tip:bool=false,lengthwise:bool=false) -> void:
 	var bounds:=part.get_aabb()
-	var turn:=rng.randi_range(0,3)
+	var turn:=2 if lengthwise else rng.randi_range(0,3)
 	var jitter:=rng.randf_range(-PI/4,PI/4)
 	for attempt in 16:
-		# Try both axes before narrowing the angle. Long motors need only a
-		# few degrees of play between the wheels, even in an otherwise open bed.
-		var angle:float=(turn+attempt%2)*PI/2+jitter
-		if attempt%2: jitter=0.0 if attempt==13 else jitter*0.5
+		# Motors face the cab with a little play. Other parts can try either axis.
+		var angle:float=(turn if lengthwise else turn+attempt%2)*PI/2+jitter
+		if lengthwise or attempt%2: jitter=0.0 if attempt==13 else jitter*0.5
 		var rotation:=Vector3(PI/2 if tip else 0.0,angle,0)
 		var box:=Transform3D(Basis.from_euler(rotation),Vector3.ZERO)*bounds
 		if box.size.x>area.size.x or box.size.z>area.size.y: continue
@@ -104,6 +103,8 @@ static func arrange(model:Node3D,good:String,space:Vector2,seed_value:int) -> vo
 			_place(model.get_node("Keyboard"),main[1],rng)
 			_place(model.get_node("Tower"),side[0],rng)
 			_place(model.get_node("Mouse"),side[1],rng)
+		"motor":
+			_place(model.get_child(0),area,rng,false,true)
 		"transformer":
 			if space.x<model.get_child(0).get_aabb().size.x:
 				model.rotation.y=PI/2
