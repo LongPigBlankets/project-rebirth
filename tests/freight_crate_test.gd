@@ -39,7 +39,7 @@ func run() -> void:
 	check_electrical()
 	check_machinery()
 	check_leather()
-	for good in ["bottles","blunt_weapons"]+Cargo.Electrical.LAYOUT.keys():
+	for good in ["bottles","blunt_weapons"]+Cargo.Electrical.GROUND.keys():
 		var ground:=Node3D.new()
 		Cargo.pile(ground,good,21)
 		var positions: Array[Vector3] = []
@@ -240,7 +240,7 @@ func check_freight() -> void:
 func check_machinery() -> void:
 	# Expected pickup/lorry capacities and full-size footprint in metres.
 	var loads:={"compressor":[2,32,Vector2(1.162,.718)],"engine":[2,24,Vector2(1.12,.958)],
-		"hydraulic_equipment":[3,32,Vector2(.699,1.20)]}
+		"hydraulic_equipment":[3,32,Vector2(.699,1.20)],"motor":[6,85,Vector2(.469,.74)]}
 	for good in loads:
 		var ground:=Node3D.new()
 		Cargo.pile(ground,good,12)
@@ -256,7 +256,11 @@ func check_machinery() -> void:
 			expect(Cargo.Carts.load_cargo(cart,good,1)==1,"Load first "+good)
 			Cargo.update_vehicle(vehicle,cart)
 			expect(vehicle.get_node("Cargo").get_child_count()==1,"One visible "+good)
-			expect(Cargo.Carts.load_cargo(cart,good+"@2",1001)==limit-1,"Shared space across grades")
+			expect(Cargo.Carts.load_cargo(cart,good+"@2",1)==1,"Second unit across grades")
+			Cargo.update_vehicle(vehicle,cart)
+			expect(vehicle.get_node("Cargo").get_child_count()==2,"Partial load updates within a quarter")
+			expect(Cargo.Carts.load_cargo(cart,good+"@2",1001)==limit-2,"Shared space across grades")
+			expect(Cargo.Carts.weight(cart)==limit*(20 if good=="engine" else 10),"Full load weight for "+good)
 			expect(Cargo.Carts.full(cart) and Cargo.Carts.deck_full(cart),"Full bed of "+good)
 			expect(Cargo.Carts.load_cargo(cart,good,1)==0,"Cannot overfill "+good)
 			Cargo.update_vehicle(vehicle,cart)
@@ -280,11 +284,21 @@ func check_machines(parent:Node,good:String,size:Vector2,deck:Rect2,floor_y:floa
 		var box:=pose*mesh.get_aabb()
 		var footprint:=Rect2(box.position.x,box.position.z,box.size.x,box.size.z)
 		expect(pose.basis.get_scale().is_equal_approx(Vector3.ONE),good+" unchanged scale")
-		expect(footprint.size.distance_to(size)<.002 or footprint.size.distance_to(Vector2(size.y,size.x))<.002,good+" full dimensions")
+		var dimensions:=mesh.get_aabb().size
+		expect(Vector2(dimensions.x,dimensions.z).distance_to(size)<.002,good+" full dimensions")
 		expect(deck.encloses(footprint) and absf(box.position.y-floor_y)<.001,good+" sits inside deck")
-		for other in occupied:
-			expect(not other.intersects(footprint),good+" clear of neighbours")
-		occupied.append(footprint)
+		var parts:=[footprint]
+		if good=="motor" and floor_y>0:
+			# Only the last 14 cm of the 75 mm shaft may interleave, never the housing.
+			var rearward:=pose.basis.z.z>0
+			var start:=footprint.position.y
+			var shaft_z:=footprint.end.y-.14 if rearward else start
+			parts=[Rect2(footprint.position.x,start if rearward else start+.14,footprint.size.x,footprint.size.y-.14),
+				Rect2(footprint.get_center().x-.038,shaft_z,.076,.14)]
+		for part in parts:
+			for other in occupied:
+				expect(not other.intersects(part),good+" clear of neighbours")
+		occupied.append_array(parts)
 
 func check_electrical() -> void:
 	var sizes:={"transformer":1.65,"chips":0.145,"printed_circuit_board":0.265,"motor":0.74,"computers":0.70}
@@ -336,8 +350,6 @@ func check_electrical() -> void:
 						var t:Transform3D=item.transform*model.transform*part.transform
 						var box:AABB=t*part.get_aabb()
 						var rect:=Rect2(box.position.x,box.position.z,box.size.x,box.size.z)
-						if good=="motor":
-							expect(t.basis.z.normalized().z<-.9,kind+" motor shafts run lengthwise toward the cab")
 						if good=="transformer":
 							expect(t.basis.get_scale().is_equal_approx(Vector3.ONE),kind+" retains full transformer scale")
 							if kind=="lorry":

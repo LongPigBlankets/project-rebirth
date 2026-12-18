@@ -496,7 +496,12 @@ func restore(value: Variant) -> void:
 		var capacity:=Carts.capacity(entry)
 		var legacy_limit:int={"cart":50,"lorry":200}.get(entry.get("vehicle_kind","cart"),capacity)
 		var free_weight:=float(capacity)
-		if Carts.count(entry)<=legacy_limit:
+		# Before motor deck limits, up to 1,000 motors could travel in one
+		# lorry. Preserve those loads across grades until they are unloaded.
+		var units:=Carts.count(entry)
+		var old_motors:bool=entry.get("vehicle_kind")=="lorry" and units>legacy_limit \
+			and units<=capacity and Carts.compatible(entry,"motor")
+		if units<=legacy_limit or old_motors:
 			free_weight=maxf(free_weight,Carts.weight(entry))
 		for good in DataSchema.dictionary(entry.get("cargo")):
 			var base:=Carts.Inventory.good(good)

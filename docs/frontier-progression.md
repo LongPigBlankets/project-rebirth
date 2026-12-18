@@ -127,7 +127,7 @@ settler and choose a specific good, or fill a vehicle from surveyed sections.
 
 The loading lane runs south from tile (91, −3). Send a staffed vehicle via
 the mill inspector to collect motors, compressors, transformers and engines.
-Hauling all 4,000 units takes 77 pickup trips or 18 lorry trips.
+Hauling all 4,000 units takes 82 pickup trips or 18 lorry trips.
 The cloth rolls, drive trays, looms and cable reels disappear in stages.
 Partial quantities, surveys and the cleared state persist when you save.
 
@@ -147,7 +147,7 @@ Use **Fill from surveyed sections** to collect one good across all surveyed sect
 | Electrical room | 102, −23 | 1,500 wire and 500 electrical components |
 | Dispatch dock | 102, −18 | 800 kg alkali, 900 kg industrial salt and 300 kg pigment |
 
-Hauling all 20,000 units takes 342 pickup trips or 25 lorry trips. Stale diesel goes into
+Hauling all 20,000 units takes 348 pickup trips or 25 lorry trips. Stale diesel goes into
 Storage as grade 1 diesel. Vehicles still consume Fuels. The normal and
 heavily damaged ruins share their remaining stock. The shelled foundation
 yields only bricks, up to 36 per section. Emptying the last section clears
@@ -273,8 +273,9 @@ Motor vehicle driving speed is 0.30m/game-second (five times normal unencumbered
 to the usual starvation penalty. A motorised cart holds 20 weight units, a pickup holds 60 and a lorry holds 1,000. Pickups and lorries carry
 one good at a time. Grades of the same good can travel together. Unload before
 switching goods. The lorry flatbed fills at 14 transformers (700 weight units).
-The pickup bed fits two compressors, two engines or three hydraulic assemblies.
-The lorry fits 32 compressors, 24 engines or 32 hydraulic assemblies.
+Motors, compressors and hydraulic assemblies weigh 10 units each. Engines weigh 20.
+The pickup bed fits six motors, two compressors, two engines or three hydraulic assemblies.
+The lorry fits 85 motors, 32 compressors, 24 engines or 32 hydraulic assemblies.
 Older loads above these limits can still be unloaded in full.
 Motorised carts can still carry mixed loads. Workers within 12m
 prefer a compatible vehicle waiting at its assigned site over Storage. A full

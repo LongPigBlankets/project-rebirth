@@ -235,6 +235,11 @@ func _test_cart() -> void:
 		var saved:=empty.to_dict().duplicate(true)
 		empty.restore(saved)
 		expect(w.Carts.count(empty.carts[0])==limit and w.Carts.full(empty.carts[0]),kind+" restores a full load of circuit boards")
+	empty.restore({"carts":[{"id":1,"vehicle_kind":"lorry","cargo":{"motor":800,"motor@2":200}}]})
+	var motors:Dictionary=empty.carts[0]
+	expect(w.Carts.count(motors)==1000 and w.Carts.load_cargo(motors,"motor",1)==0,"Keep a legacy motor load for unloading")
+	motors.cargo.clear()
+	expect(w.Carts.load_cargo(motors,"motor",1000)==85,"After unloading only 85 full-size motors fit")
 	empty.restore({"carts":[{"id":1,"vehicle_kind":"lorry","cargo":{"wire":200}}]})
 	expect(w.Carts.load_cargo(empty.carts[0],"wire",1000)==800,"An old full lorry can take another 800 units")
 	empty.restore({"carts":[{"id":1,"vehicle_kind":"lorry","cargo":{"transformer":20}}]})

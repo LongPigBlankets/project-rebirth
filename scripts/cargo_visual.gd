@@ -220,7 +220,8 @@ static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void
 		var back := -0.35 if count==3 else 0.0
 		spots = [Vector3(-0.37,0,back),Vector3(0.37,0,back),Vector3(0,0,0.35)]
 	# Two large units fit on a two-metre ground tile.
-	if good=="transformer" or good in Machinery.PICKUP:
+	var electrical := good in Electrical.GROUND
+	if good=="transformer" or (good in Machinery.PICKUP and not electrical):
 		for i in mini(2,amount):
 			var unit:=create(good,grade,false)
 			var offset:=0.0 if amount==1 else (i-0.5)*0.995
@@ -228,7 +229,6 @@ static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void
 			else: unit.position.z=offset
 			parent.add_child(unit)
 		return
-	var electrical := good in Electrical.LAYOUT
 	if electrical:
 		var step:float = Electrical.GROUND[good]
 		var z := -step*0.45 if count==3 else 0.0
@@ -373,7 +373,7 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 			item.scale*=.6
 			x*=.6
 		item.position = Vector3(x,bed.floor,bed.first+floori(float(i)/columns)*bed.spacing)
-		if good in Electrical.LAYOUT:
+		if good in Electrical.GROUND:
 			var model:Node3D=item.get_child(0)
 			Electrical.arrange(model,good,Vector2(0.54,0.50)/model.scale.x,hash([good,vehicle_id,i]))
 			if good=="printed_circuit_board":

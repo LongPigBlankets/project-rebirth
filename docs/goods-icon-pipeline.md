@@ -118,8 +118,8 @@ models. The editable Blender scenes, 2048 px masters and metrics live in
 The `ELECTRICAL` table in `export_loose.py` sets the longest horizontal dimension in
 metres before scattering. Each processor is roughly 7–8 cm across. The pair occupies
 14.5 cm in its handheld pose. A board is 26.5 cm long, a motor is 74 cm long and
-the desktop set spans 70 cm. The motor uses dark green fins and silver end plates.
-Its drive shaft faces the cab, perpendicular to the larger teal compressor.
+the desktop set spans 70 cm. The motor uses deep green fins and solid steel-grey end plates.
+The motors run lengthwise in both beds, perpendicular to the larger teal compressor.
 The exporter preserves the electrical midtones, limits
 the brightest enamel and uses a lighter green solder mask for daylight and shadow.
 
@@ -170,12 +170,15 @@ rotation, measured in metres. Ground units and truck cargo retain this scale.
 
 | Good | Width × depth × height | Pickup | Lorry |
 | --- | --- | --- | --- |
+| Motor | 0.469 × 0.740 × 0.536 | 2 × 3 | 5 × 17 |
 | Compressor | 1.162 × 0.718 × 0.976 | 2 | 2 × 16 |
 | Engine | 1.120 × 0.958 × 1.028 | 2 | 2 × 12 |
 | Hydraulic equipment | 0.699 × 1.200 × 0.402 | 3 transverse | 2 × 16 transverse |
 
 `scripts/machinery_loads.gd` defines the single-layer slots used for both bed limits and
-rendering. Each machine occupies one slot across all grades. Older loads keep any excess
+rendering. Motor shafts are 75 mm wide. Facing rows offset the shafts by 90 mm on the
+pickup and 84 mm on the lorry so the shafts can overlap lengthwise while remaining clear.
+Each machine occupies one slot across all grades. Older loads keep any excess
 in inventory until unloaded. Handheld and small cart models use the compact representation.
 Run `godot --headless --script res://tests/freight_crate_test.gd` to check dimensions,
 deck edges, spacing, counts and unloading after changing an export or layout.
@@ -185,7 +188,8 @@ deck edges, spacing, counts and unloading after changing an export or layout.
 Standard loose loads fill pickups (2 × 4), flatbed lorries (4 × 22) and carts (2 × 2) from the cab back.
 Capacity is measured in weight units. Each good has a positive `weight` per
 inventory unit, defaulting to 1 in the goods schema. Circuit boards weigh 0.5 each and
-transformers weigh 50 each.
+transformers weigh 50 each. Motors, hydraulic equipment and compressors weigh 10 per unit.
+Engines weigh 20.
 A pickup has 60 weight units of capacity and can carry one transformer. A lorry
 has 1,000 and runs out of deck space at 14 transformers (700 weight units).
 Both accept one good per load across grades. Motorised

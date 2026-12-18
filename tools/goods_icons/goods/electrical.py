@@ -354,26 +354,28 @@ def build_motor():
     e.part(e.k.cyl('stator',0,0,.747,.56,1.228,e.mat('can_green'),axis='Y'),1,True)
     rb_electrical_fins(e,0,0,.747,.587,1.175,16,'enamel_forest',2)
     for name,y,r,d,tone,label in [
-        ('fan_housing',.687,.668,.285,'metal_silver',3),('end_cap',.837,.587,.044,'cap_steel',4),
-        ('front_plate',-.637,.604,.134,'enamel_forest',2),('bearing_plate',-.719,.535,.076,'metal_aluminium',3),
+        ('rear_flange',.687,.668,.285,'alloy_core',3),('end_cap',.837,.587,.044,'enamel_grey',4),
+        ('front_plate',-.637,.604,.134,'enamel_forest',2),('bearing_plate',-.719,.535,.076,'alloy_core',3),
         ('outer_race',-.768,.349,.052,'alloy_dark',4),('bearing',-.819,.22,.085,'steel',3),
         ('recess',-.86,.152,.025,'enamel_black',5),('shaft',-1.077,.113,.456,'steel',3)]:
         e.pin(name,(0,y,.747),r,d,tone,label,'Y',32)
     if globals().get('RB_CARGO'):
-        e.pin('fan_recess',(0,.866,.747),.509,.025,'enamel_black',5,'Y',28)
-        for i in range(-4,5):
-            width=2*math.sqrt(.526**2-(i*.108)**2)
-            e.block('guard',(0,.885,.747+i*.108),(width,.034,.049),'metal_silver',3)
-        e.pin('fan_hub',(0,.914,.747),.132,.027,'steel',3,'Y')
+        # A closed bearing cap with four hex bolts. Keep the original rear
+        # extent so the complete motor still occupies the same deck space.
+        e.pin('bearing_cap',(0,.874,.747),.327,.046,'alloy_core',3,'Y',32)
+        e.pin('plug',(0,.91,.747),.151,.035,'enamel_grey',4,'Y',24)
+        for i in range(4):
+            a=math.pi/4+i*math.pi/2
+            e.pin('end_bolt',(.458*math.cos(a),.877,.747+.458*math.sin(a)),.06,.045,'steel_dark',4,'Y',6)
     e.block('key',(0,-1.083,.858),(.063,.308,.028),'steel_dark',4,.009)
     e.block('junction',(0,.062,1.437),(.507,.602,.298),'enamel_forest',2,.043,True)
-    e.block('cover',(0,.062,1.574),(.543,.632,.094),'metal_silver',3,.034)
+    e.block('cover',(0,.062,1.574),(.543,.632,.094),'enamel_grey',3,.034)
     for side in (-1,1):
         for y in (-.377,.376):
             e.block('bracket',(side*.336,y,.204),(.182,.22,.352),'can_green',1,.028)
             e.block('foot',(side*.466,y,.06),(.486,.259,.12),'enamel_forest',2,.026,True)
             e.pin('bolt_hole',(side*.595,y,.121),.059,.008,'enamel_black',5)
-    return e.finish('Dark green finned induction motor with silver fan shroud, steel drive shaft, terminal box and four feet')
+    return e.finish('Deep green finned induction motor with steel-grey end plates, steel drive shaft, terminal box and four feet')
 
 
 def build_lighting():

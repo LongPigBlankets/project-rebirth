@@ -61,6 +61,11 @@ func check_cargo_rules() -> void:
 	for kind in ["cart","wheelbarrow"]:
 		var small:=w.Carts.create(w,tile,kind)
 		expect(w.Carts.load_cargo(small,"transformer",1)==0 and small.cargo.is_empty(),kind+" cannot carry a transformer")
+	for good in ["motor","compressor","hydraulic_equipment","engine"]:
+		var weight:=20 if good=="engine" else 10
+		expect(Definitions.unit_weight(good)==weight,good+" weight")
+		expect(worker.carry_capacity(good)==0 and w.Carts.room_for({"vehicle_kind":"wheelbarrow","cargo":{}},good)==0,good+" too heavy for hand transport")
+		expect(w.Carts.room_for({"vehicle_kind":"cart","cargo":{}},good)==(1 if good=="engine" else 2),good+" cart capacity")
 	expect(worker.carry_capacity("transformer")==0,"No hand transport of transformers")
 	expect(worker.carry_capacity("printed_circuit_board")==4,"Four boards fit in a worker's hands")
 	for good in Definitions.GOODS:

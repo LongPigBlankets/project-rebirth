@@ -86,9 +86,13 @@ def build_part(good):
         elif good == 'motor':
             # Keep the narrow green ribs legible in the shadow of the cab.
             if obj.name.startswith(('stator','bracket')):
-                colors[0] = rgb('2d6944')
+                colors[0] = rgb('1e5036')
             elif obj.name.startswith(('fin','front_plate','junction','foot')):
-                colors[0] = rgb('508857')
+                colors[0] = rgb('336b48')
+            elif obj.name.startswith(('bearing_plate','rear_flange','bearing_cap')):
+                colors[0] = rgb('807f7b')
+            elif obj.name.startswith(('end_cap','plug','cover')):
+                colors[0] = rgb('969692')
         if good in WORLD_SIZES:
             # Preserve hue but leave headroom on pale enamel in direct sunlight.
             colors = [tuple(v*min(1.0, .66/max(.001,max(c[:3]))) for v in c) for c in colors]

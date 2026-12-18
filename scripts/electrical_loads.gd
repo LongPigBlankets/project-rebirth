@@ -7,7 +7,6 @@ const LAYOUT := {
 	"chips": Vector4i(4,9,8,25),
 	"printed_circuit_board": Vector4i(3,4,5,20),
 	"lighting": Vector4i(2,4,4,22),
-	"motor": Vector4i(2,2,4,13),
 	"computers": Vector4i(1,4,3,15),
 	"transformer": Vector4i(1,1,FLATBED.x,FLATBED.y),
 }
@@ -57,7 +56,7 @@ static func _place(part:MeshInstance3D,area:Rect2,rng:RandomNumberGenerator,tip:
 	var turn:=2 if lengthwise else rng.randi_range(0,3)
 	var jitter:=rng.randf_range(-PI/4,PI/4)
 	for attempt in 16:
-		# Motors face the cab with a little play. Other parts can try either axis.
+		# Ground and compact motors stay lengthwise. Other parts can try either axis.
 		var angle:float=(turn if lengthwise else turn+attempt%2)*PI/2+jitter
 		if lengthwise or attempt%2: jitter=0.0 if attempt==13 else jitter*0.5
 		var rotation:=Vector3(PI/2 if tip else 0.0,angle,0)
