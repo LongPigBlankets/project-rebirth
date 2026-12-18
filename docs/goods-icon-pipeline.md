@@ -170,13 +170,15 @@ spacing of a 3 × 2 arrangement. Partial boxes show the number of spools loaded.
 | Clothing | 6 sets per crate | 10 crates | 1,000 sets |
 | Fabric | 10 kg per 1.04 m bolt | 6 bolts | 77 bolts |
 | Thread | 6 spools of 1 kg per box | 10 boxes | 1,000 kg |
-| Wool | 1 kg per 24.5 cm yarn ball | 44 balls | 494 balls |
+| Wool | 1 kg per 24.5 cm yarn ball | 44 balls | 2,000 balls |
 
 The pickup uses rows of 3, 2, 2 and 3 boxes to clear the wheel arches.
-The lorry holds seven bolts across in eleven rows. Loose yarn uses alternating rows
-of ten and nine on the lorry. `scripts/textile_loads.gd` defines these single-layer
-limits and sends the yarn positions to one MultiMesh per truck. Inventory and
-salvage quantities retain their catalogue units.
+The lorry holds seven bolts across in eleven rows. Each ball of wool costs 0.5 transport weight units.
+The pickup holds one layer. The lorry holds four staggered layers below its rails,
+reaching the 1,000-unit weight limit at 2,000 balls. `scripts/textile_loads.gd`
+varies rotation, position and top-layer height with a fixed seed. Loading and
+unloading change how many balls are visible in one MultiMesh per truck.
+Inventory and salvage quantities retain their catalogue units.
 
 The lorry displays one 11.48 m corrugated shipping container for any nonempty load of a
 good in `CargoVisual.BOXED`. Its payload limit stays at 1,000 weight units. A shared

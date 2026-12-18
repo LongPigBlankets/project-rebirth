@@ -4,11 +4,11 @@ const PACK := {"clothing":6,"thread":6,"fabric":10,"wool":1}
 # Stagger the rows, leaving room for both wheel arches.
 const WOOL_ROWS := [6,5,6,4,4,4,4,5,6]
 const WOOL_Z := [.457,.676,.895,1.145,1.394,1.643,1.892,2.111,2.330]
-const WOOL_PAIRS := 26
+const LORRY_WOOL := 2000
 
 static func limit(good:String,kind:String) -> int:
 	var pickup:=kind=="pickup"
-	if good=="wool": return 44 if pickup else WOOL_PAIRS*19
+	if good=="wool": return 44 if pickup else LORRY_WOOL
 	if good=="fabric": return (6 if pickup else 77)*PACK[good]
 	return 10*PACK[good] if pickup else -1 # Closed lorry containers use the weight limit.
 
@@ -34,19 +34,55 @@ static func fill_thread_box(model:Node3D,amount:int) -> void:
 			spool.position.z if i<3 else -spool.position.z)
 		model.add_child(copy)
 
-static func wool_poses(kind:String,floor_y:float) -> Array[Transform3D]:
-	var pickup:=kind=="pickup"
+# Build the shared layout once. Nest four layers below the 0.881 m rails.
+static var _lorry_poses:Array[Transform3D]=[]
+static var _lorry_floor:float
+static func _lorry_wool(floor_y:float) -> Array[Transform3D]:
+	if not _lorry_poses.is_empty() and _lorry_floor==floor_y: return _lorry_poses
+	var rng:=RandomNumberGenerator.new()
+	rng.seed=7403
 	var poses:Array[Transform3D]=[]
-	for row in (WOOL_ROWS.size() if pickup else WOOL_PAIRS*2):
-		var columns:int=WOOL_ROWS[row] if pickup else 10-row%2
-		var z:float=WOOL_Z[row] if pickup else -3.43+row*.221
+	var order:Array[float]=[]
+	var top_start:=0
+	for layer in 4:
+		if layer==3: top_start=poses.size()
+		for row in 53:
+			var columns:=10-(row+layer)%2
+			for col in columns:
+				var x:float=(col-(columns-1)*.5)*.2435+rng.randf_range(-.002,.002)
+				var z:float=2.2065+(row-26)*.2189+rng.randf_range(-.002,.002)
+				var yaw:=rng.randf_range(-.86,.86)+PI*rng.randi_range(0,1)
+				var height:=layer*.211
+				if layer==3: height+=rng.randf_range(0,.018)
+				poses.append(Transform3D(Basis(Vector3.UP,yaw),Vector3(x,floor_y+height,z)))
+				# Fill from the cab with a sloping, uneven edge on partial loads.
+				order.append(z+layer*.69+x*x*.38+rng.randf_range(-.16,.16))
+	# Remove only top balls so every remaining ball still has support.
+	while poses.size()>LORRY_WOOL:
+		var index:=rng.randi_range(top_start,poses.size()-1)
+		poses.remove_at(index)
+		order.remove_at(index)
+	var indices:=range(poses.size())
+	indices.sort_custom(func(a,b): return order[a]<order[b])
+	var sorted:Array[Transform3D]=[]
+	for i in indices: sorted.append(poses[i])
+	sorted.make_read_only()
+	_lorry_poses=sorted
+	_lorry_floor=floor_y
+	return sorted
+
+static func wool_poses(kind:String,floor_y:float) -> Array[Transform3D]:
+	if kind=="lorry": return _lorry_wool(floor_y)
+	var poses:Array[Transform3D]=[]
+	for row in WOOL_ROWS.size():
+		var columns:int=WOOL_ROWS[row]
 		for col in columns:
-			var x:float=(col-(columns-1)*.5)*(.246 if pickup else .242)
+			var x:float=(col-(columns-1)*.5)*.246
 			var yaw:float=sin((row*10+col)*13.74)*.44+PI*(col%2)
-			poses.append(Transform3D(Basis(Vector3.UP,yaw),Vector3(x,floor_y,z)))
+			poses.append(Transform3D(Basis(Vector3.UP,yaw),Vector3(x,floor_y,WOOL_Z[row])))
 	return poses
 
-## Hundreds of balls share a draw call. A partial load is a prefix of the full
+## Thousands of balls share a draw call. A partial load is a prefix of the full
 ## layout, so the earlier balls stay still when more wool arrives.
 static func load_wool(parent:Node3D,kind:String,floor_y:float,amount:int,scene:PackedScene) -> void:
 	var model:=scene.instantiate()

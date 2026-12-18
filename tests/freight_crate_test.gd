@@ -262,7 +262,7 @@ func check_textiles() -> void:
 		expect(not truck.has_node("Cargo"),"Unload container")
 		truck.free()
 
-	var limits:={"clothing":[60,1000],"thread":[60,1000],"fabric":[60,770],"wool":[44,494]}
+	var limits:={"clothing":[60,1000],"thread":[60,1000],"fabric":[60,770],"wool":[44,2000]}
 	for good in limits:
 		for kind in ["pickup","lorry"]:
 			if kind=="lorry" and good in Cargo.BOXED: continue
@@ -277,7 +277,7 @@ func check_textiles() -> void:
 				var boxes:=vehicle.get_node("Cargo")
 				expect(boxes.get_child_count()==2,"Seventh spool opens second box")
 				expect(boxes.get_child(0).get_child(0).get_child_count()==7 and boxes.get_child(1).get_child(0).get_child_count()==2,"Six spools and one spool")
-			expect(Cargo.Carts.load_cargo(cart,good+"@2",1001)==limit-7,kind+" fills "+good)
+			expect(Cargo.Carts.load_cargo(cart,good+"@2",limit+1)==limit-7,kind+" fills "+good)
 			expect(Cargo.Carts.full(cart) and Cargo.Carts.room_for(cart,good)==0,"No overfill")
 			Cargo.update_vehicle(vehicle,cart)
 			var bed:=vehicle.get_node("Cargo")
@@ -286,10 +286,17 @@ func check_textiles() -> void:
 				var batch:MultiMesh=bed.get_child(0).multimesh
 				var poses:=Cargo.Textiles.wool_poses(kind,Cargo.BEDS[kind].floor)
 				expect(batch.visible_instance_count==limit and poses.size()==limit,kind+" one ball per kg")
+				expect(Cargo.Carts.weight(cart)==limit*.5,kind+" wool weighs half a transport unit per ball")
+				var layers:Dictionary={}
 				for i in limit:
 					# The headless renderer does not retain the GPU instance buffer.
 					var t:=poses[i] if DisplayServer.get_name()=="headless" else batch.get_instance_transform(i)
 					expect(t.basis.get_scale().is_equal_approx(Vector3.ONE) and deck.has_point(Vector2(t.origin.x,t.origin.z)),kind+" full-size yarn")
+					var height:float=t.origin.y-Cargo.BEDS[kind].floor
+					layers[roundi(height/.211)]=true
+					if kind=="lorry":
+						expect(height>=-.001 and height+batch.mesh.get_aabb().end.y<.881,"Wool stays under the rails")
+				expect(layers.size()==(4 if kind=="lorry" else 1),kind+" wool layers")
 			else:
 				expect(bed.get_child_count()==limit/Cargo.Textiles.PACK[good],kind+" package count")
 				var occupied:Array[Rect2]=[]
@@ -316,8 +323,12 @@ func check_drop_sides() -> void:
 		expect(absf(bounds.position.y - Cargo.BEDS.lorry.floor) < .005,"Gates sit on the deck")
 		expect(absf(bounds.end.y - Cargo.BEDS.lorry.floor - .8815) < .005,"Top rails match the headboard")
 		expect(bounds.position.x < -1.224 and bounds.end.x > 1.224 and bounds.end.z > 8.026,"Sides and tailgate enclose the bed")
-	cart.cargo.wool = 494
-	Cargo.update_vehicle(truck,cart)
+	var yarn:MultiMeshInstance3D=truck.get_node("Cargo/Yarn")
+	for count in [870,1999,2000,501]:
+		cart.cargo.wool=count
+		Cargo.update_vehicle(truck,cart)
+		expect(truck.get_node("Cargo/Yarn")==yarn and yarn.multimesh.visible_instance_count==count,"Reuse the wool layout when loading and unloading")
+		expect(Cargo.Carts.room_for(cart,"wool")==2000-count,"Remaining wool capacity")
 	expect(truck.get_node_or_null("DropSides") == sides,"Re-use gates while topping up")
 	for token in ["clothing@2","fabric","copper","scrap","amine","diesel@2","alloy_scrap","wood","motor","transformer","air_gas@2"]:
 		cart.cargo = {token:1}

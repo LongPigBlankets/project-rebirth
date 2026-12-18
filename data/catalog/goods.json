@@ -700,7 +700,7 @@
   {"id": "forestry_waste", "name": "Forestry Waste", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "bulk", "tags": ["haulable", "catalogue", "residue"]},
   {"id": "lignin", "name": "Lignin", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "bulk", "tags": ["haulable", "catalogue", "residue"]},
   {"id": "fibre_crops", "name": "Fibre Crops", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "bulk", "tags": ["haulable", "catalogue", "textile"]},
-  {"id": "wool", "name": "Wool", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "textile"]},
+  {"id": "wool", "name": "Wool", "weight": 0.5, "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "textile"]},
   {"id": "silk", "name": "Silk", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "textile"]},
   {"id": "thread", "name": "Thread", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "textile"]},
   {"id": "leather_goods", "name": "Leather Goods", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "palletized", "tags": ["haulable", "catalogue", "textile"]},
