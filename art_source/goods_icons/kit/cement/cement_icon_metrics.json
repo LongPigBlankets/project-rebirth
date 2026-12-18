@@ -1,0 +1,94 @@
+{
+  "revision": "cement_v1",
+  "objects": 108,
+  "structural_hosts": [
+    "paper_sack",
+    "folded_lip",
+    "powder"
+  ],
+  "topology": "Creased kraft valve sack with folded lip beside a spill of grey cement",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "cement",
+  "camera_degrees": [
+    73.99999750577815,
+    0.0,
+    15.000000417413029
+  ],
+  "validation": [
+    "bbox world 1.92 x 1.02 x 1.23"
+  ],
+  "mesh_checks": {
+    "paper_sack": {
+      "vertices": 17474,
+      "faces": 17472,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "folded_lip": {
+      "vertices": 4418,
+      "faces": 4416,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "powder": {
+      "vertices": 1226,
+      "faces": 1224,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.178,
+    "target": [
+      0.132,
+      0.036,
+      0.54
+    ]
+  }
+}

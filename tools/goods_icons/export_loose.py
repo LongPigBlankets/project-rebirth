@@ -35,7 +35,8 @@ ELECTRICAL = {'chips': .145, 'printed_circuit_board': .265, 'electrical_componen
 MACHINERY = {'compressor': 1.162, 'engine': 1.12, 'hydraulic_equipment': 1.20}
 TEXTILES = {'fabric': 1.04, 'thread': .54, 'wool': .245}
 STAPLES = {'flour': .47, 'grains': .44, 'rice': .44, 'sugar': .47}
-WORLD_SIZES = {**ELECTRICAL, **MACHINERY, **TEXTILES, **STAPLES}
+CONSTRUCTION = {'cement': .47, 'rebar': .47, 'rebar_pickup': 1.90, 'rebar_lorry': 9.50}
+WORLD_SIZES = {**CONSTRUCTION, **ELECTRICAL, **MACHINERY, **TEXTILES, **STAPLES}
 BOTTLES = ['diesel', 'bottled_water', 'milk', 'vinegar', 'vegetable_oil', 'carbonated_beverage',
            'beer', 'wine', 'ultrapure_water', 'kerosene', 'solvent']
 
@@ -85,6 +86,11 @@ def build_part(good):
                 colors[0] = rgb('208d60')
             elif obj.name.startswith('trace'):
                 colors[0] = rgb('c7e876')
+        elif good == 'cement':
+            if obj.name.startswith(('kraft','gusset','seal')):
+                colors[0] = rgb('ab895f' if obj.name.startswith('kraft') else '926d47')
+            elif obj.name.startswith(('stripe','keyline')):
+                colors[0] = rgb('ad3726')
         elif good == 'rice':
             colors = [rgb(c) for c in ('ded5b8','e6dfca','e9e4d8','c9bea2')]
         elif good == 'grains':
@@ -271,7 +277,7 @@ def export(good,objects):
         bottle = [o for o in objects if o not in tub]
         parts = {'Bottle': join_piece(bottle), 'Tub': join_piece(tub)}
     else:
-        budget = {'wool':1250, 'grains':14000, 'rice':14000}.get(good,3000)
+        budget = {'wool':1250, 'grains':14000, 'rice':14000, 'rebar_lorry':7200, 'rebar_pickup':4200}.get(good,3000)
         parts = {good: join_piece(objects, budget)}
     bounds = [(Vector(obj.bound_box[0]),Vector(obj.bound_box[6])) for obj in parts.values()]
     lo = Vector(min(a[i] for a,b in bounds) for i in range(3))

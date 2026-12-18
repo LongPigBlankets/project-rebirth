@@ -9,6 +9,8 @@ const BOXED := ["thread","clothing","medicine","electrical_components","battery"
 	"bread","cooked_food","cooked_rice","vegetables","fruit"]
 # Only goods with an authored in-world model belong here. Never infer cargo from a UI texture.
 const MODELS := {
+	"rebar": preload("res://assets/goods/props/loose_rebar.glb"),
+	"cement": preload("res://assets/goods/props/loose_cement.glb"),
 	"starch_roots": preload("res://assets/goods/props/loose_starch_roots.glb"),
 	"waste_metal": preload("res://assets/goods/props/loose_waste_metal.glb"),
 	"coke": preload("res://assets/goods/props/loose_coke.glb"),
@@ -130,6 +132,12 @@ const MODELS := {
 	"wine": preload("res://assets/goods/props/loose_wine.glb"),
 	"wire": preload("res://assets/goods/props/loose_wire.glb"),
 }
+# Same cross-section with different cut lengths. A partial bundle occupies one place.
+const REBAR := {
+	"pickup": preload("res://assets/goods/props/loose_rebar_pickup.glb"),
+	"lorry": preload("res://assets/goods/props/loose_rebar_lorry.glb"),
+}
+const REBAR_KG := {"pickup":15,"lorry":100}
 const STALE_DIESEL := preload("res://assets/goods/props/loose_stale_diesel.glb")
 const Electrical := preload("res://scripts/electrical_loads.gd")
 const Freight := preload("res://scripts/goods_loads.gd")
@@ -238,6 +246,10 @@ static func _pack_containers(item: Node3D,seed_value: int,extra: bool = true) ->
 
 ## Loose loads spread across the ground. Boards stack within each load.
 static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void:
+	if good=="rebar" and amount>2:
+		# A full short cut fits the two-metre tile. Keep small offcuts portable.
+		_place_rebar(parent,"pickup",mini(4,ceili(float(amount)/REBAR_KG.pickup)),0.,0.)
+		return
 	if good in GROUND_HEAPS:
 		var pile_model:=create(good,grade)
 		pile_model.scale*=pow(clampi(amount,1,27),1.0/3.0)
@@ -364,9 +376,16 @@ static func _load_leather(parent: Node3D,kind: String,bed: Dictionary,count: int
 		if i%2: item.rotation.y=PI
 		parent.add_child(item)
 
+static func _place_rebar(parent:Node3D,kind:String,bundles:int,floor_y:float,centre_z:float) -> void:
+	# 225 mm timber bearers laid across each bundle. Centre the load between the arches.
+	for i in bundles:
+		var bundle:=REBAR[kind].instantiate() as Node3D
+		bundle.position=Vector3((i-(bundles-1)*.5)*.229,floor_y,centre_z)
+		parent.add_child(bundle)
+
 static func _needs_sides(token: String) -> bool:
 	var good := Inventory.good(token)
-	if good in BOXED or good in Machinery.PICKUP or good == "transformer": return false
+	if good in BOXED or good in Machinery.PICKUP or good in ["transformer","rebar"]: return false
 	return Freight.SHAPES.get(good,"") not in ["pallet","tank","ore"]
 
 # Keep the gates on the vehicle while the cargo underneath is re-packed.
@@ -409,7 +428,10 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 	var machinery:=not plan.is_empty() and plan[0] in Machinery.PICKUP
 	var textile:=not container and not plan.is_empty() and plan[0] in Textiles.PACK
 	var staple:=Carts.single_good(cart) and not plan.is_empty() and (plan[0] in Staples.SACKS or plan[0] in Staples.BULK)
+	var rebar:=kind in REBAR and not plan.is_empty() and plan[0]=="rebar" and Carts.compatible(cart,"rebar")
 	var exact_counts:=Vector2i(boards,Carts.count(cart) if machinery or textile or staple else int(Inventory.quantity(cargo,"transformer")))
+	if rebar:
+		exact_counts.y=ceili(float(mini(Carts.count(cart),Carts.capacity(cart)))/REBAR_KG[kind])
 	if staple and plan[0] in Staples.SACKS:
 		exact_counts.y=ceili(float(exact_counts.y)/Staples.SACK_KG)
 	if same_bed and node.get_meta("cargo_plan",[]) == plan and node.get_meta("exact_counts",Vector2i.ZERO)==exact_counts: return
@@ -443,6 +465,9 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 		_load_leather(load_root,kind,bed,plan.size())
 		return
 	var first := Inventory.good(plan[0])
+	if rebar:
+		_place_rebar(load_root,kind,exact_counts.y,bed.floor,1.4 if kind=="pickup" else 2.2065)
+		return
 	if staple and Carts.compatible(cart,first):
 		if first in Staples.BULK:
 			load_root.set_meta("bulk",first)

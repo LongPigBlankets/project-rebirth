@@ -6,6 +6,7 @@ const Cargo := preload("res://scripts/cargo_visual.gd")
 const Crates := preload("res://scripts/freight_crate.gd")
 const STARTER_ART := ["scrap","plastic","leather","blunt_weapons","bottles","medicine"]
 const GOODS := ["scrap","wire","broken_glass","car"]
+const CONSTRUCTION := ["cement","rebar"]
 const STAPLES := ["flour","grains","rice","sugar"]
 const PRESERVES := ["preserved_fruit","preserved_vegetables","preserved_meat","preserved_fish"]
 const PRODUCE := ["vegetables","fruit","starch_roots"]
@@ -37,7 +38,7 @@ func capture(label: String) -> void:
 
 func run() -> void:
 	DirAccess.make_dir_recursive_absolute("res://test-results/goods-icons")
-	for file in FILES+STARTER_ART+RESTORED+ELECTRICAL+MACHINERY+TEXTILES+PRESERVES+PREPARED+STAPLES+PRODUCE:
+	for file in FILES+STARTER_ART+RESTORED+ELECTRICAL+MACHINERY+TEXTILES+PRESERVES+PREPARED+STAPLES+PRODUCE+CONSTRUCTION:
 		var icon: Texture2D = Icons.icon(file)
 		expect(ResourceLoader.exists(Icons.INSTALLED%file) and icon!=null and icon.get_size()==Vector2(Icons.INSTALLED_SIZE,Icons.INSTALLED_SIZE),"Installed icon is used, scaled once: "+file)
 		expect(Icons.icon(file)==icon,"Installed icon is cached: "+file)
@@ -307,6 +308,18 @@ func check_vehicles(w:WorldState) -> void:
 		expect(small.has_node("Cargo/BulkHeap")==(pair[0]=="dirt"),"Pickup bed for "+pair[0])
 		expect(large.has_node("Cargo/OreHopper")==(pair[1]=="starch_roots"),"Lorry body for "+pair[1])
 		await capture("harvest-"+pair[0])
+		pickup.cargo.clear()
+		lorry.cargo.clear()
+		sync_cargo()
+
+	# Crates and hoppers must both clear when switching to construction goods.
+	for pair in [["cement","rebar"],["rebar","cement"]]:
+		w.Carts.load_cargo(pickup,pair[0],60)
+		w.Carts.load_cargo(lorry,pair[1],1000)
+		sync_cargo()
+		expect(small.get_node("Cargo").get_child_count()==(6 if pair[0]=="cement" else 4),"Pickup "+pair[0])
+		expect(large.get_node("Cargo").get_child_count()==(100 if pair[1]=="cement" else 10),"Lorry "+pair[1])
+		await capture("construction-"+pair[0])
 		pickup.cargo.clear()
 		lorry.cargo.clear()
 		sync_cargo()

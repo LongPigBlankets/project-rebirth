@@ -257,6 +257,29 @@ variation and small grains. The vehicle mounds represent payload fractions.
 The installed goods render test captures Vegetables and Starch Roots in
 `harvest-vegetables.png`, then Dirt and Fruit in `harvest-dirt.png`.
 
+### Cement and rebar
+
+The existing posters in `art_source/goods_icons/ai/` guide the sack, powder spill
+and ribbed bar shapes. Run the icon steps with `set -- cement rebar`.
+The editable scenes, masters and metrics live in their kit directories.
+Regenerate the four cargo models from `goods/construction.py` with
+`blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/export_loose.py -- cement rebar rebar_pickup rebar_lorry`.
+
+| Good | Ground and hand | Full pickup | Full lorry |
+| --- | --- | --- | --- |
+| Cement | Sealed kraft sack with red bands and a masonry stamp | Six 10 kg sacks | 100 sacks in two layers |
+| Rebar | 0.47 m offcuts, switching to 1.9 m stock above 2 kg on the ground | Four 1.9 m bundles | Ten 9.5 m bundles |
+
+Each partial pack takes a full slot. Bundle counts visualise the existing
+payload limits. The game does not track individual steel lengths or change
+inventory during a transfer. The pickup bundles fit between the wheel arches.
+The lorry carries the banded stock on timber bearers on the open deck.
+
+In the installed render test, `construction-cement.png` and
+`construction-rebar.png` are named for the pickup cargo. Review both
+vehicles in daylight. The ribs are staggered across bars and the paper
+is darker than the icon to keep the print visible in direct sun.
+
 ### Industrial machinery
 
 Use the electrical rebuild steps above with `set -- compressor engine hydraulic_equipment`.

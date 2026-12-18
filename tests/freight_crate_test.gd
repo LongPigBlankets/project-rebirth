@@ -41,6 +41,7 @@ func run() -> void:
 	check_textiles()
 	check_boxed_foods()
 	check_staples()
+	check_rebar()
 	check_drop_sides()
 	check_leather()
 	for good in ["bottles","blunt_weapons"]+Cargo.Electrical.GROUND.keys():
@@ -400,7 +401,7 @@ func check_textiles() -> void:
 			vehicle.free()
 
 func check_staples() -> void:
-	for good in ["flour","grains","rice","sugar"]:
+	for good in ["flour","grains","rice","sugar","cement"]:
 		var loose:bool=good in ["grains","rice"]
 		var pile:=Node3D.new()
 		Cargo.pile(pile,good,21)
@@ -434,6 +435,42 @@ func check_staples() -> void:
 			Cargo.update_vehicle(truck,cart)
 			expect(not truck.has_node("Cargo") and not truck.has_node("DropSides"),"Unload "+good)
 			truck.free()
+
+func check_rebar() -> void:
+	var pile:=Node3D.new()
+	Cargo.pile(pile,"rebar",60)
+	expect(pile.get_child_count()==4,"Ground stock uses four short bundles")
+	pile.free()
+	for kind in ["pickup","lorry"]:
+		var truck:=Node3D.new()
+		var cart:={"vehicle_kind":kind,"cargo":{}}
+		var pickup:bool=kind=="pickup"
+		var deck:=Rect2(-.49,.36,.98,2.08) if pickup else Rect2(-1.15,-3.63,2.30,11.58)
+		var kg:=15 if pickup else 100
+		for count in range(1,5 if pickup else 11):
+			# The first kg of a new banded pack is visible even within a quarter.
+			Cargo.Carts.load_cargo(cart,"rebar",1)
+			Cargo.update_vehicle(truck,cart)
+			expect(truck.get_node("Cargo").get_child_count()==count,kind+" partial rebar bundle")
+			Cargo.Carts.load_cargo(cart,"rebar@2",kg-1)
+			Cargo.update_vehicle(truck,cart)
+			expect(not truck.has_node("DropSides"),"Strapped steel travels on the open deck")
+			var load_root:=truck.get_node("Cargo")
+			expect(load_root.get_child_count()==count,kind+" rebar quantity across grades")
+			var right:=deck.position.x
+			for bundle in load_root.get_children():
+				var mesh:MeshInstance3D=bundle.find_children("*","MeshInstance3D",true,false)[0]
+				var bounds:AABB=bundle.transform*mesh.transform*mesh.get_aabb()
+				var area:=Rect2(bounds.position.x,bounds.position.z,bounds.size.x,bounds.size.z)
+				expect(absf(area.size.y-(1.90 if pickup else 9.50))<.002,kind+" cut length")
+				expect(deck.encloses(area) and area.position.x>=right,kind+" rebar clears neighbours and arches")
+				expect(absf(bounds.position.y-Cargo.BEDS[kind].floor)<.002,"Bearer rests on deck")
+				right=area.end.x
+		expect(Cargo.Carts.full(cart),kind+" weight limit applies to steel")
+		cart.cargo.clear()
+		Cargo.update_vehicle(truck,cart)
+		expect(not truck.has_node("Cargo"),"Rebar clears on unloading")
+		truck.free()
 
 func check_boxed_foods() -> void:
 	for good in ["preserved_fruit","preserved_vegetables","preserved_meat","preserved_fish",
