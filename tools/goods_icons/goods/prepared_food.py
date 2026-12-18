@@ -16,14 +16,14 @@ def build_bread():
     e = Preserve('bread',0,29)
     # A springy, scored country loaf. Follow its dome for the torn edge and seeds.
     def dome(u,v):
-        return (.123+.58*u,.418+.532*v,.122+.896*max(.001,1-u*u-v*v)**.56)
+        return (.107+.585*u,.344+.553*v,.096+.533*max(.001,1-u*u-v*v)**.53)
 
     def crust(a,r,z):
         x,y,h = dome(r*cos(a),r*sin(a))
         return (x,y,z if z is not None else h)
 
     loaf = e.soft_loft('boule',[[crust(i*pi/32,r,z) for i in range(64)] for r,z in
-        [(.74,.008),(.94,.025),(1,.073),(1,.129)]+[(cos(i*pi/32),None) for i in range(1,16)]],
+        [(.74,.008),(.94,.025),(1,.057),(1,.099)]+[(cos(i*pi/32),None) for i in range(1,16)]],
         'smoked_skin',1)
     e.hosts.append(loaf.name)
     for name,offset,width,depth,paint in [('split',.018,.157,.012,'drum_brown'),
@@ -36,13 +36,13 @@ def build_bread():
             for i in range(20):
                 a = i*pi/10
                 v = offset+w*cos(a)+.021*sin(5*t)
-                x,y,z = dome(.669*t-.42*v,-.315+.394*t+.84*v)
+                x,y,z = dome(.606*t-.47*v,-.373+.409*t+.84*v)
                 row.append((x,y,z+depth+.007*sin(a)))
             loops.append(row)
         e.soft_loft(name,loops,paint,1,1)
 
-    for u,v,turn in [(-.635,-.36,-.03),(-.493,-.194,-.945),(-.329,-.073,.177),
-                     (.112,-.729,.29),(.361,-.504,.285),(.515,-.52,.88),(.343,-.738,.181)]:
+    for u,v,turn in [(-.636,-.39,.31),(-.488,-.247,-.934),(-.322,-.093,.384),
+                     (.138,-.662,.36),(.396,-.381,.519),(.551,-.491,.374),(.327,-.764,.415)]:
         loops = []
         for t,w in [(-1,.002),(-.66,.02),(-.18,.027),(.56,.024),(1,.002)]:
             row = []
@@ -50,7 +50,7 @@ def build_bread():
                 a = i*pi/6
                 x,y,z = dome(u+.076*t*cos(turn)-w*cos(a)*sin(turn),
                              v+.08*t*sin(turn)+w*cos(a)*cos(turn))
-                row.append((x,y,z+.012+.014*sin(a)))
+                row.append((x,y,z+.012+.021*sin(a)))
             loops.append(row)
         e.soft_loft('oat',loops,'label_paper',1,1)
 
@@ -64,7 +64,7 @@ def build_bread():
                                     (.17,.091,.122,.068,-.26)]):
         crumb_patch(e,'toasted',(x,y,.165),w,d,a,'smoked_skin',2,i)
     for ob in set(e.k.col.objects)-before:
-        ob.data.transform(Matrix.Translation((-.324,-.467,.12)) @ Matrix.Rotation(.336,4,'X'))
+        ob.data.transform(Matrix.Translation((-.229,-.93,.155)) @ Matrix.Rotation(.505,4,'X'))
 
     # Upright end slice, with a narrow toasted border around the cut surface.
     before = set(e.k.col.objects)
@@ -79,7 +79,7 @@ def build_bread():
                                    (.014,-.082,.041,.022,-.32),(-.192,-.071,.029,.018,.47)]):
         crumb_patch(e,'air_pocket',(x,y,.134),w,d,a,'jute_light',3,i)
     for ob in set(e.k.col.objects)-before:
-        ob.data.transform(Matrix.Translation((.395,-.477,.228)) @ Matrix.Rotation(-.34,4,'Z')
+        ob.data.transform(Matrix.Translation((.343,-.71,.228)) @ Matrix.Rotation(-.50,4,'Z')
                           @ Matrix.Rotation(1.286,4,'X'))
     return e.finish('Scored country loaf with rolled oats, blistered flatbread and a cut heel')
 
@@ -100,30 +100,62 @@ def meal_bowl(e,x,y,r,h,paint,rim,label):
 def pasta_plate(e,x,y):
     e.lathe('pasta_plate',x,y,[(0,.232),(.039,.306),(.149,.452),(.219,.493),
             (.251,.49),(.254,.441),(.207,.406),(.091,.261)],'flour_white',4)
-    e.oval('pasta',(x,y,.196),(.408,.404,.142),'grain_husk',5)
-    # Wide twisting ribbons, loosely wound around the centre.
-    for j in range(7):
-        loops = []
-        for i in range(33):
-            t = i/32
-            a = j*2.41+t*pi*1.36
-            b = 3*a+j*.812
-            w = .366-.162*t+.024*cos(5*a)
-            h = .276+.154*t+.071*cos(b)
-            twist = .82*sin(b+.9)
-            row = []
-            for s,d in [(-1,-1),(1,-1),(1,1),(-1,1)]:
-                r = w+s*.059*sin(twist)+d*.017*cos(twist)
-                row.append((x+r*cos(a),y+r*sin(a),h+s*.059*cos(twist)-d*.017*sin(twist)))
-            loops.append(row)
-        e.soft_loft('tagliatelle',loops,'wheat_light' if j%2 else 'enamel_yellow',5)
+    # Broad, folded tagliatelle. Each centreline turns back into the dish.
+    # The last coordinate rolls the band about its direction of travel.
+    def ribbon(path):
+        loops,edge = [],[]
+        for i,(u,v,h,roll) in enumerate(path):
+            p = Vector(path[max(0,i-1)][:3])
+            q = Vector(path[min(len(path)-1,i+1)][:3])
+            along = (q-p).normalized()
+            side = Vector((-along.y,along.x,0)).normalized()
+            up = along.cross(side)
+            across = up*cos(roll)+side*sin(roll)
+            normal = side*cos(roll)-up*sin(roll)
+            centre = Vector((x+u,y+v,h))
+            loops.append([centre+across*w+normal*d for w,d in [
+                (-.068,0),(-.065,-.009),(.065,-.009),(.068,0),(.065,.009),(-.065,.009)]])
+            edge.append([centre+across*(.067+.005*cos(a))+normal*(.006*sin(a))
+                         for a in (j*pi/4 for j in range(8))])
+        e.soft_loft('tagliatelle',loops,'egg_pasta',5,3)
+        e.soft_loft('cut_edge',edge,'label_paper',5,3)
+
+    e.oval('pasta',(x,y,.206),(.414,.401,.142),'egg_pasta',5)
+    # A loop raised behind the sauce and two lower curls at the plate edges.
+    ribbon([(-.285,.026,.266,-.4),(-.212,.161,.312,.06),(-.17,.25,.485,.94),
+            (-.064,.215,.478,1.36),(.04,.173,.376,.04),(.131,.091,.304,-.36)])
+    ribbon([(-.113,.096,.338,-.27),(-.083,.307,.368,.8),(.031,.296,.479,.55),
+            (.199,.233,.457,1.39),(.234,.147,.309,1.78),(.078,.097,.316,.46)])
+    ribbon([(-.156,.142,.266,.43),(-.27,.164,.373,.67),(-.359,.085,.378,-.51),
+            (-.39,-.024,.32,-.84),(-.286,-.136,.201,-.99),(-.149,-.117,.243,.38)])
+    ribbon([(.086,.108,.278,.1),(.263,.141,.378,.81),(.353,.117,.386,.98),
+            (.388,.061,.293,-.12),(.378,-.057,.224,-.57),(.327,-.147,.332,-.68),
+            (.262,-.148,.312,.05),(.224,-.13,.232,.67)])
+    # A second turn dips into the plate, visible beneath the raised bands.
+    ribbon([(-.311,.155,.248,-.32),(-.342,.053,.336,.79),(-.34,-.098,.355,1.26),
+            (-.21,-.151,.23,.48),(-.181,-.28,.21,.05),(-.145,-.317,.211,-.62),
+            (-.012,-.329,.221,-1.07),(.127,-.308,.193,-.27),(.156,-.287,.278,.49),
+            (.306,-.158,.284,.62),(.325,.001,.306,-.25),(.267,.064,.198,-.76)])
+    # Two open arches show the darker underside of the ribbon under the front fold.
+    ribbon([(-.311,.05,.242,-.11),(-.313,-.122,.237,-.98),(-.273,-.167,.399,-1.13),
+            (-.164,-.211,.476,1.04),(-.103,-.211,.319,.54),(.065,-.231,.321,.54),
+            (.231,-.209,.482,1.35),(.319,-.187,.321,1.64),(.339,-.112,.218,.34)])
+    ribbon([(-.2,-.083,.301,-.1),(-.235,-.236,.397,-.61),(-.327,-.211,.256,-.59),
+            (-.255,-.282,.237,.06),(-.147,-.336,.302,.21),(-.029,-.353,.375,1.09),
+            (.05,-.326,.256,-.45),(.137,-.287,.236,-.79),(.214,-.151,.198,.43)])
+    ribbon([(.044,-.14,.235,.2),(.062,-.207,.344,.78),(.142,-.243,.38,.08),
+            (.218,-.235,.339,-1.15),(.185,-.319,.273,-1.61),(.081,-.32,.209,-2.49),
+            (-.079,-.299,.184,-3.02)])
+
+    # Let the sauce and noodles share an ink mask so the interior contours
+    # come from their colours, as they do in the approved illustration.
     for i in range(9):
         a = i*2*pi/9
-        e.oval('tomato',(x+.172*cos(a),y+.136*sin(a),.447+.021*cos(4*a)),
-               (.096,.1,.063),'cap_red',6)
-    e.oval('sauce',(x,y,.484),(.221,.158,.085),'cap_red',6)
-    for u,v in [(-.095,.071),(.025,-.063)]:
-        crumb_patch(e,'sheen',(x+u,y+v,.556),.068,.022,.41,'cured_ham',6)
+        e.oval('tomato',(x+.151*cos(a),y+.11*sin(a),.426+.024*cos(4*a)),
+               (.106,.093,.076),'can_red',5)
+    e.oval('sauce',(x,y,.462),(.216,.154,.087),'can_red',5)
+    for u,v,h in [(-.108,.017,.533),(.038,-.075,.536)]:
+        crumb_patch(e,'sheen',(x+u,y+v,h),.071,.019,.46,'thread_red',5)
 
 
 def skewer(e,x,y,angle,count,pepper,label):
@@ -170,8 +202,8 @@ def build_cooked_food():
     skewer(e,.124,-.554,.694,5,'cap_red',7)
     skewer(e,.434,-.878,.696,3,'enamel_green',9)
     info = e.finish('Tomato tagliatelle, a blue bowl of soup and two grilled pepper and meat skewers')
-    # The highlights on the soup and glazed ceramic are clear bands of colour.
-    for label in (1,2,3):
+    # Keep the soup, glazed ceramic and pasta folds clear at inventory size.
+    for label in (1,2,3,5):
         info['stipple']['groups'][0]['labels'].remove(label)
     return info
 

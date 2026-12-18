@@ -1,6 +1,6 @@
 {
   "revision": "cooked_food_v1",
-  "objects": 51,
+  "objects": 60,
   "structural_hosts": [
     "bowl"
   ],
@@ -29,8 +29,6 @@
         "name": "shadowed_faces",
         "labels": [
           4,
-          5,
-          6,
           7,
           8,
           9,
@@ -77,8 +75,8 @@
     "span": 1.864,
     "target": [
       0.021,
-      -0.235,
-      0.422
+      -0.198,
+      0.397
     ]
   }
 }
