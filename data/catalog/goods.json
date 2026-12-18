@@ -10,6 +10,7 @@
     "category": "mass",
     "display_unit": "kg",
     "id": "coal",
+    "transport_class": "bulk",
     "name": "Coal",
     "unit": "kg",
     "tags": []
@@ -54,6 +55,7 @@
     "category": "mass",
     "display_unit": "kg",
     "id": "waste_metal",
+    "transport_class": "bulk",
     "name": "Waste Metal",
     "tags": [
       "waste"
@@ -94,6 +96,7 @@
     "category": "mass",
     "display_unit": "kg",
     "id": "clay",
+    "transport_class": "bulk",
     "name": "Clay",
     "unit": "kg"
   },
@@ -269,6 +272,7 @@
     "category": "mass",
     "display_unit": "kg",
     "id": "dirt",
+    "transport_class": "bulk",
     "name": "Dirt",
     "unit": "kg"
   },
@@ -325,7 +329,7 @@
       "haulable",
       "carbon_source"
     ],
-    "transport_class": "palletized"
+    "transport_class": "bulk"
   },
   {
     "id": "molten_steel",

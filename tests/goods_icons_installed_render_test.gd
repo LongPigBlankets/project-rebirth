@@ -283,6 +283,21 @@ func check_vehicles(w:WorldState) -> void:
 	sync_cargo()
 	expect(not small.has_node("Cargo") and not large.has_node("Cargo"),"Unloading clears both beds")
 
+	# A mined resource and an excavated material use the same vehicles as salvage.
+	w.Carts.load_cargo(pickup,"coal",60)
+	w.Carts.load_cargo(lorry,"clay",1000)
+	sync_cargo()
+	expect(small.get_node("Cargo/BulkHeap").get_meta("good")=="coal","Coal fills the pickup")
+	expect(large.has_node("Cargo/OreHopper") and large.get_node("Cargo/BulkHeap").get_meta("good")=="clay","Clay uses hopper")
+	app.camera_target=Vector3(95,0,81.5)
+	app.distance=20.5
+	app.yaw=1.27
+	app._update_camera()
+	await capture("bulk-freight")
+	pickup.cargo.clear()
+	lorry.cargo.clear()
+	sync_cargo()
+
 	# Check every loose model on the same patch of cleared terrain.
 	var goods:=["leather","plastic","broken_glass","wire","scrap","salvaged_plastic","hematite","sulfur","slag","sheet","tool","frame","vessel","moving_parts","fastener","piping","insulator","diesel","diesel@2","solvent","kerosene","bottled_water","milk","wine","beer","vinegar","carbonated_beverage","ultrapure_water","vegetable_oil","bottles","blunt_weapons"]
 	goods.append_array(ELECTRICAL)

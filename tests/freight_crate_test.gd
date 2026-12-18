@@ -267,14 +267,21 @@ func check_hopper_good(good: String, kind: String) -> void:
 func check_freight() -> void:
 	var rotated_bounds:Dictionary={}
 	var freight:=Cargo.Freight.SHAPES
-	expect(freight.size()==65,"All 65 metre-scale exports registered")
-	for good in ["silicon","hematite","slag","ferrochrome","ferromanganese","scrap","alloy_scrap","broken_glass"]:
+	expect(freight.size()==77,"All 77 metre-scale exports registered")
+	var heaps:=["coal","fuel_coal","limestone","bog_iron_oxide","dirt","clay","spoil","sand","gypsum","charcoal","coke","waste_metal"]
+	for good in heaps+["silicon","hematite","slag","ferrochrome","ferromanganese","scrap","alloy_scrap","broken_glass"]:
 		expect(freight.get(good)=="ore",good+" uses loose truck loads")
 	for good in freight:
 		expect(Cargo.supports(good) and good in Cargo.MODELS,"Registered freight "+good)
 		var ground:=Node3D.new()
 		Cargo.pile(ground,good,1)
 		expect(ground.get_child(0).get_child(0).scene_file_path==Cargo.MODELS[good].resource_path,good+" on the ground")
+		if good in heaps:
+			var large:=Node3D.new()
+			Cargo.pile(large,good,27)
+			expect(large.get_child_count()==1 and large.get_child(0).scale.is_equal_approx(Vector3.ONE*3),good+" grows as one mound")
+			expect(ground.get_child(0).scale==Vector3.ONE,good+" starts at hand size")
+			large.free()
 		ground.free()
 		for kind in Cargo.BEDS:
 			if freight[good]=="ore" and kind in ["pickup","lorry"]:

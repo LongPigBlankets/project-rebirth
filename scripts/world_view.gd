@@ -229,9 +229,6 @@ func _goods_visual(parent: Node3D, good: String, amount: int, scale_factor: floa
 		rim_instance.material_override = material(Color("765136"))
 		rim_instance.position.y = 0.48 * scale_factor
 		parent.add_child(rim_instance)
-	elif good in ["coal", "clay"]:
-		for i in range(mini(amount, 3)):
-			sphere(parent, 0.14 * scale_factor, Vector3((i - 1) * 0.2, 0.15, 0) * scale_factor, Color("393936") if good == "coal" else Color("b99165"))
 	elif good == "wild_game":
 		box(parent, Vector3(0.55, 0.25, 0.3) * scale_factor, Vector3(0, 0.18, 0), Color("8c5140"))
 	elif good in ["broken_weapons","weapons"]:

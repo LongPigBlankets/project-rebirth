@@ -9,6 +9,18 @@ const BOXED := ["thread","clothing","medicine","electrical_components","battery"
 	"bread","cooked_food","cooked_rice"]
 # Only goods with an authored in-world model belong here. Never infer cargo from a UI texture.
 const MODELS := {
+	"waste_metal": preload("res://assets/goods/props/loose_waste_metal.glb"),
+	"coke": preload("res://assets/goods/props/loose_coke.glb"),
+	"charcoal": preload("res://assets/goods/props/loose_charcoal.glb"),
+	"sand": preload("res://assets/goods/props/loose_sand.glb"),
+	"gypsum": preload("res://assets/goods/props/loose_gypsum.glb"),
+	"spoil": preload("res://assets/goods/props/loose_spoil.glb"),
+	"clay": preload("res://assets/goods/props/loose_clay.glb"),
+	"dirt": preload("res://assets/goods/props/loose_dirt.glb"),
+	"bog_iron_oxide": preload("res://assets/goods/props/loose_bog_iron_oxide.glb"),
+	"limestone": preload("res://assets/goods/props/loose_limestone.glb"),
+	"fuel_coal": preload("res://assets/goods/props/loose_fuel_coal.glb"),
+	"coal": preload("res://assets/goods/props/loose_coal.glb"),
 	"sugar": preload("res://assets/goods/props/loose_sugar.glb"),
 	"rice": preload("res://assets/goods/props/loose_rice.glb"),
 	"grains": preload("res://assets/goods/props/loose_grains.glb"),
@@ -132,6 +144,9 @@ const BEDS := {
 	"lorry": {"columns":4, "rows":22, "floor":1.492, "first":-3.30, "spacing":0.52},
 	"cart": {"columns":2, "rows":2, "floor":1.277, "first":0.24, "spacing":0.52},
 }
+# Dedicated loose piles grow in volume instead of repeating slot-sized models.
+const GROUND_HEAPS := ["silicon","coal","fuel_coal","limestone","bog_iron_oxide","dirt","clay",
+	"spoil","sand","gypsum","charcoal","coke","waste_metal"]
 ## A pile on the ground shows one load for each of these many units, up to PILE_MAX.
 const PILE_UNITS := 10
 const PILE_MAX := 3
@@ -222,7 +237,7 @@ static func _pack_containers(item: Node3D,seed_value: int,extra: bool = true) ->
 
 ## Loose loads spread across the ground. Boards stack within each load.
 static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void:
-	if good=="silicon":
+	if good in GROUND_HEAPS:
 		var pile_model:=create(good,grade)
 		pile_model.scale*=pow(clampi(amount,1,27),1.0/3.0)
 		parent.add_child(pile_model)

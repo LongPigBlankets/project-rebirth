@@ -3,6 +3,18 @@ extends RefCounted
 ## Small vehicles and hand loads use the same scenes scaled into standard slots.
 const Inventory := preload("res://scripts/graded_inventory.gd")
 const SHAPES := {
+	"waste_metal":"ore",
+	"coke":"ore",
+	"charcoal":"ore",
+	"sand":"ore",
+	"gypsum":"ore",
+	"spoil":"ore",
+	"clay":"ore",
+	"dirt":"ore",
+	"bog_iron_oxide":"ore",
+	"limestone":"ore",
+	"fuel_coal":"ore",
+	"coal":"ore",
 	"alloy_scrap":"ore",
 	"scrap":"ore",
 	"broken_glass":"ore",

@@ -1,5 +1,6 @@
 """Loose pickup and hopper fills. Build a single good with tools/asset-build <good>_freight."""
 import math
+import random
 from pathlib import Path
 import sys
 
@@ -149,7 +150,213 @@ def broken_glass(rnd):
         yield face, colour
 
 
+def stratified(rnd, colour, *, width=.75, height=.62, bands=2, sides=7, ragged=.1):
+    """A fractured piece with exposed layers along the sides."""
+    outline = []
+    for i in range(sides):
+        a = math.tau*(i+rnd.uniform(-.14,.14))/sides
+        radius = .5+rnd.uniform(-ragged,ragged)
+        def bevel(t):
+            return math.copysign(abs(t)**.67,t)
+        outline.append((radius*bevel(math.cos(a)), radius*width*bevel(math.sin(a))))
+    slope = rnd.uniform(-.21,.21)*height
+    last = None
+    for j in range(bands+1):
+        scale = .86 if j in (0,bands) else rnd.uniform(.94,1.05)
+        level = height*j/bands
+        row = [(x*scale,y*scale,level+x*slope) for x,y in outline]
+        if last is None:
+            yield row[::-1], tint(colour,.62)
+        else:
+            shade = rnd.uniform(.71,1.04) if j%2 else rnd.uniform(.53,.82)
+            for i in range(sides):
+                yield [last[i-1], last[i], row[i], row[i-1]], tint(colour,shade*rnd.uniform(.88,1.07))
+        last = row
+    yield row, tint(colour,1.07)
+
+
+def coal(rnd):
+    # Rough run-of-mine coal with dull brown shale and occasional pale seams.
+    colour = rnd.choice(((47,46,42),(41,41,39),(63,55,44),(55,54,50)))
+    if rnd.random()<.37:
+        yield from stratified(rnd,colour,height=.52,bands=3,sides=6)
+    else:
+        for f,n in rock(rnd,12):
+            yield f, tint(colour,rnd.uniform(.76,1.14) if rnd.random()>.045 else 1.56)
+
+
+def fuel_coal(rnd):
+    # The catalogue icon has sharp navy fracture planes with silver glints.
+    for f,n in rock(rnd,12,.70,.70):
+        if n.z>.53 and rnd.random()<.14:
+            yield f, tint((111,131,153),rnd.uniform(.67,1.02))
+        else:
+            yield f, tint((42,54,77),rnd.uniform(.72,1.15) if n.z>0 else .55)
+
+
+def limestone(rnd):
+    chalk = rnd.choice(((163,148,123),(181,166,141),(148,132,105),(176,155,127)))
+    if rnd.random()<.48:
+        yield from stratified(rnd,chalk,width=.87,height=.70,sides=6,ragged=.065)
+    else:
+        for f,n in rock(rnd,14,.92,.72):
+            yield f, tint(chalk,.87+n.z*.16)
+
+
+def porous(rnd, base, hole, probability, *, size=.41):
+    """Inset pits with a shadowed floor, for ferruginous nodules and coke."""
+    for f,n in rock(rnd,15,.91,.93):
+        tone = tint(base,rnd.uniform(.8,1.14))
+        if n.z>.29 and len(f)==3 and rnd.random()<probability:
+            # Offset the pit and clip its corners so it does not trace the facet.
+            mid = (sum(f,Vector())/3).lerp(rnd.choice(f),rnd.uniform(0,.19))
+            inset = []
+            radius = size*rnd.uniform(.67,1.06)
+            for i in range(3):
+                for t in (.21,.75):
+                    p = f[i].lerp(f[(i+1)%3],t+rnd.uniform(-.065,.065))
+                    inset.append(mid.lerp(p,radius)-n*.023)
+            for i in range(3):
+                j = 2*i
+                yield [f[i],f[(i+1)%3],inset[j+1],inset[j]],tone
+                yield [f[i],inset[j],inset[j-1]],tone
+            yield inset,kit.lin(hole)
+        else:
+            yield f,tone
+
+
+def bog_iron_oxide(rnd):
+    base = rnd.choice(((101,54,28),(135,75,26),(78,40,27),(64,38,22)))
+    yield from porous(rnd, base, (37,22,17), .58, size=.52)
+
+
+def dirt(rnd):
+    # Dark topsoil, with a few lighter clods and small pebbles.
+    base = rnd.choice(((84,56,34),(103,74,49),(83,54,37),(111,84,56),(69,47,28)))
+    for f,n in rock(rnd,10,.91,.71):
+        yield f,tint(base,.9+.11*n.z)
+
+
+def clay(rnd):
+    # Moist clay breaks into flattened cakes with thin darker edges.
+    base = rnd.choice(((140,86,60),(152,105,71),(141,79,58),(155,107,80)))
+    if rnd.random()<.55:
+        yield from stratified(rnd,base,width=rnd.uniform(.53,.95),height=rnd.uniform(.32,.51),
+                              bands=2,sides=rnd.randint(5,8),ragged=.13)
+    else:
+        for face,n in rock(rnd,13,.83,.55):
+            yield face,tint(base,.89+.14*n.z)
+
+
+def spoil(rnd):
+    # Excavated spoil combines shale plates, earth and pale broken stones.
+    pick = rnd.random()
+    if pick<.42:
+        yield from stratified(rnd,rnd.choice(((91,94,98),(126,125,119),(78,80,83))),
+                              width=.69,height=.36,bands=2,sides=6)
+    else:
+        base = rnd.choice(((99,77,59),(118,93,65),(89,78,61),(157,146,123)))
+        for f,n in rock(rnd,10):
+            yield f,tint(base,.87+.15*n.z)
+
+
+def gypsum(rnd):
+    # Pearly blades and split lamellae have a much longer profile than chalk.
+    base = rnd.choice(((179,182,182),(179,169,163),(193,188,182),(166,164,164)))
+    yield from stratified(rnd,base,width=rnd.uniform(.23,.52),height=.27,bands=3,sides=6,ragged=.05)
+
+
+def sand_surface(builder, rnd, tri, tones):
+    # Sample the actual triangle for each fleck so it sits flush on the slope.
+    pts = [Vector(p) for p in tri]
+    def shade(p):
+        t = .49+.30*math.sin(4*p.x+2*p.y)+.15*math.sin(7*p.y-p.x)
+        return kit.lin(tuple(a+(b-a)*t for a,b in zip(tones[1],tones[2])))
+    builder.face(tri,[shade(p) for p in pts])
+    a,b,c = pts
+    for _ in range(3):
+        u,v = rnd.random(),rnd.random()
+        if u+v>1:
+            u,v = 1-u,1-v
+        centre = a+(b-a)*u+(c-a)*v
+        radius = rnd.uniform(.052,.153)
+        fleck = [centre.lerp(p,radius)+Vector((0,0,.0014)) for p in pts]
+        builder.face(fleck, kit.lin(rnd.choice((tones[0],tones[3]))))
+
+
+def charcoal(rnd):
+    # Long blackened timber splits, with silvery ash in the grain.
+    char = rnd.choice(((37,39,36),(32,34,32),(46,44,40),(42,41,37)))
+    if rnd.random()<.24:
+        for face,n in rock(rnd,11,.54,.44):
+            yield face,tint(char,.94+.25*n.z)
+        return
+    width = rnd.uniform(.20,.39)
+    height = rnd.uniform(.16,.31)
+    # V-shaped fissures running along one split face.
+    section = [(-.46,0),(.45,0),(.5,.69),(.31,1.),(.21,.57),(.17,.97),
+               (-.10,1.),(-.15,.68),(-.26,.96),(-.5,.73)]
+    ends = [[(s*rnd.uniform(.29,.55),y*width,z*height*rnd.uniform(.84,1.08)) for y,z in section] for s in (-1,1)]
+    yield ends[0][::-1], tint(char,.81)
+    yield ends[1], tint(char,1.18)
+    for i in range(len(section)):
+        shade = (21,22,21) if i in (4,7) else char
+        if i in (3,6,9) and rnd.random()<.28:
+            shade = (97,99,92)
+        yield [ends[0][i-1],ends[0][i],ends[1][i],ends[1][i-1]],tint(shade,rnd.uniform(.85,1.2))
+
+
+def coke(rnd):
+    # Pale, cellular coke with larger open cavities than bog iron.
+    base = rnd.choice(((91,96,103),(105,106,111),(102,110,121),(77,86,101)))
+    yield from porous(rnd,base,(20,26,37),.78,size=.58)
+
+
+def waste_metal(rnd):
+    # Furnace skimmings and curled grey swarf. Reserve pipes, gears and brass
+    # for the existing Metal Scrap and Alloy Scrap loads.
+    shade = rnd.choice(((91,101,99),(96,85,73),(70,84,83),(123,122,111),(81,92,106)))
+    if rnd.random()<.45:
+        for f,n in rock(rnd,10,.72,.34):
+            yield f,tint(shade,rnd.uniform(.68,1.34))
+        return
+    span = rnd.uniform(2.5,5.5)
+    rise = rnd.uniform(.18,.49)
+    width = rnd.uniform(.12,.27)
+    for i in range(7):
+        t = i/6
+        a = span*t
+        z = rise*t
+        row = [(math.cos(a)*r,math.sin(a)*r,z+h)
+               for r,h in ((.47,0),(.47,width),(.525,width),(.525,0))]
+        if not i:
+            yield row[::-1],kit.lin(shade)
+        else:
+            for j in range(4):
+                face = [last[j-1],last[j],row[j],row[j-1]]
+                yield face,tint(shade,(.63,.68,1.51,1.07)[j])
+        last = row
+    yield row, tint(shade,1.44)
+
+
+LOOSE_GOODS = {
+    'charcoal': (charcoal, 757, 1.34, .84, ((18,20,19),(33,33,30),(38,38,35),(24,23,22))),
+    'coke': (coke, 803, 1.28, .65, ((45,48,53),(51,60,67),(65,70,75),(39,44,51))),
+    'waste_metal': (waste_metal, 846, 1.17, .79, ((53,55,55),(71,66,59),(62,66,68),(73,80,81))),
+    'dirt': (dirt, 546, .51, 1.05, ((78,54,37),(92,63,42),(86,60,40),(96,69,45))),
+    'clay': (clay, 598, .94, .84, ((112,65,42),(145,85,49),(147,95,62),(122,68,45))),
+    'spoil': (spoil, 631, .93, .87, ((81,72,64),(89,75,59),(91,90,85),(102,90,78))),
+    'sand': (None, 684, 0., 1.27, ((116,91,58),(165,127,77),(184,151,97),(202,169,116))),
+    'gypsum': (gypsum, 701, 1.19, .74, ((131,126,119),(159,151,140),(166,164,160),(146,143,141))),
+    'coal': (coal, 411, 1.18, .76, ((28,26,24),(39,36,32),(48,43,35),(32,34,33))),
+    'fuel_coal': (fuel_coal, 432, .92, .99, ((20,24,34),(28,34,47),(36,42,51),(32,37,44))),
+    'limestone': (limestone, 473, 1.23, .73, ((124,107,82),(151,131,99),(163,143,107),(140,120,92))),
+    'bog_iron_oxide': (bog_iron_oxide, 499, 1.09, .69, ((60,34,17),(86,48,19),(104,59,22),(63,38,24))),
+}
+
+
 MATERIALS = {
+    **LOOSE_GOODS,
     # Fragment, seed, size multiplier, grid density, shadow and interstitial colours.
     'hematite': (hematite, 101, 1.12, .86, ((78,39,31),(110,52,35),(133,68,48),(97,53,44))),
     'slag': (slag, 149, 1.17, .84, ((32,31,32),(47,44,40),(42,47,48),(54,54,52))),
@@ -180,12 +387,55 @@ def scatter(make_piece):
     return fragment
 
 
+def ground_heap(good, seed, make_piece, tones):
+    """One compact pile for a hand, cart slot or ground stack."""
+    rnd = random.Random(seed)
+    b = kit.Builder()
+    b.wound = True
+    b.sharp_deg = 1
+    count = 16
+    rim = []
+    for i in range(count):
+        a = math.tau*i/count
+        radius = rnd.uniform(.178,.207)
+        rim.append((radius*math.cos(a),radius*.88*math.sin(a),0))
+    if good == 'sand':
+        b.sharp_deg = 55
+        last = rim
+        for r,z in ((.76,.026),(.53,.062),(.31,.096),(.13,.113)):
+            row = [(x*r+.024*(1-r), y*r, z+rnd.uniform(-.004,.004)) for x,y,_ in rim]
+            for i in range(count):
+                sand_surface(b,rnd,(last[i-1],last[i],row[i]),tones)
+                sand_surface(b,rnd,(last[i-1],row[i],row[i-1]),tones)
+            last = row
+        for i in range(count):
+            sand_surface(b,rnd,(last[i-1],last[i],(.026,0,.119)),tones)
+        return b.finish('loose_'+good,1.)
+    for a,c in zip(rim,rim[1:]+rim[:1]):
+        b.face([a,c,(0,0,.115)],kit.lin(rnd.choice(tones)))
+    piece = scatter(make_piece)
+    for ring, number, size, z in ((.175,15,.079,0),(.103,9,.132,.014),(.04,4,.13,.062)):
+        for i in range(number):
+            angle = math.tau*(i+rnd.random()*.45)/number
+            pos = (ring*math.cos(angle),.88*ring*math.sin(angle),z)
+            piece(b,rnd,pos,size*rnd.uniform(.72,1.19),0)
+    return b.finish('loose_'+good,1.)
+
+
 def build(good, out):
     make_piece, seed, size, density, tones = MATERIALS[good]
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    if good in ('sand','clay'):
+        kit.game_material().node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .91
+    if good in LOOSE_GOODS:
+        prop = ground_heap(good,seed,make_piece,tones)
+        carrier.export(prop,out)
+        prop.hide_set(True)
+        prop.hide_render = True
     for vehicle in ('pickup','lorry'):
         for step in range(4):
-            obj = carrier.load(vehicle, step, good=good, seed=seed, fragment=scatter(make_piece),
+            obj = carrier.load(vehicle, step, good=good, seed=seed, fragment=scatter(make_piece) if make_piece else None,
+                               fine_surface=sand_surface if good=='sand' else None,
                                size_scale=size, density=density, tones=tones)
             carrier.export(obj, out)
             obj.hide_render = vehicle != 'lorry' or step != 3

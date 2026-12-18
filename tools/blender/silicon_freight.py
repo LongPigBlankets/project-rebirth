@@ -195,13 +195,15 @@ def hopper():
 
 
 def load(kind, step, *, good='silicon', seed=817, fragment=kit.silicon_chunk, size_scale=1.,
-         tones=((34,38,57),(41,49,70),(55,60,85),(40,47,65)), density=1.):
+         tones=((34,38,57),(41,49,70),(55,60,85),(40,47,65)), density=1., fine_surface=None):
     """A low irregular core closes gaps between the individual surface pieces."""
     lorry = kind == 'lorry'
     rnd = random.Random(seed + step)
     b = kit.Builder()
     b.wound = True
     b.sharp_deg = 1
+    if fine_surface:
+        b.sharp_deg = 58
     level = (.26, .605, .95, 1.265)[step] if lorry else (.032, .116, .222, .292)[step]
     if lorry:
         wx, wy = [a + delta * (level-.04)/RISE - .012 for a, delta in zip(BASE, FLARE)]
@@ -217,6 +219,10 @@ def load(kind, step, *, good='silicon', seed=817, fragment=kit.silicon_chunk, si
         # Eccentric ridge with several crests along the length of the trailer.
         ridge = max(0, 1-abs(u-.08*math.sin(v*8))**1.3) * (1-abs(v)**3)
         wave = .82 + .14*math.cos(v*13+u) + .09*math.sin(v*23-u*3)
+        if fine_surface:
+            # A broader, softer crest at each sand pour, with a shallow saddle between pours.
+            ridge = max(0, 1-abs(u-.14*math.sin(5*v))**1.35)*(1-v**4)
+            wave = (1.13+.37*math.sin(10*v+.4)+.12*math.cos(18*v+u)) if lorry else (1.23-.31*v)
         x, y = wx*u, wy*v
         if lorry:
             return (x, y, FLOOR + level + .275*ridge*wave)
@@ -237,14 +243,18 @@ def load(kind, step, *, good='silicon', seed=817, fragment=kit.silicon_chunk, si
             u = i if i in (0,nx) else i+rnd.uniform(-.34,.34)
             v = j if j in (0,ny) else j+rnd.uniform(-.34,.34)
             x, y, z = surface(2*u/nx-1, 2*v/ny-1)
-            grid[i,j] = (x, y, z+rnd.uniform(-.025,.034))
+            jitter = rnd.uniform(-.003,.003) if fine_surface else rnd.uniform(-.025,.034)
+            grid[i,j] = (x, y, z+jitter)
     for i in range(nx):
         for j in range(ny):
             corners = [grid[i,j],grid[i+1,j],grid[i+1,j+1],grid[i,j+1]]
             if rnd.random() < .5:
                 corners = corners[1:]+corners[:1]
             for tri in (corners[:3], corners[2:]+corners[:1]):
-                b.face(tri, kit.lin(rnd.choice(tones)))
+                if fine_surface:
+                    fine_surface(b,rnd,tri,tones)
+                else:
+                    b.face(tri, kit.lin(rnd.choice(tones)))
     edge = ([grid[i,0] for i in range(nx)] + [grid[nx,j] for j in range(ny)] +
             [grid[i,ny] for i in range(nx,0,-1)] + [grid[0,j] for j in range(ny,0,-1)])
     def foot(point):
@@ -257,7 +267,7 @@ def load(kind, step, *, good='silicon', seed=817, fragment=kit.silicon_chunk, si
 
     # Stratified scatter plus larger fragments along the ridge. Keep the
     # actual hulls inside the tapered walls, including at the lowest level.
-    for k in range(nx*ny):
+    for k in range(nx*ny if fragment else 0):
         u = 2*(k%nx+rnd.random())/nx-1
         v = 2*(k//nx+rnd.random())/ny-1
         size = rnd.uniform(.125,.277) if lorry else rnd.uniform(.072,.171)
