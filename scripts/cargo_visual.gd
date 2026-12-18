@@ -1,6 +1,7 @@
 extends RefCounted
 ## The same cargo travels in settlers' hands, on the ground and in vehicle beds.
 const FreightCrate := preload("res://scripts/freight_crate.gd")
+const DROP_SIDES := preload("res://assets/vehicles/trailer_trucks/lorry_sides.glb")
 const Textiles := preload("res://scripts/textile_loads.gd")
 const BOXED := ["thread","clothing","medicine","electrical_components","battery"]
 # Only goods with an authored in-world model belong here. Never infer cargo from a UI texture.
@@ -332,6 +333,23 @@ static func _load_leather(parent: Node3D,kind: String,bed: Dictionary,count: int
 		if i%2: item.rotation.y=PI
 		parent.add_child(item)
 
+static func _needs_sides(token: String) -> bool:
+	var good := Inventory.good(token)
+	if good in BOXED or good in Machinery.PICKUP or good == "transformer": return false
+	return Freight.SHAPES.get(good,"") not in ["pallet","tank","bin"]
+
+# Keep the gates on the vehicle while the cargo underneath is re-packed.
+static func _set_drop_sides(node: Node3D, raised: bool) -> void:
+	var sides := node.get_node_or_null("DropSides") as Node3D
+	if raised and sides == null:
+		sides = DROP_SIDES.instantiate()
+		sides.name = "DropSides"
+		sides.position.y = BEDS.lorry.floor
+		node.add_child(sides)
+	elif not raised and sides != null:
+		node.remove_child(sides)
+		sides.queue_free()
+
 static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 	var kind: String = cart.get("vehicle_kind","cart")
 	if not BEDS.has(kind): return
@@ -352,6 +370,8 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 	if same_bed and node.get_meta("cargo_plan",[]) == plan and node.get_meta("exact_counts",Vector2i.ZERO)==exact_counts: return
 	node.set_meta("exact_counts",exact_counts)
 	node.set_meta("cargo_plan",plan)
+	if kind == "lorry" or not same_bed:
+		_set_drop_sides(node,kind == "lorry" and plan.any(_needs_sides))
 	var old := node.get_node_or_null("Cargo")
 	if same_bed and old!=null and not plan.is_empty() and plan[0]=="wool" and Carts.compatible(cart,"wool"):
 		var yarn:=old.get_node_or_null("Yarn") as MultiMeshInstance3D

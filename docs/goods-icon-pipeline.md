@@ -186,6 +186,13 @@ goods keep their individual layouts. Rebuild the container with
 Install the scene under `art_source/goods_icons/kit/loose/` and the GLB in
 `assets/goods/props/`, then run the headless import and freight tests above.
 
+Loose lorry loads use 0.88 m steel drop sides and a tailgate from the first unit.
+The gates come off for empty beds, containers, pallets, bins, tanks and heavy machinery.
+They leave the full deck clear and do not change payload limits.
+Rebuild with `blender -b --factory-startup --python tools/blender/lorry_sides.py -- art_source/goods_icons/kit/loose`.
+Move `lorry_sides.glb` into `assets/vehicles/trailer_trucks/` beside the flatbed
+albedo it references, then import and test as above.
+
 ### Industrial machinery
 
 Use the electrical rebuild steps above with `set -- compressor engine hydraulic_equipment`.

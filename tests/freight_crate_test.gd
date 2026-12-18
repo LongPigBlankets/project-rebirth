@@ -39,6 +39,7 @@ func run() -> void:
 	check_electrical()
 	check_machinery()
 	check_textiles()
+	check_drop_sides()
 	check_leather()
 	for good in ["bottles","blunt_weapons"]+Cargo.Electrical.GROUND.keys():
 		var ground:=Node3D.new()
@@ -302,6 +303,40 @@ func check_textiles() -> void:
 					for other in occupied: expect(not area.intersects(other),good+" clear of neighbours")
 					occupied.append(area)
 			vehicle.free()
+
+func check_drop_sides() -> void:
+	var truck := Node3D.new()
+	var cart := {"vehicle_kind":"lorry","cargo":{"wool":1}}
+	Cargo.update_vehicle(truck,cart)
+	var sides := truck.get_node_or_null("DropSides") as Node3D
+	expect(sides != null,"Fit sides from the first ball of wool")
+	if sides:
+		var mesh: MeshInstance3D = sides.find_children("*","MeshInstance3D",true,false)[0]
+		var bounds := sides.transform * mesh.transform * mesh.get_aabb()
+		expect(absf(bounds.position.y - Cargo.BEDS.lorry.floor) < .005,"Gates sit on the deck")
+		expect(absf(bounds.end.y - Cargo.BEDS.lorry.floor - .8815) < .005,"Top rails match the headboard")
+		expect(bounds.position.x < -1.224 and bounds.end.x > 1.224 and bounds.end.z > 8.026,"Sides and tailgate enclose the bed")
+	cart.cargo.wool = 494
+	Cargo.update_vehicle(truck,cart)
+	expect(truck.get_node_or_null("DropSides") == sides,"Re-use gates while topping up")
+	for token in ["clothing@2","fabric","copper","scrap","amine","diesel@2","alloy_scrap","wood","motor","transformer","air_gas@2"]:
+		cart.cargo = {token:1}
+		Cargo.update_vehicle(truck,cart)
+		var loose: bool = token in ["fabric","scrap","diesel@2","wood","air_gas@2"]
+		expect(truck.has_node("DropSides") == loose,"Correct gate state for "+token)
+	cart.cargo.clear()
+	Cargo.update_vehicle(truck,cart)
+	expect(not truck.has_node("DropSides"),"Unload removes gates")
+	cart.cargo = {"wool":1}
+	Cargo.update_vehicle(truck,cart)
+	cart.broken = true
+	Cargo.update_vehicle(truck,cart)
+	expect(not truck.has_node("DropSides"),"Hide gates with broken lorry cargo")
+	cart.broken = false
+	cart.vehicle_kind = "pickup"
+	Cargo.update_vehicle(truck,cart)
+	expect(not truck.has_node("DropSides"),"Use the pickup's own sides")
+	truck.free()
 
 func check_machinery() -> void:
 	# Expected pickup/lorry capacities and full-size footprint in metres.
