@@ -121,14 +121,15 @@ func update_clearings(clearings:Image) -> Array[Vector3]:
 	var cores:Array[Vector3]=[]
 	if clearings==null: return cores
 	var hidden:={}
+	var origin:=Definitions.map_region().position
 	for bush in bushes:
 		var t:Transform3D=bush.transform
 		var reach:=float(Bushes.plan(bush.kind,bush.variant).width)*t.basis.x.length()*0.6
 		var cleared:=false
 		for offset in [Vector2.ZERO,Vector2(reach,0),Vector2(-reach,0),Vector2(0,reach),Vector2(0,-reach)]:
 			var p:Vector2=Vector2(t.origin.x,t.origin.z)+offset
-			var tx:=floori(p.x/2.0)+clearings.get_width()-125
-			var tz:=floori(p.y/2.0)+clearings.get_height()-100
+			var tx:=floori(p.x/Definitions.TILE_SIZE)-origin.x
+			var tz:=floori(p.y/Definitions.TILE_SIZE)-origin.y
 			if tx>=0 and tz>=0 and tx<clearings.get_width() and tz<clearings.get_height() and clearings.get_pixel(tx,tz).r>0.5:
 				cleared=true
 				break

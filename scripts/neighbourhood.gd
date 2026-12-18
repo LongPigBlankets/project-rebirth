@@ -100,6 +100,19 @@ static func sections(valley:Dictionary,ruins:Dictionary) -> Dictionary:
 	result.make_read_only()
 	return result
 
+# Beds sit across the rear boundary of each house. Append after existing
+# deposits so saved gather orders keep their IDs, even on older maps.
+static func garden_cell(area: Rect2i) -> Vector2i:
+	return area.position + Vector2i(area.size.x / 2, -1)
+
+static func seed_gardens(world) -> void:
+	for id in range(FIRST_HOME,FIRST_HOME+HOMES.size()):
+		if id in world.frontier.omitted_houses: continue
+		var cell := garden_cell(world.Frontier.RUINS[id].area)
+		if world.buildings.any(func(b): return Rect2i(b.tile,b.footprint()).has_point(cell)): continue
+		# _add_resource leaves existing deposits (including exhausted ones) intact.
+		world._add_resource("vegetables",cell,10)
+
 static func populate(world) -> void:
 	var rng:=RandomNumberGenerator.new()
 	rng.seed=15122026

@@ -28,7 +28,7 @@ func run() -> void:
 	w.research.cheat_unlock_all=false; w.research.record("wood",20); w.research.record("coal",4); app.simulation.publish(); app._sync_snapshot()
 	app._toggle_overlay("research")
 	expect(app.research_panel.graph.get_connection_list().size()==w.research.TOPICS.size(),"Every technology is connected into one tree")
-	app.research_panel.selected="oven"; app.research_panel.refresh()
+	app.research_panel.selected="kitchen"; app.research_panel.refresh()
 	await capture("research")
 	print("TREE_LAYOUT zoom=",app.research_panel.graph.zoom," scroll=",app.research_panel.graph.scroll_offset," root=",app.research_panel.cards.camp.position)
 	for card in app.research_panel.cards.values():

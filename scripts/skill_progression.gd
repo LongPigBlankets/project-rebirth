@@ -45,7 +45,7 @@ static func active_domain(world,s) -> String:
 	if s.workplace_id>=0:
 		var building=world.get_building(s.workplace_id)
 		if building!=null: return "mechanical" if building.kind=="rudimentary_ventilation" else recipe_domain(building.current_recipe)
-	if s.job in ["wood","fish","wild_game","clay","coal","scrap","broken_glass","hematite","berries","mushrooms","water"]: return gathering_domain(s.job)
+	if s.job in ["wood","fish","wild_game","clay","coal","scrap","broken_glass","hematite","berries","mushrooms","vegetables","water"]: return gathering_domain(s.job)
 	return ""
 static func record(world,s,domain: String,seconds: float) -> void:
 	if not domain.is_empty() and seconds>0: world.practice_jobs[s.id]={"domain":domain,"seconds":seconds}

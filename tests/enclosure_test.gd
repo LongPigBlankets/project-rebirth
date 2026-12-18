@@ -117,10 +117,10 @@ func hall_checks() -> void:
 	var faced:=0
 	for turns in range(4):
 		var oven:=BuildingData.new()
-		oven.kind="oven"
+		oven.kind="improvised_kitchen"
 		oven.tile=Vector2i(36,39)
 		oven.quarter_turns=turns
-		var error:=Enclosures.building_error(w,"oven",Rect2i(oven.tile,oven.footprint()),oven)
+		var error:=Enclosures.building_error(w,"improvised_kitchen",Rect2i(oven.tile,oven.footprint()),oven)
 		var outside:=not HALL.has_point(oven.entrance_tile())
 		if outside: faced+=1
 		check(("entrance" in error)==outside,"An oven turned %d: entrance %s, %s"%[turns,oven.entrance_tile(),error if not error.is_empty() else "allowed"])

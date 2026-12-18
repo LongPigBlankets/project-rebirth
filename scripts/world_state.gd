@@ -113,7 +113,9 @@ func _init(initialize_navigation:bool=true) -> void:
 func create_map(seed_value: int=0, fresh: bool=true) -> void:
 	MapGenerator.populate(self)
 	Frontier.District.populate(self)
-	if fresh: Frontier.Station.site(self)
+	if fresh:
+		Frontier.Station.site(self)
+		Frontier.District.seed_gardens(self)
 	rebuild_navigation()
 	var names := ["Ada", "Rowan", "Mira", "Jonah", "Iris", "Finn", "Nadia", "Ash", "Leila", "Theo", "Ruth", "Eli", "Freya", "Omar", "Cora", "Leon", "Sana", "Hugo", "Mae", "Ezra"]
 	for i in range(20):
@@ -149,6 +151,7 @@ func _add_resource(kind: String, tile: Vector2i, amount: int) -> void:
 	deposit.regen_rate = Definitions.DEPOSIT_REGEN_PER_DAY.get(kind, 0.0)
 	deposit.renewable = deposit.regen_rate > 0
 	deposit.capacity = 200.0 if kind=="fish" else 0.0
+	if kind=="vegetables": deposit.capacity=amount
 	if kind == "fish": deposit.site_type = "pond"
 	resources.append(deposit)
 
@@ -339,7 +342,6 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 	if not unlocked_by.is_empty() and not research.unlocked(unlocked_by): return "Research required: "+research.TOPICS[unlocked_by].name
 	var frontier_error:=frontier.placement_error(self,kind,tile,rotation,ignore_id)
 	if not frontier_error.is_empty(): return frontier_error
-	if kind == "oven" and not research.unlocked("oven"): return "Unlock Oven research by digging 10 clay."
 	var candidate := BuildingData.new()
 	candidate.kind = kind
 	if kind=="trap" and ignore_id>=0:
@@ -397,6 +399,13 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 	if kind=="water_wheel":
 		var shore_error:=preload("res://scripts/power_network.gd").shore_error(self,candidate)
 		if not shore_error.is_empty(): return shore_error
+	if kind=="pump":
+		var reach:=rect.grow(3)
+		var near_water:=false
+		for x in range(reach.position.x,reach.end.x):
+			for y in range(reach.position.y,reach.end.y):
+				if water_tiles.has(Vector2i(x,y)): near_water=true
+		if not near_water: return "Place the pump within 3 tiles of river or pond."
 	if Industry.is_connectable(candidate): return Industry.placement_error(self,candidate,ignore_id)
 	var entrance := candidate.entrance_tile()
 	if BridgeLayout.supports(kind):
@@ -423,14 +432,6 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 				if existing.id==ignore_id: continue
 				if Rect2i(existing.tile,existing.footprint()).has_point(access): return "A building blocks the entry area or worker slots."
 				if not BridgeLayout.supports(existing.kind) and access in existing.entry_tiles()+existing.work_tiles(): return "Building access areas must not overlap."
-	if kind == "pump":
-		var near_water: bool = false
-		for water in water_tiles:
-			if rect.grow(3).has_point(water):
-				near_water = true
-				break
-		if not near_water:
-			return "Place the pump within 3 tiles of river or pond."
 	return ""
 
 func place_building(kind: String, tile: Vector2i, rotation: int, scenario: bool=false) -> BuildingData:
@@ -768,7 +769,7 @@ func food_total() -> float:
 func set_recipe(building: BuildingData, recipe_id: String) -> bool:
 	var recipe := Definitions.recipe_for(building.kind, recipe_id)
 	if not recipe_unlocked(recipe_id): return false
-	if recipe.placeholder or (building.kind == "oven" and not research.unlocked("oven")): return false
+	if recipe.placeholder: return false
 	if not DataSchema.dictionary(building.stats.get("industrial_batch")).is_empty(): return false
 	if building.current_recipe != recipe_id:
 		building.current_recipe = recipe_id
@@ -1275,10 +1276,13 @@ func _production_tick(b: BuildingData) -> void:
 		if not frontier.skilled(s,recipe.id) or not Skills.qualified(s,recipe): continue
 		if recipe.tooling_min_grade>1 and (not s.basic_tool or s.tool_grade<recipe.tooling_min_grade): continue
 		workers.append(s)
-	if workers.is_empty():
+	var automated := b.kind=="garden_g4"
+	if workers.is_empty() and not automated:
 		b.status="Requires Ada" if recipe.id=="inspect_engine" else "Requires Metallurgy" if recipe.id in ["preheat_hematite","cast_hematite"] else "Requires Mechanical" if recipe.id=="repair_tools" else "Waiting for qualified workers / tools"
 		return
 	var available:=stock.duplicate()
+	var piped:=DataSchema.number(b.inventory_buffers.get("water")) if b.kind in Definitions.GARDENS else 0.0
+	available.water+=piped
 	available.molten_hematite=DataSchema.number(b.inventory_buffers.get("molten_hematite"))
 	var required: Array=[]
 	var output_multiplier:=1.0
@@ -1312,14 +1316,20 @@ func _production_tick(b: BuildingData) -> void:
 		Skills.record(self,s,recipe.knowledge_domain,Definitions.TICK)
 		if b.kind=="furnace": s.furnace_seconds+=Definitions.TICK
 	b.note_recipe_work()
-	b.progress+=Definitions.TICK*Skills.crew_speed(workers,recipe.knowledge_domain)*b.condition
+	b.progress+=Definitions.TICK*(1.0 if automated else Skills.crew_speed(workers,recipe.knowledge_domain))*b.condition
 	if b.kind=="kiln": research.record("kiln_seconds",int(Definitions.TICK))
-	b.status="Producing · %d worker%s"%[workers.size(),"s" if workers.size()>1 else ""]
+	b.status="Producing · automated" if automated else "Producing · %d worker%s"%[workers.size(),"s" if workers.size()>1 else ""]
 	if b.progress<recipe.duration-0.000001: return
 	b.progress-=recipe.duration
 	for token in chosen.items:
 		var good:=Inventory.good(token); var grade:=Inventory.grade(token); var amount: float=chosen.items[token]
-		if good=="water": Water.consume_stock(self,amount)
+		if good=="water":
+			var from_pipe:=minf(piped,amount)
+			if from_pipe>0:
+				piped-=from_pipe
+				b.inventory_buffers.water=piped
+				GoodsAccounting.record(self,good,0,from_pipe)
+			if amount>from_pipe: Water.consume_stock(self,amount-from_pipe)
 		else:
 			Inventory.take(b.inventory_buffers if good=="molten_hematite" else stock,{token:amount})
 			GoodsAccounting.record(self,good,0,amount,grade)
@@ -1333,7 +1343,9 @@ func _production_tick(b: BuildingData) -> void:
 			"motorised_cart": Carts.create(self,b.entrance_tile())
 			"wheelbarrow": Carts.create(self,b.entrance_tile(),"wheelbarrow")
 			"water":
-				if b.kind=="pump": drop_goods("water",int(amount),b.entrance_tile(),false,entry.grade)
+				if b.kind=="pump":
+					var overflow:=industry.irrigate(self,b,amount)
+					if overflow>0: drop_goods("water",int(overflow),b.entrance_tile(),false,entry.grade)
 				else: Inventory.add(stock,entry.good,amount,entry.grade)
 			_: Inventory.add(stock,entry.good,amount,entry.grade)
 	b.batches+=1; run_counts[recipe.id]=completed+1; b.stats.recipe_runs=run_counts
@@ -1447,6 +1459,10 @@ static func load_from(path: String) -> WorldState:
 					worker.working = false
 					worker.path.clear()
 			continue
+		if legacy_kind == "oven":
+			entry.kind = "improvised_kitchen"
+			entry.building_type = entry.kind
+			if entry.get("name") == "Oven": entry.name = Definitions.BUILDINGS[entry.kind].name
 		if legacy_kind == "palisade":
 			entry.kind = "fortification"
 			entry.building_type = "fortification"
@@ -1514,6 +1530,7 @@ static func load_from(path: String) -> WorldState:
 	state._decode_foot_traffic(d.get("foot_traffic"))
 	for resource in new_woods:
 		state._add_resource(resource.good,resource.cell,resource.quantity)
+	Frontier.District.seed_gardens(state)
 	state.terrain_heights=Elevation.decode(d.terrain_heights,state.navigation.region) if d.get("terrain_heights") is Array else Elevation.generate(state)
 	if not d.has("outer_rivers"): Elevation.grade_west_bank(state.terrain_heights)
 	if int(d.version) < 4:

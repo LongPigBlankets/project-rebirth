@@ -38,7 +38,7 @@ func network(w) -> Dictionary:
 	for kind in offsets: n[kind]=w.place_building(kind,Vector2i(40,30)+offsets[kind],0)
 	return n
 func _init() -> void:
-	for kind in ["workshop","advanced_workshop","kiln","pump","boiler","oven","furnace","digsite","heat_source","carbon_feeder"]:
+	for kind in ["workshop","advanced_workshop","kiln","pump","boiler","improvised_kitchen","furnace","digsite","heat_source","carbon_feeder"]:
 		var w:=world()
 		if kind=="pump": w.water_tiles[Vector2i(28,30)]=true
 		var b:=w.place_building(kind,Vector2i(69,56) if kind=="digsite" else Vector2i(30,30),0)

@@ -44,7 +44,7 @@ func _init() -> void:
 	expect(not Skills.qualified(peer,Definitions.recipe_for("furnace","cast_hematite")),"Advanced casting requires Metallurgy")
 	peer.skills.metallurgy=1
 	expect(Skills.qualified(peer,Definitions.recipe_for("furnace","cast_hematite")),"Metallurgist may cast")
-	expect(Skills.qualified(s,Definitions.recipe_for("oven","cook_fish")),"Beginner-compatible recipes remain usable")
+	expect(Skills.qualified(s,Definitions.recipe_for("improvised_kitchen","cook_fish")),"Beginner-compatible recipes remain usable")
 	var old:=SettlerData.from_dict({"furnace_seconds":7200,"skill_practice":null})
 	expect(old.skill_practice.is_empty(),"Null skill data is safe")
 	old=SettlerData.from_dict({"furnace_seconds":7200})
@@ -75,9 +75,9 @@ func _init() -> void:
 	expect(not manager.load_slot(session,manager.directory+"/bad.json") and session.snapshot.stock.wood==before,"Corrupt load never replaces live settlement")
 	expect(manager.load_slot(session,path+".bak") and session.snapshot.stock.wood!=999,"Last-good backup can be loaded")
 	var research=preload("res://scripts/research.gd").new(); research.record("clay",10)
-	expect(not research.unlocked("oven"),"Milestone alone cannot skip dependencies")
+	expect(not research.unlocked("kitchen"),"Milestone alone cannot skip dependencies")
 	research.record("wood",20); research.record("coal",10)
-	expect(research.unlocked("oven"),"Completed chain unlocks Oven")
+	expect(research.unlocked("kitchen"),"Completed chain unlocks Improvised Kitchen")
 	research.cheat_unlock_all=true
 	for id in research.TOPICS: expect(research.unlocked(id),"Unlock-all bypasses every dependency")
 	production_checks()

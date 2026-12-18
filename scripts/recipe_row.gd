@@ -52,6 +52,9 @@ static func availability(world,b,recipe: Dictionary) -> Dictionary:
 				if Inventory.good(token)=="water": pool.erase(token)
 			for token in world.stock:
 				if Inventory.good(token)=="water": pool[token]=world.stock[token]
+	elif b.kind in Definitions.GARDENS:
+		pool.water=DataSchema.number(pool.get("water"))+DataSchema.number(b.inventory_buffers.get("water"))
+		source="Water inlet + storage"
 	elif not Modules.is_module(b):
 		# This intermediate is local to furnaces, never drawn from global stock.
 		pool.molten_hematite=DataSchema.number(b.inventory_buffers.get("molten_hematite"))

@@ -906,13 +906,15 @@ G3 Syrup and glucose — Grains or Starch Roots hydrolysed with Acid G2 or enzym
 | Good | Made by | Modules |
 |---|---|---|
 | **Flour** | Grains milled | Crusher / millstone, water wheel or Motor |
-| **Bread** | Flour + Water + Yeast, baked | Burner G1, Process chamber |
-| **Cooked Rice** | Rice + Water, boiled | Burner G1 |
+| **Bread** | 1 Flour + 1 Water → 1 Bread | Any kitchen |
+| **Cooked Rice** | 1 Rice → 1 Cooked Rice | Any kitchen |
 | **Vinegar** | Ethanol + air, acetic fermentation | Process chamber. *Also Acid G1 for industry* |
 | **Vegetable Oil** | Oilseed pressed, optionally solvent-extracted | Press G2, Separator, Liquid filter. *Solvent extraction at G3 raises yield but consumes Solvent G2* |
 
 ### Cooked Food
-A composite good: several raw or preserved foods, processed and cooked together. The settler-satisfaction good — variety and quality matter more than calories.
+The playable kitchen recipe converts 10 Vegetables, 5 Meat, 5 Flour and 5 Water into 5 Cooked Food. See [Kitchens and gardens](../recipe-def.md#kitchens-and-gardens) for ingredient sources.
+
+The following meal grades are design proposals.
 
 G1 Basic meal — 2 food inputs + Fuel · *Burner G1*
 G2 Balanced meal — 3-4 inputs incl. protein + Salt · *Burner G1, Process chamber*
@@ -1155,7 +1157,7 @@ G3 Simple bolt rifles · *Steel G3, Tool G4, Moving Parts G2; fires Munitions G2
 G4 Advanced modern rifles · *Steel G4, Tool G5, Moving Parts G3, Lightweight Alloy G2, Thermoplastics G3; fires Munitions G3*
 G5 Night-capable weapons — **requires Optics G3** · *+ Chips G2, Electrical Components G3, Lightweight Alloy G3*
 
-**Darkness rule.** G1–G4 take a **75 % damage malus when the target is in the dark**: after dusk and before dawn (19:00–05:00; the sun sets 18–19 and rises 05–06) with no lighting within 10 m of the target. **G5 takes no malus** and fights at full damage at night. Lighting near the target (a campfire, a lit kiln, furnace or oven, later the Lighting good) lifts the malus for everyone, so lighting the perimeter is the cheap answer and G5 the expensive one. Implemented in `scripts/combat_system.gd` from `data/catalog/combat.json` ("darkness").
+**Darkness rule.** G1–G4 take a **75 % damage malus when the target is in the dark**: after dusk and before dawn (19:00–05:00; the sun sets 18–19 and rises 05–06) with no lighting within 10 m of the target. **G5 takes no malus** and fights at full damage at night. Lighting near the target (a campfire, a lit kiln, furnace or kitchen, later the Lighting good) lifts the malus for everyone, so lighting the perimeter is the cheap answer and G5 the expensive one. Implemented in `scripts/combat_system.gd` from `data/catalog/combat.json` ("darkness").
 
 **Broken Ranged Weapons** is a separate good: what ruins and defeated raiders yield. It is repaired into Ranged Weapons (Tool G2+, Moving Parts, Steel) rather than being a rung of the ladder.
 

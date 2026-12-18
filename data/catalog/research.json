@@ -45,13 +45,13 @@
     "dependencies": [
       "clay_digging"
     ],
-    "effect": "Build an Oven to cook mushrooms, wild game and fish.",
+    "effect": "Build an Improvised Kitchen, Kitchen or Food Hall to butcher game, bake bread and cook meals.",
     "good": "clay",
-    "id": "oven",
-    "name": "Oven",
+    "id": "kitchen",
+    "name": "Kitchens",
     "required": 10,
     "task": "Dig 10 clay",
-    "unlocks": "oven"
+    "unlocks": "kitchen"
   },
   {
     "dependencies": [],

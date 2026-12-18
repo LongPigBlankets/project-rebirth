@@ -3,7 +3,7 @@ extends SceneTree
 ## See docs/asset-roadmap/09-renderer-and-gpu-load.md. Run with --rendering-method gl_compatibility, forward_plus or mobile;
 ## the output directory comes from REBIRTH_BENCH_OUT (default /private/tmp/rebirth-module-bench).
 ## Wall-clock frame intervals with an explicitly scheduled render loop (heat_pilot_compare pattern).
-const KINDS=["process_chamber","alloy_retort","brick_retort","retort","condenser","coolant_valve","heat_source","carbon_feeder","rudimentary_ventilation","casting_mould","cooling","exhaust_tower","exhaust_chimneys","coking_furnace","electric_turbine","piston_chamber","shaft_tee","shaft_cross","boiler","kiln","oven","furnace","advanced_workshop","storage"]
+const KINDS=["process_chamber","alloy_retort","brick_retort","retort","condenser","coolant_valve","heat_source","carbon_feeder","rudimentary_ventilation","casting_mould","cooling","exhaust_tower","exhaust_chimneys","coking_furnace","electric_turbine","piston_chamber","shaft_tee","shaft_cross","boiler","kiln","improvised_kitchen","furnace","advanced_workshop","storage"]
 var app
 var out:String
 var results:Array=[]

@@ -26,7 +26,14 @@ old buildings and the scenario bridge start completed, not as new sites.
 
 | Building | Cost |
 | --- | --- |
-| Furnace, Oven, Kiln | 15 Bricks each |
+| Furnace, Improvised Kitchen, Kiln | 15 Bricks each |
+| Kitchen | 30 Bricks + 10 Iron |
+| Food Hall | 45 Bricks + 20 Iron + 20 Concrete |
+| Garden G1 | 5 Wood |
+| Garden G2 | 15 Wood + 2 Piping |
+| Garden G3 | 20 Iron + 25 Glass + 8 Piping + 8 Wire + 4 Electrical Components |
+| Garden G4 | 50 Steel Parts + 120 Glass + 25 Piping + 25 Wire + 20 Electrical Components + 4 Motors + 2 Computers |
+| Water Pipe or Water Pipe Elbow | 1 Piping |
 | Rudimentary Workshop | 5 Bricks + 10 Wood |
 | Every steelworks module (six modules) | 10 Bricks + 10 Iron + 10 Concrete each |
 | Tent | 5 Plastic + 5 Leather |

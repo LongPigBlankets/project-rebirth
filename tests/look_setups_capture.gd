@@ -4,7 +4,7 @@ extends SceneTree
 ## See docs/asset-roadmap/10-look-setups.md. Run with --rendering-method gl_compatibility or forward_plus.
 ## REBIRTH_LOOK_OUT = output dir; REBIRTH_LOOK_PASS = "first" (five setups), "second" (default) or "cycle" (the shipped
 ## controller with the chosen look across dawn, day, dusk and night).
-const KINDS=["process_chamber","alloy_retort","brick_retort","retort","condenser","coolant_valve","heat_source","carbon_feeder","rudimentary_ventilation","casting_mould","cooling","exhaust_tower","exhaust_chimneys","coking_furnace","electric_turbine","piston_chamber","shaft_tee","shaft_cross","boiler","kiln","oven","furnace","advanced_workshop","storage"]
+const KINDS=["process_chamber","alloy_retort","brick_retort","retort","condenser","coolant_valve","heat_source","carbon_feeder","rudimentary_ventilation","casting_mould","cooling","exhaust_tower","exhaust_chimneys","coking_furnace","electric_turbine","piston_chamber","shaft_tee","shaft_cross","boiler","kiln","improvised_kitchen","furnace","advanced_workshop","storage"]
 # Day setups: multipliers on the hour's baseline from lighting_controller.gd. glow = [intensity, strength, bloom, threshold]; ssao = [radius, intensity, power, detail].
 const DAY={
 	"clean":     {"lut":"clean","sun":1.00,"sun_color":"","ambient":1.05,"ambient_color":"","fog_density":0.0004,"fog_color":"","exposure":1.05,"white":6.0,"glow":[0.8,0.6,0.05,0.95],"ssao":[0.7,1.15,1.25,0.25],"saturation":1.00,"hearth":1.0},
@@ -123,7 +123,7 @@ func run() -> void:
 		print("LOOK_SETUPS campfire refused at ",tile,": ",reason)
 	expect(fire!=null,"Placed campfire")
 	# Make the heart of the settlement live: hearths lit, chamber hot, casting and cooling active.
-	for kind in ["kiln","oven","furnace","coking_furnace","heat_source"]:
+	for kind in ["kiln","improvised_kitchen","furnace","coking_furnace","heat_source"]:
 		if by_kind.has(kind): by_kind[kind].status="Producing · 1 worker"
 	if by_kind.has("process_chamber"): by_kind.process_chamber.status="Processing"
 	if by_kind.has("casting_mould"): by_kind.casting_mould.status="Casting"; by_kind.casting_mould.progress=0.45*28800.0

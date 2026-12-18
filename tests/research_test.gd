@@ -36,7 +36,7 @@ func _init() -> void:
 	expect(person.can_carry("clay") and not person.can_carry("scrap"), "Second milestone enables clay, not unrelated resources")
 	expect(world.assign_resource(person, 2), "Clay deposit can be assigned after milestone")
 	world.advance(8 * Definitions.SECONDS_PER_HOUR)
-	expect(world.research.unlocked("oven") and world.research.progress("clay") == 10, "Digging ten clay unlocks Oven through the full gameplay chain")
+	expect(world.research.unlocked("kitchen") and world.research.progress("clay") == 10, "Digging ten clay unlocks Improvised Kitchen through the full gameplay chain")
 	person.carried_good = "coal"
 	person.carried_amount = 3
 	world.drop_goods("clay", 3, Vector2i(12, 15))

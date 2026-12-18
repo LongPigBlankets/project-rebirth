@@ -24,7 +24,7 @@ category tabs or currencies. Select a card for prerequisites and rewards.
 Fit tree restores the overview; search dims nonmatching cards, preserving context.
 Existing milestones still unlock automatically. Explicit dependencies are:
 
-- Coal Mining → Clay Digging → Oven.
+- Coal Mining → Clay Digging → Kitchens.
 - Digging and Mining → Basic Glass melting.
 - Basic scrap smelting → Basic Furnace.
 - Motorised Cart branches directly from settlement knowledge.

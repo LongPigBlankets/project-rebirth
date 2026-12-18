@@ -8,6 +8,8 @@ const Catalog=preload("res://scripts/data/catalog.gd")
 # Goods that enter the world outside recipes, beyond deposits, starting supplies and map caches.
 const WORLD_SOURCES:={
 	"water":"river and pond collection",
+	"rice":"supermarket dry groceries",
+	"flour":"supermarket dry groceries",
 	"hides":"hunting wild game (world_state.gd)",
 	"brick":"seeded salvage caches (starting_supplies.gd)",
 	"concrete":"seeded salvage caches (starting_supplies.gd)",

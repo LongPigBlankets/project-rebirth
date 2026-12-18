@@ -14,6 +14,6 @@
     "_comment": "Ranged weapons below full_damage_grade lose damage_malus of their damage when the target is in the dark: between night_start and night_end (the sun sets 18-19 and rises 05-06) with no lit building within light_radius metres of the target.",
     "weapons": ["ranged_weapons"], "full_damage_grade": 5, "damage_malus": 0.75,
     "night_start": 19.0, "night_end": 5.0, "light_radius": 10.0,
-    "light_kinds": ["campfire", "kiln", "furnace", "oven"]
+    "light_kinds": ["campfire", "kiln", "furnace", "improvised_kitchen", "kitchen", "food_hall"]
   }
 }

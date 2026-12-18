@@ -28,7 +28,7 @@ func _init() -> void:
 			slots.append(s.work_tile)
 	w.advance(1800)
 	for s in w.settlers.slice(0,4): expect(w.at_building(s,b),"Every assigned worker arrives at a distinct stand")
-	for kind in ["kiln","pump","oven","boiler"]: expect(Definitions.worker_slots(kind)==2,"Two slots for "+kind)
+	for kind in ["kiln","pump","improvised_kitchen","boiler"]: expect(Definitions.worker_slots(kind)==2,"Two slots for "+kind)
 	# Six deposit reservations, including workers still travelling.
 	w=WorldState.new()
 	w.needs_enabled=false
@@ -81,7 +81,8 @@ func _init() -> void:
 	w=WorldState.new()
 	w.create_map()
 	var tools_cache: Dictionary=w.caches.filter(func(c): return c.id=="northwest_tools")[0]
-	expect(w.ground_goods.is_empty() and not tools_cache.discovered,"Tools cache starts hidden")
+	var cache_piles:=func(p): return p.cell==Vector2i(2,2) and p.good=="broken_tools"
+	expect(not w.ground_goods.any(cache_piles) and not tools_cache.discovered,"Tools cache starts hidden")
 	s=w.settlers[0]
 	s.position=Definitions.tile_center(Vector2i(2,2))
 	w.Access.discover(w)
@@ -93,7 +94,8 @@ func _init() -> void:
 	s.position=Definitions.tile_center(Vector2i(7,2))
 	w.Access.discover(w)
 	w.Access.discover(w)
-	expect(tools_cache.discovered and w.ground_goods.size()==1 and w.ground_goods[0].quantity==20,"Explorer reveals twenty tools exactly once at 10m")
+	var revealed:=w.ground_goods.filter(cache_piles)
+	expect(tools_cache.discovered and revealed.size()==1 and revealed[0].quantity==20,"Explorer reveals twenty tools exactly once at 10m")
 	var empty:=SettlerData.from_dict({"work_tile":null,"inside_building":null,"hold_seconds":null,"hold_target":null})
 	expect(empty.inside_building==-1 and empty.hold_seconds==0,"Optional access fields are null-safe")
 	print("SITE_ACCESS_TESTS: %d checks, %d failures"%[checks,failures])

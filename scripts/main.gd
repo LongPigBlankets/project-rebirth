@@ -1088,8 +1088,8 @@ func _create_ui() -> void:
 	bottom_panel.offset_top=-60
 	bottom_panel.offset_bottom=-8
 	var bottom_style:=_style(Color("1c2b29"))
-	bottom_style.content_margin_top=8
-	bottom_style.content_margin_bottom=8
+	bottom_style.content_margin_top=6
+	bottom_style.content_margin_bottom=6
 	bottom_panel.add_theme_stylebox_override("panel",bottom_style)
 	bottom_panel.tooltip_text="Two-finger pan · pinch zoom · Shift + two fingers orbit/tilt · right-click or Command-click assign/move · WASD pan · F focus · Space pause · F11 fullscreen"
 	ui.add_child(bottom_panel)
@@ -1110,13 +1110,6 @@ func _create_ui() -> void:
 	view_menu.populate(self, actions)
 	view_menu.roofs_toggled.connect(_set_roofs)
 	view_menu.trees_toggled.connect(_set_trees)
-	for button in actions.get_children():
-		if not button is Button: continue
-		for state_name in ["normal","hover","pressed"]:
-			var compact_style: StyleBoxFlat=button.get_theme_stylebox(state_name).duplicate()
-			compact_style.content_margin_top=4
-			compact_style.content_margin_bottom=4
-			button.add_theme_stylebox_override(state_name,compact_style)
 	# Placement status only while placing; empty otherwise.
 	build_hint=_label(actions,"",12,GOLD)
 	build_hint.size_flags_horizontal=Control.SIZE_EXPAND_FILL
@@ -1131,6 +1124,14 @@ func _create_ui() -> void:
 		var speed_button := _button(actions, "%d×"%int(rate), func() -> void: speed = rate; previous_speed = rate)
 		speed_button.custom_minimum_size = Vector2(44, 34)
 		speed_button.tooltip_text = "%d× speed" % int(rate)
+	# Apply the compact margins once all controls, including time and speed, exist.
+	for button in actions.get_children():
+		if not button is Button: continue
+		for state_name in ["normal","hover","pressed"]:
+			var compact_style: StyleBoxFlat=button.get_theme_stylebox(state_name).duplicate()
+			compact_style.content_margin_top=4
+			compact_style.content_margin_bottom=4
+			button.add_theme_stylebox_override(state_name,compact_style)
 	_create_build_panel()
 	_create_log_panel()
 	goods_graph = GoodsGraph.new()
@@ -1622,7 +1623,9 @@ func _refresh_live_details() -> void:
 				stored.append("%s G%d: %.1f"%[Definitions.GOODS[state.Inventory.good(token)].name,state.Inventory.grade(token),b.inventory_buffers[token]])
 			if not stored.is_empty(): live_details.text+="\nBuffers: "+" · ".join(stored)
 		if b.kind=="storage": live_details.text+="\nWater delivered here: %d\nUsable for drinking and refilling small containers\nSettlement stock: Hematite %d\nCar Engines %d · Fuels %d" % [state.Water.stored(b),state.stock.hematite,state.stock.car_engine,state.stock.fuels]
-		if b.kind=="pump": live_details.text+="\nOutput must be hauled to storage.\nIdle settlers carry up to %d water per trip." % SettlerData.CARRY_CAPACITY
+		if b.kind=="pump": live_details.text+="\nA connected garden fills first. Haul surplus water to storage."
+		if b.kind in Definitions.GARDENS and b.kind!="garden_g1":
+			live_details.text+="\nWater inlet · %.0f / %.0f L   Storage · %.0f L"%[DataSchema.number(b.inventory_buffers.get("water")),Definitions.BUILDING_TYPES[b.kind].ports[0].storage_capacity,state.stock.water]
 		if b.kind=="furnace":
 			live_details.text+="\nMolten Hematite in furnace: %.2f"%DataSchema.number(b.inventory_buffers.get("molten_hematite"))
 			var vent=state.get_building(int(DataSchema.dictionary(b.stats.get("connections")).get("air",-1)))

@@ -80,7 +80,7 @@ func _init() -> void:
 	world.research.record("wood",20)
 	world.research.record("coal",10)
 	world.research.record("clay",10)
-	var oven:=world.place_building("oven",Vector2i(15,10),0,true)
+	var oven:=world.place_building("improvised_kitchen",Vector2i(15,10),0,true)
 	world.stock.mushrooms=3
 	world.advance(8*Definitions.SECONDS_PER_HOUR+1200)
 	expect(world.stock.cooked_mushrooms==3 and s.workplace_id==-1,"Idle cook runs available recipe then releases oven: %s / %s / %s"%[world.stock.cooked_mushrooms,s.to_dict(),oven.status if oven else "no oven"])

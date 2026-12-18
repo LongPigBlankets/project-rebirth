@@ -94,6 +94,9 @@ static func port_markers(view,parent,b,origin: Vector3,valid: bool=true) -> void
 		var label:=Label3D.new(); label.text=p.id.replace("_"," ").to_upper()+(" · CONNECTED" if matches.has(p.id) else ""); label.font_size=24; label.pixel_size=0.012
 		label.billboard=BaseMaterial3D.BILLBOARD_ENABLED; label.position=point+Vector3.UP*0.65; parent.add_child(label)
 static func controls(ui,b) -> void:
+	if b.kind in Definitions.WATER_PIPES or b.kind=="pump" or (b.kind in Definitions.GARDENS and b.kind!="garden_g1"):
+		ui._hint(ui.inspector,"Join Water OUT on a pump to Water IN on a garden. Use straight pipe or elbows for longer runs. Rotate with R. Matching ports flash green.")
+		return
 	if b.kind=="boiler":
 		ui._hint(ui.inspector,"West entry face: fuel IN + raised steam OUT · South: water IN · North: hot water OUT. Rotate with R. Select one product and fuel in the recipe menu. Inputs/hot water still use settlement storage; automatic pipe transfer and steam consumers are not implemented yet.")
 		ui._hint(ui.inspector,"Steam is kept in the boiler buffer (8 kg maximum), not carried by settlers. A full buffer stops steam production without consuming more fuel. See Resources → Steam for the live quantity.")

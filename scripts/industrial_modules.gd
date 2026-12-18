@@ -90,7 +90,7 @@ static func outlet(b, id: String) -> Vector2i:
 	return b.entrance_tile()
 static func placement_error(world,b,ignore_id: int) -> String:
 	var needed: Array[Vector2i]=[]
-	if b.kind=="furnace": needed.append_array(b.entry_tiles())
+	if b.kind=="furnace" or b.kind=="pump" or b.kind in Definitions.GARDENS: needed.append_array(b.entry_tiles())
 	if b.kind=="cooling": needed.append(outlet(b,"steel"))
 	for tile in needed:
 		if not Definitions.on_map(tile) or world.water_tiles.has(tile): return "Keep worker access and the steel outlet clear."
@@ -102,10 +102,10 @@ static func placement_error(world,b,ignore_id: int) -> String:
 	var footprint:=Rect2i(b.tile,b.footprint())
 	for other in world.buildings:
 		if other.id==ignore_id or not is_connectable(other): continue
-		var keep: Array=other.entry_tiles() if other.kind=="furnace" else []
+		var keep: Array=other.entry_tiles() if other.kind in ["furnace","pump"] or other.kind in Definitions.GARDENS else []
 		if other.kind=="cooling": keep.append(outlet(other,"steel"))
 		for tile in keep:
-			if footprint.has_point(tile): return "Keep ventilation staff and cooling outlets accessible."
+			if footprint.has_point(tile): return "Keep worker access and outlets clear."
 	# Reserve enough alternative perimeter access, not every candidate stand:
 	# adjacent modules must still be able to connect at their ports.
 	var modules: Array=[b]
@@ -141,6 +141,26 @@ func rebuild(world) -> void:
 func connected(world,b,id: String,kind: String=""):
 	var other=world.get_building(int(links.get(b.id,{}).get(id,-1)))
 	return other if world.usable_building(other) and other.mode=="production" and (kind.is_empty() or other.kind==kind) else null
+# Follow a single continuous run. Each pipe has two reversible ends.
+# The inlet holds one harvest. Return overflow to the pump's normal haul pile.
+func irrigate(world,pump,amount: float) -> float:
+	if dirty: rebuild(world)
+	var previous = pump
+	var next = connected(world,pump,"water_out")
+	var visited := {}
+	while next!=null and next.kind in Definitions.WATER_PIPES:
+		if visited.has(next.id): return amount
+		visited[next.id]=true
+		var away := "b" if links[next.id].get("a")==previous.id else "a"
+		previous=next
+		next=connected(world,previous,away)
+	if next==null or next.kind not in Definitions.GARDENS: return amount
+	var capacity: float=Definitions.BUILDING_TYPES[next.kind].ports[0].storage_capacity
+	var stored:=DataSchema.number(next.inventory_buffers.get("water"))
+	var delivered:=minf(amount,maxf(0,capacity-stored))
+	next.inventory_buffers.water=stored+delivered
+	return amount-delivered
+
 static func install_engine(world,b,install: bool) -> bool:
 	if b==null or b.kind!="rudimentary_ventilation": return false
 	var mounted: bool=DataSchema.number(b.inventory_buffers.get("car_engine"))>=1
@@ -165,6 +185,9 @@ func tick(world) -> void:
 		b.status="Unavailable" if not world.usable_building(b) else "Waiting for connected production"
 		b.stats.workers_present=workers(world,b).size()
 		if world.usable_building(b) and not staffed(world,b): b.status="This building doesn't need workers" if b.worker_capacity()==0 else "Needs 1 worker present"
+		if b.kind in Definitions.WATER_PIPES:
+			if world.usable_building(b): b.status="Pipe connected" if b.stats.connections.size()==2 else "Open pipe end"
+			continue
 		if b.kind in preload("res://scripts/retort_factory.gd").RETORTS or b.kind in preload("res://scripts/power_factory.gd").PROTOTYPES or preload("res://scripts/module_routes.gd").prototype(b.kind):
 			if world.usable_building(b): b.status="Processing not configured · %s prototype"%Definitions.BUILDINGS[b.kind].name
 			continue

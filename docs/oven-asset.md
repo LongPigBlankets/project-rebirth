@@ -1,13 +1,15 @@
 # Brick oven
 
-The existing Oven now uses a Blender-authored wood-fired barrel vault: individual
+The three kitchen grades reuse a Blender-authored wood-fired barrel vault with individual
 radial brick courses, a thicker entrance arch, soot-dark inner lining, recessed
 baking chamber, projecting hearth shelf, wood-storage recess and log stack,
 brick chimney with hollow throat and iron cowl, baking tray and wooden-handled
 peel. Props are decorative, not additional goods or usable inventory.
 
-The 4m × 4m footprint, +Z entrance, 4m selection collider, two worker slots,
-construction cost/time, research and three cooking recipes are unchanged.
+The Improvised Kitchen preserves the former Oven's 4 m × 4 m footprint,
++Z entrance, 4 m selection collider, two worker slots and construction cost.
+Kitchen and Food Hall use two and three hearths respectively. See
+[Kitchen recipes](recipe-def.md#kitchens-and-gardens) for the production rules.
 The original non-shadow-casting hearth light is moved up to the new mouth at
 local (0, 1.35, 1.45). Its existing production-only activation is preserved.
 There are no extra lights, particles, active-fire meshes or per-frame scripts.

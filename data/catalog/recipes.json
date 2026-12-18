@@ -84,6 +84,66 @@
     "remembered": true
   },
   {
+    "id": "grow_vegetables_g1",
+    "name": "Grow Vegetables",
+    "building_type": "garden_g1",
+    "product_family": "vegetables",
+    "duration": 86400,
+    "duration_ticks": 1440,
+    "consumes": [],
+    "produces": [{"good": "vegetables", "qty": 1, "grade": 1}],
+    "requires": [{"capability": "horticulture", "min_level": 1}],
+    "knowledge_domain": "gathering",
+    "labour": [{"count": 1, "role": "labourer", "domain": "gathering", "min_skill": 0}],
+    "tags": ["agriculture"],
+    "tooling_min_grade": 0
+  },
+  {
+    "id": "grow_vegetables_g2",
+    "name": "Grow Vegetables",
+    "building_type": "garden_g2",
+    "product_family": "vegetables",
+    "duration": 86400,
+    "duration_ticks": 1440,
+    "consumes": [{"good": "water", "qty": 1, "min_grade": 1}],
+    "produces": [{"good": "vegetables", "qty": 4, "grade": 1}],
+    "requires": [{"capability": "horticulture", "min_level": 2}],
+    "knowledge_domain": "gathering",
+    "labour": [{"count": 1, "role": "labourer", "domain": "gathering", "min_skill": 0}],
+    "tags": ["agriculture"],
+    "tooling_min_grade": 0
+  },
+  {
+    "id": "grow_vegetables_g3",
+    "name": "Grow Vegetables",
+    "building_type": "garden_g3",
+    "product_family": "vegetables",
+    "duration": 86400,
+    "duration_ticks": 1440,
+    "consumes": [{"good": "water", "qty": 4, "min_grade": 1}],
+    "produces": [{"good": "vegetables", "qty": 16, "grade": 1}],
+    "requires": [{"capability": "horticulture", "min_level": 3}],
+    "knowledge_domain": "gathering",
+    "labour": [{"count": 1, "role": "labourer", "domain": "gathering", "min_skill": 0}],
+    "tags": ["agriculture"],
+    "tooling_min_grade": 0
+  },
+  {
+    "id": "grow_vegetables_g4",
+    "name": "Grow Vegetables",
+    "building_type": "garden_g4",
+    "product_family": "vegetables",
+    "duration": 86400,
+    "duration_ticks": 1440,
+    "consumes": [{"good": "water", "qty": 12, "min_grade": 1}],
+    "produces": [{"good": "vegetables", "qty": 100, "grade": 1}],
+    "requires": [{"capability": "horticulture", "min_level": 4}],
+    "knowledge_domain": "",
+    "labour": [],
+    "tags": ["agriculture"],
+    "tooling_min_grade": 0
+  },
+  {
     "building_type": "pump",
     "duration": 28800,
     "id": "pump",
@@ -173,7 +233,7 @@
     "labour":[{"role":"labourer","domain":"mechanical","count":1,"min_skill":0}]
   },
   {
-    "building_type": "oven",
+    "building_type": "kitchen",
     "consumes": [
       {
         "good": "mushrooms",
@@ -231,7 +291,7 @@
     "tooling_min_grade": 0
   },
   {
-    "building_type": "oven",
+    "building_type": "kitchen",
     "consumes": [
       {
         "good": "wild_game",
@@ -289,7 +349,7 @@
     "tooling_min_grade": 0
   },
   {
-    "building_type": "oven",
+    "building_type": "kitchen",
     "consumes": [
       {
         "good": "fish",
@@ -343,6 +403,231 @@
     "tags": [
       "food",
       "cooking"
+    ],
+    "tooling_min_grade": 0
+  },
+  {
+    "building_type": "kitchen",
+    "consumes": [
+      {
+        "good": "vegetables",
+        "min_grade": 1,
+        "optional": false,
+        "optional_penalty": 0.5,
+        "qty": 10
+      },
+      {
+        "good": "meat",
+        "min_grade": 1,
+        "optional": false,
+        "optional_penalty": 0.5,
+        "qty": 5
+      },
+      {
+        "good": "flour",
+        "min_grade": 1,
+        "optional": false,
+        "optional_penalty": 0.5,
+        "qty": 5
+      },
+      {
+        "good": "water",
+        "min_grade": 1,
+        "optional": false,
+        "optional_penalty": 0.5,
+        "qty": 5
+      }
+    ],
+    "display_name": "Cooked Food",
+    "duration": 28800,
+    "duration_ticks": 480,
+    "id": "cook_food",
+    "knowledge_domain": "cooking",
+    "labour": [
+      {
+        "count": 1,
+        "domain": "cooking",
+        "min_skill": 0,
+        "role": "labourer"
+      }
+    ],
+    "labour_profile": {
+      "labourer": 1
+    },
+    "learning_runs": 200,
+    "name": "Cooked Food",
+    "produces": [
+      {
+        "good": "cooked_food",
+        "grade": 1,
+        "qty": 5
+      }
+    ],
+    "product_family": "cooked_food",
+    "remembered_yield": 0.6,
+    "requires": [
+      {
+        "capability": "heat",
+        "lining": "",
+        "min_level": 1
+      }
+    ],
+    "tags": [
+      "food",
+      "cooking"
+    ],
+    "tooling_min_grade": 0
+  },
+  {
+    "building_type": "kitchen",
+    "consumes": [
+      {
+        "good": "water",
+        "min_grade": 1,
+        "optional": false,
+        "optional_penalty": 0.5,
+        "qty": 1
+      },
+      {
+        "good": "flour",
+        "min_grade": 1,
+        "optional": false,
+        "optional_penalty": 0.5,
+        "qty": 1
+      }
+    ],
+    "display_name": "Bread",
+    "duration": 28800,
+    "duration_ticks": 480,
+    "id": "bake_bread",
+    "knowledge_domain": "cooking",
+    "labour": [
+      {
+        "count": 1,
+        "domain": "cooking",
+        "min_skill": 0,
+        "role": "labourer"
+      }
+    ],
+    "labour_profile": {
+      "labourer": 1
+    },
+    "learning_runs": 200,
+    "name": "Bread",
+    "produces": [
+      {
+        "good": "bread",
+        "grade": 1,
+        "qty": 1
+      }
+    ],
+    "product_family": "bread",
+    "remembered_yield": 0.6,
+    "requires": [
+      {
+        "capability": "heat",
+        "lining": "",
+        "min_level": 1
+      }
+    ],
+    "tags": [
+      "food",
+      "cooking"
+    ],
+    "tooling_min_grade": 0
+  },
+  {
+    "building_type": "kitchen",
+    "consumes": [
+      {
+        "good": "rice",
+        "min_grade": 1,
+        "optional": false,
+        "optional_penalty": 0.5,
+        "qty": 1
+      }
+    ],
+    "display_name": "Cooked Rice",
+    "duration": 28800,
+    "duration_ticks": 480,
+    "id": "cook_rice",
+    "knowledge_domain": "cooking",
+    "labour": [
+      {
+        "count": 1,
+        "domain": "cooking",
+        "min_skill": 0,
+        "role": "labourer"
+      }
+    ],
+    "labour_profile": {
+      "labourer": 1
+    },
+    "learning_runs": 200,
+    "name": "Cooked Rice",
+    "produces": [
+      {
+        "good": "cooked_rice",
+        "grade": 1,
+        "qty": 1
+      }
+    ],
+    "product_family": "cooked_rice",
+    "remembered_yield": 0.6,
+    "requires": [
+      {
+        "capability": "heat",
+        "lining": "",
+        "min_level": 1
+      }
+    ],
+    "tags": [
+      "food",
+      "cooking"
+    ],
+    "tooling_min_grade": 0
+  },
+  {
+    "building_type": "kitchen",
+    "consumes": [
+      {
+        "good": "wild_game",
+        "min_grade": 1,
+        "optional": false,
+        "optional_penalty": 0.5,
+        "qty": 1
+      }
+    ],
+    "display_name": "Butcher Wild Game",
+    "duration": 3600,
+    "duration_ticks": 60,
+    "id": "butcher_wild_game",
+    "knowledge_domain": "cooking",
+    "labour": [
+      {
+        "count": 1,
+        "domain": "cooking",
+        "min_skill": 0,
+        "role": "labourer"
+      }
+    ],
+    "labour_profile": {
+      "labourer": 1
+    },
+    "learning_runs": 200,
+    "name": "Butcher Wild Game",
+    "produces": [
+      {
+        "good": "meat",
+        "grade": 1,
+        "qty": 1
+      }
+    ],
+    "product_family": "meat",
+    "remembered_yield": 0.6,
+    "requires": [{"capability":"prep","min_level":1}],
+    "tags": [
+      "butchery"
     ],
     "tooling_min_grade": 0
   },

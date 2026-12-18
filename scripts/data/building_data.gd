@@ -162,6 +162,15 @@ func stands() -> Array[Vector2i]:
 		return around
 	var result: Array[Vector2i]=[]
 	var size:=footprint()
+	if kind in Definitions.GARDENS:
+		# Keep crews on the two sides perpendicular to irrigation, even after rotation.
+		var plan: Vector2i=Definitions.BUILDINGS[kind].size
+		for x in plan.x:
+			for y in [-1,plan.y]:
+				var point:=tile+preload("res://scripts/industrial_modules.gd").rotate(Vector2i(x,y),quarter_turns,plan)
+				if point not in entry_tiles(): result.append(point)
+		result.resize(mini(result.size(),worker_capacity()))
+		return result
 	if kind=="medical_station_g3": return front_tiles([3,2])
 	if kind=="medical_station_g2": return front_tiles([1,0])
 	# Work stands wrap around the work area; the entry apron remains clear.

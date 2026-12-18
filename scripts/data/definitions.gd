@@ -13,6 +13,10 @@ const FORTIFICATION_HEIGHTS := {
 # The original Armoury retains its building ID and 3 × 2 footprint.
 const ARMOURY_HEIGHTS := {"armoury": 3.4, "armoury_g2": 5.6, "armoury_g3": 8.0, "armoury_g4": 10.6}
 
+const GARDENS := ["garden_g1","garden_g2","garden_g3","garden_g4"]
+const WATER_PIPES := ["water_pipe","water_pipe_elbow"]
+const KITCHENS := ["improvised_kitchen", "kitchen", "food_hall"]
+const PREPARED_FOODS := ["cooked_mushrooms", "cooked_meat", "cooked_fish", "bread", "cooked_food", "cooked_rice"]
 const WATCHTOWERS := ["watchtower", "watchtower_g2", "watchtower_g3", "watchtower_g4"]
 const MEDICAL_STATIONS := ["medical_station", "medical_station_g2", "medical_station_g3"]
 
@@ -30,7 +34,7 @@ const DEFAULT_SPEED: float = 1.0
 const MAX_SPEED: float = 5.0
 # Speeds at which the day/night cycle is drawn; faster speeds hold steady noon light.
 const DAY_NIGHT_SPEEDS: Array = [1.0, 2.0]
-const DEPOSIT_REGEN_PER_DAY: Dictionary = {"fish": 1.0, "wild_game": 0.5, "berries": 2.0, "mushrooms": 3.0}
+const DEPOSIT_REGEN_PER_DAY: Dictionary = {"fish": 1.0, "wild_game": 0.5, "berries": 2.0, "mushrooms": 3.0, "vegetables": 1.0}
 const WORK_CYCLE_SECONDS: float = 8.0 * SECONDS_PER_HOUR
 const GATHER_CYCLE_SECONDS: float = 1.0 * SECONDS_PER_HOUR
 const EAT_DURATION: float = 0.5 * SECONDS_PER_HOUR
@@ -54,8 +58,15 @@ const RESOURCE_TYPES: Dictionary = {
 	"berries": {"name": "Wild berries", "color": Color("a56379")},
 	"mushrooms": {"name": "Mushrooms", "color": Color("d5cbb0")},
 	"fish": {"name": "Pond fishing", "color": Color("669aa0")},
+	"vegetables": {"name": "Vegetable garden", "color": Color("7f963c")},
 	"wild_game": {"name": "Wild Game", "color": Color("9d825f")}
 }
+
+static func kitchen_hearths(kind: String) -> Array[float]:
+	var offsets: Array[float] = []
+	var count := int(BUILDING_TYPES[kind].grade)
+	for i in count: offsets.append((i - (count-1)*0.5)*4.0)
+	return offsets
 
 static func visitor_slots(kind: String) -> int:
 	return int(BUILDING_TYPES.get(kind, {}).get("visitor_slots", 0))

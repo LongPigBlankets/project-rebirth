@@ -49,7 +49,7 @@ There is no ammunition consumption or extra random modifier in this first pass.
 
 **Darkness.** Ranged Weapons G1–G4 (air-pump weapons, black-powder firearms, simple bolt rifles, advanced
 modern rifles) lose **75 %** of their damage against a target in the dark: between 19:00 and 05:00 with
-no lit building within 10 m of the target. A finished campfire, kiln, furnace or oven counts as
+no lit building within 10 m of the target. A finished campfire, kiln, furnace or kitchen of any grade counts as
 lighting. **Ranged G5 (night-capable weapons) takes no malus.** Melee weapons are unaffected, and
 the rule applies to raiders' ranged weapons as well. The numbers live in
 `data/catalog/combat.json` under `darkness`; `tests/combat_darkness_test.gd` covers them. All

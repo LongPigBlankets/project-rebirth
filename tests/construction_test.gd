@@ -19,7 +19,7 @@ func cache_signature(w) -> String:
 			rows.append([c.id,tile.x,tile.y,c.contents[0].good,int(c.contents[0].qty),int(c.contents[0].grade),c.discovered])
 	return JSON.stringify(rows)
 func _init() -> void:
-	var exact: Dictionary={"furnace":{"brick":15},"oven":{"brick":15},"kiln":{"brick":15},"workshop":{"brick":5,"wood":10},"tent":{"plastic":5,"leather":5},"latrine":{"wood":5},"pump":{"wood":10,"brick":5,"scrap":5},"armoury":{"brick":5,"iron":5,"wood":5},"watchtower":{"wood":10},"trap":{"wood":5,"scrap":2}}
+	var exact: Dictionary={"furnace":{"brick":15},"improvised_kitchen":{"brick":15},"kiln":{"brick":15},"workshop":{"brick":5,"wood":10},"tent":{"plastic":5,"leather":5},"latrine":{"wood":5},"pump":{"wood":10,"brick":5,"scrap":5},"armoury":{"brick":5,"iron":5,"wood":5},"watchtower":{"wood":10},"trap":{"wood":5,"scrap":2}}
 	for id in exact: expect(C.cost(id)==exact[id],"Exact requested cost: "+id)
 	# The original steelworks set shares a bill. Upgraded equipment has its own.
 	var basic_modules := ["heat_source", "carbon_feeder", "process_chamber", "rudimentary_ventilation",
@@ -46,7 +46,7 @@ func _init() -> void:
 	expect(b!=null and w.stock.brick==0,"Kiln costs exactly 15 bricks once")
 	expect(w.GoodsAccounting.report(w).brick.consumed==15,"Construction is consumption in rolling ledger")
 	w.stock.brick=15; before=w.next_id
-	expect(w.place_building("oven",Vector2i(20,20),0)==null and w.stock.brick==15 and w.next_id==before,"Invalid footprint never consumes materials")
+	expect(w.place_building("improvised_kitchen",Vector2i(20,20),0)==null and w.stock.brick==15 and w.next_id==before,"Invalid footprint never consumes materials")
 	expect(w.relocate_building(b,Vector2i(26,20),0)=="" and w.stock.brick==15,"Relocation does not charge construction twice")
 	w=clean_world(); var s:=person(w); s.carried_good="wood"; s.carried_amount=2; w.stock.wood=8
 	b=w.place_building("storage",Vector2i(20,20),0)

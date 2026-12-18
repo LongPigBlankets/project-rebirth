@@ -230,7 +230,7 @@ static func service(world,s: SettlerData) -> void:
 			var foods:=[]
 			for good in Definitions.GOODS:
 				if "food" in Definitions.GOODS[good].tags: foods.append(good)
-			foods.sort_custom(func(a,b): return str(a).begins_with("cooked_") and not str(b).begins_with("cooked_"))
+			foods.sort_custom(func(a,b): return a in Definitions.PREPARED_FOODS and b not in Definitions.PREPARED_FOODS)
 			for good in foods:
 				if DataSchema.number(world.stock.get(good))>=1:
 					world.stock[good]-=1

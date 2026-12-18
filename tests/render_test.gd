@@ -267,11 +267,11 @@ func _test_oven_and_bridge() -> void:
 	var oven: BuildingData
 	for y in range(38, 58):
 		for x in range(60, 75):
-			if app.simulation._world.placement_error("oven", Vector2i(x, y), 0).is_empty():
-				oven = app.simulation._world.place_building("oven", Vector2i(x, y), 0)
+			if app.simulation._world.placement_error("improvised_kitchen", Vector2i(x, y), 0, -1, true).is_empty():
+				oven = app.simulation._world.place_building("improvised_kitchen", Vector2i(x, y), 0, true)
 				break
 		if oven != null: break
-	check(oven != null, "Unlocked Oven can be placed")
+	check(oven != null, "Unlocked Improvised Kitchen can be placed")
 	app.simulation.publish()
 	app._sync_snapshot()
 	app.view.refresh_buildings()
@@ -279,7 +279,7 @@ func _test_oven_and_bridge() -> void:
 	app._sync_snapshot()
 	app._select("building", oven.id)
 	var picker: OptionButton = app.inspector.get_node("RecipePicker")
-	check(picker.item_count == 3, "Oven inspector exposes all three cooking recipes")
+	check(picker.item_count == 7, "Kitchen inspector exposes six meals and butchery")
 	picker.select(2)
 	picker.item_selected.emit(2)
 	check(oven.current_recipe == "cook_fish", "Choosing a cooking recipe changes the actual building")
@@ -289,7 +289,7 @@ func _test_oven_and_bridge() -> void:
 	app._toggle_overlay("goods")
 	app.goods_graph.focus_good("cooked_meat")
 	await process_frame
-	check(app.goods_graph.nodes.has("input:wild_game") and app.goods_graph.nodes.has("recipe:cook_wild_game"), "Cooked meat graph connects wild game through the Oven recipe")
+	check(app.goods_graph.nodes.has("input:wild_game") and app.goods_graph.nodes.has("recipe:cook_wild_game"), "Cooked meat graph connects wild game through the Improvised Kitchen recipe")
 	await capture("15-cooked-meat-graph")
 	app._close_overlays()
 

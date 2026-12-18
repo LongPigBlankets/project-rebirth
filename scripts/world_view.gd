@@ -34,6 +34,7 @@ var rain_view: Node3D
 var canopy: CanopyMap
 const BridgeView = preload("res://scripts/bridge_view.gd")
 const BridgeLayout = preload("res://scripts/bridge_layout.gd")
+const GardenView = preload("res://scripts/garden_view.gd")
 const IndustrialView = preload("res://scripts/industrial_view.gd")
 const TentFactory = preload("res://scripts/tent_factory.gd")
 const StorageFactory = preload("res://scripts/storage_factory.gd")
@@ -384,6 +385,14 @@ func _resource_visual(r: Dictionary) -> Node3D:
 		shape.shape = TreeFactory.collision_for(tree.mesh)
 		body.add_child(shape)
 		tree.add_child(body)
+	elif r.good == "vegetables":
+		# Reuse the existing raised bed and plants from StreetView.
+		for id in range(state.Frontier.District.FIRST_HOME,state.Frontier.District.FIRST_HOME+state.Frontier.District.HOMES.size()):
+			var plot: Rect2i = state.Frontier.RUINS[id].area
+			if state.Frontier.District.garden_cell(plot)!=r.cell: continue
+			var centre := Vector3(-1 if plot.size.x%2==0 else 0, .42, -1)
+			_collider(node, Vector3(plot.size.x*1.36,.85,1.6), centre, "resource", r.id)
+			break
 	elif _is_food(r.good):
 		_goods_visual(node, r.good, 3, 2.2)
 		_collider(node, Vector3(2, 1.5, 2), Vector3(0, 0.75, 0), "resource", r.id)
@@ -462,18 +471,25 @@ func refresh_buildings() -> void:
 		if b.under_construction:
 			preload("res://scripts/construction_view.gd").build(self,visual,width,depth)
 		else:
-			if b.kind not in ["tent", "storage", "workshop", "advanced_workshop", "oven", "kiln", "digsite", "pump", "campfire", "boiler"] and b.kind not in preload("res://scripts/retort_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/steel_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/power_factory.gd").SUPPORTED and preload("res://scripts/module_routes.gd").factory(b.kind).is_empty() and not Definitions.FORTIFICATION_HEIGHTS.has(b.kind) and not Definitions.ARMOURY_HEIGHTS.has(b.kind) and Definitions.visitor_slots(b.kind)==0 and b.kind not in Definitions.MEDICAL_STATIONS and b.kind not in Definitions.WATCHTOWERS and b.kind not in Definitions.TRAPS and not BridgeLayout.supports(b.kind):
+			if b.kind not in ["tent", "storage", "workshop", "advanced_workshop", "kiln", "digsite", "pump", "campfire", "boiler"] and b.kind not in Definitions.KITCHENS and b.kind not in Definitions.GARDENS and b.kind not in Definitions.WATER_PIPES and b.kind not in preload("res://scripts/retort_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/steel_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/power_factory.gd").SUPPORTED and preload("res://scripts/module_routes.gd").factory(b.kind).is_empty() and not Definitions.FORTIFICATION_HEIGHTS.has(b.kind) and not Definitions.ARMOURY_HEIGHTS.has(b.kind) and Definitions.visitor_slots(b.kind)==0 and b.kind not in Definitions.MEDICAL_STATIONS and b.kind not in Definitions.WATCHTOWERS and b.kind not in Definitions.TRAPS and not BridgeLayout.supports(b.kind):
 				box(visual, Vector3(width, 0.18, depth), Vector3(0, 0.09, 0), color.darkened(0.25))
 			if Definitions.BUILDING_TYPES[b.kind].get("module",false) or not preload("res://scripts/module_routes.gd").factory(b.kind).is_empty(): IndustrialView.build(self,visual,b)
 			if b.kind=="water_wheel": _set_wheel_river(node,visual,b)
 			preload("res://scripts/defence_view.gd").build(self,visual,b,width,depth,ramparts)
+			if b.kind in Definitions.GARDENS:
+				GardenView.new().build(visual,b)
+			elif b.kind in Definitions.WATER_PIPES:
+				GardenView.pipe(self,visual,b.kind)
+			elif b.kind in Definitions.KITCHENS:
+				for x in Definitions.kitchen_hearths(b.kind):
+					var hearth := preload("res://scripts/oven_factory.gd").create()
+					hearth.position.x = x
+					visual.add_child(hearth)
 			match b.kind:
 				"coking_furnace":
 					visual.add_child(preload("res://scripts/power_factory.gd").create(b.kind))
 				"bridge", "bridge_g2", "bridge_g3", "bridge_g4":
 					visual.add_child(BridgeView.create(b))
-				"oven":
-					visual.add_child(preload("res://scripts/oven_factory.gd").create())
 				"campfire":
 					var campfire=preload("res://scripts/campfire_model.gd").new(b.id)
 					campfire.set_burning(state.usable_building(b))
@@ -490,14 +506,21 @@ func refresh_buildings() -> void:
 				"digsite":
 					visual.add_child(preload("res://scripts/digsite_factory.gd").create())
 				"pump":
-					visual.add_child(preload("res://scripts/pump_factory.gd").create())
+					var pump:=preload("res://scripts/pump_factory.gd").create()
+					visual.add_child(pump)
+					if state.Industry.port_matches(state,b).has("water_out"):
+						var outlet:=pump.get_node("Port_water_out")
+						cylinder(outlet,.095,1.8,Vector3(-.9,0,0),GardenView.PIPE).rotation.z=PI*.5
+						cylinder(outlet,.14,.13,Vector3(-.09,0,0),GardenView.STEEL).rotation.z=PI*.5
 				"boiler":
 					visual.add_child(preload("res://scripts/boiler_factory.gd").create())
 				"storage":
 					visual.add_child(StorageFactory.create())
 		var footprint = b.footprint()
 		var hit_height: float = preload("res://scripts/building_height.gd").of(b.kind,b.furnace_layout)
-		if not b.under_construction and b.kind in Definitions.TRAPS:
+		if not b.under_construction and b.kind=="garden_g1":
+			_collider(node,Vector3(3,hit_height,3),Vector3.UP*hit_height*.5,"building",b.id)
+		elif not b.under_construction and b.kind in Definitions.TRAPS:
 			var side := Definitions.trap_width(b)
 			var h: float = Definitions.BUILDING_TYPES[b.kind].hit_height
 			_collider(node, Vector3(side,h,side), Vector3(0,h*0.5,0), "building", b.id)
@@ -514,10 +537,11 @@ func refresh_buildings() -> void:
 			box(markers,Vector3(1.8,0.035,1.8),Definitions.tile_center(tile)-node.position+Vector3(0,state.walking_surface_height(Definitions.tile_center(tile))+0.035,0),Color("a49b7e")).cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		for tile in b.work_tiles():
 			box(markers,Vector3(1.1,0.035,1.1),Definitions.tile_center(tile)-node.position+Vector3(0,state.walking_surface_height(Definitions.tile_center(tile))+0.04,0),Color("698c85")).cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		if b.kind in ["kiln","furnace","oven"]:
+		if b.kind in ["kiln","furnace"] or b.kind in Definitions.KITCHENS:
 			var glow=OmniLight3D.new()
 			glow.name="HearthLight"
-			glow.position=Vector3(0,1.35 if b.kind=="oven" else 0.85,1.45 if b.kind=="oven" else 2.15)
+			glow.position=Vector3(0,1.35,1.45)
+			if b.kind in Definitions.KITCHENS: glow.position.x=Definitions.kitchen_hearths(b.kind)[0]
 			if b.kind=="kiln": glow.position=Vector3(0,.58,2.15)
 			if b.kind=="furnace": glow.position=Vector3(0 if b.furnace_layout==1 else 2,.58,1.85)
 			glow.light_color=Color("ffac65")
@@ -639,6 +663,7 @@ func update_people(playback_delta: float = 0.0) -> void:
 		if building_nodes.has(b.id):
 			var visual: Node3D = building_nodes[b.id].get_child(0)
 			operations.sync(b, visual, playback_delta)
+			if b.kind in ["garden_g3","garden_g4"]: GardenView.sync(visual,b,state.recipe_progress(b))
 			if visual.has_meta("field_lights"):
 				preload("res://scripts/defence_view.gd").sync_lights(self,visual,b)
 			if not b.under_construction and preload("res://scripts/data/g4_turret_slot.gd").supports(b.kind):
@@ -696,7 +721,7 @@ func update_people(playback_delta: float = 0.0) -> void:
 				ventilation.sync_drive(crank.rotation.x)
 		if building_nodes.has(b.id) and building_nodes[b.id].has_meta("hearth"):
 			var hearth:OmniLight3D=building_nodes[b.id].get_meta("hearth")
-			hearth.light_energy=0.85*lighting.hearth_boost if state.usable_building(b) and b.status.begins_with("Producing") else 0.0
+			hearth.light_energy=0.85*lighting.hearth_boost if state.usable_building(b) and b.status.begins_with("Producing") and b.current_recipe!="butcher_wild_game" else 0.0
 			hearth.omni_range=3.5*lighting.hearth_range
 		if building_nodes.has(b.id) and building_nodes[b.id].has_node("RecipeProgressBar"):
 			building_nodes[b.id].get_node("RecipeProgressBar").update_progress(state.recipe_progress(b),get_viewport().get_camera_3d())

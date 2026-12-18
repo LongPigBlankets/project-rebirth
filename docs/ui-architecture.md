@@ -19,8 +19,8 @@ Remaining candidates are the general HUD shell and the selection inspector's set
 
 The clock advances an hour in six real seconds at 1×, or 1.2 seconds at the maximum 5×. Existing saves retain their game time, including conversion of legacy version-3 saves using their original time scale.
 
-Deposit `regen_rate` is units per in-game day. Fish, Wild Game, berries and mushrooms grow continuously at 1, 0.5, 2 and 3 respectively; other deposits do not replenish. Fractional quantities persist through harvesting and saves. No maximum stock was specified, so replenishment is uncapped. Renewable sites remain reserved and selectable while exhausted. Wild Game is now distinct from non-food hides; the Oven converts it to Cooked Meat.
+Deposit `regen_rate` is measured in units per in-game day. Backyard vegetables replenish at one per day up to ten. Fully exhausted deposits retire. The kiln and kitchens convert wild game to Cooked Meat. Kitchens can also butcher it for raw Meat.
 
-The third research milestone, Oven, unlocks after digging 10 clay. Bridge validation lives in `bridge_layout.gd`; bridge geometry remains a building visual and its passable deck is an explicit navigation override. Typed recipe resources and adapters live in `data/recipe_def.gd` (see `recipe-def.md`).
+The third research milestone, Kitchens, unlocks after digging 10 clay. Bridge validation lives in `bridge_layout.gd`; bridge geometry remains a building visual and its passable deck is an explicit navigation override. Typed recipe resources and adapters live in `data/recipe_def.gd` (see `recipe-def.md`).
 
 Fullscreen is now the startup mode; previously `window/size/mode` was absent and Godot used its default windowed mode. F11 switches fullscreen/windowed. Two-finger pan, pinch zoom, Shift + two-finger orbit/tilt and Command-click or Control-click assignment complement mouse and keyboard controls. Physical trackpad behavior still needs checking on the user's device; automated tests inject the corresponding Godot events.
