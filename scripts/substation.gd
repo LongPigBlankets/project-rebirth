@@ -218,7 +218,7 @@ static func dispatch(world,cart:Dictionary) -> Dictionary:
 	var pickup:={}
 	# Storage can supply a parked vehicle. Never debit remote stock.
 	var p:Vector3=world.Carts.position(cart)
-	var space:int=world.Carts.capacity(cart)-world.Carts.weight(cart)
+	var space:float=world.Carts.capacity(cart)-world.Carts.weight(cart)
 	var useful:=false
 	for token in cart.cargo:
 		if int(cart.cargo[token])>0 and missing(st,Inventory.good(token))>0: useful=true

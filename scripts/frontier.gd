@@ -492,19 +492,18 @@ func restore(value: Variant) -> void:
 		var mode:=DataSchema.string_value(entry.get("mode"),"manual")
 		if mode not in ["site","manual","unload","substation"]: mode="manual"
 		var cargo: Dictionary={}
-		# Restore by the historical unit limit so previously legal heavy cargo
-		# survives the weight change. Loading checks live weight until unloaded.
+		# Restore by weight, preserving heavy loads allowed under old unit limits.
 		var capacity:=Carts.capacity(entry)
-		# Preserve valid loads from when motorised carts held 50 units.
-		# Normal loading stays blocked until the cart is below its new limit.
-		if entry.get("vehicle_kind","cart")=="cart":
-			var saved_count:=Carts.count(entry)
-			if saved_count>capacity and saved_count<=50: capacity=saved_count
+		var legacy_limit:=50 if entry.get("vehicle_kind","cart")=="cart" else capacity
+		var free_weight:=float(capacity)
+		if Carts.count(entry)<=legacy_limit:
+			free_weight=maxf(free_weight,Carts.weight(entry))
 		for good in DataSchema.dictionary(entry.get("cargo")):
-			if not Definitions.GOODS.has(preload("res://scripts/graded_inventory.gd").good(good)): continue
-			var amount:=clampi(int(DataSchema.number(entry.cargo[good])),0,capacity)
+			var base:=Carts.Inventory.good(good)
+			if not Definitions.GOODS.has(base): continue
+			var amount:=clampi(int(DataSchema.number(entry.cargo[good])),0,Definitions.units_that_fit(base,free_weight))
 			cargo[good]=amount
-			capacity-=amount
+			free_weight-=amount*Definitions.unit_weight(base)
 		var vehicle_kind := str(entry.get("vehicle_kind", "cart"))
 		if vehicle_kind not in ["pickup", "lorry", "wheelbarrow"]: vehicle_kind = "cart"
 		# Preserve parking positions in both arms of the expanded map.

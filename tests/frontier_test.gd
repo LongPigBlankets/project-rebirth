@@ -229,6 +229,16 @@ func _test_cart() -> void:
 	loaded_pickup.cargo.clear()
 	expect(w.Carts.load_cargo(loaded_pickup,"transformer",2)==1,"Only one new transformer fits a pickup")
 
+	for kind in ["pickup","lorry","cart","wheelbarrow"]:
+		var limit:int={"pickup":120,"lorry":400,"cart":40,"wheelbarrow":12}[kind]
+		empty.restore({"carts":[{"id":1,"vehicle_kind":kind,"cargo":{"printed_circuit_board":1,"printed_circuit_board@2":limit-1}}]})
+		var saved:=empty.to_dict().duplicate(true)
+		empty.restore(saved)
+		expect(w.Carts.count(empty.carts[0])==limit and w.Carts.full(empty.carts[0]),kind+" restores a full load of circuit boards")
+	empty.restore({"carts":[{"id":1,"vehicle_kind":"cart","cargo":{"wood":19,"printed_circuit_board":1}}]})
+	var mixed:Dictionary=empty.carts[0]
+	expect(w.Carts.weight(mixed)==19.5 and w.Carts.room_for(mixed,"wood")==0 and w.Carts.room_for(mixed,"printed_circuit_board")==1,"Half a weight unit remains available to boards only")
+
 func test_wheelbarrow() -> void:
 	var w:=WorldState.new()
 	w.needs_enabled=false

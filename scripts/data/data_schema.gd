@@ -6,7 +6,7 @@ const RecipeSource = preload("res://scripts/data/recipe_def.gd")
 
 const VERSION := 7
 const DEFAULTS := {
-	"good": {"id": "", "name": "Unknown good", "asset": "", "icon": "", "category": "", "unit": "piece", "display_unit": "", "base_value": 0.0, "density": 0.0, "perishable": false, "decay_rate": 0.0, "hazard": {"flammable": false, "toxic": false, "corrosive": false, "radioactive": false}, "stack_size": 1, "weight": 1, "tags": [], "transport_class": "", "sink_behaviour": {"pollution_field": "", "half_life": 0.0, "spread_rate": 0.0}},
+	"good": {"id": "", "name": "Unknown good", "asset": "", "icon": "", "category": "", "unit": "piece", "display_unit": "", "base_value": 0.0, "density": 0.0, "perishable": false, "decay_rate": 0.0, "hazard": {"flammable": false, "toxic": false, "corrosive": false, "radioactive": false}, "stack_size": 1, "weight": 1.0, "tags": [], "transport_class": "", "sink_behaviour": {"pollution_field": "", "half_life": 0.0, "spread_rate": 0.0}},
 	"good_grade": {"good_id": "", "level": 1, "name": "Standard", "value_mult": 1.0, "icon_modifier": ""},
 	"recipe": {"id": "", "name": "Unconfigured recipe", "display_name": "", "product_family": "", "produces": [], "consumes": [], "emits": [], "energy": 0.0, "energy_channels": {}, "capital": [], "duration": 0.0, "duration_ticks": 0, "building_type": "", "research": "", "module_process": "", "route_inputs": {}, "required_modules": [], "requires": [], "labour": [], "footprint_hint": [1, 1], "knowledge_domain": "", "knowledge_cost": {}, "remembered": false, "remembered_yield": 1.0, "learning_runs": 0, "practice_yield": {}, "adjacent_recipes": [], "sample_discount": 0.5, "tooling_min_grade": 1, "labour_profile": {}, "era": 0, "tags": [], "research_yield": {}, "efficiency_curve": []},
 	"input": {"good": "", "min_grade": 1, "max_grade": 0, "qty": 0.0, "optional": false, "optional_penalty": 0.5},
@@ -119,7 +119,7 @@ static func normalize(kind: String, source: Variant = null) -> Dictionary:
 			result[field] = [point.x, point.y]
 	for field in ["qty", "quantity", "capacity", "duration", "density", "decay_rate", "energy", "regen_rate", "storage_capacity", "depreciation_per_run", "value_mult", "multiplier", "runs", "max_hp", "hp"]:
 		if result.has(field): result[field] = maxf(0.0, result[field])
-	for field in ["grade", "min_grade", "level", "stack_size", "weight"]:
+	for field in ["grade", "min_grade", "level", "stack_size"]:
 		if result.has(field): result[field] = maxi(1, int(result[field]))
 	if result.has("tooling_min_grade"): result.tooling_min_grade = maxi(0, int(result.tooling_min_grade))
 	if result.has("optional_penalty"): result.optional_penalty = clampf(result.optional_penalty, 0, 1)
@@ -129,6 +129,7 @@ static func normalize(kind: String, source: Variant = null) -> Dictionary:
 		result.warmth_seconds = clampf(result.warmth_seconds, 0, Definitions.DAY_SECONDS)
 		result.eating_until = maxf(0, result.eating_until)
 	if kind == "good":
+		if result.weight <= 0.0: result.weight = 1.0
 		result.unit = UNITS.get(result.category, result.unit if result.unit in UNITS.values() else "piece")
 		if result.display_unit.is_empty(): result.display_unit = result.unit
 		result.sink_behaviour.half_life = maxf(0, result.sink_behaviour.half_life)

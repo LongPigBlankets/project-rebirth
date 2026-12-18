@@ -244,7 +244,7 @@ static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void
 ## rounds to the nearest quarter, with ties going to the fuller load.
 static func load_plan(cargo: Dictionary,slots: int,capacity: int) -> Array[String]:
 	var amounts := {}
-	var total := 0
+	var total := 0.0
 	for token in cargo:
 		var good := Inventory.good(str(token))
 		var amount := int(DataSchema.number(cargo[token]))
@@ -252,9 +252,9 @@ static func load_plan(cargo: Dictionary,slots: int,capacity: int) -> Array[Strin
 			# G1 is stale diesel. All higher grades share the clean can.
 			if good == "diesel" and Inventory.grade(str(token)) > 1: good = "diesel@2"
 			if good=="air_gas": good=Inventory.key(good,Inventory.grade(str(token)))
-			amount *= Definitions.unit_weight(Inventory.good(good))
-			amounts[good] = amounts.get(good,0)+amount
-			total += amount
+			var weight := amount*Definitions.unit_weight(Inventory.good(good))
+			amounts[good] = amounts.get(good,0.0)+weight
+			total += weight
 	var plan: Array[String] = []
 	if total == 0 or capacity <= 0: return plan
 	var quarters := clampi(roundi(4.0*total/capacity),1,4)
@@ -339,7 +339,7 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 			item.position=Vector3(centre.x,bed.floor,centre.y)
 			Electrical.arrange(item.get_child(0),first,spaces[i].size,hash([first,vehicle_id,i]))
 			if first=="printed_circuit_board":
-				var limit:=Electrical.stack_limit(kind)
+				var limit:=Electrical.BOARD_STACK
 				Electrical.stack_boards(item.get_child(0),mini(limit,boards-i*limit))
 			load_root.add_child(item)
 		return

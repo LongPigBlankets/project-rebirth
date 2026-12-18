@@ -195,13 +195,13 @@ func refresh() -> void:
 	var cart: Dictionary = ui.state.Carts.get_cart(ui.state,vehicle_id())
 	var parked := Factory.parked(site,ui.state,cart)
 	var staffed := not cart.is_empty() and int(cart.driver)>=0
-	var weight: int = ui.state.Carts.weight(cart) if not cart.is_empty() else 0
+	var weight: float = ui.state.Carts.weight(cart) if not cart.is_empty() else 0
 	var capacity: int = ui.state.Carts.capacity(cart)
 	var single:bool = ui.state.Carts.single_good(cart)
 	vehicle_status.text = "Assign a driver at the vehicle."
 	if staffed:
 		var status := "Parked" if parked else "Unloading" if cart.mode=="unload" else "Away"
-		vehicle_status.text = "%s · %d / %d weight"%[status,weight,capacity]
+		vehicle_status.text = "%s · %s / %d weight"%[status,Definitions.format_weight(weight),capacity]
 		if single:
 			if weight==0: vehicle_status.text+=" · One good per load"
 			else:
@@ -229,8 +229,8 @@ func refresh() -> void:
 	load_one.visible = goods.visible
 	var matches:bool=ui.state.Carts.compatible(cart,item)
 	var room:int=ui.state.Carts.room_for(cart,item)
-	if surveyed and Definitions.unit_weight(item)>1:
-		vehicle_status.text+="\n%s · %d weight each · %d more fit"%[good_name(item),Definitions.unit_weight(item),room]
+	if surveyed and Definitions.unit_weight(item)!=1.0:
+		vehicle_status.text+="\n%s · %s weight each · %d more fit"%[good_name(item),Definitions.format_weight(Definitions.unit_weight(item)),room]
 	load_one.disabled = not parked or room==0 or stock[item]==0
 	load_one.tooltip_text="" if matches else ui.state.Carts.UNLOAD_FIRST
 	if matches and room==0: load_one.tooltip_text="Not enough carrying capacity for this item."

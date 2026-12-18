@@ -18,8 +18,8 @@ static func count(cart: Dictionary) -> int:
 	return total
 
 ## Inventory quantities stay in units. Only transport limits use weight.
-static func weight(cart: Dictionary) -> int:
-	var total:=0
+static func weight(cart: Dictionary) -> float:
+	var total:=0.0
 	var cargo:=DataSchema.dictionary(cart.get("cargo"))
 	for token in cargo:
 		total+=int(DataSchema.number(cargo[token]))*Definitions.unit_weight(Inventory.good(token))

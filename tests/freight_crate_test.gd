@@ -271,6 +271,11 @@ func check_electrical() -> void:
 				var cargo:=vehicle.get_node("Cargo")
 				if good=="transformer":
 					expect(cargo.get_child_count()==cart.cargo[good],kind+" one visible transformer per unit")
+				if good=="printed_circuit_board" and kind in ["pickup","lorry"]:
+					var stacks:=3 if kind=="pickup" else 10
+					expect(cargo.get_child_count()==stacks*quarter,kind+" fills one quarter of the board stacks per step")
+					for stack in cargo.get_children():
+						expect(stack.get_child(0).get_child_count()==10,"Ten boards per complete stack")
 				for item in cargo.get_children():
 					var model:Node3D=item.get_child(0)
 					var last:=Vector3.ZERO
@@ -300,7 +305,7 @@ func check_electrical() -> void:
 			if good=="transformer": continue
 			var first_basis:=previous[0].basis
 			expect(previous.any(func(t): return not t.basis.is_equal_approx(first_basis)),kind+" varies "+good+" orientation")
-	for amount in [1,2,5,6,7,4]:
+	for amount in [1,2,9,10,11,12,13,60,119,120,4]:
 		Cargo.update_vehicle(vehicle,{"vehicle_kind":"pickup","cargo":{"printed_circuit_board":amount}})
 		var parts:=vehicle.get_node("Cargo").find_children("*","MeshInstance3D",true,false)
 		expect(parts.size()==amount,"Board count updates within one fill step")

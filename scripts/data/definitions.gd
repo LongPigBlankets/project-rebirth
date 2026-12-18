@@ -117,12 +117,14 @@ static func grade_name(good: String, grade: int) -> String:
 	return "G%d"%grade
 
 ## Transport weight per inventory unit, shared by all grades of a good.
-static func unit_weight(good: String) -> int:
-	return maxi(1,int(GOODS.get(good,{}).get("weight",1)))
+static func unit_weight(good: String) -> float:
+	return float(GOODS.get(good,{}).get("weight",1.0))
 
-static func units_that_fit(good: String, free_weight: int) -> int:
-	@warning_ignore("integer_division")
-	return maxi(0,free_weight)/unit_weight(good)
+static func format_weight(value: float) -> String:
+	return str(value).trim_suffix(".0")
+
+static func units_that_fit(good: String, free_weight: float) -> int:
+	return floori(maxf(0.0,free_weight)/unit_weight(good))
 
 static func can_transport(good: String,method: String) -> bool:
 	if good=="steam": return method in ["building_connection","pipe"]

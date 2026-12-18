@@ -128,9 +128,9 @@ of capacity in use, so the number of visible pieces depends on the size of the g
 Pickups and lorries use world scale. A transformer spans 1.65 m, lengthwise on a
 pickup and crosswise on a lorry. Electrical components and batteries use the
 shared closed timber crate and its printed posters at all three detail levels.
-Each board is a separate instance with small
-offsets between layers. Full pickups show ten stacks of six boards, lorries forty
-stacks of five. Hands and small vehicles scale down eligible bulky items to fit.
+Each board is a separate instance with small offsets between layers.
+A pickup holds 120 circuit boards in four rows of three stacks, ten boards high.
+A lorry holds 400 in forty stacks of ten. Hands and small vehicles scale down eligible bulky items to fit.
 Keep each movable piece's base at its pivot and check clearance against the
 pickup wheel arches when changing dimensions.
 
@@ -154,8 +154,9 @@ Run `godot --headless --import`, then run the freight crate and installed icon t
 ### Cargo capacity
 
 Standard loose loads fill pickups (2 × 4), flatbed lorries (4 × 22) and carts (2 × 2) from the cab back.
-Capacity is measured in weight units. Each good has a positive integer `weight` per
-inventory unit, defaulting to 1 in the goods schema. Transformers weigh 50 each.
+Capacity is measured in weight units. Each good has a positive `weight` per
+inventory unit, defaulting to 1 in the goods schema. Circuit boards weigh 0.5 each and
+transformers weigh 50 each.
 A pickup has 60 weight units of capacity and can carry one transformer. A lorry
 has 200 and can carry four. Both accept one good per load across grades. Motorised
 carts hold 20 weight units, wheelbarrows hold 6 and settlers hold 2. Inventory,

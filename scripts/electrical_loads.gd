@@ -4,12 +4,13 @@ extends RefCounted
 # Columns × rows on a pickup, then on a lorry.
 const LAYOUT := {
 	"chips": Vector4i(4,9,8,25),
-	"printed_circuit_board": Vector4i(2,5,4,10),
+	"printed_circuit_board": Vector4i(3,4,4,10),
 	"lighting": Vector4i(2,4,4,22),
 	"motor": Vector4i(2,2,4,13),
 	"computers": Vector4i(1,4,3,15),
 	"transformer": Vector4i(1,1,1,4),
 }
+const BOARD_STACK := 10
 const CARRY := {"motor":0.61, "computers":0.69, "transformer":0.31}
 const GROUND := {
 	"chips":0.26, "printed_circuit_board":0.37,
@@ -27,14 +28,18 @@ static func truck_spaces(good:String,kind:String,quarter:int,units:int) -> Array
 	var spaces:Array[Rect2]=[]
 	var count:=roundi(columns*rows*quarter/4.0)
 	if good=="transformer": count=mini(units,rows)
-	if good=="printed_circuit_board": count=mini(ceili(float(units)/stack_limit(kind)),rows*columns)
+	if good=="printed_circuit_board": count=mini(ceili(float(units)/BOARD_STACK),rows*columns)
 	for i in count:
 		var z:float=(0.38 if pickup else -3.56)+floori(float(i)/columns)*depth
 		var width:=2.24
 		if pickup:
 			width=1.50 if z+depth<=1.04 or z>=1.82 else 1.08
 		var x:float=-width/2+(i%columns)*width/columns
-		spaces.append(Rect2(x,z,width/columns,depth))
+		var cell:=Rect2(x,z,width/columns,depth)
+		if pickup and good=="printed_circuit_board":
+			# Keep a little fore/aft stagger without leaving a gap between rows.
+			cell=cell.grow_individual(0,-0.05,0,-0.05)
+		spaces.append(cell)
 	return spaces
 
 # Choose a heading and place the actual rotated mesh anywhere inside its allotted
@@ -101,9 +106,6 @@ static func arrange(model:Node3D,good:String,space:Vector2,seed_value:int) -> vo
 
 # Each board uses the same imported mesh. A slight alternating offset reveals
 # the laminate edge without letting the stack drift sideways as it grows.
-static func stack_limit(kind:String) -> int:
-	return 6 if kind=="pickup" else 5
-
 static func stack_boards(model:Node3D,amount:int) -> void:
 	var bottom:MeshInstance3D=model.get_child(0)
 	var thickness:=bottom.get_aabb().size.y

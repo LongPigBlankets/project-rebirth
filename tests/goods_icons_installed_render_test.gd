@@ -223,6 +223,12 @@ func check_wheelbarrow(w:WorldState) -> void:
 	app.tilt=0.5
 	app._update_camera()
 	await capture("loaded-wheelbarrow")
+	barrow.cargo.clear()
+	w.Carts.load_cargo(barrow,"printed_circuit_board",11)
+	sync_cargo()
+	app._select("cart",barrow.id)
+	expect(app.live_details.text.contains("5.5 / 6 weight"),"Wheelbarrow inspector shows half units of cargo weight")
+	app._close_left_panel()
 
 func check_vehicles(w:WorldState) -> void:
 	var pickup:=w.Carts.create(w,Vector2i(49,41),"pickup")

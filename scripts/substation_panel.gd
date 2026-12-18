@@ -150,7 +150,7 @@ func refresh() -> void:
 		cart_ids=vehicles_now
 		vehicles.clear()
 		for c in available:
-			var info:String="No driver" if c.driver<0 else "%d / %d weight · %s"%[ui.state.Carts.weight(c),ui.state.Carts.capacity(c),c.mode]
+			var info:String="No driver" if c.driver<0 else "%s / %d weight · %s"%[Definitions.format_weight(ui.state.Carts.weight(c)),ui.state.Carts.capacity(c),c.mode]
 			vehicles.add_item("%s #%d · %s"%[ui.state.Carts.display_name(c),c.id,info],c.id)
 		if prev>=0 and vehicles.get_item_index(prev)>=0: vehicles.select(vehicles.get_item_index(prev))
 		if vehicles.item_count==0: vehicles.add_item("No vehicle available")

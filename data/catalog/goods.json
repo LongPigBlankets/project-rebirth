@@ -650,7 +650,7 @@
   {"id": "wire", "name": "Wire", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "palletized", "tags": ["haulable", "catalogue", "part"]},
   {"id": "tool", "name": "Tool", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "palletized", "tags": ["haulable", "catalogue", "part"]},
   {"id": "moving_parts", "name": "Moving Parts", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "palletized", "tags": ["haulable", "catalogue", "part"]},
-  {"id": "printed_circuit_board", "name": "Printed Circuit Board", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "fragile", "tags": ["haulable", "catalogue", "electronics"]},
+  {"id": "printed_circuit_board", "name": "Printed Circuit Board", "weight": 0.5, "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "fragile", "tags": ["haulable", "catalogue", "electronics"]},
   {"id": "electrical_components", "name": "Electrical Components", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "palletized", "tags": ["haulable", "catalogue", "electronics"]},
   {"id": "chips", "name": "Chips", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "fragile", "tags": ["haulable", "catalogue", "electronics"]},
   {"id": "computers", "name": "Computers", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "fragile", "tags": ["haulable", "catalogue", "electronics"]},
