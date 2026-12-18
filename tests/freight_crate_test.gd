@@ -191,6 +191,60 @@ func check_bed(kind:String,slots:int,bed:Rect2,floor_y:float) -> void:
 	expect(not vehicle.has_node("Cargo"),kind+" wreck has no visible load")
 	vehicle.free()
 
+func check_silicon(kind: String) -> void:
+	var lorry:=kind=="lorry"
+	var vehicle:=Node3D.new()
+	var cart:={"vehicle_kind":kind,"cargo":{"wool":1}}
+	Cargo.update_vehicle(vehicle,cart)
+	var capacity:=Cargo.Carts.capacity(cart)
+	var previous:=0.0
+	expect(Definitions.GOODS.silicon.transport_class=="bulk","Silicon ships loose")
+	for quarter in range(1,5):
+		cart.cargo={"silicon":1,"silicon@2":roundi(capacity*quarter/4.0)-1}
+		Cargo.update_vehicle(vehicle,cart)
+		var cargo:=vehicle.get_node("Cargo")
+		expect(not vehicle.has_node("DropSides"),"Silicon clears the ordinary side boards")
+		expect(cargo.get_child_count()==(2 if lorry else 1),"Silicon load has no pallets")
+		expect(cargo.has_node("OreHopper")==lorry,"Only lorries mount the hopper")
+		var heap:=cargo.get_node("SiliconHeap") as Node3D
+		expect(heap.scene_file_path==Cargo.Freight.SILICON_LOADS[kind][quarter-1].resource_path,"Silicon fill matches payload")
+		var mesh:MeshInstance3D=heap.find_children("*","MeshInstance3D",true,false)[0]
+		var box:AABB=heap.transform*mesh.transform*mesh.get_aabb()
+		var floor_y:float=Cargo.BEDS[kind].floor
+		expect(absf(box.position.y-floor_y-(.14 if lorry else 0.))<.002,"Silicon rests on floor")
+		expect(box.end.y>previous,"Silicon rises with each load")
+		previous=box.end.y
+		if lorry:
+			var body:=cargo.get_node("OreHopper") as Node3D
+			var shell:MeshInstance3D=body.find_children("*","MeshInstance3D",true,false)[0]
+			var bounds:AABB=body.transform*shell.transform*shell.get_aabb()
+			expect(body.position==heap.position and absf(bounds.position.y-floor_y)<.002,"Hopper and load share deck origin")
+			expect(bounds.position.x>=-1.27 and bounds.end.x<=1.27 and bounds.position.z>=-3.609 and bounds.end.z<=8.026,"Hopper fits flatbed")
+			var inside:=true
+			for vertex in mesh.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+				var t:float=(vertex.y-.14)/1.48
+				if absf(vertex.x)>.78+.36*t or absf(vertex.z)>5.19+.35*t:
+					inside=false
+					break
+			expect(inside,"Silicon stays inside flared walls")
+		else:
+			expect(box.position.x>=-.8 and box.end.x<=.8 and box.position.z>=.36 and box.end.z<=2.44,"Loose silicon fits pickup bay")
+	cart.cargo={}
+	Cargo.update_vehicle(vehicle,cart)
+	expect(not vehicle.has_node("Cargo"),"Empty truck removes silicon and hopper")
+	cart.cargo={"silicon":1}
+	Cargo.update_vehicle(vehicle,cart)
+	expect(vehicle.has_node("Cargo/SiliconHeap"),"One unit shows loose silicon")
+	cart.cargo={"wool":1}
+	Cargo.update_vehicle(vehicle,cart)
+	expect(not vehicle.has_node("Cargo/OreHopper") and vehicle.has_node("DropSides")==lorry,"Wool restores normal sides")
+	cart.cargo={"silicon":capacity}
+	Cargo.update_vehicle(vehicle,cart)
+	cart.broken=true
+	Cargo.update_vehicle(vehicle,cart)
+	expect(not vehicle.has_node("Cargo"),"Wreck removes silicon and hopper")
+	vehicle.free()
+
 func check_freight() -> void:
 	var rotated_bounds:Dictionary={}
 	var freight:=Cargo.Freight.SHAPES
@@ -202,6 +256,9 @@ func check_freight() -> void:
 		expect(ground.get_child(0).get_child(0).scene_file_path==Cargo.MODELS[good].resource_path,good+" on the ground")
 		ground.free()
 		for kind in Cargo.BEDS:
+			if good=="silicon" and kind in ["pickup","lorry"]:
+				check_silicon(kind)
+				continue
 			var vehicle:=Node3D.new()
 			var cart:={"vehicle_kind":kind,"cargo":{}}
 			var capacity:=Cargo.Carts.capacity(cart)

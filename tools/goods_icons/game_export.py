@@ -1830,6 +1830,45 @@ def slag_lump(rnd, lod, P=SLAG_HEAP):
     return out, vol * P['kg_m3']
 
 
+def silicon_chunk(builder, rnd, centre, size, lod):
+    """Split crystal with dark sides and occasional silver fracture planes."""
+    spec = BULK_LUMPS['silicon']
+    points = (19, 9) if size > .19 else spec['points']
+    faces, _ = lump_shape(rnd, dict(spec, points=points, size=(size, size * .86, size * .76)), lod)
+    tones = spec['tones']
+    silver, chance = tones['glint']
+    tint = rnd.uniform(.73, 1.11)
+    for face, normal in faces:
+        colour = tones['top' if normal.z > .34 else 'side']
+        if normal.z > .44 and rnd.random() < chance * .54:
+            colour = silver
+        # Darken contact crevices and leave the upper ridges reflective.
+        shades = [lin(tuple(c * tint * min(1.1, .66 + .69 * p.z / size) for c in colour)) for p in face]
+        builder.face([p + Vector(centre) for p in face], shades)
+
+
+def silicon_heap(lod):
+    """Small pickable pile. Keep the same large pieces at each distance."""
+    import random
+    builder = Builder()
+    builder.wound = True
+    builder.sharp_deg = 1
+    rnd = random.Random(BULK_LUMPS['silicon']['seed'])
+    # Close the gaps beneath the larger fragments with a dark core of fines.
+    rim = [(.17*math.cos(i*math.tau/12), .147*math.sin(i*math.tau/12), 0) for i in range(12)]
+    for a, b in zip(rim, rim[1:]+rim[:1]):
+        builder.face([a, b, (0, 0, .098)], lin((42, 49, 70)))
+    for ring, count, radius, size, z in [(0, 1, 0, .17, 0), (1, 9, .121, .148, 0),
+                                         (2, 5, .062, .134, .059), (3, 23, .181, .081, 0)]:
+        if (ring == 3 and lod) or (ring == 2 and lod == 2):
+            break
+        for i in range(count):
+            angle = i * math.tau / count + ring + rnd.uniform(-.14, .14)
+            x, y = radius * math.cos(angle), radius * .89 * math.sin(angle)
+            silicon_chunk(builder, random.Random(700 + 30 * ring + i), (x, y, z), size, lod)
+    return builder
+
+
 def slag_heap(lod, share=1.0, P=SLAG_HEAP):
     import random
     B = Builder(); B.wound = True; B.sharp_deg = 35.0; g = BAY_GRID; wx = loads.BAY_WALLS['ribs'] - 0.01
@@ -1921,6 +1960,9 @@ def chemical_goods():
         out[good] = {'part': square_drum_pallet, 'wall_width_m': 1.0, 'shape': 'pallet', 'kwargs': {'good': good}}      # already in metres
     out['rare_earths'] = {'part': rare_earths_pallet, 'wall_width_m': 1.0, 'shape': 'pallet', 'kwargs': {}}      # already in metres
     for good in BULK_LUMPS:
+        if good == 'silicon':
+            out[good] = {'part': silicon_heap, 'wall_width_m': 1.0, 'kwargs': {}}
+            continue
         out[good] = {'part': bulk_bag_pallet, 'wall_width_m': 1.0, 'shape': 'pallet', 'kwargs': {'good': good}}      # already in metres
     out['alloy_scrap'] = {'part': scrap_bin, 'wall_width_m': 1.0, 'shape': 'bay', 'kwargs': {}}      # already in metres
     out['slag'] = {'part': slag_heap, 'wall_width_m': 1.0, 'shape': 'bay', 'kwargs': {}}
@@ -1958,10 +2000,10 @@ for _good, _spec in GOODS.items():
         if _spec['shape'] in loads.CONTAINERS:
             _spec['container'] = _spec['shape']
 
-if __name__ == '__main__':
-    args = sys.argv[sys.argv.index('--') + 1:]; out = Path(args[0]).resolve(); out.mkdir(parents=True, exist_ok=True)
+
+def export_goods(out, goods):
     keys = set(bpy.ops.export_scene.gltf.get_rna_type().properties.keys())
-    for good in args[1:]:
+    for good in goods:
         spec = GOODS[good]; looks = spec.get('looks', {'': {}}); report = {'good': good, 'standard': RB_STANDARD_REVISION, 'wall_width_m': spec['wall_width_m'], 'load': spec.get('load'), 'lods': []}
         if 'of' in spec:
             report['of'] = spec['of']
@@ -1988,3 +2030,8 @@ if __name__ == '__main__':
                                    'bytes': (out / ('%s_%s.glb' % (good, tag))).stat().st_size})
         (out / (good + '_game.json')).write_text(json.dumps(report, indent=2))
         print('GAME', json.dumps(report))
+
+
+if __name__ == '__main__':
+    args = sys.argv[sys.argv.index('--') + 1:]; out = Path(args[0]).resolve(); out.mkdir(parents=True, exist_ok=True)
+    export_goods(out, args[1:])

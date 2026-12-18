@@ -235,6 +235,19 @@ for _name in ("trap_g1", "trap_g2"):
                       "tests": ["trap_grades_test"]}
 
 
+INSTALLS["silicon_freight"] = {
+    "ore_hopper.glb": "assets/vehicles/trailer_trucks/ore_hopper.glb",
+    "silicon_game.json": "art_source/goods_icons/kit/silicon/silicon_game.json",
+    **{name + ".blend": "art_source/goods_icons/kit/loose/" + name + ".blend"
+       for name in ("ore_hopper", "silicon", "silicon_pickup", "silicon_lorry")},
+    **{name + ".glb": "assets/goods/props/" + name + ".glb"
+       for name in (["silicon_lod%d" % lod for lod in range(3)] +
+                    ["silicon_%s_%d" % (kind, fill) for kind in ("pickup", "lorry") for fill in (25, 50, 75, 100)])},
+}
+EXAMPLES["silicon_freight"] = ("silicon_freight.py", "silicon_freight", list(INSTALLS["silicon_freight"]))
+PREVIEW["silicon_freight"] = {"kinds": [], "tests": ["freight_crate_test"]}
+
+
 for _name in ("garden_g1", "garden_g2", "garden_g3", "garden_g4"):
     _models = [_name, "garden_crops"] if _name == "garden_g1" else [_name]
     INSTALLS[_name] = {model + ext: folder + "/gardens/" + model + ext for model in _models

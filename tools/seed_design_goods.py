@@ -49,7 +49,7 @@ GOODS = [
     ('copper', 'Copper', 'solid', 'metal', G('Fire-refined', 'Remelted clean wire', 'Electrolytic', 'Oxygen-free / silver-bearing')),
     ('tin', 'Tin', 'solid', 'metal', None), ('lead', 'Lead', 'solid', 'metal', None), ('zinc', 'Zinc', 'solid', 'metal', None),
     ('aluminium', 'Aluminium', 'solid', 'metal', None), ('silver', 'Silver', 'solid', 'metal', None), ('gold', 'Gold', 'solid', 'metal', None),
-    ('nickel', 'Nickel', 'solid', 'metal', None), ('ferromanganese', 'Ferromanganese', 'solid', 'metal', None), ('silicon', 'Silicon', 'solid', 'metal', None),
+    ('nickel', 'Nickel', 'solid', 'metal', None), ('ferromanganese', 'Ferromanganese', 'solid', 'metal', None), ('silicon', 'Silicon', 'bulk', 'metal', None),
     ('ferrochrome', 'Ferrochrome', 'solid', 'metal', None), ('magnesium', 'Magnesium', 'solid', 'metal', None), ('calcium_carbide', 'Calcium Carbide', 'hazard', 'metal', None),
     ('molybdenum', 'Molybdenum', 'solid', 'metal', None), ('tungsten', 'Tungsten', 'solid', 'metal', None), ('cobalt', 'Cobalt', 'solid', 'metal', None),
     ('titanium', 'Titanium', 'solid', 'metal', None), ('lithium', 'Lithium', 'solid', 'metal', None), ('rare_earths', 'Rare Earths', 'solid', 'metal', None),

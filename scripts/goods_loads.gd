@@ -50,7 +50,7 @@ const SHAPES := {
 	"nickel":"pallet",
 	"platinum_group_metals":"pallet",
 	"rare_earths":"pallet",
-	"silicon":"pallet",
+	"silicon":"ore",
 	"silver":"pallet",
 	"sodium_metal":"pallet",
 	"tin":"pallet",
@@ -65,7 +65,23 @@ const SHAPES := {
 	"amine":"tank",
 	"aromatics":"tank",
 }
-const CARRY_SCALE := {"pallet":0.64,"can":1.0,"bottle":0.69,"tall":0.49,"drum":0.52,"tank":0.395,"bin":0.225}
+const ORE_HOPPER := preload("res://assets/vehicles/trailer_trucks/ore_hopper.glb")
+const SILICON_LOADS := {
+	"pickup":[
+		preload("res://assets/goods/props/silicon_pickup_25.glb"),
+		preload("res://assets/goods/props/silicon_pickup_50.glb"),
+		preload("res://assets/goods/props/silicon_pickup_75.glb"),
+		preload("res://assets/goods/props/silicon_pickup_100.glb"),
+	],
+	"lorry":[
+		preload("res://assets/goods/props/silicon_lorry_25.glb"),
+		preload("res://assets/goods/props/silicon_lorry_50.glb"),
+		preload("res://assets/goods/props/silicon_lorry_75.glb"),
+		preload("res://assets/goods/props/silicon_lorry_100.glb"),
+	],
+}
+
+const CARRY_SCALE := {"pallet":0.64,"can":1.0,"bottle":0.69,"tall":0.49,"drum":0.52,"tank":0.395,"bin":0.225,"ore":1.0}
 const AIR := [
 	preload("res://assets/goods/props/air_gas_compressed_air_lod0.glb"),
 	preload("res://assets/goods/props/air_gas_argon_lod0.glb"),
@@ -158,6 +174,20 @@ static func load_truck(root:Node3D,kind:String,bed:Dictionary,good:String,base:P
 	var shape:String=SHAPES[good]
 	var quarter:=roundi(4.0*plan.size()/(bed.rows*bed.columns))
 	var pickup:=kind=="pickup"
+	if shape=="ore":
+		# Each mesh includes its floor offset and uses the centre of its own deck.
+		var centre:=Vector3(0,bed.floor,1.4 if pickup else 2.2065)
+		if not pickup:
+			var hopper:=ORE_HOPPER.instantiate() as Node3D
+			hopper.name="OreHopper"
+			hopper.position=centre
+			root.add_child(hopper)
+		var heap:=SILICON_LOADS[kind][quarter-1].instantiate() as Node3D
+		heap.name="SiliconHeap"
+		heap.set_meta("good",good)
+		heap.position=centre
+		root.add_child(heap)
+		return
 	var spots:=_pickup(shape,quarter) if pickup else _lorry(shape,quarter)
 	if pickup and good in FILL: base=FILL[good][quarter-1]
 	for i in spots.size():

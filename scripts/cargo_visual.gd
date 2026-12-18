@@ -227,6 +227,11 @@ static func _pack_containers(item: Node3D,seed_value: int,extra: bool = true) ->
 
 ## Loose loads spread across the ground. Boards stack within each load.
 static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void:
+	if good=="silicon":
+		var pile_model:=create(good,grade)
+		pile_model.scale*=pow(clampi(amount,1,27),1.0/3.0)
+		parent.add_child(pile_model)
+		return
 	if good in Staples.BULK:
 		var heap:=create(good,grade)
 		heap.scale=Staples.heap_scale(mini(amount,60),false)
@@ -351,7 +356,7 @@ static func _load_leather(parent: Node3D,kind: String,bed: Dictionary,count: int
 static func _needs_sides(token: String) -> bool:
 	var good := Inventory.good(token)
 	if good in BOXED or good in Machinery.PICKUP or good == "transformer": return false
-	return Freight.SHAPES.get(good,"") not in ["pallet","tank","bin"]
+	return Freight.SHAPES.get(good,"") not in ["pallet","tank","bin","ore"]
 
 # Keep the gates on the vehicle while the cargo underneath is re-packed.
 static func _set_drop_sides(node: Node3D, raised: bool) -> void:

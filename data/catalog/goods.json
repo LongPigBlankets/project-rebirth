@@ -536,7 +536,7 @@
   {"id": "gold", "name": "Gold", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "metal"]},
   {"id": "nickel", "name": "Nickel", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "metal"]},
   {"id": "ferromanganese", "name": "Ferromanganese", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "metal"]},
-  {"id": "silicon", "name": "Silicon", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "metal"]},
+  {"id": "silicon", "name": "Silicon", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "bulk", "tags": ["haulable", "catalogue", "metal"]},
   {"id": "ferrochrome", "name": "Ferrochrome", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "metal"]},
   {"id": "magnesium", "name": "Magnesium", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "metal"]},
   {"id": "calcium_carbide", "name": "Calcium Carbide", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "hazardous", "tags": ["haulable", "catalogue", "metal"]},
