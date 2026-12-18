@@ -191,11 +191,26 @@ func check_bed(kind:String,slots:int,bed:Rect2,floor_y:float) -> void:
 	expect(not vehicle.has_node("Cargo"),kind+" wreck has no visible load")
 	vehicle.free()
 
+func check_flatbed_visibility(vehicle:Node3D, shown:bool) -> void:
+	var truck:=vehicle.get_node("LorryVisual")
+	for lod in ["near","medium","far"]:
+		var platform:=truck.find_child("Trailer_"+lod,true,false) as MeshInstance3D
+		expect(platform!=null and platform.visible==shown,"Flatbed visibility at "+lod)
+		var wheel:=truck.find_child("Wheel_Trailer3_R_"+lod,true,false) as MeshInstance3D
+		expect(wheel!=null and wheel.visible,"Rear wheels retained at "+lod)
+
 func check_silicon(kind: String) -> void:
 	var lorry:=kind=="lorry"
 	var vehicle:=Node3D.new()
+	if lorry:
+		var truck:=preload("res://assets/vehicles/trailer_trucks/flatbed_regular.glb").instantiate() as Node3D
+		truck.name="LorryVisual"
+		truck.rotation.y=PI
+		truck.position.z=-4.35
+		vehicle.add_child(truck)
 	var cart:={"vehicle_kind":kind,"cargo":{"wool":1}}
 	Cargo.update_vehicle(vehicle,cart)
+	if lorry: check_flatbed_visibility(vehicle,true)
 	var capacity:=Cargo.Carts.capacity(cart)
 	var previous:=0.0
 	expect(Definitions.GOODS.silicon.transport_class=="bulk","Silicon ships loose")
@@ -210,39 +225,46 @@ func check_silicon(kind: String) -> void:
 		expect(heap.scene_file_path==Cargo.Freight.SILICON_LOADS[kind][quarter-1].resource_path,"Silicon fill matches payload")
 		var mesh:MeshInstance3D=heap.find_children("*","MeshInstance3D",true,false)[0]
 		var box:AABB=heap.transform*mesh.transform*mesh.get_aabb()
-		var floor_y:float=Cargo.BEDS[kind].floor
-		expect(absf(box.position.y-floor_y-(.14 if lorry else 0.))<.002,"Silicon rests on floor")
+		var floor_y:float=Cargo.Freight.HOPPER_MOUNT_Y+.14 if lorry else Cargo.BEDS[kind].floor
+		expect(absf(box.position.y-floor_y)<.002,"Silicon rests on floor")
 		expect(box.end.y>previous,"Silicon rises with each load")
 		previous=box.end.y
 		if lorry:
 			var body:=cargo.get_node("OreHopper") as Node3D
 			var shell:MeshInstance3D=body.find_children("*","MeshInstance3D",true,false)[0]
 			var bounds:AABB=body.transform*shell.transform*shell.get_aabb()
-			expect(body.position==heap.position and absf(bounds.position.y-floor_y)<.002,"Hopper and load share deck origin")
-			expect(bounds.position.x>=-1.27 and bounds.end.x<=1.27 and bounds.position.z>=-3.609 and bounds.end.z<=8.026,"Hopper fits flatbed")
+			check_flatbed_visibility(vehicle,false)
+			expect(body.position==heap.position and absf(bounds.position.y-.279)<.003,"Direct-mount chassis clears the road")
+			expect(absf(bounds.size.x-2.7775)<.003 and bounds.position.z>=-3.8 and bounds.end.z<=8.026,"Wider hopper fits the lorry")
+			var base_width:=0.0
 			var inside:=true
 			for vertex in mesh.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
 				var t:float=(vertex.y-.14)/1.48
-				if absf(vertex.x)>.78+.36*t or absf(vertex.z)>5.19+.35*t:
+				if absf(t)<.001: base_width=maxf(base_width,absf(vertex.x))
+				if absf(vertex.x)>.858+.396*t or absf(vertex.z)>5.19+.35*t:
 					inside=false
 					break
+			expect(absf(base_width-.848)<.002,"Silicon spreads across wider floor")
 			expect(inside,"Silicon stays inside flared walls")
 		else:
 			expect(box.position.x>=-.8 and box.end.x<=.8 and box.position.z>=.36 and box.end.z<=2.44,"Loose silicon fits pickup bay")
 	cart.cargo={}
 	Cargo.update_vehicle(vehicle,cart)
 	expect(not vehicle.has_node("Cargo"),"Empty truck removes silicon and hopper")
+	if lorry: check_flatbed_visibility(vehicle,true)
 	cart.cargo={"silicon":1}
 	Cargo.update_vehicle(vehicle,cart)
 	expect(vehicle.has_node("Cargo/SiliconHeap"),"One unit shows loose silicon")
 	cart.cargo={"wool":1}
 	Cargo.update_vehicle(vehicle,cart)
 	expect(not vehicle.has_node("Cargo/OreHopper") and vehicle.has_node("DropSides")==lorry,"Wool restores normal sides")
+	if lorry: check_flatbed_visibility(vehicle,true)
 	cart.cargo={"silicon":capacity}
 	Cargo.update_vehicle(vehicle,cart)
 	cart.broken=true
 	Cargo.update_vehicle(vehicle,cart)
 	expect(not vehicle.has_node("Cargo"),"Wreck removes silicon and hopper")
+	if lorry: check_flatbed_visibility(vehicle,true)
 	vehicle.free()
 
 func check_freight() -> void:

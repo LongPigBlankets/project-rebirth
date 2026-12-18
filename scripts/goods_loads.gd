@@ -65,6 +65,7 @@ const SHAPES := {
 	"amine":"tank",
 	"aromatics":"tank",
 }
+const HOPPER_MOUNT_Y := 1.37
 const ORE_HOPPER := preload("res://assets/vehicles/trailer_trucks/ore_hopper.glb")
 const SILICON_LOADS := {
 	"pickup":[
@@ -175,8 +176,8 @@ static func load_truck(root:Node3D,kind:String,bed:Dictionary,good:String,base:P
 	var quarter:=roundi(4.0*plan.size()/(bed.rows*bed.columns))
 	var pickup:=kind=="pickup"
 	if shape=="ore":
-		# Each mesh includes its floor offset and uses the centre of its own deck.
-		var centre:=Vector3(0,bed.floor,1.4 if pickup else 2.2065)
+		# The lorry hopper rests directly on its own frame, below the usual deck.
+		var centre:=Vector3(0,bed.floor,1.4) if pickup else Vector3(0,HOPPER_MOUNT_Y,2.2065)
 		if not pickup:
 			var hopper:=ORE_HOPPER.instantiate() as Node3D
 			hopper.name="OreHopper"

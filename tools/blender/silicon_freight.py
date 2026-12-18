@@ -1,6 +1,6 @@
 """Build with ./tools/asset-build silicon_freight --output <new directory> --execute.
 
-Metres, deck at z=0, trailer gate towards -Y. Each fill has its own surface
+Metres, chassis mounts at z=0, gate towards -Y. Each fill has its own surface
 and silhouette. The steel body is shared by every nonempty lorry load.
 """
 import math
@@ -15,6 +15,7 @@ sys.path[:0] = [str(HERE), str(HERE.parent / 'goods_icons')]
 import game_export as kit
 from fortification_builder import FortificationMesh, linear
 
+WIDTH_FACTOR = 1.10  # Both the lower shell and the top opening, relative to the skid-mounted version.
 FLOOR = .14
 RISE = 1.48
 BASE = (.78, 5.19)
@@ -23,6 +24,87 @@ FLARE = (.36, .35)
 
 def ring(x, y, z, w, d):
     return [(x + a * w / 2, y + b * d / 2, z) for a, b in ((-1,-1), (1,-1), (1,1), (-1,1))]
+
+
+def chassis(m):
+    """Direct-mount chassis. The cab and all six rear wheels stay on the vehicle.
+
+    The flatbed's three LOD meshes include its undercarriage. Replace those
+    parts here, centred on the existing fifth wheel and axle locations.
+    """
+    iron, rail, silver, black = '34383B', '51555A', '828585', '22272A'
+    # The coupling plate rests on the tractor's fifth wheel at 1.114 m.
+    m.block(0, 5.2065, -.256, 1.16, .91, .062, iron, .085)
+    m.post((0, 5.2065, -.32), (0, 5.2065, -.21), .061, black, sides=12)
+    # The tractor's three coiled lines terminate at vehicle z=-3.741,
+    # y=1.555. Their old sockets belonged to the removed flatbed headboard.
+    # Fix the new socket bar to the frame so it stays clear of the sloped bin.
+    bar = 5.8535
+    m.block(0, 5.64, -.204, 1.24, .145, .19, iron, .018)
+    for sign in (-1, 1):
+        m.block(sign*.39, 5.76, -.142, .087, .363, .098, rail, .012)
+        m.block(sign*.39, bar, -.061, .082, .066, .35, rail, .009)
+        m.post((sign*.39, 5.63, -.062), (sign*.39, bar, .211), .031, silver, sides=6)
+    m.block(0, bar, .097, .89, .062, .185, rail, .012, top=silver)
+    m.block(0, bar+.034, .122, .724, .013, .131, iron)
+    for sign in (-1, 1):
+        for z in (.128, .25):
+            m.post((sign*.39, bar+.029, z), (sign*.39, bar+.043, z), .016, silver, sides=6)
+    for x, colour in ((-.25, 'BC4839'), (-.06, 'B8B6A8'), (.13, 'D5A044')):
+        z = .185
+        for a, b, radius, finish in ((.039,.050,.054,black), (.05,.069,.045,silver),
+                                     (.069,.094,.039,colour)):
+            m.post((x, bar+a, z), (x, bar+b, z), radius, finish, sides=10)
+        # Align each boot with the downward tangent of the last coil.
+        m.post((x,bar+.087,z+.003), (x+.002,bar+.118,z-.013), .024, black, tip=.021, sides=12)
+        # Short fixed returns bend under the carrier into the chassis.
+        y = bar-.086
+        run = [(x,bar-.025,z), (x,y,z), (x,y-.042,z-.042), (x,y-.042,-.049),
+               (x,y-.09,-.1), (x,5.68,-.1)]
+        for a, b in zip(run, run[1:]):
+            m.post(a, b, .016, black, sides=8)
+    for sign in (-1, 1):
+        x = sign*.54
+        # Shallow rails clear the tractor. Deeper sections carry the rear bogie.
+        m.block(x, .04, -.21, .089, 11.35, .192, iron)
+        m.block(x, .04, -.222, .172, 11.35, .039, rail)
+        m.block(x, -2.265, -.428, .092, 6.74, .23, iron)
+        m.block(x, -2.265, -.446, .172, 6.74, .038, rail)
+        m.solid([ring(x, 1.04, -.428, .09, .16), ring(x, 1.31, -.21, .09, .70)], iron)
+        # The side guards hang from the chassis, with no platform behind them.
+        for y in (-1.16, .87, 2.90):
+            m.block(sign*.858, y, -.275, .66, .068, .103, rail)
+            m.block(sign*1.155, y, -.94, .065, .068, .65, rail)
+        for z in (-.94, -.607):
+            m.block(sign*1.19, .87, z, .067, 4.22, .083, rail, .013, top=silver)
+        m.block(sign*1.225, .87, -.604, .009, .24, .046, 'CC8A32')
+        # Bumper brackets, rear lamps and mud flaps behind the last axle.
+        m.block(x, -5.57, -.855, .121, .113, .679, rail)
+        m.block(sign*1.023, -5.432, -1.091, .48, .035, .889, black, .012)
+        m.block(sign*.977, -5.69, -.41, .476, .146, .198, black, .025)
+        for offset, colour in [(-.143, 'DFDED4'), (0, 'BA3930'), (.143, 'E39932')]:
+            m.block(sign*(.977+offset), -5.772, -.382, .126, .031, .142, colour, .009)
+    m.block(0, -5.71, -.894, 2.35, .113, .132, silver, .024)
+    m.block(0, -5.645, -.333, 2.39, .119, .104, rail)
+    for i in range(-4, 5):
+        # Individual saddles carry the flared ribs directly over the rails.
+        depth = .076 if i >= 3 else .116  # keep clear of the tractor mudguards
+        m.block(0, i*1.28, -depth, 2.45, .183, depth, rail, .022)
+        m.block(0, i*1.28, -depth-.003, 2.49, .224, .023, iron, .014)
+    for sign in (-1, 1):
+        # Narrow folded guards cover the tyres without restoring a full-width platform.
+        m.block(sign*1.021, -3.52, -.166, .506, 3.85, .027, rail, .043)
+        m.block(sign*1.266, -3.52, -.202, .025, 3.81, .059, iron)
+        for i in (-4, -3, -2):
+            m.block(sign*1.014, i*1.28, -.16, .354, .125, .052, iron)
+    for y in (2.2065-4.44, 2.2065-5.73, 2.2065-7.02):
+        m.post((-1.04, y, -.788), (1.04, y, -.788), .079, iron, sides=12)
+        for sign in (-1, 1):
+            x = sign*.54
+            m.block(x, y, -.792, .198, .268, .364, black, .037)
+            m.block(x, y, -.669, .222, .907, .058, rail, .045)
+            m.post((x, y+.319, -.636), (x, y+.319, -.409), .134, black, sides=12)
+            m.post((x, y-.10, -.722), (x, y-.432, -.418), .049, silver)
 
 
 def hopper():
@@ -37,7 +119,7 @@ def hopper():
         m.face(tuple(range(start, start+len(points))), colour)
 
     for sign in (-1, 1):
-        # Inner shell flares on all four faces. Outside rails double as skid mounts.
+        # Inner shell flares on all four faces. Lower rails sit on the chassis saddles.
         x, y = BASE
         X, Y = x + FLARE[0], y + FLARE[1]
         top = FLOOR + RISE
@@ -95,6 +177,9 @@ def hopper():
     m.block(0, -5.285, .145, 1.57, .12, .135, frame)
     m.block(0, -5.626, 1.428, 2.13, .093, .143, frame)
     m.solid([ring(0, -5.29, .246, .35, .043), ring(0, -5.588, 1.439, .52, .048)], '6E7273')
+    # Widen the body and its fittings together, leaving the running gear at stock width.
+    m.vertices = [(x*WIDTH_FACTOR, y, z) for x, y, z in m.vertices]
+    chassis(m)
     b = kit.Builder()
     b.wound = True
     b.sharp_deg = 1
@@ -103,7 +188,7 @@ def hopper():
         rgb = tuple(linear(colour[i:i+2]) for i in (0,2,4))
         shades = []
         for _, _, z in points:
-            light = .51 + .42*min(z/1.5, 1.) if colour != amber else 1.
+            light = .51 + .42*max(0., min(z/1.5, 1.)) if colour != amber else 1.
             shades.append(tuple(c*light for c in rgb) + (1.,))
         b.face(points, shades)
     return b.finish('ore_hopper', 1.)
@@ -119,7 +204,8 @@ def load(kind, step):
     level = (.26, .605, .95, 1.265)[step] if lorry else (.032, .116, .222, .292)[step]
     if lorry:
         wx, wy = [a + delta * (level-.04)/RISE - .012 for a, delta in zip(BASE, FLARE)]
-        nx, ny = 12, 62
+        wx *= WIDTH_FACTOR
+        nx, ny = 13, 62
     else:
         wx, wy = (.577, .746, .79, .79)[step], (.75, .953, 1.03, 1.03)[step]
         nx, ny = 14, 19
@@ -161,7 +247,7 @@ def load(kind, step):
     def foot(point):
         x, y, _ = point
         if lorry:
-            return (x*(BASE[0]-.01)/wx, y*(BASE[1]-.01)/wy, FLOOR)
+            return (x*(BASE[0]*WIDTH_FACTOR-.01)/wx, y*(BASE[1]-.01)/wy, FLOOR)
         return (x, y, kit.loads.arch_height(1.4-y) if abs(x)>.47 else 0)
     for p, q in zip(edge, edge[1:]+edge[:1]):
         b.face([foot(p), foot(q), q, p], kit.lin((50,56,78)))

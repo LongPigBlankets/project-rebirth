@@ -370,6 +370,17 @@ static func _set_drop_sides(node: Node3D, raised: bool) -> void:
 		node.remove_child(sides)
 		sides.queue_free()
 
+# Each flatbed mesh includes the platform, headboard and underframe.
+# Keep the wheel pivots and cab visible while the hopper supplies its own frame.
+static func _set_flatbed(node: Node3D, shown: bool) -> void:
+	var truck:=node.get_node_or_null("LorryVisual")
+	if truck==null: return
+	var pivot:=truck.find_child("Trailer_pivot",true,false)
+	if pivot==null: return
+	for part in pivot.get_children():
+		if part is MeshInstance3D and part.name.begins_with("Trailer_"):
+			part.visible=shown
+
 static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 	var kind: String = cart.get("vehicle_kind","cart")
 	if not BEDS.has(kind): return
@@ -405,6 +416,7 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 		old.get_node("Heap").scale=Staples.heap_scale(mini(Carts.count(cart),Carts.capacity(cart)),true)
 		return
 	if old != null:
+		if old.has_node("OreHopper"): _set_flatbed(node,true)
 		node.remove_child(old)
 		old.queue_free()
 	if plan.is_empty(): return
@@ -447,6 +459,7 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 		return
 	if kind in ["pickup","lorry"] and first in Freight.SHAPES and plan.all(func(id): return Inventory.good(id)==first):
 		Freight.load_truck(load_root,kind,bed,first,MODELS[first],plan)
+		if load_root.has_node("OreHopper"): _set_flatbed(node,false)
 		return
 	var vehicle_id:=int(cart.get("id",0))
 	if kind in ["pickup","lorry"] and first in Electrical.LAYOUT and plan.all(func(id): return Inventory.good(id)==first):
