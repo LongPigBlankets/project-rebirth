@@ -32,9 +32,15 @@ Cooking takes eight baseline work-hours. Butchery takes one. Hunting already sup
 
 The 20 southwest back gardens each hold up to 10 kg of vegetables. Select a raised bed and assign a gatherer. Each replenishes 1 kg per day until fully stripped, following the existing deposit depletion rule.
 
-Build gardens under Extraction. One baseline harvest takes 24 work-hours. Each additional present worker adds 25% of their work rate. G4 runs unattended once construction is complete.
+Build gardens under Extraction. Use the recipe picker to grow one crop at a time. Changing the selection replaces the plants and resets work on the current harvest.
 
-| Grade | Size | Map tiles | Operator slots | Water per harvest (L) | Vegetables | Equipment |
+- Vegetables grow as leafy greens, tomatoes, onions and carrots.
+- Starch Roots grow as potatoes and sweet potatoes.
+- Fruit grows on low strawberry patches and dwarf apple trees.
+
+Each mix yields a single inventory good. One baseline harvest takes 24 work-hours. Each additional present worker adds 25% of their work rate. G4 runs unattended once construction is complete.
+
+| Grade | Size | Map tiles | Operator slots | Water per harvest (L) | Yield | Equipment |
 |---|---|---|---:|---:|---:|---|
 | G1 | 3 × 3 m | 2 × 2 | 2 | 0 | 1 kg | Raised beds |
 | G2 | 6 × 6 m | 3 × 3 | 2 | 1 | 4 kg | Irrigation |

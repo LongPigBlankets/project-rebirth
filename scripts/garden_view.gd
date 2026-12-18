@@ -1,170 +1,161 @@
 extends RefCounted
-## Repeated parts share a draw call. All measurements are in local metres.
+## Blender supplies local bed centres, planting depth, pipe ends and mechanical pivots.
 const STEEL:=Color("78918c")
 const PIPE:=Color("386475")
-const FRAME:=Color("c1c7b8")
-const SOIL:=Color("533d2e")
-var parts:={}
-var visual:Node3D
+const LIBRARY:=preload("res://assets/buildings/gardens/garden_crops.glb")
+const LOD:={"near":Vector2(0,34),"medium":Vector2(34,88),"far":Vector2(88,0)}
+static var plants:Dictionary={}
+static var materials:Dictionary={}
 
-func part(pos:Vector3,size:Vector3,tint:Color,group:="Beds",angle:=0.) -> void:
-	if not parts.has(group): parts[group]=[]
-	parts[group].append([Transform3D(Basis(Vector3.FORWARD,angle)*Basis.from_scale(size),pos),tint])
-
-# A folded leaf rosette shared by every plant. Outside leaves lie lower.
-static func crop() -> ArrayMesh:
-	var tool:=SurfaceTool.new()
-	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i in 9:
-		var axis:=Vector3.RIGHT.rotated(Vector3.UP,i*2.4)
-		var reach:=.49-i*.037
-		var mid:=axis*reach*.55+Vector3.UP*(.4+i*.027)
-		var tip:=axis*reach+Vector3.UP*(.3+i*.083)
-		var wing:=axis.cross(Vector3.UP)*(.18-i*.008)
-		var left:=mid+wing+Vector3.UP*.08
-		var right:=mid-wing+Vector3.UP*.08
-		for v in [Vector3.ZERO,left,mid, mid,left,tip, Vector3.ZERO,mid,right, mid,tip,right]:
-			tool.set_color(Color.WHITE.lerp(Color("707c46"),.6 if v==Vector3.ZERO else .28 if v==mid else .0))
-			tool.add_vertex(v)
-	tool.generate_normals()
-	return tool.commit()
-
-func flush() -> void:
-	for group in parts:
-		var batch:=MultiMesh.new()
-		batch.transform_format=MultiMesh.TRANSFORM_3D
-		batch.use_colors=true
-		batch.mesh=BoxMesh.new()
-		if group=="Leaves":
-			batch.mesh=crop()
-		var mat:=StandardMaterial3D.new()
-		mat.vertex_color_use_as_albedo=true
-		mat.roughness=.82
-		var node:=MultiMeshInstance3D.new()
-		node.name=group
-		if group=="Glass":
-			mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
-			mat.roughness=.14
-			mat.cull_mode=BaseMaterial3D.CULL_BACK
-			node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		if group=="Lights":
-			mat.emission_enabled=true
-			mat.emission=Color("ffe8ad")
-			mat.emission_energy_multiplier=2.4
-			node.visible=false
-		if group=="Leaves":
-			node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+static func finish(key:String) -> StandardMaterial3D:
+	if materials.has(key): return materials[key]
+	var mat:=StandardMaterial3D.new()
+	mat.vertex_color_use_as_albedo=true
+	mat.roughness=.81
+	mat.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	match key:
+		"plant":
 			mat.cull_mode=BaseMaterial3D.CULL_DISABLED
-			node.visibility_range_end=125
-		batch.instance_count=parts[group].size()
-		for i in batch.instance_count:
-			batch.set_instance_transform(i,parts[group][i][0])
-			batch.set_instance_color(i,parts[group][i][1].srgb_to_linear())
-		node.multimesh=batch
-		node.material_override=mat
-		visual.add_child(node)
-	parts.clear()
+		"wood":
+			mat=preload("res://scripts/workshop_factory.gd").wood_material().duplicate()
+			mat.albedo_color=Color(1.05,1.02,.97)
+		"metal":
+			mat.metallic=.48
+			mat.roughness=.39
+			mat.albedo_texture=preload("res://assets/buildings/fortification/fortification_g3_weathering.png")
+		"soil":
+			mat.albedo_texture=preload("res://assets/terrain/soil_color.png")
+			mat.albedo_color=Color(1.36,1.28,1.25)
+		"glass":
+			mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+			mat.albedo_color=Color(.91,.94,.96,.115)
+			mat.roughness=.12
+			mat.cull_mode=BaseMaterial3D.CULL_DISABLED
+		"lamp":
+			mat.emission_enabled=true
+			mat.emission=Color("ffcc70")
+			mat.emission_energy_multiplier=4.
+		_: mat.albedo_texture=preload("res://assets/buildings/fortification/fortification_g3_weathering.png")
+	materials[key]=mat
+	return mat
+
+static func detail(node:GeometryInstance3D,level:String) -> void:
+	var limits:Vector2=LOD[level]
+	node.visibility_range_begin=limits.x
+	node.visibility_range_end=limits.y
+
+static func load_plants() -> void:
+	if not plants.is_empty(): return
+	var kit:=LIBRARY.instantiate()
+	for item in kit.find_children("*","MeshInstance3D",true,false):
+		plants[str(item.name)]=item.mesh
+	kit.free()
+
+static func plant_set(parent:Node3D,b,product:String) -> void:
+	var old:=parent.get_node_or_null("Crops")
+	if old!=null:
+		parent.remove_child(old)
+		old.queue_free()
+	var crops:=Node3D.new()
+	crops.name="Crops"
+	parent.add_child(crops)
+	parent.set_meta("crop",product)
+	var rng:=RandomNumberGenerator.new()
+	rng.seed=709+b.id
+	var rows:=parent.find_children("Bed??","Node3D",true,false)
+	var half:=absf((parent.find_child("BedEnd",true,false) as Node3D).position.z)
+	var groups:={}
+	for row in rows:
+		var index:=int(str(row.name).substr(3))
+		var origin:Vector3=row.position
+		var count:=floori(half*2/.40)
+		for j in count:
+			var z:float=lerpf(-half,half,(j+.5)/count)
+			var tree:=product=="fruit" and j%5==2 and j+1<count
+			# Alternate orchard trunks either side of the centre drip hose.
+			var trunk:=.116 if (index+j/5)%2==0 else -.116
+			for lane in ([trunk] if tree else [-.235,.235]):
+				var species:String
+				match product:
+					"fruit": species="Apple" if tree else "Strawberries"
+					"starch_roots": species="Potato" if (index+j/3)%2==0 else "SweetPotato"
+					_:
+						# G1 splits both short beds in half so every crop is visible.
+						var slot:=index%4 if rows.size()>2 else index*2+int(j>=count/2)
+						species=["Greens","Carrots","Tomato","Onions"][slot]
+				if not groups.has(species): groups[species]=[]
+				var point:=origin+Vector3(lane+rng.randf_range(-.025,.025),0,z+rng.randf_range(-.025,.025))
+				if species in ["Carrots","Onions"]: point.y-=.039
+				if species in ["Potato","SweetPotato"]: point.y-=.027
+				var scale:=rng.randf_range(.84,.98) if tree else rng.randf_range(.86,1.06)
+				if species in ["Greens","Potato","SweetPotato","Strawberries"]: scale*=1.13
+				var pose:=Transform3D(Basis(Vector3.UP,rng.randf()*TAU).scaled(Vector3.ONE*scale),point)
+				groups[species].append(pose)
+	for species in groups:
+		for level in LOD:
+			var batch:=MultiMesh.new()
+			batch.transform_format=MultiMesh.TRANSFORM_3D
+			batch.mesh=plants[species+"_"+level]
+			batch.instance_count=groups[species].size()
+			for i in batch.instance_count: batch.set_instance_transform(i,groups[species][i])
+			var node:=MultiMeshInstance3D.new()
+			node.name=species+"_"+level
+			node.multimesh=batch
+			node.material_override=finish("plant")
+			if level!="near": node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			detail(node,level)
+			crops.add_child(node)
+
+static func product_for(b) -> String:
+	var id:String=b.get("current_recipe","") if b is Dictionary else b.current_recipe
+	var recipe:Dictionary=Definitions.RECIPES.get(id,{})
+	return recipe.get("product_family","vegetables")
 
 func build(parent:Node3D,b) -> void:
-	visual=parent
-	var grade:int=Definitions.BUILDING_TYPES[b.kind].grade
-	var side:=3. if grade==1 else float(Definitions.BUILDINGS[b.kind].size.x)*2.
-	var edge:=side*.5
-	var rng:=RandomNumberGenerator.new()
-	rng.seed=43271+b.id
-	var rows:=int(side/1.5)
-	var length:=side-.84
-	if grade>=3: part(Vector3(0,.04,0),Vector3(side,.08,side),Color("999b8d"))
-	for i in rows:
-		var x:float=-edge+.75+i*1.5
-		part(Vector3(x,.18,0),Vector3(1.06,.24,length),SOIL)
-		for sign in [-1,1]:
-			var rim:=Color("896341") if grade<3 else STEEL
-			part(Vector3(x+sign*.55,.2,0),Vector3(.07,.3,length),rim)
-			part(Vector3(x,.2,sign*length*.5),Vector3(1.16,.3,.07),rim)
-		if grade>1:
-			part(Vector3(x,.365,0),Vector3(.055,.055,side-.44),PIPE)
-		for j in int(length/.43):
-			for lane in [-.25,.25]:
-				var center:=Vector3(x+lane+rng.randf_range(-.06,.06),.3,-length*.5+.23+j*.43+rng.randf_range(-.04,.04))
-				var tint:=Color("709239") if i%3==0 else Color("496f39") if i%3==1 else Color("81954d")
-				var scale:=Vector3(.53,rng.randf_range(.23,.44),.5)
-				var basis:=Basis(Vector3.UP,rng.randf()*TAU)*Basis.from_scale(scale)
-				if not parts.has("Leaves"): parts.Leaves=[]
-				parts.Leaves.append([Transform3D(basis,center),tint.lightened(rng.randf_range(0,.14))])
-		if grade<3:
-			for z in [-length*.5,length*.5]:
-				for dx in [-.55,.55]:
-					part(Vector3(x+dx,.2,z),Vector3(.1,.4,.1),Color("5f422f"))
-	if grade>=2:
-		var inlet:float=1. if int(edge)%2==0 else 0.
-		var tap:=Marker3D.new()
-		tap.name="Port_water_in"
-		tap.position=Vector3(-edge,.35,inlet)
-		visual.add_child(tap)
-		part(tap.position+Vector3.RIGHT*.15,Vector3(.3,.17,.17),PIPE)
-		part(Vector3(-edge+.24,.35,(inlet-edge+.24)*.5),Vector3(.12,.12,edge+inlet-.24),PIPE)
-		part(Vector3(0,.35,-edge+.24),Vector3(side-.36,.11,.11),PIPE)
-		part(Vector3(-edge+.24,.54,inlet),Vector3(.09,.36,.09),STEEL)
-		part(Vector3(-edge+.24,.73,inlet),Vector3(.34,.08,.11),Color("bc562e"))
-	if grade>=3: greenhouse(edge,grade==4)
-	flush()
+	load_plants()
+	var model:Node3D=load(Definitions.BUILDING_TYPES[b.kind].asset).instantiate()
+	for item in model.find_children("*","MeshInstance3D",true,false):
+		var label:=str(item.name)
+		detail(item,label.get_slice("_",1))
+		for i in item.mesh.get_surface_count():
+			var key:=str(item.mesh.surface_get_material(i).resource_name).trim_prefix("Garden_")
+			if label.begins_with("Glass_"):
+				key="glass"
+				item.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			elif label.begins_with("Beds_") and key=="finish": key="soil"
+			item.set_surface_override_material(i,finish(key))
+	for child in model.find_children("*","",true,false): child.owner=null
+	for child in model.get_children(): child.reparent(parent,false)
+	model.free()
+	plant_set(parent,b,product_for(b))
+	if parent.has_node("Lights"):
+		var lamp:=OmniLight3D.new()
+		lamp.name="GrowLight"
+		lamp.position.y=2.5
+		lamp.omni_range=Definitions.BUILDINGS[b.kind].size.x
+		lamp.light_color=Color("ffe6ad")
+		lamp.visible=false
+		parent.add_child(lamp)
+		parent.get_node("Lights").hide()
 
-func greenhouse(edge:float,automated:bool) -> void:
-	var glass:=Color(.56,.81,.84,.19)
-	var bays:=int(edge/3.)
-	var slope:=atan2(1.1,3.)
-	var roof:=Vector2(3.,1.1).length()
-	for sign in [-1,1]:
-		part(Vector3(sign*(edge-.05),1.53,0),Vector3(.035,2.94,edge*2),glass,"Glass")
-		part(Vector3(0,1.53,sign*(edge-.05)),Vector3(edge*2,2.94,.035),glass,"Glass")
-		for n in range(-int(edge),int(edge)+1,2):
-			part(Vector3(n,1.5,sign*(edge-.05)),Vector3(.07,3,.07),FRAME)
-		for h in [.22,1.25,3.]:
-			part(Vector3(0,h,sign*(edge-.05)),Vector3(edge*2,.09,.09),STEEL)
-		part(Vector3(sign*.92,1.29,edge),Vector3(.12,2.58,.14),STEEL)
-		part(Vector3(sign*.15,1.24,edge+.08),Vector3(.065,.53,.1),Color("3b4140"))
-		if automated:
-			part(Vector3(sign*(edge-.3),1.44,0),Vector3(.14,.16,edge*2),STEEL)
-			part(Vector3(sign*(edge-.36),1.58,0),Vector3(.42,.6,.64),Color("d98030"),"Gantry")
-	part(Vector3(0,2.58,edge),Vector3(2,.16,.16),STEEL)
-	for i in bays+1:
-		var x:float=-edge+i*6
-		for z in range(-int(edge),int(edge)+1,3):
-			part(Vector3(x,1.53,z),Vector3(.1,3.06,.1),STEEL)
-		part(Vector3(x,3.,0),Vector3(.16,.16,edge*2),STEEL)
-		if i==bays: break
-		part(Vector3(x+3,4.1,0),Vector3(.14,.12,edge*2),FRAME)
-		for sign in [-1,1]:
-			var mid:float=x+3.+1.5*sign
-			part(Vector3(mid,3.55,0),Vector3(roof,.036,edge*2),glass,"Glass",slope*sign)
-			for z in range(-int(edge),int(edge)+1,2):
-				part(Vector3(mid,3.55,z),Vector3(roof,.09,.075),FRAME,"Beds",slope*sign)
-			for z in range(-int(edge),int(edge),3):
-				part(Vector3(mid,2.74,z+1.5),Vector3(.3,.12,2.55),STEEL)
-				part(Vector3(mid,2.66,z+1.5),Vector3(.22,.08,2.46),Color.WHITE,"Lights")
-				part(Vector3(mid,2.85,z),Vector3(3,.09,.09),FRAME)
-	if automated:
-		part(Vector3(0,1.64,0),Vector3(edge*2-.6,.28,.32),Color("d38c36"),"Gantry")
-		for index in int(edge*2/1.5):
-			part(Vector3(-edge+.75+index*1.5,1.2,0),Vector3(.1,.75,.1),PIPE,"Gantry")
-	var lamp:=OmniLight3D.new()
-	lamp.name="GrowLight"
-	lamp.position.y=2.32
-	lamp.omni_range=edge
-	lamp.light_color=Color("ffe6ad")
-	lamp.visible=false
-	visual.add_child(lamp)
-
-static func sync(parent:Node3D,b,progress:float) -> void:
+static func sync(parent:Node3D,b,progress:float,delta:float=0.) -> void:
+	if b.under_construction or not parent.has_meta("crop"): return
+	var product:=product_for(b)
+	if parent.get_meta("crop")!=product: plant_set(parent,b,product)
 	var lights:=parent.get_node_or_null("Lights")
 	if lights==null: return
-	var active:bool=b.operation_working and b.enabled and b.hp>0 and b.condition>0
+	var active:bool=b.operation_working and b.enabled and b.hp>0 and b.condition>0 and b.mode=="production"
 	lights.visible=active
 	parent.get_node("GrowLight").visible=active
 	var gantry:=parent.get_node_or_null("Gantry") as Node3D
-	if gantry!=null:
-		gantry.position.z=-14.*cos(TAU*progress)
+	if gantry!=null and (active or not gantry.has_meta("positioned")):
+		# Five return trips per harvest. A stopped machine holds its last pose.
+		var target:=-14.*cos(TAU*5.*progress)
+		if delta>0. and gantry.has_meta("positioned"):
+			gantry.position.z=lerpf(gantry.position.z,target,1.-exp(-16.*delta))
+		else:
+			gantry.position.z=target
+		gantry.set_meta("positioned",true)
 
 static func pipe(view,parent:Node3D,kind:String) -> void:
 	for port in Definitions.BUILDING_TYPES[kind].ports:

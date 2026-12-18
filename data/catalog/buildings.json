@@ -351,12 +351,13 @@
     "footprint": [2, 2],
     "color": "69824a",
     "worker_slots": 2,
-    "allowed_recipes": ["grow_vegetables_g1"],
+    "allowed_recipes": ["grow_vegetables_g1", "grow_starch_roots_g1", "grow_fruit_g1"],
+    "asset": "res://assets/buildings/gardens/garden_g1.glb",
     "capabilities": {"horticulture": 1},
     "construction_hours": 4,
     "construction_cost": {"wood": 5},
-    "hit_height": 1,
-    "description": "3 × 3 m. Hand-tended beds. No irrigation required. Harvest 1 kg per 24 work-hours."
+    "hit_height": 1.8,
+    "description": "3 × 3 m. Hand-tended beds. No irrigation required. Harvest 1 kg of vegetables, starch roots or fruit per 24 work-hours."
   },
   {
     "id": "garden_g2",
@@ -365,12 +366,13 @@
     "footprint": [3, 3],
     "color": "69824a",
     "worker_slots": 2,
-    "allowed_recipes": ["grow_vegetables_g2"],
+    "allowed_recipes": ["grow_vegetables_g2", "grow_starch_roots_g2", "grow_fruit_g2"],
+    "asset": "res://assets/buildings/gardens/garden_g2.glb",
     "capabilities": {"horticulture": 2},
     "construction_hours": 12,
     "construction_cost": {"wood": 15, "piping": 2},
-    "hit_height": 1.1,
-    "description": "6 × 6 m. Irrigated vegetable beds. Harvest 4 kg per 24 work-hours. Water comes from the west inlet first, then storage.",
+    "hit_height": 1.8,
+    "description": "6 × 6 m. Irrigated raised beds. Harvest 4 kg of vegetables, starch roots or fruit per 24 work-hours. Water comes from the west inlet first, then storage.",
     "ports": [{"id": "water_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "liquid", "height": 0.35, "storage_capacity": 1}]
   },
   {
@@ -380,12 +382,13 @@
     "footprint": [6, 6],
     "color": "69824a",
     "worker_slots": 4,
-    "allowed_recipes": ["grow_vegetables_g3"],
+    "allowed_recipes": ["grow_vegetables_g3", "grow_starch_roots_g3", "grow_fruit_g3"],
+    "asset": "res://assets/buildings/gardens/garden_g3.glb",
     "capabilities": {"horticulture": 3},
     "construction_hours": 48,
     "construction_cost": {"iron": 20, "glass": 25, "piping": 8, "wire": 8, "electrical_components": 4},
     "hit_height": 4.25,
-    "description": "12 × 12 m. Glass greenhouse with irrigation and grow lights. Harvest 16 kg per 24 work-hours. Water comes from the west inlet first, then storage.",
+    "description": "12 × 12 m. Glass greenhouse with irrigation and grow lights. Harvest 16 kg of vegetables, starch roots or fruit per 24 work-hours. Water comes from the west inlet first, then storage.",
     "ports": [{"id": "water_in", "offset": [0, 3], "direction": "west", "kind": "in", "transport_class": "liquid", "height": 0.35, "storage_capacity": 4}]
   },
   {
@@ -395,12 +398,13 @@
     "footprint": [15, 15],
     "color": "69824a",
     "worker_slots": 0,
-    "allowed_recipes": ["grow_vegetables_g4"],
+    "allowed_recipes": ["grow_vegetables_g4", "grow_starch_roots_g4", "grow_fruit_g4"],
+    "asset": "res://assets/buildings/gardens/garden_g4.glb",
     "capabilities": {"horticulture": 4},
     "construction_hours": 96,
     "construction_cost": {"steel_parts": 50, "glass": 120, "piping": 25, "wire": 25, "electrical_components": 20, "motor": 4, "computers": 2},
     "hit_height": 4.25,
-    "description": "30 × 30 m. Automated glass greenhouse with irrigation, grow lights and a motorised gantry. No operators needed. Harvest 100 kg per 24 work-hours. Water comes from the west inlet first, then storage.",
+    "description": "30 × 30 m. Automated glass greenhouse with irrigation, grow lights and a motorised gantry. No operators needed. Harvest 100 kg of vegetables, starch roots or fruit per 24 work-hours. Water comes from the west inlet first, then storage.",
     "ports": [{"id": "water_in", "offset": [0, 7], "direction": "west", "kind": "in", "transport_class": "liquid", "height": 0.35, "storage_capacity": 12}]
   },
   {

@@ -663,7 +663,7 @@ func update_people(playback_delta: float = 0.0) -> void:
 		if building_nodes.has(b.id):
 			var visual: Node3D = building_nodes[b.id].get_child(0)
 			operations.sync(b, visual, playback_delta)
-			if b.kind in ["garden_g3","garden_g4"]: GardenView.sync(visual,b,state.recipe_progress(b))
+			if b.kind in Definitions.GARDENS: GardenView.sync(visual,b,state.recipe_progress(b) if b.kind=="garden_g4" else 0.,playback_delta)
 			if visual.has_meta("field_lights"):
 				preload("res://scripts/defence_view.gd").sync_lights(self,visual,b)
 			if not b.under_construction and preload("res://scripts/data/g4_turret_slot.gd").supports(b.kind):
