@@ -250,12 +250,11 @@ func check_vehicles(w:WorldState) -> void:
 	var vehicles:Dictionary=app.view.frontier_view.cart_nodes
 	var small:Node3D=vehicles[pickup.id]
 	var large:Node3D=vehicles[lorry.id]
-	expect(small.get_node("Cargo").get_child_count()==8,"Pickup bed full")
-	expect(large.get_node("Cargo").get_child_count()==44,"Lorry bed half full")
+	expect(small.get_node("Cargo/BulkHeap").scene_file_path.ends_with("scrap_pickup_100.glb"),"Pickup bed full")
+	expect(large.get_node("Cargo/BulkHeap").scene_file_path.ends_with("scrap_lorry_50.glb"),"Lorry hopper half full")
+	expect(large.has_node("Cargo/OreHopper") and not small.has_node("Cargo/OreHopper"),"Hopper on lorry only")
 	for vehicle in [small,large]:
-		var bed:Node=vehicle.get_node("Cargo")
-		expect(bed.get_child(0).name=="LooseCargo","Loose scrap fills the bed")
-		for item in bed.get_children(): check_item(item,"scrap")
+		expect(vehicle.get_node("Cargo/BulkHeap").get_meta("good")=="scrap","Loose scrap fills the bed")
 	app.camera_target=Vector3(95,0,81.5)
 	app.yaw=1.27
 	app.distance=20.5

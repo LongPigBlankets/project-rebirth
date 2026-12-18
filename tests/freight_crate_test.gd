@@ -64,9 +64,6 @@ func run() -> void:
 	var cans:=pickup.get_node("Cargo")
 	expect(cans.get_child(0).get_child(0).scene_file_path==Cargo.STALE_DIESEL.resource_path,"G1 uses the stale can")
 	expect(cans.get_child(1).get_child(0).scene_file_path==Cargo.MODELS.diesel.resource_path,"Fresh diesel keeps its clean can")
-	for step in 4:
-		Cargo.update_vehicle(pickup,{"vehicle_kind":"pickup","cargo":{"slag":15*(step+1)}})
-		expect(pickup.get_node("Cargo").get_child(0).scene_file_path==Cargo.SLAG_LOADS[step].resource_path,"Slag heap matches fill level")
 	pickup.free()
 
 	var loose:=Node3D.new()
@@ -171,7 +168,7 @@ func check_containers() -> void:
 func check_bed(kind:String,slots:int,bed:Rect2,floor_y:float) -> void:
 	var vehicle:=Node3D.new()
 	var cart:={"vehicle_kind":kind,"cargo":{}}
-	cart.cargo.scrap=Cargo.Carts.capacity(cart)
+	cart.cargo.wood=Cargo.Carts.capacity(cart)
 	Cargo.update_vehicle(vehicle,cart)
 	var crates:=vehicle.get_node("Cargo")
 	expect(crates.get_child_count()==slots,kind+" full bed")
@@ -183,7 +180,7 @@ func check_bed(kind:String,slots:int,bed:Rect2,floor_y:float) -> void:
 		expect(bed.encloses(area) and absf(p.y-floor_y)<0.005,kind+" within bed on deck")
 		for other in placed: expect(not other.intersects(area),kind+" loads stand clear of each other")
 		placed.append(area)
-	cart.cargo.scrap-=1
+	cart.cargo.wood-=1
 	Cargo.update_vehicle(vehicle,cart)
 	expect(vehicle.get_node("Cargo")==crates,kind+" keeps unchanged display")
 	cart.broken=true
@@ -199,7 +196,7 @@ func check_flatbed_visibility(vehicle:Node3D, shown:bool) -> void:
 		var wheel:=truck.find_child("Wheel_Trailer3_R_"+lod,true,false) as MeshInstance3D
 		expect(wheel!=null and wheel.visible,"Rear wheels retained at "+lod)
 
-func check_silicon(kind: String) -> void:
+func check_hopper_good(good: String, kind: String) -> void:
 	var lorry:=kind=="lorry"
 	var vehicle:=Node3D.new()
 	if lorry:
@@ -213,21 +210,21 @@ func check_silicon(kind: String) -> void:
 	if lorry: check_flatbed_visibility(vehicle,true)
 	var capacity:=Cargo.Carts.capacity(cart)
 	var previous:=0.0
-	expect(Definitions.GOODS.silicon.transport_class=="bulk","Silicon ships loose")
+	expect(Definitions.GOODS[good].transport_class=="bulk",good+" ships loose")
 	for quarter in range(1,5):
-		cart.cargo={"silicon":1,"silicon@2":roundi(capacity*quarter/4.0)-1}
+		cart.cargo={good:1,good+"@2":roundi(capacity*quarter/4.0)-1}
 		Cargo.update_vehicle(vehicle,cart)
 		var cargo:=vehicle.get_node("Cargo")
-		expect(not vehicle.has_node("DropSides"),"Silicon clears the ordinary side boards")
-		expect(cargo.get_child_count()==(2 if lorry else 1),"Silicon load has no pallets")
+		expect(not vehicle.has_node("DropSides"),good+" clears the ordinary side boards")
+		expect(cargo.get_child_count()==(2 if lorry else 1),good+" load has no pallets")
 		expect(cargo.has_node("OreHopper")==lorry,"Only lorries mount the hopper")
-		var heap:=cargo.get_node("SiliconHeap") as Node3D
-		expect(heap.scene_file_path==Cargo.Freight.SILICON_LOADS[kind][quarter-1].resource_path,"Silicon fill matches payload")
+		var heap:=cargo.get_node("BulkHeap") as Node3D
+		expect(heap.scene_file_path=="res://assets/goods/props/%s_%s_%d.glb"%[good,kind,25*quarter],good+" fill matches payload")
 		var mesh:MeshInstance3D=heap.find_children("*","MeshInstance3D",true,false)[0]
 		var box:AABB=heap.transform*mesh.transform*mesh.get_aabb()
 		var floor_y:float=Cargo.Freight.HOPPER_MOUNT_Y+.14 if lorry else Cargo.BEDS[kind].floor
-		expect(absf(box.position.y-floor_y)<.002,"Silicon rests on floor")
-		expect(box.end.y>previous,"Silicon rises with each load")
+		expect(absf(box.position.y-floor_y)<.002,good+" rests on floor")
+		expect(box.end.y>previous,good+" rises with each load")
 		previous=box.end.y
 		if lorry:
 			var body:=cargo.get_node("OreHopper") as Node3D
@@ -236,41 +233,43 @@ func check_silicon(kind: String) -> void:
 			check_flatbed_visibility(vehicle,false)
 			expect(body.position==heap.position and absf(bounds.position.y-.279)<.003,"Direct-mount chassis clears the road")
 			expect(absf(bounds.size.x-2.7775)<.003 and bounds.position.z>=-3.8 and bounds.end.z<=8.026,"Wider hopper fits the lorry")
-			var base_width:=0.0
+			var base_half_width:=0.0
 			var inside:=true
 			for vertex in mesh.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
 				var t:float=(vertex.y-.14)/1.48
-				if absf(t)<.001: base_width=maxf(base_width,absf(vertex.x))
+				if absf(t)<.001: base_half_width=maxf(base_half_width,absf(vertex.x))
 				if absf(vertex.x)>.858+.396*t or absf(vertex.z)>5.19+.35*t:
 					inside=false
 					break
-			expect(absf(base_width-.848)<.002,"Silicon spreads across wider floor")
-			expect(inside,"Silicon stays inside flared walls")
+			expect(absf(base_half_width-.848)<.002,good+" spreads across wider floor")
+			expect(inside,good+" stays inside flared walls")
 		else:
-			expect(box.position.x>=-.8 and box.end.x<=.8 and box.position.z>=.36 and box.end.z<=2.44,"Loose silicon fits pickup bay")
+			expect(box.position.x>=-.8 and box.end.x<=.8 and box.position.z>=.36 and box.end.z<=2.44,"Loose cargo fits pickup bay")
 	cart.cargo={}
 	Cargo.update_vehicle(vehicle,cart)
-	expect(not vehicle.has_node("Cargo"),"Empty truck removes silicon and hopper")
+	expect(not vehicle.has_node("Cargo"),"Empty truck removes loose cargo and hopper")
 	if lorry: check_flatbed_visibility(vehicle,true)
-	cart.cargo={"silicon":1}
+	cart.cargo={good:1}
 	Cargo.update_vehicle(vehicle,cart)
-	expect(vehicle.has_node("Cargo/SiliconHeap"),"One unit shows loose silicon")
+	expect(vehicle.has_node("Cargo/BulkHeap"),"One unit shows loose cargo")
 	cart.cargo={"wool":1}
 	Cargo.update_vehicle(vehicle,cart)
 	expect(not vehicle.has_node("Cargo/OreHopper") and vehicle.has_node("DropSides")==lorry,"Wool restores normal sides")
 	if lorry: check_flatbed_visibility(vehicle,true)
-	cart.cargo={"silicon":capacity}
+	cart.cargo={good:capacity}
 	Cargo.update_vehicle(vehicle,cart)
 	cart.broken=true
 	Cargo.update_vehicle(vehicle,cart)
-	expect(not vehicle.has_node("Cargo"),"Wreck removes silicon and hopper")
+	expect(not vehicle.has_node("Cargo"),"Wreck removes loose cargo and hopper")
 	if lorry: check_flatbed_visibility(vehicle,true)
 	vehicle.free()
 
 func check_freight() -> void:
 	var rotated_bounds:Dictionary={}
 	var freight:=Cargo.Freight.SHAPES
-	expect(freight.size()==61,"All 61 metre-scale exports registered")
+	expect(freight.size()==65,"All 65 metre-scale exports registered")
+	for good in ["silicon","hematite","slag","ferrochrome","ferromanganese","scrap","alloy_scrap","broken_glass"]:
+		expect(freight.get(good)=="ore",good+" uses loose truck loads")
 	for good in freight:
 		expect(Cargo.supports(good) and good in Cargo.MODELS,"Registered freight "+good)
 		var ground:=Node3D.new()
@@ -278,8 +277,8 @@ func check_freight() -> void:
 		expect(ground.get_child(0).get_child(0).scene_file_path==Cargo.MODELS[good].resource_path,good+" on the ground")
 		ground.free()
 		for kind in Cargo.BEDS:
-			if good=="silicon" and kind in ["pickup","lorry"]:
-				check_silicon(kind)
+			if freight[good]=="ore" and kind in ["pickup","lorry"]:
+				check_hopper_good(good,kind)
 				continue
 			var vehicle:=Node3D.new()
 			var cart:={"vehicle_kind":kind,"cargo":{}}
@@ -468,7 +467,7 @@ func check_drop_sides() -> void:
 	for token in ["clothing@2","fabric","copper","scrap","amine","diesel@2","alloy_scrap","wood","motor","transformer","air_gas@2"]:
 		cart.cargo = {token:1}
 		Cargo.update_vehicle(truck,cart)
-		var loose: bool = token in ["fabric","scrap","diesel@2","wood","air_gas@2"]
+		var loose: bool = token in ["fabric","diesel@2","wood","air_gas@2"]
 		expect(truck.has_node("DropSides") == loose,"Correct gate state for "+token)
 	cart.cargo.clear()
 	Cargo.update_vehicle(truck,cart)

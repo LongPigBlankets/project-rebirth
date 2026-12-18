@@ -248,6 +248,17 @@ EXAMPLES["silicon_freight"] = ("silicon_freight.py", "silicon_freight", list(INS
 PREVIEW["silicon_freight"] = {"kinds": [], "tests": ["freight_crate_test"]}
 
 
+for _good in ("hematite", "slag", "ferrochrome", "ferromanganese", "scrap", "alloy_scrap", "broken_glass"):
+    _name = _good + "_freight"
+    INSTALLS[_name] = {
+        _name + ".blend": "art_source/goods_icons/kit/loose/" + _name + ".blend",
+        **{file: "assets/goods/props/" + file
+           for file in (f"{_good}_{vehicle}_{step}.glb" for vehicle in ("pickup", "lorry") for step in (25, 50, 75, 100))},
+    }
+    EXAMPLES[_name] = ("hopper_loads.py", _good, list(INSTALLS[_name]))
+    PREVIEW[_name] = {"kinds": [], "tests": ["freight_crate_test"]}
+
+
 for _name in ("garden_g1", "garden_g2", "garden_g3", "garden_g4"):
     _models = [_name, "garden_crops"] if _name == "garden_g1" else [_name]
     INSTALLS[_name] = {model + ext: folder + "/gardens/" + model + ext for model in _models

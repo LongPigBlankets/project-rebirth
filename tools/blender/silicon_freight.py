@@ -194,10 +194,11 @@ def hopper():
     return b.finish('ore_hopper', 1.)
 
 
-def load(kind, step):
+def load(kind, step, *, good='silicon', seed=817, fragment=kit.silicon_chunk, size_scale=1.,
+         tones=((34,38,57),(41,49,70),(55,60,85),(40,47,65)), density=1.):
     """A low irregular core closes gaps between the individual surface pieces."""
     lorry = kind == 'lorry'
-    rnd = random.Random(817 + step)
+    rnd = random.Random(seed + step)
     b = kit.Builder()
     b.wound = True
     b.sharp_deg = 1
@@ -209,6 +210,8 @@ def load(kind, step):
     else:
         wx, wy = (.577, .746, .79, .79)[step], (.75, .953, 1.03, 1.03)[step]
         nx, ny = 14, 19
+
+    nx, ny = round(nx*density), round(ny*density)
 
     def surface(u, v):
         # Eccentric ridge with several crests along the length of the trailer.
@@ -241,7 +244,7 @@ def load(kind, step):
             if rnd.random() < .5:
                 corners = corners[1:]+corners[:1]
             for tri in (corners[:3], corners[2:]+corners[:1]):
-                b.face(tri, kit.lin(rnd.choice(((34,38,57),(41,49,70),(55,60,85),(40,47,65)))))
+                b.face(tri, kit.lin(rnd.choice(tones)))
     edge = ([grid[i,0] for i in range(nx)] + [grid[nx,j] for j in range(ny)] +
             [grid[i,ny] for i in range(nx,0,-1)] + [grid[0,j] for j in range(ny,0,-1)])
     def foot(point):
@@ -250,7 +253,7 @@ def load(kind, step):
             return (x*(BASE[0]*WIDTH_FACTOR-.01)/wx, y*(BASE[1]-.01)/wy, FLOOR)
         return (x, y, kit.loads.arch_height(1.4-y) if abs(x)>.47 else 0)
     for p, q in zip(edge, edge[1:]+edge[:1]):
-        b.face([foot(p), foot(q), q, p], kit.lin((50,56,78)))
+        b.face([foot(p), foot(q), q, p], kit.lin((50,56,78) if good == "silicon" else tones[0]))
 
     # Stratified scatter plus larger fragments along the ridge. Keep the
     # actual hulls inside the tapered walls, including at the lowest level.
@@ -260,12 +263,13 @@ def load(kind, step):
         size = rnd.uniform(.125,.277) if lorry else rnd.uniform(.072,.171)
         if abs(u)<.56 and abs(v)<.93 and rnd.random()<.18:
             size = rnd.uniform(.34,.51) if lorry else rnd.uniform(.18,.264)
+        size *= size_scale
         x, y, z = surface(u*(1-.61*size/wx), v*(1-.61*size/wy))
         if not lorry and step<2 and abs(y+.025)<.45+size*.6:
             x = min(.475-.6*size, abs(x))*math.copysign(1,x)
         lower = FLOOR if lorry else (kit.loads.arch_height(1.4-y) if abs(x)+size*.6>.47 else 0)
-        kit.silicon_chunk(b, rnd, (x,y,max(lower,z-size*.2)), size, 0)
-    return b.finish('silicon_%s_%d' % (kind, 25*(step+1)), 1.)
+        fragment(b, rnd, (x,y,max(lower,z-size*.2)), size, 0)
+    return b.finish('%s_%s_%d' % (good, kind, 25*(step+1)), 1.)
 
 
 def export(obj, out):

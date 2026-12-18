@@ -118,12 +118,6 @@ const MODELS := {
 	"wire": preload("res://assets/goods/props/loose_wire.glb"),
 }
 const STALE_DIESEL := preload("res://assets/goods/props/loose_stale_diesel.glb")
-const SLAG_LOADS := [
-	preload("res://assets/goods/props/slag_fill25_lod0.glb"),
-	preload("res://assets/goods/props/slag_fill50_lod0.glb"),
-	preload("res://assets/goods/props/slag_fill75_lod0.glb"),
-	MODELS.slag,
-]
 const Electrical := preload("res://scripts/electrical_loads.gd")
 const Freight := preload("res://scripts/goods_loads.gd")
 const Inventory := preload("res://scripts/graded_inventory.gd")
@@ -175,9 +169,10 @@ static func create(good: String,grade: int = 1,compact: bool = true, amount:int 
 		var scene: PackedScene = STALE_DIESEL if good == "diesel" and grade == 1 else MODELS[good]
 		if good=="air_gas": scene=Freight.air(grade,0)
 		var model := scene.instantiate() as Node3D
-		# The source slag heap covers an entire pickup bed.
+		# Keep the original small-vehicle and handheld models for hopper freight.
 		if good=="thread": Textiles.fill_thread_box(model,amount)
-		elif good == "slag": model.scale = Vector3.ONE*0.225
+		elif good in ["slag","alloy_scrap"]: model.scale *= .225
+		elif good in ["ferrochrome","ferromanganese"]: model.scale *= .64
 		elif compact and good=="fabric": model.scale *= .5
 		elif compact and good in Machinery.COMPACT: model.scale *= Machinery.COMPACT[good]
 		elif compact and good in Electrical.CARRY: model.scale *= Electrical.CARRY[good]
@@ -356,7 +351,7 @@ static func _load_leather(parent: Node3D,kind: String,bed: Dictionary,count: int
 static func _needs_sides(token: String) -> bool:
 	var good := Inventory.good(token)
 	if good in BOXED or good in Machinery.PICKUP or good == "transformer": return false
-	return Freight.SHAPES.get(good,"") not in ["pallet","tank","bin","ore"]
+	return Freight.SHAPES.get(good,"") not in ["pallet","tank","ore"]
 
 # Keep the gates on the vehicle while the cargo underneath is re-packed.
 static func _set_drop_sides(node: Node3D, raised: bool) -> void:
@@ -430,11 +425,6 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 		return
 	if plan.all(func(id): return id=="leather"):
 		_load_leather(load_root,kind,bed,plan.size())
-		return
-	if kind == "pickup" and plan.all(func(id): return id == "slag"):
-		var heap := SLAG_LOADS[int(plan.size()/2)-1].instantiate() as Node3D
-		heap.position = Vector3(0,bed.floor,1.4)
-		load_root.add_child(heap)
 		return
 	var first := Inventory.good(plan[0])
 	if staple and Carts.compatible(cart,first):

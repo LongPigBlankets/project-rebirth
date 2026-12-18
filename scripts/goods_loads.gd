@@ -3,7 +3,11 @@ extends RefCounted
 ## Small vehicles and hand loads use the same scenes scaled into standard slots.
 const Inventory := preload("res://scripts/graded_inventory.gd")
 const SHAPES := {
-	"alloy_scrap":"bin",
+	"alloy_scrap":"ore",
+	"scrap":"ore",
+	"broken_glass":"ore",
+	"hematite":"ore",
+	"slag":"ore",
 	"acetylene":"bottle",
 	"ammonia":"bottle",
 	"chlorine":"bottle",
@@ -36,8 +40,8 @@ const SHAPES := {
 	"conductive_alloy":"pallet",
 	"copper":"pallet",
 	"durable_alloy":"pallet",
-	"ferrochrome":"pallet",
-	"ferromanganese":"pallet",
+	"ferrochrome":"ore",
+	"ferromanganese":"ore",
 	"flexible_alloy":"pallet",
 	"gold":"pallet",
 	"high_temperature_alloy":"pallet",
@@ -67,22 +71,12 @@ const SHAPES := {
 }
 const HOPPER_MOUNT_Y := 1.37
 const ORE_HOPPER := preload("res://assets/vehicles/trailer_trucks/ore_hopper.glb")
-const SILICON_LOADS := {
-	"pickup":[
-		preload("res://assets/goods/props/silicon_pickup_25.glb"),
-		preload("res://assets/goods/props/silicon_pickup_50.glb"),
-		preload("res://assets/goods/props/silicon_pickup_75.glb"),
-		preload("res://assets/goods/props/silicon_pickup_100.glb"),
-	],
-	"lorry":[
-		preload("res://assets/goods/props/silicon_lorry_25.glb"),
-		preload("res://assets/goods/props/silicon_lorry_50.glb"),
-		preload("res://assets/goods/props/silicon_lorry_75.glb"),
-		preload("res://assets/goods/props/silicon_lorry_100.glb"),
-	],
-}
+# Load the current fill on demand. Each heap stays resident for the life
+# of its visible instances, so unused haulage variants cost no mesh memory.
+static func heap_path(good:String,kind:String,quarter:int) -> String:
+	return "res://assets/goods/props/%s_%s_%d.glb" % [good,kind,25*quarter]
 
-const CARRY_SCALE := {"pallet":0.64,"can":1.0,"bottle":0.69,"tall":0.49,"drum":0.52,"tank":0.395,"bin":0.225,"ore":1.0}
+const CARRY_SCALE := {"pallet":0.64,"can":1.0,"bottle":0.69,"tall":0.49,"drum":0.52,"tank":0.395,"ore":1.0}
 const AIR := [
 	preload("res://assets/goods/props/air_gas_compressed_air_lod0.glb"),
 	preload("res://assets/goods/props/air_gas_argon_lod0.glb"),
@@ -104,24 +98,17 @@ const FILL := {
 		preload("res://assets/goods/props/aromatics_fill80_lod0.glb"),
 		preload("res://assets/goods/props/aromatics_lod0.glb"),
 	],
-	"alloy_scrap":[
-		preload("res://assets/goods/props/alloy_scrap_fill25_lod0.glb"),
-		preload("res://assets/goods/props/alloy_scrap_fill50_lod0.glb"),
-		preload("res://assets/goods/props/alloy_scrap_fill75_lod0.glb"),
-		preload("res://assets/goods/props/alloy_scrap_lod0.glb"),
-	],
 }
-# Number of loads at each quarter. Liquid tanks and scrap bins change fill mesh.
+# Number of loads at each quarter. Liquid tanks change fill mesh.
 const PICKUP_COUNT := {
 	"can":[21,45,72,93], "tall":[14,25,37,51], "bottle":[3,5,7,10],
-	"drum":[2,3,5,6], "pallet":[1,2,2,3], "tank":[1,1,1,1], "bin":[1,1,1,1],
+	"drum":[2,3,5,6], "pallet":[1,2,2,3], "tank":[1,1,1,1],
 }
 # Columns, rows, horizontal spacing and depth spacing on the 2.3 m flatbed.
 const LORRY := {
 	"can":Vector4(4,22,0.55,0.52), "tall":Vector4(4,22,0.55,0.52),
 	"bottle":Vector4(4,21,0.55,0.54), "drum":Vector4(3,19,0.65,0.60),
 	"pallet":Vector4(2,18,0.92,0.64), "tank":Vector4(2,9,1.08,1.26),
-	"bin":Vector4(1,5,0,2.12),
 }
 
 static func air(grade:int,index:int) -> PackedScene:
@@ -158,7 +145,6 @@ static func _pickup(shape:String,quarter:int) -> Array[Vector2]:
 		"pallet":
 			for row in 3: positions.append(Vector2(0,0.71+row*0.64))
 		"tank": positions.append(Vector2(0,1.01))
-		"bin": positions.append(Vector2(0,1.40))
 	positions.resize(PICKUP_COUNT[shape][quarter-1])
 	return positions
 
@@ -183,8 +169,9 @@ static func load_truck(root:Node3D,kind:String,bed:Dictionary,good:String,base:P
 			hopper.name="OreHopper"
 			hopper.position=centre
 			root.add_child(hopper)
-		var heap:=SILICON_LOADS[kind][quarter-1].instantiate() as Node3D
-		heap.name="SiliconHeap"
+		var scene:=load(heap_path(good,kind,quarter)) as PackedScene
+		var heap:=scene.instantiate() as Node3D
+		heap.name="BulkHeap"
 		heap.set_meta("good",good)
 		heap.position=centre
 		root.add_child(heap)
