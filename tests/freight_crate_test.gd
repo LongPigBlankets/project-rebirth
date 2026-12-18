@@ -46,7 +46,7 @@ func run() -> void:
 			expect(item.get_child(0).scene_file_path==Cargo.MODELS[good].resource_path,good+" lies loose")
 			expect(is_zero_approx(item.position.y) and item.position not in positions,good+" spreads across the ground")
 			positions.append(item.position)
-		expect(positions.size()==3,good+" shows three loose loads")
+		expect(positions.size()==(2 if good=="transformer" else 3),good+" fits one ground tile")
 		ground.free()
 		for kind in Cargo.BEDS:
 			var vehicle:=Node3D.new()
@@ -79,12 +79,32 @@ func run() -> void:
 	check_bed("pickup",8,Rect2(-0.55,0.36,1.10,2.08),0.832)
 	check_bed("lorry",88,Rect2(-1.15,-3.63,2.30,11.58),1.49)
 	check_bed("cart",4,Rect2(-0.65,-0.15,1.30,1.30),1.275)
-	var pile:=Node3D.new()
-	Cargo.pile(pile,"medicine",21)
-	expect(pile.get_child_count()==3 and is_equal_approx(pile.get_child(2).position.y,Crate.SIZE.y),"Third crate stacks on the first two")
-	pile.free()
+	for good in ["medicine","electrical_components","battery"]:
+		var held:=Cargo.create(good)
+		check_label(held,good)
+		held.free()
+		var pile:=Node3D.new()
+		Cargo.pile(pile,good,21)
+		expect(pile.get_child_count()==3 and is_equal_approx(pile.get_child(2).position.y,Crate.SIZE.y),"Third crate stacks on the first two")
+		check_label(pile.get_child(2),good)
+		pile.free()
+		for kind in Cargo.BEDS:
+			var carrier:=Node3D.new()
+			Cargo.update_vehicle(carrier,{"vehicle_kind":kind,"cargo":{good:1}})
+			check_label(carrier.get_node("Cargo").get_child(0),good)
+			carrier.free()
 	print("FREIGHT_CRATE_TESTS: %d failures"%failures)
 	quit(1 if failures else 0)
+
+func check_label(crate:Node3D,good:String) -> void:
+	expect(crate.get_meta("good")==good and good in Cargo.BOXED,good+" uses the freight crate")
+	for level in Crate.LODS.size():
+		var part:=crate.get_node_or_null("Lod%d"%level) as MeshInstance3D
+		var labelled:=false
+		if part:
+			for surface in part.mesh.get_surface_count():
+				if part.get_active_material(surface)==Crate.material(good): labelled=true
+		expect(labelled,good+" correct poster at detail level %d"%level)
 
 func check_leather() -> void:
 	for kind in Cargo.BEDS:
@@ -217,7 +237,7 @@ func check_freight() -> void:
 	gas.free()
 
 func check_electrical() -> void:
-	var sizes:={"chips":0.145,"printed_circuit_board":0.265,"motor":0.74,"computers":0.70}
+	var sizes:={"transformer":1.65,"chips":0.145,"printed_circuit_board":0.265,"motor":0.74,"computers":0.70}
 	for good in sizes:
 		var raw:Node3D=Cargo.MODELS[good].instantiate()
 		var first:MeshInstance3D=raw.get_child(0)
@@ -238,30 +258,50 @@ func check_electrical() -> void:
 			var bed:Dictionary=Cargo.BEDS[kind]
 			var cart:={"vehicle_kind":kind,"id":73,"cargo":{}}
 			var previous:Array[Transform3D]=[]
-			for quarter in range(1,5):
-				cart.cargo[good]=roundi(Cargo.Carts.capacity(cart)*quarter/4.0)
+			var limit:=Definitions.units_that_fit(good,Cargo.Carts.capacity(cart))
+			if limit==0: continue
+			for quarter in range(1,mini(4,limit)+1):
+				cart.cargo[good]=mini(limit,roundi(limit*quarter/4.0)) if limit>=4 else quarter
 				Cargo.update_vehicle(vehicle,cart)
 				var pieces:Array[Transform3D]=[]
 				var occupied:Array[Rect2]=[]
 				var width:float={"pickup":1.60,"lorry":2.30,"cart":1.30,"wheelbarrow":0.66}[kind]
 				var deck:=Rect2(-width/2,bed.first-bed.spacing/2,width,bed.rows*bed.spacing)
 				if kind=="pickup": deck=Rect2(-0.80,0.36,1.60,2.08)
-				for item in vehicle.get_node("Cargo").get_children():
+				var cargo:=vehicle.get_node("Cargo")
+				if good=="transformer":
+					expect(cargo.get_child_count()==cart.cargo[good],kind+" one visible transformer per unit")
+				for item in cargo.get_children():
 					var model:Node3D=item.get_child(0)
+					var last:=Vector3.ZERO
 					for part in model.get_children():
 						var t:Transform3D=item.transform*model.transform*part.transform
 						var box:AABB=t*part.get_aabb()
 						var rect:=Rect2(box.position.x,box.position.z,box.size.x,box.size.z)
-						expect(deck.grow(0.001).encloses(rect) and absf(box.position.y-bed.floor)<0.002,kind+" supports "+good)
+						expect(deck.grow(0.001).encloses(rect),kind+" fits "+good)
+						if good=="printed_circuit_board" and part.get_index()>0:
+							var delta:Vector3=part.position-last
+							var offset:=Vector2(delta.x,delta.z).length()
+							expect(absf(delta.y-part.get_aabb().size.y)<0.0001 and offset>=0.004 and offset<=0.015,"Boards stack with a small stagger")
+						else:
+							expect(absf(box.position.y-bed.floor)<0.002,kind+" supports "+good)
+						last=part.position
 						if kind=="pickup" and rect.position.y<1.82 and rect.end.y>1.04:
 							expect(rect.position.x>=-0.55 and rect.end.x<=0.55,good+" clears wheel arches")
-						for other in occupied: expect(not rect.intersects(other),kind+" no overlap "+good)
-						occupied.append(rect)
+						if part.get_index()==0 or good!="printed_circuit_board":
+							for other in occupied: expect(not rect.intersects(other),kind+" no overlap "+good)
+							occupied.append(rect)
 						pieces.append(t)
+				if good=="printed_circuit_board": expect(pieces.size()==cart.cargo[good],"One board per unit")
 				expect(pieces.size()>previous.size(),kind+" adds "+good+" each quarter")
 				for i in previous.size():
 					expect(previous[i].is_equal_approx(pieces[i]),kind+" stable "+good+" as it fills")
 				previous=pieces
+			if good=="transformer": continue
 			var first_basis:=previous[0].basis
 			expect(previous.any(func(t): return not t.basis.is_equal_approx(first_basis)),kind+" varies "+good+" orientation")
+	for amount in [1,2,5,6,7,4]:
+		Cargo.update_vehicle(vehicle,{"vehicle_kind":"pickup","cargo":{"printed_circuit_board":amount}})
+		var parts:=vehicle.get_node("Cargo").find_children("*","MeshInstance3D",true,false)
+		expect(parts.size()==amount,"Board count updates within one fill step")
 	vehicle.free()

@@ -1,5 +1,5 @@
 extends RefCounted
-## Goods that travel boxed have no model of their own: they ride in a shared timber crate
+## Goods that travel boxed use a shared timber crate
 ## with their inventory icon printed flat on its sides and lid. Used wherever the good is
 ## moved or set down: on vehicles, in a settler's hands and in piles on the ground.
 

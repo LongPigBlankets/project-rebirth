@@ -492,6 +492,8 @@ func restore(value: Variant) -> void:
 		var mode:=DataSchema.string_value(entry.get("mode"),"manual")
 		if mode not in ["site","manual","unload","substation"]: mode="manual"
 		var cargo: Dictionary={}
+		# Restore by the historical unit limit so previously legal heavy cargo
+		# survives the weight change. Loading checks live weight until unloaded.
 		var capacity:=Carts.capacity(entry)
 		# Preserve valid loads from when motorised carts held 50 units.
 		# Normal loading stays blocked until the cart is below its new limit.

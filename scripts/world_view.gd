@@ -268,6 +268,8 @@ func _update_carried_goods(node: Node3D, s) -> void:
 		var item := CargoVisual.create(s.carried_good,s.carried_grade)
 		if s.carried_good in CargoVisual.MODELS: item.rotation.y = PI
 		if s.carried_good == "scrap": item.rotation.y -= PI/4
+		if s.carried_good == "printed_circuit_board":
+			CargoVisual.Electrical.stack_boards(item.get_child(0),amount)
 		visual.add_child(item)
 	else:
 		_goods_visual(visual, s.carried_good, amount, 0.8)

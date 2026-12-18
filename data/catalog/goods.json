@@ -654,7 +654,7 @@
   {"id": "electrical_components", "name": "Electrical Components", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "palletized", "tags": ["haulable", "catalogue", "electronics"]},
   {"id": "chips", "name": "Chips", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "fragile", "tags": ["haulable", "catalogue", "electronics"]},
   {"id": "computers", "name": "Computers", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "fragile", "tags": ["haulable", "catalogue", "electronics"]},
-  {"id": "transformer", "name": "Transformer", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "oversize", "tags": ["catalogue", "electronics"]},
+  {"id": "transformer", "name": "Transformer", "weight": 50, "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "oversize", "tags": ["catalogue", "electronics"]},
   {"id": "copper_foil", "name": "Copper Foil", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "electronics"]},
   {"id": "semiconductor_gases", "name": "Semiconductor Gases", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "gas", "tags": ["pipe_only", "catalogue", "electronics"]},
   {"id": "ultrapure_water", "name": "Ultrapure Water", "category": "volume", "unit": "L", "display_unit": "L", "transport_class": "liquid", "tags": ["catalogue", "electronics"]},

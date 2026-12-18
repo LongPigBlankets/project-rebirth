@@ -12,7 +12,7 @@ static func distribute(world) -> void:
 		var choices:Dictionary=priority if not priority.is_empty() else remaining
 		for good in choices.keys():
 			if index==world.settlers.size(): break
-			var amount:=mini(int(remaining.get(good,0)),SettlerData.CARRY_CAPACITY)
+			var amount:=mini(int(remaining.get(good,0)),Definitions.units_that_fit(good,SettlerData.CARRY_CAPACITY))
 			if amount>0:
 				var s=world.settlers[index]
 				s.carried_good=good
@@ -24,7 +24,7 @@ static func distribute(world) -> void:
 				index+=1
 			if priority.has(good):
 				priority[good]-=amount
-				if priority[good]<=0 or remaining.get(good,0)<=0: priority.erase(good)
+				if amount==0 or priority[good]<=0 or remaining.get(good,0)<=0: priority.erase(good)
 		if index==before and choices==remaining: break
 	# Place the remaining supplies on separate reachable tiles beside the founders.
 	var tiles:Array[Vector2i]=[]

@@ -1,13 +1,11 @@
 extends RefCounted
 ## The same cargo travels in settlers' hands, on the ground and in vehicle beds.
 const FreightCrate := preload("res://scripts/freight_crate.gd")
-const BOXED := ["medicine"]
+const BOXED := ["medicine","electrical_components","battery"]
 # Only goods with an authored in-world model belong here. Never infer cargo from a UI texture.
 const MODELS := {
-	"electrical_components": preload("res://assets/goods/props/loose_electrical_components.glb"),
 	"printed_circuit_board": preload("res://assets/goods/props/loose_printed_circuit_board.glb"),
 	"transformer": preload("res://assets/goods/props/loose_transformer.glb"),
-	"battery": preload("res://assets/goods/props/loose_battery.glb"),
 	"chips": preload("res://assets/goods/props/loose_chips.glb"),
 	"computers": preload("res://assets/goods/props/loose_computers.glb"),
 	"motor": preload("res://assets/goods/props/loose_motor.glb"),
@@ -208,7 +206,7 @@ static func _pack_containers(item: Node3D,seed_value: int,extra: bool = true) ->
 		pair.position = pair.basis*Vector3(0,0,depth*(row-(rows-1)*0.5))
 		if rng.randf()<0.5: pair.rotation.y += PI
 
-## Loose goods spread across the ground. Only boxed cargo stacks.
+## Loose loads spread across the ground. Boards stack within each load.
 static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void:
 	var count := clampi(ceili(float(amount)/PILE_UNITS),1,PILE_MAX)
 	var top := Vector3(0,FreightCrate.SIZE.y,0) if good in BOXED else Vector3(0,0,0.51)
@@ -216,6 +214,13 @@ static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void
 	if good=="leather":
 		var back := -0.35 if count==3 else 0.0
 		spots = [Vector3(-0.37,0,back),Vector3(0.37,0,back),Vector3(0,0,0.35)]
+	# At world scale two transformers just fit on a two-metre tile.
+	if good=="transformer":
+		for i in mini(2,amount):
+			var unit:=create(good,grade,false)
+			unit.position.z=0.0 if amount==1 else (i-0.5)*0.995
+			parent.add_child(unit)
+		return
 	var electrical := good in Electrical.LAYOUT
 	if electrical:
 		var step:float = Electrical.GROUND[good]
@@ -226,6 +231,8 @@ static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void
 		if electrical:
 			var seed_value := hash([good,Vector3i(parent.position.floor()),i])
 			Electrical.arrange(item.get_child(0),good,Vector2.ONE*Electrical.GROUND[good],seed_value)
+			if good=="printed_circuit_board":
+				Electrical.stack_boards(item.get_child(0),mini(PILE_UNITS,amount-i*PILE_UNITS))
 		if count > 1: item.position = spots[i]
 		if good == "scrap": item.rotation.y = -PI/4 + i*2.4
 		if good == "bottles":
@@ -245,6 +252,7 @@ static func load_plan(cargo: Dictionary,slots: int,capacity: int) -> Array[Strin
 			# G1 is stale diesel. All higher grades share the clean can.
 			if good == "diesel" and Inventory.grade(str(token)) > 1: good = "diesel@2"
 			if good=="air_gas": good=Inventory.key(good,Inventory.grade(str(token)))
+			amount *= Definitions.unit_weight(Inventory.good(good))
 			amounts[good] = amounts.get(good,0)+amount
 			total += amount
 	var plan: Array[String] = []
@@ -290,11 +298,15 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 	var kind: String = cart.get("vehicle_kind","cart")
 	if not BEDS.has(kind): return
 	var cargo: Dictionary = {} if cart.get("broken",false) else DataSchema.dictionary(cart.get("cargo"))
-	if node.get_meta("last_cargo",{}) == cargo: return
+	var same_bed:bool = node.get_meta("cargo_kind","")==kind
+	if same_bed and node.get_meta("last_cargo",{}) == cargo: return
+	node.set_meta("cargo_kind",kind)
 	node.set_meta("last_cargo",cargo.duplicate())
 	var bed: Dictionary = BEDS[kind]
 	var plan := load_plan(cargo,bed.rows*bed.columns,Carts.capacity(cart))
-	if node.get_meta("cargo_plan",[]) == plan: return
+	var boards:=int(Inventory.quantity(cargo,"printed_circuit_board"))
+	if same_bed and node.get_meta("cargo_plan",[]) == plan and node.get_meta("board_count",0)==boards: return
+	node.set_meta("board_count",boards)
 	node.set_meta("cargo_plan",plan)
 	var old := node.get_node_or_null("Cargo")
 	if old != null:
@@ -319,14 +331,19 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 	var vehicle_id:=int(cart.get("id",0))
 	if kind in ["pickup","lorry"] and first in Electrical.LAYOUT and plan.all(func(id): return Inventory.good(id)==first):
 		var quarter:=roundi(4.0*plan.size()/(bed.rows*bed.columns))
-		var spaces:=Electrical.truck_spaces(first,kind,quarter)
+		var units:=int(Inventory.quantity(cargo,first))
+		var spaces:=Electrical.truck_spaces(first,kind,quarter,units)
 		for i in spaces.size():
 			var item:=create(first,1,false)
 			var centre:=spaces[i].get_center()
 			item.position=Vector3(centre.x,bed.floor,centre.y)
 			Electrical.arrange(item.get_child(0),first,spaces[i].size,hash([first,vehicle_id,i]))
+			if first=="printed_circuit_board":
+				var limit:=Electrical.stack_limit(kind)
+				Electrical.stack_boards(item.get_child(0),mini(limit,boards-i*limit))
 			load_root.add_child(item)
 		return
+	var layers:=plan.count("printed_circuit_board")
 	var columns: int = bed.columns
 	for i in range(plan.size()):
 		var token := plan[i]
@@ -340,6 +357,11 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 		if good in Electrical.LAYOUT:
 			var model:Node3D=item.get_child(0)
 			Electrical.arrange(model,good,Vector2(0.54,0.50)/model.scale.x,hash([good,vehicle_id,i]))
+			if good=="printed_circuit_board":
+				var amount:=ceili(float(boards)/layers)
+				Electrical.stack_boards(model,amount)
+				boards-=amount
+				layers-=1
 		if token == "leather":
 			# Fold mixed-cart hides into half the area with twice the thickness.
 			item.scale *= Vector3(1.0/sqrt(2),2,1.0/sqrt(2))

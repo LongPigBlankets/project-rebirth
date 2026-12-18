@@ -45,7 +45,19 @@ func check_cargo_rules() -> void:
 		var limit:=60 if kind=="pickup" else 200
 		expect(w.Carts.capacity(truck)==limit and w.Carts.load_cargo(truck,"wood",250)==limit,"Fill "+kind+" to its limit despite zero balances")
 		expect(w.Carts.load_cargo(truck,"wood",1)==0,"No overfill on "+kind)
+		truck.cargo.clear()
+		var maximum:=1 if kind=="pickup" else 4
+		expect(w.Carts.load_cargo(truck,"transformer",1)==1,"First transformer")
+		expect(w.Carts.load_cargo(truck,"transformer@2",9)==maximum-1,kind+" shares the weight limit across grades")
+		expect(w.Carts.count(truck)==maximum and w.Carts.weight(truck)==50*maximum and w.Carts.full(truck),"Full transformer load on "+kind)
+		expect(w.Carts.load_cargo(truck,"transformer",1)==0,"No part units above weight limit")
 		truck.mode="manual"
+	for kind in ["cart","wheelbarrow"]:
+		var small:=w.Carts.create(w,tile,kind)
+		expect(w.Carts.load_cargo(small,"transformer",1)==0 and small.cargo.is_empty(),kind+" cannot carry a transformer")
+	expect(worker.carry_capacity("transformer")==0,"No hand transport of transformers")
+	for good in Definitions.GOODS:
+		expect(Definitions.GOODS[good].weight>=1,"Positive unit weight for "+good)
 	var cart:=w.Carts.create(w,tile)
 	expect(w.Carts.capacity(cart)==20 and w.Carts.load_cargo(cart,"wood",12)==12 and w.Carts.load_cargo(cart,"wire",30)==8,"Motorised cart can still mix goods")
 

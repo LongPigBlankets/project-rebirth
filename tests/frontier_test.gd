@@ -223,6 +223,12 @@ func _test_cart() -> void:
 	old_cart.cargo.clear()
 	expect(w.Carts.load_cargo(old_cart,"wood",50)==20,"Legacy cart uses new limit after unloading")
 
+	empty.restore({"carts":[{"id":2,"vehicle_kind":"pickup","cargo":{"transformer":2}}]})
+	var loaded_pickup:Dictionary=empty.carts[0]
+	expect(w.Carts.weight(loaded_pickup)==100 and w.Carts.load_cargo(loaded_pickup,"transformer",1)==0,"Keep older transformer loads until unloading")
+	loaded_pickup.cargo.clear()
+	expect(w.Carts.load_cargo(loaded_pickup,"transformer",2)==1,"Only one new transformer fits a pickup")
+
 func test_wheelbarrow() -> void:
 	var w:=WorldState.new()
 	w.needs_enabled=false

@@ -218,7 +218,7 @@ static func dispatch(world,cart:Dictionary) -> Dictionary:
 	var pickup:={}
 	# Storage can supply a parked vehicle. Never debit remote stock.
 	var p:Vector3=world.Carts.position(cart)
-	var space:int=world.Carts.capacity(cart)-world.Carts.count(cart)
+	var space:int=world.Carts.capacity(cart)-world.Carts.weight(cart)
 	var useful:=false
 	for token in cart.cargo:
 		if int(cart.cargo[token])>0 and missing(st,Inventory.good(token))>0: useful=true
@@ -226,12 +226,12 @@ static func dispatch(world,cart:Dictionary) -> Dictionary:
 		for good in BILL:
 			if not world.Carts.compatible(cart,good): continue
 			var left:=missing(st,good)-int(Inventory.quantity(cart.cargo,good))
-			var n:=mini(space,mini(left,int(Inventory.quantity(world.stock,good))))
+			var n:=mini(Definitions.units_that_fit(good,space),mini(left,int(Inventory.quantity(world.stock,good))))
 			if n<=0: continue
 			var plan:=Inventory.plan(world.stock,[{"good":good,"qty":n}])
 			if not plan.ok: continue
 			pickup.merge(plan.items)
-			space-=n
+			space-=n*Definitions.unit_weight(good)
 			if world.Carts.single_good(cart): break
 	if not useful and world.Carts.single_good(cart) and world.Carts.count(cart)>0:
 		return result(false,world.Carts.UNLOAD_FIRST)

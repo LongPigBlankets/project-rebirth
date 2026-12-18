@@ -200,7 +200,7 @@ func run():
 	check(not Station.start_repair(blocked).ok and Station.restore(blocked).seconds==0,"No claim or saved progress with lorry present")
 	check(not Station.cleared(Station.restore({"delivered":Station.BILL})),"Unstarted legacy repairs require clearance")
 	legacy_yard()
-	round_trips("pickup",8)
+	round_trips("pickup",9)
 	round_trips("lorry",6)
 	storage_trip()
 	print("SUBSTATION_TEST ",checks," checks, ",failures," failures")
@@ -285,7 +285,7 @@ func round_trips(kind:String,trips:int):
 		var sent:=session.submit("station_salvage",order)
 		check(sent.ok,"Dispatch %d %s"%[trip,sent.message])
 		if not sent.ok: return
-		check(cart.cargo.size()==1 and w.Carts.count(cart)<=w.Carts.capacity(cart),"One repair part per run %d"%trip)
+		check(cart.cargo.size()==1 and w.Carts.weight(cart)<=w.Carts.capacity(cart),"One repair part per run %d"%trip)
 		check(travel(w,cart,Station.dock(w.frontier.station)),"Real drive to station %d"%trip)
 		check(w.Carts.count(cart)==0,"No unrelated stock loaded")
 		if trip+1<trips:
@@ -325,4 +325,9 @@ func storage_trip():
 	check(cart.cargo=={"wire@2":5} and w.stock.steel_parts==20,"Spare space cannot mix in steel parts")
 	cart.cargo={"wood":1}
 	check(not session.submit("station_vehicle",{"cart":cart.id}).ok and w.stock.steel_parts==20,"Incompatible dispatch keeps storage stock")
+	cart.cargo.clear()
+	w.stock.steel_parts=0
+	w.stock.transformer=4
+	check(session.submit("station_vehicle",{"cart":cart.id}).ok,"Dispatch one oversized transformer")
+	check(cart.cargo=={"transformer":1} and w.stock.transformer==3,"Storage retains everything that does not fit")
 	check(w.relocate_building(store,Vector2i(-34,216),0).contains("claim"),"Relocation cannot bypass claim")

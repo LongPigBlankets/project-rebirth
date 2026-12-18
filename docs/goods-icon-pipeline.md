@@ -48,7 +48,7 @@ marks), then rendered by the standard.
 The game uses `scripts/good_icons.gd` to load and cache installed icons. Missing icons use
 vector silhouettes. In the world, `scripts/cargo_visual.gd` selects the same model for settlers,
 dropped piles and vehicle beds. Metal Scrap, Wood, Small Containers, Blunt Weapons, Leather and Plastic
-travel loose. Medicine uses the timber freight crate from commit `048a8b6` with its artwork
+travel loose. Medicine, Electrical Components and Battery use the timber freight crate with each good’s icon
 printed on the sides and lid by `scripts/freight_crate.gd`.
 
 The Metal Scrap prop uses the approved v3 spanner, torn bar and copper wires from the
@@ -125,8 +125,13 @@ the brightest enamel and uses a lighter green solder mask for daylight and shado
 The vehicle ID or ground cell seeds the arrangement. A fuller load adds pieces in
 new spaces without moving the earlier ones. The four fill steps represent the share
 of capacity in use, so the number of visible pieces depends on the size of the good.
-Pickups and lorries use world scale. Hands and small vehicles scale down bulky items
-to fit. Keep each movable piece's base at its pivot and check clearance against the
+Pickups and lorries use world scale. A transformer spans 1.65 m, lengthwise on a
+pickup and crosswise on a lorry. Electrical components and batteries use the
+shared closed timber crate and its printed posters at all three detail levels.
+Each board is a separate instance with small
+offsets between layers. Full pickups show ten stacks of six boards, lorries forty
+stacks of five. Hands and small vehicles scale down eligible bulky items to fit.
+Keep each movable piece's base at its pivot and check clearance against the
 pickup wheel arches when changing dimensions.
 
 To rebuild the batch from the repository root, choose an output folder for the icons.
@@ -149,7 +154,13 @@ Run `godot --headless --import`, then run the freight crate and installed icon t
 ### Cargo capacity
 
 Standard loose loads fill pickups (2 × 4), flatbed lorries (4 × 22) and carts (2 × 2) from the cab back.
-Pickups hold 60 units and lorries hold 200. They accept one good per load across grades. Motorised carts hold 20 units and wheelbarrows hold 6. Both can mix goods.
+Capacity is measured in weight units. Each good has a positive integer `weight` per
+inventory unit, defaulting to 1 in the goods schema. Transformers weigh 50 each.
+A pickup has 60 weight units of capacity and can carry one transformer. A lorry
+has 200 and can carry four. Both accept one good per load across grades. Motorised
+carts hold 20 weight units, wheelbarrows hold 6 and settlers hold 2. Inventory,
+salvage and repair bills still count items. Existing overweight vehicles can unload
+their cargo and cannot add to it while overweight.
 The visible share rounds to the nearest quarter of the live cargo capacity, with a minimum of one
 quarter for a nonempty supported load. Grades share a model except for Diesel and Air Gas. The display leaves item counts and
 vehicle capacities unchanged.

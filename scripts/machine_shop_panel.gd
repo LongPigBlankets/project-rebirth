@@ -195,15 +195,15 @@ func refresh() -> void:
 	var cart: Dictionary = ui.state.Carts.get_cart(ui.state,vehicle_id())
 	var parked := Factory.parked(site,ui.state,cart)
 	var staffed := not cart.is_empty() and int(cart.driver)>=0
-	var count: int = ui.state.Carts.count(cart) if not cart.is_empty() else 0
+	var weight: int = ui.state.Carts.weight(cart) if not cart.is_empty() else 0
 	var capacity: int = ui.state.Carts.capacity(cart)
 	var single:bool = ui.state.Carts.single_good(cart)
 	vehicle_status.text = "Assign a driver at the vehicle."
 	if staffed:
 		var status := "Parked" if parked else "Unloading" if cart.mode=="unload" else "Away"
-		vehicle_status.text = "%s · %d / %d units"%[status,count,capacity]
+		vehicle_status.text = "%s · %d / %d weight"%[status,weight,capacity]
 		if single:
-			if count==0: vehicle_status.text+=" · One good per load"
+			if weight==0: vehicle_status.text+=" · One good per load"
 			else:
 				for token in cart.cargo:
 					if cart.cargo[token]>0:
@@ -212,28 +212,32 @@ func refresh() -> void:
 						break
 		if not parked and not ui.state.Carts.hand_pushed(cart) and float(cart.fuel_metres)<=0: vehicle_status.text += "\nCheck fuel before departure."
 	dispatch.disabled = not staffed or parked or cart.mode=="unload"
-	unload.disabled = not staffed or count==0 or cart.mode=="unload"
+	unload.disabled = not staffed or weight==0 or cart.mode=="unload"
 	var can_fill:=false
 	var can_supply:=false
 	supply.visible=false
 	for section in Factory.surveys(site,f):
 		for good in inventory[section]:
 			if inventory[section][good]<=0: continue
-			var compatible:bool=ui.state.Carts.compatible(cart,good)
+			var compatible:bool=ui.state.Carts.room_for(cart,good)>0
 			if compatible: can_fill=true
 			var needed:int=ui.state.Frontier.Station.missing(f.station,good)
 			if needed>0:
 				supply.visible=true
 				if parked and compatible and needed>ui.state.Inventory.quantity(cart.cargo,good): can_supply=true
-	supply.disabled=not parked or count>=capacity or not can_supply
+	supply.disabled=not parked or not can_supply
 	load_one.visible = goods.visible
 	var matches:bool=ui.state.Carts.compatible(cart,item)
-	load_one.disabled = not parked or count>=capacity or stock[item]==0 or not matches
+	var room:int=ui.state.Carts.room_for(cart,item)
+	if surveyed and Definitions.unit_weight(item)>1:
+		vehicle_status.text+="\n%s · %d weight each · %d more fit"%[good_name(item),Definitions.unit_weight(item),room]
+	load_one.disabled = not parked or room==0 or stock[item]==0
 	load_one.tooltip_text="" if matches else ui.state.Carts.UNLOAD_FIRST
+	if matches and room==0: load_one.tooltip_text="Not enough carrying capacity for this item."
 	fill.text="Fill from surveyed sections"
 	if site.has("wreck"): fill.text="Load next good" if single else "Load all salvage"
 	fill.tooltip_text="Load one good across surveyed sections. Unload before changing goods." if single else ""
-	fill.disabled = not parked or count>=capacity or not can_fill
+	fill.disabled = not parked or not can_fill
 
 	if site.has("wreck"):
 		var cleared:="Debris cleared · Ready for repair" if site.has("station_lorry") else "Road cleared"

@@ -93,14 +93,17 @@ func walking_speed() -> float:
 	return (CARRY_SPEED if carried_amount > 0 else EMPTY_SPEED) * (0.5 if starving else 1.0)
 
 func carry_capacity(good: String) -> int:
-	if not Definitions.can_transport(good,"settler"): return 0
-	if Definitions.GOODS.has(good) and "haulable" in Definitions.GOODS[good].tags: return CARRY_CAPACITY
-	if good in ["hematite","car_engine","fuels"]: return CARRY_CAPACITY
-	if good in recovery_goods and good in ["coal", "clay", "scrap", "broken_glass"]: return CARRY_CAPACITY
-	if good in ["broken_tools","basic_tools","bottles","bottled_water"]: return CARRY_CAPACITY
-	if good in ["wood", "water", "wild_game"]: return CARRY_CAPACITY
-	if Definitions.GOODS.has(good) and "food" in DataSchema.array(Definitions.GOODS[good].get("tags")): return CARRY_CAPACITY
-	return 0
+	return Definitions.units_that_fit(good,CARRY_CAPACITY) if _haulable(good) else 0
+
+func _haulable(good: String) -> bool:
+	if not Definitions.can_transport(good,"settler"): return false
+	if Definitions.GOODS.has(good) and "haulable" in Definitions.GOODS[good].tags: return true
+	if good in ["hematite","car_engine","fuels"]: return true
+	if good in recovery_goods and good in ["coal", "clay", "scrap", "broken_glass"]: return true
+	if good in ["broken_tools","basic_tools","bottles","bottled_water"]: return true
+	if good in ["wood", "water", "wild_game"]: return true
+	if Definitions.GOODS.has(good) and "food" in DataSchema.array(Definitions.GOODS[good].get("tags")): return true
+	return false
 
 func can_carry(good: String) -> bool:
 	return carry_capacity(good) > 0
@@ -108,7 +111,7 @@ func can_carry(good: String) -> bool:
 func cargo_capacity() -> int:
 	if not Definitions.can_transport(carried_good,"settler"): return 0
 	# Only an explicitly supplied/spawned load bypasses normal hauling restrictions.
-	return CARRY_CAPACITY if cheat_cargo and Definitions.GOODS.has(carried_good) else carry_capacity(carried_good)
+	return Definitions.units_that_fit(carried_good,CARRY_CAPACITY) if cheat_cargo and Definitions.GOODS.has(carried_good) else carry_capacity(carried_good)
 
 func move_for(delta: float) -> void:
 	if eating: return

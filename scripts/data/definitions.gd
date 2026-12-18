@@ -116,6 +116,14 @@ static func grade_name(good: String, grade: int) -> String:
 		if row.good_id==good and row.level==grade: return row.name
 	return "G%d"%grade
 
+## Transport weight per inventory unit, shared by all grades of a good.
+static func unit_weight(good: String) -> int:
+	return maxi(1,int(GOODS.get(good,{}).get("weight",1)))
+
+static func units_that_fit(good: String, free_weight: int) -> int:
+	@warning_ignore("integer_division")
+	return maxi(0,free_weight)/unit_weight(good)
+
 static func can_transport(good: String,method: String) -> bool:
 	if good=="steam": return method in ["building_connection","pipe"]
 	return GOODS.has(good) and (not building_only(good) or method=="building_connection")

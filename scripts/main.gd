@@ -1383,7 +1383,7 @@ func _show_settler(s) -> void:
 	goods.item_selected.connect(func(index: int) -> void:
 		_edit_settler(s.id,"carried_good",goods.get_item_metadata(index))
 		DebugLog.write("DEBUG", "attribute_edited", {"kind": "settler", "id": s.id, "attribute": "carried_good", "value": s.carried_good}, state.elapsed))
-	var amount = _spin(carry_row, s.carried_amount, 0, SettlerData.CARRY_CAPACITY)
+	var amount = _spin(carry_row, s.carried_amount, 0, Definitions.units_that_fit(s.carried_good,SettlerData.CARRY_CAPACITY))
 	carry_amount_control = amount
 	amount.value_changed.connect(func(value: float) -> void:
 		_edit_settler(s.id,"carried_amount",int(value))

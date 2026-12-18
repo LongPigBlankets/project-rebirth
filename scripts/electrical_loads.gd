@@ -1,33 +1,34 @@
 extends RefCounted
 ## Bed layouts at full load. Each cell holds one asset, sometimes several loose
-## pieces. Hand and mixed-cart loads scale down the three bulky machines only.
+## pieces. A compact scale is also kept for legacy heavy loads on small carts.
 # Columns × rows on a pickup, then on a lorry.
 const LAYOUT := {
 	"chips": Vector4i(4,9,8,25),
-	"printed_circuit_board": Vector4i(3,5,6,28),
-	"electrical_components": Vector4i(2,6,5,26),
-	"battery": Vector4i(2,5,5,26),
+	"printed_circuit_board": Vector4i(2,5,4,10),
 	"lighting": Vector4i(2,4,4,22),
 	"motor": Vector4i(2,2,4,13),
 	"computers": Vector4i(1,4,3,15),
-	"transformer": Vector4i(1,4,2,20),
+	"transformer": Vector4i(1,1,1,4),
 }
-const CARRY := {"motor":0.61, "computers":0.69, "transformer":0.68}
+const CARRY := {"motor":0.61, "computers":0.69, "transformer":0.31}
 const GROUND := {
-	"chips":0.26, "printed_circuit_board":0.37, "electrical_components":0.46,
-	"battery":0.44, "lighting":0.54, "motor":0.83, "computers":0.84, "transformer":0.86,
+	"chips":0.26, "printed_circuit_board":0.37,
+	"lighting":0.54, "motor":0.83, "computers":0.84, "transformer":1.65,
 }
 
 # Each quarter is a prefix of the full load so loading more never moves a piece.
 # Pickup deck and wheel-arch measurements come from tools/goods_icons/loads.py.
-static func truck_spaces(good:String,kind:String,quarter:int) -> Array[Rect2]:
+static func truck_spaces(good:String,kind:String,quarter:int,units:int) -> Array[Rect2]:
 	var layout:Vector4i=LAYOUT[good]
 	var pickup:=kind=="pickup"
 	var columns:=layout.x if pickup else layout.z
 	var rows:=layout.y if pickup else layout.w
 	var depth:=(2.04 if pickup else 11.44)/rows
 	var spaces:Array[Rect2]=[]
-	for i in roundi(columns*rows*quarter/4.0):
+	var count:=roundi(columns*rows*quarter/4.0)
+	if good=="transformer": count=mini(units,rows)
+	if good=="printed_circuit_board": count=mini(ceili(float(units)/stack_limit(kind)),rows*columns)
+	for i in count:
 		var z:float=(0.38 if pickup else -3.56)+floori(float(i)/columns)*depth
 		var width:=2.24
 		if pickup:
@@ -90,17 +91,26 @@ static func arrange(model:Node3D,good:String,space:Vector2,seed_value:int) -> vo
 			_place(model.get_node("Keyboard"),main[1],rng)
 			_place(model.get_node("Tower"),side[0],rng)
 			_place(model.get_node("Mouse"),side[1],rng)
-		"battery":
-			var bands:=_split(area,1,0.42,rng)
-			var cells:=_split(bands[1],0,0.42,rng)
-			_place(model.get_node("Backup"),bands[0],rng)
-			_place(model.get_node("Cell"),cells[0],rng,rng.randf()<0.55)
-			_place(model.get_node("Pack"),cells[1],rng)
-		"electrical_components":
-			var bands:=_split(area,1,0.36,rng)
-			var halves:=_split(bands[1],0,0.5,rng)
-			_place(model.get_node("Strip"),bands[0],rng)
-			_place(model.get_node("Fuses"),halves[0],rng)
-			_place(model.get_node("Switch"),halves[1],rng)
+		"transformer":
+			# Lengthwise between the pickup arches, transverse on the flatbed.
+			model.rotation.y=PI/2 if space.x<model.get_child(0).get_aabb().size.x else 0.0
+		"printed_circuit_board":
+			_place(model.get_child(0),area.grow(-.02),rng)
 		_:
 			_place(model.get_child(0),area,rng)
+
+# Each board uses the same imported mesh. A slight alternating offset reveals
+# the laminate edge without letting the stack drift sideways as it grows.
+static func stack_limit(kind:String) -> int:
+	return 6 if kind=="pickup" else 5
+
+static func stack_boards(model:Node3D,amount:int) -> void:
+	var bottom:MeshInstance3D=model.get_child(0)
+	var thickness:=bottom.get_aabb().size.y
+	for layer in range(1,amount):
+		var board:=MeshInstance3D.new()
+		board.mesh=bottom.mesh
+		var side:=1 if layer%2 else -1
+		var shift:=Vector3(side*0.005,layer*thickness,sin(layer*2.1)*0.004)
+		board.transform=bottom.transform*Transform3D(Basis(Vector3.UP,side*0.024),shift)
+		model.add_child(board)

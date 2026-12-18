@@ -932,7 +932,7 @@ func _delivery_target(s: SettlerData, allow_cart: bool=false) -> Dictionary:
 
 func pickup_capacity(s: SettlerData,pile: Dictionary) -> int:
 	if not Definitions.can_transport(pile.good,"settler"): return 0
-	if pile.get("cheat_spawned")==true and Definitions.GOODS.has(pile.good): return SettlerData.CARRY_CAPACITY
+	if pile.get("cheat_spawned")==true and Definitions.GOODS.has(pile.good): return Definitions.units_that_fit(pile.good,SettlerData.CARRY_CAPACITY)
 	return s.carry_capacity(pile.good)
 
 func drop_goods(good: String, amount: int, tile: Vector2i, cheat_spawned: bool=false, grade: int=1) -> void:
@@ -1423,7 +1423,8 @@ static func load_from(path: String) -> WorldState:
 		person.recovery_goods = state.research.goods()
 		var saved_amount:=int(DataSchema.number(entry.get("amount")))
 		person.carried_amount = clampi(saved_amount, 0, person.cargo_capacity())
-		if person.combat.hp>0 and person.carried_amount>0 and saved_amount>person.carried_amount and saved_amount<=5:
+		var previously_haulable:=person.cheat_cargo and Definitions.GOODS.has(person.carried_good)
+		if person.combat.hp>0 and (person.carried_amount>0 or previously_haulable) and saved_amount>person.carried_amount and saved_amount<=5:
 			overflow.append([person,saved_amount-person.carried_amount])
 		if person.combat.hp>0: state.settlers.append(person)
 		if not d.has("combat") and person.id==4: person.skills.medical=maxf(1,DataSchema.number(person.skills.get("medical")))

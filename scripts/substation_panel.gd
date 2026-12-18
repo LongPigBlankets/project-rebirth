@@ -144,13 +144,13 @@ func refresh() -> void:
 		populate_workers()
 		if prev>=0 and workers.get_item_index(prev)>=0: workers.select(workers.get_item_index(prev))
 	var available:Array=ui.state.frontier.carts.filter(func(c):return not c.get("broken",false))
-	var vehicles_now:=available.map(func(c): return [c.id,c.driver,c.mode,ui.state.Carts.count(c)])
+	var vehicles_now:=available.map(func(c): return [c.id,c.driver,c.mode,ui.state.Carts.weight(c)])
 	if cart_ids!=vehicles_now or vehicles.item_count==0:
 		var prev:=selected(vehicles)
 		cart_ids=vehicles_now
 		vehicles.clear()
 		for c in available:
-			var info:String="No driver" if c.driver<0 else "%d / %d · %s"%[ui.state.Carts.count(c),ui.state.Carts.capacity(c),c.mode]
+			var info:String="No driver" if c.driver<0 else "%d / %d weight · %s"%[ui.state.Carts.weight(c),ui.state.Carts.capacity(c),c.mode]
 			vehicles.add_item("%s #%d · %s"%[ui.state.Carts.display_name(c),c.id,info],c.id)
 		if prev>=0 and vehicles.get_item_index(prev)>=0: vehicles.select(vehicles.get_item_index(prev))
 		if vehicles.item_count==0: vehicles.add_item("No vehicle available")

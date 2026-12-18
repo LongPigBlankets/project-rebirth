@@ -30,7 +30,7 @@ SCENES = {'bottles': 'small_containers.blend', 'blunt_weapons': 'blunt_weapons.b
 # camera frames each subject separately and gives no indication of relative scale.
 ELECTRICAL = {'chips': .145, 'printed_circuit_board': .265, 'electrical_components': .36,
               'battery': .316, 'lighting': .417, 'motor': .74, 'computers': .70,
-              'transformer': .75}
+              'transformer': 1.65}
 BOTTLES = ['diesel', 'bottled_water', 'milk', 'vinegar', 'vegetable_oil', 'carbonated_beverage',
            'beer', 'wine', 'ultrapure_water', 'kerosene', 'solvent']
 

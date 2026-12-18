@@ -123,6 +123,8 @@ static func collect(site: Dictionary, world, args: Dictionary, person, cart: Dic
 	if by_vehicle:
 		if not parked(site,world,cart): return result(site,0,"Send a staffed vehicle to the loading bay first.")
 		if item!="" and not world.Carts.compatible(cart,item): return result(site,0,world.Carts.UNLOAD_FIRST)
+		if item!="" and world.Carts.room_for(cart,item)==0:
+			return result(site,0,"Insufficient capacity. Each %s weighs %d."%[Definitions.GOODS[item].name,Definitions.unit_weight(item)])
 	elif not can_collect(site,person,section):
 		return result(site,0,"Send an idle settler to this section first.")
 	var sections := [section]

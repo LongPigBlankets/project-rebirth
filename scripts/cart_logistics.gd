@@ -17,6 +17,28 @@ static func count(cart: Dictionary) -> int:
 	for amount in DataSchema.dictionary(cart.get("cargo")).values(): total+=int(DataSchema.number(amount))
 	return total
 
+## Inventory quantities stay in units. Only transport limits use weight.
+static func weight(cart: Dictionary) -> int:
+	var total:=0
+	var cargo:=DataSchema.dictionary(cart.get("cargo"))
+	for token in cargo:
+		total+=int(DataSchema.number(cargo[token]))*Definitions.unit_weight(Inventory.good(token))
+	return total
+
+static func room_for(cart: Dictionary,good: String) -> int:
+	if cart.is_empty() or cart.get("broken",false) or not compatible(cart,good): return 0
+	return Definitions.units_that_fit(good,capacity(cart)-weight(cart))
+
+static func full(cart: Dictionary) -> bool:
+	var free:=capacity(cart)-weight(cart)
+	if free<=0: return true
+	# A pickup with one transformer still has ten weight units free, but
+	# neither another transformer nor a different good can go on board.
+	if single_good(cart):
+		for token in cart.cargo:
+			if cart.cargo[token]>0: return free<Definitions.unit_weight(Inventory.good(token))
+	return false
+
 static func capacity(cart: Dictionary) -> int:
 	match cart.get("vehicle_kind"):
 		"wheelbarrow": return 6
@@ -40,8 +62,7 @@ static func compatible(cart: Dictionary,good: String) -> bool:
 
 static func load_cargo(cart: Dictionary,token:String,available:int) -> int:
 	if cart.is_empty() or cart.get("broken",false) or available<=0: return 0
-	if not compatible(cart,Inventory.good(token)): return 0
-	var amount:=mini(available,maxi(0,capacity(cart)-count(cart)))
+	var amount:=mini(available,room_for(cart,Inventory.good(token)))
 	if amount>0:cart.cargo[token]=int(cart.cargo.get(token,0))+amount
 	return amount
 
@@ -107,8 +128,7 @@ static func delivery_target(world,s: SettlerData) -> Dictionary:
 	var nearest: Dictionary={}
 	var distance:=12.0
 	for cart in world.frontier.carts:
-		if int(cart.driver)<0 or cart.mode!="site" or cart.get("broken",false) or count(cart)>=capacity(cart): continue
-		if not compatible(cart,s.carried_good): continue
+		if int(cart.driver)<0 or cart.mode!="site" or cart.get("broken",false) or room_for(cart,s.carried_good)==0: continue
 		var p:=position(cart)
 		if p.distance_to(Definitions.tile_center(DataSchema.vector2i_value(cart.site)))>1.5: continue
 		var gap:=s.position.distance_to(p)
@@ -132,7 +152,7 @@ static func assign_delivery(world,cart: Dictionary,s: SettlerData) -> bool:
 	if not Definitions.can_transport(s.carried_good,"cart"): return false
 	# A stranded truck can always receive one unit directly into its tank.
 	var refuel := not hand_pushed(cart) and s.carried_good=="fuels" and DataSchema.number(cart.get("fuel_metres"))<=0.0001
-	if not refuel and (count(cart)>=capacity(cart) or not compatible(cart,s.carried_good)): return false
+	if not refuel and room_for(cart,s.carried_good)==0: return false
 	if s.carried_amount<=0 or not world.assign(s,"DeliverCart"): return false
 	s.delivery_cart_id=int(cart.id)
 	return world.command_move(s,Definitions.world_tile(position(cart)),false)
@@ -226,7 +246,7 @@ static func tick(world) -> void:
 					cart.mode="manual"
 				elif s.path.is_empty(): world.command_move(s,bay,false)
 				continue
-			if count(cart)>=capacity(cart): cart.mode="unload"
+			if full(cart): cart.mode="unload"
 			if cart.mode=="unload":
 				var target: Dictionary=world._delivery_target(s)
 				if target.get("mode")!="storage":
