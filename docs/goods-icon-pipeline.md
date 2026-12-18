@@ -286,8 +286,8 @@ Use the icon steps with `set -- concrete_block roof_tiles`. Rebuild the cargo
 from `goods/masonry.py` with
 `blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/export_loose.py -- concrete_block masonry_pallet roof_tiles roof_shingles`.
 
-The funnel, pour and gutters belong to the inventory illustrations. The block
-has two open cores in both versions. Roof freight shows timber shingles for G1
+The icon shows three stacked breeze blocks. Each has the same two open cores
+as the individual cargo model. Gutters appear only in the roof illustration. Roof freight shows timber shingles for G1
 and uses the same slate bundle for G2 and above. The illustrated roof samples
 show the overlapping courses after installation.
 

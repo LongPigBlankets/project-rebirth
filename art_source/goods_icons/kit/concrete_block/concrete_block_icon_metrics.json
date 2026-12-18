@@ -1,14 +1,12 @@
 {
   "revision": "concrete_block_v1",
-  "objects": 141,
+  "objects": 6,
   "structural_hosts": [
     "hollow_block",
     "hollow_block.001",
-    "hollow_block.002",
-    "funnel",
-    "wet_mix"
+    "hollow_block.002"
   ],
-  "topology": "Three hollow concrete blocks with concrete pouring from a steel funnel",
+  "topology": "Three stacked breeze blocks with two open cores per block",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -31,9 +29,7 @@
     "groups": [
       {
         "name": "shadowed_faces",
-        "labels": [
-          4
-        ],
+        "labels": [],
         "thresholds": [
           0.65,
           0.53,
@@ -56,12 +52,12 @@
   "standard": "rebirth_goods_v11",
   "view": "concrete_block",
   "camera_degrees": [
-    67.99999733881295,
+    65.00000067042492,
     0.0,
     -33.99999866940647
   ],
   "validation": [
-    "bbox world 2.74 x 0.90 x 1.03"
+    "bbox world 1.58 x 0.38 x 0.76"
   ],
   "mesh_checks": {
     "hollow_block": {
@@ -81,26 +77,14 @@
       "faces": 350,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
-    },
-    "funnel": {
-      "vertices": 2402,
-      "faces": 2400,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "wet_mix": {
-      "vertices": 1090,
-      "faces": 1088,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 2.788,
+    "span": 1.688,
     "target": [
-      0.668,
-      0.892,
-      0.35
+      -0.002,
+      -0.003,
+      0.33
     ]
   }
 }

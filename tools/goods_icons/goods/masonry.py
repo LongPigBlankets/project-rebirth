@@ -69,38 +69,14 @@ def masonry_block(e, origin, label):
 
 
 def build_concrete_block():
-    e = Preserve('concrete_block',-34,22)
+    e = Machine('concrete_block',-34,25)
     if globals().get('RB_CARGO'):
         masonry_block(e,(0,0,0),1)
         return e.finish('Hollow concrete masonry unit with two chamfered cores')
-    for label,point in enumerate([(-.535,.575,0),(.273,.575,0),(-.128,.575,.38)],1):
+    for label,point in enumerate([(-.397,0,0),(.397,0,0),(0,0,.38)],1):
         masonry_block(e,point,label)
-    # A flared, rolled steel funnel with a short outlet over a wet pour.
-    x,y = 1.377,.481
-    funnel = e.lathe('funnel',x,y,[(.48,.11),(.485,.126),(.58,.126),(.61,.13),
-            (.639,.148),(.93,.395),(.957,.406),(1.017,.406),(1.025,.39),
-            (1.022,.366),(.96,.367),(.765,.2),(.759,.18)],'pan_steel',4)
-    e.hosts.append(funnel.name)
-    e.ring('rolled_lip',(x,y,1.01),(0,0,1),.362,.427,.042,'steel',5)
-    e.lathe('collar',x,y,[(.477,.117),(.477,.144),(.489,.147),(.519,.147),
-            (.528,.133),(.528,.112)],'cream',6)
-    e.lathe('funnel_band',x,y,[(.79,.25),(.797,.297),(.867,.356),(.872,.317)],'cream',6)
-    e.lathe('mix_inlet',x,y,[(.925,.2),(.939,.327),(.958,.358),(.967,.33),
-            (.968,.27),(.953,.173),(.917,.068)],'cement_powder',7)
-    rnd = random.Random(211)
-    rings = []
-    for z,w in [(.001,.487),(.036,.397),(.09,.298),(.132,.18),(.165,.123),
-                (.251,.089),(.347,.094),(.441,.099),(.51,.107)]:
-        rings.append([(x+cos(a)*w*rnd.uniform(.79,1.2),y+sin(a)*w*rnd.uniform(.81,1.21),z)
-                      for a in [tau*i/32 for i in range(32)]])
-    pour = e.soft_loft('wet_mix',rings,'glass_clear',8,1)
-    e.hosts.append(pour.name)
-    for f in list(pour.data.polygons)[::6]:
-        if f.center.z>.018 and (f.normal.y<-.19 or f.normal.z>.4):
-            r = rnd.uniform(.004,.013)
-            e.oval('gravel',f.center,(r*1.3,r,r),'cement_shade',8)
-    info = e.finish('Three hollow concrete blocks with concrete pouring from a steel funnel')
-    info['stipple']['groups'][0]['labels'] = [4]
+    info = e.finish('Three stacked breeze blocks with two open cores per block')
+    info['stipple']['groups'][0]['labels'] = []
     return info
 
 
