@@ -462,6 +462,7 @@ func check_rebar() -> void:
 				var mesh:MeshInstance3D=bundle.find_children("*","MeshInstance3D",true,false)[0]
 				var bounds:AABB=bundle.transform*mesh.transform*mesh.get_aabb()
 				var area:=Rect2(bounds.position.x,bounds.position.z,bounds.size.x,bounds.size.z)
+				expect(absf(area.size.x-.158)<.002 and absf(bounds.size.y-.133)<.002,kind+" slim rebar on bearers")
 				expect(absf(area.size.y-(1.90 if pickup else 9.50))<.002,kind+" cut length")
 				expect(deck.encloses(area) and area.position.x>=right,kind+" rebar clears neighbours and arches")
 				expect(absf(bounds.position.y-Cargo.BEDS[kind].floor)<.002,"Bearer rests on deck")

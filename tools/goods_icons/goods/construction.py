@@ -81,6 +81,19 @@ def build_cement():
             face.material_index = palette.index(paint)
         bm = bmesh.new()
         bm.from_mesh(mesh)
+        if name=='paper_sack':
+            # Cut the two pairs of printed lines into the folded paper. Use a
+            # single surface so the ink follows the creases without z-fighting.
+            bands = ((.164,.224),(.249,.267),(.698,.716),(.741,.801))
+            mesh.materials.append(e.mat('thread_red'))
+            for lo,hi in bands:
+                for height in (lo,hi):
+                    bmesh.ops.bisect_plane(bm,geom=list(bm.verts)+list(bm.edges)+list(bm.faces),
+                                           plane_co=(0,0,height),plane_no=(0,0,1),dist=.00001)
+            for face in bm.faces:
+                z = face.calc_center_median().z
+                if any(lo<z<hi for lo,hi in bands):
+                    face.material_index = len(mesh.materials)-1
         bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
         bm.to_mesh(mesh)
         bm.free()
@@ -150,9 +163,9 @@ def build_cement():
         r = rnd.uniform(.004,.015) if j>5 else rnd.uniform(.022,.045)
         y = -.223+.69*(x-.31)**2+rnd.uniform(-.055,.04)
         e.oval('crumb',(x,y,r*.63),(r,r*.95,r*.63),'cement_powder',3)
-    info = e.finish('Folded light kraft sack in front of three ridges of grey cement powder')
+    info = e.finish('Folded kraft sack with paired red bands beside three ridges of grey cement powder')
     # Preserve the paper's crease lines and use the stipple only on the cement.
-    info['revision'] = 'cement_v2'
+    info['revision'] = 'cement_v3'
     info['stipple']['groups'][0]['labels'] = [3]
     return info
 
@@ -162,10 +175,7 @@ def build_rebar():
     if globals().get('RB_CARGO'):
         return rebar_bundle(e,.47)
     # The shear faces are bright, while alternating skew ribs catch light on the shafts.
-    # Shrink each cross section about its own axis, including the saw marks.
-    thickness = .68
-    for i,x in enumerate((-.377,0,.377)):
-        before = set(e.k.col.objects)
+    for i,x in enumerate((-.445,0,.445)):
         z = .174
         y = (-.059,-.138,-.015)[i]
         shaft = 'steel_dark' if i<2 else 'pan_steel'
@@ -189,13 +199,7 @@ def build_rebar():
                     row.append((x+r*cos(a),y-1.039+j*.207+along+.12*cos(a),z+r*sin(a)))
                 loops.append(row)
             e.soft_loft('rib',loops,'galvanised' if i<2 else 'steel',i+1,1)
-        scale = Matrix.Diagonal((thickness,1,thickness,1))
-        offset = Matrix.Translation((x*(1-thickness),0,0))
-        for ob in set(e.k.col.objects)-before:
-            ob.data.transform(offset @ scale)
-    info = e.finish('Three deformed steel bars with raised ribs, longitudinal seams and bright cut ends')
-    info['revision'] = 'rebar_v2'
-    return info
+    return e.finish('Three deformed steel bars with raised ribs, longitudinal seams and bright cut ends')
 
 
 def rebar_bundle(e,length):
@@ -206,13 +210,15 @@ def rebar_bundle(e,length):
     half = length*.5
     foot = 0 if portable else .037
     positions = [t*length for t in ((-.413,-.205,0,.205,.413) if long_stock else (-.32,.32))]
-    # Nest slimmer rods in five staggered courses inside the same bearer width.
-    radius = .0129
-    pitch = .028
+    # The bundle and straps follow the stock diameter independently of the icon.
+    radius = .009
+    pitch = .0195
+    rise = .0165
     courses = (7,6,7,6,7)
-    top = foot+.004+2*radius+.024*(len(courses)-1)
+    half_width = (courses[0]-1)*pitch*.5+radius
+    top = foot+.004+2*radius+rise*(len(courses)-1)
     for layer,count in enumerate(courses):
-        z = foot+.004+radius+.024*layer
+        z = foot+.004+radius+rise*layer
         for i in range(count):
             x = (i-(count-1)*.5)*pitch
             inset = .006*((layer+3*i)%4)
@@ -234,21 +240,21 @@ def rebar_bundle(e,length):
                 if min(abs(y-p) for p in positions)<.046:
                     continue
                 # Shallow angled ribs only on the exposed top courses.
-                width = .017 if long_stock else .008
-                e.loft('deformation',[[(x+r*cos(a),y+d+.009*cos(a),z+r*sin(a))
-                           for r,d in [(.0117,-width),(.0148,-width*.42),
-                                       (.0148,width*.42),(.0117,width)]]
+                width = .012 if long_stock else .0055
+                e.loft('deformation',[[(x+r*cos(a),y+d+.006*cos(a),z+r*sin(a))
+                           for r,d in [(.008,-width),(.0103,-width*.42),
+                                       (.0103,width*.42),(.008,width)]]
                            for a in [k*pi/4 for k in range(5)]],'galvanised',1)
     for y in positions:
         if not portable:
-            e.block('bearer',(0,y,.0185),(.225,.104,.037),'jute',2,.003)
-        w = .027 if portable else .052
+            e.block('bearer',(0,y,.0185),(.158,.104,.037),'jute',2,.003)
+        w = .021 if portable else .041
         # The folded strap crosses the outside of the stack.
-        for x in (-.099,.099):
+        for x in (-half_width-.002,half_width+.002):
             e.block('band',(x,y,(foot+top)*.5+.002),(.005,w,top-foot),'enamel_gold',3)
         for z in (foot+.002,top+.002):
-            e.block('band',(0,y,z),(.2,w,.004),'enamel_gold',3)
-        e.block('crimp',(.016,y,top+.006),(.044,w+.004,.005),'steel_dark',4)
+            e.block('band',(0,y,z),(2*half_width+.008,w,.004),'enamel_gold',3)
+        e.block('crimp',(.012,y,top+.006),(.033,w+.004,.005),'steel_dark',4)
     return e.finish('Banded ribbed steel stock, %.2f m cut' % length)
 
 

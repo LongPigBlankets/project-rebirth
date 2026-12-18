@@ -1,5 +1,5 @@
 {
-  "revision": "cement_v2",
+  "revision": "cement_v3",
   "objects": 556,
   "structural_hosts": [
     "paper_sack",
@@ -8,7 +8,7 @@
     "powder.001",
     "powder.002"
   ],
-  "topology": "Folded light kraft sack in front of three ridges of grey cement powder",
+  "topology": "Folded kraft sack with paired red bands beside three ridges of grey cement powder",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -65,8 +65,8 @@
   ],
   "mesh_checks": {
     "paper_sack": {
-      "vertices": 64,
-      "faces": 103,
+      "vertices": 222,
+      "faces": 261,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     },

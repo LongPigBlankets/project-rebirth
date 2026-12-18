@@ -377,10 +377,10 @@ static func _load_leather(parent: Node3D,kind: String,bed: Dictionary,count: int
 		parent.add_child(item)
 
 static func _place_rebar(parent:Node3D,kind:String,bundles:int,floor_y:float,centre_z:float) -> void:
-	# 225 mm timber bearers laid across each bundle. Centre the load between the arches.
+	# 158 mm timber bearers laid across each bundle. Centre the load between the arches.
 	for i in bundles:
 		var bundle:=REBAR[kind].instantiate() as Node3D
-		bundle.position=Vector3((i-(bundles-1)*.5)*.229,floor_y,centre_z)
+		bundle.position=Vector3((i-(bundles-1)*.5)*.162,floor_y,centre_z)
 		parent.add_child(bundle)
 
 static func _needs_sides(token: String) -> bool:
