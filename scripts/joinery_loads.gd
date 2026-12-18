@@ -8,7 +8,7 @@ const LUMBER := preload("res://assets/goods/props/loose_sawn_lumber.glb")
 const PLANK := preload("res://assets/goods/props/loose_lumber_plank.glb")
 const GROUND_BUNDLE_KG := 10
 # Columns, layers and longitudinal bays at full payload.
-const STACKS := {"pickup":Vector3i(6,7,1),"lorry":Vector3i(14,10,5)}
+const STACKS := {"pickup":Vector3i(6,7,1),"lorry":Vector3i(14,25,5)}
 const PLANK_PITCH := Vector3(.154,.0404,2.09)
 const BEARER_HEIGHT := .054
 const COMPACT := {"window_frame":.44,"sawn_lumber":.26}

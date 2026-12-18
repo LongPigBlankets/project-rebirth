@@ -486,8 +486,8 @@ func check_joinery() -> void:
 			cart.cargo={"sawn_lumber":kg}
 			Cargo.update_vehicle(truck,cart)
 			var stacks:=truck.get_node("Cargo")
-			var visible:=ceili(mini(kg,capacity)*.7)
-			expect(stacks.get_child_count()==ceili(visible/(42. if pickup else 140.)),"Timber stack count")
+			var visible:=ceili(mini(kg,capacity)*(.7 if pickup else 1.75))
+			expect(stacks.get_child_count()==ceili(visible/(42. if pickup else 350.)),"Timber stack count")
 			if kg==1: origin=stacks.get_child(0).position
 			expect(stacks.get_child(0).position==origin,"First strapped stack stays centred")
 			var total:=0
@@ -510,7 +510,7 @@ func check_joinery() -> void:
 					courses[level]=courses.get(level,0)+1
 					bounds=board if j==0 else bounds.merge(board)
 				if kg>=capacity:
-					expect(courses.size()==(7 if pickup else 10),"Full timber stack height")
+					expect(courses.size()==(7 if pickup else 25),"Full timber stack height")
 					for width in courses.values():
 						expect(width==(6 if pickup else 14),"Every course filled")
 				var area:=Rect2(bounds.position.x,stack.position.z+bounds.position.z,bounds.size.x,bounds.size.z)

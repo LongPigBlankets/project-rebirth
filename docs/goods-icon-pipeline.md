@@ -327,7 +327,7 @@ models use compact scaling.
 
 Trucks display individual 1.90 m planks. A full pickup shows 6 across and
 7 high between the wheel arches. The lorry carries five stacks, each 14
-across and 10 high. These are visual counts. Inventory still uses kilograms
+across and 25 high. These are visual counts. Inventory still uses kilograms
 and the payload limits remain 60 kg and 1,000 kg. Stacks fill from the
 centre of the trailer outwards. Two bearers support each stack, and two
 straps follow its top course down to the deck. Each stack shares a plank
