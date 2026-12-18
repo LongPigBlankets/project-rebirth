@@ -3,6 +3,7 @@ extends RefCounted
 const FreightCrate := preload("res://scripts/freight_crate.gd")
 const DROP_SIDES := preload("res://assets/vehicles/trailer_trucks/lorry_sides.glb")
 const Masonry := preload("res://scripts/masonry_loads.gd")
+const Joinery := preload("res://scripts/joinery_loads.gd")
 const Staples := preload("res://scripts/staple_loads.gd")
 const Textiles := preload("res://scripts/textile_loads.gd")
 const BOXED := ["thread","clothing","medicine","electrical_components","battery",
@@ -10,6 +11,8 @@ const BOXED := ["thread","clothing","medicine","electrical_components","battery"
 	"bread","cooked_food","cooked_rice","vegetables","fruit"]
 # Only goods with an authored in-world model belong here. Never infer cargo from a UI texture.
 const MODELS := {
+	"window_frame": Joinery.FRAME,
+	"sawn_lumber": Joinery.LUMBER,
 	"roof_tiles": Masonry.CLAY,
 	"concrete_block": preload("res://assets/goods/props/loose_concrete_block.glb"),
 	"rebar": preload("res://assets/goods/props/loose_rebar.glb"),
@@ -202,6 +205,7 @@ static func create(good: String,grade: int = 1,compact: bool = true, amount:int 
 		elif good in ["slag","alloy_scrap"]: model.scale *= .225
 		elif good in ["ferrochrome","ferromanganese"]: model.scale *= .64
 		elif compact and good=="fabric": model.scale *= .5
+		elif compact and good in Joinery.COMPACT: model.scale *= Joinery.COMPACT[good]
 		elif compact and good in Machinery.COMPACT: model.scale *= Machinery.COMPACT[good]
 		elif compact and good in Electrical.CARRY: model.scale *= Electrical.CARRY[good]
 		elif good in Freight.SHAPES: model.scale *= Freight.CARRY_SCALE[Freight.SHAPES[good]]
@@ -250,6 +254,12 @@ static func _pack_containers(item: Node3D,seed_value: int,extra: bool = true) ->
 
 ## Loose loads spread across the ground. Boards stack within each load.
 static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void:
+	if good=="sawn_lumber":
+		Joinery.place_lumber(parent,mini(Joinery.bundles(amount),18),Vector3.ZERO)
+		return
+	if good=="window_frame":
+		Joinery.ground_frames(parent,amount)
+		return
 	if good in Masonry.PACK_KG:
 		var scene:PackedScene=Masonry.roof_model(grade) if good=="roof_tiles" else MODELS[good]
 		Masonry.ground(parent,good,scene,amount)
@@ -399,7 +409,7 @@ static func _place_rebar(parent:Node3D,kind:String,bundles:int,floor_y:float,cen
 
 static func _needs_sides(token: String) -> bool:
 	var good := Inventory.good(token)
-	if good in BOXED or good in Machinery.PICKUP or good in Masonry.PACK_KG or good in ["transformer","rebar"]: return false
+	if good in BOXED or good in Machinery.PICKUP or good in Masonry.PACK_KG or good in Joinery.COMPACT or good in ["transformer","rebar"]: return false
 	return Freight.SHAPES.get(good,"") not in ["pallet","tank","ore"]
 
 # Keep the gates on the vehicle while the cargo underneath is re-packed.
@@ -444,8 +454,14 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 	var staple:=Carts.single_good(cart) and not plan.is_empty() and (plan[0] in Staples.SACKS or plan[0] in Staples.BULK)
 	var rebar:=kind in REBAR and not plan.is_empty() and plan[0]=="rebar" and Carts.compatible(cart,"rebar")
 	var first := Inventory.good(plan[0]) if not plan.is_empty() else ""
+	var joinery:=Carts.single_good(cart) and first in Joinery.COMPACT and Carts.compatible(cart,first)
 	var masonry:=Carts.single_good(cart) and first in Masonry.PACK_KG and Carts.compatible(cart,first)
 	var exact_counts:=Vector2i(boards,Carts.count(cart) if machinery or textile or staple else int(Inventory.quantity(cargo,"transformer")))
+	if joinery:
+		if first=="sawn_lumber":
+			exact_counts.y=Joinery.bundles(mini(Carts.count(cart),Carts.capacity(cart)))
+		else:
+			exact_counts.y=mini(Carts.count(cart),Carts.deck_limit(cart,first))
 	if rebar:
 		exact_counts.y=ceili(float(mini(Carts.count(cart),Carts.capacity(cart)))/REBAR_KG[kind])
 	if staple and plan[0] in Staples.SACKS:
@@ -479,6 +495,12 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 		return
 	if plan.all(func(id): return id=="leather"):
 		_load_leather(load_root,kind,bed,plan.size())
+		return
+	if joinery:
+		if first=="sawn_lumber":
+			Joinery.place_lumber(load_root,exact_counts.y,Vector3(0,bed.floor,1.4 if kind=="pickup" else 2.2065),kind=="lorry")
+		else:
+			Joinery.load_frames(load_root,kind,exact_counts.y,bed.floor)
 		return
 	if masonry:
 		var items:Array[PackedScene]=[]

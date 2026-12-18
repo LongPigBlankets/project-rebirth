@@ -1,0 +1,90 @@
+{
+  "revision": "sawn_lumber_v1",
+  "objects": 24,
+  "structural_hosts": [
+    "board",
+    "board.001",
+    "board.002"
+  ],
+  "topology": "Three sawn boards with exposed end grain and a knot",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "sawn_lumber",
+  "camera_degrees": [
+    72.00000200358254,
+    0.0,
+    31.999999752116263
+  ],
+  "validation": [
+    "bbox world 0.46 x 1.81 x 0.47"
+  ],
+  "mesh_checks": {
+    "board": {
+      "vertices": 16,
+      "faces": 10,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "board.001": {
+      "vertices": 16,
+      "faces": 10,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "board.002": {
+      "vertices": 16,
+      "faces": 10,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.504,
+    "target": [
+      -0.021,
+      -0.027,
+      0.22
+    ]
+  }
+}

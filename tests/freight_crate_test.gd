@@ -43,6 +43,7 @@ func run() -> void:
 	check_staples()
 	check_rebar()
 	check_masonry()
+	check_joinery()
 	check_drop_sides()
 	check_leather()
 	for good in ["bottles","blunt_weapons"]+Cargo.Electrical.GROUND.keys():
@@ -436,6 +437,75 @@ func check_staples() -> void:
 			Cargo.update_vehicle(truck,cart)
 			expect(not truck.has_node("Cargo") and not truck.has_node("DropSides"),"Unload "+good)
 			truck.free()
+
+func check_joinery() -> void:
+	for kind in ["pickup","lorry"]:
+		var truck:=Node3D.new()
+		var cart:={"vehicle_kind":kind,"cargo":{}}
+		var pickup:bool=kind=="pickup"
+		var deck:=Rect2(-.49,.36,.98,2.08) if pickup else Rect2(-1.15,-3.63,2.30,11.58)
+		var limit:=8 if pickup else 128
+		var floor_y:float=Cargo.BEDS[kind].floor
+		expect(Cargo.Carts.room_for(cart,"window_frame")==limit,kind+" rack capacity")
+		Cargo.Carts.load_cargo(cart,"window_frame",1)
+		Cargo.update_vehicle(truck,cart)
+		expect(truck.get_node("Cargo").get_child_count()==1,"First frame brings its rack")
+		expect(Cargo.Carts.load_cargo(cart,"window_frame@2",1000)==limit-1,"Grades share rack space")
+		expect(Cargo.Carts.full(cart) and Cargo.Carts.deck_full(cart),"Frame rack limit applies before weight")
+		Cargo.update_vehicle(truck,cart)
+		var racks:Array[Rect2]=[]
+		var frames:=0
+		for rack in truck.get_node("Cargo").get_children():
+			var mesh:MeshInstance3D=rack.get_child(0)
+			var box:AABB=rack.transform*mesh.transform*mesh.get_aabb()
+			var area:=Rect2(box.position.x,box.position.z,box.size.x,box.size.z)
+			expect(deck.encloses(area) and absf(box.position.y-floor_y)<.001,"Rack on deck between arches")
+			for other in racks: expect(not area.intersects(other),"Frame racks clear neighbours")
+			racks.append(area)
+			var sides:=[[],[]]
+			for frame in rack.get_children():
+				if frame is MeshInstance3D: continue
+				frames+=1
+				var rail:MeshInstance3D=frame.get_child(0)
+				var bounds:AABB=rack.transform*frame.transform*rail.transform*rail.get_aabb()
+				var footprint:=Rect2(bounds.position.x,bounds.position.z,bounds.size.x,bounds.size.z)
+				expect(area.encloses(footprint) and absf(bounds.position.y-floor_y-.08)<.001,"Frame rests on rack pads")
+				expect(absf(bounds.size.z-1.2)<.001 and frame.scale.is_equal_approx(Vector3.ONE),"Full-size frame")
+				var side:int=int(frame.position.x>0)
+				for other in sides[side]:
+					var separation:float=absf(frame.basis.z.dot(frame.position-other.position))
+					expect(separation>rail.get_aabb().size.z,"Frames clear one another on each inclined face")
+				sides[side].append(frame)
+		expect(frames==limit and racks.size()*8==limit,"Every window visible")
+		cart.cargo={"window_frame":limit+1}
+		Cargo.update_vehicle(truck,cart)
+		expect(Cargo.Carts.count(cart)==limit+1 and truck.get_node("Cargo").get_child_count()==racks.size(),"Keep oversized save quantities")
+		cart.cargo={"sawn_lumber":10}
+		Cargo.update_vehicle(truck,cart)
+		expect(truck.get_node("Cargo").get_child_count()==1,"First 10 kg in one pack")
+		Cargo.Carts.load_cargo(cart,"sawn_lumber",1)
+		Cargo.update_vehicle(truck,cart)
+		expect(truck.get_node("Cargo").get_child_count()==2,"Partial bundle updates inside a quarter")
+		Cargo.Carts.load_cargo(cart,"sawn_lumber",1000)
+		Cargo.update_vehicle(truck,cart)
+		var bundles:=truck.get_node("Cargo")
+		expect(bundles.get_child_count()==(6 if pickup else 100),"Full lumber load")
+		var placed:Array[AABB]=[]
+		for item in bundles.get_children():
+			var mesh:MeshInstance3D=item.get_child(0)
+			var box:AABB=item.transform*mesh.transform*mesh.get_aabb()
+			var area:=Rect2(box.position.x,box.position.z,box.size.x,box.size.z)
+			expect(deck.encloses(area) and absf(box.size.z-1.90)<.001,"Full boards clear the tailgate")
+			var supported:=absf(box.position.y-floor_y)<.001
+			for other in placed:
+				expect(not box.grow(-.0001).intersects(other),"Bundles clear neighbours")
+				if (other.position+Vector3.UP*other.size.y).distance_to(box.position)<.001: supported=true
+			expect(supported,"Timber supported by deck or bundle below")
+			placed.append(box)
+		cart.cargo.clear()
+		Cargo.update_vehicle(truck,cart)
+		expect(not truck.has_node("Cargo"),"Unload all joinery")
+		truck.free()
 
 func check_masonry() -> void:
 	var blocks_pile:=Node3D.new()

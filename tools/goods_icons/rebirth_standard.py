@@ -138,6 +138,11 @@ RB_STIPPLE_ON_DARK = {'below_luma': 72, 'rgb': (158, 166, 178), 'strength': 0.62
 RB_GLOSS_SHADE_BELOW = 0.66
 RB_THREE_TONE = (0.66, 0.935)           # three-tone materials: shade below the first value, lit above the second
 RB_PALETTE = {
+    'pine':          {'ramp': ((168, 100, 47), (223, 164, 92), (255, 213, 144)), 'gloss': False},
+    'pine_side':     {'ramp': ((175, 99, 43), (179, 109, 53), (222, 149, 73)), 'gloss': False},
+    'pine_end':      {'ramp': ((189, 122, 62), (249, 197, 122), (255, 219, 152)), 'gloss': False},
+    'pine_ring':     {'ramp': ((151, 85, 36), (212, 139, 66), (220, 152, 78)), 'gloss': False},
+    'pine_shadow':   {'ramp': ((121, 64, 29), (145, 76, 35), (172, 96, 47)), 'gloss': False},
     'tile_clay': {'ramp': ((140,46,27),(197,66,31),(246,124,61)), 'gloss': False},
     'tile_burnt': {'ramp': ((125,41,26),(179,58,29),(227,103,48)), 'gloss': False},
     'clay_crest': {'ramp': ((190,73,35),(254,142,68),(255,175,95)), 'gloss': False},
