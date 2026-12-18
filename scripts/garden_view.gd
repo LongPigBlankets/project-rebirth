@@ -7,8 +7,13 @@ const LOD:={"near":Vector2(0,34),"medium":Vector2(34,88),"far":Vector2(88,0)}
 static var plants:Dictionary={}
 static var materials:Dictionary={}
 
-static func finish(key:String) -> StandardMaterial3D:
+static func finish(key:String) -> Material:
 	if materials.has(key): return materials[key]
+	if key=="plant_near":
+		var leaves:=ShaderMaterial.new()
+		leaves.shader=preload("res://shaders/garden_crops.gdshader")
+		materials[key]=leaves
+		return leaves
 	var mat:=StandardMaterial3D.new()
 	mat.vertex_color_use_as_albedo=true
 	mat.roughness=.81
@@ -51,6 +56,56 @@ static func load_plants() -> void:
 		plants[str(item.name)]=item.mesh
 	kit.free()
 
+# Generate one reproducible planting for all zoom levels.
+static func planting_plan(parent:Node3D,building_id:int,product:String) -> Dictionary:
+	var rng:=RandomNumberGenerator.new()
+	rng.seed=709+building_id
+	var rows:=parent.find_children("Bed??","Node3D",true,false)
+	var half:=absf((parent.find_child("BedEnd",true,false) as Node3D).position.z)
+	var groups:={}
+	for row in rows:
+		var index:=int(str(row.name).substr(3))
+		var origin:Vector3=row.position
+		var count:=floori(half*2/.40)
+		# Stagger neighbouring beds and let each patch run a different length.
+		var next_tree:=rng.randi_range(1,3)
+		var patch_end:=0
+		var potato:=index%2==1
+		var stagger:=rng.randf_range(.045,.088)
+		for j in count:
+			var z:float=lerpf(-half,half,(j+.5)/count)
+			var tree:=product=="fruit" and j==next_tree and j+1<count
+			if tree: next_tree+=rng.randi_range(4,6)
+			if j==patch_end:
+				potato=not potato
+				patch_end+=rng.randi_range(2,5)
+			var species:String
+			match product:
+				"fruit": species="Apple" if tree else "Strawberries"
+				"starch_roots": species="Potato" if potato else "SweetPotato"
+				_:
+					# Split G1's two short beds so every crop is visible.
+					var slot:=index%4 if rows.size()>2 else index*2+int(j>=count/2)
+					species=["Greens","Carrots","Tomato","Onions"][slot]
+			if not groups.has(species): groups[species]=[]
+			for side in ([-1 if rng.randf()<.5 else 1] if tree else [-1,1]):
+				var x:float=side*(rng.randf_range(.095,.15) if tree else rng.randf_range(.158,.289))
+				var dz:float=side*stagger+rng.randf_range(-.069,.069)
+				var point:=origin+Vector3(x,0,clampf(z+dz,-half+.158,half-.158))
+				var width:=rng.randf_range(.76,1.02) if tree else rng.randf_range(.84,1.13)
+				if species in ["Greens","Potato","SweetPotato","Strawberries"]: width*=1.1
+				var height:=rng.randf_range(.78,.99) if tree else width*rng.randf_range(.88,1.11)
+				# Soil height is relative to the scaled model. Expose just the crown.
+				if species in ["Carrots","Onions"]: point.y-=height*rng.randf_range(.061,.071)
+				elif species in ["Potato","SweetPotato"]: point.y-=height*rng.randf_range(.060,.069)
+				var size:=Vector3(width,height,width*rng.randf_range(.89,1.08))
+				var pose:=Transform3D(Basis(Vector3.UP,rng.randf()*TAU)*Basis.from_scale(size),point)
+				var warmth:=rng.randf_range(-.13,.13)
+				var shade:=rng.randf_range(.73,1.09)
+				var tint:=Color(shade+warmth,shade,shade-warmth)
+				groups[species].append([pose,tint])
+	return groups
+
 static func plant_set(parent:Node3D,b,product:String) -> void:
 	var old:=parent.get_node_or_null("Crops")
 	if old!=null:
@@ -60,48 +115,21 @@ static func plant_set(parent:Node3D,b,product:String) -> void:
 	crops.name="Crops"
 	parent.add_child(crops)
 	parent.set_meta("crop",product)
-	var rng:=RandomNumberGenerator.new()
-	rng.seed=709+b.id
-	var rows:=parent.find_children("Bed??","Node3D",true,false)
-	var half:=absf((parent.find_child("BedEnd",true,false) as Node3D).position.z)
-	var groups:={}
-	for row in rows:
-		var index:=int(str(row.name).substr(3))
-		var origin:Vector3=row.position
-		var count:=floori(half*2/.40)
-		for j in count:
-			var z:float=lerpf(-half,half,(j+.5)/count)
-			var tree:=product=="fruit" and j%5==2 and j+1<count
-			# Alternate orchard trunks either side of the centre drip hose.
-			var trunk:=.116 if (index+j/5)%2==0 else -.116
-			for lane in ([trunk] if tree else [-.235,.235]):
-				var species:String
-				match product:
-					"fruit": species="Apple" if tree else "Strawberries"
-					"starch_roots": species="Potato" if (index+j/3)%2==0 else "SweetPotato"
-					_:
-						# G1 splits both short beds in half so every crop is visible.
-						var slot:=index%4 if rows.size()>2 else index*2+int(j>=count/2)
-						species=["Greens","Carrots","Tomato","Onions"][slot]
-				if not groups.has(species): groups[species]=[]
-				var point:=origin+Vector3(lane+rng.randf_range(-.025,.025),0,z+rng.randf_range(-.025,.025))
-				if species in ["Carrots","Onions"]: point.y-=.039
-				if species in ["Potato","SweetPotato"]: point.y-=.027
-				var scale:=rng.randf_range(.84,.98) if tree else rng.randf_range(.86,1.06)
-				if species in ["Greens","Potato","SweetPotato","Strawberries"]: scale*=1.13
-				var pose:=Transform3D(Basis(Vector3.UP,rng.randf()*TAU).scaled(Vector3.ONE*scale),point)
-				groups[species].append(pose)
+	var groups:=planting_plan(parent,b.id,product)
 	for species in groups:
 		for level in LOD:
 			var batch:=MultiMesh.new()
 			batch.transform_format=MultiMesh.TRANSFORM_3D
+			batch.use_colors=true
 			batch.mesh=plants[species+"_"+level]
 			batch.instance_count=groups[species].size()
-			for i in batch.instance_count: batch.set_instance_transform(i,groups[species][i])
+			for i in batch.instance_count:
+				batch.set_instance_transform(i,groups[species][i][0])
+				batch.set_instance_color(i,groups[species][i][1])
 			var node:=MultiMeshInstance3D.new()
 			node.name=species+"_"+level
 			node.multimesh=batch
-			node.material_override=finish("plant")
+			node.material_override=finish("plant_near" if level=="near" else "plant")
 			if level!="near": node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			detail(node,level)
 			crops.add_child(node)

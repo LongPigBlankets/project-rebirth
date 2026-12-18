@@ -6,7 +6,7 @@ from dedupe_textures import read_glb, externalise, write_glb
 
 
 def export(project, output, name, family, model, builder, bounds, wood=False, lamps=True, modern=False,
-           parts=(), markers=(), finish_uv_metres=(1.65,2.45), lamp_color=None, wall_map=None, tint_all=False, metal=False, growth=(), surfaces=None, glass=False):
+           parts=(), markers=(), finish_uv_metres=(1.65,2.45), lamp_color=None, wall_map=None, tint_all=False, metal=False, growth=(), surfaces=None, glass=False, mesh_finish=None):
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
     mats, paths = {}, {}
@@ -123,6 +123,8 @@ def export(project, output, name, family, model, builder, bounds, wood=False, la
                     tint.data[loop].color=(*rgb_shade,1)
                     continue
                 tint.data[loop].color=(*(v*shade for v in rgb),1)
+        if mesh_finish:
+            mesh_finish(m,mesh,uv)
         obj=bpy.data.objects.new(mesh.name,mesh)
         bpy.context.collection.objects.link(obj)
         obj.select_set(True)

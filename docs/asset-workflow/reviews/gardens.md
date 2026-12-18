@@ -28,3 +28,12 @@ The shared plant library adds two or four visible MultiMesh batches per garden, 
 Seven headless Godot suites passed with 1,978 checks. The garden asset suite covers imported geometry, harvesting and recipe switches, tree clearance, motion, pauses and saved selection. The other suites cover kitchen and garden production, port heights, catalogue validation, recipe rows, pump production and production UI features.
 
 The installed artwork is ready for owner review. No independent art review was performed.
+
+## Crop detail revision
+
+The approved G1 and G2 concepts show vegetable beds with overlapping, cupped leaves and uneven planting. The original close camera exposed flat triangular foliage, regular pairs and bulbs sitting high above the soil. Compared matching G2 daylight views before and after the revision. Fruit and starches follow the concept's garden style, with no separate crop references in the sheet.
+
+- Added rounded and folded leaf profiles, smooth fruit, attached berries, apple branches and distinct flowers. The near shader uses the game's cloud lighting, plus leaf veins that fade with distance.
+- Staggered the planting and varied patch length, height, colour and scale using a seed per building. Scaled root depth leaves the crowns of carrots and onions visible, with much less tuber showing. Raised the simplified foliage origins to account for the deeper roots when zoomed out.
+- The near meshes range from 618 triangles for three carrots to 5,464 for a dwarf apple tree. Medium and far budgets remain 54–500 and 28–40 triangles per instance. Each species remains one visible batch. The shared GLB grew from 540,060 to 604,040 bytes. No large-orchard frame timing was taken.
+- Captured G2 for all three recipes from two camera positions and checked zoomed-out root crops. The garden asset, kitchen and garden, and port height suites passed 355, 163 and 402 checks respectively. The tests use the generated placement transforms directly because the headless renderer returns identity matrices when reading back MultiMesh transforms.

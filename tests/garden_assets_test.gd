@@ -59,8 +59,9 @@ func automation(b:BuildingData,model:Node3D) -> void:
 	var trees:MultiMeshInstance3D=model.get_node("Crops/Apple_near")
 	var tree_mesh:=trees.multimesh.mesh.get_aabb()
 	var tallest:=0.
-	for i in trees.multimesh.instance_count:
-		var crown:=trees.multimesh.get_instance_transform(i)*tree_mesh
+	for entry in Garden.planting_plan(model,b.id,"fruit").Apple:
+		var pose:Transform3D=entry[0]
+		var crown:=pose*tree_mesh
 		tallest=maxf(tallest,crown.end.y)
 	check(tallest<bounds.position.y,"All apple trees below tool heads")
 	check(bounds.end.y<lamps.get_aabb().position.y,"Truss below grow lights")
@@ -82,6 +83,24 @@ func automation(b:BuildingData,model:Node3D) -> void:
 	check(absf(rail.position.z)<.001 and model.get_node("GrowLight").visible,"Resume work")
 	Garden.sync(model,b,.2,1./60.)
 	check(rail.position.z<0. and rail.position.z>-14.,"Interpolate between simulation steps")
+
+# The headless renderer returns identity for MultiMesh transform reads.
+# Check the placements passed to the batches, including scale-dependent depth.
+func planting(model:Node3D,species:String,entries:Array) -> void:
+	var close:MultiMeshInstance3D=model.get_node("Crops/"+species+"_near")
+	var medium:MultiMeshInstance3D=model.get_node("Crops/"+species+"_medium")
+	var far:MultiMeshInstance3D=model.get_node("Crops/"+species+"_far")
+	check(close.material_override is ShaderMaterial and medium.material_override is StandardMaterial3D and far.material_override==medium.material_override,species+" leaf shading only up close")
+	for node in [close,medium,far]:
+		check(node.multimesh.instance_count==entries.size(),species+" plant count at "+str(node.name))
+	if species not in ["Carrots","Onions","Potato","SweetPotato"]: return
+	var soil:float=model.get_node("Bed00").position.y
+	var buried:=true
+	for entry in entries:
+		var pose:Transform3D=entry[0]
+		var depth:float=(soil-pose.origin.y)/pose.basis.y.length()
+		if depth<.059 or depth>.072: buried=false
+	check(buried,species+" crowns near soil level")
 
 func grade(i:int) -> void:
 	var w:=WorldState.new()
@@ -110,10 +129,12 @@ func grade(i:int) -> void:
 		check(w.set_recipe(b,id),"Select "+id)
 		Garden.sync(model,SnapshotRecord.new(b),0.)
 		check(model.get_meta("crop")==crop and model.get_node("Crops").get_child_count()==3*CROPS[crop].size(),"Replace planting "+id)
+		var plan:=Garden.planting_plan(model,b.id,crop)
 		for species in CROPS[crop]:
 			for level in Garden.LOD:
 				var plants:=model.get_node_or_null("Crops/"+species+"_"+level) as MultiMeshInstance3D
 				check(plants!=null and plants.multimesh.instance_count>0,id+" "+species+" "+level)
+			planting(model,species,plan[species])
 		var water:int=[0,1,4,12][i]
 		if water:
 			b.progress=0
