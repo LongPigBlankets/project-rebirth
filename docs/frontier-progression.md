@@ -272,7 +272,9 @@ the motorised cart.
 Motor vehicle driving speed is 0.30m/game-second (five times normal unencumbered speed), subject
 to the usual starvation penalty. A motorised cart holds 20 weight units, a pickup holds 60 and a lorry holds 1,000. Pickups and lorries carry
 one good at a time. Grades of the same good can travel together. Unload before
-switching goods. Motorised carts can still carry mixed loads. Workers within 12m
+switching goods. The lorry flatbed fills at 14 transformers (700 weight units).
+Older loads above that count can still be unloaded in full.
+Motorised carts can still carry mixed loads. Workers within 12m
 prefer a compatible vehicle waiting at its assigned site over Storage. A full
 vehicle unloads at the nearest reachable Storage and returns. Partial deliveries
 leave excess goods with the hauler. You can also unload early.

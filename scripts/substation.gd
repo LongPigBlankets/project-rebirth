@@ -226,7 +226,8 @@ static func dispatch(world,cart:Dictionary) -> Dictionary:
 		for good in BILL:
 			if not world.Carts.compatible(cart,good): continue
 			var left:=missing(st,good)-int(Inventory.quantity(cart.cargo,good))
-			var n:=mini(Definitions.units_that_fit(good,space),mini(left,int(Inventory.quantity(world.stock,good))))
+			var room:=mini(world.Carts.room_for(cart,good),Definitions.units_that_fit(good,space))
+			var n:=mini(room,mini(left,int(Inventory.quantity(world.stock,good))))
 			if n<=0: continue
 			var plan:=Inventory.plan(world.stock,[{"good":good,"qty":n}])
 			if not plan.ok: continue

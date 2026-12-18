@@ -76,6 +76,7 @@ static func refresh(ui,kind: String,id: int) -> void:
 			var good:String=ui.state.Inventory.good(token)
 			contents.append("%s G%d × %d"%[Definitions.GOODS[good].name,ui.state.Inventory.grade(token),cart.cargo[token]])
 		ui.live_details.text="%s\nCargo %s / %d weight\n%s\nMode: %s"%[driver,Definitions.format_weight(ui.state.Carts.weight(cart)),ui.state.Carts.capacity(cart),"\n".join(contents),cart.mode]
+		if ui.state.Carts.deck_full(cart): ui.live_details.text+="\nFlatbed full"
 		if ui.state.Carts.hand_pushed(cart):
 			ui.live_details.text+="\nHand-pushed · %.2fm / game-second"%SettlerData.CARRY_SPEED
 		else:

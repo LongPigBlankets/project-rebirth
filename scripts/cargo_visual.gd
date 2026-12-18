@@ -119,7 +119,7 @@ const Carts := preload("res://scripts/cart_logistics.gd")
 const BEDS := {
 	"wheelbarrow": {"columns":2, "rows":2, "floor":0.62, "first":-0.19, "spacing":0.38},
 	"pickup": {"columns":2, "rows":4, "floor":0.835, "first":0.63, "spacing":0.51},
-	"lorry": {"columns":4, "rows":22, "floor":1.49, "first":-3.30, "spacing":0.52},
+	"lorry": {"columns":4, "rows":22, "floor":1.492, "first":-3.30, "spacing":0.52},
 	"cart": {"columns":2, "rows":2, "floor":1.277, "first":0.24, "spacing":0.52},
 }
 ## A pile on the ground shows one load for each of these many units, up to PILE_MAX.

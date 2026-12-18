@@ -1,6 +1,7 @@
 extends RefCounted
 ## Bed layouts at full load. Each cell holds one asset or a stack of boards.
 ## A compact scale is also kept for legacy heavy loads on small carts.
+const FLATBED := preload("res://scripts/cart_logistics.gd").LORRY_TRANSFORMERS
 # Columns × rows on a pickup, then on a lorry.
 const LAYOUT := {
 	"chips": Vector4i(4,9,8,25),
@@ -8,7 +9,7 @@ const LAYOUT := {
 	"lighting": Vector4i(2,4,4,22),
 	"motor": Vector4i(2,2,4,13),
 	"computers": Vector4i(1,4,3,15),
-	"transformer": Vector4i(1,1,2,10),
+	"transformer": Vector4i(1,1,FLATBED.x,FLATBED.y),
 }
 const BOARD_STACK := {"pickup":10, "lorry":20}
 const CARRY := {"motor":0.61, "computers":0.69, "transformer":0.31}
@@ -25,16 +26,25 @@ static func truck_spaces(good:String,kind:String,quarter:int,units:int) -> Array
 	var columns:=layout.x if pickup else layout.z
 	var rows:=layout.y if pickup else layout.w
 	var depth:=(2.04 if pickup else 11.44)/rows
+	var start:=0.38 if pickup else -3.56
+	var heavy:=not pickup and good=="transformer"
+	if heavy:
+		# The actual deck extends from -3.613 to +8.026 m. Use its full
+		# length with 8 mm between rows and clearance at both ends.
+		start=-3.594
+		depth=1.658
 	var spaces:Array[Rect2]=[]
 	var count:=roundi(columns*rows*quarter/4.0)
 	if good=="transformer": count=mini(units,rows*columns)
 	if good=="printed_circuit_board": count=mini(ceili(float(units)/BOARD_STACK[kind]),rows*columns)
 	for i in count:
-		var z:float=(0.38 if pickup else -3.56)+floori(float(i)/columns)*depth
+		var z:float=start+floori(float(i)/columns)*depth
 		var width:=2.24
 		if pickup:
 			width=1.50 if z+depth<=1.04 or z>=1.82 else 1.08
 		var x:float=-width/2+(i%columns)*width/columns
+		# Straddle the raised centre of the distant trailer's front deck.
+		if heavy and i<columns: x+=-0.17 if i==0 else 0.17
 		var cell:=Rect2(x,z,width/columns,depth)
 		if pickup and good=="printed_circuit_board":
 			# Keep a little fore/aft stagger without leaving a gap between rows.
@@ -97,12 +107,8 @@ static func arrange(model:Node3D,good:String,space:Vector2,seed_value:int) -> vo
 			_place(model.get_node("Tower"),side[0],rng)
 			_place(model.get_node("Mouse"),side[1],rng)
 		"transformer":
-			# Keep the pickup at full scale. Fit the longer side along the deck
-			# when the lorry holds two units abreast.
-			var length:float=model.get_child(0).get_aabb().size.x
-			if space.x<length:
+			if space.x<model.get_child(0).get_aabb().size.x:
 				model.rotation.y=PI/2
-				model.scale*=minf(1.0,(space.y-0.02)/length)
 		"printed_circuit_board":
 			_place(model.get_child(0),area.grow(-.02),rng)
 		_:

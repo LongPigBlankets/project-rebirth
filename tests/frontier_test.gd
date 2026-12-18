@@ -237,6 +237,11 @@ func _test_cart() -> void:
 		expect(w.Carts.count(empty.carts[0])==limit and w.Carts.full(empty.carts[0]),kind+" restores a full load of circuit boards")
 	empty.restore({"carts":[{"id":1,"vehicle_kind":"lorry","cargo":{"wire":200}}]})
 	expect(w.Carts.load_cargo(empty.carts[0],"wire",1000)==800,"An old full lorry can take another 800 units")
+	empty.restore({"carts":[{"id":1,"vehicle_kind":"lorry","cargo":{"transformer":20}}]})
+	var legacy_lorry:Dictionary=empty.carts[0]
+	expect(w.Carts.count(legacy_lorry)==20 and w.Carts.full(legacy_lorry),"Keep older twenty-transformer loads for unloading")
+	legacy_lorry.cargo.clear()
+	expect(w.Carts.load_cargo(legacy_lorry,"transformer",20)==14,"After unloading only fourteen full-size transformers fit")
 	empty.restore({"carts":[{"id":1,"vehicle_kind":"lorry","cargo":{"transformer":201}}]})
 	expect(w.Carts.count(empty.carts[0])==20,"Larger capacity does not expand the old unit-limit exception")
 	empty.restore({"carts":[{"id":1,"vehicle_kind":"cart","cargo":{"wood":19,"printed_circuit_board":1}}]})

@@ -1,6 +1,9 @@
 extends RefCounted
 ## A cart keeps its cargo and assignment while its linked driver meets needs.
 const Inventory := preload("res://scripts/graded_inventory.gd")
+# Full-size transformers stand upright in a single layer on the flatbed.
+const LORRY_TRANSFORMERS := Vector2i(2,7)
+const TRANSFORMER_LIMIT := LORRY_TRANSFORMERS.x*LORRY_TRANSFORMERS.y
 const UNLOAD_FIRST := "Pickups and lorries carry one good at a time. Unload before switching goods."
 
 static func get_cart(world,id: int) -> Dictionary:
@@ -27,17 +30,21 @@ static func weight(cart: Dictionary) -> float:
 
 static func room_for(cart: Dictionary,good: String) -> int:
 	if cart.is_empty() or cart.get("broken",false) or not compatible(cart,good): return 0
-	return Definitions.units_that_fit(good,capacity(cart)-weight(cart))
+	var room:=Definitions.units_that_fit(good,capacity(cart)-weight(cart))
+	if good=="transformer" and cart.get("vehicle_kind")=="lorry":
+		room=mini(room,maxi(0,TRANSFORMER_LIMIT-count(cart)))
+	return room
+
+static func deck_full(cart: Dictionary) -> bool:
+	return cart.get("vehicle_kind")=="lorry" and Inventory.quantity(cart.cargo,"transformer")>=TRANSFORMER_LIMIT
 
 static func full(cart: Dictionary) -> bool:
-	var free:=capacity(cart)-weight(cart)
-	if free<=0: return true
-	# A pickup with one transformer still has ten weight units free, but
-	# neither another transformer nor a different good can go on board.
+	# A single-good truck can run out of deck space or lack room for another
+	# whole unit before it reaches its weight rating.
 	if single_good(cart):
 		for token in cart.cargo:
-			if cart.cargo[token]>0: return free<Definitions.unit_weight(Inventory.good(token))
-	return false
+			if cart.cargo[token]>0: return room_for(cart,Inventory.good(token))==0
+	return weight(cart)>=capacity(cart)
 
 static func capacity(cart: Dictionary) -> int:
 	match cart.get("vehicle_kind"):

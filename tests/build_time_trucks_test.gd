@@ -46,10 +46,11 @@ func check_cargo_rules() -> void:
 		expect(w.Carts.capacity(truck)==limit and w.Carts.load_cargo(truck,"wood",limit+1)==limit,"Fill "+kind+" to its limit despite zero balances")
 		expect(w.Carts.load_cargo(truck,"wood",1)==0,"No overfill on "+kind)
 		truck.cargo.clear()
-		var maximum:=1 if kind=="pickup" else 20
+		var maximum:=1 if kind=="pickup" else 14
 		expect(w.Carts.load_cargo(truck,"transformer",1)==1,"First transformer")
 		expect(w.Carts.load_cargo(truck,"transformer@2",maximum)==maximum-1,kind+" shares the weight limit across grades")
 		expect(w.Carts.count(truck)==maximum and w.Carts.weight(truck)==50*maximum and w.Carts.full(truck),"Full transformer load on "+kind)
+		expect(w.Carts.deck_full(truck)==(kind=="lorry"),kind+" distinguishes deck space from payload weight")
 		expect(w.Carts.load_cargo(truck,"transformer",1)==0,"No part units above weight limit")
 		truck.cargo.clear()
 		var boards:=120 if kind=="pickup" else 2000

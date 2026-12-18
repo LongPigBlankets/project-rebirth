@@ -258,7 +258,7 @@ func check_electrical() -> void:
 			var bed:Dictionary=Cargo.BEDS[kind]
 			var cart:={"vehicle_kind":kind,"id":73,"cargo":{}}
 			var previous:Array[Transform3D]=[]
-			var limit:=Definitions.units_that_fit(good,Cargo.Carts.capacity(cart))
+			var limit:=Cargo.Carts.room_for(cart,good)
 			if limit==0: continue
 			for quarter in range(1,mini(4,limit)+1):
 				cart.cargo[good]=mini(limit,roundi(limit*quarter/4.0)) if limit>=4 else quarter
@@ -268,6 +268,8 @@ func check_electrical() -> void:
 				var width:float={"pickup":1.60,"lorry":2.30,"cart":1.30,"wheelbarrow":0.66}[kind]
 				var deck:=Rect2(-width/2,bed.first-bed.spacing/2,width,bed.rows*bed.spacing)
 				if kind=="pickup": deck=Rect2(-0.80,0.36,1.60,2.08)
+				if kind=="lorry" and good=="transformer":
+					deck=Rect2(-1.223,-3.613,2.446,11.639)
 				var cargo:=vehicle.get_node("Cargo")
 				if good=="transformer":
 					expect(cargo.get_child_count()==cart.cargo[good],kind+" one visible transformer per unit")
@@ -284,6 +286,8 @@ func check_electrical() -> void:
 						var t:Transform3D=item.transform*model.transform*part.transform
 						var box:AABB=t*part.get_aabb()
 						var rect:=Rect2(box.position.x,box.position.z,box.size.x,box.size.z)
+						if good=="transformer":
+							expect(t.basis.get_scale().is_equal_approx(Vector3.ONE),kind+" retains full transformer scale")
 						expect(deck.grow(0.001).encloses(rect),kind+" fits "+good)
 						if good=="printed_circuit_board" and part.get_index()>0:
 							var delta:Vector3=part.position-last
@@ -306,7 +310,7 @@ func check_electrical() -> void:
 			if good=="transformer": continue
 			var first_basis:=previous[0].basis
 			expect(previous.any(func(t): return not t.basis.is_equal_approx(first_basis)),kind+" varies "+good+" orientation")
-	for amount in [1,2,3,4,5,6,19,20,12,1]:
+	for amount in [1,2,3,4,5,6,13,14,12,1]:
 		Cargo.update_vehicle(vehicle,{"vehicle_kind":"lorry","cargo":{"transformer":amount}})
 		expect(vehicle.get_node("Cargo").get_child_count()==amount,"Transformer count updates within a fill step")
 	for kind in ["pickup","lorry"]:

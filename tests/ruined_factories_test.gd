@@ -679,7 +679,7 @@ func test_round_trips(id: int, kind: String) -> void:
 	w.frontier[site.surveys].assign(site.stock.keys())
 	expect(not Factory.collect(site,w,args,null,cart).ok,"No remote loading")
 	expect(w.Carts.order(w,cart,Factory.dock(site,cart),true),"Route to factory")
-	var manifest:=preload("res://tests/salvage_manifest.gd").new(site.stock,w.Carts.capacity(cart))
+	var manifest:=preload("res://tests/salvage_manifest.gd").new(site.stock,kind)
 	var trips:=0
 	while Factory.total(w.frontier[site.inventory])>0 and trips<manifest.trips:
 		if not travel(w,cart,site):
