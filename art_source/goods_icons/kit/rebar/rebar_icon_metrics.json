@@ -1,5 +1,5 @@
 {
-  "revision": "rebar_v1",
+  "revision": "rebar_v2",
   "objects": 60,
   "structural_hosts": [
     "shaft",
@@ -64,7 +64,7 @@
     42.00000116875648
   ],
   "validation": [
-    "bbox world 1.23 x 2.56 x 0.34"
+    "bbox world 0.98 x 2.56 x 0.23"
   ],
   "mesh_checks": {
     "shaft": {
@@ -87,11 +87,11 @@
     }
   },
   "frame": {
-    "span": 2.834,
+    "span": 2.644,
     "target": [
       0.016,
       -0.055,
-      0.191
+      0.136
     ]
   }
 }

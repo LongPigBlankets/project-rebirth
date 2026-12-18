@@ -138,6 +138,10 @@ RB_STIPPLE_ON_DARK = {'below_luma': 72, 'rgb': (158, 166, 178), 'strength': 0.62
 RB_GLOSS_SHADE_BELOW = 0.66
 RB_THREE_TONE = (0.66, 0.935)           # three-tone materials: shade below the first value, lit above the second
 RB_PALETTE = {
+    'kraft_shadow':  {'ramp': ((161, 118, 79), (190, 143, 99), (212, 160, 106)), 'gloss': False},
+    'kraft_paper':   {'ramp': ((173, 122, 76), (247, 199, 136), (255, 219, 168)), 'gloss': False},
+    'cement_shade':  {'ramp': ((101, 99, 98), (140, 137, 134), (164, 159, 152)), 'gloss': False},
+    'cement_powder': {'ramp': ((105, 105, 107), (159, 157, 153), (212, 206, 196)), 'gloss': False},
     'egg_pasta':     {'ramp': ((170, 85, 6), (246, 173, 26), (255, 222, 117)), 'gloss': False},
     'rice_white':    {'ramp': ((209, 185, 146), (246, 232, 205), (255, 250, 234)), 'gloss': False},
     'grain_husk':    {'ramp': ((173, 97, 21), (239, 169, 59), (255, 215, 119)), 'gloss': False},

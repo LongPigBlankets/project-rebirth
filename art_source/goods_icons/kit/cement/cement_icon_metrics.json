@@ -1,12 +1,14 @@
 {
-  "revision": "cement_v1",
-  "objects": 108,
+  "revision": "cement_v2",
+  "objects": 556,
   "structural_hosts": [
     "paper_sack",
     "folded_lip",
-    "powder"
+    "powder",
+    "powder.001",
+    "powder.002"
   ],
-  "topology": "Creased kraft valve sack with folded lip beside a spill of grey cement",
+  "topology": "Folded light kraft sack in front of three ridges of grey cement powder",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -30,8 +32,6 @@
       {
         "name": "shadowed_faces",
         "labels": [
-          1,
-          2,
           3
         ],
         "thresholds": [
@@ -56,39 +56,51 @@
   "standard": "rebirth_goods_v11",
   "view": "cement",
   "camera_degrees": [
-    73.99999750577815,
+    75.99999983816295,
     0.0,
-    15.000000417413029
+    0.0
   ],
   "validation": [
-    "bbox world 1.92 x 1.02 x 1.23"
+    "bbox world 1.97 x 1.49 x 1.22"
   ],
   "mesh_checks": {
     "paper_sack": {
-      "vertices": 17474,
-      "faces": 17472,
+      "vertices": 64,
+      "faces": 103,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     },
     "folded_lip": {
-      "vertices": 4418,
-      "faces": 4416,
+      "vertices": 32,
+      "faces": 45,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     },
     "powder": {
-      "vertices": 1226,
-      "faces": 1224,
+      "vertices": 626,
+      "faces": 624,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "powder.001": {
+      "vertices": 626,
+      "faces": 624,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "powder.002": {
+      "vertices": 626,
+      "faces": 624,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 2.178,
+    "span": 2.206,
     "target": [
-      0.132,
-      0.036,
-      0.54
+      0.025,
+      0.417,
+      0.483
     ]
   }
 }
