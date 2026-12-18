@@ -43,8 +43,6 @@ static func truck_spaces(good:String,kind:String,quarter:int,units:int) -> Array
 		if pickup:
 			width=1.50 if z+depth<=1.04 or z>=1.82 else 1.08
 		var x:float=-width/2+(i%columns)*width/columns
-		# Straddle the raised centre of the distant trailer's front deck.
-		if heavy and i<columns: x+=-0.17 if i==0 else 0.17
 		var cell:=Rect2(x,z,width/columns,depth)
 		if pickup and good=="printed_circuit_board":
 			# Keep a little fore/aft stagger without leaving a gap between rows.

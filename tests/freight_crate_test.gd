@@ -288,6 +288,9 @@ func check_electrical() -> void:
 						var rect:=Rect2(box.position.x,box.position.z,box.size.x,box.size.z)
 						if good=="transformer":
 							expect(t.basis.get_scale().is_equal_approx(Vector3.ONE),kind+" retains full transformer scale")
+							if kind=="lorry":
+								var column:float=-0.56 if item.get_index()%2==0 else 0.56
+								expect(is_equal_approx(t.origin.x,column),"All seven transformer rows share the same column centres")
 						expect(deck.grow(0.001).encloses(rect),kind+" fits "+good)
 						if good=="printed_circuit_board" and part.get_index()>0:
 							var delta:Vector3=part.position-last

@@ -127,8 +127,8 @@ new spaces without moving the earlier ones. The four fill steps represent the sh
 of capacity in use, so the number of visible pieces depends on the size of the good.
 Transformers keep their original 1.65 × 0.982 m footprint. One fits lengthwise
 in a pickup. The 11.64 m lorry deck holds two across in seven rows, with 8 mm
-between rows. The front pair sits wider to clear the raised centre of the
-distant trailer mesh.
+between rows. The two columns stay centred 0.56 m either side of the
+trailer centreline at every detail level.
 Electrical components and batteries use the
 shared closed timber crate and its printed posters at all three detail levels.
 Each board is a separate instance with small offsets between layers.
