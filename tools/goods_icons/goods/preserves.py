@@ -109,72 +109,171 @@ def preserve_fish(e, centre, scale, angle, smoked, label):
         'cream','denim_light','denim')
     profile = [(-.71,.012,.008),(-.627,.091,.059),(-.52,.129,.083),(-.39,.139,.09),
                (-.08,.125,.087),(.235,.083,.065),(.453,.031,.029),(.53,.028,.019)]
-    body = e.loft('flank', [[(x,w*cos(i*pi/16),h*sin(i*pi/16))
+    if smoked:
+        profile = [(-.724,.009,.006),(-.695,.048,.037),(-.608,.113,.067),
+                   (-.513,.146,.092),(-.287,.177,.112),(-.082,.154,.098),
+                   (.143,.124,.076),(.371,.05,.039),(.455,.039,.028),(.54,.029,.018)]
+    loft = e.soft_loft if smoked else e.loft
+    body = loft('flank', [[(x,w*cos(i*pi/16),h*sin(i*pi/16))
                       for i in range(32)] for x,w,h in profile],flank,label)
     # Give the upper flank and the spine separate bands of colour.
     body.data.materials.append(e.mat(back))
     body.data.materials.append(e.mat(fin))
     for face in body.data.polygons:
-        if face.center.y > .006:
+        if smoked:
+            x,y,z = face.center
+            edge = y+.067*x+.005*cos(53*x)
+            if edge > .021:
+                face.material_index = 2 if edge > .072 else 1
+        elif face.center.y > .006:
             face.material_index = 2 if face.center.y > .061 else 1
     def fan(name, outline):
         e.loft(name, [[(x,y,z) for x,y in outline] for z in (-.019,.025)],fin,label)
-    fan('fork',[(.42,0),(.682,.122),(.614,0),(.682,-.122)])
-    fan('dorsal', [(-.24,.098),(-.125,.172),(-.005,.108)])
+    if smoked:
+        for side in (-1,1):
+            e.soft_loft('tail',[[(x,side*y+w*cos(a),.021*sin(a))
+                        for a in (i*pi/6 for i in range(12))]
+                        for x,y,w in [(.413,.008,.018),(.49,.01,.037),(.588,.051,.051),
+                                      (.66,.113,.031),(.703,.15,.006)]],fin,label)
+        fan('spine',[(-.313,.142),(-.22,.198),(-.16,.197),(-.066,.17),(.024,.131)])
+        fan('ventral',[(-.18,-.139),(-.128,-.18),(-.032,-.184),(.024,-.159),(-.066,-.127)])
+        for x,y,r in [(-.347,.049,.021),(-.289,.058,.012),(-.24,.041,.017),
+                      (-.21,.071,.009),(-.121,.044,.011),(-.08,.033,.015),
+                      (.049,.025,.009),(.12,.026,.007)]:
+            h = .111-.031*(x+.25)-.15*(x+.25)**2
+            e.oval('fleck',(x,y,h),(r,.62*r,.006),'label_paper',label)
+        e.pipe('operculum',[(-.408+.043*cos(a),.132*sin(a),.109-.04*sin(a)**2)
+               for a in (pi*(i-8)/20 for i in range(17))],.006,fin,label)
+        e.soft_loft('pectoral',[[(x,y+w*cos(a),z+.009*sin(a)) for a in
+                    (i*pi/6 for i in range(12))] for x,y,w,z in
+                    [(-.381,-.044,.005,.11),(-.329,-.061,.032,.115),
+                     (-.248,-.084,.026,.11),(-.169,-.095,.003,.103)]],fin,label)
+    else:
+        fan('fork',[(.42,0),(.682,.122),(.614,0),(.682,-.122)])
+        fan('dorsal', [(-.24,.098),(-.125,.172),(-.005,.108)])
     e.oval('gill',(-.517,0,.049),(.135,.115,.05),flank,label+1)
     e.oval('eye',(-.535,.007,.101),(.046,.046,.014),'enamel_black',label+1)
     e.oval('iris',(-.535,.007,.114),(.028,.028,.006),'cream',label+1)
     e.oval('pupil',(-.539,.007,.119),(.017,.017,.005),'enamel_black',label+1)
     e.pipe('jaw',[(-.704,0,.023),(-.663,-.023,.065),(-.59,-.062,.101)],
            .008,'enamel_black',label+1)
-    e.loft('fin', [[(-.37,-.043,z),(-.29,-.096,z),(-.141,-.077,z)]
-                   for z in (.076,.088)],fin,label)
+    if not smoked:
+        e.loft('fin', [[(-.37,-.043,z),(-.29,-.096,z),(-.141,-.077,z)]
+                       for z in (.076,.088)],fin,label)
     for ob in set(e.k.col.objects)-before:
         ob.data.transform(Matrix.Translation(centre) @ Matrix.Rotation(math.radians(angle),4,'Z')
                           @ Matrix.Scale(scale,4))
 
 
+def smoked_hock(e):
+    # Work perpendicular to the cut, with a common outline for the rind and meat.
+    def section(z, r, lean=False):
+        row = []
+        for j in range(48):
+            a = j*pi/24
+            w = r*(1+.059*cos(3*a+.4)+.027*sin(5*a-z)+.018*cos(8*a+z))
+            if lean:
+                w -= .032+.013*sin(a)+.011*cos(4*a)+.006*sin(13*a)
+            row.append((w*cos(a)-.039*z,.91*w*sin(a)+.037*cos(a),z))
+        return row
+
+    skin = e.soft_loft('smoked_hock',[section(z,r) for z,r in [
+        (-1.05,.057),(-1.034,.091),(-.98,.094),(-.953,.071),(-.89,.094),
+        (-.717,.139),(-.622,.312),(-.51,.401),(-.308,.45),(-.144,.438),
+        (-.044,.423),(-.005,.415),(.002,.402)]],'smoked_skin',1)
+    e.hosts.append(skin.name)
+    e.pipe('tie',section(-.929,.096)+section(-.929,.096)[:2],.012,'canvas_gold',2)
+    # Narrow bands of reflected light follow the curved grain of the skin.
+    for angle,offset in [(2.13,0),(2.45,.078)]:
+        loops = []
+        for z,r,w in [(-.563,.39,.006),(-.504,.415,.045),(-.457,.431,.036),
+                      (-.402,.447,.09),(-.34,.45,.044),(-.285,.455,.074),
+                      (-.213,.454,.023),(-.138,.45,.006)]:
+            a = angle+.09*sin(7*z)
+            t = z+offset
+            v = r-.018*offset
+            loops.append([((v+.005*sin(b))*cos(a+w*cos(b))-.039*t,
+                           .91*(v+.005*sin(b))*sin(a+w*cos(b))+.037*cos(a),t)
+                          for b in (i*pi/6 for i in range(12))])
+        e.soft_loft('smoke_gloss',loops,'terracotta',1)
+    for name,lean,tone,z in [('rind',False,'label_paper',.008),('ham',True,'cured_ham',.015)]:
+        e.soft_loft(name,[section(h,r,lean) for h,r in [
+            (z-.018,.407),(z-.003,.412),(z,.408),(z,.388)]],tone,3)
+
+    # Taper each vein into the lean, widening at the seams between muscles.
+    for path in [
+        [(-.352,-.092,.009),(-.326,-.068,.021),(-.26,-.046,.008),(-.191,-.064,.009),
+         (-.132,-.026,.014),(-.048,.004,.021),(.018,.011,.007),(.107,.009,.011),
+         (.166,.052,.009),(.198,.052,.019),(.284,.091,.006),(.35,.079,.015)],
+        [(-.039,.003,.019),(-.079,.05,.009),(-.101,.109,.008),
+         (-.147,.133,.009),(-.147,.196,.003),(-.203,.255,.001)],
+        [(-.265,-.055,.011),(-.237,.022,.007),(-.233,.076,.007),(-.176,.124,.001)],
+        [(.201,.057,.014),(.191,.114,.007),(.216,.143,.003),(.221,.186,.001)],
+        [(-.175,-.05,.012),(-.134,-.102,.013),(-.12,-.137,.005),(-.098,-.22,.008),
+         (-.048,-.251,.014),(.052,-.281,.012),(.153,-.262,.006),(.25,-.219,.001)]]:
+        loops = []
+        for j,(x,y,r) in enumerate(path):
+            p = Vector(path[max(j-1,0)][:2])
+            q = Vector(path[min(j+1,len(path)-1)][:2])
+            n = (q-p).normalized().orthogonal()
+            loops.append([(x+n.x*r*cos(a),y+n.y*r*cos(a),.017+.005*sin(a))
+                          for a in (k*pi/4 for k in range(8))])
+        e.soft_loft('marbling',loops,'label_paper',3)
+    # Present the cut to the light, preserving a long taper to the tied end.
+    orient = (Matrix.Translation((-.111,.184,.045)) @ Matrix.Rotation(.29,4,'X')
+              @ Matrix.Rotation(.405,4,'Y') @ Matrix.Shear('XY',4,(.154,-.214)))
+    for ob in e.k.col.objects:
+        ob.data.transform(orient)
+
+
+def smoked_links(e):
+    # Bow both links away from the twist. Rotate each ring across the local
+    # tangent, including the open end which points towards the viewer.
+    for hand in (-1,1):
+        label = 5+hand
+        def ring(t, r, a, dz=0):
+            x = .486-.125*t**3+hand*(.07+.112*sin(t*pi)+.088*t**3)-.051*t
+            y = .302-.664*t+(.061*t if hand < 0 else 0)
+            z = .082+.11*t+.087*t**5-(.116*t if hand < 0 else 0)
+            tilt = .94*t**5
+            return (x+r*cos(a),y+r*sin(a)*sin(tilt),z+r*sin(a)*cos(tilt)+dz)
+        profile = [(0,.024),(.04,.047),(.095,.109),(.184,.141),(.33,.153),
+                   (.49,.158),(.65,.157),(.794,.156),(.91,.154)]
+        if hand == 1:
+            profile.extend([(.979,.15),(.998,.145),(1,.142)])
+        else:
+            profile.extend([(.976,.112),(1.012,.058),(1.026,.021)])
+        e.soft_loft('link',[[ring(t,r*(1+.016*sin(5*a+6*t)),a)
+                    for a in (j*pi/16 for j in range(32))] for t,r in profile],'smoked_skin',label)
+        e.soft_loft('glaze',[[ring(t,.155+.004*sin(a),1.97+w*cos(a),.011) for a in
+                    (j*pi/6 for j in range(12))] for t,w in
+                    [(.227,.012),(.33,.143),(.426,.06),(.469,.153),(.538,.073),(.7,.011)]],
+                    'terracotta',label)
+    e.soft_loft('twist',[[(x,y+.023*cos(a),.095+.022*sin(a)) for a in
+                (i*pi/6 for i in range(12))] for x,y in
+                [(.392,.252),(.415,.326),(.448,.364),(.495,.333),(.533,.365),(.554,.306),(.582,.25)]],
+                'terracotta',7)
+    cut = set(e.k.col.objects)
+    e.pin('salami',(0,0,0),.13,.014,'can_red',8,n=64)
+    for x,y,r in [(-.052,.066,.02),(.024,.093,.011),(.064,.039,.014),(.092,-.022,.015),
+                  (-.087,-.026,.012),(-.05,-.061,.021),(.004,.009,.012),(.033,-.075,.017)]:
+        e.oval('fat',(x,y,.008),(r,.78*r,.005),'label_paper',8)
+    for ob in set(e.k.col.objects)-cut:
+        ob.data.transform(Matrix.Translation((.468,-.368,.29)) @ Matrix.Rotation(.631,4,'X'))
+
+
 def build_preserved_meat():
     e = Preserve('preserved_meat', 0, 48)
-    # Smoked ham, tapered at the hock, with a rind and marbled cut end.
-    ham = e.loft('hock', [[(r*cos(i*pi/24),y,.439+r*sin(i*pi/24)) for i in range(48)]
-                for y,r in [(-.35,.394),(-.28,.416),(.063,.43),(.213,.391),
-                            (.334,.29),(.419,.138),(.555,.095)]],'smoked_skin',1)
-    e.hosts.append(ham.name)
-    e.ring('binding',(0,.436,.439),(0,1,0),.119,.14,.04,'canvas_gold',2)
-    e.pin('fat_cap',(0,-.354,.439),.391,.014,'label_paper',3,'Y',48)
-    e.pin('cut',(0,-.365,.434),.338,.011,'cured_ham',3,'Y',48)
-    for path in [[(-.297,.298),(-.155,.375),(-.075,.458),(.102,.456),(.255,.554)],
-                 [(-.075,.458),(-.122,.591),(-.095,.715)],
-                 [(.13,.459),(.183,.36),(.175,.242)]]:
-        e.pipe('marbling',[(x,-.37,z) for x,z in path],.011,'label_paper',3)
-    for y, r in [(-.119,.427),(.098,.428)]:
-        e.ring('butcher_twine',(0,y,.439),(0,1,0),r-.007,r+.007,.018,'canvas_gold',1)
-    e.turn(list(e.k.col.objects),(0,0,0),31)
+    smoked_hock(e)
+    smoked_links(e)
+    preserve_fish(e,(-.214,-.396,.516),.985,-29,True,9)
+    # Pose the whole arrangement on the tilted presentation plane.
     for ob in e.k.col.objects:
-        ob.data.transform(Matrix.Translation((-.25,.250,.525)) @ Matrix.Rotation(-.61,4,'X')
-                          @ Matrix.Translation((0,0,-.439)))
-    links = set(e.k.col.objects)
-    # Two curved links joined by a twist of casing.
-    for side in (-1,1):
-        outline = [(-.493,.144),(-.412,.159),(-.18,.166),(.147,.164),(.334,.146),(.42,.078),(.446,.023)]
-        if side < 0:
-            outline[0] = (-.476,.06)
-        e.loft('sausage', [[(.507+side*(.195-.54*y*y)+r*cos(i*pi/16),y,.184+r*sin(i*pi/16))
-                         for i in range(32)] for y,r in outline],'smoked_skin',4+side)
-        e.pipe('gloss',[(.507+side*(.195-.54*y*y)-.065,y,.334-.05*y*y)
-                        for y in (-.29,-.15,.04,.17)],.011,'terracotta',4+side)
-    e.pipe('tie',[(.421,.425,.18),(.477,.50,.192),(.554,.499,.191),(.595,.43,.18)],
-           .024,'terracotta',6)
-    e.pin('salami',(.571,-.495,.184),.135,.01,'can_red',7,'Y',36)
-    for x,z,r in [(-.045,.053,.021),(.055,.082,.014),(.079,-.025,.023),
-                  (-.067,-.068,.016),(.009,-.064,.021)]:
-        e.oval('fat',(.571+x,-.50,.184+z),(r,.007,r*.91),'label_paper',7)
-    for ob in set(e.k.col.objects)-links:
-        ob.data.transform(Matrix.Translation((0,-.074,.269)) @ Matrix.Rotation(-.24,4,'X')
-                          @ Matrix.Translation((0,0,-.184)))
-    preserve_fish(e,(-.17,-.492,.169),.984,-35,True,8)
-    return e.finish('Cut ham with a fat cap, two cured sausages and a golden smoked fish')
+        ob.data.transform(Matrix.Translation((0,0,1.1)) @ Matrix.Rotation(math.radians(42),4,'X'))
+    info = e.finish('Cut ham with a fat cap, two cured sausages and a golden smoked fish')
+    # Keep the marbling legible on the planar cut, stipple the curved casing.
+    info['stipple']['groups'][0]['labels'].remove(3)
+    return info
 
 
 def build_preserved_fish():

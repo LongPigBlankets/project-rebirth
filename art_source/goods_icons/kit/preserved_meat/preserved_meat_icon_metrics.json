@@ -1,8 +1,8 @@
 {
   "revision": "preserved_meat_v1",
-  "objects": 29,
+  "objects": 45,
   "structural_hosts": [
-    "hock"
+    "smoked_hock"
   ],
   "topology": "Cut ham with a fat cap, two cured sausages and a golden smoked fish",
   "outline": {
@@ -30,12 +30,12 @@
         "labels": [
           1,
           2,
-          3,
-          5,
+          4,
           6,
           7,
           8,
-          9
+          9,
+          10
         ],
         "thresholds": [
           0.65,
@@ -64,22 +64,22 @@
     0.0
   ],
   "validation": [
-    "bbox world 1.60 x 1.68 x 0.99"
+    "bbox world 1.63 x 2.04 x 0.78"
   ],
   "mesh_checks": {
-    "hock": {
-      "vertices": 336,
-      "faces": 290,
+    "smoked_hock": {
+      "vertices": 9602,
+      "faces": 9600,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.8,
+    "span": 1.828,
     "target": [
-      0.053,
-      -0.146,
-      0.431
+      -0.024,
+      -0.111,
+      1.158
     ]
   }
 }

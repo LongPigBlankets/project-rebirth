@@ -1,13 +1,9 @@
 {
   "revision": "flour_v1",
-  "objects": 21,
+  "objects": 23,
   "structural_hosts": [
     "tied_sack",
-    "open_sack",
-    "turned_lip",
-    "milled_flour",
-    "paper_bag",
-    "paper_bag.001"
+    "open_sack"
   ],
   "topology": "Tied burlap, open flour sack and two paper bags with wheat stamp",
   "outline": {
@@ -41,8 +37,7 @@
           6,
           7,
           8,
-          9,
-          10
+          9
         ],
         "thresholds": [
           0.65,
@@ -71,52 +66,28 @@
     0.0
   ],
   "validation": [
-    "bbox world 1.53 x 1.39 x 1.23"
+    "bbox world 1.56 x 1.41 x 1.28"
   ],
   "mesh_checks": {
     "tied_sack": {
-      "vertices": 240,
-      "faces": 202,
+      "vertices": 9602,
+      "faces": 9600,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     },
     "open_sack": {
-      "vertices": 200,
-      "faces": 162,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "turned_lip": {
-      "vertices": 160,
-      "faces": 122,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "milled_flour": {
-      "vertices": 160,
-      "faces": 122,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "paper_bag": {
-      "vertices": 160,
-      "faces": 122,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "paper_bag.001": {
-      "vertices": 160,
-      "faces": 122,
+      "vertices": 5762,
+      "faces": 5760,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.735,
+    "span": 1.75,
     "target": [
-      -0.022,
-      -0.383,
-      0.721
+      0.015,
+      -0.089,
+      0.627
     ]
   }
 }

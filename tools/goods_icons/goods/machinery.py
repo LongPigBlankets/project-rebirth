@@ -9,6 +9,17 @@ class Machine(Electrical):
     def pipe(self, name, points, radius, paint, label):
         return self.part(self.k.sweep(name, points, radius, self.mat(paint), seg=12), label)
 
+    def soft_loft(self, name, loops, paint, label, levels=2):
+        """Round a closed control cage before the kit measures and renders its meshes."""
+        ob = self.loft(name, loops, paint, label)
+        sub = ob.modifiers.new('Rounded profile', 'SUBSURF')
+        sub.levels = levels
+        bpy.context.view_layer.objects.active = ob
+        bpy.ops.object.modifier_apply(modifier=sub.name)
+        for face in ob.data.polygons:
+            face.use_smooth = True
+        return ob
+
     def loft(self, name, loops, paint, label):
         # Build a closed casting from matched outlines in successive planes.
         n = len(loops[0])

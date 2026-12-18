@@ -84,27 +84,95 @@ def build_flour():
     if globals().get('RB_CARGO'):
         e.sack(.144,'denim')
         return e.finish('Brown sewn flour sack with blue mill stripes and wheat stamp')
-    x,y = -.22,.33
-    e.cloth('tied_sack',x,y,[(0,.32,.32,0),(.15,.399,.351,.08),(.73,.36,.33,.057),
-            (.87,.319,.301,.072),(1.04,.097,.087,.21),(1.2,.218,.17,.24)],'jute',1)
-    e.ring('twine',(x,y,1.044),(0,0,1),.078,.127,.049,'canvas_gold',2)
-    for i in (-1,1):
-        e.pipe('end',[(x,-.118+y,1.04),(x+i*.032,y-.236,.964),
-                      (x+i*.044,y-.302,.869)],.014,'canvas_gold',2)
-    x,y = .304,-.155
-    e.cloth('open_sack',x,y,[(0,.381,.315,0),(.039,.415,.336,.11),(.267,.375,.31,.084),
-            (.56,.351,.296,.055),(.703,.374,.337,.046)],'jute',3)
-    e.cloth('turned_lip',x,y,[(.592,.351,.302,.075),(.628,.407,.346,.066),
-            (.73,.406,.345,.08),(.756,.342,.296,.055)],'jute_light',4)
-    e.cloth('milled_flour',x,y,[(.737,.338,.293,.01),(.8,.291,.246,.08),
-            (.929,.091,.09,.21),(.943,.035,.032,.068)],'flour_white',5,.88)
+    # Pinch the corners out at floor level. Let the pleats turn and die away
+    # down the bag, so the folds at the neck don't run down to the feet.
+    def drape(name, x, y, profile, paint, label):
+        loops = []
+        for z,w,d,fold,twist,wave,foot in profile:
+            row = []
+            for i in range(48):
+                a = pi*i/24
+                t = a+twist
+                ripple = .65*cos(7*t)+.42*sin(5*t+1)+.33*cos(11*t-.6)
+                # A few deep, narrow valleys between broad panels of cloth.
+                valley = (.5+.5*sin(6*t+.6*sin(3*t)))**5
+                r = 1+fold*(.86*ripple-1.8*valley)
+                toe = foot*(cos(a)**10)
+                row.append((x+(w*r+toe)*cos(a)+.016*sin(z*7),
+                            y+d*r*sin(a)-toe*.48,
+                            z+wave*(.56*sin(3*a)+.34*cos(7*a)+.24*sin(5*a+.6))))
+            loops.append(row)
+        return e.soft_loft(name,loops,paint,label)
+
+    x,y = -.215,.326
+    tied = drape('tied_sack',x,y,[
+        (.006,.29,.25,.02,0,0,.035),(.028,.369,.328,.056,0,.012,.068),
+        (.129,.38,.36,.103,.16,.024,.025),(.23,.375,.341,.065,.32,.008,0),
+        (.53,.364,.34,.051,.06,.018,0),(.71,.35,.327,.099,-.06,.016,0),
+        (.827,.309,.29,.148,-.16,.011,0),(.94,.205,.211,.19,-.28,.009,0),
+        (1.015,.084,.087,.28,-.32,.008,0),(1.067,.071,.081,.17,-.33,.006,0),
+        (1.128,.169,.13,.29,-.33,.012,0),(1.203,.255,.175,.176,-.35,.076,0),
+        (1.221,.201,.14,.178,-.35,.074,0)],'jute_light',1)
+    e.hosts.append(tied.name)
+    for j in range(2):
+        e.pipe('twine',[(x+.014+.101*cos(a),y+.109*sin(a),1.03+.028*j+.01*sin(a+1))
+                        for a in (pi*i/24 for i in range(50))],.021,'canvas_gold',2)
+    e.oval('knot',(x+.047,y-.117,1.057),(.042,.032,.039),'canvas_gold',2,-.5)
+    for hand in (-1,1):
+        e.pipe('end',[(x+.055+.034*hand*t-.055*t*t,y-.121-.193*t,
+                       1.06-.077*t-.057*t*t) for t in (j/20 for j in range(21))],
+               .015,'canvas_gold',2)
+
+    x,y = .322,-.158
+    open_bag = drape('open_sack',x,y,[
+        (.008,.308,.241,.034,.25,0,.074),(.018,.396,.326,.06,.18,.009,.097),
+        (.085,.39,.34,.143,.05,.032,.038),(.162,.356,.318,.109,-.28,.04,0),
+        (.31,.388,.341,.036,-.5,.01,0),(.48,.374,.308,.074,-.14,.008,0),
+        (.566,.321,.287,.13,.18,.04,0),(.64,.332,.28,.044,.29,.024,0)],'jute',3)
+    e.hosts.append(open_bag.name)
+    # The cuff doubles back inside, with a lower front edge to expose the flour.
+    drape('rolled_cuff',x,y,[
+        (.615,.318,.283,.025,.2,.032,0),(.578,.368,.32,.073,.18,.042,0),
+        (.604,.409,.352,.076,.12,.047,0),(.687,.401,.342,.068,-.03,.034,0),
+        (.726,.404,.348,.061,-.09,.033,0),(.763,.374,.325,.069,-.15,.038,0),
+        (.752,.34,.29,.06,-.15,.033,0),(.718,.323,.277,.065,-.13,.024,0),
+        (.62,.304,.27,.04,-.12,.014,0)],'jute_light',4)
+    drape('milled_flour',x,y,[
+        (.647,.347,.299,.025,.05,.008,0),(.715,.365,.311,.04,.013,.017,0),
+        (.764,.294,.25,.066,.14,.025,0),(.827,.18,.169,.073,.31,.026,0),
+        (.916,.099,.091,.111,.42,.019,0),(.957,.043,.04,.14,.5,.01,0),
+        (.962,.02,.017,.14,.4,.003,0)],'flour_white',5)
     for i in range(2):
-        x,y = -.628+i*.288,-.308-i*.238
-        e.cloth('paper_bag',x,y,[(0,.161,.122,0),(.124,.158,.121,.03),
-                (.49,.122,.074,.048),(.58,.144,.031,0)],'flour_white',6+i,.27)
-        e.block('rolled_top',(x,y-.036,.546),(.295,.08,.072),'label_paper',8+i,.01)
+        before = set(e.k.col.objects)
+        x,y = -.58+i*.298,-.273-i*.262
+        loops = []
+        for z,w,d,tuck in [(.002,.164,.117,.01),(.027,.178,.138,.003),
+                            (.088,.162,.13,.016),(.2,.158,.127,.009),
+                            (.38,.151,.119,.023),(.47,.14,.109,.005),
+                            (.557,.159,.027,.023),(.61,.155,.014,.006)]:
+            row = []
+            for j in range(24):
+                a = pi*j/12
+                row.append((x+w*signed_power(cos(a),.22)+.021*z+.008*sin(13*z+2*a),
+                            y+d*signed_power(sin(a),.26)+tuck*sin(5*a+11*z),
+                            z+min(z,.01)*sin(a*3+z*10)))
+            loops.append(row)
+        e.soft_loft('paper_packet',loops,'flour_white',6+i)
+        e.soft_loft('folded_seal',[[(x+u,y+v,z+.017*u+.006*sin(18*u))
+                     for v,z in [(-.078,.519),(-.033,.616),(.025,.615),(.061,.525),
+                                 (.035,.525),(-.012,.579),(-.057,.515)]]
+                     for u in (-.157,-.154,-.031,.11,.169,.173)],'flour_white',8+i)
         if i:
-            e.wheat_print(x,y-.127,.254,1,'enamel_brown',10)
+            # The wheat is one printed device. Its kernels share the paper's ink mask.
+            def print_at(u,v):
+                return (x+.33*v+u,y-.167+.02*v,.276+v-.33*u)
+            e.pipe('stem',[print_at(0,-.164),print_at(0,.139)],.007,'enamel_brown',7)
+            for hand in (-1,1):
+                for j in range(4):
+                    e.oval('grain',print_at(hand*.027,.046*j-.062),
+                           (.016,.009,.041),'enamel_brown',7,.31+hand*.68)
+            e.oval('awn',print_at(0,.146),(.016,.009,.04),'enamel_brown',7,.33)
+        e.turn(set(e.k.col.objects)-before,(x,y,0),-14 if i else 9)
     return e.finish('Tied burlap, open flour sack and two paper bags with wheat stamp')
 
 
