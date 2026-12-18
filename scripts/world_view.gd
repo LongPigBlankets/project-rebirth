@@ -293,7 +293,7 @@ func _add_ground_goods(pile: Dictionary) -> void:
 		label.text="%s\nG%d × %d"%[Definitions.GOODS[pile.good].name,int(pile.get("grade",1)),int(pile.quantity)]
 		label.pixel_size=0.008
 		label.position.y=0.42
-		if pile.good in CargoVisual.BOXED and pile.quantity>2*CargoVisual.PILE_UNITS:
+		if pile.good in CargoVisual.BOXED and pile.good!="thread" and pile.quantity>2*CargoVisual.Textiles.PACK.get(pile.good,CargoVisual.PILE_UNITS):
 			label.position.y *= 2
 		label.offset.y=72
 	label.modulate = Color("fff0cc")

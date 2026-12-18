@@ -1,9 +1,13 @@
 extends RefCounted
 ## The same cargo travels in settlers' hands, on the ground and in vehicle beds.
 const FreightCrate := preload("res://scripts/freight_crate.gd")
-const BOXED := ["medicine","electrical_components","battery"]
+const Textiles := preload("res://scripts/textile_loads.gd")
+const BOXED := ["thread","clothing","medicine","electrical_components","battery"]
 # Only goods with an authored in-world model belong here. Never infer cargo from a UI texture.
 const MODELS := {
+	"wool": preload("res://assets/goods/props/loose_wool.glb"),
+	"thread": preload("res://assets/goods/props/loose_thread.glb"),
+	"fabric": preload("res://assets/goods/props/loose_fabric.glb"),
 	"hydraulic_equipment": preload("res://assets/goods/props/loose_hydraulic_equipment.glb"),
 	"engine": preload("res://assets/goods/props/loose_engine.glb"),
 	"compressor": preload("res://assets/goods/props/loose_compressor.glb"),
@@ -154,8 +158,8 @@ static func _add_logs(item: Node3D) -> void:
 		log_piece.rotation.z = PI/2
 		item.add_child(log_piece)
 
-static func create(good: String,grade: int = 1,compact: bool = true) -> Node3D:
-	if good in BOXED: return FreightCrate.create(good)
+static func create(good: String,grade: int = 1,compact: bool = true, amount:int = 1) -> Node3D:
+	if good in BOXED and good not in MODELS: return FreightCrate.create(good)
 	var item := Node3D.new()
 	item.name = "LooseCargo"
 	item.set_meta("good",good)
@@ -164,7 +168,9 @@ static func create(good: String,grade: int = 1,compact: bool = true) -> Node3D:
 		if good=="air_gas": scene=Freight.air(grade,0)
 		var model := scene.instantiate() as Node3D
 		# The source slag heap covers an entire pickup bed.
-		if good == "slag": model.scale = Vector3.ONE*0.225
+		if good=="thread": Textiles.fill_thread_box(model,amount)
+		elif good == "slag": model.scale = Vector3.ONE*0.225
+		elif compact and good=="fabric": model.scale *= .5
 		elif compact and good in Machinery.COMPACT: model.scale *= Machinery.COMPACT[good]
 		elif compact and good in Electrical.CARRY: model.scale *= Electrical.CARRY[good]
 		elif good in Freight.SHAPES: model.scale *= Freight.CARRY_SCALE[Freight.SHAPES[good]]
@@ -213,7 +219,32 @@ static func _pack_containers(item: Node3D,seed_value: int,extra: bool = true) ->
 
 ## Loose loads spread across the ground. Boards stack within each load.
 static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void:
-	var count := clampi(ceili(float(amount)/PILE_UNITS),1,PILE_MAX)
+	var count := clampi(ceili(float(amount)/Textiles.PACK.get(good,PILE_UNITS)),1,PILE_MAX)
+	if good=="wool":
+		# Loose balls, with a small irregular gap between windings.
+		var centres:=[Vector2.ZERO,Vector2(.29,-.07),Vector2(-.24,.17),Vector2(-.19,-.18),
+			Vector2(.11,.245),Vector2(.055,-.32),Vector2(.39,.20),Vector2(-.47,-.08),Vector2(-.13,.425)]
+		var turn:=fposmod(parent.position.x*1.31+parent.position.z,TAU)
+		for i in mini(centres.size(),amount):
+			var ball:=create(good,grade,false)
+			var at:Vector2=centres[i].rotated(turn)
+			ball.position=Vector3(at.x,0,at.y)
+			ball.rotation.y=2.4*i+.71+turn
+			parent.add_child(ball)
+		return
+	if good=="thread":
+		for i in count:
+			var box:=create(good,grade,false,amount-i*Textiles.PACK.thread)
+			box.position.x=(i-(count-1)*.5)*.57
+			parent.add_child(box)
+		return
+	if good=="fabric":
+		for i in count:
+			var bolt:=create(good,grade,false)
+			bolt.position.z=(i-(count-1)*.5)*.395
+			bolt.rotation.y=.05*sin(4.0*i+parent.position.x)
+			parent.add_child(bolt)
+		return
 	var top := Vector3(0,FreightCrate.SIZE.y,0) if good in BOXED else Vector3(0,0,0.51)
 	var spots := [Vector3(-0.29,0,0),Vector3(0.29,0,0),top]
 	if good=="leather":
@@ -311,14 +342,22 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 	node.set_meta("last_cargo",cargo.duplicate())
 	var bed: Dictionary = BEDS[kind]
 	var plan := load_plan(cargo,bed.rows*bed.columns,Carts.capacity(cart))
+	var container:=kind=="lorry" and not plan.is_empty() and plan[0] in BOXED and Carts.compatible(cart,plan[0])
+	if container: plan.resize(1)
 	var boards:=int(Inventory.quantity(cargo,"printed_circuit_board"))
 	# Individual machines and boards can change within a quarter-load step.
 	var machinery:=not plan.is_empty() and plan[0] in Machinery.PICKUP
-	var exact_counts:=Vector2i(boards,Carts.count(cart) if machinery else int(Inventory.quantity(cargo,"transformer")))
+	var textile:=not container and not plan.is_empty() and plan[0] in Textiles.PACK
+	var exact_counts:=Vector2i(boards,Carts.count(cart) if machinery or textile else int(Inventory.quantity(cargo,"transformer")))
 	if same_bed and node.get_meta("cargo_plan",[]) == plan and node.get_meta("exact_counts",Vector2i.ZERO)==exact_counts: return
 	node.set_meta("exact_counts",exact_counts)
 	node.set_meta("cargo_plan",plan)
 	var old := node.get_node_or_null("Cargo")
+	if same_bed and old!=null and not plan.is_empty() and plan[0]=="wool" and Carts.compatible(cart,"wool"):
+		var yarn:=old.get_node_or_null("Yarn") as MultiMeshInstance3D
+		if yarn:
+			yarn.multimesh.visible_instance_count=mini(Carts.count(cart),yarn.multimesh.instance_count)
+			return
 	if old != null:
 		node.remove_child(old)
 		old.queue_free()
@@ -326,6 +365,11 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 	var load_root := Node3D.new()
 	load_root.name = "Cargo"
 	node.add_child(load_root)
+	if container:
+		var box:=FreightCrate.container(plan[0])
+		box.position=Vector3(0,bed.floor,2.2065)
+		load_root.add_child(box)
+		return
 	if plan.all(func(id): return id=="leather"):
 		_load_leather(load_root,kind,bed,plan.size())
 		return
@@ -335,11 +379,15 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 		load_root.add_child(heap)
 		return
 	var first := Inventory.good(plan[0])
-	if machinery and Carts.single_good(cart) and plan.all(func(id): return id==first):
-		var units:=mini(int(Inventory.quantity(cargo,first)),Machinery.limit(first,kind))
-		for i in units:
-			var slot:=Machinery.slot(first,kind,i)
-			var item:=create(first,1,false)
+	if (textile or machinery) and Carts.single_good(cart) and Carts.compatible(cart,first):
+		var units:=mini(int(Inventory.quantity(cargo,first)),Carts.deck_limit(cart,first))
+		if first=="wool":
+			Textiles.load_wool(load_root,kind,bed.floor,units,MODELS.wool)
+			return
+		var pack:int=Textiles.PACK.get(first,1)
+		for i in ceili(float(units)/pack):
+			var slot:=Textiles.slot(first,kind,i) if textile else Machinery.slot(first,kind,i)
+			var item:=create(first,1,false,units-i*pack)
 			item.position=Vector3(slot.x,bed.floor,slot.y)
 			item.rotation.y=slot.z
 			load_root.add_child(item)

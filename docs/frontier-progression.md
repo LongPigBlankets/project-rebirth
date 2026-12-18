@@ -127,7 +127,7 @@ settler and choose a specific good, or fill a vehicle from surveyed sections.
 
 The loading lane runs south from tile (91, −3). Send a staffed vehicle via
 the mill inspector to collect motors, compressors, transformers and engines.
-Hauling all 4,000 units takes 82 pickup trips or 18 lorry trips.
+Hauling all 4,000 units takes 84 pickup trips or 19 lorry trips.
 The cloth rolls, drive trays, looms and cable reels disappear in stages.
 Partial quantities, surveys and the cleared state persist when you save.
 
@@ -276,6 +276,9 @@ switching goods. The lorry flatbed fills at 14 transformers (700 weight units).
 Motors, compressors and hydraulic assemblies weigh 10 units each. Engines weigh 20.
 The pickup bed fits six motors, two compressors, two engines or three hydraulic assemblies.
 The lorry fits 85 motors, 32 compressors, 24 engines or 32 hydraulic assemblies.
+A pickup takes 60 clothing sets, 60 kg of thread, 60 kg of fabric or 44 kg of wool.
+A lorry takes 1,000 clothing sets, 1,000 kg of thread, 770 kg of fabric or 494 kg of wool.
+Goods carried in boxes elsewhere travel in one labelled shipping container on a lorry.
 Older loads above these limits can still be unloaded in full.
 Motorised carts can still carry mixed loads. Workers within 12m
 prefer a compatible vehicle waiting at its assigned site over Storage. A full

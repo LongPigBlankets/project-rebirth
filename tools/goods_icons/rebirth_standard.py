@@ -138,6 +138,15 @@ RB_STIPPLE_ON_DARK = {'below_luma': 72, 'rgb': (158, 166, 178), 'strength': 0.62
 RB_GLOSS_SHADE_BELOW = 0.66
 RB_THREE_TONE = (0.66, 0.935)           # three-tone materials: shade below the first value, lit above the second
 RB_PALETTE = {
+    'yarn_teal':     {'ramp': ((23, 59, 75), (60, 111, 125), (128, 174, 172)), 'gloss': False},
+    'yarn_dark':     {'ramp': ((12, 37, 55), (28, 64, 80), (68, 110, 119)), 'gloss': False},
+    'yarn_high':     {'ramp': ((40, 86, 106), (99, 153, 155), (199, 214, 186)), 'gloss': False},
+    'thread_red':    {'ramp': ((123, 40, 43), (191, 64, 54), (235, 117, 89)), 'gloss': False},
+    'denim':         {'ramp': ((24, 51, 87), (56, 88, 136), (103, 143, 183)), 'gloss': False},
+    'denim_light':   {'ramp': ((48, 75, 119), (111, 148, 186), (242, 220, 179)), 'gloss': False},
+    'denim_dark':    {'ramp': ((10, 28, 55), (17, 38, 70), (30, 53, 94)), 'gloss': False},
+    'canvas_ochre':  {'ramp': ((151, 81, 40), (216, 145, 58), (248, 186, 93)), 'gloss': False},
+    'canvas_gold':   {'ramp': ((185, 107, 48), (240, 165, 65), (255, 208, 119)), 'gloss': False},
     'enamel_black': {'ramp': ((14, 21, 33), (22, 30, 44), (66, 76, 94)), 'gloss': True},
     'steel':        {'ramp': ((112, 122, 138), (158, 168, 182), (214, 220, 226)), 'gloss': True},
     'steel_dark':   {'ramp': ((50, 58, 74), (76, 86, 104), (134, 144, 160)), 'gloss': True},

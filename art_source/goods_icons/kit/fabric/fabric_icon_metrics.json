@@ -1,0 +1,82 @@
+{
+  "revision": "fabric_v1",
+  "objects": 11,
+  "structural_hosts": [
+    "bolt"
+  ],
+  "topology": "Blue fabric bolt with a wound end and folded selvedges",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          5,
+          6,
+          7
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "fabric",
+  "camera_degrees": [
+    66.00000183661733,
+    0.0,
+    42.00000116875648
+  ],
+  "validation": [
+    "bbox world 0.96 x 0.92 x 1.03"
+  ],
+  "mesh_checks": {
+    "bolt": {
+      "vertices": 128,
+      "faces": 66,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.476,
+    "target": [
+      0.016,
+      -0.106,
+      0.498
+    ]
+  }
+}

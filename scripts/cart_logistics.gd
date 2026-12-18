@@ -1,5 +1,6 @@
 extends RefCounted
 ## A cart keeps its cargo and assignment while its linked driver meets needs.
+const Textiles := preload("res://scripts/textile_loads.gd")
 const Machinery := preload("res://scripts/machinery_loads.gd")
 const Inventory := preload("res://scripts/graded_inventory.gd")
 # Full-size transformers stand upright in a single layer on the flatbed.
@@ -29,23 +30,27 @@ static func weight(cart: Dictionary) -> float:
 		total+=int(DataSchema.number(cargo[token]))*Definitions.unit_weight(Inventory.good(token))
 	return total
 
+static func deck_limit(cart:Dictionary,good:String) -> int:
+	if not single_good(cart): return -1
+	if good=="transformer" and cart.vehicle_kind=="lorry": return TRANSFORMER_LIMIT
+	if good in Machinery.PICKUP: return Machinery.limit(good,cart.vehicle_kind)
+	if good in Textiles.PACK: return Textiles.limit(good,cart.vehicle_kind)
+	return -1
+
 static func room_for(cart: Dictionary,good: String) -> int:
 	if cart.is_empty() or cart.get("broken",false) or not compatible(cart,good): return 0
 	var room:=Definitions.units_that_fit(good,capacity(cart)-weight(cart))
-	if good=="transformer" and cart.get("vehicle_kind")=="lorry":
-		room=mini(room,maxi(0,TRANSFORMER_LIMIT-count(cart)))
-	elif good in Machinery.PICKUP and single_good(cart):
-		room=mini(room,maxi(0,Machinery.limit(good,cart.vehicle_kind)-count(cart)))
-	return room
+	var limit:=deck_limit(cart,good)
+	return room if limit<0 else mini(room,maxi(0,limit-count(cart)))
 
 static func deck_full(cart: Dictionary) -> bool:
 	if not single_good(cart): return false
 	for token in cart.cargo:
 		if cart.cargo[token]<=0: continue
 		var good:=Inventory.good(token)
-		if good in Machinery.PICKUP:
-			return Inventory.quantity(cart.cargo,good)>=Machinery.limit(good,cart.vehicle_kind)
-	return cart.vehicle_kind=="lorry" and Inventory.quantity(cart.cargo,"transformer")>=TRANSFORMER_LIMIT
+		var limit:=deck_limit(cart,good)
+		if limit>=0 and Inventory.quantity(cart.cargo,good)>=limit: return true
+	return false
 
 static func full(cart: Dictionary) -> bool:
 	# A single-good truck can run out of deck space or lack room for another

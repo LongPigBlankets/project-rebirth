@@ -3,6 +3,7 @@ extends RefCounted
 ## with their inventory icon printed flat on its sides and lid. Used wherever the good is
 ## moved or set down: on vehicles, in a settler's hands and in piles on the ground.
 
+const CONTAINER := preload("res://assets/goods/props/freight_container.glb")
 const Icons := preload("res://scripts/good_icons.gd")
 const LODS := [
 	preload("res://assets/goods/props/freight_crate_lod0.glb"),
@@ -89,3 +90,24 @@ static func create(good: String) -> Node3D:
 		part.visibility_range_end = RANGES[level].y
 		crate.add_child(part)
 	return crate
+
+## One full-length container per boxed lorry load. Share the same printed art
+## on both flanks and the roof so the good is legible from a high camera.
+static func container(good:String) -> Node3D:
+	var body:=CONTAINER.instantiate() as Node3D
+	body.name="FreightContainer"
+	body.set_meta("good",good)
+	var sign:=QuadMesh.new()
+	sign.size=Vector2(1.5,1.5)
+	sign.material=material(good)
+	for side in [-1,0,1]:
+		var panel:=MeshInstance3D.new()
+		panel.mesh=sign
+		if side==0:
+			panel.position.y=2.379
+			panel.rotation.x=-PI/2
+		else:
+			panel.position=Vector3(side*1.2,1.204,0)
+			panel.rotation.y=side*PI/2
+		body.add_child(panel)
+	return body

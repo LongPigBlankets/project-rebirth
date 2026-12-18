@@ -38,6 +38,7 @@ func run() -> void:
 	check_containers()
 	check_electrical()
 	check_machinery()
+	check_textiles()
 	check_leather()
 	for good in ["bottles","blunt_weapons"]+Cargo.Electrical.GROUND.keys():
 		var ground:=Node3D.new()
@@ -80,7 +81,7 @@ func run() -> void:
 	check_bed("pickup",8,Rect2(-0.55,0.36,1.10,2.08),0.832)
 	check_bed("lorry",88,Rect2(-1.15,-3.63,2.30,11.58),1.49)
 	check_bed("cart",4,Rect2(-0.65,-0.15,1.30,1.30),1.275)
-	for good in ["medicine","electrical_components","battery"]:
+	for good in ["medicine","electrical_components","battery","clothing"]:
 		var held:=Cargo.create(good)
 		check_label(held,good)
 		held.free()
@@ -90,6 +91,7 @@ func run() -> void:
 		check_label(pile.get_child(2),good)
 		pile.free()
 		for kind in Cargo.BEDS:
+			if kind=="lorry": continue
 			var carrier:=Node3D.new()
 			Cargo.update_vehicle(carrier,{"vehicle_kind":kind,"cargo":{good:1}})
 			check_label(carrier.get_node("Cargo").get_child(0),good)
@@ -236,6 +238,70 @@ func check_freight() -> void:
 		for i in bottles.size():
 			expect(bottles[i].scene_file_path==Cargo.Freight.air(grade,i).resource_path,"Air gas grade %d"%grade)
 	gas.free()
+
+func check_textiles() -> void:
+	for good in ["clothing","thread","medicine","electrical_components","battery"]:
+		var truck:=Node3D.new()
+		var cart:={"vehicle_kind":"lorry","cargo":{}}
+		expect(Cargo.Carts.load_cargo(cart,good,1)==1,"First boxed unit")
+		Cargo.update_vehicle(truck,cart)
+		var load_root:=truck.get_node("Cargo")
+		var box:Node3D=load_root.get_child(0)
+		expect(load_root.get_child_count()==1 and box.scene_file_path==Crate.CONTAINER.resource_path,"One long container for "+good)
+		var posters:=0
+		for part in box.get_children():
+			if part is MeshInstance3D and part.mesh is QuadMesh and part.mesh.material==Crate.material(good):
+				posters+=1
+		expect(posters==3,good+" printed on both sides and roof")
+		expect(Cargo.Carts.load_cargo(cart,good+"@2",1000)==999,good+" lorry uses full payload across grades")
+		Cargo.update_vehicle(truck,cart)
+		expect(truck.get_node("Cargo")==load_root,"Same container as load increases")
+		cart.cargo.clear()
+		Cargo.update_vehicle(truck,cart)
+		expect(not truck.has_node("Cargo"),"Unload container")
+		truck.free()
+
+	var limits:={"clothing":[60,1000],"thread":[60,1000],"fabric":[60,770],"wool":[44,494]}
+	for good in limits:
+		for kind in ["pickup","lorry"]:
+			if kind=="lorry" and good in Cargo.BOXED: continue
+			var vehicle:=Node3D.new()
+			var cart:={"vehicle_kind":kind,"cargo":{}}
+			var limit:int=limits[good][0 if kind=="pickup" else 1]
+			expect(Cargo.Carts.load_cargo(cart,good,7)==7,"Partial load of "+good)
+			Cargo.update_vehicle(vehicle,cart)
+			if good=="wool":
+				expect(vehicle.get_node("Cargo/Yarn").multimesh.visible_instance_count==7,"Seven loose balls for 7 kg")
+			if good=="thread":
+				var boxes:=vehicle.get_node("Cargo")
+				expect(boxes.get_child_count()==2,"Seventh spool opens second box")
+				expect(boxes.get_child(0).get_child(0).get_child_count()==7 and boxes.get_child(1).get_child(0).get_child_count()==2,"Six spools and one spool")
+			expect(Cargo.Carts.load_cargo(cart,good+"@2",1001)==limit-7,kind+" fills "+good)
+			expect(Cargo.Carts.full(cart) and Cargo.Carts.room_for(cart,good)==0,"No overfill")
+			Cargo.update_vehicle(vehicle,cart)
+			var bed:=vehicle.get_node("Cargo")
+			var deck:=Rect2(-.804,.329,1.608,2.135) if kind=="pickup" else Rect2(-1.223,-3.613,2.446,11.639)
+			if good=="wool":
+				var batch:MultiMesh=bed.get_child(0).multimesh
+				var poses:=Cargo.Textiles.wool_poses(kind,Cargo.BEDS[kind].floor)
+				expect(batch.visible_instance_count==limit and poses.size()==limit,kind+" one ball per kg")
+				for i in limit:
+					# The headless renderer does not retain the GPU instance buffer.
+					var t:=poses[i] if DisplayServer.get_name()=="headless" else batch.get_instance_transform(i)
+					expect(t.basis.get_scale().is_equal_approx(Vector3.ONE) and deck.has_point(Vector2(t.origin.x,t.origin.z)),kind+" full-size yarn")
+			else:
+				expect(bed.get_child_count()==limit/Cargo.Textiles.PACK[good],kind+" package count")
+				var occupied:Array[Rect2]=[]
+				for item in bed.get_children():
+					var mesh:MeshInstance3D=item.find_children("*","MeshInstance3D",true,false)[0]
+					var t:Transform3D=item.transform*mesh.transform
+					if good!="clothing": t=item.transform*item.get_child(0).transform*mesh.transform
+					var bounds:=t*mesh.get_aabb()
+					var area:=Rect2(bounds.position.x,bounds.position.z,bounds.size.x,bounds.size.z)
+					expect(t.basis.get_scale().is_equal_approx(Vector3.ONE) and deck.encloses(area),kind+" full-size "+good+" on bed")
+					for other in occupied: expect(not area.intersects(other),good+" clear of neighbours")
+					occupied.append(area)
+			vehicle.free()
 
 func check_machinery() -> void:
 	# Expected pickup/lorry capacities and full-size footprint in metres.

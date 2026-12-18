@@ -48,8 +48,8 @@ marks), then rendered by the standard.
 The game uses `scripts/good_icons.gd` to load and cache installed icons. Missing icons use
 vector silhouettes. In the world, `scripts/cargo_visual.gd` selects the same model for settlers,
 dropped piles and vehicle beds. Metal Scrap, Wood, Small Containers, Blunt Weapons, Leather and Plastic
-travel loose. Medicine, Electrical Components and Battery use the timber freight crate with each good’s icon
-printed on the sides and lid by `scripts/freight_crate.gd`.
+travel loose. Clothing, Medicine, Electrical Components and Battery use the timber freight crate with each good’s icon
+printed on the sides and lid by `scripts/freight_crate.gd`. Thread travels in an open box. Lorries use a single shipping container for each of these goods.
 
 The Metal Scrap prop uses the approved v3 spanner, torn bar and copper wires from the
 `tripo-studio-mcp-setup-a9c1ff` checkout. The packed scene and palette live in
@@ -156,6 +156,35 @@ blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/exp
 Install each 512 px PNG in `assets/goods/`. Copy the scene, `_super.png` and `_metrics.json`
 to the kit folder as `<good>.blend`, `<good>_2048.png` and `<good>_icon_metrics.json`.
 Run `godot --headless --import`, then run the freight crate and installed icon tests.
+
+### Textiles and boxed lorry loads
+
+The Blender builders live in `tools/goods_icons/goods/textiles.py`. Rebuild all four icons
+using the electrical steps above with `set -- clothing fabric thread wool`. Omit clothing
+from the loose export command because it uses the shared closed freight crate. Thread
+has a dedicated open box and spool. The first spool in the GLB sets the position and
+spacing of a 3 × 2 arrangement. Partial boxes show the number of spools loaded.
+
+| Good | Packing assumption | Pickup | Lorry |
+| --- | --- | --- | --- |
+| Clothing | 6 sets per crate | 10 crates | 1,000 sets |
+| Fabric | 10 kg per 1.04 m bolt | 6 bolts | 77 bolts |
+| Thread | 6 spools of 1 kg per box | 10 boxes | 1,000 kg |
+| Wool | 1 kg per 24.5 cm yarn ball | 44 balls | 494 balls |
+
+The pickup uses rows of 3, 2, 2 and 3 boxes to clear the wheel arches.
+The lorry holds seven bolts across in eleven rows. Loose yarn uses alternating rows
+of ten and nine on the lorry. `scripts/textile_loads.gd` defines these single-layer
+limits and sends the yarn positions to one MultiMesh per truck. Inventory and
+salvage quantities retain their catalogue units.
+
+The lorry displays one 11.48 m corrugated shipping container for any nonempty load of a
+good in `CargoVisual.BOXED`. Its payload limit stays at 1,000 weight units. A shared
+poster on the roof and each long side identifies the contents. Other pallets and loose
+goods keep their individual layouts. Rebuild the container with
+`blender -b --factory-startup --python tools/blender/freight_container.py -- OUTPUT_DIR`.
+Install the scene under `art_source/goods_icons/kit/loose/` and the GLB in
+`assets/goods/props/`, then run the headless import and freight tests above.
 
 ### Industrial machinery
 

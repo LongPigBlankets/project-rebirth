@@ -33,7 +33,8 @@ ELECTRICAL = {'chips': .145, 'printed_circuit_board': .265, 'electrical_componen
               'transformer': 1.65}
 # Oversize salvage, keyed separately from the compact handheld exports.
 MACHINERY = {'compressor': 1.162, 'engine': 1.12, 'hydraulic_equipment': 1.20}
-WORLD_SIZES = {**ELECTRICAL, **MACHINERY}
+TEXTILES = {'fabric': 1.04, 'thread': .54, 'wool': .245}
+WORLD_SIZES = {**ELECTRICAL, **MACHINERY, **TEXTILES}
 BOTTLES = ['diesel', 'bottled_water', 'milk', 'vinegar', 'vegetable_oil', 'carbonated_beverage',
            'beer', 'wine', 'ultrapure_water', 'kerosene', 'solvent']
 
@@ -83,6 +84,19 @@ def build_part(good):
                 colors[0] = rgb('208d60')
             elif obj.name.startswith('trace'):
                 colors[0] = rgb('c7e876')
+        elif good == 'wool':
+            # Keep the crossed strands readable in shadow and on the truck bed.
+            if obj.name.startswith(('yarn.', 'yarn_0')) or obj.name == 'yarn':
+                colors[0] = rgb('628d94')
+            elif obj.name.startswith('wrap'):
+                colors[0] = rgb('50838d')
+            elif obj.name.startswith('cross'):
+                colors[0] = rgb('88b4ad')
+        elif good == 'fabric':
+            if obj.name.startswith(('bolt','roll_end')):
+                colors[0] = rgb('527aa1')
+            elif obj.name.startswith('winding'):
+                colors[0] = rgb('263d5c')
         elif good == 'motor':
             # Keep the narrow green ribs legible in the shadow of the cab.
             if obj.name.startswith(('stator','bracket')):
@@ -227,7 +241,7 @@ def export(good,objects):
         bottle = [o for o in objects if o not in tub]
         parts = {'Bottle': join_piece(bottle), 'Tub': join_piece(tub)}
     else:
-        parts = {good: join_piece(objects)}
+        parts = {good: join_piece(objects, 1250 if good=='wool' else 3000)}
     bounds = [(Vector(obj.bound_box[0]),Vector(obj.bound_box[6])) for obj in parts.values()]
     lo = Vector(min(a[i] for a,b in bounds) for i in range(3))
     hi = Vector(max(b[i] for a,b in bounds) for i in range(3))
