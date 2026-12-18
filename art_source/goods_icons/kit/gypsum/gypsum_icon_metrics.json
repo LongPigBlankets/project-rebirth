@@ -1,10 +1,10 @@
 {
-  "revision": "gypsum_v1",
+  "revision": "gypsum_v2",
   "objects": 16,
   "structural_hosts": [
     "selenite"
   ],
-  "topology": "Pale gypsum with chipped ends and long cleavage planes",
+  "topology": "Pearly gypsum with a split end and flaking cleavage planes",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0042,
-    "spacing_fraction": 0.022,
-    "strength": 0.6,
+    "dot_radius_fraction": 0.0024,
+    "spacing_fraction": 0.013,
+    "strength": 0.24,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -50,27 +50,27 @@
   "standard": "rebirth_goods_v11",
   "view": "gypsum",
   "camera_degrees": [
-    71.00000083739013,
+    69.99999967119774,
     0.0,
-    -31.999999752116263
+    -36.00000100179127
   ],
   "validation": [
-    "bbox world 2.27 x 0.71 x 0.56"
+    "bbox world 2.28 x 0.73 x 0.58"
   ],
   "mesh_checks": {
     "selenite": {
-      "vertices": 63,
-      "faces": 56,
+      "vertices": 81,
+      "faces": 74,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 2.369,
+    "span": 2.149,
     "target": [
-      -0.076,
-      -0.199,
-      0.337
+      -0.021,
+      -0.173,
+      0.357
     ]
   }
 }

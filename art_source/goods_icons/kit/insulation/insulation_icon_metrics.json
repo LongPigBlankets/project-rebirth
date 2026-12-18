@@ -1,11 +1,11 @@
 {
-  "revision": "insulation_v1",
-  "objects": 107,
+  "revision": "insulation_v2",
+  "objects": 382,
   "structural_hosts": [
     "batt",
     "foam"
   ],
-  "topology": "Golden mineral wool with a white expanded foam board",
+  "topology": "Mineral wool locks and a cut expanded foam board",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -22,13 +22,16 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0042,
-    "spacing_fraction": 0.022,
-    "strength": 0.6,
+    "dot_radius_fraction": 0.0024,
+    "spacing_fraction": 0.013,
+    "strength": 0.24,
     "groups": [
       {
         "name": "shadowed_faces",
-        "labels": [],
+        "labels": [
+          1,
+          2
+        ],
         "thresholds": [
           0.65,
           0.53,
@@ -56,7 +59,7 @@
     33.000000918308665
   ],
   "validation": [
-    "bbox world 1.68 x 1.93 x 0.43"
+    "bbox world 1.68 x 1.93 x 0.45"
   ],
   "mesh_checks": {
     "batt": {
@@ -73,11 +76,11 @@
     }
   },
   "frame": {
-    "span": 2.313,
+    "span": 2.31,
     "target": [
-      0.032,
-      -0.215,
-      0.282
+      -0.014,
+      -0.142,
+      0.235
     ]
   }
 }

@@ -1,12 +1,13 @@
 {
-  "revision": "sand_v1",
-  "objects": 293,
+  "revision": "sand_v2",
+  "objects": 926,
   "structural_hosts": [
     "sand",
+    "sand.001",
     "sack",
-    "sand.001"
+    "sand.002"
   ],
-  "topology": "Fine sand and an open sack with a rolled cuff",
+  "topology": "Fine sand with slipped faces and a folded canvas sack",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -23,13 +24,17 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0042,
-    "spacing_fraction": 0.022,
-    "strength": 0.6,
+    "dot_radius_fraction": 0.0024,
+    "spacing_fraction": 0.013,
+    "strength": 0.24,
     "groups": [
       {
         "name": "shadowed_faces",
-        "labels": [],
+        "labels": [
+          1,
+          2,
+          3
+        ],
         "thresholds": [
           0.65,
           0.53,
@@ -57,34 +62,40 @@
     7.000000052497138
   ],
   "validation": [
-    "bbox world 2.42 x 2.11 x 1.00"
+    "bbox world 2.59 x 2.03 x 1.12"
   ],
   "mesh_checks": {
     "sand": {
-      "vertices": 576,
-      "faces": 530,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "sack": {
-      "vertices": 360,
-      "faces": 322,
+      "vertices": 672,
+      "faces": 618,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     },
     "sand.001": {
-      "vertices": 576,
-      "faces": 530,
+      "vertices": 672,
+      "faces": 618,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "sack": {
+      "vertices": 440,
+      "faces": 402,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "sand.002": {
+      "vertices": 672,
+      "faces": 618,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 2.638,
+    "span": 2.807,
     "target": [
-      -0.067,
-      -0.321,
-      0.483
+      -0.118,
+      -0.326,
+      0.534
     ]
   }
 }
