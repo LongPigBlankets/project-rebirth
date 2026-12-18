@@ -9,7 +9,7 @@ const SITE := {
 	"titles":{"preserves":"Preserves","pantry":"Pantry shelves"},
 	"stock":{
 		"preserves":{"preserved_fruit":24,"preserved_vegetables":16},
-		"pantry":{"sugar":24,"tea_and_coffee":12,"bottles":24}
+		"pantry":{"sugar":24,"tea_and_coffee":12,"bottles":24,"bread":10}
 	},
 	"inventory":"grocery_stock", "surveys":"grocery_surveyed"
 }

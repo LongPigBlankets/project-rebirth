@@ -196,9 +196,13 @@ as the corresponding sections empty.
 
 | Store | Survey tiles | Contents | Cargo units |
 | --- | --- | --- | ---: |
-| Neighbourhood grocery, 12 × 10 m | (83, 63), (86, 63) | Preserved fruit and vegetables, sugar, tea and coffee, small containers | 100 |
-| Supermarket, 26 × 18 m | (66, 86), (71, 86), (74, 86) | Preserved meat and fish, cleaning products, toiletries, rice, flour | 300 |
-| Hypermarket, 48 × 32 m | (40, 28), (51, 28), (54, 28), (58, 28) | Grains, vegetable oil, bottled water, clothing, bandages, batteries, piping, electrical components, compressors and motors | 800 |
+| Neighbourhood grocery, 12 × 10 m | (83, 63), (86, 63) | Preserved fruit and vegetables, sugar, tea and coffee, small containers, bread | 110 |
+| Supermarket, 26 × 18 m | (66, 86), (71, 86), (74, 86) | Preserved meat and fish, cooked food, cleaning products, toiletries, rice, flour | 320 |
+| Hypermarket, 48 × 32 m | (40, 28), (51, 28), (54, 28), (58, 28) | Grains, vegetable oil, cooked rice, bottled water, clothing, bandages, batteries, piping, electrical components, compressors and motors | 830 |
+
+Survey **Pantry shelves** for 10 kg of Bread, **Tinned food** for 20 kg of
+Cooked Food and **Bulk food** for 30 kg of Cooked Rice. All three travel as
+palletised goods in labelled crates on pickups and a single container on lorries.
 
 The original and heavily damaged ruins share their remaining goods. Shelled
 foundations contain only bricks, up to 44, 90 and 160 respectively. Clearing

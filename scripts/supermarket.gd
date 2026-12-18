@@ -8,7 +8,7 @@ const SITE := {
 	"doors":{"tins":2,"household":7,"dry_goods":10},
 	"titles":{"tins":"Tinned food","household":"Household supplies","dry_goods":"Dry groceries"},
 	"stock":{
-		"tins":{"preserved_meat":48,"preserved_fish":42},
+		"tins":{"preserved_meat":48,"preserved_fish":42,"cooked_food":20},
 		"household":{"cleaning_products":60,"toiletries":40},
 		"dry_goods":{"rice":72,"flour":38}
 	},

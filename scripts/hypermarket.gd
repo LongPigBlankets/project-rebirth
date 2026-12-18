@@ -8,7 +8,7 @@ const SITE := {
 	"doors":{"bulk":4,"drinks":15,"essentials":18,"receiving":22},
 	"titles":{"bulk":"Bulk food","drinks":"Beverages","essentials":"General merchandise","receiving":"Receiving dock"},
 	"stock":{
-		"bulk":{"grains":180,"vegetable_oil":60},
+		"bulk":{"grains":180,"vegetable_oil":60,"cooked_rice":30},
 		"drinks":{"bottled_water":200},
 		"essentials":{"clothing":80,"bandage":60,"battery":40},
 		"receiving":{"piping":80,"electrical_components":90,"compressor":6,"motor":4}

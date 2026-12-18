@@ -2,7 +2,7 @@ extends SceneTree
 ## Run headless for gameplay or with a renderer for the live salvage sequence.
 const Factory := preload("res://scripts/factory_salvage.gd")
 const Frontier := preload("res://scripts/frontier.gd")
-const TOTALS := [2000,4000,5000,8000,16000,20000,2000,4000,8000,200,400,320,100,300,800]
+const TOTALS := [2000,4000,5000,8000,16000,20000,2000,4000,8000,200,400,320,110,320,830]
 const TOWERS := [Frontier.Apartment.TOWER_ID,Frontier.Apartment.GARDEN_ID]
 const SAVE := "res://test-results/factories-test.json"
 var checks := 0

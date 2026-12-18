@@ -355,6 +355,7 @@ func check_boxed_foods() -> void:
 		"bread","cooked_food","cooked_rice"]:
 		var pickup:=Node3D.new()
 		var cart:={"vehicle_kind":"pickup","cargo":{}}
+		expect(Definitions.GOODS[good].transport_class=="palletized",good+" is palletised freight")
 		expect(good in Cargo.BOXED and Cargo.supports(good),good+" registered as boxed cargo")
 		for amount in [1,30,45,60]:
 			var token:String=good if amount==1 else good+"@2"
