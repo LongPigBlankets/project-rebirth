@@ -88,12 +88,12 @@ Work in groups of five. Compare each revision against its saved illustration at 
 | 3 · installed | Platinum Catalyst, Vanadium Catalyst, Ziegler–Natta Catalyst, Munitions, Optics |
 | 4 · installed | Drill (stepped cone), Industrial Robots, Agri-Forestry Robots, Agricultural Equipment, Military Vehicles |
 | 5 · installed | Pickup Truck (metallic blue icon, playable model retained), Lorry (playable model), Flying Vehicles, Ship (broadside), Car |
-| 6 | Motorised Cart (original G1 model and icon installed), Wheelbarrow (industrial pattern), Berries (strawberry, raspberry, blueberry), Mushrooms (paired edible mushrooms installed), Fish (one large river fish) |
+| 6 | Motorised Cart (original G1 model and icon installed), Wheelbarrow (industrial model installed), Berries (three-fruit icon installed), Mushrooms (paired edible mushrooms installed), Fish (one large river fish) |
 | 7 | Cooked Meat (detail), Hides (softer edges), Iron (ingot sprite installed), Pig Iron (merged into G1), Broken Tools (icon and loose model installed) |
 
 Group 1 was checked against each reference at 60 px. The bottles now show an amber or pale yellow fill line. The painkillers show a bent arm with a tapered wrist, curled fingers and three red pain arcs above a caplet and two scored tablets. The bandage roll faces left with two plasters in front. The Thermoset Plastics icon groups the helmet, rotary phone and terminal housing together. The front flange was removed to let the remaining objects fill the square. All five retain the labelled crates and containers checked in Godot.
 
-The [G1 cart source](../../art_source/motorised_cart/motorised_cart_g1.blend) was recovered from the `mine-module-pr-series` checkout. The cart and lorry use the playable scenes when parked. The motorised cart icon follows the recovered chassis. Four crates fit inside the cargo trunk at full load. Five revisions remain.
+The [G1 cart source](../../art_source/motorised_cart/motorised_cart_g1.blend) was recovered from the `mine-module-pr-series` checkout. The cart and lorry use the playable scenes when parked. The motorised cart icon follows the recovered chassis. Four crates fit inside the cargo trunk at full load. The three outstanding revisions are Fish, Cooked Meat and Hides.
 
 The [approved concept sheet](../../art_source/goods_icons/ai/mushrooms_and_broken_tools.png) shows Mushrooms on the left and Broken Tools on the right. The [mushroom scene](../../tools/goods_icons/goods/foraging.py) pairs a chestnut cap with a smaller tilted golden cap and visible gills. The [tool scene](../../tools/goods_icons/goods/workstock.py) keeps the snapped claw hammer from the concept and replaces the spanner with a bent flat-head screwdriver with a red grip. The screwdriver runs alongside the handle in the icon. At 60 px the closest wooden splinters are about 8.3 px apart, up from 5.6 px in the crossed layout. Loose cargo keeps the crossed arrangement. All four revisions have 1.5–2 px margins at 60 px.
 
@@ -154,6 +154,13 @@ The [vehicle builders](../../tools/goods_icons/goods/fleet.py) supply the invent
 | [Flying Vehicles](../../art_source/goods_icons/ai/flying_vehicles.png) | The cream wing clears the dark cabin. The red cowling, stripe, landing struts and cream spinner follow the illustration. The 10.1 m span model rests on its main wheels and tailwheel. |
 | [Ship](../../art_source/goods_icons/ai/ship.png) | The bow points left and the view is directly broadside. Three separated container bays sit above the navy hull and red waterline. The 62 m model adds ribbed boxes, bridge glazing, mooring posts and a striped funnel. |
 | [Car](../../art_source/goods_icons/ai/car.png) | Rounded roof shoulders, wider reflections, quarter windows and a curved front bumper bring the red saloon closer to the reference. The icon is slightly taller than the 4.42 m parked model. |
+
+## Industrial wheelbarrow and berries
+
+The [approved illustrations](reviews/wheelbarrow-and-berries.md) were compared with the Blender renders at large size and 60 px. The wheelbarrow has 1.76 px horizontal and 1.52 px vertical margins. Berries has 1.52 px on all four sides.
+
+- The [wheelbarrow](../../tools/goods_icons/goods/fleet.py) has an open galvanised tub, a rolled rim, twin black grips, a red tubular frame and one treaded tyre. The inventory pose raises the handles for clarity. The parked and pushed versions share [one model](../../assets/goods/props/loose_wheelbarrow.glb) with separate axle and leg pivots. The in-game capture shows a settler at the grips with six units of wood.
+- The [berry icon](../../tools/goods_icons/goods/foraging.py) groups a seeded strawberry, a raspberry with individual lobes and a blueberry with a five-pointed calyx. The mockup’s three fruits remain one inventory good. Ground crates, pickup crates and lorry containers use the same label. Both vehicles were checked at four load levels.
 
 ## Blender coverage
 

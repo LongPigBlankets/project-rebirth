@@ -3,20 +3,106 @@ from math import tau, sin, cos, pi
 
 
 def build_berries():
-    e=MarketGoods('berries',28)
-    for j in range(8):
-        a=j*tau/5
-        r=.388 if j<5 else .196
-        x,y=r*cos(a),r*sin(a)
-        z=.21 if j<5 else .481
-        e.oval((x,y,z),(.221,.214,.208),'scarlet' if j%3 else 'navy',j+1)
-        e.oval((x-.058,y-.154,z+.116),(.038,.024,.033),'paper',j+1)
-        for k in range(5):
-            a=tau*k/5
-            e.oval((x+.038*cos(a),y+.038*sin(a),z+.199),(.023,.023,.011),'umber' if j%3 else 'rolled',j+1)
-        e.pin('calyx',(x,y,z+.207),.046,.008,'char',j+1,n=5)
-    for s in (-1,1): leaf_blade(e,(.046,.126,.571),(.572*s,.248,.833),.137,s*.12,'leaf',10)
-    return e.done('Red and blue wild berries with leafy sprig',[1,4,5,6])
+    e=MarketGoods('berries',0)
+    supply_paint(e,'berry red','890822','db0c0c','f32411')
+    supply_paint(e,'pips','a83218','f4a829','ffe06a')
+    supply_paint(e,'sepal','2c4927','768c27','b6bb44')
+    supply_paint(e,'vein','788831','e6bb45','ffe88d')
+    supply_paint(e,'raspberry','4c0c2b','af0d30','d51237')
+    supply_paint(e,'rose','610629','c50b2e','ed2240')
+    supply_paint(e,'bloom','192849','35588e','6b8fc6')
+    supply_paint(e,'crown','10132c','121a37','1a2443')
+    supply_paint(e,'frost','405a89','8eabcf','c0d8e2')
+    supply_paint(e,'peach','ff956a')
+    supply_paint(e,'blush','fd8174')
+    supply_paint(e,'sky glint','bed2e2')
+    def gleam(centre,radii,paint,label,scale=1,start=1.56):
+        # Crescent of reflected sky, wrapped over the lit side of the skin.
+        loops=[]
+        for j in range(15):
+            t=j/14
+            a=start+.98*t
+            h=.01+.137*sin(pi*t)
+            row=[]
+            for u,depth in [(-h,1.023),(h,1.023),(h,.96),(-h,.96)]:
+                b=.799+u*scale
+                row.append(Vector(centre)+depth*Vector((radii[0]*cos(a)*sin(b),
+                    -radii[1]*cos(b),radii[2]*sin(a)*sin(b))))
+            loops.append(row)
+        e.loft('sky reflection',loops,paint,label)
+    # A tapered strawberry with a leaning tip and seeds following its skin.
+    def berry(t,a,offset=0):
+        radius=.328*sin(pi*t)**.57*(.60+.80*t)+offset
+        return (-.199-.129*t+radius*sin(a),-.071-.87*radius*cos(a),.035+.76*t)
+    fruit=e.loft('strawberry',[[berry(.001+.998*j/56,tau*i/64) for i in range(64)] for j in range(57)],'berry red',1)
+    e.hosts.append(fruit.name)
+    for f in fruit.data.polygons: f.use_smooth=True
+    for row,(height,n) in enumerate([(.125,2),(.235,3),(.37,4),(.514,5),(.66,5),(.776,4)]):
+        for j in range(n):
+            t=height+.018*sin(11*j+row)
+            a=(j-(n-1)/2)*.48+.14*cos(row*4)
+            if row==5 and j in (0,1): continue
+            seed=e.oval(berry(t,a,.005),(.015,.012,.027),'pips',1,name='achene')
+            centre=Vector(berry(t,a,.005))
+            axis=Vector(berry(t+.01,a))-Vector(berry(t-.01,a))
+            seed.data.transform(Matrix.Translation(centre) @ axis.to_track_quat('Z','Y').to_matrix().to_4x4() @ Matrix.Translation(-centre))
+    loops=[]
+    for i in range(20):
+        t=i/19
+        a=-1.235+.47*t
+        z=.61+.262*t
+        w=.003+.046*sin(t*pi)
+        loops.append([berry(z+u,a,d) for u,d in [(-w,.018),(w,.018),(w,-.025),(-w,-.025)]])
+    e.loft('strawberry glint',loops,'peach',1)
+    # Folded pointed leaves share a central crown. Keep the ribs broad at HUD scale.
+    origin=Vector((-.338,-.337,.751))
+    for i,(x,z,w,bend) in enumerate([(-.616,.807,.05,-.039),(-.64,.63,.046,.038),
+            (-.303,.536,.059,.019),(-.067,.675,.053,.043),(-.081,.861,.042,.045),(-.244,.994,.045,.035)]):
+        delta=Vector((x,-.405,z))-origin
+        side=Vector((-delta.z,0,delta.x)).normalized()
+        rings=[]
+        for j in range(19):
+            t=j/18
+            width=w*(.017+sin(pi*t)**.83)
+            c=origin+t*delta+side*bend*sin(pi*t)+Vector((0,-.056*sin(pi*t)-i*.002,0))
+            rings.append([c+side*u*width+Vector((0,dy*width,0)) for u,dy in
+                          [(-1,.39),(-.24,.08),(0,0),(1,.41),(0,.58)]])
+        leaf=e.loft('strawberry calyx',rings,'sepal',2)
+        leaf.data.materials.append(e.mat('vein'))
+        for f in leaf.data.polygons[2:]:
+            if (f.index-2)%5==1: f.material_index=1
+    # Offset successive rings to keep the individual raspberry lobes visible.
+    c=Vector((.238,.255,.768))
+    core=e.oval(c,(.297,.258,.306),'raspberry',3,name='raspberry core')
+    e.hosts.append(core.name)
+    for row,(radius,n,depth,size) in enumerate([(.252,10,.121,.109),(.267,10,-.025,.11),
+                                               (.218,8,-.176,.114),(.102,4,-.259,.108)]):
+        for j in range(n):
+            a=(j+.43*row)*tau/n
+            p=c+Vector((radius*cos(a),depth+.009*sin(j*3),radius*sin(a)*1.052))
+            r=size*(1+.07*sin(j*11+row))
+            tag=6+2*row+j%2
+            radii=(r,.945*r,1.08*r)
+            e.oval(p,radii,'rose' if (j+row)%4==2 else 'raspberry',tag,name='drupelet')
+            if row>0: gleam(p,radii,'blush',tag)
+    # The blueberry sits in front with a five-pointed calyx.
+    behind=set(e.k.col.objects)
+    blue=e.oval((0,0,0),(.309,.293,.297),'bloom',4,name='blueberry')
+    e.hosts.append(blue.name)
+    before=set(e.k.col.objects)
+    def star(r,z):
+        return [((r if j%2==0 else r*.51)*cos(tau*j/10+.03),
+                 (r if j%2==0 else r*.51)*sin(tau*j/10+.03),z-(.036 if j%2==0 else 0)) for j in range(10)]
+    e.loft('raised sepals',[star(.164,.247),star(.164,.301),star(.151,.308)],'frost',5)
+    e.loft('star hollow',[star(.14,.302),star(.144,.311)],'crown',5)
+    e.pin('centre',(0,0,.312),.044,.008,'bloom',5,n=32)
+    e.pin('scar',(0,0,.319),.023,.007,'crown',5,n=24)
+    e.layout(before,(0,0,0),.957,'X')
+    gleam((0,0,0),(.309,.293,.297),'sky glint',4,.81,2.17)
+    e.layout(behind,(.182,-.473,.316),0)
+    for ob in e.k.col.objects:
+        ob.data.transform(Matrix.Diagonal((1,1,1.095,1)))
+    return e.done('Strawberry, raspberry and blueberry with a star-shaped calyx',[1,3,4,*range(6,14)])
 
 
 def build_mushrooms():
