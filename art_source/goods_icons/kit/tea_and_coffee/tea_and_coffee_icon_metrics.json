@@ -1,0 +1,78 @@
+{
+  "revision": "tea_and_coffee_v1",
+  "objects": 49,
+  "structural_hosts": [
+    "turned"
+  ],
+  "topology": "Tea cup with three leaves and split coffee beans",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0026,
+    "spacing_fraction": 0.015,
+    "strength": 0.29,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "tea_and_coffee",
+  "camera_degrees": [
+    63.99999950423253,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.74 x 1.19 x 1.16"
+  ],
+  "mesh_checks": {
+    "turned": {
+      "vertices": 578,
+      "faces": 640,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.951,
+    "target": [
+      -0.069,
+      -0.138,
+      0.571
+    ]
+  }
+}

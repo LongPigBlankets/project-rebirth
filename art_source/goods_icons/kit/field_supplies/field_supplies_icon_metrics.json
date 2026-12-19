@@ -1,0 +1,78 @@
+{
+  "revision": "field_supplies_v1",
+  "objects": 10,
+  "structural_hosts": [
+    "bag"
+  ],
+  "topology": "Open field satchel with gauze, folded cloth and spanner",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0026,
+    "spacing_fraction": 0.015,
+    "strength": 0.29,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "field_supplies",
+  "camera_degrees": [
+    66.00000183661733,
+    0.0,
+    -16.999999334703237
+  ],
+  "validation": [
+    "bbox world 1.07 x 0.55 x 0.97"
+  ],
+  "mesh_checks": {
+    "bag": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.258,
+    "target": [
+      -0.028,
+      -0.14,
+      0.552
+    ]
+  }
+}

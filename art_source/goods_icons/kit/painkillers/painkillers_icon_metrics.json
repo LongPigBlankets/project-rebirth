@@ -1,0 +1,78 @@
+{
+  "revision": "painkillers_v1",
+  "objects": 15,
+  "structural_hosts": [
+    "arm"
+  ],
+  "topology": "Pain pulses at a flexed elbow above scored tablets",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0026,
+    "spacing_fraction": 0.015,
+    "strength": 0.29,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "painkillers",
+  "camera_degrees": [
+    75.99999983816295,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.61 x 0.91 x 1.24"
+  ],
+  "mesh_checks": {
+    "arm": {
+      "vertices": 256,
+      "faces": 226,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.805,
+    "target": [
+      -0.155,
+      -0.067,
+      0.548
+    ]
+  }
+}

@@ -201,7 +201,7 @@ def load(kind, step, *, good='silicon', seed=817, fragment=kit.silicon_chunk, si
     rnd = random.Random(seed + step)
     b = kit.Builder()
     b.wound = True
-    b.sharp_deg = 76 if good=='starch_roots' else 1
+    b.sharp_deg = 76 if good in ('starch_roots','sugar_beets') else 1
     if fine_surface:
         b.sharp_deg = 58
     level = (.26, .605, .95, 1.265)[step] if lorry else (.032, .116, .222, .292)[step]
@@ -271,7 +271,7 @@ def load(kind, step, *, good='silicon', seed=817, fragment=kit.silicon_chunk, si
         u = 2*(k%nx+rnd.random())/nx-1
         v = 2*(k//nx+rnd.random())/ny-1
         size = rnd.uniform(.125,.277) if lorry else rnd.uniform(.072,.171)
-        if good == 'starch_roots':
+        if good in ('starch_roots','sugar_beets'):
             # Tubers vary less than broken rock and never form boulder-sized pieces.
             size = rnd.uniform(.15,.252) if lorry else rnd.uniform(.105,.167)
         elif abs(u)<.56 and abs(v)<.93 and rnd.random()<.18:

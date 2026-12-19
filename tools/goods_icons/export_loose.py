@@ -39,7 +39,15 @@ CONSTRUCTION = {'wood': .49, 'insulation': .80, 'window_glazing': 1.04, 'copper_
                 'window_frame': 1.20, 'window_rack': 1.36, 'sawn_lumber': 1.90, 'lumber_plank': 1.90,
                 'concrete_block': .39, 'masonry_pallet': .84, 'roof_tiles': .39, 'roof_shingles': .39, 'roof_slate': .39,
                 'cement': .47, 'rebar': .47, 'rebar_pickup': 1.90, 'rebar_lorry': 9.50}
-WORLD_SIZES = {'biowaste': .37, **CONSTRUCTION, **ELECTRICAL, **MACHINERY, **TEXTILES, **STAPLES}
+WORLD_SIZES = {'drones': 0.715, 'drill': 1.018, 'industrial_robots': 1.075, 'medical_robots': 1.018,
+               'melee_weapons': 0.476, 'broken_ranged_weapons': 0.48,
+               'large_munitions': 0.83,
+               'catalyst_ziegler_natta': 0.814,
+               'medical_equipment': 0.735,
+               'fibre_crops': 0.8, 'silk': 1.04, 'aramid': 1.04, 'rubber': 0.792,
+               'grasses': 0.8, 'sugarcane': 0.804, 'legumes': 0.44, 'oilseed': 0.44,
+               'animal_feed': 0.47,
+               'biowaste': .37, **CONSTRUCTION, **ELECTRICAL, **MACHINERY, **TEXTILES, **STAPLES}
 BOTTLES = ['diesel', 'bottled_water', 'milk', 'vinegar', 'vegetable_oil', 'carbonated_beverage',
            'beer', 'wine', 'ultrapure_water', 'kerosene', 'solvent']
 
@@ -283,7 +291,7 @@ def export(good,objects):
         bottle = [o for o in objects if o not in tub]
         parts = {'Bottle': join_piece(bottle), 'Tub': join_piece(tub)}
     else:
-        budget = {'wool':1250, 'grains':14000, 'rice':14000, 'rebar_lorry':7200, 'rebar_pickup':4200}.get(good,3000)
+        budget = {'wool':1250, 'legumes':14000, 'oilseed':14000, 'grains':14000, 'rice':14000, 'rebar_lorry':7200, 'rebar_pickup':4200}.get(good,3000)
         parts = {good: join_piece(objects, budget)}
     bounds = [(Vector(obj.bound_box[0]),Vector(obj.bound_box[6])) for obj in parts.values()]
     lo = Vector(min(a[i] for a,b in bounds) for i in range(3))

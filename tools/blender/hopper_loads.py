@@ -230,7 +230,7 @@ def bog_iron_oxide(rnd):
     yield from porous(rnd, base, (37,22,17), .58, size=.52)
 
 
-def starch_roots(rnd, close=False):
+def starch_roots(rnd, close=False, beet=False):
     # Rounded, pale potatoes mixed with narrower, bent red sweet potatoes.
     sweet = rnd.random() < .31
     skin = rnd.choice(((130,53,45),(142,68,53),(112,50,40)) if sweet else
@@ -245,6 +245,12 @@ def starch_roots(rnd, close=False):
                    (.46,.32),(.55,.084)) if sweet else (
                    (-.51,.12),(-.462,.56),(-.33,.865),(-.12,1),(.145,.99),(.349,.818),
                    (.469,.46),(.5,.12))
+    if beet:
+        # Trimmed crowns and a tapered, slightly hooked root.
+        sweet = True
+        skin = rnd.choice(((219,190,146),(184,152,107),(205,166,126),(224,186,133)))
+        width = rnd.uniform(.31,.39)
+        profile = ((-.5,.62),(-.37,1),(-.12,.91),(.19,.45),(.536,.046))
     rings = []
     for x,r in profile:
         bend = .49*x*x if sweet else -.085*x
@@ -613,6 +619,7 @@ LOOSE_GOODS = {
     'agricultural_waste': (agricultural_waste, 993, 1.5, 1.14, ((118,93,40),(147,118,50),(158,133,61),(135,116,54))),
     'forestry_waste': (forestry_waste, 1012, 1.45, 1., ((75,43,25),(115,59,35),(146,84,40),(92,54,28))),
     'lignin': (None, 1063, 0., 1.13, ((57,24,15),(75,32,22),(137,62,33),(171,89,53))),
+    'sugar_beets': (lambda rng: starch_roots(rng,beet=True), 749, 1.31, .95, ((148,112,71),(155,127,86),(129,99,63),(121,82,53))),
     'starch_roots': (starch_roots, 929, 1.16, .94, ((80,49,27),(115,76,44),(94,57,33),(106,65,47))),
     'charcoal': (charcoal, 757, 1.34, .84, ((18,20,19),(33,33,30),(38,38,35),(24,23,22))),
     'coke': (coke, 803, 1.28, .65, ((45,48,53),(51,60,67),(65,70,75),(39,44,51))),
@@ -668,7 +675,7 @@ def ground_heap(good, seed, make_piece, tones):
         return food_scraps(rnd)
     b = kit.Builder()
     b.wound = True
-    b.sharp_deg = 76 if good=='starch_roots' else 1
+    b.sharp_deg = 76 if good in ('starch_roots','sugar_beets') else 1
     count = 16
     rim = []
     for i in range(count):
@@ -710,7 +717,7 @@ def build(good, out):
     else:
         make_piece, seed, size, density, tones = MATERIALS[good]
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    if good in ('sand','clay','dirt','starch_roots','lignin','solid_biofuel','perished_food','forestry_waste','agricultural_waste'):
+    if good in ('sand','clay','dirt','sugar_beets','starch_roots','lignin','solid_biofuel','perished_food','forestry_waste','agricultural_waste'):
         kit.game_material().node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .91
     if good in LOOSE_GOODS or good=='solid_biofuel':
         prop = biofuel_stack(random.Random(seed)) if good=='solid_biofuel' else ground_heap(good,seed,make_piece,tones)

@@ -8,9 +8,38 @@ const Staples := preload("res://scripts/staple_loads.gd")
 const Textiles := preload("res://scripts/textile_loads.gd")
 const BOXED := ["biowaste","window_hardware","thread","clothing","medicine","electrical_components","battery",
 	"preserved_fruit","preserved_vegetables","preserved_meat","preserved_fish",
-	"bread","cooked_food","cooked_rice","vegetables","fruit"]
+	"bread","cooked_food","cooked_rice","vegetables","fruit",
+	"eggs","honey","frozen_raw_food","frozen_cooked_food","rations",
+	"tea_and_coffee","yeast","hops","tallow",
+	"leather_goods",
+	"luxury_clothing","cold_weather_clothing","industrial_protective_equipment","thermoplastic","thermoset_plastic",
+	"bandage","antibiotics","antibacterials","painkillers","iodine",
+	"anaesthetics","vaccines","iv_fluid","field_supplies",
+	"filter_media","catalyst_alumina","catalyst_co_mo","catalyst_cu_zn","catalyst_fischer_tropsch",
+	"catalyst_iron","catalyst_platinum","catalyst_vanadium","catalyst_zeolite",
+	"munitions","optics",
+	"communications_equipment"]
 # Only goods with an authored in-world model belong here. Never infer cargo from a UI texture.
 const MODELS := {
+	"drones": preload("res://assets/goods/props/loose_drones.glb"),
+	"drill": preload("res://assets/goods/props/loose_drill.glb"),
+	"industrial_robots": preload("res://assets/goods/props/loose_industrial_robots.glb"),
+	"medical_robots": preload("res://assets/goods/props/loose_medical_robots.glb"),
+	"melee_weapons": preload("res://assets/goods/props/loose_melee_weapons.glb"),
+	"broken_ranged_weapons": preload("res://assets/goods/props/loose_broken_ranged_weapons.glb"),
+	"large_munitions": preload("res://assets/goods/props/loose_large_munitions.glb"),
+	"catalyst_ziegler_natta": preload("res://assets/goods/props/loose_catalyst_ziegler_natta.glb"),
+	"medical_equipment": preload("res://assets/goods/props/loose_medical_equipment.glb"),
+	"fibre_crops": preload("res://assets/goods/props/loose_fibre_crops.glb"),
+	"silk": preload("res://assets/goods/props/loose_silk.glb"),
+	"aramid": preload("res://assets/goods/props/loose_aramid.glb"),
+	"rubber": preload("res://assets/goods/props/loose_rubber.glb"),
+	"sugar_beets": preload("res://assets/goods/props/loose_sugar_beets.glb"),
+	"grasses": preload("res://assets/goods/props/loose_grasses.glb"),
+	"sugarcane": preload("res://assets/goods/props/loose_sugarcane.glb"),
+	"legumes": preload("res://assets/goods/props/loose_legumes.glb"),
+	"oilseed": preload("res://assets/goods/props/loose_oilseed.glb"),
+	"animal_feed": preload("res://assets/goods/props/loose_animal_feed.glb"),
 	"biowaste": preload("res://assets/goods/props/loose_biowaste.glb"),
 	"perished_food": preload("res://assets/goods/props/loose_perished_food.glb"),
 	"wood": preload("res://assets/goods/props/loose_wood.glb"),
@@ -171,7 +200,7 @@ const BEDS := {
 }
 # Dedicated loose piles grow in volume instead of repeating slot-sized models.
 const GROUND_HEAPS := ["perished_food","silicon","coal","fuel_coal","limestone","bog_iron_oxide","dirt","clay",
-	"spoil","sand","gypsum","charcoal","coke","waste_metal","starch_roots",
+	"spoil","sand","gypsum","charcoal","coke","waste_metal","starch_roots","sugar_beets",
 	"solid_biofuel","agricultural_waste","forestry_waste","lignin"]
 ## A pile on the ground shows one load for each of these many units, up to PILE_MAX.
 const PILE_UNITS := 10
@@ -194,7 +223,7 @@ static func create(good: String,grade: int = 1,compact: bool = true, amount:int 
 		if good=="thread": Textiles.fill_thread_box(model,amount)
 		elif good in ["slag","alloy_scrap"]: model.scale *= .225
 		elif good in ["ferrochrome","ferromanganese"]: model.scale *= .64
-		elif compact and good in ["fabric","insulation"]: model.scale *= .5
+		elif compact and (good in Textiles.BOLTS or good=="insulation"): model.scale *= .5
 		elif compact and good in Joinery.COMPACT: model.scale *= Joinery.COMPACT[good]
 		elif compact and good in Machinery.COMPACT: model.scale *= Machinery.COMPACT[good]
 		elif compact and good in Electrical.CARRY: model.scale *= Electrical.CARRY[good]
@@ -288,7 +317,7 @@ static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void
 			box.position.x=(i-(count-1)*.5)*.57
 			parent.add_child(box)
 		return
-	if good=="fabric":
+	if good in Textiles.BOLTS:
 		for i in count:
 			var bolt:=create(good,grade,false)
 			bolt.position.z=(i-(count-1)*.5)*.395

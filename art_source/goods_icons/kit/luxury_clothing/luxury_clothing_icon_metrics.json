@@ -1,0 +1,78 @@
+{
+  "revision": "luxury_clothing_v1",
+  "objects": 4,
+  "structural_hosts": [
+    "gown"
+  ],
+  "topology": "Pleated emerald dress and red necktie",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0026,
+    "spacing_fraction": 0.015,
+    "strength": 0.29,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "luxury_clothing",
+  "camera_degrees": [
+    79.00000333674014,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.15 x 0.56 x 1.41"
+  ],
+  "mesh_checks": {
+    "gown": {
+      "vertices": 512,
+      "faces": 450,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.627,
+    "target": [
+      0.094,
+      -0.092,
+      0.704
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 extends RefCounted
 ## Inventory units per full package. Only the final package may be partly full.
-const PACK := {"clothing":6,"thread":6,"fabric":10,"wool":1}
+const BOLTS := ["fabric","silk","aramid"]
+const PACK := {"silk":10,"aramid":10,"clothing":6,"thread":6,"fabric":10,"wool":1}
 # Stagger the rows, leaving room for both wheel arches.
 const WOOL_ROWS := [6,5,6,4,4,4,4,5,6]
 const WOOL_Z := [.457,.676,.895,1.145,1.394,1.643,1.892,2.111,2.330]
@@ -9,12 +10,12 @@ const LORRY_WOOL := 2000
 static func limit(good:String,kind:String) -> int:
 	var pickup:=kind=="pickup"
 	if good=="wool": return 44 if pickup else LORRY_WOOL
-	if good=="fabric": return (6 if pickup else 77)*PACK[good]
+	if good in BOLTS: return (6 if pickup else 77)*PACK[good]
 	return 10*PACK[good] if pickup else -1 # Closed lorry containers use the weight limit.
 
 ## Deck-local x, z and yaw. Use the physical crate extents including its labels.
 static func slot(good:String,kind:String,i:int) -> Vector3:
-	if good=="fabric":
+	if good in BOLTS:
 		if kind=="pickup": return Vector3(0,.525+i*.35,.014*sin(i*5.0))
 		return Vector3((i%7-3)*.347,-3.076+floori(i/7.0)*1.056,PI/2+.012*sin(i*5.0))
 	# Turn the two outer rows to use the extra space beyond the wheel arches.

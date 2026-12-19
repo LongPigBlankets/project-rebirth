@@ -1,0 +1,78 @@
+{
+  "revision": "drones_v1",
+  "objects": 21,
+  "structural_hosts": [
+    "body"
+  ],
+  "topology": "Quadcopter with landing skids and camera",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0026,
+    "spacing_fraction": 0.015,
+    "strength": 0.29,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "drones",
+  "camera_degrees": [
+    63.99999950423253,
+    0.0,
+    30.99999858592387
+  ],
+  "validation": [
+    "bbox world 1.33 x 0.95 x 0.37"
+  ],
+  "mesh_checks": {
+    "body": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.765,
+    "target": [
+      0.022,
+      -0.036,
+      0.286
+    ]
+  }
+}

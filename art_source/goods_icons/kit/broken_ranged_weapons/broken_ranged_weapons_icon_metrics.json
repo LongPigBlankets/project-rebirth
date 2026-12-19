@@ -1,0 +1,78 @@
+{
+  "revision": "broken_ranged_weapons_v1",
+  "objects": 10,
+  "structural_hosts": [
+    "stock"
+  ],
+  "topology": "Split wooden stock and snapped bow with dangling string",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0026,
+    "spacing_fraction": 0.015,
+    "strength": 0.29,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "broken_ranged_weapons",
+  "camera_degrees": [
+    72.00000200358254,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.53 x 0.24 x 1.21"
+  ],
+  "mesh_checks": {
+    "stock": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.712,
+    "target": [
+      -0.069,
+      0.021,
+      0.605
+    ]
+  }
+}

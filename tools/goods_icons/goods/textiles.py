@@ -61,16 +61,21 @@ def build_clothing():
 
 
 def build_fabric():
-    e=Textile('fabric',42,24)
+    return textile_bolt('fabric','denim','denim_light','denim_dark')
+
+
+def textile_bolt(good,cloth,edge,shadow,paints=None):
+    e=Textile(good,42,24)
+    for key,values in (paints or {}).items(): supply_paint(e,key,*values)
     cargo=globals().get('RB_CARGO')
     width=1.04 if cargo else .89
     r=.163 if cargo else .319
     z=r if cargo else .392+r
-    e.pin('bolt',(0,0,z),r,width-.012,'denim',1,'X',64)
+    e.pin('bolt',(0,0,z),r,width-.012,cloth,1,'X',64)
     for sign in (-1,1):
         x=sign*(width/2-.005)
-        e.pin('selvedge',(x,0,z),r,.01,'denim_light',1,'X',64)
-        e.pin('roll_end',(x+sign*.0035,0,z),r*.95,.004,'denim' if cargo else 'denim_light',1,'X',48)
+        e.pin('selvedge',(x,0,z),r,.01,edge,1,'X',64)
+        e.pin('roll_end',(x+sign*.0035,0,z),r*.95,.004,cloth if cargo else edge,1,'X',48)
         # A winding seam seen on both end faces.
         n=84 if not cargo else 42
         spiral=[]
@@ -78,7 +83,7 @@ def build_fabric():
             angle=i*4.3*pi/n-.94
             radius=r*(.045+.875*i/n)
             spiral.append((x+sign*.0055,radius*cos(angle),z+radius*sin(angle)))
-        e.pipe('winding',spiral,r*(.045 if not cargo else .027),'denim_dark',2)
+        e.pipe('winding',spiral,r*(.045 if not cargo else .027),shadow,2)
         if cargo:
             band_x=sign*.322
             e.ring('binding',(band_x,0,z),(1,0,0),r-.004,r+.002,.038,'cream',3)
@@ -96,12 +101,12 @@ def build_fabric():
                             (.478,y-.044*ny,a-.044*nz),(-.478,y-.044*ny,a-.044*nz)]
                            for index,(y,a) in enumerate(path)
                            for t in [min(16,max(0,index-1))*pi/16]
-                           for ny,nz in [(sin(t),cos(t))]],'denim',5+j)
+                           for ny,nz in [(sin(t),cos(t))]],cloth,5+j)
         lip=[(-.22,.447),(-.374,.448),(-.475,.407),(-.56,.305)]
         e.loft('overhang',[[(-.458,y,h),(.458,y,h),(.458,y,h-.058),(-.458,y,h-.058)]
-                           for y,h in lip],'denim',7)
+                           for y,h in lip],cloth,7)
         e.pipe('edge', [(-.452,-.547,.32),(.452,-.547,.32)],.006,'cream',7)
-    return e.finish('Blue fabric bolt with a wound end and folded selvedges')
+    return e.finish(good+' fabric bolt with a wound end and folded selvedges')
 
 
 def build_thread():

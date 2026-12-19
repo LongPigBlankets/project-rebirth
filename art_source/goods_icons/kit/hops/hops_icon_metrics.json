@@ -1,0 +1,79 @@
+{
+  "revision": "hops_v1",
+  "objects": 76,
+  "structural_hosts": [
+    "stem"
+  ],
+  "topology": "Two overlapping cones with layered hop bracts",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0026,
+    "spacing_fraction": 0.015,
+    "strength": 0.29,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          2,
+          4
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "hops",
+  "camera_degrees": [
+    79.00000333674014,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.37 x 0.79 x 1.37"
+  ],
+  "mesh_checks": {
+    "stem": {
+      "vertices": 36,
+      "faces": 26,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.553,
+    "target": [
+      -0.072,
+      0.117,
+      0.673
+    ]
+  }
+}

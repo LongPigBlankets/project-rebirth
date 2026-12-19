@@ -1,0 +1,78 @@
+{
+  "revision": "aramid_v1",
+  "objects": 20,
+  "structural_hosts": [
+    "weave"
+  ],
+  "topology": "Gold aramid sample with interlaced warp and weft",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0026,
+    "spacing_fraction": 0.015,
+    "strength": 0.29,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "aramid",
+  "camera_degrees": [
+    45.00000125223908,
+    0.0,
+    18.999999959540737
+  ],
+  "validation": [
+    "bbox world 1.20 x 1.13 x 0.38"
+  ],
+  "mesh_checks": {
+    "weave": {
+      "vertices": 220,
+      "faces": 218,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.679,
+    "target": [
+      -0.014,
+      0.042,
+      0.21
+    ]
+  }
+}

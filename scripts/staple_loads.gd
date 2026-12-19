@@ -3,10 +3,10 @@ extends RefCounted
 const SACK_KG := 10
 # Each loose mesh represents eight kg. Grow its volume in proportion to
 # inventory and let the load spread lengthwise along the bed.
-const BULK := ["grains","rice"]
+const BULK := ["grains","rice","legumes","oilseed"]
 const HEAP_KG := 8.0
 # Vertical pitch in metres, including the print and seam.
-const SACKS := {"flour":.151,"sugar":.116,"cement":.108}
+const SACKS := {"animal_feed":.151,"flour":.151,"sugar":.116,"cement":.108}
 const PICKUP_ROWS := [5,3,3,5]
 const PICKUP_PER_LAYER := 16
 const PICKUP_Z := [.615,1.135,1.655,2.175]

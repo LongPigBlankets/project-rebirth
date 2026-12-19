@@ -2,6 +2,11 @@ extends RefCounted
 ## Full-size upright salvage. Pickup slots are (x, z, yaw), including the wheel
 ## arch clearances. Lorry rows run from the headboard to the rear of the deck.
 const PICKUP := {
+	"medical_robots":[Vector3(0,0.707,0),Vector3(0,1.400,0),Vector3(0,2.093,0)],
+	"industrial_robots":[Vector3(0,0.707,0),Vector3(0,1.400,0),Vector3(0,2.093,0)],
+	"drill":[Vector3(0,0.880,0),Vector3(0,1.920,0)],
+	"drones":[Vector3(0,0.620,0),Vector3(0,1.140,0),Vector3(0,1.660,0),Vector3(0,2.180,0)],
+	"medical_equipment":[Vector3(0,0.707,0),Vector3(0,1.400,0),Vector3(0,2.093,0)],
 	# The first two rows face each other, with the shafts 90 mm apart.
 	"motor":[Vector3(-.295,.713,0),Vector3(.205,.713,0),
 		Vector3(-.205,1.326,PI),Vector3(.295,1.326,PI),
@@ -11,13 +16,18 @@ const PICKUP := {
 	"compressor":[Vector3(0,.88,0),Vector3(0,1.92,0)],
 }
 const LORRY := {
+	"medical_robots":Vector2i(2,19),
+	"industrial_robots":Vector2i(2,19),
+	"drill":Vector2i(2,14),
+	"drones":Vector2i(3,22),
+	"medical_equipment":Vector2i(3,18),
 	"motor":Vector2i(5,17),
 	"hydraulic_equipment":Vector2i(2,16),
 	"engine":Vector2i(2,12),
 	"compressor":Vector2i(2,16),
 }
 # Smaller carts use representative loads as they do for other oversize goods.
-const COMPACT := {"compressor":.44,"engine":.45,"hydraulic_equipment":.39}
+const COMPACT := {"medical_robots":0.442,"industrial_robots":0.419,"drill":0.442,"drones":0.629,"medical_equipment":0.612,"compressor":.44,"engine":.45,"hydraulic_equipment":.39}
 
 static func limit(good:String,kind:String) -> int:
 	if kind=="pickup": return PICKUP[good].size()
@@ -39,5 +49,8 @@ static func slot(good:String,kind:String,i:int) -> Vector3:
 	if good=="engine": return Vector3(column*1.18,-3.112+row*.968,0)
 	if good=="hydraulic_equipment":
 		return Vector3(column*1.22,-3.224+row*.726,PI/2 if column>0 else -PI/2)
+	if good!="compressor":
+		var pitch:=11.53/grid.y
+		return Vector3(column*2.3/grid.x,-3.605+pitch*(row+.5),0)
 	var x:=column*1.20
 	return Vector3(x,-3.224+row*.726,0.0 if x<0 else PI)

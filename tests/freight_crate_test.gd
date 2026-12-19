@@ -311,8 +311,8 @@ func check_slab_load(kind:String) -> void:
 func check_freight() -> void:
 	var rotated_bounds:Dictionary={}
 	var freight:=Cargo.Freight.SHAPES
-	expect(freight.size()==83,"All 83 metre-scale exports registered")
-	var heaps:=["perished_food","coal","fuel_coal","limestone","bog_iron_oxide","dirt","clay","spoil","sand","gypsum","charcoal","coke","waste_metal","starch_roots",
+	expect(freight.size()==90,"All 90 metre-scale exports registered")
+	var heaps:=["perished_food","coal","fuel_coal","limestone","bog_iron_oxide","dirt","clay","spoil","sand","gypsum","charcoal","coke","waste_metal","starch_roots","sugar_beets",
 		"agricultural_waste","forestry_waste","lignin"]
 	expect(freight.solid_biofuel=="slabs","Biofuel uses stacked loads")
 	for good in heaps+["silicon","hematite","slag","ferrochrome","ferromanganese","scrap","alloy_scrap","broken_glass"]:
@@ -399,7 +399,7 @@ func check_textiles() -> void:
 		expect(not truck.has_node("Cargo"),"Unload container")
 		truck.free()
 
-	var limits:={"clothing":[60,1000],"thread":[60,1000],"fabric":[60,770],"wool":[44,2000]}
+	var limits:={"clothing":[60,1000],"thread":[60,1000],"fabric":[60,770],"aramid":[60,770],"silk":[60,770],"wool":[44,2000]}
 	for good in limits:
 		for kind in ["pickup","lorry"]:
 			if kind=="lorry" and good in Cargo.BOXED: continue
@@ -449,8 +449,8 @@ func check_textiles() -> void:
 			vehicle.free()
 
 func check_staples() -> void:
-	for good in ["flour","grains","rice","sugar","cement"]:
-		var loose:bool=good in ["grains","rice"]
+	for good in ["flour","grains","rice","sugar","cement","animal_feed","oilseed","legumes"]:
+		var loose:bool=good in ["grains","rice","oilseed","legumes"]
 		var pile:=Node3D.new()
 		Cargo.pile(pile,good,21)
 		expect(pile.get_child_count()==(1 if loose else 3),good+" ground pile")
@@ -778,7 +778,9 @@ func check_drop_sides() -> void:
 
 func check_machinery() -> void:
 	# Expected pickup/lorry capacities and full-size footprint in metres.
-	var loads:={"compressor":[2,32,Vector2(1.162,.718)],"engine":[2,24,Vector2(1.12,.958)],
+	var loads:={"drones":[4,66,Vector2(.715,.517)],"drill":[2,28,Vector2(1.018,.764)],
+		"industrial_robots":[3,38,Vector2(1.075,.526)],"medical_robots":[3,38,Vector2(1.018,.509)],
+		"medical_equipment":[3,54,Vector2(.735,.554)],"compressor":[2,32,Vector2(1.162,.718)],"engine":[2,24,Vector2(1.12,.958)],
 		"hydraulic_equipment":[3,32,Vector2(.699,1.20)],"motor":[6,85,Vector2(.469,.74)]}
 	for good in loads:
 		var ground:=Node3D.new()
@@ -799,7 +801,7 @@ func check_machinery() -> void:
 			Cargo.update_vehicle(vehicle,cart)
 			expect(vehicle.get_node("Cargo").get_child_count()==2,"Partial load updates within a quarter")
 			expect(Cargo.Carts.load_cargo(cart,good+"@2",1001)==limit-2,"Shared space across grades")
-			expect(Cargo.Carts.weight(cart)==limit*(20 if good=="engine" else 10),"Full load weight for "+good)
+			expect(Cargo.Carts.weight(cart)==limit*(20 if good=="engine" else 10 if good in ["compressor","hydraulic_equipment","motor"] else 1),"Full load weight for "+good)
 			expect(Cargo.Carts.full(cart) and Cargo.Carts.deck_full(cart),"Full bed of "+good)
 			expect(Cargo.Carts.load_cargo(cart,good,1)==0,"Cannot overfill "+good)
 			Cargo.update_vehicle(vehicle,cart)
