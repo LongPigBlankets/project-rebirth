@@ -41,7 +41,7 @@ func _init() -> void:
 	w.combat.step(w,0.1)
 	expect(is_equal_approx(float(e.combat.hp),100.0-full),"A night hit from Ranged G5 deals full damage")
 	# Melee does not care.
-	s.combat.weapon="blunt_weapons"; s.combat.weapon_grade=1
+	s.combat.weapon="melee_weapons"; s.combat.weapon_grade=1
 	expect(is_equal_approx(w.combat.darkness_factor(w,s,e),1.0),"Melee has no darkness malus")
 	# Light within 10 m of the target lifts the malus; 12 m away does not, and neither does an unfinished fire.
 	s.combat.weapon="ranged_weapons"; s.combat.weapon_grade=1

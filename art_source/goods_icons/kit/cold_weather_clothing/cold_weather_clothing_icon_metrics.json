@@ -1,0 +1,108 @@
+{
+  "revision": "cold_weather_clothing_v3",
+  "objects": 97,
+  "structural_hosts": [
+    "winter coat",
+    "bent sleeve",
+    "bent sleeve.001",
+    "lined hood",
+    "scarf drape"
+  ],
+  "topology": "Three-quarter olive parka with recessed fleece hood, wrapped scarf and gloves",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0022,
+    "spacing_fraction": 0.013,
+    "strength": 0.24,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          4
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "cold_weather_clothing",
+  "camera_degrees": [
+    83.00000117132056,
+    0.0,
+    25.999999585151052
+  ],
+  "validation": [
+    "bbox world 1.43 x 0.89 x 1.58"
+  ],
+  "mesh_checks": {
+    "winter coat": {
+      "vertices": 7298,
+      "faces": 7296,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "bent sleeve": {
+      "vertices": 2018,
+      "faces": 2016,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "bent sleeve.001": {
+      "vertices": 2018,
+      "faces": 2016,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "lined hood": {
+      "vertices": 720,
+      "faces": 642,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "scarf drape": {
+      "vertices": 7058,
+      "faces": 7056,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.764,
+    "target": [
+      0.113,
+      -0.111,
+      0.791
+    ]
+  }
+}

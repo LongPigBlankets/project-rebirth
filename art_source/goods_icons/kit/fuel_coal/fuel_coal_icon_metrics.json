@@ -1,0 +1,79 @@
+{
+  "revision": "fuel_coal_v2",
+  "objects": 20,
+  "structural_hosts": [
+    "fracture"
+  ],
+  "topology": "Fuel coal with blue-black cleavage and orange flame",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.21,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "fuel_coal",
+  "camera_degrees": [
+    75.99999983816295,
+    0.0,
+    4.99999985454646
+  ],
+  "validation": [
+    "bbox world 1.92 x 1.40 x 1.19"
+  ],
+  "mesh_checks": {
+    "fracture": {
+      "vertices": 85,
+      "faces": 70,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.195,
+    "target": [
+      0.04,
+      -0.227,
+      0.583
+    ]
+  }
+}

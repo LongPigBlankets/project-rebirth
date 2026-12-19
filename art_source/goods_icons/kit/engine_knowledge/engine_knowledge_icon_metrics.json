@@ -1,0 +1,78 @@
+{
+  "revision": "engine_knowledge_v2",
+  "objects": 42,
+  "structural_hosts": [
+    "binding"
+  ],
+  "topology": "Engine handbook with a bronze gear on its cover",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "engine_knowledge",
+  "camera_degrees": [
+    67.00000300280972,
+    0.0,
+    18.000000500895634
+  ],
+  "validation": [
+    "bbox world 0.95 x 0.43 x 1.18"
+  ],
+  "mesh_checks": {
+    "binding": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.442,
+    "target": [
+      0.021,
+      -0.133,
+      0.644
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "revision": "frozen_cooked_food_crystal",
+  "objects": 90,
+  "structural_hosts": [
+    "bowl"
+  ],
+  "topology": "Tomato tagliatelle, a blue bowl of soup and two grilled pepper and meat skewers with large six-arm ice crystal",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          4,
+          7,
+          8,
+          9,
+          10
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "frozen_cooked_food",
+  "camera_degrees": [
+    56.000000419977106,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.87 x 2.52 x 0.87"
+  ],
+  "mesh_checks": {
+    "bowl": {
+      "vertices": 2210,
+      "faces": 2208,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.095,
+    "target": [
+      0.124,
+      -0.253,
+      0.334
+    ]
+  }
+}

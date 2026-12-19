@@ -100,7 +100,7 @@ func run() -> void:
 		var engine:Node3D=visual.find_child("MountedEngine",true,false)
 		expect(crank!=null and engine!=null,"Existing animation and engine hooks preserved")
 		expect(not engine.visible,"No engine visible before installation")
-		b.inventory_buffers.car_engine=1; b.stats.airflow=6; w.elapsed+=1
+		b.inventory_buffers.engine=1; b.stats.airflow=6; w.elapsed+=1
 		app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
 		expect(engine.visible,"Installed engine visible")
 		expect(is_equal_approx(crank.rotation.x,fposmod(w.elapsed*.03,TAU)),"Existing airflow-driven crank animation preserved")
@@ -110,7 +110,7 @@ func run() -> void:
 			var coupling:Node3D=visual.find_child("VentilationCoupling",true,false)
 			expect(is_equal_approx(coupling.rotation.x,crank.rotation.x),"Engine drive coupling synchronized")
 		await capture("engine")
-		b.inventory_buffers.car_engine=0; b.stats.airflow=0
+		b.inventory_buffers.engine=0; b.stats.airflow=0
 		app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
 		expect(not engine.visible,"Removing engine hides assembly")
 		var stopped_phase:float=crank.rotation.x
@@ -120,9 +120,9 @@ func run() -> void:
 		app.yaw=1.05; app.tilt=.4; app._update_camera()
 		w.elapsed=15*3600; app.simulation.publish(); app._sync_snapshot(); app.view.update_lighting(1)
 		await capture("afternoon")
-		b.inventory_buffers.car_engine=1; app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
+		b.inventory_buffers.engine=1; app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
 		await capture("afternoon-engine")
-		b.inventory_buffers.car_engine=0; w.elapsed=9*3600
+		b.inventory_buffers.engine=0; w.elapsed=9*3600
 		app.simulation.publish(); app._sync_snapshot(); app.view.update_people(); app.view.update_lighting(1)
 	if kind=="carbon_feeder":
 		var carbon:Node3D=visual.find_child("DetailedSteel_carbon_feeder",true,false)

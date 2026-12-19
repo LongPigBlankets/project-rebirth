@@ -148,6 +148,25 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 					"hp": b.hp=clampf(DataSchema.number(a.get("value")),0,Definitions.BUILDING_TYPES[b.kind].max_hp); ok=true
 		"focus_dig":
 			ok=_world.frontier.toggle_plot(int(a.get("plot",-1))) if a.get("toggle")==true else _world.frontier.focus_plot(int(a.get("plot",-1)))
+		"station_salvage":
+			id=int(a.get("ruin",-1))
+			var site:=_world.Frontier.salvage_site(id,_world.frontier.station)
+			if site.is_empty() or cart.is_empty():
+				return _world.Frontier.Station.result(false,"Choose a salvage site and vehicle.")
+			var surveyed:Array=_world.Frontier.Factory.surveys(site,_world.frontier)
+			if surveyed.is_empty() or not _world.Frontier.Factory.parked(site,_world,cart):
+				return _world.Frontier.Station.result(false,"Survey a section and park a staffed vehicle first.")
+			var bay:=_world.Frontier.Station.dock(_world.frontier.station)
+			if _world.navigation.get_id_path(Definitions.world_tile(_world.Carts.position(cart)),bay).is_empty():
+				return _world.Frontier.Station.result(false,"No route to the substation bay.")
+			var load_args:={"cart":cart.id,"section":surveyed[0],"all":true,"substation":true}
+			var loaded:=_world.Frontier.Factory.collect(site,_world,load_args,null,cart)
+			if not loaded.ok: return _world.Frontier.Station.result(false,loaded.message)
+			return _world.Frontier.Station.dispatch(_world,cart)
+		"station_vehicle": return _world.Frontier.Station.dispatch(_world,cart)
+		"station_delivery": return _world.Frontier.Station.send(_world,s,-1)
+		"station_repair": return _world.Frontier.Station.send(_world,s,int(a.get("role",-2)))
+		"station_start_repair": return _world.Frontier.Station.start_repair(_world.frontier.station)
 		"ruin_overgrowth":
 			id = int(a.get("ruin",-1))
 			if _world.Frontier.supports_overgrowth(id) and id not in _world.frontier.omitted_houses and a.get("enabled") is bool:
@@ -161,18 +180,22 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 				ok=true
 		"shop_collect", "factory_collect":
 			var ruin_id := _world.Frontier.Shop.ID if kind=="shop_collect" else int(a.get("ruin",-1))
-			if _world.Frontier.FACTORIES.has(ruin_id):
-				return _world.Frontier.Factory.collect(_world.Frontier.FACTORIES[ruin_id],_world,a,s,cart)
+			var site:=_world.Frontier.salvage_site(ruin_id,_world.frontier.station)
+			if not site.is_empty():
+				return _world.Frontier.Factory.collect(site,_world,a,s,cart)
 			message="Unknown salvage site."
 		"recover_ruin":
 			if s!=null: ok=_world.frontier.recover_ruin(_world,s,int(a.get("ruin",0)),str(a.get("section","")))
 		"cart_salvage":
 			if s!=null and not cart.is_empty(): ok=_world.Carts.assign_salvage(_world,cart,s)
-			message="Walking to dismantle the broken pickup for 30 Scrap." if ok else "This vehicle cannot be salvaged, or the settler cannot reach it."
+			message="Walking to dismantle the broken pickup for 30 Metal Scrap." if ok else "This vehicle cannot be salvaged, or the settler cannot reach it."
 		"cart_driver":
 			if s!=null and not cart.is_empty(): ok=_world.Carts.assign_driver(_world,cart,s)
 		"cart_deliver":
-			if s!=null and not cart.is_empty(): ok=_world.Carts.assign_delivery(_world,cart,s)
+			if s!=null and not cart.is_empty():
+				ok=_world.Carts.assign_delivery(_world,cart,s)
+				if not ok and not _world.Carts.compatible(cart,s.carried_good): message=_world.Carts.UNLOAD_FIRST
+			if message.is_empty(): message="Taking goods to vehicle." if ok else "Cannot deliver to this vehicle."
 		"cart_release":
 			if not cart.is_empty(): _world.Carts.release(_world,cart); ok=true
 		"cart_unload":

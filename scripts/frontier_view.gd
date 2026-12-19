@@ -1,8 +1,9 @@
 extends Node3D
 ## Live excavation, ruin and vehicle presentation.
+const CargoVisual := preload("res://scripts/cargo_visual.gd")
 const PICKUP = preload("res://scripts/pickup_view.gd")
-const FLATBED := preload("res://assets/vehicles/trailer_trucks/flatbed_regular.glb")
-const VEHICLE_BOUNDS := {"pickup": Vector3(2.45, 2.05, 5.4), "lorry": Vector3(3.4, 4.1, 16.2)}
+const FLATBED: PackedScene = CargoVisual.STANDALONE.truck
+const VEHICLE_BOUNDS := {"cart": Vector3(1.48, 1.16, 2.55), "wheelbarrow": Vector3(0.86, 1.05, 1.72), "pickup": Vector3(2.45, 2.05, 5.4), "lorry": Vector3(3.4, 4.1, 16.2)}
 
 const RUIN_SCENES := [
 	preload("res://assets/buildings/ruins/ruined_garage.glb"),
@@ -27,8 +28,20 @@ const RUIN_SCENES := [
 	preload("res://assets/buildings/ruins/ruined_apartment.glb"),
 	preload("res://assets/buildings/ruins/ruined_tower.glb"),
 	preload("res://assets/buildings/ruins/ruined_garden_tower.glb"),
+	preload("res://assets/buildings/ruins/ruined_grocery.glb"),
+	preload("res://assets/buildings/ruins/ruined_supermarket.glb"),
+	preload("res://assets/buildings/ruins/ruined_hypermarket.glb"),
+	preload("res://assets/buildings/ruins/ruined_municipal_office.glb"),
+	preload("res://assets/buildings/ruins/ruined_headquarters.glb"),
+	preload("res://assets/buildings/ruins/ruined_office_tower.glb"),
 ]
 const DAMAGE_SCENES := {
+	25:[preload("res://assets/buildings/ruins/ruined_municipal_office_damaged.glb"),
+		preload("res://assets/buildings/ruins/ruined_municipal_office_foundation.glb")],
+	26:[preload("res://assets/buildings/ruins/ruined_headquarters_damaged.glb"),
+		preload("res://assets/buildings/ruins/ruined_headquarters_foundation.glb")],
+	27:[preload("res://assets/buildings/ruins/ruined_office_tower_damaged.glb"),
+		preload("res://assets/buildings/ruins/ruined_office_tower_foundation.glb")],
 	10:[preload("res://assets/buildings/ruins/ruined_machine_shop_damaged.glb"),
 		preload("res://assets/buildings/ruins/ruined_machine_shop_foundation.glb")],
 	11:[preload("res://assets/buildings/ruins/ruined_textile_mill_damaged.glb"),
@@ -53,6 +66,12 @@ const DAMAGE_SCENES := {
 		preload("res://assets/buildings/ruins/ruined_tower_foundation.glb")],
 	21:[preload("res://assets/buildings/ruins/ruined_garden_tower_damaged.glb"),
 		preload("res://assets/buildings/ruins/ruined_garden_tower_foundation.glb")],
+	22:[preload("res://assets/buildings/ruins/ruined_grocery_damaged.glb"),
+		preload("res://assets/buildings/ruins/ruined_grocery_foundation.glb")],
+	23:[preload("res://assets/buildings/ruins/ruined_supermarket_damaged.glb"),
+		preload("res://assets/buildings/ruins/ruined_supermarket_foundation.glb")],
+	24:[preload("res://assets/buildings/ruins/ruined_hypermarket_damaged.glb"),
+		preload("res://assets/buildings/ruins/ruined_hypermarket_foundation.glb")],
 }
 var factory_models := {}
 var damage_levels := {}
@@ -61,9 +80,11 @@ var last_stock := {}
 const DETAIL_RANGES := {"near": Vector2(0,45), "medium": Vector2(45,110), "far": Vector2(110,0)}
 
 var view: WorldView
+var station:=preload("res://scripts/substation_view.gd").new()
 var ruin_salvage := {}
 var ruin_vegetation := {}
 var ruin_labels := {}
+var wreck_colliders:Dictionary={}
 const Shop = preload("res://scripts/machine_shop.gd")
 const Mill = preload("res://scripts/textile_mill.gd")
 const Factory = preload("res://scripts/factory_salvage.gd")
@@ -107,6 +128,8 @@ func build(owner_view: WorldView) -> void:
 	label(self,"EXCAVATION · HEMATITE AT 2m",Vector3(143,2,105))
 	view._collider(self,Vector3(10,0.1,10),Vector3(143,0,105),"excavation",0)
 	_build_ruins()
+	add_child(station)
+	station.build(self)
 	update_live()
 
 func select_wings(center: Vector3, size: Vector2, depth: float, east := false) -> void:
@@ -132,6 +155,14 @@ func _build_ruins() -> void:
 	for id in view.state.Frontier.RUINS:
 		if id in view.state.frontier.omitted_houses: continue
 		var site: Dictionary = view.state.Frontier.RUINS[id]
+		if site.has("wreck"):
+			var wreck:Node3D=view.map_layer.get_node("Terrain/OldStreets").wreck_nodes[id]
+			var size:=Vector2(site.area.size)*Definitions.TILE_SIZE
+			wreck_colliders[id]=view._collider(wreck,Vector3(size.x,site.height,size.y),Vector3.UP*site.height*.5,"ruin",id)
+			ruin_labels[id]=label(wreck,"",Vector3.UP*(site.height+.55))
+			ruin_labels[id].visibility_range_end=39
+			_update_wreck(id)
+			continue
 		var ruin := Node3D.new()
 		ruin.name = "RuinedGarage" if id == 0 else "RuinedHouse%d" % id
 		if id == Shop.ID:
@@ -140,17 +171,19 @@ func _build_ruins() -> void:
 			ruin.name = "RuinedTextileMill"
 		elif view.state.Frontier.FACTORIES.has(id):
 			ruin.name = site.name.capitalize().replace(" ","")
-		elif id >= view.state.Frontier.FIRST_WAREHOUSE:
+		elif site.get("model",id) >= view.state.Frontier.FIRST_WAREHOUSE:
 			ruin.name = "RuinedWarehouse%d" % (id-view.state.Frontier.FIRST_WAREHOUSE+1)
 		ruin.position = view.state.Frontier.ruin_center(id,view.state.frontier.omitted_houses)
 		ruin.position.y = view.state.walking_surface_height(ruin.position)
 		add_child(ruin)
-		if not DAMAGE_SCENES.has(id):
-			var model := _mount(ruin,RUIN_SCENES[id])
+		var asset:int=site.get("model",id)
+		if not DAMAGE_SCENES.has(asset):
+			var model := _mount(ruin,RUIN_SCENES[asset])
 			ruin_salvage[id] = model.get_node("Salvage")
 			if site.get("overgrowth",false):
 				ruin_vegetation[id] = model.get_node("Overgrowth")
 		ruin_labels[id] = label(ruin, site.name.to_upper()+" · SURVIVAL", Vector3(0,site.height+0.6,0))
+		if id>=view.state.Frontier.District.FIRST_FLAT: ruin_labels[id].visibility_range_end=47
 		for block in view.state.Frontier.ruin_blocks(id,view.state.frontier.omitted_houses):
 			var size := Vector2(block.size) * Definitions.TILE_SIZE
 			var center := Vector2(block.position) * Definitions.TILE_SIZE + size * 0.5
@@ -182,7 +215,8 @@ func _update_factory(id: int, site: Dictionary) -> void:
 			var old: Node3D = factory_models[id]
 			ruin.remove_child(old)
 			old.queue_free()
-		var scene: PackedScene = RUIN_SCENES[id] if level==0 else DAMAGE_SCENES[id][level-1]
+		var asset:int=view.state.Frontier.RUINS[id].get("model",id)
+		var scene: PackedScene = RUIN_SCENES[asset] if level==0 else DAMAGE_SCENES[asset][level-1]
 		factory_models[id] = _mount(ruin,scene)
 		damage_levels[id] = level
 		last_stock.erase(id)
@@ -302,7 +336,7 @@ func _update_mill() -> void:
 	_stack(mill_model,"Bales",4,stores.wool+stores.thread,600)
 	_stack(mill_model,"Drive",8,drives.motor,32)
 	_stack(mill_model,"Compressor",4,drives.compressor,4)
-	_stack(mill_model,"Loom",3,drives.moving_parts+drives.flexible_alloy+drives.steel_parts,964)
+	_stack(mill_model,"Loom",3,drives.moving_parts+drives.flexible_alloy+drives.steel,964)
 	_stack(mill_model,"Reel",4,switches.wire,650)
 	_stack(mill_model,"Switch",2,switches.transformer,2)
 	_stack(mill_model,"Engine",2,bay.engine,2)
@@ -310,7 +344,49 @@ func _update_mill() -> void:
 	mill_model.get_node("Crates1").visible = stores.clothing>0
 	mill_model.get_node("Crates2").visible = switches.electrical_components+switches.conductive_alloy+switches.printed_circuit_board>0
 
+func _update_wreck(id:int) -> void:
+	var site:Dictionary=view.state.Frontier.RUINS[id]
+	var frontier=view.state.frontier
+	var marker:Label3D=ruin_labels[id]
+	var empty:bool=id in frontier.recovered_houses
+	marker.get_parent().visible=not empty
+	wreck_colliders[id].collision_layer=0 if empty else 1
+	if empty: return
+	var surveyed:=not Factory.surveys(site,frontier).is_empty()
+	var status:="%d LEFT"%Factory.total(Factory.available(site,frontier)) if surveyed else "SURVIVAL"
+	marker.text=site.name.to_upper()+" · "+status
+
+# The digsite's single-wheel timber barrow. Local -Z points along the road.
+func _wheelbarrow(node: Node3D) -> void:
+	var timber:=Color("946439")
+	var iron:=Color("404344")
+	var wheel:=Node3D.new()
+	wheel.name="Wheel"
+	node.add_child(wheel)
+	wheel.position=Vector3(0,.26,-.49)
+	view.cylinder(wheel,.26,.12,Vector3.ZERO,iron).rotation.z=PI/2
+	view.cylinder(wheel,.225,.13,Vector3.ZERO,timber).rotation.z=PI/2
+	view.cylinder(wheel,.055,.78,Vector3.ZERO,iron).rotation.z=PI/2
+	for side in [-1,1]:
+		view.box(wheel,Vector3(.015,.41,.04),Vector3(side*.07,0,0),timber.darkened(.3))
+		var x:float=side*.36
+		view.box(node,Vector3(.065,.075,1.51),Vector3(x,.56,.18),timber.darkened(.2)).rotation.x=-.41
+		view.box(node,Vector3(.08,.08,.24),Vector3(x,.825,.79),Color("684729")).rotation.x=-.41
+		var leg:=Node3D.new()
+		leg.name="LegL" if side<0 else "LegR"
+		leg.position=Vector3(x,.59,.25)
+		node.add_child(leg)
+		view.box(leg,Vector3(.06,.59,.06),Vector3(0,-.295,0),iron)
+		view.box(node,Vector3(.05,.28,.94),Vector3(x,.735,0),timber)
+		view.box(node,Vector3(.69,.28,.05),Vector3(0,.735,side*.445),timber.lightened(.06))
+		for z in [-.39,.39]:
+			view.box(node,Vector3(.014,.29,.055),Vector3(side*.39,.735,z),iron)
+	for i in 4:
+		view.box(node,Vector3(.175,.055,.91),Vector3((i-1.5)*.18,.59,0),timber.lightened(i*.04))
+
 func update_live() -> void:
+	station.update_status(view.state.frontier.station)
+	for id in wreck_colliders: _update_wreck(id)
 	for id in view.state.Frontier.FACTORIES:
 		if ruin_labels.has(id): _update_factory(id,view.state.Frontier.FACTORIES[id])
 	for id in ruin_vegetation:
@@ -365,32 +441,27 @@ func update_live() -> void:
 			var node=Node3D.new()
 			add_child(node)
 			var kind: String = cart.get("vehicle_kind", "cart")
-			if kind == "pickup":
+			if kind == "wheelbarrow":
+				_wheelbarrow(node)
+			elif kind == "pickup":
 				PICKUP.build(node, cart.get("broken", false))
-			elif kind == "lorry":
-				var visual := FLATBED.instantiate() as Node3D
-				visual.name = "LorryVisual"
-				visual.rotation.y = PI
-				# The fifth-wheel origin is forward of the vehicle's midpoint.
-				visual.position.z = -4.35
-				node.add_child(visual)
 			else:
-				view.box(node,Vector3(1.5,0.25,2.5),Vector3(0,0.65,0),Color("53635a"))
-				view.box(node,Vector3(1.3,0.65,1.3),Vector3(0,0.95,0.5),Color("846a43"))
-				view.box(node,Vector3(1.1,0.45,0.65),Vector3(0,0.9,-0.95),Color("596564"))
-				for x in [-0.8,0.8]:
-					for z in [-0.8,0.8]:
-						var wheel=view.cylinder(node,0.38,0.2,Vector3(x,0.4,z),Color("282d2b"))
-						wheel.rotation.z=PI/2
+				CargoVisual.build_vehicle(node, "truck" if kind=="lorry" else "motorised_cart")
 			var size: Vector3 = VEHICLE_BOUNDS.get(kind, Vector3(2, 2, 3))
-			label(node, view.state.Carts.display_name(cart).to_upper(), Vector3.UP * (size.y + 0.7))
+			var title:=label(node, view.state.Carts.display_name(cart).to_upper(), Vector3.UP * (size.y + 0.7))
+			if kind=="wheelbarrow":
+				title.pixel_size=.0055
+				title.position.z=-.25
 			view._collider(node, size, Vector3.UP * size.y * 0.5, "cart", int(cart.id))
 			cart_nodes[cart.id]=node
 		var node: Node3D=cart_nodes[cart.id]
+		CargoVisual.update_vehicle(node,cart)
 		node.position=view.state.Carts.position(cart)
+		var pushed:=false
 		for s in view.state.settlers:
 			if s.id==int(cart.driver) and s.driving and s.need_task.is_empty():
 				node.position=s.position
+				pushed=true
 				if not s.path.is_empty():
 					var direction: Vector3=s.path[0]-s.position
 					if direction.length()>0.001: node.rotation.y=atan2(-direction.x,-direction.z)
@@ -399,6 +470,13 @@ func update_live() -> void:
 		var right:=Vector3(cos(node.rotation.y),0,-sin(node.rotation.y))
 		# Sample near the axles as the vehicle straddles a landing or crest.
 		var reach := 5.95 if cart.get("vehicle_kind")=="lorry" else 1.65
+		if node.has_node("MotorisedCartVisual"):
+			reach=.9
+		if view.state.Carts.hand_pushed(cart):
+			reach=.5
+			node.get_node("Wheel").rotation.x=-float(cart.distance_driven)/.26
+			for leg in ["LegL","LegR"]:
+				node.get_node(leg).rotation.x=.65 if pushed else 0.0
 		var front := node.position+forward*reach
 		var rear := node.position-forward*reach
 		if view.state.on_graded_deck(front) or view.state.on_graded_deck(rear) or view.state.on_graded_deck(node.position):

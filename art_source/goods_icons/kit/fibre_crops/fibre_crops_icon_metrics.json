@@ -1,0 +1,81 @@
+{
+  "revision": "fibre_crops_v2",
+  "objects": 43,
+  "structural_hosts": [
+    "stem"
+  ],
+  "topology": "One open cotton boll with four locks and split dried hull",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "fibre_crops",
+  "camera_degrees": [
+    78.00000217054775,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.52 x 1.09 x 1.53"
+  ],
+  "mesh_checks": {
+    "stem": {
+      "vertices": 64,
+      "faces": 50,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.701,
+    "target": [
+      -0.011,
+      -0.112,
+      0.792
+    ]
+  }
+}

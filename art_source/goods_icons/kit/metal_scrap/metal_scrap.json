@@ -1,0 +1,592 @@
+{
+ "good": "metal_scrap",
+ "revision": "metal_scrap_v3",
+ "title": "Metal Scrap",
+ "reference_size": 512,
+ "metres_per_px": 0.001,
+ "camera": {
+  "yaw": 45,
+  "elevation": 57.433
+ },
+ "class_names": {
+  "0": "rust",
+  "1": "bare iron",
+  "2": "copper",
+  "3": "fresh metal in the crack",
+  "4": "bare iron in the handle's slot",
+  "5": "the wires' cut ends"
+ },
+ "pieces": [
+  {
+   "name": "bar",
+   "mesh": "source/bar.glb",
+   "view": [
+    172.05,
+    57.433,
+    0
+   ],
+   "bbox": [
+    49.393,
+    87.394,
+    441.746,
+    300.755
+   ],
+   "classes": "source/bar_classes.png",
+   "self_lines": true,
+   "sink": -0.0,
+   "reduce": {
+    "faces": 100000,
+    "planar_deg": 0.5
+   }
+  },
+  {
+   "name": "spanner",
+   "mesh": "source/spanner.glb",
+   "view": [
+    172.05,
+    57.433,
+    0
+   ],
+   "bbox": [
+    36.0,
+    254.819,
+    430.161,
+    423.606
+   ],
+   "classes": "source/spanner_classes.png",
+   "self_lines": true,
+   "sink": -0.0,
+   "reduce": {
+    "faces": 100000,
+    "planar_deg": 0.5
+   }
+  },
+  {
+   "name": "wire1",
+   "mesh": "source/wire1.glb",
+   "view": [
+    172.05,
+    57.433,
+    0
+   ],
+   "bbox": [
+    346.464,
+    118.451,
+    473.722,
+    282.438
+   ],
+   "classes": "source/wire1_classes.png",
+   "self_lines": false,
+   "sink": -0.203
+  },
+  {
+   "name": "end1",
+   "mesh": "source/end1.glb",
+   "view": [
+    172.05,
+    57.433,
+    0
+   ],
+   "bbox": [
+    462.498,
+    267.288,
+    475.0,
+    283.35
+   ],
+   "classes": "source/end1_classes.png",
+   "self_lines": false,
+   "sink": -0.203,
+   "reduce": {
+    "faces": 100000,
+    "planar_deg": 0.5
+   }
+  },
+  {
+   "name": "wire2",
+   "mesh": "source/wire2.glb",
+   "view": [
+    172.05,
+    57.433,
+    0
+   ],
+   "bbox": [
+    329.405,
+    128.055,
+    454.726,
+    291.529
+   ],
+   "classes": "source/wire2_classes.png",
+   "self_lines": false,
+   "sink": -0.18
+  },
+  {
+   "name": "end2",
+   "mesh": "source/end2.glb",
+   "view": [
+    172.05,
+    57.433,
+    0
+   ],
+   "bbox": [
+    443.476,
+    276.377,
+    456.004,
+    292.441
+   ],
+   "classes": "source/end2_classes.png",
+   "self_lines": false,
+   "sink": -0.18,
+   "reduce": {
+    "faces": 100000,
+    "planar_deg": 0.5
+   }
+  },
+  {
+   "name": "wire3",
+   "mesh": "source/wire3.glb",
+   "view": [
+    172.05,
+    57.433,
+    0
+   ],
+   "bbox": [
+    312.345,
+    137.658,
+    451.065,
+    311.564
+   ],
+   "classes": "source/wire3_classes.png",
+   "self_lines": false,
+   "sink": -0.16
+  },
+  {
+   "name": "end3",
+   "mesh": "source/end3.glb",
+   "view": [
+    172.05,
+    57.433,
+    0
+   ],
+   "bbox": [
+    439.792,
+    296.412,
+    452.343,
+    312.476
+   ],
+   "classes": "source/end3_classes.png",
+   "self_lines": false,
+   "sink": -0.16,
+   "reduce": {
+    "faces": 100000,
+    "planar_deg": 0.5
+   }
+  },
+  {
+   "name": "wire4",
+   "mesh": "source/wire4.glb",
+   "view": [
+    172.05,
+    57.433,
+    0
+   ],
+   "bbox": [
+    295.286,
+    147.262,
+    428.231,
+    317.917
+   ],
+   "classes": "source/wire4_classes.png",
+   "self_lines": false,
+   "sink": -0.142
+  },
+  {
+   "name": "end4",
+   "mesh": "source/end4.glb",
+   "view": [
+    172.05,
+    57.433,
+    0
+   ],
+   "bbox": [
+    416.94,
+    302.767,
+    429.509,
+    318.829
+   ],
+   "classes": "source/end4_classes.png",
+   "self_lines": false,
+   "sink": -0.142,
+   "reduce": {
+    "faces": 100000,
+    "planar_deg": 0.5
+   }
+  },
+  {
+   "name": "wire5",
+   "mesh": "source/wire5.glb",
+   "view": [
+    172.05,
+    57.433,
+    0
+   ],
+   "bbox": [
+    329.143,
+    107.184,
+    457.47,
+    272.398
+   ],
+   "classes": "source/wire5_classes.png",
+   "self_lines": false,
+   "sink": -21.851
+  },
+  {
+   "name": "end5",
+   "mesh": "source/end5.glb",
+   "view": [
+    172.05,
+    57.433,
+    0
+   ],
+   "bbox": [
+    446.321,
+    257.263,
+    458.748,
+    273.31
+   ],
+   "classes": "source/end5_classes.png",
+   "self_lines": false,
+   "sink": -21.852,
+   "reduce": {
+    "faces": 100000,
+    "planar_deg": 0.5
+   }
+  },
+  {
+   "name": "wire6",
+   "mesh": "source/wire6.glb",
+   "view": [
+    172.05,
+    57.433,
+    0
+   ],
+   "bbox": [
+    312.084,
+    116.787,
+    446.149,
+    286.965
+   ],
+   "classes": "source/wire6_classes.png",
+   "self_lines": false,
+   "sink": -21.814
+  },
+  {
+   "name": "end6",
+   "mesh": "source/end6.glb",
+   "view": [
+    172.05,
+    57.433,
+    0
+   ],
+   "bbox": [
+    434.961,
+    271.82,
+    447.427,
+    287.878
+   ],
+   "classes": "source/end6_classes.png",
+   "self_lines": false,
+   "sink": -21.815,
+   "reduce": {
+    "faces": 100000,
+    "planar_deg": 0.5
+   }
+  },
+  {
+   "name": "wire7",
+   "mesh": "source/wire7.glb",
+   "view": [
+    172.05,
+    57.433,
+    0
+   ],
+   "bbox": [
+    295.024,
+    126.391,
+    432.908,
+    300.163
+   ],
+   "classes": "source/wire7_classes.png",
+   "self_lines": false,
+   "sink": -21.783
+  },
+  {
+   "name": "end7",
+   "mesh": "source/end7.glb",
+   "view": [
+    172.05,
+    57.433,
+    0
+   ],
+   "bbox": [
+    421.686,
+    285.012,
+    434.186,
+    301.075
+   ],
+   "classes": "source/end7_classes.png",
+   "self_lines": false,
+   "sink": -21.784,
+   "reduce": {
+    "faces": 100000,
+    "planar_deg": 0.5
+   }
+  }
+ ],
+ "palette": {
+  "0": [
+   [
+    206,
+    92,
+    48
+   ],
+   [
+    184,
+    76,
+    40
+   ],
+   [
+    150,
+    58,
+    34
+   ],
+   [
+    110,
+    42,
+    28
+   ]
+  ],
+  "1": [
+   [
+    184,
+    192,
+    208
+   ],
+   [
+    128,
+    136,
+    156
+   ],
+   [
+    94,
+    100,
+    120
+   ],
+   [
+    62,
+    66,
+    84
+   ]
+  ],
+  "2": [
+   [
+    250,
+    192,
+    152
+   ],
+   [
+    238,
+    142,
+    100
+   ],
+   [
+    206,
+    104,
+    70
+   ],
+   [
+    150,
+    64,
+    44
+   ]
+  ],
+  "3": [
+   [
+    78,
+    84,
+    108
+   ],
+   [
+    62,
+    68,
+    90
+   ],
+   [
+    48,
+    52,
+    72
+   ],
+   [
+    38,
+    42,
+    58
+   ]
+  ],
+  "4": [
+   [
+    110,
+    118,
+    138
+   ],
+   [
+    94,
+    100,
+    120
+   ],
+   [
+    74,
+    80,
+    98
+   ],
+   [
+    54,
+    58,
+    74
+   ]
+  ],
+  "5": [
+   [
+    250,
+    176,
+    136
+   ],
+   [
+    250,
+    176,
+    136
+   ],
+   [
+    238,
+    150,
+    108
+   ],
+   [
+    222,
+    128,
+    90
+   ]
+  ]
+ },
+ "tone_steps": [
+  0.85,
+  0.5,
+  0.3
+ ],
+ "normal_blur_px": 0,
+ "edge_smooth_px": 0.5,
+ "class_smooth_px": 1.0,
+ "outer_px": 4.5,
+ "inner_px": 2.5,
+ "depth_jump": 0.005,
+ "min_line_px": 40,
+ "trace_light": true,
+ "unlit_clean": {
+  "blur_px": 1.0,
+  "thin_px": 6,
+  "min_px": 200
+ },
+ "dots_on_dark": {
+  "rgb": [
+   150,
+   58,
+   34
+  ],
+  "strength": 0.9,
+  "keep_in": true
+ },
+ "dots": {
+  "0": {
+   "rgb": [
+    96,
+    34,
+    22
+   ],
+   "strength": 0.75,
+   "unlit_rgb": [
+    70,
+    26,
+    18
+   ],
+   "unlit": 0.8
+  },
+  "1": {
+   "rgb": [
+    150,
+    58,
+    34
+   ],
+   "strength": 0.75,
+   "unlit_rgb": [
+    110,
+    42,
+    28
+   ],
+   "unlit": 0.8
+  },
+  "2": {
+   "rgb": [
+    128,
+    46,
+    30
+   ],
+   "strength": 0.75,
+   "unlit_rgb": [
+    96,
+    34,
+    22
+   ],
+   "unlit": 0.8
+  },
+  "3": {
+   "rgb": [
+    60,
+    66,
+    88
+   ],
+   "strength": 0.0,
+   "unlit_rgb": [
+    60,
+    66,
+    88
+   ],
+   "unlit": 0.0
+  },
+  "4": {
+   "rgb": [
+    150,
+    58,
+    34
+   ],
+   "strength": 0.75,
+   "unlit_rgb": [
+    110,
+    42,
+    28
+   ],
+   "unlit": 0.8
+  },
+  "5": {
+   "rgb": [
+    128,
+    46,
+    30
+   ],
+   "strength": 0.0,
+   "unlit_rgb": [
+    96,
+    34,
+    22
+   ],
+   "unlit": 0.0
+  }
+ }
+}

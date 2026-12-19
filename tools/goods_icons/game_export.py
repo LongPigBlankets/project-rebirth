@@ -125,6 +125,21 @@ class Builder:
         me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
         ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob)
         me.materials.append(game_material())
+        if name.startswith(('freight_tank_', 'road_tanker_', 'freight_tote_')):
+            # Separate repaintable surfaces from the steel fittings. Keep the
+            # unpainted hardware on the standard vertex-colour material.
+            for part in ('tank_shell','tank_frame'):
+                me.materials.append(bpy.data.materials.new(part))
+            colours = me.color_attributes['Col'].data
+            paints = (tone('cream'),tone('drum_slate'))
+            if name.startswith('freight_tote_'):
+                paints = (FLAT['cube_yellow'], FLAT['cube_yellow_line'])
+            for face in me.polygons:
+                rgb = tuple(colours[face.loop_start].color[:3])
+                for i, colour in enumerate(paints,1):
+                    if all(abs(x-y)<.00001 for x,y in zip(rgb,colour)):
+                        face.material_index = i
+                        break
         return ob
 
 
@@ -445,11 +460,13 @@ def rounded_loop(hx, hy, r, steps):
     return out
 
 
-def caged_cube(lod, liquid, shown=loads.CUBE_FILLS[0][1], P=CUBE, **_):
+def caged_cube(lod, liquid, shown=loads.CUBE_FILLS[0][1], P=CUBE, tinted=False, **_):
     """`shown` is how full it is drawn, as a share. lod 0: rounded tank, square tubes, filler cap, valve, pallet blocks. lod 1: the cage as flat
     strips, a plainer tank and pallet. lod 2: a box with a few strips."""
     B = Builder(); B.wound = True; hx, hy = P['half']; t, gap = P['tube'], P['gap']
     steel, dark = tone('steel'), tone('steel_dark'); white, frosted = FLAT['cube_white'], FLAT['cube_frosted']; fluid, line = FLAT[liquid[0]], FLAT[liquid[1]]
+    if tinted:
+        white = frosted = fluid
     zb, z_low, z_sh, zt = P['tank']; tx, ty = hx - gap, hy - gap; zl = zb + shown * (z_sh - zb); zl1 = zl + P['line']
 
     def wall(loop0, z0, loop1, z1, colour):                     # a band between two matching loops
@@ -475,7 +492,8 @@ def caged_cube(lod, liquid, shown=loads.CUBE_FILLS[0][1], P=CUBE, **_):
     if lod < 2:
         x, y, r, h = P['lid']; seg = (12, 6)[lod]
         ring = [(x + r * math.cos(2 * math.pi * k / seg), y + r * math.sin(2 * math.pi * k / seg)) for k in range(seg)]
-        wall(ring, zt, ring, zt + h, dark); B.face([(*p, zt + h) for p in ring], dark)
+        lid = line if tinted else dark
+        wall(ring, zt, ring, zt + h, lid); B.face([(*p, zt + h) for p in ring], lid)
         B.box((-0.105, 0.105), (-ty - 0.004, -ty), (z_low, 0.316), OPENING, 'y')
         B.box((-0.040, 0.040), (-hy + 0.012, -ty), (0.195, 0.285), steel, 'xXyZz' if lod == 0 else 'y')
         if lod == 0:
@@ -524,6 +542,53 @@ def caged_cube(lod, liquid, shown=loads.CUBE_FILLS[0][1], P=CUBE, **_):
     return B
 
 
+def road_tanker(lod):
+    # Longitudinal shell over low saddles. The free end carries the ladder and outlet.
+    b = Builder()
+    b.wound = True
+    shell, trim, steel = tone('cream'), tone('drum_slate'), tone('cap_steel')
+    seg, steps = ((32,8),(20,4),(12,2))[lod]
+    # Oval cross-section spans the same width as the outer container rails.
+    along = lambda x,y,z: (z,y*(1.19/1.08),1.18-x)
+    def turn(profile, colour):
+        b.lathe(profile, [colour]*(len(profile)-1), seg, place=along)
+    end = [(1.055*math.sin(a), -4.96-.43*math.cos(a))
+           for a in (math.pi*.5*i/steps for i in range(steps+1))]
+    turn(end+[(r,-x) for r,x in reversed(end)], shell)
+    for x in (-4.5,-1.62,0,1.62,4.5):
+        turn([(1.05,x-.065),(1.08,x-.049),(1.08,x+.049),(1.05,x+.065)],trim)
+        if x:
+            b.box((x-.145,x+.145),(-.91,.91),(.074,.41),trim,'xXyYzZ')
+    for y in (-.72,.72):
+        b.box((-5,5),(y-.088,y+.088),(0,.12),INSIDE)
+    b.box((-5.17,4.55),(-.32,.32),(2.2,2.28),steel,'xXyYzZ')
+    for x in (-3.15,0,3.15):
+        profile = [(.26,2.276),(.26,2.36),(.31,2.36),(.31,2.435),(0,2.435)]
+        b.lathe(profile,[INSIDE,steel,trim,trim],seg,place=lambda u,v,w:(u+x,v,w))
+        if lod==0:
+            b.box((x-.165,x+.165),(-.04,.04),(2.435,2.488),steel)
+            for i in range(8):
+                a=i*math.pi/4
+                u,v=x+.267*math.cos(a),.267*math.sin(a)
+                b.box((u-.023,u+.023),(v-.023,v+.023),(2.434,2.459),steel)
+    if lod<2:
+        for y in (-.38,.38):
+            b.box((-5.19,4.55),(y-.023,y+.023),(2.47,2.51),trim,'xXyYzZ')
+            for i in range(7):
+                x=-5.15+1.61*i
+                b.box((x-.027,x+.027),(y-.022,y+.022),(2.14,2.47),trim)
+        for y in (.29,.77):
+            b.box((-5.56,-5.5),(y-.028,y+.028),(.24,2.51),steel,'xXyYzZ')
+            for h in (.62,1.87,2.455):
+                b.box((-5.51,-5.08),(y-.024,y+.024),(h,h+.045),trim,'xXyYzZ')
+        for i in range(9):
+            z=.27+i*.262
+            b.box((-5.565,-5.5),(.29,.77),(z,z+.037),steel,'xXyYzZ')
+        b.lathe([(0,-5.52),(.12,-5.52),(.12,-5.41),(.093,-5.41),(.093,-4.98)],
+                [INSIDE,steel,trim,steel],12,place=lambda u,v,w:(w,v-.28,.42-u))
+    return b
+
+
 # ------------------------------------------------------------------ the ISO frame tank
 def iso_tank(lod, body, formula_text, frame='drum_slate', corner='cap_steel', P=None, **_):
     """The icon's twenty-foot tank in its frame (RB_ISO_TANK), with the label on both long sides.
@@ -566,6 +631,7 @@ def iso_tank(lod, body, formula_text, frame='drum_slate', corner='cap_steel', P=
         return f
     w, h, _, tw, th = P['panel']
     for sign in (-1, 1):
+        if not formula_text: continue  # runtime placards replace the printed formula
         rows = [-h / 2 + h * k / (4, 2, 2)[lod] for k in range((4, 2, 2)[lod] + 1)]
         B.grid(-w / 2, w / 2, rows, label(sign, (0.004, 0.012, 0.026)[lod]), cream, nu=1)
         if lod == 0:
@@ -679,7 +745,7 @@ ALLOY_PALLETS = {
     'durable_alloy': {'piece': 'triangles', 'scale': 0.398, 'at': 0.190, 'high': 3, 'kg_m3': 7850, 'as_': 'steel'},
     'conductive_alloy': {'piece': 'sandwiches', 'scale': 0.178, 'at': 0.130, 'high': 1, 'kg_m3': (8960, 2700), 'as_': 'copper and aluminium'},
     'magnetic_core': {'piece': 'cores', 'scale': 0.185, 'grid': (3, 2), 'pitch': (0.210, 0.170), 'kg_m3': 7650, 'as_': 'silicon steel'},
-    'flexible_alloy': {'piece': 'bellows', 'scale': 0.400, 'rows': (5, 4), 'wall': 0.002, 'kg_m3': 8250, 'as_': 'beryllium-copper, 2 mm walls'},
+    'flexible_alloy': {'piece': 'coil', 'kg_m3': 7850, 'as_': 'silver spring strip'},
     'high_temperature_alloy': {'piece': 'vanes', 'scale': 0.213, 'grid': (3, 2), 'pitch': (0.235, 0.245), 'solid': 0.40, 'kg_m3': 8200, 'as_': 'nickel alloy, blades 40% solid (they are hollow for cooling)'},
 }
 
@@ -886,40 +952,32 @@ def cores(B, lod, z, S):
     return nx * ny, (rounded(w, h, r) - rounded(w - 2 * th, h - 2 * th, r - th)) * d * S['kg_m3']
 
 
-def bellows_stack(B, lod, z, S):
-    """Straight bellows lying in two rows, their mouths to the front, held by wooden chocks and straps."""
-    W, k = RB_FLEXIBLE['bellows'], S['scale']; ro, ri = (q * k for q in W['r']); end, re, lip, rl = (q * k for q in W['end']); pts = rb_smooth(W['path'], 12); long = sum((b - a).length for a, b in zip(pts, pts[1:])) * k
-    name = 'alloy_joint'; mid, light, low = (shade_of(name, q) for q in (1, 2, 0)); ribs = (W['ribs'], 4, 0)[lod]; seg = (10, 6, 6)[lod]; bore = rl * 0.74; pitch = (long - 2 * end) / max(ribs, 1)
-    if lod == 0:                                                # each rib: up, a rounded crest, down to the next groove
-        profile, cols = [(0.0, 0.0), (bore, 0.0), (rl, 0.0), (rl, lip), (ri, end)], [OPENING, light, mid, low]
-        for q in range(ribs):
-            profile += [(ro, end + pitch * (q + 0.28)), (ro, end + pitch * (q + 0.72)), (ri, end + pitch * (q + 1))]; cols += [low, light, low]
-        profile += [(rl, long - lip), (rl, long), (bore, long), (0.0, long)]; cols += [low, mid, light, OPENING]
-    elif lod == 1:
-        profile, cols = [(0.0, 0.0), (bore, 0.0), (ri, 0.0), (ri, end)], [OPENING, light, mid]
-        for q in range(ribs):
-            profile += [(ro, end + pitch * (q + 0.5)), (ri, end + pitch * (q + 1))]; cols += [low, light]
-        profile += [(ri, long), (bore, long), (0.0, long)]; cols += [mid, light, OPENING]
-    else:
-        profile, cols = [(0.0, 0.0), (ro, 0.0), (ro, long), (0.0, long)], [OPENING, mid, OPENING]
-    rest = max(ro, rl); gap = 2 * rest + 0.002; rise = gap * math.sqrt(3) / 2; count = 0
-    for row, n in enumerate(S['rows']):
-        for q in range(n):
-            x, zz = (q - (n - 1) / 2) * gap, z + rest + row * rise; count += 1
-            B.lathe(profile, cols, seg, place=lambda a, b, c, x=x, zz=zz: (x + a, c - long / 2, zz - b))
-    reach = (S['rows'][0] - 1) / 2 * gap; wood = shade_of('pallet_wood', 0)
+def silver_coil(B, lod, z, S):
+    """Rolled strip, with a hollow core, bright cut edges and two band clamps."""
+    inner, outer, height = .154, .235, .099
+    silver, edge, dark = lin((175,190,199)), lin((223,232,237)), lin((84,100,113))
+    segments = (48, 28, 14)[lod]
+    top = z + height
+    B.lathe([(outer,z), (outer,top), (inner,top), (inner,z), (outer,z)],
+            [silver, dark, dark, silver], segments)
+    # Follow a single spiral out to the free end. Leave a shadow between turns.
+    turns = (8, 5, 2)[lod]
+    pitch = (outer-inner)/(turns+1)
+    last = None
+    for i in range(segments*turns+1):
+        angle = math.tau*i/segments - .83
+        radius = inner + pitch*i/segments
+        pair = [(r*math.cos(angle),r*math.sin(angle),top+.001) for r in (radius,radius+.80*pitch)]
+        if last:
+            B.face([*last,*reversed(pair)], edge if i%segments < segments*.45 else silver)
+        last = pair
     if lod < 2:
-        for sx in (-1, 1):                                      # a chock under the curve of each outside one
-            for y in (-long * 0.28, long * 0.28):
-                tri = [(sx * (reach + rest * 0.42), z), (sx * (reach + rest * 1.02), z), (sx * (reach + rest * 0.98), z + rest * 0.55)]
-                along_y(B, tri if sx > 0 else [tri[1], tri[0], tri[2]], [y - 0.03, y + 0.03], wood)
-    if lod == 0:                                                # two straps over the stack, from the deck, resting on it
-        top = (S['rows'][1] - 1) / 2 * gap; zt = z + rest + rise; arc = lambda cx, cz, a0, a1: [(cx + (rest + 0.002) * math.cos(math.radians(a0 + (a1 - a0) * q / 3)), cz + (rest + 0.002) * math.sin(math.radians(a0 + (a1 - a0) * q / 3))) for q in range(4)]
-        path = [(-reach - rest - 0.002, z)] + arc(-reach, z + rest, 180, 150) + arc(-top, zt, 150, 90) + arc(top, zt, 90, 30) + arc(reach, z + rest, 30, 0) + [(reach + rest + 0.002, z)]
-        for y in (-long * 0.18, long * 0.18):
-            strap(B, path, y, wide=0.022)
-    sheet = 2 * math.pi * (ro + ri) / 2 * math.hypot(ro - ri, (long - 2 * end) / W['ribs'] / 2) * 2 * W['ribs'] + 2 * math.pi * re * 2 * end
-    return count, sheet * S['wall'] * S['kg_m3']
+        B.lathe([(outer+.003,z), (outer+.003,top), (outer,top)], [silver, edge], segments//2, -3.97, -.83)
+        for x in (-1,1):
+            a,b = sorted((x*(inner-.003),x*(outer+.005)))
+            strap(B, [(a,z),(a,top+.004),(b,top+.004),(b,z)], 0, wide=.019)
+            B.box((a+.02,b-.02), (-.014,.014), (top+.004,top+.009), silver)
+    return 1, math.pi*(outer**2-inner**2)*height*S['kg_m3']
 
 
 def vanes(B, lod, z, S):
@@ -953,7 +1011,7 @@ def vanes(B, lod, z, S):
     return nx * ny, (bx * by * bz + blade * S['solid']) * k ** 3 * S['kg_m3']
 
 
-PALLET_PIECES = {'tubes': tubes, 'triangles': triangles, 'sandwiches': sandwiches, 'cores': cores, 'bellows': bellows_stack, 'vanes': vanes}
+PALLET_PIECES = {'tubes': tubes, 'triangles': triangles, 'sandwiches': sandwiches, 'cores': cores, 'coil': silver_coil, 'vanes': vanes}
 
 
 def alloy_pallet(lod, good):
@@ -1159,7 +1217,15 @@ def flat_piece(B, outline, z0, z1, colours, put=lambda p: p):
 
 
 def metal_pallet_2(lod, good):
-    B = Builder(); B.wound = True; B.sharp_deg = 2.0; S = METAL_PALLETS_2[good]; deck = wooden_pallet(B, lod); top, side = metal_tones(good)
+    B = Builder(); B.wound = True; B.sharp_deg = 2.0; S = METAL_PALLETS_2[good]
+    top, side = metal_tones(good)
+    if S['piece'] == 'rods':
+        # A pair of short bearers under the bindings instead of a full empty pallet.
+        deck = .048
+        for y in S['straps']:
+            B.box((-.099,.099), (y-.034,y+.034), (0,deck), lin((143,105,64)), 'xXyYzZ')
+    else:
+        deck = wooden_pallet(B, lod)
     colours = (lin(top), lin(side), mixed(top, RB_FLAT['cream_print'], 0.50)); sizes = []; ties = []      # ties: (y, [(x, z)]) for the straps
     kind = S['piece']
     if kind == 'rods':                                  # lying along y, in rows that sit in the hollows of the row below
@@ -1206,6 +1272,9 @@ def metal_pallet_2(lod, good):
         for y in sorted({y for y, _ in ties}):
             pts = [q for yy, qs in ties if abs(yy - y) < 1e-9 for q in qs]
             strap(B, strap_path(pts, deck), y, wide=0.018)
+    if kind == 'rods':
+        for v in B.bm.verts:
+            v.co.x, v.co.y = -v.co.y, v.co.x
     weights = [v * S['kg_m3'] for v in sizes]; each = sorted({round(w, 1) for w in weights}); total = sum(weights)
     B.weight = {'pieces': len(weights), 'piece_kg': each[0] if len(each) == 1 else each, 'pallet_kg': loads.PALLET_KG, 'total_kg': round(total + loads.PALLET_KG, 1), 'estimated_as': good}
     assert B.weight['total_kg'] <= loads.PALLET_MAX_KG, (good, B.weight)
@@ -1830,6 +1899,45 @@ def slag_lump(rnd, lod, P=SLAG_HEAP):
     return out, vol * P['kg_m3']
 
 
+def silicon_chunk(builder, rnd, centre, size, lod):
+    """Split crystal with dark sides and occasional silver fracture planes."""
+    spec = BULK_LUMPS['silicon']
+    points = (19, 9) if size > .19 else spec['points']
+    faces, _ = lump_shape(rnd, dict(spec, points=points, size=(size, size * .86, size * .76)), lod)
+    tones = spec['tones']
+    silver, chance = tones['glint']
+    tint = rnd.uniform(.73, 1.11)
+    for face, normal in faces:
+        colour = tones['top' if normal.z > .34 else 'side']
+        if normal.z > .44 and rnd.random() < chance * .54:
+            colour = silver
+        # Darken contact crevices and leave the upper ridges reflective.
+        shades = [lin(tuple(c * tint * min(1.1, .66 + .69 * p.z / size) for c in colour)) for p in face]
+        builder.face([p + Vector(centre) for p in face], shades)
+
+
+def silicon_heap(lod):
+    """Small pickable pile. Keep the same large pieces at each distance."""
+    import random
+    builder = Builder()
+    builder.wound = True
+    builder.sharp_deg = 1
+    rnd = random.Random(BULK_LUMPS['silicon']['seed'])
+    # Close the gaps beneath the larger fragments with a dark core of fines.
+    rim = [(.17*math.cos(i*math.tau/12), .147*math.sin(i*math.tau/12), 0) for i in range(12)]
+    for a, b in zip(rim, rim[1:]+rim[:1]):
+        builder.face([a, b, (0, 0, .098)], lin((42, 49, 70)))
+    for ring, count, radius, size, z in [(0, 1, 0, .17, 0), (1, 9, .121, .148, 0),
+                                         (2, 5, .062, .134, .059), (3, 23, .181, .081, 0)]:
+        if (ring == 3 and lod) or (ring == 2 and lod == 2):
+            break
+        for i in range(count):
+            angle = i * math.tau / count + ring + rnd.uniform(-.14, .14)
+            x, y = radius * math.cos(angle), radius * .89 * math.sin(angle)
+            silicon_chunk(builder, random.Random(700 + 30 * ring + i), (x, y, z), size, lod)
+    return builder
+
+
 def slag_heap(lod, share=1.0, P=SLAG_HEAP):
     import random
     B = Builder(); B.wound = True; B.sharp_deg = 35.0; g = BAY_GRID; wx = loads.BAY_WALLS['ribs'] - 0.01
@@ -1916,11 +2024,14 @@ def chemical_goods():
     for good in METAL_PALLETS:
         out[good] = {'part': metal_pallet, 'wall_width_m': 1.0, 'shape': 'pallet', 'kwargs': {'good': good}}      # already in metres
     for good in METAL_PALLETS_2:
-        out[good] = {'part': metal_pallet_2, 'wall_width_m': 1.0, 'shape': 'pallet', 'kwargs': {'good': good}}      # already in metres
+        out[good] = {'part': metal_pallet_2, 'wall_width_m': 1.0, 'shape': 'rods' if good == 'molybdenum' else 'pallet', 'kwargs': {'good': good}}      # already in metres
     for good in SQUARE_DRUMS:
         out[good] = {'part': square_drum_pallet, 'wall_width_m': 1.0, 'shape': 'pallet', 'kwargs': {'good': good}}      # already in metres
     out['rare_earths'] = {'part': rare_earths_pallet, 'wall_width_m': 1.0, 'shape': 'pallet', 'kwargs': {}}      # already in metres
     for good in BULK_LUMPS:
+        if good == 'silicon':
+            out[good] = {'part': silicon_heap, 'wall_width_m': 1.0, 'kwargs': {}}
+            continue
         out[good] = {'part': bulk_bag_pallet, 'wall_width_m': 1.0, 'shape': 'pallet', 'kwargs': {'good': good}}      # already in metres
     out['alloy_scrap'] = {'part': scrap_bin, 'wall_width_m': 1.0, 'shape': 'bay', 'kwargs': {}}      # already in metres
     out['slag'] = {'part': slag_heap, 'wall_width_m': 1.0, 'shape': 'bay', 'kwargs': {}}
@@ -1952,16 +2063,21 @@ def pickup_load(good, shape):
 
 
 GOODS.update(chemical_goods())
+# Generic pressure vessel. Cargo labels are applied at runtime, including grade.
+GOODS['road_tanker'] = {'part': road_tanker, 'wall_width_m': 1., 'kwargs': {}}
+GOODS['freight_tote'] = {'part': caged_cube, 'wall_width_m': 1., 'kwargs': dict(RB_SHIPPING_CUBES['amine'], tinted=True)}
+GOODS['freight_tank'] = {'part': iso_tank, 'wall_width_m': 3.69,
+                         'kwargs': {'body': 'cream', 'formula_text': ''}}
 for _good, _spec in GOODS.items():
     if 'shape' in _spec:
         _spec['load'] = pickup_load(_good, _spec['shape'])
         if _spec['shape'] in loads.CONTAINERS:
             _spec['container'] = _spec['shape']
 
-if __name__ == '__main__':
-    args = sys.argv[sys.argv.index('--') + 1:]; out = Path(args[0]).resolve(); out.mkdir(parents=True, exist_ok=True)
+
+def export_goods(out, goods):
     keys = set(bpy.ops.export_scene.gltf.get_rna_type().properties.keys())
-    for good in args[1:]:
+    for good in goods:
         spec = GOODS[good]; looks = spec.get('looks', {'': {}}); report = {'good': good, 'standard': RB_STANDARD_REVISION, 'wall_width_m': spec['wall_width_m'], 'load': spec.get('load'), 'lods': []}
         if 'of' in spec:
             report['of'] = spec['of']
@@ -1988,3 +2104,8 @@ if __name__ == '__main__':
                                    'bytes': (out / ('%s_%s.glb' % (good, tag))).stat().st_size})
         (out / (good + '_game.json')).write_text(json.dumps(report, indent=2))
         print('GAME', json.dumps(report))
+
+
+if __name__ == '__main__':
+    args = sys.argv[sys.argv.index('--') + 1:]; out = Path(args[0]).resolve(); out.mkdir(parents=True, exist_ok=True)
+    export_goods(out, args[1:])

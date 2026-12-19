@@ -1,0 +1,78 @@
+{
+  "revision": "leather_v2",
+  "objects": 6,
+  "structural_hosts": [
+    "tanned hide"
+  ],
+  "topology": "Single chestnut hide with stretched shoulders and burnished folds",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 12.5,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "leather",
+  "camera_degrees": [
+    12.000000333930423,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 0.99 x 0.98 x 0.04"
+  ],
+  "mesh_checks": {
+    "tanned hide": {
+      "vertices": 1408,
+      "faces": 1058,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.109,
+    "target": [
+      0.0,
+      0.007,
+      0.016
+    ]
+  }
+}

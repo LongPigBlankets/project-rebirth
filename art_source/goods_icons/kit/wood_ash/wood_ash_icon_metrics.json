@@ -1,0 +1,78 @@
+{
+  "revision": "wood_ash_v2",
+  "objects": 195,
+  "structural_hosts": [
+    "wood ash"
+  ],
+  "topology": "Pale wood ash with powdery ridges and partly buried charred splinters",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.21,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "wood_ash",
+  "camera_degrees": [
+    67.00000300280972,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 2.10 x 1.42 x 0.57"
+  ],
+  "mesh_checks": {
+    "wood ash": {
+      "vertices": 3472,
+      "faces": 3362,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.352,
+    "target": [
+      0.012,
+      0.008,
+      0.171
+    ]
+  }
+}

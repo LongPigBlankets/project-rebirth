@@ -13,6 +13,12 @@ const FORTIFICATION_HEIGHTS := {
 # The original Armoury retains its building ID and 3 × 2 footprint.
 const ARMOURY_HEIGHTS := {"armoury": 3.4, "armoury_g2": 5.6, "armoury_g3": 8.0, "armoury_g4": 10.6}
 
+const GARDENS := ["garden_g1","garden_g2","garden_g3","garden_g4"]
+const HOT_WATER_PIPES := ["hot_water_pipe","hot_water_pipe_elbow"]
+const COLD_WATER_PIPES := ["water_pipe","water_pipe_elbow"]
+const WATER_PIPES := COLD_WATER_PIPES + HOT_WATER_PIPES
+const KITCHENS := ["improvised_kitchen", "kitchen", "food_hall"]
+const PREPARED_FOODS := ["cooked_mushrooms", "cooked_meat", "cooked_fish", "bread", "cooked_food", "cooked_rice"]
 const WATCHTOWERS := ["watchtower", "watchtower_g2", "watchtower_g3", "watchtower_g4"]
 const MEDICAL_STATIONS := ["medical_station", "medical_station_g2", "medical_station_g3"]
 
@@ -30,7 +36,7 @@ const DEFAULT_SPEED: float = 1.0
 const MAX_SPEED: float = 5.0
 # Speeds at which the day/night cycle is drawn; faster speeds hold steady noon light.
 const DAY_NIGHT_SPEEDS: Array = [1.0, 2.0]
-const DEPOSIT_REGEN_PER_DAY: Dictionary = {"fish": 1.0, "wild_game": 0.5, "berries": 2.0, "mushrooms": 3.0}
+const DEPOSIT_REGEN_PER_DAY: Dictionary = {"fish": 1.0, "meat": 0.5, "berries": 2.0, "mushrooms": 3.0, "vegetables": 1.0}
 const WORK_CYCLE_SECONDS: float = 8.0 * SECONDS_PER_HOUR
 const GATHER_CYCLE_SECONDS: float = 1.0 * SECONDS_PER_HOUR
 const EAT_DURATION: float = 0.5 * SECONDS_PER_HOUR
@@ -47,15 +53,22 @@ static var TRANSPORT_CLASSES: Dictionary = _transport_classes()
 static var KNOWLEDGE_DOMAINS: Dictionary = {}
 const RESOURCE_TYPES: Dictionary = {
 	"wood": {"name": "Trees", "color": Color("42664b")},
-	"coal": {"name": "Bog coal", "color": Color("4a4844")},
-	"scrap": {"name": "Scrap iron", "color": Color("9a6550")},
+	"coal": {"name": "Metallurgical Coal", "color": Color("4a4844")},
+	"scrap": {"name": "Metal Scrap", "color": Color("9a6550")},
 	"broken_glass": {"name": "Broken glass", "color": Color("96c1bf")},
 	"clay": {"name": "Clay bank", "color": Color("b99165")},
 	"berries": {"name": "Wild berries", "color": Color("a56379")},
 	"mushrooms": {"name": "Mushrooms", "color": Color("d5cbb0")},
 	"fish": {"name": "Pond fishing", "color": Color("669aa0")},
-	"wild_game": {"name": "Wild Game", "color": Color("9d825f")}
+	"vegetables": {"name": "Vegetable garden", "color": Color("7f963c")},
+	"meat": {"name": "Wild Game", "color": Color("9d825f")}
 }
+
+static func kitchen_hearths(kind: String) -> Array[float]:
+	var offsets: Array[float] = []
+	var count := int(BUILDING_TYPES[kind].grade)
+	for i in count: offsets.append((i - (count-1)*0.5)*4.0)
+	return offsets
 
 static func visitor_slots(kind: String) -> int:
 	return int(BUILDING_TYPES.get(kind, {}).get("visitor_slots", 0))
@@ -116,7 +129,18 @@ static func grade_name(good: String, grade: int) -> String:
 		if row.good_id==good and row.level==grade: return row.name
 	return "G%d"%grade
 
+## Transport weight per inventory unit, shared by all grades of a good.
+static func unit_weight(good: String) -> float:
+	return float(GOODS.get(good,{}).get("weight",1.0))
+
+static func format_weight(value: float) -> String:
+	return str(value).trim_suffix(".0")
+
+static func units_that_fit(good: String, free_weight: float) -> int:
+	return floori(maxf(0.0,free_weight)/unit_weight(good))
+
 static func can_transport(good: String,method: String) -> bool:
+	if good=="hot_water": return method=="pipe"
 	if good=="steam": return method in ["building_connection","pipe"]
 	return GOODS.has(good) and (not building_only(good) or method=="building_connection")
 
@@ -136,11 +160,12 @@ static func _transport_classes() -> Dictionary:
 		result[id] = DataSchema.normalize("transport_class",{"id":id,"name":id.capitalize()})
 	return result
 
+const SOUTHEAST_GAP := Rect2i(0,100,125,160)
 const NORTHWEST_GAP := Rect2i(-130,-75,130,125)
 
 static func map_region() -> Rect2i:
-	var a: Array = Catalog.document("map_features").get("bounds_tiles",[-130,-75,255,175])
+	var a: Array = Catalog.document("map_features").get("bounds_tiles",[-130,-75,255,335])
 	return Rect2i(int(a[0]),int(a[1]),int(a[2]),int(a[3]))
 
 static func on_map(tile: Vector2i) -> bool:
-	return map_region().has_point(tile) and not NORTHWEST_GAP.has_point(tile)
+	return map_region().has_point(tile) and not NORTHWEST_GAP.has_point(tile) and not SOUTHEAST_GAP.has_point(tile)

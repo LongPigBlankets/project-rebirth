@@ -12,15 +12,42 @@ One simulation tick is 60 game-seconds. Cooking takes 480 ticks (eight baseline 
 
 Cooking, optional-input yield penalties, per-recipe learning runs, basic capability-level checks and ordinary emissions accumulating in cell pollution fields are supported. Recipes requiring utility energy, capital inventory, higher-grade goods/tooling, skilled-role assignment, a material-specific lining or mandatory captured emissions pause with an explanatory status until those systems exist. These fields are retained, never silently satisfied. Production/research knowledge rewards, sample discounts and recipe adjacency are data contracts for future knowledge execution; research mode remains paused.
 
-## Oven and food
+## Kitchens and gardens
 
-Oven is the third milestone: dig 10 clay. It unlocks the Oven building and three selectable recipes:
+A Rudimentary kiln can cook three wild foods before kitchen research. Select a cooking recipe to let idle cooks use the kiln. They leave kilns set to industrial production alone.
 
-- 3 Mushrooms + 1 Wood → 3 Cooked Mushrooms.
-- 3 Wild Game + 1 Wood → 3 Cooked Meat.
-- 3 Fish + 1 Wood → 3 Cooked Fish.
+After Coal Mining and Clay Digging, dig 10 clay to unlock all three kitchens in Amenities. The Improvised Kitchen, Kitchen and Food Hall have two, four and six worker slots. Old ovens become Improvised Kitchens and retain their staff, selected recipe and progress.
 
-Each takes eight baseline work-hours. Recipe switching resets incomplete work; inputs are consumed at completion. Counters for learning are stored per recipe on the building. Raw and cooked stocks stay separate. Cooked foods are preferred for daily meals and count toward the HUD food total. Wild Game is a raw cooking ingredient, not an edible meal; it can be gathered/carried and replenishes at 0.5 per day. Hides remain non-food. Legacy wildlife/hides deposits migrate to Wild Game, while stored hides stay hides.
+| Ingredients | Output | Where |
+|---|---|---|
+| 3 Mushrooms + 1 Wood | 3 Cooked Mushrooms | Kiln or any kitchen |
+| 3 Wild Game + 1 Wood | 3 Cooked Meat | Kiln or any kitchen |
+| 3 Fish + 1 Wood | 3 Cooked Fish | Kiln or any kitchen |
+| 10 Vegetables + 5 Meat + 5 Flour + 5 Water | 5 Cooked Food | Any kitchen |
+| 1 Water + 1 Flour | 1 Bread | Any kitchen |
+| 1 Rice | 1 Cooked Rice | Any kitchen |
+| 1 Wild Game | 1 Meat | Any kitchen, Butcher Wild Game |
+
+Cooking takes eight baseline work-hours. Butchery takes one. Hunting already supplies hides. Raw Meat and Wild Game are ingredients. All six prepared foods count towards food supplies and daily meals. Inputs are consumed at batch completion. Changing recipes resets incomplete work. Supermarket dry groceries supply flour and rice.
+
+The 20 southwest back gardens each hold up to 10 kg of vegetables. Select a raised bed and assign a gatherer. Each replenishes 1 kg per day until fully stripped, following the existing deposit depletion rule.
+
+Build gardens under Extraction. Use the recipe picker to grow one crop at a time. Changing the selection replaces the plants and resets work on the current harvest.
+
+- Vegetables grow as leafy greens, tomatoes, onions and carrots.
+- Starch Roots grow as potatoes and sweet potatoes.
+- Fruit grows on low strawberry patches and dwarf apple trees.
+
+Each mix yields a single inventory good. One baseline harvest takes 24 work-hours. Each additional present worker adds 25% of their work rate. G4 runs unattended once construction is complete.
+
+| Grade | Size | Map tiles | Operator slots | Water per harvest (L) | Yield | Equipment |
+|---|---|---|---:|---:|---:|---|
+| G1 | 3 × 3 m | 2 × 2 | 2 | 0 | 1 kg | Raised beds |
+| G2 | 6 × 6 m | 3 × 3 | 2 | 1 | 4 kg | Irrigation |
+| G3 | 12 × 12 m | 6 × 6 | 4 | 4 | 16 kg | Irrigation, glass and grow lights |
+| G4 | 30 × 30 m | 15 × 15 | 0 | 12 | 100 kg | Irrigation, glass, grow lights and automated gantry |
+
+A pump's east outlet feeds a G2–G4 garden's west inlet. Rotate straight pipes or elbows with R until the ports match. Each inlet holds one harvest's water. Pump surplus lands at its entrance for hauling. Disabled or unfinished links interrupt delivery. Harvesting draws on the inlet first, then settlement water, and pauses if the total is insufficient. Grow lights and the gantry operate during production without an external electricity requirement.
 
 ## Bridges
 

@@ -12,7 +12,7 @@ extends SceneTree
 ## that dress another staged candidate in place. Sizes no catalog building has get a runtime-only stand-in.
 const FACTORIES:={"power":"res://scripts/power_factory.gd","retort":"res://scripts/retort_factory.gd","workshop":"res://scripts/workshop_factory.gd"}
 # Stand-ins with plain visuals come first; any kind with a matching footprint works.
-const STAND_INS:=["retort","coking_furnace","piston_chamber","storage","process_chamber","boiler","workshop","advanced_workshop","tent","furnace","pump","oven","armoury"]
+const STAND_INS:=["retort","coking_furnace","piston_chamber","storage","process_chamber","boiler","workshop","advanced_workshop","tent","furnace","pump","improvised_kitchen","armoury"]
 var app
 var w:WorldState
 var by_id:={}

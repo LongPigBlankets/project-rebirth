@@ -32,7 +32,7 @@ static func port_matches(world,b) -> Dictionary:
 static func workers(world,b) -> Array:
 	return world.settlers.filter(func(s): return s.job=="Work" and s.workplace_id==b.id and s.need_task.is_empty() and not s.eating and not s.combat.engaged and world.at_building(s,b))
 static func staffed(world,b) -> bool:
-	return b!=null and world.usable_building(b) and b.mode=="production" and (workers(world,b).size()>=1 or (b.kind=="rudimentary_ventilation" and DataSchema.number(b.inventory_buffers.get("car_engine"))>=1))
+	return b!=null and world.usable_building(b) and b.mode=="production" and (workers(world,b).size()>=1 or (b.kind=="rudimentary_ventilation" and engine_installed(b)))
 static func input_pool(world,b) -> Dictionary:
 	var pool: Dictionary=world.stock.duplicate()
 	for token in pool.keys():
@@ -90,7 +90,7 @@ static func outlet(b, id: String) -> Vector2i:
 	return b.entrance_tile()
 static func placement_error(world,b,ignore_id: int) -> String:
 	var needed: Array[Vector2i]=[]
-	if b.kind=="furnace": needed.append_array(b.entry_tiles())
+	if b.kind=="furnace" or b.kind=="pump" or b.kind in Definitions.GARDENS: needed.append_array(b.entry_tiles())
 	if b.kind=="cooling": needed.append(outlet(b,"steel"))
 	for tile in needed:
 		if not Definitions.on_map(tile) or world.water_tiles.has(tile): return "Keep worker access and the steel outlet clear."
@@ -102,10 +102,10 @@ static func placement_error(world,b,ignore_id: int) -> String:
 	var footprint:=Rect2i(b.tile,b.footprint())
 	for other in world.buildings:
 		if other.id==ignore_id or not is_connectable(other): continue
-		var keep: Array=other.entry_tiles() if other.kind=="furnace" else []
+		var keep: Array=other.entry_tiles() if other.kind in ["furnace","pump"] or other.kind in Definitions.GARDENS else []
 		if other.kind=="cooling": keep.append(outlet(other,"steel"))
 		for tile in keep:
-			if footprint.has_point(tile): return "Keep ventilation staff and cooling outlets accessible."
+			if footprint.has_point(tile): return "Keep worker access and outlets clear."
 	# Reserve enough alternative perimeter access, not every candidate stand:
 	# adjacent modules must still be able to connect at their ports.
 	var modules: Array=[b]
@@ -141,20 +141,73 @@ func rebuild(world) -> void:
 func connected(world,b,id: String,kind: String=""):
 	var other=world.get_building(int(links.get(b.id,{}).get(id,-1)))
 	return other if world.usable_building(other) and other.mode=="production" and (kind.is_empty() or other.kind==kind) else null
+# Follow a single continuous run. Each pipe has two reversible ends.
+# The inlet holds one harvest. Return overflow to the pump's normal haul pile.
+func irrigate(world,pump,amount: float) -> float:
+	if dirty: rebuild(world)
+	var previous = pump
+	var next = connected(world,pump,"water_out")
+	var visited := {}
+	while next!=null and next.kind in Definitions.COLD_WATER_PIPES:
+		if visited.has(next.id): return amount
+		visited[next.id]=true
+		var away := "b" if links[next.id].get("a")==previous.id else "a"
+		previous=next
+		next=connected(world,previous,away)
+	if next==null or next.kind not in Definitions.GARDENS: return amount
+	var capacity: float=Definitions.BUILDING_TYPES[next.kind].ports[0].storage_capacity
+	var stored:=DataSchema.number(next.inventory_buffers.get("water"))
+	var delivered:=minf(amount,maxf(0,capacity-stored))
+	next.inventory_buffers.water=stored+delivered
+	return amount-delivered
+
+# Each segment holds one batch, shared between its two reversible ports.
+# Charge the far end first and leave all excess in the boiler.
+func _fill_hot_line(world,boiler) -> void:
+	var available:=DataSchema.number(boiler.inventory_buffers.get("hot_water"))
+	if available<=0 or not world.usable_building(boiler) or boiler.mode!="production": return
+	var previous=boiler
+	var next=connected(world,boiler,"hot_water_out")
+	var line: Array=[]
+	var seen: Dictionary={}
+	while next!=null and next.kind in Definitions.HOT_WATER_PIPES and not seen.has(next.id):
+		seen[next.id]=true
+		line.append(next)
+		var away := "b" if links[next.id].get("a")==previous.id else "a"
+		previous=next
+		next=connected(world,previous,away)
+	line.reverse()
+	for segment in line:
+		var capacity:float=Definitions.BUILDING_TYPES[segment.kind].ports[0].storage_capacity
+		var free:=maxf(0,capacity-Inventory.quantity(segment.inventory_buffers,"hot_water"))
+		var sent:=minf(available,free)
+		if sent<=0: continue
+		Inventory.add(segment.inventory_buffers,"hot_water",sent)
+		available-=sent
+		boiler.inventory_buffers.hot_water=available
+		if available<=0: break
+
+static func engine_installed(b) -> bool:
+	return Inventory.quantity(b.inventory_buffers,"engine")>=1
+
 static func install_engine(world,b,install: bool) -> bool:
 	if b==null or b.kind!="rudimentary_ventilation": return false
-	var mounted: bool=DataSchema.number(b.inventory_buffers.get("car_engine"))>=1
-	if install==mounted: return false
-	if install:
-		if DataSchema.number(world.stock.get("car_engine"))<1: return false
-		world.stock.car_engine-=1; b.inventory_buffers.car_engine=1
-	else:
-		b.inventory_buffers.car_engine=0; world.stock.car_engine+=1
+	if install==engine_installed(b): return false
+	var source:Dictionary=world.stock if install else b.inventory_buffers
+	var target:Dictionary=b.inventory_buffers if install else world.stock
+	var selected:=Inventory.plan(source,[{"good":"engine","qty":1}])
+	if not selected.ok: return false
+	Inventory.take(source,selected.items)
+	for token in selected.items:
+		Inventory.add(target,"engine",selected.items[token],Inventory.grade(token))
 	return true
+
 func tick(world) -> void:
 	if dirty: rebuild(world)
 	var previous: Dictionary={}
 	for b in world.buildings:
+		if b.kind=="boiler":
+			_fill_hot_line(world,b)
 		if b.kind=="furnace":
 			b.stats.connections=links.get(b.id,{}).duplicate()
 			b.stats.ventilation_airflow=0.0
@@ -165,6 +218,9 @@ func tick(world) -> void:
 		b.status="Unavailable" if not world.usable_building(b) else "Waiting for connected production"
 		b.stats.workers_present=workers(world,b).size()
 		if world.usable_building(b) and not staffed(world,b): b.status="This building doesn't need workers" if b.worker_capacity()==0 else "Needs 1 worker present"
+		if b.kind in Definitions.WATER_PIPES:
+			if world.usable_building(b): b.status="Pipe connected" if b.stats.connections.size()==2 else "Open pipe end"
+			continue
 		if b.kind in preload("res://scripts/retort_factory.gd").RETORTS or b.kind in preload("res://scripts/power_factory.gd").PROTOTYPES or preload("res://scripts/module_routes.gd").prototype(b.kind):
 			if world.usable_building(b): b.status="Processing not configured · %s prototype"%Definitions.BUILDINGS[b.kind].name
 			continue
@@ -186,7 +242,7 @@ func tick(world) -> void:
 		if chamber!=null and chamber.kind not in ["process_chamber","furnace"]: chamber=null
 		if chamber==null: b.status="Connect air outlet to Process Chamber or Basic Furnace"; continue
 		var power:=0.0
-		if DataSchema.number(b.inventory_buffers.get("car_engine"))>=1:
+		if engine_installed(b):
 			power=6.0
 		else:
 			if not staffed(world,b): continue
@@ -195,7 +251,7 @@ func tick(world) -> void:
 				s.working=true; s.activity="Turning ventilation crank"
 				world.Skills.record(world,s,"mechanical",Definitions.TICK)
 		b.stats.airflow=minf(6,power)*b.condition
-		b.status="Engine-powered · 6 worker equivalent" if DataSchema.number(b.inventory_buffers.get("car_engine"))>=1 else "Manual airflow %.1f / 6"%b.stats.airflow
+		b.status="Engine-powered · 6 worker equivalent" if engine_installed(b) else "Manual airflow %.1f / 6"%b.stats.airflow
 	for b in world.buildings:
 		if b.kind!="furnace" or not world.usable_building(b): continue
 		var vent=connected(world,b,"air","rudimentary_ventilation")
@@ -227,7 +283,7 @@ func supply(world,b) -> void:
 	var batch:=DataSchema.dictionary(b.stats.get("industrial_batch"))
 	if batch.is_empty():
 		var plan:=Inventory.plan(world.stock,recipe.consumes)
-		if not plan.ok: b.status="Needs "+plan.missing+" — choose Coal or Charcoal recipe"; return
+		if not plan.ok: b.status="Needs "+plan.missing+" — select an available fuel recipe"; return
 		Inventory.take(world.stock,plan.items)
 		for token in plan.items: Inventory.add(b.inventory_buffers,Inventory.good(token),plan.items[token],Inventory.grade(token))
 		batch={"recipe":recipe.id,"inputs":plan.items}; b.stats.industrial_batch=batch
@@ -241,6 +297,11 @@ func supply(world,b) -> void:
 	for token in batch.inputs: world.GoodsAccounting.record(world,Inventory.good(token),0,batch.inputs[token],Inventory.grade(token))
 	Inventory.add(b.inventory_buffers,output.good,output.qty,output.grade)
 	world.record_product(output.good,output.qty,output.grade)
+	# The primary utility stays in the connected module. Recover solid byproducts in stock.
+	for i in range(1,recipe.produces.size()):
+		var residue:Dictionary=recipe.produces[i]
+		Inventory.add(world.stock,residue.good,residue.qty,residue.grade)
+		world.record_product(residue.good,residue.qty,residue.grade)
 	b.progress=0; b.batches+=1; b.stats.industrial_batch={}
 	DebugLog.write("INFO","production_batch",{"building":b.id,"kind":b.kind,"inputs":batch.inputs,"outputs":recipe.produces},world.elapsed)
 func smelt(world,b) -> void:
@@ -263,7 +324,7 @@ func smelt(world,b) -> void:
 		if not missing.is_empty(): blockers.append("Missing "+missing)
 	if not blockers.is_empty(): b.status="Blocked · "+"; ".join(blockers); return
 	var airflow:=DataSchema.number(vent.stats.get("airflow"))
-	if airflow<=0: b.status="Needs ventilation workers or Car Engine"; return
+	if airflow<=0: b.status="Needs ventilation workers or Engine"; return
 	var stored:=Inventory.quantity(b.inventory_buffers,"molten_steel")
 	var output_size:=0.0
 	for entry in recipe.produces: output_size+=entry.qty

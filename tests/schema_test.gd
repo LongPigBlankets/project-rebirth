@@ -148,7 +148,7 @@ func _test_persistence() -> void:
 	building.inventory_buffers = {"in": [{"good": "clay", "grade": 2, "qty": 0.5}]}
 	building.stats = {"accidents": 2}
 	world.cells[Vector2i(53, 40)] = DataSchema.normalize("cell", {"position": [53, 40], "pollution_fields": {"soil": 2}, "elevation": 3})
-	world.caches.append(DataSchema.normalize("cache", {"id": "cache1", "contents": [{"good": "parts", "qty": 3}], "discovery_condition": {"research": "chemistry"}}))
+	world.caches.append(DataSchema.normalize("cache", {"id": "cache1", "contents": [{"good": "moving_parts", "qty": 3}], "discovery_condition": {"research": "chemistry"}}))
 	world.events.append(DataSchema.normalize("event", {"id": "arrival", "location": [12, 13]}))
 	expect(world.save_to("res://test-results/schema-roundtrip.json") == OK, "Expanded world saves")
 	var loaded := WorldState.load_from("res://test-results/schema-roundtrip.json")

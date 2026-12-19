@@ -45,8 +45,416 @@ marks), then rendered by the standard.
 | `art_source/goods_icons/kit/<good>/` | 2048 px master in the flat style (Coal Gas also has the stepped one), build metrics |
 | `art_source/goods_icons/ai/` | The AI icons, latest version of each, with `manifest.json`, the prompt record and the style references |
 
-Nothing in the game loads these yet. `scripts/good_icons.gd` still draws its vector placeholders;
-wiring `assets/goods/` into it is separate work.
+The game uses `scripts/good_icons.gd` to load and cache installed icons. Missing icons use
+vector silhouettes. In the world, `scripts/cargo_visual.gd` selects the same model for settlers,
+dropped piles and vehicle beds. Metal Scrap, Wood, Small Containers, Blunt Weapons, Leather and Plastic
+travel loose. Clothing, Medicine, Electrical Components, Battery, the four preserved foods,
+Bread, Cooked Food, Cooked Rice, Vegetables and Fruit use the timber freight crate with each good’s icon
+printed on the sides and lid by `scripts/freight_crate.gd`. Thread travels in an open box. Lorries use a single shipping container for each of these goods.
+
+The Metal Scrap prop uses the approved v3 spanner, torn bar and copper wires from the
+`tripo-studio-mcp-setup-a9c1ff` checkout. The packed scene and palette live in
+`art_source/goods_icons/kit/metal_scrap/`. To refresh the game export, run the background
+command in `tools/goods_icons/export_metal_scrap.py`. The exporter retains the paint
+masks, reduces wire geometry and leaves lighting to the game. Alloy Scrap has a separate bin.
+
+### Loose goods
+
+The exported `assets/goods/props/loose_*.glb` models are ready to use without the source checkout.
+To rebuild them, use the command in `tools/goods_icons/export_loose.py`. The original scene files
+and builders from `tripo-studio-mcp-setup-a9c1ff` are in `art_source/goods_icons/kit/loose/`. The exporter reads
+the packed scenes, the part builders and the existing bottle kit. It removes the camera offsets
+used by the icon renderer and gives each movable piece a single lit surface with vertex colours.
+
+| Goods | Source and presentation |
+| --- | --- |
+| Small Containers (`bottles`) | A faceted blue-green bottle beside an ivory tub with an orange snap lid. The original ID keeps saved inventories and water recipes compatible. |
+| Blunt Weapons | A bound club with a steel head crossed with a curved crowbar |
+| Leather | Five curled sheets traced from the installed hide silhouette |
+| Broken Glass, Plastic, Salvaged Plastic | The glass scene supplies the loose fragments. Both plastics share a lower pile with the colours of the plastic icon and keep separate inventory IDs. |
+| Hematite, Sulfur | The matching ore scenes. Other ore names without catalogue entries remain unmapped. |
+| Slag | A pickup carrying only slag uses the four existing heap sizes. Smaller loads and mixed cargo use a scaled heap per occupied slot. |
+| Wire, Fastener, Frame, Sheet, Moving Parts, Insulator, Vessel, Tool, Piping | Eight saved part builders and the v2 piping builder from the part review |
+| Diesel | The stale can for grade 1 and the clean can for higher grades |
+| Solvent, Kerosene, Bottled Water, Ultrapure Water, Milk, Vinegar, Vegetable Oil, Carbonated Beverage, Beer, Wine | The existing liquid container builders |
+
+Small Containers export at 70% of the usual cargo size. Settlers hold the upright pair. On the
+ground and in vehicles, the bottle and tub turn independently and some bottles rest on their
+sides. Each slot holds two pairs and keeps its arrangement when more cargo arrives.
+A single dropped unit shows one pair.
+
+Leather sheets measure about 72 × 68 cm unfolded, twice their original area at the same
+thickness. Trucks carry stacks one across in a pickup and three across in a lorry.
+Mixed loads in carts and wheelbarrows show folded hides to leave room for other goods.
+
+The editable scenes for Small Containers and Blunt Weapons are `small_containers.blend` and
+`blunt_weapons.blend` in the loose kit. The first command regenerates both sources,
+overwriting manual edits. Run only the second command to export edits made in Blender.
+
+```sh
+blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/build_camp_props.py
+blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/export_loose.py -- bottles blunt_weapons
+```
+
+The 61 metre-scale cargo exports registered in `scripts/goods_loads.gd` retain the pickup
+layouts from `tools/goods_icons/loads.py`. Each quarter fills the appropriate rows, or
+changes the mesh for Alloy Scrap, Amine and Aromatics. Cylinder valves turn diagonally
+to clear the pickup rails. Lorries use the full-size models in rows sized to the deck.
+Handheld loads, piles, carts and wheelbarrows use smaller versions of the same models.
+Air Gas follows the catalogue grades, with neon, krypton and xenon sharing grade 3.
+
+The 16 restored Blender icons include twelve from `festive-swartz-0a66da` (Alkali,
+Cleaning Products, Explosive, Fertiliser, Flux, Industrial Salt, Lime, Limestone, Lithium Salt,
+Mineral Salts, Pigment and Toiletries) and four from `tripo-studio-mcp-setup-a9c1ff`
+(Hematite, Meat, Piping v2 and Sulfur). The 2048 px masters and render metrics are
+stored alongside the other goods in the kit.
+
+### Electrical goods
+
+The eight electrical goods use the approved illustrations in `art_source/goods_icons/ai/`.
+The builders in `tools/goods_icons/goods/electrical.py` supply both the icons and the loose
+models. The editable Blender scenes, 2048 px masters and metrics live in
+`art_source/goods_icons/kit/<good>/`.
+
+The `ELECTRICAL` table in `export_loose.py` sets the longest horizontal dimension in
+metres before scattering. Each processor is roughly 7–8 cm across. The pair occupies
+14.5 cm in its handheld pose. A board is 26.5 cm long, a motor is 74 cm long and
+the desktop set spans 70 cm. The motor uses deep green fins and solid steel-grey end plates.
+The motors run lengthwise in both beds, perpendicular to the larger teal compressor.
+The exporter preserves the electrical midtones, limits
+the brightest enamel and uses a lighter green solder mask for daylight and shadow.
+
+`scripts/electrical_loads.gd` places the individual pieces by their rotated bounds.
+The vehicle ID or ground cell seeds the arrangement. A fuller load adds pieces in
+new spaces without moving the earlier ones. The four fill steps represent the share
+of capacity in use, so the number of visible pieces depends on the size of the good.
+Transformers keep their original 1.65 × 0.982 m footprint. One fits lengthwise
+in a pickup. The 11.64 m lorry deck holds two across in seven rows, with 8 mm
+between rows. The two columns stay centred 0.56 m either side of the
+trailer centreline at every detail level.
+Electrical components and batteries use the
+shared closed timber crate and its printed posters at all three detail levels.
+Each board is a separate instance with small offsets between layers.
+A pickup holds 120 circuit boards in four rows of three stacks, ten boards high.
+A lorry holds 2,000 boards in twenty rows of five stacks, twenty boards high.
+Hands and small vehicles scale down eligible bulky items to fit.
+Keep each movable piece's base at its pivot and check clearance against the
+pickup wheel arches when changing dimensions.
+
+To rebuild the batch from the repository root, choose an output folder for the icons.
+The last command updates the game models in `assets/goods/props/`.
+
+```sh
+out="$(mktemp -d)"
+set -- electrical_components printed_circuit_board transformer battery chips computers motor lighting
+for good in "$@"; do
+    blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/render.py -- "$out" "$good"
+    python3 tools/goods_icons/export.py "$out/${good}_raw.png" "$out/$good.png"
+done
+blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/export_loose.py -- "$@"
+```
+
+Install each 512 px PNG in `assets/goods/`. Copy the scene, `_super.png` and `_metrics.json`
+to the kit folder as `<good>.blend`, `<good>_2048.png` and `<good>_icon_metrics.json`.
+Run `godot --headless --import`, then run the freight crate and installed icon tests.
+
+### Textiles and boxed lorry loads
+
+The Blender builders live in `tools/goods_icons/goods/textiles.py`. Rebuild all four icons
+using the electrical steps above with `set -- clothing fabric thread wool`. Omit clothing
+from the loose export command because it uses the shared closed freight crate. Thread
+has a dedicated open box and spool. The first spool in the GLB sets the position and
+spacing of a 3 × 2 arrangement. Partial boxes show the number of spools loaded.
+
+| Good | Packing assumption | Pickup | Lorry |
+| --- | --- | --- | --- |
+| Clothing | 6 sets per crate | 10 crates | 1,000 sets |
+| Fabric | 10 kg per 1.04 m bolt | 6 bolts | 77 bolts |
+| Thread | 6 spools of 1 kg per box | 10 boxes | 1,000 kg |
+| Wool | 1 kg per 24.5 cm yarn ball | 44 balls | 2,000 balls |
+
+The pickup uses rows of 3, 2, 2 and 3 boxes to clear the wheel arches.
+The lorry holds seven bolts across in eleven rows. Each ball of wool costs 0.5 transport weight units.
+The pickup holds one layer. The lorry holds four staggered layers below its rails,
+reaching the 1,000-unit weight limit at 2,000 balls. `scripts/textile_loads.gd`
+varies rotation, position and top-layer height with a fixed seed. Loading and
+unloading change how many balls are visible in one MultiMesh per truck.
+Inventory and salvage quantities retain their catalogue units.
+
+The lorry displays one 11.48 m corrugated shipping container for any nonempty load of a
+good in `CargoVisual.BOXED`. Its payload limit stays at 1,000 weight units. A shared
+poster on the roof and each long side identifies the contents. Other pallets and loose
+goods keep their individual layouts. Rebuild the container with
+`blender -b --factory-startup --python tools/blender/freight_container.py -- OUTPUT_DIR`.
+Install the scene under `art_source/goods_icons/kit/loose/` and the GLB in
+`assets/goods/props/`, then run the headless import and freight tests above.
+
+Loose lorry loads use 0.88 m steel drop sides and a tailgate from the first unit.
+The gates come off for empty beds, containers, pallets, bins, tanks and heavy machinery.
+They leave the full deck clear and do not change payload limits.
+Rebuild with `blender -b --factory-startup --python tools/blender/lorry_sides.py -- art_source/goods_icons/kit/loose`.
+Move `lorry_sides.glb` into `assets/vehicles/trailer_trucks/` beside the flatbed
+albedo it references, then import and test as above.
+
+### Flour, grains, rice and sugar
+
+Rebuild with the electrical render and loose export steps above using
+`set -- flour grains rice sugar`. The builders are in `tools/goods_icons/goods/staples.py`.
+Keep the shared `burlap.png` beside both sack GLBs. The flour sack has a blue wheat
+stamp. The flatter sugar sack has three white cubes on a red patch.
+
+`scripts/staple_loads.gd` uses 10 kg sacks. Each partial sack occupies a full slot.
+A pickup fits rows of 5, 3, 3 and 5 lengthwise sacks around the wheel arches.
+The lorry takes 36 rows of five crosswise sacks. The table shows the layouts
+checked against all three truck detail levels, including the lorry gates.
+
+| Good | Full-size sack | Pickup fit | Lorry fit |
+| --- | --- | --- | --- |
+| Flour | 47 × 31 × 15 cm | 3 layers of 16 | 5 layers of 180 |
+| Sugar | 47 × 31 × 11.5 cm | 4 layers of 16 | 7 layers of 180 |
+
+Each loose grain or rice model represents 8 kg in a 44 cm wide heap.
+The volume of one centred heap tracks the load in kilograms. On trucks it
+spreads 1.5 times as far lengthwise with a corresponding reduction in height.
+The grain and rice heaps reach the pickup wheel arches above 116 and 115 kg
+respectively. Both reach the lorry sides above 1,377 kg. These figures apply
+to one heap of the authored shape. Ground displays stop growing at 60 kg.
+
+All four goods retain a transport weight of one per kg. The pickup reaches its
+payload at 60 kg and the lorry at 1,000 kg, equivalent to 6 and 100 sacks.
+Sacks load in pairs starting at the cab on pickups and near the centre on lorries.
+
+### Preserved and prepared foods
+
+`tools/goods_icons/goods/preserves.py` builds the peach and jam jars, pickles and cabbage,
+cured meat platter and open sardine tin. Use the icon render and export commands above with
+`set -- preserved_fruit preserved_vegetables preserved_meat preserved_fish`.
+For the scored loaf, pasta with soup and skewers, and steaming rice bowl, use
+`set -- bread cooked_food cooked_rice`. Their builders are in
+`tools/goods_icons/goods/prepared_food.py`.
+
+Install the icons, masters, metrics and Blender scenes. Skip the loose model export.
+Each food uses the shared printed crate in hands, on the ground and on pickups.
+A pickup shows two, four, six or eight crates as the payload grows. A lorry uses
+one labelled container from the first unit to the full 1,000-unit load.
+
+### Garden harvests
+
+Use the icon render and export steps with `set -- vegetables fruit starch_roots`.
+`tools/goods_icons/goods/produce.py` models the three reference posters in
+`art_source/goods_icons/ai/`. The kit directories contain the editable scenes,
+2048 px masters and mesh checks. Vegetables and Fruit share the printed crate and
+long shipping container. Starch Roots use loose potatoes and red sweet potatoes
+like those grown in the garden.
+
+Rebuild the root piles with
+`./tools/asset-build starch_roots_freight --output .asset-image/builds/roots-review --execute`
+in a fresh directory. Use `dirt_freight` for soil. Each produces an editable
+scene, one small pile and four pickup and four hopper fills. The root pile uses
+rounder tubers at hand scale. Dirt uses a continuous surface with colour
+variation and small grains. The vehicle mounds represent payload fractions.
+
+The installed goods render test captures Vegetables and Starch Roots in
+`harvest-vegetables.png`, then Dirt and Fruit in `harvest-dirt.png`.
+
+### Wood, solid biofuel and residues
+
+The existing Wood good uses three bark-on logs with end grain. Its portable mesh
+comes from the icon builder in `tools/goods_icons/goods/biomass.py`. Ground piles
+stack a third bundle across two others. Vehicles keep the logs lengthwise, varying
+their cuts within the existing cargo slots. Sawn Lumber uses its own plank model.
+
+The Solid Biofuel icon and portable mesh show three pressed slabs with wood
+chips, straw and leaf fragments. The four vehicle meshes per truck show stacks
+on timber bearers with tie-downs. Pickups add a layer of 15 slabs at each
+quarter. Lorries add two 125-slab bundles at a time on the flatbed. A full
+bundle is five slabs wide, five deep and five high.
+
+Agricultural Waste, Forestry Waste, Lignin and Perished Food use loose pickup
+loads and open lorry hoppers. Perished Food mixes bruised tomatoes, mouldy
+bread and blackened bananas. Biowaste uses a pail for hand loads, ground
+piles and small carts, labelled crates for pickups and one labelled lorry
+container. Its portable model and both waste icons come from `goods/waste.py`
+in the icon kit.
+
+```sh
+out="$(mktemp -d)"
+set -- solid_biofuel agricultural_waste forestry_waste lignin perished_food
+for good in wood biowaste "$@"; do
+    blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/render.py -- "$out" "$good"
+    python3 tools/goods_icons/export.py "$out/${good}_raw.png" "$out/$good.png"
+done
+blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/export_loose.py -- wood biowaste
+for good in "$@"; do
+    ./tools/asset-build "${good}_freight" --output ".asset-image/builds/${good}-freight" --execute
+done
+```
+
+Install the icons as above. Copy bulk GLBs to `assets/goods/props/` and the freight
+scenes to `art_source/goods_icons/kit/loose/`. Run the headless Godot import,
+then `tests/freight_crate_test.gd` and `tests/goods_icons_installed_render_test.gd`.
+
+### Cement and rebar
+
+The existing posters in `art_source/goods_icons/ai/` guide the sack, powder spill
+and ribbed bar shapes. Run the icon steps with `set -- cement rebar`.
+The editable scenes, masters and metrics live in their kit directories.
+Regenerate the four cargo models from `goods/construction.py` with
+`blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/export_loose.py -- cement rebar rebar_pickup rebar_lorry`.
+
+| Good | Ground and hand | Full pickup | Full lorry |
+| --- | --- | --- | --- |
+| Cement | Sealed kraft sack with red bands and a masonry stamp | Six 10 kg sacks | 100 sacks in two layers |
+| Rebar | 0.47 m offcuts, switching to 1.9 m stock above 2 kg on the ground | Four 1.9 m bundles | Ten 9.5 m bundles |
+
+Each partial pack takes a full slot. Bundle counts visualise the existing
+payload limits. The game does not track individual steel lengths or change
+inventory during a transfer. The pickup bundles fit between the wheel arches.
+The lorry carries the banded stock on timber bearers on the open deck.
+
+In the installed render test, `construction-cement.png` and
+`construction-rebar.png` are named for the pickup cargo. Review both
+vehicles in daylight. The ribs are staggered across bars and the paper
+is darker than the icon to keep the print visible in direct sun.
+
+### Concrete blocks and roof tiles
+
+Use the icon steps with `set -- concrete_block roof_tiles`. Rebuild the cargo
+from `goods/masonry.py` with
+`blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/export_loose.py -- concrete_block masonry_pallet roof_tiles roof_shingles roof_slate`.
+
+The three-block ground pile matches the icon, with the third block spanning
+the lower pair. Each block has two open cores. The roof icon uses twelve
+interlocking clay tiles in three courses over a half-round gutter. The G2
+cargo model uses the same double wave profile, with two stacks of four tiles
+held together by steel bands. G1 retains the timber shingles and G3 and G4
+share the previous grey bundle. The gutter appears only in the icon.
+
+| Good | Display unit | Full pickup | Full lorry |
+| --- | --- | --- | --- |
+| Concrete block | 15 kg per 390 × 190 × 190 mm block | 4 blocks | 67 blocks on 3 pallets |
+| Roof tiles | 10 kg per banded bundle | 6 bundles | 100 bundles on 5 pallets |
+
+Round up the last partial display unit. The 60 kg and 1,000 kg payloads
+and inventory totals are unchanged. Mixed roof grades share the visible
+bundles proportionally, showing each material when enough bundles fit.
+Ground stacks stop at one pallet's worth of material. In the render test,
+`construction-concrete_block.png` shows a pickup of blocks and a lorry of
+clay tiles. `construction-roof_tiles.png` and `construction-roof_tiles@2.png`
+show timber shingles and clay bundles respectively on the pickup.
+
+### Window frames and sawn lumber
+
+Run the icon steps with `set -- window_frame sawn_lumber`. The editable
+scenes are in the corresponding kit directories. Rebuild the cargo from
+`goods/joinery.py` with
+`blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/export_loose.py -- window_frame window_rack sawn_lumber lumber_plank`.
+
+The window icon shows a mitred corner with open extrusion chambers,
+drainage slots and a lock recess. All grades share a 1.20 × 1.10 m
+unglazed frame. A single dropped frame lies flat. A ground pile shows up to
+eight frames on a steel rack, four against each inclined face. The pickup
+fits one 0.96 × 1.36 m rack. The lorry fits two racks across and eight rows
+along the deck. The deck limits are 8 and 128 pieces respectively. Existing
+saves keep any excess inventory until unloaded.
+
+The lumber icon uses three staggered sample cuts. A ground pile shows a
+banded bundle per 10 kg, up to three layers of six. The hand and small-cart
+models use compact scaling.
+
+Trucks display individual 1.90 m planks. A full pickup shows 6 across and
+7 high between the wheel arches. The lorry carries five stacks, each 14
+across and 25 high. These are visual counts. Inventory still uses kilograms
+and the payload limits remain 60 kg and 1,000 kg. Stacks fill from the
+centre of the trailer outwards. Two bearers support each stack, and two
+straps follow its top course down to the deck. Each stack shares a plank
+mesh and batches the fittings separately.
+
+Review `construction-window_frame.png` and `construction-sawn_lumber.png`
+from the installed render test. The filename identifies the pickup load.
+
+### Insulation, glazing, hardware, copper plates, sand and gypsum
+
+Use the icon steps with
+`set -- insulation window_glazing window_hardware copper_plates sand gypsum`.
+The builders are in `tools/goods_icons/goods/building_supplies.py`.
+Only three need new loose exports. Run
+`blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/export_loose.py -- insulation window_glazing copper_plates`.
+
+| Good | Display unit | Full pickup | Full lorry |
+| --- | --- | --- | --- |
+| Insulation | 5 kg banded pack with foam facings | 12 packs, 2 by 2 by 3 high | 200 packs on 20 pallets, two abreast |
+| Window glazing | 1.04 m pane with corner protectors | 8 panes on one rack | 128 panes on 16 racks |
+| Window hardware | Labelled crate or container | 8 crates | 1 shipping container at any fill |
+| Copper plates | 5 plates per banded pack | 12 packs | 200 packs on 9 pallets |
+| Sand and gypsum | Existing loose heap | Filled bed | Open hopper |
+
+Round up partial packs for display only. Glazing uses the same physical
+rack limits as frames. One pane on the ground lies flat, and multiple panes
+stand on the rack. Frame and glazing loads stay separate. All grades of
+each new good share their respective art. Sand and gypsum have new icons
+and retain their existing heap models.
+
+The installed render test captures both vehicles under
+`construction-insulation.png`, `construction-window_glazing.png`,
+`construction-window_hardware.png` and `construction-copper_plates.png`.
+
+### Industrial machinery
+
+Use the electrical rebuild steps above with `set -- compressor engine hydraulic_equipment`.
+The kit in `tools/goods_icons/goods/machinery.py` shares castings between icon and cargo.
+Only the icon includes the hand bellows. For transport the hydraulic ram sits on stands
+beside the pump with enough clearance for the pickup wheel arches.
+
+The compressor and engine follow the ruined machine shop's scale. The hydraulic set
+uses an assumed 1.20 m overall length. Dimensions below are the exported models before
+rotation, measured in metres. Ground units and truck cargo retain this scale.
+
+| Good | Width × depth × height | Pickup | Lorry |
+| --- | --- | --- | --- |
+| Motor | 0.469 × 0.740 × 0.536 | 2 × 3 | 5 × 17 |
+| Compressor | 1.162 × 0.718 × 0.976 | 2 | 2 × 16 |
+| Engine | 1.120 × 0.958 × 1.028 | 2 | 2 × 12 |
+| Hydraulic equipment | 0.699 × 1.200 × 0.402 | 3 transverse | 2 × 16 transverse |
+
+`scripts/machinery_loads.gd` defines the single-layer slots used for both bed limits and
+rendering. Motor shafts are 75 mm wide. Facing rows offset the shafts by 90 mm on the
+pickup and 84 mm on the lorry so the shafts can overlap lengthwise while remaining clear.
+Each machine occupies one slot across all grades. Older loads keep any excess
+in inventory until unloaded. Handheld and small cart models use the compact representation.
+Run `godot --headless --script res://tests/freight_crate_test.gd` to check dimensions,
+deck edges, spacing, counts and unloading after changing an export or layout.
+
+### Cargo capacity
+
+Standard loose loads fill pickups (2 × 4), flatbed lorries (4 × 22) and carts (2 × 2) from the cab back.
+Capacity is measured in weight units. Each good has a positive `weight` per
+inventory unit, defaulting to 1 in the goods schema. Circuit boards weigh 0.5 each and
+transformers weigh 50 each. Motors, hydraulic equipment and compressors weigh 10 per unit.
+Engines weigh 20.
+A pickup has 60 weight units of capacity and can carry one transformer. A lorry
+has 1,000 and runs out of deck space at 14 transformers (700 weight units).
+Both accept one good per load across grades. Motorised
+carts hold 20 weight units, wheelbarrows hold 6 and settlers hold 2. Inventory,
+salvage and repair bills still count items. Existing overweight vehicles can unload
+their cargo and cannot add to it while overweight.
+For standard loads the visible share rounds to the nearest quarter of the live cargo capacity, with a minimum of one
+quarter for a nonempty supported load. Grades share a model except for Diesel and Air Gas. The display leaves item counts and
+vehicle capacities unchanged.
+
+### Starting goods artwork
+
+| Game good | Existing artwork |
+| --- | --- |
+| Metal Scrap (`scrap`) | `assets/goods/scrap.png` |
+| Small Containers (`bottles`) | `art_source/goods_icons/ai/small_containers.png` |
+| Blunt Weapons | `art_source/goods_icons/ai/melee_weapons.png` |
+| Leather | `art_source/goods_icons/ai/leather.png` |
+| Plastic | `art_source/goods_icons/ai/salvaged_plastic.png` |
+| Medicine | `art_source/goods_icons/ai/antibiotics.png` |
+
+The five source illustrations are copied unchanged to `assets/goods/<good>.png` under their starting
+goods IDs. Shared artwork does not merge inventories, recipes or grades.
 
 ## Running it
 
@@ -1010,9 +1418,7 @@ At the far LOD each pile is one surface that passes over everything under it. Tw
 and the older props still rebuild byte-identical.
 
 **Tantalum and Tungsten** travel as boxed goods in the shared freight crate with their icons printed on it, as
-agreed. The crate (`scripts/freight_crate.gd`) is only on the `claude/tripo-studio-mcp-setup-a9c1ff` line so far,
-so nothing is built for them here. Once that line is merged, each needs one line in the crate's `ICONS`:
-`"tantalum": preload("res://assets/goods/tantalum.png")` and `"tungsten": preload("res://assets/goods/tungsten.png")`.
+agreed. Tantalum and Tungsten still need to be added to `CargoVisual.BOXED` to display their own labels.
 
 The sheets below show version 1, before the owner's rule about filling the frame.
 

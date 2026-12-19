@@ -7,9 +7,12 @@ const PISTON_THROW := .26
 enum {SMOKE, STEAM, DUST, COAL, EMBERS, WATER, SHAVINGS, TOOL, ORE}
 
 # Atlas row, local emission point, width/height in metres. The origin is the lower edge.
+const KITCHEN_SMOKE := [SMOKE, Vector3(-.83,3.60,-.6), Vector2(1.3,1.8)]
 const PROFILES = {
 	"kiln": [SMOKE, Vector3(0,3.88,0), Vector2(1.7,2.3)],
-	"oven": [SMOKE, Vector3(-.83,3.60,-.6), Vector2(1.3,1.8)],
+	"improvised_kitchen": KITCHEN_SMOKE,
+	"kitchen": KITCHEN_SMOKE,
+	"food_hall": KITCHEN_SMOKE,
 	"boiler": [SMOKE, Vector3(1.98,3.92,.52), Vector2(1.8,2.4)],
 	"coking_furnace": [SMOKE, Vector3(-2.7,5.07,-1.05), Vector2(2,2.7)],
 	"furnace": [EMBERS, Vector3(2,.58,1.85), Vector2(1.35,1.3)],
@@ -55,7 +58,9 @@ func start(b, visual: Node3D) -> void:
 	var profile: Array = PROFILES[b.kind]
 	var row: int = profile[0]
 	var anchor: Vector3 = profile[1]
-	if b.kind == "boiler":
+	if b.kind in Definitions.KITCHENS:
+		anchor.x += Definitions.kitchen_hearths(b.kind)[0]
+	elif b.kind == "boiler":
 		var stack := visual.find_child("Chimney_tip", true, false) as Node3D
 		if stack != null: anchor = visual.to_local(stack.global_position)
 	elif b.kind == "casting_mould":

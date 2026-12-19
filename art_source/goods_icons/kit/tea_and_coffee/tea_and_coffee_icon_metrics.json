@@ -1,0 +1,81 @@
+{
+  "revision": "tea_and_coffee_v2",
+  "objects": 79,
+  "structural_hosts": [
+    "turned"
+  ],
+  "topology": "Amber tea, sprig with serrated leaf margins and cleft roast beans",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "tea_and_coffee",
+  "camera_degrees": [
+    66.00000183661733,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.80 x 1.20 x 1.28"
+  ],
+  "mesh_checks": {
+    "turned": {
+      "vertices": 834,
+      "faces": 896,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.015,
+    "target": [
+      -0.076,
+      -0.079,
+      0.614
+    ]
+  }
+}

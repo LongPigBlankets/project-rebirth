@@ -1,0 +1,90 @@
+{
+  "revision": "optics_v2",
+  "objects": 63,
+  "structural_hosts": [
+    "base",
+    "curved frame",
+    "turned"
+  ],
+  "topology": "Coated convex lens beside a twin-objective microscope with a curved stand",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "optics",
+  "camera_degrees": [
+    74.99999867197056,
+    0.0,
+    22.999999501668448
+  ],
+  "validation": [
+    "bbox world 1.52 x 1.05 x 1.51"
+  ],
+  "mesh_checks": {
+    "base": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "curved frame": {
+      "vertices": 110,
+      "faces": 57,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "turned": {
+      "vertices": 450,
+      "faces": 512,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.784,
+    "target": [
+      0.044,
+      -0.179,
+      0.737
+    ]
+  }
+}

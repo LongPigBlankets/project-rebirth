@@ -1,5 +1,6 @@
 extends HBoxContainer
-## Compact, read-only recipe equation. Stock refreshes reuse cached icons/nodes.
+## Compact, read-only recipe equation: "10 [icon] + 2 [icon] = 1 [icon]", each good a 60 px icon with its name
+## only on hover. Stock refreshes reuse cached icons/nodes.
 const Icons=preload("res://scripts/good_icons.gd")
 const Inventory=preload("res://scripts/graded_inventory.gd")
 const Modules=preload("res://scripts/industrial_modules.gd")
@@ -51,6 +52,9 @@ static func availability(world,b,recipe: Dictionary) -> Dictionary:
 				if Inventory.good(token)=="water": pool.erase(token)
 			for token in world.stock:
 				if Inventory.good(token)=="water": pool[token]=world.stock[token]
+	elif b.kind in Definitions.GARDENS:
+		pool.water=DataSchema.number(pool.get("water"))+DataSchema.number(b.inventory_buffers.get("water"))
+		source="Water inlet + storage"
 	elif not Modules.is_module(b):
 		# This intermediate is local to furnaces, never drawn from global stock.
 		pool.molten_hematite=DataSchema.number(b.inventory_buffers.get("molten_hematite"))
@@ -71,7 +75,7 @@ static func availability(world,b,recipe: Dictionary) -> Dictionary:
 func _init() -> void:
 	name="RecipeRow"
 	add_theme_constant_override("separation",8)
-	custom_minimum_size.y=40
+	custom_minimum_size.y=Icons.size()+4
 	size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	indicator=Label.new(); indicator.name="InputsReady"; indicator.text="●"
 	indicator.add_theme_font_size_override("font_size",17)
@@ -84,31 +88,26 @@ func _init() -> void:
 	add_child(scroll)
 	equation=HBoxContainer.new(); equation.name="Equation"
 	equation.size_flags_vertical=Control.SIZE_SHRINK_CENTER
-	equation.add_theme_constant_override("separation",5)
+	equation.add_theme_constant_override("separation",8)
 	scroll.add_child(equation)
 	equation.add_child(indicator)
 
 func symbol(text: String) -> void:
 	var label:=Label.new(); label.text=text
-	label.add_theme_font_size_override("font_size",14)
+	label.add_theme_font_size_override("font_size",20)
 	equation.add_child(label)
 
 func term(entry: Dictionary,input: bool) -> void:
 	var box:=HBoxContainer.new()
 	box.name=("Input_" if input else "Output_")+str(entry.good)
-	box.add_theme_constant_override("separation",2)
+	box.add_theme_constant_override("separation",3)
 	box.mouse_filter=Control.MOUSE_FILTER_STOP
 	equation.add_child(box)
 	var qty:=Label.new(); qty.text=amount(entry.qty)
-	qty.add_theme_font_size_override("font_size",14)
+	qty.add_theme_font_size_override("font_size",18)
 	qty.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	box.add_child(qty)
-	var icon:=TextureRect.new(); icon.texture=Icons.icon(entry.good)
-	icon.custom_minimum_size=Vector2(26,26)
-	icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
-	icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	box.add_child(icon)
+	box.add_child(Icons.picture(entry.good))
 	box.tooltip_text="%s %s · %s per cycle (base recipe)"%[Definitions.GOODS.get(entry.good,{}).get("name",str(entry.good)),grade_text(entry,input),amount(entry.qty)]
 	if entry.good in ["mechanical_power","electricity"]: box.tooltip_text+="\nMWh per game-hour at full flow; continuous power, not stored stock."
 	if input: terms.append(box); quantities.append(qty)
@@ -126,7 +125,11 @@ func rebuild(recipe: Dictionary) -> void:
 		if i>0: symbol("+")
 		term(inputs[i],true)
 	symbol("=")
-	if outputs.is_empty(): symbol("∅")
+	if recipe.id=="inspect_engine":
+		var knowledge:=preload("res://scripts/hud_icons.gd").badge("knowledge",Icons.size())
+		knowledge.tooltip_text="Knowledge · Ada inspects the engine to unlock Motorised Cart research. The engine stays in storage."
+		equation.add_child(knowledge)
+	elif outputs.is_empty(): symbol("∅")
 	for i in range(outputs.size()):
 		if i>0: symbol("+")
 		term(outputs[i],false)

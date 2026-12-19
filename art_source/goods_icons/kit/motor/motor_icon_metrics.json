@@ -1,0 +1,117 @@
+{
+  "revision": "motor_v1",
+  "objects": 40,
+  "structural_hosts": [
+    "stator",
+    "junction",
+    "foot",
+    "foot.001",
+    "foot.002",
+    "foot.003"
+  ],
+  "topology": "Deep green finned induction motor with steel-grey end plates, steel drive shaft, terminal box and four feet",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "motor",
+  "camera_degrees": [
+    66.00000183661733,
+    0.0,
+    -37.999999919081475
+  ],
+  "validation": [
+    "bbox world 1.42 x 2.16 x 1.62"
+  ],
+  "mesh_checks": {
+    "stator": {
+      "vertices": 64,
+      "faces": 34,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "junction": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "foot": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "foot.001": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "foot.002": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "foot.003": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.215,
+    "target": [
+      -0.065,
+      0.02,
+      0.737
+    ]
+  }
+}

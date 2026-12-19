@@ -1,0 +1,78 @@
+{
+  "revision": "medical_imaging_equipment_v2",
+  "objects": 19,
+  "structural_hosts": [
+    "scanner"
+  ],
+  "topology": "Imaging gantry and sliding examination couch",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "medical_imaging_equipment",
+  "camera_degrees": [
+    72.00000200358254,
+    0.0,
+    27.00000075134345
+  ],
+  "validation": [
+    "bbox world 2.53 x 1.84 x 1.38"
+  ],
+  "mesh_checks": {
+    "scanner": {
+      "vertices": 128,
+      "faces": 128,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.835,
+    "target": [
+      -0.336,
+      -0.265,
+      0.639
+    ]
+  }
+}

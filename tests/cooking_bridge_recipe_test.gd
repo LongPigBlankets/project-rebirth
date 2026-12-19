@@ -40,7 +40,7 @@ func _test_recipe_source() -> void:
 	blank.produces.append(null)
 	expect(blank.primary_output() == null and not blank.validate({}).is_empty(), "Null typed resource entries are safe")
 	expect(Definitions.RECIPE_DEFS.kiln.duration_ticks == 480, "Legacy eight-hour recipes retain duration in the typed adapter")
-	for id in ["cook_mushrooms", "cook_wild_game", "cook_fish"]:
+	for id in ["cook_mushrooms", "cook_meat", "cook_fish"]:
 		expect(Definitions.RECIPE_DEFS[id].validate(Definitions.GOODS).is_empty(), "Cooking recipe validates: " + id)
 
 func _test_bridge() -> void:
@@ -74,23 +74,25 @@ func _test_bridge() -> void:
 func _test_cooking() -> void:
 	var world := WorldState.new()
 	world.needs_enabled = false
-	expect(world.place_building("oven", Vector2i(10, 10), 0) == null, "Oven construction is gated by research")
+	expect(world.place_building("improvised_kitchen", Vector2i(10, 10), 0) == null, "Improvised Kitchen construction is gated by research")
 	world.research.record("wood",20)
 	world.research.record("coal",10)
 	world.research.record("clay", 9)
-	expect(not world.research.unlocked("oven"), "Nine clay does not unlock Oven")
+	expect(not world.research.unlocked("kitchen"), "Nine clay does not unlock Improvised Kitchen")
 	world.research.record("clay", 1)
-	expect(world.research.unlocked("oven"), "Ten clay unlocks Oven")
-	var oven := world.place_building("oven", Vector2i(10, 10), 0)
+	expect(world.research.unlocked("kitchen"), "Ten clay unlocks Improvised Kitchen")
+	var oven := world.place_building("improvised_kitchen", Vector2i(10, 10), 0, true)
 	var person := SettlerData.new()
 	person.health = 6
 	person.position = Definitions.tile_center(oven.work_tiles()[0])
 	world.settlers.append(person)
 	world.assign(person, "Work", oven.id)
-	for pair in [["mushrooms", "cooked_mushrooms"], ["wild_game", "cooked_meat"], ["fish", "cooked_fish"]]:
+	person.position = Definitions.tile_center(person.work_tile)
+	person.path.clear()
+	for pair in [["mushrooms", "cooked_mushrooms"], ["meat", "cooked_meat"], ["fish", "cooked_fish"]]:
 		world.stock[pair[0]] = 3.0
 		world.stock.wood = 1.0
-		expect(world.set_recipe(oven, "cook_" + pair[0]), "Oven accepts recipe for " + pair[0])
+		expect(world.set_recipe(oven, "cook_" + pair[0]), "Improvised Kitchen accepts recipe for " + pair[0])
 		world.advance(Definitions.WORK_CYCLE_SECONDS)
 		expect(world.stock[pair[0]] == 0 and world.stock[pair[1]] == 3 and world.stock.wood == 0, "Cooking transforms raw food into its distinct cooked good")
 		var eater_world := WorldState.new()
@@ -106,4 +108,4 @@ func _test_cooking() -> void:
 	expect(world.stock.hides == 0 and not ("food" in Definitions.GOODS.hides.tags), "Hides are not treated as wild game or food")
 	world.save_to("res://test-results/cooking.json")
 	var loaded := WorldState.load_from("res://test-results/cooking.json")
-	expect(loaded.research.unlocked("oven") and loaded.stock.cooked_meat == 3 and loaded.buildings[0].current_recipe == "cook_fish", "Oven research, cooked goods and selected recipe survive reload")
+	expect(loaded.research.unlocked("kitchen") and loaded.stock.cooked_meat == 3 and loaded.buildings[0].current_recipe == "cook_fish", "Improvised Kitchen research, cooked goods and selected recipe survive reload")

@@ -1,6 +1,6 @@
 # Retort cooling modules
 
-Retort costs exactly **10 Copper Plates** (no bricks). Copper Plates are a new G1, palletized, haulable good with a stacked-plate icon and copper-coloured ground pile. Existing settlers can carry five; the resource table discovers it from the catalog. No copper production recipe or extra caches are invented. Until that supply chain is defined, `add copper plates 10` (or `add copper_plates 10`) creates a normal pickup pile near the tent/bridge.
+Retort costs exactly **10 Copper Plates** (no bricks). Copper Plates are a new G1, palletized, haulable good with a stacked-plate icon and copper-coloured ground pile. Settlers carry up to two plates at once. The resource table reads the catalogue. No copper production recipe or extra caches are invented. Until that supply chain is defined, `add copper plates 10` (or `add copper_plates 10`) creates a normal pickup pile near the tent/bridge.
 
 Both modules appear under **Build → Production**, using the existing Basic Furnace unlock and normal 48-hour/two-builder construction. Provisional costs pending balancing: **10 Iron each**. The two cooling modules do not require copper. No operators are required in this prototype.
 

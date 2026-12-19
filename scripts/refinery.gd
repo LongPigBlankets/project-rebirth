@@ -35,32 +35,4 @@ const SITE := {"id":ID, "overgrowth":true, "area":AREA, "lane":LOADING_LANE, "do
 # Only move trees into free cells of the neighbouring forest. Leave a developed
 # site alone if it cannot be cleared in full or a worker is harvesting there.
 static func clear_site(world) -> bool:
-	var trees := []
-	var used := {}
-	for resource in world.resources:
-		used[resource.cell] = true
-		if AREA.has_point(resource.cell) and resource.quantity>0:
-			if resource.good!="wood": return false
-			trees.append(resource)
-	if trees.is_empty(): return true
-	for person in world.settlers:
-		if trees.any(func(tree): return tree.id==person.resource_id): return false
-		used[Definitions.world_tile(person.position)] = true
-	for cache in world.caches: used[DataSchema.vector2i_value(cache.location)] = true
-	for pile in world.ground_goods: used[pile.cell] = true
-	for cart in world.frontier.carts: used[Definitions.world_tile(world.Carts.position(cart))] = true
-	var spots := []
-	for y in range(-35,-3):
-		for x in range(118,124):
-			var tile := Vector2i(x,y)
-			if used.has(tile) or world.water_tiles.has(tile): continue
-			# Keep paths and the existing cache approach free.
-			if x%4==0 or y%4==0 or tile.distance_to(Vector2i(115,-15))<4: continue
-			if world.buildings.any(func(b): return Rect2i(b.tile,b.footprint()).grow(1).has_point(tile)): continue
-			if world.enclosures.any(func(h): return world.Enclosures.rect(h).grow(1).has_point(tile)): continue
-			spots.append(tile)
-	if spots.size()<trees.size(): return false
-	# Disperse the moved trees without advancing the map generation RNG.
-	spots.sort_custom(func(a,b): return hash(a)<hash(b))
-	for i in trees.size(): trees[i].cell=spots[i]
-	return true
+	return preload("res://scripts/factory_salvage.gd").clear_trees(world,AREA,Rect2i(118,-35,6,32))

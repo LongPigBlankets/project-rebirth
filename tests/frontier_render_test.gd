@@ -75,7 +75,7 @@ func run() -> void:
 	app.simulation.publish()
 	app._sync_snapshot()
 	app._select("building",a.id)
-	expect(app.live_details.text.contains("Staff  1 / 2 (0 working)") and not app.live_details.text.contains("Position"),"Building inspector counts sleeping staff and hides coordinates")
+	expect(app.building_facts.staff.tooltip_text.contains("Staff 1 / 2 · 0 working") and not app.live_details.text.contains("Position"),"Building inspector counts sleeping staff and hides coordinates")
 	await capture("01-excavation-and-furnaces",Vector3(135,0,112),65)
 	app.simulation.publish()
 	app._sync_snapshot()

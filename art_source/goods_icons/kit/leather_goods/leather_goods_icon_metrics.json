@@ -1,0 +1,92 @@
+{
+  "revision": "leather_goods_v3",
+  "objects": 124,
+  "structural_hosts": [
+    "blouson",
+    "sleeve",
+    "sleeve.001"
+  ],
+  "topology": "Fitted leather jacket with notched lapels and oxblood work boots",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0022,
+    "spacing_fraction": 0.013,
+    "strength": 0.24,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          5
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "leather_goods",
+  "camera_degrees": [
+    82.00000000512816,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.35 x 1.15 x 1.21"
+  ],
+  "mesh_checks": {
+    "blouson": {
+      "vertices": 8706,
+      "faces": 8704,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "sleeve": {
+      "vertices": 1826,
+      "faces": 1824,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "sleeve.001": {
+      "vertices": 1826,
+      "faces": 1824,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.508,
+    "target": [
+      0.055,
+      -0.332,
+      0.598
+    ]
+  }
+}

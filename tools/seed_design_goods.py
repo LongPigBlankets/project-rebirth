@@ -6,9 +6,8 @@
 
 The table below is authoritative for every good tagged "catalogue": a rerun rebuilds those goods and their
 grade rows, so removing or renaming a line here removes or renames it in the game data. Goods the game had
-before are never rewritten. Every catalogue good carries the tag "catalogue" and its section tag, and none
-carries "food" (that tag makes settlers eat the good), so the rows are inert until recipes, deposits and
-needs are designed for them. Existing goods that the catalogue also describes (coal, carbon, glass, concrete,
+before are never rewritten. The game catalogue owns transport weights and gameplay tags such as "food"
+and "raw_food". Rebuilding a ladder preserves those settings. Existing goods that the catalogue also describes (coal, carbon, glass, concrete blocks,
 fabric, leather, fish, mushrooms, armour, ranged weapons) gain the grade rows they lack, and the grade names of
 the levels listed under EXISTING follow the catalogue (they were placeholders such as "G1" and "Standard").
 """
@@ -29,6 +28,7 @@ KINDS = {  # kind -> (category, unit, display_unit, transport_class, tags)
     'machine': ('count', 'piece', 'piece', 'oversize', []),
     'vehicle': ('count', 'piece', 'piece', 'oversize', ['vehicle']),
     'waste': ('mass', 'kg', 'kg', 'bulk', ['waste']),
+    'haulable_waste': ('mass', 'kg', 'kg', 'bulk', ['haulable', 'waste']),
     'wasteliquid': ('volume', 'L', 'L', 'liquid', ['waste']),
 }
 G = lambda *names: list(names)
@@ -36,8 +36,8 @@ G = lambda *names: list(names)
 GOODS = [
     # 1 Carbon & fuel
     ('fuel_coal', 'Fuel Coal', 'bulk', 'fuel', G('Lignite', 'Bituminous', 'Anthracite')),
-    ('solid_biofuel', 'Solid Biofuel', 'bulk', 'fuel', G('Leaves, straw, grass', 'Agricultural and forestry waste', 'Wood', 'Dense lignin matter')),
-    ('coke', 'Coke', 'bulk', 'fuel', G('Charcoal', 'Coal coke', 'Needle coke')),
+    ('solid_biofuel', 'Solid Biofuel', 'bulk', 'fuel', G('Leaves, straw, grass', 'Agricultural and forestry waste', 'Compressed wood', 'Dense lignin matter')),
+    ('coke', 'Petroleum Coke', 'bulk', 'fuel', G('Green petroleum coke', 'Calcined petroleum coke', 'Needle coke')),
     ('tar', 'Tar', 'liquid', 'fuel', G('Crude tar', 'Road tar', 'Pitch')),
     ('coal_gas', 'Coal Gas', 'gas', 'fuel', G('Raw foul gas', 'Scrubbed town gas', 'Purified gas')),
     ('ammonia_liquor', 'Ammonia Liquor', 'liquid', 'fuel', None),
@@ -45,16 +45,16 @@ GOODS = [
     ('black_water', 'Black Water', 'wasteliquid', 'fuel', None),
     ('light_oil', 'Light Oil', 'liquid', 'fuel', None),
     # 2 Metals
-    ('pig_iron', 'Pig Iron', 'solid', 'metal', None), ('sponge_iron', 'Sponge Iron', 'solid', 'metal', None), ('slag', 'Slag', 'waste', 'metal', None),
+    ('sponge_iron', 'Sponge Iron', 'solid', 'metal', None), ('slag', 'Slag', 'waste', 'metal', None),
     ('copper', 'Copper', 'solid', 'metal', G('Fire-refined', 'Remelted clean wire', 'Electrolytic', 'Oxygen-free / silver-bearing')),
     ('tin', 'Tin', 'solid', 'metal', None), ('lead', 'Lead', 'solid', 'metal', None), ('zinc', 'Zinc', 'solid', 'metal', None),
     ('aluminium', 'Aluminium', 'solid', 'metal', None), ('silver', 'Silver', 'solid', 'metal', None), ('gold', 'Gold', 'solid', 'metal', None),
-    ('nickel', 'Nickel', 'solid', 'metal', None), ('ferromanganese', 'Ferromanganese', 'solid', 'metal', None), ('silicon', 'Silicon', 'solid', 'metal', None),
-    ('ferrochrome', 'Ferrochrome', 'solid', 'metal', None), ('magnesium', 'Magnesium', 'solid', 'metal', None), ('calcium_carbide', 'Calcium Carbide', 'hazard', 'metal', None),
+    ('nickel', 'Nickel', 'solid', 'metal', None), ('ferromanganese', 'Ferromanganese', 'bulk', 'metal', None), ('silicon', 'Silicon', 'bulk', 'metal', None),
+    ('ferrochrome', 'Ferrochrome', 'bulk', 'metal', None), ('magnesium', 'Magnesium', 'solid', 'metal', None), ('calcium_carbide', 'Calcium Carbide', 'hazard', 'metal', None),
     ('molybdenum', 'Molybdenum', 'solid', 'metal', None), ('tungsten', 'Tungsten', 'solid', 'metal', None), ('cobalt', 'Cobalt', 'solid', 'metal', None),
     ('titanium', 'Titanium', 'solid', 'metal', None), ('lithium', 'Lithium', 'solid', 'metal', None), ('rare_earths', 'Rare Earths', 'solid', 'metal', None),
     ('tantalum', 'Tantalum', 'solid', 'metal', None), ('platinum_group_metals', 'Platinum Group Metals', 'solid', 'metal', None), ('sodium_metal', 'Sodium Metal', 'hazard', 'metal', None),
-    ('alloy_scrap', 'Alloy Scrap', 'solid', 'metal', None),
+    ('alloy_scrap', 'Alloy Scrap', 'bulk', 'metal', None),
     # 3 Chemicals
     ('acid', 'Acid', 'liquid', 'chemical', G('Weak', 'Sulfuric', 'Strong mineral', 'Hydrofluoric')),
     ('alkali', 'Alkali', 'solid', 'chemical', G('Wood-ash lye and lime', 'Soda ash', 'Caustic soda', 'Anhydrous / high purity')),
@@ -105,7 +105,7 @@ GOODS = [
     ('sand', 'Sand', 'bulk', 'construction', G('Pit / river sand', 'Washed or manufactured sand', 'Silica sand, low iron', 'High-purity quartz')),
     ('cement', 'Cement', 'bulk', 'construction', G('Lime mortar', 'Pozzolanic', 'Portland', 'Blended low-carbon')),
     ('rebar', 'Rebar', 'solid', 'construction', G('Mild steel', 'Galvanised or epoxy-coated', 'Stainless or glass-fibre bar')),
-    ('concrete_block', 'Concrete Block / Precast', 'solid', 'construction', G('CMU', 'Precast panel', 'Prestressed')),
+    ('concrete_block', 'Concrete Blocks', 'solid', 'construction', G('CMU', 'Precast panel', 'Prestressed')),
     ('roof_tiles', 'Roof Tiles', 'solid', 'construction', G('Thatch or timber shingle', 'Clay tile or slate', 'Concrete tile', 'Metal sheet or membrane')),
     ('insulation', 'Insulation', 'solid', 'construction', G('Straw, sawdust, EPS', 'Glass wool, rock wool', 'Polyurethane foam', 'Aerogel, multi-layer')),
     ('window_frame', 'Window Frame', 'item', 'construction', G('Timber or PVC', 'Aluminium with thermal break', 'Composite with PU break')),
@@ -123,7 +123,7 @@ GOODS = [
     ('battery', 'Battery', 'item', 'equipment', None),
     # Vehicles
     ('agricultural_equipment', 'Agricultural Equipment', 'vehicle', 'vehicle', G('Hand tools', 'Animal-drawn', 'Tractor and implements', 'Combine and precision')),
-    ('truck', 'Truck', 'vehicle', 'vehicle', G('Salvaged truck', 'Pickup truck', 'Large van', 'Lorry', 'Articulated or driverless lorry')),
+    ('truck', 'Lorry', 'vehicle', 'vehicle', G('Lorry')),
     ('car', 'Car', 'vehicle', 'vehicle', G('Salvaged car', 'Steam car', 'Diesel car', 'Modern car', 'Driverless car')),
     ('locomotive', 'Locomotive', 'vehicle', 'vehicle', G('Motorised cart on rails', 'Steam locomotive', 'Diesel', 'Electric', 'High-power electric')),
     ('ship', 'Ship', 'vehicle', 'vehicle', G('Small', 'Medium', 'Large')),
@@ -159,14 +159,19 @@ GOODS = [
     ('oilseed', 'Oilseed', 'bulk', 'crop', G('G1', 'G2', 'G3')), ('tea_and_coffee', 'Tea & Coffee', 'solid', 'crop', G('G1', 'G2', 'G3')),
     ('animal_feed', 'Animal Feed', 'bulk', 'livestock', G('Grass and waste', 'Compounded', 'Formulated')), ('meat', 'Meat', 'solid', 'livestock', G('G1', 'G2', 'G3')),
     ('eggs', 'Eggs', 'fragile', 'livestock', None), ('milk', 'Milk', 'liquid', 'livestock', None),
-    ('dairy_products', 'Dairy Products', 'solid', 'livestock', G('Cheese and butter', 'Aged and cultured', 'Processed')), ('honey', 'Honey', 'solid', 'livestock', None),
-    ('beeswax', 'Beeswax', 'solid', 'livestock', None), ('tallow', 'Tallow', 'solid', 'livestock', None),
+    ('cheese', 'Cheese', 'solid', 'livestock', None), ('butter', 'Butter', 'solid', 'livestock', None),
+    ('honey', 'Honey', 'solid', 'livestock', None), ('tallow', 'Tallow', 'solid', 'livestock', None),
     ('preserved_meat', 'Preserved Meat', 'solid', 'preserved_food', None), ('preserved_vegetables', 'Preserved Vegetables', 'solid', 'preserved_food', None),
     ('preserved_fruit', 'Preserved Fruit', 'solid', 'preserved_food', None), ('preserved_fish', 'Preserved Fish', 'solid', 'preserved_food', None),
     ('sugar', 'Sugar', 'solid', 'processed_food', G('Raw sugar', 'Refined sugar', 'Syrup and glucose')), ('flour', 'Flour', 'bulk', 'processed_food', None), ('bread', 'Bread', 'solid', 'processed_food', None),
     ('cooked_rice', 'Cooked Rice', 'solid', 'processed_food', None), ('vinegar', 'Vinegar', 'liquid', 'processed_food', None), ('vegetable_oil', 'Vegetable Oil', 'liquid', 'processed_food', None),
     ('cooked_food', 'Cooked Food', 'solid', 'processed_food', G('Basic meal', 'Balanced meal', 'Prepared meal')),
-    ('frozen_raw_food', 'Frozen Raw Food', 'solid', 'processed_food', None), ('frozen_cooked_food', 'Frozen Cooked Food', 'solid', 'processed_food', None), ('perished_food', 'Perished Food', 'waste', 'processed_food', None),
+    ('frozen_fish', 'Frozen Fish', 'solid', 'processed_food', None),
+    ('frozen_meat', 'Frozen Meat', 'solid', 'processed_food', None),
+    ('frozen_vegetables', 'Frozen Vegetables', 'solid', 'processed_food', None),
+    ('frozen_fruit', 'Frozen Fruit', 'solid', 'processed_food', None),
+    ('frozen_starches', 'Frozen Starches', 'solid', 'processed_food', None),
+    ('frozen_cooked_food', 'Frozen Cooked Food', 'solid', 'processed_food', None), ('perished_food', 'Perished Food', 'haulable_waste', 'processed_food', None),
     ('carbonated_beverage', 'Carbonated Beverage', 'liquid', 'processed_food', None),
     ('yeast', 'Yeast / Ferments', 'solid', 'fermentation', G('Wild', 'Cultured', 'Selected strains')), ('beer', 'Beer', 'liquid', 'fermentation', G('G1', 'G2', 'G3')), ('wine', 'Wine', 'liquid', 'fermentation', G('G1', 'Aged', 'Fine')),
     ('agricultural_waste', 'Agricultural Waste', 'bulk', 'residue', None), ('forestry_waste', 'Forestry Waste', 'bulk', 'residue', None), ('lignin', 'Lignin', 'bulk', 'residue', None),
@@ -201,10 +206,10 @@ GOODS = [
 ]
 # Goods already in the game that the catalogue also describes: only the missing grade rows are added.
 EXISTING = {
+    'pickup_truck': G('Salvaged pickup', 'Reconditioned pickup'),
     'coal': G('Bog coal', 'Lignite', 'Bituminous', 'Washed bituminous'),
     'carbon': G('Powdered carbon', 'Hard carbon', 'Graphite', 'Synthetic graphite'),
-    'glass': G('Bottle glass', 'Flat glass', 'Low-iron / borosilicate', 'Alkali-free / fused silica'),
-    'concrete': G('Mass concrete', 'Reinforced', 'Prestressed / UHPC'),
+    'glass': G('Bottle cullet', 'Flat-glass cullet', 'Low-iron / borosilicate cullet', 'Alkali-free / fused silica cullet'),
     'fabric': G('Coarse homespun', 'Woven cloth', 'Fine and finished', 'Technical'),
     'leather': G('Rawhide and bark-tanned', 'Chrome-tanned', 'Finished and dyed'),
     'fish': G('Wild caught', 'Stocked pond', 'Managed fishery'),
@@ -221,8 +226,9 @@ def main():
     goods = json.loads(goods_path.read_text())
     grades = json.loads(grades_path.read_text())
     catalogue = {row['id'] for row in goods if 'catalogue' in row.get('tags', [])}
+    existing = {row['id']: row for row in goods}
     kept_goods = [row for row in goods if row['id'] not in catalogue]
-    kept_grades = [row for row in grades if row['good_id'] not in catalogue]
+    kept_grades = [row.copy() for row in grades if row['good_id'] not in catalogue]
     names = {row['name'].lower() for row in kept_goods}
     ids = {row['id'] for row in kept_goods}
     new_goods, new_grades, renamed = [], [], []
@@ -232,8 +238,13 @@ def main():
         ids.add(good_id)
         names.add(name.lower())
         category, unit, display, transport, tags = KINDS[kind]
-        new_goods.append({'id': good_id, 'name': name, 'category': category, 'unit': unit, 'display_unit': display,
-                          'transport_class': transport, 'tags': tags + ['catalogue', section]})
+        current = existing.get(good_id, {})
+        gameplay = [tag for tag in current.get('tags', []) if tag in ('food', 'raw_food', 'haulable')]
+        row = {'id': good_id, 'name': name, 'category': category, 'unit': unit, 'display_unit': display,
+               'transport_class': transport, 'tags': list(dict.fromkeys(tags + ['catalogue', section] + gameplay))}
+        if 'weight' in current:
+            row['weight'] = current['weight']
+        new_goods.append(row)
         for level, grade_name in enumerate(ladder or ['Standard'], 1):
             new_grades.append({'good_id': good_id, 'level': level, 'name': grade_name, 'value_mult': VALUE[level - 1], 'icon_modifier': ''})
     by_level = {(row['good_id'], int(row['level'])): row for row in kept_grades}
@@ -247,11 +258,13 @@ def main():
                 renamed.append((good_id, level, row['name'], grade_name))
                 row['name'] = grade_name
     removed = sorted(catalogue - {row['id'] for row in new_goods})
-    before = (json.dumps(goods, sort_keys=True), json.dumps(grades, sort_keys=True))
     after_goods = kept_goods + new_goods
     # Grade rows added for game goods on an earlier run are among the kept rows already; do not add them twice.
     extra_grades = [row for row in new_grades if (row['good_id'], row['level']) not in by_level]
-    changed = before != (json.dumps(after_goods, sort_keys=True), json.dumps(kept_grades + extra_grades, sort_keys=True))
+    # Grades added to an existing good can appear after the generated section on the first run.
+    def grade_key(row):
+        return row['good_id'], row['level']
+    changed = goods != after_goods or sorted(grades, key=grade_key) != sorted(kept_grades + extra_grades, key=grade_key)
     print('%d goods (%d from the catalogue), %d grade rows; %s' % (len(after_goods), len(new_goods), len(kept_grades) + len(extra_grades), 'changes pending' if changed else 'up to date'))
     for good_id, level, old, new in renamed:
         print('renamed %s G%d: %s -> %s' % (good_id, level, old, new))

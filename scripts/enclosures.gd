@@ -168,8 +168,11 @@ static func error(world, kind: String, r: Rect2i, ignore_id: int=-1, scenario: b
 	if r.size.x<least or r.size.y<least: return "Drag at least %d × %d tiles."%[least,least]
 	if r.size.x>most or r.size.y>most: return "A hall is at most %d tiles a side."%most
 	if not world.navigation.region.encloses(r.grow(1)): return "Keep the hall inside the map."
-	if r.grow(1).intersects(ANNEX): return "Keep the hall out of the western annex."
+	if r.grow(1).intersects(ANNEX) or r.grow(1).intersects(Definitions.SOUTHEAST_GAP): return "Keep the hall out of the western annex."
+	var region_error:=Frontier.Station.placement_error(world.frontier.station,"hall",r)
+	if not region_error.is_empty(): return region_error
 	if r.has_point(world.depot): return "The communal stockpile must remain accessible."
+	if Frontier.District.Streets.overlaps(r): return "Keep the road clear."
 	if r.grow(1).intersects(Frontier.PATCH_TILES) or Frontier.overlaps_ruin(r.grow(1),world.frontier.omitted_houses): return "Leave the dig sites open."
 	for bridge in world.fixed_bridges:
 		if r.grow(1).intersects(bridge.rect): return "The concrete bridge stands here."

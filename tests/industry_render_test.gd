@@ -26,10 +26,10 @@ func run() -> void:
 		var error:=w.placement_error(kind,tile,0)
 		expect(error.is_empty(),"Render placement "+kind+": "+error)
 		n[kind]=w.place_building(kind,tile,0)
-	w.stock.car_engine=1; w.Industry.install_engine(w,n.rudimentary_ventilation,true)
+	w.stock.engine=1; w.Industry.install_engine(w,n.rudimentary_ventilation,true)
 	w.stock["iron@2"]=12; w.stock.charcoal=6; w.stock.coal=12
 	for i in range(80): w.industry.tick(w)
-	w.stock["basic_tools@2"]=3; w.stock["basic_tools@3"]=2
+	w.stock["tool@2"]=3; w.stock["tool@3"]=2
 	w.stock.steel=4; w.stock["steel@2"]=2
 	w.advance(60)
 	app.simulation.publish(); app._sync_snapshot(); app.view.refresh_buildings()
@@ -44,7 +44,7 @@ func run() -> void:
 	expect(app.research_panel.cards.size()==w.research.TOPICS.size()+1,"Every JSON research topic is visible")
 	for card in app.research_panel.cards.values(): expect(app.research_panel.graph.get_global_rect().encloses(card.get_global_rect()),"Fit tree includes "+str(card.name))
 	app._close_overlays(); app._toggle_overlay("goods")
-	app.goods_graph.focus_good("basic_tools")
+	app.goods_graph.focus_good("tool")
 	await capture("tools")
 	app._close_overlays()
 	app._toggle_resources()
@@ -52,8 +52,8 @@ func run() -> void:
 	app.food_popup.search.text_changed.emit("Tools")
 	for row in app.food_popup.rows.values(): row.collapsed=false
 	await capture("inventory")
-	expect(app.food_popup.grade_rows.basic_tools.size()==3,"Inventory exposes all three tool grades")
-	expect(app.food_popup.rows.has("steel_parts") and app.food_popup.rows.has("broken_weapons"),"JSON goods appear in resource table")
+	expect(app.food_popup.grade_rows.tool.size()==6,"Inventory exposes all six tool grades")
+	expect(app.food_popup.rows.has("steel") and app.food_popup.rows.has("broken_weapons"),"JSON goods appear in resource table")
 	app.food_popup.hide()
 	app.camera_target=Vector3(231,0,-29); app.distance=50; app.tilt=0.83; app._update_camera()
 	await capture("northeast")

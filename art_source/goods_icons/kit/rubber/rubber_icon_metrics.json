@@ -1,0 +1,79 @@
+{
+  "revision": "rubber_v2",
+  "objects": 46,
+  "structural_hosts": [
+    "S fold"
+  ],
+  "topology": "Folded black rubber with hollow returns, work boots and a raw gum bale",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          9
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "rubber",
+  "camera_degrees": [
+    73.99999750577815,
+    0.0,
+    25.999999585151052
+  ],
+  "validation": [
+    "bbox world 1.88 x 1.39 x 1.13"
+  ],
+  "mesh_checks": {
+    "S fold": {
+      "vertices": 15930,
+      "faces": 15842,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.139,
+    "target": [
+      -0.337,
+      0.275,
+      0.508
+    ]
+  }
+}

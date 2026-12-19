@@ -1,0 +1,104 @@
+{
+  "revision": "catalyst_ziegler_natta_v2",
+  "objects": 71,
+  "structural_hosts": [
+    "process arrow",
+    "process arrow.001",
+    "gold vessel",
+    "beaker wall"
+  ],
+  "topology": "Ziegler-Natta vessel in blue corner frame with flake-filled beaker",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0023,
+    "spacing_fraction": 0.011,
+    "strength": 0.29,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "catalyst_ziegler_natta",
+  "camera_degrees": [
+    90.00000250447816,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 2.00 x 2.31 x 1.98"
+  ],
+  "mesh_checks": {
+    "process arrow": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "process arrow.001": {
+      "vertices": 14,
+      "faces": 9,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "gold vessel": {
+      "vertices": 640,
+      "faces": 562,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "beaker wall": {
+      "vertices": 144,
+      "faces": 74,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.24,
+    "target": [
+      0.0,
+      -0.28,
+      0.99
+    ]
+  }
+}

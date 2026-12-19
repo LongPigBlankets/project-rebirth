@@ -1,0 +1,124 @@
+{
+  "revision": "bottles_v2",
+  "objects": 27,
+  "structural_hosts": [
+    "Tub \u2022 tapered ivory base",
+    "Tub \u2022 recessed snap lid",
+    "Tub \u2022 pull tab",
+    "Tub \u2022 gasket",
+    "Glass \u2022 foot, barrel and shoulder",
+    "Bottle \u2022 screw cap",
+    "Bottle \u2022 neck ring"
+  ],
+  "topology": "Sea-glass bottle and ivory storage tub with red snap lid",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "bottles",
+  "camera_degrees": [
+    73.99999750577815,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 0.44 x 0.40 x 0.43"
+  ],
+  "mesh_checks": {
+    "Tub \u2022 tapered ivory base": {
+      "vertices": 120,
+      "faces": 102,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Tub \u2022 recessed snap lid": {
+      "vertices": 180,
+      "faces": 162,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Tub \u2022 pull tab": {
+      "vertices": 80,
+      "faces": 62,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Tub \u2022 gasket": {
+      "vertices": 40,
+      "faces": 22,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Glass \u2022 foot, barrel and shoulder": {
+      "vertices": 240,
+      "faces": 222,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Bottle \u2022 screw cap": {
+      "vertices": 224,
+      "faces": 194,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Bottle \u2022 neck ring": {
+      "vertices": 80,
+      "faces": 62,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 0.559,
+    "target": [
+      -0.02,
+      -0.01,
+      0.203
+    ]
+  }
+}

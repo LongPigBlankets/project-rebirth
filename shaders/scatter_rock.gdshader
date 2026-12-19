@@ -6,7 +6,7 @@ varying vec3 world_normal;
 varying float moss;
 void vertex() {
 	vec3 origin=MODEL_MATRIX[3].xyz;
-	float keep=1.0-texture(building_clearings,(origin.xz+vec2(260.0,150.0))/vec2(510.0,350.0)).r;
+	float keep=1.0-texture(building_clearings,(origin.xz+vec2(260.0,150.0))/vec2(510.0,670.0)).r;
 	keep*=1.0-smoothstep(180.0,220.0,distance(CAMERA_POSITION_WORLD,origin));
 	VERTEX*=keep;
 	world=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;

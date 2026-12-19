@@ -1,0 +1,103 @@
+{
+  "revision": "window_hardware_v2",
+  "objects": 45,
+  "structural_hosts": [
+    "backplate",
+    "handle",
+    "leaf",
+    "leaf.001"
+  ],
+  "topology": "Polished brass casement lever and countersunk steel hinge",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0024,
+    "spacing_fraction": 0.013,
+    "strength": 0.24,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          3,
+          4,
+          5,
+          7
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "window_hardware",
+  "camera_degrees": [
+    54.999999253784715,
+    0.0,
+    -28.000000209988553
+  ],
+  "validation": [
+    "bbox world 1.50 x 1.44 x 0.63"
+  ],
+  "mesh_checks": {
+    "backplate": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "handle": {
+      "vertices": 3842,
+      "faces": 3840,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "leaf": {
+      "vertices": 585,
+      "faces": 464,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "leaf.001": {
+      "vertices": 585,
+      "faces": 464,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.011,
+    "target": [
+      0.031,
+      -0.167,
+      0.201
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "revision": "antibiotics_v2",
+  "objects": 50,
+  "structural_hosts": [
+    "turned"
+  ],
+  "topology": "Amber pharmacy bottle, two capsules and a scored tablet",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          2
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "antibiotics",
+  "camera_degrees": [
+    71.00000083739013,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.27 x 1.32 x 1.09"
+  ],
+  "mesh_checks": {
+    "turned": {
+      "vertices": 386,
+      "faces": 448,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.566,
+    "target": [
+      -0.001,
+      -0.05,
+      0.562
+    ]
+  }
+}

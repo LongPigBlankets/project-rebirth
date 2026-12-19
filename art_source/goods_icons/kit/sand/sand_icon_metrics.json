@@ -1,0 +1,101 @@
+{
+  "revision": "sand_v2",
+  "objects": 926,
+  "structural_hosts": [
+    "sand",
+    "sand.001",
+    "sack",
+    "sand.002"
+  ],
+  "topology": "Fine sand with slipped faces and a folded canvas sack",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0024,
+    "spacing_fraction": 0.013,
+    "strength": 0.24,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "sand",
+  "camera_degrees": [
+    67.99999733881295,
+    0.0,
+    7.000000052497138
+  ],
+  "validation": [
+    "bbox world 2.59 x 2.03 x 1.12"
+  ],
+  "mesh_checks": {
+    "sand": {
+      "vertices": 672,
+      "faces": 618,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "sand.001": {
+      "vertices": 672,
+      "faces": 618,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "sack": {
+      "vertices": 440,
+      "faces": 402,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "sand.002": {
+      "vertices": 672,
+      "faces": 618,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.807,
+    "target": [
+      -0.118,
+      -0.326,
+      0.534
+    ]
+  }
+}

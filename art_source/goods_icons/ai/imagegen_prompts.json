@@ -5185,6 +5185,22 @@
           "finishing": "Transparent 512 px export, checked at 26 and 27 px."
         }
       ]
+    },
+    {
+      "id": "bottles",
+      "name": "Small Containers",
+      "version": 1,
+      "status": "approved",
+      "generated_filename": "exec-cb8024bb-028f-4cec-870c-4d097f04d655.png",
+      "export_filename": "small_containers.png",
+      "references": [
+        "assets/goods/medicine.png",
+        "assets/goods/blunt_weapons.png",
+        "assets/goods/leather.png",
+        "assets/goods/plastic.png"
+      ],
+      "prompt": "Generate a single new square transparent PNG inventory icon, 'Small Containers', in exactly the visual language of these four Project Rebirth goods icons. The provided images of Medicine, Blunt Weapons, Leather, and Plastic are STYLE references only. A tall upright, intact reusable empty aqua glass drinking bottle at left with a small ridged dark teal screw cap and classic rounded shoulders, next to a bigger squat rectangular Tupperware-style plastic food storage tub at right foreground, empty, milky ivory body and a contrasting bright vermilion red-orange snap-on lid, rounded corners, raised rim and one small pull tab. Viewed slightly from above in three-quarter perspective, see top of lid and front and right side of food container. The tub is almost twice as wide as the bottle and about half as tall. Have the tub overlap just the lower right edge of the bottle, reads as two unmistakable forms in one bold compact silhouette. No extra objects. Mid-century WPA screen printed poster illustration. Clean thick continuous very dark midnight navy outer contour, simplified forms, flat two-tone blocks of deep teal shadows, sea-glass green-blue, warm cream highlights on bottle, subtle small halftone dot patch on shadow edge, confident curved edges and very limited colors. Opaque ink solids even for glass, no holes in the silhouette. Match the line weight and restraint of the medicine icon. Legible at 48px. Center the combined silhouette with even clear margin of 8 percent on all sides. No lettering, no text, no brand, no food, no labels, no face, no landscape, no frame, no drop shadow or ground shadow. Transparent background outside, not white.",
+      "finishing": "Transparent 512 px export, installed under the original bottles ID."
     }
   ]
 }

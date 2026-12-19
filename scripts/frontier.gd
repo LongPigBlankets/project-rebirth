@@ -4,6 +4,7 @@ const PATCH:=Rect2(Vector2(138,100),Vector2(10,10))
 const PATCH_TILES:=Rect2i(69,50,5,5)
 const RUIN:=Vector2i(-24,93)
 # Stable save and selection IDs. Zero retains the original garage and research flag.
+const Carts := preload("res://scripts/cart_logistics.gd")
 const Shop := preload("res://scripts/machine_shop.gd")
 const Mill := preload("res://scripts/textile_mill.gd")
 const Factory := preload("res://scripts/factory_salvage.gd")
@@ -15,16 +16,23 @@ const ChemicalStore := preload("res://scripts/chemical_store.gd")
 const SolventPlant := preload("res://scripts/solvent_plant.gd")
 const TankFarm := preload("res://scripts/tank_farm.gd")
 const Apartment := preload("res://scripts/apartment.gd")
-const FACTORIES := {Shop.ID:Shop.SITE, Mill.ID:Mill.SITE, Plant.ID:Plant.SITE,
+const Grocery := preload("res://scripts/grocery.gd")
+const Supermarket := preload("res://scripts/supermarket.gd")
+const Hypermarket := preload("res://scripts/hypermarket.gd")
+const District=preload("res://scripts/neighbourhood.gd")
+const VALLEY_FACTORIES := {Shop.ID:Shop.SITE, Mill.ID:Mill.SITE, Plant.ID:Plant.SITE,
 	Foundry.ID:Foundry.SITE, Works.ID:Works.SITE, Refinery.ID:Refinery.SITE,
 	ChemicalStore.ID:ChemicalStore.SITE, SolventPlant.ID:SolventPlant.SITE, TankFarm.ID:TankFarm.SITE,
-	Apartment.ID:Apartment.SITE, Apartment.TOWER_ID:Apartment.TOWER, Apartment.GARDEN_ID:Apartment.GARDEN}
+	Apartment.ID:Apartment.SITE, Apartment.TOWER_ID:Apartment.TOWER, Apartment.GARDEN_ID:Apartment.GARDEN,
+	Grocery.ID:Grocery.SITE,
+	Supermarket.ID:Supermarket.SITE,
+	Hypermarket.ID:Hypermarket.SITE}
 const HANGAR := 7
 const OLD_HANGAR := Rect2i(103,12,5,13)
 const FIRST_WAREHOUSE := 6
-const RUINS := {
+const VALLEY_RUINS := {
 	0: {"name":"Ruined garage", "area":Rect2i(RUIN-Vector2i.ONE,Vector2i(3,3)), "door":1, "height":3.5,
-		"goods":{"car_engine":1, "fuels":10}},
+		"goods":{"car":1, "diesel":10}},
 	1: {"overgrowth":true, "name":"Ruined bungalow", "area":Rect2i(-12,52,5,4), "door":2, "height":6.3,
 		"goods":{"fabric":3, "bottles":3, "roof_tiles":5}},
 	2: {"overgrowth":true, "name":"Ruined brick house", "area":Rect2i(-6,63,4,4), "door":1, "height":8.8,
@@ -40,7 +48,7 @@ const RUINS := {
 	7: {"overgrowth":true, "name":"Ruined storage hangar", "area":Rect2i(114,40,5,13), "door":2, "height":6.5,
 		"goods":{"sawn_lumber":24, "wire":12}},
 	8: {"overgrowth":true, "name":"Ruined freight warehouse", "area":Rect2i(95,37,13,11), "door":7, "wing":4, "height":7.8,
-		"goods":{"fastener":16, "piping":6, "steel_parts":4}},
+		"goods":{"fastener":16, "piping":6, "steel":4}},
 	9: {"overgrowth":true, "name":"Ruined distribution centre", "area":Rect2i(106,64,16,11), "door":11, "height":10.6,
 		"goods":{"cleaning_products":8, "toiletries":10, "bandage":6}},
 	Shop.ID: {"name":"Ruined machine shop", "area":Shop.AREA, "door":1, "height":7.5},
@@ -55,7 +63,22 @@ const RUINS := {
 	Apartment.ID: {"name":"Ruined apartment block", "area":Apartment.AREA, "door":5, "height":17.2},
 	Apartment.TOWER_ID: {"name":"Ruined apartment tower", "area":Apartment.TOWER_AREA, "door":5, "height":33.1},
 	Apartment.GARDEN_ID: {"name":"Ruined roof garden apartments", "area":Apartment.GARDEN_AREA, "door":5, "height":33.1},
+	Grocery.ID: {"name":"Ruined neighbourhood grocery", "area":Grocery.AREA, "door":3, "height":7.45},
+	Supermarket.ID: {"name":"Ruined supermarket", "area":Supermarket.AREA, "door":5, "height":9},
+	Hypermarket.ID: {"name":"Ruined hypermarket", "area":Hypermarket.AREA, "door":10, "height":14},
 }
+
+# The active site registry stays fixed for the lifetime of a game process.
+static var RUINS:Dictionary=District.lots(VALLEY_RUINS)
+static var FACTORIES:Dictionary=District.sections(VALLEY_FACTORIES,RUINS)
+static var SALVAGE_SITES:Dictionary=District.salvage_sites(FACTORIES,RUINS)
+const Station=preload("res://scripts/substation.gd")
+var station:=Station.fresh()
+var wrecks:Dictionary={}
+
+static func salvage_site(id:int,st:Dictionary) -> Dictionary:
+	if id==Station.LORRY_ID: return Station.lorry_site(st)
+	return SALVAGE_SITES.get(id,{})
 
 # If an old settlement cannot fit the works or the hangar's new site, the
 # hangar stays in its original yard. Its salvage ID never changes.
@@ -83,6 +106,7 @@ static func overlaps_ruin(area: Rect2i, omitted: Array) -> bool:
 	return false
 
 static func ruin_approach(id: int, omitted: Array = []) -> Vector2i:
+	if RUINS[id].has("wreck"): return Factory.door(RUINS[id],"vehicle")
 	var area := ruin_area(id,omitted)
 	return Vector2i(area.position.x + RUINS[id].door, area.position.y + int(RUINS[id].get("wing",area.size.y)))
 
@@ -122,6 +146,12 @@ var tower_stock := Apartment.TOWER.stock.duplicate(true)
 var tower_surveyed: Array[String] = []
 var garden_tower_stock := Apartment.GARDEN.stock.duplicate(true)
 var garden_tower_surveyed: Array[String] = []
+var hypermarket_stock := Hypermarket.SITE.stock.duplicate(true)
+var hypermarket_surveyed: Array[String] = []
+var supermarket_stock := Supermarket.SITE.stock.duplicate(true)
+var supermarket_surveyed: Array[String] = []
+var grocery_stock := Grocery.SITE.stock.duplicate(true)
+var grocery_surveyed: Array[String] = []
 var refinery_stock := Refinery.STOCK.duplicate(true)
 var refinery_surveyed: Array[String] = []
 var works_stock := Works.STOCK.duplicate(true)
@@ -137,7 +167,46 @@ var omitted_houses: Array[int] = []
 var refugees_arrived:=false
 var carts: Array[Dictionary]=[]
 
+var flats_25_stock:Dictionary={}
+var flats_25_surveyed:Array[String]=[]
+var flats_26_stock:Dictionary={}
+var flats_26_surveyed:Array[String]=[]
+var flats_27_stock:Dictionary={}
+var flats_27_surveyed:Array[String]=[]
+var flats_28_stock:Dictionary={}
+var flats_28_surveyed:Array[String]=[]
+var flats_29_stock:Dictionary={}
+var flats_29_surveyed:Array[String]=[]
+
+var flats_30_stock:Dictionary={}
+var flats_30_surveyed:Array[String]=[]
+var flats_31_stock:Dictionary={}
+var flats_31_surveyed:Array[String]=[]
+var flats_32_stock:Dictionary={}
+var flats_32_surveyed:Array[String]=[]
+var store_33_stock:Dictionary={}
+var store_33_surveyed:Array[String]=[]
+var store_34_stock:Dictionary={}
+var store_34_surveyed:Array[String]=[]
+var store_35_stock:Dictionary={}
+var store_35_surveyed:Array[String]=[]
+var store_36_stock:Dictionary={}
+var store_36_surveyed:Array[String]=[]
+var office_80_stock:Dictionary={}
+var office_80_surveyed:Array[String]=[]
+var office_81_stock:Dictionary={}
+var office_81_surveyed:Array[String]=[]
+var office_82_stock:Dictionary={}
+var office_82_surveyed:Array[String]=[]
+
 func _init() -> void:
+	for id in FACTORIES:
+		if id<District.FIRST_FLAT: continue
+		var site:Dictionary=FACTORIES[id]
+		self[site.inventory]=site.stock.duplicate(true)
+	factory_damage=District.DAMAGE.duplicate()
+	for id in District.Streets.WRECKS:
+		wrecks[str(id)]={"stock":RUINS[id].stock.duplicate(true),"surveyed":[]}
 	depths.resize(100)
 	depths.fill(0)
 	hematite_mined.resize(100)
@@ -168,6 +237,7 @@ func placement_error(world,kind: String,tile: Vector2i,rotation: int,ignore_id: 
 	candidate.tile=tile
 	candidate.quarter_turns=rotation
 	var rect:=Rect2i(tile,candidate.footprint())
+	if District.Streets.overlaps(rect): return "Keep the road clear."
 	if rect.intersects(PATCH_TILES): return "Keep the excavation patch clear."
 	# Keep one tile free for salvage and hauling.
 	if overlaps_ruin(rect.grow(1), omitted_houses):
@@ -250,6 +320,7 @@ func preserve_occupied_sites(world, first_id: int = 1) -> void:
 	var sites := RUINS.keys()
 	sites.reverse()
 	for id in sites:
+		if RUINS[id].has("wreck"): continue # Already occupied road cells in older saves.
 		var migrating_hangar: bool = id==HANGAR and first_id>HANGAR and first_id<=Works.ID
 		if (id < first_id and not migrating_hangar) or id in omitted_houses: continue
 		if migrating_hangar and Works.ID in omitted_houses: continue
@@ -272,6 +343,9 @@ func preserve_occupied_sites(world, first_id: int = 1) -> void:
 			var hall_area: Rect2i = world.Enclosures.rect(hall)
 			if area.grow(1).intersects(hall_area) or (FACTORIES.has(id) and FACTORIES[id].lane.grow(1).intersects(hall_area)): occupied = true
 		if id==Refinery.ID and not occupied: occupied = not Refinery.clear_site(world)
+		if not occupied and FACTORIES.has(id) and FACTORIES[id].has("woodland"):
+			var site: Dictionary = FACTORIES[id]
+			occupied = not Factory.clear_trees(world,area,site.woodland,site.lane.grow(1))
 		if migrating_hangar:
 			for person in world.settlers:
 				if person.job=="ExploreRuin" and person.work_tile==OLD_HANGAR.position+Vector2i(2,13): occupied=true
@@ -279,14 +353,18 @@ func preserve_occupied_sites(world, first_id: int = 1) -> void:
 		elif occupied: omitted_houses.append(id)
 
 func recover_ruin(world, s: SettlerData, id: int = 0, section: String = "") -> bool:
-	if not RUINS.has(id) or id in omitted_houses: return false
+	var site:=salvage_site(id,station)
+	if (site.is_empty() and not RUINS.has(id)) or id in omitted_houses: return false
+	if id==Station.LORRY_ID and Station.cleared(station): return false
 	if (ruin_recovered if id == 0 else id in recovered_houses): return false
 	if DataSchema.number(s.skills.get("survival")) < 1: return false
-	var approach := ruin_approach(id,omitted_houses)
-	if FACTORIES.has(id):
-		var key := Factory.next_section(FACTORIES[id],world,section)
+	var approach:Vector2i
+	if site.is_empty():
+		approach=ruin_approach(id,omitted_houses)
+	else:
+		var key := Factory.next_section(site,world,section)
 		if key.is_empty() or s.job=="ExploreRuin": return false
-		approach = Factory.door(FACTORIES[id],key)
+		approach = Factory.door(site,key)
 	if not world.assign(s, "ExploreRuin"): return false
 	if not s.need_task.is_empty():
 		var destination := Definitions.tile_center(approach)
@@ -302,13 +380,13 @@ func _recover_on_arrival(world, s: SettlerData) -> void:
 	var tile := ruin_approach(0) if s.work_tile == Vector2i(-1,-1) else s.work_tile
 	if s.position.distance_to(Definitions.tile_center(tile)) >= 1.5: return
 	if DataSchema.number(s.skills.get("survival")) >= 1:
-		for site in FACTORIES.values():
+		for site in SALVAGE_SITES.values()+[Station.lorry_site(station)]:
 			if Factory.finish_survey(site,world,tile):
 				world.assign(s,"Idle")
 				s.manual_wait = true
 				return
 	for id in RUINS:
-		if FACTORIES.has(id) or ruin_approach(id,omitted_houses) != tile or id in omitted_houses: continue
+		if SALVAGE_SITES.has(id) or ruin_approach(id,omitted_houses) != tile or id in omitted_houses: continue
 		if (ruin_recovered if id == 0 else id in recovered_houses): break
 		if DataSchema.number(s.skills.get("survival")) < 1: break
 		if id == 0:
@@ -318,7 +396,11 @@ func _recover_on_arrival(world, s: SettlerData) -> void:
 			recovered_houses.append(id)
 		var goods: Dictionary = RUINS[id].goods
 		for good in goods:
-			world.drop_goods(good, goods[good], tile)
+			if good=="car":
+				# Register the whole vehicle for dismantling. It has no hand or truck slot.
+				world.Inventory.add(world.stock,good,goods[good])
+			else:
+				world.drop_goods(good,goods[good],tile,false,2 if good=="diesel" else 1)
 		break
 	world.assign(s, "Idle")
 
@@ -344,6 +426,8 @@ func tick(world) -> void:
 func to_dict() -> Dictionary:
 	var data := {"depths":depths,"hematite_mined":hematite_mined,"focused_plots":focused_plots,"focused_plot":focused_plot,"ruin_recovered":ruin_recovered,"recovered_houses":recovered_houses,"omitted_houses":omitted_houses,"ruin_count":RUINS.size(),"factory_damage":factory_damage,"foundation_bricks":foundation_bricks,"refugees_arrived":refugees_arrived,"carts":carts}
 	data["ruin_overgrowth"]=ruin_overgrowth
+	data["station"]=station
+	data["wrecks"]=wrecks
 	for site in FACTORIES.values():
 		data[site.inventory]=self[site.inventory]
 		data[site.surveys]=self[site.surveys]
@@ -351,6 +435,7 @@ func to_dict() -> Dictionary:
 
 func restore(value: Variant) -> void:
 	var d:=DataSchema.dictionary(value)
+	station=Station.restore(d.get("station"))
 	focused_plots.clear()
 	if d.get("focused_plots") is Array:
 		for value_index in d.focused_plots:
@@ -392,6 +477,9 @@ func restore(value: Variant) -> void:
 		Factory.restore(site,self,d)
 		var level := DataSchema.number(appearances.get(str(site.id)))
 		if level in [1.0,2.0]: factory_damage[str(site.id)] = int(level)
+	var saved_wrecks:=DataSchema.dictionary(d.get("wrecks"))
+	for id in District.Streets.WRECKS:
+		Factory.restore(RUINS[id],self,DataSchema.dictionary(saved_wrecks.get(str(id))))
 	refugees_arrived=d.get("refugees_arrived")==true
 	carts.clear()
 	for entry in DataSchema.array(d.get("carts")):
@@ -406,15 +494,33 @@ func restore(value: Variant) -> void:
 		if p.size()!=3: p=[0,0,0]
 		var site:=DataSchema.vector2i_value(entry.get("site"))
 		var mode:=DataSchema.string_value(entry.get("mode"),"manual")
-		if mode not in ["site","manual","unload"]: mode="manual"
+		if mode not in ["site","manual","unload","substation"]: mode="manual"
 		var cargo: Dictionary={}
-		var capacity:=50
+		# Restore by weight, preserving heavy loads allowed under old unit limits.
+		var capacity:=Carts.capacity(entry)
+		var legacy_limit:int={"cart":50,"lorry":200}.get(entry.get("vehicle_kind","cart"),capacity)
+		var free_weight:=float(capacity)
+		# Before motor deck limits, up to 1,000 motors could travel in one
+		# lorry. Preserve those loads across grades until they are unloaded.
+		var units:=Carts.count(entry)
+		var old_motors:bool=entry.get("vehicle_kind")=="lorry" and units>legacy_limit \
+			and units<=capacity and Carts.compatible(entry,"motor")
+		if units<=legacy_limit or old_motors:
+			free_weight=maxf(free_weight,Carts.weight(entry))
 		for good in DataSchema.dictionary(entry.get("cargo")):
-			if not Definitions.GOODS.has(preload("res://scripts/graded_inventory.gd").good(good)): continue
-			var amount:=clampi(int(DataSchema.number(entry.cargo[good])),0,capacity)
+			var base:=Carts.Inventory.good(good)
+			if not Definitions.GOODS.has(base): continue
+			var amount:=clampi(int(DataSchema.number(entry.cargo[good])),0,Definitions.units_that_fit(base,free_weight))
 			cargo[good]=amount
-			capacity-=amount
+			free_weight-=amount*Definitions.unit_weight(base)
 		var vehicle_kind := str(entry.get("vehicle_kind", "cart"))
-		if vehicle_kind not in ["pickup", "lorry"]: vehicle_kind = "cart"
-		carts.append({"id":id,"vehicle_kind":vehicle_kind,"broken":entry.get("broken")==true,"driver":int(DataSchema.number(entry.get("driver"),-1)),"position":[clampf(DataSchema.number(p[0]),-99,249),0,clampf(DataSchema.number(p[2]),-49,199)],"site":[site.x,site.y],"mode":mode,"cargo":cargo,"fuel_metres":clampf(DataSchema.number(entry.get("fuel_metres")),0,1000),"distance_driven":maxf(0,DataSchema.number(entry.get("distance_driven")))})
+		if vehicle_kind not in ["pickup", "lorry", "wheelbarrow"]: vehicle_kind = "cart"
+		# Preserve parking positions in both arms of the expanded map.
+		var x:=DataSchema.number(p[0])
+		var z:=DataSchema.number(p[2])
+		if not Definitions.on_map(Definitions.world_tile(Vector3(x,0,z))):
+			var bounds:=Definitions.map_region()
+			x=clampf(x,bounds.position.x*2+1,bounds.end.x*2-1)
+			z=clampf(z,101 if x<0 else bounds.position.y*2+1,bounds.end.y*2-1 if x<0 else 199)
+		carts.append({"id":id,"vehicle_kind":vehicle_kind,"broken":entry.get("broken")==true,"driver":int(DataSchema.number(entry.get("driver"),-1)),"position":[x,0,z],"site":[site.x,site.y],"mode":mode,"cargo":cargo,"fuel_metres":clampf(DataSchema.number(entry.get("fuel_metres")),0,1000),"distance_driven":maxf(0,DataSchema.number(entry.get("distance_driven")))})
 	revision+=1

@@ -125,7 +125,17 @@ def pallets():
     return [(0.0, BAY['y'][0] + 0.05 + PALLET_D / 2 + k * (PALLET_D + 0.04), 0) for k in range(3)]
 
 
+def rod_rows():
+    return [2,2,2,1,1,1,1,1,2,2]
+
+
+def rods():
+    return [((col-(width-1)/2)*.585, .4775+i*.205, 0)
+            for i,width in enumerate(rod_rows()) for col in range(width)]
+
+
 LAYOUTS = {
+    'rods': {'positions': rods, 'size': (.56,.198), 'round': False, 'layers': 1, 'layer_height': .205, 'rows': rod_rows},
     'bottle': {'positions': bottles, 'size': (BOTTLE_D, BOTTLE_D), 'round': True, 'layers': 1, 'layer_height': 0.663, 'rows': lambda: [3, 2, 2, 3]},
     'drum': {'positions': drums, 'size': (DRUM_D, DRUM_D), 'round': True, 'layers': 1, 'layer_height': DRUM_H},
     'can': {'positions': cans, 'size': (CAN_W, CAN_D), 'round': False, 'layers': 1, 'layer_height': CAN_H, 'rows': lambda: [n for _, n in can_rows()]},

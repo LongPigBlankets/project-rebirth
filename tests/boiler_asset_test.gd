@@ -44,5 +44,5 @@ func _init() -> void:
 	var output:=0.0
 	for pile in w.ground_goods:
 		if pile.good=="hot_water": output+=pile.quantity
-	expect(is_equal_approx(output+w.stock.hot_water,2),"Two hot water, not steam or electrical power")
+	expect(output==0 and w.stock.hot_water==0 and b.inventory_buffers.hot_water==2,"Two hot water, not steam or electrical power")
 	print("BOILER_ASSET_TEST: %d checks, %d failures"%[checks,failures]); quit(1 if failures else 0)

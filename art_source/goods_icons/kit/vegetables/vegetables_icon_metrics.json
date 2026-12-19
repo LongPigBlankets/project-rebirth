@@ -1,0 +1,99 @@
+{
+  "revision": "vegetables_v1",
+  "objects": 36,
+  "structural_hosts": [
+    "tomato",
+    "tomato.001",
+    "cucumber"
+  ],
+  "topology": "Ruffled lettuce, two vine tomatoes and a cut cucumber",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "vegetables",
+  "camera_degrees": [
+    63.99999950423253,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 2.05 x 1.87 x 1.37"
+  ],
+  "mesh_checks": {
+    "tomato": {
+      "vertices": 1826,
+      "faces": 1824,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tomato.001": {
+      "vertices": 1826,
+      "faces": 1824,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "cucumber": {
+      "vertices": 1442,
+      "faces": 1440,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.291,
+    "target": [
+      -0.217,
+      0.184,
+      0.586
+    ]
+  }
+}

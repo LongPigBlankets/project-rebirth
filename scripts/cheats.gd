@@ -13,14 +13,19 @@ const MAX_QUANTITY:=1000000
 const MAX_SETTLERS:=100
 static func execute(world,command: String) -> String:
 	var normalized: String=" ".join(command.replace("\t"," ").replace("\n"," ").strip_edges().to_lower().split(" ",false))
-	if normalized=="help": return "unlock all — "+COMMANDS["unlock all"]+"\nadd <good ID or name> [quantity] — Spawn a pickup pile by the tent, or bridge. Quantity defaults to 1 (maximum 1,000,000). Building-only Heat and Carbon cannot be spawned as piles.\nspawn settler [count] — Spawn settlers near the tent or bridge. Default 1; maximum 100 per command.\nspawn lorry — Place a driveable flatbed on clear ground near camp.\nspawn enemies [count] — Unarmed attackers at the map edge; default 1, maximum 100.\nsteel mill — "+COMMANDS["steel mill"]+"\nExamples: add hematite · add wood 5 · spawn settler 10"
+	if normalized=="help": return "unlock all — "+COMMANDS["unlock all"]+"\nadd <good ID or name> [quantity] — Spawn a pickup pile by the tent, or bridge. Quantity defaults to 1 (maximum 1,000,000). Building-only Heat and Carbon cannot be spawned as piles.\nspawn settler [count] — Spawn settlers near the tent or bridge. Default 1; maximum 100 per command.\nspawn wheelbarrow — Place a hand-pushed wheelbarrow near camp.\nspawn lorry — Place a driveable flatbed on clear ground near camp.\nspawn crane — Place a G3 tower crane near camp.\nspawn enemies [count] — Unarmed attackers at the map edge; default 1, maximum 100.\nsteel mill — "+COMMANDS["steel mill"]+"\nExamples: add hematite · add wood 5 · spawn settler 10"
 	if normalized=="spawn enemies" or normalized.begins_with("spawn enemies "):
 		var args:=normalized.trim_prefix("spawn enemies").strip_edges()
 		if not args.is_empty() and (not args.is_valid_int() or args.length()>3): return "Error: use spawn enemies [1–100]."
 		var count:=1 if args.is_empty() else int(args)
 		return "Spawned %d unarmed enemies at the map edge."%count if world.combat.spawn_enemies(world,count) else "Error: count must be 1–100 and enough reachable map-edge ground must be available."
 	if normalized=="spawn settler" or normalized.begins_with("spawn settler "): return _spawn_settlers(world,normalized.trim_prefix("spawn settler").strip_edges())
-	if normalized=="spawn lorry": return _spawn_lorry(world)
+	if normalized=="spawn wheelbarrow":
+		var spot:=spawn_location(world)
+		if spot.is_empty(): return "Error: no accessible dry ground near a tent or bridge."
+		world.Carts.create(world,spot.tile,"wheelbarrow")
+		return "Spawned wheelbarrow "+spot.description+"."
+	if normalized in ["spawn lorry","spawn crane"]: return _spawn_machine(world,normalized=="spawn crane")
 	if normalized=="add" or normalized.begins_with("add "): return _add(world,normalized.trim_prefix("add").strip_edges())
 	if normalized=="steel mill": return _steel_mill(world)
 	if normalized!="unlock all": return "Unknown command. Type help for available cheats."
@@ -34,6 +39,7 @@ static func _alias(value: String) -> String:
 
 static func resolve_good(value: String) -> String:
 	var wanted:=_alias(value)
+	if wanted in ["tools","basic tools"]: return "tool"
 	var matches: Array[String]=[]
 	# Exact IDs win over any future conflicting display names.
 	if Definitions.GOODS.has(value.to_lower()): return value.to_lower()
@@ -55,7 +61,7 @@ static func _add(world,args: String) -> String:
 	var good:=resolve_good(name)
 	if good.is_empty():
 		if tokens.size()>1 and not resolve_good(" ".join(tokens.slice(0,-1))).is_empty(): return "Error: quantity must be a whole number from 1 to 1,000,000."
-		return "Error: unknown or ambiguous good '%s'. Use its resource-panel name or ID (e.g. hematite, basic_tools)."%name
+		return "Error: unknown or ambiguous good '%s'. Use its resource-panel name or ID (e.g. hematite, tool)."%name
 	var destination:=spawn_location(world)
 	if Definitions.building_only(good): return "Error: %s is building-only. Produce it at its source module; it cannot be spawned or hauled as a pickup pile."%Definitions.GOODS[good].name
 	if destination.is_empty(): return "Error: no accessible dry ground near a tent or bridge. Build one or clear its entrance first."
@@ -105,28 +111,37 @@ static func _spawn_settlers(world,args: String) -> String:
 	DebugLog.write("CHEAT","settlers_spawned",{"count":count,"ids":ids},world.elapsed)
 	return "Spawned %d settler%s %s."%[count,"" if count==1 else "s",location.description]
 
-static func _spawn_lorry(world) -> String:
+static func _spawn_machine(world,crane: bool) -> String:
 	var anchor: Vector2i = world.depot
 	if not world.walkable(anchor):
 		var location := spawn_location(world)
 		if location.is_empty(): return "Error: no reachable spawning area near the camp."
 		anchor = location.tile
-	# The flatbed is 16 metres long. Check the whole space around its parked pose.
+	# Allow clearance around the 6 m crane base or the 16 m flatbed.
+	var half := Vector2i(2,2) if crane else Vector2i(1,4)
 	for radius in range(17):
 		for y in range(-radius, radius + 1):
 			for x in range(-radius, radius + 1):
 				if maxi(absi(x), absi(y)) != radius: continue
 				var tile := anchor + Vector2i(x, y)
-				if not _lorry_space_clear(world, tile): continue
+				var area := Rect2i(tile-half,2*half+Vector2i.ONE)
+				if not _machine_space_clear(world, area, tile, crane): continue
 				if world.navigation.get_id_path(anchor, tile).is_empty(): continue
+				if crane:
+					world.drop_goods("construction_equipment",1,tile,true,3)
+					return "Spawned tower crane at tile %d, %d." % [tile.x,tile.y]
 				var cart: Dictionary = world.Carts.create(world, tile, "lorry")
 				DebugLog.write("CHEAT", "lorry_spawned", {"cart": cart.id, "cell": [tile.x, tile.y]}, world.elapsed)
 				return "Spawned lorry at tile %d, %d." % [tile.x, tile.y]
-	return "Error: no clear, reachable ground for the lorry near the camp."
+	return "Error: no clear, reachable ground for the %s near the camp." % ("crane" if crane else "lorry")
 
-static func _lorry_space_clear(world, tile: Vector2i) -> bool:
-	var area := Rect2i(tile - Vector2i(1, 4), Vector2i(3, 9))
+static func _machine_space_clear(world, area: Rect2i, tile: Vector2i, crane: bool) -> bool:
 	if area.has_point(world.depot): return false
+	for pile in world.ground_goods:
+		if pile.quantity<=0: continue
+		if pile.good=="construction_equipment" and pile.get("grade",1)==3:
+			if area.grow(1).has_point(pile.cell): return false
+		elif crane and area.has_point(pile.cell): return false
 	var level: float = world.Elevation.level(world.terrain_heights, tile)
 	for y in range(area.position.y, area.end.y):
 		for x in range(area.position.x, area.end.x):

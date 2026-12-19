@@ -3,7 +3,7 @@ extends VBoxContainer
 const Factory := preload("res://scripts/factory_salvage.gd")
 var site: Dictionary
 var ui
-var damage := OptionButton.new()
+var damage:OptionButton
 var sections := OptionButton.new()
 var workers := OptionButton.new()
 var vehicles := OptionButton.new()
@@ -14,6 +14,7 @@ var load_one: Button
 var fill: Button
 var dispatch: Button
 var unload: Button
+var supply: Button
 var worker_status: Label
 var vehicle_status: Label
 var contents: Label
@@ -39,7 +40,7 @@ func build(owner_ui, factory: Dictionary) -> void:
 	for section in site.stock:
 		option(sections,site.titles[section],section)
 	for i in sections.item_count:
-		if sections.get_item_metadata(i) not in ui.state.frontier[site.surveys]:
+		if sections.get_item_metadata(i) not in Factory.surveys(site,ui.state.frontier):
 			sections.select(i)
 			break
 	key = ""
@@ -65,7 +66,23 @@ func build(owner_ui, factory: Dictionary) -> void:
 	load_one = ui._button(self,"Load selected goods",func(): collect(true,false))
 	fill = ui._button(self,"Fill from surveyed sections",func(): collect(true,true))
 	unload = ui._button(self,"Unload at Storage",func(): vehicle_order(true))
+	supply = ui._button(self,"Load parts and deliver to substation",func():
+		ui.message(ui._command("station_salvage",{"ruin":site.id,"cart":vehicle_id()}).message)
+		ui.view.frontier_view.update_live()
+		refresh())
+	supply.tooltip_text="Collect only outstanding repair parts from surveyed sections. Surplus stays at the site."
+	if site.has("wreck"):
+		sections.hide()
+		dispatch.text="Send to wreck"
+		if site.has("station_lorry"):
+			ui._paragraph(self,"Recover all goods to clear the lorry. Stale diesel needs a vehicle.").name="ClearanceHint"
+			ui._button(self,"Back to substation",func(): ui._select("substation",0))
+		else:
+			ui._paragraph(self,"Use a vehicle to collect stale diesel. Taking the last goods clears the wreck from the road.")
+		refresh()
+		return
 	ui._label(self,"RUIN CONDITION",14,ui.GOLD)
+	damage=OptionButton.new()
 	picker(damage,"Damage")
 	var masonry := "concrete blocks" if Factory.foundation_good(site)=="concrete_block" else "bricks"
 	for title in ["Original ruin","Heavily damaged","Shelled foundation · %s only"%masonry]: damage.add_item(title)
@@ -96,13 +113,16 @@ func vehicle_id() -> int:
 	return int(vehicles.get_item_metadata(vehicles.selected)) if vehicles.selected>=0 else -1
 
 func send_worker() -> void:
-	var done: bool = key in ui.state.frontier[site.surveys]
+	var done: bool = key in Factory.surveys(site,ui.state.frontier)
 	var result: Dictionary
 	if done:
 		result = ui._command("move",{"settler":worker_id(),"tile":Factory.door(site,key)})
 	else:
 		result = ui._command("recover_ruin",{"settler":worker_id(),"ruin":site.id,"section":key})
-	ui.message("Heading to "+site.titles[key]+"." if result.ok else "Choose a free Survival settler and a reachable section.")
+	if site.has("wreck"):
+		ui.message("Heading to the wreck." if result.ok else "Choose a free Survival settler and a reachable wreck.")
+	else:
+		ui.message("Heading to "+site.titles[key]+"." if result.ok else "Choose a free Survival settler and a reachable section.")
 	refresh()
 
 func vehicle_order(deliver: bool) -> void:
@@ -113,14 +133,14 @@ func vehicle_order(deliver: bool) -> void:
 		result = ui._command("cart_unload",{"cart":vehicle_id()})
 	else:
 		result = ui._command("cart_order",{"cart":vehicle_id(),"tile":Factory.dock(site,cart),"site":true})
-	ui.message(("Returning to Storage." if deliver else "Heading to the loading bay.") if result.ok else "Assign a driver and clear the route.")
+	ui.message(("Returning to Storage." if deliver else "Heading to the wreck." if site.has("wreck") else "Heading to the loading bay.") if result.ok else "Assign a driver and clear the route.")
 	refresh()
 
 func collect(vehicle: bool, all_sections: bool) -> void:
 	var section := key
-	if all_sections and section not in ui.state.frontier[site.surveys]:
-		if ui.state.frontier[site.surveys].is_empty(): return
-		section = ui.state.frontier[site.surveys][0]
+	if all_sections and section not in Factory.surveys(site,ui.state.frontier):
+		if Factory.surveys(site,ui.state.frontier).is_empty(): return
+		section = Factory.surveys(site,ui.state.frontier)[0]
 	var args := {"ruin":site.id,"section":section,"good":"" if all_sections else goods.get_item_metadata(goods.selected),"all":all_sections}
 	args["cart" if vehicle else "settler"] = vehicle_id() if vehicle else worker_id()
 	var result: Dictionary = ui._command("factory_collect",args)
@@ -135,11 +155,11 @@ func refresh() -> void:
 	var f = ui.state.frontier
 	var inventory := Factory.available(site,f)
 	var left := Factory.total(inventory)
-	ui.live_details.text = "%d units left · %d/%d surveyed" % [left,f[site.surveys].size(),site.stock.size()] if left else "Salvaged · All sections cleared"
+	ui.live_details.text = "%d units left · %d/%d surveyed" % [left,Factory.surveys(site,f).size(),site.stock.size()] if left else "Salvaged · All sections cleared"
 	for i in sections.item_count:
 		var area: String = sections.get_item_metadata(i)
 		var qty := Factory.total({area:inventory[area]})
-		var status := "%d left"%qty if area in f[site.surveys] else "Unsurveyed"
+		var status := "%d left"%qty if area in Factory.surveys(site,f) else "Unsurveyed"
 		var title: String = site.titles[area]+" · "+status
 		if sections.get_item_text(i)!=title: sections.set_item_text(i,title)
 	var selected: String = sections.get_item_metadata(sections.selected)
@@ -148,7 +168,7 @@ func refresh() -> void:
 		goods.clear()
 		for item in inventory[key]:
 			option(goods,good_name(item),item)
-	var surveyed: bool = key in f[site.surveys]
+	var surveyed: bool = key in Factory.surveys(site,f)
 	var stock: Dictionary = inventory[key]
 	var item: String = goods.get_item_metadata(goods.selected)
 	var person = ui.state.get_settler(worker_id())
@@ -158,7 +178,7 @@ func refresh() -> void:
 	worker_status.text = "Survey with a Survival settler." if not surveyed else "Send a settler here to collect by hand."
 	if person!=null:
 		if person.job=="ExploreRuin": worker_status.text = "Travelling to survey a section."
-		elif here: worker_status.text = "At the section · hands free"
+		elif here: worker_status.text = "At the section" if person.carried_amount>0 else "At the section · hands free"
 		if person.carried_amount>0: worker_status.text += "\nCarrying %d %s"%[person.carried_amount,Definitions.GOODS[person.carried_good].name]
 	var lines := PackedStringArray()
 	if surveyed:
@@ -175,15 +195,75 @@ func refresh() -> void:
 	var cart: Dictionary = ui.state.Carts.get_cart(ui.state,vehicle_id())
 	var parked := Factory.parked(site,ui.state,cart)
 	var staffed := not cart.is_empty() and int(cart.driver)>=0
-	var count: int = ui.state.Carts.count(cart) if not cart.is_empty() else 0
+	var weight: float = ui.state.Carts.weight(cart) if not cart.is_empty() else 0
 	var capacity: int = ui.state.Carts.capacity(cart)
+	var single:bool = ui.state.Carts.single_good(cart)
 	vehicle_status.text = "Assign a driver at the vehicle."
 	if staffed:
 		var status := "Parked" if parked else "Unloading" if cart.mode=="unload" else "Away"
-		vehicle_status.text = "%s · %d / %d units"%[status,count,capacity]
-		if not parked and float(cart.fuel_metres)<=0: vehicle_status.text += "\nCheck fuel before departure."
+		vehicle_status.text = "%s · %s / %d weight"%[status,Definitions.format_weight(weight),capacity]
+		if single:
+			if weight==0: vehicle_status.text+=" · One good per load"
+			else:
+				for token in cart.cargo:
+					if cart.cargo[token]>0:
+						var good:String=ui.state.Inventory.good(token)
+						vehicle_status.text+=" · "+(Definitions.GOODS[good].name if ui.state.Carts.compatible(cart,good) else "Mixed · unload first")
+						break
+		if ui.state.Carts.deck_full(cart): vehicle_status.text+=" · Cargo bed full"
+		if not parked and not ui.state.Carts.hand_pushed(cart) and float(cart.fuel_metres)<=0: vehicle_status.text += "\nCheck fuel before departure."
 	dispatch.disabled = not staffed or parked or cart.mode=="unload"
-	unload.disabled = not staffed or count==0 or cart.mode=="unload"
+	unload.disabled = not staffed or weight==0 or cart.mode=="unload"
+	var can_fill:=false
+	var can_supply:=false
+	supply.visible=false
+	for section in Factory.surveys(site,f):
+		for good in inventory[section]:
+			if inventory[section][good]<=0: continue
+			var compatible:bool=ui.state.Carts.room_for(cart,good)>0
+			if compatible: can_fill=true
+			var needed:int=ui.state.Frontier.Station.missing(f.station,good)
+			if needed>0:
+				supply.visible=true
+				if parked and compatible and needed>ui.state.Inventory.quantity(cart.cargo,good): can_supply=true
+	supply.disabled=not parked or not can_supply
 	load_one.visible = goods.visible
-	load_one.disabled = not parked or count>=capacity or stock[item]==0
-	fill.disabled = not parked or count>=capacity or not f[site.surveys].any(func(k): return Factory.total({k:inventory[k]})>0)
+	var matches:bool=ui.state.Carts.compatible(cart,item)
+	var room:int=ui.state.Carts.room_for(cart,item)
+	if surveyed and Definitions.unit_weight(item)!=1.0:
+		vehicle_status.text+="\n%s · %s weight each · %d more fit"%[good_name(item),Definitions.format_weight(Definitions.unit_weight(item)),room]
+	load_one.disabled = not parked or room==0 or stock[item]==0
+	load_one.tooltip_text="" if matches else ui.state.Carts.UNLOAD_FIRST
+	if matches and room==0:
+		load_one.tooltip_text="No space left on the cargo bed." if ui.state.Carts.deck_full(cart) else "Not enough carrying capacity for this item."
+	fill.text="Fill from surveyed sections"
+	if site.has("wreck"): fill.text="Load next good" if single else "Load all salvage"
+	fill.tooltip_text="Load one good across surveyed sections. Unload before changing goods." if single else ""
+	fill.disabled = not parked or not can_fill
+
+	if site.has("wreck"):
+		var cleared:="Debris cleared · Ready for repair" if site.has("station_lorry") else "Road cleared"
+		ui.live_details.text=cleared if not left else "%d units left"%left if surveyed else "Requires Survival"
+		dispatch.visible=left>0 and not parked
+		survey.visible=left>0 and not (surveyed and here)
+		fill.visible=surveyed and left>0
+		survey.text="Send to wreck" if surveyed else "Survey wreck"
+		survey.disabled=survey.disabled or not left
+		if not left:
+			if site.has("station_lorry"): get_node("ClearanceHint").hide()
+			contents.text="Salvaged"
+			worker_status.text=""
+			dispatch.disabled=true
+			ui.view.selection.hide()
+		elif not surveyed:
+			if person!=null and person.job=="ExploreRuin": worker_status.text="Travelling to survey the wreck."
+			if site.has("station_lorry"):
+				survey.text="Clear rubble and survey lorry"
+				if here: worker_status.text="At the wreck"
+				contents.text="A Survival settler clears the loose rubble on arrival."
+			else:
+				contents.text="Survey the wreck to identify its contents."
+		elif here:
+			worker_status.text=worker_status.text.replace("At the section","At the wreck")
+		else:
+			worker_status.text="Send a settler here to collect by hand."

@@ -6,7 +6,7 @@ const RecipeSource = preload("res://scripts/data/recipe_def.gd")
 
 const VERSION := 7
 const DEFAULTS := {
-	"good": {"id": "", "name": "Unknown good", "asset": "", "icon": "", "category": "", "unit": "piece", "display_unit": "", "base_value": 0.0, "density": 0.0, "perishable": false, "decay_rate": 0.0, "hazard": {"flammable": false, "toxic": false, "corrosive": false, "radioactive": false}, "stack_size": 1, "tags": [], "transport_class": "", "sink_behaviour": {"pollution_field": "", "half_life": 0.0, "spread_rate": 0.0}},
+	"good": {"id": "", "name": "Unknown good", "asset": "", "icon": "", "category": "", "unit": "piece", "display_unit": "", "base_value": 0.0, "density": 0.0, "perishable": false, "decay_rate": 0.0, "hazard": {"flammable": false, "toxic": false, "corrosive": false, "radioactive": false}, "stack_size": 1, "weight": 1.0, "tags": [], "transport_class": "", "sink_behaviour": {"pollution_field": "", "half_life": 0.0, "spread_rate": 0.0}},
 	"good_grade": {"good_id": "", "level": 1, "name": "Standard", "value_mult": 1.0, "icon_modifier": ""},
 	"recipe": {"id": "", "name": "Unconfigured recipe", "display_name": "", "product_family": "", "produces": [], "consumes": [], "emits": [], "energy": 0.0, "energy_channels": {}, "capital": [], "duration": 0.0, "duration_ticks": 0, "building_type": "", "research": "", "module_process": "", "route_inputs": {}, "required_modules": [], "requires": [], "labour": [], "footprint_hint": [1, 1], "knowledge_domain": "", "knowledge_cost": {}, "remembered": false, "remembered_yield": 1.0, "learning_runs": 0, "practice_yield": {}, "adjacent_recipes": [], "sample_discount": 0.5, "tooling_min_grade": 1, "labour_profile": {}, "era": 0, "tags": [], "research_yield": {}, "efficiency_curve": []},
 	"input": {"good": "", "min_grade": 1, "max_grade": 0, "qty": 0.0, "optional": false, "optional_penalty": 0.5},
@@ -16,8 +16,8 @@ const DEFAULTS := {
 	"capability": {"capability": "", "min_level": 1, "lining": ""},
 	"labour": {"role": "labourer", "count": 1, "domain": "", "min_skill": 0},
 	"efficiency_point": {"runs": 0, "multiplier": 1.0},
-	"building_type": {"exhaust_profile": {}, "exhaust_accepts": [], "exhaust_capacity": 0.0, "module": false, "inherits": "", "research": "", "worker_slots": 0, "engine_equivalent_workers": 6, "manual_worker_cap": 6, "id": "", "name": "Unknown building", "asset": "", "footprint": [1, 1], "allowed_recipes": [], "capabilities": {}, "ports": [], "port_areas": [], "kind": "module", "mount": {}, "sockets": [], "slot_form": "", "motion": "static", "moving_groups": [], "animation": {}, "placeable": true, "utility_hookups": [], "max_hp": 100.0, "base_maintenance": {}, "construction_recipe": "", "construction_cost": {}, "construction_hours": 48, "sleep_capacity": 0, "visitor_slots": 0, "hit_height": 0.0, "storage_capacity": 0.0},
-	"port": {"id": "", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "", "height": -1.0, "storage_capacity": 0.0},
+	"building_type": {"grade": 1, "exhaust_profile": {}, "exhaust_accepts": [], "exhaust_capacity": 0.0, "module": false, "inherits": "", "research": "", "worker_slots": 0, "engine_equivalent_workers": 6, "manual_worker_cap": 6, "id": "", "name": "Unknown building", "asset": "", "footprint": [1, 1], "allowed_recipes": [], "capabilities": {}, "ports": [], "port_areas": [], "kind": "module", "mount": {}, "sockets": [], "slot_form": "", "motion": "static", "moving_groups": [], "animation": {}, "placeable": true, "utility_hookups": [], "max_hp": 100.0, "base_maintenance": {}, "construction_recipe": "", "construction_cost": {}, "construction_hours": 48, "sleep_capacity": 0, "visitor_slots": 0, "hit_height": 0.0, "storage_capacity": 0.0},
+	"port": {"id": "", "carries": [], "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "", "height": -1.0, "storage_capacity": 0.0},
 	"utility_hookup": {"kind": "", "offset": [0, 0], "capacity": 0.0},
 	"building_instance": {"id": 0, "building_type": "", "position": [0, 0], "rotation": 0, "current_recipe": "", "mode": "production", "hp": 100.0, "condition": 1.0, "staff_assigned": [], "inventory_buffers": {}, "stats": {}},
 	"settler": {"id": 0, "name": "Settler", "skills": {}, "remembered_recipes": [], "loyalty": 0.0, "stability": 0.0, "health": 6.0, "home_cell": [0, 0], "health_components": {"food": 1.0, "warmth": 1.0, "water": 1.0, "sleep": 1.0, "pollution": 1.0, "disease": 1.0}, "starving": false, "last_eaten_day": -1, "needs_day": -1, "warmth_seconds": 0.0, "eating_until": 0.0, "resting_building_id": -1},
@@ -129,6 +129,7 @@ static func normalize(kind: String, source: Variant = null) -> Dictionary:
 		result.warmth_seconds = clampf(result.warmth_seconds, 0, Definitions.DAY_SECONDS)
 		result.eating_until = maxf(0, result.eating_until)
 	if kind == "good":
+		if result.weight <= 0.0: result.weight = 1.0
 		result.unit = UNITS.get(result.category, result.unit if result.unit in UNITS.values() else "piece")
 		if result.display_unit.is_empty(): result.display_unit = result.unit
 		result.sink_behaviour.half_life = maxf(0, result.sink_behaviour.half_life)

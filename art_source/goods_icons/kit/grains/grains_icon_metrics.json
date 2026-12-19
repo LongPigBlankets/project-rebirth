@@ -1,0 +1,93 @@
+{
+  "revision": "grains_v1",
+  "objects": 70,
+  "structural_hosts": [
+    "glume.010",
+    "glume.021"
+  ],
+  "topology": "Two ears of wheat with golden husks, awns and loose grains",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          4,
+          5,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "grains",
+  "camera_degrees": [
+    79.99999767274336,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.46 x 0.57 x 1.41"
+  ],
+  "mesh_checks": {
+    "glume.010": {
+      "vertices": 1666,
+      "faces": 1664,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "glume.021": {
+      "vertices": 1666,
+      "faces": 1664,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.631,
+    "target": [
+      0.052,
+      -0.054,
+      0.697
+    ]
+  }
+}

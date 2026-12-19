@@ -31,7 +31,7 @@ func run() -> void:
 	var w:WorldState=app.simulation._world; w.needs_enabled=false; w.research.cheat_unlock_all=true
 	var workshop:=w.place_building("advanced_workshop",Vector2i(60,48),0,true)
 	var basic:=w.place_building("workshop",Vector2i(53,48),0,true)
-	var b:=w.place_building("oven",Vector2i(60,56),0,true)
+	var b:=w.place_building("improvised_kitchen",Vector2i(60,56),0,true)
 	expect(b!=null and workshop!=null and basic!=null,"Fixtures placed in existing footprints")
 	if b==null or workshop==null or basic==null: quit(1); return
 	w.elapsed=9*3600; app.simulation.publish(); app._sync_snapshot(); app.view.refresh_buildings(); app.view.update_lighting(1)

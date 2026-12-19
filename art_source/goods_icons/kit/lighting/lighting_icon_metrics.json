@@ -1,0 +1,115 @@
+{
+  "revision": "lighting_v1",
+  "objects": 50,
+  "structural_hosts": [
+    "lamp_body",
+    "arm",
+    "arm.001",
+    "base",
+    "bulb"
+  ],
+  "topology": "Floodlight on a tilting bracket with screw bulb and two coloured indicator LEDs",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "lighting",
+  "camera_degrees": [
+    71.00000083739013,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 2.04 x 1.87 x 1.66"
+  ],
+  "mesh_checks": {
+    "lamp_body": {
+      "vertices": 64,
+      "faces": 34,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "arm": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "arm.001": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "base": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "bulb": {
+      "vertices": 362,
+      "faces": 384,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.303,
+    "target": [
+      -0.008,
+      -0.217,
+      0.843
+    ]
+  }
+}

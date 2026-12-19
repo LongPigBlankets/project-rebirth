@@ -2,21 +2,50 @@ extends RefCounted
 ## New-game cargo, never a load-time grant. Same seed reproduces salvage contents/sites.
 static func distribute(world) -> void:
 	for token in world.stock: world.stock[token]=0
+	var remaining:Dictionary=preload("res://scripts/data/catalog.gd").document("starting_supplies").duplicate()
+	# Keep the first Storage and tent affordable before any loose goods can be hauled.
+	var priority:=preload("res://scripts/construction.gd").cost("storage")
+	priority.merge(preload("res://scripts/construction.gd").cost("tent"))
 	var index:=0
-	var supplies: Dictionary=preload("res://scripts/data/catalog.gd").document("starting_supplies")
-	for good in supplies:
-		var left:=int(supplies[good])
-		while left>0 and index<world.settlers.size():
-			var s=world.settlers[index]; index+=1
-			s.carried_good=good; s.carried_grade=1; s.cheat_cargo=true
-			s.carried_amount=mini(left,SettlerData.CARRY_CAPACITY); left-=s.carried_amount
-			s.activity="Carrying starting supplies"
+	while index<world.settlers.size():
+		var before:=index
+		var choices:Dictionary=priority if not priority.is_empty() else remaining
+		for good in choices.keys():
+			if index==world.settlers.size(): break
+			var amount:=mini(int(remaining.get(good,0)),Definitions.units_that_fit(good,SettlerData.CARRY_CAPACITY))
+			if amount>0:
+				var s=world.settlers[index]
+				s.carried_good=good
+				s.carried_grade=1
+				s.cheat_cargo=true
+				s.carried_amount=amount
+				s.activity="Carrying starting supplies"
+				remaining[good]-=amount
+				index+=1
+			if priority.has(good):
+				priority[good]-=amount
+				if amount==0 or priority[good]<=0 or remaining.get(good,0)<=0: priority.erase(good)
+		if index==before and choices==remaining: break
+	# Place the remaining supplies on separate reachable tiles beside the founders.
+	var tiles:Array[Vector2i]=[]
+	for radius in range(1,6):
+		for y in range(-radius,radius+1):
+			for x in range(-radius,radius+1):
+				if maxi(absi(x),absi(y))!=radius: continue
+				var tile:Vector2i=world.depot+Vector2i(x,y)
+				if not world.walkable(tile) or world.water_tiles.has(tile): continue
+				if world.navigation.get_id_path(world.depot,tile).is_empty(): continue
+				tiles.append(tile)
+		if tiles.size()>=remaining.size(): break
+	for good in remaining:
+		if remaining[good]>0:
+			world.drop_goods(good,int(remaining[good]),tiles.pop_front() if not tiles.is_empty() else world.depot,true)
 
 static func seed_caches(world,seed_value: int) -> void:
 	var rng:=RandomNumberGenerator.new(); rng.seed=seed_value
-	# A starter kiln needs 15 bricks. Six modules need 60 concrete, currently salvage-only.
-	var goods: Array=["brick","brick","concrete","concrete","concrete","concrete","concrete","concrete"]
-	var pool: Array=["wood","brick","iron","glass","berries","plastic","leather","fabric","medicine","bottles","broken_tools","steel_parts"]
+	# A starter kiln needs 15 bricks. Six modules need 60 concrete blocks, currently salvage-only.
+	var goods: Array=["brick","brick","concrete_block","concrete_block","concrete_block","concrete_block","concrete_block","concrete_block"]
+	var pool: Array=["wood","brick","iron","glass","berries","salvaged_plastic","leather","fabric","medicine","bottles","broken_tools","steel"]
 	for i in range(16): goods.append(pool[rng.randi_range(0,pool.size()-1)])
 	var region: Rect2i=world.navigation.region
 	for i in range(goods.size()):

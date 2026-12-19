@@ -137,6 +137,8 @@ def rb_wine_glass(K, name, G, label, hosts):
 def rb_wine(K, P=RB_WINE):
     L = {'bottle': 1, 'capsule': 2, 'label': 3, 'glass': 4}; hosts = []
     rb_wine_bottle(K, 'rb_wine_bottle', P['bottle'], P['capsule'], L, hosts)
+    if globals().get('RB_CARGO'):
+        return {'hosts': hosts, 'labels': L, 'P': {}}
     before = set(K.col.objects)
     rb_wine_glass(K, 'rb_wine_glass', P['glass'], L['glass'], hosts)
     for ob in set(K.col.objects) - before:          # in front of all of the bottle, so it is drawn over it

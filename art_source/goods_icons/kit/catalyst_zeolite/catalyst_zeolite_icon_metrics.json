@@ -1,0 +1,111 @@
+{
+  "revision": "catalyst_zeolite_v2",
+  "objects": 14,
+  "structural_hosts": [
+    "process arrow",
+    "process arrow.001",
+    "rolled lip",
+    "rolled lip.001",
+    "granules"
+  ],
+  "topology": "Fine zeolite granules visible through a glass dish",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0023,
+    "spacing_fraction": 0.011,
+    "strength": 0.29,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "catalyst_zeolite",
+  "camera_degrees": [
+    90.00000250447816,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 2.00 x 1.95 x 1.98"
+  ],
+  "mesh_checks": {
+    "process arrow": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "process arrow.001": {
+      "vertices": 14,
+      "faces": 9,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rolled lip": {
+      "vertices": 128,
+      "faces": 128,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rolled lip.001": {
+      "vertices": 128,
+      "faces": 128,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "granules": {
+      "vertices": 37800,
+      "faces": 72000,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.24,
+    "target": [
+      0.0,
+      -0.38,
+      0.99
+    ]
+  }
+}

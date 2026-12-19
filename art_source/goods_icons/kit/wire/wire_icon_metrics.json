@@ -1,0 +1,162 @@
+{
+  "revision": "wire_v4",
+  "objects": 27,
+  "structural_hosts": [
+    "wire_coil",
+    "wire_spool_flange_0",
+    "wire_spool_flange_1",
+    "wire_spool_winding",
+    "wire_cable"
+  ],
+  "topology": "wire: a loose coil of iron wire, a short spool of copper wire standing on a flange, and in front of both a length of insulated cable cut to show its strands, narrowing away to nothing",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "wire",
+  "dimensions": {
+    "coil": {
+      "at": [
+        -0.72,
+        2.81
+      ],
+      "metal": "wire_iron",
+      "wire": 0.057,
+      "outer": 0.71,
+      "turns": 2.04,
+      "from": 320,
+      "tail": 0.39,
+      "drift": [
+        0.06,
+        0.18
+      ],
+      "shrink": 0.078,
+      "slope": 0.21,
+      "smooth": 0.6
+    },
+    "spool": {
+      "at": [
+        0.77,
+        2.635
+      ],
+      "flange": 0.585,
+      "flange_thick": 0.1,
+      "winding": 0.47,
+      "high": 0.84,
+      "hole": 0.265,
+      "turns": 4
+    },
+    "cable": {
+      "centre": [
+        -0.96,
+        -1.525
+      ],
+      "curve": 1.76,
+      "from": 25,
+      "to": 102,
+      "jacket": "wire_jacket",
+      "radius": 0.71,
+      "taper": 1.05,
+      "end": 0.4,
+      "core": 0.6,
+      "strand": 0.188,
+      "glint": [
+        0.065,
+        0.86,
+        0.115
+      ],
+      "soft_taper": true
+    }
+  },
+  "camera_degrees": [
+    60.000001669652114,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 2.77 x 4.86 x 1.40"
+  ],
+  "mesh_checks": {
+    "wire_coil": {
+      "vertices": 13882,
+      "faces": 13920,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "wire_spool_flange_0": {
+      "vertices": 864,
+      "faces": 864,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "wire_spool_flange_1": {
+      "vertices": 864,
+      "faces": 864,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "wire_spool_winding": {
+      "vertices": 576,
+      "faces": 576,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "wire_cable": {
+      "vertices": 6210,
+      "faces": 6272,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 3.124,
+    "target": [
+      -0.031,
+      2.331,
+      -0.274
+    ]
+  }
+}

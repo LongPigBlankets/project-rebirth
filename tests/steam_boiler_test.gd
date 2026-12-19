@@ -57,13 +57,34 @@ func _init() -> void:
 	expect(w.stock==inputs and b.progress==before and b.status.contains("Steam buffer full"),"Full buffer neither consumes nor progresses")
 	expect(w.set_recipe(b,"boiler_wood"),"Switch to hot water with wood")
 	for i in range(480): w._production_tick(b)
-	expect(w.stock.hot_water==2 and w.stock.wood==8 and w.Inventory.quantity(b.inventory_buffers,"steam")==8,"Independent selectable hot-water output")
+	expect(w.stock.hot_water==0 and b.inventory_buffers.hot_water==2 and w.stock.wood==8 and w.Inventory.quantity(b.inventory_buffers,"steam")==8,"Independent selectable hot-water output")
+	for route in ["settler","barrel","lorry","cart","building_connection","pickup","conveyor"]:
+		expect(not Definitions.can_transport("hot_water",route),"No hot water by "+route)
+		var cart:={"vehicle_kind":route,"cargo":{}}
+		expect(w.Carts.load_cargo(cart,"hot_water",1)==0,"Cannot load hot water on "+route)
+	expect(Definitions.can_transport("hot_water","pipe"),"Hot water pipe only")
+	var pipe:=w.place_building("hot_water_pipe",Vector2i(21,19),1,true)
+	var elbow:=w.place_building("hot_water_pipe_elbow",Vector2i(21,18),3,true)
+	if pipe==null or elbow==null: push_error("Place hot water pipes"); quit(1); return
+	w.industry.tick(w)
+	expect(b.inventory_buffers.hot_water==0 and elbow.inventory_buffers.get("hot_water")==2,"Hot water reaches far elbow")
+	w.industry.tick(w)
+	expect(preload("res://scripts/goods_accounting.gd").report(w).hot_water.quantity==2,"Pipe conserves volume")
 	b.inventory_buffers.steam=0
 	expect(w.set_recipe(b,"boiler_steam_wood"),"Steam with wood selectable")
 	for i in range(480): w._production_tick(b)
 	expect(w.Inventory.quantity(b.inventory_buffers,"steam")==2 and w.stock.wood==6,"Wood steam recipe works")
+	b.inventory_buffers.hot_water=8
+	expect(w.set_recipe(b,"boiler"),"Select hot water")
+	inputs=w.stock.duplicate()
+	for i in range(480): w._production_tick(b)
+	expect(w.stock==inputs and b.status.contains("Hot water buffer full"),"No wasted fuel at capacity")
+	w.industry.tick(w)
+	expect(pipe.inventory_buffers.get("hot_water")==2 and b.inventory_buffers.hot_water==6,"Second segment fills without overflow")
+	w.set_recipe(b,"boiler_steam_wood")
 	var path:="/private/tmp/rebirth-steam-boiler-save.json"
 	expect(w.save_to(path)==OK,"Save steam boiler")
 	var restored:=WorldState.load_from(path)
+	expect(restored!=null and restored.get_building(pipe.id).inventory_buffers.get("hot_water")==2 and restored.get_building(b.id).inventory_buffers.get("hot_water")==6,"Hot water stays in the line and boiler on reload")
 	expect(restored!=null and restored.get_building(b.id).current_recipe=="boiler_steam_wood" and restored.Inventory.quantity(restored.get_building(b.id).inventory_buffers,"steam")==2,"Steam recipe and local buffer persist")
 	print("STEAM_BOILER_TEST: %d checks, %d failures"%[checks,failures]); quit(1 if failures else 0)

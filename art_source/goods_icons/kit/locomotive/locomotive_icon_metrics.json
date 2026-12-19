@@ -1,0 +1,78 @@
+{
+  "revision": "locomotive_v4_side",
+  "objects": 257,
+  "structural_hosts": [
+    "walkway"
+  ],
+  "topology": "Diesel locomotive with twin radiator banks, safety rails and six exposed axles",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.19,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          2
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "locomotive",
+  "camera_degrees": [
+    83.00000117132056,
+    0.0,
+    90.00000250447816
+  ],
+  "validation": [
+    "bbox world 0.76 x 3.23 x 1.16"
+  ],
+  "mesh_checks": {
+    "walkway": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 3.615,
+    "target": [
+      -0.013,
+      -0.0,
+      0.575
+    ]
+  }
+}

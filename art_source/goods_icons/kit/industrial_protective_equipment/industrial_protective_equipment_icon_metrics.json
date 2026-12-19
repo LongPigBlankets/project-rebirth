@@ -1,0 +1,104 @@
+{
+  "revision": "industrial_protective_equipment_v3",
+  "objects": 73,
+  "structural_hosts": [
+    "two-tone shell",
+    "sleeve",
+    "sleeve.001",
+    "work glove",
+    "work glove.001"
+  ],
+  "topology": "High-visibility jacket with fitted reflective tape, gripper gloves and a wraparound visor",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0022,
+    "spacing_fraction": 0.013,
+    "strength": 0.24,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "industrial_protective_equipment",
+  "camera_degrees": [
+    84.00000233751295,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.60 x 1.01 x 1.59"
+  ],
+  "mesh_checks": {
+    "two-tone shell": {
+      "vertices": 432,
+      "faces": 386,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "sleeve": {
+      "vertices": 720,
+      "faces": 674,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "sleeve.001": {
+      "vertices": 720,
+      "faces": 674,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "work glove": {
+      "vertices": 2818,
+      "faces": 2816,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "work glove.001": {
+      "vertices": 2818,
+      "faces": 2816,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.822,
+    "target": [
+      0.037,
+      -0.334,
+      0.81
+    ]
+  }
+}

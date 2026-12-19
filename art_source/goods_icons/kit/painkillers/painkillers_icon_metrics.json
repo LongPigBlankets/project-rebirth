@@ -1,0 +1,76 @@
+{
+  "revision": "painkillers_v2",
+  "objects": 35,
+  "structural_hosts": [
+    "deltoid and upper arm"
+  ],
+  "topology": "Bent arm with pain arcs, a caplet and two scored tablets",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "painkillers",
+  "camera_degrees": [
+    90.00000250447816,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.63 x 1.10 x 1.62"
+  ],
+  "mesh_checks": {
+    "deltoid and upper arm": {
+      "vertices": 6082,
+      "faces": 6080,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.823,
+    "target": [
+      -0.046,
+      -0.046,
+      0.808
+    ]
+  }
+}

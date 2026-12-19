@@ -1,0 +1,80 @@
+{
+  "revision": "spoil_v2",
+  "objects": 96,
+  "structural_hosts": [
+    "bank"
+  ],
+  "topology": "Low mound of disturbed soil and shale",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "spoil",
+  "camera_degrees": [
+    57.99999933726732,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 2.02 x 1.16 x 0.82"
+  ],
+  "mesh_checks": {
+    "bank": {
+      "vertices": 192,
+      "faces": 162,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.263,
+    "target": [
+      0.019,
+      -0.032,
+      0.259
+    ]
+  }
+}

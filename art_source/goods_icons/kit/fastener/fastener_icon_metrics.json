@@ -1,0 +1,187 @@
+{
+  "revision": "fastener_v4",
+  "objects": 14,
+  "structural_hosts": [
+    "nail_head",
+    "nail_shank",
+    "bolt_head",
+    "bolt_shank",
+    "bolt_core",
+    "bolt_thread",
+    "screw_head",
+    "screw_core",
+    "screw_thread"
+  ],
+  "topology": "three fasteners lying side by side on the ground, pointing away: a forged nail, a hex bolt and a countersunk screw",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "fastener",
+  "dimensions": {
+    "nail": {
+      "at": [
+        -0.53,
+        5.16
+      ],
+      "heading": 46,
+      "length": 2.8,
+      "shank": 0.091,
+      "head": 0.185,
+      "head_high": 0.17
+    },
+    "bolt": {
+      "at": [
+        -0.11,
+        3.29
+      ],
+      "heading": 50.0,
+      "length": 2.69,
+      "shank": 0.25,
+      "flats": 0.31,
+      "head_high": 0.32,
+      "grip": 0.34,
+      "thread": [
+        0.18,
+        0.29,
+        0.23,
+        0.29
+      ]
+    },
+    "screw": {
+      "at": [
+        0.0,
+        0.0
+      ],
+      "heading": 52,
+      "length": 3.03,
+      "head": 0.58,
+      "thread": [
+        0.21,
+        0.35,
+        0.25,
+        0.27
+      ],
+      "recess": [
+        0.3,
+        0.09,
+        0.06
+      ],
+      "recess_deep": 0.17
+    }
+  },
+  "camera_degrees": [
+    68.99999850500534,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 2.61 x 7.53 x 1.16"
+  ],
+  "mesh_checks": {
+    "nail_head": {
+      "vertices": 962,
+      "faces": 1200,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "nail_shank": {
+      "vertices": 2306,
+      "faces": 2400,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "bolt_head": {
+      "vertices": 8642,
+      "faces": 8880,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "bolt_shank": {
+      "vertices": 290,
+      "faces": 384,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "bolt_core": {
+      "vertices": 194,
+      "faces": 256,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "bolt_thread": {
+      "vertices": 2040,
+      "faces": 2037,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "screw_head": {
+      "vertices": 1202,
+      "faces": 1440,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "screw_core": {
+      "vertices": 194,
+      "faces": 256,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "screw_thread": {
+      "vertices": 2620,
+      "faces": 2617,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.939,
+    "target": [
+      0.716,
+      3.346,
+      0.094
+    ]
+  }
+}

@@ -120,6 +120,12 @@ def register_candidates(folder=PROJECT / "tools/candidates"):
 register_candidates()
 
 
+# G3 Construction Equipment is a standalone world prop.
+INSTALLS["tower_crane"] = {"tower_crane.glb": "assets/buildings/construction/tower_crane.glb",
+                           "tower_crane.blend": "art_source/construction/tower_crane.blend"}
+EXAMPLES["tower_crane"] = ("tower_crane.py", "tower_crane", list(INSTALLS["tower_crane"]))
+PREVIEW["tower_crane"] = {"kinds": [], "tests": ["tower_crane_test"]}
+
 # Each tower can be staged independently. G1 retains the original save ID.
 for _name in ("watchtower_g1", "watchtower_g2", "watchtower_g3", "watchtower_g4"):
     INSTALLS[_name] = {_name + ext: folder + "/watchtower/" + _name + ext
@@ -182,8 +188,10 @@ PREVIEW[_name] = {"kinds": [], "tests": ["ruined_textile_mill_test"]}
 
 # Rebuild both additional damage levels alongside each new shell. The original
 # machine shop and mill retain their bespoke builders and salvage nodes.
+_offices = ("municipal_office", "headquarters", "office_tower")
+_markets = ("grocery", "supermarket", "hypermarket")
 _chemical_sites = ("chemical_store","solvent_plant","tank_farm")
-for _site in ("machine_shop", "textile_mill", "bottling_plant", "foundry", "assembly_works", "refinery", "apartment", "tower", "garden_tower", *_chemical_sites):
+for _site in ("machine_shop", "textile_mill", "bottling_plant", "foundry", "assembly_works", "refinery", "apartment", "tower", "garden_tower", *_chemical_sites, *_markets, *_offices):
     _old = _site in ("machine_shop", "textile_mill")
     _name = "ruined_" + _site + ("_damaged" if _old else "")
     INSTALLS[_name] = {"ruined_" + _site + suffix + ext: folder + "/ruins/ruined_" + _site + suffix + ext
@@ -209,9 +217,20 @@ for _site in ("machine_shop", "textile_mill", "bottling_plant", "foundry", "asse
                 texture = f"{prefix}_{surface}_{layer}.png"
                 INSTALLS[_name][texture] = "assets/buildings/ruins/" + texture
     _builder = f"ruined_{_site}.py" if _site in ("refinery", "apartment") else "factory_ruins.py"
+    if _site in _offices: _builder = "offices.py"
+    if _site in _markets: _builder = "supermarkets.py"
     if _site in ("tower", "garden_tower"): _builder = "apartment_towers.py"
     EXAMPLES[_name] = ("chemical_ruins.py" if _site in _chemical_sites else _builder, _name, list(INSTALLS[_name]))
     PREVIEW[_name] = {"kinds": [], "tests": ["ruined_factories_test"]}
+
+
+INSTALLS["substation"] = {
+    name + ext: folder + "/power/" + name + ext
+    for name in ("substation_damaged", "substation_restored")
+    for ext, folder in ((".glb", "assets/buildings"), (".blend", "art_source"))
+}
+EXAMPLES["substation"] = ("substation.py", "substation", list(INSTALLS["substation"]))
+PREVIEW["substation"] = {"kinds": [], "tests": ["substation_test"]}
 
 
 for _name in ("trap_g1", "trap_g2"):
@@ -220,6 +239,44 @@ for _name in ("trap_g1", "trap_g2"):
     EXAMPLES[_name] = ("traps.py", _name, list(INSTALLS[_name]))
     PREVIEW[_name] = {"kinds": ["trap" if _name == "trap_g1" else _name],
                       "tests": ["trap_grades_test"]}
+
+
+INSTALLS["silicon_freight"] = {
+    "ore_hopper.glb": "assets/vehicles/trailer_trucks/ore_hopper.glb",
+    "silicon_game.json": "art_source/goods_icons/kit/silicon/silicon_game.json",
+    **{name + ".blend": "art_source/goods_icons/kit/loose/" + name + ".blend"
+       for name in ("ore_hopper", "silicon", "silicon_pickup", "silicon_lorry")},
+    **{name + ".glb": "assets/goods/props/" + name + ".glb"
+       for name in (["silicon_lod%d" % lod for lod in range(3)] +
+                    ["silicon_%s_%d" % (kind, fill) for kind in ("pickup", "lorry") for fill in (25, 50, 75, 100)])},
+}
+EXAMPLES["silicon_freight"] = ("silicon_freight.py", "silicon_freight", list(INSTALLS["silicon_freight"]))
+PREVIEW["silicon_freight"] = {"kinds": [], "tests": ["freight_crate_test"]}
+
+
+_loose_goods = ("solid_biofuel", "perished_food", "agricultural_waste", "forestry_waste", "lignin",
+                "sugar_beets", "starch_roots", "coal", "fuel_coal", "limestone", "bog_iron_oxide", "dirt", "clay",
+                "spoil", "sand", "gypsum", "charcoal", "coke", "waste_metal")
+for _good in _loose_goods + ("hematite", "slag", "ferrochrome", "ferromanganese", "scrap", "alloy_scrap", "broken_glass", "glass"):
+    _name = _good + "_freight"
+    INSTALLS[_name] = {
+        _name + ".blend": "art_source/goods_icons/kit/loose/" + _name + ".blend",
+        **{file: "assets/goods/props/" + file
+           for file in (f"{_good}_{vehicle}_{step}.glb" for vehicle in ("pickup", "lorry") for step in (25, 50, 75, 100))},
+    }
+    if _good in _loose_goods:
+        _prop = f"loose_{_good}.glb"
+        INSTALLS[_name][_prop] = "assets/goods/props/" + _prop
+    EXAMPLES[_name] = ("hopper_loads.py", _good, list(INSTALLS[_name]))
+    PREVIEW[_name] = {"kinds": [], "tests": ["freight_crate_test"]}
+
+
+for _name in ("garden_g1", "garden_g2", "garden_g3", "garden_g4"):
+    _models = [_name, "garden_crops"] if _name == "garden_g1" else [_name]
+    INSTALLS[_name] = {model + ext: folder + "/gardens/" + model + ext for model in _models
+                       for ext, folder in ((".glb", "assets/buildings"), (".blend", "art_source"))}
+    EXAMPLES[_name] = ("gardens.py", _name, list(INSTALLS[_name]))
+    PREVIEW[_name] = {"kinds": [_name], "tests": ["garden_assets_test"]}
 
 
 for _name in ("bridge_g1", "bridge_g2", "bridge_g3", "bridge_g4"):

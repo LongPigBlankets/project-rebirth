@@ -1,0 +1,94 @@
+{
+  "revision": "electrical_components_v1",
+  "objects": 39,
+  "structural_hosts": [
+    "fuse_frame",
+    "breaker"
+  ],
+  "topology": "Red breaker and twin ceramic fuses in a teal carrier",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "electrical_components",
+  "camera_degrees": [
+    67.99999733881295,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.90 x 0.83 x 1.23"
+  ],
+  "mesh_checks": {
+    "fuse_frame": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "breaker": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.132,
+    "target": [
+      0.001,
+      0.101,
+      0.649
+    ]
+  }
+}

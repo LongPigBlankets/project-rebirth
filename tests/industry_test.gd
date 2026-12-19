@@ -24,7 +24,7 @@ func network(w) -> Dictionary:
 	var offsets={"process_chamber":Vector2i(0,0),"heat_source":Vector2i(-3,1),"carbon_feeder":Vector2i(1,-3),"rudimentary_ventilation":Vector2i(5,1),"casting_mould":Vector2i(1,5),"cooling":Vector2i(1,8)}
 	var result: Dictionary={}
 	for kind in offsets:
-		var tile: Vector2i=Vector2i(40,30)+offsets[kind]
+		var tile: Vector2i=Vector2i(26,46)+offsets[kind]
 		expect(w.placement_error(kind,tile,0,-1,true).is_empty(),"Place completed module "+kind+": "+w.placement_error(kind,tile,0,-1,true))
 		result[kind]=w.place_building(kind,tile,0,true)
 		if kind=="carbon_feeder": w.set_recipe(result[kind],"carbon_charcoal")
@@ -52,8 +52,8 @@ func _init() -> void:
 		var recipe: Dictionary=Definitions.RECIPES[r]
 		for e in recipe.consumes: Inventory.add(w.stock,e.good,e.qty,e.min_grade)
 		w.set_recipe(b,r); b.progress=recipe.duration-1; w._production_tick(b)
-		expect(Inventory.quantity(w.stock,"basic_tools",recipe.produces[0].grade,recipe.produces[0].grade)==1,"Produce grade-correct tools: "+r)
-		expect(Inventory.quantity(w.stock,"basic_tools")==1,"No duplicated G1 outputs: "+r)
+		expect(Inventory.quantity(w.stock,"tool",recipe.produces[0].grade,recipe.produces[0].grade)==1,"Produce grade-correct tools: "+r)
+		expect(Inventory.quantity(w.stock,"tool")==1,"No duplicated G1 outputs: "+r)
 	var normal: float=s.working_speed; s.basic_tool=true; s.tool_grade=3
 	expect(s.working_speed==normal,"Tool grades do not add unrequested speed bonuses")
 	w=world(); w.research.cheat_unlock_all=false
@@ -63,7 +63,7 @@ func _init() -> void:
 	w.record_product("iron",1); expect(w.research.unlocked("workshop_upgrade") and w.research.unlocked("steelmaking"),"Ten Iron G1 unlocks Workshop and modular steelmaking")
 	b=w.place_building("advanced_workshop",Vector2i(20,20),0,true); s=worker(w,b,1)
 	for id in Definitions.BUILDING_TYPES.workshop.allowed_recipes: expect(id in Definitions.BUILDING_TYPES.advanced_workshop.allowed_recipes,"Workshop inherits "+id)
-	for id in ["iron_parts_g1","steel_parts_g1","parts_tools_iron_g1","parts_tools_iron_g2","parts_tools_steel_g1","parts_tools_steel_g2"]:
+	for id in ["workshop","make_tools","steel_tools"]:
 		var r: Dictionary=Definitions.RECIPES[id]
 		for token in w.stock: w.stock[token]=0
 		for e in r.consumes: Inventory.add(w.stock,e.good,e.qty,e.min_grade)
@@ -71,8 +71,8 @@ func _init() -> void:
 		for e in r.produces: expect(Inventory.quantity(w.stock,e.good,e.grade,e.grade)==e.qty,"Workshop produces "+id)
 	expect(not w.recipe_unlocked("repair_weapons"),"Weapons require steel milestone")
 	w.record_product("steel",10)
-	w.stock.broken_weapons=1; w.stock.steel_parts=1; w.set_recipe(b,"repair_weapons"); b.progress=28800-1; w._production_tick(b)
-	expect(w.stock.weapons==1 and w.stock.broken_weapons==0 and w.stock.steel_parts==0,"Weapon repair consumes broken weapon and steel part")
+	w.stock.broken_weapons=1; w.stock.steel=1; w.set_recipe(b,"repair_weapons"); b.progress=28800-1; w._production_tick(b)
+	expect(w.stock.melee_weapons==1 and w.stock.broken_weapons==0 and w.stock.steel==0,"Weapon repair consumes broken weapon and steel")
 	_test_modules(); _test_grades_and_cache(); _test_rotations_and_migration(); _test_staffing_feedback()
 	print("INDUSTRY_TESTS: %d checks, %d failures"%[checks,failures]); quit(1 if failures else 0)
 func _test_modules() -> void:
@@ -89,8 +89,11 @@ func _test_modules() -> void:
 	var extra:=SettlerData.new(); extra.id=99; extra.position=Definitions.tile_center(Vector2i(60,50)); w.settlers.append(extra)
 	expect(not w.assign(extra,"Work",vent.id),"Third ventilation worker refused")
 	w.industry.tick(w); expect(vent.stats.airflow==1.25,"Two manual workers generate airflow")
-	w.stock.car_engine=1
-	expect(w.Industry.install_engine(w,vent,true) and w.stock.car_engine==0,"Engine is withdrawn from stock exactly once")
+	w.stock["engine@3"]=1
+	expect(w.Industry.install_engine(w,vent,true) and vent.inventory_buffers.get("engine@3")==1,"Mount a graded engine")
+	expect(w.Industry.install_engine(w,vent,false) and w.stock["engine@3"]==1,"Removal preserves the original engine grade")
+	w.stock.engine=1
+	expect(w.Industry.install_engine(w,vent,true) and w.stock.engine==0,"Engine is withdrawn from stock exactly once")
 	expect(not w.Industry.install_engine(w,vent,true),"Cannot install twice")
 	w.industry.tick(w); expect(vent.stats.airflow==6,"Engine and manual workers never stack above six")
 	for s in w.settlers: s.need_task="sleep"
@@ -119,7 +122,7 @@ func _test_modules() -> void:
 	expect(loaded.stock.steel==0,"Finished steel awaits hauling; not remote stock credit")
 	expect(loaded.stock["iron@2"]==0 and loaded.stock.coal==0 and loaded.stock.charcoal==0,"Steel chain conserves all recipe inputs")
 	w=world(); n=network(w); chamber=n.process_chamber; vent=n.rudimentary_ventilation
-	w.stock.car_engine=1; w.Industry.install_engine(w,vent,true)
+	w.stock.engine=1; w.Industry.install_engine(w,vent,true)
 	staff_modules(w,n)
 	w.stock["iron@2"]=3; w.stock.charcoal=2; w.stock.coal=3; w.stock.water=2
 	w.set_recipe(chamber,"steel_g2")
@@ -132,15 +135,15 @@ func _test_modules() -> void:
 func _test_grades_and_cache() -> void:
 	var w:=world(); var storage:=w.place_building("storage",Vector2i(20,20),0,true)
 	var s:=SettlerData.new(); s.id=1; s.position=Definitions.tile_center(Vector2i(25,25)); w.settlers.append(s)
-	w.drop_goods("basic_tools",3,Vector2i(25,25),false,3)
+	w.drop_goods("tool",3,Vector2i(25,25),false,3)
 	expect(w.assign_pickup(s,w.ground_goods[0].id),"Graded tool pile can be collected")
 	s.path.clear(); w._loose_tick(s)
-	expect(s.carried_grade==3 and s.carried_amount==3,"Pickup preserves Tools G3")
+	expect(s.carried_grade==3 and s.carried_amount==2 and w.ground_goods[0].quantity==1,"Pickup preserves Tools G3")
 	w.assign(s,"Work",storage.id); s.position=Definitions.tile_center(storage.entrance_tile()); s.path.clear(); w._loose_tick(s)
-	expect(Inventory.quantity(w.stock,"basic_tools",3,3)==3,"Storage delivery preserves grade")
+	expect(Inventory.quantity(w.stock,"tool",3,3)==2,"Storage delivery preserves grade")
 	expect(Inventory.equip(w,s) and s.tool_grade==3,"Tool pickup selects real available grade")
 	w.save_to("/private/tmp/rebirth-industry-grades.json"); var restored:=WorldState.load_from("/private/tmp/rebirth-industry-grades.json")
-	expect(restored.settlers[0].tool_grade==3 and Inventory.quantity(restored.stock,"basic_tools",3,3)==2,"Equipped and stored grades survive save/load")
+	expect(restored.settlers[0].tool_grade==3 and Inventory.quantity(restored.stock,"tool",3,3)==1,"Equipped and stored grades survive save/load")
 	w=WorldState.new(); w.create_map(); w.needs_enabled=false
 	expect(Definitions.on_map(Vector2i(124,-25)) and not Definitions.on_map(Vector2i(125,-25)),"Map extends fifty metres north and east")
 	var cache: Dictionary={}
@@ -209,7 +212,7 @@ func _test_rotations_and_migration() -> void:
 			for point in [offsets[kind],offsets[kind]+Vector2i(size.x-1,0),offsets[kind]+size-Vector2i.ONE,offsets[kind]+Vector2i(0,size.y-1)]:
 				var rotated:=w.Industry.rotate(point,turns)
 				corner=Vector2i(mini(corner.x,rotated.x),mini(corner.y,rotated.y))
-			var tile:=Vector2i(40,40)+corner
+			var tile:=Vector2i(26,46)+corner
 			expect(w.placement_error(kind,tile,turns,-1,true).is_empty(),"Whole network rotated: "+kind+" turn "+str(turns))
 			n[kind]=w.place_building(kind,tile,turns,true)
 		w.industry.rebuild(w)

@@ -22,7 +22,7 @@ The promoted burners fit a generalist for gas: `fuel_in` is a `gas` port on ever
 `python3 tools/seed_design_goods.py --write` maintains 218 catalogue goods and their grade rows in `data/catalog/goods.json` and `data/catalog/grades.json` (273 goods and 617 grade rows in total). The script's table is authoritative for every good tagged `catalogue`: a rerun rebuilds those rows, so removing or renaming a line there removes or renames it in the game data, while the game's own hand-formatted rows stay byte for byte.
 
 - Every new good carries the tag `catalogue` plus a section tag (`fuel`, `metal`, `chemical`, `polymer`, `consumable`, `catalyst`, `petrochemical`, `construction`, `equipment`, `vehicle`, `alloy`, `part`, `electronics`, `crop`, `livestock`, `preserved_food`, `processed_food`, `fermentation`, `residue`, `textile`, `medical`, `robot`, `defence`).
-- They are **inert**: no recipe makes or uses them, no deposit holds them, no settler need reads them. None carries the `food` tag, because that tag alone makes settlers eat a good.
+- [Kitchens and gardens](recipe-def.md#kitchens-and-gardens) use Vegetables, Meat, Rice and Flour. Bread, Cooked Rice and Cooked Food carry the `food` tag and satisfy daily meals.
 - The Resources panel hides a catalogue good until the settlement holds, makes or uses some; "Show goods with none in the settlement" or the search box lists them all. `add <good> [quantity]` in the terminal works for every one of them.
 - Six are waste goods (`spoil`, `black_water`, `slag`, `sour_water`, `oil_waste`, `perished_food`) and sit in the known-gaps ratchet of `tests/catalog_validation_test.gd` until they have sink recipes.
 
@@ -96,7 +96,7 @@ Pick the first chain to make real rather than adding recipes across the board. T
 | `perishable`, `decay_rate` | schema only, so none of the food chain's spoilage, Perished Food or freezing can run |
 | Deposits | four resource types; none of the ores, limestone, salt, sand or crude the chains start from |
 
-So today a new recipe can only be of the kiln / workshop / oven kind: one building, inputs from settlement storage, outputs to storage.
+So today a new recipe can only be of the kiln / workshop / kitchen kind: one building, inputs from settlement storage, outputs to storage.
 
 ### 2. What the design still has to supply
 

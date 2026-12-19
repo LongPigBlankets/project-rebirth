@@ -1,0 +1,97 @@
+{
+  "revision": "pickup_truck_v2",
+  "objects": 217,
+  "structural_hosts": [
+    "body",
+    "bonnet",
+    "cab",
+    "roof"
+  ],
+  "topology": "Metallic blue double cab pickup with a raked screen, open bed and ribbed liner",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "pickup_truck",
+  "camera_degrees": [
+    82.00000000512816,
+    0.0,
+    42.99999891985429
+  ],
+  "validation": [
+    "bbox world 1.17 x 2.48 x 0.98"
+  ],
+  "mesh_checks": {
+    "body": {
+      "vertices": 112,
+      "faces": 86,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "bonnet": {
+      "vertices": 84,
+      "faces": 58,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "cab": {
+      "vertices": 140,
+      "faces": 114,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "roof": {
+      "vertices": 84,
+      "faces": 58,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.654,
+    "target": [
+      0.01,
+      -0.016,
+      0.457
+    ]
+  }
+}

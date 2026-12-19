@@ -25,7 +25,7 @@
     "good_id": "glass",
     "icon_modifier": "",
     "level": 1,
-    "name": "Bottle glass",
+    "name": "Bottle cullet",
     "value_mult": 1
   },
   {
@@ -85,13 +85,6 @@
     "value_mult": 1
   },
   {
-    "good_id": "wild_game",
-    "icon_modifier": "",
-    "level": 1,
-    "name": "Standard",
-    "value_mult": 1
-  },
-  {
     "good_id": "cooked_mushrooms",
     "icon_modifier": "",
     "level": 1,
@@ -127,13 +120,6 @@
     "value_mult": 1
   },
   {
-    "good_id": "parts",
-    "icon_modifier": "",
-    "level": 1,
-    "name": "Standard",
-    "value_mult": 1
-  },
-  {
     "good_id": "water",
     "icon_modifier": "",
     "level": 1,
@@ -162,14 +148,7 @@
     "value_mult": 1
   },
   {
-    "good_id": "car_engine",
-    "icon_modifier": "",
-    "level": 1,
-    "name": "Standard",
-    "value_mult": 1
-  },
-  {
-    "good_id": "fuels",
+    "good_id": "wheelbarrow",
     "icon_modifier": "",
     "level": 1,
     "name": "Standard",
@@ -182,13 +161,7 @@
     "name": "Standard",
     "value_mult": 1
   },
-  {
-    "good_id": "engine_knowledge",
-    "icon_modifier": "",
-    "level": 1,
-    "name": "Standard",
-    "value_mult": 1
-  },
+  {"good_id": "wood_ash", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {
     "good_id": "dirt",
     "icon_modifier": "",
@@ -197,27 +170,9 @@
     "value_mult": 1
   },
   {
-    "good_id": "basic_tools",
-    "level": 1,
-    "name": "Salvaged",
-    "value_mult": 1
-  },
-  {
-    "good_id": "basic_tools",
-    "level": 2,
-    "name": "Standard",
-    "value_mult": 1.5
-  },
-  {
-    "good_id": "basic_tools",
-    "level": 3,
-    "name": "Improved",
-    "value_mult": 2
-  },
-  {
     "good_id": "iron",
     "level": 1,
-    "name": "Cast Iron",
+    "name": "Pig Iron / Cast Iron",
     "value_mult": 1
   },
   {
@@ -249,36 +204,6 @@
     "level": 2,
     "name": "Lignite",
     "value_mult": 1.5
-  },
-  {
-    "good_id": "iron_parts",
-    "level": 1,
-    "name": "Standard",
-    "value_mult": 1
-  },
-  {
-    "good_id": "iron_parts",
-    "level": 2,
-    "name": "Refined",
-    "value_mult": 1.5
-  },
-  {
-    "good_id": "steel_parts",
-    "level": 1,
-    "name": "Standard",
-    "value_mult": 1
-  },
-  {
-    "good_id": "steel_parts",
-    "level": 2,
-    "name": "Improved",
-    "value_mult": 1.5
-  },
-  {
-    "good_id": "weapons",
-    "level": 1,
-    "name": "Repaired",
-    "value_mult": 1
   },
   {
     "good_id": "broken_weapons",
@@ -331,20 +256,6 @@
     "icon_modifier": ""
   },
   {
-    "good_id": "blunt_weapons",
-    "level": 1,
-    "name": "G1",
-    "value_mult": 1,
-    "icon_modifier": ""
-  },
-  {
-    "good_id": "blunt_weapons",
-    "level": 2,
-    "name": "G2",
-    "value_mult": 2,
-    "icon_modifier": ""
-  },
-  {
     "good_id": "ranged_weapons",
     "level": 1,
     "name": "Air-pump weapons",
@@ -373,13 +284,6 @@
     "icon_modifier": ""
   },
   {
-    "good_id": "plastic",
-    "level": 1,
-    "name": "G1",
-    "value_mult": 1,
-    "icon_modifier": ""
-  },
-  {
     "good_id": "fabric",
     "level": 1,
     "name": "Coarse homespun",
@@ -394,12 +298,6 @@
     "icon_modifier": ""
   },
   {
-    "good_id": "concrete",
-    "level": 1,
-    "name": "Mass concrete",
-    "value_mult": 1
-  },
-  {
     "good_id": "medicine",
     "level": 1,
     "name": "G1",
@@ -408,8 +306,14 @@
   {
     "good_id": "pickup_truck",
     "level": 1,
-    "name": "G1",
+    "name": "Salvaged pickup",
     "value_mult": 1
+  },
+  {
+    "good_id": "pickup_truck",
+    "level": 2,
+    "name": "Reconditioned pickup",
+    "value_mult": 1.5
   },
   {
     "good_id": "iron",
@@ -485,11 +389,9 @@
   {"good_id": "carbon", "level": 2, "name": "Hard carbon", "value_mult": 1.5, "icon_modifier": ""},
   {"good_id": "carbon", "level": 3, "name": "Graphite", "value_mult": 2.3, "icon_modifier": ""},
   {"good_id": "carbon", "level": 4, "name": "Synthetic graphite", "value_mult": 3.5, "icon_modifier": ""},
-  {"good_id": "glass", "level": 2, "name": "Flat glass", "value_mult": 1.5, "icon_modifier": ""},
-  {"good_id": "glass", "level": 3, "name": "Low-iron / borosilicate", "value_mult": 2.3, "icon_modifier": ""},
-  {"good_id": "glass", "level": 4, "name": "Alkali-free / fused silica", "value_mult": 3.5, "icon_modifier": ""},
-  {"good_id": "concrete", "level": 2, "name": "Reinforced", "value_mult": 1.5, "icon_modifier": ""},
-  {"good_id": "concrete", "level": 3, "name": "Prestressed / UHPC", "value_mult": 2.3, "icon_modifier": ""},
+  {"good_id": "glass", "level": 2, "name": "Flat-glass cullet", "value_mult": 1.5, "icon_modifier": ""},
+  {"good_id": "glass", "level": 3, "name": "Low-iron / borosilicate cullet", "value_mult": 2.3, "icon_modifier": ""},
+  {"good_id": "glass", "level": 4, "name": "Alkali-free / fused silica cullet", "value_mult": 3.5, "icon_modifier": ""},
   {"good_id": "fabric", "level": 2, "name": "Woven cloth", "value_mult": 1.5, "icon_modifier": ""},
   {"good_id": "fabric", "level": 3, "name": "Fine and finished", "value_mult": 2.3, "icon_modifier": ""},
   {"good_id": "fabric", "level": 4, "name": "Technical", "value_mult": 3.5, "icon_modifier": ""},
@@ -508,10 +410,10 @@
   {"good_id": "fuel_coal", "level": 3, "name": "Anthracite", "value_mult": 2.3, "icon_modifier": ""},
   {"good_id": "solid_biofuel", "level": 1, "name": "Leaves, straw, grass", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "solid_biofuel", "level": 2, "name": "Agricultural and forestry waste", "value_mult": 1.5, "icon_modifier": ""},
-  {"good_id": "solid_biofuel", "level": 3, "name": "Wood", "value_mult": 2.3, "icon_modifier": ""},
+  {"good_id": "solid_biofuel", "level": 3, "name": "Compressed wood", "value_mult": 2.3, "icon_modifier": ""},
   {"good_id": "solid_biofuel", "level": 4, "name": "Dense lignin matter", "value_mult": 3.5, "icon_modifier": ""},
-  {"good_id": "coke", "level": 1, "name": "Charcoal", "value_mult": 1, "icon_modifier": ""},
-  {"good_id": "coke", "level": 2, "name": "Coal coke", "value_mult": 1.5, "icon_modifier": ""},
+  {"good_id": "coke", "level": 1, "name": "Green petroleum coke", "value_mult": 1, "icon_modifier": ""},
+  {"good_id": "coke", "level": 2, "name": "Calcined petroleum coke", "value_mult": 1.5, "icon_modifier": ""},
   {"good_id": "coke", "level": 3, "name": "Needle coke", "value_mult": 2.3, "icon_modifier": ""},
   {"good_id": "tar", "level": 1, "name": "Crude tar", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "tar", "level": 2, "name": "Road tar", "value_mult": 1.5, "icon_modifier": ""},
@@ -523,7 +425,6 @@
   {"good_id": "spoil", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "black_water", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "light_oil", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
-  {"good_id": "pig_iron", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "sponge_iron", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "slag", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "copper", "level": 1, "name": "Fire-refined", "value_mult": 1, "icon_modifier": ""},
@@ -734,11 +635,7 @@
   {"good_id": "agricultural_equipment", "level": 2, "name": "Animal-drawn", "value_mult": 1.5, "icon_modifier": ""},
   {"good_id": "agricultural_equipment", "level": 3, "name": "Tractor and implements", "value_mult": 2.3, "icon_modifier": ""},
   {"good_id": "agricultural_equipment", "level": 4, "name": "Combine and precision", "value_mult": 3.5, "icon_modifier": ""},
-  {"good_id": "truck", "level": 1, "name": "Salvaged truck", "value_mult": 1, "icon_modifier": ""},
-  {"good_id": "truck", "level": 2, "name": "Pickup truck", "value_mult": 1.5, "icon_modifier": ""},
-  {"good_id": "truck", "level": 3, "name": "Large van", "value_mult": 2.3, "icon_modifier": ""},
-  {"good_id": "truck", "level": 4, "name": "Lorry", "value_mult": 3.5, "icon_modifier": ""},
-  {"good_id": "truck", "level": 5, "name": "Articulated or driverless lorry", "value_mult": 5, "icon_modifier": ""},
+  {"good_id": "truck", "level": 1, "name": "Lorry", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "car", "level": 1, "name": "Salvaged car", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "car", "level": 2, "name": "Steam car", "value_mult": 1.5, "icon_modifier": ""},
   {"good_id": "car", "level": 3, "name": "Diesel car", "value_mult": 2.3, "icon_modifier": ""},
@@ -880,11 +777,9 @@
   {"good_id": "meat", "level": 3, "name": "G3", "value_mult": 2.3, "icon_modifier": ""},
   {"good_id": "eggs", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "milk", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
-  {"good_id": "dairy_products", "level": 1, "name": "Cheese and butter", "value_mult": 1, "icon_modifier": ""},
-  {"good_id": "dairy_products", "level": 2, "name": "Aged and cultured", "value_mult": 1.5, "icon_modifier": ""},
-  {"good_id": "dairy_products", "level": 3, "name": "Processed", "value_mult": 2.3, "icon_modifier": ""},
+  {"good_id": "cheese", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
+  {"good_id": "butter", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "honey", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
-  {"good_id": "beeswax", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "tallow", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "preserved_meat", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "preserved_vegetables", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
@@ -901,7 +796,11 @@
   {"good_id": "cooked_food", "level": 1, "name": "Basic meal", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "cooked_food", "level": 2, "name": "Balanced meal", "value_mult": 1.5, "icon_modifier": ""},
   {"good_id": "cooked_food", "level": 3, "name": "Prepared meal", "value_mult": 2.3, "icon_modifier": ""},
-  {"good_id": "frozen_raw_food", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
+  {"good_id": "frozen_fish", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
+  {"good_id": "frozen_meat", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
+  {"good_id": "frozen_vegetables", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
+  {"good_id": "frozen_fruit", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
+  {"good_id": "frozen_starches", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "frozen_cooked_food", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "perished_food", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "carbonated_beverage", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
@@ -1021,5 +920,10 @@
   {"good_id": "field_supplies", "level": 1, "name": "Basic", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "field_supplies", "level": 2, "name": "Comprehensive", "value_mult": 1.5, "icon_modifier": ""},
   {"good_id": "field_supplies", "level": 3, "name": "Flexible / Surplus", "value_mult": 2.3, "icon_modifier": ""},
-  {"good_id": "ranged_weapons", "level": 5, "name": "Night-capable weapons", "value_mult": 5, "icon_modifier": ""}
+  {"good_id": "ranged_weapons", "level": 5, "name": "Night-capable weapons", "value_mult": 5, "icon_modifier": ""},
+  {"good_id": "personal_electronics", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
+  {"good_id": "home_appliances", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
+  {"good_id": "furniture", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
+  {"good_id": "silicon_wafer", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
+  {"good_id": "wagon", "level": 1, "name": "Freight wagon", "value_mult": 1, "icon_modifier": ""}
 ]

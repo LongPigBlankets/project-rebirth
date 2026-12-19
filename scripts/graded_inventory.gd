@@ -31,7 +31,7 @@ static func add(stock: Dictionary, id: String, amount: float, level: int = 1) ->
 	var token := key(id,level)
 	stock[token] = DataSchema.number(stock.get(token)) + amount
 static func equip(world,s) -> bool:
-	var selected := plan(world.stock,[{"good":"basic_tools","qty":1,"min_grade":1}])
+	var selected := plan(world.stock,[{"good":"tool","qty":1,"min_grade":1,"max_grade":3}])
 	if not selected.ok: return false
 	for token in selected.items:
 		take(world.stock,selected.items)

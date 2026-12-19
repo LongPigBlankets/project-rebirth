@@ -1,0 +1,111 @@
+{
+  "revision": "military_vehicles_v2",
+  "objects": 284,
+  "structural_hosts": [
+    "body",
+    "bonnet",
+    "cab",
+    "roof",
+    "hull",
+    "turret"
+  ],
+  "topology": "Slate utility truck with canvas stowage and an olive tracked vehicle behind",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "military_vehicles",
+  "camera_degrees": [
+    84.00000233751295,
+    0.0,
+    42.00000116875648
+  ],
+  "validation": [
+    "bbox world 3.01 x 3.24 x 1.57"
+  ],
+  "mesh_checks": {
+    "body": {
+      "vertices": 112,
+      "faces": 86,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "bonnet": {
+      "vertices": 84,
+      "faces": 58,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "cab": {
+      "vertices": 140,
+      "faces": 114,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "roof": {
+      "vertices": 84,
+      "faces": 58,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "hull": {
+      "vertices": 84,
+      "faces": 58,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "turret": {
+      "vertices": 84,
+      "faces": 58,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 4.52,
+    "target": [
+      -0.756,
+      -0.425,
+      0.766
+    ]
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "revision": "mineral_salts_v1",
+  "objects": 9,
+  "structural_hosts": [
+    "rb_mineral_salts_rock_0",
+    "rb_mineral_salts_crystal_front_0",
+    "rb_mineral_salts_crystal_back_0",
+    "rb_mineral_salts_pot",
+    "rb_mineral_salts_lip",
+    "rb_mineral_salts_pellet_0",
+    "rb_mineral_salts_pellet_1",
+    "rb_mineral_salts_pellet_2",
+    "rb_mineral_salts_pellet_3"
+  ],
+  "topology": "a rock crusted with white salt, two blue crystals behind it and a steel pot of cream pellets",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "samples",
+  "dimensions": {
+    "part": {
+      "traced_from": "mineral_salts.png (rock, crystals)",
+      "pot_at": [
+        0.535,
+        0.554
+      ],
+      "pushed_back_px": {
+        "crystal_front": 0.0,
+        "crystal_back": 0.0
+      },
+      "pellet_height": 0.321,
+      "floor": 0.156,
+      "pellet_gaps_px": [
+        1.7,
+        1.8,
+        34.7,
+        26.7,
+        0.4,
+        6.0
+      ],
+      "pellets_clear_of_wall_px": [
+        2.4,
+        9.8,
+        2.8,
+        2.1
+      ]
+    }
+  },
+  "camera_degrees": [
+    56.000000419977106,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 2.08 x 2.35 x 0.88"
+  ],
+  "mesh_checks": {
+    "rb_mineral_salts_rock_0": {
+      "vertices": 5090,
+      "faces": 10080,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_mineral_salts_crystal_front_0": {
+      "vertices": 2950,
+      "faces": 5840,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_mineral_salts_crystal_back_0": {
+      "vertices": 3585,
+      "faces": 7090,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_mineral_salts_pot": {
+      "vertices": 6402,
+      "faces": 6560,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_mineral_salts_lip": {
+      "vertices": 2576,
+      "faces": 2562,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_mineral_salts_pellet_0": {
+      "vertices": 1986,
+      "faces": 2048,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_mineral_salts_pellet_1": {
+      "vertices": 1986,
+      "faces": 2048,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_mineral_salts_pellet_2": {
+      "vertices": 1986,
+      "faces": 2048,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_mineral_salts_pellet_3": {
+      "vertices": 1986,
+      "faces": 2048,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.33,
+    "target": [
+      -0.03,
+      0.972,
+      0.575
+    ]
+  }
+}

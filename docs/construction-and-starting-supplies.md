@@ -26,16 +26,23 @@ old buildings and the scenario bridge start completed, not as new sites.
 
 | Building | Cost |
 | --- | --- |
-| Furnace, Oven, Kiln | 15 Bricks each |
+| Furnace, Improvised Kitchen, Kiln | 15 Bricks each |
+| Kitchen | 30 Bricks + 10 Iron |
+| Food Hall | 45 Bricks + 20 Iron + 20 Concrete |
+| Garden G1 | 5 Wood |
+| Garden G2 | 15 Wood + 2 Piping |
+| Garden G3 | 20 Iron + 25 Glass + 8 Piping + 8 Wire + 4 Electrical Components |
+| Garden G4 | 50 Steel Parts + 120 Glass + 25 Piping + 25 Wire + 20 Electrical Components + 4 Motors + 2 Computers |
+| Water Pipe or Water Pipe Elbow | 1 Piping |
 | Rudimentary Workshop | 5 Bricks + 10 Wood |
 | Every steelworks module (six modules) | 10 Bricks + 10 Iron + 10 Concrete each |
 | Tent | 5 Plastic + 5 Leather |
 | Latrine | 5 Wood |
-| Water Pump | 10 Wood + 5 Bricks + 5 Scrap |
+| Water Pump | 10 Wood + 5 Bricks + 5 Metal Scrap |
 | Digsite | 10 Wood |
 | Storage | 10 Wood |
-| Spike Pit G1 | 5 Wood + 2 Scrap |
-| Minefield G2 | 10 Scrap + 5 Iron |
+| Spike Pit G1 | 5 Wood + 2 Metal Scrap |
+| Minefield G2 | 10 Metal Scrap + 5 Iron |
 | Armoury | 5 Bricks + 5 Iron + 5 Wood |
 | Watchtower | 10 Wood |
 | Campfire | 5 Wood |
@@ -53,24 +60,25 @@ overflow settlers to distinct reachable spots outside, without deleting people.
 
 ## New-game inventory
 
-Each settler has five cargo slots (unchanged restrictions on extracting locked
-resources and carrying building-only utilities). Twenty founders have 100 slots.
-The requested manifest totals **90**, not 100; eighteen founders carry five items
-each and two begin with empty hands. No additional resources are hidden in stock.
+Each settler carries up to **2 units** of one good. The 20 founders carry 40 of
+the 90 starting units. They keep enough wood for Storage and enough plastic and
+leather for a tent. The other 50 units start in loose piles beside camp. Haul
+these to Storage or pick them up by hand to use them for construction.
+Communal stock starts empty.
 
 | Good | Quantity |
 | --- | ---: |
 | Wood | 20 |
 | Blunt Weapons G1 | 5 |
-| Scrap | 20 |
+| Metal Scrap | 20 |
 | Plastic | 20 |
 | Leather | 10 |
-| Bottles | 5 |
+| Small Containers | 5 |
 | Medicine | 10 |
 
-These are cargo, not automatically equipped weapons/bottles. Starting Scrap can
-be transported even before scrap extraction is unlocked; this does not unlock
-mining. Normal and cheat pickups now take up to five. The top bar shows a carried
+These are cargo, not automatically equipped weapons or containers. Starting Metal Scrap can
+be transported even before metal scrap extraction is unlocked; this does not unlock
+mining. Normal and cheat pickups both take up to two units. The top bar shows a carried
 items/capacity total, and All resources includes the individual cargo goods.
 
 Concrete and Medicine are physical, haulable catalogue goods, initially salvage
@@ -80,7 +88,7 @@ only. Medicine is stored for future use; healing does not consume it yet.
 
 New games place two pickups immediately beside the founders. The intact pickup
 starts with no fuel or cargo and uses the motorised-cart system: one linked driver,
-50-item cargo limit, 0.30m/game-second (5× ordinary movement), terrain restrictions,
+60 units of one good per load, 0.30m/game-second (5× ordinary movement), terrain restrictions,
 one Fuel per kilometre, automatic unloading at reachable Storage when full, then
 returning to its assigned site. Nearby workers can deliver to it. Its panel provides
 Assign driver, Release settler and Unload controls. Deliver fuel with a settler, or
@@ -88,7 +96,7 @@ refuel from stock near Storage/Workshop; no free fuel is granted.
 
 The broken pickup cannot be repaired, driven or used as storage. Use its Salvage
 button, or secondary-click it with a selected settler. On arrival the settler
-dismantles it into one 30-Scrap ground pile (no tool/skill requirement or additional
+dismantles it into one pile of 30 Metal Scrap (no tool/skill requirement or additional
 timed salvage task). The pile must be picked up/transported. The wreck disappears,
 and save/load never respawns it. Existing saves do not receive new arrival trucks.
 

@@ -53,7 +53,7 @@ func run() -> void:
 	panel.refresh(app.state.goods_report)
 	expect(not panel.rows.hematite.collapsed,"Live refresh preserves accordion state")
 	await capture("resources-panel")
-	expect(app.top_bar.size==Vector2(1920,80),"Expanded resource text keeps top bar at 80px")
+	expect(app.top_bar.size.y<=80 and app.top_right.size.y<=80,"Expanded resource text leaves the corner clusters one row high")
 	expect(app.menu_button.get_global_rect().end.x<=1920,"Top bar controls remain on screen")
 	panel.search.text="hematite"
 	panel.search.text_changed.emit("hematite")
@@ -65,11 +65,8 @@ func run() -> void:
 	esc.physical_keycode=KEY_ESCAPE
 	app._input(esc)
 	expect(not panel.visible and not app.game_menu.visible,"Escape closes inventory before opening pause menu")
-	var click:=InputEventMouseButton.new()
-	click.button_index=MOUSE_BUTTON_LEFT
-	click.pressed=true
-	app.stock_label.gui_input.emit(click)
-	expect(panel.visible,"Clicking non-food resources also opens inventory")
+	app.food_button.pressed.emit()
+	expect(panel.visible,"The top bar's Resources button reopens the inventory")
 	panel.find_child("CloseResources",true,false).pressed.emit()
 	expect(not panel.visible,"Inventory close button works")
 	app.camera_target=Definitions.tile_center(Vector2i(52,51))

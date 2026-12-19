@@ -1,0 +1,76 @@
+{
+  "revision": "luxury_clothing_v3",
+  "objects": 11,
+  "structural_hosts": [
+    "bias-cut skirt"
+  ],
+  "topology": "Bias-cut emerald satin gown with a scalloped train and knotted burgundy silk tie",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0022,
+    "spacing_fraction": 0.013,
+    "strength": 0.24,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "luxury_clothing",
+  "camera_degrees": [
+    78.00000217054775,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.48 x 0.70 x 1.50"
+  ],
+  "mesh_checks": {
+    "bias-cut skirt": {
+      "vertices": 14594,
+      "faces": 14592,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.681,
+    "target": [
+      0.157,
+      -0.037,
+      0.749
+    ]
+  }
+}

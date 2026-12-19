@@ -10,9 +10,9 @@ const KINDS=["water_wheel","piston_chamber","shaft_corner","shaft_tee","shaft_cr
 const WHEEL_REACH:=0.6
 static func flowing_cells(world) -> Dictionary:
 	# Rivers connect to the map boundary; closed pond components do not.
-	var bounds:=Definitions.map_region(); var found:Dictionary={}; var queue:Array=[]
+	var found:Dictionary={}; var queue:Array=[]
 	for cell in world.water_tiles:
-		if cell.y==bounds.position.y or cell.y==bounds.end.y-1:
+		if not Definitions.on_map(cell+Vector2i.UP) or not Definitions.on_map(cell+Vector2i.DOWN):
 			found[cell]=true; queue.append(cell)
 	var cursor:=0
 	while cursor<queue.size():

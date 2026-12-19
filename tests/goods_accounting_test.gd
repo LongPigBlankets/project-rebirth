@@ -18,7 +18,7 @@ func worker(w: WorldState,b: BuildingData) -> SettlerData:
 func _init() -> void:
 	var w:=WorldState.new()
 	w.needs_enabled=false
-	var dig:=w.place_building("digsite",Vector2i(69,56),0)
+	var dig:=w.place_building("digsite",Vector2i(69,56),0,true)
 	var miner:=worker(w,dig)
 	miner.basic_tool=true
 	w.frontier.depths[0]=2
@@ -28,7 +28,7 @@ func _init() -> void:
 	var report:=Ledger.report(w)
 	expect(report.hematite.quantity==1 and report.hematite.produced==1 and report.hematite.locations["Loose on ground"]==1,"Mined hematite is immediately visible outside storage")
 	expect(report.hematite.grades["1"].quantity==1,"Hematite has its own grade row")
-	var store:=w.place_building("storage",Vector2i(20,20),0)
+	var store:=w.place_building("storage",Vector2i(20,20),0,true)
 	var hauler:=worker(w,store)
 	expect(w.assign_pickup(hauler,0),"Settlers can pick up mined hematite")
 	hauler.path.clear()
@@ -42,7 +42,7 @@ func _init() -> void:
 	w._loose_tick(hauler)
 	report=Ledger.report(w)
 	expect(w.stock.hematite==1 and report.hematite.quantity==1 and report.hematite.produced==1,"Delivery conserves quantity and daily production")
-	var workshop:=w.place_building("workshop",Vector2i(30,30),0)
+	var workshop:=w.place_building("workshop",Vector2i(40,40),0,true)
 	var mechanic:=worker(w,workshop)
 	mechanic.skills.mechanical=1
 	w.stock.broken_tools=3
@@ -50,10 +50,10 @@ func _init() -> void:
 	workshop.progress=28800-60
 	w._production_tick(workshop)
 	report=Ledger.report(w)
-	expect(report.broken_tools.consumed==3 and report.basic_tools.produced==1,"Repair counts three inputs and one output")
-	w.stock.basic_tools-=1
+	expect(report.broken_tools.consumed==3 and report.tool.produced==1,"Repair counts three inputs and one output")
+	w.stock.tool-=1
 	mechanic.basic_tool=true
-	expect(Ledger.report(w).basic_tools.quantity==2 and Ledger.report(w).basic_tools.consumed==0,"Equipped tools include miner and mechanic; uptake is not consumption")
+	expect(Ledger.report(w).tool.quantity==2 and Ledger.report(w).tool.consumed==0,"Equipped tools include miner and mechanic; uptake is not consumption")
 	w.stock.glass=3
 	w.set_recipe(workshop,"make_bottles")
 	workshop.progress=28800-60
@@ -84,7 +84,7 @@ func _init() -> void:
 	gatherer.position=Definitions.tile_center(gatherer.work_tile)
 	gatherer.task_progress=Definitions.GATHER_CYCLE_SECONDS-60
 	w._gather_tick(gatherer)
-	expect(Ledger.report(w).berries.produced==3,"Gathered food records production at extraction")
+	expect(Ledger.report(w).berries.produced==SettlerData.CARRY_CAPACITY,"Gathered food records production at extraction")
 	gatherer.carried_amount=0
 	gatherer.position=Definitions.tile_center(w.depot)
 	gatherer.need_task="food"
@@ -94,7 +94,7 @@ func _init() -> void:
 	w.research.cheat_unlock_all=true
 	w.stock.brick=50
 	var furnace:=w.place_building("furnace",Vector2i(20,20),0)
-	var second:=w.place_building("furnace",Vector2i(30,20),0)
+	var second:=w.place_building("furnace",Vector2i(10,20),0)
 	expect(Ledger.report(w).brick.consumed==30,"Furnace construction records brick use")
 	furnace.under_construction=false
 	second.under_construction=false
@@ -112,10 +112,10 @@ func _init() -> void:
 	var cart: Dictionary=w.Carts.create(w,w.depot)
 	metallurgist.position=Definitions.tile_center(w.depot)
 	metallurgist.cart_id=cart.id
-	w.stock.fuels=1
+	w.stock["diesel@2"]=1
 	w.Carts.driving_budget(w,metallurgist,10)
 	w.Carts.driving_budget(w,metallurgist,10)
-	expect(Ledger.report(w).fuels.consumed==1,"Fuel charged once when loaded, not on each driving update")
+	expect(Ledger.report(w).diesel.consumed==1,"Fuel charged once when loaded, not on each driving update")
 	cart.cargo.hematite=5
 	expect(Ledger.report(w).hematite.quantity==5 and Ledger.report(w).motorised_cart.quantity==1,"Cart cargo and deployed cart remain visible")
 	# Independent grade accounting and exact rolling cutoff, not a calendar-day reset.

@@ -32,13 +32,7 @@
       "general": 2
     },
     "name": "kiln",
-    "produces": [
-      {
-        "good": "brick",
-        "grade": 1,
-        "qty": 2
-      }
-    ],
+    "produces": [{"good": "brick", "grade": 1, "qty": 2}, {"good": "wood_ash", "qty": 0.05, "grade": 1}],
     "remembered": true
   },
   {
@@ -73,15 +67,243 @@
     "labour_profile": {
       "general": 3
     },
-    "name": "workshop",
+    "name": "Make Moving Parts",
     "produces": [
       {
-        "good": "parts",
+        "good": "moving_parts",
         "grade": 1,
         "qty": 1
       }
     ],
     "remembered": true
+  },
+  {
+    "id": "leach_wood_ash", "name": "Leach Wood Ash", "building_type": "workshop",
+    "consumes": [{"good":"wood_ash","qty":1},{"good":"water","qty":1}],
+    "produces": [{"good":"alkali","grade":1,"qty":1}],
+    "knowledge_domain": "gathering", "duration": 14400,
+    "labour": [{"role":"labourer","count":1,"domain":"gathering","min_skill":0}]
+  },
+  {
+    "id": "make_soap", "name": "Make Soap", "building_type": "workshop",
+    "consumes": [{"good":"alkali","min_grade":1,"qty":1},{"good":"vegetable_oil","qty":1}],
+    "produces": [{"good":"toiletries","grade":1,"qty":1}],
+    "knowledge_domain": "gathering", "duration": 14400,
+    "labour": [{"role":"labourer","count":1,"domain":"gathering","min_skill":0}]
+  },
+  {
+    "id": "press_agricultural_waste",
+    "name": "Press Solid Biofuel · Agricultural Waste",
+    "building_type": "workshop",
+    "product_family": "solid_biofuel",
+    "duration": 14400,
+    "duration_ticks": 240,
+    "consumes": [{"good": "agricultural_waste", "qty": 5, "min_grade": 1}],
+    "produces": [
+      {"good": "solid_biofuel", "qty": 4, "grade": 2},
+      {"good": "lignin", "qty": 1, "grade": 1}
+    ],
+    "knowledge_domain": "mechanical",
+    "labour": [{"role": "labourer", "count": 1, "domain": "mechanical", "min_skill": 0}],
+    "labour_profile": {"general": 1},
+    "tooling_min_grade": 0
+  },
+  {
+    "id": "press_forestry_waste",
+    "name": "Press Solid Biofuel · Forestry Waste",
+    "building_type": "workshop",
+    "product_family": "solid_biofuel",
+    "duration": 14400,
+    "duration_ticks": 240,
+    "consumes": [{"good": "forestry_waste", "qty": 5, "min_grade": 1}],
+    "produces": [
+      {"good": "solid_biofuel", "qty": 4, "grade": 2},
+      {"good": "lignin", "qty": 1, "grade": 1}
+    ],
+    "knowledge_domain": "mechanical",
+    "labour": [{"role": "labourer", "count": 1, "domain": "mechanical", "min_skill": 0}],
+    "labour_profile": {"general": 1},
+    "tooling_min_grade": 0
+  },
+  {
+    "id": "grow_vegetables_g1",
+    "name": "Grow Vegetables",
+    "building_type": "garden_g1",
+    "product_family": "vegetables",
+    "duration": 86400,
+    "duration_ticks": 1440,
+    "consumes": [],
+    "produces": [{"good": "vegetables", "qty": 1, "grade": 1}, {"good": "agricultural_waste", "qty": 1, "grade": 1}],
+    "requires": [{"capability": "horticulture", "min_level": 1}],
+    "knowledge_domain": "gathering",
+    "labour": [{"count": 1, "role": "labourer", "domain": "gathering", "min_skill": 0}],
+    "tags": ["agriculture"],
+    "tooling_min_grade": 0
+  },
+  {
+    "id": "grow_starch_roots_g1",
+    "name": "Grow Starch Roots",
+    "building_type": "garden_g1",
+    "product_family": "starch_roots",
+    "duration": 86400,
+    "duration_ticks": 1440,
+    "consumes": [],
+    "produces": [{"good": "starch_roots", "qty": 1, "grade": 1}, {"good": "agricultural_waste", "qty": 1, "grade": 1}],
+    "requires": [{"capability": "horticulture", "min_level": 1}],
+    "knowledge_domain": "gathering",
+    "labour": [{"count": 1, "role": "labourer", "domain": "gathering", "min_skill": 0}],
+    "tags": ["agriculture"],
+    "tooling_min_grade": 0
+  },
+  {
+    "id": "grow_fruit_g1",
+    "name": "Grow Fruit",
+    "building_type": "garden_g1",
+    "product_family": "fruit",
+    "duration": 86400,
+    "duration_ticks": 1440,
+    "consumes": [],
+    "produces": [{"good": "fruit", "qty": 1, "grade": 1}, {"good": "agricultural_waste", "qty": 1, "grade": 1}],
+    "requires": [{"capability": "horticulture", "min_level": 1}],
+    "knowledge_domain": "gathering",
+    "labour": [{"count": 1, "role": "labourer", "domain": "gathering", "min_skill": 0}],
+    "tags": ["agriculture"],
+    "tooling_min_grade": 0
+  },
+  {
+    "id": "grow_vegetables_g2",
+    "name": "Grow Vegetables",
+    "building_type": "garden_g2",
+    "product_family": "vegetables",
+    "duration": 86400,
+    "duration_ticks": 1440,
+    "consumes": [{"good": "water", "qty": 1, "min_grade": 1}],
+    "produces": [{"good": "vegetables", "qty": 4, "grade": 1}, {"good": "agricultural_waste", "qty": 1, "grade": 1}],
+    "requires": [{"capability": "horticulture", "min_level": 2}],
+    "knowledge_domain": "gathering",
+    "labour": [{"count": 1, "role": "labourer", "domain": "gathering", "min_skill": 0}],
+    "tags": ["agriculture"],
+    "tooling_min_grade": 0
+  },
+  {
+    "id": "grow_starch_roots_g2",
+    "name": "Grow Starch Roots",
+    "building_type": "garden_g2",
+    "product_family": "starch_roots",
+    "duration": 86400,
+    "duration_ticks": 1440,
+    "consumes": [{"good": "water", "qty": 1, "min_grade": 1}],
+    "produces": [{"good": "starch_roots", "qty": 4, "grade": 1}, {"good": "agricultural_waste", "qty": 1, "grade": 1}],
+    "requires": [{"capability": "horticulture", "min_level": 2}],
+    "knowledge_domain": "gathering",
+    "labour": [{"count": 1, "role": "labourer", "domain": "gathering", "min_skill": 0}],
+    "tags": ["agriculture"],
+    "tooling_min_grade": 0
+  },
+  {
+    "id": "grow_fruit_g2",
+    "name": "Grow Fruit",
+    "building_type": "garden_g2",
+    "product_family": "fruit",
+    "duration": 86400,
+    "duration_ticks": 1440,
+    "consumes": [{"good": "water", "qty": 1, "min_grade": 1}],
+    "produces": [{"good": "fruit", "qty": 4, "grade": 1}, {"good": "agricultural_waste", "qty": 1, "grade": 1}],
+    "requires": [{"capability": "horticulture", "min_level": 2}],
+    "knowledge_domain": "gathering",
+    "labour": [{"count": 1, "role": "labourer", "domain": "gathering", "min_skill": 0}],
+    "tags": ["agriculture"],
+    "tooling_min_grade": 0
+  },
+  {
+    "id": "grow_vegetables_g3",
+    "name": "Grow Vegetables",
+    "building_type": "garden_g3",
+    "product_family": "vegetables",
+    "duration": 86400,
+    "duration_ticks": 1440,
+    "consumes": [{"good": "water", "qty": 4, "min_grade": 1}],
+    "produces": [{"good": "vegetables", "qty": 16, "grade": 1}, {"good": "agricultural_waste", "qty": 4, "grade": 1}],
+    "requires": [{"capability": "horticulture", "min_level": 3}],
+    "knowledge_domain": "gathering",
+    "labour": [{"count": 1, "role": "labourer", "domain": "gathering", "min_skill": 0}],
+    "tags": ["agriculture"],
+    "tooling_min_grade": 0
+  },
+  {
+    "id": "grow_starch_roots_g3",
+    "name": "Grow Starch Roots",
+    "building_type": "garden_g3",
+    "product_family": "starch_roots",
+    "duration": 86400,
+    "duration_ticks": 1440,
+    "consumes": [{"good": "water", "qty": 4, "min_grade": 1}],
+    "produces": [{"good": "starch_roots", "qty": 16, "grade": 1}, {"good": "agricultural_waste", "qty": 4, "grade": 1}],
+    "requires": [{"capability": "horticulture", "min_level": 3}],
+    "knowledge_domain": "gathering",
+    "labour": [{"count": 1, "role": "labourer", "domain": "gathering", "min_skill": 0}],
+    "tags": ["agriculture"],
+    "tooling_min_grade": 0
+  },
+  {
+    "id": "grow_fruit_g3",
+    "name": "Grow Fruit",
+    "building_type": "garden_g3",
+    "product_family": "fruit",
+    "duration": 86400,
+    "duration_ticks": 1440,
+    "consumes": [{"good": "water", "qty": 4, "min_grade": 1}],
+    "produces": [{"good": "fruit", "qty": 16, "grade": 1}, {"good": "agricultural_waste", "qty": 4, "grade": 1}],
+    "requires": [{"capability": "horticulture", "min_level": 3}],
+    "knowledge_domain": "gathering",
+    "labour": [{"count": 1, "role": "labourer", "domain": "gathering", "min_skill": 0}],
+    "tags": ["agriculture"],
+    "tooling_min_grade": 0
+  },
+  {
+    "id": "grow_vegetables_g4",
+    "name": "Grow Vegetables",
+    "building_type": "garden_g4",
+    "product_family": "vegetables",
+    "duration": 86400,
+    "duration_ticks": 1440,
+    "consumes": [{"good": "water", "qty": 12, "min_grade": 1}],
+    "produces": [{"good": "vegetables", "qty": 100, "grade": 1}, {"good": "agricultural_waste", "qty": 25, "grade": 1}],
+    "requires": [{"capability": "horticulture", "min_level": 4}],
+    "knowledge_domain": "",
+    "labour": [],
+    "tags": ["agriculture"],
+    "tooling_min_grade": 0
+  },
+  {
+    "id": "grow_starch_roots_g4",
+    "name": "Grow Starch Roots",
+    "building_type": "garden_g4",
+    "product_family": "starch_roots",
+    "duration": 86400,
+    "duration_ticks": 1440,
+    "consumes": [{"good": "water", "qty": 12, "min_grade": 1}],
+    "produces": [{"good": "starch_roots", "qty": 100, "grade": 1}, {"good": "agricultural_waste", "qty": 25, "grade": 1}],
+    "requires": [{"capability": "horticulture", "min_level": 4}],
+    "knowledge_domain": "",
+    "labour": [],
+    "tags": ["agriculture"],
+    "tooling_min_grade": 0
+  },
+  {
+    "id": "grow_fruit_g4",
+    "name": "Grow Fruit",
+    "building_type": "garden_g4",
+    "product_family": "fruit",
+    "duration": 86400,
+    "duration_ticks": 1440,
+    "consumes": [{"good": "water", "qty": 12, "min_grade": 1}],
+    "produces": [{"good": "fruit", "qty": 100, "grade": 1}, {"good": "agricultural_waste", "qty": 25, "grade": 1}],
+    "requires": [{"capability": "horticulture", "min_level": 4}],
+    "knowledge_domain": "",
+    "labour": [],
+    "tags": ["agriculture"],
+    "tooling_min_grade": 0
   },
   {
     "building_type": "pump",
@@ -141,7 +363,7 @@
     "labour_profile": {
       "general": 2
     },
-    "name": "Heat water · Coal",
+    "name": "Heat water · Metallurgical Coal",
     "produces": [
       {
         "good": "hot_water",
@@ -152,28 +374,42 @@
     "remembered": true
   },
   {
-    "id":"boiler_wood", "name":"Heat water · Wood", "building_type":"boiler",
+    "id":"boiler_wood", "name":"Heat water · Firewood", "building_type":"boiler",
     "consumes":[{"good":"water","min_grade":1,"qty":2},{"good":"wood","min_grade":1,"qty":2}],
+    "produces":[{"good": "hot_water", "grade": 1, "qty": 2}, {"good": "wood_ash", "qty": 0.1, "grade": 1}],
+    "duration":28800,"knowledge_domain":"mechanical","remembered":true,
+    "labour":[{"role":"labourer","domain":"mechanical","count":1,"min_skill":0}]
+  },
+  {
+    "id":"boiler_biofuel", "name":"Heat water · Solid Biofuel", "building_type":"boiler",
+    "consumes":[{"good":"water","min_grade":1,"qty":2},{"good":"solid_biofuel","min_grade":2,"qty":1}],
     "produces":[{"good":"hot_water","grade":1,"qty":2}],
     "duration":28800,"knowledge_domain":"mechanical","remembered":true,
     "labour":[{"role":"labourer","domain":"mechanical","count":1,"min_skill":0}]
   },
   {
-    "id":"boiler_steam", "name":"Raise steam · Coal", "building_type":"boiler",
+    "id":"boiler_steam", "name":"Raise steam · Metallurgical Coal", "building_type":"boiler",
     "consumes":[{"good":"water","min_grade":1,"qty":2},{"good":"coal","min_grade":1,"qty":1}],
     "produces":[{"good":"steam","grade":1,"qty":2}],
     "duration":28800,"knowledge_domain":"mechanical","remembered":true,
     "labour":[{"role":"labourer","domain":"mechanical","count":1,"min_skill":0}]
   },
   {
-    "id":"boiler_steam_wood", "name":"Raise steam · Wood", "building_type":"boiler",
+    "id":"boiler_steam_wood", "name":"Raise steam · Firewood", "building_type":"boiler",
     "consumes":[{"good":"water","min_grade":1,"qty":2},{"good":"wood","min_grade":1,"qty":2}],
+    "produces":[{"good": "steam", "grade": 1, "qty": 2}, {"good": "wood_ash", "qty": 0.1, "grade": 1}],
+    "duration":28800,"knowledge_domain":"mechanical","remembered":true,
+    "labour":[{"role":"labourer","domain":"mechanical","count":1,"min_skill":0}]
+  },
+  {
+    "id":"boiler_steam_biofuel", "name":"Raise steam · Solid Biofuel", "building_type":"boiler",
+    "consumes":[{"good":"water","min_grade":1,"qty":2},{"good":"solid_biofuel","min_grade":2,"qty":1}],
     "produces":[{"good":"steam","grade":1,"qty":2}],
     "duration":28800,"knowledge_domain":"mechanical","remembered":true,
     "labour":[{"role":"labourer","domain":"mechanical","count":1,"min_skill":0}]
   },
   {
-    "building_type": "oven",
+    "building_type": "kitchen",
     "consumes": [
       {
         "good": "mushrooms",
@@ -208,13 +444,7 @@
     },
     "learning_runs": 200,
     "name": "Cooked Mushrooms",
-    "produces": [
-      {
-        "good": "cooked_mushrooms",
-        "grade": 1,
-        "qty": 3
-      }
-    ],
+    "produces": [{"good": "cooked_mushrooms", "grade": 1, "qty": 3}, {"good": "wood_ash", "qty": 0.05, "grade": 1}],
     "product_family": "cooked_mushrooms",
     "remembered_yield": 0.6,
     "requires": [
@@ -231,10 +461,10 @@
     "tooling_min_grade": 0
   },
   {
-    "building_type": "oven",
+    "building_type": "kitchen",
     "consumes": [
       {
-        "good": "wild_game",
+        "good": "meat",
         "min_grade": 1,
         "optional": false,
         "optional_penalty": 0.5,
@@ -251,7 +481,7 @@
     "display_name": "Cooked Meat",
     "duration": 28800,
     "duration_ticks": 480,
-    "id": "cook_wild_game",
+    "id": "cook_meat",
     "knowledge_domain": "cooking",
     "labour": [
       {
@@ -266,13 +496,7 @@
     },
     "learning_runs": 200,
     "name": "Cooked Meat",
-    "produces": [
-      {
-        "good": "cooked_meat",
-        "grade": 1,
-        "qty": 3
-      }
-    ],
+    "produces": [{"good": "cooked_meat", "grade": 1, "qty": 3}, {"good": "wood_ash", "qty": 0.05, "grade": 1}],
     "product_family": "cooked_meat",
     "remembered_yield": 0.6,
     "requires": [
@@ -289,7 +513,7 @@
     "tooling_min_grade": 0
   },
   {
-    "building_type": "oven",
+    "building_type": "kitchen",
     "consumes": [
       {
         "good": "fish",
@@ -324,14 +548,189 @@
     },
     "learning_runs": 200,
     "name": "Cooked Fish",
-    "produces": [
+    "produces": [{"good": "cooked_fish", "grade": 1, "qty": 3}, {"good": "wood_ash", "qty": 0.05, "grade": 1}],
+    "product_family": "cooked_fish",
+    "remembered_yield": 0.6,
+    "requires": [
       {
-        "good": "cooked_fish",
-        "grade": 1,
-        "qty": 3
+        "capability": "heat",
+        "lining": "",
+        "min_level": 1
       }
     ],
-    "product_family": "cooked_fish",
+    "tags": [
+      "food",
+      "cooking"
+    ],
+    "tooling_min_grade": 0
+  },
+  {
+    "building_type": "kitchen",
+    "consumes": [
+      {
+        "good": "vegetables",
+        "min_grade": 1,
+        "optional": false,
+        "optional_penalty": 0.5,
+        "qty": 10
+      },
+      {
+        "good": "meat",
+        "min_grade": 1,
+        "optional": false,
+        "optional_penalty": 0.5,
+        "qty": 5
+      },
+      {
+        "good": "flour",
+        "min_grade": 1,
+        "optional": false,
+        "optional_penalty": 0.5,
+        "qty": 5
+      },
+      {
+        "good": "water",
+        "min_grade": 1,
+        "optional": false,
+        "optional_penalty": 0.5,
+        "qty": 5
+      }
+    ],
+    "display_name": "Cooked Food",
+    "duration": 28800,
+    "duration_ticks": 480,
+    "id": "cook_food",
+    "knowledge_domain": "cooking",
+    "labour": [
+      {
+        "count": 1,
+        "domain": "cooking",
+        "min_skill": 0,
+        "role": "labourer"
+      }
+    ],
+    "labour_profile": {
+      "labourer": 1
+    },
+    "learning_runs": 200,
+    "name": "Cooked Food",
+    "produces": [
+      {
+        "good": "cooked_food",
+        "grade": 1,
+        "qty": 5
+      }
+    ],
+    "product_family": "cooked_food",
+    "remembered_yield": 0.6,
+    "requires": [
+      {
+        "capability": "heat",
+        "lining": "",
+        "min_level": 1
+      }
+    ],
+    "tags": [
+      "food",
+      "cooking"
+    ],
+    "tooling_min_grade": 0
+  },
+  {
+    "building_type": "kitchen",
+    "consumes": [
+      {
+        "good": "water",
+        "min_grade": 1,
+        "optional": false,
+        "optional_penalty": 0.5,
+        "qty": 1
+      },
+      {
+        "good": "flour",
+        "min_grade": 1,
+        "optional": false,
+        "optional_penalty": 0.5,
+        "qty": 1
+      }
+    ],
+    "display_name": "Bread",
+    "duration": 28800,
+    "duration_ticks": 480,
+    "id": "bake_bread",
+    "knowledge_domain": "cooking",
+    "labour": [
+      {
+        "count": 1,
+        "domain": "cooking",
+        "min_skill": 0,
+        "role": "labourer"
+      }
+    ],
+    "labour_profile": {
+      "labourer": 1
+    },
+    "learning_runs": 200,
+    "name": "Bread",
+    "produces": [
+      {
+        "good": "bread",
+        "grade": 1,
+        "qty": 1
+      }
+    ],
+    "product_family": "bread",
+    "remembered_yield": 0.6,
+    "requires": [
+      {
+        "capability": "heat",
+        "lining": "",
+        "min_level": 1
+      }
+    ],
+    "tags": [
+      "food",
+      "cooking"
+    ],
+    "tooling_min_grade": 0
+  },
+  {
+    "building_type": "kitchen",
+    "consumes": [
+      {
+        "good": "rice",
+        "min_grade": 1,
+        "optional": false,
+        "optional_penalty": 0.5,
+        "qty": 1
+      }
+    ],
+    "display_name": "Cooked Rice",
+    "duration": 28800,
+    "duration_ticks": 480,
+    "id": "cook_rice",
+    "knowledge_domain": "cooking",
+    "labour": [
+      {
+        "count": 1,
+        "domain": "cooking",
+        "min_skill": 0,
+        "role": "labourer"
+      }
+    ],
+    "labour_profile": {
+      "labourer": 1
+    },
+    "learning_runs": 200,
+    "name": "Cooked Rice",
+    "produces": [
+      {
+        "good": "cooked_rice",
+        "grade": 1,
+        "qty": 1
+      }
+    ],
+    "product_family": "cooked_rice",
     "remembered_yield": 0.6,
     "requires": [
       {
@@ -374,7 +773,41 @@
     "name": "Repair Tools G1",
     "produces": [
       {
-        "good": "basic_tools",
+        "good": "tool",
+        "grade": 1,
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "building_type": "workshop",
+    "consumes": [
+      {
+        "good": "broken_glass",
+        "min_grade": 1,
+        "optional": false,
+        "optional_penalty": 0.5,
+        "qty": 3
+      }
+    ],
+    "duration": 28800,
+    "id": "sort_glass",
+    "knowledge_domain": "glassmaking",
+    "labour": [
+      {
+        "count": 1,
+        "domain": "glassmaking",
+        "min_skill": 0,
+        "role": "labourer"
+      }
+    ],
+    "labour_profile": {
+      "general": 1
+    },
+    "name": "Sort and Crush Glass Cullet",
+    "produces": [
+      {
+        "good": "glass",
         "grade": 1,
         "qty": 1
       }
@@ -384,11 +817,11 @@
     "building_type": "kiln",
     "consumes": [
       {
-        "good": "broken_glass",
+        "good": "glass",
         "min_grade": 1,
         "optional": false,
         "optional_penalty": 0.5,
-        "qty": 3
+        "qty": 1
       }
     ],
     "duration": 28800,
@@ -405,10 +838,10 @@
     "labour_profile": {
       "general": 1
     },
-    "name": "Melt Glass",
+    "name": "Melt Cullet and Shape Window Glazing",
     "produces": [
       {
-        "good": "glass",
+        "good": "window_glazing",
         "grade": 1,
         "qty": 1
       }
@@ -439,7 +872,7 @@
     "labour_profile": {
       "general": 1
     },
-    "name": "Smelt Scrap",
+    "name": "Smelt Metal Scrap",
     "produces": [
       {
         "good": "iron",
@@ -484,7 +917,7 @@
     "name": "Tools G2 from Forgeable Iron",
     "produces": [
       {
-        "good": "basic_tools",
+        "good": "tool",
         "qty": 1,
         "grade": 2
       }
@@ -515,7 +948,7 @@
     "labour_profile": {
       "general": 1
     },
-    "name": "Make Bottles",
+    "name": "Melt Cullet and Shape Small Containers",
     "produces": [
       {
         "good": "bottles",
@@ -619,7 +1052,42 @@
     "building_type": "workshop",
     "consumes": [
       {
-        "good": "car_engine",
+        "good": "car",
+        "min_grade": 1,
+        "optional": false,
+        "optional_penalty": 0.5,
+        "qty": 1,
+        "max_grade": 1
+      }
+    ],
+    "duration": 28800,
+    "id": "dismantle_car",
+    "knowledge_domain": "mechanical",
+    "labour": [
+      {
+        "count": 1,
+        "domain": "mechanical",
+        "min_skill": 0,
+        "role": "labourer"
+      }
+    ],
+    "labour_profile": {
+      "general": 1
+    },
+    "name": "Dismantle Salvaged Car",
+    "produces": [
+      {
+        "good": "engine",
+        "grade": 1,
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "building_type": "workshop",
+    "consumes": [
+      {
+        "good": "engine",
         "min_grade": 1,
         "optional": false,
         "optional_penalty": 0.5,
@@ -640,15 +1108,38 @@
     "labour_profile": {
       "general": 1
     },
-    "name": "Inspect Car Engine",
+    "name": "Inspect Engine",
+    "produces": []
+  },
+  {
+    "building_type": "workshop",
+    "consumes": [
+      {
+        "good": "wood",
+        "min_grade": 1,
+        "optional": false,
+        "optional_penalty": 0.5,
+        "qty": 3
+      }
+    ],
+    "duration": 14400,
+    "id": "build_wheelbarrow",
+    "knowledge_domain": "mechanical",
+    "labour": [
+      {
+        "count": 1,
+        "domain": "mechanical",
+        "min_skill": 0,
+        "role": "labourer"
+      }
+    ],
+    "labour_profile": {
+      "general": 1
+    },
+    "name": "Build Wheelbarrow",
     "produces": [
       {
-        "good": "car_engine",
-        "grade": 1,
-        "qty": 1
-      },
-      {
-        "good": "engine_knowledge",
+        "good": "wheelbarrow",
         "grade": 1,
         "qty": 1
       }
@@ -658,7 +1149,7 @@
     "building_type": "workshop",
     "consumes": [
       {
-        "good": "car_engine",
+        "good": "engine",
         "min_grade": 1,
         "optional": false,
         "optional_penalty": 0.5,
@@ -713,7 +1204,7 @@
     "labour_profile": {
       "general": 1
     },
-    "name": "Remelt Scrap into Cast Iron",
+    "name": "Remelt Metal Scrap into Cast Iron",
     "produces": [
       {
         "good": "iron",
@@ -836,7 +1327,7 @@
   },
   {
     "id": "scrap_tools",
-    "name": "Tools G1 from Scrap",
+    "name": "Tools G1 from Metal Scrap",
     "building_type": "workshop",
     "consumes": [
       {
@@ -852,7 +1343,7 @@
     ],
     "produces": [
       {
-        "good": "basic_tools",
+        "good": "tool",
         "qty": 1,
         "grade": 1
       }
@@ -890,7 +1381,7 @@
     ],
     "produces": [
       {
-        "good": "basic_tools",
+        "good": "tool",
         "qty": 1,
         "grade": 2
       }
@@ -927,7 +1418,7 @@
     ],
     "produces": [
       {
-        "good": "basic_tools",
+        "good": "tool",
         "qty": 1,
         "grade": 3
       }
@@ -964,7 +1455,7 @@
     ],
     "produces": [
       {
-        "good": "basic_tools",
+        "good": "tool",
         "qty": 1,
         "grade": 3
       }
@@ -984,298 +1475,22 @@
     }
   },
   {
-    "id": "iron_parts_g1",
-    "name": "Iron Parts G1 from Forgeable Iron",
-    "building_type": "advanced_workshop",
-    "consumes": [
-      {
-        "good": "iron",
-        "qty": 1,
-        "min_grade": 2
-      }
-    ],
-    "produces": [
-      {
-        "good": "iron_parts",
-        "qty": 1,
-        "grade": 1
-      }
-    ],
-    "duration": 28800,
-    "knowledge_domain": "metallurgy",
-    "labour": [
-      {
-        "role": "labourer",
-        "count": 1,
-        "domain": "metallurgy",
-        "min_skill": 0
-      }
-    ],
-    "labour_profile": {
-      "general": 1
-    },
-    "research": "workshop_upgrade"
+    "id": "biofuel_ethanol", "name": "Make Ethanol · Solid Biofuel", "building_type": "advanced_workshop",
+    "consumes": [{"good": "solid_biofuel", "qty": 4, "min_grade": 1}, {"good": "water", "qty": 2, "min_grade": 1}],
+    "produces": [{"good": "ethanol", "qty": 1, "grade": 1}],
+    "duration": 28800, "knowledge_domain": "mechanical",
+    "labour": [{"role": "labourer", "domain": "mechanical", "count": 1, "min_skill": 0}]
   },
   {
-    "id": "iron_parts_g2",
-    "name": "Iron Parts G2 from Refined Iron",
-    "building_type": "advanced_workshop",
-    "consumes": [
-      {
-        "good": "iron",
-        "qty": 1,
-        "min_grade": 3
-      }
-    ],
-    "produces": [
-      {
-        "good": "iron_parts",
-        "qty": 1,
-        "grade": 2
-      }
-    ],
-    "duration": 28800,
-    "knowledge_domain": "metallurgy",
-    "labour": [
-      {
-        "role": "labourer",
-        "count": 1,
-        "domain": "metallurgy",
-        "min_skill": 0
-      }
-    ],
-    "labour_profile": {
-      "general": 1
-    },
-    "research": "workshop_upgrade"
-  },
-  {
-    "id": "steel_parts_g1",
-    "name": "Steel Parts G1",
-    "building_type": "advanced_workshop",
-    "consumes": [
-      {
-        "good": "steel",
-        "qty": 1,
-        "min_grade": 1,
-        "max_grade": 1
-      }
-    ],
-    "produces": [
-      {
-        "good": "steel_parts",
-        "qty": 1,
-        "grade": 1
-      }
-    ],
-    "duration": 28800,
-    "knowledge_domain": "metallurgy",
-    "labour": [
-      {
-        "role": "labourer",
-        "count": 1,
-        "domain": "metallurgy",
-        "min_skill": 0
-      }
-    ],
-    "labour_profile": {
-      "general": 1
-    },
-    "research": "workshop_upgrade"
-  },
-  {
-    "id": "steel_parts_g2",
-    "name": "Steel Parts G2",
-    "building_type": "advanced_workshop",
-    "consumes": [
-      {
-        "good": "steel",
-        "qty": 1,
-        "min_grade": 2,
-        "max_grade": 2
-      }
-    ],
-    "produces": [
-      {
-        "good": "steel_parts",
-        "qty": 1,
-        "grade": 2
-      }
-    ],
-    "duration": 28800,
-    "knowledge_domain": "metallurgy",
-    "labour": [
-      {
-        "role": "labourer",
-        "count": 1,
-        "domain": "metallurgy",
-        "min_skill": 0
-      }
-    ],
-    "labour_profile": {
-      "general": 1
-    },
-    "research": "workshop_upgrade"
-  },
-  {
-    "id": "parts_tools_iron_g1",
-    "name": "Tools G1 from iron parts G1",
-    "building_type": "advanced_workshop",
-    "consumes": [
-      {
-        "good": "iron_parts",
-        "qty": 1,
-        "min_grade": 1,
-        "max_grade": 1
-      },
-      {
-        "good": "wood",
-        "qty": 1,
-        "min_grade": 1
-      }
-    ],
-    "produces": [
-      {
-        "good": "basic_tools",
-        "qty": 1,
-        "grade": 1
-      }
-    ],
-    "duration": 28800,
-    "knowledge_domain": "metallurgy",
-    "labour": [
-      {
-        "role": "labourer",
-        "count": 1,
-        "domain": "metallurgy",
-        "min_skill": 0
-      }
-    ],
-    "labour_profile": {
-      "general": 1
-    },
-    "research": "workshop_upgrade"
-  },
-  {
-    "id": "parts_tools_iron_g2",
-    "name": "Tools G2 from iron parts G1",
-    "building_type": "advanced_workshop",
-    "consumes": [
-      {
-        "good": "iron_parts",
-        "qty": 2,
-        "min_grade": 1,
-        "max_grade": 1
-      },
-      {
-        "good": "wood",
-        "qty": 1,
-        "min_grade": 1
-      }
-    ],
-    "produces": [
-      {
-        "good": "basic_tools",
-        "qty": 1,
-        "grade": 2
-      }
-    ],
-    "duration": 28800,
-    "knowledge_domain": "metallurgy",
-    "labour": [
-      {
-        "role": "labourer",
-        "count": 1,
-        "domain": "metallurgy",
-        "min_skill": 0
-      }
-    ],
-    "labour_profile": {
-      "general": 1
-    },
-    "research": "workshop_upgrade"
-  },
-  {
-    "id": "parts_tools_steel_g1",
-    "name": "Tools G1 from steel parts G1",
-    "building_type": "advanced_workshop",
-    "consumes": [
-      {
-        "good": "steel_parts",
-        "qty": 1,
-        "min_grade": 1,
-        "max_grade": 1
-      },
-      {
-        "good": "wood",
-        "qty": 1,
-        "min_grade": 1
-      }
-    ],
-    "produces": [
-      {
-        "good": "basic_tools",
-        "qty": 1,
-        "grade": 1
-      }
-    ],
-    "duration": 28800,
-    "knowledge_domain": "metallurgy",
-    "labour": [
-      {
-        "role": "labourer",
-        "count": 1,
-        "domain": "metallurgy",
-        "min_skill": 0
-      }
-    ],
-    "labour_profile": {
-      "general": 1
-    },
-    "research": "workshop_upgrade"
-  },
-  {
-    "id": "parts_tools_steel_g2",
-    "name": "Tools G2 from steel parts G1",
-    "building_type": "advanced_workshop",
-    "consumes": [
-      {
-        "good": "steel_parts",
-        "qty": 2,
-        "min_grade": 1,
-        "max_grade": 1
-      },
-      {
-        "good": "wood",
-        "qty": 1,
-        "min_grade": 1
-      }
-    ],
-    "produces": [
-      {
-        "good": "basic_tools",
-        "qty": 1,
-        "grade": 2
-      }
-    ],
-    "duration": 28800,
-    "knowledge_domain": "metallurgy",
-    "labour": [
-      {
-        "role": "labourer",
-        "count": 1,
-        "domain": "metallurgy",
-        "min_skill": 0
-      }
-    ],
-    "labour_profile": {
-      "general": 1
-    },
-    "research": "workshop_upgrade"
+    "id": "biofuel_methanol", "name": "Make Methanol · Solid Biofuel", "building_type": "advanced_workshop",
+    "consumes": [{"good": "solid_biofuel", "qty": 4, "min_grade": 1}],
+    "produces": [{"good": "methanol", "qty": 1, "grade": 1}],
+    "duration": 28800, "knowledge_domain": "mechanical",
+    "labour": [{"role": "labourer", "domain": "mechanical", "count": 1, "min_skill": 0}]
   },
   {
     "id": "repair_weapons",
-    "name": "Repair Weapons G1",
+    "name": "Repair Melee Weapons G1",
     "building_type": "advanced_workshop",
     "consumes": [
       {
@@ -1284,7 +1499,7 @@
         "min_grade": 1
       },
       {
-        "good": "steel_parts",
+        "good": "steel",
         "qty": 1,
         "min_grade": 1,
         "max_grade": 1
@@ -1292,7 +1507,7 @@
     ],
     "produces": [
       {
-        "good": "weapons",
+        "good": "melee_weapons",
         "qty": 1,
         "grade": 1
       }
@@ -1598,8 +1813,22 @@
     "module_process": "cool"
   },
   {
+    "id": "heat_wood", "name": "Generate Heat · Firewood", "building_type": "heat_source",
+    "consumes": [{"good": "wood", "qty": 2, "min_grade": 1}],
+    "produces": [{"good": "heat", "qty": 1, "grade": 1}, {"good": "wood_ash", "qty": 0.1, "grade": 1}],
+    "duration": 28800, "knowledge_domain": "metallurgy", "labour": [], "labour_profile": {},
+    "research": "steelmaking", "module_process": "supply"
+  },
+  {
+    "id": "heat_biofuel", "name": "Generate Heat · Solid Biofuel", "building_type": "heat_source",
+    "consumes": [{"good": "solid_biofuel", "qty": 1, "min_grade": 1}],
+    "produces": [{"good": "heat", "qty": 1, "grade": 1}],
+    "duration": 28800, "knowledge_domain": "metallurgy", "labour": [], "labour_profile": {},
+    "research": "steelmaking", "module_process": "supply"
+  },
+  {
     "id": "heat_coal",
-    "name": "Generate Heat \u00b7 Coal",
+    "name": "Generate Heat \u00b7 Metallurgical Coal",
     "building_type": "heat_source",
     "consumes": [
       {
@@ -1649,7 +1878,7 @@
   },
   {
     "id": "carbon_coal",
-    "name": "Prepare Carbon \u00b7 Coal",
+    "name": "Prepare Carbon \u00b7 Metallurgical Coal",
     "building_type": "carbon_feeder",
     "consumes": [
       {
@@ -1698,19 +1927,19 @@
     "module_process": "supply"
   },
   {
-    "id": "blunt_from_tools",
-    "name": "Blunt Weapons G1 from Tools",
+    "id": "melee_from_tools",
+    "name": "Melee Weapons G1 from Tools",
     "building_type": "workshop",
     "consumes": [
       {
-        "good": "basic_tools",
+        "good": "tool",
         "qty": 1,
         "min_grade": 1
       }
     ],
     "produces": [
       {
-        "good": "blunt_weapons",
+        "good": "melee_weapons",
         "qty": 1,
         "grade": 1
       }
@@ -1727,8 +1956,8 @@
     ]
   },
   {
-    "id": "blunt_from_scrap",
-    "name": "Blunt Weapons G1 from Scrap",
+    "id": "melee_from_scrap",
+    "name": "Melee Weapons G1 from Metal Scrap",
     "building_type": "workshop",
     "consumes": [
       {
@@ -1744,7 +1973,7 @@
     ],
     "produces": [
       {
-        "good": "blunt_weapons",
+        "good": "melee_weapons",
         "qty": 1,
         "grade": 1
       }
@@ -1761,19 +1990,19 @@
     ]
   },
   {
-    "id": "blunt_steel",
-    "name": "Blunt Weapons G2",
+    "id": "melee_steel",
+    "name": "Melee Weapons G2",
     "building_type": "advanced_workshop",
     "consumes": [
       {
-        "good": "steel_parts",
+        "good": "steel",
         "qty": 2,
         "min_grade": 1
       }
     ],
     "produces": [
       {
-        "good": "blunt_weapons",
+        "good": "melee_weapons",
         "qty": 1,
         "grade": 2
       }
@@ -1864,7 +2093,7 @@
         "min_grade": 1
       },
       {
-        "good": "plastic",
+        "good": "salvaged_plastic",
         "qty": 1,
         "min_grade": 1
       },
@@ -1927,7 +2156,7 @@
   },
   {
     "id": "coke_coal",
-    "name": "Upgrade Coal G1",
+    "name": "Upgrade Metallurgical Coal G1",
     "building_type": "coking_furnace",
     "consumes": [
       {

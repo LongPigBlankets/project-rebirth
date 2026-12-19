@@ -1,0 +1,264 @@
+{
+  "revision": "sheet_v3",
+  "objects": 25,
+  "structural_hosts": [
+    "sheet_plate",
+    "sheet_corrugated",
+    "sheet_coated",
+    "sheet_copper"
+  ],
+  "topology": "sheets lying on the ground: a beaten plate and a corrugated sheet behind, a coated sheet with a rolled hem, a copper sheet with a curled end in front",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "sheet",
+  "dimensions": {
+    "plate": {
+      "at": [
+        -0.85,
+        1.23
+      ],
+      "turn": 22.0,
+      "thick": 0.12,
+      "scale": 0.958,
+      "outline": [
+        [
+          -0.8,
+          -0.28
+        ],
+        [
+          -0.55,
+          -0.46
+        ],
+        [
+          -0.22,
+          -0.42
+        ],
+        [
+          0.04,
+          -0.5
+        ],
+        [
+          0.4,
+          -0.44
+        ],
+        [
+          0.7,
+          -0.34
+        ],
+        [
+          0.76,
+          -0.06
+        ],
+        [
+          0.66,
+          0.2
+        ],
+        [
+          0.74,
+          0.42
+        ],
+        [
+          0.4,
+          0.48
+        ],
+        [
+          0.12,
+          0.4
+        ],
+        [
+          -0.2,
+          0.48
+        ],
+        [
+          -0.56,
+          0.38
+        ],
+        [
+          -0.66,
+          0.16
+        ],
+        [
+          -0.82,
+          0.02
+        ]
+      ],
+      "dents": [
+        [
+          -0.38,
+          0.12,
+          0.17,
+          0.07,
+          12.0
+        ],
+        [
+          0.1,
+          -0.18,
+          0.16,
+          0.065,
+          -6.0
+        ],
+        [
+          0.42,
+          0.2,
+          0.15,
+          0.06,
+          10.0
+        ]
+      ]
+    },
+    "corrugated": {
+      "at": [
+        0.792,
+        1.73
+      ],
+      "turn": -19,
+      "wide": 1.21,
+      "deep": 1.68,
+      "wave": 0.22,
+      "swing": 0.035,
+      "thick": 0.022,
+      "crest": 0.44
+    },
+    "coated": {
+      "at": [
+        0.325,
+        0.515
+      ],
+      "turn": 7.0,
+      "wide": 1.81,
+      "deep": 1.08,
+      "thick": 0.026,
+      "hem": [
+        0.104,
+        264,
+        0.25
+      ],
+      "glints": [
+        [
+          [
+            -0.62,
+            0.05
+          ],
+          [
+            -0.05,
+            0.34
+          ],
+          0.05
+        ],
+        [
+          [
+            -0.55,
+            -0.16
+          ],
+          [
+            -0.2,
+            0.02
+          ],
+          0.03
+        ]
+      ]
+    },
+    "copper": {
+      "at": [
+        0.124,
+        -1.17
+      ],
+      "turn": -14,
+      "long": 1.84,
+      "wide": 1.38,
+      "thick": 0.026,
+      "curl": [
+        0.575,
+        222,
+        0.12
+      ]
+    }
+  },
+  "camera_degrees": [
+    48.00000133572169,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 3.22 x 4.78 x 1.10"
+  ],
+  "mesh_checks": {
+    "sheet_plate": {
+      "vertices": 30,
+      "faces": 17,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "sheet_corrugated": {
+      "vertices": 532,
+      "faces": 530,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "sheet_coated": {
+      "vertices": 340,
+      "faces": 338,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "sheet_copper": {
+      "vertices": 356,
+      "faces": 354,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 3.636,
+    "target": [
+      0.026,
+      0.582,
+      -0.196
+    ]
+  }
+}

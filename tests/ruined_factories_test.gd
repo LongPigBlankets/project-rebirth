@@ -2,7 +2,7 @@ extends SceneTree
 ## Run headless for gameplay or with a renderer for the live salvage sequence.
 const Factory := preload("res://scripts/factory_salvage.gd")
 const Frontier := preload("res://scripts/frontier.gd")
-const TOTALS := [2000,4000,5000,8000,16000,20000,2000,4000,8000,200,400,320]
+const TOTALS := [2000,4000,5000,8000,16000,20000,2000,4000,8000,200,400,320,110,320,830]
 const TOWERS := [Frontier.Apartment.TOWER_ID,Frontier.Apartment.GARDEN_ID]
 const SAVE := "res://test-results/factories-test.json"
 var checks := 0
@@ -484,6 +484,11 @@ func inspect(w: WorldState, id: int) -> void:
 					expect(model.get_node(equipment).visible,"Original equipment visible")
 				for mesh in canopy.get_children():
 					expect(mesh.get_aabb().end.y<view.ruin_labels[id].position.y,"Factory label clears all growth")
+			elif id>=Frontier.Grocery.ID:
+				expect(w.resources.all(func(r): return not site.area.has_point(r.cell)),"No resources buried in shop")
+				for i in site.stock.size():
+					expect(model.has_node("Bay%dB2"%i)==(level<2),"Shop shelf or fixture follows damage")
+					expect(model.has_node("Bricks%dPile3"%i)==(level==2),"Shop brick piles follow damage")
 			elif id in CHEMICALS:
 				for mesh in canopy.get_children():
 					expect(mesh.get_aabb().end.y<view.ruin_labels[id].position.y,"Label clears chemical vegetation")
@@ -520,6 +525,13 @@ func inspect(w: WorldState, id: int) -> void:
 		if level==0 and id<12: continue
 		var first: String=site.stock.keys()[0]
 		var stock: Dictionary=w.frontier[site.inventory]
+		if id==Frontier.Hypermarket.ID and level==0:
+			stock.receiving.motor=0
+			stock.receiving.compressor=0
+			publish()
+			expect(not model.get_node("Bay3B1").visible and model.get_node("Bay3A1").visible,"Dock machinery clears separately from crates")
+			stock.receiving=site.stock.receiving.duplicate()
+			publish()
 		if id==Frontier.Plant.ID and level==0:
 			var row:=model.get_node("BayBottles1") as Node3D
 			expect(row.visible and model.get_node("BayBottles3").visible,"Full bottle run")
@@ -551,7 +563,7 @@ func inspect(w: WorldState, id: int) -> void:
 		stock[first]=site.stock[first].duplicate()
 		publish()
 		expect(model.get_node("Bay0A1").visible,"Restore test stock")
-	if id<Frontier.Refinery.ID:
+	if id<Frontier.Refinery.ID or id>=Frontier.Grocery.ID:
 		var vegetation: CheckButton=panel.get_node("Overgrowth")
 		vegetation.button_pressed=false
 		for damage in [0,1,2]:
@@ -572,8 +584,8 @@ func test_foundation(site: Dictionary) -> void:
 	var piles:=Factory.available(site,f)
 	var initial:=Factory.total(piles)
 	if site.id==Frontier.Refinery.ID: expect(initial==216,"Refinery has 36 bricks per section")
-	var material: String="concrete_block" if site.id in TOWERS else "brick"
-	if site.id in TOWERS:
+	var material: String="concrete_block" if Frontier.RUINS[site.id].get("model",site.id) in TOWERS or site.id in [81,82] else "brick"
+	if Frontier.RUINS[site.id].get("model",site.id) in TOWERS:
 		expect(initial==72,"Tower foundations have 24 kg of concrete blocks per section")
 		for key in piles:
 			expect(piles[key]=={"concrete_block":24},"Concrete blocks only")
@@ -586,7 +598,7 @@ func test_foundation(site: Dictionary) -> void:
 		expect(initial==69,"Apartment foundations have 23 bricks per section")
 	var worker:=SettlerData.new()
 	worker.position=Definitions.tile_center(Factory.door(site,first))
-	if site.id in TOWERS:
+	if Frontier.RUINS[site.id].get("model",site.id) in TOWERS:
 		for banned in ["brick","rebar","concrete"]:
 			expect(not Factory.collect(site,w,{"section":first,"good":banned},worker,{}).ok,"Reject "+banned)
 	var args:={"section":first,"good":material}
@@ -619,7 +631,7 @@ func test_foundation(site: Dictionary) -> void:
 	for trip in 40:
 		if site.id in f.recovered_houses: break
 		var load_result:=Factory.collect(site,w,args,null,cart)
-		expect(load_result.ok and cart.cargo.keys()==[material],"Mixed load contains only "+material)
+		expect(load_result.ok and cart.cargo.keys()==[material],"Foundation load contains only "+material)
 		if not load_result.ok: break
 		delivered+=int(cart.cargo[material])
 		cart.cargo.clear()
@@ -645,7 +657,7 @@ func test_round_trips(id: int, kind: String) -> void:
 		w.create_map(812,false)
 		stores[id]=site.area.position+Vector2i(0,site.area.size.y+3)
 	# The tree west of the garden loading lane leaves space one tile farther west.
-	if id==Frontier.Apartment.GARDEN_ID: stores[id]+=Vector2i.LEFT
+	if id in [Frontier.Apartment.GARDEN_ID,Frontier.Grocery.ID]: stores[id]+=Vector2i.LEFT
 	var store:=w.place_building("storage",stores[id],0,true)
 	if not store:
 		expect(false,w.placement_error("storage",stores[id],0,-1,true))
@@ -657,7 +669,7 @@ func test_round_trips(id: int, kind: String) -> void:
 	w.next_id+=1
 	driver.position=Definitions.tile_center(start)
 	w.settlers.append(driver)
-	w.stock.fuels=25
+	w.stock["diesel@2"]=25
 	var expected:=w.stock.duplicate()
 	for group in site.stock.values():
 		for good in group: expected[good]+=group[good]
@@ -667,15 +679,15 @@ func test_round_trips(id: int, kind: String) -> void:
 	w.frontier[site.surveys].assign(site.stock.keys())
 	expect(not Factory.collect(site,w,args,null,cart).ok,"No remote loading")
 	expect(w.Carts.order(w,cart,Factory.dock(site,cart),true),"Route to factory")
+	var manifest:=preload("res://tests/salvage_manifest.gd").new(site.stock,kind)
 	var trips:=0
-	while Factory.total(w.frontier[site.inventory])>0 and trips<=ceili(float(TOTALS[id-10])/w.Carts.capacity(cart)):
+	while Factory.total(w.frontier[site.inventory])>0 and trips<manifest.trips:
 		if not travel(w,cart,site):
 			expect(false,"Could not park "+kind+" mode "+str(cart.mode))
 			return
 		cart.fuel_metres=1000.0 # Isolate loading from fuel errands on long runs.
-		var n:=Factory.total(w.frontier[site.inventory])
 		var result:=Factory.collect(site,w,args,null,cart)
-		expect(result.ok and result.amount==mini(n,w.Carts.capacity(cart)),"Load fits")
+		expect(result.ok and manifest.accept(cart.cargo,result.amount),"Full or final load of one good")
 		if not result.ok: return
 		expect(not Factory.collect(site,w,args,null,cart).ok,"No double load")
 		cart.mode="unload"
@@ -685,7 +697,7 @@ func test_round_trips(id: int, kind: String) -> void:
 			return
 		trips+=1
 		expect(w.Carts.count(cart)==0,"Reaches storage and empties")
-	expect(trips==ceili(float(TOTALS[id-10])/w.Carts.capacity(cart)) and trips>=(1 if id==Frontier.Apartment.ID or id in TOWERS else 2),"Trip count")
+	expect(trips==manifest.trips and trips>=(1 if id>=Frontier.Apartment.ID else 2),"Trip count")
 	for group in site.stock.values():
 		for good in group:
 			expect(w.stock[good]==expected[good],"Conserved "+good)
@@ -693,7 +705,7 @@ func test_round_trips(id: int, kind: String) -> void:
 
 func surveys_and_saves(w: WorldState) -> void:
 	var s:=w.settlers[2]
-	for id in range(12,Frontier.RUINS.size()):
+	for id in range(12,Frontier.VALLEY_RUINS.size()):
 		var site: Dictionary=Frontier.FACTORIES[id]
 		for key in site.stock:
 			expect(w.frontier.recover_ruin(w,s,id,key),"Start survey "+key)
@@ -714,6 +726,8 @@ func surveys_and_saves(w: WorldState) -> void:
 	expect(app._command("ruin_overgrowth",{"ruin":Frontier.Refinery.ID,"enabled":false}).ok,"Disable refinery foliage")
 	for id in range(Frontier.Shop.ID,Frontier.Refinery.ID):
 		expect(app._command("ruin_overgrowth",{"ruin":id,"enabled":id%2==0}).ok,"Set factory vegetation")
+	for id in [Frontier.Grocery.ID, Frontier.Supermarket.ID, Frontier.Hypermarket.ID]:
+		expect(app._command("ruin_overgrowth",{"ruin":id,"enabled":false}).ok,"Disable shop vegetation")
 	expect(w.save_to(SAVE)==OK,"Save")
 	var restored:=WorldState.load_from(SAVE)
 	expect(restored!=null,"Reload")
@@ -726,11 +740,17 @@ func surveys_and_saves(w: WorldState) -> void:
 		expect(restored.frontier.ruin_overgrowth.get(str(Frontier.Apartment.ID),true)==false,"Vegetation setting persists")
 		expect(not restored.frontier.ruin_overgrowth.get(str(Frontier.Apartment.TOWER_ID),true),"Tower setting persists")
 		expect(restored.frontier.ruin_overgrowth.get(str(Frontier.Apartment.GARDEN_ID),true),"Garden setting independent")
-		for id in range(12,Frontier.RUINS.size()):
+		for id in range(12,Frontier.VALLEY_RUINS.size()):
 			var site: Dictionary=Frontier.FACTORIES[id]
 			expect(Factory.total(restored.frontier[site.inventory])==TOTALS[id-10]-17,"Partial recovery")
 			expect(restored.frontier[site.surveys].size()==site.stock.size(),"Retain surveys")
 			expect(restored.frontier.factory_damage.get(str(id),0)==id%3,"Damage retained")
+		for id in [Frontier.Grocery.ID, Frontier.Supermarket.ID, Frontier.Hypermarket.ID]:
+			expect(not restored.frontier.ruin_overgrowth.get(str(id),true),"Shop vegetation setting persists")
+			restored.settlers[0].position=Frontier.ruin_center(id)
+			restored.frontier.preserve_occupied_sites(restored,Frontier.Grocery.ID)
+			expect(id in restored.frontier.omitted_houses,"Occupied shop plot excluded on upgrade")
+			restored.frontier.omitted_houses.clear()
 		for tower_id in TOWERS:
 			restored.settlers[0].position=Frontier.ruin_center(tower_id)
 			restored.frontier.preserve_occupied_sites(restored,Frontier.Apartment.TOWER_ID)
@@ -806,7 +826,7 @@ func run() -> void:
 		push_error("Expected --factory followed by an ID from 10 to 14")
 		quit(1)
 		return
-	for id in Frontier.FACTORIES:
+	for id in Frontier.VALLEY_FACTORIES:
 		if camera and target>=0 and id!=int(args[target+1]): continue
 		if camera and "--chemicals" in OS.get_cmdline_user_args() and id not in [Frontier.ChemicalStore.ID,Frontier.SolventPlant.ID,Frontier.TankFarm.ID]: continue
 		if camera and "--towers" in OS.get_cmdline_user_args() and id not in TOWERS: continue
@@ -818,7 +838,7 @@ func run() -> void:
 		for site in Frontier.FACTORIES.values(): test_foundation(site)
 		test_refinery_migration()
 		surveys_and_saves(w)
-		for id in range(12,Frontier.RUINS.size()):
+		for id in range(12,Frontier.VALLEY_RUINS.size()):
 			test_round_trips(id,"lorry")
 			if w.Carts.capacity({"vehicle_kind":"pickup"})!=w.Carts.capacity({"vehicle_kind":"lorry"}):
 				test_round_trips(id,"pickup")

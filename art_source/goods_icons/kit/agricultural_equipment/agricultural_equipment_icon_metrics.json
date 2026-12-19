@@ -1,0 +1,92 @@
+{
+  "revision": "agricultural_equipment_v2",
+  "objects": 193,
+  "structural_hosts": [
+    "bonnet",
+    "cab",
+    "canopy"
+  ],
+  "topology": "Green tractor, flared feed hopper and bent discharge chute",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.002,
+    "spacing_fraction": 0.013,
+    "strength": 0.25,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          13
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "agricultural_equipment",
+  "camera_degrees": [
+    78.49999933854936,
+    0.0,
+    48.9999990868195
+  ],
+  "validation": [
+    "bbox world 1.18 x 2.87 x 1.27"
+  ],
+  "mesh_checks": {
+    "bonnet": {
+      "vertices": 140,
+      "faces": 114,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "cab": {
+      "vertices": 84,
+      "faces": 58,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "canopy": {
+      "vertices": 112,
+      "faces": 86,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.864,
+    "target": [
+      0.115,
+      0.247,
+      0.587
+    ]
+  }
+}

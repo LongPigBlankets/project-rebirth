@@ -32,7 +32,7 @@ func _ready() -> void:
 	output.editable=false
 	output.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	output.wrap_mode=TextEdit.LINE_WRAPPING_BOUNDARY
-	output.text="Game cheats only; no shell access.\nType help for commands. Examples: unlock all · add hematite · add wood 5 · spawn settler 10\nadd <good ID or name> [quantity] spawns a pickup pile by the tent (bridge fallback).\nspawn settler [count] adds settlers nearby; default 1, maximum 100.\nspawn lorry places a driveable flatbed on clear ground near camp.\nspawn enemies [count] adds unarmed attackers at the map edge; default 1, maximum 100.\nsteel mill builds a roofed steel mill on clear ground (needs Steelmaking).\nHeat and Carbon stay inside connected buildings.\nThe simulation pauses while this terminal is open.\n"
+	output.text="Game cheats only; no shell access.\nType help for commands. Examples: unlock all · add hematite · add wood 5 · spawn settler 10\nadd <good ID or name> [quantity] spawns a pickup pile by the tent (bridge fallback).\nspawn settler [count] adds settlers nearby; default 1, maximum 100.\nspawn lorry places a driveable flatbed on clear ground near camp.\nspawn crane places a G3 tower crane on level ground near camp.\nspawn enemies [count] adds unarmed attackers at the map edge; default 1, maximum 100.\nsteel mill builds a roofed steel mill on clear ground (needs Steelmaking).\nHeat and Carbon stay inside connected buildings.\nThe simulation pauses while this terminal is open.\n"
 	column.add_child(output)
 	command.placeholder_text="Enter cheat command…"
 	command.text_submitted.connect(func(text: String) -> void:

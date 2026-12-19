@@ -6,7 +6,7 @@ from dedupe_textures import read_glb, externalise, write_glb
 
 
 def export(project, output, name, family, model, builder, bounds, wood=False, lamps=True, modern=False,
-           parts=(), markers=(), finish_uv_metres=(1.65,2.45), lamp_color=None, wall_map=None, tint_all=False, metal=False, growth=(), surfaces=None):
+           parts=(), markers=(), finish_uv_metres=(1.65,2.45), lamp_color=None, wall_map=None, tint_all=False, metal=False, growth=(), surfaces=None, glass=False, mesh_finish=None):
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
     mats, paths = {}, {}
@@ -14,6 +14,8 @@ def export(project, output, name, family, model, builder, bounds, wood=False, la
             ('wood','storage/timber_storage_Storage_Timber_Color.png'), (LAMP,None)]
     if metal:
         maps.append(('metal', maps[0][1]))
+    if glass:
+        maps.append(('glass', maps[0][1]))
     if growth:
         # Reuse the same 4 x 4 spray atlas as the map trees.
         maps.extend([('leaves','../trees/leaf_atlas_color.png'),('grass','../terrain/grass_color.png')])
@@ -32,6 +34,11 @@ def export(project, output, name, family, model, builder, bounds, wood=False, la
         if key=="metal":
             inputs['Metallic'].default_value=.58
             inputs['Roughness'].default_value=.32
+        if key=="glass":
+            inputs['Alpha'].default_value=.18
+            inputs['Roughness'].default_value=.14
+            mat.surface_render_method='BLENDED'
+            mat.use_backface_culling=False
         file=None
         if path:
             tex=tree.nodes.new("ShaderNodeTexImage")
@@ -83,6 +90,7 @@ def export(project, output, name, family, model, builder, bounds, wood=False, la
             surfaces.prepare(label,level,mesh)
         for poly,c in zip(mesh.polygons,m.finishes):
             key="wall" if c.startswith("wall_") else "wood" if c.startswith("wood_") else LAMP if c==LAMP else "finish"
+            if glass and c.startswith("glass_"): key="glass"
             if metal and c.startswith("metal_"): key="metal"
             if c.startswith('grass_'): key='grass'
             if c.startswith('leaf_'):
@@ -115,6 +123,8 @@ def export(project, output, name, family, model, builder, bounds, wood=False, la
                     tint.data[loop].color=(*rgb_shade,1)
                     continue
                 tint.data[loop].color=(*(v*shade for v in rgb),1)
+        if mesh_finish:
+            mesh_finish(m,mesh,uv)
         obj=bpy.data.objects.new(mesh.name,mesh)
         bpy.context.collection.objects.link(obj)
         obj.select_set(True)

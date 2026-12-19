@@ -1,0 +1,78 @@
+{
+  "revision": "molten_steel_v2",
+  "objects": 31,
+  "structural_hosts": [
+    "turned"
+  ],
+  "topology": "Foundry ladle with molten steel",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "molten_steel",
+  "camera_degrees": [
+    57.99999933726732,
+    0.0,
+    15.999999876058132
+  ],
+  "validation": [
+    "bbox world 1.13 x 0.98 x 1.10"
+  ],
+  "mesh_checks": {
+    "turned": {
+      "vertices": 450,
+      "faces": 512,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.272,
+    "target": [
+      0.015,
+      -0.053,
+      0.492
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "revision": "fertiliser_v1",
+  "objects": 2,
+  "structural_hosts": [
+    "rb_fert_body_0",
+    "rb_fert_top_0"
+  ],
+  "topology": "an open green sack of fertiliser, its top rolled down into a cream cuff round the powder, a cream leaf printed on its front",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "group",
+  "dimensions": {
+    "part": {
+      "traced_from": "fertiliser.png, by colour",
+      "seated": [
+        0.0,
+        -2.716,
+        0.988
+      ]
+    }
+  },
+  "camera_degrees": [
+    69.99999967119774,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 2.12 x 1.73 x 1.71"
+  ],
+  "mesh_checks": {
+    "rb_fert_body_0": {
+      "vertices": 9882,
+      "faces": 19674,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_fert_top_0": {
+      "vertices": 6160,
+      "faces": 12242,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.374,
+    "target": [
+      0.0,
+      0.384,
+      0.9
+    ]
+  }
+}

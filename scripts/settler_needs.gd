@@ -33,6 +33,7 @@ static func equip_water(world,s: SettlerData) -> bool:
 static func interrupt(world,s: SettlerData, task: String) -> void:
 	if s.need_task in world.support.TASKS and task!=s.need_task: world.support.cancel(world,s)
 	s.driving=false
+	s.pushing=false
 	if task!="sleep" or s.need_task!="sleep": s.scheduled_wake_at=-1.0
 	if s.need_task.is_empty():
 		s.suspended_task={"job":s.job,"workplace":s.workplace_id,"rest":s.resting_building_id,"preferred":s.preferred_resource_id,"resource":s.resource_id,"auto":s.auto_task,"manual":s.manual_wait,"loose":s.loose_target,"progress":s.task_progress}
@@ -224,12 +225,12 @@ static func service(world,s: SettlerData) -> void:
 			if world.Inventory.equip(world,s):
 				if world.needs_enabled: equip_water(world,s)
 				resume(world,s)
-			else: s.activity="Waiting for a Basic Tool"
+			else: s.activity="Waiting for a Tool"
 		"food":
 			var foods:=[]
 			for good in Definitions.GOODS:
 				if "food" in Definitions.GOODS[good].tags: foods.append(good)
-			foods.sort_custom(func(a,b): return str(a).begins_with("cooked_") and not str(b).begins_with("cooked_"))
+			foods.sort_custom(func(a,b): return a in Definitions.PREPARED_FOODS and b not in Definitions.PREPARED_FOODS)
 			for good in foods:
 				if DataSchema.number(world.stock.get(good))>=1:
 					world.stock[good]-=1

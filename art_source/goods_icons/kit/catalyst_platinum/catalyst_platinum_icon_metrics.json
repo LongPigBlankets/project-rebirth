@@ -1,0 +1,125 @@
+{
+  "revision": "catalyst_platinum_v2",
+  "objects": 27,
+  "structural_hosts": [
+    "process arrow",
+    "process arrow.001",
+    "cast sample",
+    "cast sample.001",
+    "cast sample.002",
+    "cast sample.003",
+    "cast sample.004"
+  ],
+  "topology": "Three satin platinum plates above two splayed blanks",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0023,
+    "spacing_fraction": 0.011,
+    "strength": 0.29,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "catalyst_platinum",
+  "camera_degrees": [
+    90.00000250447816,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 2.00 x 1.63 x 1.98"
+  ],
+  "mesh_checks": {
+    "process arrow": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "process arrow.001": {
+      "vertices": 14,
+      "faces": 9,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "cast sample": {
+      "vertices": 72,
+      "faces": 74,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "cast sample.001": {
+      "vertices": 60,
+      "faces": 62,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "cast sample.002": {
+      "vertices": 48,
+      "faces": 50,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "cast sample.003": {
+      "vertices": 48,
+      "faces": 50,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "cast sample.004": {
+      "vertices": 48,
+      "faces": 50,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.24,
+    "target": [
+      0.0,
+      -0.303,
+      0.99
+    ]
+  }
+}

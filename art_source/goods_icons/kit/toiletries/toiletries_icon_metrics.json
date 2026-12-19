@@ -1,0 +1,131 @@
+{
+  "revision": "toiletries_v2",
+  "objects": 23,
+  "structural_hosts": [
+    "rb_toil_bottle",
+    "rb_toil_cap",
+    "rb_toil_soap",
+    "rb_toil_tube",
+    "rb_toil_crimp",
+    "rb_toil_tube_cap"
+  ],
+  "topology": "a teal shampoo bottle with a flip-top cap, a bar of soap leaning on it and a red tube of toothpaste in front",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "front",
+  "dimensions": {
+    "part": {
+      "tube_slid_back": 55.2,
+      "tube_turn": 40.0,
+      "tube_leans_on": [
+        "bottle"
+      ],
+      "soap_at": [
+        -151.0,
+        -56.0,
+        60.3
+      ]
+    }
+  },
+  "camera_degrees": [
+    79.99999767274336,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.75 x 1.52 x 1.52"
+  ],
+  "mesh_checks": {
+    "rb_toil_bottle": {
+      "vertices": 1440,
+      "faces": 1346,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_toil_cap": {
+      "vertices": 1282,
+      "faces": 1440,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_toil_soap": {
+      "vertices": 4514,
+      "faces": 4608,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_toil_tube": {
+      "vertices": 3968,
+      "faces": 3906,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_toil_crimp": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rb_toil_tube_cap": {
+      "vertices": 128,
+      "faces": 66,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.962,
+    "target": [
+      -0.413,
+      -0.345,
+      0.74
+    ]
+  }
+}

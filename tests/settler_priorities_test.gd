@@ -20,7 +20,7 @@ func _init() -> void:
 	DirAccess.make_dir_recursive_absolute("res://test-results")
 	var world := WorldState.new()
 	world.create_map()
-	var west := {"wood":0,"wild_game":0,"mushrooms":0,"berries":0}
+	var west := {"wood":0,"meat":0,"mushrooms":0,"berries":0}
 	var fish: Array = []
 	for r in world.resources:
 		if r.cell.x<18 and west.has(r.good): west[r.good]+=1
@@ -30,7 +30,7 @@ func _init() -> void:
 			for offset in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
 				if world.walkable(r.cell+offset) and not world.navigation.get_id_path(Definitions.world_tile(world.settlers[0].position),r.cell+offset).is_empty(): reachable=true
 			expect(reachable,"Far-bank food site reachable through bridge and forest trails")
-	expect(west.wood>150 and west.wild_game==3 and west.mushrooms==2 and west.berries==3,"Dense west-bank forest and exact extra food sites")
+	expect(west.wood>150 and west.meat==3 and west.mushrooms==2 and west.berries==3,"Dense west-bank forest and exact extra food sites")
 	# One pond site; river fishing on the floodplain river and at each western cove.
 	var pond:=fish.filter(func(site): return site.site_type=="pond")
 	var river:=fish.filter(func(site): return site.site_type=="river")
@@ -55,14 +55,14 @@ func _init() -> void:
 	world.drop_goods("wood",3,Vector2i(12,10))
 	expect(world.assign_pickup(s,0),"Manual loose-goods pickup accepts reachable wood")
 	world.advance(300)
-	expect(s.carried_amount==3 and world.ground_goods[0].quantity==0 and s.manual_wait and s.path.is_empty(),"Manual pickup transfers exactly three then waits")
+	expect(s.carried_amount==2 and world.ground_goods[0].quantity==1 and s.manual_wait and s.path.is_empty(),"Manual pickup transfers exactly two then waits")
 	var position:=s.position
-	world.place_building("storage",Vector2i(15,10),0)
+	world.place_building("storage",Vector2i(15,10),0,true)
 	world.advance(600)
-	expect(s.position==position and s.carried_amount==3,"Idle hauling cannot override manual wait")
+	expect(s.position==position and s.carried_amount==2,"Idle hauling cannot override manual wait")
 	world.save_to("res://test-results/manual-pickup.json")
 	var loaded:=WorldState.load_from("res://test-results/manual-pickup.json")
-	expect(loaded.settlers[0].manual_wait and loaded.settlers[0].carried_amount==3,"Manual hold survives save/load")
+	expect(loaded.settlers[0].manual_wait and loaded.settlers[0].carried_amount==2,"Manual hold survives save/load")
 	world.assign(s,"Idle")
 	world.advance(1200)
 	expect(s.carried_amount==0 and world.stock.wood==15,"Released idle settler brings carried goods to storage")
@@ -80,12 +80,12 @@ func _init() -> void:
 	world.research.record("wood",20)
 	world.research.record("coal",10)
 	world.research.record("clay",10)
-	var oven:=world.place_building("oven",Vector2i(15,10),0)
+	var oven:=world.place_building("improvised_kitchen",Vector2i(15,10),0,true)
 	world.stock.mushrooms=3
 	world.advance(8*Definitions.SECONDS_PER_HOUR+1200)
 	expect(world.stock.cooked_mushrooms==3 and s.workplace_id==-1,"Idle cook runs available recipe then releases oven: %s / %s / %s"%[world.stock.cooked_mushrooms,s.to_dict(),oven.status if oven else "no oven"])
-	var fire:=world.place_building("campfire",Vector2i(10,15),0)
-	world.place_building("tent",Vector2i(20,20),0)
+	var fire:=world.place_building("campfire",Vector2i(10,15),0,true)
+	world.place_building("tent",Vector2i(20,20),0,true)
 	s.health_components.warmth=0
 	world.advance(1200)
 	expect(s.auto_task=="fire" and s.position.distance_to(fire.world_position())<=5,"Cold idle settler stays within campfire warmth radius")
@@ -112,7 +112,7 @@ func _init() -> void:
 	expect(a.position.distance_to(b.position)>=0.999,"Pre-existing stacked positions are separated safely")
 	world=WorldState.new()
 	world.needs_enabled=false
-	world.place_building("storage",Vector2i(20,20),0)
+	world.place_building("storage",Vector2i(20,20),0,true)
 	world.drop_goods("wood",3,Vector2i(10,10))
 	a=person(world,Vector3(19,0,21))
 	b=person(world,Vector3(23,0,21))
@@ -122,7 +122,7 @@ func _init() -> void:
 	expect(a.carried_amount+b.carried_amount==3 and world.ground_goods[0].quantity==0,"Competing manual pickups cannot duplicate or overdraw stock")
 	world=WorldState.new()
 	world.needs_enabled=false
-	var crowd_fire:=world.place_building("campfire",Vector2i(15,15),0)
+	var crowd_fire:=world.place_building("campfire",Vector2i(15,15),0,true)
 	for i in range(20):
 		var resident:=person(world,Vector3(10+i%5*2,0,10+i/5*2))
 		resident.health_components.warmth=0

@@ -31,11 +31,11 @@ static func populate(world) -> void:
 		if Rect2i(66,47,11,11).has_point(tile): continue # Excavation and its work apron.
 		world._add_resource("wood", tile, rng.randi_range(12, 25))
 	world.caches.append(DataSchema.normalize("cache",{"id":"northwest_tools","location":[2,2],"discovered":false,"discovery_condition":{"skill":"exploration","radius":10},"contents":[{"good":"broken_tools","qty":20}]}))
-	for record in [["coal", 38, 29, 250], ["scrap", 65, 44, 180], ["broken_glass", 62, 35, 120], ["clay", 34, 48, 300], ["berries", 41, 61, 80], ["berries", 58, 59, 80], ["mushrooms", 58, 30, 70], ["fish", 63, 67, 200], ["wild_game", 79, 40, 30]]:
+	for record in [["coal", 38, 29, 250], ["scrap", 65, 44, 180], ["broken_glass", 62, 35, 120], ["clay", 34, 48, 300], ["berries", 41, 61, 80], ["berries", 58, 59, 80], ["mushrooms", 58, 30, 70], ["fish", 63, 67, 200], ["meat", 79, 40, 30]]:
 		world._add_resource(str(record[0]), Vector2i(record[1], record[2]), int(record[3]))
 	# Place named sites first so woodland cannot overwrite them. The west bank is
 	# across the starting bridge; leave its approach and a connected trail lattice.
-	for record in [["wild_game",8,28,30],["wild_game",12,62,30],["wild_game",7,78,30],["mushrooms",12,37,70],["mushrooms",8,69,70],["berries",10,21,80],["berries",14,56,80],["berries",11,83,80]]:
+	for record in [["meat",8,28,30],["meat",12,62,30],["meat",7,78,30],["mushrooms",12,37,70],["mushrooms",8,69,70],["berries",10,21,80],["berries",14,56,80],["berries",11,83,80]]:
 		world._add_resource(record[0],Vector2i(record[1],record[2]),record[3])
 	world._add_resource("fish",Vector2i(20,48),300)
 	var fishing: Dictionary = world.resources[-1]
@@ -66,6 +66,10 @@ static func populate(world) -> void:
 	var refinery = world.Frontier.Refinery
 	if refinery.ID not in world.frontier.omitted_houses and not refinery.clear_site(world):
 		world.frontier.omitted_houses.append(refinery.ID)
+	for site in world.Frontier.FACTORIES.values():
+		if site.has("woodland") and site.id not in world.frontier.omitted_houses:
+			if not world.Frontier.Factory.clear_trees(world,site.area,site.woodland,site.lane.grow(1)):
+				world.frontier.omitted_houses.append(site.id)
 	world.terrain_heights=world.Elevation.generate(world)
 
 ## Where the widened river covers a woodland spot, its tree takes the nearest free spot

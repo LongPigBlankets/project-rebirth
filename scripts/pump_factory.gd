@@ -14,7 +14,14 @@ static func paint_material() -> ShaderMaterial:
 	paint.set_shader_parameter("timber_roughness",preload("res://assets/buildings/storage/timber_storage_Storage_Timber_Roughness.png"))
 	return paint
 static func create() -> Node3D:
-	var pump:Node3D=MODEL.instantiate(); pump.name="DetailedWaterPump"; configure(pump); return pump
+	var pump:Node3D=MODEL.instantiate()
+	pump.name="DetailedWaterPump"
+	configure(pump)
+	var outlet:=Marker3D.new()
+	outlet.name="Port_water_out"
+	outlet.position=Vector3(2,.35,1)
+	pump.add_child(outlet)
+	return pump
 static func configure(node:Node) -> void:
 	if node is MeshInstance3D:
 		for i in range(node.mesh.get_surface_count()):

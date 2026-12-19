@@ -3,7 +3,7 @@ const BridgeLayout = preload("res://scripts/bridge_layout.gd")
 ## How tall each kind of building stands (metres): the height of the collider that picks
 ## it (world_view.gd), and what a hall's roof must clear (enclosures.gd).
 static func of(kind: String, furnace_layout: int = 2) -> float:
-	if kind in Definitions.TRAPS or Definitions.visitor_slots(kind)>0 or kind in Definitions.MEDICAL_STATIONS or kind in Definitions.WATCHTOWERS: return Definitions.BUILDING_TYPES[kind].hit_height
+	if kind in Definitions.GARDENS or kind in Definitions.WATER_PIPES or kind in Definitions.TRAPS or Definitions.visitor_slots(kind)>0 or kind in Definitions.MEDICAL_STATIONS or kind in Definitions.WATCHTOWERS: return Definitions.BUILDING_TYPES[kind].hit_height
 	if Definitions.ARMOURY_HEIGHTS.has(kind): return Definitions.ARMOURY_HEIGHTS[kind]
 	if Definitions.FORTIFICATION_HEIGHTS.has(kind): return Definitions.FORTIFICATION_HEIGHTS[kind]
 	var height: float = 0.3 if BridgeLayout.supports(kind) else 4.3 if kind == "tent" else 9.0 if kind=="furnace" and furnace_layout!=1 else 8.0 if kind in ["exhaust_tower","furnace"] else 12.0 if kind == "exhaust_chimneys" else 4.0

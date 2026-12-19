@@ -23,6 +23,7 @@ const WaterLook=preload("res://scripts/water_look.gd")
 var water_lighting_revision:int=-1
 var selected_access_building:int=-1
 const MapLayer = preload("res://scenes/map_layer.tscn")
+const CargoVisual = preload("res://scripts/cargo_visual.gd")
 const TreeFactory = preload("res://scripts/tree_factory.gd")
 const CanopyMap = preload("res://scripts/canopy_map.gd")
 const CloudShade = preload("res://scripts/cloud_shade.gd")
@@ -33,6 +34,7 @@ var rain_view: Node3D
 var canopy: CanopyMap
 const BridgeView = preload("res://scripts/bridge_view.gd")
 const BridgeLayout = preload("res://scripts/bridge_layout.gd")
+const GardenView = preload("res://scripts/garden_view.gd")
 const IndustrialView = preload("res://scripts/industrial_view.gd")
 const TentFactory = preload("res://scripts/tent_factory.gd")
 const StorageFactory = preload("res://scripts/storage_factory.gd")
@@ -205,73 +207,33 @@ func _add_person(s) -> void:
 func _is_food(good: String) -> bool:
 	return Definitions.GOODS.has(good) and "food" in DataSchema.array(Definitions.GOODS[good].get("tags"))
 
-func _goods_visual(parent: Node3D, good: String, amount: int, scale_factor: float = 1.0) -> void:
-	if good == "wood":
-		for i in range(mini(3, amount)):
-			var log = cylinder(parent, 0.09 * scale_factor, 0.62 * scale_factor, Vector3(0, i * 0.15, 0), Color("714a2d"))
-			log.rotation.z = PI * 0.5
-	elif _is_food(good):
-		for i in range(5):
-			var x = (i % 3 - 1) * 0.15 * scale_factor
-			var y = (0.12 if i < 3 else 0.3) * scale_factor
-			var z = (0.06 if i % 2 == 0 else -0.06) * scale_factor
-			sphere(parent, 0.11 * scale_factor, Vector3(x, y, z), Color("b9473f"))
-	elif good == "water":
-		cylinder(parent, 0.27 * scale_factor, 0.45 * scale_factor, Vector3(0, 0.23 * scale_factor, 0), Color("765136"))
-		cylinder(parent, 0.225 * scale_factor, 0.025 * scale_factor, Vector3(0, 0.465 * scale_factor, 0), Color("49c9d6"))
-		var rim = TorusMesh.new()
-		rim.inner_radius = 0.22 * scale_factor
-		rim.outer_radius = 0.29 * scale_factor
-		rim.rings = 8
-		rim.ring_segments = 4
-		var rim_instance = MeshInstance3D.new()
-		rim_instance.mesh = rim
-		rim_instance.material_override = material(Color("765136"))
-		rim_instance.position.y = 0.48 * scale_factor
-		parent.add_child(rim_instance)
-	elif good == "hematite":
-		# Distinct rust-red, angular ore rather than the fallback cargo box.
-		for i in range(mini(amount,5)):
-			var ore=box(parent,Vector3(0.36,0.30,0.29)*scale_factor,Vector3((i%3-1)*0.27,0.17+(i/3)*0.22,(i%2)*0.18)*scale_factor,Color("854337").lightened(i*0.045))
-			ore.rotation=Vector3(0.15*i,0.7*i,0.2)
-			box(ore,Vector3(0.19,0.035,0.14)*scale_factor,Vector3(0,0.15,0)*scale_factor,Color("454440"))
-	elif good in ["coal", "clay"]:
-		for i in range(mini(amount, 3)):
-			sphere(parent, 0.14 * scale_factor, Vector3((i - 1) * 0.2, 0.15, 0) * scale_factor, Color("393936") if good == "coal" else Color("b99165"))
-	elif good == "wild_game":
-		box(parent, Vector3(0.55, 0.25, 0.3) * scale_factor, Vector3(0, 0.18, 0), Color("8c5140"))
-	elif good in ["broken_weapons","weapons"]:
-		for i in range(mini(amount,4)):
-			var p:=Vector3((i-1.5)*0.2,0.12,0)*scale_factor
-			box(parent,Vector3(0.08,0.07,0.8)*scale_factor,p,Color("ad9d79"))
-			box(parent,Vector3(0.13,0.08,0.45)*scale_factor,p+Vector3(0,0,0.12)*scale_factor,Color("9f7660") if good=="broken_weapons" else Color("bac8c8"))
-	elif good=="copper_plates":
-		for i in range(mini(amount,4)): box(parent,Vector3(.75,.065,.52)*scale_factor,Vector3(0,.08+i*.085,0)*scale_factor,Color("b87b51"))
-	elif good in ["steel","iron_parts","steel_parts"]:
-		for i in range(mini(amount,3)): box(parent,Vector3(0.65,0.16,0.24)*scale_factor,Vector3(0,0.15+i*0.17,0)*scale_factor,Color("8fabae") if good!="iron_parts" else Color("8c9390"))
-	elif good in ["broken_tools","basic_tools"]:
-		if amount>3:
-			box(parent,Vector3(0.9,0.4,0.7)*scale_factor,Vector3(0,0.2,0),Color("755035"))
-		for i in range(mini(amount,3)):
-			var anchor=Vector3((i-1)*0.25,0.45 if amount>3 else 0.12,0)*scale_factor
-			box(parent,Vector3(0.07,0.07,0.5)*scale_factor,anchor,Color("765136"))
-			box(parent,Vector3(0.24,0.12,0.12)*scale_factor,anchor+Vector3(0,0,0.2)*scale_factor,Color("87654e") if good=="broken_tools" else Color("9ca5a8"))
-	elif good in ["bottles","bottled_water"]:
-		cylinder(parent,0.16*scale_factor,0.4*scale_factor,Vector3(0,0.22,0)*scale_factor,Color("49a8b2") if good=="bottled_water" else Color("a1c0b6"))
-		cylinder(parent,0.07*scale_factor,0.15*scale_factor,Vector3(0,0.49,0)*scale_factor,Color("a1c0b6"))
+func _goods_visual(parent: Node3D, good: String, amount: int, scale_factor: float = 1.0, grade: int = 1) -> void:
+	if CargoVisual.supports(good) or good in CargoVisual.STANDALONE:
+		CargoVisual.pile(parent,good,amount,grade)
 	else:
 		box(parent,Vector3(0.4,0.2,0.3)*scale_factor,Vector3(0,0.1,0),Color("899d97"))
 
 func _update_carried_goods(node: Node3D, s) -> void:
 	var visual: Node3D = node.get_node("CarryVisual")
-	var signature = "%s:%d" % [s.carried_good, s.carried_amount]
+	var amount: int = s.carried_amount if s.cargo_capacity()>0 and not s.pushing else 0
+	var signature = "%s:%d:%d" % [s.carried_good, s.carried_grade, amount]
 	if visual.get_meta("signature", "") == signature: return
 	visual.set_meta("signature", signature)
 	for child in visual.get_children():
 		visual.remove_child(child)
 		child.queue_free()
-	visual.visible = s.carried_amount > 0 and s.cargo_capacity()>0
-	if visual.visible: _goods_visual(visual, s.carried_good, s.carried_amount, 0.8)
+	visual.visible = amount > 0
+	if not visual.visible: return
+	visual.position.y = 1.18 if s.carried_good in CargoVisual.MODELS else 0.85
+	if CargoVisual.supports(s.carried_good):
+		var item := CargoVisual.create(s.carried_good,s.carried_grade)
+		if s.carried_good in CargoVisual.MODELS: item.rotation.y = PI
+		if s.carried_good == "scrap": item.rotation.y -= PI/4
+		if s.carried_good == "printed_circuit_board":
+			CargoVisual.Electrical.stack_boards(item.get_child(0),amount)
+		visual.add_child(item)
+	else:
+		_goods_visual(visual, s.carried_good, amount, 0.8)
 
 func _add_ground_goods(pile: Dictionary) -> void:
 	var node = Node3D.new()
@@ -280,14 +242,28 @@ func _add_ground_goods(pile: Dictionary) -> void:
 	node.position = Definitions.tile_center(pile.cell) + Vector3(0, 0.05, 0)
 	node.position.y+=state.walking_surface_height(node.position)
 	add_child(node)
-	_goods_visual(node, pile.good, int(pile.quantity), 1.35)
-	_collider(node,Vector3(1.4,0.9,1.4),Vector3(0,0.45,0),"ground_good",pile.id)
+	_goods_visual(node, pile.good, int(pile.quantity), 1.35, int(pile.get("grade",1)))
+	var grade:=int(pile.get("grade",1))
+	var crane: bool = pile.good=="construction_equipment" and grade==3
+	if crane:
+		_collider(node,Vector3(6,1.2,6),Vector3(0,.6,0),"ground_good",pile.id)
+		_collider(node,Vector3(2.8,43,2.8),Vector3(0,22.7,0),"ground_good",pile.id)
+	else:
+		_collider(node,Vector3(1.4,0.9,1.4),Vector3(0,0.45,0),"ground_good",pile.id)
 	var label = Label3D.new()
-	label.text = "%s G%d × %d" % [Definitions.GOODS[pile.good].name,int(pile.get("grade",1)),int(pile.quantity)]
-	label.position.y = 1.2
+	var title:String = Definitions.grade_name("diesel",1) if pile.good=="diesel" and grade==1 else Definitions.GOODS[pile.good].name
+	label.text = "%s G%d × %d" % [title,grade,int(pile.quantity)]
+	label.position = Vector3(0,2.4,2.6) if crane else Vector3(0,1.2,0)
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.font_size = 24
 	label.pixel_size = 0.022
+	if CargoVisual.supports(pile.good):
+		label.text="%s\nG%d × %d"%[title,grade,int(pile.quantity)]
+		label.pixel_size=0.008
+		label.position.y=0.42
+		if pile.good in CargoVisual.BOXED and pile.good not in CargoVisual.MODELS and pile.quantity>2*CargoVisual.Textiles.PACK.get(pile.good,CargoVisual.PILE_UNITS):
+			label.position.y *= 2
+		label.offset.y=72
 	label.modulate = Color("fff0cc")
 	node.add_child(label)
 	ground_good_nodes[pile.id] = node
@@ -365,6 +341,8 @@ func _resource_visual(r: Dictionary) -> Node3D:
 	if r.good == "wood":
 		var site:=TreeFactory.site(state,r)
 		var tree = TreeFactory.create(int(r.id),site.x,site.y)
+		if r.cell.y>=100:
+			tree.scale*=.53+.07*(int(r.id)%3)
 		node.add_child(tree)
 		# Picking follows actual branches/leaves, not an invisible box hiding neighbours.
 		var body = StaticBody3D.new()
@@ -374,10 +352,18 @@ func _resource_visual(r: Dictionary) -> Node3D:
 		shape.shape = TreeFactory.collision_for(tree.mesh)
 		body.add_child(shape)
 		tree.add_child(body)
+	elif r.good == "vegetables":
+		# Reuse the existing raised bed and plants from StreetView.
+		for id in range(state.Frontier.District.FIRST_HOME,state.Frontier.District.FIRST_HOME+state.Frontier.District.HOMES.size()):
+			var plot: Rect2i = state.Frontier.RUINS[id].area
+			if state.Frontier.District.garden_cell(plot)!=r.cell: continue
+			var centre := Vector3(-1 if plot.size.x%2==0 else 0, .42, -1)
+			_collider(node, Vector3(plot.size.x*1.36,.85,1.6), centre, "resource", r.id)
+			break
 	elif _is_food(r.good):
 		_goods_visual(node, r.good, 3, 2.2)
 		_collider(node, Vector3(2, 1.5, 2), Vector3(0, 0.75, 0), "resource", r.id)
-	elif r.good == "wild_game":
+	elif r.good == "meat":
 		box(node, Vector3(1.2, 0.55, 0.5), Vector3(0, 0.7, 0), color)
 		box(node, Vector3(0.35, 0.55, 0.4), Vector3(0.6, 1.1, 0), color)
 		for x in [-0.4, 0.4]:
@@ -452,18 +438,25 @@ func refresh_buildings() -> void:
 		if b.under_construction:
 			preload("res://scripts/construction_view.gd").build(self,visual,width,depth)
 		else:
-			if b.kind not in ["tent", "storage", "workshop", "advanced_workshop", "oven", "kiln", "digsite", "pump", "campfire", "boiler"] and b.kind not in preload("res://scripts/retort_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/steel_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/power_factory.gd").SUPPORTED and preload("res://scripts/module_routes.gd").factory(b.kind).is_empty() and not Definitions.FORTIFICATION_HEIGHTS.has(b.kind) and not Definitions.ARMOURY_HEIGHTS.has(b.kind) and Definitions.visitor_slots(b.kind)==0 and b.kind not in Definitions.MEDICAL_STATIONS and b.kind not in Definitions.WATCHTOWERS and b.kind not in Definitions.TRAPS and not BridgeLayout.supports(b.kind):
+			if b.kind not in ["tent", "storage", "workshop", "advanced_workshop", "kiln", "digsite", "pump", "campfire", "boiler"] and b.kind not in Definitions.KITCHENS and b.kind not in Definitions.GARDENS and b.kind not in Definitions.WATER_PIPES and b.kind not in preload("res://scripts/retort_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/steel_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/power_factory.gd").SUPPORTED and preload("res://scripts/module_routes.gd").factory(b.kind).is_empty() and not Definitions.FORTIFICATION_HEIGHTS.has(b.kind) and not Definitions.ARMOURY_HEIGHTS.has(b.kind) and Definitions.visitor_slots(b.kind)==0 and b.kind not in Definitions.MEDICAL_STATIONS and b.kind not in Definitions.WATCHTOWERS and b.kind not in Definitions.TRAPS and not BridgeLayout.supports(b.kind):
 				box(visual, Vector3(width, 0.18, depth), Vector3(0, 0.09, 0), color.darkened(0.25))
 			if Definitions.BUILDING_TYPES[b.kind].get("module",false) or not preload("res://scripts/module_routes.gd").factory(b.kind).is_empty(): IndustrialView.build(self,visual,b)
 			if b.kind=="water_wheel": _set_wheel_river(node,visual,b)
 			preload("res://scripts/defence_view.gd").build(self,visual,b,width,depth,ramparts)
+			if b.kind in Definitions.GARDENS:
+				GardenView.new().build(visual,b)
+			elif b.kind in Definitions.WATER_PIPES:
+				GardenView.pipe(self,visual,b.kind)
+			elif b.kind in Definitions.KITCHENS:
+				for x in Definitions.kitchen_hearths(b.kind):
+					var hearth := preload("res://scripts/oven_factory.gd").create()
+					hearth.position.x = x
+					visual.add_child(hearth)
 			match b.kind:
 				"coking_furnace":
 					visual.add_child(preload("res://scripts/power_factory.gd").create(b.kind))
 				"bridge", "bridge_g2", "bridge_g3", "bridge_g4":
 					visual.add_child(BridgeView.create(b))
-				"oven":
-					visual.add_child(preload("res://scripts/oven_factory.gd").create())
 				"campfire":
 					var campfire=preload("res://scripts/campfire_model.gd").new(b.id)
 					campfire.set_burning(state.usable_building(b))
@@ -480,14 +473,21 @@ func refresh_buildings() -> void:
 				"digsite":
 					visual.add_child(preload("res://scripts/digsite_factory.gd").create())
 				"pump":
-					visual.add_child(preload("res://scripts/pump_factory.gd").create())
+					var pump:=preload("res://scripts/pump_factory.gd").create()
+					visual.add_child(pump)
+					if state.Industry.port_matches(state,b).has("water_out"):
+						var outlet:=pump.get_node("Port_water_out")
+						cylinder(outlet,.095,1.8,Vector3(-.9,0,0),GardenView.PIPE).rotation.z=PI*.5
+						cylinder(outlet,.14,.13,Vector3(-.09,0,0),GardenView.STEEL).rotation.z=PI*.5
 				"boiler":
 					visual.add_child(preload("res://scripts/boiler_factory.gd").create())
 				"storage":
 					visual.add_child(StorageFactory.create())
 		var footprint = b.footprint()
 		var hit_height: float = preload("res://scripts/building_height.gd").of(b.kind,b.furnace_layout)
-		if not b.under_construction and b.kind in Definitions.TRAPS:
+		if not b.under_construction and b.kind=="garden_g1":
+			_collider(node,Vector3(3,hit_height,3),Vector3.UP*hit_height*.5,"building",b.id)
+		elif not b.under_construction and b.kind in Definitions.TRAPS:
 			var side := Definitions.trap_width(b)
 			var h: float = Definitions.BUILDING_TYPES[b.kind].hit_height
 			_collider(node, Vector3(side,h,side), Vector3(0,h*0.5,0), "building", b.id)
@@ -504,10 +504,11 @@ func refresh_buildings() -> void:
 			box(markers,Vector3(1.8,0.035,1.8),Definitions.tile_center(tile)-node.position+Vector3(0,state.walking_surface_height(Definitions.tile_center(tile))+0.035,0),Color("a49b7e")).cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		for tile in b.work_tiles():
 			box(markers,Vector3(1.1,0.035,1.1),Definitions.tile_center(tile)-node.position+Vector3(0,state.walking_surface_height(Definitions.tile_center(tile))+0.04,0),Color("698c85")).cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		if b.kind in ["kiln","furnace","oven"]:
+		if b.kind in ["kiln","furnace"] or b.kind in Definitions.KITCHENS:
 			var glow=OmniLight3D.new()
 			glow.name="HearthLight"
-			glow.position=Vector3(0,1.35 if b.kind=="oven" else 0.85,1.45 if b.kind=="oven" else 2.15)
+			glow.position=Vector3(0,1.35,1.45)
+			if b.kind in Definitions.KITCHENS: glow.position.x=Definitions.kitchen_hearths(b.kind)[0]
 			if b.kind=="kiln": glow.position=Vector3(0,.58,2.15)
 			if b.kind=="furnace": glow.position=Vector3(0 if b.furnace_layout==1 else 2,.58,1.85)
 			glow.light_color=Color("ffac65")
@@ -578,7 +579,7 @@ func update_people(playback_delta: float = 0.0) -> void:
 		for child in node.get_children():
 			if child is StaticBody3D: child.collision_layer=1 if node.visible else 0
 		if not node.visible: continue
-		node.position = s.position + Vector3.UP * (state.walking_surface_height(s.position)+(0.65 if s.driving else 0.0))
+		node.position = s.position + Vector3.UP * (state.walking_surface_height(s.position)+(0.65 if s.driving and not s.pushing else 0.0))
 		_update_carried_goods(node, s)
 		if not s.path.is_empty() and not s.eating:
 			var direction: Vector3 = s.path[0] - s.position
@@ -591,6 +592,11 @@ func update_people(playback_delta: float = 0.0) -> void:
 			elif s.resource_id >= 0 and s.resource_id < state.resources.size(): target = Definitions.tile_center(state.resources[s.resource_id].cell)
 			var direction = target - s.position
 			if direction.length_squared() > 0.001: node.rotation.y = atan2(-direction.x, -direction.z)
+		if s.driving and s.pushing:
+			var barrow:Node3D=frontier_view.cart_nodes[s.cart_id]
+			node.rotation.y=barrow.rotation.y
+			node.position=barrow.position+barrow.basis.z*1.105
+			node.position.y=state.walking_surface_height(node.position)
 		_animate_settler(node, s)
 	if defence_view!=null: defence_view.update_live()
 	for r in state.resources:
@@ -605,8 +611,12 @@ func update_people(playback_delta: float = 0.0) -> void:
 			if changed.has_area(): canopy.refresh(changed)
 		for body in deposit_node.find_children("*","StaticBody3D",true,false):
 			body.collision_layer=1 if deposit_node.visible and (r.good!="wood" or trees_shown) else 0
+	var piles_changed := false
 	for pile in state.ground_goods:
-		if ground_good_nodes.has(pile.id) and ground_good_nodes[pile.id].get_meta("quantity",-1)!=int(pile.quantity):
+		var previous := 0
+		if ground_good_nodes.has(pile.id): previous = int(ground_good_nodes[pile.id].get_meta("quantity"))
+		if (previous > 0) != (pile.quantity > 0): piles_changed = true
+		if ground_good_nodes.has(pile.id) and previous != int(pile.quantity):
 			var old: Node3D = ground_good_nodes[pile.id]
 			remove_child(old)
 			old.queue_free()
@@ -615,10 +625,12 @@ func update_people(playback_delta: float = 0.0) -> void:
 		ground_good_nodes[pile.id].visible=pile.quantity>0
 		for child in ground_good_nodes[pile.id].get_children():
 			if child is StaticBody3D: child.collision_layer=1 if pile.quantity>0 else 0
+	if piles_changed: map_layer.get_node("Terrain").update_pile_clearings(state.ground_goods)
 	for b in state.buildings:
 		if building_nodes.has(b.id):
 			var visual: Node3D = building_nodes[b.id].get_child(0)
 			operations.sync(b, visual, playback_delta)
+			if b.kind in Definitions.GARDENS: GardenView.sync(visual,b,state.recipe_progress(b) if b.kind=="garden_g4" else 0.,playback_delta)
 			if visual.has_meta("field_lights"):
 				preload("res://scripts/defence_view.gd").sync_lights(self,visual,b)
 			if not b.under_construction and preload("res://scripts/data/g4_turret_slot.gd").supports(b.kind):
@@ -670,7 +682,7 @@ func update_people(playback_delta: float = 0.0) -> void:
 			var crank=building_nodes[b.id].find_child("VentilationCrank",true,false)
 			if crank!=null and DataSchema.number(b.stats.get("airflow"))>0: crank.rotation.x=fposmod(state.elapsed*0.03,TAU)
 			var engine=building_nodes[b.id].find_child("MountedEngine",true,false)
-			if engine!=null: engine.visible=DataSchema.number(b.inventory_buffers.get("car_engine"))>=1
+			if engine!=null: engine.visible=state.Industry.engine_installed(b)
 			var ventilation=building_nodes[b.id].find_child("DetailedSteel_rudimentary_ventilation",true,false)
 			if ventilation!=null and ventilation.has_method("sync_drive") and crank!=null:
 				ventilation.sync_drive(crank.rotation.x)
@@ -694,8 +706,8 @@ func _animate_settler(node: Node3D, s) -> void:
 	var left_leg: Node3D = node.get_node("LeftLeg")
 	var right_leg: Node3D = node.get_node("RightLeg")
 	waist.rotation.x = 0
-	left_arm.rotation.x = 0
-	right_arm.rotation.x = 0
+	left_arm.rotation = Vector3.ZERO
+	right_arm.rotation = Vector3.ZERO
 	left_leg.rotation.x = 0
 	right_leg.rotation.x = 0
 	if s.eating:
@@ -712,6 +724,21 @@ func _animate_settler(node: Node3D, s) -> void:
 		waist.rotation.x = -0.25
 		left_arm.rotation.x = 1.05 + reach
 		right_arm.rotation.x = 1.05 - reach
+	if s.pushing and s.driving:
+		waist.rotation.x=0
+		left_arm.rotation.x=.60
+		right_arm.rotation.x=.60
+		return
+	if s.eating or (s.working and s.path.is_empty()): return
+	if s.carried_amount > 0 and s.cargo_capacity() > 0 and CargoVisual.supports(s.carried_good):
+		if s.carried_good in CargoVisual.MODELS:
+			# Bring the palms together under the loose pieces.
+			var grip := 0.48 if s.carried_good == "bottles" else 0.35
+			left_arm.rotation = Vector3(1.16,0,grip)
+			right_arm.rotation = Vector3(1.16,0,-grip)
+		else:
+			left_arm.rotation.x = 1.11
+			right_arm.rotation.x = 1.11
 
 func outline(root: Node3D, size: Vector2, color: Color) -> void:
 	for child in root.get_children():

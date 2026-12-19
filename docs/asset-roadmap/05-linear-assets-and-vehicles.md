@@ -9,7 +9,7 @@
 - **Exhaust**: a one-hop lookup from a ventilation module to a directly adjacent tower (`scripts/exhaust_network.gd:30`); no ducts.
 - **Height tiers in use**: 0.45 gas · 0.65 coolant liquid · 0.8 solids (bulk, palletized, hot cast) · 1.05 mechanical, air, electricity, heat · 1.2 carbon · 1.3 boiler fuel · 2.4 high-speed mechanical · 3.08 steam · 3.2 exhaust.
 - **Dead fields**: `transport_class.vehicles` and `.roads` (`scripts/data/data_schema.gd:26`, instantiated empty in `definitions.gd:101-105`), `utility_hookups` (`data_schema.gd:21`, `[]` everywhere), the `transport` build-menu section (`data/catalog/build_menu.json`, empty). `Definitions.can_transport("pipe"|"conveyor")` is only ever tested for rejection (`tests/utilities_spawn_test.gd:67-77`).
-- **Vehicles**: carts are dictionaries in `frontier.carts` (`scripts/frontier.gd:17`), two kinds (`cart`, `pickup`), snapped to the driver each tick (`scripts/cart_logistics.gd:174-175`), speed on the settler (`scripts/data/settler_data.gd:90-91`), fuel 1 unit per 1000 m, cargo 50. Rendering is boxes and cylinders (`scripts/frontier_view.gd:103-109`, `scripts/pickup_view.gd`), wheels never rotate. The crucible link is a stretched box between two building positions (`scripts/frontier_view.gd:134-144`).
+- **Vehicles**: carts are dictionaries in `frontier.carts` (`scripts/frontier.gd:17`), four kinds (`wheelbarrow`, `cart`, `pickup`, `lorry`), snapped to the driver each tick (`scripts/cart_logistics.gd:174-175`), speed on the settler (`scripts/data/settler_data.gd:90-91`), fuel 1 unit per 1000 m for motor vehicles, cargo limits of 6, 20, 60 and 200 units respectively. Rendering is boxes and cylinders (`scripts/frontier_view.gd:103-109`, `scripts/pickup_view.gd`), wheels never rotate. The crucible link is a stretched box between two building positions (`scripts/frontier_view.gd:134-144`).
 - **Kit primitives already present**: `pipe()` with filleted bends, `lean_tube()`, `belt()`, `striped_cable()`, `ladder()`, `handrail()`, `rails` and `platform()` in `tools/blender/candidate_kit.py`.
 
 ## 5.2 Owner rules that fix the design (2026-09-17)
@@ -97,7 +97,7 @@ Vehicles need a contract of their own; `export_candidate` would reject one today
 
 - Origin at ground level under the wheelbase centre; local +Z forward, +X right, Y up; the envelope is length × width × height in metres, not tiles.
 - Moving groups: `Wheel_FL`, `Wheel_FR`, `Wheel_RL`, `Wheel_RR` (rotate about X; front pair may also yaw for steering), `Body` (for suspension pitch), optional `Bed`/`Tipper`, `Door`.
-- State variants as visibility groups: `Cargo_empty`, `Cargo_partial`, `Cargo_full` (the 50-item load in three steps), `Wreck` (the broken pickup: sagging body, missing wheel, soot), `Powertrain_<tag>` props (stack for steam, battery box for electric, tank for hydrogen) matching the design doc's powertrain tag.
+- State variants as visibility groups: `Cargo_empty`, `Cargo_partial`, `Cargo_full` (relative to each vehicle’s capacity), `Wreck` (the broken pickup: sagging body, missing wheel, soot), `Powertrain_<tag>` props (stack for steam, battery box for electric, tank for hydrogen) matching the design doc's powertrain tag.
 - LODs `_near/_medium/_far` at 30/75 m (a moving object needs a closer far band than a building).
 - Metrics: wheel radius, ground clearance, envelope, group list; `tests/vehicle_asset_test.gd` checks wheels touch the ground plane, groups exist, bounds and LOD budgets.
 

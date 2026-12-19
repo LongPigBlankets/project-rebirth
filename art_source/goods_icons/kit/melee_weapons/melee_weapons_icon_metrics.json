@@ -1,0 +1,78 @@
+{
+  "revision": "melee_weapons_v2",
+  "objects": 19,
+  "structural_hosts": [
+    "rod"
+  ],
+  "topology": "Crossed hooked bar and stone club",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "melee_weapons",
+  "camera_degrees": [
+    79.00000333674014,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.57 x 0.50 x 1.38"
+  ],
+  "mesh_checks": {
+    "rod": {
+      "vertices": 48,
+      "faces": 26,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.761,
+    "target": [
+      -0.008,
+      -0.01,
+      0.696
+    ]
+  }
+}

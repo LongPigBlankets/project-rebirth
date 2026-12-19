@@ -1,0 +1,76 @@
+{
+  "revision": "bandage_v2",
+  "objects": 20,
+  "structural_hosts": [
+    "roll"
+  ],
+  "topology": "Cream gauze with a visible spiral, loose end and paired adhesive plasters",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "bandage",
+  "camera_degrees": [
+    68.99999850500534,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.70 x 1.68 x 1.28"
+  ],
+  "mesh_checks": {
+    "roll": {
+      "vertices": 192,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.9,
+    "target": [
+      0.051,
+      -0.289,
+      0.656
+    ]
+  }
+}

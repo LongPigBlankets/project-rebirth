@@ -37,9 +37,10 @@ func _run() -> void:
 	await process_frame
 	await physics_frame
 	check(app.ui.size == Vector2(1920, 1080), "HUD uses the 1920 × 1080 design viewport in fullscreen")
-	check(app.top_bar.position == Vector2.ZERO and app.top_bar.size == Vector2(1920, 80), "Top bar spans the screen at 80 px high")
-	check(app.top_bar.is_ancestor_of(app.stock_label), "Communal resources are displayed in the top bar")
-	check(not app.founders_panel.is_ancestor_of(app.stock_label), "Resources are removed from the founders panel")
+	check(app.top_bar.size.x < 960 and app.top_right.size.x < 960 and app.top_bar.position.x < 40 and app.top_right.get_global_rect().end.x > 1880, "Two corner clusters instead of a full-width top bar")
+	check(app.top_bar.is_ancestor_of(app.metrics) and app.top_bar.is_ancestor_of(app.food_stat) and app.top_bar.is_ancestor_of(app.water_stat) and app.top_bar.is_ancestor_of(app.needs_stat), "Top left: people, food, water and other needs")
+	check(app.top_right.is_ancestor_of(app.power_stat) and app.region_stat.text == "1/2" and app.top_right.is_ancestor_of(app.loyalty_stat) and app.top_right.is_ancestor_of(app.menu_button), "Top right: power, region control (home valley), loyalty and the menu")
+	check(not tree_contains_text(app.top_bar, "WOOD") and not tree_contains_text(app.top_bar, "FOOD"), "The corners name no goods")
 	check(not tree_contains_text(app.inspector, "PROTOTYPE RULES"), "Prototype rules block is removed")
 	await capture("01-overview")
 	app.food_button.pressed.emit()
@@ -62,7 +63,7 @@ func _run() -> void:
 	app.simulation.publish()
 	app._sync_snapshot()
 	app._refresh_live_details()
-	check("Hungry 1" in app.metrics.text and "Thirsty 1" in app.metrics.text and "Tired 1" in app.metrics.text and "Afraid 0" in app.metrics.text,"Top counts reflect need thresholds")
+	check("1 hungry" in app.food_stat.tooltip_text and "1 thirsty" in app.water_stat.tooltip_text and "1 tired" in app.needs_stat.tooltip_text and "0 afraid" in app.needs_stat.tooltip_text,"Corner hover text reflects need thresholds")
 	check(is_equal_approx(app.component_sliders.food.value,0.1) and not app.component_sliders.food.editable,"Need meters reflect live timers")
 	await capture("19-settler-needs")
 	needs_person.food_seconds=86400
@@ -160,7 +161,7 @@ func _run() -> void:
 	app.simulation.publish()
 	app._sync_snapshot()
 	app._refresh_live_details()
-	check(app.live_details.text.contains("0.04 m/game-s"), "Inspector displays loaded in-game movement speed")
+	check(app.settler_facts.walk.tooltip_text.contains("0.04 m/game-s"), "Inspector displays loaded in-game movement speed")
 	await capture("02-settler-inspector")
 	var kiln: BuildingData
 	for building in app.simulation._world.buildings:
@@ -266,11 +267,11 @@ func _test_oven_and_bridge() -> void:
 	var oven: BuildingData
 	for y in range(38, 58):
 		for x in range(60, 75):
-			if app.simulation._world.placement_error("oven", Vector2i(x, y), 0).is_empty():
-				oven = app.simulation._world.place_building("oven", Vector2i(x, y), 0)
+			if app.simulation._world.placement_error("improvised_kitchen", Vector2i(x, y), 0, -1, true).is_empty():
+				oven = app.simulation._world.place_building("improvised_kitchen", Vector2i(x, y), 0, true)
 				break
 		if oven != null: break
-	check(oven != null, "Unlocked Oven can be placed")
+	check(oven != null, "Unlocked Improvised Kitchen can be placed")
 	app.simulation.publish()
 	app._sync_snapshot()
 	app.view.refresh_buildings()
@@ -278,7 +279,7 @@ func _test_oven_and_bridge() -> void:
 	app._sync_snapshot()
 	app._select("building", oven.id)
 	var picker: OptionButton = app.inspector.get_node("RecipePicker")
-	check(picker.item_count == 3, "Oven inspector exposes all three cooking recipes")
+	check(picker.item_count == 7, "Kitchen inspector exposes six meals and butchery")
 	picker.select(2)
 	picker.item_selected.emit(2)
 	check(oven.current_recipe == "cook_fish", "Choosing a cooking recipe changes the actual building")
@@ -288,7 +289,7 @@ func _test_oven_and_bridge() -> void:
 	app._toggle_overlay("goods")
 	app.goods_graph.focus_good("cooked_meat")
 	await process_frame
-	check(app.goods_graph.nodes.has("input:wild_game") and app.goods_graph.nodes.has("recipe:cook_wild_game"), "Cooked meat graph connects wild game through the Oven recipe")
+	check(app.goods_graph.nodes.has("input:meat") and app.goods_graph.nodes.has("recipe:cook_meat"), "Cooked meat graph connects wild game through the Improvised Kitchen recipe")
 	await capture("15-cooked-meat-graph")
 	app._close_overlays()
 
@@ -334,6 +335,8 @@ func _test_rig_and_lighting() -> void:
 		check(rig.get_node(path).mesh is BoxMesh, "Cuboid limb exists: " + path)
 	s.eating = false
 	s.working = false
+	var previous_amount := s.carried_amount
+	s.carried_amount = 0
 	s.path = PackedVector3Array([s.position + Vector3(0, 0, 5)])
 	s.animation_distance = 0.2
 	app.view._animate_settler(rig, s)
@@ -347,6 +350,7 @@ func _test_rig_and_lighting() -> void:
 	app.view._animate_settler(rig, s)
 	check(right_leg.rotation.x > 0 and is_equal_approx(right_leg.rotation.x, left_arm.rotation.x), "Next half-stride advances right foot and left hand")
 	s.path.clear()
+	s.carried_amount = previous_amount
 	s.working = true
 	s.work_animation_time = 0.15
 	app.view._animate_settler(rig, s)
@@ -404,7 +408,7 @@ func _test_rig_and_lighting() -> void:
 	app._sync_snapshot()
 	app.view.update_people()
 	var carried: Node3D = app.view.people_nodes[s.id].get_node("CarryVisual")
-	check(carried.get_child_count() == 3 and carried.get_child(0).mesh is CylinderMesh, "Full wood load is three brown logs")
+	check(carried.has_node("LooseCargo") and carried.get_node("LooseCargo").get_child(0).scene_file_path == "res://assets/goods/props/loose_wood.glb", "Wood travels as three loose logs")
 	s.carried_good = "berries"
 	app.simulation.publish()
 	app._sync_snapshot()

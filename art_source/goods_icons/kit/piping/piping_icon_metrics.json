@@ -1,0 +1,167 @@
+{
+  "revision": "piping_v2",
+  "objects": 26,
+  "structural_hosts": [
+    "clay_pipe",
+    "copper_bend",
+    "steel_elbow",
+    "steel_flange_lower",
+    "steel_flange_upper"
+  ],
+  "topology": "three pipes: a glazed clay socket pipe lying down, a copper U-bend leaning against it, a steel flanged elbow standing on one flange in front",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "piping",
+  "dimensions": {
+    "clay": {
+      "at": [
+        -0.15,
+        0.95
+      ],
+      "heading": 35.0,
+      "length": 1.8,
+      "barrel": 0.46,
+      "wall": 0.075,
+      "socket": 0.62,
+      "socket_long": 0.42,
+      "taper": 0.12,
+      "streak": [
+        0.58,
+        1.74,
+        0.15
+      ],
+      "socket_streak": [
+        0.05,
+        0.4,
+        0.15
+      ],
+      "lip": 80.0
+    },
+    "copper": {
+      "along": 1.22,
+      "lean": 25.0,
+      "tube": 0.19,
+      "wall": 0.03,
+      "bend": 0.38,
+      "leg": 0.88,
+      "streak": [
+        0.05,
+        0.95,
+        0.2
+      ]
+    },
+    "steel": {
+      "at": [
+        0.3,
+        -0.86
+      ],
+      "faces": -140.0,
+      "tube": 0.36,
+      "wall": 0.06,
+      "bend": 0.62,
+      "neck": 0.12,
+      "flange": 0.66,
+      "flange_thick": 0.12,
+      "streak": [
+        0.24,
+        0.9,
+        0.17
+      ],
+      "holes": 4,
+      "hole": 0.07,
+      "hole_circle": 0.51
+    }
+  },
+  "camera_degrees": [
+    60.000001669652114,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 2.38 x 3.74 x 1.52"
+  ],
+  "mesh_checks": {
+    "clay_pipe": {
+      "vertices": 1296,
+      "faces": 1296,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "copper_bend": {
+      "vertices": 9648,
+      "faces": 9648,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "steel_elbow": {
+      "vertices": 3888,
+      "faces": 3888,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "steel_flange_lower": {
+      "vertices": 864,
+      "faces": 864,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "steel_flange_upper": {
+      "vertices": 864,
+      "faces": 864,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.701,
+    "target": [
+      -0.045,
+      -0.058,
+      0.558
+    ]
+  }
+}

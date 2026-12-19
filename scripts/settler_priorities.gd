@@ -7,11 +7,11 @@ static func update(world, s: SettlerData) -> void:
 	if s.inside_building>=0 or world.Access.hold(world,s): return
 	if s.manual_wait or s.eating or not s.need_task.is_empty(): return
 	if s.auto_task == "cook":
-		var oven = world.get_building(s.workplace_id)
-		var viable: bool = world.usable_building(oven)
+		var station = world.get_building(s.workplace_id)
+		var viable: bool = world.usable_building(station)
 		if viable:
-			for input in Definitions.recipe_for(oven.kind,oven.current_recipe).consumes:
-				if DataSchema.number(world.stock.get(input.good))<input.qty: viable=false
+			var recipe := Definitions.recipe_for(station.kind,station.current_recipe)
+			viable = "cooking" in recipe.tags and can_cook(world,recipe)
 		if cooked_total(world)>0 or not viable:
 			world.assign(s,"Idle")
 		else: return
@@ -37,17 +37,22 @@ static func update(world, s: SettlerData) -> void:
 			if not reserved and world.assign_pickup(s,pile.id,false): return
 	if cooked_total(world)<=0:
 		for building in world.prioritized_buildings():
-			if building.kind!="oven" or not world.usable_building(building) or not world.research.unlocked("oven"): continue
+			if building.kind not in Definitions.KITCHENS and building.kind!="kiln": continue
+			if not world.usable_building(building): continue
+			# Only borrow a kiln the player has explicitly switched to cooking.
+			if building.kind=="kiln" and "cooking" not in Definitions.RECIPES.get(building.current_recipe,{}).get("tags",[]): continue
+			if building.mode!="production": continue
 			var occupied := false
 			for person in world.settlers:
 				if person.workplace_id==building.id: occupied=true
 			if occupied: continue
-			for recipe_id in ["cook_mushrooms","cook_wild_game","cook_fish"]:
-				var recipe: Dictionary = Definitions.recipe_for("oven",recipe_id)
-				var possible := true
-				for input in recipe.consumes:
-					if DataSchema.number(world.stock.get(input.good))<input.qty: possible=false
-				if possible and world.assign(s,"Work",building.id):
+			var choices: Array = Definitions.BUILDING_TYPES[building.kind].allowed_recipes
+			if building.kind=="kiln" or building.progress>0:
+				choices=[building.current_recipe]
+			for recipe_id in choices:
+				var recipe: Dictionary = Definitions.RECIPES.get(recipe_id,{})
+				if "cooking" not in recipe.get("tags",[]) or not can_cook(world,recipe): continue
+				if world.assign(s,"Work",building.id):
 					world.set_recipe(building,recipe_id)
 					s.auto_task="cook"
 					return
@@ -79,7 +84,12 @@ static func update(world, s: SettlerData) -> void:
 					s.activity="Staying by the fire" if desired=="fire" else "Staying by the tent"
 					return
 
+static func can_cook(world,recipe: Dictionary) -> bool:
+	for input in recipe.consumes:
+		if DataSchema.number(world.stock.get(input.good))<input.qty: return false
+	return true
+
 static func cooked_total(world) -> float:
 	var total := 0.0
-	for good in ["cooked_mushrooms","cooked_meat","cooked_fish"]: total+=DataSchema.number(world.stock.get(good))
+	for good in Definitions.PREPARED_FOODS: total+=DataSchema.number(world.stock.get(good))
 	return total

@@ -1,0 +1,90 @@
+{
+  "revision": "industrial_robots_v2",
+  "objects": 35,
+  "structural_hosts": [
+    "turned",
+    "arm casting",
+    "arm casting.001"
+  ],
+  "topology": "Orange articulated manipulator with capped bearings and an open two-finger gripper",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "industrial_robots",
+  "camera_degrees": [
+    79.99999767274336,
+    0.0,
+    -25.00000012650595
+  ],
+  "validation": [
+    "bbox world 1.35 x 0.66 x 1.20"
+  ],
+  "mesh_checks": {
+    "turned": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "arm casting": {
+      "vertices": 24,
+      "faces": 18,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "arm casting.001": {
+      "vertices": 24,
+      "faces": 18,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.479,
+    "target": [
+      0.045,
+      -0.004,
+      0.595
+    ]
+  }
+}

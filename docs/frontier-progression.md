@@ -56,7 +56,7 @@ Only the garage unlocks engine inspection.
 
 | House | Footprint | Pickup tile (x, z) | Goods |
 | --- | --- | --- | --- |
-| Bungalow | 10 × 8 m | −10, 56 | 3 kg fabric, 3 bottles, 5 kg roof tiles |
+| Bungalow | 10 × 8 m | −10, 56 | 3 kg fabric, 3 small containers, 5 kg roof tiles |
 | Brick house | 8 × 8 m | −5, 67 | 9 bricks, 3 clothing |
 | L-shaped house | 12 × 8 m | −12, 97 | 8 kg sawn lumber, 3 kg preserved vegetables |
 | Solar house | 8 × 8 m | −4, 97 | 1 battery, 6 wire |
@@ -102,11 +102,12 @@ section. Surveying reveals the stock and leaves it in the workshop.
 Send an empty-handed settler to the section to collect portable goods. For machinery
 or a full load, assign a driver, refuel and send the vehicle to the loading bay from
 the shop inspector. Select a good to prioritise it, or **Fill from surveyed sections**
-to start with the current section and continue through the others. A full vehicle
+to start with the current section and continue through the others. Pickups and lorries
+load the first available good and collect more of it from other sections. A full vehicle
 automatically seeks Storage. **Unload at Storage** sends a partial load. The driver
-returns to the loading bay, ready for another order. This map uses 50 units per vehicle.
+returns to the loading bay, ready for another order.
 
-The 2,000 units are finite. Stock is deducted only on transfer. The empty shell
+Hauling all 2,000 units takes 42 pickup trips or 16 lorry trips. Stock is deducted only on transfer. The empty shell
 remains after all four sections are cleared. An industrial engine is distinct from
 the garage car engine used in the research chain.
 
@@ -126,7 +127,7 @@ settler and choose a specific good, or fill a vehicle from surveyed sections.
 
 The loading lane runs south from tile (91, −3). Send a staffed vehicle via
 the mill inspector to collect motors, compressors, transformers and engines.
-At 50 units per vehicle, a full clear-out needs 80 loads.
+Hauling all 4,000 units takes 84 pickup trips or 19 lorry trips.
 The cloth rolls, drive trays, looms and cable reels disappear in stages.
 Partial quantities, surveys and the cleared state persist when you save.
 
@@ -135,7 +136,7 @@ Partial quantities, surveys and the cleared state persist when you save.
 Look north of the textile mill, on the south bank of the northern river.
 The 60 × 48 m refinery centres on tile (100, −25). Send a Survival settler
 to survey each area. A staffed vehicle can load liquids in the central lane.
-Use **Fill from surveyed sections** to combine goods in one load.
+Use **Fill from surveyed sections** to collect one good across all surveyed sections.
 
 | Section | Survey tile | Contents |
 | --- | --- | --- |
@@ -146,7 +147,7 @@ Use **Fill from surveyed sections** to combine goods in one load.
 | Electrical room | 102, −23 | 1,500 wire and 500 electrical components |
 | Dispatch dock | 102, −18 | 800 kg alkali, 900 kg industrial salt and 300 kg pigment |
 
-The 20,000 units take 400 loads with the 50-unit vehicle capacity. Stale diesel goes into
+Hauling all 20,000 units takes 348 pickup trips or 25 lorry trips. Stale diesel goes into
 Storage as grade 1 diesel. Vehicles still consume Fuels. The normal and
 heavily damaged ruins share their remaining stock. The shelled foundation
 yields only bricks, up to 36 per section. Emptying the last section clears
@@ -180,11 +181,33 @@ enters storage as grade 1 diesel.
 | Fuel tank farm | Pump shed | 68, 5 | 500 L lubricant |
 
 The three sites hold 2,000, 4,000 and 8,000 cargo units respectively.
-Clearing them takes 40, 80 and 160 trips at 50 units per vehicle.
+Clearing these sites takes 36, 69 and 134 pickup trips respectively, or 5, 6 and 9 lorry trips.
 
 The original and heavily damaged versions share the remaining inventory.
 Visible stock shrinks as you load it. Shelled foundations yield only bricks,
 up to 56 at the store, 93 at the blending plant and 132 at the tank farm.
+
+### Ruined supermarkets
+
+Send a settler with Survival to survey each section from the south. Park a
+staffed vehicle in the loading lane and use **Fill from surveyed sections**.
+Each store has its own stock. Crates, shelf contents and machinery disappear
+as the corresponding sections empty.
+
+| Store | Survey tiles | Contents | Cargo units |
+| --- | --- | --- | ---: |
+| Neighbourhood grocery, 12 × 10 m | (83, 63), (86, 63) | Preserved fruit and vegetables, sugar, tea and coffee, small containers, bread | 110 |
+| Supermarket, 26 × 18 m | (66, 86), (71, 86), (74, 86) | Preserved meat and fish, cooked food, cleaning products, toiletries, rice, flour | 320 |
+| Hypermarket, 48 × 32 m | (40, 28), (51, 28), (54, 28), (58, 28) | Grains, vegetable oil, cooked rice, bottled water, clothing, bandages, batteries, piping, electrical components, compressors and motors | 830 |
+
+Survey **Pantry shelves** for 10 kg of Bread, **Tinned food** for 20 kg of
+Cooked Food and **Bulk food** for 30 kg of Cooked Rice. All three travel as
+palletised goods in labelled crates on pickups and a single container on lorries.
+
+The original and heavily damaged ruins share their remaining goods. Shelled
+foundations contain only bricks, up to 44, 90 and 160 respectively. Clearing
+a site exhausts it across all conditions. **Overgrown** starts on and can
+be changed independently for each shop under **Ruin condition**.
 
 ### Ruined apartment block
 
@@ -199,7 +222,7 @@ south and send a settler with Survival to survey the three sections.
 | --- | --- | --- |
 | West flats | 33, 90 | 32 kg fabric, 18 clothing and 10 toiletries |
 | Building services | 36, 90 | 50 wire, 30 piping and 10 electrical components |
-| East kitchens | 39, 90 | 20 kg preserved vegetables, 12 bottles, 10 cleaning products and 8 window hardware |
+| East kitchens | 39, 90 | 20 kg preserved vegetables, 12 small containers, 10 cleaning products and 8 window hardware |
 
 The original and heavily damaged versions share 200 cargo units. Collect
 goods by hand or park a staffed vehicle south of the steps and use
@@ -243,17 +266,34 @@ Secondary-click ground to drive, or a deposit/workplace to establish its waiting
 site. **Release settler** restores ordinary assignments. Needs breaks park the
 cart and return the same driver afterwards.
 
-Driving speed is 0.30m/game-second (five times normal unencumbered speed), subject
-to the usual starvation penalty. Cargo capacity is 50 mixed items. Workers
-within 12m of a cart waiting at its assigned site prefer it over Storage. A full
-cart unloads at the nearest reachable Storage and returns. Partial deliveries
-leave excess goods with the hauler; explicit unloading is also available.
+A settler carries 2 units by hand. Build a **Wheelbarrow** in either workshop
+with 3 wood and 4 hours of work, or use `spawn wheelbarrow` near a tent or bridge.
+Assign a settler and send it to a worksite. Its tray holds 6 weight units, including
+mixed goods. The settler pushes it at loaded walking pace without fuel. It takes
+one pedestrian space on bridges and uses the same loading and Storage orders as
+the motorised cart.
+
+Motor vehicle driving speed is 0.30m/game-second (five times normal unencumbered speed), subject
+to the usual starvation penalty. A motorised cart holds 20 weight units, a pickup holds 60 and a lorry holds 1,000. Pickups and lorries carry
+one good at a time. Grades of the same good can travel together. Unload before
+switching goods. The lorry flatbed fills at 14 transformers (700 weight units).
+Motors, compressors and hydraulic assemblies weigh 10 units each. Engines weigh 20.
+The pickup bed fits six motors, two compressors, two engines or three hydraulic assemblies.
+The lorry fits 85 motors, 32 compressors, 24 engines or 32 hydraulic assemblies.
+A pickup takes 60 clothing sets, 60 kg of thread, 60 kg of fabric or 44 kg of wool.
+A lorry takes 1,000 clothing sets, 1,000 kg of thread, 770 kg of fabric or 494 kg of wool.
+Goods carried in boxes elsewhere travel in one labelled shipping container on a lorry.
+Older loads above these limits can still be unloaded in full.
+Motorised carts can still carry mixed loads. Workers within 12m
+prefer a compatible vehicle waiting at its assigned site over Storage. A full
+vehicle unloads at the nearest reachable Storage and returns. Partial deliveries
+leave excess goods with the hauler. You can also unload early.
 
 Each Fuel grants 1000m of actual travel, including avoidance and return trips.
 Remaining range persists across saves and driver changes. Refuelling draws from
 cargo first, or communal stock within 5m of Storage, a workshop entrance or
 starting supplies. An empty tank stops the cart. Carry Fuels to a stranded cart
-and secondary-click it to refuel, including when its cargo is full.
+and secondary-click it to put one unit directly in the tank, even with a full or incompatible load.
 
 ## Furnace progression
 
@@ -262,7 +302,7 @@ Five combined days of actual kiln operation unlock Basic Furnace; each costs
 
 | Recipe | Inputs | Outputs | Skill |
 |---|---|---|---|
-| Melt Scrap | 3 Scrap | 1 Iron + 1 Waste Metal | Any |
+| Melt Metal Scrap | 3 Metal Scrap | 1 Iron + 1 Waste Metal | Any |
 | Melt Hematite | 5 Hematite | 1 Iron + 2 Waste Metal | Any |
 | Preheat Hematite | 3 Hematite | 3 Molten Hematite | Metallurgy |
 | Cast Hematite | 3 Molten Hematite | 1 Iron | Metallurgy |

@@ -1,19 +1,19 @@
 [
   {
     "dependencies": [],
-    "effect": "Workshop: convert a Car Engine into a 50-item motorised cart.",
+    "effect": "Convert an Engine into a motorised cart at the Workshop. It carries 20 units.",
     "good": "engines_inspected",
     "id": "motorised_cart",
     "name": "Motorised Cart",
     "required": 1,
-    "task": "Inspect Car Engine with Ada",
+    "task": "Inspect Engine with Ada",
     "unlocks": "build_cart"
   },
   {
     "dependencies": [
       "scrap_smelting"
     ],
-    "effect": "Unlock Basic Furnace, Coking Furnace, Copper Retort, Condenser and Coolant Valve. The Retort costs 10 Copper Plates. Coking upgrades Charcoal or Coal G1 to Coal G2. Retort and condenser processing recipes are not configured yet.",
+    "effect": "Unlock Basic Furnace, Coking Furnace, Copper Retort, Condenser and Coolant Valve. The Retort costs 10 Copper Plates. Coking upgrades Charcoal or Metallurgical Coal G1 to Metallurgical Coal G2. Retort and condenser processing recipes are not configured yet.",
     "good": "kiln_seconds",
     "id": "basic_furnace",
     "name": "Basic Furnace",
@@ -25,7 +25,7 @@
     "dependencies": [],
     "good": "wood",
     "id": "coal_mining",
-    "name": "Coal Mining",
+    "name": "Metallurgical Coal Mining",
     "required": 20,
     "task": "Chop 20 wood",
     "unlocks": "coal"
@@ -38,24 +38,24 @@
     "id": "clay_digging",
     "name": "Clay Digging",
     "required": 10,
-    "task": "Mine 10 coal",
+    "task": "Mine 10 metallurgical coal",
     "unlocks": "clay"
   },
   {
     "dependencies": [
       "clay_digging"
     ],
-    "effect": "Build an Oven to cook mushrooms, wild game and fish.",
+    "effect": "Build an Improvised Kitchen, Kitchen or Food Hall to bake bread and cook meals.",
     "good": "clay",
-    "id": "oven",
-    "name": "Oven",
+    "id": "kitchen",
+    "name": "Kitchens",
     "required": 10,
     "task": "Dig 10 clay",
-    "unlocks": "oven"
+    "unlocks": "kitchen"
   },
   {
     "dependencies": [],
-    "effect": "Recover scrap and broken glass with an equipped Basic Tool.",
+    "effect": "Recover Metal Scrap and broken glass with an equipped Tool.",
     "good": "tools_produced",
     "id": "digging_mining",
     "name": "Digging and Mining",
@@ -67,7 +67,7 @@
     "dependencies": [
       "digging_mining"
     ],
-    "effect": "Kiln: 3 broken glass \u2192 1 Glass.",
+    "effect": "Workshop sorts 3 Broken Glass into 1 Glass Cullet. The kiln melts and shapes cullet into Window Glazing.",
     "good": "broken_glass",
     "id": "glass_melting",
     "name": "Basic Glass melting",
@@ -77,10 +77,10 @@
   },
   {
     "dependencies": [],
-    "effect": "Kiln: 3 scrap \u2192 1 Iron + 1 Waste Metal.",
+    "effect": "Kiln: 3 Metal Scrap \u2192 1 Iron + 1 Waste Metal.",
     "good": "kiln_seconds",
     "id": "scrap_smelting",
-    "name": "Basic scrap smelting",
+    "name": "Basic metal scrap smelting",
     "required": 259200,
     "task": "Run kilns for 3 cumulative days (seconds)",
     "unlocks": "smelt_scrap"
@@ -93,7 +93,7 @@
     "task": "Produce 10 Iron G1",
     "unlocks": "advanced_workshop",
     "dependencies": [],
-    "effect": "Workshop, metal parts, Tools G1/G2 from parts and refining Cast Iron (G1) into Forgeable Iron (G2). Also unlocks Water Wheel and the four Shaft pieces (straight, corner, tee, cross) for mechanical power."
+    "effect": "Workshop, Moving Parts, graded Tools from metal and refining Cast Iron (G1) into Forgeable Iron (G2). Also unlocks Water Wheel and the four Shaft pieces (straight, corner, tee, cross) for mechanical power."
   },
   {
     "id": "steelmaking",
@@ -117,6 +117,6 @@
     "dependencies": [
       "steelmaking"
     ],
-    "effect": "Workshop: Broken Weapon + Steel Parts G1 \u2192 Weapon G1. Controlled Steel G2 processing."
+    "effect": "Workshop: Broken Weapon + Steel G1 \u2192 Weapon G1. Controlled Steel G2 processing."
   }
 ]

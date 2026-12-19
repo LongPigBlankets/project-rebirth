@@ -1,0 +1,63 @@
+{
+ "good": "meat",
+ "revision": "meat_v5",
+ "overlapping_triangle_pairs": {
+  "steak / drumstick": 161,
+  "steak / salmon": 108,
+  "drumstick / salmon": 220
+ },
+ "fold_points_on_mesh": {
+  "steak": [
+   143,
+   145
+  ]
+ },
+ "pieces": {
+  "steak": {
+   "triangles": 19206,
+   "size_m": [
+    0.2913,
+    0.1961,
+    0.1429
+   ],
+   "lowest_point_m": 0.0,
+   "stretch": 1.0015,
+   "location_m": [
+    0.0615,
+    0.031,
+    0.0
+   ]
+  },
+  "drumstick": {
+   "triangles": 18810,
+   "size_m": [
+    0.1536,
+    0.2131,
+    0.1861
+   ],
+   "lowest_point_m": 0.0,
+   "stretch": 1.0089,
+   "location_m": [
+    -0.0277,
+    -0.1655,
+    0.0
+   ]
+  },
+  "salmon": {
+   "triangles": 18954,
+   "size_m": [
+    0.2157,
+    0.2292,
+    0.1163
+   ],
+   "lowest_point_m": 0.0,
+   "stretch": 0.9737,
+   "location_m": [
+    0.1279,
+    -0.1396,
+    0.0
+   ]
+  }
+ },
+ "stacking_agreement": 0.99757
+}

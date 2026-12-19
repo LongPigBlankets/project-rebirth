@@ -7,17 +7,22 @@ const Catalog=preload("res://scripts/data/catalog.gd")
 
 # Goods that enter the world outside recipes, beyond deposits, starting supplies and map caches.
 const WORLD_SOURCES:={
+	"vegetable_oil":"hypermarket bulk stores (hypermarket.gd)",
 	"water":"river and pond collection",
+	"rice":"supermarket dry groceries",
+	"flour":"supermarket dry groceries",
 	"hides":"hunting wild game (world_state.gd)",
+	"forestry_waste":"felling trees (world_state.gd)",
+	"agricultural_waste":"harvesting backyard plots (world_state.gd)",
 	"brick":"seeded salvage caches (starting_supplies.gd)",
-	"concrete":"seeded salvage caches (starting_supplies.gd)",
+	"concrete_block":"seeded salvage caches (starting_supplies.gd)",
 	"iron":"seeded salvage caches (starting_supplies.gd)",
 	"glass":"seeded salvage caches (starting_supplies.gd)",
 	"fabric":"seeded salvage caches (starting_supplies.gd)",
 	"broken_tools":"seeded salvage caches (starting_supplies.gd)",
-	"steel_parts":"seeded salvage caches (starting_supplies.gd)",
-	"car_engine":"frontier ruin salvage (frontier.gd)",
-	"fuels":"frontier ruin salvage (frontier.gd)",
+	"steel":"seeded salvage caches (starting_supplies.gd)",
+	"car":"frontier ruin salvage (frontier.gd)",
+	"diesel":"frontier ruin salvage (frontier.gd)",
 }
 # Waste that leaves play outside recipes.
 const WORLD_SINKS:={
@@ -26,7 +31,6 @@ const WORLD_SINKS:={
 const KNOWN_GAPS:={
 	"never_runnable":{
 		"improved_tools_iron":"needs Iron G3; nothing makes Iron G3 yet",
-		"iron_parts_g2":"needs Iron G3; nothing makes Iron G3 yet",
 	},
 	"unobtainable":{},
 	"waste_without_sink":{
@@ -127,6 +131,10 @@ func reachability(recipes:Dictionary) -> void:
 	end_products.sort()
 	print("CATALOG_INFO: %d/%d selectable recipes can run; produced but not consumed by any recipe: %s"%[ran.size(),recipes.size(),", ".join(end_products)])
 func _init() -> void:
+	for retired in ["blunt_weapons","weapons","plastic"]:
+		expect(not Definitions.GOODS.has(retired),"Retired goods stay out of the catalogue "+retired)
+	expect(Definitions.GOODS.truck.name=="Lorry" and grade_count("truck")==1 and grade_count("pickup_truck")==2,"Distinct vehicle ladders")
+	expect(Definitions.GOODS.coke.name=="Petroleum Coke" and Definitions.grade_name("coke",1)!="Charcoal","Petroleum coke is distinct from charcoal")
 	var recipes:=selectable_recipes()
 	references(recipes)
 	reachability(recipes)

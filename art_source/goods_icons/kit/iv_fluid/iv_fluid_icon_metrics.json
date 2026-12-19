@@ -1,0 +1,99 @@
+{
+  "revision": "iv_fluid_v3",
+  "objects": 25,
+  "structural_hosts": [
+    "pouch",
+    "heat seal",
+    "hook",
+    "return tube"
+  ],
+  "topology": "Sealed IV pouch with fluid line, hanging eye, drip chamber and tubing",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.21,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          3
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "iv_fluid",
+  "camera_degrees": [
+    85.99999783970858,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 0.67 x 0.29 x 1.63"
+  ],
+  "mesh_checks": {
+    "pouch": {
+      "vertices": 3970,
+      "faces": 3968,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "heat seal": {
+      "vertices": 3970,
+      "faces": 3968,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "hook": {
+      "vertices": 480,
+      "faces": 470,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "return tube": {
+      "vertices": 516,
+      "faces": 506,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.814,
+    "target": [
+      0.003,
+      -0.03,
+      0.814
+    ]
+  }
+}

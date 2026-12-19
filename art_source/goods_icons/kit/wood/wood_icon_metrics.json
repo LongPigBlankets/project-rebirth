@@ -1,0 +1,90 @@
+{
+  "revision": "wood_v1",
+  "objects": 318,
+  "structural_hosts": [
+    "bark",
+    "bark.001",
+    "bark.002"
+  ],
+  "topology": "Three bark-on logs with growth rings and radial checks",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0026,
+    "spacing_fraction": 0.015,
+    "strength": 0.29,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "wood",
+  "camera_degrees": [
+    51.999999170302104,
+    0.0,
+    25.00000012650595
+  ],
+  "validation": [
+    "bbox world 0.93 x 1.05 x 0.88"
+  ],
+  "mesh_checks": {
+    "bark": {
+      "vertices": 448,
+      "faces": 394,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "bark.001": {
+      "vertices": 448,
+      "faces": 394,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "bark.002": {
+      "vertices": 448,
+      "faces": 394,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.425,
+    "target": [
+      0.004,
+      -0.013,
+      0.393
+    ]
+  }
+}

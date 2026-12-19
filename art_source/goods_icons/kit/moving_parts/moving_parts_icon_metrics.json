@@ -1,0 +1,311 @@
+{
+  "revision": "moving_parts_v5",
+  "objects": 35,
+  "structural_hosts": [
+    "gear",
+    "piston",
+    "piston_pin",
+    "rod_small_end",
+    "rod_bar",
+    "rod_big_end",
+    "impeller",
+    "impeller_blade_0",
+    "impeller_blade_1",
+    "impeller_blade_2",
+    "impeller_blade_3",
+    "impeller_blade_4",
+    "impeller_blade_5"
+  ],
+  "topology": "three machine parts: a spur gear on two teeth leaning back, a piston on its rod leaning back against the gear with the big end on the ground, an impeller on its back plate in front",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "moving_parts",
+  "dimensions": {
+    "gear": {
+      "at": [
+        -0.34,
+        1.46
+      ],
+      "turn": 20,
+      "teeth": 11,
+      "tip": 1.0,
+      "root": 0.764,
+      "thick": 0.27,
+      "bore": 0.29,
+      "tooth": [
+        0.18,
+        0.32
+      ],
+      "back": 14.0,
+      "ring": [
+        0.45,
+        0.116
+      ],
+      "density": 7.2
+    },
+    "piston": {
+      "radius": 0.52,
+      "high": 0.7,
+      "wall": 0.07,
+      "crown": 0.17,
+      "pin_high": 0.42,
+      "pin": 0.1,
+      "lean": 6.0,
+      "grooves": [
+        [
+          0.153,
+          0.203
+        ],
+        [
+          0.25,
+          0.298
+        ]
+      ],
+      "strip": [
+        30.0,
+        49.0
+      ],
+      "edge": [
+        49.0,
+        100.0
+      ],
+      "density": 2.7
+    },
+    "rod": {
+      "long": 1.28,
+      "lean": 22.0,
+      "wide": [
+        0.36,
+        0.25,
+        0.06
+      ],
+      "thick": 0.12,
+      "web": [
+        0.13,
+        0.4,
+        0.16
+      ],
+      "small_end": [
+        0.17,
+        0.12
+      ],
+      "big_end": [
+        0.35,
+        0.24,
+        0.14
+      ],
+      "density": 7.8
+    },
+    "stand": {
+      "across": 1.36,
+      "back": 16,
+      "turn": 22.0,
+      "grip": 0.5
+    },
+    "impeller": {
+      "at": [
+        -0.103,
+        -0.15
+      ],
+      "bore": 0.12,
+      "blades": 6,
+      "phase": 27,
+      "sweep": -64,
+      "tilt": 25.0,
+      "blade_thick": 0.063,
+      "blade_from": 0.25,
+      "blade_to": 0.96,
+      "blade_high": [
+        0.86,
+        0.3,
+        0.52,
+        0.5
+      ],
+      "tip": 0.04,
+      "density": 2.7,
+      "profile": [
+        [
+          0.0,
+          1.04
+        ],
+        [
+          0.12,
+          1.04
+        ],
+        [
+          0.16,
+          1.0
+        ],
+        [
+          0.16,
+          0.9
+        ],
+        [
+          0.22,
+          0.66
+        ],
+        [
+          0.31,
+          0.47
+        ],
+        [
+          0.43,
+          0.33
+        ],
+        [
+          0.56,
+          0.25
+        ],
+        [
+          0.79,
+          0.215
+        ],
+        [
+          0.81,
+          0.2
+        ]
+      ]
+    }
+  },
+  "camera_degrees": [
+    63.99999950423253,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 3.04 x 3.31 x 2.04"
+  ],
+  "mesh_checks": {
+    "gear": {
+      "vertices": 3300,
+      "faces": 3300,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "piston": {
+      "vertices": 722,
+      "faces": 864,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "piston_pin": {
+      "vertices": 194,
+      "faces": 288,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rod_small_end": {
+      "vertices": 576,
+      "faces": 576,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rod_bar": {
+      "vertices": 124,
+      "faces": 122,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rod_big_end": {
+      "vertices": 576,
+      "faces": 576,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "impeller": {
+      "vertices": 1728,
+      "faces": 1728,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "impeller_blade_0": {
+      "vertices": 116,
+      "faces": 114,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "impeller_blade_1": {
+      "vertices": 116,
+      "faces": 114,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "impeller_blade_2": {
+      "vertices": 116,
+      "faces": 114,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "impeller_blade_3": {
+      "vertices": 116,
+      "faces": 114,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "impeller_blade_4": {
+      "vertices": 116,
+      "faces": 114,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "impeller_blade_5": {
+      "vertices": 116,
+      "faces": 114,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 3.422,
+    "target": [
+      0.198,
+      0.901,
+      0.68
+    ]
+  }
+}

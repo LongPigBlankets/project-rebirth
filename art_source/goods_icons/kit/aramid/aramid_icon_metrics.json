@@ -1,0 +1,81 @@
+{
+  "revision": "aramid_v2",
+  "objects": 32,
+  "structural_hosts": [
+    "weft"
+  ],
+  "topology": "Aramid swatch with four warp and four weft tapes",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "aramid",
+  "camera_degrees": [
+    30.99999858592387,
+    0.0,
+    15.999999876058132
+  ],
+  "validation": [
+    "bbox world 1.09 x 1.09 x 0.53"
+  ],
+  "mesh_checks": {
+    "weft": {
+      "vertices": 2522,
+      "faces": 2498,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.492,
+    "target": [
+      -0.003,
+      0.011,
+      0.276
+    ]
+  }
+}

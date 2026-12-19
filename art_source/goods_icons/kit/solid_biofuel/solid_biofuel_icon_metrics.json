@@ -1,0 +1,94 @@
+{
+  "revision": "solid_biofuel_v1",
+  "objects": 603,
+  "structural_hosts": [
+    "pressing",
+    "pressing.001",
+    "pressing.002"
+  ],
+  "topology": "Stacked compressed biomass slabs with wood, straw and leaf fragments",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0026,
+    "spacing_fraction": 0.015,
+    "strength": 0.29,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "solid_biofuel",
+  "camera_degrees": [
+    56.000000419977106,
+    0.0,
+    31.999999752116263
+  ],
+  "validation": [
+    "bbox world 1.70 x 1.14 x 1.23"
+  ],
+  "mesh_checks": {
+    "pressing": {
+      "vertices": 546,
+      "faces": 470,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "pressing.001": {
+      "vertices": 546,
+      "faces": 470,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "pressing.002": {
+      "vertices": 546,
+      "faces": 470,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.05,
+    "target": [
+      0.148,
+      -0.2,
+      0.749
+    ]
+  }
+}

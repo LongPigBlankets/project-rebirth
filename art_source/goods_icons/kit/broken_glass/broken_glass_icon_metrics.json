@@ -1,0 +1,266 @@
+{
+  "revision": "broken_glass_v2",
+  "objects": 26,
+  "structural_hosts": [
+    "fragment 00",
+    "fragment 01",
+    "fragment 02",
+    "fragment 03",
+    "fragment 04",
+    "fragment 05",
+    "fragment 06",
+    "fragment 07",
+    "fragment 08",
+    "fragment 09",
+    "fragment 10",
+    "fragment 11",
+    "fragment 12",
+    "fragment 13",
+    "fragment 14",
+    "fragment 15",
+    "fragment 16",
+    "fragment 17",
+    "fragment 18",
+    "fragment 19",
+    "fragment 20",
+    "fragment 21",
+    "fragment 22",
+    "fragment 23",
+    "fragment 24",
+    "fragment 25"
+  ],
+  "topology": "Amber, green and pale blue glass fragments with a broken bottle neck",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "broken_glass",
+  "camera_degrees": [
+    56.000000419977106,
+    0.0,
+    45.00000125223908
+  ],
+  "validation": [
+    "bbox world 0.39 x 0.39 x 0.15"
+  ],
+  "mesh_checks": {
+    "fragment 00": {
+      "vertices": 192,
+      "faces": 148,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "fragment 01": {
+      "vertices": 70,
+      "faces": 51,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "fragment 02": {
+      "vertices": 60,
+      "faces": 44,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "fragment 03": {
+      "vertices": 60,
+      "faces": 44,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "fragment 04": {
+      "vertices": 104,
+      "faces": 74,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "fragment 05": {
+      "vertices": 70,
+      "faces": 51,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "fragment 06": {
+      "vertices": 94,
+      "faces": 67,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "fragment 07": {
+      "vertices": 70,
+      "faces": 51,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "fragment 08": {
+      "vertices": 68,
+      "faces": 50,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "fragment 09": {
+      "vertices": 70,
+      "faces": 51,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "fragment 10": {
+      "vertices": 70,
+      "faces": 51,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "fragment 11": {
+      "vertices": 68,
+      "faces": 50,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "fragment 12": {
+      "vertices": 68,
+      "faces": 50,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "fragment 13": {
+      "vertices": 36,
+      "faces": 28,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "fragment 14": {
+      "vertices": 348,
+      "faces": 234,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "fragment 15": {
+      "vertices": 312,
+      "faces": 212,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "fragment 16": {
+      "vertices": 60,
+      "faces": 44,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "fragment 17": {
+      "vertices": 72,
+      "faces": 52,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "fragment 18": {
+      "vertices": 70,
+      "faces": 51,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "fragment 19": {
+      "vertices": 68,
+      "faces": 50,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "fragment 20": {
+      "vertices": 68,
+      "faces": 50,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "fragment 21": {
+      "vertices": 60,
+      "faces": 44,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "fragment 22": {
+      "vertices": 48,
+      "faces": 36,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "fragment 23": {
+      "vertices": 36,
+      "faces": 28,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "fragment 24": {
+      "vertices": 48,
+      "faces": 36,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "fragment 25": {
+      "vertices": 60,
+      "faces": 44,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 0.464,
+    "target": [
+      0.064,
+      -0.064,
+      0.061
+    ]
+  }
+}

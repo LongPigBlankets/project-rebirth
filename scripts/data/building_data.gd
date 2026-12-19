@@ -162,6 +162,15 @@ func stands() -> Array[Vector2i]:
 		return around
 	var result: Array[Vector2i]=[]
 	var size:=footprint()
+	if kind in Definitions.GARDENS:
+		# Keep crews on the two sides perpendicular to irrigation, even after rotation.
+		var plan: Vector2i=Definitions.BUILDINGS[kind].size
+		for x in plan.x:
+			for y in [-1,plan.y]:
+				var point:=tile+preload("res://scripts/industrial_modules.gd").rotate(Vector2i(x,y),quarter_turns,plan)
+				if point not in entry_tiles(): result.append(point)
+		result.resize(mini(result.size(),worker_capacity()))
+		return result
 	if kind=="medical_station_g3": return front_tiles([3,2])
 	if kind=="medical_station_g2": return front_tiles([1,0])
 	# Work stands wrap around the work area; the entry apron remains clear.
@@ -223,7 +232,7 @@ static func from_dict(source: Variant) -> BuildingData:
 		if b.display_name=="Trap": b.display_name=Definitions.BUILDINGS.trap.name
 	b.progress = maxf(0, DataSchema.number(d.get("progress")))
 	b.batches = maxi(0, int(DataSchema.number(d.get("batches"))))
-	b.operation_batch = int(d.get("operation_batch", b.batches if b.progress > 0 else -1))
+	b.operation_batch = int(DataSchema.number(d.get("operation_batch"), b.batches if b.progress > 0 else -1))
 	b.under_construction=d.get("under_construction")==true
 	b.construction_progress=clampf(DataSchema.number(d.get("construction_progress")),0,preload("res://scripts/construction.gd").duration(b.kind))
 	return b

@@ -1,0 +1,80 @@
+{
+  "revision": "cooked_mushrooms_v2",
+  "objects": 45,
+  "structural_hosts": [
+    "turned"
+  ],
+  "topology": "Single oversized golden mushroom slice in a steaming skillet",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "cooked_mushrooms",
+  "camera_degrees": [
+    39.00000108527387,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.75 x 1.89 x 0.90"
+  ],
+  "mesh_checks": {
+    "turned": {
+      "vertices": 386,
+      "faces": 448,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.964,
+    "target": [
+      0.042,
+      0.022,
+      0.368
+    ]
+  }
+}

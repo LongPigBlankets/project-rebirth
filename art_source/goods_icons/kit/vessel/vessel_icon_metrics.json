@@ -1,0 +1,336 @@
+{
+  "revision": "vessel_v3",
+  "objects": 33,
+  "structural_hosts": [
+    "vessel_pot",
+    "vessel_tank",
+    "vessel_tank_rib_0",
+    "vessel_tank_rib_1",
+    "vessel_tank_neck",
+    "vessel_tank_cap",
+    "vessel_tank_band",
+    "vessel_steel",
+    "vessel_steel_weld_0",
+    "vessel_steel_weld_1",
+    "vessel_steel_saddle_0",
+    "vessel_steel_foot_0",
+    "vessel_steel_saddle_1",
+    "vessel_steel_foot_1",
+    "vessel_steel_nozzle",
+    "vessel_steel_nozzle_weld"
+  ],
+  "topology": "three vessels standing on the ground: a glazed pot and a plastic tank behind, a steel pressure vessel on saddles in front",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "vessel",
+  "dimensions": {
+    "pot": {
+      "at": [
+        -0.68,
+        1.5
+      ],
+      "outside": [
+        [
+          0.0,
+          0.34
+        ],
+        [
+          0.12,
+          0.52
+        ],
+        [
+          0.36,
+          0.665
+        ],
+        [
+          0.64,
+          0.69
+        ],
+        [
+          0.9,
+          0.62
+        ],
+        [
+          1.08,
+          0.48
+        ],
+        [
+          1.17,
+          0.4
+        ],
+        [
+          1.24,
+          0.42
+        ],
+        [
+          1.3,
+          0.5
+        ],
+        [
+          1.38,
+          0.53
+        ],
+        [
+          1.43,
+          0.49
+        ]
+      ],
+      "wall": 0.085,
+      "floor": 0.09,
+      "lip": 0.13,
+      "streak": [
+        0.26,
+        1.0,
+        0.11
+      ]
+    },
+    "tank": {
+      "at": [
+        0.7,
+        1.4
+      ],
+      "half": [
+        0.62,
+        0.4
+      ],
+      "corner": 0.21,
+      "high": 1.3,
+      "ribs": [
+        [
+          0.38,
+          0.47,
+          0.04
+        ],
+        [
+          0.74,
+          0.83,
+          0.04
+        ]
+      ],
+      "neck_at": [
+        0.32,
+        0.0
+      ],
+      "neck": [
+        0.15,
+        0.07
+      ],
+      "cap": [
+        0.2,
+        0.2
+      ],
+      "cap_plastic": "vessel_steel",
+      "cap_ribs": 14,
+      "band": [
+        0.0,
+        0.18,
+        0.026
+      ]
+    },
+    "steel": {
+      "at": [
+        0.02,
+        -1.285
+      ],
+      "runs": -1,
+      "shell": 1.64,
+      "radius": 0.62,
+      "head": 0.3,
+      "clear": 0.245,
+      "weld": [
+        0.032,
+        34
+      ],
+      "saddles": [
+        0.46,
+        0.12,
+        0.54,
+        0.42,
+        [
+          0.32,
+          0.05
+        ],
+        0.24
+      ],
+      "nozzle": [
+        0.2,
+        0.3,
+        0.36,
+        0.07,
+        0.15
+      ],
+      "holes": [
+        6,
+        0.04,
+        0.284
+      ],
+      "streak": [
+        0.19,
+        0.086
+      ]
+    }
+  },
+  "camera_degrees": [
+    68.99999850500534,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 2.73 x 4.15 x 1.82"
+  ],
+  "mesh_checks": {
+    "vessel_pot": {
+      "vertices": 13394,
+      "faces": 13536,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "vessel_tank": {
+      "vertices": 1442,
+      "faces": 1680,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "vessel_tank_rib_0": {
+      "vertices": 1442,
+      "faces": 1680,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "vessel_tank_rib_1": {
+      "vertices": 1442,
+      "faces": 1680,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "vessel_tank_neck": {
+      "vertices": 194,
+      "faces": 288,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "vessel_tank_cap": {
+      "vertices": 1442,
+      "faces": 1680,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "vessel_tank_band": {
+      "vertices": 72,
+      "faces": 70,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "vessel_steel": {
+      "vertices": 3458,
+      "faces": 3600,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "vessel_steel_weld_0": {
+      "vertices": 5760,
+      "faces": 5760,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "vessel_steel_weld_1": {
+      "vertices": 5760,
+      "faces": 5760,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "vessel_steel_saddle_0": {
+      "vertices": 52,
+      "faces": 50,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "vessel_steel_foot_0": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "vessel_steel_saddle_1": {
+      "vertices": 52,
+      "faces": 50,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "vessel_steel_foot_1": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "vessel_steel_nozzle": {
+      "vertices": 386,
+      "faces": 480,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "vessel_steel_nozzle_weld": {
+      "vertices": 2880,
+      "faces": 2880,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 3.061,
+    "target": [
+      -0.007,
+      0.089,
+      0.698
+    ]
+  }
+}
