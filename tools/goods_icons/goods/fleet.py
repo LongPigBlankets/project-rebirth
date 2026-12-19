@@ -536,7 +536,51 @@ def hand_cart(good):
 
 
 def build_wheelbarrow(): return hand_cart('wheelbarrow')
-def build_motorised_cart(): return hand_cart('motorised_cart')
+def build_motorised_cart():
+    e=MarketGoods('motorised_cart',35,33)
+    supply_paint(e,'oxide','582d1c','97442a','c36539')
+    supply_paint(e,'patina','324947','58827a','93b3a2')
+    supply_paint(e,'wheel steel','402d22','6d4733','8f6049')
+    # The salvaged G1 chassis has no body over the engine or seat.
+    for s in (-1,1):
+        e.block('frame rail',(s*.388,0,.298),(.082,2.33,.118),'oxide',1,.014)
+        for y in (-.903,.83):
+            road_wheel(e,.592*s,y,.251,5,'wheel steel')
+            e.pin('axle',(s*.31,y,.25),.061,.62,'slate',1,'X')
+        e.pipe('mudguard',[(s*.582,-.902+.324*sin(k*.12),.251+.312*cos(k*.12))
+                           for k in range(-10,10)],.036,'oxide',1)
+        e.rod((s*.429,-.849,.349),(s*.467,-.935,.612),.022,'oxide',1)
+        e.pin('lamp shell',(s*.467,-.94,.62),.094,.102,'wheel steel',4,'Y')
+        e.pin('headlight',(s*.467,-.996,.62),.073,.016,'paper',4,'Y')
+    e.block('bumper',(0,-1.171,.261),(.995,.101,.107),'oxide',1,.016)
+    e.block('footwell',(0,-.22,.33),(.845,.634,.064),'slate',1,.011)
+    e.block('engine',(0,-.846,.521),(.551,.532,.412),'slate',2,.042)
+    e.block('radiator',(0,-1.105,.535),(.521,.072,.376),'char',2,.02)
+    for k in range(8):
+        e.block('grille',((k-3.5)*.056,-1.146,.544),(.022,.018,.289),'rolled',2,.004)
+    e.pin('air intake',(0,-.86,.788),.161,.125,'rolled',3,n=36)
+    e.pin('air filter',(0,-.86,.855),.179,.025,'char',3,n=36)
+    for s in (-1,1):
+        e.pipe('exhaust manifold',[(s*.248,-.97,.694),(s*.32,-.968,.614),
+                (s*.32,-.801,.517),(s*.28,-.637,.452)],.033,'wheel steel',2)
+    e.block('seat',(0,-.151,.52),(.524,.44,.122),'wheel steel',6,.053)
+    e.block('seat back',(0,.049,.737),(.501,.113,.507),'wheel steel',6,.054)
+    e.rod((0,-.589,.429),(0,-.454,.805),.027,'slate',7)
+    e.ring('steering wheel',(0,-.454,.803),(0,.47,.871),.183,.203,.039,'char',7)
+    for j in range(3):
+        a=tau*j/3
+        e.rod((0,-.454,.803),(.195*cos(a),-.454+.169*sin(a),.803-.092*sin(a)),.015,'slate',7)
+    e.block('bed',(0,.654,.597),(1.21,1.08,.096),'oxide',8,.011)
+    for s in (-1,1):
+        e.block('side',(s*.591,.654,.86),(.046,1.064,.457),'patina',8,.01)
+        for j in range(4):
+            e.block('pine plank',(0,.654+s*.503,.699+.108*j),(1.144,.055,.102),'husk',9,.006)
+        for y in (.163,.653,1.142):
+            e.block('strapping',(s*.618,y,.859),(.019,.055,.467),'oxide',8,.005)
+            for z in (.704,1.014):
+                e.pin('bolt',(s*.631,y,z),.015,.016,'pearl',8,'X')
+        e.rod((s*.61,.134,1.088),(s*.61,1.177,1.088),.018,'wheel steel',8)
+    return e.done('Salvaged motorised cart with open motor, four road wheels and timber-lined cargo box',[1,8])
 
 
 def build_wagon():

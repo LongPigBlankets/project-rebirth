@@ -93,9 +93,9 @@ Work in groups of five. Compare each revision against its saved illustration at 
 
 Group 1 was checked against each reference at 60 px. The bottles now show an amber or pale yellow fill line. The painkillers include an oblong caplet and two scored tablets. The bandage roll faces left with two plasters in front. The thermoset group includes the terminal housing as well as the helmet, phone and flange. All five retain the labelled crates and containers checked in Godot.
 
-The original cart source is `art_source/motorised_cart/motorised_cart_g1.blend` in the `mine-module-pr-series` checkout. The Mushrooms and Broken Tools concepts are awaiting review.
+The [G1 cart source](../../art_source/motorised_cart/motorised_cart_g1.blend) was recovered from the `mine-module-pr-series` checkout. The cart and lorry use the playable scenes when parked. The motorised cart icon follows the recovered chassis. Four crates fit inside the cargo trunk at full load. The Mushrooms and Broken Tools concepts are awaiting review.
 
-Sponge Iron has no active recipe. Review its place in the catalogue before removing it or migrating existing stock.
+Sponge Iron has no active recipe yet. Keep it as feedstock for the [planned hydrogen reduction route](../design/goods-recipes-catalogue.md#iron--three-competing-recipes).
 
 ## Blender coverage
 

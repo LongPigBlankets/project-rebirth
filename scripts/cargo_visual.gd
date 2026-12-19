@@ -41,10 +41,10 @@ const STANDALONE := {
 	"molten_hematite": preload("res://assets/goods/props/loose_molten_hematite.glb"),
 	"molten_steel": preload("res://assets/goods/props/loose_molten_steel.glb"),
 	"car": preload("res://assets/goods/props/loose_car.glb"),
-	"motorised_cart": preload("res://assets/goods/props/loose_motorised_cart.glb"),
+	"motorised_cart": preload("res://assets/vehicles/motorised_cart/motorised_cart_g1.glb"),
 	"wheelbarrow": preload("res://assets/goods/props/loose_wheelbarrow.glb"),
 	"pickup_truck": PickupView.REGULAR,
-	"truck": preload("res://assets/goods/props/loose_truck.glb"),
+	"truck": preload("res://assets/vehicles/trailer_trucks/flatbed_regular.glb"),
 	"flying_vehicles": preload("res://assets/goods/props/loose_flying_vehicles.glb"),
 	"locomotive": preload("res://assets/goods/props/loose_locomotive.glb"),
 	"ship": preload("res://assets/goods/props/loose_ship.glb"),
@@ -254,7 +254,7 @@ const BEDS := {
 	"wheelbarrow": {"columns":2, "rows":2, "floor":0.62, "first":-0.19, "spacing":0.38},
 	"pickup": {"columns":2, "rows":4, "floor":0.835, "first":0.63, "spacing":0.51},
 	"lorry": {"columns":4, "rows":22, "floor":1.492, "first":-3.30, "spacing":0.52},
-	"cart": {"columns":2, "rows":2, "floor":1.277, "first":0.24, "spacing":0.52},
+	"cart": {"columns":2, "rows":2, "floor":0.648, "first":0.394, "spacing":0.52},
 }
 # Dedicated loose piles grow in volume instead of repeating slot-sized models.
 const GROUND_HEAPS := ["salvaged_plastic","sulfur","wood_ash","perished_food","silicon","coal","fuel_coal","limestone","bog_iron_oxide","dirt","clay",
@@ -327,6 +327,18 @@ static func _pack_containers(item: Node3D,seed_value: int,extra: bool = true) ->
 		pair.position = pair.basis*Vector3(0,0,depth*(row-(rows-1)*0.5))
 		if rng.randf()<0.5: pair.rotation.y += PI
 
+## Share the vehicle scene and pivot between parked goods and active vehicles.
+static func build_vehicle(parent: Node3D, good: String) -> void:
+	var model:=STANDALONE[good].instantiate() as Node3D
+	model.rotation.y=PI
+	if good=="truck":
+		model.name="LorryVisual"
+		# The flatbed's origin is at the fifth wheel.
+		model.position.z=-4.35
+	else:
+		model.name="MotorisedCartVisual"
+	parent.add_child(model)
+
 ## Loose loads spread across the ground. Boards stack within each load.
 static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void:
 	if good in STANDALONE:
@@ -340,6 +352,7 @@ static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void
 				part.visibility_range_end_margin = 0
 			parent.add_child(tower)
 		elif good=="pickup_truck": PickupView.build(parent,false)
+		elif good in ["truck","motorised_cart"]: build_vehicle(parent,good)
 		else:
 			var parked:=STANDALONE[good].instantiate() as Node3D
 			if good=="wagon": parked.rotation.y=-PI/2

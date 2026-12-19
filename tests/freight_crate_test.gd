@@ -98,7 +98,7 @@ func run() -> void:
 
 	check_bed("pickup",8,Rect2(-0.55,0.36,1.10,2.08),0.832)
 	check_bed("lorry",88,Rect2(-1.15,-3.63,2.30,11.58),1.49)
-	check_bed("cart",4,Rect2(-0.65,-0.15,1.30,1.30),1.275)
+	check_bed("cart",4,Rect2(-0.57,0.134,1.14,1.04),0.646)
 	for good in Cargo.BOXED:
 		if good=="thread": continue # Open spool box has its own pickup layout.
 		if good in Cargo.MODELS:
@@ -888,6 +888,15 @@ func check_machinery() -> void:
 			var body:=wagon.get_child(0) as MeshInstance3D
 			var size:Vector3=(wagon.transform*body.transform*body.get_aabb()).size
 			expect(absf(size.x-12.0)<.01 and size.z<3.6,"Twelve-metre carriage parks broadside")
+		if good=="motorised_cart":
+			var cart_body:=parked.get_node("MotorisedCartVisual") as Node3D
+			var trunk:=cart_body.find_child("Cargo_Trunk",true,false) as Node3D
+			var floor_pos:Vector3=cart_body.transform*trunk.position
+			var bed:Dictionary=Cargo.BEDS.cart
+			expect(absf(floor_pos.y-bed.floor)<.005 and absf(floor_pos.z-bed.first-bed.spacing*.5)<.005,"Cart loads sit on the wood floor and centre on the trunk")
+		if good=="truck":
+			var lorry:=parked.get_node("LorryVisual") as Node3D
+			expect(lorry.scene_file_path=="res://assets/vehicles/trailer_trucks/flatbed_regular.glb" and is_equal_approx(lorry.position.z,-4.35) and is_equal_approx(lorry.basis.z.z,-1.0),"Park the playable flatbed on its driving pivot")
 		if good=="pickup_truck":
 			var pickup:=parked.get_node_or_null("PickupVisual") as Node3D
 			expect(pickup!=null and pickup.scene_file_path==preload("res://scripts/pickup_view.gd").REGULAR.resource_path and is_equal_approx(pickup.transform.basis.z.z,-1.0),"Park the driveable pickup with its usual facing")

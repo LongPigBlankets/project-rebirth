@@ -2,8 +2,8 @@ extends Node3D
 ## Live excavation, ruin and vehicle presentation.
 const CargoVisual := preload("res://scripts/cargo_visual.gd")
 const PICKUP = preload("res://scripts/pickup_view.gd")
-const FLATBED := preload("res://assets/vehicles/trailer_trucks/flatbed_regular.glb")
-const VEHICLE_BOUNDS := {"wheelbarrow": Vector3(0.86, 1.05, 1.72), "pickup": Vector3(2.45, 2.05, 5.4), "lorry": Vector3(3.4, 4.1, 16.2)}
+const FLATBED: PackedScene = CargoVisual.STANDALONE.truck
+const VEHICLE_BOUNDS := {"cart": Vector3(1.48, 1.16, 2.55), "wheelbarrow": Vector3(0.86, 1.05, 1.72), "pickup": Vector3(2.45, 2.05, 5.4), "lorry": Vector3(3.4, 4.1, 16.2)}
 
 const RUIN_SCENES := [
 	preload("res://assets/buildings/ruins/ruined_garage.glb"),
@@ -445,21 +445,8 @@ func update_live() -> void:
 				_wheelbarrow(node)
 			elif kind == "pickup":
 				PICKUP.build(node, cart.get("broken", false))
-			elif kind == "lorry":
-				var visual := FLATBED.instantiate() as Node3D
-				visual.name = "LorryVisual"
-				visual.rotation.y = PI
-				# The fifth-wheel origin is forward of the vehicle's midpoint.
-				visual.position.z = -4.35
-				node.add_child(visual)
 			else:
-				view.box(node,Vector3(1.5,0.25,2.5),Vector3(0,0.65,0),Color("53635a"))
-				view.box(node,Vector3(1.3,0.65,1.3),Vector3(0,0.95,0.5),Color("846a43"))
-				view.box(node,Vector3(1.1,0.45,0.65),Vector3(0,0.9,-0.95),Color("596564"))
-				for x in [-0.8,0.8]:
-					for z in [-0.8,0.8]:
-						var wheel=view.cylinder(node,0.38,0.2,Vector3(x,0.4,z),Color("282d2b"))
-						wheel.rotation.z=PI/2
+				CargoVisual.build_vehicle(node, "truck" if kind=="lorry" else "motorised_cart")
 			var size: Vector3 = VEHICLE_BOUNDS.get(kind, Vector3(2, 2, 3))
 			var title:=label(node, view.state.Carts.display_name(cart).to_upper(), Vector3.UP * (size.y + 0.7))
 			if kind=="wheelbarrow":
@@ -483,6 +470,8 @@ func update_live() -> void:
 		var right:=Vector3(cos(node.rotation.y),0,-sin(node.rotation.y))
 		# Sample near the axles as the vehicle straddles a landing or crest.
 		var reach := 5.95 if cart.get("vehicle_kind")=="lorry" else 1.65
+		if node.has_node("MotorisedCartVisual"):
+			reach=.9
 		if view.state.Carts.hand_pushed(cart):
 			reach=.5
 			node.get_node("Wheel").rotation.x=-float(cart.distance_driven)/.26
