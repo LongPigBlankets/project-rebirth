@@ -1,10 +1,10 @@
 {
   "revision": "cooked_mushrooms_v2",
-  "objects": 117,
+  "objects": 45,
   "structural_hosts": [
     "turned"
   ],
-  "topology": "Skillet of sliced chestnut mushrooms with browned edges, paired gills and parsley",
+  "topology": "Single oversized golden mushroom slice in a steaming skillet",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -30,8 +30,7 @@
         "labels": [
           1,
           2,
-          3,
-          4
+          3
         ],
         "thresholds": [
           0.65,
@@ -60,7 +59,7 @@
     0.0
   ],
   "validation": [
-    "bbox world 1.75 x 1.89 x 0.84"
+    "bbox world 1.75 x 1.89 x 0.90"
   ],
   "mesh_checks": {
     "turned": {
@@ -74,8 +73,8 @@
     "span": 1.964,
     "target": [
       0.042,
-      -0.028,
-      0.429
+      0.022,
+      0.368
     ]
   }
 }

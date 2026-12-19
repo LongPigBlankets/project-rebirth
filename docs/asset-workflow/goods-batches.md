@@ -4,9 +4,9 @@
 
 The catalogue now contains 269 goods. This pass revised 103 Blender icons. The original batch numbers below remain as references to the first review. The following changes supersede the affected entries.
 
-- Batches 01–04 now show five frozen food types and Frozen Cooked Food with a larger snowflake, one cotton boll, a coarser aramid weave and folded rubber. The other crop icons use the same ink and highlight treatment as the pantry goods.
+- Batches 01–04 now show five frozen food types and Frozen Cooked Food with a larger snowflake, one cotton boll, a 4×4 aramid weave and folded black rubber with boots and an amber bale. The other crop icons use the same ink and highlight treatment as the pantry goods.
 - Batches 05–13 and 17–27 received material and modelling revisions. The existing imported artwork in 14–16 and the original Explosive and Car icons remain in use.
-- Wild game yields Meat and Hides. Milk, Cheese and Butter are separate goods. Honey is the hive product. Cooked Mushrooms shows sliced caps in a skillet. These foods use labelled crates and containers. Neither cold-store grade has a freezing recipe yet.
+- Wild game yields Meat and Hides. Milk, Cheese and Butter are separate goods. Honey is the hive product. Cooked Mushrooms shows one oversized slice in a skillet for readability at 60 px. These foods use labelled crates and containers. Neither cold-store grade has a freezing recipe yet.
 - Broken Glass sorts into Glass Cullet. The loose cullet uses an open pickup bed or a hopper on the lorry. Melt it to make Window Glazing or Small Containers. Construction uses Concrete Blocks and finished Window Glazing.
 - Recovered Cars can be dismantled for Engines. Diesel G1 is stale and requires a vehicle for collection. G2 cans from the garage can be carried and used for refuelling.
 - Iron and Steel each have four grades. Tool has six, with only G1–G3 usable as handheld equipment. Moving Parts has four. Consolidated construction costs and salvage inventories sum overlapping entries.

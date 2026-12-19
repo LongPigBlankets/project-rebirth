@@ -133,35 +133,39 @@ def build_cooked_mushrooms():
     e.ring('rolled lip',(0,0,.291),(0,0,1),.784,.815,.021,'paper',1)
     e.rod((.461,.52,.192),(.737,.861,.315),.102,'pan',1)
     e.ring('loop',(.786,.92,.32),(0,0,1),.054,.133,.087,'pan',1)
-    # The cut face is a single cap and stem with two inset gill fans.
-    for j,(x,y,z,a,k) in enumerate([(-.462,-.076,.177,1.42,.86),(.468,-.079,.204,-1.48,.83),
-                                    (-.29,.304,.241,.274,1.08),(.281,.272,.278,-.348,1.08),
-                                    (.214,-.264,.367,-.865,1.1),(-.124,-.431,.468,-.183,1.24)]):
-        before=set(e.k.col.objects)
-        outline=[(-.082,-.202),(-.093,.022),(-.146,.036),(-.182,-.058),(-.245,-.071),(-.295,-.014)]
-        outline += [(-.303*cos(t),.039+.217*sin(t)) for t in [i*pi/24 for i in range(25)]]
-        outline += [(.295,-.014),(.245,-.071),(.182,-.058),(.146,.036),(.093,.022),(.082,-.202)]
-        e.soft_loft('seared slice',[[(u*f,v*f,h) for u,v in outline] for f,h in
-                    [(.91,0),(1,.014),(1,.075),(.95,.094),(.91,.098)]],'amber',2+j,1)
-        e.loft('cut face',[[(u*.884,v*.87,h) for u,v in outline] for h in (.091,.103)],'pearl',2+j)
-        for side in (-1,1):
-            arc=[(side*(.076+.161*sin(t)),.012+.089*cos(t),.108) for t in [i*.12 for i in range(17)]]
-            e.pipe('gills',arc,.033,'umber',2+j)
-            for i in range(2,16,3):
-                p=Vector(arc[i])
-                e.rod(p+Vector((-.015*side,-.027,.031)),p+Vector((.005*side,.02,.031)),.005,'husk',2+j)
-            e.pipe('grain',[(side*.045,-.156,.106),(side*.026,-.072,.106),(side*.039,.002,.106)],.006,'paper',2+j)
-        e.oval((-.073,.172,.104),(.079,.019,.01),'paper',2+j)
-        for ob in set(e.k.col.objects)-before:
-            ob.data.transform(Matrix.Translation((x,y,z)) @ Matrix.Rotation(a,4,'Z') @ Matrix.Rotation(.317,4,'X') @ Matrix.Scale(k,4))
-    for x,y in [(-.366,-.342),(.007,.148),(.466,.011)]:
-        for j in range(3):
-            before=set(e.k.col.objects)
-            e.oval((.054,0,0),(.1,.042,.027),'leaf',10,0,.18)
-            e.layout(before,(x,y,.534),.33+j*1.894)
-    for x in [-.114,.011]:
-        e.pipe('steam',[(x+.038*sin(t*7),.599,.504+.328*t) for t in [j/20 for j in range(21)]],.018,'paper',12)
-    return e.done('Skillet of sliced chestnut mushrooms with browned edges, paired gills and parsley',[1,2,3,4])
+    # One generous cross-section, tilted towards the viewer so the gills and stem
+    # remain distinct even when the whole skillet is only 60 pixels across.
+    before=set(e.k.col.objects)
+    outline=[(-.211,-.529),(-.18,-.407),(-.163,-.123),(-.201,.027),(-.285,.053),
+             (-.371,-.046),(-.424,-.132),(-.509,-.148),(-.596,-.103),(-.651,-.025)]
+    outline += [(-.665*cos(t),.069+.498*sin(t)) for t in [i*pi/40 for i in range(41)]]
+    outline += [(-x,y) for x,y in reversed(outline[:10])]
+    outline.extend([(.194,-.557),(.073,-.581),(-.123,-.574)])
+    e.soft_loft('seared edge',[[(u*f,v*f,h) for u,v in outline] for f,h in
+                [(.91,0),(.996,.023),(1,.12),(.973,.159),(.94,.164)]],'amber',2,1)
+    e.loft('golden crust',[[(u*f,v*f,h) for u,v in outline] for f,h in
+            [(.95,.156),(.934,.168),(.878,.175)]],'golden',2)
+    e.loft('buttery cut face',[[(u*f,v*f,h) for u,v in outline] for f,h in
+            [(.885,.165),(.849,.177),(.827,.183)]],'pearl',2)
+    for side in (-1,1):
+        # A dark crescent under each side of the cap with radial golden ridges.
+        def gill(a,r,z):
+            return (side*(.172+r*.373*sin(a)),.008+r*.184*cos(a),z)
+        arc=[i*1.98/28 for i in range(29)]
+        e.loft('gill fan',[[gill(a,r,h) for r,h in [(.69,.181),(1,.181),(1,.198),(.69,.198)]]
+                           for a in arc],'umber',3)
+        for a in arc[2::4]:
+            e.rod(gill(a,.73,.201),gill(a,1,.201),.011,'husk',3)
+        e.pipe('stem fibre',[(side*.119,-.436,.185),(side*.081,-.237,.185),(side*.097,.014,.185)],.012,'paper',2)
+    e.pipe('cap sheen',[(.51*cos(t),.063+.352*sin(t),.187) for t in [1.65+j*.045 for j in range(20)]],.021,'paper',2)
+    for j in range(17):
+        a=.37+.143*j
+        e.oval((.491*cos(a),.052+.334*sin(a),.184),(.012+.007*sin(j*4),.009,.003),'husk',2)
+    pose=Matrix.Translation((-.009,-.072,.272)) @ Matrix.Rotation(-.115,4,'Z') @ Matrix.Rotation(.197,4,'X')
+    for ob in set(e.k.col.objects)-before: ob.data.transform(pose)
+    for x in [-.158,.011]:
+        e.pipe('steam',[(x+.042*sin(t*7),.595,.522+.362*t) for t in [j/24 for j in range(25)]],.02,'paper',4)
+    return e.done('Single oversized golden mushroom slice in a steaming skillet',[1,2,3])
 
 
 def build_hides():

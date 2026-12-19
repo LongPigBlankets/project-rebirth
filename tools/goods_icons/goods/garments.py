@@ -68,33 +68,34 @@ def build_aramid():
     e=MarketGoods('aramid',59,16)
     supply_paint(e,'warp','8d4712','f1a314','ffd851')
     supply_paint(e,'weft','5e270c','bc6511','eda123')
-    # Six broad ribbons along either axis. Conform the filament lines to each crown.
+    # Four tapes in each direction. Their crests alternate at every crossing.
+    pitch=.27
+    samples=[k/24-.5 for k in range(4*24+1)]
     for axis in (0,1):
-        for i in range(6):
+        for i in range(4):
+            label=1+axis*4+i
             def point(t,v,d=0):
-                a=(i-2.5)*.18+.087*v
-                b=(t-2.5)*.18
+                a=(i-1.5)*pitch+.129*v
+                b=(t-1.5)*pitch
                 x,y=(a,b) if axis else (b,a)
-                z=.105+.051*cos(pi*(i+t+axis))+.533*x*x+.19*y+.047*sin(y*5+x)+.017*(1-v*v)
+                wave=.071*cos(pi*(i+t+axis))
+                z=.124+wave+.424*x*x+.184*y+.039*sin(y*5+x)+.023*(1-v*v)
                 return (x,y,z+d)
-            rows=[[point(t,k/6,d) for d,steps in [(0,range(-6,7)),(-.031,range(6,-7,-1))] for k in steps]
-                  for t in [j/16-.5 for j in range(97)]]
-            ob=e.loft('tape',rows,'warp' if axis else 'weft',1+axis*6+i)
-            for f in ob.data.polygons: f.use_smooth=True
-            # Differentiate the ribbon under each crossing from the exposed crest.
+            rows=[[point(t,k/6,d) for d,steps in [(0,range(-6,7)),(-.037,range(6,-7,-1))] for k in steps]
+                  for t in samples]
+            ob=e.loft('warp' if axis else 'weft',rows,'warp' if axis else 'weft',label)
             ob.data.materials.append(e.mat('husk'))
             ob.data.materials.append(e.mat('golden'))
             for face in ob.data.polygons:
                 if face.index<2: continue
+                face.use_smooth=True
                 row=(face.index-2)//26
-                depth=cos(pi*(i+(row+.5)/16-.5+axis))
+                depth=cos(pi*(i+(row+.5)/24-.5+axis))
                 if depth<-.21: face.material_index=1
-                elif depth<.64: face.material_index=2
-            for v in (-.65,.64):
-                e.pipe('filament',[point(k/16-.5,v,.001) for k in range(97)],.004,'vein',1+axis*6+i)
-    for x in (-.55,.55):
-        e.pipe('bound edge',[(x,y,.274+.19*y+.047*sin(y*5+x)) for y in [j*.045-.54 for j in range(25)]],.028,'warp',14)
-    return e.done('Six broad tapes over and under six gold cross tapes',[1,3,5,7,9,11])
+                elif depth<.53: face.material_index=2
+            for v in (-.76,-.55,.67):
+                e.pipe('silk filament',[point(t,v,.003) for t in samples],.004,'vein',label)
+    return e.done('Aramid swatch with four warp and four weft tapes',[1,3,5,7])
 
 
 def work_boot(e,x,y,t,i):
@@ -104,54 +105,103 @@ def work_boot(e,x,y,t,i):
     e.pin('shaft',(0,.115,.259),.108,.331,t,i,n=32)
     e.ring('cuff',(0,.115,.423),(0,0,1),.092,.119,.039,'slate',i+1)
     e.pin('lining',(0,.115,.427),.09,.007,'char',i+1)
-    if e.good!='rubber':
-        for j in range(4): e.rod((-.06,.003,.183+.047*j),(.06,.003,.183+.047*j),.01,'husk',i)
+    for j in range(4): e.rod((-.06,.003,.183+.047*j),(.06,.003,.183+.047*j),.01,'husk',i)
     e.layout(prior,(x,y,0),-.78)
 
 
 def build_rubber():
-    e=MarketGoods('rubber',21,49)
+    e=MarketGoods('rubber',23,32)
     if e.small:
         for i in range(3):
             e.block('sheet',(0,0,.072+.139*i),(.797,.534,.139),'char',1+i,.063)
         for x in [-.245,.245]: e.block('band',(x,0,.224),(.037,.546,.408),'khaki',5,.012)
         return e.done('Bound sheets of rubber')
-    supply_paint(e,'latex','101320','202838','384452')
-    supply_paint(e,'gum','712b11','a84912','dc7a21')
-    # A continuous sheet folded back and forth with three round, hollow returns.
-    path=[(-.325,.038)]
-    for j in range(3):
-        s=1 if j%2==0 else -1
-        for k in range(21):
-            a=(k/20-.5)*pi
-            path.append((s*(.313+.089*cos(a)),.127+j*.178+.089*sin(a)))
-    path.extend([(.231,.59),(.162,.608),(.049,.63),(-.034,.628),(-.172,.593),(-.312,.549),(-.418,.541)])
+    supply_paint(e,'rubber sheet','0b1019','1c2433','313d50')
+    supply_paint(e,'rubber edge','19232e','3b485b','566477')
+    supply_paint(e,'inside fold','040711','0a101b','101923')
+    supply_paint(e,'rubber shine','465468','74869b','acb9c8')
+    supply_paint(e,'gum','68240c','af470b','ef8b23')
+
+    # Round returns with unequal radii, a low middle and a curled free corner.
+    # Sweep one continuous cross-section from the bottom to the exposed flap.
+    knots=[(.578,.052),(.13,.048),(-.484,.048),(-.673,.075),(-.739,.166),(-.69,.262),
+           (-.531,.314),(-.221,.291),(.239,.226),(.439,.252),(.516,.343),(.484,.449),
+           (.39,.494),(.169,.493),(-.177,.464),(-.346,.501),(-.398,.612),(-.347,.711),
+           (-.222,.771),(-.032,.773),(.213,.687),(.461,.594),(.686,.544)]
+    def curve(t):
+        i=min(int(t),len(knots)-2)
+        u=t-i
+        a,b,c,d=[Vector(knots[max(0,min(k,len(knots)-1))]) for k in range(i-1,i+3)]
+        return .5*(2*b+(c-a)*u+(2*a-5*b+4*c-d)*u*u+(3*b-a-3*c+d)*u**3)
+
+    def surface(t,v,h):
+        x,z=curve(t)
+        dx,dz=(curve(t+.001)-curve(t-.001)).normalized()
+        lift=max(0,(t-16)/6)
+        return (x-dz*h+.019*v*v, .485*v, z+dx*h+.013*sin(4*v+t*.49)+lift*(.087*v*v+.052*v+.029*sin(5*x+v)))
     rows=[]
-    for j,(y,z) in enumerate(path):
-        dy,dz=Vector(path[min(j+1,len(path)-1)])-Vector(path[max(0,j-1)])
-        normal=Vector((-dz,dy)).normalized()
-        rows.append([(x,y+normal.x*h,z+normal.y*h+.031*cos(6*x+y*3)+.016*sin(y*7+x*4))
-                     for h,step in [(-.032,range(-12,13)),(.032,range(12,-13,-1))] for k in step for x in [k*.038]])
-    ob=e.loft('folded sheet',rows,'latex',1)
-    ob.data.materials.append(e.mat('slate'))
-    # Expose the rolled cut edge and the hollow returns.
-    for side in (-.456,.456):
-        e.pipe('cut rim',[(side,y,z+.031*cos(6*side+y*3)+.016*sin(y*7+side*4)) for y,z in path],.01,'rolled',2)
-    for a in [.005,.029]:
-        e.pipe('sheen',[(x,.04+a,.662+.031*cos(6*x+.12)+.016*sin(.28+x*4)) for x in [-.374+j*.039 for j in range(15)]],.006,'rolled',1)
-    for face in ob.data.polygons:
-        if face.index>=2 and (face.index-2)%50 in (24,49):
-            face.material_index=1
-    for f in ob.data.polygons: f.use_smooth=True
+    for j in range(177):
+        rows.append([surface(j/8,v,h) for v,h in
+                    [(-1,-.031),(-.99,-.041),(-.97,-.045)]
+                    +[(k/20,-.045) for k in range(-19,20)]
+                    +[(.97,-.045),(.99,-.041),(1,-.031),(1,.031),(.99,.041),(.97,.045)]
+                    +[(k/20,.045) for k in range(19,-20,-1)]
+                    +[(-.97,.045),(-.99,.041),(-1,.031)]])
+    sheet=e.loft('S fold',rows,'rubber sheet',1)
+    sheet.data.materials.append(e.mat('rubber edge'))
+    sheet.data.materials.append(e.mat('inside fold'))
+    for face in sheet.data.polygons:
+        if face.index<2: continue
+        face.use_smooth=True
+        step,edge=divmod(face.index-2,len(rows[0]))
+        if edge in (44,89): face.material_index=1
+        elif (edge<44 and (step<61 or step>107)) or (edge>44 and 61<=step<=107):
+            face.material_index=2
+    # Specular streaks follow the outside of each curved fold.
+    for k,t in enumerate([5.58,11.57,18.23]):
+        for offset,width,length,tone in [(0,.265,1.15,'rubber shine'),(.34,.102,.834,'paper')]:
+            line=[]
+            for j in range(29):
+                u=j/28
+                v=-.944+length*u
+                centre=t+offset+.297*u+.096*sin(pi*u)
+                spread=.006+width*sin(pi*u)**.79
+                h=.054 if k!=1 else -.054
+                line.append([surface(centre+s*spread,v,h+q) for s,q in [(-1,0),(1,0),(1,.004),(-1,.004)]])
+            e.loft('reflected streak',line,tone,1)
+
+    # Flared Wellington boots with a shaped instep, rolled welt and tread.
     for i in range(2):
         prior=set(e.k.col.objects)
-        work_boot(e,0,0,'char',5+i*2)
+        label=3+i*2
+        e.block('sole',(0,-.108,.065),(.296,.588,.109),'char',label,.048)
+        for j in range(6):
+            e.block('tread',(0,-.359+j*.101,.026),(.291,.047,.049),'rubber edge',label,.009)
+        profile=[(-.103,.142,.287,.09),(-.103,.143,.289,.127),(-.115,.143,.287,.194),
+                 (-.101,.136,.269,.248),(-.003,.118,.169,.315),(.023,.111,.129,.388),
+                 (.021,.123,.131,.602),(.027,.151,.156,.833),(.024,.15,.149,.863)]
+        e.soft_loft('boot', [[(w*cos(a),y+r*sin(a),z) for a in [j*tau/32 for j in range(32)]]
+                            for y,w,r,z in profile],'rubber sheet',label,2)
+        e.ring('rolled welt',(0,.024,.861),(0,0,1),.129,.157,.043,'rubber edge',label+1)
+        e.pin('lining',(0,.024,.875),.134,.009,'char',label+1,n=40)
+        e.ring('lining trim',(0,.024,.882),(0,0,1),.132,.148,.009,'pearl',label+1)
+        e.pipe('shaft glint',[(-.045,-.113,.434),(-.047,-.106,.56),(-.059,-.121,.775)],.013,'rubber shine',label)
         for ob in set(e.k.col.objects)-prior:
-            ob.data.transform(Matrix.Translation((-.813+.244*i,.367+.024*i,.09)) @ Matrix.Diagonal((1.23,1.21,1.76,1)))
-    e.block('raw gum',(.195,.498,.487),(.404,.337,.409),'gum',9,.084)
-    for j in range(9):
-        e.pipe('score',[(.035,.381+.03*j,.681),(.195,.38+.03*j,.698),(.351,.382+.03*j,.688)],.006,'amber',9)
-    return e.done('Soft folded rubber sheet, pair of boots and block of gum',[1,5,7])
+            ob.data.transform(Matrix.Diagonal((1,1,1.21,1)))
+        e.layout(prior,(-.971+i*.306,.262+i*.135,.068),-.61)
+    e.block('raw gum',(.334,.706,.426),(.481,.405,.819),'gum',9,.075)
+    for j in range(6):
+        e.pipe('pressed ridges',[(.152+.045*k,.573+.048*j+.016*sin(k+j),.822+.012*sin(1.535*k+j)) for k in range(9)],.014,'amber',9)
+    # Keep the boots above the fold and tuck the bale into the back of the stack.
+    for ob in e.k.col.objects:
+        for v in ob.data.vertices:
+            v.co.x*=.89
+            if ob.get('part_label')==9:
+                v.co.z+=.11
+                v.co.x-=.067
+            elif ob.get('part_label')==1:
+                v.co.z*=1.15
+    return e.done('Folded black rubber with hollow returns, work boots and a raw gum bale',[1,3,5,9])
 
 
 def jacket(good,t):
