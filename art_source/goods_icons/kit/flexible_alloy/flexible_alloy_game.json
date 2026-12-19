@@ -55,40 +55,40 @@
   "lods": [
     {
       "lod": 0,
-      "triangles": 6418,
-      "vertices": 3306,
-      "height_m": 0.424,
+      "triangles": 1478,
+      "vertices": 1201,
+      "height_m": 0.252,
       "width_m": 0.8,
       "depth_m": 0.6,
       "base_z": 0.0,
-      "bytes": 278380
+      "bytes": 71184
     },
     {
       "lod": 1,
-      "triangles": 1472,
-      "vertices": 772,
-      "height_m": 0.412,
+      "triangles": 628,
+      "vertices": 499,
+      "height_m": 0.252,
       "width_m": 0.8,
       "depth_m": 0.6,
       "base_z": 0.0,
-      "bytes": 105272
+      "bytes": 30940
     },
     {
       "lod": 2,
-      "triangles": 226,
-      "vertices": 134,
-      "height_m": 0.412,
+      "triangles": 178,
+      "vertices": 122,
+      "height_m": 0.244,
       "width_m": 0.8,
       "depth_m": 0.6,
       "base_z": 0.0,
-      "bytes": 15564
+      "bytes": 9372
     }
   ],
   "weight": {
-    "pieces": 9,
-    "piece_kg": 4.5,
+    "pieces": 1,
+    "piece_kg": 76.9,
     "pallet_kg": 9.5,
-    "total_kg": 50.3,
-    "estimated_as": "beryllium-copper, 2 mm walls"
+    "total_kg": 86.4,
+    "estimated_as": "silver spring strip"
   }
 }

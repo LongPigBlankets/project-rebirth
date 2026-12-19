@@ -18,7 +18,7 @@ func run() -> void:
 	for y in range(25,50):
 		for x in range(34,59): w.terrain_heights.erase(Vector2i(x,y))
 	w.rebuild_navigation()
-	var b:=w.place_building("workshop",Vector2i(40,35),0)
+	var b:=w.place_building("workshop",Vector2i(40,35),0,true)
 	w.set_recipe(b,"make_bottles"); w.stock.glass=2
 	app.simulation.publish(); app._sync_snapshot(); app.view.refresh_buildings()
 	app.camera_target=b.world_position(); app.distance=38; app._update_camera()
@@ -37,7 +37,7 @@ func run() -> void:
 	await settle()
 	expect(app.recipe_row.recipe_id=="bottle_water","Dropdown replaces equation immediately")
 	expect(app.recipe_row.equation.has_node("Input_bottles") and app.recipe_row.equation.has_node("Input_water") and app.recipe_row.equation.has_node("Output_bottled_water"),"Quantity icons on both sides of equals")
-	var chamber:=w.place_building("process_chamber",Vector2i(48,35),0)
+	var chamber:=w.place_building("process_chamber",Vector2i(48,35),0,true)
 	w.set_recipe(chamber,"steel_g1")
 	app.simulation.publish(); app._sync_snapshot(); app.view.refresh_buildings(); app._select("building",chamber.id)
 	await settle()

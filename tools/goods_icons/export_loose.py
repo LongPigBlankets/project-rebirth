@@ -25,7 +25,7 @@ PARTS = {p.stem[3:]: p for p in KIT.glob('rb_*.py')}
 PARTS['stale_diesel'] = KIT/'stale_diesel_kit.py'
 SCENES = {'bottles': 'small_containers.blend', 'blunt_weapons': 'blunt_weapons.blend',
           'broken_glass': 'broken_glass.blend', 'plastic': 'broken_glass.blend',
-          'hematite': 'hematite.blend', 'sulfur': 'sulfur.blend'}
+          'hematite': 'hematite.blend'}
 # Longest horizontal dimension in metres for a loose item or group. The icon
 # camera frames each subject separately and gives no indication of relative scale.
 ELECTRICAL = {'chips': .145, 'printed_circuit_board': .265, 'electrical_components': .36,

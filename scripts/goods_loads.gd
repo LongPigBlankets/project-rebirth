@@ -2,6 +2,13 @@ extends RefCounted
 ## Metre-scale cargo exports. The pickup rows follow tools/goods_icons/loads.py.
 ## Small vehicles and hand loads use the same scenes scaled into standard slots.
 const Inventory := preload("res://scripts/graded_inventory.gd")
+const Labels := preload("res://scripts/freight_crate.gd")
+const TANK := preload("res://assets/goods/props/freight_tank_lod0.glb")
+# The unmarked, caged plastic tote shared by liquid loads.
+const TOTE := preload("res://assets/goods/props/amine_lod0.glb")
+const TANKER_LIQUIDS := ["diesel","kerosene","naphtha","crude_oil","light_oil","medium_oil_fraction",
+	"heavy_oil_fraction","vacuum_residue","tar","methanol","ethanol","black_water","sour_water","oil_waste",
+	"water","hot_water","milk","beer","wine","carbonated_beverage"]
 const SHAPES := {
 	"iron":"pallet",
 	"pig_iron":"pallet",
@@ -38,6 +45,8 @@ const SHAPES := {
 	"bog_iron_oxide":"ore",
 	"limestone":"ore",
 	"fuel_coal":"ore",
+	"salvaged_plastic":"ore",
+	"sulfur":"ore",
 	"coal":"ore",
 	"alloy_scrap":"ore",
 	"scrap":"ore",
@@ -86,7 +95,7 @@ const SHAPES := {
 	"lithium":"pallet",
 	"magnesium":"pallet",
 	"magnetic_core":"pallet",
-	"molybdenum":"pallet",
+	"molybdenum":"rods",
 	"nickel":"pallet",
 	"platinum_group_metals":"pallet",
 	"rare_earths":"pallet",
@@ -112,7 +121,7 @@ const ORE_HOPPER := preload("res://assets/vehicles/trailer_trucks/ore_hopper.glb
 static func heap_path(good:String,kind:String,quarter:int) -> String:
 	return "res://assets/goods/props/%s_%s_%d.glb" % [good,kind,25*quarter]
 
-const CARRY_SCALE := {"pallet":0.64,"can":1.0,"bottle":0.69,"tall":0.49,"drum":0.52,"tank":0.395,"ore":1.0,"slabs":1.0}
+const CARRY_SCALE := {"rods":0.82,"pallet":0.64,"can":1.0,"bottle":0.69,"tall":0.49,"drum":0.52,"tank":0.395,"ore":1.0,"slabs":1.0}
 const AIR := [
 	preload("res://assets/goods/props/air_gas_compressed_air_lod0.glb"),
 	preload("res://assets/goods/props/air_gas_argon_lod0.glb"),
@@ -138,12 +147,13 @@ const FILL := {
 # Number of loads at each quarter. Liquid tanks change fill mesh.
 const PICKUP_COUNT := {
 	"can":[21,45,72,93], "tall":[14,25,37,51], "bottle":[3,5,7,10],
-	"drum":[2,3,5,6], "pallet":[1,2,2,3], "tank":[1,1,1,1],
+	"drum":[2,3,5,6], "rods":[4,8,11,15], "pallet":[1,2,2,3], "tank":[1,1,1,1],
 }
 # Columns, rows, horizontal spacing and depth spacing on the 2.3 m flatbed.
 const LORRY := {
 	"can":Vector4(4,22,0.55,0.52), "tall":Vector4(4,22,0.55,0.52),
 	"bottle":Vector4(4,21,0.55,0.54), "drum":Vector4(3,19,0.65,0.60),
+	"rods":Vector4(3,54,0.68,0.212),
 	"pallet":Vector4(2,18,0.92,0.64), "tank":Vector4(2,9,1.08,1.26),
 }
 
@@ -178,6 +188,10 @@ static func _pickup(shape:String,quarter:int) -> Array[Vector2]:
 			for row in 3:
 				positions.append(Vector2(-0.2575,0.6525+row*0.585))
 				positions.append(Vector2(0.2575,0.93+row*0.585))
+		"rods":
+			var widths:=[2,2,2,1,1,1,1,1,2,2]
+			for row in widths.size():
+				_row(positions,widths[row],.4775+row*.205,.585)
 		"pallet":
 			for row in 3: positions.append(Vector2(0,0.71+row*0.64))
 		"tank": positions.append(Vector2(0,1.01))
@@ -192,6 +206,51 @@ static func _lorry(shape:String,quarter:int) -> Array[Vector2]:
 		_row(positions,int(layout.x),first+layout.w*row,layout.z)
 	positions.resize(roundi(layout.x*layout.y*quarter/4.0))
 	return positions
+
+static func needs_tank(good: String) -> bool:
+	var spec: Dictionary = Definitions.GOODS.get(good,{})
+	return spec.get("transport_class") in ["liquid","gas"] or spec.get("category")=="volume"
+
+static func uses_vessel(good: String) -> bool:
+	return good in TANKER_LIQUIDS or Definitions.GOODS[good].transport_class=="gas"
+
+static func _placard(tank: Node3D, art: String, point: Vector3, yaw: float, size: float) -> void:
+	var panel:=MeshInstance3D.new()
+	var face:=QuadMesh.new()
+	face.size=Vector2.ONE*size
+	face.material=Labels.material(art)
+	panel.mesh=face
+	panel.position=point
+	panel.rotation.y=yaw
+	tank.add_child(panel)
+
+# Two framed vessels fit end-to-end. Specialty liquids use 2 x 9 one-metre totes.
+# Use a separate vessel for each diesel grade even when the combined load is small.
+static func load_tanks(root: Node3D, good: String, plan: Array[String], floor_y: float, quarter: int) -> void:
+	var vessel:=uses_vessel(good)
+	var spots:Array[Vector2]=[Vector2(0,-.69)]
+	if not vessel: spots=_lorry("tank",quarter)
+	# load_plan puts each distinct grade first, before repeating any grade.
+	if vessel and (quarter>2 or (plan.size()>1 and plan[0]!=plan[1])):
+		spots.append(Vector2(0,5.01))
+	for i in spots.size():
+		var token:=plan[i]
+		var art:="stale_diesel" if token=="diesel" else good
+		var item:Node3D=(TANK if vessel else TOTE).instantiate()
+		item.position=Vector3(spots[i].x,floor_y,spots[i].y)
+		item.set_meta("good",good)
+		item.set_meta("grade",Inventory.grade(token))
+		root.add_child(item)
+		if vessel:
+			item.rotation.y=PI/2
+			for sign_x in [-1,1]:
+				_placard(item,art,Vector3(0,1.24,sign_x*1.01),0 if sign_x>0 else PI,1.14)
+			_placard(item,art,Vector3(-2.60,1.21,0),-PI/2,1.04)
+		else:
+			var side:=signf(item.position.x)
+			_placard(item,art,Vector3(side*.509,.64,0),side*PI/2,.57)
+			if i+2>=spots.size():
+				_placard(item,art,Vector3(0,.64,.61),0,.55)
 
 static func load_truck(root:Node3D,kind:String,bed:Dictionary,good:String,base:PackedScene,plan:Array[String]) -> void:
 	var shape:String=SHAPES[good]

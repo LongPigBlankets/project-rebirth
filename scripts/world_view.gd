@@ -245,13 +245,15 @@ func _add_ground_goods(pile: Dictionary) -> void:
 	_goods_visual(node, pile.good, int(pile.quantity), 1.35, int(pile.get("grade",1)))
 	_collider(node,Vector3(1.4,0.9,1.4),Vector3(0,0.45,0),"ground_good",pile.id)
 	var label = Label3D.new()
-	label.text = "%s G%d × %d" % [Definitions.GOODS[pile.good].name,int(pile.get("grade",1)),int(pile.quantity)]
+	var grade:=int(pile.get("grade",1))
+	var title:String = Definitions.grade_name("diesel",1) if pile.good=="diesel" and grade==1 else Definitions.GOODS[pile.good].name
+	label.text = "%s G%d × %d" % [title,grade,int(pile.quantity)]
 	label.position.y = 1.2
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.font_size = 24
 	label.pixel_size = 0.022
 	if CargoVisual.supports(pile.good):
-		label.text="%s\nG%d × %d"%[Definitions.GOODS[pile.good].name,int(pile.get("grade",1)),int(pile.quantity)]
+		label.text="%s\nG%d × %d"%[title,grade,int(pile.quantity)]
 		label.pixel_size=0.008
 		label.position.y=0.42
 		if pile.good in CargoVisual.BOXED and pile.good not in CargoVisual.MODELS and pile.quantity>2*CargoVisual.Textiles.PACK.get(pile.good,CargoVisual.PILE_UNITS):

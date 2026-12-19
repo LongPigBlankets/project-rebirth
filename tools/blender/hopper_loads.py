@@ -197,6 +197,28 @@ def coal(rnd):
             yield f, tint(colour,rnd.uniform(.76,1.14) if rnd.random()>.045 else 1.56)
 
 
+def salvaged_plastic(rnd):
+    # Torn packaging, bottle caps and crushed, faded containers.
+    colour = rnd.choice(((198,202,182),(37,118,143),(26,88,110),(184,77,46),
+                         (196,147,69),(48,136,123),(61,92,151),(209,215,198)))
+    roll = rnd.random()
+    if roll < .12:
+        yield from tube(9,.34,.38,colour)
+    elif roll < .42:
+        for face,n in rock(rnd,9,.59,.53):
+            yield face,tint(colour,.91+.23*n.z)
+    else:
+        outline = [(-.47,-.31),(.34,-.41),(.51,.27),(.12,.21),(-.31,.4)]
+        for face,c in plate(outline,.085,colour,(209,213,198)):
+            yield [(x,y,z+.76*x*x+.28*y) for x,y,z in face],c
+
+
+def sulfur(rnd):
+    base = rnd.choice(((220,158,23),(238,190,32),(240,203,65),(221,177,25)))
+    for face,n in rock(rnd,10,.78,.68):
+        yield face,tint(base,rnd.uniform(.87,1.06)+.17*n.z)
+
+
 def fuel_coal(rnd):
     # The catalogue icon has sharp navy fracture planes with silver glints.
     base=rnd.choice(((28,39,61),(37,51,73),(41,58,81),(35,41,58)))
@@ -641,6 +663,8 @@ def forestry_waste(rnd):
 
 
 LOOSE_GOODS = {
+    'salvaged_plastic': (salvaged_plastic,2034,1.10,1.08,((64,90,100),(56,84,95),(89,115,112))),
+    'sulfur': (sulfur,2036,.68,1.48,((167,115,20),(207,153,19),(195,142,17))),
     'perished_food': (perished_food, 1812, 1.21, .822, ((112,68,35),(95,75,35),(127,84,38),(129,61,32))),
     'agricultural_waste': (agricultural_waste, 993, 1.5, 1.14, ((118,93,40),(147,118,50),(158,133,61),(135,116,54))),
     'forestry_waste': (forestry_waste, 1012, 1.45, 1., ((75,43,25),(115,59,35),(146,84,40),(92,54,28))),

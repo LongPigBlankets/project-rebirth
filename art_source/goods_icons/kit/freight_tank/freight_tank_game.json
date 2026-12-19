@@ -1,0 +1,38 @@
+{
+  "good": "freight_tank",
+  "standard": "rebirth_goods_v11",
+  "wall_width_m": 3.69,
+  "load": null,
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 1058,
+      "vertices": 760,
+      "height_m": 2.39,
+      "width_m": 5.594,
+      "depth_m": 2.255,
+      "base_z": 0.0,
+      "bytes": 50944
+    },
+    {
+      "lod": 1,
+      "triangles": 454,
+      "vertices": 319,
+      "height_m": 2.39,
+      "width_m": 5.589,
+      "depth_m": 2.249,
+      "base_z": 0.0,
+      "bytes": 25244
+    },
+    {
+      "lod": 2,
+      "triangles": 152,
+      "vertices": 102,
+      "height_m": 2.39,
+      "width_m": 5.589,
+      "depth_m": 2.249,
+      "base_z": 0.0,
+      "bytes": 10644
+    }
+  ]
+}

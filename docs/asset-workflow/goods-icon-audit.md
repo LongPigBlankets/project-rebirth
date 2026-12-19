@@ -8,6 +8,20 @@ The [goods catalogue](../../data/catalog/goods.json) has **271 distinct IDs and 
 
 There are **290 top-level PNGs** in the runtime goods directory. Comparing decoded pixels with transparent background colours discarded found no identical pairs at native resolution or after scaling to 60 × 60. Iron now uses weathered cast ingots, and Steel shows stacked I-beams with exposed cut ends. Methanol and Ethanol still share similar silhouettes. The oils and gas cylinders also share silhouettes but differ in colour or labelling.
 
+## Cargo and by-products
+
+The [freight layouts](../../scripts/goods_loads.gd) and [cargo renderer](../../scripts/cargo_visual.gd) use these rules. Model counts indicate how full a vehicle looks. The simulation still applies its weight and deck limits.
+
+| Goods | Ground and pickup | Lorry |
+|---|---|---|
+| Salvaged Plastic and Sulfur | Growing heap and a loose bed at four fill levels | Open hopper at four fill levels |
+| Flexible Alloy | Silver strip coil on a pallet | Pallet rows |
+| Molybdenum | Strapped rods on short transverse bearers, up to 15 bundles in the pickup | 3 across and 54 rows |
+| Diesel | G1 uses the stained can and G2 the clean can. Pickup rows narrow over the wheels. | One or two labelled tanks, with separate tanks for the two grades |
+| Other liquids and gases | Retain existing containers, drums and cylinders | Framed tanks for gases and bulk liquids, caged plastic totes for specialty liquids |
+
+Wood Ash replaces the retired Engine Knowledge catalogue entry. Burning wood returns 0.05 kg of ash per kg of firewood. The workshop leaches ash into G1 Alkali and uses Vegetable Oil with the alkali to make G1 Toiletries (Soap). The kiln continues to make Charcoal. Inspect Engine retains the engine and awards a research milestone. Knowledge and Research are interface icons under `assets/ui`.
+
 ## Vehicle and oil review
 
 The five [household, industrial and railway studies](../../art_source/goods_icons/ai/household-and-rail.md) are installed with one grade each. The final freight wagon uses the requested side view.
@@ -44,14 +58,14 @@ The [camp builders](../../tools/goods_icons/goods/camp.py) use the normal render
 
 ## Icons outside the catalogue
 
-The following 19 PNGs have no active good ID. These are candidates for archiving after reviewing their use. No files were removed.
+The following 19 PNGs have no separate good ID. One is active grade artwork.
 
 | Icon stems | Disposition |
 |---|---|
-| blunt_weapons, weapons, plastic | Merged into Melee Weapons and Salvaged Plastic. The active plastic model remains `loose_plastic.glb`. |
+| blunt_weapons, weapons, plastic | Merged into Melee Weapons and Salvaged Plastic. The current heap is `loose_salvaged_plastic.glb`. |
 | basic_tools, beeswax, car_engine, concrete, dairy_products, frozen_raw_food, fuels, iron_parts, parts, steel_parts, wild_game | Retired goods. The [old-save importer](../../scripts/data/goods_migration.gd) needs their ID strings, which work independently of the PNGs. |
 | broken_car, broken_electronics, e_waste, mixed_scrap | Spare artwork checked explicitly by the [installed icon test](../../tests/goods_icons_installed_render_test.gd). No current catalogue or gameplay icon lookup found. Update the test if archiving these. |
-| stale_diesel | Also checked explicitly by that test. This could be a grade-specific icon for Diesel G1. The separate loose_stale_diesel.glb model is used for G1 cargo and should stay. |
+| stale_diesel | Used on G1 diesel tank placards. G1 cargo uses `loose_stale_diesel.glb`. G2 uses the clean icon and can. |
 
 The loose models for basic_tools, car_engine, concrete and fuels also appear retired. The Blender source archives can remain available independently of what ships with the game.
 

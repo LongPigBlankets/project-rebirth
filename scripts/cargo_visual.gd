@@ -207,7 +207,7 @@ const MODELS := {
 	"zinc": preload("res://assets/goods/props/zinc_lod0.glb"),
 	"bottles": preload("res://assets/goods/props/loose_bottles.glb"),
 	"scrap": preload("res://assets/goods/props/metal_scrap.glb"),
-	"salvaged_plastic": preload("res://assets/goods/props/loose_plastic.glb"),
+	"salvaged_plastic": preload("res://assets/goods/props/loose_salvaged_plastic.glb"),
 	"slag": preload("res://assets/goods/props/slag_lod0.glb"),
 	"beer": preload("res://assets/goods/props/loose_beer.glb"),
 	"bottled_water": preload("res://assets/goods/props/loose_bottled_water.glb"),
@@ -256,7 +256,7 @@ const BEDS := {
 	"cart": {"columns":2, "rows":2, "floor":1.277, "first":0.24, "spacing":0.52},
 }
 # Dedicated loose piles grow in volume instead of repeating slot-sized models.
-const GROUND_HEAPS := ["wood_ash","perished_food","silicon","coal","fuel_coal","limestone","bog_iron_oxide","dirt","clay",
+const GROUND_HEAPS := ["salvaged_plastic","sulfur","wood_ash","perished_food","silicon","coal","fuel_coal","limestone","bog_iron_oxide","dirt","clay",
 	"spoil","sand","gypsum","charcoal","coke","waste_metal","starch_roots","sugar_beets",
 	"solid_biofuel","agricultural_waste","forestry_waste","lignin"]
 ## A pile on the ground shows one load for each of these many units, up to PILE_MAX.
@@ -390,6 +390,10 @@ static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void
 		return
 	var top := Vector3(0,FreightCrate.SIZE.y,0) if good in BOXED and good not in MODELS else Vector3(0,0,0.51)
 	var spots := [Vector3(-0.29,0,0),Vector3(0.29,0,0),top]
+	if good=="diesel" and count>1:
+		var spacing:=.365 if grade==1 else .332
+		for i in count:
+			spots[i]=Vector3((i-(count-1)*.5)*spacing,0,0)
 	if good=="biowaste" and count>1:
 		spots = [Vector3(-.208,0,-.125),Vector3(.215,0,-.15),Vector3(.061,0,.245)]
 	if good=="wood" and count>1:
@@ -500,10 +504,25 @@ static func _place_rebar(parent:Node3D,kind:String,bundles:int,floor_y:float,cen
 		bundle.position=Vector3((i-(bundles-1)*.5)*.162,floor_y,centre_z)
 		parent.add_child(bundle)
 
+# Stale cans include a projecting spill. Leave room for it in mixed loads too.
+static func _load_diesel(parent: Node3D, plan: Array[String], floor_y: float, quarter: int) -> void:
+	var stale:="diesel" in plan
+	var pitch:=Vector2(.365,.224) if stale else Vector2(.332,.167)
+	var rows:=9 if stale else 12
+	var i:=0
+	for row in roundi(rows*quarter/4.0):
+		var z:=1.4+(row-(rows-1)*.5)*pitch.y
+		var width:=3 if z+pitch.y*.5>1.04 and z-pitch.y*.5<1.82 else 4
+		for col in width:
+			var item:=create("diesel",Inventory.grade(plan[i%plan.size()]))
+			item.position=Vector3((col-(width-1)*.5)*pitch.x,floor_y,z)
+			parent.add_child(item)
+			i+=1
+
 static func _needs_sides(token: String) -> bool:
 	var good := Inventory.good(token)
 	if good in BOXED or good in Machinery.PICKUP or good in Masonry.PACK_UNITS or good in Joinery.COMPACT or good in ["transformer","rebar"]: return false
-	return Freight.SHAPES.get(good,"") not in ["pallet","tank","ore","slabs"]
+	return Freight.SHAPES.get(good,"") not in ["pallet","rods","tank","ore","slabs"]
 
 # Keep the gates on the vehicle while the cargo underneath is re-packed.
 static func _set_drop_sides(node: Node3D, raised: bool) -> void:
@@ -538,7 +557,10 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 	node.set_meta("last_cargo",cargo.duplicate())
 	var bed: Dictionary = BEDS[kind]
 	var plan := load_plan(cargo,bed.rows*bed.columns,Carts.capacity(cart),Carts.single_good(cart))
-	var container:=kind=="lorry" and not plan.is_empty() and plan[0] in BOXED and Carts.compatible(cart,plan[0])
+	var first := Inventory.good(plan[0]) if not plan.is_empty() else ""
+	var quarter:=roundi(4.0*plan.size()/(bed.rows*bed.columns))
+	var tanks:=kind=="lorry" and Freight.needs_tank(first) and Carts.compatible(cart,first)
+	var container:=not tanks and kind=="lorry" and not plan.is_empty() and plan[0] in BOXED and Carts.compatible(cart,plan[0])
 	if container: plan.resize(1)
 	var boards:=int(Inventory.quantity(cargo,"printed_circuit_board"))
 	# Individual machines and boards can change within a quarter-load step.
@@ -546,7 +568,6 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 	var textile:=not container and not plan.is_empty() and plan[0] in Textiles.PACK
 	var staple:=Carts.single_good(cart) and not plan.is_empty() and (plan[0] in Staples.SACKS or plan[0] in Staples.BULK)
 	var rebar:=kind in REBAR and not plan.is_empty() and plan[0]=="rebar" and Carts.compatible(cart,"rebar")
-	var first := Inventory.good(plan[0]) if not plan.is_empty() else ""
 	var joinery:=Carts.single_good(cart) and first in Joinery.COMPACT and Carts.compatible(cart,first)
 	var masonry:=Carts.single_good(cart) and first in Masonry.PACK_UNITS and Carts.compatible(cart,first)
 	var exact_counts:=Vector2i(boards,Carts.count(cart) if machinery or textile or staple else int(Inventory.quantity(cargo,"transformer")))
@@ -563,7 +584,7 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 	node.set_meta("exact_counts",exact_counts)
 	node.set_meta("cargo_plan",plan)
 	if kind == "lorry" or not same_bed:
-		_set_drop_sides(node,kind == "lorry" and plan.any(_needs_sides))
+		_set_drop_sides(node,kind == "lorry" and not tanks and plan.any(_needs_sides))
 	var old := node.get_node_or_null("Cargo")
 	if same_bed and old!=null and not plan.is_empty() and plan[0]=="wool" and Carts.compatible(cart,"wool"):
 		var yarn:=old.get_node_or_null("Yarn") as MultiMeshInstance3D
@@ -581,6 +602,12 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 	var load_root := Node3D.new()
 	load_root.name = "Cargo"
 	node.add_child(load_root)
+	if tanks:
+		Freight.load_tanks(load_root,first,plan,bed.floor,quarter)
+		return
+	if kind=="pickup" and first=="diesel" and Carts.compatible(cart,first):
+		_load_diesel(load_root,plan,bed.floor,quarter)
+		return
 	if container:
 		var box:=FreightCrate.container(plan[0])
 		box.position=Vector3(0,bed.floor,2.2065)
@@ -630,7 +657,6 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 		return
 	var vehicle_id:=int(cart.get("id",0))
 	if kind in ["pickup","lorry"] and first in Electrical.LAYOUT and plan.all(func(id): return Inventory.good(id)==first):
-		var quarter:=roundi(4.0*plan.size()/(bed.rows*bed.columns))
 		var units:=int(Inventory.quantity(cargo,first))
 		var spaces:=Electrical.truck_spaces(first,kind,quarter,units)
 		for i in spaces.size():

@@ -14,7 +14,7 @@ class Textile(Machine):
 
 
 def build_clothing():
-    e = Textile('clothing', 2, 12)
+    e = Textile('clothing', 2, 19)
     # Tapered twill trousers, pressed creases, raised hems and waistband.
     for hand in (-1,1):
         loops=[]
@@ -39,12 +39,12 @@ def build_clothing():
     e.pipe('fly',[(0,-.181,1.495),(.067,-.177,1.55),(.07,-.147,1.79)],.007,'residue_brown',1)
     e.pipe('seam',[(0,-.18,1.492),(0,-.146,1.79)],.007,'residue_brown',1)
     for obj in e.k.col.objects:
-        obj.data.transform(Matrix.Diagonal((1.12,1,.846,1)))
+        obj.data.transform(Matrix.Diagonal((.82,1,1.06,1)))
     # A pair of canvas trainers, with separate soles, collars and laces.
     for j in range(2):
         before=set(e.k.col.objects)
-        x=.586+j*.342
-        y=-.31-j*.095
+        x=.537+j*.311
+        y=-.145-j*.156
         def ring(h,w,d,dy=0):
             return (x,y+dy,h,w,d)
         e.oval('sole',[ring(.01,.117,.362),ring(.063,.135,.377),
@@ -56,7 +56,7 @@ def build_clothing():
         for i in range(3):
             e.pipe('lace',[(x+.077*t,y-.167+i*.066,.181+i*.017-.027*t*t)
                            for t in (-1,-.5,0,.5,1)],.012,'milk',12)
-        e.turn([o for o in e.k.col.objects if o not in before],(x,y,0),-50)
+        e.turn([o for o in e.k.col.objects if o not in before],(x,y,0),-34)
     return e.finish('Ochre work trousers with belt loops and a pair of laced canvas shoes')
 
 
@@ -65,11 +65,11 @@ def build_fabric():
 
 
 def textile_bolt(good,cloth,edge,shadow,paints=None):
-    e=Textile(good,42,24)
+    e=Textile(good,42,16 if good=="fabric" else 24)
     for key,values in (paints or {}).items(): supply_paint(e,key,*values)
     cargo=globals().get('RB_CARGO')
-    width=1.04 if cargo else .89
-    r=.163 if cargo else .319
+    width=1.04 if cargo else .95
+    r=.163 if cargo else .302
     z=r if cargo else .392+r
     e.pin('bolt',(0,0,z),r,width-.012,cloth,1,'X',64)
     for sign in (-1,1):
@@ -83,12 +83,20 @@ def textile_bolt(good,cloth,edge,shadow,paints=None):
             angle=i*4.3*pi/n-.94
             radius=r*(.045+.875*i/n)
             spiral.append((x+sign*.0055,radius*cos(angle),z+radius*sin(angle)))
-        e.pipe('winding',spiral,r*(.045 if not cargo else .027),shadow,2)
+        e.pipe('winding',spiral,r*(.089 if good=='fabric' and not cargo else .045 if not cargo else .027),shadow,2)
+        if good=='fabric' and not cargo:
+            e.pipe('woven_rim',[(a+sign*.019,b,c+.024) for a,b,c in spiral],.012,'denim_light',2)
         if cargo:
             band_x=sign*.322
             e.ring('binding',(band_x,0,z),(1,0,0),r-.004,r+.002,.038,'cream',3)
             e.block('clasp',(band_x,0,z+r),(.05,.055,.009),'tin_gold',4)
     if not cargo:
+        if good=='fabric':
+            for sign in (-1,1):
+                e.ring('piping',(sign*.44,0,z),(1,0,0),r-.003,r+.003,.023,'cream',3)
+            e.loft('selvedge_glint',[
+                [(x,-r*cos(a),z+r*sin(a)) for a in (.77-w,.77,.77+w)]
+                for x,w in [(-.42,.087),(-.36,.098),(.18,.006)]],'cream',1)
         # A folded length underneath the bolt, turned back on itself twice.
         for j in range(2):
             h=.10+.194*j
@@ -97,12 +105,14 @@ def textile_bolt(good,cloth,edge,shadow,paints=None):
                 angle=pi*i/16
                 path.append((-.365-.051*sin(angle),h-.051*cos(angle)))
             path.append((.361,h+.051))
+            if good=='fabric':
+                path += [(.397,h+.037),(.415,h),(.404,h-.037),(.361,h-.051)]
             e.loft('fold',[[(-.478,y+.044*ny,a+.044*nz),(.478,y+.044*ny,a+.044*nz),
                             (.478,y-.044*ny,a-.044*nz),(-.478,y-.044*ny,a-.044*nz)]
                            for index,(y,a) in enumerate(path)
-                           for t in [min(16,max(0,index-1))*pi/16]
+                           for t in [(pi+pi*(index-18)/4) if index>18 else min(16,max(0,index-1))*pi/16]
                            for ny,nz in [(sin(t),cos(t))]],cloth,5+j)
-        lip=[(-.22,.447),(-.374,.448),(-.475,.407),(-.56,.305)]
+        lip=[(-.22,.447),(-.32,.45),(-.4,.44),(-.46,.411),(-.505,.37),(-.54,.314)]
         e.loft('overhang',[[(-.458,y,h),(.458,y,h),(.458,y,h-.058),(-.458,y,h-.058)]
                            for y,h in lip],cloth,7)
         e.pipe('edge', [(-.452,-.547,.32),(.452,-.547,.32)],.006,'cream',7)

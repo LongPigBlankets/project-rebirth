@@ -478,7 +478,7 @@
   {"id": "cleaning_products", "name": "Cleaning Products", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "palletized", "tags": ["haulable", "catalogue", "chemical"]},
   {"id": "thermoset_plastic", "name": "Thermoset Plastics", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "polymer"]},
   {"id": "thermoplastic", "name": "Thermoplastics", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "polymer"]},
-  {"id": "salvaged_plastic", "name": "Salvaged Plastic", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "polymer"]},
+  {"id": "salvaged_plastic", "name": "Salvaged Plastic", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "bulk", "tags": ["haulable", "catalogue", "polymer"]},
   {"id": "rubber", "name": "Rubber", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "polymer"]},
   {"id": "aramid", "name": "Aramid", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "polymer"]},
   {"id": "filter_media", "name": "Filter Media", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "consumable"]},

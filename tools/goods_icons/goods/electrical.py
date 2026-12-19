@@ -58,9 +58,9 @@ class Electrical:
 
 
 def build_electrical_components():
-    e = Electrical('electrical_components', 0, 31)
+    e = Electrical('electrical_components', 0, 31 if globals().get('RB_CARGO') else 22)
     # Open fuse carrier with ceramic fuses, brass contacts and mounting screws.
-    x,y = -.535,.23
+    x,y = (-.535 if globals().get("RB_CARGO") else -.483),.23
     e.block('fuse_frame',(x,y,.47),(.91,.32,.94),'enamel_teal',1,.05,True)
     e.block('recess',(x,y-.163,.47),(.797,.026,.822),'tin_teal',2,.012)
     for z in (.305,.64):
@@ -76,7 +76,7 @@ def build_electrical_components():
     e.group(e.k.col.objects,'Fuses')
     # Trip switch in a two-piece bakelite shell.
     before=set(e.k.col.objects)
-    x,y=.55,.27
+    x,y=(.55 if globals().get("RB_CARGO") else .507),.27
     e.block('breaker',(x,y,.55),(.82,.46,1.10),'steel_dark',6,.055,True)
     e.block('bezel',(x,y-.233,.624),(.466,.058,.64),'steel',7,.026)
     e.block('switch_well',(x,y-.268,.624),(.373,.04,.54),'enamel_black',8,.019)
@@ -94,6 +94,8 @@ def build_electrical_components():
             e.pin('bolt',(x+dx,y-.23,z),.031,.032,'steel',7,'Y',8)
     e.turn(set(e.k.col.objects)-before,(x,y,0),-18)
     e.group(set(e.k.col.objects)-before,'Switch')
+    if not globals().get('RB_CARGO'):
+        return e.finish('Red breaker and twin ceramic fuses in a teal carrier')
     before=set(e.k.col.objects)
     # Three-post terminal strip, in front of both upright assemblies.
     strip = -.622 if globals().get('RB_CARGO') else -1.18

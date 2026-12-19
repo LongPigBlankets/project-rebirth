@@ -1,10 +1,10 @@
 {
   "revision": "fabric_v1",
-  "objects": 11,
+  "objects": 16,
   "structural_hosts": [
     "bolt"
   ],
-  "topology": "Blue fabric bolt with a wound end and folded selvedges",
+  "topology": "fabric fabric bolt with a wound end and folded selvedges",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -30,6 +30,7 @@
         "labels": [
           1,
           2,
+          3,
           5,
           6,
           7
@@ -56,12 +57,12 @@
   "standard": "rebirth_goods_v11",
   "view": "fabric",
   "camera_degrees": [
-    66.00000183661733,
+    73.99999750577815,
     0.0,
     42.00000116875648
   ],
   "validation": [
-    "bbox world 0.96 x 0.92 x 1.03"
+    "bbox world 1.01 x 1.01 x 0.99"
   ],
   "mesh_checks": {
     "bolt": {
@@ -72,11 +73,11 @@
     }
   },
   "frame": {
-    "span": 1.476,
+    "span": 1.532,
     "target": [
-      0.016,
-      -0.106,
-      0.498
+      0.024,
+      -0.059,
+      0.481
     ]
   }
 }
