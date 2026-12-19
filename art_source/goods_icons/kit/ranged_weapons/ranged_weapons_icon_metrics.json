@@ -1,10 +1,10 @@
 {
-  "revision": "ranged_weapons_v2",
-  "objects": 13,
+  "revision": "ranged_weapons_v3",
+  "objects": 37,
   "structural_hosts": [
-    "bow"
+    "walnut stock"
   ],
-  "topology": "Wooden bow and red-fletched arrow",
+  "topology": "Walnut hunting rifle with blue steel barrel and telescopic sight",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -28,7 +28,14 @@
       {
         "name": "shadowed_faces",
         "labels": [
-          1
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
         ],
         "thresholds": [
           0.65,
@@ -52,27 +59,27 @@
   "standard": "rebirth_goods_v11",
   "view": "ranged_weapons",
   "camera_degrees": [
-    72.00000200358254,
+    79.99999767274336,
     0.0,
     0.0
   ],
   "validation": [
-    "bbox world 1.21 x 0.13 x 1.40"
+    "bbox world 1.72 x 0.22 x 1.57"
   ],
   "mesh_checks": {
-    "bow": {
-      "vertices": 300,
-      "faces": 290,
+    "walnut stock": {
+      "vertices": 144,
+      "faces": 138,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.494,
+    "span": 1.932,
     "target": [
-      0.007,
-      -0.011,
-      0.703
+      0.026,
+      -0.072,
+      0.796
     ]
   }
 }

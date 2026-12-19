@@ -141,7 +141,7 @@ static func icon(good: String) -> Texture2D:
 	elif good=="armour":
 		shape='<path fill="#9caaa6" d="M8 5L13 3H20L25 5L30 12L25 17L23 29H9L7 17L2 12Z"/><path stroke="#546864" stroke-width="2" d="M16 8V27M9 18H23"/>'
 	elif good=="ranged_weapons":
-		shape='<path stroke="#998366" stroke-width="4" fill="none" d="M8 3Q31 16 8 29"/><path stroke="#d0c5ab" stroke-width="1" d="M8 3V29"/><path stroke="#b2c1b9" stroke-width="3" d="M3 16H29"/>'
+		shape='<path stroke="#425b70" stroke-width="3" d="M12 19L30 5M8 15L17 8M14 12L17 16"/><path fill="#ad5524" d="M2 26L13 18L23 11L24 15L15 22L7 32Z"/>'
 	elif good in ["melee_weapons","broken_weapons"]:
 		shape='<path stroke="#876347" stroke-width="5" d="M6 28L27 6M6 6L27 28"/><path stroke="%s" stroke-width="7" d="M13 21L27 6M13 13L27 28"/>'%("#a7b8c7" if good=="melee_weapons" else "#98684b")
 	elif good=="engine":

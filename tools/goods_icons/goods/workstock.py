@@ -321,14 +321,72 @@ def build_broken_weapons(): return crossed_axes('broken_weapons',True)
 
 
 def build_ranged_weapons():
-    e=MarketGoods('ranged_weapons',18)
-    e.pipe('bow',[(-.269+.579*sin(j*pi/24),0,.042+j*.056) for j in range(25)],.034,'husk',1)
-    e.rod((-.269,0,.042),(-.269,0,1.386),.009,'paper',2)
-    e.rod((-.597,-.062,.714),(.493,-.062,.714),.021,'umber',3)
-    e.loft('tip',[[(.413,y,.642),(.611,y,.714),(.413,y,.786)] for y in (-.083,-.043)],'slate',4)
-    for s in [-1,1]: e.rod((-.567,-.061,.714+.056*s),(-.411,-.061,.714),.024,'scarlet',5)
-    if e.small: e.layout(set(),(0,0,0),-pi/2,'X')
-    if not e.small:
-        for j in range(7):
-            e.pin('wrap',(.301-.003*(j-3)**2,0,.591+.039*j),.048,.033,'umber',1)
-    return e.done('Wooden bow and red-fletched arrow')
+    e=MarketGoods('ranged_weapons',10)
+    for key,tones in {
+        'walnut':'6b2717 a94216 ce651d','caramel':'e99132','heartwood':'893016',
+        'blue steel':'061e31 294358 52738a','scope':'061a2e 1c3447 405c72',
+        'steel rim':'7695a5','reflection':'fff0c9','grip':'142636'
+    }.items(): supply_paint(e,key,*tones.split())
+    # Rounded sections along the walnut silhouette, from heel to fore-end.
+    def section(x,lo,hi,w):
+        return [(x,w*u,lo+(hi-lo)*v) for u,v in
+                [(-.78,0),(.78,0),(1,.18),(1,.82),(.78,1),(-.78,1),(-1,.82),(-1,.18)]]
+    stock=[(-.99,-.424,-.069,.061),(-.95,-.42,-.063,.062),(-.65,-.305,-.046,.061),
+           (-.60,-.298,-.039,.06),(-.556,-.305,-.043,.056),(-.525,-.298,-.059,.056),
+           (-.516,-.254,-.071,.054),(-.493,-.19,-.072,.053),
+           (-.45,-.134,-.044,.052),(-.398,-.129,-.03,.053),(-.348,-.136,.002,.06),
+           (-.29,-.132,.018,.064),(-.23,-.126,.018,.065),(.25,-.116,.01,.059),
+           (.65,-.097,.009,.051),(.716,-.088,.006,.048),(.737,-.067,-.003,.043),
+           (.74,-.039,-.012,.034)]
+    e.loft('walnut stock',[section(*s) for s in stock],'walnut',1)
+    e.loft('heel',[section(-1.036,-.415,-.077,.057),section(-1.022,-.43,-.065,.065),
+                   section(-.983,-.427,-.064,.066)],'grip',2)
+    e.pin('barrel',(.42,0,.039),.035,1.25,'blue steel',3,'X',32)
+    e.pin('receiver',(-.114,0,.04),.051,.355,'steel rim',3,'X',24)
+    e.block('sight',(.988,0,.081),(.037,.034,.04),'scope',3,.006)
+    for x,w in [(.136,.063),(.572,.055)]:
+        e.loft('blued band',[section(x+dx,-.147+x*.063,.067,w+.005) for dx in (-.023,.023)],'scope',4)
+    for x in [-.27,-.026]:
+        e.block('scope foot',(x,0,.12),(.038,.057,.111),'scope',5,.004)
+        e.pin('mount screw',(x,-.036,.109),.009,.013,'reflection',5,'Y')
+    for a,b,r in [(-.453,-.32,.064),(-.32,.048,.041),(.048,.196,.072)]:
+        r0=r if a<0 else .043
+        r1=r if b>0 else .046
+        e.loft('scope', [[(x,w*cos(tau*j/32),.186+w*sin(tau*j/32)) for j in range(32)]
+                         for x,w in [(a,r0*.9),(a+.009,r0),(b-.009,r1),(b,r1*.95)]],'scope',6)
+        if not e.small:
+            e.rod((a+.006,-r*.69,.186+r*.72),(b-.006,-r*.69,.186+r*.72),.006,'reflection',6)
+    for x in [-.27,-.026]:
+        e.pin('scope ring',(x,0,.186),.052,.036,'blue steel',5,'X')
+    e.pin('turret',(-.15,0,.243),.047,.048,'blue steel',6)
+    e.pin('turret cap',(-.15,0,.269),.04,.006,'steel rim',6)
+    e.rod((-.308,-.041,.053),(-.308,-.102,-.089),.016,'blue steel',7)
+    e.oval((-.308,-.102,-.089),(.037,.037,.037),'scope',7)
+    e.pipe('guard',[(-.286,0,-.111),(-.279,0,-.188),(-.248,0,-.212),
+                    (-.166,0,-.212),(-.13,0,-.192),(-.116,0,-.114)],.012,'scope',8)
+    e.pipe('trigger',[(-.216,0,-.121),(-.21,0,-.154),(-.19,0,-.177)],.009,'blue steel',8)
+    if e.small:
+        e.layout(set(),(0,0,0),-pi/2,'X')
+    else:
+        # Fine grain inlaid on the near side. The end tapers are part of the mesh.
+        for path,tone in [
+            ([(-.963,-.141),(-.842,-.138),(-.754,-.15),(-.692,-.168),(-.65,-.202),(-.596,-.216),(-.533,-.207)],'caramel'),
+            ([(-.966,-.32),(-.884,-.27),(-.79,-.234),(-.756,-.227)],'caramel'),
+            ([(-.966,-.268),(-.873,-.235),(-.813,-.199),(-.736,-.192)],'heartwood'),
+            ([(-.421,-.078),(-.359,-.062),(-.303,-.03),(-.249,-.027),(-.17,-.034)],'caramel'),
+            ([(-.147,-.071),(-.037,-.062),(.06,-.064),(.115,-.04)],'caramel'),
+            ([(.165,-.069),(.346,-.047),(.494,-.044),(.534,-.031)],'caramel'),
+            ([(.609,-.064),(.667,-.052),(.718,-.029)],'caramel')]:
+            e.loft('wood grain',[[(x,y,z+q*width) for y,q in [(-.068,-1),(-.068,1),(-.04,1),(-.04,-1)]]
+                for i,(x,z) in enumerate(path) for width in [.001+.008*sin(pi*i/(len(path)-1))]],tone,1)
+        e.rod((-.493,-.039,-.072),(-.45,-.039,-.044),.005,'reflection',1)
+        e.rod((-.96,-.048,-.068),(-.603,-.048,-.058),.006,'reflection',1)
+        e.rod((.078,-.026,.064),(1.031,-.026,.064),.009,'reflection',3)
+        e.rod((-.247,-.031,.076),(.07,-.031,.076),.006,'reflection',3)
+        e.oval((-.318,-.134,-.078),(.015,.009,.014),'reflection',7)
+        for ob in e.k.col.objects:
+            ob.data.transform(Matrix.Diagonal((1,1,1.135,1)))
+        e.layout(set(),(0,0,0),-.551,'Y')
+    result=e.done('Walnut hunting rifle with blue steel barrel and telescopic sight',[1,2,3,4,5,6,7,8])
+    result['revision']='ranged_weapons_v3'
+    return result

@@ -1,12 +1,29 @@
 # Goods and icon audit
 
-This review includes the equipment, plastics, fuel and vehicle changes. The rifle is a [concept](../../art_source/goods_icons/ai/ranged_weapons_rifle.png) awaiting review.
+This review includes the equipment, plastics, fuel and vehicle changes. The [approved rifle](../../art_source/goods_icons/ai/ranged_weapons_rifle.png) now represents Ranged Weapons in inventory, in loose cargo and on equipped characters.
 
 ## Coverage
 
 The [goods catalogue](../../data/catalog/goods.json) has **266 distinct IDs and display names**. Each has a nonempty PNG at the path used by [GoodIcons](../../scripts/good_icons.gd). The [598 grade records](../../data/catalog/grades.json) all belong to known goods and each good and level pair occurs once.
 
 There are **285 top-level PNGs** in the runtime goods directory. Comparing decoded pixels with transparent background colours discarded found no identical pairs at native resolution or after scaling to 60 × 60. Iron now uses weathered cast ingots, and Steel shows stacked I-beams with exposed cut ends. Methanol and Ethanol still share similar silhouettes. The oils and gas cylinders also share silhouettes but differ in colour or labelling.
+
+## Rifle and camp goods
+
+The [Blender kit](../../art_source/goods_icons/kit) now contains a 2048 px export and icon metrics for 258 active goods. The remaining eight already have runtime icons and physical models. Wire, Fastener, Insulator, Frame, Moving Parts, Sheet, Tool and Vessel still need dedicated Blender icon exports.
+
+The builder reviewed the six icons against the artwork below, checked each at 60 px and captured the ground models in Godot. The icon and cargo sources share geometry where noted.
+
+| Good | Reference and decision |
+|---|---|
+| Ranged Weapons | The approved rifle sets the angle, stock shape and blued scope. The [builder](../../tools/goods_icons/goods/workstock.py) also exports the loose model. Equipped characters carry it diagonally on their back. |
+| Metal Scrap | The original spanner, bent bar and copper wires retain their fitted camera and corrosion masks from [Metal Scrap](../../art_source/goods_icons/kit/metal_scrap/metal_scrap.blend). |
+| Broken Glass | The [source pile](../../art_source/goods_icons/kit/loose/broken_glass.blend) sets the shard layout. Only the icon copy gets closed facets and outlines grouped by fragment. |
+| Small Containers | The [bottle and tub concept](../../art_source/goods_icons/ai/small_containers.png) sets the camera and framing of the loose meshes. The red lid partly overlaps the teal bottle. |
+| Leather | The [hide concept](../../art_source/goods_icons/ai/leather.png) sets the scalloped outline and long folds. The cargo remains a stack of skins. |
+| Medicine | The previous installed icon supplies the amber bottle, two capsules and scored tablet. The new icon is also the shipping label. |
+
+The [camp builders](../../tools/goods_icons/goods/camp.py) use the normal render and export scripts. The installed inventory and combat render tests passed. The latter checks that switching to a melee weapon removes the rifle.
 
 ## Icons outside the catalogue
 

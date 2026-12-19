@@ -2,7 +2,7 @@
 
 ## Current catalogue
 
-The catalogue now contains 269 goods. This pass revised 103 Blender icons. The original batch numbers below remain as references to the first review. The following changes supersede the affected entries.
+The catalogue now contains 266 goods. The [current audit](goods-icon-audit.md) covers the rifle and five camp icons. The earlier detail pass revised 103 Blender icons. The original batch numbers below remain as references to the first review. The following changes supersede the affected entries.
 
 - Batches 01–04 now show five frozen food types and Frozen Cooked Food with a larger snowflake, one cotton boll, a 4×4 aramid weave and folded black rubber with boots and an amber bale. The other crop icons use the same ink and highlight treatment as the pantry goods.
 - Batches 05–13 and 17–27 received material and modelling revisions. The existing imported artwork in 14–16 and the original Explosive and Car icons remain in use.

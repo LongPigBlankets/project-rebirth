@@ -99,6 +99,21 @@ func hp_label(parent: Node3D) -> Label3D:
 	var label:=Label3D.new(); label.name="CombatHP"; label.position.y=2.7
 	label.font_size=26; label.pixel_size=0.01; label.billboard=BaseMaterial3D.BILLBOARD_ENABLED
 	parent.add_child(label); return label
+# The inventory mesh lies flat in a half-metre cargo slot. Sling it at full size
+# across the moving torso, clear of the hands used for hauling.
+static func sync_rifle(node: Node3D, equipped: bool) -> void:
+	var waist: Node3D=node.get_node("Waist")
+	var rifle:=waist.get_node_or_null("Rifle") as Node3D
+	if equipped and rifle==null:
+		rifle=preload("res://assets/goods/props/loose_ranged_weapons.glb").instantiate() as Node3D
+		rifle.name="Rifle"
+		rifle.basis=(Basis(Vector3.BACK,.92)*Basis(Vector3.RIGHT,PI/2)).scaled(Vector3.ONE*2.15)
+		rifle.position=Vector3(.025,.335,.182)
+		waist.add_child(rifle)
+	elif not equipped and rifle!=null:
+		waist.remove_child(rifle)
+		rifle.queue_free()
+
 func update_live() -> void:
 	for id in enemy_nodes.keys():
 		if not view.state.enemies.any(func(s): return s.id==id):
@@ -115,6 +130,7 @@ func update_live() -> void:
 			var direction: Vector3=s.path[0]-s.position
 			if direction.length_squared()>0.01: node.rotation.y=atan2(-direction.x,-direction.z)
 		view._animate_settler(node,s)
+		sync_rifle(node,s.combat.weapon=="ranged_weapons")
 	var taken := {}
 	for s in view.state.settlers:
 		if not view.people_nodes.has(s.id): continue
@@ -126,9 +142,10 @@ func update_live() -> void:
 			var old=node.get_node_or_null("CombatEquipmentVisual")
 			if old!=null: node.remove_child(old); old.queue_free()
 			var gear:=Node3D.new(); gear.name="CombatEquipmentVisual"; node.add_child(gear)
-			if not s.combat.weapon.is_empty():
+			sync_rifle(node,s.combat.weapon=="ranged_weapons")
+			if s.combat.weapon=="melee_weapons":
 				view.box(gear,Vector3(0.08,0.65,0.08),Vector3(0.48,0.95,-0.1),Color("826242"))
-				view.box(gear,Vector3(0.35,0.2,0.18) if s.combat.weapon!="ranged_weapons" else Vector3(0.65,0.08,0.1),Vector3(0.48,1.28,-0.1),Color("a9b1ab"))
+				view.box(gear,Vector3(0.35,0.2,0.18),Vector3(0.48,1.28,-0.1),Color("a9b1ab"))
 			if s.combat.armour_grade>0: view.box(gear,Vector3(0.56,0.48,0.11),Vector3(0,1.21,-0.23),Color("718180") if s.combat.armour_grade==1 else Color("a0b5c0"))
 		var label: Label3D=node.get_node_or_null("CombatHP")
 		if label==null: label=hp_label(node)

@@ -37,6 +37,13 @@ func run() -> void:
 	app.simulation.publish(); app._sync_snapshot(); app._select("settler",s.id)
 	expect(app.inspector.find_child("CombatDetails",true,false)!=null and app.inspector.has_node("CombatEquipment"),"Combat HP and equipment controls in settler inspector")
 	expect(app.inspector.find_child("CombatDetails",true,false).text.contains("65.0 / 100"),"Combat HP distinct from health")
+	s.combat.weapon="ranged_weapons"
+	app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
+	var actor_node:Node3D=app.view.people_nodes[s.id]
+	expect(actor_node.has_node("Waist/Rifle"),"Equipped rifle follows the settler torso")
+	s.combat.weapon="melee_weapons"
+	app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
+	expect(not actor_node.has_node("Waist/Rifle"),"Changing weapons removes the rifle")
 	var e:=SettlerData.new(); e.id=w.next_id; w.next_id+=1; e.display_name="Test attacker"; e.position=s.position+Vector3(4,0,0); w.combat.enemies.append(e)
 	app.speed=5; w.combat.discover(w); app.simulation.publish(); app._sync_snapshot()
 	expect(app.speed==1.0 and app.previous_speed==1.0,"Spotting switches fast-forward to 1x, the slowest level")
