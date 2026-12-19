@@ -16,7 +16,7 @@ Choose **Back to substation**, then **Repair substation** to open crew assignmen
 | --- | ---: |
 | Wire | 150 |
 | Conductive alloy | 60 kg |
-| Steel parts | 50 |
+| Steel | 50 kg |
 | Electrical components | 30 |
 | Printed circuit boards | 8 |
 | Transformers | 2 |
