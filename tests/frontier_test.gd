@@ -52,6 +52,8 @@ func _init() -> void:
 	workshop.progress=28800-60
 	w._production_tick(workshop)
 	expect(w.stock.engine==1 and w.research.unlocked("motorised_cart"),"Ada inspects without consuming engine, unlocking cart research")
+	expect(not Definitions.GOODS.has("engine_knowledge") and not w.stock.has("engine_knowledge"),"Knowledge is a research milestone only")
+	expect(w.research.progress("engines_inspected")==1 and not w.recipe_unlocked("inspect_engine"),"Inspection awards knowledge once")
 	var start_count:=w.frontier.carts.size()
 	w.set_recipe(workshop,"build_cart")
 	workshop.progress=28800-60

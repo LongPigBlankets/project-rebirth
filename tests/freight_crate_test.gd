@@ -13,7 +13,7 @@ func _init() -> void: run.call_deferred()
 func run() -> void:
 	# Every catalogue good has a dedicated HUD texture. Utility flows and
 	# inspection progress do not form items on the ground or the truck bed.
-	var nonphysical:=["steam","heat","electricity","mechanical_power","carbon","engine_knowledge"]
+	var nonphysical:=["steam","heat","electricity","mechanical_power","carbon"]
 	for good in Definitions.GOODS:
 		expect(ResourceLoader.exists("res://assets/goods/"+good+".png"),good+" installed HUD art")
 		var physical:bool=Cargo.supports(good) or good in Cargo.STANDALONE
@@ -285,7 +285,10 @@ func check_hopper_good(good: String, kind: String) -> void:
 func check_truck_cases(good:String) -> void:
 	var pile:=Node3D.new()
 	Cargo.pile(pile,good,21)
-	expect(pile.get_child_count()==3,good+" three units on the ground")
+	if good=="wood_ash":
+		expect(pile.get_child_count()==1 and is_equal_approx(pile.get_child(0).scale.x,pow(21.,1./3.)),"Wood ash forms a single growing heap")
+	else:
+		expect(pile.get_child_count()==3,good+" three units on the ground")
 	for item in pile.get_children():
 		expect(item.position.y==0 and item.get_child(0).scene_file_path==Cargo.MODELS[good].resource_path,good+" stays loose on the ground")
 	pile.free()

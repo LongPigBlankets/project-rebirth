@@ -3,41 +3,122 @@ from math import tau, sin, cos, pi
 from random import Random
 
 
-def fragments(e,t,low=False):
-    rng=Random(774)
-    for j,(x,y,z,r) in enumerate([(-.24,.193,.01,.398),(.291,.138,0,.347),(.03,.099,.346,.382),
-                                  (-.442,-.331,.011,.181),(-.076,-.26,.021,.226),(.322,-.305,0,.203)]):
-        n=6+j%3
-        angles=[(i+rng.uniform(-.17,.17))*tau/n for i in range(n)]
-        loops=[]
-        for h,f in [(0,.71),(.531,1),(1.027,.757),(1.382,.327)]:
-            loops.append([(x+r*f*rng.uniform(.816,1.127)*cos(a),y+r*f*sin(a),z+r*h*(.48 if low else 1)*rng.uniform(.932,1.068)) for a in angles])
-        obj=e.loft('fragment',loops,t[j%len(t)],1+j)
-        obj.data.materials.append(e.mat(t[-1]))
-        for f in obj.data.polygons:
-            if f.index%11==3: f.material_index=1
-        for k in range(3):
-            start=Vector(loops[1][k])
-            end=Vector(loops[2][k])
-            e.rod(start.lerp(end,.09),start.lerp(end,.81),.006,'rolled' if k==0 else 'char',1+j,7)
-        for k in range(4):
-            w=r*.092
-            e.oval((x+r*1.04*sin(k*1.57),y+r*1.029*cos(k*1.57),w*.46),(w,w*.74,w*.54),t[k%len(t)],1+j)
-    return e.done(e.good.replace('_',' ')+' fragments',[1,3,5])
+def fossil_palette(e):
+    # Narrow midtone range keeps the stone dark. Reserve silver for split faces.
+    for name,colour in [('jet','101926'),('band','242b38'),('face','374050'),('flake','526177'),
+                        ('metal','89909c'),('shale','36343b'),('dust','605c60'),('spark','ffebc5')]:
+        supply_paint(e,name,colour)
+
+
+def cleaved_coal(e,centre,scale,label,thermal):
+    """Jagged inclined bedding planes with short reflective splinters."""
+    rng=Random(14+label)
+    shape=[(-.93,.045),(-1,.214),(-.81,.354),(-.849,.5),(-.494,.742),(-.406,.86),
+           (-.127,.937),(.192,1.169),(.488,1.111),(.567,.986),(.798,.846),
+           (.834,.708),(.984,.491),(.858,.298),(.603,.086),(.177,0),(-.44,.016)]
+    x,y,z=centre
+    w,d,h=scale
+    def point(u,v,dy):
+        return (x+u*w,y+dy*d,z+v*h)
+    rings=[]
+    for dy,f in [(-.69,.61),(-.486,.896),(-.095,1),(.463,.897),(.693,.59)]:
+        rings.append([point(u*f+.068*dy+rng.uniform(-.025,.025),
+                  v*f+(1-f)*.442+rng.uniform(-.013,.018),dy) for u,v in shape])
+    rock=e.loft('fracture',rings,'jet',label)
+    for key in ['band','face','flake','metal','shale','dust']: rock.data.materials.append(e.mat(key))
+    for face in rock.data.polygons:
+        n=face.normal
+        shade=n.z*.77-n.x*.5
+        if shade>.746: face.material_index=rng.choice((2,3,3,4) if thermal else (3,6,6,4))
+        elif shade>.25: face.material_index=rng.choice((1,2,2,3) if thermal else (1,2,5,6))
+        elif shade>-.22: face.material_index=rng.choice((0,0,1))
+    def vein(coords,tone,dy):
+        fleet_panel(e,'split face',[point(u,v,dy) for u,v in coords],(0,d*.029,0),tone,label)
+    if thermal:
+        vein([(-.584,.429),(-.356,.653),(.009,.727),(.44,.811),(-.186,.532)],'flake',-.698)
+        vein([(-.51,.471),(-.354,.647),(-.088,.709),(-.276,.626)],'spark',-.707)
+        vein([(-.323,.292),(.53,.652),(.344,.436)],'band',-.706)
+        vein([(-.575,.449),(.345,.766),(.207,.647)],'face',-.71)
+    else:
+        for i in range(3):
+            a=-.63+i*.089
+            b=.24+i*.155
+            vein([(a,b),(a+.218,b+.13),(a+.316,b+.107),(a+.567,b+.254),(a+.971,b+.27),
+                  (a+.502,b+.145),(a+.397,b+.067),(a+.242,b+.093)],('flake','metal','metal')[i],-.702)
+        vein([(-.426,.568),(-.117,.733),(.082,.776),(-.17,.649)],'flake',-.709)
+    # A raised split across the crown rather than loose sparkling particles.
+    fleet_panel(e,'crown',[(Vector(rings[j][k])+Vector((0,-.004,.008))) for j,k in
+                ((1,4),(2,7),(2,8),(1,6))],(0,0,-.031*h),'spark' if thermal else 'metal',label)
 
 
 def build_coal():
-    e=MarketGoods('coal',27,22)
-    supply_paint(e,'shale','25201d','443b32','736759')
-    return fragments(e,['shale','char','shale','slate'],True)
+    e=MarketGoods('coal',14,9)
+    fossil_palette(e)
+    cleaved_coal(e,(0,0,0),(.852,.825,1.057),1,False)
+    return goods_finish(e,'Lump of metallurgical coal with inclined shale seams',[1])
 
 
 def build_fuel_coal():
-    e=MarketGoods('fuel_coal',19)
-    for j,t in enumerate(['golden','scarlet']):
-        e.loft('flame',[[(x+w*cos(k*tau/14),-.045*j+.71*w*sin(k*tau/14),z) for k in range(14)]
-                        for x,w,z in [(.585,.012,.611),(.599,.115-.038*j,.701),(.562,.086-.041*j,.794),(.613,.052-.041*j,.884),(.57,.005,1.011-.135*j)]],t,11+j)
-    return fragments(e,['char','navy','char','rolled'])
+    e=MarketGoods('fuel_coal',14,5)
+    fossil_palette(e)
+    cleaved_coal(e,(-.12,.115,.02),(.771,.743,.979),1,True)
+    cleaved_coal(e,(-.55,-.46,0),(.361,.308,.348),2,True)
+    cleaved_coal(e,(.256,-.532,0),(.432,.333,.305),3,True)
+    supply_paint(e,'fire','ff9216')
+    supply_paint(e,'core','c25215')
+    # Two curved tongues, in the icon only. Coal in a vehicle is unlit.
+    for j,pts in enumerate([[(.80,.536),(.583,.79),(.845,.891),(.761,1.167),
+                              (.963,.962),(.978,.88),(.905,.765),(1.02,.789),(.963,.612)],
+                            [(.807,.546),(.683,.706),(.795,.79),(.862,.923),
+                              (.918,.826),(.825,.74),(.855,.716),(.961,.75),(.918,.613)]]):
+        for _ in range(3):
+            pts=[(.75*x+.25*u,.75*z+.25*v) for a,b in zip(pts,pts[1:]+pts[:1])
+                 for (x,z),(u,v) in ((a,b),(b,a))]
+        fleet_panel(e,'flame',[(x,-.04*j,z) for x,z in pts],(0,.027,0),'fire' if j==0 else 'core',4)
+    return goods_finish(e,'Fuel coal with blue-black cleavage and orange flame',[1,2])
+
+
+def build_coke():
+    e=MarketGoods('coke',13,6)
+    fossil_palette(e)
+    supply_paint(e,'ash','d6c8b8')
+    supply_paint(e,'rim','827b7d')
+    outline=[(-1,.23),(-.823,.516),(-.741,.741),(-.47,.804),(-.189,1.033),(.11,1.082),
+             (.501,1.36),(.81,1.3),(.893,.968),(1,.748),(.843,.388),(.48,.102),(-.23,0),(-.79,.053)]
+    for j,(x,y,z,w,d,h) in enumerate([(.01,.156,.003,.714,.608,.873),
+                                       (-.408,-.365,0,.349,.327,.408),(.389,-.39,0,.387,.33,.343)]):
+        rng=Random(739+j)
+        def point(u,v,depth):
+            return (x+w*u,y+d*depth,z+h*v)
+        rings=[]
+        for depth,f in ((-.68,.714),(-.361,.957),(.013,1),(.566,.864),(.778,.521)):
+            rings.append([point(u*f+rng.uniform(-.04,.04),v*f+.56*(1-f)+rng.uniform(-.043,.042),
+                                 depth) for u,v in outline])
+        ob=e.loft('porous clinker',rings,'rim',j+1)
+        for tone in ['jet','band','face','dust','metal','ash']: ob.data.materials.append(e.mat(tone))
+        for face in ob.data.polygons:
+            n=face.normal
+            if n.y<-.997: continue
+            k=.813*n.z-.49*n.x
+            face.material_index=6 if k>.89 else 5 if k>.63 else 4 if k>.38 else 3 if k>-.28 else 2
+        # A jagged lip, a sloping wall and a recessed dark floor on each pore.
+        for i,(u,v,r) in enumerate([(.205,.667,.229),(-.304,.52,.105),(-.101,.348,.07),
+                                    (.504,.557,.062),(.424,.889,.074),(-.065,.774,.045),(.304,.415,.04)]):
+            u+=rng.uniform(-.038,.038)
+            v+=rng.uniform(-.04,.041)
+            angles=[k*tau/13 for k in range(13)]
+            edge=[(cos(a)*rng.uniform(.76,1.15),.59*sin(a)*rng.uniform(.69,1.27)+.228*cos(a)) for a in angles]
+            pit=e.loft('pit',[[point(u+du*r*scale,v+dv*r*scale,-.677-r*lift) for du,dv in edge]
+                          for scale,lift in ((1.39,0),(1.075,.241),(.84,.083))],'jet',j+1)
+            for tone in ['dust','face','metal']: pit.data.materials.append(e.mat(tone))
+            for face in pit.data.polygons:
+                if face.index<2: continue
+                if face.index<15: face.material_index=3 if face.normal.z>.28 else 1
+                else: face.material_index=2 if face.normal.z>.2 else 0
+        for coords,tone in [([(-.66,.44),(-.332,.711),(-.162,.732),(.093,.848),(-.226,.625)],'ash'),
+                            ([(-.523,.291),(-.237,.43),(.073,.222),(.427,.335),(.314,.068),(-.22,.127)],'band')]:
+            fleet_panel(e,'fracture',[point(u,v,-.699) for u,v in coords],(0,d*.045,0),tone,1+j)
+    return goods_finish(e,'Petroleum coke with irregular pits and broken silver rims',[1])
 
 
 def build_charcoal():
@@ -96,7 +177,6 @@ def porous_ore(good,t,n):
     return e.done('Porous '+good.replace('_',' '),[1,2,3])
 
 
-def build_coke(): return porous_ore('coke','slate',18)
 def build_bog_iron_oxide(): return porous_ore('bog_iron_oxide','oxide',35)
 
 
@@ -178,3 +258,54 @@ def build_dirt():
         x=.63*cos(i*2.4)
         e.oval((x,-.47+.162*sin(i*2.4),.032),(.039,.042,.026),'husk' if i%2 else 'umber',4)
     return e.done('Fine earth and scattered clods',[1,2,3])
+
+
+def build_wood_ash():
+    e=MarketGoods('wood_ash',23,0)
+    supply_paint(e,'ash','707887','b4aea4','d4caba')
+    supply_paint(e,'flake','8e8d87','d7cdba','fff0d8')
+    supply_paint(e,'dust','484b55','706f72','94938b')
+    supply_paint(e,'shadow','4a596a','747f8b','909299')
+    supply_paint(e,'light','dfcfac','f9e4c6','ffedcf')
+    rng=Random(437)
+    def surface(r,a):
+        wave=1+.034*sin(5*a)+.034*sin(9*a+.6)+.028*cos(14*a)+.019*cos(27*a+.7)
+        x=.124*(1-r)+r*wave*cos(a)
+        y=.125*(1-r)+.684*r*wave*sin(a)
+        h=y-.26*sin(3.4*x+.1)
+        folds=.115*sin(14*h+2*x)+.048*sin(28*h+3*cos(9*x))+.021*sin(41*y-19*x)
+        z=.476*(1-r**1.47)*(1+folds+.09*sin(11*x+5*y)+.025*cos(32*x)*cos(36*y))
+        return Vector((x,y,z))
+    rings=[]
+    for i in range(31):
+        r=1-i*.033
+        rings.append([surface(r,j*tau/112) for j in range(112)])
+    heap=e.loft('wood ash',rings,'ash',1)
+    for key in ('light','shadow','flake'): heap.data.materials.append(e.mat(key))
+    for face in heap.data.polygons:
+        face.use_smooth=True
+        v=face.normal
+        key=-v.x*.81+v.z*.52+v.y*.42
+        if key>.852: face.material_index=1
+        elif key>.698: face.material_index=3
+        elif key<-.14: face.material_index=2
+    for j in range(182):
+        a=rng.uniform(0,tau)
+        p=surface(rng.uniform(.13,.965),a)
+        bright=j%9==1
+        w=rng.uniform(.025,.055) if bright else rng.uniform(.006,.017)
+        n=6
+        rim=[(w*cos(t)*rng.uniform(.7,1.3),w*.67*sin(t)) for t in [tau*k/n for k in range(n)]]
+        e.loft('flake' if bright else 'cinder',[[p+Vector((u*f,v*f,h-.4*(u*cos(a)+v*sin(a))))
+                 for u,v in rim] for f,h in ((1,-w*.24),(.78,w*.23),(.31,.32*w))],
+                 'flake' if bright else 'dust',2 if bright else 1)
+    for x,y,z,angle in [(-.44,.057,.298,-.544),(.469,-.31,.165,1.01)]:
+        before=set(e.k.col.objects)
+        section=[(.058*cos(tau*j/11),.053*sin(tau*j/11),rng.uniform(-.057,.045)) for j in range(11)]
+        e.loft('carbonised wood',[[(u*f,v*f,h+variation*dz) for u,v,dz in section]
+                             for h,f,variation in ((-.157,.81,0),(.092,1,0),(.241,.88,1))],'char',3)
+        for j in range(6,11):
+            u,v,dz=section[j]
+            e.rod((u,v,-.012),(.88*u,.88*v,.234+dz),.004,'slate',3,7)
+        e.layout(before,(x,y,z),angle,'Y')
+    return goods_finish(e,'Pale wood ash with powdery ridges and partly buried charred splinters',[1])

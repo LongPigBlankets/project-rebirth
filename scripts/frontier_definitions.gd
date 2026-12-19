@@ -4,7 +4,7 @@ const RECIPES = [
 	["dig", "digsite", {}, {"dirt":1}],
 	["mine_hematite", "digsite", {}, {"hematite":1}],
 	["dismantle_car", "workshop", {"car":1}, {"engine":1}],
-	["inspect_engine", "workshop", {"engine":1}, {"engine":1,"engine_knowledge":1}],
+	["inspect_engine", "workshop", {"engine":1}, {}],
 	["build_cart", "workshop", {"engine":1}, {"motorised_cart":1}],
 	["melt_scrap", "furnace", {"scrap":3}, {"iron":1,"waste_metal":1}],
 	["melt_hematite", "furnace", {"hematite":5}, {"iron":1,"waste_metal":2}],
@@ -27,6 +27,6 @@ static func buildings(result: Dictionary) -> Dictionary:
 		result[row[0]]=DataSchema.normalize("building_type",{"id":row[0],"name":row[1],"footprint":row[2],"allowed_recipes":row[3]})
 	return result
 static func goods(result: Dictionary) -> Dictionary:
-	for id in ["hematite","molten_hematite","engine","diesel","motorised_cart","engine_knowledge","dirt"]:
-		result[id]=DataSchema.normalize("good",{"id":id,"name":id.capitalize(),"category":"count" if id in ["engine","motorised_cart","engine_knowledge"] else "mass"})
+	for id in ["hematite","molten_hematite","engine","diesel","motorised_cart","dirt"]:
+		result[id]=DataSchema.normalize("good",{"id":id,"name":id.capitalize(),"category":"count" if id in ["engine","motorised_cart"] else "mass"})
 	return result

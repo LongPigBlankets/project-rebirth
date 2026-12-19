@@ -11,7 +11,7 @@ func _init() -> void:
 	var old:={
 		"version":7, "outer_rivers":true,
 		"combat":{"enemies":[{"combat":{"weapon":"weapons"}}]},
-		"stock":{"plastic":8,"salvaged_plastic":2,"blunt_weapons@2":3,"melee_weapons@2":2,"weapons":1,
+		"stock":{"engine_knowledge":1,"plastic":8,"salvaged_plastic":2,"blunt_weapons@2":3,"melee_weapons@2":2,"weapons":1,
 			"truck":1,"truck@2":2,"truck@3":3,"truck@4":4,"truck@5":5,"pickup_truck":1,"pickup_truck@2":3,
 			"diesel":3,"fuels":7,"diesel@2":2,"iron_parts@2":2,"iron@2":4,"steel_parts":5,
 			"parts":6,"moving_parts":2,"concrete@2":9,"basic_tools":3,"car_engine":1,"wild_game":5,
@@ -31,6 +31,7 @@ func _init() -> void:
 	var converted:=old.duplicate(true)
 	Migration.apply(converted)
 	var stock:Dictionary=converted.stock
+	check(not stock.has("engine_knowledge") and converted.research_extracted.engines_inspected==1,"Retired engine knowledge restores the inspection milestone")
 	check(stock.salvaged_plastic==10 and converted.frontier.carts[0].cargo.salvaged_plastic==6,"Combine plastic stocks and loads")
 	check(stock["melee_weapons@2"]==5 and stock.melee_weapons==1,"Combine weapons without dropping grades")
 	check(stock.truck==13 and stock.pickup_truck==3 and stock["pickup_truck@2"]==3 and not stock.has("truck@2"),"Separate old pickups from lorries")

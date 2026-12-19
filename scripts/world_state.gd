@@ -1270,7 +1270,7 @@ func _production_tick(b: BuildingData) -> void:
 		b.status="Processing not configured · %s prototype"%Definitions.BUILDINGS[b.kind].name
 		return
 	if not recipe_unlocked(b.current_recipe): b.status="Research required"; return
-	if recipe.placeholder or recipe.duration<=0 or recipe.produces.is_empty(): b.status="Unconfigured recipe"; return
+	if recipe.placeholder or recipe.duration<=0 or (recipe.produces.is_empty() and recipe.id!="inspect_engine"): b.status="Unconfigured recipe"; return
 	if b.mode!="production": b.status="Research mode pending"; return
 	if not recipe.capital.is_empty() or recipe.energy>0: b.status="Requires tooling, capital or utilities"; return
 	var capabilities: Dictionary=Definitions.BUILDING_TYPES[b.kind].capabilities
@@ -1348,14 +1348,14 @@ func _production_tick(b: BuildingData) -> void:
 		else:
 			Inventory.take(b.inventory_buffers if good=="molten_hematite" else stock,{token:amount})
 			GoodsAccounting.record(self,good,0,amount,grade)
+	# Inspection awards one milestone, without consuming or producing a physical item.
+	if recipe.id=="inspect_engine": research.record("engines_inspected",1)
 	for entry in recipe.produces:
-		if recipe.id=="inspect_engine" and entry.good=="engine": continue
 		var amount: float=entry.qty*output_multiplier
 		record_product(entry.good,amount,entry.grade)
 		match entry.good:
 			"steam": Inventory.add(b.inventory_buffers,entry.good,amount,entry.grade)
 			"molten_hematite": Inventory.add(b.inventory_buffers,entry.good,amount,entry.grade)
-			"engine_knowledge": research.record("engines_inspected",1)
 			"motorised_cart": Carts.create(self,b.entrance_tile())
 			"wheelbarrow": Carts.create(self,b.entrance_tile(),"wheelbarrow")
 			"water":

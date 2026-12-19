@@ -7,6 +7,7 @@ const Catalog=preload("res://scripts/data/catalog.gd")
 
 # Goods that enter the world outside recipes, beyond deposits, starting supplies and map caches.
 const WORLD_SOURCES:={
+	"vegetable_oil":"hypermarket bulk stores (hypermarket.gd)",
 	"water":"river and pond collection",
 	"rice":"supermarket dry groceries",
 	"flour":"supermarket dry groceries",

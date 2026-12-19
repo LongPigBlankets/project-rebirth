@@ -113,7 +113,7 @@ static func icon(good: String) -> Texture2D:
 		cache[good]=drawn
 		return drawn
 	var shape: String='<path fill="#a4aca5" d="M5 14L17 7L29 13V25L16 30L5 24Z"/><path fill="#747f78" d="M16 20L29 13V25L16 30Z"/>'
-	var colors: Dictionary={"concrete_block":"#96958a","medicine":"#d8e4d1","hematite":"#9b5141","coal":"#4d514f","clay":"#bf9869","scrap":"#ad7861","iron":"#a6b1b4","steel":"#99afc4","charcoal":"#353d38","molten_steel":"#ffaf68","hot_cast_steel":"#cf7756","waste_metal":"#70685f","glass":"#a7d4ce","broken_glass":"#87bfcc","brick":"#b27155","moving_parts":"#879eaa","dirt":"#846749","molten_hematite":"#f3a459","diesel":"#be914e","hides":"#ae9476","engine":"#949fab","engine_knowledge":"#b7b994","motorised_cart":"#a69a6f"}
+	var colors: Dictionary={"concrete_block":"#96958a","medicine":"#d8e4d1","hematite":"#9b5141","coal":"#4d514f","clay":"#bf9869","scrap":"#ad7861","iron":"#a6b1b4","steel":"#99afc4","charcoal":"#353d38","molten_steel":"#ffaf68","hot_cast_steel":"#cf7756","waste_metal":"#70685f","glass":"#a7d4ce","broken_glass":"#87bfcc","brick":"#b27155","moving_parts":"#879eaa","dirt":"#846749","molten_hematite":"#f3a459","diesel":"#be914e","hides":"#ae9476","engine":"#949fab","motorised_cart":"#a69a6f"}
 	if colors.has(good):
 		shape='<path fill="%s" d="M3 21L8 10L15 7L20 15L28 13L31 25L20 29L13 24L5 28Z"/><path fill="#242c30" opacity=".35" d="M15 7L20 15L15 23L8 10ZM20 29L24 20L31 25Z"/>'%colors[good]
 	if good=="mechanical_power":

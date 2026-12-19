@@ -32,13 +32,7 @@
       "general": 2
     },
     "name": "kiln",
-    "produces": [
-      {
-        "good": "brick",
-        "grade": 1,
-        "qty": 2
-      }
-    ],
+    "produces": [{"good": "brick", "grade": 1, "qty": 2}, {"good": "wood_ash", "qty": 0.05, "grade": 1}],
     "remembered": true
   },
   {
@@ -82,6 +76,20 @@
       }
     ],
     "remembered": true
+  },
+  {
+    "id": "leach_wood_ash", "name": "Leach Wood Ash", "building_type": "workshop",
+    "consumes": [{"good":"wood_ash","qty":1},{"good":"water","qty":1}],
+    "produces": [{"good":"alkali","grade":1,"qty":1}],
+    "knowledge_domain": "gathering", "duration": 14400,
+    "labour": [{"role":"labourer","count":1,"domain":"gathering","min_skill":0}]
+  },
+  {
+    "id": "make_soap", "name": "Make Soap", "building_type": "workshop",
+    "consumes": [{"good":"alkali","min_grade":1,"qty":1},{"good":"vegetable_oil","qty":1}],
+    "produces": [{"good":"toiletries","grade":1,"qty":1}],
+    "knowledge_domain": "gathering", "duration": 14400,
+    "labour": [{"role":"labourer","count":1,"domain":"gathering","min_skill":0}]
   },
   {
     "id": "press_agricultural_waste",
@@ -368,7 +376,7 @@
   {
     "id":"boiler_wood", "name":"Heat water · Firewood", "building_type":"boiler",
     "consumes":[{"good":"water","min_grade":1,"qty":2},{"good":"wood","min_grade":1,"qty":2}],
-    "produces":[{"good":"hot_water","grade":1,"qty":2}],
+    "produces":[{"good": "hot_water", "grade": 1, "qty": 2}, {"good": "wood_ash", "qty": 0.1, "grade": 1}],
     "duration":28800,"knowledge_domain":"mechanical","remembered":true,
     "labour":[{"role":"labourer","domain":"mechanical","count":1,"min_skill":0}]
   },
@@ -389,7 +397,7 @@
   {
     "id":"boiler_steam_wood", "name":"Raise steam · Firewood", "building_type":"boiler",
     "consumes":[{"good":"water","min_grade":1,"qty":2},{"good":"wood","min_grade":1,"qty":2}],
-    "produces":[{"good":"steam","grade":1,"qty":2}],
+    "produces":[{"good": "steam", "grade": 1, "qty": 2}, {"good": "wood_ash", "qty": 0.1, "grade": 1}],
     "duration":28800,"knowledge_domain":"mechanical","remembered":true,
     "labour":[{"role":"labourer","domain":"mechanical","count":1,"min_skill":0}]
   },
@@ -436,13 +444,7 @@
     },
     "learning_runs": 200,
     "name": "Cooked Mushrooms",
-    "produces": [
-      {
-        "good": "cooked_mushrooms",
-        "grade": 1,
-        "qty": 3
-      }
-    ],
+    "produces": [{"good": "cooked_mushrooms", "grade": 1, "qty": 3}, {"good": "wood_ash", "qty": 0.05, "grade": 1}],
     "product_family": "cooked_mushrooms",
     "remembered_yield": 0.6,
     "requires": [
@@ -494,13 +496,7 @@
     },
     "learning_runs": 200,
     "name": "Cooked Meat",
-    "produces": [
-      {
-        "good": "cooked_meat",
-        "grade": 1,
-        "qty": 3
-      }
-    ],
+    "produces": [{"good": "cooked_meat", "grade": 1, "qty": 3}, {"good": "wood_ash", "qty": 0.05, "grade": 1}],
     "product_family": "cooked_meat",
     "remembered_yield": 0.6,
     "requires": [
@@ -552,13 +548,7 @@
     },
     "learning_runs": 200,
     "name": "Cooked Fish",
-    "produces": [
-      {
-        "good": "cooked_fish",
-        "grade": 1,
-        "qty": 3
-      }
-    ],
+    "produces": [{"good": "cooked_fish", "grade": 1, "qty": 3}, {"good": "wood_ash", "qty": 0.05, "grade": 1}],
     "product_family": "cooked_fish",
     "remembered_yield": 0.6,
     "requires": [
@@ -1119,18 +1109,7 @@
       "general": 1
     },
     "name": "Inspect Engine",
-    "produces": [
-      {
-        "good": "engine",
-        "grade": 1,
-        "qty": 1
-      },
-      {
-        "good": "engine_knowledge",
-        "grade": 1,
-        "qty": 1
-      }
-    ]
+    "produces": []
   },
   {
     "building_type": "workshop",
@@ -1836,7 +1815,7 @@
   {
     "id": "heat_wood", "name": "Generate Heat · Firewood", "building_type": "heat_source",
     "consumes": [{"good": "wood", "qty": 2, "min_grade": 1}],
-    "produces": [{"good": "heat", "qty": 1, "grade": 1}],
+    "produces": [{"good": "heat", "qty": 1, "grade": 1}, {"good": "wood_ash", "qty": 0.1, "grade": 1}],
     "duration": 28800, "knowledge_domain": "metallurgy", "labour": [], "labour_profile": {},
     "research": "steelmaking", "module_process": "supply"
   },

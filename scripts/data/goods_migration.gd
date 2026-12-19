@@ -31,6 +31,9 @@ static func _grade(old: String, level: int) -> int:
 static func _inventory(items: Dictionary, graded: bool = true) -> void:
 	for token in items.keys():
 		var old:=Inventory.good(str(token))
+		if old=="engine_knowledge":
+			items.erase(token)
+			continue
 		var level:=Inventory.grade(str(token))
 		var good:=_replacement(old,level)
 		if good.is_empty(): continue
@@ -49,8 +52,14 @@ static func _record(item: Dictionary, grade_key: String = "grade") -> void:
 static func apply(data: Dictionary) -> void:
 	var stock:=DataSchema.dictionary(data.get("stock"))
 	data.stock=stock
+	# Inspection progress lives in research. Older stocks may contain the retired key.
+	var progress:=DataSchema.dictionary(data.get("research_extracted"))
+	if DataSchema.number(stock.get("engine_knowledge"))>0 or DataSchema.number(progress.get("engine_knowledge"))>0:
+		progress.engines_inspected=maxi(1,int(DataSchema.number(progress.get("engines_inspected"))))
+		data.research_extracted=progress
+	progress.erase("engine_knowledge")
 	_inventory(stock)
-	_inventory(DataSchema.dictionary(data.get("research_extracted")),false)
+	_inventory(progress,false)
 	var frontier:=DataSchema.dictionary(data.get("frontier"))
 	for key in frontier:
 		if str(key).ends_with("_stock"):

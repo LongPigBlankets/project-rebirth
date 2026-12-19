@@ -1,5 +1,6 @@
 extends PanelContainer
 ## One connected card tree inspired by Carbon and Capital's navy/brass layout.
+const HudIcons=preload("res://scripts/hud_icons.gd")
 const Research=preload("res://scripts/research.gd")
 var positions: Dictionary={}
 func layout_positions() -> void:
@@ -32,6 +33,7 @@ func _ready() -> void:
 	add_theme_stylebox_override("panel",style(Color("0a2033"),Color("b29b65")))
 	var column:=VBoxContainer.new(); column.add_theme_constant_override("separation",16); add_child(column)
 	var header:=HBoxContainer.new(); column.add_child(header)
+	header.add_child(HudIcons.badge("research",48))
 	var title:=Label.new(); title.text="RESEARCH  /  THE SETTLEMENT TREE"; title.add_theme_font_size_override("font_size",26); header.add_child(title)
 	search=LineEdit.new(); search.placeholder_text="Search name or reward"; search.clear_button_enabled=true; search.size_flags_horizontal=Control.SIZE_EXPAND_FILL; header.add_child(search)
 	search.text_changed.connect(func(_text): refresh())
@@ -66,7 +68,15 @@ func add_card(id: String,title: String,point: Vector2) -> void:
 	card.add_theme_stylebox_override("titlebar",style(Color("21435b"),Color("617573")))
 	card.add_theme_stylebox_override("panel",style(Color("15334a"),Color("617573")))
 	card.draggable=false; card.resizable=false; graph.add_child(card); cards[id]=card
-	var label:=Label.new(); label.custom_minimum_size=Vector2(235,75); label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; label.add_theme_font_size_override("font_size",15); card.add_child(label); labels[id]=label
+	var content:=HBoxContainer.new()
+	card.add_child(content)
+	if id=="camp": content.add_child(HudIcons.badge("knowledge",52))
+	var label:=Label.new()
+	label.custom_minimum_size=Vector2(174 if id=="camp" else 235,75)
+	label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_size_override("font_size",15)
+	content.add_child(label)
+	labels[id]=label
 	var bar:=ProgressBar.new(); bar.custom_minimum_size.y=12; bar.show_percentage=false; card.add_child(bar); bars[id]=bar
 	card.set_slot(0,id!="camp",0,Color("b29b65"),true,0,Color("b29b65"))
 func fit_tree() -> void:

@@ -25,7 +25,7 @@ const BOXED := ["biowaste","fastener","insulator","milk","beer","wine","bottled_
 	"munitions","optics",
 	"communications_equipment","silicon_wafer","personal_electronics",
 	"meat","cleaning_products","toiletries",
-	"alkali",
+	"alkali","wood_ash",
 	"pigment","explosive",
 	"berries","mushrooms","fish","cheese","butter",
 	"cooked_fish","cooked_meat","cooked_mushrooms"]
@@ -51,6 +51,7 @@ const STANDALONE := {
 	"military_vehicles": preload("res://assets/goods/props/loose_military_vehicles.glb"),
 }
 const MODELS := {
+	"wood_ash": preload("res://assets/goods/props/loose_wood_ash.glb"),
 	"silicon_wafer": preload("res://assets/goods/props/loose_silicon_wafer.glb"),
 	"furniture": preload("res://assets/goods/props/loose_furniture.glb"),
 	"home_appliances": preload("res://assets/goods/props/loose_home_appliances.glb"),
@@ -255,7 +256,7 @@ const BEDS := {
 	"cart": {"columns":2, "rows":2, "floor":1.277, "first":0.24, "spacing":0.52},
 }
 # Dedicated loose piles grow in volume instead of repeating slot-sized models.
-const GROUND_HEAPS := ["perished_food","silicon","coal","fuel_coal","limestone","bog_iron_oxide","dirt","clay",
+const GROUND_HEAPS := ["wood_ash","perished_food","silicon","coal","fuel_coal","limestone","bog_iron_oxide","dirt","clay",
 	"spoil","sand","gypsum","charcoal","coke","waste_metal","starch_roots","sugar_beets",
 	"solid_biofuel","agricultural_waste","forestry_waste","lignin"]
 ## A pile on the ground shows one load for each of these many units, up to PILE_MAX.

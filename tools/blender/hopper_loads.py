@@ -157,7 +157,7 @@ def broken_glass(rnd):
         yield face, colour
 
 
-def stratified(rnd, colour, *, width=.75, height=.62, bands=2, sides=7, ragged=.1):
+def stratified(rnd, colour, *, width=.75, height=.62, bands=2, sides=7, ragged=.1, seam=None):
     """A fractured piece with exposed layers along the sides."""
     outline = []
     for i in range(sides):
@@ -171,13 +171,17 @@ def stratified(rnd, colour, *, width=.75, height=.62, bands=2, sides=7, ragged=.
     for j in range(bands+1):
         scale = .86 if j in (0,bands) else rnd.uniform(.94,1.05)
         level = height*j/bands
+        if seam and j==2:
+            # A narrow, broken mineral inclusion follows the tilted bedding.
+            level = height*1.12/bands
         row = [(x*scale,y*scale,level+x*slope) for x,y in outline]
         if last is None:
             yield row[::-1], tint(colour,.62)
         else:
             shade = rnd.uniform(.71,1.04) if j%2 else rnd.uniform(.53,.82)
             for i in range(sides):
-                yield [last[i-1], last[i], row[i], row[i-1]], tint(colour,shade*rnd.uniform(.88,1.07))
+                layer = seam if seam and j==2 and i%4 else colour
+                yield [last[i-1], last[i], row[i], row[i-1]], tint(layer,shade*rnd.uniform(.88,1.07))
         last = row
     yield row, tint(colour,1.07)
 
@@ -185,8 +189,9 @@ def stratified(rnd, colour, *, width=.75, height=.62, bands=2, sides=7, ragged=.
 def coal(rnd):
     # Rough run-of-mine coal with dull brown shale and occasional pale seams.
     colour = rnd.choice(((47,46,42),(41,41,39),(63,55,44),(55,54,50)))
-    if rnd.random()<.37:
-        yield from stratified(rnd,colour,height=.52,bands=3,sides=6)
+    if rnd.random()<.73:
+        yield from stratified(rnd,colour,width=rnd.uniform(.56,.84),height=rnd.uniform(.46,.68),
+                              bands=3,sides=7,seam=(155,147,135))
     else:
         for f,n in rock(rnd,12):
             yield f, tint(colour,rnd.uniform(.76,1.14) if rnd.random()>.045 else 1.56)
@@ -194,11 +199,18 @@ def coal(rnd):
 
 def fuel_coal(rnd):
     # The catalogue icon has sharp navy fracture planes with silver glints.
-    for f,n in rock(rnd,12,.70,.70):
-        if n.z>.53 and rnd.random()<.14:
-            yield f, tint((111,131,153),rnd.uniform(.67,1.02))
+    base=rnd.choice(((28,39,61),(37,51,73),(41,58,81),(35,41,58)))
+    for f,n in rock(rnd,14,rnd.uniform(.6,.86),rnd.uniform(.56,.89)):
+        c=tint(base,rnd.uniform(.79,1.26) if n.z>0 else .59)
+        if n.z>.46 and rnd.random()<.24 and len(f)==3:
+            # Polished edge, rather than a whole silver face.
+            a,b,p=f
+            u=a.lerp(p,.19)
+            v=b.lerp(p,.035)
+            yield [a,b,v,u],tint((151,170,189),rnd.uniform(.81,1.06))
+            yield [u,v,p],c
         else:
-            yield f, tint((42,54,77),rnd.uniform(.72,1.15) if n.z>0 else .55)
+            yield f,c
 
 
 def limestone(rnd):
@@ -227,7 +239,14 @@ def porous(rnd, base, hole, probability, *, size=.41):
                 j = 2*i
                 yield [f[i],f[(i+1)%3],inset[j+1],inset[j]],tone
                 yield [f[i],inset[j],inset[j-1]],tone
-            yield inset,kit.lin(hole)
+            if size>.55:
+                # A broken lighter lip and dark floor make coke distinct from glossy coal.
+                inner=[mid.lerp(p,.74)-n*.049 for p in inset]
+                for k in range(6):
+                    yield [inset[k-1],inset[k],inner[k],inner[k-1]],tint(base,1.47 if k<3 else .49)
+                yield inner,kit.lin(hole)
+            else:
+                yield inset,kit.lin(hole)
         else:
             yield f,tone
 
@@ -364,8 +383,8 @@ def charcoal(rnd):
 
 def coke(rnd):
     # Pale, cellular coke with larger open cavities than bog iron.
-    base = rnd.choice(((91,96,103),(105,106,111),(102,110,121),(77,86,101)))
-    yield from porous(rnd,base,(20,26,37),.78,size=.58)
+    base = rnd.choice(((88,88,96),(105,101,105),(114,108,109),(75,79,89)))
+    yield from porous(rnd,base,(13,18,28),.67,size=.69)
 
 
 def waste_metal(rnd):

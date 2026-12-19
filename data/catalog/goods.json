@@ -225,12 +225,7 @@
     "id": "motorised_cart",
     "name": "Motorised Cart"
   },
-  {
-    "category": "count",
-    "display_unit": "piece",
-    "id": "engine_knowledge",
-    "name": "Engine Knowledge"
-  },
+  {"id": "wood_ash", "name": "Wood Ash", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "waste"]},
   {
     "category": "mass",
     "display_unit": "kg",

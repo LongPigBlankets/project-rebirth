@@ -19,29 +19,31 @@ func staff(w,b) -> void:
 func network(w) -> Dictionary:
 	var offsets={"process_chamber":Vector2i(0,0),"heat_source":Vector2i(-3,1),"carbon_feeder":Vector2i(1,-3),"rudimentary_ventilation":Vector2i(5,1),"casting_mould":Vector2i(1,5),"cooling":Vector2i(1,8)}
 	var n: Dictionary={}
-	for kind in offsets: n[kind]=w.place_building(kind,Vector2i(40,30)+offsets[kind],0)
+	for kind in offsets: n[kind]=w.place_building(kind,Vector2i(26,46)+offsets[kind],0,true)
 	for kind in n: staff(w,n[kind])
 	return n
 func _init() -> void:
 	for kind in ["heat_source","carbon_feeder"]:
 		for recipe_id in Definitions.BUILDING_TYPES[kind].allowed_recipes:
-			var w:=world(); var b:=w.place_building(kind,Vector2i(30,30),0); staff(w,b)
+			var w:=world(); var b:=w.place_building(kind,Vector2i(30,30),0,true); staff(w,b)
 			w.set_recipe(b,recipe_id)
 			var recipe: Dictionary=Definitions.RECIPES[recipe_id]
 			var fuel: String=recipe.consumes[0].good; var output: String=recipe.produces[0].good
-			w.stock[fuel]=1; b.progress=recipe.duration-1
+			w.stock[fuel]=recipe.consumes[0].qty; b.progress=recipe.duration-1
 			w.industry.tick(w)
 			expect(w.stock[fuel]==0 and b.inventory_buffers.get(output)==1,"Real fuel conversion: "+recipe_id)
 			expect(w.stock[output]==0 and w.ground_goods.is_empty(),"Utility never credited to stock/piles")
+			var ash:=.1 if fuel=="wood" else 0.
+			expect(is_equal_approx(w.stock.wood_ash,ash) and not b.inventory_buffers.has("wood_ash"),"Recover firewood ash separately")
 			b.inventory_buffers[output]=12; w.stock[fuel]=2
-			w.industry.tick(w); expect(w.stock[fuel]==2,"Full buffer stops wasting fuel")
+			w.industry.tick(w); expect(w.stock[fuel]==2 and is_equal_approx(w.stock.wood_ash,ash),"Full buffer stops wasting fuel and producing ash")
 	for fuel_mode in ["coal","charcoal","mixed"]:
 		var w:=world(); var n:=network(w)
 		if fuel_mode!="coal": w.set_recipe(n.carbon_feeder,"carbon_charcoal")
 		if fuel_mode=="charcoal": w.set_recipe(n.heat_source,"heat_charcoal")
 		w.stock.coal=3 if fuel_mode=="coal" else 2 if fuel_mode=="mixed" else 0
 		w.stock.charcoal=3 if fuel_mode=="charcoal" else 1 if fuel_mode=="mixed" else 0
-		w.stock["iron@2"]=2
+		w.stock["iron@2"]=2; w.stock.water=2 # Cooling consumes a full water batch.
 		for i in range(1200):
 			w.industry.tick(w)
 			if not DataSchema.dictionary(n.process_chamber.stats.get("industrial_batch")).is_empty(): break

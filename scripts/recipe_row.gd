@@ -125,7 +125,11 @@ func rebuild(recipe: Dictionary) -> void:
 		if i>0: symbol("+")
 		term(inputs[i],true)
 	symbol("=")
-	if outputs.is_empty(): symbol("∅")
+	if recipe.id=="inspect_engine":
+		var knowledge:=preload("res://scripts/hud_icons.gd").badge("knowledge",Icons.size())
+		knowledge.tooltip_text="Knowledge · Ada inspects the engine to unlock Motorised Cart research. The engine stays in storage."
+		equation.add_child(knowledge)
+	elif outputs.is_empty(): symbol("∅")
 	for i in range(outputs.size()):
 		if i>0: symbol("+")
 		term(outputs[i],false)

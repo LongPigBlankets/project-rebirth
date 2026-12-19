@@ -40,7 +40,7 @@ CONSTRUCTION = {'wood': .49, 'insulation': .80, 'window_glazing': 1.04, 'copper_
                 'concrete_block': .39, 'masonry_pallet': .84, 'roof_tiles': .39, 'roof_shingles': .39, 'roof_slate': .39,
                 'cement': .47, 'rebar': .47, 'rebar_pickup': 1.90, 'rebar_lorry': 9.50}
 WORLD_SIZES = {'personal_electronics': .29, 'home_appliances': 1.29, 'furniture': 1.69,
-               'silicon_wafer': .30, 'wagon': 12.0,
+               'wood_ash': .42, 'silicon_wafer': .30, 'wagon': 12.0,
                'hot_cast_steel': 1.05, 'semiconductor_gases': 0.878,
                'molten_hematite': 0.809, 'molten_steel': 0.809,
                'weapons': 0.472, 'broken_weapons': 0.472, 'ranged_weapons': 0.475,

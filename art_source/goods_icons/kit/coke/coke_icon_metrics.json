@@ -1,10 +1,10 @@
 {
   "revision": "coke_v2",
-  "objects": 144,
+  "objects": 30,
   "structural_hosts": [
-    "nodules"
+    "porous clinker"
   ],
-  "topology": "Porous coke",
+  "topology": "Petroleum coke with irregular pits and broken silver rims",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -23,14 +23,12 @@
     "version": 1,
     "dot_radius_fraction": 0.0031,
     "spacing_fraction": 0.013,
-    "strength": 0.44,
+    "strength": 0.21,
     "groups": [
       {
         "name": "shadowed_faces",
         "labels": [
-          1,
-          2,
-          3
+          1
         ],
         "thresholds": [
           0.65,
@@ -54,27 +52,27 @@
   "standard": "rebirth_goods_v11",
   "view": "coke",
   "camera_degrees": [
-    65.00000067042492,
+    77.00000100435535,
     0.0,
-    0.0
+    6.000000166965211
   ],
   "validation": [
-    "bbox world 1.25 x 1.26 x 0.91"
+    "bbox world 1.54 x 1.26 x 1.20"
   ],
   "mesh_checks": {
-    "nodules": {
-      "vertices": 60,
-      "faces": 50,
+    "porous clinker": {
+      "vertices": 70,
+      "faces": 58,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.402,
+    "span": 1.744,
     "target": [
-      -0.012,
-      -0.241,
-      0.512
+      0.015,
+      -0.36,
+      0.633
     ]
   }
 }

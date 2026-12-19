@@ -58,6 +58,8 @@
       "build_cart",
       "press_agricultural_waste",
       "press_forestry_waste",
+      "leach_wood_ash",
+      "make_soap",
       "scrap_tools",
       "steel_tools",
       "improved_tools_iron",
@@ -68,7 +70,7 @@
       "armour_scrap"
     ],
     "color": "64685d",
-    "description": "Rudimentary Workshop: repair Broken Tools or craft Tools G1 from Metal Scrap; use Iron G2 or Steel G1 for Tools G2, or Iron G3 or Steel G2 for Tools G3. Also presses agricultural or forestry waste into biofuel slabs and lignin, sorts broken glass into cullet, shapes small containers, makes Moving Parts and dismantles salvaged Cars for engine inspection.",
+    "description": "Rudimentary Workshop: repair Broken Tools or craft Tools G1 from Metal Scrap; use Iron G2 or Steel G1 for Tools G2, or Iron G3 or Steel G2 for Tools G3. Also presses agricultural or forestry waste into biofuel slabs and lignin, leaches Wood Ash into Alkali, makes Soap with Vegetable Oil, sorts broken glass into cullet, shapes small containers, makes Moving Parts and dismantles salvaged Cars for engine inspection.",
     "footprint": [
       4,
       4
@@ -642,6 +644,8 @@
       "build_cart",
       "press_agricultural_waste",
       "press_forestry_waste",
+      "leach_wood_ash",
+      "make_soap",
       "scrap_tools",
       "steel_tools",
       "improved_tools_iron",

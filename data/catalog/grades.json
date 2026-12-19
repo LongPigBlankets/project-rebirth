@@ -161,13 +161,7 @@
     "name": "Standard",
     "value_mult": 1
   },
-  {
-    "good_id": "engine_knowledge",
-    "icon_modifier": "",
-    "level": 1,
-    "name": "Standard",
-    "value_mult": 1
-  },
+  {"good_id": "wood_ash", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {
     "good_id": "dirt",
     "icon_modifier": "",

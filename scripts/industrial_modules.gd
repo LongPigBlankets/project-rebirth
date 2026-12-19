@@ -269,6 +269,11 @@ func supply(world,b) -> void:
 	for token in batch.inputs: world.GoodsAccounting.record(world,Inventory.good(token),0,batch.inputs[token],Inventory.grade(token))
 	Inventory.add(b.inventory_buffers,output.good,output.qty,output.grade)
 	world.record_product(output.good,output.qty,output.grade)
+	# The primary utility stays in the connected module. Recover solid byproducts in stock.
+	for i in range(1,recipe.produces.size()):
+		var residue:Dictionary=recipe.produces[i]
+		Inventory.add(world.stock,residue.good,residue.qty,residue.grade)
+		world.record_product(residue.good,residue.qty,residue.grade)
 	b.progress=0; b.batches+=1; b.stats.industrial_batch={}
 	DebugLog.write("INFO","production_batch",{"building":b.id,"kind":b.kind,"inputs":batch.inputs,"outputs":recipe.produces},world.elapsed)
 func smelt(world,b) -> void:

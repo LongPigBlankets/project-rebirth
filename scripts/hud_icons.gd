@@ -6,6 +6,11 @@ const SIZE:=30
 const RASTER:=96
 static var cache: Dictionary={}
 const CREAM:="#e9e6d9"
+# Non-inventory concepts. Both sizes use the same transparent WPA artwork.
+const META_ICONS:={
+	"knowledge":preload("res://assets/ui/knowledge.png"),
+	"research":preload("res://assets/ui/research.png"),
+}
 const SHAPES:={
 	"people":'<circle cx="9" cy="7" r="3.4" fill="#e9e6d9"/><path fill="#e9e6d9" d="M2.5 21c0-4.6 2.9-7.6 6.5-7.6s6.5 3 6.5 7.6Z"/><circle cx="16.5" cy="8.5" r="2.8" fill="#b8c4bb"/><path fill="#b8c4bb" d="M14.6 13.6c.6-.2 1.2-.3 1.9-.3 3 0 5.2 2.6 5.2 6.4v1.3h-4.6c0-2.9-.9-5.6-2.5-7.4Z"/>',
 	"food":'<path fill="#c9925a" d="M2 11h20c0 5.5-4.5 9.5-10 9.5S2 16.5 2 11Z"/><path fill="#e3b77c" d="M2 11h20v1.4H2Z"/><path fill="none" stroke="#e9e6d9" stroke-width="1.6" stroke-linecap="round" d="M8 8c-1-1.4 1-2.4 0-4M12 8c-1-1.4 1-2.4 0-4M16 8c-1-1.4 1-2.4 0-4"/>',
@@ -18,7 +23,6 @@ const SHAPES:={
 	"build":'<path fill="#a77c52" d="m4 18.6 8.3-8.3 1.9 1.9-8.3 8.3a1.35 1.35 0 0 1-1.9-1.9Z"/><path fill="#b8c4bb" d="M11 4.2 15 2.5l6.5 6.5-1.8 1.8-1.6-1.6-3.2 3.2-3.8-3.8 1.5-1.5Z"/>',
 	"resources":'<path fill="#b48a5a" d="M3 8h18v13H3Z"/><path fill="#d2a873" d="M2 4h20v4.5H2Z"/><path fill="none" stroke="#7c5a37" stroke-width="1.4" d="M3 13h18M9 8v13M15 8v13"/>',
 	"graph":'<path fill="none" stroke="#8bbab1" stroke-width="1.8" d="M6 6.5 18 12 6 17.5"/><circle cx="5.5" cy="6.5" r="3" fill="#dcc18a"/><circle cx="5.5" cy="17.5" r="3" fill="#dcc18a"/><circle cx="18.5" cy="12" r="3.4" fill="#e9e6d9"/>',
-	"research":'<path fill="#e9e6d9" d="M9 2.5h6v1.6h-1v5.6l5.6 9.4A1.9 1.9 0 0 1 18 22H6a1.9 1.9 0 0 1-1.6-2.9L10 9.7V4.1H9Z"/><path fill="#7fc4a8" d="M7.6 14h8.8l2.3 4.7c.3.6-.1 1.3-.8 1.3H6.1c-.7 0-1.1-.7-.8-1.3Z"/>',
 	"log":'<path fill="#e9e6d9" d="M5 2.5h10l4 4v15H5Z"/><path fill="#b8c4bb" d="M15 2.5v4h4Z"/><path fill="none" stroke="#4f6a5f" stroke-width="1.5" d="M8 10h8M8 13.5h8M8 17h5"/>',
 	"terminal":'<path fill="#2b3a36" stroke="#b8c4bb" stroke-width="1.5" d="M2.5 4h19v16h-19Z"/><path fill="none" stroke="#8cdb91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 3 3-3 3M11 16h6"/>',
 	"bed":'<path fill="#b8c4bb" d="M2 6h2v12H2ZM20 13h2v5h-2Z"/><path fill="#8fb3c9" d="M4 13h18v3H4Z"/><path fill="#e9e6d9" d="M9 10h11a2 2 0 0 1 2 2v1H9Z"/><circle cx="6.5" cy="11" r="2" fill="#e9e6d9"/>',
@@ -35,7 +39,21 @@ const SHAPES:={
 static func icon(id: String) -> Texture2D:
 	if cache.has(id): return cache[id]
 	var image:=Image.new()
-	image.load_svg_from_string('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">'+str(SHAPES.get(id,SHAPES.menu))+'</svg>',RASTER/24.0)
+	if id in META_ICONS:
+		image=META_ICONS[id].get_image()
+		image.resize(RASTER,RASTER,Image.INTERPOLATE_LANCZOS)
+	else:
+		image.load_svg_from_string('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">'+str(SHAPES.get(id,SHAPES.menu))+'</svg>',RASTER/24.0)
 	var texture:=ImageTexture.create_from_image(image)
 	cache[id]=texture
 	return texture
+
+static func badge(id:String,side:int) -> TextureRect:
+	var node:=TextureRect.new()
+	node.name=id.capitalize()+"Icon"
+	node.texture=icon(id)
+	node.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	node.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	node.custom_minimum_size=Vector2(side,side)
+	node.tooltip_text=id.capitalize()
+	return node
