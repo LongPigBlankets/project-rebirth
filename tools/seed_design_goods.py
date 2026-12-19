@@ -45,7 +45,7 @@ GOODS = [
     ('black_water', 'Black Water', 'wasteliquid', 'fuel', None),
     ('light_oil', 'Light Oil', 'liquid', 'fuel', None),
     # 2 Metals
-    ('pig_iron', 'Pig Iron', 'solid', 'metal', None), ('sponge_iron', 'Sponge Iron', 'solid', 'metal', None), ('slag', 'Slag', 'waste', 'metal', None),
+    ('sponge_iron', 'Sponge Iron', 'solid', 'metal', None), ('slag', 'Slag', 'waste', 'metal', None),
     ('copper', 'Copper', 'solid', 'metal', G('Fire-refined', 'Remelted clean wire', 'Electrolytic', 'Oxygen-free / silver-bearing')),
     ('tin', 'Tin', 'solid', 'metal', None), ('lead', 'Lead', 'solid', 'metal', None), ('zinc', 'Zinc', 'solid', 'metal', None),
     ('aluminium', 'Aluminium', 'solid', 'metal', None), ('silver', 'Silver', 'solid', 'metal', None), ('gold', 'Gold', 'solid', 'metal', None),

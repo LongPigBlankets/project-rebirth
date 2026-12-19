@@ -63,7 +63,6 @@ const MODELS := {
 	"broken_tools": preload("res://assets/goods/props/loose_broken_tools.glb"),
 	"armour": preload("res://assets/goods/props/loose_armour.glb"),
 	"iron": preload("res://assets/goods/props/loose_iron.glb"),
-	"pig_iron": preload("res://assets/goods/props/loose_pig_iron.glb"),
 	"steel": preload("res://assets/goods/props/loose_steel.glb"),
 	"sponge_iron": preload("res://assets/goods/props/loose_sponge_iron.glb"),
 	"brick": preload("res://assets/goods/props/loose_brick.glb"),

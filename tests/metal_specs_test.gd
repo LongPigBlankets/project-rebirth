@@ -12,10 +12,10 @@ func building(w,kind:String,tile:Vector2i) -> BuildingData:
 	b.display_name=Definitions.BUILDING_TYPES[kind].name
 	w.buildings.append(b); return b
 func _init() -> void:
-	var names={"iron":["Cast Iron","Forgeable Iron","Refined Iron","High-Purity Iron"],"steel":["Basic Steel","Standard Steel","High-Quality Steel","Precision Steel"]}
+	var names={"iron":["Pig Iron / Cast Iron","Forgeable Iron","Refined Iron","High-Purity Iron"],"steel":["Basic Steel","Standard Steel","High-Quality Steel","Precision Steel"]}
 	for good in names:
 		for i in range(4): expect(Definitions.grade_name(good,i+1)==names[good][i],"Named grade "+good+str(i+1))
-	expect(not Definitions.GOODS.has("cast_iron") and not Definitions.GOODS.has("direct_reduced_iron"),"No proliferation of Iron goods")
+	expect(not Definitions.GOODS.has("pig_iron") and not Definitions.GOODS.has("cast_iron") and not Definitions.GOODS.has("direct_reduced_iron"),"No proliferation of Iron goods")
 	var tools:Dictionary=Definitions.RECIPES.make_tools
 	expect(not I.plan({"iron":5,"wood":5},tools.consumes).ok,"Cast Iron cannot become forged tools directly")
 	expect(I.plan({"iron@2":1,"wood":1},tools.consumes).ok,"Forgeable Iron makes regular iron tools")

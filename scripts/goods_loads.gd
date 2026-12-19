@@ -56,7 +56,6 @@ static func _paint_tank(tank:Node3D, art:String) -> void:
 
 const SHAPES := {
 	"iron":"pallet",
-	"pig_iron":"pallet",
 	"steel":"pallet",
 	"sponge_iron":"pallet",
 	"brick":"pallet",

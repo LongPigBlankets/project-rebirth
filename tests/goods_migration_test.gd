@@ -28,6 +28,15 @@ func _init() -> void:
 		"caches":[{"contents":[{"good":"parts","qty":10}]}],
 		"goods_history":[[0,"fuels:1",10,0],[0,"truck:2",1,0], [0,"frozen_raw_food:1",5,0], null]
 	}
+	var casting:={"stock":{"pig_iron":9,"iron":2,"iron@2":1},
+		"frontier":{"foundry_stock":{"ingot_yard":{"pig_iron":19,"iron":47}},
+			"carts":[{"cargo":{"pig_iron":7}}]},
+		"ground_goods":[{"good":"pig_iron","quantity":6}],"goods_history":[[0,"pig_iron:1",2,0]]}
+	Migration.apply(casting)
+	Migration.apply(casting)
+	check(casting.stock=={"iron":11.0,"iron@2":1},"Pig Iron joins G1 once without changing forgeable stock")
+	check(casting.frontier.foundry_stock.ingot_yard=={"iron":66.0} and casting.frontier.carts[0].cargo=={"iron":7.0},"Keep remaining foundry salvage and cart loads")
+	check(casting.ground_goods[0].good=="iron" and casting.ground_goods[0].grade==1 and casting.goods_history[0][1]=="iron:1","Convert Pig Iron piles and history")
 	var portable:={"stock":{"water":2,"hot_water":3},"frontier":{"carts":[{"cargo":{"hot_water":2}}]},
 		"ground_goods":[{"good":"hot_water","quantity":4}],"settlers":[{"good":"hot_water","amount":1}]}
 	Migration.apply(portable)

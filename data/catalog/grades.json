@@ -172,7 +172,7 @@
   {
     "good_id": "iron",
     "level": 1,
-    "name": "Cast Iron",
+    "name": "Pig Iron / Cast Iron",
     "value_mult": 1
   },
   {
@@ -425,7 +425,6 @@
   {"good_id": "spoil", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "black_water", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "light_oil", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
-  {"good_id": "pig_iron", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "sponge_iron", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "slag", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "copper", "level": 1, "name": "Fire-refined", "value_mult": 1, "icon_modifier": ""},

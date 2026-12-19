@@ -6,7 +6,7 @@ const GOODS := {
 	"blunt_weapons":"melee_weapons", "weapons":"melee_weapons", "plastic":"salvaged_plastic",
 	"frozen_raw_food":"frozen_meat", "wild_game":"meat", "dairy_products":"cheese",
 	"beeswax":"honey", "car_engine":"engine", "fuels":"diesel", "concrete":"concrete_block",
-	"iron_parts":"iron", "steel_parts":"steel", "basic_tools":"tool", "parts":"moving_parts",
+	"pig_iron":"iron", "iron_parts":"iron", "steel_parts":"steel", "basic_tools":"tool", "parts":"moving_parts",
 }
 const RENAMED_RECIPES := {
 	"cook_wild_game":"cook_meat", "blunt_from_tools":"melee_from_tools",
@@ -25,7 +25,7 @@ static func _replacement(old: String, level: int) -> String:
 static func _grade(old: String, level: int) -> int:
 	match old:
 		"fuels": return 2 # Grade 1 is stale diesel.
-		"truck", "dairy_products", "frozen_raw_food", "wild_game", "beeswax": return 1
+		"truck", "dairy_products", "frozen_raw_food", "wild_game", "beeswax", "pig_iron": return 1
 		_: return level
 
 static func _inventory(items: Dictionary, graded: bool = true) -> void:

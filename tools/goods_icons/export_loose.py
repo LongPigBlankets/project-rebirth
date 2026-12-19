@@ -45,7 +45,7 @@ WORLD_SIZES = {'personal_electronics': .29, 'home_appliances': 1.29, 'furniture'
                'molten_hematite': 0.809, 'molten_steel': 0.809,
                'weapons': 0.472, 'broken_weapons': 0.472, 'ranged_weapons': 0.475,
                'broken_tools': 0.426, 'armour': 0.482,
-               'iron': 0.811, 'pig_iron': 0.811, 'steel': 0.811, 'sponge_iron': 0.811,
+               'iron': 0.811, 'steel': 0.811, 'sponge_iron': 0.811,
                'brick': 0.812, 'glass': 0.475, 'copper_foil': 0.812,
                'hides': 0.491,
                'car': 4.42, 'wheelbarrow': 1.68,

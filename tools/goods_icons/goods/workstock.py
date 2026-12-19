@@ -116,7 +116,6 @@ def stock_bars(good,t):
 
 
 def build_iron():
-    if globals().get('RB_CARGO'): return metal_pack('iron','slate')
     from random import Random
     rng=Random(17)
     e=MarketGoods('iron',20,47)
@@ -149,18 +148,28 @@ def build_iron():
                 radius=.228-(v-.016)*.063/.233+d
                 return (x+radius,u,z+v) if side else (x+u,-.436-radius,z+v)
             span=.523 if side else .117
-            for k in range(34 if side else 14):
+            for k in range((8 if side else 4) if e.small else (34 if side else 14)):
                 a=rng.uniform(-span,span)
                 b=.041+.173*rng.random()**2
                 tone=rng.choice(['oxide','scale','scale','edge'] if b<.092 else ['pit','scale','end'])
                 fleck(a,b,rng.uniform(.006,.061 if side else .027),rng.uniform(.004,.022),face,tone)
-        for k in range(21):
+        for k in range(3 if e.small else 21):
             fleck(rng.uniform(-.113,.113),rng.uniform(-.52,.52),rng.uniform(.003,.012),rng.uniform(.009,.044),
                   lambda u,v,d:(x+u,v,z+.272+d),rng.choice(['end','crown','worn']))
+        if e.small: continue
         for sign in (-1,1):
             e.rod((x+sign*.219,-.656,z+.02),(x+sign*.155,-.59,z+.25),.007,'edge',j)
         e.rod((x+.156,-.56,z+.264),(x+.156,.14,z+.264),.005,'glint',j)
         e.rod((x-.13,-.592,z+.264),(x+.13,-.592,z+.264),.005,'glint',j)
+    if e.small:
+        # Fit the same one-over-two casting profile on the existing skid.
+        for ob in e.k.col.objects:
+            ob.data.transform(Matrix.Translation((0,0,.074)) @ Matrix.Rotation(-pi/2,4,'Z') @ Matrix.Scale(.552,4))
+        stock_skid(e)
+        for x in (-.251,.251):
+            e.pipe('tie',[(x,y,z) for y,z in [(-.261,.044),(-.261,.088),(-.219,.232),
+                    (-.133,.24),(-.089,.385),(.089,.385),(.133,.24),(.219,.232),(.261,.088),
+                    (.261,.044),(-.26,.044)]],.008,'char',1)
     result=e.done('Three tapered iron ingots with oxidised cast surfaces',[1,2,3])
     result['revision']='iron_v3'
     return result

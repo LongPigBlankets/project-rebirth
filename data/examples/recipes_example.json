@@ -77,10 +77,10 @@
   {
     "id": "pig_iron_bloomery",
     "display_name": "Bloomery iron",
-    "product_family": "pig_iron",
+    "product_family": "iron",
     "tags": ["metallurgy", "survival"],
     "produces": [
-      {"good_id": "pig_iron", "qty": 0.3, "grade": 1}
+      {"good_id": "iron", "qty": 0.3, "grade": 1}
     ],
     "consumes": [
       {"good_id": "hematite", "qty": 1.0, "min_grade": 1},

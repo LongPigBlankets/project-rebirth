@@ -4,7 +4,7 @@ This review includes the equipment, plastics, fuel and vehicle changes. The [app
 
 ## Coverage
 
-The [goods catalogue](../../data/catalog/goods.json) has **271 distinct IDs and display names**. Each has a nonempty PNG at the path used by [GoodIcons](../../scripts/good_icons.gd). The [603 grade records](../../data/catalog/grades.json) all belong to known goods and each good and level pair occurs once.
+The [goods catalogue](../../data/catalog/goods.json) has **270 distinct IDs and display names**. Each has a nonempty PNG at the path used by [GoodIcons](../../scripts/good_icons.gd). The [602 grade records](../../data/catalog/grades.json) all belong to known goods and each good and level pair occurs once.
 
 There are **290 top-level PNGs** in the runtime goods directory. Comparing decoded pixels with transparent background colours discarded found no identical pairs at native resolution or after scaling to 60 × 60. Iron now uses weathered cast ingots, and Steel shows stacked I-beams with exposed cut ends. Methanol and Ethanol still share similar silhouettes. The oils and gas cylinders also share silhouettes but differ in colour or labelling.
 
@@ -87,19 +87,19 @@ Work in groups of five. Compare each revision against its saved illustration at 
 | 2 | Thermoplastics, Field Supplies, CoMo Catalyst, Fischer–Tropsch Catalyst, Iron Catalyst |
 | 3 | Platinum Catalyst, Vanadium Catalyst, Ziegler–Natta Catalyst, Munitions, Optics |
 | 4 | Drill (try one), Industrial Robots, Agri-Forestry Robots, Agricultural Equipment, Military Vehicles |
-| 5 | Pickup Truck (metallic blue icon, keep sprite), Lorry (reuse the playable model), Flying Vehicles (icon and sprite), Ship (side view icon and new sprite), Car (closer to the illustration) |
-| 6 | Motorised Cart (engine, exposed chassis and rear crate from the original G1 model), Wheelbarrow (industrial pattern), Berries (strawberry, raspberry, blueberry), Mushrooms (mockup, two edible mushrooms), Fish (one large river fish) |
-| 7 | Cooked Meat (detail), Hides (softer edges), Iron (match the ingot icon on the ground and in freight), Pig Iron (iron grade), Broken Tools (mockup and icon) |
+| 5 | Pickup Truck (metallic blue icon, keep sprite), Lorry (playable model installed), Flying Vehicles (icon and sprite), Ship (side view icon and new sprite), Car (closer to the illustration) |
+| 6 | Motorised Cart (original G1 model and icon installed), Wheelbarrow (industrial pattern), Berries (strawberry, raspberry, blueberry), Mushrooms (mockup, two edible mushrooms), Fish (one large river fish) |
+| 7 | Cooked Meat (detail), Hides (softer edges), Iron (ingot sprite installed), Pig Iron (merged into G1), Broken Tools (mockup and icon) |
 
 Group 1 was checked against each reference at 60 px. The bottles now show an amber or pale yellow fill line. The painkillers include an oblong caplet and two scored tablets. The bandage roll faces left with two plasters in front. The thermoset group includes the terminal housing as well as the helmet, phone and flange. All five retain the labelled crates and containers checked in Godot.
 
-The [G1 cart source](../../art_source/motorised_cart/motorised_cart_g1.blend) was recovered from the `mine-module-pr-series` checkout. The cart and lorry use the playable scenes when parked. The motorised cart icon follows the recovered chassis. Four crates fit inside the cargo trunk at full load. The Mushrooms and Broken Tools concepts are awaiting review.
+The [G1 cart source](../../art_source/motorised_cart/motorised_cart_g1.blend) was recovered from the `mine-module-pr-series` checkout. The cart and lorry use the playable scenes when parked. The motorised cart icon follows the recovered chassis. Four crates fit inside the cargo trunk at full load. The Mushrooms and Broken Tools concepts are awaiting review. The remaining 24 revisions are queued.
 
-Sponge Iron has no active recipe yet. Keep it as feedstock for the [planned hydrogen reduction route](../design/goods-recipes-catalogue.md#iron--three-competing-recipes).
+Pig Iron shares G1 with Cast Iron. The foundry still holds 2,100 kg of G1 iron before salvage. Its freight uses three tapered, weathered ingots on a timber skid. Sponge Iron has no active recipe yet. Keep it as feedstock for the [planned hydrogen reduction route](../design/goods-recipes-catalogue.md#iron--three-competing-recipes).
 
 ## Blender coverage
 
-The [Blender kit](../../art_source/goods_icons/kit) contains a 2048 px export and icon metrics for all 271 active goods. The [hardware builder](../../tools/goods_icons/goods/hardware.py) uses the [loose models](../../art_source/goods_icons/kit/loose) to compose separate inventory views for Fastener, Frame, Insulator, Moving Parts, Sheet, Tool, Vessel and Wire. The ground models, load layouts and transport rules are unchanged.
+The [Blender kit](../../art_source/goods_icons/kit) contains a 2048 px export and icon metrics for all 270 active goods. The [hardware builder](../../tools/goods_icons/goods/hardware.py) uses the [loose models](../../art_source/goods_icons/kit/loose) to compose separate inventory views for Fastener, Frame, Insulator, Moving Parts, Sheet, Tool, Vessel and Wire. The ground models, load layouts and transport rules are unchanged.
 
 The eight icons were compared with the saved mockups and checked at 60 px. Fastener retains the later crosshead screw revision. Moving Parts uses a darker impeller recess, Vessel has a two-tone steel shell and Wire shows seven distinct strands.
 
@@ -120,12 +120,12 @@ The [camp builders](../../tools/goods_icons/goods/camp.py) use the normal render
 
 ## Icons outside the catalogue
 
-The following 19 PNGs have no separate good ID. One is active grade artwork.
+The following 20 PNGs have no separate good ID. One is active grade artwork.
 
 | Icon stems | Disposition |
 |---|---|
 | blunt_weapons, weapons, plastic | Merged into Melee Weapons and Salvaged Plastic. The current heap is `loose_salvaged_plastic.glb`. |
-| basic_tools, beeswax, car_engine, concrete, dairy_products, frozen_raw_food, fuels, iron_parts, parts, steel_parts, wild_game | Retired goods. The [old-save importer](../../scripts/data/goods_migration.gd) needs their ID strings, which work independently of the PNGs. |
+| basic_tools, beeswax, car_engine, concrete, dairy_products, frozen_raw_food, fuels, iron_parts, parts, pig_iron, steel_parts, wild_game | Retired goods. The [old-save importer](../../scripts/data/goods_migration.gd) needs their ID strings, which work independently of the PNGs. |
 | broken_car, broken_electronics, e_waste, mixed_scrap | Spare artwork checked explicitly by the [installed icon test](../../tests/goods_icons_installed_render_test.gd). No current catalogue or gameplay icon lookup found. Update the test if archiving these. |
 | stale_diesel | Used on G1 diesel tank placards. G1 cargo uses `loose_stale_diesel.glb`. G2 uses the clean icon and can. |
 

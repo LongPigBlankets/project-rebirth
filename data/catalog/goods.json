@@ -434,7 +434,6 @@
   {"id": "spoil", "name": "Spoil", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "bulk", "tags": ["waste", "catalogue", "fuel"]},
   {"id": "black_water", "name": "Black Water", "category": "volume", "unit": "L", "display_unit": "L", "transport_class": "liquid", "tags": ["waste", "catalogue", "fuel"]},
   {"id": "light_oil", "name": "Light Oil", "category": "volume", "unit": "L", "display_unit": "L", "transport_class": "liquid", "tags": ["catalogue", "fuel"]},
-  {"id": "pig_iron", "name": "Pig Iron", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "metal"]},
   {"id": "sponge_iron", "name": "Sponge Iron", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "metal"]},
   {"id": "slag", "name": "Slag", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "bulk", "tags": ["waste", "catalogue", "metal"]},
   {"id": "copper", "name": "Copper", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "metal"]},

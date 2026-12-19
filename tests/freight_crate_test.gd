@@ -406,7 +406,7 @@ func check_liquids() -> void:
 func check_freight() -> void:
 	var rotated_bounds:Dictionary={}
 	var freight:=Cargo.Freight.SHAPES
-	expect(freight.size()==102,"All 102 metre-scale exports registered")
+	expect(freight.size()==101 and freight.iron=="pallet" and not freight.has("pig_iron"),"All 101 metre-scale goods registered with one Iron pallet")
 	var heaps:=["salvaged_plastic","sulfur","perished_food","coal","fuel_coal","limestone","bog_iron_oxide","dirt","clay","spoil","sand","gypsum","charcoal","coke","waste_metal","starch_roots","sugar_beets",
 		"agricultural_waste","forestry_waste","lignin"]
 	expect(freight.solid_biofuel=="slabs","Biofuel uses stacked loads")
