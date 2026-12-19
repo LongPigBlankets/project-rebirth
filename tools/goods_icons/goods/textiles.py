@@ -14,50 +14,73 @@ class Textile(Machine):
 
 
 def build_clothing():
-    e = Textile('clothing', 2, 19)
-    # Tapered twill trousers, pressed creases, raised hems and waistband.
+    e=MarketGoods('clothing',18,1)
+    supply_paint(e,'twill','6f3b1f','ae6c33','d69a44')
+    supply_paint(e,'topstitch','8d5024','dc9c43','ffce70')
+    supply_paint(e,'suede','927860','dfc8ab','fff3d7')
+    supply_paint(e,'rubber sole','93816c','e1d3b9','fff5e2')
+    # Pressed trousers. Shift the front ridge either side of the knee and
+    # let both inner seams meet at the base of the fly.
     for hand in (-1,1):
         loops=[]
-        for z,start,stop,depth in [(.058,.045,.417,.082),(.404,.042,.428,.122),
-                                  (.638,.05,.42,.115),(.83,.04,.441,.128),
-                                  (1.43,.004,.44,.145),(1.58,0,.38,.100)]:
-            mid=(start+stop)/2
-            crease={.404:.23,.638:-.56,.83:-.31,1.43:.35}.get(z,-.26)
-            half=(stop-start)/2
-            loops.append([(hand*(mid+half*x),depth*y,z) for x,y in
-                          [(-1,0),(-.84,-.63),(crease,-1.25),(.68,-.79),(1,-.12),
-                           (.87,.58),(.17,.91),(-.72,.75)]])
-        e.loft('trouser_leg',loops,'canvas_ochre',1)
-        e.oval('turnup',[(hand*.23,0,z,.207,.139) for z in (.025,.104)],'canvas_ochre',2)
-    e.oval('seat',[(0,0,1.438,.427,.177),(0,0,1.607,.417,.153),
-                   (0,0,1.83,.362,.131)],'canvas_ochre',1)
-    e.oval('waistband',[(0,0,1.79,.378,.139),(0,0,1.90,.36,.127)],'canvas_gold',3)
-    e.oval('opening',[(0,0,1.899,.329,.099),(0,0,1.903,.329,.099)],'residue_brown',4)
+        for z,start,stop,depth,crease in [
+                (.08,.034,.348,.092,-.35),(.11,.034,.348,.095,-.34),
+                (.646,.031,.357,.123,.111),(.773,.027,.354,.116,.38),
+                (.815,.026,.354,.121,.32),(.933,.024,.353,.12,-.26),
+                (1.19,.014,.357,.143,-.43),(1.369,-.014,.357,.15,-.18),
+                (1.499,-.047,.347,.145,.17),(1.553,-.038,.333,.122,.25)]:
+            mid,half=(start+stop)/2,(stop-start)/2
+            loops.append([(hand*(mid+half*x),depth*y,z) for x,y in [
+                (-1,0),(-.97,-.57),(-.84,-.84),(crease-.047,-1.17),
+                (crease,-1.21),(crease+.044,-1.17),(.81,-.86),(.98,-.54),
+                (1,-.045),(.9,.68),(.55,.94),(-.46,.87),(-.93,.64)]])
+        e.soft_loft('pressed leg',loops,'twill',1,1)
+        e.loft('stitched hem',[[(hand*.191+.158*cos(a),.106*sin(a),z) for a in
+                [tau*k/40 for k in range(40)]] for z in [.061,.115]],'twill',1)
+        e.pipe('hem stitch',[(hand*.191+.155*cos(a),.108*sin(a),.11) for a in
+                [pi+k*pi/24 for k in range(25)]],.005,'topstitch',1)
+    def waist(z,w,d):
+        return [(w*cos(a),d*sin(a),z) for a in [tau*k/48 for k in range(48)]]
+    e.soft_loft('seat',[waist(*row) for row in [(1.31,.195,.09),(1.4,.36,.187),
+                (1.567,.35,.174),(1.714,.301,.107)]],'twill',1)
+    e.loft('waistband',[waist(1.672,.321,.137),waist(1.769,.305,.128)],'topstitch',2)
+    e.loft('opening',[waist(1.77,.276,.107),waist(1.773,.276,.107)],'umber',2)
     for hand in [-1,1]:
-        e.block('belt_loop',(hand*.219,-.115,1.841),(.053,.04,.137),'canvas_gold',5,.009)
-        e.pipe('pocket',[(hand*.278,-.105,1.784),(hand*.38,-.072,1.627)],.007,'residue_brown',1)
-    e.pipe('fly',[(0,-.181,1.495),(.067,-.177,1.55),(.07,-.147,1.79)],.007,'residue_brown',1)
-    e.pipe('seam',[(0,-.18,1.492),(0,-.146,1.79)],.007,'residue_brown',1)
-    for obj in e.k.col.objects:
-        obj.data.transform(Matrix.Diagonal((.82,1,1.06,1)))
-    # A pair of canvas trainers, with separate soles, collars and laces.
+        e.block('belt loop',(hand*.176,-.113,1.712),(.046,.039,.116),'topstitch',3,.007)
+        e.pipe('pocket welt',[(hand*.251,-.099,1.664),(hand*.289,-.106,1.588),
+                              (hand*.337,-.093,1.494)],.01,'umber',1)
+    e.pipe('fly',[(0,-.181,1.409),(.062,-.18,1.462),(.062,-.166,1.677)],.008,'umber',1)
+    e.pipe('placket',[(0,-.188,1.409),(0,-.166,1.627),(0,-.146,1.767)],.009,'umber',1)
+    e.pin('brass button',(.038,-.14,1.718),.016,.01,'umber',2,'Y')
+
+    # Allow room at the cuffs for a straight trouser cut.
+    for ob in e.k.col.objects:
+        ob.data.transform(Matrix.Diagonal((1.067,1,1,1)))
+    # Low canvas lace-ups with an inset opening, tongue, eye stays and a welt.
     for j in range(2):
         before=set(e.k.col.objects)
-        x=.537+j*.311
-        y=-.145-j*.156
-        def ring(h,w,d,dy=0):
-            return (x,y+dy,h,w,d)
-        e.oval('sole',[ring(.01,.117,.362),ring(.063,.135,.377),
-                       ring(.079,.13,.37)],'cream',6+3*j)
-        e.oval('trainer',[ring(.08,.13,.368),ring(.134,.126,.343),
-                          ring(.206,.111,.205,.127),ring(.266,.091,.127,.194)],
-               'cream',7+3*j)
-        e.oval('collar',[ring(.266,.068,.102,.194),ring(.27,.068,.102,.194)],'alloy_dark',8+3*j)
-        for i in range(3):
-            e.pipe('lace',[(x+.077*t,y-.167+i*.066,.181+i*.017-.027*t*t)
-                           for t in (-1,-.5,0,.5,1)],.012,'milk',12)
-        e.turn([o for o in e.k.col.objects if o not in before],(x,y,0),-34)
-    return e.finish('Ochre work trousers with belt loops and a pair of laced canvas shoes')
+        label=4+j*3
+        def section(h,w,d,dy):
+            return [(w*cos(a)*(1-.115*sin(a)),dy+d*sin(a),h) for a in [i*tau/48 for i in range(48)]]
+        e.loft('gum sole',[section(*r) for r in [(.008,.113,.335,0),(.021,.132,.354,0),
+               (.064,.137,.358,0),(.073,.131,.351,0)]],'rubber sole',label)
+        e.soft_loft('canvas upper',[section(*r) for r in [(.056,.132,.355,0),
+            (.149,.133,.347,.002),(.179,.129,.291,.034),(.195,.12,.205,.093),
+            (.282,.112,.153,.169),(.294,.109,.146,.184),(.294,.086,.118,.185),
+            (.253,.084,.116,.186)]],'suede',label+1)
+        e.loft('lining',[section(.27,.074,.096,.182),section(.287,.084,.105,.182)],'char',label+2)
+        e.pipe('toe seam',[(.12*cos(a),-.213+.035*sin(a),.106-.059*sin(a))
+                           for a in [pi+k*pi/24 for k in range(25)]],.006,'paper',label+1)
+        e.pipe('quarter seam',[(.097,.241,.264),(.125,.112,.132),(.126,.018,.092)],.006,'husk',label+1)
+        for index,(y,z) in enumerate([(-.166,.19),(-.112,.206),(-.064,.23),(-.013,.256)]):
+            for side in (-1,1):
+                e.pin('eyelet',(side*.066,y,z-.024),.014,.008,'umber',label+1,n=20)
+            e.pipe('lace',[(.071*t,y+.019*t,z+.01-.034*t*t) for t in (-1,-.5,0,.5,1)],
+                   .011,'milkwhite',10)
+        for ob in set(e.k.col.objects)-before:
+            ob.data.transform(Matrix.Scale(1.13,4))
+        e.layout(before,(.714+j*.263,-.105-j*.182,.061),-.687)
+    return finish_outfit(e,'Pressed ochre trousers with topstitched hems, belt loops and cream canvas lace-ups',[1,5,8],1.114)
 
 
 def build_fabric():

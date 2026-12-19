@@ -1,10 +1,10 @@
 {
-  "revision": "clothing_v1",
-  "objects": 25,
+  "revision": "clothing_v2",
+  "objects": 50,
   "structural_hosts": [
-    "trouser_leg"
+    "pressed leg"
   ],
-  "topology": "Ochre work trousers with belt loops and a pair of laced canvas shoes",
+  "topology": "Pressed ochre trousers with topstitched hems, belt loops and cream canvas lace-ups",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -21,25 +21,16 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0042,
-    "spacing_fraction": 0.022,
-    "strength": 0.6,
+    "dot_radius_fraction": 0.0022,
+    "spacing_fraction": 0.013,
+    "strength": 0.24,
     "groups": [
       {
         "name": "shadowed_faces",
         "labels": [
           1,
-          2,
-          3,
-          4,
           5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12
+          8
         ],
         "thresholds": [
           0.65,
@@ -63,27 +54,27 @@
   "standard": "rebirth_goods_v11",
   "view": "clothing",
   "camera_degrees": [
-    71.00000083739013,
+    72.00000200358254,
     0.0,
-    1.9999999845072665
+    0.9999999922536332
   ],
   "validation": [
-    "bbox world 1.45 x 0.80 x 2.01"
+    "bbox world 1.82 x 0.84 x 1.71"
   ],
   "mesh_checks": {
-    "trouser_leg": {
-      "vertices": 48,
-      "faces": 42,
+    "pressed leg": {
+      "vertices": 496,
+      "faces": 494,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 2.398,
+    "span": 2.064,
     "target": [
-      0.363,
-      -0.09,
-      0.961
+      0.488,
+      -0.005,
+      0.785
     ]
   }
 }
