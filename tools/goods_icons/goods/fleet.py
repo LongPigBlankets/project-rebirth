@@ -856,39 +856,93 @@ def build_car():
     return info
 
 
-def hand_cart(good):
-    e=MarketGoods(good,26,48)
-    powered=good=='motorised_cart'
-    h=.649 if powered else .582
-    e.block('floor',(0,0,h),(.736,.934,.067),'husk',1,.012)
-    for s in [-1,1]:
-        e.block('side',(.356*s,0,h+.148),(.053,.948,.282),'husk',2,.008)
-        e.block('end',(0,s*.445,h+.148),(.706,.052,.281),'pearl',3,.009)
-        for y in [-.38,.38]:
-            e.block('band',(.391*s,y,h+.148),(.019,.056,.293),'char',4,.006)
-        if powered:
-            for y in [-.377,.377]: road_wheel(e,.409*s,y,.238,5)
-            e.rod((.301*s,.41,.538),(.301*s,.819,.917),.029,'slate',7)
-        else:
-            e.rod((s*.36,-.491,.259),(s*.36,.911,.863),.038,'umber',8)
-            e.rod((s*.36,.249,.034),(s*.36,.249,.594),.029,'slate',9)
-    if powered:
-        e.block('motor',(0,0,.391),(.709,.899,.412),'slate',10,.086)
-        e.block('fuel tank',(0,.524,.54),(.371,.197,.253),'amber',11,.047)
-        e.rod((-.386,.819,.917),(.386,.819,.917),.041,'char',8)
-    else:
-        e.pin('tyre',(0,-.49,.26),.26,.12,'char',5,'X',32)
-        e.pin('wheel',(0,-.49,.26),.225,.131,'husk',6,'X',32)
-        e.pin('axle',(0,-.49,.26),.054,.764,'slate',7,'X')
-    if not e.small:
+def build_wheelbarrow():
+    e=MarketGoods('wheelbarrow',20,37)
+    supply_paint(e,'zinc','536781','a4a8ae','ead5b5')
+    supply_paint(e,'lip','55667a','b6b8b9','ffebc9')
+    supply_paint(e,'enamel','7c1b17','d32c1b','ff5930')
+    supply_paint(e,'tyre','0d1524','1c2535','373744')
+    supply_paint(e,'tread','101d2f','343a47','625d5c')
+    # Continuous pressed shell. The inside floor is the 620 mm freight datum.
+    def outline(z,w,front,back,r):
+        ring=[]
+        n=4 if e.small else 9
+        for sign,y,a in ((1,front,-pi/2),(1,back,0),(-1,back,pi/2),(-1,front,pi)):
+            for i in range(n+1):
+                t=a+i*pi/(2*n)
+                ring.append((sign*(w-r)+r*cos(t),y+r*((1 if y==front else -1)+sin(t)),z))
+        return ring
+    tray=e.loft('galvanised basin',[outline(*row) for row in [
+        (.595,.305,-.408,.367,.056),(.607,.339,-.43,.386,.066),
+        (.632,.35,-.448,.401,.073),(.891,.423,-.636,.492,.119),
+        (.9,.418,-.634,.489,.116),(.891,.408,-.62,.478,.109),
+        (.648,.335,-.43,.383,.062),(.626,.322,-.408,.368,.051),
+        (.62,.303,-.392,.355,.042)]],'zinc',1)
+    e.hosts.append(tray.name)
+    rim=outline(.897,.421,-.634,.49,.118)
+    e.pipe('rolled lip',rim+[rim[0]],.017,'lip',1)
+    handle_parts=[]
+    for s in (-1,1):
+        e.pipe('pressed rib',[(s*x,y,h) for x,y,h in [
+            (.388,-.344,.749),(.395,-.322,.762),(.395,.287,.762),(.388,.309,.749)]],.019,'lip',1)
+        handle_parts.append(e.pipe('chassis',[(s*x,y,z) for x,y,z in [
+            (.115,-.51,.26),(.158,-.395,.443),(.191,-.32,.538),(.215,-.262,.57),
+            (.281,.295,.57),(.29,.378,.58),(.312,.476,.611),(.36,.716,.816),(.36,.875,.85)]],.032,'enamel',2))
+        e.pipe('fork brace',[(s*.114,-.51,.26),(s*.192,-.195,.392),(s*.278,.25,.568)],.025,'enamel',2)
+        e.pin('axle nut',(s*.152,-.51,.26),.028,.019,'lip',2,'X',6)
+        grips=set(e.k.col.objects)
+        e.rod((s*.36,.68,.801),(s*.36,.90,.856),.042,'tyre',3)
+        for i in range(9):
+            y=.69+i*.025
+            e.rod((s*.36,y,.801+.248*(y-.68)),(s*.36,y+.008,.803+.248*(y-.68)),.045,'tread',3,16)
+        handle_parts.extend(set(e.k.col.objects)-grips)
+        e.pin('hinge bolt',(s*.315,.254,.568),.022,.025,'lip',2,'X',6)
+    e.rod((-.192,-.33,.527),(.192,-.33,.527),.03,'enamel',2)
+    e.rod((-.296,.266,.568),(.296,.266,.568),.029,'enamel',2)
+    e.pin('axle',(0,-.51,.26),.033,.292,'enamel',2,'X')
+    e.group(e.k.col.objects,'Frame')
+    # The legs pivot separately as the handles are raised.
+    for s in (-1,1):
+        before=set(e.k.col.objects)
+        e.pipe('bent support',[(s*x,y,z) for x,y,z in [
+            (.278,.239,.57),(.277,.165,.43),(.286,.132,.114),(.286,.157,.085),(.29,.182,.043),(.29,.21,.031),
+            (.29,.365,.031),(.29,.408,.046),(.29,.427,.084),(.284,.262,.57)]],.031,'enamel',4)
+        e.group(set(e.k.col.objects)-before,'LegL' if s<0 else 'LegR')
+    before=set(e.k.col.objects)
+    # Rounded tyre profile with staggered shoulder and centre tread blocks.
+    tyre=e.loft('pneumatic tyre',[[(x,-.51+r*cos(tau*i/48),.26+r*sin(tau*i/48)) for i in range(48)]
+             for x,r in [(-.074,.16),(-.073,.194),(-.059,.226),(-.04,.247),(.04,.247),(.059,.226),(.073,.194),(.074,.16)]],'tyre',5)
+    e.hosts.append(tyre.name)
+    for i in range(24):
         for s in (-1,1):
-            for z in (h+.083,h+.199):
-                e.block('joint',(.385*s,0,z),(.007,.916,.012),'umber',2)
-                e.block('joint',(0,.474*s,z),(.69,.009,.014),'husk',3)
-    return e.done('Motorised utility cart' if powered else 'Timber barrow with a single iron rimmed wheel')
+            t=(i+.28*s)*tau/24
+            e.loft('chevron',[[(s*x,-.51+(r+dr)*cos(t+u),.26+(r+dr)*sin(t+u)) for x,r,u in
+                    [(.002,.246,-.088),(.002,.246,.083),(.051,.24,.125),(.068,.214,.125),
+                     (.068,.214,-.058),(.051,.24,-.058)]] for dr in (-.01,.014)],'tread',5)
+    for s in (-1,1):
+        e.pin('rim',(s*.074,-.51,.26),.158,.014,'enamel',6,'X',40)
+        e.ring('rim flange',(s*.079,-.51,.26),(1,0,0),.128,.153,.018,'enamel',6)
+        e.pin('bearing',(s*.091,-.51,.26),.069,.043,'enamel',6,'X',24)
+        e.pin('hub',(s*.114,-.51,.26),.042,.045,'tyre',6,'X',24)
+    wheel=set(e.k.col.objects)-before
+    e.group(wheel,'Wheel')
+    if not e.small:
+        # Raise the grips above the rim in the inventory pose.
+        for ob in e.k.col.objects:
+            for v in ob.data.vertices:
+                x,y,z=v.co
+                if ob in wheel:
+                    v.co.y+=.085*(y+.51)
+                    v.co.z+=.085*(z-.26)
+                if ob in handle_parts and y>.476:
+                    v.co.z+=.425*(y-.476)
+                v.co.z*=1.08
+                v.co.y*=1.025
+    info=e.done('Galvanised industrial wheelbarrow with red tubular frame and treaded tyre',[1])
+    info['stipple']['strength']=.22
+    return info
 
 
-def build_wheelbarrow(): return hand_cart('wheelbarrow')
 def build_motorised_cart():
     e=MarketGoods('motorised_cart',35,33)
     supply_paint(e,'oxide','582d1c','97442a','c36539')

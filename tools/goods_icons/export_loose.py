@@ -319,7 +319,8 @@ def export(good,objects):
         groups = {}
         for obj in objects:
             groups.setdefault(obj['cargo_piece'], []).append(obj)
-        parts = {key: join_piece(group, 3000//len(groups)) for key,group in groups.items()}
+        budgets = {'Frame':5100, 'Wheel':3100, 'LegL':320, 'LegR':320} if good=='wheelbarrow' else {}
+        parts = {key: join_piece(group, budgets.get(key,3000//len(groups))) for key,group in groups.items()}
     elif good == 'bottles':
         # Keep a pivot at each base so the game can lay the bottle down independently.
         tub = [o for o in objects if o.name.startswith('Tub ')]
@@ -337,7 +338,11 @@ def export(good,objects):
     centre.z = lo.z
     dims = hi-lo
     factor = min(0.515/dims.x,0.48/dims.y,0.46/dims.z)
-    if good in WORLD_SIZES:
+    if good == 'wheelbarrow':
+        # The playable model is built in metres relative to the tray centre.
+        centre = Vector((0,0,0))
+        factor = 1.
+    elif good in WORLD_SIZES:
         factor = WORLD_SIZES[good]/max(dims.x,dims.y)
     elif good == 'bottles':
         factor *= 0.7
@@ -352,6 +357,10 @@ def export(good,objects):
     for (name,obj),(lower,upper) in zip(parts.items(),bounds):
         pivot = (lower+upper)/2
         pivot.z = lower.z
+        if good == 'wheelbarrow':
+            # Keep moving pieces local to the axle and the support bolts.
+            pivot = Vector({'Frame':(0,0,0), 'Wheel':(0,-.51,.26),
+                            'LegL':(-.28,.254,.568), 'LegR':(.28,.254,.568)}[name])
         for v in obj.data.vertices:
             v.co = (v.co-pivot)*factor
             if good == 'leather':

@@ -329,7 +329,9 @@ static func _pack_containers(item: Node3D,seed_value: int,extra: bool = true) ->
 static func build_vehicle(parent: Node3D, good: String) -> void:
 	var model:=STANDALONE[good].instantiate() as Node3D
 	model.rotation.y=PI
-	if good=="truck":
+	if good=="wheelbarrow":
+		model.name="WheelbarrowVisual"
+	elif good=="truck":
 		model.name="LorryVisual"
 		# The flatbed's origin is at the fifth wheel.
 		model.position.z=-4.35
@@ -350,7 +352,7 @@ static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void
 				part.visibility_range_end_margin = 0
 			parent.add_child(tower)
 		elif good=="pickup_truck": PickupView.build(parent,false)
-		elif good in ["truck","motorised_cart"]: build_vehicle(parent,good)
+		elif good in ["truck","motorised_cart","wheelbarrow"]: build_vehicle(parent,good)
 		else:
 			var parked:=STANDALONE[good].instantiate() as Node3D
 			if good=="wagon": parked.rotation.y=-PI/2

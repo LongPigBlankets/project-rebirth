@@ -1,10 +1,11 @@
 {
   "revision": "wheelbarrow_v2",
-  "objects": 24,
+  "objects": 94,
   "structural_hosts": [
-    "floor"
+    "galvanised basin",
+    "pneumatic tyre"
   ],
-  "topology": "Timber barrow with a single iron rimmed wheel",
+  "topology": "Galvanised industrial wheelbarrow with red tubular frame and treaded tyre",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -23,7 +24,7 @@
     "version": 1,
     "dot_radius_fraction": 0.0031,
     "spacing_fraction": 0.013,
-    "strength": 0.44,
+    "strength": 0.22,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -52,27 +53,33 @@
   "standard": "rebirth_goods_v11",
   "view": "wheelbarrow",
   "camera_degrees": [
-    63.99999950423253,
+    69.99999967119774,
     0.0,
-    48.00000133572169
+    36.99999875288908
   ],
   "validation": [
-    "bbox world 0.80 x 1.68 x 0.90"
+    "bbox world 0.88 x 1.74 x 1.18"
   ],
   "mesh_checks": {
-    "floor": {
-      "vertices": 96,
-      "faces": 98,
+    "galvanised basin": {
+      "vertices": 360,
+      "faces": 322,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "pneumatic tyre": {
+      "vertices": 384,
+      "faces": 338,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.798,
+    "span": 1.783,
     "target": [
-      0.121,
-      0.083,
-      0.582
+      0.089,
+      0.032,
+      0.69
     ]
   }
 }

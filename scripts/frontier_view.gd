@@ -356,34 +356,6 @@ func _update_wreck(id:int) -> void:
 	var status:="%d LEFT"%Factory.total(Factory.available(site,frontier)) if surveyed else "SURVIVAL"
 	marker.text=site.name.to_upper()+" · "+status
 
-# The digsite's single-wheel timber barrow. Local -Z points along the road.
-func _wheelbarrow(node: Node3D) -> void:
-	var timber:=Color("946439")
-	var iron:=Color("404344")
-	var wheel:=Node3D.new()
-	wheel.name="Wheel"
-	node.add_child(wheel)
-	wheel.position=Vector3(0,.26,-.49)
-	view.cylinder(wheel,.26,.12,Vector3.ZERO,iron).rotation.z=PI/2
-	view.cylinder(wheel,.225,.13,Vector3.ZERO,timber).rotation.z=PI/2
-	view.cylinder(wheel,.055,.78,Vector3.ZERO,iron).rotation.z=PI/2
-	for side in [-1,1]:
-		view.box(wheel,Vector3(.015,.41,.04),Vector3(side*.07,0,0),timber.darkened(.3))
-		var x:float=side*.36
-		view.box(node,Vector3(.065,.075,1.51),Vector3(x,.56,.18),timber.darkened(.2)).rotation.x=-.41
-		view.box(node,Vector3(.08,.08,.24),Vector3(x,.825,.79),Color("684729")).rotation.x=-.41
-		var leg:=Node3D.new()
-		leg.name="LegL" if side<0 else "LegR"
-		leg.position=Vector3(x,.59,.25)
-		node.add_child(leg)
-		view.box(leg,Vector3(.06,.59,.06),Vector3(0,-.295,0),iron)
-		view.box(node,Vector3(.05,.28,.94),Vector3(x,.735,0),timber)
-		view.box(node,Vector3(.69,.28,.05),Vector3(0,.735,side*.445),timber.lightened(.06))
-		for z in [-.39,.39]:
-			view.box(node,Vector3(.014,.29,.055),Vector3(side*.39,.735,z),iron)
-	for i in 4:
-		view.box(node,Vector3(.175,.055,.91),Vector3((i-1.5)*.18,.59,0),timber.lightened(i*.04))
-
 func update_live() -> void:
 	station.update_status(view.state.frontier.station)
 	for id in wreck_colliders: _update_wreck(id)
@@ -442,7 +414,7 @@ func update_live() -> void:
 			add_child(node)
 			var kind: String = cart.get("vehicle_kind", "cart")
 			if kind == "wheelbarrow":
-				_wheelbarrow(node)
+				CargoVisual.build_vehicle(node,"wheelbarrow")
 			elif kind == "pickup":
 				PICKUP.build(node, cart.get("broken", false))
 			else:
@@ -474,9 +446,11 @@ func update_live() -> void:
 			reach=.9
 		if view.state.Carts.hand_pushed(cart):
 			reach=.5
-			node.get_node("Wheel").rotation.x=-float(cart.distance_driven)/.26
+			# The shared GLB faces +Z before build_vehicle turns it toward the road.
+			var barrow:=node.get_node("WheelbarrowVisual")
+			barrow.get_node("Wheel").rotation.x=float(cart.distance_driven)/.26
 			for leg in ["LegL","LegR"]:
-				node.get_node(leg).rotation.x=.65 if pushed else 0.0
+				barrow.get_node(leg).rotation.x=-.65 if pushed else 0.0
 		var front := node.position+forward*reach
 		var rear := node.position-forward*reach
 		if view.state.on_graded_deck(front) or view.state.on_graded_deck(rear) or view.state.on_graded_deck(node.position):
