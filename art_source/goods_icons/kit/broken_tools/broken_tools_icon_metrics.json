@@ -1,10 +1,13 @@
 {
   "revision": "broken_tools_v2",
-  "objects": 15,
+  "objects": 55,
   "structural_hosts": [
-    "rod"
+    "open spanner",
+    "hammer cheek",
+    "broken hickory",
+    "broken hickory.001"
   ],
-  "topology": "Broken hammer with split shaft",
+  "topology": "Snapped claw hammer over a bent, chipped open-ended spanner",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -28,7 +31,10 @@
       {
         "name": "shadowed_faces",
         "labels": [
-          1
+          1,
+          2,
+          4,
+          5
         ],
         "thresholds": [
           0.65,
@@ -52,27 +58,45 @@
   "standard": "rebirth_goods_v11",
   "view": "broken_tools",
   "camera_degrees": [
-    74.99999867197056,
+    90.00000250447816,
     0.0,
     0.0
   ],
   "validation": [
-    "bbox world 1.08 x 0.25 x 1.33"
+    "bbox world 1.62 x 0.68 x 1.62"
   ],
   "mesh_checks": {
-    "rod": {
-      "vertices": 48,
-      "faces": 26,
+    "open spanner": {
+      "vertices": 676,
+      "faces": 628,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "hammer cheek": {
+      "vertices": 180,
+      "faces": 167,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "broken hickory": {
+      "vertices": 72,
+      "faces": 63,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "broken hickory.001": {
+      "vertices": 90,
+      "faces": 81,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.474,
+    "span": 1.819,
     "target": [
-      0.02,
-      0.04,
-      0.666
+      0.789,
+      -0.022,
+      0.812
     ]
   }
 }

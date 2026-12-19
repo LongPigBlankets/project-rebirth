@@ -260,20 +260,15 @@ def build_sponge_iron():
     return e.done('Porous direct reduced iron pieces',[1,2,3])
 
 
-def hand_tool(good,broken):
-    e=MarketGoods(good,15)
+def build_basic_tools():
+    e=MarketGoods('basic_tools',15)
     p=Vector((-.451,0,.041))
     v=Vector((.677,0,.983))
-    if broken:
-        e.rod(p,p+v*.366,.073,'umber',1)
-        e.rod(p+v*.494,p+v,.071,'husk',2)
-        for k in range(3): e.rod(p+v*.366+Vector((.022*k,0,0)),p+v*.418+Vector((.019*k,0,0)),.017,'paper',1)
-    else: e.rod(p,p+v,.076,'husk',1)
+    e.rod(p,p+v,.076,'husk',1)
     e.rod(p,p+v*.234,.081,'umber',1)
     prior=set(e.k.col.objects)
-    t='umber' if broken else 'slate'
-    e.block('head',(0,0,0),(.691,.233,.203),t,3,.029)
-    e.block('face',(-.332,0,0),(.071,.255,.238),'slate' if broken else 'ice',4,.012)
+    e.block('head',(0,0,0),(.691,.233,.203),'slate',3,.029)
+    e.block('face',(-.332,0,0),(.071,.255,.238),'ice',4,.012)
     if not e.small:
         e.pin('wedge',(0,0,.101),.069,.019,'umber',3,n=16)
     e.layout(prior,p+v,.587,'Y')
@@ -282,11 +277,150 @@ def hand_tool(good,broken):
             a=.016+i*.037
             e.rod(p+a*v,p+(a+.012)*v,.083,'husk',1)
     if e.small: e.layout(set(),(0,0,0),-pi/2,'X')
-    return e.done('Broken hammer with split shaft' if broken else 'Steel hand hammer')
+    return e.done('Steel hand hammer')
 
 
-def build_basic_tools(): return hand_tool('basic_tools',False)
-def build_broken_tools(): return hand_tool('broken_tools',True)
+def build_broken_tools():
+    e=MarketGoods('broken_tools',0)
+    supply_paint(e,'forged','182b3c','43505b','72818a')
+    supply_paint(e,'face steel','384352','687a86','9da6aa')
+    supply_paint(e,'weather','783a26','a44c2b','be6943')
+    supply_paint(e,'wear','edd6ac','f7e0c1','fff0d5')
+    supply_paint(e,'oak','8c3d18','ce6519','ff9b25')
+    supply_paint(e,'end grain','743111','aa4811','d56917')
+    supply_paint(e,'splinter','d98328','ffbf53','ffda90')
+
+    def plate(name,outline,y,depth,tone,label,bevel=0):
+        obj=e.loft(name,[[(x,v,z) for x,z in outline] for v in (y,y+depth)],tone,label)
+        if bevel:
+            bm=bmesh.new()
+            bm.from_mesh(obj.data)
+            bm.normal_update()
+            bmesh.ops.bevel(bm,geom=list(bm.edges),offset=bevel,segments=2,
+                            clamp_overlap=True,affect='EDGES')
+            bm.to_mesh(obj.data)
+            bm.free()
+        return obj
+
+    # Bent forged shank, one full jaw and one chipped jaw.
+    wrench=plate('open spanner',[
+        (.018,.283),(.004,.341),(.009,.402),(.037,.479),(.093,.529),(.149,.556),
+        (.281,.565),(.348,.592),(.426,.675),(.566,.809),(.713,.898),
+        (.944,.973),(1.063,1.025),(1.129,1.092),(1.164,1.195),
+        (1.175,1.285),(1.206,1.337),(1.256,1.378),(1.318,1.402),(1.397,1.403),
+        (1.427,1.393),(1.316,1.284),(1.367,1.178),(1.471,1.153),
+        (1.591,1.267),(1.602,1.194),(1.587,1.114),(1.558,1.073),(1.499,1.032),
+        (1.431,1.011),(1.295,1.0),(1.228,.977),(1.142,.901),(1.066,.863),
+        (.791,.779),(.669,.722),(.554,.62),(.508,.536),(.498,.413),
+        (.481,.307),(.434,.216),(.35,.151),(.27,.122),(.147,.133),(.183,.162),
+        (.176,.192),(.221,.194),(.267,.261),(.183,.359),(.101,.361)],0,.087,'face steel',1,.014)
+    e.hosts.append(wrench.name)
+    e.pipe('forged ridge',[(.292,-.008,.424),(.429,-.008,.52),(.635,-.008,.769),
+           (1.07,-.008,.946),(1.193,-.008,1.051)],.018,'forged',1)
+    for line in [[(.035,.416),(.108,.508),(.162,.532),(.268,.539)],
+                 [(.988,.967),(1.126,1.052),(1.202,1.289),(1.268,1.355)],
+                 [(1.473,1.139),(1.57,1.227)]]:
+        e.pipe('chipped edge',[(x,-.006,z) for x,z in line],.008,'wear',1)
+    for cx,cz in [(.147,.454),(.376,.326),(.475,.645),(1.193,1.07),(1.449,1.074)]:
+        for k in range(5):
+            x=cx+.041*sin(k*5.31)
+            z=cz+.039*cos(k*3.54)
+            e.oval((x,-.003,z),(.009+k*.004,.004,.007+k*.002),'weather',1,-.62)
+
+    # Hammer-local coordinates put the eye at the origin and the handle
+    # along -Z. Both wooden pieces use the same fractured cross-section.
+    head_start=set(e.k.col.objects)
+    cheek=plate('hammer cheek',[(-.354,.074),(-.269,.067),(-.206,.095),
+            (-.145,.178),(-.113,.187),(.039,.178),(.126,.157),(.242,.094),
+            (.214,-.011),(.144,-.068),(.139,-.186),(-.13,-.186),
+            (-.162,-.11),(-.243,-.074),(-.361,-.089)],-.099,.196,'forged',2,.007)
+    e.hosts.append(cheek.name)
+    # Two separate curved tines open to a slot for pulling nails.
+    for near in (False,True):
+        loops=[]
+        for x,z,h in [(.081,.042,.068),(.171,.064,.082),(.276,.049,.071),
+                      (.389,.003,.056),(.484,-.064,.041),(.569 if near else .648,-.226 if near else -.177,.012)]:
+            y=(-.051 if near else .051)
+            z+=-.05 if near else .051
+            loops.append([(x,y+.043*v,z+h*u) for u,v in
+                         [(1,-.76),(.83,-1),(-.84,-1),(-1,-.8),(-1,.84),(-.78,1),(.75,1),(1,.8)]])
+        e.soft_loft('claw',loops,'forged',2,1)
+    e.pin('poll',(-.383,0,0),.163,.145,'face steel',2,'X',48)
+    e.pin('striking face',(-.46,0,0),.151,.024,'forged',3,'X',48)
+    e.ring('polished edge',(-.475,0,0),(1,0,0),.13,.149,.009,'wear',3)
+    e.pipe('hammer sheen',[(-.421,-.079,.132),(-.359,-.08,.133),(-.321,-.087,.093),
+            (-.22,-.105,.106),(-.125,-.105,.175),(.038,-.105,.166)],.011,'wear',2)
+    for j in range(3):
+        x,z=[(-.114,.044),(-.041,-.096),(.064,.013)][j]
+        plate('oxidation',[(x+.044*cos(a)*(.72+.32*sin(7*a)),
+                    z+.029*sin(a)*(.72+.23*cos(5*a))) for a in (tau*k/30 for k in range(30))],
+                    -.102,.006,'weather',2)
+    # Split ends are cut across a rounded rectangular handle, exposing
+    # alternating pale wood and darker recessed grain.
+    cracks=[-.038,.046,-.026,.049,-.036,.046,-.028,.051,-.031]
+    def shaft(upper):
+        tag=4 if upper else 5
+        rows=[(-.177,.117,0),(-.244,.119,0),(-.565,.09,0),(-.71,.106,1)] if upper else [
+              (-.889,.112,1),(-1.059,.109,0),(-1.283,.136,0),(-1.513,.146,0),(-1.535,.133,0)]
+        sections=[]
+        for z,w,split in rows:
+            face=[]
+            for j,crack in enumerate(cracks):
+                u=j/4-1
+                face.append((w*u,-.091+.041*abs(u)**3,z+split*crack))
+            sections.append(face+[(x,-y,t) for x,y,t in reversed(face)])
+        # Split the fractured end into strips. Its zigzag cross-section is
+        # non-planar and cannot be closed by a single flat polygon.
+        timber=e.loft('broken hickory',sections,'oak',tag)
+        bm=bmesh.new()
+        bm.from_mesh(timber.data)
+        bm.verts.ensure_lookup_table()
+        bm.faces.ensure_lookup_table()
+        base=(len(sections)-1)*18 if upper else 0
+        bm.faces.remove(bm.faces[1 if upper else 0])
+        for j in range(8):
+            face=bm.faces.new([bm.verts[base+k] for k in (j,j+1,16-j,17-j)])
+            face.material_index=1
+        bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+        bm.to_mesh(timber.data)
+        bm.free()
+        timber.data.materials.append(e.mat('end grain'))
+        timber.data.polygons[0].material_index=1
+        for f in timber.data.polygons:
+            if abs(f.normal.x)>.62 and abs(f.normal.z)<.4:
+                f.material_index=1
+        e.hosts.append(timber.name)
+        for j in (3,5,7):
+            x,y,z=sections[-1 if upper else 0][j-1 if upper else j]
+            direction=1 if upper else -1
+            plate('splinters',[(x-.02,z+.069*direction),(x,z+.208*direction),(x+.02,z+.051*direction)],
+                 y-.014,.014,'splinter',tag)
+        for j in range(3):
+            x=(j-1)*.061
+            z=(-.201 if upper else -1.044)-.047*j
+            plate('long grain',[(x-.007,z),(x+.009,z-.079),(x+.016,z-.351)],
+                  -.094,.008,'end grain',tag)
+    metal=set(e.k.col.objects)-head_start
+    shaft(True)
+    for ob in set(e.k.col.objects)-head_start:
+        # Turn the striking face into view while keeping the splintered
+        # edge of the handle broadside. Park both tools flat in cargo.
+        yaw=0 if e.small else (.443 if ob in metal else .065)
+        # At rest, the poll touches the deck and the handle rests across
+        # the spanner. Raise the snapped end slightly to bridge the shank.
+        ob.data.transform(Matrix.Translation((.433,-.076 if e.small else -.167,1.314)) @
+                          Matrix.Rotation(-.607,4,'Y') @ Matrix.Rotation(yaw,4,'Z') @
+                          Matrix.Rotation(-.048 if e.small else 0,4,'X'))
+    before=set(e.k.col.objects)
+    shaft(False)
+    e.oval((0,0,-1.531),(.132,.084,.027),'end grain',5)
+    for ob in set(e.k.col.objects)-before:
+        ob.data.transform(Matrix.Translation((.396,-.004 if e.small else .166,1.224)) @
+                          Matrix.Rotation(-.661,4,'Y') @ Matrix.Rotation(0 if e.small else -.284,4,'X'))
+    if e.small:
+        e.layout(set(),(0,0,0),.215,'Y')
+        e.layout(set(),(0,0,0),-pi/2,'X')
+    return e.done('Snapped claw hammer over a bent, chipped open-ended spanner',[1,2,4,5])
 
 
 def build_armour():

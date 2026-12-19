@@ -143,51 +143,82 @@ def build_iodine():
 
 
 def build_painkillers():
-    e=MarketGoods('painkillers',6)
-    supply_paint(e,'skin','b55929','e58d42','ffb959')
-    supply_paint(e,'pulse red','c81f1c')
+    e=MarketGoods('painkillers',0)
+    supply_paint(e,'skin','b35323','e58d40','f8aa55')
+    supply_paint(e,'sunlit skin','f3a24e','ffbf73','ffcf88')
+    supply_paint(e,'flex','a74b24')
+    supply_paint(e,'pulse red','d11d1d')
     supply_paint(e,'pressed chalk','c9a97c','e3c99f','fff0cf')
-    def limb(name,path,radii,tone='skin',label=1):
-        mesh=stick(e,name,path,radii,tone,label,sides=32)
-        sub=mesh.modifiers.new('Round contours','SUBSURF')
-        sub.levels=2
-        bpy.context.view_layer.objects.active=mesh
-        bpy.ops.object.modifier_apply(modifier=sub.name)
-        for f in mesh.data.polygons: f.use_smooth=True
-    limb('bent arm',[(-.438,0,1.236),(-.485,0,1.2),(-.577,0,.983),(-.551,0,.754),
-        (-.562,0,.485),(-.471,0,.321),(-.412,0,.312),(-.221,0,.473),
-        (.005,0,.699),(.158,0,.928),(.259,0,1.143),(.326,0,1.244)],
-        [.041,.153,.193,.144,.119,.125,.136,.192,.139,.086,.073,.083])
-    e.oval((-.482,-.024,.774),(.129,.143,.213),'skin',1,.354)
-    e.pipe('elbow crease',[(-.412,-.139,.683),(-.448,-.181,.604),(-.47,-.159,.542)],.007,'umber',1)
-    limb('palm',[(.196,0,1.014),(.258,-.025,1.169),(.344,-.034,1.229),(.396,-.026,1.278)],
-            [.056,.084,.097,.065])
-    for j in range(4):
-        z=1.333-j*.054
-        x=.469+.026*sin(j*1.4)
-        limb('finger',[(.30,-.028*j,z-.067),(.39,-.036*j,z), (x,-.038*j,z+.059),
-            (x+.092,-.038*j,z+.037),(x+.148,-.036*j,z-.031-j*.011),
-            (x+.154,-.036*j,z-.037-j*.011)],[.041,.042,.037,.034,.031,.011])
+    # Cross-sections run from the outside to the inside contour of the
+    # bent arm. Rotate these through the elbow and narrow at the wrist.
+    def sculpt(name,profile,tone='skin'):
+        rings=[]
+        for x,z,u,w,y,r in profile:
+            rings.append([((x+u+(x-u)*cos(a))*.5,y+r*sin(a),(z+w+(z-w)*cos(a))*.5)
+                          for a in [tau*j/40 for j in range(40)]])
+        return e.soft_loft(name,rings,tone,1)
+    sculpt('deltoid and upper arm',[
+        (-.408,1.165,-.39,1.161,0,.025),(-.447,1.129,-.292,1.143,0,.083),
+        (-.548,1.012,-.149,1.007,0,.17),(-.553,.853,-.188,.827,0,.167),
+        (-.555,.821,-.255,.806,0,.156),(-.596,.666,-.135,.686,0,.191),
+        (-.567,.482,-.203,.555,0,.179),(-.489,.292,-.335,.447,0,.147),
+        (-.407,.158,-.321,.372,0,.119),(-.312,.153,-.287,.296,0,.081)])
+    sculpt('forearm to wrist',[
+        (-.39,.235,-.343,.353,-.023,.071),(-.352,.146,-.352,.451,-.017,.132),
+        (-.208,.227,-.216,.596,-.013,.154),(-.008,.38,-.067,.659,0,.165),
+        (.157,.595,.043,.773,0,.112),(.227,.801,.121,.904,0,.079),
+        (.276,.963,.175,1.013,0,.074),(.307,1.052,.204,1.135,0,.061)])
+    before=set(e.k.col.objects)
+    sculpt('palm',[(.202,.934,.282,.884,0,.056),(.246,1.07,.318,.922,0,.081),
+                  (.327,1.21,.403,.968,0,.077),(.381,1.25,.444,1.096,0,.057),
+                  (.425,1.22,.447,1.154,0,.038)])
+    # Three visible knuckles, staggered fingertips and creases at the joints.
+    for j,path in enumerate([
+        [(.326,1.103),(.372,1.23),(.491,1.312),(.512,1.312),(.628,1.303),(.681,1.263)],
+        [(.34,1.079),(.397,1.166),(.512,1.215),(.561,1.236),(.645,1.196),(.69,1.125)],
+        [(.364,1.041),(.413,1.094),(.534,1.139),(.559,1.142),(.615,1.102),(.639,1.047)]]):
+        depth=-.024-j*.038
+        radii=[.058,.048,.037,.036,.035,.026]
+        stick(e,'knuckle',[(x,depth,z) for x,z in path],radii,'skin',1,sides=24)
+        for (x,z),r in zip(path[1:-1],radii[1:-1]):
+            e.oval((x,depth,z),(r,)*3,'skin',1)
+        x,z=path[-1]
+        e.oval((x,depth,z),(.026,)*3,'skin',1)
+        if j:
+            stick(e,'finger crease',[(x,depth-.038,z+.027) for x,z in path[1:-1]],
+                  [.002,.009,.009,.002],'flex',1)
+    e.layout(before,(-.048,0,.038),0)
+    # Taper the shadow inside the elbow and carry the light over the biceps.
+    def accent(name,points,widths,tone):
+        stick(e,name,[(x,-.199,z) for x,z in points],widths,tone,1)
+    accent('shoulder light',[(-.49,.841),(-.45,.95),(-.375,1.038),(-.329,1.065),(-.255,1.013)],
+           [.002,.027,.048,.04,.002],'sunlit skin')
+    accent('biceps light',[(-.483,.708),(-.508,.623),(-.498,.544),(-.474,.503)],
+           [.002,.021,.015,.002],'sunlit skin')
+    accent('elbow fold',[(-.201,.562),(-.246,.527),(-.311,.412)],
+           [.003,.009,.002],'flex')
+    accent('elbow shadow',[(-.361,.29),(-.268,.298),(-.154,.351)],
+           [.002,.018,.002],'flex')
     for j in range(3):
-        r=.076+.079*j
+        r=.076+.084*j
         angles=[k*.081 for k in range(-11,12)]
-        stick(e,'pain arc',[(-.723-r*cos(a),0,.762+r*1.28*sin(a)) for a in angles],
-              [.004+.014*cos(a*1.73) for a in angles],'pulse red',2)
+        stick(e,'pain arc',[(-.591-r*cos(a),0,.673+r*1.27*sin(a)) for a in angles],
+              [.003+.022*cos(a*1.73) for a in angles],'pulse red',2)
     # Tip the medication toward the reader, exposing the two score lines.
-    for j,(x,y,z) in enumerate([(-.107,-.251,.182),(.425,-.312,.228),(.182,-.684,.032)]):
+    for j,(x,y,z) in enumerate([(-.016,-.264,.142),(.536,-.277,.246),(.26,-.704,-.045)]):
         prev=set(e.k.col.objects)
         if j:
-            e.spin((0,0),[(0,-.068),(.194,-.068),(.213,-.06),(.218,-.047),
-                   (.218,.045),(.208,.067),(.188,.073),(0,.073)],'pressed chalk',3+j)
-            e.rod((-.162,-.117,.074),(.162,.117,.074),.009,'pearl',3+j)
+            e.spin((0,0),[(0,-.067),(.204,-.067),(.223,-.06),(.232,-.047),
+                   (.232,.045),(.222,.067),(.198,.073),(0,.073)],'pressed chalk',3+j)
+            e.rod((-.16,-.134,.074),(.16,.134,.074),.011,'pearl',3+j)
         else:
-            e.loft('oblong caplet',[[(side*.171+.112*cos(a),.111*sin(a),h)
+            e.loft('oblong caplet',[[(side*.177+.113*cos(a),.113*sin(a),h)
                   for side in (1,-1) for a in [tau*k/48+(0 if side==1 else pi) for k in range(-12,13)]]
-                  for h in (-.069,.069)],'pressed chalk',3)
+                  for h in (-.068,.068)],'pressed chalk',3)
         for ob in set(e.k.col.objects)-prev:
-            ob.data.transform(Matrix.Translation((x,y,z)) @ Matrix.Rotation(.523,4,'X') @
-                              Matrix.Rotation(0 if j else .59,4,'Z'))
-    return e.done('Flexed elbow with three red pain arcs, an oblong caplet and two scored tablets',[])
+            ob.data.transform(Matrix.Translation((x,y,z)) @ Matrix.Rotation(.66,4,'X') @
+                              Matrix.Rotation(0 if j else .648,4,'Z'))
+    return e.done('Bent arm with pain arcs, a caplet and two scored tablets',[])
 
 
 def syringe(e,p,q):

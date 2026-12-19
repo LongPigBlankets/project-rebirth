@@ -19,27 +19,77 @@ def build_berries():
     return e.done('Red and blue wild berries with leafy sprig',[1,4,5,6])
 
 
-def mushroom(e,x,y,z,k,i,roasted):
-    before=set(e.k.col.objects)
-    e.spin((0,0),[(0,0),(.128,0),(.136,.074),(.082,.27),(.083,.399),(0,.407)],'paper',i)
-    e.spin((0,0),[(0,.31),(.186,.309),(.342,.371),(.348,.407),(.308,.501),(.207,.607),(.106,.643),(0,.65)],'umber' if roasted else 'husk',i+1)
-    for j in range(18):
-        a=2.4*j
-        r=.066*(j+1)**.5
-        e.oval((r*sin(a),r*cos(a),.65-.16*(r/.31)**2),(.027,.016,.009),'husk' if roasted else 'pearl',i+1)
-    for j in range(14):
-        a=j*tau/14
-        e.rod((.109*cos(a),.109*sin(a),.311),(.296*cos(a),.296*sin(a),.361),.011,'pearl',i+1)
-    for ob in set(e.k.col.objects)-before:
-        ob.data.transform(Matrix.Translation((x,y,z)) @ Matrix.Rotation(.27*sin(i*4),4,'Y') @ Matrix.Diagonal((k,k,k,1)))
-
-
 def build_mushrooms():
-    e=MarketGoods('mushrooms',12)
-    mushroom(e,-.248,.163,.08,1.229,1,False)
-    mushroom(e,.246,-.013,.037,.923,3,False)
-    mushroom(e,-.057,-.388,.011,.547,5,False)
-    return e.done('Three chestnut mushrooms with fluted gills',[2,4,6])
+    e=MarketGoods('mushrooms',0)
+    supply_paint(e,'porcini','6b230e','ab4016','db6420')
+    supply_paint(e,'field cap','aa4b17','e88a24','ffbe52')
+    supply_paint(e,'stem','b67539','efb960','ffe2a6')
+    supply_paint(e,'stem shade','7d411f','a35d29','cc8946')
+    supply_paint(e,'flesh','fff0ca')
+    supply_paint(e,'gills','351611','5c2616','8e461c')
+    supply_paint(e,'ribs','7c3814','ad5318','ed972b')
+    supply_paint(e,'rim','a64d19','e79532','ffca69')
+    for small in (False,True):
+        label=3 if small else 1
+        prev=set(e.k.col.objects)
+        # A broad, slightly bowed bolete stem and a much narrower field mushroom stem.
+        profile=([(.043,.102),(.058,.166),(.131,.215),(.252,.164),(.502,.109),
+                  (.728,.117),(.85,.151)] if small else
+                 [(.032,.127),(.071,.284),(.222,.397),(.365,.385),(.595,.292),
+                  (.769,.226),(.974,.184),(1.113,.233)])
+        def stalk(z,r,a):
+            lean=.044*sin(5*z)
+            return (r*cos(a)+lean,r*sin(a),z)
+        stem=e.soft_loft('stem',[[stalk(z,r,tau*j/48) for j in range(48)] for z,r in profile],'stem',label)
+        e.hosts.append(stem.name)
+        for a in (-2.31,-1.887,-1.472,-1.219):
+            path=[stalk(z,r+.002,a+.096*sin(z*8)) for z,r in profile[2:-1]]
+            stick(e,'stem fibre',path,[.005,.018,.009,.001] if small else [.003,.024,.033,.019,.002],
+                  'flesh' if a< -1.3 else 'stem shade',label)
+        cap_start=set(e.k.col.objects)
+        # A rolled lip turns under into a recessed underside with radiating gills.
+        radius=.444 if small else .588
+        height=.369 if small else .504
+        def crown(a,t,d=0):
+            r=(radius+d)*cos(t)*(1+.025*sin(3*a+.32)+.012*cos(5*a))
+            return (r*cos(a),r*sin(a),height*sin(t)+.025*cos(4*a+.51)*cos(t)**3+d)
+        def contour(a,r,z):
+            x,y,h=crown(a,0)
+            return (x*r,y*r,h*r+z)
+        angles=[tau*j/80 for j in range(80)]
+        rings=[[contour(a,r,z) for a in angles] for r,z in
+               [(.117,.085),(.384,.053),(.733,.008),(.865,-.048),(.927,-.052),(.987,-.029)]]
+        rings.extend([[crown(a,t) for a in angles] for t in [0,.092,.21,.37,.53,.72,.92,1.13,1.31,1.48,1.558]])
+        cap=e.loft('rolled cap',rings,'field cap' if small else 'porcini',label+1)
+        e.hosts.append(cap.name)
+        cap.data.materials.append(e.mat('gills'))
+        cap.data.materials.append(e.mat('rim'))
+        for f in cap.data.polygons[2:]:
+            row=(f.index-2)//80
+            f.material_index=1 if row<3 else 2 if row<5 else 0
+            f.use_smooth=True
+        count=28 if small else 34
+        for i in range(count):
+            a=i*tau/count
+            stick(e,'radial gill',[contour(a+.032*r,r,z) for r,z in
+                   [(.383,.066),(.474,.023),(.72,-.016),(.875,-.049)]],
+                   [.003,.012,.012,.003],'ribs',label+1,sides=8)
+        # Set the glints directly into the dome, further down the tilted cap.
+        for a,t,span in [(-2.04,.689,.202),(-2.37,.355,.057),(-1.528,.823,.062)]:
+            t*=.55 if small else 1
+            def shine(u,v,d):
+                return crown(a+.143*u+v*(span/.202)**.5,t+span*u,d)
+            e.loft('glint',[[shine(u,v*w,d) for v,d in
+                    [(-1,-.011),(-1,.003),(1,.003),(1,-.011)]]
+                    for u,w in [(-1,.001),(-.63,.049),(-.2,.093),(.33,.087),(.81,.033),(1,.001)]], 'flesh',label+1)
+        for ob in set(e.k.col.objects)-cap_start:
+            ob.data.transform(Matrix.Translation((0,0,.682 if small else 1.026)) @
+                              Matrix.Rotation(-.487 if small else -.162,4,'X') @
+                              Matrix.Rotation(.051 if small else -.211,4,'Y'))
+        e.layout(prev,(.055,-.563,0) if small else (-.347,.101,.066),.426 if small else .075,'Y')
+    info=e.done('Chestnut porcini and a tipped golden field mushroom with exposed gills',[1,2,3,4])
+    info['stipple'].update(strength=.32,dot_radius_fraction=.0025)
+    return info
 
 
 def fish_pair(good,cooked):

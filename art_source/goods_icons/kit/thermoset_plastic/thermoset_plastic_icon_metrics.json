@@ -1,10 +1,10 @@
 {
   "revision": "thermoset_plastic_v2",
-  "objects": 60,
+  "objects": 48,
   "structural_hosts": [
     "turned"
   ],
-  "topology": "Peaked hard hat, Bakelite telephone, terminal housing and ribbed flange",
+  "topology": "Peaked hard hat, Bakelite rotary phone and terminal housing",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -58,7 +58,7 @@
     0.0
   ],
   "validation": [
-    "bbox world 1.76 x 2.21 x 1.27"
+    "bbox world 1.72 x 2.63 x 1.18"
   ],
   "mesh_checks": {
     "turned": {
@@ -69,11 +69,11 @@
     }
   },
   "frame": {
-    "span": 1.97,
+    "span": 1.942,
     "target": [
-      -0.038,
-      -0.107,
-      0.572
+      -0.041,
+      0.154,
+      0.593
     ]
   }
 }

@@ -722,7 +722,7 @@ def build_thermoset_plastic():
     e.pipe('crown glint',[(-.299,.417*sin(a),.096+.387*cos(a)) for a in
                    [k*.048 for k in range(-27,-6)]],.029,'glaze',1)
     for ob in set(e.k.col.objects)-prev:
-        ob.data.transform(Matrix.Translation((-.264,.448,.608)) @
+        ob.data.transform(Matrix.Translation((-.246,1.067,.482)) @
                           Matrix.Rotation(-.748,4,'Z') @ Matrix.Rotation(.163,4,'X'))
     # Deep tapered case with a sloping front panel and recessed rotary dial.
     prev=set(e.k.col.objects)
@@ -761,8 +761,8 @@ def build_thermoset_plastic():
     e.pipe('cord',[(-.52,.031,.561),(-.569,-.176,.553),(-.629,-.276,.482),
             (-.602,-.231,.41),(-.521,-.163,.353),(-.416,-.1,.311),(-.359,-.079,.266)],.021,'bakelite',4)
     e.rod((.116,-.372,.387),(.179,-.361,.311),.013,'char',5)
-    e.layout(prev,(.265,-.084,.213),.084)
-    # Terminal housing and a four-bolt flange in front of the telephone.
+    e.layout(prev,(.246,-.123,.134),.11)
+    # The terminal housing fills the space below the helmet brim.
     prev=set(e.k.col.objects)
     e.block('housing',(0,0,.208),(.579,.28,.388),'moulding',6,.046)
     e.block('recess',(0,-.149,.21),(.503,.021,.316),'char',6,.024)
@@ -773,17 +773,6 @@ def build_thermoset_plastic():
     for x in (-.16,0,.16):
         e.block('contact',(x,-.189,.221),(.018,.083,.074),'edge',6,.004)
     e.block('bridge',(0,-.184,.174),(.491,.061,.031),'slate',6,.005)
-    e.layout(prev,(-.447,-.442,.129),.562)
-    prev=set(e.k.col.objects)
-    e.ring('flange',(0,0,.054),(0,0,1),.096,.352,.104,'moulding',7)
-    e.ring('lip',(0,0,.109),(0,0,1),.333,.351,.009,'edge',7)
-    e.ring('tube',(0,0,.184),(0,0,1),.101,.142,.318,'moulding',7)
-    e.ring('opening',(0,0,.346),(0,0,1),.101,.142,.011,'edge',7)
-    for j in range(4):
-        a=tau*j/4
-        e.pin('socket',(.264*cos(a),.264*sin(a),.106),.043,.01,'char',7)
-        web=e.loft('gusset',[[(.123,y,.102),(.278,y,.102),(.123,y,.309)]
-                   for y in (-.014,.014)],'slate',7)
-        web.data.transform(Matrix.Rotation(a+pi/4,4,'Z'))
-    e.layout(prev,(-.012,-.844,-.06),-.034)
-    return e.done('Peaked hard hat, Bakelite telephone, terminal housing and ribbed flange',[3,4])
+    for ob in set(e.k.col.objects)-prev:
+        ob.data.transform(Matrix.Translation((-.456,-.629,-.115)) @ Matrix.Rotation(.512,4,'Z') @ Matrix.Scale(1.205,4))
+    return e.done('Peaked hard hat, Bakelite rotary phone and terminal housing',[3,4])

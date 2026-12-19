@@ -1,10 +1,10 @@
 {
   "revision": "painkillers_v2",
-  "objects": 16,
+  "objects": 35,
   "structural_hosts": [
-    "bent arm"
+    "deltoid and upper arm"
   ],
-  "topology": "Flexed elbow with three red pain arcs, an oblong caplet and two scored tablets",
+  "topology": "Bent arm with pain arcs, a caplet and two scored tablets",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -50,27 +50,27 @@
   "standard": "rebirth_goods_v11",
   "view": "painkillers",
   "camera_degrees": [
-    84.00000233751295,
+    90.00000250447816,
     0.0,
     0.0
   ],
   "validation": [
-    "bbox world 1.64 x 1.07 x 1.54"
+    "bbox world 1.63 x 1.10 x 1.62"
   ],
   "mesh_checks": {
-    "bent arm": {
-      "vertices": 5890,
-      "faces": 5888,
+    "deltoid and upper arm": {
+      "vertices": 6082,
+      "faces": 6080,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.832,
+    "span": 1.823,
     "target": [
-      -0.157,
-      -0.095,
-      0.736
+      -0.046,
+      -0.046,
+      0.808
     ]
   }
 }

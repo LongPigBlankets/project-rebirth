@@ -88,12 +88,14 @@ Work in groups of five. Compare each revision against its saved illustration at 
 | 3 | Platinum Catalyst, Vanadium Catalyst, Ziegler–Natta Catalyst, Munitions, Optics |
 | 4 | Drill (try one), Industrial Robots, Agri-Forestry Robots, Agricultural Equipment, Military Vehicles |
 | 5 | Pickup Truck (metallic blue icon, keep sprite), Lorry (playable model installed), Flying Vehicles (icon and sprite), Ship (side view icon and new sprite), Car (closer to the illustration) |
-| 6 | Motorised Cart (original G1 model and icon installed), Wheelbarrow (industrial pattern), Berries (strawberry, raspberry, blueberry), Mushrooms (mockup, two edible mushrooms), Fish (one large river fish) |
-| 7 | Cooked Meat (detail), Hides (softer edges), Iron (ingot sprite installed), Pig Iron (merged into G1), Broken Tools (mockup and icon) |
+| 6 | Motorised Cart (original G1 model and icon installed), Wheelbarrow (industrial pattern), Berries (strawberry, raspberry, blueberry), Mushrooms (paired edible mushrooms installed), Fish (one large river fish) |
+| 7 | Cooked Meat (detail), Hides (softer edges), Iron (ingot sprite installed), Pig Iron (merged into G1), Broken Tools (icon and loose model installed) |
 
-Group 1 was checked against each reference at 60 px. The bottles now show an amber or pale yellow fill line. The painkillers include an oblong caplet and two scored tablets. The bandage roll faces left with two plasters in front. The thermoset group includes the terminal housing as well as the helmet, phone and flange. All five retain the labelled crates and containers checked in Godot.
+Group 1 was checked against each reference at 60 px. The bottles now show an amber or pale yellow fill line. The painkillers show a bent arm with a tapered wrist, curled fingers and three red pain arcs above a caplet and two scored tablets. The bandage roll faces left with two plasters in front. The Thermoset Plastics icon groups the helmet, rotary phone and terminal housing together. The front flange was removed to let the remaining objects fill the square. All five retain the labelled crates and containers checked in Godot.
 
-The [G1 cart source](../../art_source/motorised_cart/motorised_cart_g1.blend) was recovered from the `mine-module-pr-series` checkout. The cart and lorry use the playable scenes when parked. The motorised cart icon follows the recovered chassis. Four crates fit inside the cargo trunk at full load. The Mushrooms and Broken Tools concepts are awaiting review. The remaining 24 revisions are queued.
+The [G1 cart source](../../art_source/motorised_cart/motorised_cart_g1.blend) was recovered from the `mine-module-pr-series` checkout. The cart and lorry use the playable scenes when parked. The motorised cart icon follows the recovered chassis. Four crates fit inside the cargo trunk at full load. The remaining 24 revisions are queued.
+
+The [approved concept sheet](../../art_source/goods_icons/ai/mushrooms_and_broken_tools.png) shows Mushrooms on the left and Broken Tools on the right. The [mushroom scene](../../tools/goods_icons/goods/foraging.py) pairs a chestnut cap with a smaller tilted golden cap and visible gills. The [tool scene](../../tools/goods_icons/goods/workstock.py) crosses a snapped claw hammer over a bent open-ended spanner. The same meshes lie flat for loose cargo. All four revisions have 1.5–1.9 px margins at 60 px.
 
 Pig Iron shares G1 with Cast Iron. The foundry still holds 2,100 kg of G1 iron before salvage. Its freight uses three tapered, weathered ingots on a timber skid. Sponge Iron has no active recipe yet. Keep it as feedstock for the [planned hydrogen reduction route](../design/goods-recipes-catalogue.md#iron--three-competing-recipes).
 
