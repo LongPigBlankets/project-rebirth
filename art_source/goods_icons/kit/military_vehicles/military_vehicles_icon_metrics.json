@@ -1,10 +1,15 @@
 {
   "revision": "military_vehicles_v2",
-  "objects": 118,
+  "objects": 284,
   "structural_hosts": [
-    "tyre"
+    "body",
+    "bonnet",
+    "cab",
+    "roof",
+    "hull",
+    "turret"
   ],
-  "topology": "Armoured utility truck with tracked vehicle behind",
+  "topology": "Slate utility truck with canvas stowage and an olive tracked vehicle behind",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -27,9 +32,7 @@
     "groups": [
       {
         "name": "shadowed_faces",
-        "labels": [
-          1
-        ],
+        "labels": [],
         "thresholds": [
           0.65,
           0.53,
@@ -52,27 +55,57 @@
   "standard": "rebirth_goods_v11",
   "view": "military_vehicles",
   "camera_degrees": [
-    73.00000316977493,
+    84.00000233751295,
     0.0,
-    51.000001419204295
+    42.00000116875648
   ],
   "validation": [
-    "bbox world 1.96 x 2.49 x 1.11"
+    "bbox world 3.01 x 3.24 x 1.57"
   ],
   "mesh_checks": {
-    "tyre": {
-      "vertices": 64,
-      "faces": 34,
+    "body": {
+      "vertices": 112,
+      "faces": 86,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "bonnet": {
+      "vertices": 84,
+      "faces": 58,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "cab": {
+      "vertices": 140,
+      "faces": 114,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "roof": {
+      "vertices": 84,
+      "faces": 58,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "hull": {
+      "vertices": 84,
+      "faces": 58,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "turret": {
+      "vertices": 84,
+      "faces": 58,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 3.074,
+    "span": 4.52,
     "target": [
-      -0.221,
-      -0.232,
-      0.578
+      -0.756,
+      -0.425,
+      0.766
     ]
   }
 }

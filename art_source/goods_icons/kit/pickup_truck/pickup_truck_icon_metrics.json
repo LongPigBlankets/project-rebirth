@@ -1,10 +1,13 @@
 {
   "revision": "pickup_truck_v2",
-  "objects": 111,
+  "objects": 217,
   "structural_hosts": [
-    "tyre"
+    "body",
+    "bonnet",
+    "cab",
+    "roof"
   ],
-  "topology": "Ochre double cab pickup with open bed",
+  "topology": "Metallic blue double cab pickup with a raked screen, open bed and ribbed liner",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -27,10 +30,7 @@
     "groups": [
       {
         "name": "shadowed_faces",
-        "labels": [
-          1,
-          6
-        ],
+        "labels": [],
         "thresholds": [
           0.65,
           0.53,
@@ -53,27 +53,45 @@
   "standard": "rebirth_goods_v11",
   "view": "pickup_truck",
   "camera_degrees": [
-    71.00000083739013,
+    82.00000000512816,
     0.0,
-    51.999999170302104
+    42.99999891985429
   ],
   "validation": [
-    "bbox world 1.03 x 2.09 x 0.93"
+    "bbox world 1.17 x 2.48 x 0.98"
   ],
   "mesh_checks": {
-    "tyre": {
-      "vertices": 64,
-      "faces": 34,
+    "body": {
+      "vertices": 112,
+      "faces": 86,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "bonnet": {
+      "vertices": 84,
+      "faces": 58,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "cab": {
+      "vertices": 140,
+      "faces": 114,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "roof": {
+      "vertices": 84,
+      "faces": 58,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 2.415,
+    "span": 2.654,
     "target": [
-      0.044,
-      -0.06,
-      0.43
+      0.01,
+      -0.016,
+      0.457
     ]
   }
 }

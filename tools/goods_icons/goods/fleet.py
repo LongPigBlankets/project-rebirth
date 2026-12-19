@@ -40,22 +40,110 @@ def fleet_cab(e,x,y,z,w,d,h,paint):
             e.rod((x+w*.421*side,y-d*.314,z+.288*h),(x+side*w*.568,y-d*.364,z+.444*h),.012,'char',1)
 
 
+def fleet_shell(e,name,levels,paint,tag):
+    """Rounded body sections, each with its own width and front/rear limits."""
+    def section(z,w,front,rear,r):
+        corners=[(w-r,front+r,-pi/2),(w-r,rear-r,0),(-w+r,rear-r,pi/2),(-w+r,front+r,pi)]
+        n=2 if e.small else 6
+        return [(x+r*cos(a+k*pi/(2*n)),y+r*sin(a+k*pi/(2*n)),z)
+                for x,y,a in corners for k in range(n+1)]
+    shell=e.loft(name,[section(*level) for level in levels],paint,tag)
+    e.hosts.append(shell.name)
+    return shell
+
+
 def build_agricultural_equipment():
-    e=MarketGoods('agricultural_equipment',16,49)
-    e.block('tractor',(0,-.024,.427),(.638,1.351,.298),'leaf',3,.094)
-    fleet_cab(e,0,.254,.453,.621,.599,.62,'leaf')
-    e.block('bonnet',(0,-.409,.601),(.581,.731,.267),'leaf',4,.091)
-    e.block('grill',(0,-.766,.542),(.413,.051,.21),'char',5,.024)
-    e.pin('exhaust',(.219,-.281,.901),.032,.544,'slate',6)
-    for s in [-1,1]:
-        e.pin('lamp',(.215*s,-.769,.653),.052,.067,'paper',6,'Y')
-        for y,r in [(-.523,.255),(.42,.381)]:
-            road_wheel(e,s*.405,y,r,7,'paper',True)
+    e=MarketGoods('agricultural_equipment',11.5,49)
+    for key,tones in {
+        'forest':'254326 466637 618842','tyre':'0c1724 152637 23313e',
+        'rubber tread':'1b2732 3c4653 636874','rim':'edce9f ffe6b9 ffeece',
+        'tractor glass':'1f2d3d 3b4d5e 697784','light':'ffebc3',
+        'harvest gold':'ab550e f39b1d ffc54e','dark gold':'643912 a55f14 e99b1d',
+    }.items(): supply_paint(e,key,*tones.split())
+    n=20 if e.small else 56
+    e.block('chassis',(0,-.029,.396),(.608,1.417,.271),'tyre',1,.043)
+    # The bonnet tapers into a sloping grille between the headlights.
+    fleet_shell(e,'bonnet',[(.399,.212,-.815,-.081,.046),(.642,.274,-.887,-.056,.089),
+                (.725,.274,-.833,-.056,.095),(.814,.208,-.421,-.043,.083),
+                (.817,.167,-.35,-.075,.046)],'forest',2)
+    e.loft('grille',[[(x,y-.303*(z-.451),z) for x,z in
+                 [(-.164,.451),(.164,.451),(.244,.658),(-.244,.658)]] for y in (-.853,-.833)],'tyre',3)
+    e.block('counterweight',(0,-.831,.339),(.482,.182,.108),'slate',3,.014)
+    for s in (-1,1):
+        e.loft('lamp',[[(s*x,y-.303*(z-.451),z) for x,z in
+               [(.065,.556),(.199,.568),(.232,.646),(.086,.63)]] for y in (-.861,-.849)],'light',3)
+        e.pipe('bonnet stripe',[(s*.152,-.873,.667),(s*.144,-.839,.724),
+                 (s*.112,-.424,.817),(s*.105,-.157,.819)],.012,'light',2)
+    fleet_shell(e,'cab',[(.533,.319,-.15,.575,.049),(.692,.316,-.164,.575,.047),
+                (1.177,.276,-.059,.542,.04)],'tractor glass',4)
+    fleet_shell(e,'canopy',[(1.162,.337,-.126,.604,.045),(1.217,.341,-.128,.607,.047),
+                (1.254,.29,-.093,.551,.043),(1.271,.217,-.002,.448,.029)],'forest',5)
+    e.block('sill',(0,.235,.601),(.649,.728,.162),'tyre',4,.019)
+    for s in (-1,1):
+        for y,top in [(-.146,-.05),(.207,.216),(.552,.521)]:
+            e.rod((s*.317,y,.631),(s*.278,top,1.184),.018,'tyre',4)
+        e.block('lamp bezel',(.261*s,-.118,1.188),(.119,.07,.069),'tyre',5,.011)
+        e.block('lamp lens',(.261*s,-.155,1.188),(.08,.014,.041),'light',5,.006)
+        e.rod((s*.274,-.038,1.136),(s*.398,-.058,1.121),.012,'tyre',4)
+        e.block('mirror',(s*.398,-.058,1.069),(.053,.049,.123),'tyre',4,.014)
+        e.block('handle',(s*.305,.151,.859),(.024,.077,.022),'rim',4)
+        for y in (-.215,.055):
+            e.rod((s*.361,y,.235),(s*.315,y,.59),.017,'slate',6)
+        for z in (.25,.37,.49):
+            e.block('step',(s*(.409-z*.159),-.08,z),(.109,.284,.024),'rim',6)
+        # Chevron tread blocks sweep from the crown onto the two shoulders.
+        for y,r in [(-.586,.283),(.437,.418)]:
+            x=s*.404
+            e.pin('tractor tyre',(x,y,r),r*.943,r*.715,'tyre',7,'X',n)
+            for j in range(12):
+                ang=j*tau/12
+                for side in (-1,1):
+                    lug=e.block('chevron',(0,0,0),(r*.461,r*.137,r*.128),'rubber tread',7)
+                    lug.data.transform(Matrix.Translation((x,y,r)) @ Matrix.Rotation(ang,4,'X') @
+                          Matrix.Translation((side*r*.176,0,.93*r)) @ Matrix.Rotation(side*.501,4,'Z'))
+            for h,rad,t in [(.364,.609,'rim'),(.384,.424,'tyre'),(.407,.371,'rim'),(.425,.185,'forest')]:
+                e.pin('hub',(x+s*h*r,y,r),rad*r,.034*r,t,8,'X',n)
+            edge=[(y+(r+.035)*cos(a),r+(r+.035)*sin(a)) for a in
+                  [.157+2.719*i/20 for i in range(21)]]
+            e.loft('wheel arch',[[(s*xx,b,z+dz) for xx,dz in
+                   [(.282,0),(.523,0),(.523,.043),(.282,.043)]] for b,z in edge],'forest',9)
+            if not e.small:
+                e.pipe('wing trim',[(s*.523,b,z+.041) for b,z in edge[:17]],.007,'light',9)
+    e.pin('muffler',(-.239,-.328,.896),.047,.407,'tyre',10,n=n)
+    e.pipe('stack',[(-.239,-.328,1.055),(-.239,-.328,1.131),(-.239,-.357,1.169),
+            (-.239,-.426,1.193)],.024,'slate',10)
     if not e.small:
-        e.block('hopper',(0,1.184,.484),(.553,.671,.486),'golden',9,.092)
-        e.rod((0,1.179,.621),(0,1.512,.989),.067,'husk',10)
-        for s in (-1,1): road_wheel(e,.296*s,1.223,.175,11)
-    return e.done('Green tractor with treaded wheels and yellow attachment')
+        # Towed feed hopper and bent discharge chute from the catalogue plate.
+        e.ring('steering',(.06,-.178,.971),(0,-.61,.79),.074,.09,.012,'tyre',4)
+        e.rod((.06,-.172,.968),(.06,-.146,.736),.012,'tyre',4)
+        e.rod((-.186,-.133,.868),(.031,-.075,1.144),.014,'light',4)
+        for s in (-1,1):
+            e.rod((s*.194,.68,.335),(s*.243,1.189,.357),.042,'forest',11)
+            e.rod((s*.194,.69,.296),(s*.243,1.193,.586),.029,'forest',11)
+            for y in (1.174,1.663):
+                e.block('stand',(s*.272,y,.224),(.061,.064,.302),'dark gold',12)
+                e.block('pad',(s*.272,y,.072),(.118,.139,.034),'harvest gold',12)
+        e.block('hopper base',(0,1.428,.312),(.561,.588,.197),'harvest gold',12,.018)
+        e.block('flange',(0,1.428,.448),(.635,.693,.083),'harvest gold',12,.018)
+        e.pin('drum',(0,1.428,.474),.311,.566,'harvest gold',13,'X',64)
+        for j in range(3):
+            e.block('louvre',(.282,1.429,.278+j*.049),(.012,.321,.015),'tyre',12)
+        e.loft('funnel',[[(x*w,y*d+1.244,z) for x,y in
+                  [(-1,-1),(1,-1),(1,1),(-1,1)]] for w,d,z in [(.159,.068,.696),(.266,.151,.987)]],
+                  'harvest gold',14)
+        e.block('rim',(0,1.244,.992),(.54,.302,.012),'light',14)
+        e.block('throat',(0,1.244,1.001),(.482,.245,.012),'tyre',14)
+        e.pipe('discharge',[(0,1.558,.681),(0,1.618,.887),(0,1.702,.956),
+               (0,1.812,.973),(0,1.929,.946)],.067,'harvest gold',15)
+        e.pipe('drum highlight',[(.229,1.428-.314*cos(a),.474+.314*sin(a))
+                 for a in [j*.081 for j in range(21)]],.012,'light',13)
+        for height in (.318,.516):
+            e.pin('linkage',(.333,1.121,height),.043,.044,'rim',11,'X',32)
+        e.rod((.333,.764,.326),(.333,1.121,.517),.045,'forest',11)
+        e.rod((.333,1.121,.517),(.333,1.171,.312),.041,'forest',11)
+    info=e.done('Green tractor, flared feed hopper and bent discharge chute',[13])
+    info['stipple'].update(dot_radius_fraction=.002,strength=.25)
+    return info
 
 
 def road_body(e,paint,truck=False,car=False):
@@ -121,23 +209,173 @@ def road_body(e,paint,truck=False,car=False):
         e.block('light',(s*.333,-1.009,.512),(.133,.036,.077),'paper',10,.013)
 
 
-def build_military_vehicles():
-    e=MarketGoods('military_vehicles',17,51)
-    road_body(e,'slate')
-    e.block('rack',(0,.657,.762),(.687,.519,.31),'khaki',11,.051)
-    e.rod((0,.094,.982),(0,-.782,1.067),.041,'char',12)
+def utility_body(e,military):
+    # Separate catalogue scene. The playable pickup keeps its own paint and mesh.
+    for key,tones in {
+        'ink':'0c1724 122031 202936','graphite':'1c2532 394455 697078',
+        'bright trim':'b89972 e2c29a fce6c6','beam':'ffeac1',
+        'glazing':'152331 263345 3d4a59','reflection':'657285 758295 91a1b1',
+        'indicator':'b54817 e78220 fca940','red light':'7f2117 b33121 f76d36',
+        'bodywork':'29384b 516074 86929e' if military else '405978 5c7698 98b0ca',
+        'belt':'333e4d 62748a 9aaabd' if military else '354e69 637d9d a7bfd4',
+    }.items(): supply_paint(e,key,*tones.split())
+    if not military:
+        alloy_finish(e,'metallic','748ca8 536a85 7e99b6 b0c6d8 7e96b0 48617b'.split())
+    top='belt' if military else 'metallic'
+    n=20 if e.small else 64
+    def front(name,points,y,t,i,rake=0):
+        def point(x,z,dy):
+            depth=y+dy+(z-.648)*rake
+            if name in ('lamp bezel','front lamp','turn signal') and x<0 and not military:
+                # The far headlight wraps onto the side of the nose.
+                x*=.925
+                depth+=.084*max(0,(-x-.315)/.12)
+            return x,depth,z
+        e.loft(name,[[point(x,z,dy) for x,z in points] for dy in (0,.014)],t,i)
+    def side_panel(s,name,points,w,t,i,rake=0):
+        e.loft(name,[[(s*(w+dw-(z-.636)*rake),y,z) for y,z in points]
+                    for dw in (0,-.011)],t,i)
+    e.block('chassis',(0,0,.273),(.813,2.289,.126),'ink',1,.026)
+    fleet_shell(e,'body',[(.264,.442,-1.133,1.167,.061),(.349,.481,-1.183,1.186,.064),
+                    (.559,.483,-1.183,1.184,.082),(.635,.455,-1.139,1.173,.066)],'bodywork',1)
+    fleet_shell(e,'bonnet',[(.608,.459,-1.156,-.448,.081),(.655,.417,-1.11,-.44,.066),
+                    (.698,.356,-.759,-.444,.038)],top,2)
+    fleet_shell(e,'cab',[(.599,.458,-.605,.47,.051),(.663,.441,-.574,.458,.049),
+                    (.904,.398,-.329,.414,.063),(.944,.384,-.274,.381,.067),
+                    (.965,.32,-.237,.346,.071)],'bodywork',3)
+    fleet_shell(e,'roof',[(.932,.387,-.295,.389,.059),(.96,.363,-.251,.362,.057),
+                    (.975,.296,-.221,.335,.042)],top,3)
+    # Raked glass and a broad reflection, kept clear of the two pillars.
+    front('screen',[(-.404,.672),(.404,.672),(.351,.91),(-.351,.91)],-.607,'ink',4,1.00)
+    front('tinted glass',[(-.381,.685),(.381,.685),(.333,.894),(-.333,.894)],-.616,'glazing',4,1.00)
+    front('sky',[(-.324,.687),(-.169,.687),(-.058,.895),(-.201,.895)],-.622,'reflection',4,1.0)
     if not e.small:
-        e.block('hull',(-.971,.231,.413),(.857,1.801,.393),'khaki',13,.102)
-        e.block('turret',(-.971,.256,.802),(.617,.952,.456),'khaki',14,.147)
-        e.rod((-.971,-.009,.865),(-.971,-1.345,.922),.056,'slate',15)
-        for s in (-1,1): e.block('track',(-.971+s*.373,.231,.222),(.192,1.826,.389),'char',13,.079)
-    return e.done('Armoured utility truck with tracked vehicle behind')
+        front('seat',[(.107,.684),(.264,.684),(.258,.752),(.231,.773),(.127,.773),(.107,.751)],-.627,'ink',4,1)
+    # Sides of the bed rise above a recessed, ribbed liner.
+    e.block('liner',(0,.802,.636),(.82,.63,.024),'graphite',5)
+    for k in range(-4,5):
+        e.block('bed rib',(.081*k,.804,.65),(.019,.61,.016),'ink',5)
+    e.block('tailgate',(0,1.139,.63),(.909,.081,.163),'bodywork',5,.018)
+    e.block('tail trim',(0,1.14,.716),(.886,.076,.019),'belt',5)
+    e.block('tail latch',(0,1.182,.606),(.153,.012,.033),'ink',5)
+    e.block('rear bumper',(0,1.171,.29),(.97,.103,.077),'graphite',5,.016)
+    e.block('back glass',(0,.443,.793),(.658,.034,.191),'glazing',3,.015)
+    for s in (-1,1):
+        e.block('rail',(s*.437,.808,.626),(.078,.698,.171),'bodywork',5,.021)
+        e.block('rail cap',(s*.434,.815,.706),(.083,.695,.027),top,5,.009)
+        for h,col in [( .48,'indicator'),(.556,'red light')]:
+            e.block('taillight',(s*.452,1.149,h),(.058,.075,.071),col,5,.01)
+        for pts in [[(-.533,.666),(.035,.666),(.035,.91),(-.281,.91),(-.325,.886)],
+                    [(.073,.666),(.411,.666),(.357,.891),(.313,.91),(.073,.91)]]:
+            side_panel(s,'side window',pts,.462,'ink',4,.17)
+            side_panel(s,'door glass',[(.9*y+.1*pts[1][0]-.011,.84*z+.127)
+                      for y,z in pts],.464,'glazing',4,.17)
+        e.block('sill',(s*.469,-.03,.288),(.089,.96,.051),'graphite',1,.015)
+        for y in (-.044,.31):
+            e.block('handle',(s*.49,y,.593),(.019,.112,.032),'ink',1,.008)
+        for y in (-.482,.054,.465):
+            e.block('door reveal',(s*.485,y,.458),(.008,.009,.332),'ink',1)
+        e.rod((s*.455,-.448,.643),(s*.53,-.419,.732),.019,'ink',3)
+        e.block('mirror',(s*.523,-.398,.726),(.124,.108,.084),'graphite',3,.024)
+        e.block('mirror glint',(s*.523,-.451,.74),(.103,.009,.02),'belt',3,.004)
+        for y in (-.761,.759):
+            # Rounded shoulders, a recessed wheel centre and a flared arch.
+            e.pin('tyre',(s*.433,y,.236),.236,.193,'ink',6,'X',n)
+            e.pin('rim',(s*.533,y,.236),.151,.025,'graphite',7,'X',n)
+            e.pin('recess',(s*.549,y,.236),.111,.009,'ink',7,'X',n)
+            e.pin('axle',(s*.564,y,.236),.055,.026,'graphite',7,'X',n)
+            if not e.small:
+                for i in range(6):
+                    a=tau*i/6
+                    e.rod((s*.556,y+.037*cos(a),.236+.037*sin(a)),
+                          (s*.556,y+.128*cos(a),.236+.128*sin(a)),.012,'graphite',7)
+                for i in range(22):
+                    a=tau*i/22
+                    lug=e.block('tread',(0,0,0),(.138,.021,.011),'graphite',6)
+                    lug.data.transform(Matrix.Translation((s*.456,y,.236)) @
+                          Matrix.Rotation(a,4,'X') @ Matrix.Translation((0,0,.234)))
+            path=[i*pi/(12 if e.small else 36) for i in range(13 if e.small else 37)]
+            e.loft('wheel arch',[[(s*w,y+r*cos(a),.236+r*sin(a)) for w,r in
+                  [(.459,.241),(.531,.241),(.518,.286),(.462,.301)]] for a in path],'graphite',6)
+            e.loft('painted arch',[[(s*w,y+r*cos(a),.236+r*sin(a)) for w,r in
+                  [(.47,.28),(.518,.28),(.513,.307),(.466,.332)]] for a in path],'bodywork',1)
+        front('lamp bezel',[(s*x,z) for x,z in [(.286,.477),(.408,.49),(.471,.603),(.278,.593)]],-1.179,'ink',8)
+        front('front lamp',[(s*x,z) for x,z in [(.311,.507),(.396,.516),(.442,.586),(.28,.567)]],-1.188,'beam',8)
+        front('turn signal',[(s*x,z) for x,z in [(.404,.518),(.431,.544),(.45,.59),(.435,.584)]],-1.192,'indicator',8)
+        e.pipe('bonnet crease',[(s*.307,-1.112,.652),(s*.258,-.771,.702),
+                 (s*.265,-.573,.701)],.009,'belt',2)
+    e.block('bumper',(0,-1.162,.361),(.981,.139,.143),'graphite',9,.023)
+    front('intake',[(-.299,.306),(.299,.306),(.245,.393),(-.245,.393)],-1.234,'ink',9)
+    for s in (-1,1):
+        e.pin('fog bezel',(s*.39,-1.233,.352),.058,.018,'ink',9,'Y',n)
+        e.pin('fog light',(s*.39,-1.244,.352),.032,.012,'beam',9,'Y',n)
+    for scale,y,t in [(1,-1.205,'bright trim'),(.877,-1.215,'ink')]:
+        front('grille',[(x*scale,.536+z*scale) for x,z in [(-.226,-.099),(.226,-.099),
+              (.311,0),(.236,.104),(-.236,.104),(-.311,0)]],y,t,10)
+    for z in (.509,.565):
+        e.block('chrome slat',(0,-1.218,z),(.474,.014,.018),'bright trim',10)
+    e.block('blank badge',(0,-1.236,.54),(.125,.023,.066),'graphite',10,.011)
+    e.block('badge face',(0,-1.249,.54),(.093,.009,.038),'bright trim',10,.004)
+
+
+def build_military_vehicles():
+    e=MarketGoods('military_vehicles',6,42)
+    supply_paint(e,'olive','302f1c','727043','a59b53')
+    supply_paint(e,'canvas','53442e','a4864d','d9bd7d')
+    utility_body(e,True)
+    e.block('canvas load',(0,.81,.848),(.772,.614,.407),'canvas',11,.115)
+    for s in (-1,1):
+        for y in (.532,.834,1.135):
+            e.block('stake',(s*.454,y,.809),(.04,.046,.442),'ink',11,.006)
+        for z in (.773,.944):
+            e.block('bed rail',(s*.45,.837,z),(.044,.741,.039),'ink',11,.007)
+        e.block('side board',(s*.487,.83,.63),(.031,.682,.104),'canvas',11,.008)
+        e.pipe('cargo strap',[(s*.192,y,z) for y,z in [(.49,.729),(.507,.966),
+              (.589,1.054),(1.045,1.054),(1.124,.967),(1.139,.739)]],.023,'olive',11)
+    e.pin('roof pivot',(0,.084,1.018),.19,.103,'ink',12,n=24)
+    e.loft('roof shield',[[(x,y,z) for y,z in [(-.108,1.049),(-.012,1.184),(.181,1.184),
+                 (.277,1.101),(.246,1.049)]] for x in (-.148,.148)],'graphite',12)
+    e.rod((0,-.322,1.105),(0,.063,1.105),.029,'ink',12)
+    if not e.small:
+        # The second vehicle is a background silhouette on the inventory plate.
+        prior=set(e.k.col.objects)
+        for s in (-1,1):
+            outline=[(-1.039,.258),(-.831,.019),(.866,.019),(1.006,.26),(.946,.394),(-1,.394)]
+            e.loft('track',[[(s*w,y,z) for y,z in outline] for w in (.299,.554)],'ink',13)
+            for j in range(7):
+                e.pin('roadwheel',(.558*s,-.753+.249*j,.183),.105,.021,'graphite',13,'X',32)
+            for i in range(4):
+                e.block('tread',(s*.42,-1.017+.049*i,.248-.053*i),(.222,.034,.033),'graphite',13)
+            for i in range(5):
+                e.block('skirt',(s*.566,-.743+.356*i,.363),(.044,.343,.173),'olive',14)
+        fleet_shell(e,'hull',[(.218,.552,-1.066,.945,.03),(.337,.571,-1.039,.979,.031),
+                     (.507,.521,-.766,.98,.05)],'olive',14)
+        for s in (-1,1):
+            e.block('front skirt',(s*.419,-.971,.341),(.303,.208,.152),'olive',14,.028)
+            e.block('headlamp recess',(s*.419,-1.081,.371),(.191,.023,.067),'ink',14)
+            e.block('headlamp',(s*.419,-1.096,.371),(.142,.012,.03),'beam',14)
+            e.rod((s*.241,-1.048,.344),(s*.241,-.775,.511),.012,'beam',14)
+        e.pin('turret ring',(0,.015,.559),.42,.109,'ink',15,n=48)
+        fleet_shell(e,'turret',[(.575,.411,-.567,.599,.08),(.638,.414,-.571,.602,.067),
+                     (.886,.329,-.376,.559,.086)],'olive',15)
+        e.pin('cupola',(.119,.027,.916),.151,.088,'olive',15,n=36)
+        e.pin('aerial',(.287,.451,.993),.021,.326,'graphite',15,n=16)
+        e.pin('barrel',(0,-1.015,.724),.071,1.373,'olive',15,'Y',36)
+        e.pin('muzzle',(0,-1.709,.724),.044,.019,'ink',15,'Y',36)
+        e.rod((.031,-1.681,.784),(.031,-.56,.784),.009,'beam',15)
+        e.block('sight',(-.137,.302,.92),(.226,.172,.081),'graphite',15,.019)
+        e.rod((.318,-.314,.891),(.42,-.492,.647),.021,'beam',15)
+        e.layout(prior,(-1.649,-.327,.414),-.211)
+    return e.done('Slate utility truck with canvas stowage and an olive tracked vehicle behind',[])
 
 
 def build_pickup_truck():
-    e=MarketGoods('pickup_truck',19,52)
-    road_body(e,'golden')
-    return e.done('Ochre double cab pickup with open bed',[1,6])
+    e=MarketGoods('pickup_truck',8,43)
+    utility_body(e,False)
+    # The muted blue-grey paint catches a lighter band across the doors.
+    for y0,y1 in [(-.444,.04),(.072,.442),(.518,1.115)]:
+        e.rod((.483,y0,.535),(.483,y1,.535),.005,'metallic',1)
+    return e.done('Metallic blue double cab pickup with a raked screen, open bed and ribbed liner',[])
 
 
 def build_truck():

@@ -1,10 +1,15 @@
 {
   "revision": "agri_forestry_robots_v2",
-  "objects": 108,
+  "objects": 111,
   "structural_hosts": [
-    "body"
+    "undertray",
+    "engine cover",
+    "arm casting",
+    "arm casting.001",
+    "arm casting.002",
+    "turned"
   ],
-  "topology": "Knobbly wheeled harvester with camera and articulated fruit picker",
+  "topology": "Olive all-terrain harvester with a camera pod and an apple between open jaws",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -27,9 +32,7 @@
     "groups": [
       {
         "name": "shadowed_faces",
-        "labels": [
-          1
-        ],
+        "labels": [],
         "thresholds": [
           0.65,
           0.53,
@@ -52,27 +55,57 @@
   "standard": "rebirth_goods_v11",
   "view": "agri_forestry_robots",
   "camera_degrees": [
-    68.99999850500534,
+    78.00000217054775,
     0.0,
-    -51.000001419204295
+    -39.99999883637168
   ],
   "validation": [
-    "bbox world 0.92 x 1.89 x 1.21"
+    "bbox world 1.70 x 0.88 x 1.40"
   ],
   "mesh_checks": {
-    "body": {
+    "undertray": {
       "vertices": 96,
       "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "engine cover": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "arm casting": {
+      "vertices": 24,
+      "faces": 18,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "arm casting.001": {
+      "vertices": 24,
+      "faces": 18,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "arm casting.002": {
+      "vertices": 24,
+      "faces": 18,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "turned": {
+      "vertices": 386,
+      "faces": 448,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.967,
+    "span": 1.814,
     "target": [
-      0.09,
-      0.168,
-      0.476
+      -0.073,
+      0.07,
+      0.663
     ]
   }
 }

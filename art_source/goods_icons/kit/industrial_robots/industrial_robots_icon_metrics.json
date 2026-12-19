@@ -2,9 +2,11 @@
   "revision": "industrial_robots_v2",
   "objects": 35,
   "structural_hosts": [
-    "base"
+    "turned",
+    "arm casting",
+    "arm casting.001"
   ],
-  "topology": "Orange articulated factory manipulator and fork gripper",
+  "topology": "Orange articulated manipulator with capped bearings and an open two-finger gripper",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -27,9 +29,7 @@
     "groups": [
       {
         "name": "shadowed_faces",
-        "labels": [
-          1
-        ],
+        "labels": [],
         "thresholds": [
           0.65,
           0.53,
@@ -52,27 +52,39 @@
   "standard": "rebirth_goods_v11",
   "view": "industrial_robots",
   "camera_degrees": [
-    73.99999750577815,
+    79.99999767274336,
     0.0,
-    22.999999501668448
+    -25.00000012650595
   ],
   "validation": [
-    "bbox world 1.35 x 0.66 x 1.18"
+    "bbox world 1.35 x 0.66 x 1.20"
   ],
   "mesh_checks": {
-    "base": {
-      "vertices": 96,
-      "faces": 98,
+    "turned": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "arm casting": {
+      "vertices": 24,
+      "faces": 18,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "arm casting.001": {
+      "vertices": 24,
+      "faces": 18,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.467,
+    "span": 1.479,
     "target": [
-      -0.031,
-      -0.052,
-      0.531
+      0.045,
+      -0.004,
+      0.595
     ]
   }
 }

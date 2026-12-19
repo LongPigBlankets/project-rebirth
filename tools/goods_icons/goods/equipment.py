@@ -135,29 +135,54 @@ def build_drill():
     return e.done('Single threaded tricone rock bit with three toothed rollers',[1])
 
 
-def arm_joint(e,p,r,t,i):
-    e.pin('joint',p,r,.22,t,i,'Y',32)
-    if not e.small:
-        for k in range(6):
-            a=k*tau/6
-            e.pin('socket',Vector(p)+Vector((r*.517*sin(a),-.134,r*.517*cos(a))),r*.081,.014,'ice',i+1,'Y',6)
-    e.pin('boss',Vector(p)+Vector((0,-.115,0)),r*.73,.034,'slate',i+1,'Y',32)
+def robot_link(e,a,b,width,depth,metal,tag):
+    # Tapered casting with broad chamfers and a warm reflection along its spine.
+    axis=(Vector(b)-Vector(a)).normalized()
+    up=Vector((-axis.z,0,axis.x))
+    if up.z<0: up=-up
+    profile=[(-1,-.64),(-.69,-1),(.69,-1),(1,-.64),(1,.64),(.69,1),(-.69,1),(-1,.64)]
+    body=e.loft('arm casting',[[Vector(a).lerp(Vector(b),t)+up*(w*u)+Vector((0,depth*v,0))
+                                 for u,v in profile] for t,w in [(0,width),(.86,width*.89),(1,width*.76)]],metal,tag)
+    body.data.materials.append(e.mat('sunlit'))
+    for f in body.data.polygons[2:]:
+        if (f.index-2)%8==2: f.material_index=1
+    e.hosts.append(body.name)
 
 
 def build_industrial_robots():
-    e=MarketGoods('industrial_robots',16,23)
-    e.block('base',(.103,0,.059),(.691,.658,.117),'slate',1,.052)
-    for j in [-1,1]:
-        for k in [-1,1]: e.pin('bolt',(.103+.282*j,.261*k,.119),.035,.038,'char',1,n=6)
-    e.pin('turret',(.103,0,.183),.273,.184,'amber',2,n=40)
-    a,b,c=(.103,0,.371),(.448,0,1.016),(-.372,0,.791)
-    e.rod(a,b,.14,'husk',3)
-    e.rod(b,c,.109,'husk',4)
-    for p,r,i in [(a,.181,5),(b,.164,7),(c,.126,9)]: arm_joint(e,p,r,'char',i)
-    for s in [-1,1]:
-        e.block('finger',(-.603,0,.731+s*.096),(.262,.163,.058),'slate',11,.012)
-    e.block('wrist',(-.487,0,.734),(.089,.186,.21),'char',12,.018)
-    return e.done('Orange articulated factory manipulator and fork gripper')
+    e=MarketGoods('industrial_robots',10,-25)
+    supply_paint(e,'enamel orange','862e13','bf4e16','cb601c')
+    supply_paint(e,'precision steel','343e4e','505667','78787f')
+    supply_paint(e,'sunlit','ffe3b1')
+    supply_paint(e,'joint black','101c2c','1a2838','304054')
+    n=20 if e.small else 64
+    foot=e.spin((.118,0),[(0,.008),(.33,.008),(.33,.053),(.298,.167),(.285,.186),(0,.186)],'precision steel',1)
+    e.hosts.append(foot.name)
+    for sx in (-1,1):
+        for sy in (-1,1):
+            x,y=.118+sx*.292,sy*.246
+            e.pin('mounting ear',(x,y,.034),.083,.068,'precision steel',1,n=n)
+            e.pin('bolt recess',(x,y,.069),.034,.005,'joint black',1,n=n)
+    for r,z,h,t in [(.291,.184,.027,'sunlit'),(.278,.209,.038,'joint black'),
+                    (.251,.257,.077,'enamel orange'),(.244,.298,.01,'sunlit')]:
+        e.pin('slew bearing',(.118,0,z),r,h,t,2,n=n)
+    e.block('yoke',(.118,0,.347),(.25,.207,.14),'enamel orange',3,.018)
+    a,b,c=(.118,0,.429),(.539,0,1.038),(-.229,0,.903)
+    robot_link(e,a,b,.148,.105,'enamel orange',3)
+    robot_link(e,b,Vector(c).lerp(Vector(b),.068),.134,.106,'enamel orange',4)
+    for j,(p,r) in enumerate([(a,.169),(b,.16)]):
+        for y,fac,depth,t in [(0,1,.302,'enamel orange'),(-.158,.954,.043,'joint black'),
+                               (-.184,.823,.021,'sunlit'),(-.201,.762,.028,'joint black'),
+                               (-.218,.704,.027,'precision steel')]:
+            e.pin('pivot',Vector(p)+Vector((0,y,0)),r*fac,depth,t,5+j,'Y',n)
+    e.pin('wrist shaft',(-.225,0,.903),.087,.188,'joint black',7,'X',n)
+    for x,r,l,t in [(-.222,.136,.068,'joint black'),(-.274,.113,.046,'sunlit'),(-.333,.101,.089,'precision steel')]:
+        e.pin('wrist',(x,0,.903),r,l,t,7,'X',n)
+    e.block('gripper head',(-.386,0,.882),(.085,.179,.325),'joint black',8,.018)
+    for z in (.751,1.008):
+        e.block('jaw',(-.525,0,z),(.25,.146,.065),'precision steel',9,.006)
+        e.block('polished flat',(-.531,0,z+.032),(.23,.132,.005),'sunlit',9)
+    return e.done('Orange articulated manipulator with capped bearings and an open two-finger gripper',[])
 
 
 def build_medical_robots():
@@ -221,18 +246,62 @@ def road_wheel(e,x,y,r,i,hub='slate',tread=False):
 
 
 def build_agri_forestry_robots():
-    e=MarketGoods('agri_forestry_robots',21,-51)
-    e.block('body',(0,0,.384),(.75,1.31,.312),'khaki',1,.083)
-    for s in [-1,1]:
-        e.block('lamp',(.213*s,-.653,.397),(.167,.032,.092),'paper',2,.013)
-        for j in [-1,1]: road_wheel(e,s*.36,j*.438,.225,3,'paper',True)
-    e.block('sensor',(0,-.402,.624),(.218,.179,.14),'ice',5,.056)
-    e.pin('eye',(0,-.487,.621),.041,.027,'char',6,'Y')
-    a,b,c=(0,.125,.523),(0,.386,1.092),(0,1.061,.957)
-    for p,q in [(a,b),(b,c)]:
-        e.rod(p,q,.065,'golden',7)
-        e.pin('axis',p,.109,.162,'amber',8,'X')
-    for s in [-1,1]:
-        e.pipe('claw',[(0,1.061,.957),(0,1.061+s*.132,.842),(0,1.061+s*.07,.743)],.026,'slate',9)
-    if not e.small: e.oval((0,1.061,.731),(.106,)*3,'scarlet',10)
-    return e.done('Knobbly wheeled harvester with camera and articulated fruit picker')
+    e=MarketGoods('agri_forestry_robots',12,-40)
+    for name,values in [('olive','425130 84884a a3a665'),('cream','cfa570 ffda9a ffeabd'),
+                        ('rubber','0c1826 1c293a 343e4d'),('lug','192435 39424d 616774'),
+                        ('sunlit','ffe4b1'),('yellow','b3640b f2a613 ffd246')]:
+        supply_paint(e,name,*values.split())
+    n=16 if e.small else 48
+    e.block('undertray',(-.146,0,.314),(1.303,.628,.185),'rubber',1,.048,True)
+    e.block('engine cover',(-.146,0,.465),(1.337,.66,.218),'olive',2,.053,True)
+    e.block('bonnet panel',(-.133,0,.569),(1.193,.534,.023),'cream',2,.011)
+    for s in (-1,1):
+        e.block('lamp housing',(-.811,s*.171,.47),(.036,.192,.112),'rubber',2,.016)
+        e.block('lamp',(-.834,s*.171,.47),(.017,.146,.071),'cream',2,.008)
+        for i in range(3):
+            e.block('vent',(-.131,s*.332,.42+.048*i),(.234,.016,.018),'rubber',2,.006)
+        for x in (-.59,.327):
+            brow=[(-.232,.344),(-.121,.484),(.121,.484),(.227,.344)]
+            e.loft('wheel arch',[[(x+u,s*y,z+h) for y,h in ((.314,0),(.409,0),(.409,.039),(.314,.039))]
+                   for u,z in brow],'olive',2)
+            e.pin('tyre',(x,s*.322,.231),.223,.171,'rubber',3,'Y',n)
+            for i in range(12):
+                a=tau*i/12
+                ob=e.block('tyre bar',(0,0,.223),(.08,.189,.052),'lug',3)
+                ob.data.transform(Matrix.Translation((x,s*.322,.231)) @ Matrix.Rotation(a,4,'Y'))
+            for y,r,t in [(.406,.151,'cream'),(.416,.103,'rubber'),(.424,.071,'cream'),(.433,.036,'olive')]:
+                e.pin('wheel centre',(x,s*y,.231),r,.012,t,4,'Y',n)
+    # Side-facing optical pod on its own turntable.
+    e.pin('foot',(-.602,0,.593),.091,.031,'rubber',5,n=n)
+    e.pin('mast',(-.602,0,.651),.034,.104,'lug',5,n=n)
+    e.block('camera',(-.602,0,.726),(.231,.154,.129),'cream',5,.062)
+    e.pin('eye',(-.567,-.076,.726),.047,.021,'rubber',6,'Y',n)
+    e.pin('reflection',(-.572,-.09,.734),.018,.008,'cream',6,'Y',n)
+    e.pin('turret',(-.149,0,.603),.13,.074,'olive',7,n=n)
+    a,b,c,d=(-.149,0,.709),(.043,0,1.165),(.519,0,1.295),(.647,0,1.163)
+    for p,q in [(a,b),(b,c),(c,d)]:
+        robot_link(e,p,q,.067,.055,'yellow',7)
+        e.pin('elbow',p,.086,.138,'yellow',8,'Y',n)
+        e.pin('bearing',(p[0],-.074,p[2]),.048,.018,'rubber',8,'Y',n)
+        e.pin('cap',(p[0],-.086,p[2]),.032,.014,'yellow',8,'Y',n)
+    picker=set(e.k.col.objects)
+    e.pin('wrist',(.647,0,1.018),.083,.087,'yellow',9,n=n)
+    for s in (-1,1):
+        pts=[(.647+s*u,z) for u,z in [(.011,.996),(.085,.976),(.211,.873),(.135,.749),
+            (.103,.776),(.139,.866),(.062,.932),(.011,.944)]]
+        e.loft('picker jaw',[[(x,y,z) for x,z in pts] for y in (-.034,.034)],'cream',10)
+    e.rod((.647,0,.995),(.647,0,.889),.023,'yellow',9)
+    supply_paint(e,'apple','771b12','bc2e16','e44421')
+    fruit=e.spin((.647,0),[(0,.643),(.047,.62),(.091,.663),(.128,.759),(.113,.822),
+                            (.084,.856),(.05,.856),(0,.838)],'apple',11)
+    e.hosts.append(fruit.name)
+    e.rod((.647,0,.829),(.631,0,.917),.01,'umber',12)
+    e.oval((.689,-.032,.884),(.069,.024,.034),'leaf',12,-.394)
+    if not e.small:
+        e.pipe('skin glint',[(.543,-.066,.752),(.557,-.074,.796),(.581,-.074,.829),(.619,-.069,.839)],.011,'cream',11)
+    e.layout(picker,(0,0,d[2]-1.018),0)
+    if e.small:
+        # Keep the fore-aft load orientation and the existing wheel clearance.
+        for ob in e.k.col.objects:
+            ob.data.transform(Matrix.Rotation(pi/2,4,'Z') @ Matrix.Diagonal((1,.938,1,1)))
+    return e.done('Olive all-terrain harvester with a camera pod and an apple between open jaws',[])
