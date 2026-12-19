@@ -4,7 +4,7 @@ extends SceneTree
 const Icons := preload("res://scripts/good_icons.gd")
 const Cargo := preload("res://scripts/cargo_visual.gd")
 const Crates := preload("res://scripts/freight_crate.gd")
-const BIOMASS := ["solid_biofuel","agricultural_waste","forestry_waste","lignin"]
+const BIOMASS := ["biowaste","perished_food","solid_biofuel","agricultural_waste","forestry_waste","lignin"]
 const STARTER_ART := ["wood","scrap","plastic","leather","blunt_weapons","bottles","medicine"]
 const GOODS := ["scrap","wire","broken_glass","car"]
 const CONSTRUCTION := ["cement","rebar","concrete_block","roof_tiles","window_frame","sawn_lumber",
@@ -352,6 +352,12 @@ func check_vehicles(w:WorldState) -> void:
 			check_item(small.get_node("Cargo").get_child(0),good)
 			check_item(large.get_node("Cargo").get_child(0),good)
 			expect(not large.has_node("Cargo/OreHopper"),"Logs stay on the flatbed")
+		elif good=="biowaste":
+			check_item(small.get_node("Cargo").get_child(0),good)
+			expect(large.get_node("Cargo").get_child(0).scene_file_path==Crates.CONTAINER.resource_path,"Biowaste container")
+		elif good=="solid_biofuel":
+			expect(small.has_node("Cargo/SlabStacks") and large.has_node("Cargo/SlabStacks"),"Both vehicles carry stacked slabs")
+			expect(not large.has_node("Cargo/OreHopper"),"Slabs stay on the flatbed")
 		else:
 			expect(small.get_node("Cargo/BulkHeap").get_meta("good")==good,"Loose pickup "+good)
 			expect(large.has_node("Cargo/OreHopper") and large.get_node("Cargo/BulkHeap").get_meta("good")==good,"Hopper "+good)

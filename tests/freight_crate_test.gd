@@ -34,6 +34,8 @@ func run() -> void:
 		else:
 			expect(bounds.position.x>=-0.27 and bounds.end.x<=0.27 and bounds.position.z>=-0.25 and bounds.end.z<=0.25,good+" fits a slot")
 		model.free()
+	for good in ["biowaste","perished_food"]:
+		expect(SettlerData.new().can_carry(good),"Haul "+good)
 	check_freight()
 	check_containers()
 	check_electrical()
@@ -87,6 +89,9 @@ func run() -> void:
 	check_bed("cart",4,Rect2(-0.65,-0.15,1.30,1.30),1.275)
 	for good in Cargo.BOXED:
 		if good=="thread": continue # Open spool box has its own pickup layout.
+		if good=="biowaste":
+			check_pails()
+			continue
 		var held:=Cargo.create(good)
 		check_label(held,good)
 		held.free()
@@ -268,12 +273,48 @@ func check_hopper_good(good: String, kind: String) -> void:
 	if lorry: check_flatbed_visibility(vehicle,true)
 	vehicle.free()
 
+func check_pails() -> void:
+	var pile:=Node3D.new()
+	Cargo.pile(pile,"biowaste",21)
+	expect(pile.get_child_count()==3,"Three pails on the ground")
+	for item in pile.get_children():
+		expect(item.position.y==0 and item.get_child(0).scene_file_path==Cargo.MODELS.biowaste.resource_path,"Pail sits on the ground")
+	pile.free()
+	for kind in ["cart","wheelbarrow","pickup"]:
+		var vehicle:=Node3D.new()
+		Cargo.update_vehicle(vehicle,{"vehicle_kind":kind,"cargo":{"biowaste":4}})
+		for item in vehicle.get_node("Cargo").get_children():
+			if kind=="pickup": check_label(item,"biowaste")
+			else: expect(item.get_child(0).scene_file_path==Cargo.MODELS.biowaste.resource_path,kind+" carries pails")
+		vehicle.free()
+
+func check_slab_load(kind:String) -> void:
+	var vehicle:=Node3D.new()
+	var cart:={"vehicle_kind":kind,"cargo":{"agricultural_waste":1}}
+	Cargo.update_vehicle(vehicle,cart)
+	var capacity:=Cargo.Carts.capacity(cart)
+	var pickup:=kind=="pickup"
+	for quarter in range(1,5):
+		cart.cargo={"solid_biofuel@2":roundi(capacity*quarter/4.0)}
+		Cargo.update_vehicle(vehicle,cart)
+		expect(not vehicle.has_node("Cargo/OreHopper") and not vehicle.has_node("DropSides"),"Strapped slabs on the open deck")
+		var stack:=vehicle.get_node("Cargo/SlabStacks") as Node3D
+		expect(stack.scene_file_path==Cargo.Freight.heap_path("solid_biofuel",kind,quarter),"Stacked fill level")
+		var mesh:MeshInstance3D=stack.find_children("*","MeshInstance3D",true,false)[0]
+		var bounds:AABB=stack.transform*mesh.transform*mesh.get_aabb()
+		expect(absf(bounds.position.y-Cargo.BEDS[kind].floor)<.002,"Bearers on the deck")
+		expect(bounds.size.x<=(.94 if pickup else 2.30),"Clear of wheel wells and rails")
+		expect(absf(bounds.size.y-(.085+.096*(quarter if pickup else 5)))<.003,"Pressed slab layers")
+		expect(absf(bounds.size.z-(1.93 if pickup else (2*quarter-1)*1.344+1.212))<.012,"Strapped bays centred on the bed")
+	vehicle.free()
+
 func check_freight() -> void:
 	var rotated_bounds:Dictionary={}
 	var freight:=Cargo.Freight.SHAPES
-	expect(freight.size()==82,"All 82 metre-scale exports registered")
-	var heaps:=["coal","fuel_coal","limestone","bog_iron_oxide","dirt","clay","spoil","sand","gypsum","charcoal","coke","waste_metal","starch_roots",
-		"solid_biofuel","agricultural_waste","forestry_waste","lignin"]
+	expect(freight.size()==83,"All 83 metre-scale exports registered")
+	var heaps:=["perished_food","coal","fuel_coal","limestone","bog_iron_oxide","dirt","clay","spoil","sand","gypsum","charcoal","coke","waste_metal","starch_roots",
+		"agricultural_waste","forestry_waste","lignin"]
+	expect(freight.solid_biofuel=="slabs","Biofuel uses stacked loads")
 	for good in heaps+["silicon","hematite","slag","ferrochrome","ferromanganese","scrap","alloy_scrap","broken_glass"]:
 		expect(freight.get(good)=="ore",good+" uses loose truck loads")
 	for good in freight:
@@ -289,6 +330,9 @@ func check_freight() -> void:
 			large.free()
 		ground.free()
 		for kind in Cargo.BEDS:
+			if freight[good]=="slabs" and kind in ["pickup","lorry"]:
+				check_slab_load(kind)
+				continue
 			if freight[good]=="ore" and kind in ["pickup","lorry"]:
 				check_hopper_good(good,kind)
 				continue

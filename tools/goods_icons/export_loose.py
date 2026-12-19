@@ -39,7 +39,7 @@ CONSTRUCTION = {'wood': .49, 'insulation': .80, 'window_glazing': 1.04, 'copper_
                 'window_frame': 1.20, 'window_rack': 1.36, 'sawn_lumber': 1.90, 'lumber_plank': 1.90,
                 'concrete_block': .39, 'masonry_pallet': .84, 'roof_tiles': .39, 'roof_shingles': .39, 'roof_slate': .39,
                 'cement': .47, 'rebar': .47, 'rebar_pickup': 1.90, 'rebar_lorry': 9.50}
-WORLD_SIZES = {**CONSTRUCTION, **ELECTRICAL, **MACHINERY, **TEXTILES, **STAPLES}
+WORLD_SIZES = {'biowaste': .37, **CONSTRUCTION, **ELECTRICAL, **MACHINERY, **TEXTILES, **STAPLES}
 BOTTLES = ['diesel', 'bottled_water', 'milk', 'vinegar', 'vegetable_oil', 'carbonated_beverage',
            'beer', 'wine', 'ultrapure_water', 'kerosene', 'solvent']
 

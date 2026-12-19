@@ -29,6 +29,7 @@ KINDS = {  # kind -> (category, unit, display_unit, transport_class, tags)
     'machine': ('count', 'piece', 'piece', 'oversize', []),
     'vehicle': ('count', 'piece', 'piece', 'oversize', ['vehicle']),
     'waste': ('mass', 'kg', 'kg', 'bulk', ['waste']),
+    'haulable_waste': ('mass', 'kg', 'kg', 'bulk', ['haulable', 'waste']),
     'wasteliquid': ('volume', 'L', 'L', 'liquid', ['waste']),
 }
 G = lambda *names: list(names)
@@ -166,7 +167,7 @@ GOODS = [
     ('sugar', 'Sugar', 'solid', 'processed_food', G('Raw sugar', 'Refined sugar', 'Syrup and glucose')), ('flour', 'Flour', 'bulk', 'processed_food', None), ('bread', 'Bread', 'solid', 'processed_food', None),
     ('cooked_rice', 'Cooked Rice', 'solid', 'processed_food', None), ('vinegar', 'Vinegar', 'liquid', 'processed_food', None), ('vegetable_oil', 'Vegetable Oil', 'liquid', 'processed_food', None),
     ('cooked_food', 'Cooked Food', 'solid', 'processed_food', G('Basic meal', 'Balanced meal', 'Prepared meal')),
-    ('frozen_raw_food', 'Frozen Raw Food', 'solid', 'processed_food', None), ('frozen_cooked_food', 'Frozen Cooked Food', 'solid', 'processed_food', None), ('perished_food', 'Perished Food', 'waste', 'processed_food', None),
+    ('frozen_raw_food', 'Frozen Raw Food', 'solid', 'processed_food', None), ('frozen_cooked_food', 'Frozen Cooked Food', 'solid', 'processed_food', None), ('perished_food', 'Perished Food', 'haulable_waste', 'processed_food', None),
     ('carbonated_beverage', 'Carbonated Beverage', 'liquid', 'processed_food', None),
     ('yeast', 'Yeast / Ferments', 'solid', 'fermentation', G('Wild', 'Cultured', 'Selected strains')), ('beer', 'Beer', 'liquid', 'fermentation', G('G1', 'G2', 'G3')), ('wine', 'Wine', 'liquid', 'fermentation', G('G1', 'Aged', 'Fine')),
     ('agricultural_waste', 'Agricultural Waste', 'bulk', 'residue', None), ('forestry_waste', 'Forestry Waste', 'bulk', 'residue', None), ('lignin', 'Lignin', 'bulk', 'residue', None),

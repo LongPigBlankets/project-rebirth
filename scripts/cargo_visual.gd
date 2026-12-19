@@ -6,11 +6,13 @@ const Masonry := preload("res://scripts/masonry_loads.gd")
 const Joinery := preload("res://scripts/joinery_loads.gd")
 const Staples := preload("res://scripts/staple_loads.gd")
 const Textiles := preload("res://scripts/textile_loads.gd")
-const BOXED := ["window_hardware","thread","clothing","medicine","electrical_components","battery",
+const BOXED := ["biowaste","window_hardware","thread","clothing","medicine","electrical_components","battery",
 	"preserved_fruit","preserved_vegetables","preserved_meat","preserved_fish",
 	"bread","cooked_food","cooked_rice","vegetables","fruit"]
 # Only goods with an authored in-world model belong here. Never infer cargo from a UI texture.
 const MODELS := {
+	"biowaste": preload("res://assets/goods/props/loose_biowaste.glb"),
+	"perished_food": preload("res://assets/goods/props/loose_perished_food.glb"),
 	"wood": preload("res://assets/goods/props/loose_wood.glb"),
 	"solid_biofuel": preload("res://assets/goods/props/loose_solid_biofuel.glb"),
 	"agricultural_waste": preload("res://assets/goods/props/loose_agricultural_waste.glb"),
@@ -168,7 +170,7 @@ const BEDS := {
 	"cart": {"columns":2, "rows":2, "floor":1.277, "first":0.24, "spacing":0.52},
 }
 # Dedicated loose piles grow in volume instead of repeating slot-sized models.
-const GROUND_HEAPS := ["silicon","coal","fuel_coal","limestone","bog_iron_oxide","dirt","clay",
+const GROUND_HEAPS := ["perished_food","silicon","coal","fuel_coal","limestone","bog_iron_oxide","dirt","clay",
 	"spoil","sand","gypsum","charcoal","coke","waste_metal","starch_roots",
 	"solid_biofuel","agricultural_waste","forestry_waste","lignin"]
 ## A pile on the ground shows one load for each of these many units, up to PILE_MAX.
@@ -293,8 +295,10 @@ static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void
 			bolt.rotation.y=.05*sin(4.0*i+parent.position.x)
 			parent.add_child(bolt)
 		return
-	var top := Vector3(0,FreightCrate.SIZE.y,0) if good in BOXED else Vector3(0,0,0.51)
+	var top := Vector3(0,FreightCrate.SIZE.y,0) if good in BOXED and good not in MODELS else Vector3(0,0,0.51)
 	var spots := [Vector3(-0.29,0,0),Vector3(0.29,0,0),top]
+	if good=="biowaste" and count>1:
+		spots = [Vector3(-.208,0,-.125),Vector3(.215,0,-.15),Vector3(.061,0,.245)]
 	if good=="wood" and count>1:
 		# Interlock the third group between the two rows of roundwood.
 		spots = [Vector3(-.224,0,-.026),Vector3(.224,0,.043),Vector3(0,.369,.009)]
@@ -323,6 +327,7 @@ static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void
 			if good=="printed_circuit_board":
 				Electrical.stack_boards(item.get_child(0),mini(PILE_UNITS,amount-i*PILE_UNITS))
 		if count > 1: item.position = spots[i]
+		if good=="biowaste": item.rotation.y = [.19,-.55,.81][i]
 		if good=="wood":
 			item.rotation.y = .039*cos(i*3.0)
 			if i==1: item.rotation.y += PI
@@ -402,7 +407,7 @@ static func _place_rebar(parent:Node3D,kind:String,bundles:int,floor_y:float,cen
 static func _needs_sides(token: String) -> bool:
 	var good := Inventory.good(token)
 	if good in BOXED or good in Machinery.PICKUP or good in Masonry.PACK_UNITS or good in Joinery.COMPACT or good in ["transformer","rebar"]: return false
-	return Freight.SHAPES.get(good,"") not in ["pallet","tank","ore"]
+	return Freight.SHAPES.get(good,"") not in ["pallet","tank","ore","slabs"]
 
 # Keep the gates on the vehicle while the cargo underneath is re-packed.
 static func _set_drop_sides(node: Node3D, raised: bool) -> void:
@@ -547,7 +552,8 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 	for i in range(plan.size()):
 		var token := plan[i]
 		var good := Inventory.good(token)
-		var item := create(good,Inventory.grade(token))
+		# Individual pails travel upright in small carts. Trucks carry secured freight.
+		var item := FreightCrate.create(good) if good=="biowaste" and kind=="pickup" else create(good,Inventory.grade(token))
 		var x := (i%columns-(columns-1)*0.5)*0.55
 		if kind=="wheelbarrow":
 			item.scale*=.6

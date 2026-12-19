@@ -264,22 +264,27 @@ comes from the icon builder in `tools/goods_icons/goods/biomass.py`. Ground pile
 stack a third bundle across two others. Vehicles keep the logs lengthwise, varying
 their cuts within the existing cargo slots. Sawn Lumber uses its own plank model.
 
-Solid Biofuel, Agricultural Waste, Forestry Waste and Lignin use the same bulk
-transport rules as other loose heaps. The Solid Biofuel icon and portable mesh
-show three compressed slabs with wood chips, straw and olive leaf fragments.
-The vehicles carry loose slabs. Crop residues have stems and leaves, forestry
-residues have bark and chips, and lignin has a fine powder surface. Each good
-has a portable pile, four pickup loads and four hopper loads. The scoop appears
-only on the Lignin icon.
+The Solid Biofuel icon and portable mesh show three pressed slabs with wood
+chips, straw and leaf fragments. The four vehicle meshes per truck show stacks
+on timber bearers with tie-downs. Pickups add a layer of 15 slabs at each
+quarter. Lorries add two 125-slab bundles at a time on the flatbed. A full
+bundle is five slabs wide, five deep and five high.
+
+Agricultural Waste, Forestry Waste, Lignin and Perished Food use loose pickup
+loads and open lorry hoppers. Perished Food mixes bruised tomatoes, mouldy
+bread and blackened bananas. Biowaste uses a pail for hand loads, ground
+piles and small carts, labelled crates for pickups and one labelled lorry
+container. Its portable model and both waste icons come from `goods/waste.py`
+in the icon kit.
 
 ```sh
 out="$(mktemp -d)"
-set -- solid_biofuel agricultural_waste forestry_waste lignin
-for good in wood "$@"; do
+set -- solid_biofuel agricultural_waste forestry_waste lignin perished_food
+for good in wood biowaste "$@"; do
     blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/render.py -- "$out" "$good"
     python3 tools/goods_icons/export.py "$out/${good}_raw.png" "$out/$good.png"
 done
-blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/export_loose.py -- wood
+blender -b --factory-startup --python-exit-code 1 --python tools/goods_icons/export_loose.py -- wood biowaste
 for good in "$@"; do
     ./tools/asset-build "${good}_freight" --output ".asset-image/builds/${good}-freight" --execute
 done

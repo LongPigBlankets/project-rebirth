@@ -444,7 +444,7 @@
     "name": "Biowaste",
     "category": "mass",
     "unit": "kg",
-    "tags": ["waste"],
+    "tags": ["haulable", "waste"],
     "transport_class": "palletized"
   },
   {
@@ -698,7 +698,7 @@
   {"id": "cooked_food", "name": "Cooked Food", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "processed_food", "food"]},
   {"id": "frozen_raw_food", "name": "Frozen Raw Food", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "processed_food"]},
   {"id": "frozen_cooked_food", "name": "Frozen Cooked Food", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "processed_food"]},
-  {"id": "perished_food", "name": "Perished Food", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "bulk", "tags": ["waste", "catalogue", "processed_food"]},
+  {"id": "perished_food", "name": "Perished Food", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "bulk", "tags": ["haulable", "waste", "catalogue", "processed_food"]},
   {"id": "carbonated_beverage", "name": "Carbonated Beverage", "category": "volume", "unit": "L", "display_unit": "L", "transport_class": "liquid", "tags": ["catalogue", "processed_food"]},
   {"id": "yeast", "name": "Yeast / Ferments", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "fermentation"]},
   {"id": "beer", "name": "Beer", "category": "volume", "unit": "L", "display_unit": "L", "transport_class": "liquid", "tags": ["catalogue", "fermentation"]},

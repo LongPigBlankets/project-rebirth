@@ -3,7 +3,8 @@ extends RefCounted
 ## Small vehicles and hand loads use the same scenes scaled into standard slots.
 const Inventory := preload("res://scripts/graded_inventory.gd")
 const SHAPES := {
-	"solid_biofuel":"ore",
+	"perished_food":"ore",
+	"solid_biofuel":"slabs",
 	"agricultural_waste":"ore",
 	"forestry_waste":"ore",
 	"lignin":"ore",
@@ -93,7 +94,7 @@ const ORE_HOPPER := preload("res://assets/vehicles/trailer_trucks/ore_hopper.glb
 static func heap_path(good:String,kind:String,quarter:int) -> String:
 	return "res://assets/goods/props/%s_%s_%d.glb" % [good,kind,25*quarter]
 
-const CARRY_SCALE := {"pallet":0.64,"can":1.0,"bottle":0.69,"tall":0.49,"drum":0.52,"tank":0.395,"ore":1.0}
+const CARRY_SCALE := {"pallet":0.64,"can":1.0,"bottle":0.69,"tall":0.49,"drum":0.52,"tank":0.395,"ore":1.0,"slabs":1.0}
 const AIR := [
 	preload("res://assets/goods/props/air_gas_compressed_air_lod0.glb"),
 	preload("res://assets/goods/props/air_gas_argon_lod0.glb"),
@@ -178,6 +179,13 @@ static func load_truck(root:Node3D,kind:String,bed:Dictionary,good:String,base:P
 	var shape:String=SHAPES[good]
 	var quarter:=roundi(4.0*plan.size()/(bed.rows*bed.columns))
 	var pickup:=kind=="pickup"
+	if shape=="slabs":
+		var stack:Node3D=load(heap_path(good,kind,quarter)).instantiate()
+		stack.name="SlabStacks"
+		stack.set_meta("good",good)
+		stack.position=Vector3(0,bed.floor,1.4 if pickup else 2.2065)
+		root.add_child(stack)
+		return
 	if shape=="ore":
 		# The lorry hopper rests directly on its own frame, below the usual deck.
 		var centre:=Vector3(0,bed.floor,1.4) if pickup else Vector3(0,HOPPER_MOUNT_Y,2.2065)

@@ -446,6 +446,129 @@ def biofuel_stack(rnd):
     return b.finish('loose_solid_biofuel',1.)
 
 
+def biofuel_freight(vehicle, step, seed):
+    """Three by five on the pickup. The lorry adds pairs of 125-slab bundles."""
+    b = kit.Builder()
+    b.wound = True
+    b.sharp_deg = 1
+    pickup = vehicle=='pickup'
+    bays = 1 if pickup else 2*(step+1)
+    layers = step+1 if pickup else 5
+    columns = 3 if pickup else 5
+    dx,dy = (.244,.388) if pickup else (.388,.244)
+    slab = .378
+    lift = .045
+    top = lift+layers*.254*slab
+    edge = columns*dx/2
+    width = edge+.054
+    for i in range(bays):
+        mid = (i-(bays-1)/2)*1.344
+        rnd = random.Random(seed+i)
+        for layer in range(layers):
+            for row in range(5):
+                for col in range(columns):
+                    # Only the perimeter and the upper course are visible.
+                    if layer<layers-1 and row not in (0,4) and col not in (0,columns-1):
+                        continue
+                    x=(col-(columns-1)/2)*dx
+                    y=mid+(row-2)*dy
+                    z=lift+layer*.254*slab
+                    turn=math.pi*.5 if pickup else 0.
+                    rotate=Euler((0,0,turn+rnd.uniform(-.009,.009))).to_matrix()
+                    for face,colour in solid_biofuel(rnd):
+                        if layer<layers-1 and min(p[2] for p in face)>=.254:
+                            continue
+                        b.face([rotate @ Vector(p)*slab+Vector((x,y,z)) for p in face],colour)
+        # Bearers beneath the pressed fuel and steel-blue bands with ratchet buckles.
+        for off in ((-dy*2,0,dy*2) if pickup else (-dy,dy)):
+            centre=mid+off
+            y=(centre-.033,centre+.033)
+            strap=kit.lin((42,66,77))
+            b.box((-width,width),(centre-.059,centre+.059),(0,lift),kit.lin((115,76,42)))
+            b.box((-edge,edge),y,(top+.001,top+.012),strap)
+            for side in (-1,1):
+                x=side*(edge-.004)
+                b.box((x-.006,x+.006),y,(lift,top+.012),strap)
+                b.box((x-.022,x+.022),(centre-.045,centre+.045),(.04,.063),kit.lin((93,109,115)))
+            b.box((edge-.18,edge-.091),(centre-.045,centre+.045),(top+.012,top+.028),kit.lin((154,168,168)))
+            b.box((edge-.167,edge-.098),y,(top+.028,top+.04),kit.lin((190,103,35)))
+    return b.finish('solid_biofuel_%s_%d'%(vehicle,25*(step+1)),1.)
+
+
+def perished_food(rnd, item=None):
+    """Spoiled tomato, mouldy slice or blackened banana with the poster colours."""
+    kind = item if item else rnd.choice(('tomato','tomato','bread','bread','banana'))
+    if kind=='bread':
+        outline=[(-.41,-.44),(.37,-.44),(.43,-.4),(.43,.246),(.49,.328),
+                 (.41,.489),(.185,.534),(-.014,.49),(-.247,.53),(-.433,.46),
+                 (-.49,.347),(-.44,.213),(-.44,-.41)]
+        yield from plate(outline,.156,(151,83,39),(99,49,22))
+        yield [(x*.88,y*.88,.159) for x,y in outline],kit.lin((215,176,119))
+        for u,v,r in [(-.124,.19,.194),(.15,-.13,.142),(-.16,-.16,.051)]:
+            angles=[j*math.tau/10 for j in range(10)]
+            for s,z,c in [(1,.163,(235,221,186)),(.78,.167,(96,125,75))]:
+                yield [(u+r*s*math.cos(a),v+r*s*(1+.21*math.cos(5*a))*math.sin(a),z)
+                       for a in angles], kit.lin(c)
+    elif kind=='tomato':
+        last=None
+        n=32 if item else 9
+        profile=[(0,.236),(.185,.447),(.426,.463),(.667,.378),(.752,.134)]
+        if item:
+            profile=[(0,.17),(.024,.272),(.092,.378),(.206,.438),(.34,.475),
+                     (.451,.474),(.59,.438),(.684,.367),(.743,.248),(.758,.132),(.713,.06)]
+        red=rnd.choice(((151,50,32),(167,60,33),(137,62,36)))
+        for z,w in profile:
+            ring=[]
+            for i in range(n):
+                a=i*math.tau/n+.128*math.sin(12*z)
+                r=w*(1+.039*math.cos(5*a+z))
+                ring.append((r*math.cos(a),r*math.sin(a),z))
+            if not last:
+                yield ring[::-1],kit.lin((100,46,26))
+            else:
+                for j in range(n):
+                    base=(101,74,31) if j<n//3 else red
+                    yield [last[j-1],last[j],ring[j],ring[j-1]], kit.lin(base)
+            last=ring
+        yield last,kit.lin((106,109,35))
+        for i in range(5):
+            a=i*math.tau/5
+            yield [(-.062*math.sin(a),.062*math.cos(a),.771),
+                   (.063*math.sin(a),-.063*math.cos(a),.771),
+                   (.262*math.cos(a),.262*math.sin(a),.744)],kit.lin((87,98,32))
+    else:
+        last=None
+        for i in range(8):
+            t=i/7
+            r=.034+.084*math.sin(t*math.pi)**.62
+            ring=[(t-.5,.28*(2*t-1)**2+r*math.cos(a),.121+r*math.sin(a))
+                  for a in [j*math.tau/7 for j in range(7)]]
+            if last is None:
+                yield ring[::-1],kit.lin((55,31,25))
+            else:
+                for j in range(7):
+                    c=(213,147,53) if j==2 and 1<i<7 else (92,48,30) if j<5 else (57,30,24)
+                    yield [last[j-1],last[j],ring[j],ring[j-1]],kit.lin(c)
+            last=ring
+        yield last,kit.lin((55,31,25))
+
+
+def food_scraps(rnd):
+    b=kit.Builder()
+    b.wound=True
+    b.sharp_deg=56
+    for item,scale,offset,rotation in [
+        ('bread',.208,(.071,.054,0),(0,0,-.33)),
+        ('tomato',.164,(-.129,.019,0),(0,0,.37)),
+        ('bread',.185,(.085,.068,.034),(.016,.018,.187)),
+        ('tomato',.099,(.094,.109,.066),(0,0,.64)),
+        ('banana',.276,(-.011,-.143,0),(0,0,-.202))]:
+        turn=Euler(rotation).to_matrix()
+        for face,colour in perished_food(rnd,item):
+            b.face([turn @ Vector(p)*scale+Vector(offset) for p in face],colour)
+    return b.finish('loose_perished_food',1.)
+
+
 def agricultural_waste(rnd):
     pick = rnd.random()
     if pick<.24:
@@ -486,7 +609,7 @@ def forestry_waste(rnd):
 
 
 LOOSE_GOODS = {
-    'solid_biofuel': (solid_biofuel, 971, 1.76, .61, ((79,47,22),(112,67,31),(136,84,36),(104,57,29))),
+    'perished_food': (perished_food, 1812, 1.21, .822, ((112,68,35),(95,75,35),(127,84,38),(129,61,32))),
     'agricultural_waste': (agricultural_waste, 993, 1.5, 1.14, ((118,93,40),(147,118,50),(158,133,61),(135,116,54))),
     'forestry_waste': (forestry_waste, 1012, 1.45, 1., ((75,43,25),(115,59,35),(146,84,40),(92,54,28))),
     'lignin': (None, 1063, 0., 1.13, ((57,24,15),(75,32,22),(137,62,33),(171,89,53))),
@@ -541,8 +664,8 @@ def scatter(make_piece):
 def ground_heap(good, seed, make_piece, tones):
     """One compact pile for a hand, cart slot or ground stack."""
     rnd = random.Random(seed)
-    if good=='solid_biofuel':
-        return biofuel_stack(rnd)
+    if good=='perished_food':
+        return food_scraps(rnd)
     b = kit.Builder()
     b.wound = True
     b.sharp_deg = 76 if good=='starch_roots' else 1
@@ -582,20 +705,27 @@ def ground_heap(good, seed, make_piece, tones):
 
 
 def build(good, out):
-    make_piece, seed, size, density, tones = MATERIALS[good]
+    if good=='solid_biofuel':
+        seed = 971
+    else:
+        make_piece, seed, size, density, tones = MATERIALS[good]
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    if good in ('sand','clay','dirt','starch_roots','lignin','solid_biofuel','forestry_waste','agricultural_waste'):
+    if good in ('sand','clay','dirt','starch_roots','lignin','solid_biofuel','perished_food','forestry_waste','agricultural_waste'):
         kit.game_material().node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .91
-    if good in LOOSE_GOODS:
-        prop = ground_heap(good,seed,make_piece,tones)
+    if good in LOOSE_GOODS or good=='solid_biofuel':
+        prop = biofuel_stack(random.Random(seed)) if good=='solid_biofuel' else ground_heap(good,seed,make_piece,tones)
         carrier.export(prop,out)
         prop.hide_set(True)
         prop.hide_render = True
     for vehicle in ('pickup','lorry'):
         for step in range(4):
-            obj = carrier.load(vehicle, step, good=good, seed=seed, fragment=scatter(make_piece) if make_piece else None,
-                               fine_surface=FINE_SURFACES.get(good),
-                               size_scale=size, density=density, tones=tones)
+            if good=='solid_biofuel':
+                obj = biofuel_freight(vehicle,step,seed)
+            else:
+                obj = carrier.load(vehicle, step, good=good, seed=seed,
+                                   fragment=scatter(make_piece) if make_piece else None,
+                                   fine_surface=FINE_SURFACES.get(good), size_scale=size,
+                                   density=density, tones=tones)
             carrier.export(obj, out)
             obj.hide_render = vehicle != 'lorry' or step != 3
             obj.hide_set(obj.hide_render)
