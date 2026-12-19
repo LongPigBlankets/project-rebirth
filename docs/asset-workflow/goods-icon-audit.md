@@ -49,6 +49,14 @@ These GLBs use no additional texture maps. The [pickup](../../scripts/pickup_vie
 
 The freight crate, catalogue validation, truck build time, goods accounting, goods migration and installed icon render tests passed. This is a builder review pending owner feedback.
 
+## Construction Equipment
+
+The [Blender builder](../../tools/goods_icons/goods/earthmoving.py) follows the [saved mockup](../../art_source/goods_icons/ai/construction_equipment.png). The inventory view groups a red breaker, a counterweighted tower crane with an open hook and a crawler dozer with a curved blade. Only the dozer appears as the stationary world unit. It has no work cycle, operator, new ports or changes to transport rules.
+
+The builder reviewed the installed icon at 60 px and checked both front quarters and the rear of the parked dozer in Godot. The [world mesh](../../assets/goods/props/loose_construction_equipment.glb) measures 4.80 m long, 3.79 m wide and 3.05 m high. The pivot is at ground level. The track shoes, cab fittings and blade increased the mesh from 3,000 to 8,500 triangles on one vertex-coloured surface with no textures. Frame time with multiple units has not been measured.
+
+All seven structural mesh checks and the icon margin check passed. The freight crate, installed icon render and catalogue validation suites passed. The revision is ready for owner review.
+
 ## Blender coverage
 
 The [Blender kit](../../art_source/goods_icons/kit) contains a 2048 px export and icon metrics for all 271 active goods. The [hardware builder](../../tools/goods_icons/goods/hardware.py) uses the [loose models](../../art_source/goods_icons/kit/loose) to compose separate inventory views for Fastener, Frame, Insulator, Moving Parts, Sheet, Tool, Vessel and Wire. The ground models, load layouts and transport rules are unchanged.

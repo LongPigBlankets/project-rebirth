@@ -1,10 +1,16 @@
 {
-  "revision": "construction_equipment_v2",
-  "objects": 66,
+  "revision": "construction_equipment_v3",
+  "objects": 339,
   "structural_hosts": [
-    "engine"
+    "chassis",
+    "glazed cab",
+    "track housing",
+    "curved mouldboard",
+    "mast chord",
+    "jib chord",
+    "hammer casting"
   ],
-  "topology": "Crawler dozer and lattice tower crane",
+  "topology": "Tracked dozer with rolled blade, lattice tower crane and pneumatic breaker",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -23,12 +29,15 @@
     "version": 1,
     "dot_radius_fraction": 0.0031,
     "spacing_fraction": 0.013,
-    "strength": 0.44,
+    "strength": 0.21,
     "groups": [
       {
         "name": "shadowed_faces",
         "labels": [
-          1
+          1,
+          3,
+          4,
+          11
         ],
         "thresholds": [
           0.65,
@@ -52,27 +61,63 @@
   "standard": "rebirth_goods_v11",
   "view": "construction_equipment",
   "camera_degrees": [
-    71.00000083739013,
+    86.99999900590097,
     0.0,
-    51.999999170302104
+    0.0
   ],
   "validation": [
-    "bbox world 1.25 x 2.91 x 2.02"
+    "bbox world 4.42 x 9.35 x 3.96"
   ],
   "mesh_checks": {
-    "engine": {
+    "chassis": {
       "vertices": 96,
       "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "glazed cab": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "track housing": {
+      "vertices": 132,
+      "faces": 68,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "curved mouldboard": {
+      "vertices": 28,
+      "faces": 26,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "mast chord": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "jib chord": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "hammer casting": {
+      "vertices": 56,
+      "faces": 50,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 3.069,
+    "span": 4.953,
     "target": [
-      -0.049,
-      0.254,
-      0.918
+      -0.066,
+      0.825,
+      2.064
     ]
   }
 }

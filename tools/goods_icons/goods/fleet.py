@@ -6,7 +6,7 @@ def fleet_cab(e,x,y,z,w,d,h,paint):
     before=set(e.k.col.objects)
     e.block('cab',(x,y,z+h*.5),(w,d,h),paint,1,.063)
     glass='slate'
-    if not e.small and e.good in ('truck','pickup_truck','military_vehicles','agricultural_equipment','construction_equipment','locomotive'):
+    if not e.small and e.good in ('truck','pickup_truck','military_vehicles','agricultural_equipment','locomotive'):
         supply_paint(e,'windscreen','10212d','223745','446070')
         glass='windscreen'
     e.block('windows',(x,y,z+.564*h),(w+.013,d+.016,.643*h),glass,2,.046)
@@ -56,29 +56,6 @@ def build_agricultural_equipment():
         e.rod((0,1.179,.621),(0,1.512,.989),.067,'husk',10)
         for s in (-1,1): road_wheel(e,.296*s,1.223,.175,11)
     return e.done('Green tractor with treaded wheels and yellow attachment')
-
-
-def build_construction_equipment():
-    e=MarketGoods('construction_equipment',19,52)
-    e.block('engine',(0,0,.426),(.661,1.109,.337),'golden',3,.049)
-    fleet_cab(e,0,.164,.532,.639,.578,.522,'golden')
-    for s in [-1,1]:
-        e.block('track',(.39*s,0,.189),(.261,1.268,.346),'char',4,.127)
-        for j in range(5): e.pin('idler',(.523*s,(j-2)*.219,.18),.106,.026,'slate',5,'X')
-        e.rod((.396*s,-.316,.289),(.396*s,-.86,.346),.046,'amber',6)
-    e.block('blade',(0,-.895,.236),(1.249,.124,.434),'husk',7,.026)
-    e.block('edge',(0,-.973,.047),(1.251,.132,.083),'slate',8,.008)
-    if not e.small:
-        for y in [.946,1.073]: e.rod((0,y,0),(0,y,2.009),.028,'husk',9)
-        for j in range(11):
-            e.rod((0,.946,j*.172),(0,1.073,(j+1)*.172),.011,'amber',9)
-        for z in [1.781,1.914]:
-            e.rod((0,-.283,z),(0,1.873,z),.026,'golden',10)
-        for j in range(12): e.rod((0,-.283+.176*j,1.781),(0,-.107+.176*j,1.914),.017,'husk',10)
-        e.block('weight',(0,1.722,1.769),(.263,.288,.251),'slate',11,.028)
-        e.rod((0,-.129,1.774),(0,-.129,1.367),.008,'char',12)
-        e.ring('hook',(0,-.129,1.316),(1,0,0),.042,.067,.032,'amber',12)
-    return e.done('Crawler dozer and lattice tower crane')
 
 
 def road_body(e,paint,truck=False,car=False):
