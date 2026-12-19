@@ -176,7 +176,7 @@ static func assign_delivery(world,cart: Dictionary,s: SettlerData) -> bool:
 	if cart.is_empty() or cart.get("broken",false): return false
 	if not Definitions.can_transport(s.carried_good,"cart"): return false
 	# A stranded truck can always receive one unit directly into its tank.
-	var refuel := not hand_pushed(cart) and s.carried_good=="fuels" and DataSchema.number(cart.get("fuel_metres"))<=0.0001
+	var refuel := not hand_pushed(cart) and s.carried_good=="diesel" and s.carried_grade==2 and DataSchema.number(cart.get("fuel_metres"))<=0.0001
 	if not refuel and room_for(cart,s.carried_good)==0: return false
 	if s.carried_amount<=0 or not world.assign(s,"DeliverCart"): return false
 	s.delivery_cart_id=int(cart.id)
@@ -191,19 +191,19 @@ static func driving_budget(world,s: SettlerData,wanted: float) -> float:
 		var near_supply: bool=s.position.distance_to(Definitions.tile_center(world.depot))<=5
 		for b in world.buildings:
 			if b.kind in ["storage","workshop","advanced_workshop"] and world.usable_building(b) and s.position.distance_to(Definitions.tile_center(b.entrance_tile()))<=5: near_supply=true
-		if int(cart.cargo.get("fuels",0))>0:
-			cart.cargo.fuels-=1
-			if cart.cargo.fuels==0: cart.cargo.erase("fuels")
+		if int(cart.cargo.get("diesel@2",0))>0:
+			cart.cargo["diesel@2"]-=1
+			if cart.cargo["diesel@2"]==0: cart.cargo.erase("diesel@2")
 			remaining=1000.0
-		elif near_supply and DataSchema.number(world.stock.get("fuels"))>=1:
-			world.stock.fuels-=1
+		elif near_supply and DataSchema.number(world.stock.get("diesel@2"))>=1:
+			world.stock["diesel@2"]-=1
 			remaining=1000.0
 		else:
-			s.activity="Out of fuel — deliver Fuels to cart"
+			s.activity="Out of fuel — deliver Diesel G2 to cart"
 			s.working=false
 			return 0.0
 		cart.fuel_metres=remaining
-		world.GoodsAccounting.record(world,"fuels",0,1)
+		world.GoodsAccounting.record(world,"diesel",0,1,2)
 	return minf(wanted,remaining)
 
 static func record_travel(world,s: SettlerData,distance: float) -> void:
@@ -236,10 +236,10 @@ static func tick(world) -> void:
 		if s.position.distance_to(position(target))>=1.5:
 			if s.path.is_empty(): world.command_move(s,Definitions.world_tile(position(target)),false)
 			continue
-		if not hand_pushed(target) and s.carried_good=="fuels" and s.carried_amount>0 and DataSchema.number(target.get("fuel_metres"))<=0.0001:
+		if not hand_pushed(target) and s.carried_good=="diesel" and s.carried_grade==2 and s.carried_amount>0 and DataSchema.number(target.get("fuel_metres"))<=0.0001:
 			s.carried_amount-=1
 			target.fuel_metres=1000.0
-			world.GoodsAccounting.record(world,"fuels",0,1)
+			world.GoodsAccounting.record(world,"diesel",0,1,2)
 		deposit(world,s,{"cart":int(target.id)})
 		world.assign(s,"Idle")
 		s.manual_wait=true
@@ -262,7 +262,7 @@ static func tick(world) -> void:
 			s.working=not s.path.is_empty()
 			s.activity=(("Pushing " if s.pushing else "Driving ") if s.working else "Waiting with ")+display_name(cart)
 			if not s.pushing and not s.path.is_empty() and driving_budget(world,s,0)<=0 and DataSchema.number(cart.get("fuel_metres"))<=0.0001:
-				s.activity="Out of fuel — deliver Fuels to cart"
+				s.activity="Out of fuel — deliver Diesel G2 to cart"
 				s.working=false
 			if cart.mode=="substation":
 				var bay:Vector2i=world.Frontier.Station.dock(world.frontier.station)

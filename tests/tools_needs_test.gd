@@ -43,7 +43,7 @@ func _init() -> void:
 	expect(s.job=="wood" and s.need_task.is_empty() and w.stock.berries==49 and s.food_seconds==86400,"Meal consumes exactly one unit and restores assignment")
 	w.needs_enabled=false
 	w.research.record("tools_produced",5)
-	w.stock.basic_tools=1
+	w.stock.tool=1
 	w._add_resource("scrap",Vector2i(55,53),3)
 	w.rebuild_navigation()
 	expect(w.assign_resource(s,0) and s.need_task=="tool","Mining assignment first fetches a Basic Tool")
@@ -53,7 +53,7 @@ func _init() -> void:
 	s.position=Definitions.tile_center(s.need_target)
 	s.path.clear()
 	Needs.service(w,s)
-	expect(s.basic_tool and w.stock.basic_tools==0 and s.job=="scrap" and s.preferred_resource_id==0,"Tool equipped once and exact deposit assignment restored")
+	expect(s.basic_tool and w.stock.tool==0 and s.job=="scrap" and s.preferred_resource_id==0,"Tool equipped once and exact deposit assignment restored")
 	w=WorldState.new()
 	w.needs_enabled=false
 	var b:=w.place_building("workshop",Vector2i(10,10),0,true)
@@ -71,19 +71,24 @@ func _init() -> void:
 	for run in range(5):
 		b.progress=Definitions.WORK_CYCLE_SECONDS-Definitions.TICK
 		w._production_tick(b)
-	expect(w.stock.basic_tools==5 and w.stock.broken_tools==0,"Five repairs consume 15 broken tools and make 5 tools")
+	expect(w.stock.tool==5 and w.stock.broken_tools==0,"Five repairs consume 15 broken tools and make 5 tools")
 	expect(w.research.unlocked("digging_mining") and w.can_recover("broken_glass"),"Producing five tools unlocks both recovery jobs")
 	var kiln:=w.place_building("kiln",Vector2i(20,20),0,true)
 	expect(not w.set_recipe(kiln,"melt_glass"),"Glass recipe locked before milestone")
+	expect(not w.set_recipe(b,"sort_glass"),"Sorting locked before glass research")
 	w.research.record("broken_glass",20)
+	expect(w.set_recipe(b,"sort_glass"),"Glass research unlocks sorting at the workshop")
+	w.stock.broken_glass=3
+	b.progress=Definitions.WORK_CYCLE_SECONDS-Definitions.TICK
+	w._production_tick(b)
+	expect(w.stock.glass==1 and w.stock.broken_glass==0,"Workshop sorts three broken glass into one cullet")
 	expect(w.set_recipe(kiln,"melt_glass"),"Gathering twenty shards unlocks glass")
 	w.assign(s,"Work",kiln.id)
 	s.position=Definitions.tile_center(kiln.work_tiles()[0])
 	s.path.clear()
-	w.stock.broken_glass=3
 	kiln.progress=Definitions.WORK_CYCLE_SECONDS-Definitions.TICK
 	w._production_tick(kiln)
-	expect(w.stock.glass==1 and w.stock.broken_glass==0,"Kiln melts glass at 3:1")
+	expect(w.stock.glass==0 and w.stock.window_glazing==1,"Kiln melts cullet and shapes one glazing unit")
 	var elapsed_kiln:=w.research.progress("kiln_seconds")
 	w._production_tick(kiln)
 	expect(w.research.progress("kiln_seconds")==elapsed_kiln,"Input-starved kiln adds no research time")
@@ -103,7 +108,7 @@ func _init() -> void:
 		w.set_recipe(b,id)
 		b.progress=Definitions.WORK_CYCLE_SECONDS-Definitions.TICK
 		w._production_tick(b)
-	expect(w.stock.basic_tools==5 and w.stock["basic_tools@2"]==1 and w.stock["iron@2"]==0 and w.stock.iron==1,"Forgeable iron and wood create Tools G2 and leave G1 iron intact")
+	expect(w.stock.tool==5 and w.stock["tool@2"]==1 and w.stock["iron@2"]==0 and w.stock.iron==1,"Forgeable iron and wood create Tools G2 and leave G1 iron intact")
 	expect(w.stock.bottled_water==1 and w.stock.bottles==0,"Workshop produces bottle then bottled water")
 	w.needs_enabled=true
 	s.sleep_seconds=0

@@ -1,6 +1,6 @@
 {
-  "revision": "catalyst_platinum_v1",
-  "objects": 9,
+  "revision": "catalyst_platinum_v2",
+  "objects": 22,
   "structural_hosts": [
     "rod"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -62,8 +62,8 @@
   ],
   "mesh_checks": {
     "rod": {
-      "vertices": 16,
-      "faces": 10,
+      "vertices": 24,
+      "faces": 14,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
@@ -72,8 +72,8 @@
     "span": 2.186,
     "target": [
       0.11,
-      0.126,
-      0.845
+      0.148,
+      0.84
     ]
   }
 }

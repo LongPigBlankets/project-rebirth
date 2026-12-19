@@ -669,7 +669,7 @@ func test_round_trips(id: int, kind: String) -> void:
 	w.next_id+=1
 	driver.position=Definitions.tile_center(start)
 	w.settlers.append(driver)
-	w.stock.fuels=25
+	w.stock["diesel@2"]=25
 	var expected:=w.stock.duplicate()
 	for group in site.stock.values():
 		for good in group: expected[good]+=group[good]

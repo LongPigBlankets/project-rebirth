@@ -57,7 +57,7 @@ func test_round_trips(kind: String) -> void:
 	w.next_id+=1
 	driver.position=Definitions.tile_center(start)
 	w.settlers.append(driver)
-	w.stock.fuels=25
+	w.stock["diesel@2"]=25
 	var before:=w.stock.duplicate()
 	expect(w.Carts.assign_driver(w,cart,driver),"Assign driver")
 	w.Carts.tick(w)
@@ -148,7 +148,7 @@ func run() -> void:
 	expect(not w.frontier.ruin_recovered and not w.recipe_unlocked("inspect_engine"),"Garage separate")
 	var storage:=w.place_building("storage",Mill.AREA.position+Vector2i(3,11),0,true)
 	expect(storage!=null,"Accessible storage near the lane")
-	w.stock.fuels=25
+	w.stock["diesel@2"]=25
 	var driver:=w.settlers[0]
 	var cart:=w.Carts.create(w,Factory.dock(Mill.SITE,{"vehicle_kind":"lorry"})+Vector2i.DOWN*4,"lorry")
 	driver.position=w.Carts.position(cart)

@@ -21,7 +21,7 @@ const DOORS := {
 }
 const STOCK := {
 	"press_hall":{"durable_alloy":1600,"steel":1700,"hydraulic_equipment":40,"motor":40,"compressor":20,"moving_parts":600},
-	"conveyor_hall":{"lightweight_alloy":1400,"flexible_alloy":700,"steel_parts":600,"motor":60,"fastener":640},
+	"conveyor_hall":{"lightweight_alloy":1400,"flexible_alloy":700,"steel":600,"motor":60,"fastener":640},
 	"electrical_stores":{"wire":2500,"conductive_alloy":800,"electrical_components":550,"printed_circuit_board":130,"transformer":20},
 	"engine_shop":{"engine":60,"motor":40,"compressor":20,"high_temperature_alloy":600,"moving_parts":780},
 	"crane_and_workshop":{"wire":500,"electrical_components":250,"battery":100,"tool":100,"hydraulic_equipment":30,"motor":12,"engine":4,"compressor":4},

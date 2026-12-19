@@ -1,5 +1,5 @@
 {
-  "revision": "drill_v1",
+  "revision": "drill_v2",
   "objects": 44,
   "structural_hosts": [
     "shank"
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",

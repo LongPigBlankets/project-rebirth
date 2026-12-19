@@ -1,6 +1,6 @@
 {
-  "revision": "hot_cast_steel_v1",
-  "objects": 6,
+  "revision": "hot_cast_steel_v2",
+  "objects": 9,
   "structural_hosts": [
     "mould"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -57,7 +57,7 @@
     24.000000667860846
   ],
   "validation": [
-    "bbox world 1.11 x 0.59 x 0.86"
+    "bbox world 1.11 x 0.60 x 0.86"
   ],
   "mesh_checks": {
     "mould": {
@@ -70,9 +70,9 @@
   "frame": {
     "span": 1.374,
     "target": [
-      0.03,
-      -0.067,
-      0.38
+      0.032,
+      -0.073,
+      0.383
     ]
   }
 }

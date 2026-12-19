@@ -1,6 +1,6 @@
 {
-  "revision": "military_vehicles_v1",
-  "objects": 85,
+  "revision": "military_vehicles_v2",
+  "objects": 118,
   "structural_hosts": [
     "tyre"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -70,9 +70,9 @@
   "frame": {
     "span": 3.074,
     "target": [
-      -0.256,
-      -0.204,
-      0.564
+      -0.221,
+      -0.232,
+      0.578
     ]
   }
 }

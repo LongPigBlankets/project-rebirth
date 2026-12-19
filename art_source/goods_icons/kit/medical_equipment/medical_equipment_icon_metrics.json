@@ -1,6 +1,6 @@
 {
-  "revision": "medical_equipment_v1",
-  "objects": 18,
+  "revision": "medical_equipment_v2",
+  "objects": 28,
   "structural_hosts": [
     "caster"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -57,7 +57,7 @@
     18.999999959540737
   ],
   "validation": [
-    "bbox world 0.97 x 0.73 x 1.25"
+    "bbox world 0.98 x 0.73 x 1.25"
   ],
   "mesh_checks": {
     "caster": {
@@ -70,9 +70,9 @@
   "frame": {
     "span": 1.542,
     "target": [
-      -0.013,
-      -0.085,
-      0.641
+      -0.004,
+      -0.112,
+      0.65
     ]
   }
 }

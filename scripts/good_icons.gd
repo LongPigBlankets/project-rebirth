@@ -113,7 +113,7 @@ static func icon(good: String) -> Texture2D:
 		cache[good]=drawn
 		return drawn
 	var shape: String='<path fill="#a4aca5" d="M5 14L17 7L29 13V25L16 30L5 24Z"/><path fill="#747f78" d="M16 20L29 13V25L16 30Z"/>'
-	var colors: Dictionary={"concrete":"#96958a","medicine":"#d8e4d1","hematite":"#9b5141","coal":"#4d514f","clay":"#bf9869","scrap":"#ad7861","iron":"#a6b1b4","steel":"#99afc4","iron_parts":"#a6b1b4","steel_parts":"#99afc4","charcoal":"#353d38","molten_steel":"#ffaf68","hot_cast_steel":"#cf7756","waste_metal":"#70685f","glass":"#a7d4ce","broken_glass":"#87bfcc","brick":"#b27155","parts":"#879eaa","dirt":"#846749","molten_hematite":"#f3a459","fuels":"#be914e","hides":"#ae9476","car_engine":"#949fab","engine_knowledge":"#b7b994","motorised_cart":"#a69a6f"}
+	var colors: Dictionary={"concrete_block":"#96958a","medicine":"#d8e4d1","hematite":"#9b5141","coal":"#4d514f","clay":"#bf9869","scrap":"#ad7861","iron":"#a6b1b4","steel":"#99afc4","charcoal":"#353d38","molten_steel":"#ffaf68","hot_cast_steel":"#cf7756","waste_metal":"#70685f","glass":"#a7d4ce","broken_glass":"#87bfcc","brick":"#b27155","moving_parts":"#879eaa","dirt":"#846749","molten_hematite":"#f3a459","diesel":"#be914e","hides":"#ae9476","engine":"#949fab","engine_knowledge":"#b7b994","motorised_cart":"#a69a6f"}
 	if colors.has(good):
 		shape='<path fill="%s" d="M3 21L8 10L15 7L20 15L28 13L31 25L20 29L13 24L5 28Z"/><path fill="#242c30" opacity=".35" d="M15 7L20 15L15 23L8 10ZM20 29L24 20L31 25Z"/>'%colors[good]
 	if good=="mechanical_power":
@@ -132,9 +132,9 @@ static func icon(good: String) -> Texture2D:
 		shape='<path fill="#8c6040" d="M6 9H27L25 29H8Z"/><ellipse fill="#54c6d3" cx="16.5" cy="9" rx="10.5" ry="5"/><path stroke="#bd9568" fill="none" stroke-width="2" d="M6 17H26M8 24H25"/>'
 	elif good in ["bottles","bottled_water"]:
 		shape='<path fill="%s" stroke="#b9dcd1" stroke-width="2" d="M13 3H20V10L24 15V28H9V15L13 10Z"/>'%('#47b9ce' if good=="bottled_water" else '#6c958b')
-	elif good in ["basic_tools","broken_tools"]:
-		shape='<path stroke="#b1946a" stroke-width="5" d="M9 28L23 8"/><path stroke="%s" stroke-width="7" d="M15 6L29 16"/>'%('#bcc6c9' if good=="basic_tools" else '#a36f51')
-	elif good in ["iron","steel","iron_parts","steel_parts","brick","scrap","glass","waste_metal"]:
+	elif good in ["tool","broken_tools"]:
+		shape='<path stroke="#b1946a" stroke-width="5" d="M9 28L23 8"/><path stroke="%s" stroke-width="7" d="M15 6L29 16"/>'%('#bcc6c9' if good=="tool" else '#a36f51')
+	elif good in ["iron","steel","brick","scrap","glass","waste_metal"]:
 		shape='<path fill="%s" d="M3 17L12 11L29 13L31 23L20 29L3 26Z"/><path fill="#203035" opacity=".3" d="M3 17L20 20L31 13V23L20 29L3 26Z"/>'%colors[good]
 	elif good=="copper_plates":
 		shape='<path fill="#875234" d="M3 23L15 17L31 21V24L18 31L3 27Z"/><path fill="#b87b51" d="M3 17L15 11L31 15V18L18 25L3 21Z"/><path fill="#d09b72" d="M3 11L15 5L31 9V12L18 19L3 15Z"/>'
@@ -144,13 +144,13 @@ static func icon(good: String) -> Texture2D:
 		shape='<path stroke="#998366" stroke-width="4" fill="none" d="M8 3Q31 16 8 29"/><path stroke="#d0c5ab" stroke-width="1" d="M8 3V29"/><path stroke="#b2c1b9" stroke-width="3" d="M3 16H29"/>'
 	elif good in ["blunt_weapons","weapons","broken_weapons"]:
 		shape='<path stroke="#876347" stroke-width="5" d="M6 28L27 6M6 6L27 28"/><path stroke="%s" stroke-width="7" d="M13 21L27 6M13 13L27 28"/>'%("#a7b8c7" if good=="weapons" else "#98684b")
-	elif good=="car_engine":
+	elif good=="engine":
 		shape='<path fill="#929da5" d="M7 10H24V14H30V27H5V15H7Z"/><path stroke="#3d5056" stroke-width="3" d="M10 18H24M10 23H24"/><path fill="#bec9c7" d="M9 6H14V11H9ZM18 6H23V11H18Z"/>'
 	elif good=="motorised_cart":
 		shape='<path fill="#ad9670" d="M5 9H24V22H5Z"/><path stroke="#afb8ac" stroke-width="3" fill="none" d="M24 22H29V13"/><circle fill="#4b5351" cx="9" cy="25" r="5"/><circle fill="#4b5351" cx="25" cy="25" r="5"/>'
-	elif good=="fuels":
+	elif good=="diesel":
 		shape='<path fill="#b89750" d="M7 8H24V28H7Z"/><path stroke="#e1c47f" fill="none" stroke-width="3" d="M10 8V4H20V8M11 14L20 24M20 14L11 24"/>'
-	elif good in ["berries","mushrooms","fish","wild_game","cooked_mushrooms","cooked_fish","cooked_meat"]:
+	elif good in ["berries","mushrooms","fish","meat","cooked_mushrooms","cooked_fish","cooked_meat"]:
 		var color: String="#9d5946" if good.begins_with("cooked_") else ("#ceba98" if good=="mushrooms" else "#c95659")
 		shape=''
 		for p in [Vector2(8,24),Vector2(17,24),Vector2(26,24),Vector2(12,15),Vector2(22,15)]:

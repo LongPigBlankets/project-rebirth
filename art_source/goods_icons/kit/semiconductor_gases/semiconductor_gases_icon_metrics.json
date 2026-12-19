@@ -1,6 +1,6 @@
 {
-  "revision": "semiconductor_gases_v1",
-  "objects": 27,
+  "revision": "semiconductor_gases_v2",
+  "objects": 33,
   "structural_hosts": [
     "oval"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -57,7 +57,7 @@
     25.999999585151052
   ],
   "validation": [
-    "bbox world 1.07 x 0.39 x 1.08"
+    "bbox world 1.08 x 0.40 x 1.08"
   ],
   "mesh_checks": {
     "oval": {
@@ -70,9 +70,9 @@
   "frame": {
     "span": 1.348,
     "target": [
-      0.039,
-      -0.081,
-      0.557
+      0.031,
+      -0.064,
+      0.551
     ]
   }
 }

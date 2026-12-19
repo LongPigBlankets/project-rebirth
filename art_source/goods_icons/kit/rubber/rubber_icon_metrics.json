@@ -1,10 +1,10 @@
 {
-  "revision": "rubber_v1",
+  "revision": "rubber_v2",
   "objects": 25,
   "structural_hosts": [
-    "sheet"
+    "folded sheet"
   ],
-  "topology": "Folded rubber sheets, boots and raw gum",
+  "topology": "Soft folded rubber sheet, pair of boots and block of gum",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -21,14 +21,16 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
         "labels": [
-          1
+          1,
+          5,
+          7
         ],
         "thresholds": [
           0.65,
@@ -52,27 +54,27 @@
   "standard": "rebirth_goods_v11",
   "view": "rubber",
   "camera_degrees": [
-    67.00000300280972,
+    68.99999850500534,
     0.0,
-    30.99999858592387
+    48.9999990868195
   ],
   "validation": [
-    "bbox world 1.42 x 1.11 x 0.50"
+    "bbox world 1.57 x 1.12 x 0.90"
   ],
   "mesh_checks": {
-    "sheet": {
-      "vertices": 96,
-      "faces": 98,
+    "folded sheet": {
+      "vertices": 3550,
+      "faces": 3502,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.309,
+    "span": 1.536,
     "target": [
-      -0.393,
-      0.567,
-      0.078
+      -0.179,
+      0.222,
+      0.44
     ]
   }
 }

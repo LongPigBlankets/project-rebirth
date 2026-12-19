@@ -35,11 +35,12 @@
     "category": "mass",
     "display_unit": "kg",
     "id": "glass",
-    "name": "Glass",
+    "name": "Glass Cullet",
     "unit": "kg",
     "tags": [
       "haulable"
-    ]
+    ],
+    "transport_class": "bulk"
   },
   {
     "category": "mass",
@@ -67,15 +68,6 @@
     "display_unit": "piece",
     "id": "broken_tools",
     "name": "Broken Tools",
-    "tags": [
-      "haulable"
-    ]
-  },
-  {
-    "category": "count",
-    "display_unit": "piece",
-    "id": "basic_tools",
-    "name": "Tools",
     "tags": [
       "haulable"
     ]
@@ -133,16 +125,6 @@
   {
     "category": "mass",
     "display_unit": "kg",
-    "id": "wild_game",
-    "name": "Wild Game",
-    "tags": [
-      "raw_food"
-    ],
-    "unit": "kg"
-  },
-  {
-    "category": "mass",
-    "display_unit": "kg",
     "id": "cooked_mushrooms",
     "name": "Cooked Mushrooms",
     "tags": [
@@ -187,12 +169,6 @@
     "tags": [
       "haulable"
     ]
-  },
-  {
-    "category": "count",
-    "display_unit": "piece",
-    "id": "parts",
-    "name": "Parts"
   },
   {
     "category": "volume",
@@ -240,19 +216,6 @@
   {
     "category": "count",
     "display_unit": "piece",
-    "id": "car_engine",
-    "name": "Car Engine"
-  },
-  {
-    "category": "mass",
-    "display_unit": "kg",
-    "id": "fuels",
-    "name": "Fuels",
-    "unit": "kg"
-  },
-  {
-    "category": "count",
-    "display_unit": "piece",
     "id": "wheelbarrow",
     "name": "Wheelbarrow"
   },
@@ -280,24 +243,6 @@
     "id": "steel",
     "name": "Steel",
     "category": "mass",
-    "tags": [
-      "haulable"
-    ],
-    "transport_class": "palletized"
-  },
-  {
-    "id": "iron_parts",
-    "name": "Iron Parts",
-    "category": "count",
-    "tags": [
-      "haulable"
-    ],
-    "transport_class": "palletized"
-  },
-  {
-    "id": "steel_parts",
-    "name": "Steel Parts",
-    "category": "count",
     "tags": [
       "haulable"
     ],
@@ -448,17 +393,6 @@
     "transport_class": "palletized"
   },
   {
-    "id": "concrete",
-    "name": "Concrete",
-    "category": "mass",
-    "unit": "kg",
-    "display_unit": "kg",
-    "tags": [
-      "haulable"
-    ],
-    "transport_class": "palletized"
-  },
-  {
     "id": "medicine",
     "name": "Medicine",
     "category": "count",
@@ -606,7 +540,7 @@
   {"id": "formaldehyde", "name": "Formaldehyde", "category": "volume", "unit": "L", "display_unit": "L", "transport_class": "liquid", "tags": ["catalogue", "petrochemical"]},
   {"id": "naphtha", "name": "Naphtha", "category": "volume", "unit": "L", "display_unit": "L", "transport_class": "liquid", "tags": ["catalogue", "petrochemical"]},
   {"id": "kerosene", "name": "Kerosene", "category": "volume", "unit": "L", "display_unit": "L", "transport_class": "liquid", "tags": ["catalogue", "petrochemical"]},
-  {"id": "diesel", "name": "Diesel", "category": "volume", "unit": "L", "display_unit": "L", "transport_class": "liquid", "tags": ["catalogue", "petrochemical"]},
+  {"id": "diesel", "name": "Diesel", "category": "volume", "unit": "L", "display_unit": "L", "transport_class": "liquid", "tags": ["catalogue", "petrochemical", "haulable"]},
   {"id": "medium_oil_fraction", "name": "Medium Oil Fraction", "category": "volume", "unit": "L", "display_unit": "L", "transport_class": "liquid", "tags": ["catalogue", "petrochemical"]},
   {"id": "heavy_oil_fraction", "name": "Heavy Oil Fraction", "category": "volume", "unit": "L", "display_unit": "L", "transport_class": "liquid", "tags": ["catalogue", "petrochemical"]},
   {"id": "vacuum_residue", "name": "Vacuum Residue", "category": "volume", "unit": "L", "display_unit": "L", "transport_class": "liquid", "tags": ["catalogue", "petrochemical"]},
@@ -621,7 +555,7 @@
   {"id": "sand", "name": "Sand", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "bulk", "tags": ["haulable", "catalogue", "construction"]},
   {"id": "cement", "name": "Cement", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "bulk", "tags": ["haulable", "catalogue", "construction"]},
   {"id": "rebar", "name": "Rebar", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "construction"]},
-  {"id": "concrete_block", "name": "Concrete Block / Precast", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "construction"]},
+  {"id": "concrete_block", "name": "Concrete Blocks", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "construction"]},
   {"id": "roof_tiles", "name": "Roof Tiles", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "construction"]},
   {"id": "insulation", "name": "Insulation", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "construction"]},
   {"id": "window_frame", "name": "Window Frame", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "palletized", "tags": ["haulable", "catalogue", "construction"]},
@@ -638,7 +572,7 @@
   {"id": "battery", "name": "Battery", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "palletized", "tags": ["haulable", "catalogue", "equipment"]},
   {"id": "agricultural_equipment", "name": "Agricultural Equipment", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "oversize", "tags": ["vehicle", "catalogue", "vehicle"]},
   {"id": "truck", "name": "Truck", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "oversize", "tags": ["vehicle", "catalogue", "vehicle"]},
-  {"id": "car", "name": "Car", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "oversize", "tags": ["vehicle", "catalogue", "vehicle"]},
+  {"id": "car", "name": "Car", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "oversize", "tags": ["vehicle", "catalogue"]},
   {"id": "locomotive", "name": "Locomotive", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "oversize", "tags": ["vehicle", "catalogue", "vehicle"]},
   {"id": "ship", "name": "Ship", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "oversize", "tags": ["vehicle", "catalogue", "vehicle"]},
   {"id": "construction_equipment", "name": "Construction Equipment", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "oversize", "tags": ["vehicle", "catalogue", "vehicle"]},
@@ -678,12 +612,12 @@
   {"id": "oilseed", "name": "Oilseed", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "bulk", "tags": ["haulable", "catalogue", "crop"]},
   {"id": "tea_and_coffee", "name": "Tea & Coffee", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "crop"]},
   {"id": "animal_feed", "name": "Animal Feed", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "bulk", "tags": ["haulable", "catalogue", "livestock"]},
-  {"id": "meat", "name": "Meat", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "livestock"]},
+  {"id": "meat", "name": "Meat", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "livestock", "raw_food"]},
   {"id": "eggs", "name": "Eggs", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "fragile", "tags": ["haulable", "catalogue", "livestock"]},
   {"id": "milk", "name": "Milk", "category": "volume", "unit": "L", "display_unit": "L", "transport_class": "liquid", "tags": ["catalogue", "livestock"]},
-  {"id": "dairy_products", "name": "Dairy Products", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "livestock"]},
+  {"id": "cheese", "name": "Cheese", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "livestock"]},
+  {"id": "butter", "name": "Butter", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "livestock"]},
   {"id": "honey", "name": "Honey", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "livestock"]},
-  {"id": "beeswax", "name": "Beeswax", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "livestock"]},
   {"id": "tallow", "name": "Tallow", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "livestock"]},
   {"id": "preserved_meat", "name": "Preserved Meat", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "preserved_food"]},
   {"id": "preserved_vegetables", "name": "Preserved Vegetables", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "preserved_food"]},
@@ -696,7 +630,11 @@
   {"id": "vinegar", "name": "Vinegar", "category": "volume", "unit": "L", "display_unit": "L", "transport_class": "liquid", "tags": ["catalogue", "processed_food"]},
   {"id": "vegetable_oil", "name": "Vegetable Oil", "category": "volume", "unit": "L", "display_unit": "L", "transport_class": "liquid", "tags": ["catalogue", "processed_food"]},
   {"id": "cooked_food", "name": "Cooked Food", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "processed_food", "food"]},
-  {"id": "frozen_raw_food", "name": "Frozen Raw Food", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "processed_food"]},
+  {"id": "frozen_fish", "name": "Frozen Fish", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "processed_food"]},
+  {"id": "frozen_meat", "name": "Frozen Meat", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "processed_food"]},
+  {"id": "frozen_vegetables", "name": "Frozen Vegetables", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "processed_food"]},
+  {"id": "frozen_fruit", "name": "Frozen Fruit", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "processed_food"]},
+  {"id": "frozen_starches", "name": "Frozen Starches", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "processed_food"]},
   {"id": "frozen_cooked_food", "name": "Frozen Cooked Food", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "processed_food"]},
   {"id": "perished_food", "name": "Perished Food", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "bulk", "tags": ["haulable", "waste", "catalogue", "processed_food"]},
   {"id": "carbonated_beverage", "name": "Carbonated Beverage", "category": "volume", "unit": "L", "display_unit": "L", "transport_class": "liquid", "tags": ["catalogue", "processed_food"]},

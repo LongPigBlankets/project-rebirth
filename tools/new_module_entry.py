@@ -18,8 +18,8 @@ PROVISIONAL = ["construction_cost", "research", "unlock"]
 
 # What the model is made of -> good (promotion-rules.md section 2, table 1). Later entries by technology level.
 MATERIAL_GOODS = {
-    "Shared_Brick": "brick", "Shared_Refractory": "brick", "Shared_Concrete": "concrete", "Shared_Timber": "wood",
-    "Shared_Copper": "copper_plates", "Shared_Glass": "glass", "Shared_Stainless": "durable_alloy",
+    "Shared_Brick": "brick", "Shared_Refractory": "brick", "Shared_Concrete": "concrete_block", "Shared_Timber": "wood",
+    "Shared_Copper": "copper_plates", "Shared_Glass": "window_glazing", "Shared_Stainless": "durable_alloy",
     "Shared_BlueShell": "steel", "Shared_Roof": "steel",
 }
 ELECTRICAL = ("Accent_CabinetGrey", "Emissive_LedTeal", "Emissive_BeaconGreen", "Emissive_BeaconAmber", "Emissive_BeaconRed", "Accent_RobotOrange")
@@ -65,7 +65,7 @@ def construction_cost(candidate, metrics, goods):
         add("piping")
     if candidate.get("moving_groups"):
         add("moving_parts")
-    add({1: "parts", 2: "parts", 3: "iron_parts"}.get(level, "steel_parts"))
+    add({1: "moving_parts", 2: "moving_parts", 3: "iron"}.get(level, "steel"))
     named = [str(item) for item in candidate.get("components", [])]
     text = (candidate.get("notes", "") + " " + candidate.get("ladder_note", "")).lower()
     for good in COMPONENT_GOODS:

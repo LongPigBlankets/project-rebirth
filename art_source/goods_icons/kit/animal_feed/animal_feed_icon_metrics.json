@@ -1,10 +1,10 @@
 {
-  "revision": "animal_feed_v1",
-  "objects": 55,
+  "revision": "animal_feed_v2",
+  "objects": 92,
   "structural_hosts": [
-    "turned"
+    "folded jute"
   ],
-  "topology": "Open feed sack with maize, greens and pellets",
+  "topology": "Gathered feed sack with sewn cuff, kernels, greens and split pellets",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -53,27 +53,27 @@
   "standard": "rebirth_goods_v11",
   "view": "animal_feed",
   "camera_degrees": [
-    61.000002835844505,
+    59.00000050345972,
     0.0,
     0.0
   ],
   "validation": [
-    "bbox world 1.38 x 1.20 x 0.94"
+    "bbox world 1.52 x 1.20 x 0.95"
   ],
   "mesh_checks": {
-    "turned": {
-      "vertices": 642,
-      "faces": 704,
+    "folded jute": {
+      "vertices": 2690,
+      "faces": 2688,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.54,
+    "span": 1.699,
     "target": [
-      -0.086,
-      -0.113,
-      0.492
+      0.06,
+      -0.187,
+      0.531
     ]
   }
 }

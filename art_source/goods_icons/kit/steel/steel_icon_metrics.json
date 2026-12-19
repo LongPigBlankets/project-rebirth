@@ -1,6 +1,6 @@
 {
-  "revision": "steel_v1",
-  "objects": 6,
+  "revision": "steel_v2",
+  "objects": 18,
   "structural_hosts": [
     "billet"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -72,9 +72,9 @@
   "frame": {
     "span": 1.641,
     "target": [
-      0.078,
-      -0.116,
-      0.264
+      -0.036,
+      0.054,
+      0.16
     ]
   }
 }

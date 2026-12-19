@@ -24,13 +24,13 @@ func _init() -> void:
 	# The original steelworks set shares a bill. Upgraded equipment has its own.
 	var basic_modules := ["heat_source", "carbon_feeder", "process_chamber", "rudimentary_ventilation",
 		"casting_mould", "cooling", "exhaust_tower", "exhaust_chimneys"]
-	var fan_cost := {"electrical_components": 10, "concrete": 5, "steel": 5, "piping": 5,
-		"moving_parts": 5, "steel_parts": 5, "motor": 1}
+	var fan_cost := {"electrical_components": 10, "concrete_block": 5, "steel": 10, "piping": 5,
+		"moving_parts": 5, "motor": 1}
 	for id in Definitions.BUILDING_TYPES:
 		expect(not C.cost(id).is_empty(),"All constructed buildings have materials: "+id)
 		if Definitions.BUILDING_TYPES[id].module:
 			var bill: Dictionary = Definitions.BUILDING_TYPES[id].construction_cost
-			if id in basic_modules: bill = {"brick": 10, "iron": 10, "concrete": 10}
+			if id in basic_modules: bill = {"brick": 10, "iron": 10, "concrete_block": 10}
 			if id in ["ventilation_g2", "ventilation_g3"]: bill = fan_cost
 			var charged: Dictionary = C.cost(id)
 			expect(charged.size() == bill.size() and bill.keys().all(func(g): return charged.get(g, 0) == bill[g]), "Module bill charged in full: " + id)
@@ -82,7 +82,7 @@ func _init() -> void:
 		expect(not cache.discovered and w.walkable(tile) and not w.navigation.get_id_path(w.depot,tile).is_empty(),"Cache starts hidden on reachable dry land")
 		expect(SettlerData.new().can_carry(cache.contents[0].good),"Cache contents can be hauled without unlocking extraction")
 		if cache.contents[0].good=="brick": bricks+=10
-		if cache.contents[0].good=="concrete": concrete+=10
+		if cache.contents[0].good=="concrete_block": concrete+=10
 	expect(bricks>=20 and concrete>=60,"Salvage can bootstrap a kiln and all six modules")
 	var clone:=WorldState.new(); clone.create_map(12345)
 	expect(cache_signature(w)==cache_signature(clone),"Same starting seed reproduces all caches")

@@ -8,7 +8,7 @@ The table below is authoritative for every good tagged "catalogue": a rerun rebu
 grade rows, so removing or renaming a line here removes or renames it in the game data. Goods the game had
 before are never rewritten. Every catalogue good carries the tag "catalogue" and its section tag, and none
 carries "food" (that tag makes settlers eat the good), so the rows are inert until recipes, deposits and
-needs are designed for them. Existing goods that the catalogue also describes (coal, carbon, glass, concrete,
+needs are designed for them. Existing goods that the catalogue also describes (coal, carbon, glass, concrete blocks,
 fabric, leather, fish, mushrooms, armour, ranged weapons) gain the grade rows they lack, and the grade names of
 the levels listed under EXISTING follow the catalogue (they were placeholders such as "G1" and "Standard").
 """
@@ -160,14 +160,19 @@ GOODS = [
     ('oilseed', 'Oilseed', 'bulk', 'crop', G('G1', 'G2', 'G3')), ('tea_and_coffee', 'Tea & Coffee', 'solid', 'crop', G('G1', 'G2', 'G3')),
     ('animal_feed', 'Animal Feed', 'bulk', 'livestock', G('Grass and waste', 'Compounded', 'Formulated')), ('meat', 'Meat', 'solid', 'livestock', G('G1', 'G2', 'G3')),
     ('eggs', 'Eggs', 'fragile', 'livestock', None), ('milk', 'Milk', 'liquid', 'livestock', None),
-    ('dairy_products', 'Dairy Products', 'solid', 'livestock', G('Cheese and butter', 'Aged and cultured', 'Processed')), ('honey', 'Honey', 'solid', 'livestock', None),
-    ('beeswax', 'Beeswax', 'solid', 'livestock', None), ('tallow', 'Tallow', 'solid', 'livestock', None),
+    ('cheese', 'Cheese', 'solid', 'livestock', None), ('honey', 'Honey', 'solid', 'livestock', None),
+    ('butter', 'Butter', 'solid', 'livestock', None), ('tallow', 'Tallow', 'solid', 'livestock', None),
     ('preserved_meat', 'Preserved Meat', 'solid', 'preserved_food', None), ('preserved_vegetables', 'Preserved Vegetables', 'solid', 'preserved_food', None),
     ('preserved_fruit', 'Preserved Fruit', 'solid', 'preserved_food', None), ('preserved_fish', 'Preserved Fish', 'solid', 'preserved_food', None),
     ('sugar', 'Sugar', 'solid', 'processed_food', G('Raw sugar', 'Refined sugar', 'Syrup and glucose')), ('flour', 'Flour', 'bulk', 'processed_food', None), ('bread', 'Bread', 'solid', 'processed_food', None),
     ('cooked_rice', 'Cooked Rice', 'solid', 'processed_food', None), ('vinegar', 'Vinegar', 'liquid', 'processed_food', None), ('vegetable_oil', 'Vegetable Oil', 'liquid', 'processed_food', None),
     ('cooked_food', 'Cooked Food', 'solid', 'processed_food', G('Basic meal', 'Balanced meal', 'Prepared meal')),
-    ('frozen_raw_food', 'Frozen Raw Food', 'solid', 'processed_food', None), ('frozen_cooked_food', 'Frozen Cooked Food', 'solid', 'processed_food', None), ('perished_food', 'Perished Food', 'haulable_waste', 'processed_food', None),
+    ('frozen_fish', 'Frozen Fish', 'solid', 'processed_food', None),
+    ('frozen_meat', 'Frozen Meat', 'solid', 'processed_food', None),
+    ('frozen_vegetables', 'Frozen Vegetables', 'solid', 'processed_food', None),
+    ('frozen_fruit', 'Frozen Fruit', 'solid', 'processed_food', None),
+    ('frozen_starches', 'Frozen Starches', 'solid', 'processed_food', None),
+    ('frozen_cooked_food', 'Frozen Cooked Food', 'solid', 'processed_food', None), ('perished_food', 'Perished Food', 'haulable_waste', 'processed_food', None),
     ('carbonated_beverage', 'Carbonated Beverage', 'liquid', 'processed_food', None),
     ('yeast', 'Yeast / Ferments', 'solid', 'fermentation', G('Wild', 'Cultured', 'Selected strains')), ('beer', 'Beer', 'liquid', 'fermentation', G('G1', 'G2', 'G3')), ('wine', 'Wine', 'liquid', 'fermentation', G('G1', 'Aged', 'Fine')),
     ('agricultural_waste', 'Agricultural Waste', 'bulk', 'residue', None), ('forestry_waste', 'Forestry Waste', 'bulk', 'residue', None), ('lignin', 'Lignin', 'bulk', 'residue', None),
@@ -204,8 +209,7 @@ GOODS = [
 EXISTING = {
     'coal': G('Bog coal', 'Lignite', 'Bituminous', 'Washed bituminous'),
     'carbon': G('Powdered carbon', 'Hard carbon', 'Graphite', 'Synthetic graphite'),
-    'glass': G('Bottle glass', 'Flat glass', 'Low-iron / borosilicate', 'Alkali-free / fused silica'),
-    'concrete': G('Mass concrete', 'Reinforced', 'Prestressed / UHPC'),
+    'glass': G('Bottle cullet', 'Flat-glass cullet', 'Low-iron / borosilicate cullet', 'Alkali-free / fused silica cullet'),
     'fabric': G('Coarse homespun', 'Woven cloth', 'Fine and finished', 'Technical'),
     'leather': G('Rawhide and bark-tanned', 'Chrome-tanned', 'Finished and dyed'),
     'fish': G('Wild caught', 'Stocked pond', 'Managed fishery'),

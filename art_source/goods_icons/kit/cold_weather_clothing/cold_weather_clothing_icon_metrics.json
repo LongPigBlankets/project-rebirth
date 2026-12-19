@@ -1,6 +1,6 @@
 {
-  "revision": "cold_weather_clothing_v1",
-  "objects": 26,
+  "revision": "cold_weather_clothing_v2",
+  "objects": 71,
   "structural_hosts": [
     "body"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -62,8 +62,8 @@
   ],
   "mesh_checks": {
     "body": {
-      "vertices": 140,
-      "faces": 114,
+      "vertices": 4034,
+      "faces": 4032,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
@@ -72,8 +72,8 @@
     "span": 1.665,
     "target": [
       0.031,
-      -0.183,
-      0.678
+      -0.198,
+      0.681
     ]
   }
 }

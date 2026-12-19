@@ -1,6 +1,6 @@
 {
-  "revision": "agri_forestry_robots_v1",
-  "objects": 80,
+  "revision": "agri_forestry_robots_v2",
+  "objects": 108,
   "structural_hosts": [
     "body"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -70,9 +70,9 @@
   "frame": {
     "span": 1.967,
     "target": [
-      0.108,
-      0.182,
-      0.467
+      0.09,
+      0.168,
+      0.476
     ]
   }
 }

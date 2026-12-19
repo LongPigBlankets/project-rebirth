@@ -92,26 +92,28 @@ func walking_speed() -> float:
 	if driving and need_task.is_empty(): return (CARRY_SPEED if pushing else EMPTY_SPEED*5.0)*(0.5 if starving else 1.0)
 	return (CARRY_SPEED if carried_amount > 0 else EMPTY_SPEED) * (0.5 if starving else 1.0)
 
-func carry_capacity(good: String) -> int:
+func carry_capacity(good: String, grade: int = 1) -> int:
+	# Garage cans are portable. Stale diesel in bulk tanks needs a vehicle.
+	if good=="diesel" and grade!=2: return 0
 	return Definitions.units_that_fit(good,CARRY_CAPACITY) if _haulable(good) else 0
 
 func _haulable(good: String) -> bool:
 	if not Definitions.can_transport(good,"settler"): return false
 	if Definitions.GOODS.has(good) and "haulable" in Definitions.GOODS[good].tags: return true
-	if good in ["hematite","car_engine","fuels"]: return true
+	if good=="hematite": return true
 	if good in recovery_goods and good in ["coal", "clay", "scrap", "broken_glass"]: return true
-	if good in ["broken_tools","basic_tools","bottles","bottled_water"]: return true
-	if good in ["wood", "water", "wild_game"]: return true
+	if good in ["broken_tools","bottles","bottled_water"]: return true
+	if good in ["wood", "water"]: return true
 	if Definitions.GOODS.has(good) and "food" in DataSchema.array(Definitions.GOODS[good].get("tags")): return true
 	return false
 
-func can_carry(good: String) -> bool:
-	return carry_capacity(good) > 0
+func can_carry(good: String, grade: int = 1) -> bool:
+	return carry_capacity(good,grade) > 0
 
 func cargo_capacity() -> int:
 	if not Definitions.can_transport(carried_good,"settler"): return 0
 	# Only an explicitly supplied/spawned load bypasses normal hauling restrictions.
-	return Definitions.units_that_fit(carried_good,CARRY_CAPACITY) if cheat_cargo and Definitions.GOODS.has(carried_good) else carry_capacity(carried_good)
+	return Definitions.units_that_fit(carried_good,CARRY_CAPACITY) if cheat_cargo and Definitions.GOODS.has(carried_good) else carry_capacity(carried_good,carried_grade)
 
 func move_for(delta: float) -> void:
 	if eating: return
@@ -179,6 +181,7 @@ static func from_dict(source: Variant) -> SettlerData:
 	s.happiness = clampf(float(d.happiness), -10, 10)
 	s.health = clampf(float(d.health), -10, 10)
 	s.combat=preload("res://scripts/combat_data.gd").normalize(d.get("combat"))
+	s.carried_grade=maxi(1,int(DataSchema.number(d.get("carried_grade"),1)))
 	s.carried_good = str(d.good)
 	s.cheat_cargo=d.get("cheat_cargo")==true
 	s.carried_amount = clampi(int(d.amount), 0, s.cargo_capacity())
@@ -205,7 +208,6 @@ static func from_dict(source: Variant) -> SettlerData:
 	s.water_seconds=clampf(DataSchema.number(d.get("water_seconds"),s.water_capacity),0,s.water_capacity)
 	s.basic_tool=d.get("basic_tool")==true
 	s.tool_grade=maxi(1,int(DataSchema.number(d.get("tool_grade"),1)))
-	s.carried_grade=maxi(1,int(DataSchema.number(d.get("carried_grade"),1)))
 	s.bottle=DataSchema.string_value(d.get("bottle"))
 	if s.bottle not in ["bottles","bottled_water"]: s.bottle=""
 	s.need_task=DataSchema.string_value(d.get("need_task"))

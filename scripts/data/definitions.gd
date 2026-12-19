@@ -34,7 +34,7 @@ const DEFAULT_SPEED: float = 1.0
 const MAX_SPEED: float = 5.0
 # Speeds at which the day/night cycle is drawn; faster speeds hold steady noon light.
 const DAY_NIGHT_SPEEDS: Array = [1.0, 2.0]
-const DEPOSIT_REGEN_PER_DAY: Dictionary = {"fish": 1.0, "wild_game": 0.5, "berries": 2.0, "mushrooms": 3.0, "vegetables": 1.0}
+const DEPOSIT_REGEN_PER_DAY: Dictionary = {"fish": 1.0, "meat": 0.5, "berries": 2.0, "mushrooms": 3.0, "vegetables": 1.0}
 const WORK_CYCLE_SECONDS: float = 8.0 * SECONDS_PER_HOUR
 const GATHER_CYCLE_SECONDS: float = 1.0 * SECONDS_PER_HOUR
 const EAT_DURATION: float = 0.5 * SECONDS_PER_HOUR
@@ -59,7 +59,7 @@ const RESOURCE_TYPES: Dictionary = {
 	"mushrooms": {"name": "Mushrooms", "color": Color("d5cbb0")},
 	"fish": {"name": "Pond fishing", "color": Color("669aa0")},
 	"vegetables": {"name": "Vegetable garden", "color": Color("7f963c")},
-	"wild_game": {"name": "Wild Game", "color": Color("9d825f")}
+	"meat": {"name": "Wild Game", "color": Color("9d825f")}
 }
 
 static func kitchen_hearths(kind: String) -> Array[float]:

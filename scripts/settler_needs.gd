@@ -225,7 +225,7 @@ static func service(world,s: SettlerData) -> void:
 			if world.Inventory.equip(world,s):
 				if world.needs_enabled: equip_water(world,s)
 				resume(world,s)
-			else: s.activity="Waiting for a Basic Tool"
+			else: s.activity="Waiting for a Tool"
 		"food":
 			var foods:=[]
 			for good in Definitions.GOODS:

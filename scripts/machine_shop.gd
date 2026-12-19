@@ -6,7 +6,7 @@ const LOADING_LANE := Rect2i(AREA.position+Vector2i(2,5),Vector2i(1,9))
 const TITLES := {"tools":"Tool room","beds":"Machine beds","bench":"Electrical bench","bin":"Offcut bin"}
 const DOORS := {"tools":1,"beds":2,"bench":3,"bin":4}
 const STOCK := {
-	"tools":{"tool":40,"basic_tools":20,"fastener":240,"steel_parts":100},
+	"tools":{"tool":60,"fastener":240,"steel":100},
 	"beds":{"durable_alloy":320,"alloy_scrap":400,"moving_parts":98,"motor":6,
 		"engine":2,"compressor":2,"hydraulic_equipment":2},
 	"bench":{"wire":300,"electrical_components":80,"conductive_alloy":100,"printed_circuit_board":20},

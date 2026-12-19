@@ -5,17 +5,40 @@ from math import pi, sin, cos, tau
 def build_fibre_crops():
     e=MarketGoods('fibre_crops',12)
     if e.small: return bale(e,'paper')
-    for j,(x,z) in enumerate([(-.436,.88),(-.208,.41),(.184,1.24),(.496,1.24),(.693,.996)]):
-        e.rod((-.385,0,0),(x,0,z),.022,'husk',1)
-        e.oval((x,0,z),(.109,.093,.133),'golden',2,-.4)
-        if j<2:
-            for k in range(5):
-                e.oval((x+.16*sin(tau*k/5),-.161,z+.127*cos(tau*k/5)),(.184,.17,.194),'milkwhite',3+j)
-            for s in [-1,1]:
-                leaf_blade(e,(x,-.203,z-.26),(x+s*.34,-.152,z),.046,-.092*s,'umber',6+j)
-    for j in range(8):
-        e.pipe('flax',[(-.467+.133*k,-.396+.008*j,.053+.011*j+.0035*j*k+.17*sin(.46*k-.45*j)*k/9) for k in range(10)],.031,'paper' if j%2 else 'pearl',9+j%2)
-    return e.done('Cotton bolls, seed heads and strands of flax')
+    supply_paint(e,'cotton','968477','efdcc2','fff8e8')
+    supply_paint(e,'hull','471d19','88422a','b76832')
+    stick(e,'stem',[(.224,.014,.006),(.059,.027,.149),(-.012,.013,.319),(.003,.032,.555)],
+          [.046,.052,.057,.09],'hull',1)
+    # One open boll. Each lock has a fluted surface, wisps and a tapered dried bract.
+    for j,(x,y,z,r) in enumerate([(.004,.014,1.099,.351),(-.315,.002,.839,.342),
+                                   (.331,.042,.845,.341),(.035,-.305,.755,.368)]):
+        rings=[]
+        for i in range(33):
+            a=(i/32-.5)*3.113
+            row=[]
+            for k in range(64):
+                b=tau*k/64
+                w=r*(1+.045*sin(6*b+3*a+j)+.037*sin(9*a+sin(b*5+j))+.016*cos(17*b-a*4))
+                row.append((x+w*cos(a)*cos(b),y+w*cos(a)*sin(b),z+w*sin(a)*1.049))
+            rings.append(row)
+        ob=e.loft('cotton lock',rings,'cotton',2+j)
+        for f in ob.data.polygons: f.use_smooth=True
+        for k in range(7):
+            a=j*1.71+k*.91
+            b=a+.028*k
+            stick(e,'filament',[(x+(r+.028*sin(pi*t))*cos(a+.31*t),y-.012-.048*t,
+                                z+(r+.03*sin(pi*t))*sin(b+.31*t)) for t in [i/9 for i in range(10)]],
+                  [.009-.008*i/9 for i in range(10)],'paper',2+j,sides=6)
+    for j,(x,y,z,w) in enumerate([(-.77,-.119,.754,.139),(.747,-.081,.737,.163),
+                                  (-.309,-.505,.798,.098),(.362,-.482,.712,.11),(.097,-.549,.584,.094)]):
+        base=Vector((0,-.106,.279))
+        d=Vector((x,y,z))-base
+        u=Vector((-d.z,0,d.x)).normalized()
+        def sep(t,v):
+            return base+t*d+u*((.013+sin(pi*t)**.94)*w*v+(.115 if x<0 else -.115)*sin(pi*t))+Vector((0,-.125*sin(pi*t)+.048*abs(v),0))
+        e.loft('dry bract',[[sep(k/24,v)+Vector((0,h,0)) for v,h in [(-1,0),(0,0),(1,0),(1,.03),(0,.03),(-1,.03)]] for k in range(25)],'hull',7+j)
+        e.pipe('rib',[sep(k/24,0) for k in range(22)],.013,'husk',7+j)
+    return e.done('One open cotton boll with four locks and split dried hull',[2,3,4,5])
 
 
 def build_silk():
@@ -30,26 +53,48 @@ def build_silk():
         r=.037+.00218*j
         line.append((.418,r*cos(a),.34+r*sin(a)))
     e.pipe('coil',line,.024,'plum',2)
-    e.loft('drape',[[(-.416,-t,z),(.416,-t,z),(.416,-t,z+.039),(-.416,-t,z+.039)] for t,z in [(0,.012),(.36,.065),(.58,.085),(.784,.064),(.94,0)]],'velvet',3)
+    e.soft_loft('drape',[[(-.416,-t,z),(.416,-t,z),(.416,-t,z+.039),(-.416,-t,z+.039)] for t,z in [(0,.012),(.36,.065),(.58,.085),(.784,.064),(.94,0)]],'velvet',3)
+    for a,w in [(1.96,.104),(2.12,.029),(2.31,.011)]:
+        e.loft('warp sheen', [[(x,(.328+d)*cos(t),.34+(.328+d)*sin(t)) for d,t in
+            [(0,phi),(.003,phi),(.003,phi+width),(0,phi+width)]]
+            for j in range(33) for x in [(j-16)*.024] for phi in [a+.079*cos(x*6)]
+            for width in [w*(1-.77*abs(x/.385)**2)]], 'selvedge',1)
+    e.pipe('coil edge',[(x+.009,y+.012*cos(k*tau/52),z+.012*sin(k*tau/52)) for k,(x,y,z) in enumerate(line)],.009,'selvedge',2)
     return e.done('Purple silk, unfurling from a wound bolt')
 
 
 def build_aramid():
     if globals().get('RB_CARGO'): return textile_bolt('aramid','enamel_gold','canvas_gold','residue_brown')
-    e=MarketGoods('aramid',45,19)
-    for axis in [0,1]:
-        for i in range(9):
-            rows=[]
-            for j in range(55):
-                a=(i-4)*.125
-                b=(j-27)/48
+    e=MarketGoods('aramid',59,16)
+    supply_paint(e,'warp','8d4712','f1a314','ffd851')
+    supply_paint(e,'weft','5e270c','bc6511','eda123')
+    # Six broad ribbons along either axis. Conform the filament lines to each crown.
+    for axis in (0,1):
+        for i in range(6):
+            def point(t,v,d=0):
+                a=(i-2.5)*.18+.087*v
+                b=(t-2.5)*.18
                 x,y=(a,b) if axis else (b,a)
-                z=.052+.026*cos(pi*(i+j/6+axis+.5))+.48*x*x+.146*y
-                rows.append([(x+axis*s,y+(1-axis)*s,z+t) for s,t in [(-.061,0),(.061,0),(.061,.029),(-.061,.029)]])
-            e.loft('weave',rows,'golden' if axis else 'husk',1)
-    for s in (-1,1):
-        e.pipe('binding',[(s*.571,y,.226+.146*y) for y in (-.563,.563)],.028,'golden',2)
-    return e.done('Gold aramid sample with interlaced warp and weft')
+                z=.105+.051*cos(pi*(i+t+axis))+.533*x*x+.19*y+.047*sin(y*5+x)+.017*(1-v*v)
+                return (x,y,z+d)
+            rows=[[point(t,k/6,d) for d,steps in [(0,range(-6,7)),(-.031,range(6,-7,-1))] for k in steps]
+                  for t in [j/16-.5 for j in range(97)]]
+            ob=e.loft('tape',rows,'warp' if axis else 'weft',1+axis*6+i)
+            for f in ob.data.polygons: f.use_smooth=True
+            # Differentiate the ribbon under each crossing from the exposed crest.
+            ob.data.materials.append(e.mat('husk'))
+            ob.data.materials.append(e.mat('golden'))
+            for face in ob.data.polygons:
+                if face.index<2: continue
+                row=(face.index-2)//26
+                depth=cos(pi*(i+(row+.5)/16-.5+axis))
+                if depth<-.21: face.material_index=1
+                elif depth<.64: face.material_index=2
+            for v in (-.65,.64):
+                e.pipe('filament',[point(k/16-.5,v,.001) for k in range(97)],.004,'vein',1+axis*6+i)
+    for x in (-.55,.55):
+        e.pipe('bound edge',[(x,y,.274+.19*y+.047*sin(y*5+x)) for y in [j*.045-.54 for j in range(25)]],.028,'warp',14)
+    return e.done('Six broad tapes over and under six gold cross tapes',[1,3,5,7,9,11])
 
 
 def work_boot(e,x,y,t,i):
@@ -59,22 +104,54 @@ def work_boot(e,x,y,t,i):
     e.pin('shaft',(0,.115,.259),.108,.331,t,i,n=32)
     e.ring('cuff',(0,.115,.423),(0,0,1),.092,.119,.039,'slate',i+1)
     e.pin('lining',(0,.115,.427),.09,.007,'char',i+1)
-    for j in range(4): e.rod((-.06,.003,.183+.047*j),(.06,.003,.183+.047*j),.01,'husk',i)
+    if e.good!='rubber':
+        for j in range(4): e.rod((-.06,.003,.183+.047*j),(.06,.003,.183+.047*j),.01,'husk',i)
     e.layout(prior,(x,y,0),-.78)
 
 
 def build_rubber():
-    e=MarketGoods('rubber',23,31)
-    for i in range(3):
-        e.block('sheet',(0,0,.072+.139*i),(.797,.534,.139),'char',1+i,.063)
-        if not e.small:
-            e.pipe('fold',[(-.291,-.269,.084+.139*i),(.31,-.269,.084+.139*i)],.006,'slate',1+i)
+    e=MarketGoods('rubber',21,49)
     if e.small:
+        for i in range(3):
+            e.block('sheet',(0,0,.072+.139*i),(.797,.534,.139),'char',1+i,.063)
         for x in [-.245,.245]: e.block('band',(x,0,.224),(.037,.546,.408),'khaki',5,.012)
-    else:
-        for i in range(2): work_boot(e,-.784+.24*i,.593,'slate',5+i*2)
-        e.block('latex',(.077,.526,.337),(.34,.291,.34),'amber',9,.048)
-    return e.done('Folded rubber sheets, boots and raw gum')
+        return e.done('Bound sheets of rubber')
+    supply_paint(e,'latex','101320','202838','384452')
+    supply_paint(e,'gum','712b11','a84912','dc7a21')
+    # A continuous sheet folded back and forth with three round, hollow returns.
+    path=[(-.325,.038)]
+    for j in range(3):
+        s=1 if j%2==0 else -1
+        for k in range(21):
+            a=(k/20-.5)*pi
+            path.append((s*(.313+.089*cos(a)),.127+j*.178+.089*sin(a)))
+    path.extend([(.231,.59),(.162,.608),(.049,.63),(-.034,.628),(-.172,.593),(-.312,.549),(-.418,.541)])
+    rows=[]
+    for j,(y,z) in enumerate(path):
+        dy,dz=Vector(path[min(j+1,len(path)-1)])-Vector(path[max(0,j-1)])
+        normal=Vector((-dz,dy)).normalized()
+        rows.append([(x,y+normal.x*h,z+normal.y*h+.031*cos(6*x+y*3)+.016*sin(y*7+x*4))
+                     for h,step in [(-.032,range(-12,13)),(.032,range(12,-13,-1))] for k in step for x in [k*.038]])
+    ob=e.loft('folded sheet',rows,'latex',1)
+    ob.data.materials.append(e.mat('slate'))
+    # Expose the rolled cut edge and the hollow returns.
+    for side in (-.456,.456):
+        e.pipe('cut rim',[(side,y,z+.031*cos(6*side+y*3)+.016*sin(y*7+side*4)) for y,z in path],.01,'rolled',2)
+    for a in [.005,.029]:
+        e.pipe('sheen',[(x,.04+a,.662+.031*cos(6*x+.12)+.016*sin(.28+x*4)) for x in [-.374+j*.039 for j in range(15)]],.006,'rolled',1)
+    for face in ob.data.polygons:
+        if face.index>=2 and (face.index-2)%50 in (24,49):
+            face.material_index=1
+    for f in ob.data.polygons: f.use_smooth=True
+    for i in range(2):
+        prior=set(e.k.col.objects)
+        work_boot(e,0,0,'char',5+i*2)
+        for ob in set(e.k.col.objects)-prior:
+            ob.data.transform(Matrix.Translation((-.813+.244*i,.367+.024*i,.09)) @ Matrix.Diagonal((1.23,1.21,1.76,1)))
+    e.block('raw gum',(.195,.498,.487),(.404,.337,.409),'gum',9,.084)
+    for j in range(9):
+        e.pipe('score',[(.035,.381+.03*j,.681),(.195,.38+.03*j,.698),(.351,.382+.03*j,.688)],.006,'amber',9)
+    return e.done('Soft folded rubber sheet, pair of boots and block of gum',[1,5,7])
 
 
 def jacket(good,t):
@@ -82,22 +159,41 @@ def jacket(good,t):
     winter=good=='cold_weather_clothing'
     high=good=='industrial_protective_equipment'
     hem='navy' if high else t
-    e.loft('body',[[(w*cos(i*tau/28),d*sin(i*tau/28),z) for i in range(28)]
+    if good=='leather_goods':
+        supply_paint(e,'hide','592011','9a421c','cc6934')
+        t='hide'
+    e.soft_loft('body',[[(w*cos(i*tau/56),d*sin(i*tau/56)*(1+.047*sin(i*tau/7+z*5)),z) for i in range(56)]
         for z,w,d in [(.16,.417,.242),(.44,.39,.216),(.792,.42,.222),(1.052,.378,.2),(1.171,.193,.157)]],t,1)
     if high:
         for z,h,tone in [(.326,.309,'navy'),(.592,.072,'ice'),(.719,.074,'ice')]:
-            e.block('panel',(0,-.144,z),(.783,.18,h),tone,2,.033)
+            e.block('panel',(0,-.144,z),(.712,.18,h),tone,2,.033)
     for s in (-1,1):
         a=Vector((s*.321,0,.977))
         b=Vector((s*.562,-.087,.247))
-        e.rod(a,b,.13,t,3)
+        stick(e,'sleeve',[a.lerp(b,k/24)+Vector((s*.033*sin(k*pi/24),-.013*sin(k*pi/24),0)) for k in range(25)],
+              [.139-.026*k/24+.014*sin(k*1.55)*sin(pi*k/24) for k in range(25)],t,3,sides=36)
+        e.pipe('seam',[(s*.267,-.167,.206),(s*.193,-.201,.512),(s*.261,-.19,.908)],.009,'umber' if not high else 'khaki',1)
+        if not high:
+            e.block('breast pocket',(.211*s,-.19,.716),(.203,.044,.153),t,7,.019)
+            e.block('pocket flap',(.211*s,-.208,.779),(.218,.041,.059),'husk' if not winter else 'khaki',8,.011)
+            e.pin('snap',(.211*s,-.232,.771),.017,.013,'pearl',8,'Y')
+        if winter:
+            for k in range(4):
+                z=.251+.11*k
+                e.pipe('quilt',[(s*.035,-.229,z),(s*.19,-.207,z-.026),(s*.368,-.101,z-.051)],.013,'khaki',1)
         e.oval(a,(.13,)*3,t,3)
         for f in ([.48,.67,1] if high else [1]):
             e.rod(a.lerp(b,f-.083),a.lerp(b,f),.134,hem if f==1 else 'ice',4)
         e.pipe('pocket',[(s*.307,-.194,.259),(s*.241,-.217,.472)],.018,'char',1)
         e.loft('lapel',[[(s*.186,y,1.202),(s*.31,y,.997),(s*.184,y,1.023),(0,y,.876)] for y in (-.217,-.196)],'paper' if winter else t,5)
     e.rod((0,-.245,.169),(0,-.245,1.013),.016,'paper' if winter else 'char',6)
+    for k in range(12):
+        e.rod((-.023,-.259,.218+k*.054),(.023,-.259,.218+k*.054),.006,'rolled',6)
+    e.block('pull',(.027,-.259,.787),(.046,.024,.122),'slate',6,.009)
     if winter:
+        for i in range(16):
+            a=pi*i/15
+            e.oval((.271*cos(a),-.183,1.154+.183*sin(a)),(.058,.047,.061),'paper',8)
         e.oval((0,.027,1.176),(.321,.215,.241),'khaki',7)
         e.oval((0,-.16,1.173),(.255,.121,.177),'paper',8)
         e.oval((0,-.196,1.16),(.19,.113,.138),'umber',9)
@@ -105,12 +201,14 @@ def jacket(good,t):
     if high or winter:
         for j in range(2):
             x=-.475+.21*j
-            e.oval((x,-.386,.133),(.117,.14,.103),'husk',11+j)
+            e.oval((x,-.386,.133),(.117,.14,.103),'amber' if high else 'husk',11+j)
             for i in range(4):
-                e.rod((x+(i-1.5)*.05,-.417,.133),(x+(i-1.5)*.055,-.626,.048),.026,'husk',11+j)
+                e.rod((x+(i-1.5)*.05,-.417,.133),(x+(i-1.5)*.055,-.626,.048),.026,'amber' if high else 'husk',11+j)
         if high:
-            e.block('goggles',(.318,-.397,.089),(.499,.188,.154),'ice',13,.068)
-            e.block('rim',(.318,-.397,.165),(.522,.199,.037),'char',14,.015)
+            for side in (-1,1):
+                e.oval((.303+.124*side,-.427,.089),(.132,.079,.087),'rolled',13,-side*.17)
+                e.pipe('temple',[(.303+.237*side,-.432,.158),(.303+.277*side,-.301,.149),(.303+.261*side,-.125,.077)],.018,'char',14)
+            e.pipe('rim',[(.303+k*.027,-.469+.001*k*k,.16-.014*cos(k*.34)) for k in range(-10,11)],.018,'char',14)
     else:
         for j in range(2): work_boot(e,.241+j*.302,-.462,'umber',8+j*2)
     return e.done('Utility jacket with cuffs, lapels, zip and matching accessories',[1,3])
@@ -124,12 +222,15 @@ def build_industrial_protective_equipment(): return jacket('industrial_protectiv
 def build_luxury_clothing():
     e=MarketGoods('luxury_clothing',11)
     supply_paint(e,'jade','092721','085438','168258')
-    e.loft('gown',[[(w*cos(i*tau/64)*(1+f*sin(i*tau/8)),w*.58*sin(i*tau/64)*(1+f*sin(i*tau/8)),z)
+    e.soft_loft('gown',[[(w*cos(i*tau/64)*(1+f*sin(i*tau/8)),w*.58*sin(i*tau/64)*(1+f*sin(i*tau/8)),z)
                     for i in range(64)] for z,w,f in [(0,.446,.099),(.294,.301,.073),(.589,.204,.044),(.878,.18,.025),
                     (.984,.134,.016),(1.092,.098,0),(1.32,.205,.016),(1.402,.212,.02)]],'jade',1)
     e.oval((0,0,1.397),(.177,.101,.018),'char',2)
     e.loft('tie',[[ (.556+w,y,z),(.556-w,y,z),(.556-w,y+.041,z),(.556+w,y+.041,z)]
                   for z,w,y in [(.264,.006,-.057),(.371,.113,-.049),(1.006,.051,-.021),(1.076,.081,-.022),(1.14,.083,-.018)]],'scarlet',3)
+    for j in range(6):
+        e.rod((.506,-.066,.449+.087*j),(.608,-.066,.492+.087*j),.009,'umber',3)
+    e.pipe('sash',[(-.108,-.053,1.112),(-.078,-.097,.933),(.091,-.086,.823),(.162,-.033,.68)],.022,'jade',1)
     e.ring('loop',(.556,0,1.186),(0,1,0),.075,.103,.047,'scarlet',4)
     return e.done('Pleated emerald dress and red necktie')
 
@@ -143,6 +244,7 @@ def build_thermoplastic():
         a=tau*i/14
         e.pin('knurl',(-.399+.181*sin(a),.17+.181*cos(a),1.148),.009,.121,'milkwhite',2)
     e.rod((-.014,.216,.632),(.798,-.121,.336),.237,'ice',3,48)
+    e.ring('pipe edge',(.807,-.127,.331),(.812,-.337,-.296),.191,.242,.024,'milkwhite',3)
     e.rod((.793,-.119,.338),(.81,-.127,.329),.203,'slate',4,48)
     for j in range(23):
         r=.094*j**.5
@@ -158,10 +260,23 @@ def build_thermoset_plastic():
     e.block('bakelite',(.292,0,.206),(.792,.561,.38),'umber',3,.089)
     e.pipe('receiver',[(.292+.451*sin(a),0,.482+.332*cos(a)) for a in [(j-10)*.149 for j in range(21)]],.084,'char',4)
     for s in (-1,1): e.pin('cup',(.292+s*.423,0,.513),.13,.127,'umber',5)
-    e.pin('dial',(.292,-.277,.345),.197,.035,'paper',6,'Y',48)
+    for j in range(6):
+        a=tau*j/6
+        ob=e.block('web',(0,0,0),(.131,.024,.087),'slate',8,.007)
+        ob.data.transform(Matrix.Translation((-.169+.156*cos(a),-.508+.156*sin(a),.133)) @ Matrix.Rotation(a,4,'Z'))
+    e.pin('wheel',(.292,-.333,.345),.075,.009,'umber',6,'Y',32)
+    e.block('foot',(.292,0,.049),(.858,.598,.091),'char',3,.037)
+    e.pin('dial surround',(.292,-.279,.348),.229,.043,'char',6,'Y',48)
+    e.pin('dial',(.292,-.298,.345),.197,.035,'paper',6,'Y',48)
     for j in range(10):
         a=tau*j/10
-        e.pin('hole',(.292+.139*cos(a),-.298,.345+.139*sin(a)),.028,.011,'char',6,'Y')
+        e.pin('hole',(.292+.139*cos(a),-.319,.345+.139*sin(a)),.028,.011,'char',6,'Y')
     e.ring('flange',(-.169,-.508,.053),(0,0,1),.079,.238,.083,'slate',7)
     e.ring('neck',(-.169,-.508,.158),(0,0,1),.079,.111,.235,'char',8)
+    if not e.small:
+        for j in range(18):
+            e.ring('curled cord',(.746,-.08,.442-j*.021),(0,0,1),.041,.059,.013,'char',4)
+        e.rod((-.796,-.264,.54),(-.052,-.264,.54),.021,'amber',2)
+        for j in [-1,1]:
+            e.pipe('raised rib',[(-.39+j*.23,.21+.456*sin(k*.11),.516+.432*cos(k*.11)) for k in range(-13,14)],.024,'golden',1)
     return e.done('Hard hat, rotary telephone and moulded flange')

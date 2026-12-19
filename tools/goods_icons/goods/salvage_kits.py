@@ -24,10 +24,32 @@ def build_broken_ranged_weapons():
         e.block('stock',(0,0,0),(length,.145,w),'umber',1,.046)
         e.block('trim',(-.47*length,0,0),(.048,.154,w+.032),'slate',2,.012)
         e.rod((-.041,-.07,.033),(.226,-.07,.026),.017,'husk',1)
+        if not e.small:
+            for j in range(3):
+                e.pin('fastener',(-.41*length+j*.038,-.075,.007),.012,.016,'pearl',1,'Y',12)
+            if x<0:
+                e.loft('flared butt', [[(u,-.069,-v),(u,.069,-v),(u,.069,.089),(u,-.069,.089)]
+                    for u,v in [(-.342,.218),(-.267,.203),(-.085,.123),(.061,.061)]],'umber',1)
+                e.rod((-.341,0,-.217),(-.341,0,.093),.043,'slate',2)
+                for j in range(4):
+                    e.rod((.28,-.01,-.073+j*.048),(.471-.039*(j%3),-.01,-.088+j*.054),.019,'pearl',1,6)
+                e.pipe('worn grain',[(-.298,-.076,-.123),(-.182,-.076,-.086),(.093,-.076,-.03)],.008,'husk',1)
+            else:
+                e.rod((-.262,0,.098),(.473,0,.098),.052,'slate',2)
+                e.rod((.393,0,.098),(.454,0,.098),.064,'char',2)
+                for u in [.074,.166]:
+                    e.block('strap',(u,0,.036),(.032,.161,.222),'char',2,.008)
         e.layout(prior,(x,0,z),-.55,'Y')
     e.pipe('broken_limb',[(-.698,.1,.987),(-.401,.1,1.114),(-.227,.1,1.134),(.054,.1,1.123)],.046,'husk',3)
     e.pipe('string',[(-.699,.1,.986),(-.31,.1,.877),(-.113,.1,.543),(.328,.1,.352),(.207,.1,.214),(.059,.1,.214)],.012,'char',4)
     e.pipe('tip',[(.227,.102,1.113),(.511,.101,1.048),(.661,.101,.902)],.05,'umber',3)
+    if not e.small:
+        for s in [-1,1]:
+            e.rod((.117+s*.055,.101,1.136),(.117+s*.016,.101,1.11),.023,'pearl',3,7)
+            for j in range(5):
+                x=.138+s*(.154+.021*j)
+                e.rod((x,.101,1.067-.26*(abs(x-.138)-.146)),(x,.101,1.169-.26*(abs(x-.138)-.146)),.009,'umber',3)
+        e.pipe('dangling string',[(.659,.101,.907),(.716,.101,.836),(.703,.101,.742),(.619,.101,.674)],.01,'char',4)
     e.pipe('trigger',[(-.201,0,.441),(-.093,0,.364),(.017,0,.38),(.059,0,.549)],.025,'char',5)
     if e.small: e.layout(set(),(0,0,0),-pi/2,'X')
     return e.done('Split wooden stock and snapped bow with dangling string')
@@ -46,6 +68,9 @@ def build_munitions():
         x=-.196+.12*i
         e.pin('case_brass',(x,y,.084),.08,.321,'golden',4+i,'X',36)
         e.oval((x+.171,y,.084),(.143,.078,.078),'umber',8+i,1.571,.257)
+    for s in (-1,1):
+        e.block('latch',(s*.339,-.239,.589),(.094,.051,.202),'slate',2,.014)
+        e.pin('stud',(s*.339,-.269,.547),.018,.012,'ice',2,'Y',8)
     return e.done('Olive handled case and three brass rounds')
 
 
@@ -79,4 +104,7 @@ def build_optics():
     for r,t,i in [(.337,'paper',7),(.309,'enamel_teal',8)]:
         e.pin('lens',(-.277,-.39-.017*i,.337),r,.118,t,i,'Y',64)
     e.oval((-.31,-.599,.391),(.174,.038,.213),'ice',8,.43)
+    e.pin('hub',(.519,-.204,.358),.072,.033,'ice',6,'Y')
+    e.pin('screw',(.519,-.223,.358),.043,.012,'char',6,'Y',6)
+    e.pin('slide',(.054,-.084,.458),.097,.018,'ice',3)
     return e.done('Microscope, focusing knob and coated lens')

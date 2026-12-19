@@ -35,7 +35,7 @@ func sync(b, visual: Node3D, delta: float) -> void:
 	if serial != int(seen.get(b.id, 0)):
 		seen[b.id] = serial
 		stop(b.id)
-		if b.operation_working and PROFILES.has(b.kind) and b.current_recipe!="butcher_wild_game":
+		if b.operation_working and PROFILES.has(b.kind):
 			start(b, visual)
 	if not active.has(b.id): return
 	if not b.operation_working or not b.enabled or b.mode != "production" or b.hp <= 0 or b.condition <= 0 or b.under_construction:

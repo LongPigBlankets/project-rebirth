@@ -21,7 +21,7 @@ func _init() -> void:
 	expect(I.plan({"iron@2":1,"wood":1},tools.consumes).ok,"Forgeable Iron makes regular iron tools")
 	expect(not I.plan({"iron@2":1,"wood":1},Definitions.RECIPES.improved_tools_iron.consumes).ok,"Improved tools need Refined Iron")
 	expect(I.plan({"iron@3":1,"wood":1},Definitions.RECIPES.improved_tools_iron.consumes).ok,"Refined Iron makes improved tools")
-	expect(not I.plan({"iron":1},Definitions.RECIPES.iron_parts_g1.consumes).ok,"Parts cannot bypass the Cast Iron restriction")
+	expect(not Definitions.RECIPES.has("iron_parts_g1"),"Parts cannot bypass the Cast Iron restriction")
 	expect(not I.plan({"iron@4":20,"coal":20},Definitions.RECIPES.refine_iron.consumes).ok,"Cast-Iron refining cannot downgrade high-purity stock")
 	expect(I.plan({"iron":2,"coal":1},Definitions.RECIPES.refine_iron.consumes).ok,"Exact G1 refining remains possible")
 	expect(Row.grade_text({"good":"iron","min_grade":1,"max_grade":1},true).contains("Cast Iron"),"Recipe UI names exact subtype")
@@ -61,7 +61,7 @@ func _init() -> void:
 	Definitions.BUILDING_TYPES.rudimentary_ventilation.exhaust_profile=vent_profile
 	# Even a geometrically matching machine exhaust may not bypass ventilation.
 	var original:Dictionary=Definitions.BUILDING_TYPES.heat_source.duplicate(true)
-	Definitions.BUILDING_TYPES.heat_source.ports=[{"id":"exhaust","offset":[1,0],"direction":"north","kind":"out","transport_class":"exhaust"}]
+	Definitions.BUILDING_TYPES.heat_source.ports=[{"id":"exhaust","offset":[1,0],"direction":"north","kind":"out","height":1.0,"transport_class":"exhaust"}]
 	Definitions.BUILDING_TYPES.heat_source.exhaust_profile={"process_gas":2,"invalid":null}
 	w.buildings.erase(vent)
 	var source:=building(w,"heat_source",Vector2i(40,30))

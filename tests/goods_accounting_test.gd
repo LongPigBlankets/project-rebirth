@@ -50,10 +50,10 @@ func _init() -> void:
 	workshop.progress=28800-60
 	w._production_tick(workshop)
 	report=Ledger.report(w)
-	expect(report.broken_tools.consumed==3 and report.basic_tools.produced==1,"Repair counts three inputs and one output")
-	w.stock.basic_tools-=1
+	expect(report.broken_tools.consumed==3 and report.tool.produced==1,"Repair counts three inputs and one output")
+	w.stock.tool-=1
 	mechanic.basic_tool=true
-	expect(Ledger.report(w).basic_tools.quantity==2 and Ledger.report(w).basic_tools.consumed==0,"Equipped tools include miner and mechanic; uptake is not consumption")
+	expect(Ledger.report(w).tool.quantity==2 and Ledger.report(w).tool.consumed==0,"Equipped tools include miner and mechanic; uptake is not consumption")
 	w.stock.glass=3
 	w.set_recipe(workshop,"make_bottles")
 	workshop.progress=28800-60
@@ -112,10 +112,10 @@ func _init() -> void:
 	var cart: Dictionary=w.Carts.create(w,w.depot)
 	metallurgist.position=Definitions.tile_center(w.depot)
 	metallurgist.cart_id=cart.id
-	w.stock.fuels=1
+	w.stock["diesel@2"]=1
 	w.Carts.driving_budget(w,metallurgist,10)
 	w.Carts.driving_budget(w,metallurgist,10)
-	expect(Ledger.report(w).fuels.consumed==1,"Fuel charged once when loaded, not on each driving update")
+	expect(Ledger.report(w).diesel.consumed==1,"Fuel charged once when loaded, not on each driving update")
 	cart.cargo.hematite=5
 	expect(Ledger.report(w).hematite.quantity==5 and Ledger.report(w).motorised_cart.quantity==1,"Cart cargo and deployed cart remain visible")
 	# Independent grade accounting and exact rolling cutoff, not a calendar-day reset.

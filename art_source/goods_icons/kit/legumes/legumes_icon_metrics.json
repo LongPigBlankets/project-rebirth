@@ -1,10 +1,10 @@
 {
-  "revision": "legumes_v1",
-  "objects": 15,
+  "revision": "legumes_v2",
+  "objects": 41,
   "structural_hosts": [
-    "leaf"
+    "pod"
   ],
-  "topology": "Open pea pod and two kidney beans",
+  "topology": "Pod with curled seams and four garden peas over two kidney beans",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -21,16 +21,16 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
         "labels": [
           1,
-          7,
-          8
+          8,
+          9
         ],
         "thresholds": [
           0.65,
@@ -59,22 +59,22 @@
     0.0
   ],
   "validation": [
-    "bbox world 1.56 x 0.78 x 1.20"
+    "bbox world 1.64 x 0.88 x 1.43"
   ],
   "mesh_checks": {
-    "leaf": {
-      "vertices": 174,
-      "faces": 170,
+    "pod": {
+      "vertices": 2058,
+      "faces": 2018,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.746,
+    "span": 1.835,
     "target": [
-      0.027,
-      -0.047,
-      0.611
+      0.015,
+      -0.004,
+      0.699
     ]
   }
 }

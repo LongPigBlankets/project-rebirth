@@ -320,11 +320,11 @@ func check_slab_load(kind:String) -> void:
 func check_freight() -> void:
 	var rotated_bounds:Dictionary={}
 	var freight:=Cargo.Freight.SHAPES
-	expect(freight.size()==103,"All 103 metre-scale exports registered")
+	expect(freight.size()==101,"All 101 metre-scale exports registered")
 	var heaps:=["perished_food","coal","fuel_coal","limestone","bog_iron_oxide","dirt","clay","spoil","sand","gypsum","charcoal","coke","waste_metal","starch_roots","sugar_beets",
 		"agricultural_waste","forestry_waste","lignin"]
 	expect(freight.solid_biofuel=="slabs","Biofuel uses stacked loads")
-	for good in heaps+["silicon","hematite","slag","ferrochrome","ferromanganese","scrap","alloy_scrap","broken_glass"]:
+	for good in heaps+["silicon","hematite","slag","ferrochrome","ferromanganese","scrap","alloy_scrap","broken_glass","glass"]:
 		expect(freight.get(good)=="ore",good+" uses loose truck loads")
 	for good in freight:
 		expect(Cargo.supports(good) and good in Cargo.MODELS,"Registered freight "+good)
@@ -731,7 +731,8 @@ func check_rebar() -> void:
 		truck.free()
 
 func check_boxed_foods() -> void:
-	for good in ["preserved_fruit","preserved_vegetables","preserved_meat","preserved_fish",
+	for good in ["frozen_fish","frozen_meat","frozen_vegetables","frozen_fruit","frozen_starches","frozen_cooked_food",
+		"cheese","butter","preserved_fruit","preserved_vegetables","preserved_meat","preserved_fish",
 		"bread","cooked_food","cooked_rice","vegetables","fruit"]:
 		var pickup:=Node3D.new()
 		var cart:={"vehicle_kind":"pickup","cargo":{}}
@@ -793,7 +794,7 @@ func check_machinery() -> void:
 		expect(parked.get_child_count()==1 and parked.get_child(0).scene_file_path==Cargo.STANDALONE[good].resource_path,good+" appears as a world unit")
 		expect(Cargo.load_plan({good:1},8,60,true).is_empty(),good+" stays off ordinary truck beds")
 		parked.free()
-	var loads:={"car_engine":[2,26,Vector2(.941,.805)],
+	var loads:={
 		"medical_imaging_equipment":[1,6,Vector2(1.315,1.82)],
 		"agri_forestry_robots":[1,12,Vector2(.853,1.76)],
 		"drones":[4,66,Vector2(.715,.517)],"drill":[2,28,Vector2(1.018,.764)],

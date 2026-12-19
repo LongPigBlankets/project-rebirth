@@ -1,6 +1,6 @@
 {
-  "revision": "broken_ranged_weapons_v1",
-  "objects": 10,
+  "revision": "broken_ranged_weapons_v2",
+  "objects": 40,
   "structural_hosts": [
     "stock"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -57,7 +57,7 @@
     0.0
   ],
   "validation": [
-    "bbox world 1.53 x 0.24 x 1.21"
+    "bbox world 1.56 x 0.24 x 1.30"
   ],
   "mesh_checks": {
     "stock": {
@@ -68,11 +68,11 @@
     }
   },
   "frame": {
-    "span": 1.712,
+    "span": 1.75,
     "target": [
-      -0.069,
-      0.021,
-      0.605
+      -0.056,
+      -0.029,
+      0.676
     ]
   }
 }

@@ -75,7 +75,7 @@ var foot_traffic_day:int=-1
 ## Fixed bridges from the map (the concrete bridge over the western gorge): rect (tiles),
 ## deck (walking height, m), kind and condition. Regenerated with the map.
 var fixed_bridges: Array = []
-var stock: Dictionary = {"wood": 12, "coal": 6, "scrap": 10, "glass": 0, "clay": 8, "berries": 50, "mushrooms": 0, "fish": 0, "hides": 0, "brick": 0, "parts": 0, "water": 20, "hot_water": 0}
+var stock: Dictionary = {"wood": 12, "coal": 6, "scrap": 10, "glass": 0, "clay": 8, "berries": 50, "mushrooms": 0, "fish": 0, "hides": 0, "brick": 0, "moving_parts": 0, "water": 20, "hot_water": 0}
 const Elevation=preload("res://scripts/terrain_elevation.gd")
 const NorthSwamp=preload("res://scripts/north_swamp.gd")
 const TerrainNavigation=preload("res://scripts/terrain_navigation.gd")
@@ -787,7 +787,7 @@ func recipe_unlocked(id: String) -> bool:
 	if not gate.is_empty() and not research.unlocked(gate): return false
 	if id=="inspect_engine": return frontier.ruin_recovered and research.progress("engines_inspected")==0
 	if id=="build_cart": return research.unlocked("motorised_cart")
-	if id == "melt_glass": return research.unlocked("glass_melting")
+	if id in ["sort_glass","melt_glass"]: return research.unlocked("glass_melting")
 	if id == "smelt_scrap": return research.unlocked("scrap_smelting")
 	return true
 
@@ -934,12 +934,12 @@ func _delivery_target(s: SettlerData, allow_cart: bool=false) -> Dictionary:
 func pickup_capacity(s: SettlerData,pile: Dictionary) -> int:
 	if not Definitions.can_transport(pile.good,"settler"): return 0
 	if pile.get("cheat_spawned")==true and Definitions.GOODS.has(pile.good): return Definitions.units_that_fit(pile.good,SettlerData.CARRY_CAPACITY)
-	return s.carry_capacity(pile.good)
+	return s.carry_capacity(pile.good,int(pile.get("grade",1)))
 
 func drop_goods(good: String, amount: int, tile: Vector2i, cheat_spawned: bool=false, grade: int=1) -> void:
 	if Definitions.building_only(good): return
 	if amount <= 0 or not Definitions.GOODS.has(good): return
-	if not (cheat_spawned or SettlerData.new().can_carry(good) or good in research.goods()): return
+	if not (cheat_spawned or SettlerData.new().can_carry(good,grade) or good in research.goods()): return
 	for pile in ground_goods:
 		if pile.good == good and pile.cell == tile and int(pile.get("grade",1))==grade:
 			pile.quantity += amount
@@ -1213,7 +1213,7 @@ func _gather_tick(s: SettlerData) -> void:
 				return
 		s.activity = "No reachable resource"
 		return
-	s.activity = "Gathering " + Definitions.GOODS[s.job].name
+	s.activity = "Hunting Wild Game" if s.job=="meat" else "Gathering " + Definitions.GOODS[s.job].name
 	s.working = true
 	var domain:=Skills.gathering_domain(s.job)
 	s.task_progress += Definitions.TICK * Skills.speed(s,domain)
@@ -1226,7 +1226,7 @@ func _gather_tick(s: SettlerData) -> void:
 		GoodsAccounting.record(self,s.job,amount,0,int(r.get("grade",1)))
 		# Gathering byproducts stay at the site for hauling. The worker's full
 		# hand load and the original resource yield are unchanged.
-		if s.job=="wild_game" and amount>0:
+		if s.job=="meat" and amount>0:
 			drop_goods("hides",amount,r.cell)
 			record_product("hides",amount)
 		elif s.job=="wood" and amount>0 and int(r.quantity)==0:
@@ -1254,7 +1254,7 @@ func _gather_tick(s: SettlerData) -> void:
 
 func record_product(good: String, amount: float, grade: int=1) -> void:
 	GoodsAccounting.record(self,good,amount,0,grade)
-	if good=="basic_tools": research.record("tools_produced",int(amount))
+	if good=="tool": research.record("tools_produced",int(amount))
 	if good=="iron" and grade==1: research.record("iron_g1_produced",int(amount))
 	if good=="steel": research.record("steel_produced",int(amount))
 
@@ -1336,6 +1336,8 @@ func _production_tick(b: BuildingData) -> void:
 	b.progress-=recipe.duration
 	for token in chosen.items:
 		var good:=Inventory.good(token); var grade:=Inventory.grade(token); var amount: float=chosen.items[token]
+		# Inspection only observes the selected engine. Keep its exact grade and ledger intact.
+		if recipe.id=="inspect_engine" and good=="engine": continue
 		if good=="water":
 			var from_pipe:=minf(piped,amount)
 			if from_pipe>0:
@@ -1347,6 +1349,7 @@ func _production_tick(b: BuildingData) -> void:
 			Inventory.take(b.inventory_buffers if good=="molten_hematite" else stock,{token:amount})
 			GoodsAccounting.record(self,good,0,amount,grade)
 	for entry in recipe.produces:
+		if recipe.id=="inspect_engine" and entry.good=="engine": continue
 		var amount: float=entry.qty*output_multiplier
 		record_product(entry.good,amount,entry.grade)
 		match entry.good:
@@ -1421,6 +1424,7 @@ static func load_from(path: String) -> WorldState:
 		return null
 	if int(DataSchema.number(d.get("version"))) not in [1, 2, 3, 4, 5, 6, DataSchema.VERSION]:
 		return null
+	preload("res://scripts/data/goods_migration.gd").apply(d)
 	var state := WorldState.new()
 	state.research.restore(d.get("research_extracted"))
 	state.research.cheat_unlock_all=DataSchema.dictionary(d.get("cheats")).get("unlock_all")==true
@@ -1490,7 +1494,7 @@ static func load_from(path: String) -> WorldState:
 			source.cell = entry.get("tile")
 			source.quantity = entry.get("amount")
 		var deposit := DataSchema.normalize("deposit", source)
-		if deposit.good == "hides": deposit.good = "wild_game"
+		if deposit.good == "hides": deposit.good = "meat"
 		if int(d.version)<5 and deposit.good=="glass": deposit.good="broken_glass"
 		deposit.cell = DataSchema.vector2i_value(deposit.cell)
 		if Frontier.PATCH_TILES.has_point(deposit.cell): deposit.quantity=0
@@ -1506,7 +1510,7 @@ static func load_from(path: String) -> WorldState:
 		if not entry is Dictionary: continue
 		var pile := DataSchema.normalize("ground_good", entry)
 		pile.cell = DataSchema.vector2i_value(pile.cell)
-		if Definitions.GOODS.has(pile.good) and (pile.get("cheat_spawned")==true or SettlerData.new().can_carry(pile.good) or pile.good in state.research.goods()) and pile.quantity >= 0 and state.navigation.region.has_point(pile.cell):
+		if Definitions.GOODS.has(pile.good) and (pile.get("cheat_spawned")==true or SettlerData.new().can_carry(pile.good,pile.grade) or pile.good in state.research.goods()) and pile.quantity >= 0 and state.navigation.region.has_point(pile.cell):
 			pile.id = state.ground_goods.size()
 			state.ground_goods.append(pile)
 	# Append excess from old five-unit loads after restoring pile IDs used by active orders.

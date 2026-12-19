@@ -39,6 +39,7 @@ static func _alias(value: String) -> String:
 
 static func resolve_good(value: String) -> String:
 	var wanted:=_alias(value)
+	if wanted in ["tools","basic tools"]: return "tool"
 	var matches: Array[String]=[]
 	# Exact IDs win over any future conflicting display names.
 	if Definitions.GOODS.has(value.to_lower()): return value.to_lower()
@@ -60,7 +61,7 @@ static func _add(world,args: String) -> String:
 	var good:=resolve_good(name)
 	if good.is_empty():
 		if tokens.size()>1 and not resolve_good(" ".join(tokens.slice(0,-1))).is_empty(): return "Error: quantity must be a whole number from 1 to 1,000,000."
-		return "Error: unknown or ambiguous good '%s'. Use its resource-panel name or ID (e.g. hematite, basic_tools)."%name
+		return "Error: unknown or ambiguous good '%s'. Use its resource-panel name or ID (e.g. hematite, tool)."%name
 	var destination:=spawn_location(world)
 	if Definitions.building_only(good): return "Error: %s is building-only. Produce it at its source module; it cannot be spawned or hauled as a pickup pile."%Definitions.GOODS[good].name
 	if destination.is_empty(): return "Error: no accessible dry ground near a tent or bridge. Build one or clear its entrance first."

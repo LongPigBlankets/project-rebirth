@@ -1,6 +1,6 @@
 {
-  "revision": "copper_foil_v1",
-  "objects": 7,
+  "revision": "copper_foil_v2",
+  "objects": 10,
   "structural_hosts": [
     "foil"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -70,9 +70,9 @@
   "frame": {
     "span": 1.229,
     "target": [
-      0.005,
-      -0.173,
-      0.296
+      0.014,
+      -0.185,
+      0.302
     ]
   }
 }

@@ -51,8 +51,8 @@ def tomato(e, x, y, r, label):
                    (0,.2,.4,.6,.8,1)],r*.054,'enamel_forest',label+1)
 
 
-def build_vegetables():
-    e = Preserve('vegetables',0,26)
+def build_vegetables(good='vegetables'):
+    e = Preserve(good,0,26)
     # Fan of overlapping lettuce leaves behind the tomatoes.
     for i,(dx,dy,h,w) in enumerate([(-.69,.11,.87,.32),(-.34,.18,1.19,.37),
             (.07,.20,1.32,.38),(.54,.09,1.06,.36),(-.58,-.22,.66,.31),
@@ -87,8 +87,8 @@ def build_vegetables():
     return e.finish('Ruffled lettuce, two vine tomatoes and a cut cucumber')
 
 
-def build_fruit():
-    e = Preserve('fruit',0,20)
+def build_fruit(good='fruit'):
+    e = Preserve(good,0,20)
     produce_body(e,'pear',(.251,.27,0),[(.03,.085,0),(.013,.245,0),(.074,.354,0),
         (.26,.489,0),(.419,.492,0),(.633,.401,.015),(.837,.24,.016),
         (1.08,.209,.017),(1.147,.129,.03),(1.16,.063,.046),(1.12,.021,.052)],
@@ -114,8 +114,8 @@ def build_fruit():
     return e.finish('Stemmed red apple, golden pear with a curled leaf and a bunch of purple grapes')
 
 
-def build_starch_roots():
-    e = Preserve('starch_roots',0,29)
+def build_starch_roots(good='starch_roots'):
+    e = Preserve(good,0,29)
     # The smaller orange root tapers towards the overlap with the potato.
     produce_body(e,'carrot',(-.209,.06,0),[(.021,.011,0),(.097,.044,.035),
         (.41,.106,.186),(.818,.183,.392),(1.01,.216,.483),(1.096,.187,.53),

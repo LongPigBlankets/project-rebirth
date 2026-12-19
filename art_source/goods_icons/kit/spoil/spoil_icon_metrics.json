@@ -1,6 +1,6 @@
 {
-  "revision": "spoil_v1",
-  "objects": 17,
+  "revision": "spoil_v2",
+  "objects": 96,
   "structural_hosts": [
     "bank"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -59,7 +59,7 @@
     0.0
   ],
   "validation": [
-    "bbox world 1.99 x 1.16 x 0.44"
+    "bbox world 2.02 x 1.16 x 0.82"
   ],
   "mesh_checks": {
     "bank": {
@@ -70,11 +70,11 @@
     }
   },
   "frame": {
-    "span": 2.233,
+    "span": 2.263,
     "target": [
-      0.005,
-      -0.053,
-      0.103
+      0.019,
+      -0.032,
+      0.259
     ]
   }
 }

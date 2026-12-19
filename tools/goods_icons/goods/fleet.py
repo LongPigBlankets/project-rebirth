@@ -5,13 +5,29 @@ from math import pi, sin, cos, tau
 def fleet_cab(e,x,y,z,w,d,h,paint):
     before=set(e.k.col.objects)
     e.block('cab',(x,y,z+h*.5),(w,d,h),paint,1,.063)
-    e.block('windows',(x,y,z+.564*h),(w+.013,d+.016,.643*h),'slate',2,.046)
+    glass='slate'
+    if not e.small and e.good in ('truck','pickup_truck','military_vehicles','agricultural_equipment','construction_equipment','locomotive'):
+        supply_paint(e,'windscreen','10212d','223745','446070')
+        glass='windscreen'
+    e.block('windows',(x,y,z+.564*h),(w+.013,d+.016,.643*h),glass,2,.046)
+    if glass=='windscreen':
+        for side in [-1,1]:
+            e.block('window trim',(x+side*(w*.5+.011),y,z+h*.281),(.019,d*.897,.025),'char',1,.004)
+            e.block('corner post',(x+side*(w*.5+.012),y+d*.426,z+h*.556),(.026,.043,h*.706),paint,1,.006)
+            e.rod((x+.515*side*w,y-.36*d,z+h*.343),(x+.515*side*w,y-.237*d,z+h*.694),.008,'rolled',2)
+        e.block('windscreen trim',(x,y-d*.5-.012,z+h*.281),(w*.94,.019,.031),'char',1,.006)
+        if e.good in ['truck','locomotive']:
+            e.block('divider',(x,y-.5*d-.012,z+h*.553),(.021,.033,h*.701),paint,1,.006)
     e.block('roof',(x,y,z+h),(w+.037,d+.04,.071),paint,1,.029)
     for hand in (-1,1):
         e.block('pillar',(x+hand*w*.495,y+.03,z+h*.537),(.036,.042,h*.811),paint,1,.007)
         e.block('post',(x+hand*w*.457,y-d*.483,z+h*.537),(.05,.038,h*.811),paint,1,.009)
     e.rod((x-w*.326,y-d*.518,z+h*.361),(x-w*.157,y-d*.518,z+h*.778),.009,'ice',2)
 
+    if not e.small:
+        for hand in (-1,1):
+            e.rod((x+hand*.391*w,y-.519*d,z+h*.29),(x+hand*.082*w,y-.519*d,z+h*.413),.013,'char',2)
+            e.block('door handle',(x+hand*.51*w,y+.226*d,z+h*.194),(.023,.16*d,.023),'char',1,.006)
     slope=.173 if e.good in ['pickup_truck','military_vehicles','car'] else .068
     for ob in set(e.k.col.objects)-before:
         for v in ob.data.vertices:
@@ -100,6 +116,27 @@ def road_body(e,paint,truck=False,car=False):
         else:
             e.block('lamp',(s*.287,-.933,1.227),(.14,.043,.066),'paper',8,.013)
             e.block('step',(s*.449,-.318,.266),(.124,.284,.044),'slate',7,.008)
+    if not e.small and not car:
+        for side in [-1,1]:
+            for y in ([-.665,.468,.915] if truck else [-.635,.638]):
+                e.ring('wheel lip',(.489*side,y,.223),(1,0,0),.126,.147,.018,'rolled',5)
+                e.pin('centre cap',(.505*side,y,.223),.048,.024,'slate',5,'X',8)
+            e.pin('fog lamp',(.344*side,-1.053,.313),.036,.022,'ice',8,'Y')
+            if truck:
+                for n in range(4):
+                    e.block('cooling vents',(side*.45,-.289,.637+.038*n),(.014,.278,.021),'char',6,.005)
+                for y in [-.879,-.129]:
+                    e.rod((.447*side,y,.44),(.447*side,y,.829),.009,'char',6)
+                e.block('marker lamp',(side*.394,-1.013,.444),(.067,.033,.042),'amber',10,.008)
+                if side==1: e.block('visor',(0,-.962,1.267),(.931,.172,.048),paint,6,.02)
+            else:
+                e.rod((side*.302,-.933,.617),(side*.332,-.504,.617),.01,'pearl' if paint=='golden' else 'rolled',6)
+                e.block('side vent',(side*.44,-.474,.522),(.018,.092,.044),'char',6,.009)
+                e.block('tail cap',(side*.393,.671,.729),(.093,.669,.024),'slate',7,.012)
+                for y in [-.161,.235]:
+                    e.block('outside handle',(side*.442,y,.563),(.022,.105,.026),'char',6,.007)
+        e.block('plate',(0,-1.052,.319),(.207,.017,.057),'paper',8,.004)
+        e.block('surround',(0,-1.023,.528),(.514,.041,.341 if truck else .177),'rolled',9,.022)
     e.block('bumper',(0,-1.005,.31),(.912,.088,.117),'slate',8,.022)
     e.block('grill',(0,-1.013,.528),(.486,.06,.314 if truck else .143),'char',9,.018)
     for j in range(5 if truck else 2): e.block('slat',(0,-1.047,.478+.043*j),(.452,.014,.014),'slate',9)
@@ -166,6 +203,16 @@ def build_locomotive():
             e.pin('wheel',(.263*s,y,.127),.128,.129,'char',5,'X')
             e.pin('rim',(.329*s,y,.127),.087,.016,'slate',5,'X')
         e.pin('lamp',(.209*s,-1.292,.561),.049,.039,'paper',6,'Y')
+    if not e.small:
+        for y in [.361,.986]:
+            e.pin('roof fan',(0,y,.92),.174,.031,'char',5)
+            for j in range(4):
+                e.block('grille',(0,y-.091+j*.062,.944),(.288,.021,.019),'rolled',2,.004)
+        for side in [-1,1]:
+            e.block('bogie',(side*.336,side*.744,.131),(.042,.788,.07),'slate',5,.02)
+            for y in [-1.052,-.754,-.462,.487,.776,1.05]:
+                e.pin('wheel bearing',(side*.363,y,.134),.043,.047,'rolled',5,'X')
+            e.rod((.309*side,-1.268,.666),(.309*side,-.921,.666),.017,'golden',4)
     e.pin('stack',(0,.051,.937),.06,.152,'char',7)
     return e.done('Diesel locomotive with yellow rails, vents and twin bogies')
 
@@ -183,6 +230,17 @@ def build_ship():
     e.block('windows',(0,1.207,.855),(.889,.391,.135),'navy',10,.028)
     e.block('roof',(0,1.207,.939),(.93,.426,.052),'paper',9,.013)
     e.pin('funnel',(0,1.307,1.016),.093,.163,'char',11)
+    if not e.small:
+        for side in [-1,1]:
+            for k in range(13):
+                e.pin('porthole',(side*.532,-.858+.169*k,.297),.023,.036,'paper',2,'X',12)
+            for k in range(5):
+                for l in range(3):
+                    e.block('corrugation',(side*.461,-1.06+.429*k+.113*l,.468 if k==0 else .561),(.013,.017,.13 if k==0 else .322),'husk',3+k,.004)
+            for k in range(4):
+                e.block('bridge window post',(side*(.068+.106*k),1.003,.85),(.023,.014,.131),'paper',9,.005)
+        e.pin('radar mast',(0,1.114,1.108),.022,.353,'slate',12)
+        e.block('aerial',(0,1.114,1.272),(.344,.036,.032),'paper',12,.005)
     e.pin('mast',(0,-1.448,.579),.019,.43,'paper',12)
     return e.done('Red waterline cargo vessel and multicolour container stacks')
 
@@ -225,6 +283,11 @@ def hand_cart(good):
         e.pin('tyre',(0,-.49,.26),.26,.12,'char',5,'X',32)
         e.pin('wheel',(0,-.49,.26),.225,.131,'husk',6,'X',32)
         e.pin('axle',(0,-.49,.26),.054,.764,'slate',7,'X')
+    if not e.small:
+        for s in (-1,1):
+            for z in (h+.083,h+.199):
+                e.block('joint',(.385*s,0,z),(.007,.916,.012),'umber',2)
+                e.block('joint',(0,.474*s,z),(.69,.009,.014),'husk',3)
     return e.done('Motorised utility cart' if powered else 'Timber barrow with a single iron rimmed wheel')
 
 

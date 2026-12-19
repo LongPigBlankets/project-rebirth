@@ -47,7 +47,7 @@ static func update(world, s: SettlerData) -> void:
 				if person.workplace_id==building.id: occupied=true
 			if occupied: continue
 			var choices: Array = Definitions.BUILDING_TYPES[building.kind].allowed_recipes
-			if building.kind=="kiln" or building.progress>0 or building.current_recipe=="butcher_wild_game":
+			if building.kind=="kiln" or building.progress>0:
 				choices=[building.current_recipe]
 			for recipe_id in choices:
 				var recipe: Dictionary = Definitions.RECIPES.get(recipe_id,{})

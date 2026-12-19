@@ -1,6 +1,6 @@
 {
-  "revision": "optics_v1",
-  "objects": 9,
+  "revision": "optics_v2",
+  "objects": 12,
   "structural_hosts": [
     "base"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -70,9 +70,9 @@
   "frame": {
     "span": 1.573,
     "target": [
-      0.025,
-      -0.275,
-      0.66
+      0.024,
+      -0.272,
+      0.659
     ]
   }
 }

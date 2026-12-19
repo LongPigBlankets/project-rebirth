@@ -252,7 +252,7 @@ func travel(w:WorldState,cart:Dictionary,tile:Vector2i) -> bool:
 		if cart.fuel_metres<=.0001:
 			var helper:=w.settlers[9]
 			helper.position=w.Carts.position(cart)
-			helper.carried_good="fuels"
+			helper.carried_good="diesel"; helper.carried_grade=2
 			helper.carried_amount=1
 			check(w.Carts.assign_delivery(w,cart,helper),"Refuel a supply run")
 			w.Carts.tick(w)
@@ -314,19 +314,19 @@ func storage_trip():
 	driver.driving=true
 	w.stock.wire=43
 	w.stock["wire@2"]=22
-	w.stock.steel_parts=20
+	w.stock.steel=20
 	var session:=SimulationSession.new(w)
 	check(session.submit("station_vehicle",{"cart":cart.id}).ok,"Load directly at a Storage entrance")
-	check(w.stock.wire==0 and w.stock["wire@2"]==5 and w.stock.steel_parts==20,"Debit only loaded grades")
+	check(w.stock.wire==0 and w.stock["wire@2"]==5 and w.stock.steel==20,"Debit only loaded grades")
 	check(cart.cargo=={"wire":43,"wire@2":17},"Physical graded load")
 	check(w.frontier.station.delivered.is_empty(),"Nothing credited before travel")
 	cart.cargo.clear()
 	check(session.submit("station_vehicle",{"cart":cart.id}).ok,"Dispatch a partial load from storage")
-	check(cart.cargo=={"wire@2":5} and w.stock.steel_parts==20,"Spare space cannot mix in steel parts")
+	check(cart.cargo=={"wire@2":5} and w.stock.steel==20,"Spare space cannot mix in steel parts")
 	cart.cargo={"wood":1}
-	check(not session.submit("station_vehicle",{"cart":cart.id}).ok and w.stock.steel_parts==20,"Incompatible dispatch keeps storage stock")
+	check(not session.submit("station_vehicle",{"cart":cart.id}).ok and w.stock.steel==20,"Incompatible dispatch keeps storage stock")
 	cart.cargo.clear()
-	w.stock.steel_parts=0
+	w.stock.steel=0
 	w.stock.transformer=4
 	check(session.submit("station_vehicle",{"cart":cart.id}).ok,"Dispatch one oversized transformer")
 	check(cart.cargo=={"transformer":1} and w.stock.transformer==3,"Storage retains everything that does not fit")

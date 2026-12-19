@@ -15,7 +15,7 @@ const DEPOTS:=[Vector3i(8,86,60),Vector3i(9,102,60),Vector3i(6,112,94)]
 # Offices on the north approach. Model indices follow the valley prototypes.
 const OFFICES:={
 	80:["municipal office",Rect2i(39,-8,8,7),13.6,{"scrap":45,"salvaged_plastic":15,"broken_glass":12},{"wire":25,"electrical_components":3}],
-	81:["courtyard headquarters",Rect2i(50,-10,12,9),26.5,{"steel_parts":38,"broken_glass":72,"window_hardware":20},{"wire":90,"electrical_components":25,"computers":5}],
+	81:["courtyard headquarters",Rect2i(50,-10,12,9),26.5,{"steel":38,"broken_glass":72,"window_hardware":20},{"wire":90,"electrical_components":25,"computers":5}],
 	82:["office tower",Rect2i(65,-9,9,8),45.6,{"broken_glass":145,"alloy_scrap":70,"window_hardware":35},{"wire":120,"electrical_components":52,"printed_circuit_board":18,"computers":10}],
 }
 const FIRST_HOME:=40

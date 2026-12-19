@@ -136,6 +136,13 @@ def alloy_scrap(rnd):
             yield face, tint(base,1.32) if i in (2,4) else colour
 
 
+def sorted_cullet(rnd):
+    # Washed cullet is finer, brighter and more uniform than salvaged shards.
+    base = rnd.choice(((79,166,174),(95,192,176),(157,219,214),(133,190,205)))
+    outline = [(-.47,-.21),(.21,-.31),(.46,.08),(.31,.28),(-.35,.26)]
+    yield from plate(outline,rnd.uniform(.12,.25),base,(196,238,241))
+
+
 def broken_glass(rnd):
     # Frosted green cullet with bright fracture edges and pointed slivers.
     # Use opaque facets to avoid sorting hundreds of overlapping transparent shards.
@@ -645,6 +652,7 @@ MATERIALS = {
     'ferromanganese': (ferromanganese, 207, 1.17, .80, ((53,43,47),(71,57,65),(74,66,70),(59,53,60))),
     'scrap': (scrap, 226, 1.4, .73, ((57,42,38),(93,62,45),(52,50,49),(83,77,68))),
     'alloy_scrap': (alloy_scrap, 302, 1.22, .77, ((66,74,76),(84,80,69),(93,102,108),(74,85,93))),
+    'glass': (sorted_cullet, 195, .68, 1.59, ((69,131,148),(118,191,193),(86,155,160),(148,203,211))),
     'broken_glass': (broken_glass, 354, .95, 1.22, ((35,85,88),(80,141,137),(49,109,120),(98,159,157))),
 }
 

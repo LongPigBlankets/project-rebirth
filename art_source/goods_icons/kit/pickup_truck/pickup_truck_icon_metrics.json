@@ -1,6 +1,6 @@
 {
-  "revision": "pickup_truck_v1",
-  "objects": 78,
+  "revision": "pickup_truck_v2",
+  "objects": 111,
   "structural_hosts": [
     "tyre"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -58,7 +58,7 @@
     51.999999170302104
   ],
   "validation": [
-    "bbox world 1.03 x 2.08 x 0.93"
+    "bbox world 1.03 x 2.09 x 0.93"
   ],
   "mesh_checks": {
     "tyre": {
@@ -71,9 +71,9 @@
   "frame": {
     "span": 2.415,
     "target": [
-      0.025,
-      -0.045,
-      0.422
+      0.044,
+      -0.06,
+      0.43
     ]
   }
 }

@@ -1,6 +1,6 @@
 {
-  "revision": "field_supplies_v1",
-  "objects": 10,
+  "revision": "field_supplies_v2",
+  "objects": 16,
   "structural_hosts": [
     "bag"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -57,7 +57,7 @@
     -16.999999334703237
   ],
   "validation": [
-    "bbox world 1.07 x 0.55 x 0.97"
+    "bbox world 1.07 x 0.57 x 0.97"
   ],
   "mesh_checks": {
     "bag": {
@@ -70,9 +70,9 @@
   "frame": {
     "span": 1.258,
     "target": [
-      -0.028,
-      -0.14,
-      0.552
+      -0.029,
+      -0.142,
+      0.553
     ]
   }
 }

@@ -1,6 +1,6 @@
 {
-  "revision": "mushrooms_v1",
-  "objects": 48,
+  "revision": "mushrooms_v2",
+  "objects": 102,
   "structural_hosts": [
     "turned"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -73,8 +73,8 @@
     "span": 1.431,
     "target": [
       -0.129,
-      -0.062,
-      0.436
+      -0.106,
+      0.445
     ]
   }
 }

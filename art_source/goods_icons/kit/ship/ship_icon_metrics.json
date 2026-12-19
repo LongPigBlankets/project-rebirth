@@ -1,6 +1,6 @@
 {
-  "revision": "ship_v1",
-  "objects": 33,
+  "revision": "ship_v2",
+  "objects": 99,
   "structural_hosts": [
     "hull"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -57,7 +57,7 @@
     63.99999950423253
   ],
   "validation": [
-    "bbox world 1.08 x 3.29 x 1.10"
+    "bbox world 1.10 x 3.29 x 1.29"
   ],
   "mesh_checks": {
     "hull": {
@@ -70,9 +70,9 @@
   "frame": {
     "span": 3.575,
     "target": [
-      0.015,
-      0.069,
-      0.518
+      -0.024,
+      0.088,
+      0.575
     ]
   }
 }

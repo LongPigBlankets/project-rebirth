@@ -1,6 +1,6 @@
 {
-  "revision": "munitions_v1",
-  "objects": 13,
+  "revision": "munitions_v2",
+  "objects": 17,
   "structural_hosts": [
     "case"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -70,9 +70,9 @@
   "frame": {
     "span": 1.328,
     "target": [
-      0.125,
-      -0.31,
-      0.48
+      0.124,
+      -0.308,
+      0.479
     ]
   }
 }

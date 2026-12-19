@@ -1,6 +1,6 @@
 {
-  "revision": "truck_v1",
-  "objects": 94,
+  "revision": "truck_v2",
+  "objects": 137,
   "structural_hosts": [
     "tyre"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -58,7 +58,7 @@
     37.999999919081475
   ],
   "validation": [
-    "bbox world 1.11 x 2.25 x 1.31"
+    "bbox world 1.11 x 2.26 x 1.31"
   ],
   "mesh_checks": {
     "tyre": {
@@ -69,11 +69,11 @@
     }
   },
   "frame": {
-    "span": 2.344,
+    "span": 2.352,
     "target": [
-      0.086,
-      -0.029,
-      0.559
+      0.129,
+      -0.09,
+      0.588
     ]
   }
 }

@@ -1,6 +1,6 @@
 {
-  "revision": "dirt_v1",
-  "objects": 30,
+  "revision": "dirt_v2",
+  "objects": 192,
   "structural_hosts": [
     "turned"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -59,7 +59,7 @@
     0.0
   ],
   "validation": [
-    "bbox world 1.51 x 1.43 x 0.62"
+    "bbox world 1.51 x 1.43 x 0.64"
   ],
   "mesh_checks": {
     "turned": {
@@ -73,8 +73,8 @@
     "span": 1.688,
     "target": [
       -0.039,
-      -0.369,
-      0.342
+      -0.121,
+      0.28
     ]
   }
 }

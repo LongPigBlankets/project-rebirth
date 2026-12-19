@@ -18,7 +18,7 @@ const DOORS := {
 const STOCK := {
 	"filling_line":{"bottles":500,"glass":500,"plastic":200,"moving_parts":180,"motor":20},
 	"tank_floor":{"piping":550,"durable_alloy":550,"lightweight_alloy":400,"alloy_scrap":300},
-	"compressor_room":{"compressor":12,"motor":10,"engine":4,"hydraulic_equipment":14,"steel_parts":260},
+	"compressor_room":{"compressor":12,"motor":10,"engine":4,"hydraulic_equipment":14,"steel":260},
 	"control_room":{"wire":800,"conductive_alloy":300,"electrical_components":260,"printed_circuit_board":84,"transformer":6,"battery":50}
 }
 const SITE := {"id":ID, "overgrowth":true, "area":AREA, "lane":LOADING_LANE, "doors":DOORS, "titles":TITLES,

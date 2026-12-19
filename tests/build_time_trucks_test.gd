@@ -35,7 +35,7 @@ func check_cargo_rules() -> void:
 		expect(w.Carts.delivery_target(w,worker).is_empty(),"Skip incompatible automatic targets")
 		worker.carried_good="wire"
 		expect(w.Carts.delivery_target(w,worker).get("cart")==truck.id,"Accept matching automatic deliveries")
-		worker.carried_good="fuels"
+		worker.carried_good="diesel"; worker.carried_grade=2
 		expect(w.Carts.assign_delivery(w,truck,worker),"Refuel a loaded "+kind)
 		w.Carts.tick(w)
 		expect(truck.fuel_metres==1000 and worker.carried_amount==1 and w.Carts.count(truck)==9,"Only the tank receives fuel")
@@ -75,7 +75,8 @@ func check_cargo_rules() -> void:
 
 func _init() -> void:
 	check_cargo_rules()
-	var hours := {"tent": 2, "latrine": 6, "bridge_g2": 120, "bridge_g3": 360, "bridge_g4": 720}
+	var hours := {"tent": 2, "latrine": 6, "bridge_g2": 120, "bridge_g3": 360, "bridge_g4": 720,
+		"garden_g1": 4, "garden_g2": 12, "garden_g4": 96, "water_pipe": 1, "water_pipe_elbow": 1}
 	for kind in Definitions.BUILDING_TYPES:
 		var expected: int = hours.get(kind, 48)
 		expect(preload("res://scripts/construction.gd").duration(kind)==expected*3600,"Duration: "+kind)
@@ -119,7 +120,7 @@ func _init() -> void:
 		expect(w.settlers.any(func(s): return s.position.distance_to(w.Carts.position(cart))<10),"Truck beside founders")
 		if cart.broken: broken=cart
 		else: truck=cart
-	expect(not broken.is_empty() and not truck.is_empty() and w.stock.fuels==0,"Exactly one broken, one functional, no fuel")
+	expect(not broken.is_empty() and not truck.is_empty() and w.stock["diesel@2"]==0,"Exactly one broken, one functional, no fuel")
 	var s: SettlerData=w.settlers[-1]
 	expect(not w.Carts.assign_driver(w,broken,s) and not w.Carts.assign_delivery(w,broken,s),"Wreck cannot drive or accept deliveries")
 	expect(w.Carts.assign_salvage(w,broken,s),"Wreck can be assigned for salvage")
@@ -133,7 +134,7 @@ func _init() -> void:
 	var start: Vector3=s.position; w.advance(120)
 	expect(s.position.distance_to(start)<0.001 and truck.fuel_metres==0,"No fuel means no driving movement")
 	# Another settler physically delivers fuel, even to an empty tank.
-	var fueler: SettlerData=w.settlers[-2]; fueler.carried_good="fuels"; fueler.carried_amount=1
+	var fueler: SettlerData=w.settlers[-2]; fueler.carried_good="diesel"; fueler.carried_grade=2; fueler.carried_amount=1
 	expect(w.Carts.assign_delivery(w,truck,fueler),"Fuel delivery order accepted")
 	fueler.position=w.Carts.position(truck)+Vector3(0,0,1.1); fueler.path.clear(); w.Carts.tick(w)
 	expect(truck.fuel_metres==1000 and fueler.carried_amount==0,"One delivered fuel gives exactly one kilometre")

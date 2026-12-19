@@ -32,7 +32,7 @@ const OLD_HANGAR := Rect2i(103,12,5,13)
 const FIRST_WAREHOUSE := 6
 const VALLEY_RUINS := {
 	0: {"name":"Ruined garage", "area":Rect2i(RUIN-Vector2i.ONE,Vector2i(3,3)), "door":1, "height":3.5,
-		"goods":{"car_engine":1, "fuels":10}},
+		"goods":{"car":1, "diesel":10}},
 	1: {"overgrowth":true, "name":"Ruined bungalow", "area":Rect2i(-12,52,5,4), "door":2, "height":6.3,
 		"goods":{"fabric":3, "bottles":3, "roof_tiles":5}},
 	2: {"overgrowth":true, "name":"Ruined brick house", "area":Rect2i(-6,63,4,4), "door":1, "height":8.8,
@@ -48,7 +48,7 @@ const VALLEY_RUINS := {
 	7: {"overgrowth":true, "name":"Ruined storage hangar", "area":Rect2i(114,40,5,13), "door":2, "height":6.5,
 		"goods":{"sawn_lumber":24, "wire":12}},
 	8: {"overgrowth":true, "name":"Ruined freight warehouse", "area":Rect2i(95,37,13,11), "door":7, "wing":4, "height":7.8,
-		"goods":{"fastener":16, "piping":6, "steel_parts":4}},
+		"goods":{"fastener":16, "piping":6, "steel":4}},
 	9: {"overgrowth":true, "name":"Ruined distribution centre", "area":Rect2i(106,64,16,11), "door":11, "height":10.6,
 		"goods":{"cleaning_products":8, "toiletries":10, "bandage":6}},
 	Shop.ID: {"name":"Ruined machine shop", "area":Shop.AREA, "door":1, "height":7.5},
@@ -396,7 +396,11 @@ func _recover_on_arrival(world, s: SettlerData) -> void:
 			recovered_houses.append(id)
 		var goods: Dictionary = RUINS[id].goods
 		for good in goods:
-			world.drop_goods(good, goods[good], tile)
+			if good=="car":
+				# Register the whole vehicle for dismantling. It has no hand or truck slot.
+				world.Inventory.add(world.stock,good,goods[good])
+			else:
+				world.drop_goods(good,goods[good],tile,false,2 if good=="diesel" else 1)
 		break
 	world.assign(s, "Idle")
 

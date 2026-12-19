@@ -18,7 +18,7 @@ func _init() -> void:
 		expect(not Modules.is_module(furnace) and Modules.is_connectable(furnace),"Normal production retained independently of connection support")
 		var port:Dictionary=ports[0]
 		var vent:=add(w,"rudimentary_ventilation",port.cell+port.direction-Modules.rotate(Vector2i(0,1),turn,Vector2i(3,3)),turn)
-		vent.inventory_buffers.car_engine=1
+		vent.inventory_buffers.engine=1
 		w.industry.rebuild(w)
 		expect(w.industry.connected(w,furnace,"air")==vent and w.industry.connected(w,vent,"air")==furnace,"Bidirectional connection at rotation "+str(turn))
 		furnace.status="Producing · 1 worker"; furnace.progress=2345
@@ -41,10 +41,10 @@ func _init() -> void:
 		expect(not Modules.ports_match(port,fake),"Furnace air port accepts only Ventilation")
 	# Real placement and production, not only fabricated network records.
 	var w:=WorldState.new(); w.needs_enabled=false; w.research.cheat_unlock_all=true; w.resources.clear(); w.buildings.clear(); w.settlers.clear(); w.frontier.carts.clear(); w.terrain_heights.clear(); w.rebuild_navigation()
-	var furnace:BuildingData=w.place_building("furnace",Vector2i(40,30),0,true)
+	var furnace:BuildingData=w.place_building("furnace",Vector2i(26,46),0,true)
 	expect(furnace!=null,"Furnace can be placed")
 	if furnace!=null:
-		var vent:BuildingData=w.place_building("rudimentary_ventilation",Vector2i(46,30),0,true)
+		var vent:BuildingData=w.place_building("rudimentary_ventilation",Vector2i(32,46),0,true)
 		expect(vent!=null,"Ventilation can physically adjoin furnace")
 		w.industry.rebuild(w)
 		expect(w.industry.connected(w,furnace,"air")==vent,"Placed air connection")

@@ -1,6 +1,6 @@
 {
-  "revision": "construction_equipment_v1",
-  "objects": 55,
+  "revision": "construction_equipment_v2",
+  "objects": 66,
   "structural_hosts": [
     "engine"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -70,9 +70,9 @@
   "frame": {
     "span": 3.069,
     "target": [
-      -0.055,
-      0.258,
-      0.916
+      -0.049,
+      0.254,
+      0.918
     ]
   }
 }

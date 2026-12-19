@@ -1,6 +1,6 @@
 {
-  "revision": "broken_tools_v1",
-  "objects": 8,
+  "revision": "broken_tools_v2",
+  "objects": 15,
   "structural_hosts": [
     "rod"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -71,8 +71,8 @@
     "span": 1.474,
     "target": [
       0.02,
-      -0.004,
-      0.678
+      0.04,
+      0.666
     ]
   }
 }

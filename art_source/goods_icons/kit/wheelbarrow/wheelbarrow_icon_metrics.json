@@ -1,6 +1,6 @@
 {
-  "revision": "wheelbarrow_v1",
-  "objects": 16,
+  "revision": "wheelbarrow_v2",
+  "objects": 24,
   "structural_hosts": [
     "floor"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -70,9 +70,9 @@
   "frame": {
     "span": 1.798,
     "target": [
-      0.12,
-      0.084,
-      0.581
+      0.121,
+      0.083,
+      0.582
     ]
   }
 }

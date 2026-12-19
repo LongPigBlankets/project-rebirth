@@ -1,6 +1,6 @@
 {
-  "revision": "luxury_clothing_v1",
-  "objects": 4,
+  "revision": "luxury_clothing_v2",
+  "objects": 11,
   "structural_hosts": [
     "gown"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -57,22 +57,22 @@
     0.0
   ],
   "validation": [
-    "bbox world 1.15 x 0.56 x 1.41"
+    "bbox world 1.05 x 0.44 x 1.41"
   ],
   "mesh_checks": {
     "gown": {
-      "vertices": 512,
-      "faces": 450,
+      "vertices": 7682,
+      "faces": 7680,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.627,
+    "span": 1.562,
     "target": [
-      0.094,
-      -0.092,
-      0.704
+      0.145,
+      -0.034,
+      0.717
     ]
   }
 }

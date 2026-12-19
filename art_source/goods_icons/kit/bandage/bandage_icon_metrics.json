@@ -1,6 +1,6 @@
 {
-  "revision": "bandage_v1",
-  "objects": 7,
+  "revision": "bandage_v2",
+  "objects": 42,
   "structural_hosts": [
     "roll"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -57,7 +57,7 @@
     -33.000000918308665
   ],
   "validation": [
-    "bbox world 1.77 x 1.25 x 0.97"
+    "bbox world 1.77 x 1.25 x 0.98"
   ],
   "mesh_checks": {
     "roll": {
@@ -70,9 +70,9 @@
   "frame": {
     "span": 1.856,
     "target": [
-      -0.092,
-      -0.346,
-      0.506
+      -0.06,
+      -0.297,
+      0.483
     ]
   }
 }

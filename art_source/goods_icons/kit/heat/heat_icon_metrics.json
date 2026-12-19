@@ -1,6 +1,6 @@
 {
-  "revision": "heat_v1",
-  "objects": 3,
+  "revision": "heat_v2",
+  "objects": 5,
   "structural_hosts": [
     "flame"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -71,8 +71,8 @@
     "span": 1.51,
     "target": [
       -0.022,
-      -0.144,
-      0.642
+      -0.089,
+      0.633
     ]
   }
 }

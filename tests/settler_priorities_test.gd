@@ -20,7 +20,7 @@ func _init() -> void:
 	DirAccess.make_dir_recursive_absolute("res://test-results")
 	var world := WorldState.new()
 	world.create_map()
-	var west := {"wood":0,"wild_game":0,"mushrooms":0,"berries":0}
+	var west := {"wood":0,"meat":0,"mushrooms":0,"berries":0}
 	var fish: Array = []
 	for r in world.resources:
 		if r.cell.x<18 and west.has(r.good): west[r.good]+=1
@@ -30,7 +30,7 @@ func _init() -> void:
 			for offset in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
 				if world.walkable(r.cell+offset) and not world.navigation.get_id_path(Definitions.world_tile(world.settlers[0].position),r.cell+offset).is_empty(): reachable=true
 			expect(reachable,"Far-bank food site reachable through bridge and forest trails")
-	expect(west.wood>150 and west.wild_game==3 and west.mushrooms==2 and west.berries==3,"Dense west-bank forest and exact extra food sites")
+	expect(west.wood>150 and west.meat==3 and west.mushrooms==2 and west.berries==3,"Dense west-bank forest and exact extra food sites")
 	# One pond site; river fishing on the floodplain river and at each western cove.
 	var pond:=fish.filter(func(site): return site.site_type=="pond")
 	var river:=fish.filter(func(site): return site.site_type=="river")

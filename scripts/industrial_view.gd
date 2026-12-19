@@ -133,10 +133,10 @@ static func controls(ui,b) -> void:
 	else: ui._hint(ui.inspector,"Ports connect automatically when matching edge squares touch and face one another. Orange: heat · tan: carbon · blue: air. Rotate with R while placing.")
 	if b.kind=="rudimentary_ventilation":
 		ui._hint(ui.inspector,"North exhaust outlet → Rudimentary Exhaust or Exhaust Chimneys. Optional: without a connected, available tower it vents locally, preserving existing compounds. The tower does not filter pollution or grant a speed bonus.")
-		var installed: bool=DataSchema.number(b.inventory_buffers.get("car_engine"))>=1
-		ui._button(ui.inspector,"Remove Car Engine" if installed else "Install Car Engine · replaces 6 crank workers",func():
+		var installed: bool=Modules.engine_installed(b)
+		ui._button(ui.inspector,"Remove Engine" if installed else "Install Engine · replaces 6 crank workers",func():
 			var result: Dictionary=ui._command("ventilation_engine",{"building":b.id,"install":not installed})
-			ui.message("Ventilation engine updated." if result.ok else "Deliver a Car Engine to Storage first.")
+			ui.message("Ventilation engine updated." if result.ok else "Deliver an Engine to Storage first.")
 			ui._show_building.call_deferred(ui.state.get_building(b.id)))
 		ui._hint(ui.inspector,"Manual: one worker required; a second adds 25% airflow. Engine supplies 6 airflow without workers. Airflow limits chamber speed; it does not multiply the chamber's worker bonus. Engine running fuel is not charged in this first implementation.")
 	if b.kind=="process_chamber":

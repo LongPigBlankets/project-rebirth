@@ -12,7 +12,8 @@ const BOXED := ["biowaste","fastener","insulator","milk","beer","wine","bottled_
 	"window_hardware","thread","clothing","medicine","electrical_components","battery",
 	"preserved_fruit","preserved_vegetables","preserved_meat","preserved_fish",
 	"bread","cooked_food","cooked_rice","vegetables","fruit",
-	"eggs","honey","frozen_raw_food","frozen_cooked_food","rations",
+	"eggs","honey","frozen_fish","frozen_meat","frozen_vegetables","frozen_fruit","frozen_starches",
+	"frozen_cooked_food","rations",
 	"tea_and_coffee","yeast","hops","tallow",
 	"leather_goods",
 	"luxury_clothing","cold_weather_clothing","industrial_protective_equipment","thermoplastic","thermoset_plastic",
@@ -25,10 +26,8 @@ const BOXED := ["biowaste","fastener","insulator","milk","beer","wine","bottled_
 	"meat","cleaning_products","toiletries",
 	"alkali",
 	"pigment","explosive",
-	"berries","mushrooms","fish","wild_game","dairy_products",
-	"cooked_fish","cooked_meat","cooked_mushrooms","beeswax",
-	"iron_parts",
-	"steel_parts","parts"]
+	"berries","mushrooms","fish","cheese","butter",
+	"cooked_fish","cooked_meat","cooked_mushrooms"]
 # Only goods with an authored in-world model belong here. Never infer cargo from a UI texture.
 # Vehicles and local process materials are world units. Keep them out of
 # load_plan so a parked ship or train cannot appear on a pickup bed.
@@ -53,20 +52,16 @@ const MODELS := {
 	"weapons": preload("res://assets/goods/props/loose_weapons.glb"),
 	"broken_weapons": preload("res://assets/goods/props/loose_broken_weapons.glb"),
 	"ranged_weapons": preload("res://assets/goods/props/loose_ranged_weapons.glb"),
-	"basic_tools": preload("res://assets/goods/props/loose_basic_tools.glb"),
 	"broken_tools": preload("res://assets/goods/props/loose_broken_tools.glb"),
 	"armour": preload("res://assets/goods/props/loose_armour.glb"),
 	"iron": preload("res://assets/goods/props/loose_iron.glb"),
 	"pig_iron": preload("res://assets/goods/props/loose_pig_iron.glb"),
 	"steel": preload("res://assets/goods/props/loose_steel.glb"),
 	"sponge_iron": preload("res://assets/goods/props/loose_sponge_iron.glb"),
-	"fuels": preload("res://assets/goods/props/loose_fuels.glb"),
 	"brick": preload("res://assets/goods/props/loose_brick.glb"),
-	"concrete": preload("res://assets/goods/props/loose_concrete.glb"),
 	"glass": preload("res://assets/goods/props/loose_glass.glb"),
 	"copper_foil": preload("res://assets/goods/props/loose_copper_foil.glb"),
 	"hides": preload("res://assets/goods/props/loose_hides.glb"),
-	"car_engine": preload("res://assets/goods/props/loose_car_engine.glb"),
 	"tungsten": preload("res://assets/goods/props/loose_tungsten.glb"),
 	"tantalum": preload("res://assets/goods/props/loose_tantalum.glb"),
 	"mineral_salts": preload("res://assets/goods/props/loose_mineral_salts.glb"),

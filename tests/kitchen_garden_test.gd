@@ -45,7 +45,7 @@ func kitchens() -> void:
 	if kiln==null: return
 	staff(early,kiln)
 	check(kiln.current_recipe=="kiln" and not early.set_recipe(kiln,"cook_food"),"Keep brick default and advanced meals off kiln")
-	for item in [["fish","cooked_fish"],["mushrooms","cooked_mushrooms"],["wild_game","cooked_meat"]]:
+	for item in [["fish","cooked_fish"],["mushrooms","cooked_mushrooms"],["meat","cooked_meat"]]:
 		check(early.set_recipe(kiln,"cook_"+item[0]),"Early kiln cooking")
 		early.stock[item[0]]=3
 		early.stock.wood=1
@@ -64,8 +64,7 @@ func kitchens() -> void:
 	var batches:=[
 		["cook_food",{"vegetables":10,"meat":5,"flour":5,"water":5},"cooked_food",5],
 		["bake_bread",{"water":1,"flour":1},"bread",1],
-		["cook_rice",{"rice":1},"cooked_rice",1],
-		["butcher_wild_game",{"wild_game":1},"meat",1]]
+		["cook_rice",{"rice":1},"cooked_rice",1]]
 	for kind in Definitions.KITCHENS:
 		var w:=world()
 		check(kind in groups.amenities and not w.placement_error(kind,Vector2i(10,10),0,-1,true).is_empty(),"Kitchen research gate")
@@ -89,7 +88,7 @@ func kitchens() -> void:
 				w.stock[key]+=1
 			finish(w,b)
 			check(w.stock[batch[2]]==batch[3] and w.stock.values().reduce(func(a,v): return a+v,0.)==batch[3],"Exact "+id+" including no hidden fuel or double hides")
-			check(w.food_total()==(0 if id=="butcher_wild_game" else batch[3]),"Daily meal count "+id)
+			check(w.food_total()==batch[3],"Daily meal count "+id)
 		if kind=="improvised_kitchen":
 			w.set_recipe(b,"cook_fish")
 			b.progress=300

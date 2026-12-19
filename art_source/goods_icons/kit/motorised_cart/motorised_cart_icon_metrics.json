@@ -1,6 +1,6 @@
 {
-  "revision": "motorised_cart_v1",
-  "objects": 26,
+  "revision": "motorised_cart_v2",
+  "objects": 62,
   "structural_hosts": [
     "floor"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -70,9 +70,9 @@
   "frame": {
     "span": 1.887,
     "target": [
-      0.016,
-      0.059,
-      0.513
+      -0.001,
+      0.075,
+      0.502
     ]
   }
 }

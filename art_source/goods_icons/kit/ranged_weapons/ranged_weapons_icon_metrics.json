@@ -1,6 +1,6 @@
 {
-  "revision": "ranged_weapons_v1",
-  "objects": 6,
+  "revision": "ranged_weapons_v2",
+  "objects": 13,
   "structural_hosts": [
     "bow"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -57,7 +57,7 @@
     0.0
   ],
   "validation": [
-    "bbox world 1.21 x 0.12 x 1.40"
+    "bbox world 1.21 x 0.13 x 1.40"
   ],
   "mesh_checks": {
     "bow": {
@@ -71,8 +71,8 @@
     "span": 1.494,
     "target": [
       0.007,
-      -0.017,
-      0.705
+      -0.011,
+      0.703
     ]
   }
 }

@@ -1,5 +1,5 @@
 {
-  "revision": "sponge_iron_v1",
+  "revision": "sponge_iron_v2",
   "objects": 57,
   "structural_hosts": [
     "oval"
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",

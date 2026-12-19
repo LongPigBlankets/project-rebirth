@@ -45,21 +45,21 @@ static func show_panel(ui,kind: String,id: int) -> void:
 			refresh(ui,kind,id)
 			return
 		ui._hint(ui.inspector,"Secondary-click ground to drive, or a deposit / workplace to wait there. Nearby workers deliver to the cart. When full it unloads at the nearest reachable Storage and returns. The driver remains linked during food, water and sleep breaks.")
-		ui._paragraph(ui.inspector,"Out of fuel? Select a settler carrying Fuels and secondary-click the vehicle to refuel it. It can also refuel from stored Fuels near Storage or a Workshop. One fuel lasts 1km.")
+		ui._paragraph(ui.inspector,"Out of fuel? Select a settler carrying Diesel G2 and secondary-click the vehicle to refuel it. It can also refuel from stored Diesel G2 near Storage or a Workshop. One litre lasts 1 km.")
 	elif not site.is_empty():
 		var shop := preload("res://scripts/machine_shop_panel.gd").new()
 		shop.name = "ShopInventory"
 		ui.inspector.add_child(shop)
 		shop.build(ui,site)
 	elif kind=="ruin":
-		ui._hint(ui.inspector,"Select Mira (settler 3), or another settler with Survival, then secondary-click the ruin. Salvage is placed outside and must be hauled to Storage.")
+		ui._hint(ui.inspector,"Select Mira (settler 3), or another settler with Survival, then secondary-click the ruin." + ("" if id==0 else " Salvage is placed outside and must be hauled to Storage."))
 		if ui.state.Frontier.supports_overgrowth(id):
 			ui._label(ui.inspector,"RUIN CONDITION",14,ui.GOLD)
 			preload("res://scripts/machine_shop_panel.gd").add_overgrowth(ui.inspector,ui,id)
-		if id == 0: ui._hint(ui.inspector,"The engine unlocks Ada's Inspect Car Engine recipe at the Rudimentary Workshop.")
+		if id == 0: ui._hint(ui.inspector,"Recovery registers one salvaged Car at the Workshop. Dismantle it for an Engine and have Ada inspect it. Haul the diesel cans from the entrance.")
 	else:
 		dig_controls(ui)
-		ui._hint(ui.inspector,"100 plots, each 1×1m. Build a Digsite within 5m of the edge. One worker digs 1m per eight effective work-hours; each assistant adds 25% speed to the shared shift. Hematite starts at 2m. Select Mine Hematite at the Digsite to extract one unit per shift with a Basic Tool.")
+		ui._hint(ui.inspector,"100 plots, each 1×1m. Build a Digsite within 5m of the edge. One worker digs 1m per eight effective work-hours; each assistant adds 25% speed to the shared shift. Hematite starts at 2m. Select Mine Hematite at the Digsite to extract one unit per shift with a Tool.")
 	refresh(ui,kind,id)
 
 static func refresh(ui,kind: String,id: int) -> void:

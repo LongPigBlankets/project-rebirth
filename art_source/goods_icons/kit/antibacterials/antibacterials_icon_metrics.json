@@ -1,6 +1,6 @@
 {
-  "revision": "antibacterials_v1",
-  "objects": 39,
+  "revision": "antibacterials_v2",
+  "objects": 43,
   "structural_hosts": [
     "turned"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -71,8 +71,8 @@
     "span": 1.531,
     "target": [
       0.119,
-      -0.163,
-      0.578
+      -0.116,
+      0.563
     ]
   }
 }

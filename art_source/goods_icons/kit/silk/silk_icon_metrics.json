@@ -1,6 +1,6 @@
 {
-  "revision": "silk_v1",
-  "objects": 3,
+  "revision": "silk_v2",
+  "objects": 7,
   "structural_hosts": [
     "roll"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -57,7 +57,7 @@
     37.999999919081475
   ],
   "validation": [
-    "bbox world 0.86 x 1.27 x 0.67"
+    "bbox world 0.86 x 1.25 x 0.65"
   ],
   "mesh_checks": {
     "roll": {
@@ -68,11 +68,11 @@
     }
   },
   "frame": {
-    "span": 1.607,
+    "span": 1.505,
     "target": [
-      0.016,
-      -0.327,
-      0.3
+      0.051,
+      -0.298,
+      0.325
     ]
   }
 }

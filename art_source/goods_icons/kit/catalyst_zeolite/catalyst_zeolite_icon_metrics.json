@@ -1,6 +1,6 @@
 {
-  "revision": "catalyst_zeolite_v1",
-  "objects": 110,
+  "revision": "catalyst_zeolite_v2",
+  "objects": 114,
   "structural_hosts": [
     "rod"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -58,12 +58,12 @@
     0.0
   ],
   "validation": [
-    "bbox world 1.95 x 1.14 x 1.52"
+    "bbox world 1.95 x 1.16 x 1.52"
   ],
   "mesh_checks": {
     "rod": {
-      "vertices": 16,
-      "faces": 10,
+      "vertices": 24,
+      "faces": 14,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
@@ -72,8 +72,8 @@
     "span": 2.186,
     "target": [
       0.11,
-      0.02,
-      0.876
+      0.021,
+      0.877
     ]
   }
 }

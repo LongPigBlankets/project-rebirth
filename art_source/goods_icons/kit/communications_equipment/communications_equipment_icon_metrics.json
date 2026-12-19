@@ -1,6 +1,6 @@
 {
-  "revision": "communications_equipment_v1",
-  "objects": 59,
+  "revision": "communications_equipment_v2",
+  "objects": 67,
   "structural_hosts": [
     "keyboard"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -70,9 +70,9 @@
   "frame": {
     "span": 1.504,
     "target": [
-      -0.029,
-      0.101,
-      0.327
+      -0.028,
+      0.103,
+      0.326
     ]
   }
 }

@@ -26,7 +26,7 @@ func _init() -> void:
 	Cheats.execute(w,"add wood 5")
 	expect(w.ground_goods.size()==count and pile.quantity==10,"Repeated grants merge into one pile at the default spot")
 	for input in ["basic_tools","basic tools",'"Basic Tools"',"basic-tools"]:
-		expect(Cheats.execute(w,"add "+input+" 2").begins_with("Added 2 "+Definitions.GOODS.basic_tools.name),"ID/name alias: "+input)
+		expect(Cheats.execute(w,"add "+input+" 2").begins_with("Added 2 "+Definitions.GOODS.tool.name),"ID/name alias: "+input)
 	var old_name: String=Definitions.GOODS.hematite.name
 	Definitions.GOODS.hematite.name="Red Ore"
 	expect(Cheats.resolve_good("red ore")=="hematite" and Cheats.resolve_good("hematite")=="hematite","Internal ID and actual catalogue name resolve separately")

@@ -15,6 +15,11 @@ def build_communications_equipment():
     e.block('radio',(.543,.018,.189),(.181,.139,.376),'slate',5,.026)
     e.pin('aerial',(.596,.03,.547),.018,.366,'char',6)
     for j in range(4): e.block('speaker',(.546,-.054,.233+.022*j),(.133,.009,.009),'char',5)
+    for j in range(4):
+        e.block('signal',(-.48+.071*j,.228,.231+.047*j),(.047,.008,.087+.094*j),'ice',3,.003)
+    for j in range(3):
+        e.block('readout',(.029,.227,.542-.075*j),(.317-.074*j,.007,.025),'rolled',3)
+    e.block('radio screen',(.543,-.056,.157),(.139,.008,.062),'limegreen',5)
     return e.done('Rugged laptop and hand radio')
 
 
@@ -31,6 +36,10 @@ def build_drones():
             e.oval((x,y,.346),(.246,.029,.021),'char',6)
             e.rod((.126*i,.16*j,.238),(.217*i,.16*j,.018),.019,'slate',7)
         e.rod((.217*i,-.259,.021),(.217*i,.259,.021),.022,'slate',7)
+    if not e.small:
+        e.ring('bezel',(0,-.365,.181),(0,1,0),.043,.064,.016,'rolled',3)
+        for j in range(4):
+            e.block('air intake',(0,.027+j*.047,.352),(.143,.017,.009),'slate',1,.003)
     return e.done('Quadcopter with landing skids and camera')
 
 
@@ -60,6 +69,10 @@ def build_drill():
 
 def arm_joint(e,p,r,t,i):
     e.pin('joint',p,r,.22,t,i,'Y',32)
+    if not e.small:
+        for k in range(6):
+            a=k*tau/6
+            e.pin('socket',Vector(p)+Vector((r*.517*sin(a),-.134,r*.517*cos(a))),r*.081,.014,'ice',i+1,'Y',6)
     e.pin('boss',Vector(p)+Vector((0,-.115,0)),r*.73,.034,'slate',i+1,'Y',32)
 
 
@@ -96,6 +109,9 @@ def build_medical_robots():
             e.rod(p,q,.039,'ice',6)
             e.pin('hinge',p,.083 if p==a else .054,.216,'paper',7,'Y',24)
         e.rod(c,c+(c-b)*.41,.016,'slate',8)
+    if not e.small:
+        for j in range(4):
+            e.block('vent',(.443,.049,.317+j*.043),(.009,.208,.019),'slate',3)
     return e.done('Mobile surgical gantry with articulated instruments')
 
 
@@ -112,6 +128,11 @@ def build_medical_imaging_equipment():
         e.ring('second',(-1.32,.084,.613),(0,1,0),.38,.549,.214,'paper',8)
         e.block('bed',(-1.32,-.381,.186),(.322,.887,.128),'ice',9,.024)
         e.block('support',(-1.32,-.381,.093),(.194,.659,.172),'slate',10)
+    if not e.small:
+        for hand in (-1,1):
+            e.block('bed rail',(.204*hand,-.69,.39),(.024,.992,.048),'rolled',6,.01)
+            for j in range(3):
+                e.pin('key',(.528*hand,-.193,.539+.051*j),.015,.021,'navy',7,'Y')
     return e.done('Imaging gantry and sliding examination couch')
 
 
@@ -120,6 +141,10 @@ def road_wheel(e,x,y,r,i,hub='slate',tread=False):
     s=1 if x>0 else -1
     e.pin('rim',(x+s*.346*r,y,r),.674*r,.057*r,hub,i+1,'X',24)
     e.pin('axle',(x+s*.391*r,y,r),.33*r,.094*r,'char',i+1,'X')
+    if not e.small and e.good not in ('pickup_truck','truck','car','military_vehicles'):
+        e.ring('rim flange',(x+s*.379*r,y,r),(1,0,0),.586*r,.674*r,.032*r,'rolled',i+1)
+        for k in range(6):
+            e.pin('hub nut',(x+s*.397*r,y+.456*r*cos(k*tau/6),r+.456*r*sin(k*tau/6)),.064*r,.056*r,'paper',i+1,'X',6)
     if tread:
         for j in range(14):
             a=tau*j/14

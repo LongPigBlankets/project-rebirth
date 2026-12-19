@@ -1,6 +1,6 @@
 {
-  "revision": "carbon_v1",
-  "objects": 2,
+  "revision": "carbon_v2",
+  "objects": 3,
   "structural_hosts": [
     "badge"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -70,7 +70,7 @@
   "frame": {
     "span": 1.142,
     "target": [
-      0.019,
+      0.018,
       -0.069,
       0.521
     ]

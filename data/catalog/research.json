@@ -1,12 +1,12 @@
 [
   {
     "dependencies": [],
-    "effect": "Convert a Car Engine into a motorised cart at the Workshop. It carries 20 units.",
+    "effect": "Convert an Engine into a motorised cart at the Workshop. It carries 20 units.",
     "good": "engines_inspected",
     "id": "motorised_cart",
     "name": "Motorised Cart",
     "required": 1,
-    "task": "Inspect Car Engine with Ada",
+    "task": "Inspect Engine with Ada",
     "unlocks": "build_cart"
   },
   {
@@ -45,7 +45,7 @@
     "dependencies": [
       "clay_digging"
     ],
-    "effect": "Build an Improvised Kitchen, Kitchen or Food Hall to butcher game, bake bread and cook meals.",
+    "effect": "Build an Improvised Kitchen, Kitchen or Food Hall to bake bread and cook meals.",
     "good": "clay",
     "id": "kitchen",
     "name": "Kitchens",
@@ -55,7 +55,7 @@
   },
   {
     "dependencies": [],
-    "effect": "Recover Metal Scrap and broken glass with an equipped Basic Tool.",
+    "effect": "Recover Metal Scrap and broken glass with an equipped Tool.",
     "good": "tools_produced",
     "id": "digging_mining",
     "name": "Digging and Mining",
@@ -67,7 +67,7 @@
     "dependencies": [
       "digging_mining"
     ],
-    "effect": "Kiln: 3 broken glass \u2192 1 Glass.",
+    "effect": "Workshop sorts 3 Broken Glass into 1 Glass Cullet. The kiln melts and shapes cullet into Window Glazing.",
     "good": "broken_glass",
     "id": "glass_melting",
     "name": "Basic Glass melting",
@@ -93,7 +93,7 @@
     "task": "Produce 10 Iron G1",
     "unlocks": "advanced_workshop",
     "dependencies": [],
-    "effect": "Workshop, metal parts, Tools G1/G2 from parts and refining Cast Iron (G1) into Forgeable Iron (G2). Also unlocks Water Wheel and the four Shaft pieces (straight, corner, tee, cross) for mechanical power."
+    "effect": "Workshop, Moving Parts, graded Tools from metal and refining Cast Iron (G1) into Forgeable Iron (G2). Also unlocks Water Wheel and the four Shaft pieces (straight, corner, tee, cross) for mechanical power."
   },
   {
     "id": "steelmaking",
@@ -117,6 +117,6 @@
     "dependencies": [
       "steelmaking"
     ],
-    "effect": "Workshop: Broken Weapon + Steel Parts G1 \u2192 Weapon G1. Controlled Steel G2 processing."
+    "effect": "Workshop: Broken Weapon + Steel G1 \u2192 Weapon G1. Controlled Steel G2 processing."
   }
 ]

@@ -25,7 +25,7 @@
     "good_id": "glass",
     "icon_modifier": "",
     "level": 1,
-    "name": "Bottle glass",
+    "name": "Bottle cullet",
     "value_mult": 1
   },
   {
@@ -85,13 +85,6 @@
     "value_mult": 1
   },
   {
-    "good_id": "wild_game",
-    "icon_modifier": "",
-    "level": 1,
-    "name": "Standard",
-    "value_mult": 1
-  },
-  {
     "good_id": "cooked_mushrooms",
     "icon_modifier": "",
     "level": 1,
@@ -127,13 +120,6 @@
     "value_mult": 1
   },
   {
-    "good_id": "parts",
-    "icon_modifier": "",
-    "level": 1,
-    "name": "Standard",
-    "value_mult": 1
-  },
-  {
     "good_id": "water",
     "icon_modifier": "",
     "level": 1,
@@ -156,20 +142,6 @@
   },
   {
     "good_id": "molten_hematite",
-    "icon_modifier": "",
-    "level": 1,
-    "name": "Standard",
-    "value_mult": 1
-  },
-  {
-    "good_id": "car_engine",
-    "icon_modifier": "",
-    "level": 1,
-    "name": "Standard",
-    "value_mult": 1
-  },
-  {
-    "good_id": "fuels",
     "icon_modifier": "",
     "level": 1,
     "name": "Standard",
@@ -202,24 +174,6 @@
     "level": 1,
     "name": "Standard",
     "value_mult": 1
-  },
-  {
-    "good_id": "basic_tools",
-    "level": 1,
-    "name": "Salvaged",
-    "value_mult": 1
-  },
-  {
-    "good_id": "basic_tools",
-    "level": 2,
-    "name": "Standard",
-    "value_mult": 1.5
-  },
-  {
-    "good_id": "basic_tools",
-    "level": 3,
-    "name": "Improved",
-    "value_mult": 2
   },
   {
     "good_id": "iron",
@@ -255,30 +209,6 @@
     "good_id": "coal",
     "level": 2,
     "name": "Lignite",
-    "value_mult": 1.5
-  },
-  {
-    "good_id": "iron_parts",
-    "level": 1,
-    "name": "Standard",
-    "value_mult": 1
-  },
-  {
-    "good_id": "iron_parts",
-    "level": 2,
-    "name": "Refined",
-    "value_mult": 1.5
-  },
-  {
-    "good_id": "steel_parts",
-    "level": 1,
-    "name": "Standard",
-    "value_mult": 1
-  },
-  {
-    "good_id": "steel_parts",
-    "level": 2,
-    "name": "Improved",
     "value_mult": 1.5
   },
   {
@@ -401,12 +331,6 @@
     "icon_modifier": ""
   },
   {
-    "good_id": "concrete",
-    "level": 1,
-    "name": "Mass concrete",
-    "value_mult": 1
-  },
-  {
     "good_id": "medicine",
     "level": 1,
     "name": "G1",
@@ -492,11 +416,9 @@
   {"good_id": "carbon", "level": 2, "name": "Hard carbon", "value_mult": 1.5, "icon_modifier": ""},
   {"good_id": "carbon", "level": 3, "name": "Graphite", "value_mult": 2.3, "icon_modifier": ""},
   {"good_id": "carbon", "level": 4, "name": "Synthetic graphite", "value_mult": 3.5, "icon_modifier": ""},
-  {"good_id": "glass", "level": 2, "name": "Flat glass", "value_mult": 1.5, "icon_modifier": ""},
-  {"good_id": "glass", "level": 3, "name": "Low-iron / borosilicate", "value_mult": 2.3, "icon_modifier": ""},
-  {"good_id": "glass", "level": 4, "name": "Alkali-free / fused silica", "value_mult": 3.5, "icon_modifier": ""},
-  {"good_id": "concrete", "level": 2, "name": "Reinforced", "value_mult": 1.5, "icon_modifier": ""},
-  {"good_id": "concrete", "level": 3, "name": "Prestressed / UHPC", "value_mult": 2.3, "icon_modifier": ""},
+  {"good_id": "glass", "level": 2, "name": "Flat-glass cullet", "value_mult": 1.5, "icon_modifier": ""},
+  {"good_id": "glass", "level": 3, "name": "Low-iron / borosilicate cullet", "value_mult": 2.3, "icon_modifier": ""},
+  {"good_id": "glass", "level": 4, "name": "Alkali-free / fused silica cullet", "value_mult": 3.5, "icon_modifier": ""},
   {"good_id": "fabric", "level": 2, "name": "Woven cloth", "value_mult": 1.5, "icon_modifier": ""},
   {"good_id": "fabric", "level": 3, "name": "Fine and finished", "value_mult": 2.3, "icon_modifier": ""},
   {"good_id": "fabric", "level": 4, "name": "Technical", "value_mult": 3.5, "icon_modifier": ""},
@@ -887,11 +809,9 @@
   {"good_id": "meat", "level": 3, "name": "G3", "value_mult": 2.3, "icon_modifier": ""},
   {"good_id": "eggs", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "milk", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
-  {"good_id": "dairy_products", "level": 1, "name": "Cheese and butter", "value_mult": 1, "icon_modifier": ""},
-  {"good_id": "dairy_products", "level": 2, "name": "Aged and cultured", "value_mult": 1.5, "icon_modifier": ""},
-  {"good_id": "dairy_products", "level": 3, "name": "Processed", "value_mult": 2.3, "icon_modifier": ""},
+  {"good_id": "cheese", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
+  {"good_id": "butter", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "honey", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
-  {"good_id": "beeswax", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "tallow", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "preserved_meat", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "preserved_vegetables", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
@@ -908,7 +828,11 @@
   {"good_id": "cooked_food", "level": 1, "name": "Basic meal", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "cooked_food", "level": 2, "name": "Balanced meal", "value_mult": 1.5, "icon_modifier": ""},
   {"good_id": "cooked_food", "level": 3, "name": "Prepared meal", "value_mult": 2.3, "icon_modifier": ""},
-  {"good_id": "frozen_raw_food", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
+  {"good_id": "frozen_fish", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
+  {"good_id": "frozen_meat", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
+  {"good_id": "frozen_vegetables", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
+  {"good_id": "frozen_fruit", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
+  {"good_id": "frozen_starches", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "frozen_cooked_food", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "perished_food", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "carbonated_beverage", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},

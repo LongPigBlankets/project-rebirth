@@ -1,10 +1,10 @@
 {
-  "revision": "cooked_mushrooms_v1",
-  "objects": 88,
+  "revision": "cooked_mushrooms_v2",
+  "objects": 117,
   "structural_hosts": [
     "turned"
   ],
-  "topology": "Bowl of browned mushrooms with herbs",
+  "topology": "Skillet of sliced chestnut mushrooms with browned edges, paired gills and parsley",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -21,14 +21,17 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
         "labels": [
-          1
+          1,
+          2,
+          3,
+          4
         ],
         "thresholds": [
           0.65,
@@ -52,27 +55,27 @@
   "standard": "rebirth_goods_v11",
   "view": "cooked_mushrooms",
   "camera_degrees": [
-    51.000001419204295,
+    39.00000108527387,
     0.0,
     0.0
   ],
   "validation": [
-    "bbox world 1.26 x 1.26 x 0.67"
+    "bbox world 1.75 x 1.89 x 0.84"
   ],
   "mesh_checks": {
     "turned": {
-      "vertices": 258,
-      "faces": 320,
+      "vertices": 386,
+      "faces": 448,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.407,
+    "span": 1.964,
     "target": [
-      0.0,
-      -0.039,
-      0.292
+      0.042,
+      -0.028,
+      0.429
     ]
   }
 }

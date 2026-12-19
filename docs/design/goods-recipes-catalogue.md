@@ -654,7 +654,7 @@ Consumed as capital on **advanced** construction recipes only. Early and mid-tie
 
 ## 12. Alloys & Parts
 
-Five alloy families, each with its own ladder, plus a matching **Parts** good made by forming and machining. Parts inherit the alloy grade; the *manufacturing* module grade decides yield and precision.
+Five alloy families have separate grade ladders. The current game uses graded Iron and Steel directly for metal inputs and **Moving Parts** for mechanisms. Parts inherit the alloy grade; the *manufacturing* module grade decides yield and precision.
 
 ### Iron
 G1 Bloomery / wrought iron — soft, fibrous, forge-welds well
@@ -843,7 +843,7 @@ The demand line that drives population. Wild forage (berries, fish, game, mushro
 
 ### Bottle — one grade, two recipes
 A single ungraded good with two production routes.
-- **Glass**: Silica sand + Alkali G2 + Limestone → *Burner G2, Casting mould.* Cullet from ruins cuts energy ~30%
+- **Glass Cullet** is sorted, crushed glass. The Workshop turns three Broken Glass into one Glass Cullet. The Kiln melts one Glass Cullet into one Window Glazing. The Workshop melts three Glass Cullet into one Small Containers unit.
 - **Plastic**: Thermoplastic G2+ → *Press, Injection mould*
 
 **Bottled X** is a recipe pattern, not a good family: Bottle + Water / Carbonated Beverage / Wine / Beer / Milk → the bottled version. Either bottle works for every drink.
@@ -877,9 +877,10 @@ A single ungraded good with two production routes.
 | **Meat** | G1 · G2 · G3 | Preservation depends on Salt, smoking (Retort), or refrigeration (Compressor) |
 | **Eggs** | — | Fast protein, low infrastructure |
 | **Milk** | — | Perishable without refrigeration; drives the Dairy chain |
-| **Dairy Products** | G1 cheese and butter · G2 aged and cultured · G3 processed | Cheese is milk storage — the pre-refrigeration answer |
+| **Cheese** | — | Stores milk as pressed curds |
+| **Butter** | — | Churned milk fat |
 | **Fish** | G1 wild caught · G2 stocked pond · G3 managed fishery | The transition from wild forage to cultivation. Stocked ponds depend on water grade and thermal discharge |
-| **Honey** | — | Hives need flowering crops nearby. Byproduct **beeswax** feeds candles, waterproofing and investment casting patterns |
+| **Honey** | — | Hives need flowering crops nearby |
 
 **Byproducts of slaughter** feed existing chains: Tallow → Toiletries G1 and candles · Hides → Leather · Bone → bone char (Filter Media G2) and Ammonia liquor · Manure → Fertiliser G1
 
@@ -938,7 +939,7 @@ G3 Prepared meal — 4+ inputs + Sugar + Dairy + spices · *Burner G2, Process c
 ### Frozen food
 Requires **Compressor G2+** and continuous power — freezing is the first food technology that fails catastrophically when the grid does.
 
-- **Frozen Raw Food** — any raw food + refrigeration. Halts decay entirely while powered
+- **Frozen Fish, Frozen Meat, Frozen Vegetables, Frozen Fruit and Frozen Starches** — refrigerate each food separately. Prepare starch roots before freezing. Halts decay entirely while powered
 - **Frozen Cooked Food** — Cooked Food + refrigeration. Convenience and buffer stock
 
 *Design note: a frozen stockpile is a liability as well as an asset. Lose power for long enough and the whole store becomes Perished Food at once, which makes cold storage a genuine risk decision rather than a free upgrade.*

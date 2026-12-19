@@ -1,6 +1,6 @@
 {
-  "revision": "thermoset_plastic_v1",
-  "objects": 20,
+  "revision": "thermoset_plastic_v2",
+  "objects": 50,
   "structural_hosts": [
     "oval"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -57,7 +57,7 @@
     0.0
   ],
   "validation": [
-    "bbox world 1.82 x 1.45 x 1.03"
+    "bbox world 1.82 x 1.45 x 1.04"
   ],
   "mesh_checks": {
     "oval": {
@@ -71,8 +71,8 @@
     "span": 2.04,
     "target": [
       -0.065,
-      0.033,
-      0.405
+      -0.014,
+      0.433
     ]
   }
 }

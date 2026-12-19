@@ -85,7 +85,7 @@ func run() -> void:
 	for pile in world.ground_goods:
 		if pile.cell == approach:
 			rewards[pile.good] = rewards.get(pile.good, 0) + pile.quantity
-	expect(rewards == {"car_engine": 1.0, "fuels": 10.0}, "Haulable rewards outside")
+	expect(rewards == {"diesel": 10.0} and world.stock.car==1, "Haulable rewards outside")
 	await capture("salvaged")
 	await process_frame
 	var path := "res://test-results/ruined_garage_save.json"

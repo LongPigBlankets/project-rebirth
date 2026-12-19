@@ -32,7 +32,7 @@ static func port_matches(world,b) -> Dictionary:
 static func workers(world,b) -> Array:
 	return world.settlers.filter(func(s): return s.job=="Work" and s.workplace_id==b.id and s.need_task.is_empty() and not s.eating and not s.combat.engaged and world.at_building(s,b))
 static func staffed(world,b) -> bool:
-	return b!=null and world.usable_building(b) and b.mode=="production" and (workers(world,b).size()>=1 or (b.kind=="rudimentary_ventilation" and DataSchema.number(b.inventory_buffers.get("car_engine"))>=1))
+	return b!=null and world.usable_building(b) and b.mode=="production" and (workers(world,b).size()>=1 or (b.kind=="rudimentary_ventilation" and engine_installed(b)))
 static func input_pool(world,b) -> Dictionary:
 	var pool: Dictionary=world.stock.duplicate()
 	for token in pool.keys():
@@ -161,16 +161,21 @@ func irrigate(world,pump,amount: float) -> float:
 	next.inventory_buffers.water=stored+delivered
 	return amount-delivered
 
+static func engine_installed(b) -> bool:
+	return Inventory.quantity(b.inventory_buffers,"engine")>=1
+
 static func install_engine(world,b,install: bool) -> bool:
 	if b==null or b.kind!="rudimentary_ventilation": return false
-	var mounted: bool=DataSchema.number(b.inventory_buffers.get("car_engine"))>=1
-	if install==mounted: return false
-	if install:
-		if DataSchema.number(world.stock.get("car_engine"))<1: return false
-		world.stock.car_engine-=1; b.inventory_buffers.car_engine=1
-	else:
-		b.inventory_buffers.car_engine=0; world.stock.car_engine+=1
+	if install==engine_installed(b): return false
+	var source:Dictionary=world.stock if install else b.inventory_buffers
+	var target:Dictionary=b.inventory_buffers if install else world.stock
+	var selected:=Inventory.plan(source,[{"good":"engine","qty":1}])
+	if not selected.ok: return false
+	Inventory.take(source,selected.items)
+	for token in selected.items:
+		Inventory.add(target,"engine",selected.items[token],Inventory.grade(token))
 	return true
+
 func tick(world) -> void:
 	if dirty: rebuild(world)
 	var previous: Dictionary={}
@@ -209,7 +214,7 @@ func tick(world) -> void:
 		if chamber!=null and chamber.kind not in ["process_chamber","furnace"]: chamber=null
 		if chamber==null: b.status="Connect air outlet to Process Chamber or Basic Furnace"; continue
 		var power:=0.0
-		if DataSchema.number(b.inventory_buffers.get("car_engine"))>=1:
+		if engine_installed(b):
 			power=6.0
 		else:
 			if not staffed(world,b): continue
@@ -218,7 +223,7 @@ func tick(world) -> void:
 				s.working=true; s.activity="Turning ventilation crank"
 				world.Skills.record(world,s,"mechanical",Definitions.TICK)
 		b.stats.airflow=minf(6,power)*b.condition
-		b.status="Engine-powered · 6 worker equivalent" if DataSchema.number(b.inventory_buffers.get("car_engine"))>=1 else "Manual airflow %.1f / 6"%b.stats.airflow
+		b.status="Engine-powered · 6 worker equivalent" if engine_installed(b) else "Manual airflow %.1f / 6"%b.stats.airflow
 	for b in world.buildings:
 		if b.kind!="furnace" or not world.usable_building(b): continue
 		var vent=connected(world,b,"air","rudimentary_ventilation")
@@ -286,7 +291,7 @@ func smelt(world,b) -> void:
 		if not missing.is_empty(): blockers.append("Missing "+missing)
 	if not blockers.is_empty(): b.status="Blocked · "+"; ".join(blockers); return
 	var airflow:=DataSchema.number(vent.stats.get("airflow"))
-	if airflow<=0: b.status="Needs ventilation workers or Car Engine"; return
+	if airflow<=0: b.status="Needs ventilation workers or Engine"; return
 	var stored:=Inventory.quantity(b.inventory_buffers,"molten_steel")
 	var output_size:=0.0
 	for entry in recipe.produces: output_size+=entry.qty

@@ -1,6 +1,6 @@
 {
-  "revision": "locomotive_v1",
-  "objects": 76,
+  "revision": "locomotive_v2",
+  "objects": 114,
   "structural_hosts": [
     "frame"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -57,7 +57,7 @@
     61.000002835844505
   ],
   "validation": [
-    "bbox world 0.69 x 2.61 x 1.07"
+    "bbox world 0.77 x 2.61 x 1.07"
   ],
   "mesh_checks": {
     "frame": {
@@ -70,9 +70,9 @@
   "frame": {
     "span": 2.911,
     "target": [
-      -0.029,
-      0.016,
-      0.439
+      0.006,
+      -0.003,
+      0.458
     ]
   }
 }

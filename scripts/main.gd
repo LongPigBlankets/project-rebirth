@@ -1377,7 +1377,7 @@ func _show_settler(s) -> void:
 	carry_goods_control = goods
 	goods.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for good in state.stock:
-		if not s.can_carry(good) and not (s.cheat_cargo and s.carried_good==good): continue
+		if not s.can_carry(good) and not (s.carried_good==good and (s.cheat_cargo or s.carried_grade>1)): continue
 		_good_item(goods, good)
 		if s.carried_good == good: goods.select(goods.item_count - 1); goods.tooltip_text = Icons.name_of(good)
 	carry_row.add_child(goods)
@@ -1622,7 +1622,7 @@ func _refresh_live_details() -> void:
 				if DataSchema.number(b.inventory_buffers[token])<=0: continue
 				stored.append("%s G%d: %.1f"%[Definitions.GOODS[state.Inventory.good(token)].name,state.Inventory.grade(token),b.inventory_buffers[token]])
 			if not stored.is_empty(): live_details.text+="\nBuffers: "+" · ".join(stored)
-		if b.kind=="storage": live_details.text+="\nWater delivered here: %d\nUsable for drinking and refilling small containers\nSettlement stock: Hematite %d\nCar Engines %d · Fuels %d" % [state.Water.stored(b),state.stock.hematite,state.stock.car_engine,state.stock.fuels]
+		if b.kind=="storage": live_details.text+="\nWater delivered here: %d\nUsable for drinking and refilling small containers\nSettlement stock: Hematite %d\nCars %d · Engines %d · Diesel %d L" % [state.Water.stored(b),state.stock.hematite,state.stock.car,state.Inventory.quantity(state.stock,"engine"),state.stock.get("diesel@2",0)]
 		if b.kind=="pump": live_details.text+="\nA connected garden fills first. Haul surplus water to storage."
 		if b.kind in Definitions.GARDENS and b.kind!="garden_g1":
 			live_details.text+="\nWater inlet · %.0f / %.0f L   Storage · %.0f L"%[DataSchema.number(b.inventory_buffers.get("water")),Definitions.BUILDING_TYPES[b.kind].ports[0].storage_capacity,state.stock.water]

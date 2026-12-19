@@ -57,6 +57,9 @@ func check_store(kind: String, grade: int, size: Vector2i, height: float) -> voi
 		var ports := Modules.ports(b)
 		expect(ports.size()==2,"Inlet and outlet")
 		for p in ports:
+			for good in ["frozen_fish","frozen_meat","frozen_vegetables","frozen_fruit","frozen_starches","frozen_cooked_food"]:
+				expect(good in p.carries,kind+" "+p.id+" accepts "+good)
+			expect("frozen_raw_food" not in p.carries,"Retired frozen stock excluded")
 			var marker := store.get_node("Port_"+str(p.id)) as Node3D
 			expect(marker.global_position.distance_to(p.position)<.001,"Port matches rotated edge "+p.id)
 			expect(p.transport=="palletized" and is_equal_approx(p.height,.8),"Pallet height")

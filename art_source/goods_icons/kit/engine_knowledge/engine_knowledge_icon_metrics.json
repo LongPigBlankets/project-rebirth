@@ -1,6 +1,6 @@
 {
-  "revision": "engine_knowledge_v1",
-  "objects": 20,
+  "revision": "engine_knowledge_v2",
+  "objects": 42,
   "structural_hosts": [
     "binding"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -57,7 +57,7 @@
     18.000000500895634
   ],
   "validation": [
-    "bbox world 0.95 x 0.42 x 1.18"
+    "bbox world 0.95 x 0.43 x 1.18"
   ],
   "mesh_checks": {
     "binding": {
@@ -70,9 +70,9 @@
   "frame": {
     "span": 1.442,
     "target": [
-      0.034,
-      -0.155,
-      0.654
+      0.021,
+      -0.133,
+      0.644
     ]
   }
 }

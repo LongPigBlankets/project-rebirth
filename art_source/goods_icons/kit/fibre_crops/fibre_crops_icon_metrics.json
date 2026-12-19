@@ -1,10 +1,10 @@
 {
-  "revision": "fibre_crops_v1",
-  "objects": 56,
+  "revision": "fibre_crops_v2",
+  "objects": 43,
   "structural_hosts": [
-    "rod"
+    "stem"
   ],
-  "topology": "Cotton bolls, seed heads and strands of flax",
+  "topology": "One open cotton boll with four locks and split dried hull",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -21,14 +21,17 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
         "labels": [
-          1
+          2,
+          3,
+          4,
+          5
         ],
         "thresholds": [
           0.65,
@@ -57,22 +60,22 @@
     0.0
   ],
   "validation": [
-    "bbox world 1.58 x 0.52 x 1.49"
+    "bbox world 1.52 x 1.09 x 1.53"
   ],
   "mesh_checks": {
-    "rod": {
-      "vertices": 48,
-      "faces": 26,
+    "stem": {
+      "vertices": 64,
+      "faces": 50,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.774,
+    "span": 1.701,
     "target": [
-      0.014,
-      -0.142,
-      0.732
+      -0.011,
+      -0.112,
+      0.792
     ]
   }
 }

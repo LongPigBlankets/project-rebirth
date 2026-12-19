@@ -3,6 +3,34 @@ from math import pi, tau, cos, sin
 from mathutils import Matrix, Vector
 
 
+def print_finish(e):
+    """Keep two extra shadow values on curved surfaces and narrow glints on polished materials.
+    Work on the actual Blender shaders. Freight keeps the original game palette and geometry.
+    """
+    if e.small:
+        return
+    glossy = {'navy','scarlet','ice','slate','rolled','amber','jade','crystal','glaze',
+              'coffee','beef','enamel','steel'}
+    for key,mat in e.materials.items():
+        if not mat.users:
+            continue
+        ramp = next((n for n in mat.node_tree.nodes if n.type == 'VALTORGB'),None)
+        if not ramp or len(ramp.color_ramp.elements)!=3:
+            continue
+        stops = ramp.color_ramp.elements
+        shade,mid,lit = [tuple(s.color[:3]) for s in stops]
+        if shade == lit:
+            continue
+        stops.new(.36).color = (*shade,1)
+        stops[0].color = (*(v*.61 for v in shade),1)
+        stops.new(.795).color = (*(a*.64+b*.36 for a,b in zip(mid,lit)),1)
+        if key in ('latex','velvet','gum'):
+            rb_reflections(mat, ('edge',), RB_CREAM, False)
+        if key in glossy:
+            # The kit's shoulder and edge bars avoid washing out whole faces.
+            rb_reflections(mat, ('shoulder','edge','wall'), RB_CREAM, False)
+
+
 class MarketGoods(Machine):
     def __init__(self, good, elevation=23, yaw=0):
         super().__init__(good, yaw, elevation)
@@ -50,7 +78,12 @@ class MarketGoods(Machine):
         base=min(v.co.z for ob in parts for v in ob.data.vertices)
         for ob in parts: ob.data.transform(Matrix.Translation((0,0,-base)))
         if not self.hosts: self.hosts.append(parts[0].name)
-        return finish_biomass(self,description,list(labels))
+        print_finish(self)
+        info = finish_biomass(self,description,list(labels))
+        info['revision'] = self.good+'_v2'
+        dots = info['stipple']
+        dots.update(spacing_fraction=.013, dot_radius_fraction=.0031, strength=.44)
+        return info
 
 
 def build_eggs():
@@ -83,56 +116,6 @@ def build_honey():
     return e.done('Filled honeycomb and grooved wooden dipper')
 
 
-def frost_mark(e):
-    for j in range(6):
-        a=tau*j/6+pi/2
-        v=Vector((cos(a),0,sin(a)))
-        p=Vector((.95 if e.good=="frozen_raw_food" else .695,-.04,.535))
-        e.rod(p,p+v*.31,.031,'sky',14)
-        for sign in [-1,1]:
-            e.rod(p+v*.15,p+v*.15+.139*Vector((cos(a+sign*.83),0,sin(a+sign*.83))),.026,'sky',14)
-
-
-def build_frozen_raw_food():
-    e=MarketGoods('frozen_raw_food',20)
-    e.rod((-.59,.21,.1),(-.61,.24,.66),.093,'limegreen',1)
-    for j in range(7):
-        p=(-.61+.292*cos(tau*j/7),.2+.218*sin(tau*j/7),.61+.087*sin(j*4))
-        e.rod((-.59,.21,.26),p,.042,'limegreen',1)
-        e.oval(p,(.205,.17,.176),'leaf',2)
-    e.oval((-.61,.21,.789),(.25,.236,.196),'leaf',2)
-    e.spin((.14,.154),[(0,0),(.165,.023),(.245,.063),(.306,.146),(.322,.221),(.317,.307),(.274,.412),(.192,.536),(.153,.665),(.114,.746),(.076,.772),(0,.773)],'golden',3)
-    e.rod((.14,.157,.73),(.193,.144,.94),.023,'umber',4)
-    leaf_blade(e,(.181,.14,.908),(.534,.127,.91),.08,.045,'leaf',5)
-    for i,(w,z,t) in enumerate([(.473,.123,'scarlet'),(.462,.208,'milkwhite'),(.433,.237,'scarlet')]):
-        ob=e.oval((-.386,-.36,z),(w,w*.83,.125 if not i else .069),t,6)
-    e.pipe('marbling',[(-.726,-.51,.265),(-.539,-.432,.303),(-.316,-.46,.302),(-.156,-.278,.289)],.016,'paper',6)
-    e.pipe('fat',[(-.715+.031*j,-.462+.082*sin(j*.307),.291+.016*sin(pi*j/21)) for j in range(22)],.016,'milkwhite',6)
-    frost_mark(e)
-    return e.done('Broccoli, pear and steak with a blue ice crystal',[2,3,6])
-
-
-def build_frozen_cooked_food():
-    e=MarketGoods('frozen_cooked_food',28)
-    for i,(x,y,z,r,t) in enumerate([(-.15,.28,.26,.443,'navy'),(-.72,-.23,0,.419,'paper')]):
-        e.spin((x,y),[(0,z),(r*.45,z),(r*.91,z+.23),(r,z+.367),(r*.916,z+.366),(r*.82,z+.218),(0,z+.13)],t,i+1)
-        e.pin('soup',(x,y,z+.274),r*.898,.08,'amber' if not i else 'golden',i+1,n=56)
-    for j in range(8):
-        a=j*tau/8
-        e.oval((-.72+.224*cos(a),-.23+.18*sin(a),.36),(.112,.084,.067),'golden',3,a)
-    for j in range(5):
-        e.pipe('noodle',[(-.967+.024*k,-.368+j*.065+.036*sin(k*.83+j),.418+.024*cos(k*.83+j)) for k in range(21)],.027,'pearl',3)
-    e.oval((-.72,-.23,.453),(.19,.124,.093),'scarlet',4)
-    for i in range(2):
-        p=Vector((-.65+i*.357,-.82,.112))
-        v=Vector((.653,.844,0))
-        e.rod(p,p+v*1.09,.018,'husk',5)
-        for j,t in enumerate(['umber','husk','scarlet','leaf','umber']):
-            e.block('skewer',p+(.197+j*.17)*v,(.193,.196,.187),t,6+j,.048)
-    frost_mark(e)
-    return e.done('Soup, pasta and grilled skewers with ice crystal',[1,5,6])
-
-
 def build_rations():
     e=MarketGoods('rations',25)
     e.block('parcel',(0,0,.403),(1.28,.471,.8),'husk',1,.085)
@@ -154,20 +137,60 @@ def build_rations():
     return e.done('Strapped field parcel, twin crackers and open ration tin',[1,7])
 
 
+def botanical_leaf(e, base, tip, width, bend, label, tone='leaf', teeth=.052):
+    """A cupped leaf with a backbone, lateral veins and a serrated margin."""
+    stem = Vector(base)
+    axis = Vector(tip)-stem
+    side = Vector((-axis.z,0,axis.x)).normalized()
+    def uv(t,v):
+        w = width*(.012+sin(pi*t)**.79)*(1+.13*sin(2*pi*t))
+        w *= 1+teeth*abs(v)**3*sin(18*pi*t)
+        return (stem + t*axis + side*(w*v+bend*sin(pi*t))
+                + Vector((0, w*(.32*abs(v)-.14+.14*v*sin(t*5)),0)))
+    rings=[]
+    for j in range(55):
+        rings.append([uv(j/54,k/4)+Vector((0,h,0))
+                      for h,steps in [(0,range(-4,5)),(.009,range(4,-5,-1))] for k in steps])
+    e.loft('blade',rings,tone,label)
+    stick(e,'midrib',[uv(j/25,0) for j in range(26)],[.014-.012*j/25 for j in range(26)],'vein',label)
+    for sign in (-1,1):
+        for i in range(4):
+            t=.127+i*.164+.046*sign
+            stick(e,'vein',[uv(t+.165*k/8,sign*.81*(k/8)**.71) for k in range(9)],
+                  [.006-.005*k/8 for k in range(9)],'limegreen',label,sides=7)
+
+
 def build_tea_and_coffee():
-    e=MarketGoods('tea_and_coffee',26)
-    e.spin((0,0),[(0,0),(.23,0),(.272,.041),(.269,.08),(.416,.179),(.509,.401),(.543,.648),(.523,.661),(.491,.638),(.46,.489),(0,.186)],'paper',1)
-    e.pin('tea',(0,0,.561),.501,.055,'amber',2,n=64)
-    e.pipe('handle',[(.466+.293*sin(j*pi/22),0,.358+.197*cos(j*pi/22)+.069*sin(j*pi/22)) for j in range(25)],.043,'paper',1)
-    for i in range(12):
-        x=.59*cos(i*2.4)
-        y=-.44-.145*sin(i*2.4)
-        e.oval((x,y,.074),(.089,.066,.068),'umber',3+i,.3)
-        e.pipe('cleft',[(x+.061*t,y+.014*sin(3*t),.141-.019*t*t) for t in [-1,-.5,0,.5,1]],.008,'husk',3+i)
-    for x,z in [(-.931,.946),(-.599,1.16),(-.138,1.124)]:
-        leaf_blade(e,(-.465,.292,.448),(x,.263,z),.122,.074,'leaf',3,.1)
-    e.oval((0,0,.598),(.136,.071,.01),'leaf',4)
-    return e.done('Tea cup with three leaves and split coffee beans')
+    e=MarketGoods('tea_and_coffee',24)
+    supply_paint(e,'amber_tea','672006','a93a06','d5550a')
+    supply_paint(e,'coffee','391815','793219','ad532e')
+    supply_paint(e,'sprig','1e4428','45702b','7aa335')
+    e.spin((0,0),[(0,0),(.228,0),(.259,.014),(.267,.049),(.253,.069),(.314,.111),(.394,.198),
+                  (.463,.324),(.521,.493),(.544,.625),(.532,.658),(.51,.662),(.491,.616),(.46,.489),(0,.186)],'paper',1)
+    e.ring('fine rim',(0,0,.643),(0,0,1),.49,.544,.023,'milkwhite',1)
+    e.pin('infusion',(0,0,.566),.499,.057,'amber_tea',2,n=80)
+    e.ring('meniscus',(0,0,.597),(0,0,1),.454,.503,.016,'umber',2)
+    e.pipe('glint',[(.429*cos(1.899+.057*k),.429*sin(1.899+.057*k),.602) for k in range(22)],.013,'pearl',2)
+    for radius,t in [(.05,'paper'),(.017,'milkwhite')]:
+        e.pipe('handle',[(.461+.313*sin(j*pi/28),-.031 if t=='milkwhite' else 0,
+                         .324+.193*cos(j*pi/28)+.074*sin(j*pi/28)+(.027 if t=='milkwhite' else 0))
+                         for j in range(30)],radius,t,1)
+    stem = (-.414,.247,.511)
+    e.pipe('sprig',[stem,(-.495,.26,.718),(-.431,.254,1.028)],.021,'sprig',3)
+    for i,(x,z,w,a) in enumerate([(-.974,.976,.159,.053),(-.428,1.265,.071,.024),(.069,1.222,.155,-.057)]):
+        botanical_leaf(e,(-.481,.267,.693),(x,.268,z),w,a,3+i,'sprig')
+    e.soft_loft('tea leaf', [[(x,y,.608+.015*sin(a)) for a in (i*pi/6 for i in range(12))
+                                  for y in [.012+w*cos(a)]] for x,w in [(-.178,.005),(-.069,.114),(.023,.089),(.145,.005)]],'sprig',6,1)
+    e.rod((-.152,.017,.616),(.118,-.016,.616),.009,'vein',6)
+    for i in range(13):
+        prior=set(e.k.col.objects)
+        x=-.606+.19*(i%7)+.056*(i//7)
+        y=-.325-.186*(i//7)+.245*x*x+.054*sin(i*4.2)
+        for sign in (-1,1):
+            e.oval((0,sign*.035,0),(.109,.052,.067),'coffee',7+i%7,.06)
+        e.pipe('split',[(.012*k,.012*sin(k*.406),.049-.00033*k*k) for k in range(-7,8)],.009,'pearl',7+i%7)
+        e.layout(prior,(x,y,.078+.024*cos(i*3)),.91*sin(i*4.72+.52))
+    return e.done('Amber tea, sprig with serrated leaf margins and cleft roast beans',[1,3,4,5])
 
 
 def build_yeast():
@@ -192,17 +215,35 @@ def build_yeast():
 
 
 def build_hops():
-    e=MarketGoods('hops',11)
-    for x,y,h,scale in [(-.367,.166,.773,.694),(.219,0,1.099,1)]:
-        e.pipe('stem',[(x,y,h-.096),(x-.07,y,1.131),(.181,.08,1.32)],.038,'leaf',1)
-        for j in range(5):
-            for k in range(6):
-                a=k*tau/6+.52*(j%2)
-                w=[.074,.149,.213,.193,.104][j]*scale
-                e.oval((x+w*sin(a),y-w*cos(a),h-(.876-j*.179)*scale),(.184*scale,.133*scale,.216*scale),'limegreen' if (k+j)%3 else 'leaf',2+j,k*.1-.21,-.65)
-    leaf_blade(e,(-.286,.142,1.165),(-.695,.066,1.33),.153,.056,'leaf',8,.185)
-    leaf_blade(e,(-.286,.142,1.165),(-.759,.066,.924),.123,.1,'leaf',9,.136)
-    return e.done('Two overlapping cones with layered hop bracts',[2,4])
+    e=MarketGoods('hops',15)
+    supply_paint(e,'bract','293d15','7e991c','c2cf2f')
+    supply_paint(e,'chaff','384f16','9ab526','e0e459')
+    supply_paint(e,'hopgreen','273c1b','50752a','849f29')
+    e.pipe('bine',[(-.39,.06,.955),(-.36,.058,1.266),(-.19,.022,1.439),
+                   (.097,.013,1.512),(.423,0,1.615)],.032,'hopgreen',1)
+    e.pipe('stalk',[(.27,0,1.215),(.27,.01,1.486),(.371,0,1.596)],.038,'hopgreen',1)
+    for i,(x,z,w) in enumerate([(-.435,1.686,.122),(-.802,1.593,.154),(-.712,1.093,.134)]):
+        botanical_leaf(e,(-.24,-.03,1.394),(x,-.082,z),w,.048,2+i,'hopgreen',.148)
+    for idx,(x,y,h,scale) in enumerate([(-.379,.111,1.044,.808),(.277,-.116,1.343,1)]):
+        e.oval((x,y,h-.489*scale),(.272*scale,.26*scale,.534*scale),'hopgreen',5)
+        # Scales curve away from the core, overlapping the row below in alternating ranks.
+        for j,(z,r,w) in enumerate([(.857,.081,.116),(.687,.167,.18),(.48,.236,.219),(.26,.21,.209),(.074,.113,.176)]):
+            for k in range(5):
+                a=tau*(k+.5*(j%2))/5+.19*idx+.087*j
+                n=Vector((sin(a),-cos(a),0))
+                side=Vector((cos(a),sin(a),0))
+                def uv(t,v,d):
+                    q=(.014+sin(pi*t)**.81)*(1.23-.44*t)
+                    depth=r+.022+.125*sin(pi*t*.86)+.105*t-.116*q*v*v+d
+                    return Vector((x,y,h))+scale*(n*depth+side*(w*q*v)+Vector((0,0,-z+.123-.417*t-.035*q*v*v)))
+                rows=[[uv(i/18,k/6,d) for d,steps in [(0,range(-6,7)),(-.017,range(6,-7,-1))] for k in steps] for i in range(19)]
+                ob=e.loft('hop scale',rows,'bract' if (k+j)%3 else 'chaff',6+j*2+k%2)
+                for face in ob.data.polygons: face.use_smooth=True
+                if n.y<.1:
+                    e.pipe('bract vein',[uv(i/20,0,.001) for i in range(7,19)],.006*scale,'limegreen',6+j*2+k%2)
+                    e.pipe('bract rim',[uv(i/20,v,.003) for v,indices in [(-1,range(7,21)),(1,range(19,8,-1))] for i in indices],
+                           .009*scale,'vein',6+j*2+k%2)
+    return e.done('Twin hop cones with overlapping scales and serrated leaves',[5,6,8,10,12,14])
 
 
 def build_tallow():
@@ -224,13 +265,33 @@ def build_animal_feed():
         e=Staple('animal_feed',0,19)
         e.sack(.144,'enamel_teal')
         return e.finish('Stitched feed sack with green mill mark')
-    e=MarketGoods('animal_feed',29)
-    e.spin((0,0),[(0,0),(.562,0),(.601,.067),(.484,.481),(.529,.625),(.576,.658),(.602,.721),(.601,.754),(.553,.78),(.492,.731),(.446,.513),(0,.478)],'husk',1)
-    e.pin('mash',(0,0,.619),.502,.154,'khaki',2,n=54)
-    for j in range(53):
+    e=MarketGoods('animal_feed',31)
+    supply_paint(e,'sacking','86401a','d88a38','ffbc5a')
+    supply_paint(e,'pellet','614127','99652c','c99142')
+    # The same helical creases flow through the gathered waist and rolled lip.
+    def cloth(a,r,z,amp):
+        v=a+.58*z
+        d=r*(1+amp*(.52*sin(4*v)+.46*cos(7*v)+.19*sin(11*v)))
+        return (d*cos(a)+.045*sin(7*z),.86*d*sin(a),z+.031*r*sin(4*v)+.031*r*cos(7*v))
+    profile=[(.416,0,.034),(.554,.009,.123),(.613,.085,.13),(.57,.176,.084),(.514,.328,.124),
+             (.463,.443,.061),(.495,.51,.079),(.532,.587,.125),(.509,.662,.111),(.433,.725,.041),(.434,.427,.026)]
+    lip=[(.456,.528,.06),(.568,.526,.075),(.584,.611,.074),(.606,.732,.098),(.588,.784,.108),
+         (.553,.811,.1),(.501,.803,.09),(.472,.756,.092),(.474,.617,.081)]
+    for i,rows in enumerate((profile,lip)):
+        e.soft_loft('folded jute',[[cloth(j*tau/64,*q) for j in range(64)] for q in rows],'sacking',1+i,1)
+    for i in range(27):
+        a=i*tau/27
+        e.rod(cloth(a,.587,.582,.075),cloth(a+.102,.589,.59,.075),.006,'paper',2,8)
+    e.pin('mash',(0,0,.573),.437,.184,'pellet',3,n=54)
+    for j in range(46):
         a=j*2.4
-        r=.062*j**.5 if j<50 else .696
-        p=Vector((r*cos(a),r*sin(a),.807-.225*r if j<50 else .049))
-        if j%3==0: e.oval(p,(.104,.074,.081),'golden',3,.82*j,.22)
-        else: e.rod(p,p+Vector((.13*cos(4*a),.12*sin(4*a),.06)),.047,'leaf' if j%2 else 'pearl',4)
-    return e.done('Open feed sack with maize, greens and pellets',[1,2])
+        r=.067*j**.5
+        p=Vector((r*cos(a)-.026,.802*r*sin(a),.829-.287*r))
+        if j>=41: p=Vector((.351+.093*(j-41),-.494+.067*sin(j*4),.062))
+        if j%3==0:
+            e.oval(p,(.092,.074,.08),'golden',4+j%6,.82*j,.29)
+            e.oval(p+Vector((-.021,-.034,.058)),(.046,.033,.026),'paper',4+j%6)
+        else:
+            v=Vector((.156*cos(4*a),.153*sin(4*a),.064 if j<41 else .011))
+            e.rod(p-v*.5,p+v*.5,.05,'leaf' if j%2 else 'pellet',6+j%7)
+    return e.done('Gathered feed sack with sewn cuff, kernels, greens and split pellets',[1,2])

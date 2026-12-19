@@ -11,6 +11,11 @@ def foundry_pot(good,t,lining):
     for s in (-1,1):
         e.pin('trunnion',(.459*s,0,.471),.081,.217,'slate',4,'X')
     if not e.small:
+        for z,r in [(.106,.369),(.477,.448),(.592,.469)]:
+            e.ring('reinforcement',(0,0,z),(0,0,1),r-.034,r+.012,.041,'slate',2)
+        for j in range(16):
+            a=tau*j/16
+            e.oval((.458*sin(a),.458*cos(a),.479),(.018,)*3,'rolled',2)
         for i in range(3):
             x=(i-1)*.176
             e.oval((x,0,.898+.103*(i%2)),(.067,.063,.104),t,6+i,-.262,.38)
@@ -28,6 +33,7 @@ def build_hot_cast_steel():
     e.block('glow',(0,0,.362),(.899,.381,.047),'golden',2,.022)
     if not e.small:
         for j in range(3):
+            e.block('vent',(-.32+.316*j,-.295,.078),(.126,.013,.046),'char',1,.006)
             e.pipe('heat',[(.247*(j-1)+.046*sin(k*.39),0,.467+.024*k) for k in range(17)],.023,'amber',3)
     return e.done('Cooling red-hot billet in mould')
 
@@ -41,6 +47,9 @@ def build_semiconductor_gases():
         e.pin('shoulder',(x,0,.774),.168,.082,'paper',1+j,n=36)
         e.pin('neck',(x,0,1.012),.054,.126,'slate',4)
         e.pin('valve',(x,0,1.086),.079,.028,'golden',5)
+        if not e.small:
+            e.ring('foot',(x,0,.058),(0,0,1),.152,.173,.059,'slate',1+j)
+            e.ring('collar',(x,0,.951),(0,0,1),.065,.127,.041,'rolled',1+j)
     e.rod((-.437,.033,1.045),(.469,.033,1.045),.021,'ice',6)
     e.block('chip',(0,-.191,.446),(.293,.067,.301),'char',7,.019)
     for j in range(5):
@@ -52,6 +61,7 @@ def build_steam():
     e=MarketGoods('steam',17)
     for j in range(3):
         e.pipe('vapour',[((j-1)*.299+.073*sin(k*.23),0,.029*k*(1 if j!=1 else 1.234)) for k in range(32)],.061,'ice',j+1)
+        e.pipe('condensation',[((j-1)*.299+.073*sin(k*.23)-.031,-.048,.029*k*(1 if j!=1 else 1.234)) for k in range(4,26)],.012,'milkwhite',j+1)
     return e.done('Three pale curling steam trails')
 
 
@@ -60,12 +70,15 @@ def build_heat():
     for j,(w,t) in enumerate([(.463,'scarlet'),(.319,'golden'),(.168,'paper')]):
         e.loft('flame',[[(x*w+w*r*cos(i*tau/36),-.182*j+w*r*.411*sin(i*tau/36),z*w) for i in range(36)]
                         for x,r,z in [(0,.263,.026),(0,.729,.239),(-.047,.984,.798),(-.024,.832,1.303),(.134,.462,1.943),(-.024,.25,2.421),(-.233,.008,2.82)]],t,j+1)
+    for s in [-1,1]:
+        e.oval((s*.334,0,1.001+.125*s),(.059,.032,.13),'golden',4,.276*s,.37)
     return e.done('Orange flame with a bright core')
 
 
 def build_electricity():
     e=MarketGoods('electricity',13,15)
     e.loft('bolt',[[(x,y,z) for x,z in [(.043,1.397),(-.413,.592),(-.074,.592),(-.261,0),(.436,.862),(.064,.862),(.394,1.397)]] for y in [-.111,.111]],'golden',1)
+    e.pipe('ridge',[(.069,-.113,1.356),(-.332,-.113,.637),(-.029,-.113,.637),(-.167,-.113,.213)],.018,'paper',1)
     return e.done('Extruded lightning bolt')
 
 
@@ -80,6 +93,7 @@ def build_mechanical_power():
 def build_carbon():
     e=MarketGoods('carbon',12,15)
     e.pin('badge',(0,0,.489),.506,.146,'slate',1,'Y',6)
+    e.ring('trim',(0,-.076,.489),(0,1,0),.369,.397,.014,'rolled',1)
     e.pipe('mark',[(.248*cos(.724+j*.156),-.096,.489+.248*sin(.724+j*.156)) for j in range(32)],.064,'char',2)
     return e.done('Carbon hexagon and letter C')
 
@@ -92,4 +106,8 @@ def build_engine_knowledge():
     e.block('spine',(-.419,0,.592),(.124,.279,1.18),'slate',2,.027)
     cog(e,(.058,-.187,.713),.262,'husk',3)
     for j in range(2): e.rod((-.188,-.159,.202+j*.074),(.305,-.159,.202+j*.074),.014,'paper',4)
+    for j in range(4):
+        e.block('spine band',(-.419,0,.093+j*.332),(.133,.294,.046),'husk',2,.014)
+    for j in range(6):
+        e.block('page',(.447,-.085+j*.032,.584),(.005,.006,1.024),'pearl',1)
     return e.done('Engine handbook with a bronze gear on its cover')

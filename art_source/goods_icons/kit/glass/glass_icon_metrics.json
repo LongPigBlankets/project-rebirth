@@ -1,10 +1,10 @@
 {
-  "revision": "glass_v1",
-  "objects": 15,
+  "revision": "glass_v2",
+  "objects": 86,
   "structural_hosts": [
-    "sheet"
+    "chip"
   ],
-  "topology": "Sea-green stacked panes with edge highlights",
+  "topology": "Clean blue-green glass cullet with chipped reflective edges",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -21,14 +21,17 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
         "labels": [
-          1
+          1,
+          2,
+          3,
+          4
         ],
         "thresholds": [
           0.65,
@@ -52,27 +55,27 @@
   "standard": "rebirth_goods_v11",
   "view": "glass",
   "camera_degrees": [
-    68.99999850500534,
+    59.00000050345972,
     0.0,
-    28.000000209988553
+    12.999999792575526
   ],
   "validation": [
-    "bbox world 1.17 x 0.23 x 0.91"
+    "bbox world 1.77 x 1.30 x 1.03"
   ],
   "mesh_checks": {
-    "sheet": {
-      "vertices": 96,
-      "faces": 98,
+    "chip": {
+      "vertices": 12,
+      "faces": 10,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.246,
+    "span": 2.005,
     "target": [
-      -0.001,
-      -0.001,
-      0.458
+      -0.015,
+      -0.024,
+      0.439
     ]
   }
 }

@@ -73,10 +73,10 @@
     "labour_profile": {
       "general": 3
     },
-    "name": "workshop",
+    "name": "Make Moving Parts",
     "produces": [
       {
-        "good": "parts",
+        "good": "moving_parts",
         "grade": 1,
         "qty": 1
       }
@@ -448,7 +448,7 @@
     "building_type": "kitchen",
     "consumes": [
       {
-        "good": "wild_game",
+        "good": "meat",
         "min_grade": 1,
         "optional": false,
         "optional_penalty": 0.5,
@@ -465,7 +465,7 @@
     "display_name": "Cooked Meat",
     "duration": 28800,
     "duration_ticks": 480,
-    "id": "cook_wild_game",
+    "id": "cook_meat",
     "knowledge_domain": "cooking",
     "labour": [
       {
@@ -742,50 +742,6 @@
     "tooling_min_grade": 0
   },
   {
-    "building_type": "kitchen",
-    "consumes": [
-      {
-        "good": "wild_game",
-        "min_grade": 1,
-        "optional": false,
-        "optional_penalty": 0.5,
-        "qty": 1
-      }
-    ],
-    "display_name": "Butcher Wild Game",
-    "duration": 3600,
-    "duration_ticks": 60,
-    "id": "butcher_wild_game",
-    "knowledge_domain": "cooking",
-    "labour": [
-      {
-        "count": 1,
-        "domain": "cooking",
-        "min_skill": 0,
-        "role": "labourer"
-      }
-    ],
-    "labour_profile": {
-      "labourer": 1
-    },
-    "learning_runs": 200,
-    "name": "Butcher Wild Game",
-    "produces": [
-      {
-        "good": "meat",
-        "grade": 1,
-        "qty": 1
-      }
-    ],
-    "product_family": "meat",
-    "remembered_yield": 0.6,
-    "requires": [{"capability":"prep","min_level":1}],
-    "tags": [
-      "butchery"
-    ],
-    "tooling_min_grade": 0
-  },
-  {
     "building_type": "workshop",
     "consumes": [
       {
@@ -813,7 +769,41 @@
     "name": "Repair Tools G1",
     "produces": [
       {
-        "good": "basic_tools",
+        "good": "tool",
+        "grade": 1,
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "building_type": "workshop",
+    "consumes": [
+      {
+        "good": "broken_glass",
+        "min_grade": 1,
+        "optional": false,
+        "optional_penalty": 0.5,
+        "qty": 3
+      }
+    ],
+    "duration": 28800,
+    "id": "sort_glass",
+    "knowledge_domain": "glassmaking",
+    "labour": [
+      {
+        "count": 1,
+        "domain": "glassmaking",
+        "min_skill": 0,
+        "role": "labourer"
+      }
+    ],
+    "labour_profile": {
+      "general": 1
+    },
+    "name": "Sort and Crush Glass Cullet",
+    "produces": [
+      {
+        "good": "glass",
         "grade": 1,
         "qty": 1
       }
@@ -823,11 +813,11 @@
     "building_type": "kiln",
     "consumes": [
       {
-        "good": "broken_glass",
+        "good": "glass",
         "min_grade": 1,
         "optional": false,
         "optional_penalty": 0.5,
-        "qty": 3
+        "qty": 1
       }
     ],
     "duration": 28800,
@@ -844,10 +834,10 @@
     "labour_profile": {
       "general": 1
     },
-    "name": "Melt Glass",
+    "name": "Melt Cullet and Shape Window Glazing",
     "produces": [
       {
-        "good": "glass",
+        "good": "window_glazing",
         "grade": 1,
         "qty": 1
       }
@@ -923,7 +913,7 @@
     "name": "Tools G2 from Forgeable Iron",
     "produces": [
       {
-        "good": "basic_tools",
+        "good": "tool",
         "qty": 1,
         "grade": 2
       }
@@ -954,7 +944,7 @@
     "labour_profile": {
       "general": 1
     },
-    "name": "Make Small Containers",
+    "name": "Melt Cullet and Shape Small Containers",
     "produces": [
       {
         "good": "bottles",
@@ -1058,7 +1048,42 @@
     "building_type": "workshop",
     "consumes": [
       {
-        "good": "car_engine",
+        "good": "car",
+        "min_grade": 1,
+        "optional": false,
+        "optional_penalty": 0.5,
+        "qty": 1,
+        "max_grade": 1
+      }
+    ],
+    "duration": 28800,
+    "id": "dismantle_car",
+    "knowledge_domain": "mechanical",
+    "labour": [
+      {
+        "count": 1,
+        "domain": "mechanical",
+        "min_skill": 0,
+        "role": "labourer"
+      }
+    ],
+    "labour_profile": {
+      "general": 1
+    },
+    "name": "Dismantle Salvaged Car",
+    "produces": [
+      {
+        "good": "engine",
+        "grade": 1,
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "building_type": "workshop",
+    "consumes": [
+      {
+        "good": "engine",
         "min_grade": 1,
         "optional": false,
         "optional_penalty": 0.5,
@@ -1079,10 +1104,10 @@
     "labour_profile": {
       "general": 1
     },
-    "name": "Inspect Car Engine",
+    "name": "Inspect Engine",
     "produces": [
       {
-        "good": "car_engine",
+        "good": "engine",
         "grade": 1,
         "qty": 1
       },
@@ -1131,7 +1156,7 @@
     "building_type": "workshop",
     "consumes": [
       {
-        "good": "car_engine",
+        "good": "engine",
         "min_grade": 1,
         "optional": false,
         "optional_penalty": 0.5,
@@ -1325,7 +1350,7 @@
     ],
     "produces": [
       {
-        "good": "basic_tools",
+        "good": "tool",
         "qty": 1,
         "grade": 1
       }
@@ -1363,7 +1388,7 @@
     ],
     "produces": [
       {
-        "good": "basic_tools",
+        "good": "tool",
         "qty": 1,
         "grade": 2
       }
@@ -1400,7 +1425,7 @@
     ],
     "produces": [
       {
-        "good": "basic_tools",
+        "good": "tool",
         "qty": 1,
         "grade": 3
       }
@@ -1437,7 +1462,7 @@
     ],
     "produces": [
       {
-        "good": "basic_tools",
+        "good": "tool",
         "qty": 1,
         "grade": 3
       }
@@ -1457,296 +1482,6 @@
     }
   },
   {
-    "id": "iron_parts_g1",
-    "name": "Iron Parts G1 from Forgeable Iron",
-    "building_type": "advanced_workshop",
-    "consumes": [
-      {
-        "good": "iron",
-        "qty": 1,
-        "min_grade": 2
-      }
-    ],
-    "produces": [
-      {
-        "good": "iron_parts",
-        "qty": 1,
-        "grade": 1
-      }
-    ],
-    "duration": 28800,
-    "knowledge_domain": "metallurgy",
-    "labour": [
-      {
-        "role": "labourer",
-        "count": 1,
-        "domain": "metallurgy",
-        "min_skill": 0
-      }
-    ],
-    "labour_profile": {
-      "general": 1
-    },
-    "research": "workshop_upgrade"
-  },
-  {
-    "id": "iron_parts_g2",
-    "name": "Iron Parts G2 from Refined Iron",
-    "building_type": "advanced_workshop",
-    "consumes": [
-      {
-        "good": "iron",
-        "qty": 1,
-        "min_grade": 3
-      }
-    ],
-    "produces": [
-      {
-        "good": "iron_parts",
-        "qty": 1,
-        "grade": 2
-      }
-    ],
-    "duration": 28800,
-    "knowledge_domain": "metallurgy",
-    "labour": [
-      {
-        "role": "labourer",
-        "count": 1,
-        "domain": "metallurgy",
-        "min_skill": 0
-      }
-    ],
-    "labour_profile": {
-      "general": 1
-    },
-    "research": "workshop_upgrade"
-  },
-  {
-    "id": "steel_parts_g1",
-    "name": "Steel Parts G1",
-    "building_type": "advanced_workshop",
-    "consumes": [
-      {
-        "good": "steel",
-        "qty": 1,
-        "min_grade": 1,
-        "max_grade": 1
-      }
-    ],
-    "produces": [
-      {
-        "good": "steel_parts",
-        "qty": 1,
-        "grade": 1
-      }
-    ],
-    "duration": 28800,
-    "knowledge_domain": "metallurgy",
-    "labour": [
-      {
-        "role": "labourer",
-        "count": 1,
-        "domain": "metallurgy",
-        "min_skill": 0
-      }
-    ],
-    "labour_profile": {
-      "general": 1
-    },
-    "research": "workshop_upgrade"
-  },
-  {
-    "id": "steel_parts_g2",
-    "name": "Steel Parts G2",
-    "building_type": "advanced_workshop",
-    "consumes": [
-      {
-        "good": "steel",
-        "qty": 1,
-        "min_grade": 2,
-        "max_grade": 2
-      }
-    ],
-    "produces": [
-      {
-        "good": "steel_parts",
-        "qty": 1,
-        "grade": 2
-      }
-    ],
-    "duration": 28800,
-    "knowledge_domain": "metallurgy",
-    "labour": [
-      {
-        "role": "labourer",
-        "count": 1,
-        "domain": "metallurgy",
-        "min_skill": 0
-      }
-    ],
-    "labour_profile": {
-      "general": 1
-    },
-    "research": "workshop_upgrade"
-  },
-  {
-    "id": "parts_tools_iron_g1",
-    "name": "Tools G1 from iron parts G1",
-    "building_type": "advanced_workshop",
-    "consumes": [
-      {
-        "good": "iron_parts",
-        "qty": 1,
-        "min_grade": 1,
-        "max_grade": 1
-      },
-      {
-        "good": "wood",
-        "qty": 1,
-        "min_grade": 1
-      }
-    ],
-    "produces": [
-      {
-        "good": "basic_tools",
-        "qty": 1,
-        "grade": 1
-      }
-    ],
-    "duration": 28800,
-    "knowledge_domain": "metallurgy",
-    "labour": [
-      {
-        "role": "labourer",
-        "count": 1,
-        "domain": "metallurgy",
-        "min_skill": 0
-      }
-    ],
-    "labour_profile": {
-      "general": 1
-    },
-    "research": "workshop_upgrade"
-  },
-  {
-    "id": "parts_tools_iron_g2",
-    "name": "Tools G2 from iron parts G1",
-    "building_type": "advanced_workshop",
-    "consumes": [
-      {
-        "good": "iron_parts",
-        "qty": 2,
-        "min_grade": 1,
-        "max_grade": 1
-      },
-      {
-        "good": "wood",
-        "qty": 1,
-        "min_grade": 1
-      }
-    ],
-    "produces": [
-      {
-        "good": "basic_tools",
-        "qty": 1,
-        "grade": 2
-      }
-    ],
-    "duration": 28800,
-    "knowledge_domain": "metallurgy",
-    "labour": [
-      {
-        "role": "labourer",
-        "count": 1,
-        "domain": "metallurgy",
-        "min_skill": 0
-      }
-    ],
-    "labour_profile": {
-      "general": 1
-    },
-    "research": "workshop_upgrade"
-  },
-  {
-    "id": "parts_tools_steel_g1",
-    "name": "Tools G1 from steel parts G1",
-    "building_type": "advanced_workshop",
-    "consumes": [
-      {
-        "good": "steel_parts",
-        "qty": 1,
-        "min_grade": 1,
-        "max_grade": 1
-      },
-      {
-        "good": "wood",
-        "qty": 1,
-        "min_grade": 1
-      }
-    ],
-    "produces": [
-      {
-        "good": "basic_tools",
-        "qty": 1,
-        "grade": 1
-      }
-    ],
-    "duration": 28800,
-    "knowledge_domain": "metallurgy",
-    "labour": [
-      {
-        "role": "labourer",
-        "count": 1,
-        "domain": "metallurgy",
-        "min_skill": 0
-      }
-    ],
-    "labour_profile": {
-      "general": 1
-    },
-    "research": "workshop_upgrade"
-  },
-  {
-    "id": "parts_tools_steel_g2",
-    "name": "Tools G2 from steel parts G1",
-    "building_type": "advanced_workshop",
-    "consumes": [
-      {
-        "good": "steel_parts",
-        "qty": 2,
-        "min_grade": 1,
-        "max_grade": 1
-      },
-      {
-        "good": "wood",
-        "qty": 1,
-        "min_grade": 1
-      }
-    ],
-    "produces": [
-      {
-        "good": "basic_tools",
-        "qty": 1,
-        "grade": 2
-      }
-    ],
-    "duration": 28800,
-    "knowledge_domain": "metallurgy",
-    "labour": [
-      {
-        "role": "labourer",
-        "count": 1,
-        "domain": "metallurgy",
-        "min_skill": 0
-      }
-    ],
-    "labour_profile": {
-      "general": 1
-    },
-    "research": "workshop_upgrade"
-  },
-  {
     "id": "repair_weapons",
     "name": "Repair Weapons G1",
     "building_type": "advanced_workshop",
@@ -1757,7 +1492,7 @@
         "min_grade": 1
       },
       {
-        "good": "steel_parts",
+        "good": "steel",
         "qty": 1,
         "min_grade": 1,
         "max_grade": 1
@@ -2176,7 +1911,7 @@
     "building_type": "workshop",
     "consumes": [
       {
-        "good": "basic_tools",
+        "good": "tool",
         "qty": 1,
         "min_grade": 1
       }
@@ -2239,7 +1974,7 @@
     "building_type": "advanced_workshop",
     "consumes": [
       {
-        "good": "steel_parts",
+        "good": "steel",
         "qty": 2,
         "min_grade": 1
       }

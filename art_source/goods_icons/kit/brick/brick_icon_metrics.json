@@ -1,6 +1,6 @@
 {
-  "revision": "brick_v1",
-  "objects": 9,
+  "revision": "brick_v2",
+  "objects": 165,
   "structural_hosts": [
     "masonry"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -72,9 +72,9 @@
   "frame": {
     "span": 1.334,
     "target": [
-      0.016,
-      -0.025,
-      0.245
+      0.055,
+      -0.085,
+      0.277
     ]
   }
 }

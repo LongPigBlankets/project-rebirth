@@ -1,6 +1,6 @@
 {
-  "revision": "iv_fluid_v1",
-  "objects": 7,
+  "revision": "iv_fluid_v2",
+  "objects": 17,
   "structural_hosts": [
     "bag"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -57,7 +57,7 @@
     0.0
   ],
   "validation": [
-    "bbox world 0.57 x 0.24 x 1.39"
+    "bbox world 0.57 x 0.25 x 1.39"
   ],
   "mesh_checks": {
     "bag": {
@@ -71,7 +71,7 @@
     "span": 1.54,
     "target": [
       0.0,
-      -0.015,
+      -0.021,
       0.697
     ]
   }

@@ -1,6 +1,6 @@
 {
-  "revision": "mechanical_power_v1",
-  "objects": 16,
+  "revision": "mechanical_power_v2",
+  "objects": 28,
   "structural_hosts": [
     "gear"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -70,9 +70,9 @@
   "frame": {
     "span": 1.127,
     "target": [
-      0.001,
-      -0.006,
-      0.509
+      0.004,
+      -0.016,
+      0.512
     ]
   }
 }

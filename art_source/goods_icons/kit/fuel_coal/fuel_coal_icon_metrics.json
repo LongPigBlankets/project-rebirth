@@ -1,6 +1,6 @@
 {
-  "revision": "fuel_coal_v1",
-  "objects": 8,
+  "revision": "fuel_coal_v2",
+  "objects": 50,
   "structural_hosts": [
     "flame"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -59,7 +59,7 @@
     0.0
   ],
   "validation": [
-    "bbox world 1.39 x 1.04 x 1.01"
+    "bbox world 1.40 x 1.16 x 1.01"
   ],
   "mesh_checks": {
     "flame": {
@@ -70,11 +70,11 @@
     }
   },
   "frame": {
-    "span": 1.553,
+    "span": 1.573,
     "target": [
-      0.021,
-      -0.075,
-      0.454
+      0.012,
+      0.053,
+      0.4
     ]
   }
 }

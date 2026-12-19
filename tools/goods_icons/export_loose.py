@@ -42,12 +42,10 @@ CONSTRUCTION = {'wood': .49, 'insulation': .80, 'window_glazing': 1.04, 'copper_
 WORLD_SIZES = {'hot_cast_steel': 1.05, 'semiconductor_gases': 0.878,
                'molten_hematite': 0.809, 'molten_steel': 0.809,
                'weapons': 0.472, 'broken_weapons': 0.472, 'ranged_weapons': 0.475,
-               'basic_tools': 0.426, 'broken_tools': 0.426, 'armour': 0.482,
+               'broken_tools': 0.426, 'armour': 0.482,
                'iron': 0.811, 'pig_iron': 0.811, 'steel': 0.811, 'sponge_iron': 0.811,
-               'fuels': 0.197,
-               'brick': 0.812, 'concrete': 0.812, 'glass': 0.799, 'copper_foil': 0.812,
+               'brick': 0.812, 'glass': 0.475, 'copper_foil': 0.812,
                'hides': 0.491,
-               'car_engine': 0.941,
                'car': 4.42, 'motorised_cart': 2.12, 'wheelbarrow': 1.68,
                'tungsten': 0.811, 'tantalum': 0.811,
                'mineral_salts': 0.47, 'lithium_salt': 0.47,
@@ -329,7 +327,7 @@ def export(good,objects):
     color.layer_name = 'Color'
     shader = nodes['Principled BSDF']
     mat.node_tree.links.new(color.outputs[0],shader.inputs['Base Color'])
-    shader.inputs['Roughness'].default_value = 0.24 if good=='broken_glass' else 0.68
+    shader.inputs['Roughness'].default_value = 0.24 if good in ('broken_glass','glass') else 0.68
     for (name,obj),(lower,upper) in zip(parts.items(),bounds):
         pivot = (lower+upper)/2
         pivot.z = lower.z

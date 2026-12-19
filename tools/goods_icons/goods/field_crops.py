@@ -69,15 +69,38 @@ def build_legumes():
     if e.small:
         loose_heap(e,['umber','scarlet','amber','husk'],.014,.008,.173)
         return e.done('Loose dry beans')
-    leaf_blade(e,(-.744,.237,.054),(.526,.208,1.198),.307,.009,'leaf',1)
+    supply_paint(e,'bean','621729','9d1b22','d53622')
+    supply_paint(e,'pod','30421d','609123','a8bd2a')
+    supply_paint(e,'pea','425c10','8faf18','cfda36')
+    # A thick, split pod with curled lips and scallops at each seed.
+    def pod(t,v,d=0):
+        w = (.012+sin(pi*t)**.68)*(.959+.041*cos(8*pi*t+pi))
+        return Vector((-.76+1.306*t,.187,.075+1.154*t))+Vector((-.197,.0,.217))*w*v+Vector((0,.172*w*(1-v*v)+d,0))
+    e.loft('pod',[[pod(k/48,v/10,d) for d,steps in [(0,range(-10,11)),(.056,range(10,-11,-1))]
+                   for v in steps] for k in range(49)],'pod',1)
     for j in range(4):
-        e.oval((-.471+.236*j,.091,.329+.207*j),(.157,)*3,'limegreen',j+2)
-    for i in range(2):
-        x=.049+.463*i
-        z=.216+.112*i
-        e.oval((x,-.244,z),(.335,.171,.192),'scarlet',7+i,-.293+.91*i)
-        e.oval((x,-.41,z),(.074,.015,.023),'paper',7+i,-.293+.91*i)
-    return e.done('Open pea pod and two kidney beans',[1,7,8])
+        centre=pod(.189+.211*j,0,-.156)
+        e.oval(centre,(.165,.165,.165),'pea',2+j)
+        e.oval(centre+Vector((-.059,-.081,.117)),(.053,.037,.028),'paper',2+j,-.576)
+    for v in [-1,1]:
+        e.pipe('seam',[pod(i/48,v,-.019) for i in range(49)],.022,'limegreen',6)
+        e.pipe('valve',[pod(i/48,v*.79,-.082) for i in range(49)],.043,'pod',6)
+    e.pipe('stem',[(.517,.194,1.209),(.558,.206,1.299),(.591,.206,1.356),(.658,.212,1.361)],.029,'pod',7)
+    for x,z in [(.365,1.248),(.63,1.089),(.548,.972)]:
+        leaf_blade(e,(.561,.101,1.269),(x,.046,z),.052,.029,'pod',7)
+    for j in range(2):
+        before=set(e.k.col.objects)
+        rings=[]
+        for k in range(37):
+            a=(k/36-.5)*3.11
+            x=.319*sin(a)
+            rings.append([(x,.157*cos(a)**.67*cos(b),.186*cos(a)**.64*sin(b)+.103*sin(a)**2-.056*math.exp(-14*sin(a)**2))
+                          for b in (i*tau/36 for i in range(36))])
+        e.soft_loft('kidney',rings,'bean',8+j,1)
+        e.oval((0,-.073,.125),(.091,.043,.026),'pearl',8+j)
+        e.pipe('hilum',[(-.062,-.109,.127),(0,-.111,.123),(.062,-.109,.127)],.009,'umber',8+j)
+        e.layout(before,(.009+.477*j,-.316+.152*j,.19+.137*j),-.216+.91*j,'Y')
+    return e.done('Pod with curled seams and four garden peas over two kidney beans',[1,8,9])
 
 
 def build_oilseed():

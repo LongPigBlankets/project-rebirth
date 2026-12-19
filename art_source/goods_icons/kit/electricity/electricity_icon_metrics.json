@@ -1,6 +1,6 @@
 {
-  "revision": "electricity_v1",
-  "objects": 1,
+  "revision": "electricity_v2",
+  "objects": 2,
   "structural_hosts": [
     "bolt"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -57,7 +57,7 @@
     15.000000417413029
   ],
   "validation": [
-    "bbox world 0.85 x 0.22 x 1.40"
+    "bbox world 0.85 x 0.24 x 1.40"
   ],
   "mesh_checks": {
     "bolt": {
@@ -70,9 +70,9 @@
   "frame": {
     "span": 1.559,
     "target": [
-      0.019,
-      -0.027,
-      0.712
+      0.028,
+      -0.061,
+      0.72
     ]
   }
 }

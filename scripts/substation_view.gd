@@ -3,7 +3,7 @@ extends Node3D
 const Station=preload("res://scripts/substation.gd")
 const DAMAGED=preload("res://assets/buildings/power/substation_damaged.glb")
 const RESTORED=preload("res://assets/buildings/power/substation_restored.glb")
-const SUPPLIES:=[["wire",0],["wire",50],["wire",100],["electrical_components",0],["steel_parts",0]]
+const SUPPLIES:=[["wire",0],["wire",50],["wire",100],["electrical_components",0],["steel",0]]
 var marker:Label3D
 var damaged:Node3D
 var restored:Node3D

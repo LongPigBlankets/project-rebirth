@@ -4,7 +4,7 @@ extends RefCounted
 const REGIONS:=["Valley","Southwest"]
 const REGION_ID:=1
 const REGION:=Rect2i(-130,100,130,160)
-const BILL:={"wire":150,"conductive_alloy":60,"steel_parts":50,"electrical_components":30,
+const BILL:={"wire":150,"conductive_alloy":60,"steel":50,"electrical_components":30,
 	"printed_circuit_board":8,"transformer":2}
 const ROLES:=["mechanical","metallurgy","survival"]
 const HOURS:=24

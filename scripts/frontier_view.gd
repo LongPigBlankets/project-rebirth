@@ -336,7 +336,7 @@ func _update_mill() -> void:
 	_stack(mill_model,"Bales",4,stores.wool+stores.thread,600)
 	_stack(mill_model,"Drive",8,drives.motor,32)
 	_stack(mill_model,"Compressor",4,drives.compressor,4)
-	_stack(mill_model,"Loom",3,drives.moving_parts+drives.flexible_alloy+drives.steel_parts,964)
+	_stack(mill_model,"Loom",3,drives.moving_parts+drives.flexible_alloy+drives.steel,964)
 	_stack(mill_model,"Reel",4,switches.wire,650)
 	_stack(mill_model,"Switch",2,switches.transformer,2)
 	_stack(mill_model,"Engine",2,bay.engine,2)

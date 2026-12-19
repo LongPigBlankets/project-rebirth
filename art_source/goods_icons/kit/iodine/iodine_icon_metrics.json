@@ -1,6 +1,6 @@
 {
-  "revision": "iodine_v1",
-  "objects": 43,
+  "revision": "iodine_v2",
+  "objects": 47,
   "structural_hosts": [
     "turned"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -72,9 +72,9 @@
   "frame": {
     "span": 1.825,
     "target": [
-      0.132,
-      0.049,
-      0.682
+      0.13,
+      0.07,
+      0.675
     ]
   }
 }

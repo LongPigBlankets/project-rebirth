@@ -1,6 +1,6 @@
 {
-  "revision": "cooked_meat_v1",
-  "objects": 15,
+  "revision": "cooked_meat_v2",
+  "objects": 17,
   "structural_hosts": [
     "rod"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -72,8 +72,8 @@
     "span": 1.716,
     "target": [
       0.0,
-      -0.175,
-      0.293
+      -0.169,
+      0.309
     ]
   }
 }

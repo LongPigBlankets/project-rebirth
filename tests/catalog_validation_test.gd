@@ -14,14 +14,14 @@ const WORLD_SOURCES:={
 	"forestry_waste":"felling trees (world_state.gd)",
 	"agricultural_waste":"harvesting backyard plots (world_state.gd)",
 	"brick":"seeded salvage caches (starting_supplies.gd)",
-	"concrete":"seeded salvage caches (starting_supplies.gd)",
+	"concrete_block":"seeded salvage caches (starting_supplies.gd)",
 	"iron":"seeded salvage caches (starting_supplies.gd)",
 	"glass":"seeded salvage caches (starting_supplies.gd)",
 	"fabric":"seeded salvage caches (starting_supplies.gd)",
 	"broken_tools":"seeded salvage caches (starting_supplies.gd)",
-	"steel_parts":"seeded salvage caches (starting_supplies.gd)",
-	"car_engine":"frontier ruin salvage (frontier.gd)",
-	"fuels":"frontier ruin salvage (frontier.gd)",
+	"steel":"seeded salvage caches (starting_supplies.gd)",
+	"car":"frontier ruin salvage (frontier.gd)",
+	"diesel":"frontier ruin salvage (frontier.gd)",
 }
 # Waste that leaves play outside recipes.
 const WORLD_SINKS:={
@@ -30,7 +30,6 @@ const WORLD_SINKS:={
 const KNOWN_GAPS:={
 	"never_runnable":{
 		"improved_tools_iron":"needs Iron G3; nothing makes Iron G3 yet",
-		"iron_parts_g2":"needs Iron G3; nothing makes Iron G3 yet",
 	},
 	"unobtainable":{},
 	"waste_without_sink":{

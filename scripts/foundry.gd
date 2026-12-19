@@ -22,7 +22,7 @@ const STOCK := {
 	"furnace_bay":{"high_temperature_alloy":900,"alloy_scrap":900,"brick":500,"charcoal":200},
 	"casting_line":{"durable_alloy":800,"moving_parts":260,"hydraulic_equipment":16,"motor":12,"engine":4,"compressor":8},
 	"power_room":{"wire":750,"electrical_components":160,"conductive_alloy":280,"transformer":10},
-	"tool_store":{"steel_parts":160,"tool":40}
+	"tool_store":{"steel":160,"tool":40}
 }
 const SITE := {"id":ID, "overgrowth":true, "area":AREA, "lane":LOADING_LANE, "doors":DOORS, "titles":TITLES,
 	"stock":STOCK, "inventory":"foundry_stock", "surveys":"foundry_surveyed", "title":"l-shaped foundry"}

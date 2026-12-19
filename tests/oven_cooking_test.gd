@@ -13,7 +13,7 @@ func _init() -> void:
 	s.position=Definitions.tile_center(b.work_tiles()[0]); w.settlers.append(s)
 	expect(w.assign(s,"Work",b.id),"Cook can be assigned")
 	s.path.clear(); s.position=Definitions.tile_center(s.work_tile)
-	for pair in [["mushrooms","cooked_mushrooms"],["wild_game","cooked_meat"],["fish","cooked_fish"]]:
+	for pair in [["mushrooms","cooked_mushrooms"],["meat","cooked_meat"],["fish","cooked_fish"]]:
 		w.stock[pair[0]]=3; w.stock.wood=1
 		expect(w.set_recipe(b,"cook_"+pair[0]),"Recipe selectable")
 		for i in range(480): w._production_tick(b)

@@ -70,7 +70,7 @@ func _test_clock() -> void:
 
 func _test_regeneration() -> void:
 	var world := WorldState.new()
-	var goods := ["fish", "wild_game", "berries", "mushrooms", "wood", "coal", "scrap", "glass", "clay"]
+	var goods := ["fish", "meat", "berries", "mushrooms", "wood", "coal", "scrap", "glass", "clay"]
 	var rates := [1.0, 0.5, 2.0, 3.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 	for i in range(goods.size()): world._add_resource(goods[i], Vector2i(10 + i, 10), 10)
 	world.advance(Definitions.DAY_SECONDS)
@@ -105,13 +105,13 @@ func _test_meals() -> void:
 	world.stock.fish=1
 	world.advance(Definitions.TICK)
 	expect(not s.starving and world.stock.fish==0,"New food clears starvation")
-	var tags: Array=Definitions.GOODS.parts.tags
-	Definitions.GOODS.parts.tags=["food"]
-	world.stock.parts=1
+	var tags: Array=Definitions.GOODS.moving_parts.tags
+	Definitions.GOODS.moving_parts.tags=["food"]
+	world.stock.moving_parts=1
 	s.food_seconds=0
 	world.advance(Definitions.TICK)
-	expect(world.stock.parts==0,"Any food-tagged good satisfies a meal")
-	Definitions.GOODS.parts.tags=tags
+	expect(world.stock.moving_parts==0,"Any food-tagged good satisfies a meal")
+	Definitions.GOODS.moving_parts.tags=tags
 	var second:=person(world,s.position+Vector3(1.1,0,0))
 	second.food_seconds=0
 	s.food_seconds=0
@@ -165,7 +165,7 @@ func _test_carrying() -> void:
 	var s := SettlerData.new()
 	expect(s.carry_capacity("wood") == 2 and s.carry_capacity("water") == 2, "Wood and water capacity is two")
 	expect(s.carry_capacity("berries") == 2 and s.carry_capacity("fish") == 2, "Every food-tagged good has capacity two")
-	expect(s.carry_capacity("coal") == 0 and s.carry_capacity("heat") == 0 and s.carry_capacity("parts") == 0, "No other goods can be carried")
+	expect(s.carry_capacity("coal") == 0 and s.carry_capacity("heat") == 0 and s.carry_capacity("moving_parts") == 2, "Moving parts are packaged haulable goods")
 	var invalid := SettlerData.from_dict({"good": "heat", "amount": 3})
 	expect(invalid.carried_amount == 0, "Unsupported carried goods are removed at the load boundary")
 	var clamped := SettlerData.from_dict({"good": "water", "amount": 99})
@@ -183,8 +183,9 @@ func _test_carrying() -> void:
 	s = person(world, Definitions.tile_center(Vector2i(26, 23)))
 	expect(world.assign_resource(s, 0), "Wood gathering can be assigned")
 	world.advance(Definitions.GATHER_CYCLE_SECONDS + 600)
-	expect(s.carried_amount == 0 and world.ground_goods.size() == 1, "Without storage, a full load is dropped")
-	expect(world.ground_goods[0].good == "wood" and world.ground_goods[0].quantity == 2 and world.ground_goods[0].cell == tent.entrance_tile(), "Dropped wood is placed next to the tent")
+	expect(s.carried_amount == 0 and world.ground_goods.size() == 2, "Felling a tree leaves waste and drops the full hand load")
+	expect(world.ground_goods.any(func(p): return p.good=="forestry_waste" and p.quantity==5), "Felling leaves five forestry waste")
+	expect(world.ground_goods.any(func(p): return p.good=="wood" and p.quantity==2 and p.cell==tent.entrance_tile()), "Dropped wood is placed next to the tent")
 	expect(world.stock.wood == 12, "Tent-side drops do not enter communal stock")
 	world = WorldState.new()
 	world.needs_enabled = false
@@ -196,9 +197,18 @@ func _test_carrying() -> void:
 	world.advance(Definitions.GATHER_CYCLE_SECONDS + 600)
 	expect(world.stock.berries == 52 and world.ground_goods.is_empty(), "A full food load enters storage")
 	expect(s.carried_amount == 0 and world.resources[0].quantity==0 and world.resources[0].exhausted, "Gatherer returns with two units; exhausted deposits stop replenishing")
+	var hunt:=WorldState.new()
+	hunt.needs_enabled=false
+	hunt._add_resource("meat",Vector2i(25,22),2)
+	hunt.rebuild_navigation()
+	var hunter:=person(hunt,Definitions.tile_center(Vector2i(25,23)))
+	expect(hunt.assign_resource(hunter,0) and hunt.Skills.gathering_domain(hunter.job)=="hunting","Wild game trains Hunting")
+	hunt.advance(Definitions.GATHER_CYCLE_SECONDS+600)
+	expect(hunt.ground_goods.any(func(p): return p.good=="meat" and p.quantity==2),"Hunting yields Meat directly")
+	expect(hunt.ground_goods.any(func(p): return p.good=="hides" and p.quantity==2),"Hides stay at the kill site")
 	world.drop_goods("water", 3, Vector2i(10, 10))
 	expect(world.ground_goods[0].good == "water", "Water can form a ground pile")
-	world.drop_goods("parts", 3, Vector2i(10, 10))
+	world.drop_goods("heat", 3, Vector2i(10, 10))
 	expect(world.ground_goods.size() == 1, "Unsupported goods cannot form carried drop piles")
 
 func _test_warmth() -> void:

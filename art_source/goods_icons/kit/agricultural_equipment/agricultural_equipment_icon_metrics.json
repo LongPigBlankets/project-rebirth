@@ -1,6 +1,6 @@
 {
-  "revision": "agricultural_equipment_v1",
-  "objects": 90,
+  "revision": "agricultural_equipment_v2",
+  "objects": 143,
   "structural_hosts": [
     "tractor"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -70,9 +70,9 @@
   "frame": {
     "span": 2.482,
     "target": [
-      0.033,
-      0.212,
-      0.531
+      -0.004,
+      0.244,
+      0.516
     ]
   }
 }

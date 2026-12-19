@@ -356,7 +356,7 @@ func _resource_visual(r: Dictionary) -> Node3D:
 	elif _is_food(r.good):
 		_goods_visual(node, r.good, 3, 2.2)
 		_collider(node, Vector3(2, 1.5, 2), Vector3(0, 0.75, 0), "resource", r.id)
-	elif r.good == "wild_game":
+	elif r.good == "meat":
 		box(node, Vector3(1.2, 0.55, 0.5), Vector3(0, 0.7, 0), color)
 		box(node, Vector3(0.35, 0.55, 0.4), Vector3(0.6, 1.1, 0), color)
 		for x in [-0.4, 0.4]:
@@ -675,13 +675,13 @@ func update_people(playback_delta: float = 0.0) -> void:
 			var crank=building_nodes[b.id].find_child("VentilationCrank",true,false)
 			if crank!=null and DataSchema.number(b.stats.get("airflow"))>0: crank.rotation.x=fposmod(state.elapsed*0.03,TAU)
 			var engine=building_nodes[b.id].find_child("MountedEngine",true,false)
-			if engine!=null: engine.visible=DataSchema.number(b.inventory_buffers.get("car_engine"))>=1
+			if engine!=null: engine.visible=state.Industry.engine_installed(b)
 			var ventilation=building_nodes[b.id].find_child("DetailedSteel_rudimentary_ventilation",true,false)
 			if ventilation!=null and ventilation.has_method("sync_drive") and crank!=null:
 				ventilation.sync_drive(crank.rotation.x)
 		if building_nodes.has(b.id) and building_nodes[b.id].has_meta("hearth"):
 			var hearth:OmniLight3D=building_nodes[b.id].get_meta("hearth")
-			hearth.light_energy=0.85*lighting.hearth_boost if state.usable_building(b) and b.status.begins_with("Producing") and b.current_recipe!="butcher_wild_game" else 0.0
+			hearth.light_energy=0.85*lighting.hearth_boost if state.usable_building(b) and b.status.begins_with("Producing") else 0.0
 			hearth.omni_range=3.5*lighting.hearth_range
 		if building_nodes.has(b.id) and building_nodes[b.id].has_node("RecipeProgressBar"):
 			building_nodes[b.id].get_node("RecipeProgressBar").update_progress(state.recipe_progress(b),get_viewport().get_camera_3d())

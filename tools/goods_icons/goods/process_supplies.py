@@ -25,7 +25,8 @@ def catalyst(kind):
     e=MarketGoods("catalyst_"+kind,16)
     if not e.small:
         for a,b in [((-.794,.46,.092),(0,.46,1.406)),((0,.46,1.406),(.796,.46,.092)),((-.846,.46,.092),(.968,.46,.092))]:
-            e.rod(a,b,.084,'navy',1,8)
+            e.rod(a,b,.084,'navy',1,12)
+            e.rod(Vector(a)+Vector((0,-.082,.009)),Vector(b)+Vector((0,-.082,.009)),.012,'rolled',1)
         e.loft('arrow',[[(.911,y,-.071),(.911,y,.254),(1.086,y,.092)] for y in [.372,.55]],'navy',1)
     if kind=='alumina':
         for j in range(3):
@@ -41,6 +42,8 @@ def catalyst(kind):
         for j in range(5):
             prior=set(e.k.col.objects)
             e.block('foil',(0,0,.042),(.791,.322,.084),'slate' if j%2 else 'ice',2+j,.013)
+            for s in (-1,1):
+                e.rod((s*.299,-.139,.084),(s*.299,.139,.084),.008,'paper',2+j)
             e.layout(prior,((j-.5)*.581 if j<2 else 0,0,.351+max(0,j-1)*.087),.585*(1-j*2) if j<2 else 0)
     elif kind in ['iron','fischer_tropsch','cu_zn','vanadium']:
         dense=kind=='vanadium'
@@ -48,20 +51,26 @@ def catalyst(kind):
             prior=set(e.k.col.objects)
             if kind=='cu_zn':
                 e.block('plate',(0,0,.11),(.98,.61,.199),'ice' if j==0 else 'umber',2+j,.018)
+                for k in range(6):
+                    e.rod((-.399+k*.153,-.306,.047),(-.399+k*.153,-.306,.167),.012,'pearl' if j else 'slate',2+j)
                 e.layout(prior,(0,0,.31+j*.201),.305)
             elif dense:
                 e.block('cube',(0,0,.166),(.309,.293,.307),'slate',2+j,.019)
+                for k in range(3):
+                    e.rod((-.104,-.148,.063+k*.084),(.103,-.148,.063+k*.084),.008,'rolled',2+j)
                 e.layout(prior,((j-1 if j<3 else j-3.5)*.389,0,.292+.312*(j//3)),.325+.15*sin(j))
             else:
                 t='char' if kind=='iron' else 'slate' if j==0 else 'ice'
                 w=.117
                 e.loft('bar',[[(x*f,y*f,z) for x,y in [(-.159,-.486),(.159,-.486),(.159,.486),(-.159,.486)]] for f,z in [(1,0),(.79,w*1.74)]],t,j+2)
+                e.block('stamp',(0,0,.204),(.084,.422,.009),'slate' if kind=='iron' else 'rolled',2+j,.003)
                 if kind=='iron':
                     e.rod((-.125,-.381,.206),(-.125,.381,.206),.011,'pearl',j+2)
                     e.rod((-.125,-.381,.206),(.125,-.381,.206),.011,'pearl',j+2)
                 e.layout(prior,((j-.5)*.316 if j<2 else 0,0,.374+(j//2)*w*1.74),-.986)
     elif kind=='zeolite':
         e.ring('dish',(0,0,.511),(0,0,1),.531,.568,.227,'ice',2)
+        e.ring('rolled lip',(0,0,.621),(0,0,1),.527,.58,.039,'rolled',2)
         e.oval((0,0,.551),(.544,.54,.269),'pearl',3)
         for j in range(104):
             a=j*2.4

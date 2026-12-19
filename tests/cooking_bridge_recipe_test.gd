@@ -40,7 +40,7 @@ func _test_recipe_source() -> void:
 	blank.produces.append(null)
 	expect(blank.primary_output() == null and not blank.validate({}).is_empty(), "Null typed resource entries are safe")
 	expect(Definitions.RECIPE_DEFS.kiln.duration_ticks == 480, "Legacy eight-hour recipes retain duration in the typed adapter")
-	for id in ["cook_mushrooms", "cook_wild_game", "cook_fish"]:
+	for id in ["cook_mushrooms", "cook_meat", "cook_fish"]:
 		expect(Definitions.RECIPE_DEFS[id].validate(Definitions.GOODS).is_empty(), "Cooking recipe validates: " + id)
 
 func _test_bridge() -> void:
@@ -89,7 +89,7 @@ func _test_cooking() -> void:
 	world.assign(person, "Work", oven.id)
 	person.position = Definitions.tile_center(person.work_tile)
 	person.path.clear()
-	for pair in [["mushrooms", "cooked_mushrooms"], ["wild_game", "cooked_meat"], ["fish", "cooked_fish"]]:
+	for pair in [["mushrooms", "cooked_mushrooms"], ["meat", "cooked_meat"], ["fish", "cooked_fish"]]:
 		world.stock[pair[0]] = 3.0
 		world.stock.wood = 1.0
 		expect(world.set_recipe(oven, "cook_" + pair[0]), "Improvised Kitchen accepts recipe for " + pair[0])

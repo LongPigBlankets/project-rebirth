@@ -189,8 +189,8 @@ def skewer(e,x,y,angle,count,pepper,label):
         ob.data.transform(Matrix.Translation((x,y,0)) @ Matrix.Rotation(angle,4,'Z'))
 
 
-def build_cooked_food():
-    e = Preserve('cooked_food',0,34)
+def build_cooked_food(good='cooked_food'):
+    e = Preserve(good,0,34)
     x,y = .317,.545
     meal_bowl(e,x,y,.481,.578,'denim','cream',1)
     e.pin('soup_edge',(x,y,.534),.441,.042,'smoked_skin',3,n=96)

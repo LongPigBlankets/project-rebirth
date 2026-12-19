@@ -1,6 +1,6 @@
 {
-  "revision": "weapons_v1",
-  "objects": 6,
+  "revision": "weapons_v2",
+  "objects": 20,
   "structural_hosts": [
     "rod"
   ],
@@ -21,9 +21,9 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -57,7 +57,7 @@
     0.0
   ],
   "validation": [
-    "bbox world 1.06 x 0.32 x 1.22"
+    "bbox world 1.07 x 0.34 x 1.22"
   ],
   "mesh_checks": {
     "rod": {
@@ -70,9 +70,9 @@
   "frame": {
     "span": 1.344,
     "target": [
-      0.111,
-      0.052,
-      0.586
+      0.112,
+      0.05,
+      0.587
     ]
   }
 }

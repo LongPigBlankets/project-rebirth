@@ -289,7 +289,7 @@ func _test_oven_and_bridge() -> void:
 	app._toggle_overlay("goods")
 	app.goods_graph.focus_good("cooked_meat")
 	await process_frame
-	check(app.goods_graph.nodes.has("input:wild_game") and app.goods_graph.nodes.has("recipe:cook_wild_game"), "Cooked meat graph connects wild game through the Improvised Kitchen recipe")
+	check(app.goods_graph.nodes.has("input:meat") and app.goods_graph.nodes.has("recipe:cook_meat"), "Cooked meat graph connects wild game through the Improvised Kitchen recipe")
 	await capture("15-cooked-meat-graph")
 	app._close_overlays()
 

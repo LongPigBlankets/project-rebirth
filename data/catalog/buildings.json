@@ -23,11 +23,11 @@
       "smelt_scrap",
       "make_charcoal",
       "cook_mushrooms",
-      "cook_wild_game",
+      "cook_meat",
       "cook_fish"
     ],
     "color": "765247",
-    "description": "Fire 2 bricks from 2 clay and 1 wood. Also serves as an early oven for mushrooms, wild game and fish.",
+    "description": "Fire 2 bricks from 2 clay and 1 wood. Also serves as an early oven for mushrooms, meat and fish.",
     "footprint": [
       3,
       3
@@ -49,8 +49,10 @@
       "workshop",
       "repair_tools",
       "make_tools",
+      "sort_glass",
       "make_bottles",
       "bottle_water",
+      "dismantle_car",
       "inspect_engine",
       "build_wheelbarrow",
       "build_cart",
@@ -66,7 +68,7 @@
       "armour_scrap"
     ],
     "color": "64685d",
-    "description": "Rudimentary Workshop: repair Broken Tools or craft Tools G1 from Metal Scrap; use Iron/Steel G1 for Tools G2, or Iron/Steel G2+ for Tools G3. Also presses agricultural or forestry waste into biofuel slabs and lignin, makes small containers and parts, and supports engine inspection.",
+    "description": "Rudimentary Workshop: repair Broken Tools or craft Tools G1 from Metal Scrap; use Iron G2 or Steel G1 for Tools G2, or Iron G3 or Steel G2 for Tools G3. Also presses agricultural or forestry waste into biofuel slabs and lignin, sorts broken glass into cullet, shapes small containers, makes Moving Parts and dismantles salvaged Cars for engine inspection.",
     "footprint": [
       4,
       4
@@ -189,7 +191,7 @@
     "worker_slots": 0,
     "construction_cost": {
       "steel": 25,
-      "concrete": 40
+      "concrete_block": 40
     },
     "construction_hours": 120,
     "grade": 2,
@@ -214,7 +216,7 @@
     "worker_slots": 0,
     "construction_cost": {
       "steel": 70,
-      "concrete": 90,
+      "concrete_block": 90,
       "wire": 25
     },
     "construction_hours": 360,
@@ -240,7 +242,7 @@
     "worker_slots": 0,
     "construction_cost": {
       "steel": 150,
-      "concrete": 200,
+      "concrete_block": 200,
       "wire": 60
     },
     "construction_hours": 720,
@@ -257,18 +259,17 @@
   {
     "allowed_recipes": [
       "cook_mushrooms",
-      "cook_wild_game",
+      "cook_meat",
       "cook_fish",
       "cook_food",
       "bake_bread",
-      "cook_rice",
-      "butcher_wild_game"
+      "cook_rice"
     ],
     "capabilities": {
       "heat": 1, "prep": 1
     },
     "color": "a97b59",
-    "description": "Up to 2 workers. Butcher wild game, bake bread and prepare cooked food, rice, mushrooms, game or fish.",
+    "description": "Up to 2 workers. Bake bread and prepare cooked food, rice, mushrooms, meat or fish.",
     "footprint": [
       2,
       2
@@ -287,18 +288,17 @@
   {
     "allowed_recipes": [
       "cook_mushrooms",
-      "cook_wild_game",
+      "cook_meat",
       "cook_fish",
       "cook_food",
       "bake_bread",
-      "cook_rice",
-      "butcher_wild_game"
+      "cook_rice"
     ],
     "capabilities": {
       "heat": 1, "prep": 1
     },
     "color": "91664b",
-    "description": "Up to 4 workers. Butcher wild game, bake bread and prepare cooked food, rice, mushrooms, game or fish.",
+    "description": "Up to 4 workers. Bake bread and prepare cooked food, rice, mushrooms, meat or fish.",
     "footprint": [
       4,
       2
@@ -317,18 +317,17 @@
   {
     "allowed_recipes": [
       "cook_mushrooms",
-      "cook_wild_game",
+      "cook_meat",
       "cook_fish",
       "cook_food",
       "bake_bread",
-      "cook_rice",
-      "butcher_wild_game"
+      "cook_rice"
     ],
     "capabilities": {
       "heat": 1, "prep": 1
     },
     "color": "826959",
-    "description": "Up to 6 workers. Butcher wild game, bake bread and prepare cooked food, rice, mushrooms, game or fish.",
+    "description": "Up to 6 workers. Bake bread and prepare cooked food, rice, mushrooms, meat or fish.",
     "footprint": [
       6,
       2
@@ -339,7 +338,7 @@
     "construction_cost": {
       "brick": 45,
       "iron": 20,
-      "concrete": 20
+      "concrete_block": 20
     },
     "construction_hours": 48,
     "grade": 3,
@@ -388,7 +387,7 @@
     "asset": "res://assets/buildings/gardens/garden_g3.glb",
     "capabilities": {"horticulture": 3},
     "construction_hours": 48,
-    "construction_cost": {"iron": 20, "glass": 25, "piping": 8, "wire": 8, "electrical_components": 4},
+    "construction_cost": {"iron": 20, "window_glazing": 25, "piping": 8, "wire": 8, "electrical_components": 4},
     "hit_height": 4.25,
     "description": "12 × 12 m. Glass greenhouse with irrigation and grow lights. Harvest 16 kg of vegetables, starch roots or fruit per 24 work-hours. Water comes from the west inlet first, then storage.",
     "ports": [{"id": "water_in", "offset": [0, 3], "direction": "west", "kind": "in", "transport_class": "liquid", "height": 0.35, "storage_capacity": 4}]
@@ -404,7 +403,7 @@
     "asset": "res://assets/buildings/gardens/garden_g4.glb",
     "capabilities": {"horticulture": 4},
     "construction_hours": 96,
-    "construction_cost": {"steel_parts": 50, "glass": 120, "piping": 25, "wire": 25, "electrical_components": 20, "motor": 4, "computers": 2},
+    "construction_cost": {"steel": 50, "window_glazing": 120, "piping": 25, "wire": 25, "electrical_components": 20, "motor": 4, "computers": 2},
     "hit_height": 4.25,
     "description": "30 × 30 m. Automated glass greenhouse with irrigation, grow lights and a motorised gantry. No operators needed. Harvest 100 kg of vegetables, starch roots or fruit per 24 work-hours. Water comes from the west inlet first, then storage.",
     "ports": [{"id": "water_in", "offset": [0, 7], "direction": "west", "kind": "in", "transport_class": "liquid", "height": 0.35, "storage_capacity": 12}]
@@ -441,7 +440,7 @@
       "mine_hematite"
     ],
     "color": "927759",
-    "description": "Place within 5m of the east excavation patch. Each worker removes a 1m cube per 8 work-hours; hematite begins at 2m. Mining requires a Basic Tool.",
+    "description": "Place within 5m of the east excavation patch. Each worker removes a 1m cube per 8 work-hours; hematite begins at 2m. Mining requires a Tool.",
     "footprint": [
       2,
       2
@@ -509,11 +508,10 @@
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "concrete": 10,
-      "iron": 5,
+      "concrete_block": 10,
+      "iron": 10,
       "brick": 5,
-      "piping": 5,
-      "iron_parts": 5
+      "piping": 5
     },
     "construction_hours": 48,
     "research": "steelmaking",
@@ -533,7 +531,7 @@
       "research",
       "unlock"
     ],
-    "description": "Furnace G2 · Hot-blast furnace. Placeable prototype: processing is not configured yet. Provisional cost: 10 Concrete, 5 Iron, 5 Brick, 5 Piping, 5 Iron Parts.",
+    "description": "Furnace G2 · Hot-blast furnace. Placeable prototype: processing is not configured yet. Provisional cost: 10 Concrete Blocks, 10 Iron, 5 Brick, 5 Piping.",
     "kind": "building",
     "placeable": true,
     "metrics": "res://art_source/furnace/furnace_g2_metrics.json",
@@ -565,11 +563,10 @@
     "allowed_recipes": [],
     "construction_cost": {
       "electrical_components": 10,
-      "concrete": 5,
-      "steel": 5,
+      "concrete_block": 5,
+      "steel": 10,
       "piping": 5,
-      "moving_parts": 5,
-      "steel_parts": 5
+      "moving_parts": 5
     },
     "construction_hours": 48,
     "research": "steelmaking",
@@ -589,7 +586,7 @@
       "research",
       "unlock"
     ],
-    "description": "Furnace G3 · Twin electric arc furnace. Placeable prototype: processing is not configured yet. Provisional cost: 10 Electrical Components, 5 Concrete, 5 Steel, 5 Piping, 5 Moving Parts, 5 Steel Parts.",
+    "description": "Furnace G3 · Twin electric arc furnace. Placeable prototype: processing is not configured yet. Provisional cost: 10 Electrical Components, 5 Concrete Blocks, 10 Steel, 5 Piping, 5 Moving Parts.",
     "kind": "building",
     "motion": "articulated",
     "moving_groups": [
@@ -631,13 +628,15 @@
     ],
     "worker_slots": 4,
     "color": "687567",
-    "description": "Unlock: produce 10 Iron G1. Inherits all Rudimentary Workshop recipes; forms metal parts and makes Tools G1/G2 from Iron or Steel Parts G1. Weapon repair unlocks after 10 Steel.",
+    "description": "Unlock: produce 10 Iron G1. Inherits all Rudimentary Workshop recipes; makes Moving Parts and tools from graded metal. Weapon repair unlocks after 10 Steel.",
     "allowed_recipes": [
       "workshop",
       "repair_tools",
       "make_tools",
+      "sort_glass",
       "make_bottles",
       "bottle_water",
+      "dismantle_car",
       "inspect_engine",
       "build_wheelbarrow",
       "build_cart",
@@ -647,14 +646,6 @@
       "steel_tools",
       "improved_tools_iron",
       "improved_tools_steel",
-      "iron_parts_g1",
-      "iron_parts_g2",
-      "steel_parts_g1",
-      "steel_parts_g2",
-      "parts_tools_iron_g1",
-      "parts_tools_iron_g2",
-      "parts_tools_steel_g1",
-      "parts_tools_steel_g2",
       "repair_weapons",
       "blunt_from_tools",
       "blunt_from_scrap",
@@ -737,7 +728,7 @@
     "construction_cost": {
       "brick": 10,
       "iron": 10,
-      "concrete": 10
+      "concrete_block": 10
     },
     "construction_hours": 48
   },
@@ -777,10 +768,10 @@
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
-    "construction_cost": {"brick": 15, "iron": 15, "parts": 5},
+    "construction_cost": {"brick": 15, "iron": 15, "moving_parts": 5},
     "construction_hours": 48,
     "research": "steelmaking",
-    "description": "Forced-draught gas burner: a steel-cased octagonal refractory chamber fired along its axis from a windbox and air register, with a gas train carrying a governor, a safety shut-off valve and ratio control, plus an explosion relief door. Forced draught and ratio control burn hotter and cleaner than Burner G1. North: fuel gas in at 45 cm, combustion air in at 1.05 m, flue gas out at 3.2 m. East: square heat outlet to a Process Chamber. Provisional cost: 15 Brick, 15 Iron and 5 Parts. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "description": "Forced-draught gas burner: a steel-cased octagonal refractory chamber fired along its axis from a windbox and air register, with a gas train carrying a governor, a safety shut-off valve and ratio control, plus an explosion relief door. Forced draught and ratio control burn hotter and cleaner than Burner G1. North: fuel gas in at 45 cm, combustion air in at 1.05 m, flue gas out at 3.2 m. East: square heat outlet to a Process Chamber. Provisional cost: 15 Brick, 15 Iron, 5 Moving Parts. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
     "ports": [
       {"id": "fuel_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45},
       {"id": "air_in", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "air", "height": 1.05},
@@ -801,10 +792,10 @@
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
-    "construction_cost": {"brick": 15, "iron": 20, "parts": 10},
+    "construction_cost": {"brick": 15, "iron": 20, "moving_parts": 10},
     "construction_hours": 48,
     "research": "steelmaking",
-    "description": "Recuperative burner: a shell-and-tube recuperator on the chamber roof returns flue-gas heat to the combustion air, so the same fuel reaches a higher flame temperature and the flue leaves cooler. Double block and bleed on the gas, instrumented gas and air orifices. North: fuel gas in at 45 cm, cold air in at 1.05 m, cooled flue gas out at 3.2 m. East: square heat outlet to a Process Chamber. Provisional cost: 15 Brick, 20 Iron and 10 Parts. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "description": "Recuperative burner: a shell-and-tube recuperator on the chamber roof returns flue-gas heat to the combustion air, so the same fuel reaches a higher flame temperature and the flue leaves cooler. Double block and bleed on the gas, instrumented gas and air orifices. North: fuel gas in at 45 cm, cold air in at 1.05 m, cooled flue gas out at 3.2 m. East: square heat outlet to a Process Chamber. Provisional cost: 15 Brick, 20 Iron, 10 Moving Parts. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
     "ports": [
       {"id": "fuel_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45},
       {"id": "air_in", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "air", "height": 1.05},
@@ -825,10 +816,10 @@
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
-    "construction_cost": {"steel": 25, "parts": 15, "brick": 10},
+    "construction_cost": {"steel": 25, "moving_parts": 15, "brick": 10},
     "construction_hours": 48,
     "research": "weapons_repair",
-    "description": "Oxy-fuel burner: fuel gas burnt in oxygen instead of air, fed from a glass-guarded stainless oxygen skid with double block and bleed, through a water-cooled burner served by its own closed-loop cooling skid. With no nitrogen to heat, the flame runs hotter than any air burner and the flue carries about a quarter of the volume. North: fuel gas in at 45 cm, oxygen in at 1.05 m, flue out at 3.2 m. East: square heat outlet to a Process Chamber. Provisional cost: 25 Steel, 15 Parts and 10 Brick. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "description": "Oxy-fuel burner: fuel gas burnt in oxygen instead of air, fed from a glass-guarded stainless oxygen skid with double block and bleed, through a water-cooled burner served by its own closed-loop cooling skid. With no nitrogen to heat, the flame runs hotter than any air burner and the flue carries about a quarter of the volume. North: fuel gas in at 45 cm, oxygen in at 1.05 m, flue out at 3.2 m. East: square heat outlet to a Process Chamber. Provisional cost: 25 Steel, 15 Moving Parts, 10 Brick. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
     "ports": [
       {"id": "fuel_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 0.45},
       {"id": "oxygen_in", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "gas", "height": 1.05},
@@ -880,7 +871,7 @@
     "construction_cost": {
       "brick": 10,
       "iron": 10,
-      "concrete": 10
+      "concrete_block": 10
     },
     "construction_hours": 48
   },
@@ -961,7 +952,7 @@
     "construction_cost": {
       "brick": 10,
       "iron": 10,
-      "concrete": 10
+      "concrete_block": 10
     },
     "construction_hours": 48
   },
@@ -975,10 +966,10 @@
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
-    "construction_cost": {"brick": 30, "iron": 20, "concrete": 20},
+    "construction_cost": {"brick": 30, "iron": 20, "concrete_block": 20},
     "construction_hours": 48,
     "research": "steelmaking",
-    "description": "Tilting basic open-hearth furnace: a brick-arched hearth in a steel casing that rocks on rack sectors to slag off to the north and pour south into the launder. Charging boxes come in on the north deck; the west heat throat takes a square duct from a Burner. Ports match the Process Chamber exactly, so it drops into the same module line. Provisional cost: 30 Brick, 20 Iron and 20 Concrete. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "description": "Tilting basic open-hearth furnace: a brick-arched hearth in a steel casing that rocks on rack sectors to slag off to the north and pour south into the launder. Charging boxes come in on the north deck; the west heat throat takes a square duct from a Burner. Ports match the Process Chamber exactly, so it drops into the same module line. Provisional cost: 30 Brick, 20 Iron, 20 Concrete Blocks. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
     "ports": [
       {"id": "iron", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "bulk", "height": 0.8},
       {"id": "heat", "offset": [0, 2], "direction": "west", "kind": "in", "transport_class": "heat", "height": 1.05},
@@ -997,10 +988,10 @@
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
-    "construction_cost": {"steel": 30, "iron": 20, "brick": 15, "concrete": 20},
+    "construction_cost": {"steel": 30, "iron": 20, "brick": 15, "concrete_block": 20},
     "construction_hours": 48,
     "research": "steelmaking",
-    "description": "Top-blown oxygen converter: a pear-shaped lined vessel hung in a trunnion ring with a gear drive, a water-cooled hood and skirt over the mouth, and a sub-lance for temperature and carbon. Oxidising the bath supplies its own heat, so it works far faster than the open hearth. The east air inlet carries the oxygen to the lance and the south coolant inlet feeds the hood risers. Provisional cost: 30 Steel, 20 Iron, 15 Brick and 20 Concrete. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "description": "Top-blown oxygen converter: a pear-shaped lined vessel hung in a trunnion ring with a gear drive, a water-cooled hood and skirt over the mouth, and a sub-lance for temperature and carbon. Oxidising the bath supplies its own heat, so it works far faster than the open hearth. The east air inlet carries the oxygen to the lance and the south coolant inlet feeds the hood risers. Provisional cost: 30 Steel, 20 Iron, 15 Brick, 20 Concrete Blocks. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
     "ports": [
       {"id": "iron", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "bulk", "height": 0.8},
       {"id": "heat", "offset": [0, 2], "direction": "west", "kind": "in", "transport_class": "heat", "height": 1.05},
@@ -1020,10 +1011,10 @@
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
-    "construction_cost": {"steel": 45, "parts": 20, "brick": 15, "concrete": 20},
+    "construction_cost": {"steel": 45, "moving_parts": 20, "brick": 15, "concrete_block": 20},
     "construction_hours": 48,
     "research": "weapons_repair",
-    "description": "Sealed refining converter: oxygen diluted with argon is blown through side tuyeres fed by a rotary union in the trunnion, and a water-cooled cover clamps down for the final vacuum decarburisation. Charges arrive through an enclosed conveyor and a lock hopper, so nothing is open to the air. The south coolant inlet feeds the cover. Provisional cost: 45 Steel, 20 Parts, 15 Brick and 20 Concrete. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "description": "Sealed refining converter: oxygen diluted with argon is blown through side tuyeres fed by a rotary union in the trunnion, and a water-cooled cover clamps down for the final vacuum decarburisation. Charges arrive through an enclosed conveyor and a lock hopper, so nothing is open to the air. The south coolant inlet feeds the cover. Provisional cost: 45 Steel, 20 Moving Parts, 15 Brick, 20 Concrete Blocks. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
     "ports": [
       {"id": "iron", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "bulk", "height": 0.8},
       {"id": "heat", "offset": [0, 2], "direction": "west", "kind": "in", "transport_class": "heat", "height": 1.05},
@@ -1043,10 +1034,10 @@
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
-    "construction_cost": {"iron": 15, "brick": 5, "parts": 5},
+    "construction_cost": {"iron": 15, "brick": 5, "moving_parts": 5},
     "construction_hours": 48,
     "research": "steelmaking",
-    "description": "Hand-worked injection lance: a counterweighted monorail carriage and winch push a refractory-coated consumable pipe through a ball-seal gland into the melt, while a pressurised blow tank entrains carbon powder in the blast. West: the lance outlet docks with a Process Chamber's east air inlet. East: blast air in from Ventilation or a Compressor. North: carbon powder in from a Carbon Source. Provisional cost: 15 Iron, 5 Brick and 5 Parts. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "description": "Hand-worked injection lance: a counterweighted monorail carriage and winch push a refractory-coated consumable pipe through a ball-seal gland into the melt, while a pressurised blow tank entrains carbon powder in the blast. West: the lance outlet docks with a Process Chamber's east air inlet. East: blast air in from Ventilation or a Compressor. North: carbon powder in from a Carbon Source. Provisional cost: 15 Iron, 5 Brick, 5 Moving Parts. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
     "ports": [
       {"id": "lance_out", "offset": [0, 1], "direction": "west", "kind": "out", "transport_class": "air", "height": 1.05},
       {"id": "air_in", "offset": [2, 1], "direction": "east", "kind": "in", "transport_class": "air", "height": 1.05},
@@ -1063,10 +1054,10 @@
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
-    "construction_cost": {"steel": 15, "iron": 10, "parts": 15},
+    "construction_cost": {"steel": 15, "iron": 10, "moving_parts": 15},
     "construction_hours": 48,
     "research": "steelmaking",
-    "description": "Electric injection lance: a motorised carriage on a box-girder boom with an electric hoist and position encoder sets a water-cooled, non-consumable stainless lance automatically, fed by an injection vessel on load cells and its own cooling skid. West: the lance outlet docks with a Process Chamber's east air inlet. East: blast air in. North: carbon powder in. South: electricity in. Provisional cost: 15 Steel, 10 Iron and 15 Parts. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
+    "description": "Electric injection lance: a motorised carriage on a box-girder boom with an electric hoist and position encoder sets a water-cooled, non-consumable stainless lance automatically, fed by an injection vessel on load cells and its own cooling skid. West: the lance outlet docks with a Process Chamber's east air inlet. East: blast air in. North: carbon powder in. South: electricity in. Provisional cost: 15 Steel, 10 Iron, 15 Moving Parts. Placeable prototype: processing inputs, outputs and recipes are not configured yet. This building doesn't need workers until processing is implemented.",
     "ports": [
       {"id": "lance_out", "offset": [0, 1], "direction": "west", "kind": "out", "transport_class": "air", "height": 1.05},
       {"id": "air_in", "offset": [2, 1], "direction": "east", "kind": "in", "transport_class": "air", "height": 1.05},
@@ -1083,7 +1074,7 @@
     ],
     "worker_slots": 2,
     "color": "786253",
-    "description": "Requires one crank worker (two give +25% airflow), or a stored Car Engine for six-worker power. Supplies air to a Process Chamber or connects to a Basic Furnace's east inlet. Furnace airflow does not yet change recipe rates. Includes an exhaust tube; keep two worker stands clear. Optional north exhaust outlet connects to Rudimentary Exhaust or Exhaust Chimneys. No filtration or automatic speed bonus.",
+    "description": "Requires one crank worker (two give +25% airflow), or a stored Engine for six-worker power. Supplies air to a Process Chamber or connects to a Basic Furnace's east inlet. Furnace airflow does not yet change recipe rates. Includes an exhaust tube; keep two worker stands clear. Optional north exhaust outlet connects to Rudimentary Exhaust or Exhaust Chimneys. No filtration or automatic speed bonus.",
     "module": true,
     "ports": [
       {
@@ -1117,7 +1108,7 @@
     "construction_cost": {
       "brick": 10,
       "iron": 10,
-      "concrete": 10
+      "concrete_block": 10
     },
     "construction_hours": 48,
     "exhaust_profile": {
@@ -1145,11 +1136,10 @@
     "allowed_recipes": [],
     "construction_cost": {
       "electrical_components": 10,
-      "concrete": 5,
-      "steel": 5,
+      "concrete_block": 5,
+      "steel": 10,
       "piping": 5,
       "moving_parts": 5,
-      "steel_parts": 5,
       "motor": 1
     },
     "construction_hours": 48,
@@ -1170,7 +1160,7 @@
       "research",
       "unlock"
     ],
-    "description": "Ventilation G2 · Electric fan set. Placeable prototype: processing is not configured yet. Provisional cost: 10 Electrical Components, 5 Concrete, 5 Steel, 5 Piping, 5 Moving Parts, 5 Steel Parts, 1 Motor.",
+    "description": "Ventilation G2 · Electric fan set. Placeable prototype: processing is not configured yet. Provisional cost: 10 Electrical Components, 5 Concrete Blocks, 10 Steel, 5 Piping, 5 Moving Parts, 1 Motor.",
     "kind": "module",
     "motion": "articulated",
     "moving_groups": [
@@ -1216,11 +1206,10 @@
     "allowed_recipes": [],
     "construction_cost": {
       "electrical_components": 10,
-      "concrete": 5,
-      "steel": 5,
+      "concrete_block": 5,
+      "steel": 10,
       "piping": 5,
       "moving_parts": 5,
-      "steel_parts": 5,
       "motor": 1
     },
     "construction_hours": 48,
@@ -1241,7 +1230,7 @@
       "research",
       "unlock"
     ],
-    "description": "Ventilation G3 · Vacuum pump set. Placeable prototype: processing is not configured yet. Provisional cost: 10 Electrical Components, 5 Concrete, 5 Steel, 5 Piping, 5 Moving Parts, 5 Steel Parts, 1 Motor.",
+    "description": "Ventilation G3 · Vacuum pump set. Placeable prototype: processing is not configured yet. Provisional cost: 10 Electrical Components, 5 Concrete Blocks, 10 Steel, 5 Piping, 5 Moving Parts, 1 Motor.",
     "kind": "module",
     "motion": "articulated",
     "moving_groups": [
@@ -1304,7 +1293,7 @@
     "construction_cost": {
       "brick": 10,
       "iron": 10,
-      "concrete": 10
+      "concrete_block": 10
     },
     "construction_hours": 48
   },
@@ -1352,7 +1341,7 @@
     "construction_cost": {
       "brick": 10,
       "iron": 10,
-      "concrete": 10
+      "concrete_block": 10
     },
     "construction_hours": 48
   },
@@ -1580,7 +1569,7 @@
     "construction_cost": {
       "iron": 10,
       "sheet": 5,
-      "concrete": 5
+      "concrete_block": 5
     },
     "construction_hours": 48,
     "industry": "civic",
@@ -1604,9 +1593,9 @@
     "allowed_recipes": [],
     "storage_capacity": 0,
     "construction_cost": {
-      "concrete": 20,
+      "concrete_block": 20,
       "steel": 5,
-      "glass": 5
+      "window_glazing": 5
     },
     "construction_hours": 48,
     "industry": "civic",
@@ -1630,10 +1619,10 @@
     "allowed_recipes": [],
     "storage_capacity": 0,
     "construction_cost": {
-      "concrete": 5,
+      "concrete_block": 5,
       "steel": 10,
       "electrical_components": 10,
-      "glass": 5
+      "window_glazing": 5
     },
     "construction_hours": 48,
     "industry": "civic",
@@ -1678,7 +1667,7 @@
     "allowed_recipes": [],
     "storage_capacity": 0,
     "construction_cost": {
-      "concrete": 15,
+      "concrete_block": 15,
       "iron": 10,
       "scrap": 10
     },
@@ -1700,9 +1689,9 @@
     "allowed_recipes": [],
     "storage_capacity": 0,
     "construction_cost": {
-      "concrete": 20,
+      "concrete_block": 20,
       "steel": 20,
-      "glass": 5
+      "window_glazing": 5
     },
     "construction_hours": 48,
     "asset": "res://assets/buildings/armoury/armoury_g3.glb"
@@ -1722,9 +1711,9 @@
     "allowed_recipes": [],
     "storage_capacity": 0,
     "construction_cost": {
-      "concrete": 35,
+      "concrete_block": 35,
       "steel": 35,
-      "glass": 10
+      "window_glazing": 10
     },
     "construction_hours": 48,
     "asset": "res://assets/buildings/armoury/armoury_g4.glb"
@@ -1768,8 +1757,8 @@
     "storage_capacity": 0,
     "construction_cost": {
       "brick": 15,
-      "concrete": 5,
-      "glass": 5,
+      "concrete_block": 5,
+      "window_glazing": 5,
       "piping": 5
     },
     "construction_hours": 48,
@@ -1793,9 +1782,9 @@
     "allowed_recipes": [],
     "storage_capacity": 0,
     "construction_cost": {
-      "concrete": 25,
+      "concrete_block": 25,
       "steel": 10,
-      "glass": 10,
+      "window_glazing": 10,
       "piping": 10,
       "electrical_components": 5
     },
@@ -1846,7 +1835,7 @@
     "storage_capacity": 1000,
     "construction_cost": {
       "brick": 15,
-      "concrete": 5,
+      "concrete_block": 5,
       "piping": 5
     },
     "construction_hours": 48,
@@ -1872,10 +1861,10 @@
     "allowed_recipes": [],
     "storage_capacity": 1000,
     "construction_cost": {
-      "concrete": 25,
+      "concrete_block": 25,
       "steel": 10,
       "piping": 10,
-      "glass": 5
+      "window_glazing": 5
     },
     "construction_hours": 48,
     "grade": 3,
@@ -1901,7 +1890,7 @@
     "construction_cost": {
       "brick": 10,
       "iron": 10,
-      "concrete": 10
+      "concrete_block": 10
     },
     "construction_hours": 48,
     "exhaust_capacity": 12,
@@ -1940,7 +1929,7 @@
     "construction_cost": {
       "brick": 10,
       "iron": 10,
-      "concrete": 10
+      "concrete_block": 10
     },
     "construction_hours": 48,
     "exhaust_capacity": 12,
@@ -2266,7 +2255,7 @@
     "construction_cost": {
       "brick": 10,
       "iron": 10,
-      "parts": 5
+      "moving_parts": 5
     },
     "construction_hours": 48,
     "description": "Shaft-driven permanent-magnet generator. Connect its west shaft input to a Water Wheel or a shaft network: it takes up to 10 kW mechanical and makes 8 kW electricity at the east electrical port (gameplay rating). Generators on one shaft network share its power. Two magnet rotors turn around one fixed, insulated three-phase coil stator. This building doesn't need workers. Electrical consumers and storage are not implemented yet.",
@@ -2415,14 +2404,13 @@
     "allowed_recipes": [],
     "construction_cost": {
       "electrical_components": 5,
-      "steel": 10,
-      "concrete": 5,
-      "glass": 5,
+      "steel": 15,
+      "concrete_block": 5,
+      "window_glazing": 5,
       "brick": 5,
       "durable_alloy": 5,
       "piping": 5,
-      "moving_parts": 5,
-      "steel_parts": 5
+      "moving_parts": 5
     },
     "construction_hours": 48,
     "research": "steelmaking",
@@ -2442,7 +2430,7 @@
       "research",
       "unlock"
     ],
-    "description": "Machine Tool G3 · Precision grinder. Placeable prototype: processing is not configured yet. Provisional cost: 5 Electrical Components, 10 Steel, 5 Concrete, 5 Glass, 5 Brick, 5 Durable Alloy, 5 Piping, 5 Moving Parts, 5 Steel Parts.",
+    "description": "Machine Tool G3 · Precision grinder. Placeable prototype: processing is not configured yet. Provisional cost: 5 Electrical Components, 15 Steel, 5 Concrete Blocks, 5 Window Glazing, 5 Brick, 5 Durable Alloy, 5 Piping, 5 Moving Parts.",
     "kind": "module",
     "motion": "articulated",
     "moving_groups": [
@@ -2454,9 +2442,9 @@
     "metrics": "res://art_source/machine_tool/machine_tool_g3_metrics.json",
     "placeable": true,
     "ports": [
-      {"id": "stock_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["steel", "iron", "iron_parts", "steel_parts", "frame"]},
+      {"id": "stock_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["steel", "iron", "frame"]},
       {"id": "coolant_in", "offset": [1, 2], "direction": "south", "kind": "in", "transport_class": "liquid", "height": 0.65, "carries": ["water", "lubricant", "solvent"]},
-      {"id": "product_out", "offset": [4, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["moving_parts", "tool", "fastener", "steel_parts", "iron_parts"]},
+      {"id": "product_out", "offset": [4, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["moving_parts", "tool", "fastener", "steel", "iron"]},
       {"id": "swarf_out", "offset": [3, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["waste_metal", "scrap"]}
     ]
   },
@@ -2481,11 +2469,10 @@
     "allowed_recipes": [],
     "construction_cost": {
       "brick": 10,
-      "concrete": 5,
+      "concrete_block": 5,
       "iron": 5,
       "wood": 5,
-      "moving_parts": 5,
-      "parts": 5,
+      "moving_parts": 10,
       "frame": 5
     },
     "construction_hours": 48,
@@ -2506,7 +2493,7 @@
       "research",
       "unlock"
     ],
-    "description": "Dry Storage G2 · Hoist granary. Placeable prototype: processing is not configured yet. Provisional cost: 10 Brick, 5 Concrete, 5 Iron, 5 Wood, 5 Moving Parts, 5 Parts, 5 Frame.",
+    "description": "Dry Storage G2 · Hoist granary. Placeable prototype: processing is not configured yet. Provisional cost: 10 Brick, 5 Concrete Blocks, 5 Iron, 5 Wood, 10 Moving Parts, 5 Frame.",
     "kind": "building",
     "slot_form": "",
     "motion": "articulated",
@@ -2539,10 +2526,9 @@
     "allowed_recipes": [],
     "construction_cost": {
       "electrical_components": 5,
-      "steel": 10,
+      "steel": 15,
       "wood": 5,
       "moving_parts": 5,
-      "steel_parts": 5,
       "motor": 1,
       "frame": 5
     },
@@ -2564,7 +2550,7 @@
       "research",
       "unlock"
     ],
-    "description": "Dry Storage G3 · Industrial dry storage. Placeable prototype: processing is not configured yet. Provisional cost: 5 Electrical Components, 10 Steel, 5 Wood, 5 Moving Parts, 5 Steel Parts, 1 Motor, 5 Frame.",
+    "description": "Dry Storage G3 · Industrial dry storage. Placeable prototype: processing is not configured yet. Provisional cost: 5 Electrical Components, 15 Steel, 5 Wood, 5 Moving Parts, 1 Motor, 5 Frame.",
     "kind": "building",
     "slot_form": "",
     "motion": "articulated",
@@ -2578,8 +2564,8 @@
     "placeable": true,
     "metrics": "res://art_source/storage/storage_g3_metrics.json",
     "ports": [
-      {"id": "goods_in", "offset": [0, 2], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "steel_parts", "basic_tools", "fertiliser", "preserved_vegetables"]},
-      {"id": "goods_out", "offset": [3, 2], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "steel_parts", "basic_tools", "fertiliser", "preserved_vegetables"]}
+      {"id": "goods_in", "offset": [0, 2], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["moving_parts", "steel", "tool", "fertiliser", "preserved_vegetables"]},
+      {"id": "goods_out", "offset": [3, 2], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["moving_parts", "steel", "tool", "fertiliser", "preserved_vegetables"]}
     ]
   },
   {
@@ -2603,11 +2589,10 @@
     "allowed_recipes": [],
     "construction_cost": {
       "electrical_components": 5,
-      "steel": 10,
-      "glass": 5,
+      "steel": 15,
+      "window_glazing": 5,
       "wood": 5,
       "moving_parts": 5,
-      "steel_parts": 5,
       "motor": 1,
       "frame": 5,
       "wire": 5
@@ -2630,7 +2615,7 @@
       "research",
       "unlock"
     ],
-    "description": "Dry Storage G4 · Automated high-bay warehouse. Placeable prototype: processing is not configured yet. Provisional cost: 5 Electrical Components, 10 Steel, 5 Glass, 5 Wood, 5 Moving Parts, 5 Steel Parts, 1 Motor, 5 Frame, 5 Wire.",
+    "description": "Dry Storage G4 · Automated high-bay warehouse. Placeable prototype: processing is not configured yet. Provisional cost: 5 Electrical Components, 15 Steel, 5 Window Glazing, 5 Wood, 5 Moving Parts, 1 Motor, 5 Frame, 5 Wire.",
     "kind": "building",
     "slot_form": "",
     "motion": "articulated",
@@ -2643,8 +2628,8 @@
     "metrics": "res://art_source/storage/storage_g4_metrics.json",
     "placeable": true,
     "ports": [
-      {"id": "goods_in", "offset": [0, 5], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "steel_parts", "basic_tools", "fertiliser", "preserved_vegetables"]},
-      {"id": "goods_out", "offset": [5, 5], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["parts", "steel_parts", "basic_tools", "fertiliser", "preserved_vegetables"]}
+      {"id": "goods_in", "offset": [0, 5], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["moving_parts", "steel", "tool", "fertiliser", "preserved_vegetables"]},
+      {"id": "goods_out", "offset": [5, 5], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["moving_parts", "steel", "tool", "fertiliser", "preserved_vegetables"]}
     ]
   },
   {
@@ -2669,12 +2654,11 @@
     "construction_cost": {
       "steel": 10,
       "brick": 5,
-      "concrete": 5,
+      "concrete_block": 5,
       "iron": 5,
       "wood": 5,
       "piping": 5,
-      "moving_parts": 5,
-      "parts": 5
+      "moving_parts": 10
     },
     "construction_hours": 48,
     "research": "basic_furnace",
@@ -2694,7 +2678,7 @@
       "research",
       "unlock"
     ],
-    "description": "Gas Storage G1 · Gasholder. Placeable prototype: processing is not configured yet. Provisional cost: 10 Steel, 5 Brick, 5 Concrete, 5 Iron, 5 Wood, 5 Piping, 5 Moving Parts, 5 Parts.",
+    "description": "Gas Storage G1 · Gasholder. Placeable prototype: processing is not configured yet. Provisional cost: 10 Steel, 5 Brick, 5 Concrete Blocks, 5 Iron, 5 Wood, 5 Piping, 10 Moving Parts.",
     "kind": "building",
     "slot_form": "",
     "motion": "articulated",
@@ -2734,12 +2718,11 @@
       "wire": 10,
       "steel": 5,
       "brick": 5,
-      "concrete": 5,
-      "iron": 5,
+      "concrete_block": 5,
+      "iron": 10,
       "wood": 5,
       "piping": 5,
-      "moving_parts": 5,
-      "iron_parts": 5
+      "moving_parts": 5
     },
     "construction_hours": 48,
     "research": "steelmaking",
@@ -2759,7 +2742,7 @@
       "research",
       "unlock"
     ],
-    "description": "Gas Storage G2 · Large telescopic holder. Placeable prototype: processing is not configured yet. Provisional cost: 10 Wire, 5 Steel, 5 Brick, 5 Concrete, 5 Iron, 5 Wood, 5 Piping, 5 Moving Parts, 5 Iron Parts.",
+    "description": "Gas Storage G2 · Large telescopic holder. Placeable prototype: processing is not configured yet. Provisional cost: 10 Wire, 5 Steel, 5 Brick, 5 Concrete Blocks, 10 Iron, 5 Wood, 5 Piping, 5 Moving Parts.",
     "kind": "building",
     "slot_form": "",
     "motion": "articulated",
@@ -2798,13 +2781,12 @@
     "allowed_recipes": [],
     "construction_cost": {
       "electrical_components": 10,
-      "steel": 5,
-      "concrete": 5,
+      "steel": 10,
+      "concrete_block": 5,
       "brick": 5,
       "durable_alloy": 5,
       "piping": 5,
-      "moving_parts": 5,
-      "steel_parts": 5
+      "moving_parts": 5
     },
     "construction_hours": 48,
     "research": "steelmaking",
@@ -2824,7 +2806,7 @@
       "research",
       "unlock"
     ],
-    "description": "Gas Storage G3 · Industrial pressure spheres. Placeable prototype: processing is not configured yet. Provisional cost: 10 Electrical Components, 5 Steel, 5 Concrete, 5 Brick, 5 Durable Alloy, 5 Piping, 5 Moving Parts, 5 Steel Parts.",
+    "description": "Gas Storage G3 · Industrial pressure spheres. Placeable prototype: processing is not configured yet. Provisional cost: 10 Electrical Components, 10 Steel, 5 Concrete Blocks, 5 Brick, 5 Durable Alloy, 5 Piping, 5 Moving Parts.",
     "kind": "building",
     "slot_form": "",
     "motion": "articulated",
@@ -2861,7 +2843,7 @@
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "concrete": 10,
+      "concrete_block": 10,
       "insulation": 10,
       "frame": 5,
       "sheet": 10,
@@ -2874,7 +2856,8 @@
     "research": "basic_furnace",
     "provisional": [
       "construction_cost",
-      "research"
+      "research",
+      "unlock"
     ],
     "description": "Insulated cold store with two loading doors and an external refrigeration plant. Placeable prototype. Temperature and inventory simulation pending.",
     "kind": "building",
@@ -2927,7 +2910,11 @@
         "transport_class": "palletized",
         "height": 0.8,
         "carries": [
-          "frozen_raw_food",
+          "frozen_fish",
+          "frozen_meat",
+          "frozen_vegetables",
+          "frozen_fruit",
+          "frozen_starches",
           "frozen_cooked_food",
           "vaccines",
           "medicine",
@@ -2945,14 +2932,29 @@
         "transport_class": "palletized",
         "height": 0.8,
         "carries": [
-          "frozen_raw_food",
+          "frozen_fish",
+          "frozen_meat",
+          "frozen_vegetables",
+          "frozen_fruit",
+          "frozen_starches",
           "frozen_cooked_food",
           "vaccines",
           "medicine",
           "preserved_fish"
         ]
       }
-    ]
+    ],
+    "unlock": {
+      "room": "civic_room",
+      "room_grade": 3,
+      "knowledge": {
+        "civic": 40
+      },
+      "practice": {
+        "industry": "civic",
+        "prefer_ladder": "frozen_storage"
+      }
+    }
   },
   {
     "id": "frozen_storage_g2",
@@ -2974,7 +2976,7 @@
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "concrete": 20,
+      "concrete_block": 20,
       "insulation": 20,
       "steel": 10,
       "frame": 10,
@@ -2983,7 +2985,7 @@
       "motor": 4,
       "piping": 10,
       "moving_parts": 10,
-      "glass": 5,
+      "window_glazing": 5,
       "electrical_components": 10
     },
     "construction_hours": 48,
@@ -3052,7 +3054,11 @@
         "transport_class": "palletized",
         "height": 0.8,
         "carries": [
-          "frozen_raw_food",
+          "frozen_fish",
+          "frozen_meat",
+          "frozen_vegetables",
+          "frozen_fruit",
+          "frozen_starches",
           "frozen_cooked_food",
           "vaccines",
           "medicine",
@@ -3070,7 +3076,11 @@
         "transport_class": "palletized",
         "height": 0.8,
         "carries": [
-          "frozen_raw_food",
+          "frozen_fish",
+          "frozen_meat",
+          "frozen_vegetables",
+          "frozen_fruit",
+          "frozen_starches",
           "frozen_cooked_food",
           "vaccines",
           "medicine",
