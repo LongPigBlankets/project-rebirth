@@ -1,10 +1,11 @@
 {
   "revision": "thermoplastic_v2",
-  "objects": 46,
+  "objects": 89,
   "structural_hosts": [
-    "turned"
+    "turned",
+    "pipe"
   ],
-  "topology": "Blown bottle, pipe and blue polymer pellets",
+  "topology": "Ribbed bottle, hollow pale pipe and loose blue thermoplastic pellets",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -27,10 +28,7 @@
     "groups": [
       {
         "name": "shadowed_faces",
-        "labels": [
-          1,
-          3
-        ],
+        "labels": [],
         "thresholds": [
           0.65,
           0.53,
@@ -53,27 +51,33 @@
   "standard": "rebirth_goods_v11",
   "view": "thermoplastic",
   "camera_degrees": [
-    75.99999983816295,
+    79.99999767274336,
     0.0,
     0.0
   ],
   "validation": [
-    "bbox world 1.65 x 1.14 x 1.21"
+    "bbox world 1.65 x 2.15 x 1.36"
   ],
   "mesh_checks": {
     "turned": {
-      "vertices": 322,
-      "faces": 384,
+      "vertices": 2050,
+      "faces": 2112,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "pipe": {
+      "vertices": 128,
+      "faces": 128,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.845,
+    "span": 1.858,
     "target": [
-      0.111,
-      -0.047,
-      0.591
+      0.025,
+      -0.555,
+      0.669
     ]
   }
 }

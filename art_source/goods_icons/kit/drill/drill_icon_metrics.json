@@ -1,10 +1,19 @@
 {
   "revision": "drill_v2",
-  "objects": 44,
+  "objects": 130,
   "structural_hosts": [
-    "shank"
+    "turned",
+    "shoulder web",
+    "shoulder web.001",
+    "shoulder web.002",
+    "forged leg",
+    "turned.002",
+    "forged leg.001",
+    "turned.003",
+    "forged leg.002",
+    "turned.004"
   ],
-  "topology": "Drill heads with toothed cones and spiral auger",
+  "topology": "Single threaded tricone rock bit with three toothed rollers",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -52,27 +61,81 @@
   "standard": "rebirth_goods_v11",
   "view": "drill",
   "camera_degrees": [
-    73.99999750577815,
+    102.00000283840859,
     0.0,
-    18.000000500895634
+    0.0
   ],
   "validation": [
-    "bbox world 1.05 x 0.72 x 1.37"
+    "bbox world 1.06 x 0.90 x 1.00"
   ],
   "mesh_checks": {
-    "shank": {
-      "vertices": 80,
+    "turned": {
+      "vertices": 386,
+      "faces": 448,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "shoulder web": {
+      "vertices": 20,
+      "faces": 12,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "shoulder web.001": {
+      "vertices": 20,
+      "faces": 12,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "shoulder web.002": {
+      "vertices": 20,
+      "faces": 12,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "forged leg": {
+      "vertices": 48,
       "faces": 42,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "turned.002": {
+      "vertices": 386,
+      "faces": 448,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "forged leg.001": {
+      "vertices": 48,
+      "faces": 42,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "turned.003": {
+      "vertices": 386,
+      "faces": 448,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "forged leg.002": {
+      "vertices": 48,
+      "faces": 42,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "turned.004": {
+      "vertices": 386,
+      "faces": 448,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.522,
+    "span": 1.193,
     "target": [
-      -0.161,
-      0.074,
-      0.644
+      -0.0,
+      -0.008,
+      0.491
     ]
   }
 }

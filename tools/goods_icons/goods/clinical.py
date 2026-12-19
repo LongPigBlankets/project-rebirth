@@ -442,19 +442,85 @@ def build_medical_equipment():
 
 
 def build_field_supplies():
-    e=MarketGoods('field_supplies',24,-17)
-    e.block('bag',(0,0,.282),(1,.497,.554),'khaki',1,.094)
-    e.block('flap',(0,.176,.708),(.981,.128,.527),'khaki',2,.062)
-    e.block('liner',(0,0,.519),(.923,.415,.101),'char',3,.038)
-    e.block('strap',(0,-.249,.304),(.147,.04,.574),'husk',4,.019)
-    e.block('clasp',(0,-.275,.355),(.189,.051,.124),'slate',5,.024)
-    e.pin('roll',(-.244,0,.631),.162,.288,'paper',6,'Y',40)
-    e.pipe('spiral',[(-.244+.0017*j*cos(j*.231),-.152,.63+.0017*j*sin(j*.231)) for j in range(82)],.008,'umber',6)
-    e.block('cloth',(.047,-.041,.588),(.329,.262,.153),'navy',7,.054)
-    e.rod((.201,0,.516),(.461,0,.884),.045,'slate',8)
-    e.ring('spanner',(.457,0,.864),(0,1,0),.059,.113,.052,'slate',8)
-    for s in [-1,1]:
-        e.block('patch pocket',(.271*s,-.238,.276),(.291,.099,.333),'khaki',9,.035)
-        e.block('pocket flap',(.271*s,-.277,.377),(.304,.07,.112),'husk',10,.022)
-        e.pin('snap',(.271*s,-.315,.36),.028,.013,'slate',10,'Y')
-    return e.done('Open field satchel with gauze, folded cloth and spanner')
+    e=MarketGoods('field_supplies',17,-16)
+    supply_paint(e,'canvas','31301e','70693d','b19e62')
+    supply_paint(e,'binding','403c27','847948','d4bf80')
+    supply_paint(e,'inside','262417','3e3929','514a31')
+    supply_paint(e,'webbing','632b18','ad5424','e48639')
+    supply_paint(e,'brass','856743','c7a067','f5d693')
+    supply_paint(e,'denim','263f59','456184','89a3bb')
+    supply_paint(e,'gauze','b77d53','efc394','ffe7c8')
+    supply_paint(e,'steel edge','544942','9d8e7c','ddc8b6')
+    # Bowed gussets and a dipped rim leave the mouth open around the kit.
+    def section(w,d,z,bow=0):
+        def curve(q):
+            return abs(q)**.43*(1 if q>=0 else -1)
+        return [(w*curve(cos(a)),d*curve(sin(a)),z-bow*sin(a)**2)
+                for a in (tau*i/48 for i in range(48))]
+    outer=[(.445,.208,.034),(.49,.261,.068),(.508,.269,.136),
+           (.469,.237,.438),(.485,.26,.594,.038),(.508,.278,.671,.059)]
+    inner=[(.469,.238,.667,.057),(.446,.224,.578,.046),(.447,.207,.24)]
+    bag=e.loft('satchel',[section(*r) for r in outer+inner],'canvas',1)
+    e.hosts.append(bag.name)
+    for key in ['binding','inside']:
+        bag.data.materials.append(e.mat(key))
+    for f in bag.data.polygons:
+        f.material_index=2 if f.index==1 or f.index>=290 else 1 if f.index>=146 else 0
+        f.use_smooth=f.index>1
+    seam=section(.507,.278,.674,.059)
+    e.pipe('welt',seam+[seam[0]],.011,'binding',2)
+    # Raised flap with reinforcement patches and crossed stitching.
+    flap=e.soft_loft('lid',[[(w*u,y+.05*(1-u*u)+depth,z) for depth,us in
+                      [(0,range(-5,6)),(.086,range(5,-6,-1))] for u in [k/5 for k in us]]
+                      for w,y,z in [(.45,.176,.572),(.521,.2,.72),(.544,.188,.933),
+                      (.502,.175,1.095),(.432,.174,1.144),(.399,.174,1.161)]],'canvas',2)
+    e.hosts.append(flap.name)
+    flap.data.materials.append(e.mat('inside'))
+    flap.data.materials.append(e.mat('binding'))
+    for face in flap.data.polygons:
+        if face.center.z<.936: face.material_index=1
+        if face.center.z>1.085: face.material_index=2
+    for s in (-1,1):
+        x=s*.394
+        e.block('reinforcement',(x,.182,1.025),(.094,.017,.092),'binding',2,.009)
+        for k in [-1,1]:
+            e.rod((x-.038,.169,1.025-.034*k),(x+.038,.169,1.025+.034*k),.004,'inside',2)
+        e.block('rim tab',(s*.436,-.227,.519),(.091,.067,.183),'canvas',3,.021)
+        e.pin('stud',(s*.436,-.266,.483),.027,.016,'brass',3,'Y',32)
+    # Continuous curled dressing with a proud hem at the exposed end.
+    prior=set(e.k.col.objects)
+    e.pin('rolled dressing',(0,0,0),.186,.329,'gauze',4,'Y',64)
+    e.pipe('roll edge',[(.18*cos(a),-.165,.18*sin(a)) for a in
+              (j*tau/64 for j in range(65))],.008,'gauze',4)
+    for off,tone in [(0,'inside'),(.008,'paper')]:
+        e.pipe('gauze spiral',[((.012+.0067*a+off)*cos(a),-.169,(.012+.0067*a+off)*sin(a))
+                for a in (j*.122 for j in range(202))],.005,tone,4)
+    e.layout(prior,(-.258,-.021,.758),-.531)
+    for j in range(2):
+        e.block('cloth fold',(.084,-.084+j*.036,.65+j*.103),
+                (.452-j*.019,.271,.159),'denim',5,.078)
+        e.pipe('fold edge',[(-.104,-.204+j*.036,.619+j*.103),(-.04,-.226+j*.036,.646+j*.103),
+                (.198,-.226+j*.036,.634+j*.103),(.274,-.198+j*.036,.609+j*.103)],.011,'navy',5)
+    prior=set(e.k.col.objects)
+    wrench=[(-.04,-.234),(-.042,.032),(-.113,.099),(-.129,.164),(-.097,.228),(-.057,.259),
+            (-.058,.137),(-.035,.12),(.035,.12),(.058,.137),(.058,.259),
+            (.1,.227),(.131,.158),(.104,.09),(.044,.032),(.044,-.234)]
+    e.loft('open spanner',[[(x,y,z) for x,z in wrench] for y in (-.041,.04)],'steel edge',6)
+    e.pipe('steel glint',[(-.03,-.044,-.129),(-.03,-.044,.038),(-.1,-.044,.108),
+            (-.113,-.044,.16),(-.089,-.044,.216)],.008,'paper',6)
+    e.layout(prior,(.367,-.064,.736),.374,'Y')
+    # Leather tongue and rectangular brass keeper.
+    e.loft('tongue',[[(.024+w*u,y+.036*v,z) for u,v in
+                    [(-1,0),(1,0),(1,1),(-1,1)]] for w,y,z in
+                    [(.008,-.316,.024),(.062,-.338,.077),(.075,-.342,.121),
+                     (.078,-.316,.388),(.081,-.329,.594),(.081,-.295,.642),(.079,-.238,.656)]],
+                     'webbing',7)
+    for z in (.157,.241):
+        e.pin('hole',(.025,-.346,z),.016,.011,'char',7,'Y',24)
+    e.pipe('buckle',[(.024+x,-.362,z) for x,z in [(-.071,.418),(-.098,.418),
+           (-.111,.406),(-.111,.332),(-.097,.322),(.097,.322),(.111,.332),
+           (.111,.408),(.098,.418),(.071,.418)]],.017,'brass',8)
+    e.block('keeper',(.024,-.336,.392),(.162,.028,.052),'inside',7,.009)
+    for ob in e.k.col.objects:
+        ob.data.transform(Matrix.Diagonal((1.096,1,.968,1)))
+    return e.done('Open canvas satchel with rolled gauze, folded cloth, open spanner and brass buckle',[1,2,5])

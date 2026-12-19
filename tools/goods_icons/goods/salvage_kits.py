@@ -56,22 +56,44 @@ def build_broken_ranged_weapons():
 
 
 def build_munitions():
-    e=MarketGoods('munitions',19,22)
-    e.block('case',(0,0,.327),(.877,.453,.642),'khaki',1,.034)
-    e.block('lid',(0,0,.689),(.961,.498,.109),'khaki',2,.034)
-    e.pipe('handle',[(-.218,0,.739),(-.218,0,.869),(.207,0,.869),(.207,0,.739)],.031,'slate',3)
-    for s in [-1,1]:
-        e.pin('stamp',(.108*s,-.232,.322),.047,.209,'golden',1)
-        e.oval((.108*s,-.232,.428),(.045,.041,.094),'golden',1)
-    for i in range(3):
-        y=-.382-.176*i
-        x=-.196+.12*i
-        e.pin('case_brass',(x,y,.084),.08,.321,'golden',4+i,'X',36)
-        e.oval((x+.171,y,.084),(.143,.078,.078),'umber',8+i,1.571,.257)
+    e=MarketGoods('munitions',14,20)
+    supply_paint(e,'olive paint','273122','525537','767947')
+    supply_paint(e,'lip','303527','707344','aea366')
+    supply_paint(e,'stencil','efa826')
+    supply_paint(e,'light','ffdc94')
+    supply_paint(e,'brass','7f491b','d19836','fed67b')
+    supply_paint(e,'copper','341e1c','683727','995033')
+    e.block('olive tin',(0,0,.461),(1.182,.576,.711),'olive paint',1,.069,True)
+    e.block('rolled seam',(0,0,.813),(1.243,.634,.071),'lip',2,.028)
+    e.block('lid',(0,0,.894),(1.215,.625,.132),'olive paint',3,.049,True)
+    e.rod((-.542,-.305,.932),(.536,-.305,.932),.007,'light',3)
+    e.loft('corner flash',[[(-.54,y,.754),(-.325,y,.754),(-.54,y,.485)]
+              for y in (-.291,-.287)],'light',1)
+    # Solid two-round stencil printed on the front of the case.
     for s in (-1,1):
-        e.block('latch',(s*.339,-.239,.589),(.094,.051,.202),'slate',2,.014)
-        e.pin('stud',(s*.339,-.269,.547),.018,.012,'ice',2,'Y',8)
-    return e.done('Olive handled case and three brass rounds')
+        x=.105*s
+        e.block('stripe',(x,-.29,.289),(.156,.005,.032),'stencil',1,.002)
+        e.block('print',(x,-.29,.43),(.136,.005,.228),'stencil',1,.002)
+        outline=[(x+.066*cos(a),.56+.159*sin(a)) for a in (i*tau/40 for i in range(21))]
+        e.loft('print tip',[[(u,y,z) for u,z in outline] for y in (-.293,-.287)],'stencil',1)
+        e.block('foot',(s*.291,0,.978),(.163,.163,.067),'lip',4,.012)
+    pts=[(-.295,1.00),(-.294,1.11),(-.286,1.15),(-.26,1.179),(-.218,1.19),
+                      (.218,1.19),(.26,1.179),(.286,1.15),(.294,1.11),(.295,1.00)]
+    e.pipe('folding handle',[(x,0,z) for x,z in pts],.052,'olive paint',4)
+    e.pipe('handle glint',[(x,-.037,z+.034) for x,z in pts[2:-2]],.009,'light',4)
+    for i,(x,y,angle) in enumerate([(-.459,-.393,-.374),(-.538,-.685,-.153),(.301,-.858,-2.27)]):
+        prior=set(e.k.col.objects)
+        tag=5+i
+        shell=e.spin((0,0),[(0,0),(.096,0),(.105,.012),(.105,.035),(.086,.042),
+                  (.087,.059),(.098,.067),(.097,.329),(.092,.347),(0,.347)],'brass',tag)
+        e.hosts.append(shell.name)
+        e.ring('rim',(0,0,.043),(0,0,1),.077,.094,.016,'copper',tag)
+        e.spin((0,0),[(0,.339),(.09,.339),(.085,.401),(.067,.456),(.038,.51),
+              (.018,.532),(0,.537)],'copper',8+i)
+        e.rod((-.076,-.061,.068),(-.076,-.061,.319),.008,'light',tag)
+        e.layout(prior,(0,0,0),pi/2,'Y')
+        e.layout(prior,(x,y,.174 if i==0 else .106),angle)
+    return e.done('Olive tin with a paired gold stencil and three loose brass rounds',[])
 
 
 def build_large_munitions():
@@ -94,17 +116,84 @@ def build_large_munitions():
 
 
 def build_optics():
-    e=MarketGoods('optics',17,22)
-    e.block('base',(.213,0,.081),(.742,.508,.134),'ice',1,.046)
-    e.pipe('frame',[(.213,0,.114),(.519,0,.316),(.522,0,.747),(.401,0,.881),(.117,0,.898)],.094,'enamel_teal',2)
-    e.block('stage',(.179,-.043,.418),(.571,.362,.065),'slate',3,.012)
-    e.rod((.014,0,.56),(.298,0,1.267),.103,'char',4)
-    e.rod((.079,0,.691),(.204,0,.997),.174,'paper',5)
-    e.pin('focus',(.519,-.112,.358),.113,.173,'slate',6,'Y')
-    for r,t,i in [(.337,'paper',7),(.309,'enamel_teal',8)]:
-        e.pin('lens',(-.277,-.39-.017*i,.337),r,.118,t,i,'Y',64)
-    e.oval((-.31,-.599,.391),(.174,.038,.213),'ice',8,.43)
-    e.pin('hub',(.519,-.204,.358),.072,.033,'ice',6,'Y')
-    e.pin('screw',(.519,-.223,.358),.043,.012,'char',6,'Y',6)
-    e.pin('slide',(.054,-.084,.458),.097,.018,'ice',3)
-    return e.done('Microscope, focusing knob and coated lens')
+    e=MarketGoods('optics',15,23)
+    supply_paint(e,'enamel ivory','947d69','d4bfa1','ffecd1')
+    supply_paint(e,'arm teal','193947','346370','5d999c')
+    supply_paint(e,'black steel','111f2b','2f4050','566775')
+    supply_paint(e,'plating','5a5149','af9b82','efdfbe')
+    supply_paint(e,'gleam','fff0cf')
+    supply_paint(e,'coated rim','225560','619c9e','aed6c3')
+    # Inclined foot and bowed cast frame with a narrow enamel highlight.
+    for x in (.019,.536):
+        for y in (-.202,.211):
+            e.pin('rubber foot',(x,y,.037),.048,.051,'black steel',1,n=28)
+    e.block('base',(.279,0,.092),(.691,.55,.09),'arm teal',1,.034,True)
+    e.loft('cover',[[(.279+w*x,d*y,z) for x,y in [(-.94,-1),(.94,-1),(1,-.91),(1,.91),
+               (.94,1),(-.94,1),(-1,.91),(-1,-.91)]] for z,w,d in
+               [(.125,.34,.27),(.155,.34,.27),(.203,.301,.236)]],'enamel ivory',1)
+    outside=[(.411,.192),(.417,.54)]+[(.177+.24*cos(a),.614+.24*sin(a))
+                                    for a in (k*tau/96 for k in range(25))]
+    inside=[(.177+.452*cos(a),.614+.452*sin(a)) for a in (k*tau/96 for k in range(24,-1,-1))]
+    profile=outside+inside+[(.629,.444),(.536,.228),(.526,.192)]
+    frame=e.loft('curved frame',[[(x,y,z) for x,z in profile] for y in (-.115,.115)],'arm teal',2)
+    e.hosts.append(frame.name)
+    e.pipe('enamel edge',[(x-.009,-.116,z-.012) for x,z in inside[:-1]],.008,'gleam',2)
+    e.block('stage',(.143,-.02,.473),(.598,.412,.086),'black steel',3,.017)
+    e.block('stage bevel',(.143,-.02,.516),(.606,.416,.012),'slate',3,.004)
+    e.pin('aperture',(.044,-.035,.526),.071,.01,'char',3,n=48)
+    e.pin('diaphragm',(.044,-.035,.408),.108,.056,'black steel',3,n=48)
+    # Large knurled focus wheel and flush centre cap.
+    wheel=set(e.k.col.objects)
+    e.pin('wheel',(.537,-.157,.353),.126,.195,'black steel',4,'Y',48)
+    for j in range(24):
+        a=j*tau/24
+        e.pin('groove',(.537+.123*sin(a),-.183,.353+.123*cos(a)),.008,.127,'slate',4,'Y',8)
+    e.pin('focus cap',(.537,-.258,.353),.098,.021,'gleam',4,'Y',56)
+    for ob in set(e.k.col.objects)-wheel:
+        ob.data.transform(Matrix.Translation((.527,0,.353)) @ Matrix.Rotation(1.395,4,'Z') @
+                          Matrix.Translation((-.537,0,-.353)))
+    prior=set(e.k.col.objects)
+    # Two short objectives fan out below a rotating nosepiece.
+    for sign in (-1,1):
+        a=Vector((sign*.086,0,-.018))
+        d=Vector((sign*.339,0,-.94))
+        e.rod(a,a+d*.172,.056,'plating',5)
+        for h in (.097,.161):
+            e.rod(a+d*h,a+d*(h+.019),.061,'black steel',5)
+        e.rod(a+d*.178,a+d*.187,.042,'coated rim',5)
+    e.pin('turret',(0,0,.012),.171,.066,'arm teal',6,n=56)
+    e.pin('neck',(0,0,.073),.126,.061,'black steel',6,n=56)
+    e.layout(prior,(.058,0,.807),.124,'Y')
+    e.loft('prism body',[[(x,y,z) for x,z in [(-.13,.881),(.219,.881),(.219,1.061),
+                   (.092,1.132),(-.131,.979)]] for y in (-.138,.138)],'enamel ivory',7)
+    e.rod((.01,-.14,.897),(.01,-.14,.975),.008,'gleam',7)
+    e.rod((.01,-.14,.975),(.168,-.14,1.075),.008,'gleam',7)
+    e.rod((-.125,-.141,.978),(.09,-.141,1.129),.009,'gleam',7)
+    prior=set(e.k.col.objects)
+    e.pin('ocular',(0,0,.142),.091,.272,'black steel',8,n=48)
+    e.pin('mount',(0,0,.033),.117,.086,'arm teal',8,n=48)
+    e.pin('eye cup',(0,0,.282),.104,.042,'black steel',8,n=48)
+    e.ring('eyepiece',(0,0,.305),(0,0,1),.073,.098,.009,'gleam',8)
+    e.pin('glass',(0,0,.304),.067,.012,'char',8,n=48)
+    e.layout(prior,(.134,0,1.111),.493,'Y')
+    # Coated biconvex lens. Reflections follow the surface and taper at each end.
+    prior=set(e.k.col.objects)
+    alloy_finish(e,'lens tint','baddcf 95c9bf 69a5a7 417d88 88c1bc cbe1cf'.split())
+    r=.426
+    glass=e.spin((0,0),[(0,-.127),(.253,-.116),(.402,-.076),(r,-.057),(r,.048),
+                        (.413,.072),(.351,.088),(.217,.12),(0,.14)],'lens tint',9)
+    e.hosts.append(glass.name)
+    for z in (-.049,.056):
+        e.ring('edge',(0,0,z),(0,0,1),r-.018,r+.003,.012,'coated rim',10)
+    for a,b,rad,width in [(1.026,3.064,.367,.036),(1.758,2.716,.307,.009),(4.51,6.372,.371,.021)]:
+        crescent=[]
+        for i in range(33):
+            t=(i+.1)/32.2
+            u=a+(b-a)*t
+            w=width*sin(pi*t)
+            crescent.append([(rr*cos(u),rr*sin(u),.148-.366*rr*rr+offset)
+                             for rr,offset in [(rad-w,0),(rad+w,0),(rad+w,.003),(rad-w,.003)]])
+        e.loft('reflection',crescent,'gleam',9)
+    e.layout(prior,(0,0,0),1.132,'X')
+    e.layout(prior,(-.283,-.488,.327),-.358,'Z')
+    return e.done('Coated convex lens beside a twin-objective microscope with a curved stand',[])

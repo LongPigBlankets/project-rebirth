@@ -1,10 +1,12 @@
 {
   "revision": "optics_v2",
-  "objects": 12,
+  "objects": 63,
   "structural_hosts": [
-    "base"
+    "base",
+    "curved frame",
+    "turned"
   ],
-  "topology": "Microscope, focusing knob and coated lens",
+  "topology": "Coated convex lens beside a twin-objective microscope with a curved stand",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -27,9 +29,7 @@
     "groups": [
       {
         "name": "shadowed_faces",
-        "labels": [
-          1
-        ],
+        "labels": [],
         "thresholds": [
           0.65,
           0.53,
@@ -52,12 +52,12 @@
   "standard": "rebirth_goods_v11",
   "view": "optics",
   "camera_degrees": [
-    73.00000316977493,
+    74.99999867197056,
     0.0,
-    22.000000043023345
+    22.999999501668448
   ],
   "validation": [
-    "bbox world 1.25 x 0.89 x 1.31"
+    "bbox world 1.52 x 1.05 x 1.51"
   ],
   "mesh_checks": {
     "base": {
@@ -65,14 +65,26 @@
       "faces": 98,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
+    },
+    "curved frame": {
+      "vertices": 110,
+      "faces": 57,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "turned": {
+      "vertices": 450,
+      "faces": 512,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.573,
+    "span": 1.784,
     "target": [
-      0.024,
-      -0.272,
-      0.659
+      0.044,
+      -0.179,
+      0.737
     ]
   }
 }

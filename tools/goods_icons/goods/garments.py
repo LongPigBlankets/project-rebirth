@@ -686,20 +686,64 @@ def build_luxury_clothing():
 
 
 def build_thermoplastic():
-    e=MarketGoods('thermoplastic',14)
-    e.spin((-.399,.17),[(0,0),(.282,0),(.296,.049),(.295,.84),(.153,1.028),(.149,1.118),(0,1.118)],'ice',1)
-    for j in range(4): e.ring('rib',(-.399,.17,.156+.186*j),(0,0,1),.287,.314,.037,'milkwhite',1)
-    e.pin('cap',(-.399,.17,1.148),.183,.129,'slate',2,n=40)
-    for i in range(14):
-        a=tau*i/14
-        e.pin('knurl',(-.399+.181*sin(a),.17+.181*cos(a),1.148),.009,.121,'milkwhite',2)
-    e.rod((-.014,.216,.632),(.798,-.121,.336),.237,'ice',3,48)
-    e.ring('pipe edge',(.807,-.127,.331),(.812,-.337,-.296),.191,.242,.024,'milkwhite',3)
-    e.rod((.793,-.119,.338),(.81,-.127,.329),.203,'slate',4,48)
-    for j in range(23):
-        r=.094*j**.5
-        e.pin('pellet',(.082+r*sin(j*2.4),-.388+.502*r*cos(j*2.4),.211-.339*r),.073,.087,'navy',5+j%3,n=24)
-    return e.done('Blown bottle, pipe and blue polymer pellets',[1,3])
+    e=MarketGoods('thermoplastic',10)
+    supply_paint(e,'resin','587691','8ba7bb','c0cdd4')
+    supply_paint(e,'gloss','fff5e0')
+    supply_paint(e,'closure','36516b','67849a','bacdda')
+    supply_paint(e,'inside','516d83','819cb0','c6d4df')
+    supply_paint(e,'blue resin','064273','1476ac','51afe2')
+    # Recessed mould lines between broad ribs on a blow-moulded bottle.
+    x,y=-.506,.134
+    profile=[(0,.034),(.211,.034),(.269,.048),(.289,.089)]
+    for z in (.32,.515,.71,.905):
+        profile.extend([(.296,z-.045),(.286,z-.022),(.269,z-.011),
+                        (.269,z+.009),(.29,z+.018),(.296,z+.039)])
+        e.ring('rib edge',(x,y,z+.017),(0,0,1),.265,.291,.019,'gloss',1)
+    profile.extend([(.289,.975),(.269,1.013),(.16,1.153),(.13,1.198),(.13,1.236),(0,1.236)])
+    bottle=e.spin((x,y),profile,'resin',1)
+    e.hosts.append(bottle.name)
+    for a in (-2.39,-1.96):
+        for z,h in [(.112,.178),(.351,.134),(.548,.132),(.739,.131)]:
+            e.rod((x+.294*cos(a),y+.294*sin(a),z),(x+.294*cos(a),y+.294*sin(a),z+h),
+                  .011 if a<-2 else .023,'gloss',1)
+    e.pipe('shoulder reflection',[(x-.48*r,y-.887*r,z) for r,z in profile[-7:-1]],.022,'gloss',1)
+    e.pin('closure',(x,y,1.285),.162,.147,'closure',2,n=56)
+    e.ring('tamper band',(x,y,1.204),(0,0,1),.122,.167,.033,'closure',2)
+    e.pin('cap top',(x,y,1.355),.151,.013,'gloss',2,n=48)
+    for i in range(16):
+        a=i*tau/16
+        e.pin('cap rib',(x+.161*cos(a),y+.161*sin(a),1.291),.008,.109,'gloss',2,n=10)
+    # Hollow pipe. The far inner wall is visible through the cut end.
+    axis=Vector((.812,-.574,-.079)).normalized()
+    end=Vector((.681,-.25,.32))
+    length=.951
+    tube=e.ring('pipe',end-axis*length/2,axis,.228,.278,length,'resin',3)
+    e.hosts.append(tube.name)
+    tube.data.materials.append(e.mat('inside'))
+    for face in tube.data.polygons:
+        if (face.center-end).dot(face.normal)<-.12 and abs(face.normal.dot(axis))<.1:
+            face.material_index=1
+    e.ring('cut rim',end,axis,.222,.281,.021,'gloss',3)
+    e.ring('inner bevel',end-axis*.008,axis,.211,.228,.023,'char',3)
+    side=axis.cross(Vector((0,0,1))).normalized()
+    up=side.cross(axis).normalized()
+    for a,r in [(.78,.026),(.05,.011)]:
+        start=end+.276*(side*cos(a)+up*sin(a))
+        e.rod(start-axis*.067,start-axis*.93,r,'gloss',3)
+    # Tipped pellets behind two rows of loose granules.
+    for j,(xx,zz,tilt) in enumerate([
+            (-.108,.347,-.24),(.094,.348,.31),(-.252,.281,-.44),(.228,.296,-.15),
+            (-.047,.242,.39),(.107,.242,-.39),(-.357,.149,.17),(-.212,.174,-.15),
+            (.002,.166,.04),(.154,.138,.33),(.297,.17,-.24),(.463,.141,-.04),
+            (-.464,.081,.02),(-.299,.027,0),(-.123,.073,-.23),(.076,.033,.08),(.274,.067,0)]):
+        prior=set(e.k.col.objects)
+        tag=4+j%5
+        e.spin((0,0),[(0,-.051),(.074,-.051),(.092,-.045),(.092,.037),(.081,.049),(0,.049)],'blue resin',tag)
+        e.pin('flat cut',(0,0,.049),.079,.009,'blue resin',tag,n=32)
+        e.rod((-.041,-.082,-.036),(-.041,-.082,.035),.009,'ice',tag)
+        e.layout(prior,(0,0,0),.18+.095*cos(j*1.7),'X')
+        e.layout(prior,(xx*.955,-.554-.061*j,zz*.739+.044),tilt,'Y')
+    return e.done('Ribbed bottle, hollow pale pipe and loose blue thermoplastic pellets',[])
 
 
 def build_thermoset_plastic():

@@ -1,10 +1,14 @@
 {
   "revision": "munitions_v2",
-  "objects": 17,
+  "objects": 27,
   "structural_hosts": [
-    "case"
+    "olive tin",
+    "lid",
+    "turned",
+    "turned.002",
+    "turned.004"
   ],
-  "topology": "Olive handled case and three brass rounds",
+  "topology": "Olive tin with a paired gold stencil and three loose brass rounds",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -27,9 +31,7 @@
     "groups": [
       {
         "name": "shadowed_faces",
-        "labels": [
-          1
-        ],
+        "labels": [],
         "thresholds": [
           0.65,
           0.53,
@@ -52,27 +54,51 @@
   "standard": "rebirth_goods_v11",
   "view": "munitions",
   "camera_degrees": [
-    71.00000083739013,
+    75.99999983816295,
     0.0,
-    22.000000043023345
+    19.99999941818584
   ],
   "validation": [
-    "bbox world 0.96 x 1.06 x 0.96"
+    "bbox world 1.24 x 1.59 x 1.24"
   ],
   "mesh_checks": {
-    "case": {
+    "olive tin": {
       "vertices": 96,
       "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "lid": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "turned": {
+      "vertices": 514,
+      "faces": 576,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "turned.002": {
+      "vertices": 514,
+      "faces": 576,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "turned.004": {
+      "vertices": 514,
+      "faces": 576,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.328,
+    "span": 1.653,
     "target": [
-      0.124,
-      -0.308,
-      0.479
+      0.096,
+      -0.413,
+      0.604
     ]
   }
 }

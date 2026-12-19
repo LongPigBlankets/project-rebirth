@@ -84,16 +84,16 @@ Work in groups of five. Compare each revision against its saved illustration at 
 | Group | Requested revisions |
 |---|---|
 | 1 · installed | Iodine, Painkillers, Antibacterials, Bandage, Thermoset Plastics |
-| 2 | Thermoplastics, Field Supplies, CoMo Catalyst, Fischer–Tropsch Catalyst, Iron Catalyst (all three catalysts installed) |
-| 3 | Platinum Catalyst, Vanadium Catalyst, Ziegler–Natta Catalyst (all three catalysts installed), Munitions, Optics |
-| 4 | Drill (try one), Industrial Robots, Agri-Forestry Robots, Agricultural Equipment, Military Vehicles |
+| 2 · installed | Thermoplastics, Field Supplies, CoMo Catalyst, Fischer–Tropsch Catalyst, Iron Catalyst |
+| 3 · installed | Platinum Catalyst, Vanadium Catalyst, Ziegler–Natta Catalyst, Munitions, Optics |
+| 4 | Drill (single tricone installed), Industrial Robots, Agri-Forestry Robots, Agricultural Equipment, Military Vehicles |
 | 5 | Pickup Truck (metallic blue icon, keep sprite), Lorry (playable model installed), Flying Vehicles (icon and sprite), Ship (side view icon and new sprite), Car (closer to the illustration) |
 | 6 | Motorised Cart (original G1 model and icon installed), Wheelbarrow (industrial pattern), Berries (strawberry, raspberry, blueberry), Mushrooms (paired edible mushrooms installed), Fish (one large river fish) |
 | 7 | Cooked Meat (detail), Hides (softer edges), Iron (ingot sprite installed), Pig Iron (merged into G1), Broken Tools (icon and loose model installed) |
 
 Group 1 was checked against each reference at 60 px. The bottles now show an amber or pale yellow fill line. The painkillers show a bent arm with a tapered wrist, curled fingers and three red pain arcs above a caplet and two scored tablets. The bandage roll faces left with two plasters in front. The Thermoset Plastics icon groups the helmet, rotary phone and terminal housing together. The front flange was removed to let the remaining objects fill the square. All five retain the labelled crates and containers checked in Godot.
 
-The [G1 cart source](../../art_source/motorised_cart/motorised_cart_g1.blend) was recovered from the `mine-module-pr-series` checkout. The cart and lorry use the playable scenes when parked. The motorised cart icon follows the recovered chassis. Four crates fit inside the cargo trunk at full load. The remaining 18 revisions are queued.
+The [G1 cart source](../../art_source/motorised_cart/motorised_cart_g1.blend) was recovered from the `mine-module-pr-series` checkout. The cart and lorry use the playable scenes when parked. The motorised cart icon follows the recovered chassis. Four crates fit inside the cargo trunk at full load. The remaining 13 revisions are queued.
 
 The [approved concept sheet](../../art_source/goods_icons/ai/mushrooms_and_broken_tools.png) shows Mushrooms on the left and Broken Tools on the right. The [mushroom scene](../../tools/goods_icons/goods/foraging.py) pairs a chestnut cap with a smaller tilted golden cap and visible gills. The [tool scene](../../tools/goods_icons/goods/workstock.py) keeps the snapped claw hammer from the concept and replaces the spanner with a bent flat-head screwdriver with a red grip. The screwdriver runs alongside the handle in the icon. At 60 px the closest wooden splinters are about 8.3 px apart, up from 5.6 px in the crossed layout. Loose cargo keeps the crossed arrangement. All four revisions have 1.5–2 px margins at 60 px.
 
@@ -116,6 +116,20 @@ All nine [Blender scenes](../../tools/goods_icons/goods/process_supplies.py) sha
 | Zeolite | Fine amber granules visible through the side of the dish |
 
 The eight dry catalysts retain labelled ground crates, pickup crates and lorry containers. Ziegler–Natta keeps its separate framed tank model on the ground and on open vehicle beds. Ground and vehicle captures were reviewed in Godot at 25%, 50%, 75% and full truck capacity.
+
+## Thermoplastics through Drill
+
+All five icons were compared with their saved illustrations at large size and 60 px. The inventory margins range from 1.5 to 2 px.
+
+| Good | Changes from the previous render |
+|---|---|
+| Thermoplastics | Ribbed bottle, hollow pipe with a shaded bore and loose blue pellets in varied orientations |
+| Field Supplies | Bowed canvas satchel, rolled gauze, folded cloth, open-ended spanner and a leather strap with a brass buckle |
+| Munitions | Olive tin with a paired gold stencil and three brass rounds in front |
+| Optics | Coated convex lens and a curved microscope stand with two objectives and a side focus wheel |
+| Drill | The single tricone bit from the lower right of the mockup fills the icon. The auger and cross bit have been omitted. |
+
+The first four use labelled crates on the ground and in pickups, and labelled containers on lorries. The [drill model](../../assets/goods/props/loose_drill.glb) carries one bit per timber skid. The footprint remains 1.018 × 0.764 m, with room for two on a pickup or 28 on a lorry. Ground and vehicle views were checked in Godot, including all four fill levels.
 
 ## Blender coverage
 
