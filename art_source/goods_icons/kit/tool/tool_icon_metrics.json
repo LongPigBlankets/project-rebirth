@@ -1,0 +1,1022 @@
+{
+  "revision": "tool_v4",
+  "objects": 164,
+  "structural_hosts": [
+    "tool_mill_plinth",
+    "tool_mill_base",
+    "tool_mill_lip",
+    "tool_mill_wall_left",
+    "tool_mill_wall_right",
+    "tool_mill_floor",
+    "tool_mill_roof",
+    "tool_mill_back",
+    "tool_mill_step",
+    "tool_mill_column",
+    "tool_mill_carriage",
+    "tool_mill_housing",
+    "tool_mill_spindle",
+    "tool_mill_table",
+    "tool_drill_body",
+    "tool_drill_ring",
+    "tool_drill_sleeve",
+    "tool_drill_nose",
+    "tool_drill_bit",
+    "tool_drill_grip",
+    "tool_drill_foot",
+    "tool_drill_trigger",
+    "tool_hammer_handle",
+    "tool_hammer_face",
+    "tool_hammer_block",
+    "tool_hammer_cheeks",
+    "tool_hammer_claw_root",
+    "tool_hammer_claw_0",
+    "tool_hammer_claw_1"
+  ],
+  "topology": "three tools as drawn: a machining centre standing behind, a cordless drill standing in front on its battery base, a claw hammer seen side on behind the drill",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "tool",
+  "dimensions": {
+    "mill": {
+      "at": [
+        0.25,
+        0.0
+      ],
+      "scale": 0.81,
+      "turn": 19,
+      "deep": 0.6,
+      "plinth": [
+        0.1,
+        2.46,
+        0.18,
+        0.22
+      ],
+      "base": [
+        0.16,
+        2.4,
+        0.08,
+        0.66
+      ],
+      "lip": [
+        0.28,
+        1.8,
+        0.14,
+        0.98
+      ],
+      "walls": [
+        0.37,
+        1.72,
+        2.38
+      ],
+      "top": 2.42,
+      "chamfer": [
+        1.8,
+        2.12
+      ],
+      "opening": [
+        0.98,
+        2.1
+      ],
+      "back": 0.12,
+      "step": [
+        [
+          0.62,
+          0.87
+        ],
+        [
+          -0.58,
+          -0.06
+        ],
+        2.62
+      ],
+      "column": [
+        [
+          0.87,
+          1.42
+        ],
+        [
+          -0.58,
+          -0.2
+        ],
+        2.95
+      ],
+      "carriage": [
+        [
+          0.8,
+          1.72
+        ],
+        [
+          -0.44,
+          0.14
+        ],
+        [
+          1.88,
+          2.26
+        ]
+      ],
+      "bevel": 0.07,
+      "housing": [
+        [
+          1.78,
+          2.3
+        ],
+        [
+          1.05,
+          2.14
+        ],
+        0.12,
+        0.16
+      ],
+      "bezel": 0.05,
+      "spindle": [
+        [
+          1.15,
+          -0.26
+        ],
+        [
+          [
+            0.27,
+            1.62
+          ],
+          [
+            0.19,
+            1.45
+          ],
+          [
+            0.1,
+            1.38
+          ],
+          [
+            0.045,
+            1.26
+          ]
+        ]
+      ],
+      "table": [
+        [
+          0.5,
+          1.62
+        ],
+        [
+          -0.44,
+          -0.08
+        ],
+        1.12
+      ],
+      "slots": [
+        0.66,
+        0.86,
+        1.06,
+        1.26,
+        1.46
+      ],
+      "panel": [
+        [
+          1.84,
+          2.24
+        ],
+        [
+          1.36,
+          2.04
+        ]
+      ],
+      "screen": [
+        [
+          1.9,
+          2.18
+        ],
+        [
+          1.58,
+          1.9
+        ]
+      ],
+      "edge": [
+        0.022,
+        0.026
+      ]
+    },
+    "drill": {
+      "at": [
+        -0.175,
+        -4.735
+      ],
+      "scale": 0.825,
+      "heading": 23,
+      "tilt": 16,
+      "axis": 2.08,
+      "body": [
+        [
+          [
+            -0.1,
+            0.4,
+            -0.46,
+            0.34
+          ],
+          [
+            -0.35,
+            0.42,
+            -0.47,
+            0.34
+          ],
+          [
+            -0.75,
+            0.41,
+            -0.46,
+            0.33
+          ],
+          [
+            -1.15,
+            0.4,
+            -0.45,
+            0.32
+          ],
+          [
+            -1.55,
+            0.38,
+            -0.44,
+            0.31
+          ],
+          [
+            -1.8,
+            0.36,
+            -0.42,
+            0.3
+          ]
+        ],
+        [
+          2.8,
+          2.0
+        ],
+        0.2
+      ],
+      "panel": [
+        [
+          -1.12,
+          -1.92
+        ],
+        [
+          -0.11,
+          0.31
+        ],
+        0.03,
+        0.022
+      ],
+      "vents": [
+        [
+          -1.22,
+          -1.8
+        ],
+        [
+          0.205,
+          0.085,
+          -0.035
+        ],
+        0.044
+      ],
+      "ring": [
+        [
+          [
+            -0.3,
+            0.0
+          ],
+          [
+            -0.3,
+            0.41
+          ],
+          [
+            -0.27,
+            0.47
+          ],
+          [
+            -0.21,
+            0.5
+          ],
+          [
+            -0.07,
+            0.5
+          ],
+          [
+            -0.02,
+            0.48
+          ],
+          [
+            0.01,
+            0.44
+          ],
+          [
+            0.02,
+            0.4
+          ],
+          [
+            0.02,
+            0.0
+          ]
+        ],
+        0.0,
+        1.0
+      ],
+      "knurl": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.42
+        ],
+        [
+          0.02,
+          0.44
+        ],
+        [
+          0.43,
+          0.44
+        ],
+        [
+          0.45,
+          0.42
+        ],
+        [
+          0.45,
+          0.0
+        ]
+      ],
+      "nose": [
+        [
+          0.44,
+          0.0
+        ],
+        [
+          0.44,
+          0.34
+        ],
+        [
+          0.47,
+          0.35
+        ],
+        [
+          0.72,
+          0.33
+        ],
+        [
+          0.77,
+          0.29
+        ],
+        [
+          0.8,
+          0.21
+        ],
+        [
+          0.8,
+          0.0
+        ]
+      ],
+      "bit": [
+        [
+          0.74,
+          0.0
+        ],
+        [
+          0.74,
+          0.09
+        ],
+        [
+          1.84,
+          0.09
+        ],
+        [
+          1.97,
+          0.0
+        ]
+      ],
+      "bore": 0.17,
+      "turns": 3.2,
+      "grip": [
+        [
+          1.8,
+          -0.66,
+          -1.62,
+          0.2
+        ],
+        [
+          1.48,
+          -0.67,
+          -1.66,
+          0.2
+        ],
+        [
+          1.2,
+          -0.69,
+          -1.7,
+          0.195
+        ],
+        [
+          0.98,
+          -0.64,
+          -1.73,
+          0.19
+        ],
+        [
+          0.85,
+          -0.66,
+          -1.79,
+          0.19
+        ],
+        [
+          0.62,
+          -0.74,
+          -1.85,
+          0.19
+        ],
+        [
+          0.4,
+          -0.8,
+          -1.87,
+          0.2
+        ],
+        [
+          0.34,
+          -0.805,
+          -1.875,
+          0.2
+        ]
+      ],
+      "foot": [
+        [
+          0.36,
+          -0.52,
+          -1.88,
+          0.215
+        ],
+        [
+          0.33,
+          -0.47,
+          -1.91,
+          0.232
+        ],
+        [
+          0.27,
+          -0.445,
+          -1.925,
+          0.24
+        ],
+        [
+          0.14,
+          -0.435,
+          -1.93,
+          0.24
+        ],
+        [
+          0.05,
+          -0.445,
+          -1.92,
+          0.235
+        ],
+        [
+          0.0,
+          -0.47,
+          -1.9,
+          0.225
+        ]
+      ],
+      "density": {
+        "body": 0.7,
+        "ring": 0.5,
+        "sleeve": 1.5,
+        "nose": 2.0,
+        "bit": 7.8,
+        "grip": 1.8,
+        "foot": 1.8,
+        "trigger": 1.0
+      },
+      "trigger": [
+        [
+          [
+            -0.7,
+            1.66
+          ],
+          [
+            -0.3,
+            1.66
+          ],
+          [
+            -0.28,
+            1.5
+          ],
+          [
+            -0.3,
+            1.33
+          ],
+          [
+            -0.35,
+            1.16
+          ],
+          [
+            -0.41,
+            1.03
+          ],
+          [
+            -0.49,
+            0.96
+          ],
+          [
+            -0.57,
+            0.95
+          ],
+          [
+            -0.6,
+            1.1
+          ],
+          [
+            -0.7,
+            1.2
+          ]
+        ],
+        0.08
+      ],
+      "grooves": [
+        [
+          1.03,
+          0.76,
+          0.49
+        ],
+        [
+          -1.05,
+          -1.62
+        ]
+      ],
+      "streak": [
+        -0.42,
+        -1.4,
+        62.0,
+        9.0
+      ],
+      "patch": [
+        [
+          -0.5,
+          0.28
+        ],
+        [
+          -0.98,
+          0.3
+        ],
+        [
+          -0.86,
+          0.17
+        ]
+      ],
+      "shine": [
+        [
+          -0.9,
+          1.36
+        ],
+        [
+          -1.03,
+          0.34
+        ]
+      ],
+      "glint": [
+        -0.14,
+        30.0,
+        80.0,
+        0.1
+      ]
+    },
+    "hammer": {
+      "eye": [
+        -0.68,
+        -1.24,
+        2.34
+      ],
+      "slope": 54,
+      "toward": 0.29,
+      "roll": 43,
+      "handle": [
+        0.2,
+        0.14,
+        [
+          [
+            -0.11474999999999999,
+            0.0
+          ],
+          [
+            -0.11474999999999999,
+            0.85
+          ],
+          [
+            0.22949999999999998,
+            0.9
+          ],
+          [
+            1.989,
+            1.0
+          ],
+          [
+            2.5244999999999997,
+            1.06
+          ],
+          [
+            2.6163,
+            1.04
+          ],
+          [
+            2.6469,
+            0.92
+          ],
+          [
+            2.6469,
+            0.0
+          ]
+        ]
+      ],
+      "poll": [
+        [
+          -0.92,
+          0.0
+        ],
+        [
+          -0.92,
+          0.25
+        ],
+        [
+          -0.89,
+          0.29
+        ],
+        [
+          -0.7,
+          0.29
+        ],
+        [
+          -0.66,
+          0.26
+        ],
+        [
+          -0.52,
+          0.19
+        ],
+        [
+          -0.28,
+          0.19
+        ],
+        [
+          -0.28,
+          0.0
+        ]
+      ],
+      "block": [
+        [
+          [
+            -0.32,
+            -0.19
+          ],
+          [
+            -0.15,
+            -0.25
+          ],
+          [
+            0.05,
+            -0.27
+          ],
+          [
+            0.22,
+            -0.26
+          ],
+          [
+            0.22,
+            0.19
+          ],
+          [
+            0.1,
+            0.22
+          ],
+          [
+            -0.2,
+            0.22
+          ],
+          [
+            -0.32,
+            0.17
+          ]
+        ],
+        0.15
+      ],
+      "cheeks": [
+        [
+          [
+            -0.23,
+            0.2
+          ],
+          [
+            0.23,
+            0.2
+          ],
+          [
+            0.2,
+            0.46
+          ],
+          [
+            -0.2,
+            0.46
+          ]
+        ],
+        0.16
+      ],
+      "claw": [
+        [
+          [
+            0.16,
+            -0.25
+          ],
+          [
+            0.4,
+            -0.24
+          ],
+          [
+            0.62,
+            -0.17
+          ],
+          [
+            0.82,
+            -0.05
+          ],
+          [
+            0.97,
+            0.1
+          ],
+          [
+            1.03,
+            0.21
+          ]
+        ],
+        [
+          [
+            0.16,
+            0.19
+          ],
+          [
+            0.34,
+            0.06
+          ],
+          [
+            0.52,
+            0.02
+          ],
+          [
+            0.72,
+            0.06
+          ],
+          [
+            0.9,
+            0.13
+          ],
+          [
+            1.01,
+            0.21
+          ]
+        ],
+        0.12,
+        0.025
+      ]
+    }
+  },
+  "camera_degrees": [
+    69.99999967119774,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 3.93 x 5.88 x 2.63"
+  ],
+  "mesh_checks": {
+    "tool_mill_plinth": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tool_mill_base": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tool_mill_lip": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tool_mill_wall_left": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tool_mill_wall_right": {
+      "vertices": 10,
+      "faces": 7,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tool_mill_floor": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tool_mill_roof": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tool_mill_back": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tool_mill_step": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tool_mill_column": {
+      "vertices": 10,
+      "faces": 7,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tool_mill_carriage": {
+      "vertices": 14,
+      "faces": 9,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tool_mill_housing": {
+      "vertices": 10,
+      "faces": 7,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tool_mill_spindle": {
+      "vertices": 386,
+      "faces": 432,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tool_mill_table": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tool_drill_body": {
+      "vertices": 31105,
+      "faces": 31105,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tool_drill_ring": {
+      "vertices": 674,
+      "faces": 768,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tool_drill_sleeve": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tool_drill_nose": {
+      "vertices": 322,
+      "faces": 384,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tool_drill_bit": {
+      "vertices": 66,
+      "faces": 96,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tool_drill_grip": {
+      "vertices": 512,
+      "faces": 450,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tool_drill_foot": {
+      "vertices": 384,
+      "faces": 322,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tool_drill_trigger": {
+      "vertices": 20,
+      "faces": 12,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tool_hammer_handle": {
+      "vertices": 290,
+      "faces": 336,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tool_hammer_face": {
+      "vertices": 290,
+      "faces": 336,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tool_hammer_block": {
+      "vertices": 16,
+      "faces": 10,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tool_hammer_cheeks": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tool_hammer_claw_root": {
+      "vertices": 64,
+      "faces": 62,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tool_hammer_claw_0": {
+      "vertices": 64,
+      "faces": 62,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tool_hammer_claw_1": {
+      "vertices": 64,
+      "faces": 62,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 4.404,
+    "target": [
+      0.353,
+      -4.34,
+      1.958
+    ]
+  }
+}

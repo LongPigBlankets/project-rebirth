@@ -172,6 +172,9 @@ def rb_wire_cable(K, P):
     label = RB_WIRE_LABELS['cable']; R = P['radius']; C = Vector((P['centre'][0], P['centre'][1], 0.0)); rc = P['curve']; a0, a1 = math.radians(P['from']), math.radians(P['to'])
     flat = [C + Vector((math.cos(a0 + (a1 - a0) * k / 96), math.sin(a0 + (a1 - a0) * k / 96), 0.0)) * rc for k in range(97)]
     s = rb_wire_lengths(flat); radii = [R * max(P['end'], (1.0 - q / s[-1]) ** P['taper']) for q in s]
+    if P.get('soft_taper'):
+        # Inventory view keeps a visible, smooth tail at the back of the cable.
+        radii = [R * (P['end'] + (1 - P['end']) * (1 - q / s[-1]) ** P['taper']) for q in s]
     pts = [p + Vector((0, 0, r)) for p, r in zip(flat, radii)]
     for _ in range(4):                                       # lift each ring so its lowest point is on the ground, the ring being square to the cable
         pts = [p.xy.to_3d() + Vector((0, 0, r * lean.z)) for p, r, (t, side, lean) in zip(pts, radii, rb_wire_frames(pts))]

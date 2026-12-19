@@ -1,0 +1,312 @@
+{
+  "revision": "frame_v6",
+  "objects": 52,
+  "structural_hosts": [
+    "frame_steel_sill",
+    "frame_steel_top",
+    "frame_steel_post_left",
+    "frame_steel_post_right",
+    "frame_steel_brace",
+    "frame_timber_rafter_left",
+    "frame_timber_rafter_right",
+    "frame_timber_tie",
+    "frame_iron_bracket_0",
+    "frame_iron_bracket_1",
+    "frame_ladder_rail_0_a",
+    "frame_ladder_rail_0_m",
+    "frame_ladder_rail_0_d",
+    "frame_ladder_collar_0_0",
+    "frame_ladder_collar_0_1",
+    "frame_ladder_rail_1_a",
+    "frame_ladder_rail_1_m",
+    "frame_ladder_rail_1_d",
+    "frame_ladder_collar_1_0",
+    "frame_ladder_collar_1_1",
+    "frame_ladder_cross_0",
+    "frame_ladder_cross_1"
+  ],
+  "topology": "three frames: a timber triangle with iron brackets standing, a square steel frame with a brace standing behind it, an aluminium ladder frame lying in front",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "frame",
+  "dimensions": {
+    "steel": {
+      "at": [
+        -0.23,
+        0.66
+      ],
+      "turn": 20.0,
+      "wide": 1.4,
+      "high": 1.48,
+      "post": [
+        0.134,
+        0.24
+      ],
+      "beam": [
+        0.137,
+        0.02
+      ],
+      "brace": [
+        0.125,
+        0.09
+      ],
+      "edge": [
+        0.028,
+        0.026
+      ]
+    },
+    "timber": {
+      "at": [
+        -0.75,
+        0.2
+      ],
+      "turn": -8,
+      "base": 1.75,
+      "high": 1.52,
+      "beam": 0.22,
+      "thick": 0.22,
+      "tie": [
+        0.2,
+        0.1
+      ],
+      "cutback": 0.08,
+      "bracket": [
+        0.32,
+        0.28,
+        0.085,
+        0.045
+      ]
+    },
+    "ladder": {
+      "at": [
+        0.1,
+        -1.455
+      ],
+      "heading": 47,
+      "long": 2.5,
+      "rail": [
+        0.26,
+        0.205,
+        0.99,
+        0.045
+      ],
+      "tip": [
+        0.55,
+        0.11,
+        0.1
+      ],
+      "collar": [
+        [
+          -0.5,
+          0.5
+        ],
+        0.26,
+        0.03,
+        0.05
+      ],
+      "cross": [
+        0.15,
+        0.02,
+        0.15
+      ]
+    }
+  },
+  "camera_degrees": [
+    61.99999717184774,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 3.04 x 3.60 x 1.58"
+  ],
+  "mesh_checks": {
+    "frame_steel_sill": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "frame_steel_top": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "frame_steel_post_left": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "frame_steel_post_right": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "frame_steel_brace": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "frame_timber_rafter_left": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "frame_timber_rafter_right": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "frame_timber_tie": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "frame_iron_bracket_0": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "frame_iron_bracket_1": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "frame_ladder_rail_0_a": {
+      "vertices": 18,
+      "faces": 14,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "frame_ladder_rail_0_m": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "frame_ladder_rail_0_d": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "frame_ladder_collar_0_0": {
+      "vertices": 24,
+      "faces": 20,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "frame_ladder_collar_0_1": {
+      "vertices": 24,
+      "faces": 20,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "frame_ladder_rail_1_a": {
+      "vertices": 18,
+      "faces": 14,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "frame_ladder_rail_1_m": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "frame_ladder_rail_1_d": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "frame_ladder_collar_1_0": {
+      "vertices": 24,
+      "faces": 20,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "frame_ladder_collar_1_1": {
+      "vertices": 24,
+      "faces": 20,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "frame_ladder_cross_0": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "frame_ladder_cross_1": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 3.406,
+    "target": [
+      -0.111,
+      -0.242,
+      0.393
+    ]
+  }
+}

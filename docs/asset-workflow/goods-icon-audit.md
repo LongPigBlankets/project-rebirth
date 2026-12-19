@@ -49,9 +49,13 @@ These GLBs use no additional texture maps. The [pickup](../../scripts/pickup_vie
 
 The freight crate, catalogue validation, truck build time, goods accounting, goods migration and installed icon render tests passed. This is a builder review pending owner feedback.
 
-## Rifle and camp goods
+## Blender coverage
 
-The [Blender kit](../../art_source/goods_icons/kit) now contains a 2048 px export and icon metrics for 263 active goods. The remaining eight already have runtime icons and physical models. Wire, Fastener, Insulator, Frame, Moving Parts, Sheet, Tool and Vessel still need dedicated Blender icon exports.
+The [Blender kit](../../art_source/goods_icons/kit) contains a 2048 px export and icon metrics for all 271 active goods. The [hardware builder](../../tools/goods_icons/goods/hardware.py) uses the [loose models](../../art_source/goods_icons/kit/loose) to compose separate inventory views for Fastener, Frame, Insulator, Moving Parts, Sheet, Tool, Vessel and Wire. The ground models, load layouts and transport rules are unchanged.
+
+The eight icons were compared with the saved mockups and checked at 60 px. Fastener retains the later crosshead screw revision. Moving Parts uses a darker impeller recess, Vessel has a two-tone steel shell and Wire shows seven distinct strands.
+
+## Rifle and camp goods
 
 The builder reviewed the six icons against the artwork below, checked each at 60 px and captured the ground models in Godot. The icon and cargo sources share geometry where noted.
 

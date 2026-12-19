@@ -1,0 +1,245 @@
+{
+  "revision": "insulator_v2",
+  "objects": 18,
+  "structural_hosts": [
+    "insulator_base",
+    "insulator_porcelain",
+    "insulator_stud",
+    "insulator_grommet"
+  ],
+  "topology": "a porcelain insulator standing on its flanged steel base, a nut and stud on top, and a red rubber grommet lying beside it",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0042,
+    "spacing_fraction": 0.022,
+    "strength": 0.6,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "insulator",
+  "dimensions": {
+    "post": {
+      "at": [
+        -0.3,
+        0.2
+      ],
+      "flange": [
+        0.5,
+        0.134
+      ],
+      "collar": [
+        0.3,
+        0.05
+      ],
+      "holes": [
+        4,
+        0.057,
+        0.399,
+        0
+      ],
+      "stem": 0.27,
+      "first": 0.42,
+      "sheds": 3,
+      "pitch": 0.6,
+      "shed": [
+        [
+          0.08,
+          0.27
+        ],
+        [
+          0.04,
+          0.4
+        ],
+        [
+          0.012,
+          0.54
+        ],
+        [
+          0.0,
+          0.61
+        ],
+        [
+          0.018,
+          0.644
+        ],
+        [
+          0.045,
+          0.654
+        ],
+        [
+          0.084,
+          0.638
+        ],
+        [
+          0.131,
+          0.604
+        ],
+        [
+          0.222,
+          0.52
+        ],
+        [
+          0.314,
+          0.401
+        ],
+        [
+          0.386,
+          0.293
+        ],
+        [
+          0.4,
+          0.27
+        ]
+      ],
+      "neck": [
+        0.24,
+        0.1
+      ],
+      "nut": [
+        0.255,
+        0.2
+      ],
+      "stud": [
+        0.135,
+        0.31
+      ],
+      "glint": [
+        0.06,
+        0.95,
+        0.25
+      ]
+    },
+    "grommet": {
+      "at": [
+        1.04,
+        -0.37
+      ],
+      "runs": 39,
+      "size": 1.24,
+      "outer": [
+        [
+          0.0,
+          0.29
+        ],
+        [
+          0.02,
+          0.32
+        ],
+        [
+          0.08,
+          0.32
+        ],
+        [
+          0.1,
+          0.29
+        ],
+        [
+          0.1,
+          0.22
+        ],
+        [
+          0.17,
+          0.22
+        ],
+        [
+          0.17,
+          0.25
+        ],
+        [
+          0.19,
+          0.28
+        ],
+        [
+          0.48,
+          0.28
+        ],
+        [
+          0.52,
+          0.25
+        ]
+      ],
+      "hole": 0.13
+    }
+  },
+  "camera_degrees": [
+    73.99999750577815,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 2.69 x 1.52 x 2.61"
+  ],
+  "mesh_checks": {
+    "insulator_base": {
+      "vertices": 866,
+      "faces": 1008,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "insulator_porcelain": {
+      "vertices": 27522,
+      "faces": 27680,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "insulator_stud": {
+      "vertices": 2882,
+      "faces": 3024,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "insulator_grommet": {
+      "vertices": 1728,
+      "faces": 1728,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 3.022,
+    "target": [
+      0.391,
+      0.155,
+      1.248
+    ]
+  }
+}
