@@ -1,10 +1,14 @@
 {
   "revision": "catalyst_zeolite_v2",
-  "objects": 114,
+  "objects": 14,
   "structural_hosts": [
-    "rod"
+    "process arrow",
+    "process arrow.001",
+    "rolled lip",
+    "rolled lip.001",
+    "granules"
   ],
-  "topology": "zeolite process catalyst",
+  "topology": "Fine zeolite granules visible through a glass dish",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -21,15 +25,19 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0031,
-    "spacing_fraction": 0.013,
-    "strength": 0.44,
+    "dot_radius_fraction": 0.0023,
+    "spacing_fraction": 0.011,
+    "strength": 0.29,
     "groups": [
       {
         "name": "shadowed_faces",
         "labels": [
           2,
-          3
+          3,
+          4,
+          5,
+          6,
+          7
         ],
         "thresholds": [
           0.65,
@@ -53,27 +61,51 @@
   "standard": "rebirth_goods_v11",
   "view": "catalyst_zeolite",
   "camera_degrees": [
-    73.99999750577815,
+    90.00000250447816,
     0.0,
     0.0
   ],
   "validation": [
-    "bbox world 1.95 x 1.16 x 1.52"
+    "bbox world 2.00 x 1.95 x 1.98"
   ],
   "mesh_checks": {
-    "rod": {
-      "vertices": 24,
-      "faces": 14,
+    "process arrow": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "process arrow.001": {
+      "vertices": 14,
+      "faces": 9,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rolled lip": {
+      "vertices": 128,
+      "faces": 128,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "rolled lip.001": {
+      "vertices": 128,
+      "faces": 128,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "granules": {
+      "vertices": 37800,
+      "faces": 72000,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 2.186,
+    "span": 2.24,
     "target": [
-      0.11,
-      0.021,
-      0.877
+      0.0,
+      -0.38,
+      0.99
     ]
   }
 }

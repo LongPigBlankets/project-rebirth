@@ -84,8 +84,8 @@ Work in groups of five. Compare each revision against its saved illustration at 
 | Group | Requested revisions |
 |---|---|
 | 1 · installed | Iodine, Painkillers, Antibacterials, Bandage, Thermoset Plastics |
-| 2 | Thermoplastics, Field Supplies, CoMo Catalyst, Fischer–Tropsch Catalyst, Iron Catalyst |
-| 3 | Platinum Catalyst, Vanadium Catalyst, Ziegler–Natta Catalyst, Munitions, Optics |
+| 2 | Thermoplastics, Field Supplies, CoMo Catalyst, Fischer–Tropsch Catalyst, Iron Catalyst (all three catalysts installed) |
+| 3 | Platinum Catalyst, Vanadium Catalyst, Ziegler–Natta Catalyst (all three catalysts installed), Munitions, Optics |
 | 4 | Drill (try one), Industrial Robots, Agri-Forestry Robots, Agricultural Equipment, Military Vehicles |
 | 5 | Pickup Truck (metallic blue icon, keep sprite), Lorry (playable model installed), Flying Vehicles (icon and sprite), Ship (side view icon and new sprite), Car (closer to the illustration) |
 | 6 | Motorised Cart (original G1 model and icon installed), Wheelbarrow (industrial pattern), Berries (strawberry, raspberry, blueberry), Mushrooms (paired edible mushrooms installed), Fish (one large river fish) |
@@ -93,11 +93,29 @@ Work in groups of five. Compare each revision against its saved illustration at 
 
 Group 1 was checked against each reference at 60 px. The bottles now show an amber or pale yellow fill line. The painkillers show a bent arm with a tapered wrist, curled fingers and three red pain arcs above a caplet and two scored tablets. The bandage roll faces left with two plasters in front. The Thermoset Plastics icon groups the helmet, rotary phone and terminal housing together. The front flange was removed to let the remaining objects fill the square. All five retain the labelled crates and containers checked in Godot.
 
-The [G1 cart source](../../art_source/motorised_cart/motorised_cart_g1.blend) was recovered from the `mine-module-pr-series` checkout. The cart and lorry use the playable scenes when parked. The motorised cart icon follows the recovered chassis. Four crates fit inside the cargo trunk at full load. The remaining 24 revisions are queued.
+The [G1 cart source](../../art_source/motorised_cart/motorised_cart_g1.blend) was recovered from the `mine-module-pr-series` checkout. The cart and lorry use the playable scenes when parked. The motorised cart icon follows the recovered chassis. Four crates fit inside the cargo trunk at full load. The remaining 18 revisions are queued.
 
 The [approved concept sheet](../../art_source/goods_icons/ai/mushrooms_and_broken_tools.png) shows Mushrooms on the left and Broken Tools on the right. The [mushroom scene](../../tools/goods_icons/goods/foraging.py) pairs a chestnut cap with a smaller tilted golden cap and visible gills. The [tool scene](../../tools/goods_icons/goods/workstock.py) keeps the snapped claw hammer from the concept and replaces the spanner with a bent flat-head screwdriver with a red grip. The screwdriver runs alongside the handle in the icon. At 60 px the closest wooden splinters are about 8.3 px apart, up from 5.6 px in the crossed layout. Loose cargo keeps the crossed arrangement. All four revisions have 1.5–2 px margins at 60 px.
 
 Pig Iron shares G1 with Cast Iron. The foundry still holds 2,100 kg of G1 iron before salvage. Its freight uses three tapered, weathered ingots on a timber skid. Sponge Iron has no active recipe yet. Keep it as feedstock for the [planned hydrogen reduction route](../design/goods-recipes-catalogue.md#iron--three-competing-recipes).
+
+## Catalyst review
+
+All nine [Blender scenes](../../tools/goods_icons/goods/process_supplies.py) share a flat navy delta and arrow. The emblem is slightly taller than the [mockups](../../art_source/goods_icons/ai) to keep each margin under 2 px at 60 px. Each specimen was checked against its illustration at large size and at 60 px.
+
+| Catalyst | Distinguishing detail |
+|---|---|
+| Co-Mo | Teal and graphite trilobes with continuous cut faces |
+| Fischer–Tropsch | Pale and blue-grey bars side by side over a wide copper-coloured base |
+| Iron | One dark ingot above two, with warm highlights along the rims |
+| Platinum | Three thin stacked plates over two splayed blanks |
+| Vanadium | Five staggered cubes with mottled ochre tops and blue-grey sides |
+| Ziegler–Natta | Domed yellow tank in a blue frame, formula plate and sample beaker |
+| Alumina | Six pale pellets with cool shadows, a smaller pile than the illustration |
+| Cu-Zn | Smooth copper and zinc plates with the right edge visible |
+| Zeolite | Fine amber granules visible through the side of the dish |
+
+The eight dry catalysts retain labelled ground crates, pickup crates and lorry containers. Ziegler–Natta keeps its separate framed tank model on the ground and on open vehicle beds. Ground and vehicle captures were reviewed in Godot at 25%, 50%, 75% and full truck capacity.
 
 ## Blender coverage
 
