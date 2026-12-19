@@ -337,6 +337,14 @@ def build_broken_tools():
         # Pitch the shaft so the grip and the bend rest on the deck.
         for ob in e.k.col.objects:
             ob.data.transform(Matrix.Rotation(.1,4,'Z'))
+    else:
+        # Lay the screwdriver beside the handle. The bend clears the claw
+        # and leaves both splintered ends visible at inventory size.
+        beside=(Matrix.Translation((.433,0,1.314)) @ Matrix.Rotation(-.607,4,'Y') @
+                Matrix.Translation((.641,0,-1.585)) @ Matrix.Rotation(-.855,4,'Y') @
+                Matrix.Scale(.88,4) @ Matrix.Translation((-.065,0,-.205)))
+        for ob in e.k.col.objects:
+            ob.data.transform(beside)
 
     # Hammer-local coordinates put the eye at the origin and the handle
     # along -Z. Both wooden pieces use the same fractured cross-section.
@@ -431,7 +439,12 @@ def build_broken_tools():
     if e.small:
         e.layout(set(),(0,0,0),.215,'Y')
         e.layout(set(),(0,0,0),-pi/2,'X')
-    return e.done('Snapped claw hammer over a bent flat-head screwdriver',[1,2,4,5])
+    else:
+        # Allow for the wider framing so the gap between the wooden
+        # splinters reads about 50% larger in the final 60 px icon.
+        e.layout(before,(.069,0,-.099),0)
+        e.layout(set(),(0,0,0),.059,'Y')
+    return e.done('Snapped claw hammer and a bent flat-head screwdriver',[1,2,4,5])
 
 
 def build_armour():

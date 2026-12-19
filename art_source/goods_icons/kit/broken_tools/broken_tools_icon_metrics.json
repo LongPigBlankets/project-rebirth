@@ -7,7 +7,7 @@
     "broken hickory",
     "broken hickory.001"
   ],
-  "topology": "Snapped claw hammer over a bent flat-head screwdriver",
+  "topology": "Snapped claw hammer and a bent flat-head screwdriver",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -63,7 +63,7 @@
     0.0
   ],
   "validation": [
-    "bbox world 1.64 x 0.68 x 1.62"
+    "bbox world 1.92 x 0.68 x 1.96"
   ],
   "mesh_checks": {
     "turned": {
@@ -92,11 +92,11 @@
     }
   },
   "frame": {
-    "span": 1.837,
+    "span": 2.191,
     "target": [
-      0.798,
-      -0.165,
-      0.812
+      1.005,
+      -0.162,
+      0.978
     ]
   }
 }
