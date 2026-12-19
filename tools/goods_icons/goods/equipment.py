@@ -44,95 +44,49 @@ def build_drones():
 
 
 def build_drill():
-    e=MarketGoods('drill',-12)
-    supply_paint(e,'tool steel','233344','657183','b4b6b6')
-    supply_paint(e,'jaw','273140','536072','919795')
-    supply_paint(e,'race','0f1a27','243549','465166')
-    supply_paint(e,'tungsten','876e51','cbb69a','ffebbe')
-    supply_paint(e,'thread','4a5667','aab2b5','ffebcf')
-    supply_paint(e,'shine','ffeac5')
-    # Single rock bit, hollow pin above the shoulder, three forged legs.
-    boss=e.spin((0,0),[(0,.573),(.227,.573),(.313,.641),(.326,.686),
-             (.297,.739),(.221,.758),(.213,.809),(0,.809)],'tool steel',1)
-    e.hosts.append(boss.name)
-    e.pin('pin',(0,0,.895),.166,.216,'race',2,n=24 if e.small else 64)
-    e.pin('collar',(0,0,.781),.231,.059,'jaw',1,n=32 if e.small else 80)
-    if e.small:
-        for j in range(5):
-            e.pin('thread',(0,0,.832+.039*j),.202-.005*j,.019,'thread',2,n=20)
-    else:
-        sections=[]
-        for j in range(257):
-            t=j/256
-            a=t*tau*5
-            sections.append([((r-.021*t)*cos(a),(r-.021*t)*sin(a),.819+t*.177+dz)
-                             for r,dz in [(.164,-.018),(.206,-.004),(.206,.006),(.164,.018)]])
-        e.loft('helical thread',sections,'thread',2)
-        e.ring('pin rim',(0,0,1.004),(0,0,1),.123,.17,.016,'thread',2)
-    # A web between each pair of arms carries the shoulder of the head.
-    web=[(-.218,.557),(-.184,.688),(-.167,.725),(.167,.725),(.184,.688),
-         (.218,.557),(.175,.502),(.115,.569),(-.115,.569),(-.175,.502)]
-    for i in range(3):
-        bridge=e.loft('shoulder web',[[(x,y,z) for x,z in web] for y in (-.286,-.074)],'jaw',1)
-        bridge.data.transform(Matrix.Rotation(i*tau/3,4,'Z'))
-        e.hosts.append(bridge.name)
-    e.spin((0,0),[(0,.367),(.078,.367),(.116,.456),(.128,.594),(0,.601)],'race',1)
-    e.ring('centre jet',(0,0,.409),(0,0,1),.066,.113,.034,'jaw',1)
-    for j,a in enumerate([-tau/12,tau*7/12,tau/4]):
-        prior=set(e.k.col.objects)
-        tag=3+j
-        def leg(radius,z,w,d):
-            return [(radius+s*d,t*w,z) for s,t in [(-1,-.68),(-.56,-1),(.57,-1),(1,-.62),
-                                               (1,.62),(.57,1),(-.56,1),(-1,.68)]]
-        jaw=e.loft('forged leg',[leg(*row) for row in [
-             (.401,.218,.064,.053),(.412,.25,.127,.071),(.4,.365,.157,.092),
-             (.334,.522,.169,.096),(.259,.695,.182,.094),(.182,.742,.151,.081)]],'tool steel',1)
-        e.hosts.append(jaw.name)
-        jaw.data.materials.append(e.mat('jaw'))
-        for face in jaw.data.polygons[2:18]:
+    e=MarketGoods('drill',12)
+    supply_paint(e,'steel','223145','626f82','b6c0c5')
+    supply_paint(e,'groove','0f1a2a','233448','405067')
+    supply_paint(e,'titanium','855433','cf8d3b','f9c05e')
+    supply_paint(e,'lip','bd7c35','ffd584','ffebbb')
+    # Hex drive with a recessed retention groove and chamfered shoulders.
+    drive=e.loft('hex drive',[[(r*cos(t*pi/3),r*sin(t*pi/3),z) for t in range(6)]
+                 for z,r in [(0,.12),(.035,.146),(.157,.146),(.18,.116),
+                             (.225,.116),(.25,.146),(.461,.146),(.49,.124)]],'steel',1)
+    e.hosts.append(drive.name)
+    e.pin('shank relief',(0,0,.203),.117,.047,'groove',1,n=48)
+    collar=e.spin((0,0),[(0,.431),(.185,.431),(.207,.46),(.207,.5),
+                            (.266,.5),(.301,.538),(0,.538)],'steel',1)
+    e.hosts.append(collar.name)
+    # Sweep two opposed chip flutes through all diameters of the cone.
+    # Each ring includes a cutting lip, recessed throat and trailing land.
+    profile=[(.511,.309),(.542,.367)]
+    for i in range(8):
+        z=.542+i*.104
+        r=.367-i*.043
+        profile.extend([(z+.057,r),(z+.104,r-.043)])
+    profile.extend([(1.428,.023),(1.459,.004)])
+    def section(z,r):
+        start=-2.77+(z-.511)*1.87
+        outline=[(0,1),(.068,.53),(.32,.49),(.59,.64),(.82,.87),(.94,1)]
+        outline.extend((.94+(pi-.94)*i/30,1) for i in range(1,30))
+        return [(r*k*cos(start+a+j*pi),r*k*sin(start+a+j*pi),z)
+                for j in range(2) for a,k in outline]
+    cone=e.loft('stepped cutting head',[section(z,r) for z,r in profile],'titanium',2)
+    e.hosts.append(cone.name)
+    cone.data.materials.append(e.mat('groove'))
+    cone.data.materials.append(e.mat('lip'))
+    count=len(section(0,1))
+    # The loft starts with two caps, followed by one quad strip per ring.
+    for face in list(cone.data.polygons)[2:]:
+        ring,edge=divmod(face.index-2,count)
+        edge%=count//2
+        if edge<4:
             face.material_index=1
-        hub=set(e.k.col.objects)
-        e.pin('bearing',(0,0,0),.066,.056,'race',tag,'X',20 if e.small else 48)
-        e.pin('hub',(.033,0,0),.043,.018,'tool steel',tag,'X',16 if e.small else 40)
-        e.layout(hub,(.474,-.078 if j==0 else .078,.333),-.414 if j==0 else .414)
-        if not e.small:
-            s=-1 if j==0 else 1
-            e.pipe('ground edge',[(.485,s*.099,.373),(.431,s*.103,.521),(.347,s*.113,.692)],.012,'shine',1)
-        # Tilt each tapered roller inward. The staggered teeth follow its
-        # circumference and get narrower towards the nose.
-        cutter=set(e.k.col.objects)
-        cone=e.spin((0,0),[(0,-.024),(.149,-.024),(.176,.016),(.171,.081),
-                   (.144,.156),(.104,.24),(.048,.307),(0,.314)],'race',6+j)
-        e.hosts.append(cone.name)
-        for row,(z,r,n) in enumerate([(.035,.169,12),(.126,.154,10),(.211,.114,8),(.276,.073,5)]):
-            if e.small and row==3: continue
-            for i in range(n):
-                b=tau*(i+.46*row)/n
-                tooth=set(e.k.col.objects)
-                w=.034-.003*row
-                e.loft('tooth',[[(radius,u*w*f,z+v*.029*f) for u,v in [(-1,-1),(1,-1),(1,1),(-1,1)]]
-                       for radius,f in [(r-.018,1),(r+.042,.74)]],'tungsten',9+j)
-                e.layout(tooth,(0,0,0),b)
-        e.layout(cutter,(.367,0,.28),-2.197,'Y')
-        e.layout(prior,(0,0,0),a)
-    if e.small:
-        # Keep the established shipping footprint for both vehicle beds.
-        verts=[v.co for ob in e.k.col.objects for v in ob.data.vertices]
-        front=min(p.y for p in verts)
-        back=max(p.y for p in verts)
-        floor=min(p.z for p in verts)
-        placement=(Matrix.Translation((0,0,.109)) @ Matrix.Scale(.86/(back-front),4) @
-                   Matrix.Translation((0,-(back+front)/2,-floor)))
-        for ob in e.k.col.objects:
-            ob.data.transform(placement)
-        for x in (-.491,0,.491):
-            e.block('runner',(x,0,.033),(.118,.90,.066),'umber',1)
-        for i in range(5):
-            e.block('deck',(0,(i-2)*.18,.0875),(1.20,.171,.043),'husk',1)
-    else:
-        for ob in e.k.col.objects:
-            ob.data.transform(Matrix.Diagonal((1.117,1,1,1)))
-    return e.done('Single threaded tricone rock bit with three toothed rollers',[1])
+        elif edge==4 or ring%2==0:
+            face.material_index=2
+    e.layout(set(),(0,0,0),.774,'Y')
+    return e.done('Single gold stepped cone drill with twin flutes and a steel hex shank',[1,2])
 
 
 def robot_link(e,a,b,width,depth,metal,tag):

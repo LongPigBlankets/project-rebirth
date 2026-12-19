@@ -56,7 +56,7 @@ WORLD_SIZES = {'personal_electronics': .29, 'home_appliances': 1.29, 'furniture'
                'flying_vehicles': 10.1, 'locomotive': 16, 'ship': 62,
                'medical_imaging_equipment': 1.82, 'agri_forestry_robots': 1.76,
                'agricultural_equipment': 4.12, 'construction_equipment': 4.8, 'military_vehicles': 5.17,
-               'drones': 0.715, 'drill': 1.018, 'industrial_robots': 1.075, 'medical_robots': 1.018,
+               'drones': 0.715, 'industrial_robots': 1.075, 'medical_robots': 1.018,
                'melee_weapons': 0.476, 'broken_ranged_weapons': 0.48,
                'large_munitions': 0.83,
                'catalyst_ziegler_natta': 0.814,
