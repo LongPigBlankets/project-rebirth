@@ -703,30 +703,87 @@ def build_thermoplastic():
 
 
 def build_thermoset_plastic():
-    e=MarketGoods('thermoset_plastic',23)
-    e.oval((-.39,.212,.518),(.496,.43,.476),'golden',1)
-    e.oval((-.42,.126,.521),(.556,.579,.066),'golden',2)
-    e.oval((-.39,.212,.532),(.088,.447,.51),'golden',2)
-    e.block('bakelite',(.292,0,.206),(.792,.561,.38),'umber',3,.089)
-    e.pipe('receiver',[(.292+.451*sin(a),0,.482+.332*cos(a)) for a in [(j-10)*.149 for j in range(21)]],.084,'char',4)
-    for s in (-1,1): e.pin('cup',(.292+s*.423,0,.513),.13,.127,'umber',5)
-    for j in range(6):
-        a=tau*j/6
-        ob=e.block('web',(0,0,0),(.131,.024,.087),'slate',8,.007)
-        ob.data.transform(Matrix.Translation((-.169+.156*cos(a),-.508+.156*sin(a),.133)) @ Matrix.Rotation(a,4,'Z'))
-    e.pin('wheel',(.292,-.333,.345),.075,.009,'umber',6,'Y',32)
-    e.block('foot',(.292,0,.049),(.858,.598,.091),'char',3,.037)
-    e.pin('dial surround',(.292,-.279,.348),.229,.043,'char',6,'Y',48)
-    e.pin('dial',(.292,-.298,.345),.197,.035,'paper',6,'Y',48)
+    e=MarketGoods('thermoset_plastic',17)
+    supply_paint(e,'bakelite','22171a','42241f','63341e')
+    supply_paint(e,'glaze','ecb482','ffd4aa','fff1db')
+    supply_paint(e,'moulding','152532','32404b','53616b')
+    supply_paint(e,'edge','9f8e7b','c9bba2','eee4ce')
+    supply_paint(e,'hat','d48803','fba900','ffcb00')
+    # Ribbed helmet with a projecting peak. Keep the underside flat.
+    prev=set(e.k.col.objects)
+    e.spin((0,0),[(0,.004),(.44,.004),(.51,.033),(.518,.081),(.496,.235),
+        (.46,.339),(.401,.433),(.321,.506),(.212,.569),(.13,.586),(0,.597)],'hat',1)
+    e.loft('peak',[[(w*cos(a),w*sin(a)*(1+.44*max(0,-sin(a))**2),z)
+            for a in [tau*j/80 for j in range(80)]] for w,z in
+            [(.54,.011),(.569,.024),(.569,.045),(.53,.069)]],'hat',1)
+    for x in (-.143,.143):
+        e.pipe('moulded rib',[(x,.495*sin(a),.073+.506*cos(a)) for a in
+                   [k*.049 for k in range(-32,33)]],.024,'amber',1)
+    e.pipe('crown glint',[(-.299,.417*sin(a),.096+.387*cos(a)) for a in
+                   [k*.048 for k in range(-27,-6)]],.029,'glaze',1)
+    for ob in set(e.k.col.objects)-prev:
+        ob.data.transform(Matrix.Translation((-.264,.448,.608)) @
+                          Matrix.Rotation(-.748,4,'Z') @ Matrix.Rotation(.163,4,'X'))
+    # Deep tapered case with a sloping front panel and recessed rotary dial.
+    prev=set(e.k.col.objects)
+    def case(z,w,d,y):
+        return [(w*x,y+d*v,z) for x,v in [(-.88,-1),(.88,-1),(1,-.826),(1,.8),
+                (.88,1),(-.88,1),(-1,.8),(-1,-.826)]]
+    e.loft('plinth',[case(*r) for r in [(.018,.485,.39,0),(.049,.516,.412,0),
+        (.082,.51,.411,0),(.239,.47,.374,.016),(.256,.46,.36,.02)]],'bakelite',3)
+    e.loft('dial case',[case(*r) for r in [(.24,.465,.373,.019),(.28,.391,.318,.043),
+        (.53,.217,.175,.104),(.605,.208,.119,.119)]],'bakelite',3)
+    e.rod((-.438,-.359,.244),(.408,-.359,.244),.009,'glaze',3)
+    for s in (-1,1):
+        e.block('cradle',(s*.184,.114,.622),(.092,.204,.191),'bakelite',3,.026)
+        e.block('foot',(s*.414,-.297,.021),(.103,.105,.054),'char',3,.011)
+        e.pipe('edge highlight',[(s*.418,-.335,.248),(s*.302,-.237,.339),
+                (s*.208,-.075,.516)],.007,'glaze',3)
+    receiver=[(.413*sin(a),.128,.584+.181*cos(a)) for a in [(j-15)*.104 for j in range(31)]]
+    stick(e,'handset',receiver,[.067+.043*(abs(j-15)/15)**4 for j in range(31)],'bakelite',4,sides=36)
+    e.pipe('handle glint',[(x,y-.045,z+.048) for x,y,z in receiver[4:16]],.011,'glaze',4)
+    for s in (-1,1):
+        start=set(e.k.col.objects)
+        e.spin((0,0),[(0,-.087),(.13,-.087),(.156,-.062),(.156,.039),(.114,.112),(0,.15)],'bakelite',4)
+        e.ring('receiver seam',(0,0,.012),(0,0,1),.149,.159,.009,'pearl',4)
+        for ob in set(e.k.col.objects)-start:
+            ob.data.transform(Matrix.Translation((s*.421,.13,.546)) @ Matrix.Rotation(-s*.309,4,'Y'))
+    start=set(e.k.col.objects)
+    e.pin('bezel',(0,0,0),.225,.081,'char',5,n=64)
+    e.pin('dial',(0,0,.042),.206,.023,'paper',5,n=64)
+    e.pin('hub',(0,0,.059),.093,.027,'bakelite',5,n=48)
+    e.pin('inset',(0,0,.076),.078,.012,'paper',5,n=48)
     for j in range(10):
-        a=tau*j/10
-        e.pin('hole',(.292+.139*cos(a),-.319,.345+.139*sin(a)),.028,.011,'char',6,'Y')
-    e.ring('flange',(-.169,-.508,.053),(0,0,1),.079,.238,.083,'slate',7)
-    e.ring('neck',(-.169,-.508,.158),(0,0,1),.079,.111,.235,'char',8)
-    if not e.small:
-        for j in range(18):
-            e.ring('curled cord',(.746,-.08,.442-j*.021),(0,0,1),.041,.059,.013,'char',4)
-        e.rod((-.796,-.264,.54),(-.052,-.264,.54),.021,'amber',2)
-        for j in [-1,1]:
-            e.pipe('raised rib',[(-.39+j*.23,.21+.456*sin(k*.11),.516+.432*cos(k*.11)) for k in range(-13,14)],.024,'golden',1)
-    return e.done('Hard hat, rotary telephone and moulded flange')
+        a=.207+.551*j
+        e.pin('finger hole',(.154*cos(a),.154*sin(a),.054),.033,.012,'bakelite',5,n=24)
+    for ob in set(e.k.col.objects)-start:
+        ob.data.transform(Matrix.Translation((0,-.209,.407)) @ Matrix.Rotation(.733,4,'X'))
+    e.pipe('cord',[(-.52,.031,.561),(-.569,-.176,.553),(-.629,-.276,.482),
+            (-.602,-.231,.41),(-.521,-.163,.353),(-.416,-.1,.311),(-.359,-.079,.266)],.021,'bakelite',4)
+    e.rod((.116,-.372,.387),(.179,-.361,.311),.013,'char',5)
+    e.layout(prev,(.265,-.084,.213),.084)
+    # Terminal housing and a four-bolt flange in front of the telephone.
+    prev=set(e.k.col.objects)
+    e.block('housing',(0,0,.208),(.579,.28,.388),'moulding',6,.046)
+    e.block('recess',(0,-.149,.21),(.503,.021,.316),'char',6,.024)
+    for s in (-1,1):
+        e.ring('lug',(s*.321,-.049,.197),(0,1,0),.038,.084,.076,'moulding',6)
+        e.rod((s*.088,-.174,.062),(s*.088,-.174,.349),.009,'edge',6)
+        e.rod((s*.246,-.158,.069),(s*.246,-.158,.344),.008,'edge',6)
+    for x in (-.16,0,.16):
+        e.block('contact',(x,-.189,.221),(.018,.083,.074),'edge',6,.004)
+    e.block('bridge',(0,-.184,.174),(.491,.061,.031),'slate',6,.005)
+    e.layout(prev,(-.447,-.442,.129),.562)
+    prev=set(e.k.col.objects)
+    e.ring('flange',(0,0,.054),(0,0,1),.096,.352,.104,'moulding',7)
+    e.ring('lip',(0,0,.109),(0,0,1),.333,.351,.009,'edge',7)
+    e.ring('tube',(0,0,.184),(0,0,1),.101,.142,.318,'moulding',7)
+    e.ring('opening',(0,0,.346),(0,0,1),.101,.142,.011,'edge',7)
+    for j in range(4):
+        a=tau*j/4
+        e.pin('socket',(.264*cos(a),.264*sin(a),.106),.043,.01,'char',7)
+        web=e.loft('gusset',[[(.123,y,.102),(.278,y,.102),(.123,y,.309)]
+                   for y in (-.014,.014)],'slate',7)
+        web.data.transform(Matrix.Rotation(a+pi/4,4,'Z'))
+    e.layout(prev,(-.012,-.844,-.06),-.034)
+    return e.done('Peaked hard hat, Bakelite telephone, terminal housing and ribbed flange',[3,4])

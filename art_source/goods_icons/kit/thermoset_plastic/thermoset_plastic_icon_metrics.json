@@ -1,10 +1,10 @@
 {
   "revision": "thermoset_plastic_v2",
-  "objects": 50,
+  "objects": 60,
   "structural_hosts": [
-    "oval"
+    "turned"
   ],
-  "topology": "Hard hat, rotary telephone and moulded flange",
+  "topology": "Peaked hard hat, Bakelite telephone, terminal housing and ribbed flange",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -28,7 +28,8 @@
       {
         "name": "shadowed_faces",
         "labels": [
-          1
+          3,
+          4
         ],
         "thresholds": [
           0.65,
@@ -52,27 +53,27 @@
   "standard": "rebirth_goods_v11",
   "view": "thermoset_plastic",
   "camera_degrees": [
-    67.00000300280972,
+    73.00000316977493,
     0.0,
     0.0
   ],
   "validation": [
-    "bbox world 1.82 x 1.45 x 1.04"
+    "bbox world 1.76 x 2.21 x 1.27"
   ],
   "mesh_checks": {
-    "oval": {
-      "vertices": 840,
-      "faces": 802,
+    "turned": {
+      "vertices": 578,
+      "faces": 640,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 2.04,
+    "span": 1.97,
     "target": [
-      -0.065,
-      -0.014,
-      0.433
+      -0.038,
+      -0.107,
+      0.572
     ]
   }
 }

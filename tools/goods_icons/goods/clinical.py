@@ -22,22 +22,41 @@ def tablet(e,x,y,z,i):
 
 
 def build_bandage():
-    e=MarketGoods('bandage',22,-33)
-    e.pin('roll',(-.132,.063,.527),.446,.728,'paper',1,'Y',56)
-    for j in range(11):
-        e.ring('selvedge',(-.132,-.255+j*.064,.527),(0,1,0),.44,.451,.008,'pearl',1)
-    e.pipe('gauze',[(-.132+.0037*j*cos(.157*j),-.306,.527+.0037*j*sin(.157*j)) for j in range(120)],.012,'pearl',2)
-    e.loft('tail',[[(x,y,z+d) for y,d in [(-.297,0),(.432,0),(.432,.043),(-.297,.043)]] for x,z in [(-.152,.081),(.284,.068),(.489,.144),(.769,.143),(.928,.069)]],'paper',1)
+    e=MarketGoods('bandage',21)
+    supply_paint(e,'gauze','ba9b7a','e7d1b1','ffefd2')
+    supply_paint(e,'adhesive','ad672e','d78e41','eba954')
+    supply_paint(e,'pad','c69c69','f0c89a','ffe2b5')
+    prev=set(e.k.col.objects)
+    e.pin('roll',(0,.03,.553),.445,.753,'gauze',1,'Y',96)
+    e.pin('cut end',(0,-.351,.553),.439,.019,'paper',2,'Y',96)
+    # Lay the loose end tangent to the last turn, then wind a continuous
+    # seam back into the central curl.
+    e.pipe('spiral',[(.00176*j*cos(j*.091),-.367,.553+.00176*j*sin(j*.091))
+                       for j in range(237)],.011,'navy',2)
+    e.loft('tail',[[(x,y,z+d) for y,d in [(-.341,0),(.401,0),(.401,.043),(-.341,.043)]]
+                   for x,z in [(.039,.11),(.368,.103),(.598,.164),(.744,.151),(.959,.091)]],'gauze',1)
+    for i in range(3):
+        a=.13+i*.103
+        e.rod((.448*cos(a),.255,.553+.448*sin(a)),(.448*cos(a),.391,.553+.448*sin(a)),.006,'husk',1)
+        x=.84+.033*i
+        e.rod((x,.211,.41-.278*x),(x,.356,.41-.278*x),.006,'husk',1)
+    for y in (.301,.35):
+        e.pipe('selvedge',[(.449*cos(k*.033),y,.553+.449*sin(k*.033))
+                            for k in range(1,14)],.005,'husk',1)
+        e.rod((.8,y,.188),(.945,y,.147),.005,'husk',1)
+    e.layout(prev,(-.102,.089,.188),-.667)
     for j in range(2):
-        x=-.447+j*.48
-        y=-.556-.166*j
-        e.block('plaster',(x,y,.103),(.795,.164,.202),'husk',3+j,.08)
-        e.block('pad',(x,y-.081,.103),(.269,.021,.142),'paper',5+j,.009)
-        for s in [-1,1]:
-            for k in range(3):
-                for h in (-.036,.036):
-                    e.pin('perforation',(x+s*(.18+.061*k),y-.083,.103+h),.012,.008,'umber',3+j,'Y')
-    return e.done('Rolled gauze with two adhesive plasters')
+        prev=set(e.k.col.objects)
+        e.loft('adhesive strip',[[(side*.287+.176*cos(a),d,.171*sin(a))
+                for side in (1,-1) for a in [tau*k/48+(0 if side==1 else pi) for k in range(-12,13)]]
+                for d in (-.046,.046)],'adhesive',3+j)
+        e.block('absorbent pad',(0,-.043,0),(.382,.037,.226),'pad',5+j,.018)
+        e.pipe('rolled edge',[(-.281+.136*cos(k*.11),-.051,.131*sin(k*.11))
+                for k in range(14,28)],.008,'paper',3+j)
+        for ob in set(e.k.col.objects)-prev:
+            ob.data.transform(Matrix.Translation((-.35+j*.309,-.619-j*.293,.189-j*.053)) @
+                Matrix.Rotation(-.361+j*.167,4,'Y') @ Matrix.Rotation(-.26,4,'X'))
+    return e.done('Cream gauze with a visible spiral, loose end and paired adhesive plasters',[])
 
 
 def build_antibiotics():
@@ -54,43 +73,121 @@ def build_antibiotics():
 
 
 def build_antibacterials():
-    e=MarketGoods('antibacterials',17)
-    vial(e,-.331,.209,.225,1,'golden')
-    e.rod((-.11,-.307,.269),(.76,-.106,1.076),.062,'pearl',6)
-    e.oval((-.28,-.438,.217),(.182,.099,.354),'paper',6,.801)
-    e.oval((-.304,-.524,.195),(.137,.027,.249),'golden',7,.801)
-    return e.done('Yellow medicine in a vial and dosing spoon')
+    e=MarketGoods('antibacterials',10)
+    medicine_bottle(e,-.309,.15,.224,.997)
+    supply_paint(e,'birch','ca9256','ebbc82','ffe7bc')
+    supply_paint(e,'dose','e9ba57','f6d681','fff0b3')
+    # One continuous handle, throat and bowl with a rounded tip.
+    prev=set(e.k.col.objects)
+    def section(z,w,d,y):
+        return [(w*cos(a),y+d*sin(a),z) for a in (tau*i/48 for i in range(48))]
+    e.soft_loft('measuring spoon',[section(*q) for q in [
+        (-.345,.037,.019,0),(-.313,.117,.044,.005),(-.211,.176,.064,.009),
+        (-.063,.191,.074,.026),(.088,.159,.069,.016),(.207,.085,.04,.003),
+        (.306,.061,.036,0),(.515,.057,.036,0),(1.578,.076,.046,0),
+        (1.629,.064,.04,0),(1.662,.024,.022,0)]],'birch',6)
+    e.oval((0,-.051,-.052),(.157,.037,.253),'dose',6)
+    e.oval((-.077,-.081,-.097),(.035,.011,.117),'milkwhite',6)
+    e.layout(prev,(-.415,-.307,-.172),.811,'Y')
+    return e.done('Glass vial of pale yellow solution and a rounded measuring spoon',[])
+
+
+def medicine_bottle(e,x,y,r,h,dark=False):
+    # Shared glass profile. Carry the highlight through the fill and roll
+    # the thick glass base under a slightly recessed meniscus.
+    supply_paint(e,'clear glass','8399b0','b2c6d9','e1ecf5')
+    supply_paint(e,'tincture','611407','942000','cd4111')
+    supply_paint(e,'solution','c7a750','e1c361','ffdf86')
+    supply_paint(e,'liquid rim','ed9208' if dark else 'f3ad19')
+    supply_paint(e,'liquid face','a32902' if dark else 'fff2aa')
+    supply_paint(e,'closure','425775','627f9f','9abad8')
+    supply_paint(e,'reflection','ff8150' if dark else 'fff5b5')
+    def turn(rows,tone,label):
+        return e.spin((x,y),[(w*r,h*z) for w,z in rows],tone,label)
+    turn([(0,0),(.81,0),(.963,.022),(1,.071),(1,.554),(.99,.577),(.94,.61),(.87,.627),
+          (.607,.667),(.571,.688),(.555,.765),(.683,.789),(.692,.821),(0,.831)],'clear glass',1)
+    # Palette bands follow the curved wall. Arc the fill line on the
+    # surface so that the near and far lips remain visible at icon size.
+    for a,b,t,offset in [(-1.12,1.12,'tincture' if dark else 'solution',1.004),
+                         (-.849,-.604,'reflection',1.012)]:
+        def point(u,d,top):
+            z=.489-.033*cos(1.4*u) if top else .066+.023*abs(u)**4
+            return (x+r*d*sin(u),y-r*d*cos(u),h*z)
+        e.loft('liquid window',[[point(a+(b-a)*j/48,d,top)
+                for d,top in [(offset,False),(offset,True),(.97,True),(.97,False)]]
+                for j in range(49)],t,1)
+    for w,d,t in [(.903,1.016,'liquid rim'),(.859,1.03,'liquid face')]:
+        e.oval((x,y-r*d,h*.488),(r*w,r*.045,h*(.039 if d<1.02 else .031)),t,1)
+    turn([(0,.795),(.689,.795),(.794,.818),(.795,.941),(.745,.976),(.619,.999),(0,1)],'closure',3)
+    e.ring('stopper lip',(x,y,h*.817),(0,0,1),.77*r,.798*r,.023*h,'navy',3)
+    e.pipe('glass glint',[(x-.603*r,y-.813*r,h*.521),(x-.603*r,y-.817*r,h*.584),
+             (x-.312*r,y-.494*r,h*.679),(x-.312*r,y-.49*r,h*.752)],r*.066,'milkwhite',1)
 
 
 def build_iodine():
-    e=MarketGoods('iodine',18)
-    vial(e,-.236,.179,.367,1.386,'umber')
-    supply_paint(e,'crystal','292139','54516d','9a8eba')
-    for i in range(7):
-        x=.293+.306*sin(i*2.4)
-        y=-.368+.147*cos(i*2.4)
-        e.loft('crystal',[[(x+w*cos(tau*j/5)+h*.456,y+.724*w*sin(tau*j/5),h+.062*(i%3)) for j in range(5)] for w,h in [(.119,0),(.236,.103),(.072,.232)]],'crystal',6+i)
-    return e.done('Violet iodine crystals and a bottle of tincture',[2,6,8])
+    e=MarketGoods('iodine',10)
+    medicine_bottle(e,-.299,.127,.338,1.322,True)
+    supply_paint(e,'crystal','27233a','524866','84799c')
+    supply_paint(e,'cleavage','4c4159','9384aa','c1b4d6')
+    for i,(x,y,z,w,d,h) in enumerate([(.187,-.415,.014,.24,.165,.144),
+                (-.146,-.49,0,.213,.147,.174),(.524,-.302,.046,.264,.192,.262),
+                (.079,-.248,.07,.253,.155,.228),(.093,-.632,.003,.157,.108,.111),
+                (.209,-.468,.154,.338,.181,.348)]):
+        ob=e.loft('cleaved crystal',[[(x+w*(cos(a)*r+.52*t),y+d*sin(a)*r,z+h*(t+.145*cos(a)*r))
+                for a in (tau*j/7+.16*i for j in range(7))] for r,t in
+                [(.76,.118),(1,.32),(.721,.811),(.421,.925)]],'crystal',6+i)
+        ob.data.materials.append(e.mat('cleavage'))
+        for f in ob.data.polygons:
+            if f.index in (12,18,19): f.material_index=1
+    return e.done('Iodine tincture with a stack of violet cleaved crystals',[])
 
 
 def build_painkillers():
-    e=MarketGoods('painkillers',14)
-    arm=stick(e,'arm',[(-.408,0,1.114),(-.546,0,.873),(-.56,0,.551),(-.48,0,.352),(-.343,0,.32),(.039,0,.585),(.27,0,.973),(.359,0,1.098)],
-          [.112,.179,.142,.111,.122,.107,.061,.084],'husk',1,sides=32)
-    sub=arm.modifiers.new('Rounded elbow','SUBSURF')
-    sub.levels=2
-    bpy.context.view_layer.objects.active=arm
-    bpy.ops.object.modifier_apply(modifier=sub.name)
-    for f in arm.data.polygons: f.use_smooth=True
-    e.oval((-.524,-.044,.756),(.163,.137,.234),'husk',1,.34)
-    e.pipe('crease',[(-.408,-.12,.72),(-.48,-.176,.588),(-.51,-.115,.532)],.009,'umber',1)
-    e.oval((.421,-.038,1.094),(.115,.065,.046),'husk',1,.48)
+    e=MarketGoods('painkillers',6)
+    supply_paint(e,'skin','b55929','e58d42','ffb959')
+    supply_paint(e,'pulse red','c81f1c')
+    supply_paint(e,'pressed chalk','c9a97c','e3c99f','fff0cf')
+    def limb(name,path,radii,tone='skin',label=1):
+        mesh=stick(e,name,path,radii,tone,label,sides=32)
+        sub=mesh.modifiers.new('Round contours','SUBSURF')
+        sub.levels=2
+        bpy.context.view_layer.objects.active=mesh
+        bpy.ops.object.modifier_apply(modifier=sub.name)
+        for f in mesh.data.polygons: f.use_smooth=True
+    limb('bent arm',[(-.438,0,1.236),(-.485,0,1.2),(-.577,0,.983),(-.551,0,.754),
+        (-.562,0,.485),(-.471,0,.321),(-.412,0,.312),(-.221,0,.473),
+        (.005,0,.699),(.158,0,.928),(.259,0,1.143),(.326,0,1.244)],
+        [.041,.153,.193,.144,.119,.125,.136,.192,.139,.086,.073,.083])
+    e.oval((-.482,-.024,.774),(.129,.143,.213),'skin',1,.354)
+    e.pipe('elbow crease',[(-.412,-.139,.683),(-.448,-.181,.604),(-.47,-.159,.542)],.007,'umber',1)
+    limb('palm',[(.196,0,1.014),(.258,-.025,1.169),(.344,-.034,1.229),(.396,-.026,1.278)],
+            [.056,.084,.097,.065])
     for j in range(4):
-        e.pipe('finger',[(.305,0,1.079),(.45,-.021*j,1.229-.06*j),(.561,-.024*j,1.211-.061*j),(.593,-.021*j,1.166-.059*j)],.026,'husk',1)
+        z=1.333-j*.054
+        x=.469+.026*sin(j*1.4)
+        limb('finger',[(.30,-.028*j,z-.067),(.39,-.036*j,z), (x,-.038*j,z+.059),
+            (x+.092,-.038*j,z+.037),(x+.148,-.036*j,z-.031-j*.011),
+            (x+.154,-.036*j,z-.037-j*.011)],[.041,.042,.037,.034,.031,.011])
     for j in range(3):
-        e.pipe('pulse',[(-.763-.067*j+.049*cos(k*.31),0,.383+(k-10)*(.012+j*.005)) for k in range(21)],.015,'scarlet',2)
-        tablet(e,.177+.256*cos(2.094*j),-.298+.243*sin(2.094*j),.068,3+j)
-    return e.done('Pain pulses at a flexed elbow above scored tablets')
+        r=.076+.079*j
+        angles=[k*.081 for k in range(-11,12)]
+        stick(e,'pain arc',[(-.723-r*cos(a),0,.762+r*1.28*sin(a)) for a in angles],
+              [.004+.014*cos(a*1.73) for a in angles],'pulse red',2)
+    # Tip the medication toward the reader, exposing the two score lines.
+    for j,(x,y,z) in enumerate([(-.107,-.251,.182),(.425,-.312,.228),(.182,-.684,.032)]):
+        prev=set(e.k.col.objects)
+        if j:
+            e.spin((0,0),[(0,-.068),(.194,-.068),(.213,-.06),(.218,-.047),
+                   (.218,.045),(.208,.067),(.188,.073),(0,.073)],'pressed chalk',3+j)
+            e.rod((-.162,-.117,.074),(.162,.117,.074),.009,'pearl',3+j)
+        else:
+            e.loft('oblong caplet',[[(side*.171+.112*cos(a),.111*sin(a),h)
+                  for side in (1,-1) for a in [tau*k/48+(0 if side==1 else pi) for k in range(-12,13)]]
+                  for h in (-.069,.069)],'pressed chalk',3)
+        for ob in set(e.k.col.objects)-prev:
+            ob.data.transform(Matrix.Translation((x,y,z)) @ Matrix.Rotation(.523,4,'X') @
+                              Matrix.Rotation(0 if j else .59,4,'Z'))
+    return e.done('Flexed elbow with three red pain arcs, an oblong caplet and two scored tablets',[])
 
 
 def syringe(e,p,q):

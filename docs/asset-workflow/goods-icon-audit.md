@@ -77,6 +77,26 @@ The [outerwear](../../tools/goods_icons/goods/garments.py) and [everyday clothin
 
 The everyday trousers and canvas shoes keep the narrow composition of the reference. This leaves 11.5 px of space on each side at 60 px, outside the usual two-pixel margin. The five sets retain their labelled ground crates, pickup crates and lorry containers. These were checked in Godot at quarter, half, three-quarter and full loads.
 
+## Follow-up list
+
+Work in groups of five. Compare each revision against its saved illustration at full size and 60 px, then check the ground and freight views. Keep existing vehicle models where specified.
+
+| Group | Requested revisions |
+|---|---|
+| 1 · installed | Iodine, Painkillers, Antibacterials, Bandage, Thermoset Plastics |
+| 2 | Thermoplastics, Field Supplies, CoMo Catalyst, Fischer–Tropsch Catalyst, Iron Catalyst |
+| 3 | Platinum Catalyst, Vanadium Catalyst, Ziegler–Natta Catalyst, Munitions, Optics |
+| 4 | Drill (try one), Industrial Robots, Agri-Forestry Robots, Agricultural Equipment, Military Vehicles |
+| 5 | Pickup Truck (metallic blue icon, keep sprite), Lorry (reuse the playable model), Flying Vehicles (icon and sprite), Ship (side view icon and new sprite), Car (closer to the illustration) |
+| 6 | Motorised Cart (engine, exposed chassis and rear crate from the original G1 model), Wheelbarrow (industrial pattern), Berries (strawberry, raspberry, blueberry), Mushrooms (mockup, two edible mushrooms), Fish (one large river fish) |
+| 7 | Cooked Meat (detail), Hides (softer edges), Iron (match the ingot icon on the ground and in freight), Pig Iron (iron grade), Broken Tools (mockup and icon) |
+
+Group 1 was checked against each reference at 60 px. The bottles now show an amber or pale yellow fill line. The painkillers include an oblong caplet and two scored tablets. The bandage roll faces left with two plasters in front. The thermoset group includes the terminal housing as well as the helmet, phone and flange. All five retain the labelled crates and containers checked in Godot.
+
+The original cart source is `art_source/motorised_cart/motorised_cart_g1.blend` in the `mine-module-pr-series` checkout. The Mushrooms and Broken Tools concepts are awaiting review.
+
+Sponge Iron has no active recipe. Review its place in the catalogue before removing it or migrating existing stock.
+
 ## Blender coverage
 
 The [Blender kit](../../art_source/goods_icons/kit) contains a 2048 px export and icon metrics for all 271 active goods. The [hardware builder](../../tools/goods_icons/goods/hardware.py) uses the [loose models](../../art_source/goods_icons/kit/loose) to compose separate inventory views for Fastener, Frame, Insulator, Moving Parts, Sheet, Tool, Vessel and Wire. The ground models, load layouts and transport rules are unchanged.

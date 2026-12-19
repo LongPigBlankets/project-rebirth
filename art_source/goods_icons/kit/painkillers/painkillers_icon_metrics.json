@@ -1,10 +1,10 @@
 {
   "revision": "painkillers_v2",
-  "objects": 17,
+  "objects": 16,
   "structural_hosts": [
-    "arm"
+    "bent arm"
   ],
-  "topology": "Pain pulses at a flexed elbow above scored tablets",
+  "topology": "Flexed elbow with three red pain arcs, an oblong caplet and two scored tablets",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -27,9 +27,7 @@
     "groups": [
       {
         "name": "shadowed_faces",
-        "labels": [
-          1
-        ],
+        "labels": [],
         "thresholds": [
           0.65,
           0.53,
@@ -52,27 +50,27 @@
   "standard": "rebirth_goods_v11",
   "view": "painkillers",
   "camera_degrees": [
-    75.99999983816295,
+    84.00000233751295,
     0.0,
     0.0
   ],
   "validation": [
-    "bbox world 1.61 x 0.89 x 1.24"
+    "bbox world 1.64 x 1.07 x 1.54"
   ],
   "mesh_checks": {
-    "arm": {
-      "vertices": 3842,
-      "faces": 3840,
+    "bent arm": {
+      "vertices": 5890,
+      "faces": 5888,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.805,
+    "span": 1.832,
     "target": [
-      -0.155,
-      -0.076,
-      0.555
+      -0.157,
+      -0.095,
+      0.736
     ]
   }
 }

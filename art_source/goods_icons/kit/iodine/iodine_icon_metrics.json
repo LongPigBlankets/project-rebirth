@@ -1,10 +1,10 @@
 {
   "revision": "iodine_v2",
-  "objects": 47,
+  "objects": 14,
   "structural_hosts": [
     "turned"
   ],
-  "topology": "Violet iodine crystals and a bottle of tincture",
+  "topology": "Iodine tincture with a stack of violet cleaved crystals",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -27,11 +27,7 @@
     "groups": [
       {
         "name": "shadowed_faces",
-        "labels": [
-          2,
-          6,
-          8
-        ],
+        "labels": [],
         "thresholds": [
           0.65,
           0.53,
@@ -54,27 +50,27 @@
   "standard": "rebirth_goods_v11",
   "view": "iodine",
   "camera_degrees": [
-    72.00000200358254,
+    79.99999767274336,
     0.0,
     0.0
   ],
   "validation": [
-    "bbox world 1.48 x 1.23 x 1.40"
+    "bbox world 1.46 x 1.20 x 1.32"
   ],
   "mesh_checks": {
     "turned": {
-      "vertices": 386,
-      "faces": 448,
+      "vertices": 770,
+      "faces": 832,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.825,
+    "span": 1.648,
     "target": [
-      0.13,
-      0.07,
-      0.675
+      0.091,
+      -0.1,
+      0.651
     ]
   }
 }
