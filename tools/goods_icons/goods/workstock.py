@@ -115,8 +115,87 @@ def stock_bars(good,t):
     return e.done(good.replace('_',' ')+' billets',[1,2,3])
 
 
-def build_iron(): return stock_bars('iron','slate')
-def build_steel(): return stock_bars('steel','rolled')
+def build_iron():
+    if globals().get('RB_CARGO'): return metal_pack('iron','slate')
+    from random import Random
+    rng=Random(17)
+    e=MarketGoods('iron',20,47)
+    for tone,colour in [('skin','423634'),('end','685148'),('crown','776865'),
+                        ('oxide','914829'),('scale','6c3c2c'),('pit','302928'),
+                        ('worn','b38969'),('glint','f1d8bd'),('edge','b77847')]:
+        supply_paint(e,tone,colour)
+    for j,(x,z) in enumerate([(-.236,0),(.236,0),(0,.276)],1):
+        # Sand-cast taper and knocked corners, with a narrow polished shoulder.
+        rings=[]
+        for h,r in [(0,.214),(.016,.228),(.249,.165),(.272,.146)]:
+            l=r+.436
+            rings.append([(x+a,b,z+h) for a,b in [(-r+.022,-l),(r-.022,-l),(r,-l+.022),
+                (r,l-.022),(r-.022,l),(-r+.022,l),(-r,l-.022),(-r,-l+.022)]])
+        bar=e.loft('cast iron',rings,'skin',j)
+        for tone in ['end','crown','edge','worn']:
+            bar.data.materials.append(e.mat(tone))
+        for f in bar.data.polygons:
+            n=f.normal
+            if n.z>.99: f.material_index=2
+            elif n.z>.5: f.material_index=4
+            elif n.z<0 or (abs(n.x)>.5 and abs(n.y)>.5): f.material_index=3
+            elif n.y<-.9: f.material_index=1
+        # Irregular oxidation blooms follow the face taper, concentrated at the foot.
+        def fleck(a,b,w,h,point,colour):
+            outline=[(a+w*cos(i*tau/9)*rng.uniform(.55,1.1),b+h*sin(i*tau/9)*rng.uniform(.5,1.1)) for i in range(9)]
+            e.loft('mill scale',[[point(u,v,d) for u,v in outline] for d in (0,.001)],colour,j)
+        for side in [True,False]:
+            def face(u,v,d):
+                radius=.228-(v-.016)*.063/.233+d
+                return (x+radius,u,z+v) if side else (x+u,-.436-radius,z+v)
+            span=.523 if side else .117
+            for k in range(34 if side else 14):
+                a=rng.uniform(-span,span)
+                b=.041+.173*rng.random()**2
+                tone=rng.choice(['oxide','scale','scale','edge'] if b<.092 else ['pit','scale','end'])
+                fleck(a,b,rng.uniform(.006,.061 if side else .027),rng.uniform(.004,.022),face,tone)
+        for k in range(21):
+            fleck(rng.uniform(-.113,.113),rng.uniform(-.52,.52),rng.uniform(.003,.012),rng.uniform(.009,.044),
+                  lambda u,v,d:(x+u,v,z+.272+d),rng.choice(['end','crown','worn']))
+        for sign in (-1,1):
+            e.rod((x+sign*.219,-.656,z+.02),(x+sign*.155,-.59,z+.25),.007,'edge',j)
+        e.rod((x+.156,-.56,z+.264),(x+.156,.14,z+.264),.005,'glint',j)
+        e.rod((x-.13,-.592,z+.264),(x+.13,-.592,z+.264),.005,'glint',j)
+    result=e.done('Three tapered iron ingots with oxidised cast surfaces',[1,2,3])
+    result['revision']='iron_v3'
+    return result
+
+
+def build_steel():
+    if globals().get('RB_CARGO'): return metal_pack('steel','rolled')
+    e=MarketGoods('steel',17,28)
+    for tone,colour in [('sawn','c8cccd'),('flange','b6babc'),('web','475b70'),
+                        ('lip','334358'),('stripe','ece2cd'),('shade','23364b')]:
+        supply_paint(e,tone,colour)
+    # Continuous rolled sections, with a small radius where each flange meets the web.
+    half=[(-.19,0),(.19,0),(.19,.063),(.057,.063),(.043,.067),(.036,.081),
+          (.036,.273),(.043,.287),(.057,.291),(.19,.291),(.19,.354),(-.19,.354)]
+    profile=half+[(-a,b) for a,b in reversed(half[2:-2])]
+    for j,(x,z) in enumerate([(-.217,0),(.217,0),(0,.36)],1):
+        beam=e.loft('I section',[[(x+a,y,z+h) for a,h in profile] for y in (-.554,.554)],'sawn',j)
+        for tone in ['flange','web','lip','shade']:
+            beam.data.materials.append(e.mat(tone))
+        for f in beam.data.polygons:
+            if abs(f.normal.y)>.9: continue
+            if f.normal.z>.9: f.material_index=1
+            elif f.normal.z<-.1: f.material_index=4
+            elif .08<f.center.z-z<.28: f.material_index=2
+            else: f.material_index=3
+        # Keep each cut profile distinct from the long web, even at menu size.
+        e.loft('cut face',[[(x+a,y,z+h) for a,h in profile] for y in (-.558,-.554)],'sawn',j+3)
+        for h in (.063,.354):
+            e.block('bright edge',(x+.154,0,z+h+.001),(.041,1.105,.002),'stripe',j)
+            e.block('sawn rim',(x,-.559,z+h-.008),(.353,.002,.008),'stripe',j+3)
+    result=e.done('Stack of three rolled steel I-beams with bright sawn ends',[1,2,3,4,5,6])
+    result['revision']='steel_v3'
+    return result
+
+
 def build_pig_iron(): return stock_bars('pig_iron','char')
 
 

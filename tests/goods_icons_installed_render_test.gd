@@ -172,7 +172,7 @@ func check_starting_supplies(w:WorldState) -> void:
 	await capture("starting-carriers")
 
 func check_item(crate:Node3D,good:String) -> void:
-	if good in ["scrap","wood","bottles","blunt_weapons","plastic","leather"]:
+	if good in ["scrap","wood","bottles","melee_weapons","salvaged_plastic","leather"]:
 		# Godot assigns unique names to sibling props in a full truck bed.
 		expect(crate.get_meta("good")==good,"Loose "+good)
 		expect(crate.get_child(0).scene_file_path==Cargo.MODELS[good].resource_path,"Loose model for "+good)
@@ -359,7 +359,7 @@ func check_vehicles(w:WorldState) -> void:
 		sync_cargo()
 
 	# Check every loose model on the same patch of cleared terrain.
-	var goods:=["leather","plastic","broken_glass","wire","scrap","salvaged_plastic","hematite","sulfur","slag","sheet","tool","frame","vessel","moving_parts","fastener","piping","insulator","diesel","diesel@2","solvent","kerosene","bottled_water","milk","wine","beer","vinegar","carbonated_beverage","ultrapure_water","vegetable_oil","bottles","blunt_weapons"]
+	var goods:=["leather","broken_glass","wire","scrap","salvaged_plastic","hematite","sulfur","slag","sheet","tool","frame","vessel","moving_parts","fastener","piping","insulator","diesel","diesel@2","solvent","kerosene","bottled_water","milk","wine","beer","vinegar","carbonated_beverage","ultrapure_water","vegetable_oil","bottles","melee_weapons"]
 	goods.append_array(ELECTRICAL)
 	goods.append_array(MACHINERY)
 	goods.append_array(TEXTILES)

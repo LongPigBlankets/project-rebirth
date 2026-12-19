@@ -1,10 +1,10 @@
 {
-  "revision": "steel_v2",
+  "revision": "steel_v3",
   "objects": 18,
   "structural_hosts": [
-    "billet"
+    "I section"
   ],
-  "topology": "steel billets",
+  "topology": "Stack of three rolled steel I-beams with bright sawn ends",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -30,7 +30,10 @@
         "labels": [
           1,
           2,
-          3
+          3,
+          4,
+          5,
+          6
         ],
         "thresholds": [
           0.65,
@@ -54,27 +57,27 @@
   "standard": "rebirth_goods_v11",
   "view": "steel",
   "camera_degrees": [
-    62.99999833804013,
+    73.00000316977493,
     0.0,
-    33.99999866940647
+    28.000000209988553
   ],
   "validation": [
-    "bbox world 1.21 x 0.83 x 0.53"
+    "bbox world 0.81 x 1.11 x 0.72"
   ],
   "mesh_checks": {
-    "billet": {
-      "vertices": 12,
-      "faces": 10,
+    "I section": {
+      "vertices": 40,
+      "faces": 22,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.641,
+    "span": 1.39,
     "target": [
-      -0.036,
-      0.054,
-      0.16
+      0.104,
+      -0.198,
+      0.409
     ]
   }
 }

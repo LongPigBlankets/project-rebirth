@@ -9,6 +9,16 @@ var refuge_seconds:=0.0
 var refugee_waves:=0
 var last_refugees:=""
 static func rules() -> Dictionary: return Rules.document("combat")
+static func equipment_grades(good: String) -> Array[int]:
+	var levels: Array[int]=[]
+	if good=="armour":
+		for level in rules().armour: levels.append(int(level))
+	elif good in ["melee_weapons","ranged_weapons"]:
+		for row in Definitions.GOOD_GRADES:
+			if row.good_id==good: levels.append(row.level)
+	levels.sort()
+	return levels
+
 static func weapon(s) -> Dictionary:
 	return rules().weapons.get(s.combat.weapon,rules().weapons.unarmed)
 static func armour(s) -> float:
@@ -240,7 +250,7 @@ func watch_tick(world,delta: float) -> void:
 	world.apply_research()
 	DebugLog.write("INFO","watchtower_refugees",{"count":count,"wave":refugee_waves},world.elapsed)
 func ensure_caches(world) -> void:
-	for row in [{"id":"defence_supply_cache","location":[107,-12],"contents":[{"good":"ranged_weapons","qty":5},{"good":"plastic","qty":20},{"good":"fabric","qty":20}]},{"id":"western_fabric_cache","location":[-35,70],"contents":[{"good":"plastic","qty":20},{"good":"fabric","qty":20},{"good":"leather","qty":10}]}]:
+	for row in [{"id":"defence_supply_cache","location":[107,-12],"contents":[{"good":"ranged_weapons","qty":5},{"good":"salvaged_plastic","qty":20},{"good":"fabric","qty":20}]},{"id":"western_fabric_cache","location":[-35,70],"contents":[{"good":"salvaged_plastic","qty":20},{"good":"fabric","qty":20},{"good":"leather","qty":10}]}]:
 		if world.caches.any(func(c): return c.id==row.id): continue
 		# Find nearby walkable land so old saves/hills cannot bury the cache.
 		var preferred:=DataSchema.vector2i_value(row.location); var site:=Vector2i(-999,-999)

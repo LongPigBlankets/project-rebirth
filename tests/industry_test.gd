@@ -72,7 +72,7 @@ func _init() -> void:
 	expect(not w.recipe_unlocked("repair_weapons"),"Weapons require steel milestone")
 	w.record_product("steel",10)
 	w.stock.broken_weapons=1; w.stock.steel=1; w.set_recipe(b,"repair_weapons"); b.progress=28800-1; w._production_tick(b)
-	expect(w.stock.weapons==1 and w.stock.broken_weapons==0 and w.stock.steel==0,"Weapon repair consumes broken weapon and steel")
+	expect(w.stock.melee_weapons==1 and w.stock.broken_weapons==0 and w.stock.steel==0,"Weapon repair consumes broken weapon and steel")
 	_test_modules(); _test_grades_and_cache(); _test_rotations_and_migration(); _test_staffing_feedback()
 	print("INDUSTRY_TESTS: %d checks, %d failures"%[checks,failures]); quit(1 if failures else 0)
 func _test_modules() -> void:

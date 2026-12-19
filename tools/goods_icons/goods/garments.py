@@ -207,7 +207,7 @@ def build_rubber():
                'rubber shine',label)
         for ob in set(e.k.col.objects)-prior:
             ob.data.transform(Matrix.Diagonal((1.23,.978,.839,1)))
-        e.layout(prior,(-1.071+.359*i,.327+.054*i,.253+.067*i),-.543)
+        e.layout(prior,(-1.071+.314*i,.327+.136*i,.253),-.543)
     e.block('raw gum',(.334,.706,.426),(.481,.405,.819),'gum',9,.075)
     for j in range(6):
         e.pipe('pressed ridges',[(.152+.045*k,.573+.048*j+.016*sin(k+j),.822+.012*sin(1.535*k+j)) for k in range(9)],.014,'amber',9)

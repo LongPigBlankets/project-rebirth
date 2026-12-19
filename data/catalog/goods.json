@@ -250,16 +250,7 @@
   },
   {
     "id": "broken_weapons",
-    "name": "Broken Weapons",
-    "category": "count",
-    "tags": [
-      "haulable"
-    ],
-    "transport_class": "palletized"
-  },
-  {
-    "id": "weapons",
-    "name": "Weapons",
+    "name": "Broken Melee Weapons",
     "category": "count",
     "tags": [
       "haulable"
@@ -325,16 +316,6 @@
     ]
   },
   {
-    "id": "blunt_weapons",
-    "name": "Blunt Weapons",
-    "category": "count",
-    "unit": "piece",
-    "tags": [
-      "haulable"
-    ],
-    "transport_class": "palletized"
-  },
-  {
     "id": "ranged_weapons",
     "name": "Ranged Weapons",
     "category": "count",
@@ -357,16 +338,6 @@
   {
     "id": "leather",
     "name": "Leather",
-    "category": "mass",
-    "unit": "kg",
-    "tags": [
-      "haulable"
-    ],
-    "transport_class": "palletized"
-  },
-  {
-    "id": "plastic",
-    "name": "Plastic",
     "category": "mass",
     "unit": "kg",
     "tags": [
@@ -458,7 +429,7 @@
   },
   {"id": "fuel_coal", "name": "Fuel Coal", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "bulk", "tags": ["haulable", "catalogue", "fuel"]},
   {"id": "solid_biofuel", "name": "Solid Biofuel", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "bulk", "tags": ["haulable", "catalogue", "fuel"]},
-  {"id": "coke", "name": "Coke", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "bulk", "tags": ["haulable", "catalogue", "fuel"]},
+  {"id": "coke", "name": "Petroleum Coke", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "bulk", "tags": ["haulable", "catalogue", "fuel"]},
   {"id": "tar", "name": "Tar", "category": "volume", "unit": "L", "display_unit": "L", "transport_class": "liquid", "tags": ["catalogue", "fuel"]},
   {"id": "coal_gas", "name": "Coal Gas", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "gas", "tags": ["pipe_only", "catalogue", "fuel"]},
   {"id": "ammonia_liquor", "name": "Ammonia Liquor", "category": "volume", "unit": "L", "display_unit": "L", "transport_class": "liquid", "tags": ["catalogue", "fuel"]},
@@ -570,12 +541,12 @@
   {"id": "lighting", "name": "Lighting", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "palletized", "tags": ["haulable", "catalogue", "equipment"]},
   {"id": "hydraulic_equipment", "name": "Hydraulic Equipment", "weight": 10, "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "oversize", "tags": ["catalogue", "equipment"]},
   {"id": "battery", "name": "Battery", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "palletized", "tags": ["haulable", "catalogue", "equipment"]},
-  {"id": "agricultural_equipment", "name": "Agricultural Equipment", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "oversize", "tags": ["vehicle", "catalogue", "vehicle"]},
-  {"id": "truck", "name": "Truck", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "oversize", "tags": ["vehicle", "catalogue", "vehicle"]},
+  {"id": "agricultural_equipment", "name": "Agricultural Equipment", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "oversize", "tags": ["vehicle", "catalogue"]},
+  {"id": "truck", "name": "Lorry", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "oversize", "tags": ["vehicle", "catalogue"]},
   {"id": "car", "name": "Car", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "oversize", "tags": ["vehicle", "catalogue"]},
-  {"id": "locomotive", "name": "Locomotive", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "oversize", "tags": ["vehicle", "catalogue", "vehicle"]},
-  {"id": "ship", "name": "Ship", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "oversize", "tags": ["vehicle", "catalogue", "vehicle"]},
-  {"id": "construction_equipment", "name": "Construction Equipment", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "oversize", "tags": ["vehicle", "catalogue", "vehicle"]},
+  {"id": "locomotive", "name": "Locomotive", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "oversize", "tags": ["vehicle", "catalogue"]},
+  {"id": "ship", "name": "Ship", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "oversize", "tags": ["vehicle", "catalogue"]},
+  {"id": "construction_equipment", "name": "Construction Equipment", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "oversize", "tags": ["vehicle", "catalogue"]},
   {"id": "durable_alloy", "name": "Durable Alloy", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "alloy"]},
   {"id": "conductive_alloy", "name": "Conductive Alloy", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "alloy"]},
   {"id": "magnetic_core", "name": "Magnetic Core", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "alloy"]},

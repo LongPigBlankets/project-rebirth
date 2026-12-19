@@ -130,6 +130,10 @@ func reachability(recipes:Dictionary) -> void:
 	end_products.sort()
 	print("CATALOG_INFO: %d/%d selectable recipes can run; produced but not consumed by any recipe: %s"%[ran.size(),recipes.size(),", ".join(end_products)])
 func _init() -> void:
+	for retired in ["blunt_weapons","weapons","plastic"]:
+		expect(not Definitions.GOODS.has(retired),"Retired goods stay out of the catalogue "+retired)
+	expect(Definitions.GOODS.truck.name=="Lorry" and grade_count("truck")==1 and grade_count("pickup_truck")==2,"Distinct vehicle ladders")
+	expect(Definitions.GOODS.coke.name=="Petroleum Coke" and Definitions.grade_name("coke",1)!="Charcoal","Petroleum coke is distinct from charcoal")
 	var recipes:=selectable_recipes()
 	references(recipes)
 	reachability(recipes)

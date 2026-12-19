@@ -19,13 +19,14 @@ func enemy(w,p: Vector3) -> SettlerData:
 func arrive(s) -> void: s.position=Definitions.tile_center(s.need_target); s.path.clear()
 func _init() -> void:
 	var w:=world(); var s:=person(w); var e:=enemy(w,s.position+Vector3.RIGHT)
+	expect(w.Combat.equipment_grades("melee_weapons")==[1,2,3] and w.Combat.equipment_grades("ranged_weapons")==[1,2,3,4,5],"Armoury offers all weapon grades")
 	expect(s.combat.hp==100 and e.combat.hp==100,"Separate 100 combat HP defaults")
 	w.combat.plan(w); w.combat.step(w,2)
 	expect(s.combat.hp==99 and e.combat.hp==99,"Both unarmed combatants hit simultaneously")
 	for i in range(29): w.combat.plan(w); w.combat.step(w,2)
 	expect(e.combat.hp==99,"Cooldown prevents early second attack")
 	w.combat.plan(w); w.combat.step(w,2); expect(e.combat.hp==98,"One attack per minute")
-	s.combat.weapon="blunt_weapons"; s.skills.weaponry=1; e.combat.armour_grade=1
+	s.combat.weapon="melee_weapons"; s.skills.weaponry=1; e.combat.armour_grade=1
 	expect(is_equal_approx(w.combat.damage(s,e),5.1),"Weaponry doubles damage then Armour G1 reduces 15%")
 	e.combat.armour_grade=2; expect(is_equal_approx(w.combat.damage(s,e),4.2),"Armour G2 reduces 30%")
 	s.combat.weapon="ranged_weapons"; s.skills.clear(); e.position=s.position+Vector3(20,0,0)
@@ -34,8 +35,8 @@ func _init() -> void:
 	s.combat.hp=0; e.combat.hp=0; w.combat.remove_dead(w)
 	expect(w.settlers.is_empty() and w.combat.enemies.is_empty(),"Dead units removed from simulation")
 	# Production: all tool grades accepted, exact output grades, cache-only materials.
-	for recipe_id in ["blunt_from_tools","blunt_from_scrap","blunt_steel","tan_leather","armour_scrap","armour_steel"]:
-		for input_grade in ([1,2,3] if recipe_id=="blunt_from_tools" else [1]):
+	for recipe_id in ["melee_from_tools","melee_from_scrap","melee_steel","tan_leather","armour_scrap","armour_steel"]:
+		for input_grade in ([1,2,3] if recipe_id=="melee_from_tools" else [1]):
 			w=world(); var recipe: Dictionary=Definitions.RECIPES[recipe_id]
 			var b:=w.place_building(recipe.building_type,Vector2i(20,20),0, true); s=staff(w,b)
 			for token in w.stock: w.stock[token]=0
@@ -44,7 +45,7 @@ func _init() -> void:
 			b.progress=recipe.duration-1; w._production_tick(b)
 			for entry in recipe.produces: expect(w.Inventory.quantity(w.stock,entry.good,entry.grade,entry.grade)==entry.qty,"Recipe output "+recipe_id)
 	for id in Definitions.RECIPES:
-		for output in Definitions.RECIPES[id].produces: expect(output.good not in ["plastic","fabric","ranged_weapons"],"Cache-only goods have no manufacture recipe")
+		for output in Definitions.RECIPES[id].produces: expect(output.good not in ["salvaged_plastic","fabric","ranged_weapons"],"Cache-only goods have no manufacture recipe")
 	# Two latrine visitors, 30 minutes, one waste, once/day, local bounded storage.
 	w=world(); var latrine:=w.place_building("latrine",Vector2i(20,20),0, true); s=person(w); var other:=person(w,Vector2i(31,30))
 	expect(w.support.visit(w,s,latrine,"latrine"),"Reserve latrine")
@@ -71,15 +72,16 @@ func _init() -> void:
 	medic.skills.medical=1; w.support.service(w,s,3600); expect(s.combat.hp==50,"Medical background heals thirty HP/hour")
 	var assistant:=staff(w,clinic); assistant.skills.medical=1
 	w.support.service(w,s,3600); expect(s.combat.hp==87.5,"Second medic contributes 25%")
-	w.support.service(w,s,3600); expect(s.combat.hp==100 and s.need_task=="","Healing caps and returns to prior job")
+	w.support.service(w,s,3600); expect(w.Combat.equipment_grades("melee_weapons")==[1,2,3] and w.Combat.equipment_grades("ranged_weapons")==[1,2,3,4,5],"Armoury offers all weapon grades")
+	expect(s.combat.hp==100 and s.need_task=="","Healing caps and returns to prior job")
 	var extra:=person(w,Vector2i(36,35)); expect(not w.assign(extra,"Work",clinic.id),"Clinic caps at two workers")
 	# Equipment is physically collected at Armoury and survives saves.
 	var armoury:=w.place_building("armoury",Vector2i(40,40),0, true)
-	w.stock.blunt_weapons=1; w.stock.armour=1
-	expect(w.support.request_equipment(w,s,"blunt_weapons",1),"Queue equipment trip")
-	expect(w.stock.blunt_weapons==1 and s.combat.weapon=="","No teleporting equipment before arrival")
+	w.stock.melee_weapons=1; w.stock.armour=1
+	expect(w.support.request_equipment(w,s,"melee_weapons",1),"Queue equipment trip")
+	expect(w.stock.melee_weapons==1 and s.combat.weapon=="","No teleporting equipment before arrival")
 	arrive(s); w.support.service(w,s,1)
-	expect(w.stock.blunt_weapons==0 and s.combat.weapon=="blunt_weapons","Collect weapon once")
+	expect(w.stock.melee_weapons==0 and s.combat.weapon=="melee_weapons","Collect weapon once")
 	expect(w.support.request_equipment(w,s,"armour",1),"Queue armour trip")
 	arrive(s); w.support.service(w,s,1)
 	expect(w.stock.armour==0 and s.combat.armour_grade==1,"Collect armour once")
@@ -90,7 +92,7 @@ func _init() -> void:
 	var restored: SettlerData=null
 	for p in loaded.settlers:
 		if p.id==s.id: restored=p
-	expect(restored.combat.hp==67 and restored.combat.weapon=="blunt_weapons" and restored.combat.armour_grade==1,"Equipment and fighting HP persist")
+	expect(restored.combat.hp==67 and restored.combat.weapon=="melee_weapons" and restored.combat.armour_grade==1,"Equipment and fighting HP persist")
 	# Watchtower requires presence, reveals caches and produces staffed-time arrivals.
 	w=world(); var tower:=w.place_building("watchtower",Vector2i(45,45),0, true); w.place_building("tent",Vector2i(49,49),0, true)
 	s=person(w,Vector2i(49,45)); e=enemy(w,Vector3(200,0,100)); e.combat.seen=false
@@ -128,5 +130,5 @@ func _init() -> void:
 	expect(w.combat.enemies.size()==count_before+10,"Correct enemy population")
 	w=world(); w.create_map()
 	expect(w.settlers[3].skills.medical==1,"Fourth founder has Medical")
-	expect(w.caches.any(func(c): return c.id=="defence_supply_cache"),"New game has ranged/plastic/fabric cache")
+	expect(w.caches.any(func(c): return c.id=="defence_supply_cache"),"New game has ranged/salvaged_plastic/fabric cache")
 	print("COMBAT_SUPPORT_TEST: %d checks, %d failures"%[checks,failures]); quit(1 if failures else 0)

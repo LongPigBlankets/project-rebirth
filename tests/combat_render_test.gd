@@ -33,7 +33,7 @@ func run() -> void:
 	app._select("building",buildings.latrine.id)
 	expect(app.inspector.get_node_or_null("ServiceDetails")!=null,"Latrine local capacity shown")
 	var s: SettlerData=w.settlers[0]
-	w.stock.blunt_weapons=1; w.stock.armour=1; s.combat.hp=65
+	w.stock.melee_weapons=1; w.stock.armour=1; s.combat.hp=65
 	app.simulation.publish(); app._sync_snapshot(); app._select("settler",s.id)
 	expect(app.inspector.find_child("CombatDetails",true,false)!=null and app.inspector.has_node("CombatEquipment"),"Combat HP and equipment controls in settler inspector")
 	expect(app.inspector.find_child("CombatDetails",true,false).text.contains("65.0 / 100"),"Combat HP distinct from health")

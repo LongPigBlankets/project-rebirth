@@ -45,7 +45,7 @@ static func seed_caches(world,seed_value: int) -> void:
 	var rng:=RandomNumberGenerator.new(); rng.seed=seed_value
 	# A starter kiln needs 15 bricks. Six modules need 60 concrete blocks, currently salvage-only.
 	var goods: Array=["brick","brick","concrete_block","concrete_block","concrete_block","concrete_block","concrete_block","concrete_block"]
-	var pool: Array=["wood","brick","iron","glass","berries","plastic","leather","fabric","medicine","bottles","broken_tools","steel"]
+	var pool: Array=["wood","brick","iron","glass","berries","salvaged_plastic","leather","fabric","medicine","bottles","broken_tools","steel"]
 	for i in range(16): goods.append(pool[rng.randi_range(0,pool.size()-1)])
 	var region: Rect2i=world.navigation.region
 	for i in range(goods.size()):

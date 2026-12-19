@@ -84,7 +84,39 @@ func press(kind:String,source:String) -> void:
 	w._production_tick(b)
 	check(b.batches==1 and w.stock.get("lignin")==1,"No second batch without inputs")
 
+func fuel_use(kind:String,recipe:String,output:String,amount:int,water:int=0) -> void:
+	var w:=WorldState.new()
+	w.needs_enabled=false
+	w.research.cheat_unlock_all=true
+	var b:=w.place_building(kind,Vector2i(30,30),0,true)
+	check(b!=null,"Place "+kind)
+	if b==null: return
+	var s:=SettlerData.new()
+	s.id=w.next_id
+	s.position=Definitions.tile_center(Vector2i(36,36))
+	w.settlers.append(s)
+	check(w.assign(s,"Work",b.id),"Staff "+kind)
+	s.path.clear()
+	s.position=Definitions.tile_center(s.work_tile)
+	check(w.set_recipe(b,recipe),"Select "+recipe)
+	w.stock.wood=2
+	w.stock.water=2
+	w.stock["solid_biofuel@2"]=4
+	b.progress=Definitions.RECIPES[recipe].duration-1
+	if kind=="heat_source": w.industry.tick(w)
+	else: w._production_tick(b)
+	var stock:Dictionary=b.inventory_buffers if output in ["heat","steam"] else w.stock
+	check(b.batches==1 and stock.get(output)==amount,recipe+" output · "+b.status)
+	var slabs:=0 if recipe=="heat_wood" else 4 if kind=="advanced_workshop" else 1
+	check(w.stock["solid_biofuel@2"]==4-slabs and w.stock.wood==(0 if slabs==0 else 2) and w.stock.water==2-water,recipe+" input balance")
+
 func _init() -> void:
+	fuel_use("heat_source","heat_wood","heat",1)
+	fuel_use("heat_source","heat_biofuel","heat",1)
+	fuel_use("boiler","boiler_biofuel","hot_water",2,2)
+	fuel_use("boiler","boiler_steam_biofuel","steam",2,2)
+	fuel_use("advanced_workshop","biofuel_ethanol","ethanol",1,2)
+	fuel_use("advanced_workshop","biofuel_methanol","methanol",1)
 	harvest()
 	for kind in ["workshop","advanced_workshop"]:
 		for source in ["agricultural_waste","forestry_waste"]:

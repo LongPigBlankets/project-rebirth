@@ -49,7 +49,6 @@ const STANDALONE := {
 	"military_vehicles": preload("res://assets/goods/props/loose_military_vehicles.glb"),
 }
 const MODELS := {
-	"weapons": preload("res://assets/goods/props/loose_weapons.glb"),
 	"broken_weapons": preload("res://assets/goods/props/loose_broken_weapons.glb"),
 	"ranged_weapons": preload("res://assets/goods/props/loose_ranged_weapons.glb"),
 	"broken_tools": preload("res://assets/goods/props/loose_broken_tools.glb"),
@@ -199,7 +198,6 @@ const MODELS := {
 	"titanium": preload("res://assets/goods/props/titanium_lod0.glb"),
 	"vacuum_residue": preload("res://assets/goods/props/vacuum_residue_lod0.glb"),
 	"zinc": preload("res://assets/goods/props/zinc_lod0.glb"),
-	"blunt_weapons": preload("res://assets/goods/props/loose_blunt_weapons.glb"),
 	"bottles": preload("res://assets/goods/props/loose_bottles.glb"),
 	"scrap": preload("res://assets/goods/props/metal_scrap.glb"),
 	"salvaged_plastic": preload("res://assets/goods/props/loose_plastic.glb"),
@@ -218,7 +216,6 @@ const MODELS := {
 	"milk": preload("res://assets/goods/props/loose_milk.glb"),
 	"moving_parts": preload("res://assets/goods/props/loose_moving_parts.glb"),
 	"piping": preload("res://assets/goods/props/loose_piping.glb"),
-	"plastic": preload("res://assets/goods/props/loose_plastic.glb"),
 	"sheet": preload("res://assets/goods/props/loose_sheet.glb"),
 	"solvent": preload("res://assets/goods/props/loose_solvent.glb"),
 	"sulfur": preload("res://assets/goods/props/loose_sulfur.glb"),

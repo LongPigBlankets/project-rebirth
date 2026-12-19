@@ -1,0 +1,5 @@
+# Ranged Weapons rifle concept
+
+Built-in ImageGen mockup for review. The current in-game icon stays in use pending approval.
+
+One single isolated square Project Rebirth game inventory icon on a fully transparent background. Ranged Weapons represented by ONE classic wood-stocked hunting rifle, full silhouette diagonal from broad warm walnut buttstock at lower left to a short dark barrel pointing upper right. In a restrained WPA screen-printed poster style: thick consistent very dark navy ink contour, flat shapes in warm chestnut, caramel ochre, steel blue-grey, black navy and cream. Strong readable graphic side view with slightly exaggerated thickness for a 60 pixel icon. A few bold light glints on steel, minimal golden woodgrain curves, simple trigger guard, one clean short scope and two dark bands. Subtle fine halftone in the darkest shadows only. The entire rifle is visible with just a small margin at both corners. No people, ammunition, case, badge, backdrop, cast shadow, letters or label. No photorealism, no exploded diagram. Compact and legible.

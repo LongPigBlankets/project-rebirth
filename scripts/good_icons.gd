@@ -142,8 +142,8 @@ static func icon(good: String) -> Texture2D:
 		shape='<path fill="#9caaa6" d="M8 5L13 3H20L25 5L30 12L25 17L23 29H9L7 17L2 12Z"/><path stroke="#546864" stroke-width="2" d="M16 8V27M9 18H23"/>'
 	elif good=="ranged_weapons":
 		shape='<path stroke="#998366" stroke-width="4" fill="none" d="M8 3Q31 16 8 29"/><path stroke="#d0c5ab" stroke-width="1" d="M8 3V29"/><path stroke="#b2c1b9" stroke-width="3" d="M3 16H29"/>'
-	elif good in ["blunt_weapons","weapons","broken_weapons"]:
-		shape='<path stroke="#876347" stroke-width="5" d="M6 28L27 6M6 6L27 28"/><path stroke="%s" stroke-width="7" d="M13 21L27 6M13 13L27 28"/>'%("#a7b8c7" if good=="weapons" else "#98684b")
+	elif good in ["melee_weapons","broken_weapons"]:
+		shape='<path stroke="#876347" stroke-width="5" d="M6 28L27 6M6 6L27 28"/><path stroke="%s" stroke-width="7" d="M13 21L27 6M13 13L27 28"/>'%("#a7b8c7" if good=="melee_weapons" else "#98684b")
 	elif good=="engine":
 		shape='<path fill="#929da5" d="M7 10H24V14H30V27H5V15H7Z"/><path stroke="#3d5056" stroke-width="3" d="M10 18H24M10 23H24"/><path fill="#bec9c7" d="M9 6H14V11H9ZM18 6H23V11H18Z"/>'
 	elif good=="motorised_cart":

@@ -212,12 +212,6 @@
     "value_mult": 1.5
   },
   {
-    "good_id": "weapons",
-    "level": 1,
-    "name": "Repaired",
-    "value_mult": 1
-  },
-  {
     "good_id": "broken_weapons",
     "level": 1,
     "name": "Broken",
@@ -268,20 +262,6 @@
     "icon_modifier": ""
   },
   {
-    "good_id": "blunt_weapons",
-    "level": 1,
-    "name": "G1",
-    "value_mult": 1,
-    "icon_modifier": ""
-  },
-  {
-    "good_id": "blunt_weapons",
-    "level": 2,
-    "name": "G2",
-    "value_mult": 2,
-    "icon_modifier": ""
-  },
-  {
     "good_id": "ranged_weapons",
     "level": 1,
     "name": "Air-pump weapons",
@@ -310,13 +290,6 @@
     "icon_modifier": ""
   },
   {
-    "good_id": "plastic",
-    "level": 1,
-    "name": "G1",
-    "value_mult": 1,
-    "icon_modifier": ""
-  },
-  {
     "good_id": "fabric",
     "level": 1,
     "name": "Coarse homespun",
@@ -339,8 +312,14 @@
   {
     "good_id": "pickup_truck",
     "level": 1,
-    "name": "G1",
+    "name": "Salvaged pickup",
     "value_mult": 1
+  },
+  {
+    "good_id": "pickup_truck",
+    "level": 2,
+    "name": "Reconditioned pickup",
+    "value_mult": 1.5
   },
   {
     "good_id": "iron",
@@ -437,10 +416,10 @@
   {"good_id": "fuel_coal", "level": 3, "name": "Anthracite", "value_mult": 2.3, "icon_modifier": ""},
   {"good_id": "solid_biofuel", "level": 1, "name": "Leaves, straw, grass", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "solid_biofuel", "level": 2, "name": "Agricultural and forestry waste", "value_mult": 1.5, "icon_modifier": ""},
-  {"good_id": "solid_biofuel", "level": 3, "name": "Wood", "value_mult": 2.3, "icon_modifier": ""},
+  {"good_id": "solid_biofuel", "level": 3, "name": "Compressed wood", "value_mult": 2.3, "icon_modifier": ""},
   {"good_id": "solid_biofuel", "level": 4, "name": "Dense lignin matter", "value_mult": 3.5, "icon_modifier": ""},
-  {"good_id": "coke", "level": 1, "name": "Charcoal", "value_mult": 1, "icon_modifier": ""},
-  {"good_id": "coke", "level": 2, "name": "Coal coke", "value_mult": 1.5, "icon_modifier": ""},
+  {"good_id": "coke", "level": 1, "name": "Green petroleum coke", "value_mult": 1, "icon_modifier": ""},
+  {"good_id": "coke", "level": 2, "name": "Calcined petroleum coke", "value_mult": 1.5, "icon_modifier": ""},
   {"good_id": "coke", "level": 3, "name": "Needle coke", "value_mult": 2.3, "icon_modifier": ""},
   {"good_id": "tar", "level": 1, "name": "Crude tar", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "tar", "level": 2, "name": "Road tar", "value_mult": 1.5, "icon_modifier": ""},
@@ -663,11 +642,7 @@
   {"good_id": "agricultural_equipment", "level": 2, "name": "Animal-drawn", "value_mult": 1.5, "icon_modifier": ""},
   {"good_id": "agricultural_equipment", "level": 3, "name": "Tractor and implements", "value_mult": 2.3, "icon_modifier": ""},
   {"good_id": "agricultural_equipment", "level": 4, "name": "Combine and precision", "value_mult": 3.5, "icon_modifier": ""},
-  {"good_id": "truck", "level": 1, "name": "Salvaged truck", "value_mult": 1, "icon_modifier": ""},
-  {"good_id": "truck", "level": 2, "name": "Pickup truck", "value_mult": 1.5, "icon_modifier": ""},
-  {"good_id": "truck", "level": 3, "name": "Large van", "value_mult": 2.3, "icon_modifier": ""},
-  {"good_id": "truck", "level": 4, "name": "Lorry", "value_mult": 3.5, "icon_modifier": ""},
-  {"good_id": "truck", "level": 5, "name": "Articulated or driverless lorry", "value_mult": 5, "icon_modifier": ""},
+  {"good_id": "truck", "level": 1, "name": "Lorry", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "car", "level": 1, "name": "Salvaged car", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "car", "level": 2, "name": "Steam car", "value_mult": 1.5, "icon_modifier": ""},
   {"good_id": "car", "level": 3, "name": "Diesel car", "value_mult": 2.3, "icon_modifier": ""},

@@ -7,8 +7,8 @@ static func person(ui,s) -> void:
 	var gear:=OptionButton.new(); gear.name="CombatEquipment"
 	gear.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	gear.add_item("Unequip weapons and armour"); gear.set_item_metadata(0,{"good":"","grade":1})
-	for good in ["blunt_weapons","ranged_weapons","weapons","armour"]:
-		for grade in range(1,3):
+	for good in ["melee_weapons","ranged_weapons","armour"]:
+		for grade in Combat.equipment_grades(good):
 			var count: float=ui.state.Inventory.quantity(ui.state.stock,good,grade,grade)
 			if count<1: continue
 			gear.add_item("%s G%d · %.0f in Storage"%[Definitions.GOODS[good].name,grade,count]); gear.set_item_metadata(gear.item_count-1,{"good":good,"grade":grade})

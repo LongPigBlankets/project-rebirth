@@ -19,7 +19,7 @@ func cache_signature(w) -> String:
 			rows.append([c.id,tile.x,tile.y,c.contents[0].good,int(c.contents[0].qty),int(c.contents[0].grade),c.discovered])
 	return JSON.stringify(rows)
 func _init() -> void:
-	var exact: Dictionary={"furnace":{"brick":15},"improvised_kitchen":{"brick":15},"kiln":{"brick":15},"workshop":{"brick":5,"wood":10},"tent":{"plastic":5,"leather":5},"latrine":{"wood":5},"pump":{"wood":10,"brick":5,"scrap":5},"armoury":{"brick":5,"iron":5,"wood":5},"watchtower":{"wood":10},"trap":{"wood":5,"scrap":2}}
+	var exact: Dictionary={"furnace":{"brick":15},"improvised_kitchen":{"brick":15},"kiln":{"brick":15},"workshop":{"brick":5,"wood":10},"tent":{"salvaged_plastic":5,"leather":5},"latrine":{"wood":5},"pump":{"wood":10,"brick":5,"scrap":5},"armoury":{"brick":5,"iron":5,"wood":5},"watchtower":{"wood":10},"trap":{"wood":5,"scrap":2}}
 	for id in exact: expect(C.cost(id)==exact[id],"Exact requested cost: "+id)
 	# The original steelworks set shares a bill. Upgraded equipment has its own.
 	var basic_modules := ["heat_source", "carbon_feeder", "process_chamber", "rudimentary_ventilation",
@@ -34,7 +34,7 @@ func _init() -> void:
 			if id in ["ventilation_g2", "ventilation_g3"]: bill = fan_cost
 			var charged: Dictionary = C.cost(id)
 			expect(charged.size() == bill.size() and bill.keys().all(func(g): return charged.get(g, 0) == bill[g]), "Module bill charged in full: " + id)
-		if id!="tent": expect(not C.cost(id).has("plastic") and not C.cost(id).has("leather"),"Only tents cost Plastic/Leather: "+id)
+		if id!="tent": expect(not C.cost(id).has("salvaged_plastic") and not C.cost(id).has("leather"),"Only tents cost Salvaged Plastic/Leather: "+id)
 	for id in ["digsite","storage"]: expect(C.cost(id).keys()==["wood"],"Wood-only: "+id)
 	var w:=clean_world(); var before:=w.next_id
 	expect(w.place_building("kiln",Vector2i(20,20),0)==null,"Unfunded building rejected")
@@ -71,7 +71,7 @@ func _init() -> void:
 	expect(w.placement_error("storage",Vector2i(40,40),0)=="","Enough wood to bootstrap Storage")
 	var carried:=C.available(w)
 	b=w.place_building("tent",Vector2i(40,40),0)
-	expect(b!=null and C.available(w).plastic==carried.plastic-5 and C.available(w).leather==carried.leather-5,"First tent consumes five of each carried material")
+	expect(b!=null and C.available(w).salvaged_plastic==carried.salvaged_plastic-5 and C.available(w).leather==carried.leather-5,"First tent consumes five of each carried material")
 	# Seeded caches remain reproducible, physical, reachable and exactly ten each.
 	var caches: Array=w.caches.filter(func(c): return str(c.id).begins_with("seeded_salvage_"))
 	expect(caches.size()==24,"24 seeded salvage caches")
@@ -98,7 +98,7 @@ func _init() -> void:
 	w.Access.discover(w); var pile_count:=w.ground_goods.size(); w.Access.discover(w)
 	expect(cache.discovered and pile_count>0 and w.ground_goods.size()==pile_count,"Seeded cache reveals physical salvage once")
 	# One tent: six reservations, never a seventh occupant.
-	w=clean_world(); w.stock.plastic=5; w.stock.leather=5; b=w.place_building("tent",Vector2i(20,20),0)
+	w=clean_world(); w.stock.salvaged_plastic=5; w.stock.leather=5; b=w.place_building("tent",Vector2i(20,20),0)
 	b.under_construction=false # Completed shelter fixture; build timing has its own suite.
 	for i in range(7):
 		s=person(w,Vector2i(40+i,40)); w.Needs.interrupt(w,s,"sleep")

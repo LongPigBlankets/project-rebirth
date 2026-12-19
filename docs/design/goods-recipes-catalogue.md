@@ -9,7 +9,7 @@ Consolidates everything defined so far. Grades run G1 upward; higher satisfies l
 ## 1. Carbon & Fuel
 
 ### What burns where (owner, 2026-09-18)
-- **The Burner is the generalist.** It burns any fuel — solid (Fuel Coal, Solid Biofuel, Coke), liquid or gas — and turns it into heat. Every rung keeps the fuels of the rung below (a module ladder never removes a recipe): G1 fires solids on a grate, G2 adds gas and liquid fuels under forced draught.
+- **The Burner is the generalist.** It burns any fuel — solid (Fuel Coal, Solid Biofuel, Petroleum Coke), liquid or gas — and turns it into heat. Every rung keeps the fuels of the rung below (a module ladder never removes a recipe): G1 fires solids on a grate, G2 adds gas and liquid fuels under forced draught.
 - **The turbines are the specialists.** The **Gas Turbine** (G1 Open Cycle, G2 Combined Cycle) burns gas and liquid fuels only and turns them into shaft power far more efficiently than Burner → Boiler → steam. The **Hydrogen Turbine**, later and not in the game yet, does the same for Hydrogen.
 - **District Heating** (a future module) may also burn gas, making heating hot water or steam a little less efficiently than a Boiler fed by a Burner. It buys convenience, not efficiency.
 - Vehicles and the Engine good are outside this: a powertrain draws its own fuel (see Vehicles). Lamps and cooking are settler consumption, not module fuel.
@@ -32,7 +32,7 @@ G1 Lignite (kilns, lime, brick, drying) · G2 Bituminous (boilers, steam) · G3 
 ### Solid Biofuel
 G1 Leaves, straw, grass — open kilns, dryers, digesters. *Barred from boilers: ash slagging*
 G2 Agricultural & forestry waste — bark, sawdust, prunings, husks
-G3 Wood — forges, charcoal feed, wood-gas producers
+G3 Compressed wood — forges, charcoal feed, wood-gas producers
 G4 Dense lignin matter — boiler co-fire, gasifier
 
 **G2 compressed slabs** (in game)
@@ -48,20 +48,32 @@ Forestry Waste into 4 kg of Solid Biofuel G2 and 1 kg of Lignin G1.
 - The final cut of each tree leaves 5 kg of Forestry Waste at the stump.
   Haul ground residues into storage before pressing them.
 
+**Using firewood and biofuel in game**
+
+The Heat Source burns 2 kg of raw Wood or 1 kg of Solid Biofuel for one Heat.
+Boilers use the same fuel quantities for 2 kg of steam or two units of hot water,
+but require G2 or higher when using slabs. Neither route requires a separate
+firewood item. The upgraded Workshop can use a full batch of slabs in either
+of two eight-hour recipes.
+
+| Product | Solid Biofuel | Water | Output |
+|---|---|---|---|
+| Ethanol | 4 kg | 2 units | 1 L |
+| Methanol | 4 kg | 0 | 1 L |
+
 **G4 recipes** (two eras)
 - Torrefaction: Biofuel G2/G3 + Heat → Biofuel G4 · *Retort G1, low heat.* Net energy loss, bought for density
 - Pulping/fermentation residue: byproduct of wood ethanol or pulp
 
-### Coke — reductant and structural carbon
-G1 Charcoal — reduces iron, crushes under load (small furnaces only), case-hardening pack
-G2 Coal coke — blast furnace unlock; carries sulfur unless coal washed
-G3 Needle coke — electrodes, crucible steel; feeds Pure Carbon
+### Petroleum Coke
 
-**Recipes**
-- Charcoal: Biofuel G3 → Coke G1 + Wood tar + Methanol + Acetic acid · *Retort G1, Condenser*
-- Coal coke: Coal G3/G4 → Coke G2 + Coal gas + Tar + Ammonia liquor · *Retort G2, Condenser, Contactor*
-- Beehive (no condenser): Coal G3 → Coke G2 + pollution. Cheap, loses all byproducts
-- Needle coke: Vacuum residue → Coke G3 + Coker naphtha · *Burner G3, Retort G2, Column*
+- G1 Green petroleum coke
+- G2 Calcined petroleum coke
+- G3 Needle coke for electrodes and synthetic graphite
+
+The catalogue retains the ID `coke` for existing inventories. Charcoal is a
+separate wood product. The coking furnace upgrades Metallurgical Coal or
+Charcoal to Metallurgical Coal G2. Petroleum Coke has no production recipe yet.
 
 ### Tar — merged coal tar and petroleum bitumen
 G1 Crude tar — waterproofing, timber dipping, burns badly
@@ -83,9 +95,9 @@ G4 Synthetic graphite — arc electrodes, purity work
 
 **Recipes**
 - Carbon black: Heavy oil or Methane + partial combustion → Pure Carbon G1 · *Burner G2, Particulate filter*
-- Activated carbon: Coke G1 + Steam → Filter Media G2 · *Retort G2* (adjacent good, see §6)
+- Activated carbon: Charcoal + Steam → Filter Media G2 · *Retort G2* (adjacent good, see §6)
 - **Hard carbon**: Biofuel G2/G3 or pitch + pyrolysis 1000–1500 °C under inert gas → Pure Carbon G2 · *Retort G3, Ventilation (inert purge).* Non-graphitising by design — disordered structure is the point. Feedstock decides yield: sugar/lignin/phenolic resin all work
-- **Graphitisation**: Coke G3 + Tar G3 (pitch binder) → baked → Pure Carbon G4 · *Press (extrusion), Retort G3 (bake ~1000 °C), Furnace G3 (Acheson, 2800–3000 °C, weeks).* Enormous electricity. Produces the arc electrodes that the arc furnace itself needs — a genuine loop
+- **Graphitisation**: Petroleum Coke G3 + Tar G3 (pitch binder) → baked → Pure Carbon G4 · *Press (extrusion), Retort G3 (bake ~1000 °C), Furnace G3 (Acheson, 2800–3000 °C, weeks).* Enormous electricity. Produces the arc electrodes that the arc furnace itself needs — a genuine loop
 - Natural graphite: mined, flotation → Pure Carbon G3 · *Crusher, Separator G4*
 
 ### Coal gas — graded by cleaning train, not by source
@@ -150,7 +162,7 @@ Molybdenum, tungsten (hydrogen reduction) · Cobalt (leach + electrowin) · Gold
 Lithium from brine · Rare earths · Tantalum · Platinum group refining
 
 ### Iron — three competing recipes
-- **Blast furnace**: Ore + Coke G2 + Limestone → Pig iron + Slag + CO₂ + Coal gas. Cheap, needs coking coal
+- **Blast furnace**: Ore + Metallurgical Coal G2 + Limestone → Pig iron + Slag + CO₂ + Coal gas. Cheap, needs coking coal
 - **Electric smelting**: Ore + Pure Carbon G1 + Electricity → Pig iron + CO offgas · *Furnace G2/G3, Carbon source, Injection lance.* No coking coal needed — for hydro valleys
 - **Hydrogen DRI + EAF**: Ore + Hydrogen + Heat → Sponge iron + Water vapour, then melt · *Shaft furnace, then Furnace G3.* Endothermic, so hungrier than it looks; consumes electricity twice over
 
@@ -335,7 +347,7 @@ One good, **Rubber**, four grades; as with plastics the named rubbers are exampl
 
 ### Filter Media — consumable with `runs_per_unit`, regenerable
 G1 Clay / fuller's earth — fuel polishing, water clarification, decolourising
-G2 Activated carbon — from Coke G1 or bone char, steam-activated. Organics, drinking water, sugar
+G2 Activated carbon — from Charcoal or bone char, steam-activated. Organics, drinking water, sugar
 G3 Ion exchange resin — demineralised water, boiler feed, metal recovery from leach liquor
 G4 Membrane — ultrapure water, gas separation, semiconductors
 
@@ -592,7 +604,7 @@ The table is its construction cost per grade. Grade means **throughput**, nothin
 ## Vehicles
 
 ### Powertrain as a tag, not a good
-A Truck G4 can be built as ICE, hybrid, electric or hydrogen. These are **separate recipes producing the same good at the same grade**, differing only in a `powertrain` tag set at manufacture.
+The proposed Lorry powertrain options can be built as ICE, hybrid, electric or hydrogen. These are **separate recipes producing the same good at the same grade**, differing only in a `powertrain` tag set at manufacture.
 
 - Goods table stays at one entry per vehicle; stockpiles key on **(good, grade, powertrain)**
 - The tag decides which fuel the vehicle draws in service — and therefore what infrastructure the settlement must run
@@ -615,12 +627,12 @@ G2 Animal-drawn — seed drill, harrow, cart. *+ Moving Parts G1, Wire G1*
 G3 Tractor and implements — *Engine G3, Hydraulic G2, Moving Parts G2, Sheet G2*
 G4 Combine and precision — *Chips, Hydraulic G3, Motor G4, Electrical Components G3*
 
-### Truck
-G1 Salvaged truck — found, derated, unreliable
-G2 Pickup truck
-G3 Large van
-G4 Lorry
-G5 Articulated or driverless lorry — *+ Chips G3, Electrical Components G4*
+### Pickup Truck and Lorry
+
+Pickup Truck has G1 Salvaged pickup and G2 Reconditioned pickup. Lorry has one grade.
+Existing pickup deployments use `pickup_truck` and lorries use `truck`. When an older
+save contains a Truck G2, it becomes a G1 pickup. All other old Truck grades count
+as G1 lorries. Neither change alters a deployed vehicle's load capacity.
 
 ### Car
 G1 Salvaged car · G2 Steam car · G3 Diesel car · G4 Modern car · G5 Driverless car
@@ -1159,6 +1171,9 @@ Three goods, one shared grade structure. They differ in what they are built to d
 Raiders, guards and the palisade already exist in the design; this is what arms them. Most of it converges on three chains the settlement already runs: **Steel + Tool grade** for the weapon, **Explosive + Mineral Salts** for the propellant, and **Conductive Alloy** for the case.
 
 ### Melee Weapons
+
+In game, both improvised and repaired melee weapons use this ladder. Broken Melee Weapons are salvage for the repair recipe. The Armoury offers the grades of Melee Weapons and Ranged Weapons that are in storage.
+
 G1 Salvaged and improvised — found blades, sharpened bar, salvaged tool, spear · *found, or Iron G1*
 G2 Forged — blade, axe, pike · *Steel G2-3, Tool G2, Burner G2*
 G3 Alloy — Durable Alloy edge, Flexible Alloy spine, modern combat knife · *Durable Alloy G2, Tool G4*
@@ -1197,7 +1212,7 @@ G3 Aramid and composite — aramid fabric, UHMWPE, ceramic strike face, spall li
 *Armour is also a vehicle input, not just personal — Military Vehicles G2+ consume it by the tonne.*
 
 ### Military Vehicles
-G1 Technical — salvaged truck with a mounted weapon · *Truck G1-2, Ranged Weapons G3*
+G1 Technical — pickup with a mounted weapon · *Pickup Truck G1-2, Ranged Weapons G3*
 G2 Armoured car — *Armour G2, Engine G3, Frame G2, Moving Parts G2*
 G3 Tank — *Armour G3, Engine G4, Hydraulic G3, Large Munitions G2, Moving Parts G3*
 G4 Modern AFV — composite armour, autoloader, sensors · *+ Chips G3, Optics G3, Electrical Components G4*

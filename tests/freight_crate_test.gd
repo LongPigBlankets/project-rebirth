@@ -25,7 +25,7 @@ func run() -> void:
 		expect(Cargo.load_plan({"scrap":pair[0]},8,60).size()==pair[1],"Quarter load for %d units"%pair[0])
 	var mixed:=Cargo.load_plan({"wood":5,"scrap":5,"scrap@2":10},8,20)
 	expect(mixed.count("wood")==2 and mixed.count("scrap")==6,"Grades share their proportional allocation")
-	expect(Cargo.load_plan({"wood":1,"plastic":2,"medicine":3},8,20)==["medicine","plastic"],"Largest loads take scarce slots")
+	expect(Cargo.load_plan({"wood":1,"salvaged_plastic":2,"medicine":3},8,20)==["medicine","salvaged_plastic"],"Largest loads take scarce slots")
 
 	for good in Cargo.MODELS:
 		expect(Definitions.GOODS.has(good),"Registered good: "+good)
@@ -57,7 +57,7 @@ func run() -> void:
 	check_joinery()
 	check_drop_sides()
 	check_leather()
-	for good in ["wood","bottles","blunt_weapons"]+Cargo.Electrical.GROUND.keys():
+	for good in ["wood","bottles","melee_weapons"]+Cargo.Electrical.GROUND.keys():
 		var ground:=Node3D.new()
 		Cargo.pile(ground,good,21)
 		var positions: Array[Vector3] = []

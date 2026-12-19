@@ -67,10 +67,10 @@ func _init() -> void:
 		var previous:=w.settlers.size(); w.combat.refuge_seconds=259140; w.combat.watch_tick(w,60)
 		expect(w.settlers.size()==previous+count,"Refugee wave size %d"%count)
 	# Equipment replacement conserves goods and unequipping returns both slots.
-	w=world(); b=w.place_building("armoury",Vector2i(20,20),0, true); s=person(w); s.combat.weapon="blunt_weapons"; s.combat.armour_grade=1
-	w.Inventory.add(w.stock,"blunt_weapons",1,2)
-	w.support.request_equipment(w,s,"blunt_weapons",2); s.position=Definitions.tile_center(s.need_target); s.path.clear(); w.support.service(w,s,1)
-	expect(s.combat.weapon_grade==2 and w.Inventory.quantity(w.stock,"blunt_weapons",1,1)==1 and w.Inventory.quantity(w.stock,"blunt_weapons",2,2)==0,"Replacing weapon returns old grade and consumes new grade")
+	w=world(); b=w.place_building("armoury",Vector2i(20,20),0, true); s=person(w); s.combat.weapon="melee_weapons"; s.combat.armour_grade=1
+	w.Inventory.add(w.stock,"melee_weapons",1,2)
+	w.support.request_equipment(w,s,"melee_weapons",2); s.position=Definitions.tile_center(s.need_target); s.path.clear(); w.support.service(w,s,1)
+	expect(s.combat.weapon_grade==2 and w.Inventory.quantity(w.stock,"melee_weapons",1,1)==1 and w.Inventory.quantity(w.stock,"melee_weapons",2,2)==0,"Replacing weapon returns old grade and consumes new grade")
 	w.support.request_equipment(w,s,"",1); s.position=Definitions.tile_center(s.need_target); s.path.clear(); w.support.service(w,s,1)
-	expect(s.combat.weapon=="" and s.combat.armour_grade==0 and w.Inventory.quantity(w.stock,"armour",1,1)==1 and w.Inventory.quantity(w.stock,"blunt_weapons",2,2)==1,"Unequip returns both items")
+	expect(s.combat.weapon=="" and s.combat.armour_grade==0 and w.Inventory.quantity(w.stock,"armour",1,1)==1 and w.Inventory.quantity(w.stock,"melee_weapons",2,2)==1,"Unequip returns both items")
 	print("COMBAT_INTEGRATION_TEST: %d checks, %d failures"%[checks,failures]); quit(1 if failures else 0)

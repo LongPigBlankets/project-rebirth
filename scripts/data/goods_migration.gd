@@ -3,34 +3,48 @@ extends RefCounted
 ## Old saves did not record which food was frozen or which dairy product was stored.
 const Inventory=preload("res://scripts/graded_inventory.gd")
 const GOODS := {
+	"blunt_weapons":"melee_weapons", "weapons":"melee_weapons", "plastic":"salvaged_plastic",
 	"frozen_raw_food":"frozen_meat", "wild_game":"meat", "dairy_products":"cheese",
 	"beeswax":"honey", "car_engine":"engine", "fuels":"diesel", "concrete":"concrete_block",
 	"iron_parts":"iron", "steel_parts":"steel", "basic_tools":"tool", "parts":"moving_parts",
+}
+const RENAMED_RECIPES := {
+	"cook_wild_game":"cook_meat", "blunt_from_tools":"melee_from_tools",
+	"blunt_from_scrap":"melee_from_scrap", "blunt_steel":"melee_steel",
 }
 const REMOVED_RECIPES := [
 	"butcher_wild_game", "iron_parts_g1", "iron_parts_g2", "steel_parts_g1", "steel_parts_g2",
 	"parts_tools_iron_g1", "parts_tools_iron_g2", "parts_tools_steel_g1", "parts_tools_steel_g2",
 ]
 
+static func _replacement(old: String, level: int) -> String:
+	# Only the old second truck grade denoted a pickup. The rest share the lorry entry.
+	if old=="truck" and level>1: return "pickup_truck" if level==2 else "truck"
+	return GOODS.get(old,"")
+
 static func _grade(old: String, level: int) -> int:
 	match old:
 		"fuels": return 2 # Grade 1 is stale diesel.
-		"dairy_products", "frozen_raw_food", "wild_game", "beeswax": return 1
+		"truck", "dairy_products", "frozen_raw_food", "wild_game", "beeswax": return 1
 		_: return level
 
 static func _inventory(items: Dictionary, graded: bool = true) -> void:
 	for token in items.keys():
 		var old:=Inventory.good(str(token))
-		if not GOODS.has(old): continue
+		var level:=Inventory.grade(str(token))
+		var good:=_replacement(old,level)
+		if good.is_empty(): continue
 		var amount:=maxf(0,DataSchema.number(items[token]))
 		items.erase(token)
-		Inventory.add(items,GOODS[old],amount,_grade(old,Inventory.grade(str(token))) if graded else 1)
+		Inventory.add(items,good,amount,_grade(old,level) if graded else 1)
 
 static func _record(item: Dictionary, grade_key: String = "grade") -> void:
 	var old:=str(item.get("good",""))
-	if not GOODS.has(old): return
-	item.good=GOODS[old]
-	item[grade_key]=_grade(old,int(DataSchema.number(item.get(grade_key),1)))
+	var level:=int(DataSchema.number(item.get(grade_key),1))
+	var good:=_replacement(old,level)
+	if good.is_empty(): return
+	item.good=good
+	item[grade_key]=_grade(old,level)
 
 static func apply(data: Dictionary) -> void:
 	var stock:=DataSchema.dictionary(data.get("stock"))
@@ -50,8 +64,8 @@ static func apply(data: Dictionary) -> void:
 	for entry in DataSchema.array(data.get("buildings")):
 		var building:=DataSchema.dictionary(entry)
 		_inventory(DataSchema.dictionary(building.get("inventory_buffers")))
-		if building.get("current_recipe")=="cook_wild_game":
-			building.current_recipe="cook_meat"
+		if building.get("current_recipe") in RENAMED_RECIPES:
+			building.current_recipe=RENAMED_RECIPES[building.current_recipe]
 		elif building.get("current_recipe") in REMOVED_RECIPES:
 			building.current_recipe=""
 			building.progress=0
@@ -60,12 +74,16 @@ static func apply(data: Dictionary) -> void:
 	for entry in DataSchema.array(data.get("caches")):
 		for item in DataSchema.array(DataSchema.dictionary(entry).get("contents")):
 			_record(DataSchema.dictionary(item))
-	for entry in DataSchema.array(data.get("settlers")):
+	var people:=DataSchema.array(data.get("settlers"))+DataSchema.array(DataSchema.dictionary(data.get("combat")).get("enemies"))
+	for entry in people:
 		var person:=DataSchema.dictionary(entry)
+		var combat:=DataSchema.dictionary(person.get("combat"))
+		if combat.get("weapon") in ["blunt_weapons","weapons"]: combat.weapon="melee_weapons"
+		_record(DataSchema.dictionary(combat.get("equipment_request")))
 		var recipes:=DataSchema.array(person.get("remembered_recipes"))
 		for index in range(recipes.size()-1,-1,-1):
 			if recipes[index] in REMOVED_RECIPES: recipes.remove_at(index)
-			elif recipes[index]=="cook_wild_game": recipes[index]="cook_meat"
+			elif recipes[index] in RENAMED_RECIPES: recipes[index]=RENAMED_RECIPES[recipes[index]]
 		for task in [person,DataSchema.dictionary(person.get("suspended_task"))]:
 			if task.get("job")=="wild_game": task.job="meat"
 		# The replacement engine weighs 20 and cannot be hand-carried.
@@ -86,5 +104,6 @@ static func apply(data: Dictionary) -> void:
 	for event in DataSchema.array(data.get("goods_history")):
 		if not event is Array or event.size()!=4 or not event[1] is String: continue
 		var old:=str(event[1]).get_slice(":",0)
-		if GOODS.has(old):
-			event[1]=GOODS[old]+":"+str(_grade(old,maxi(1,int(str(event[1]).get_slice(":",1)))))
+		var level:=maxi(1,int(str(event[1]).get_slice(":",1)))
+		var good:=_replacement(old,level)
+		if not good.is_empty(): event[1]=good+":"+str(_grade(old,level))

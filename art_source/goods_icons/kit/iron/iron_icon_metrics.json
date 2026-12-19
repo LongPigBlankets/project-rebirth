@@ -1,10 +1,10 @@
 {
-  "revision": "iron_v2",
-  "objects": 18,
+  "revision": "iron_v3",
+  "objects": 222,
   "structural_hosts": [
-    "billet"
+    "cast iron"
   ],
-  "topology": "iron billets",
+  "topology": "Three tapered iron ingots with oxidised cast surfaces",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -54,27 +54,27 @@
   "standard": "rebirth_goods_v11",
   "view": "iron",
   "camera_degrees": [
-    62.99999833804013,
+    69.99999967119774,
     0.0,
-    33.99999866940647
+    47.000000169529294
   ],
   "validation": [
-    "bbox world 1.21 x 0.83 x 0.53"
+    "bbox world 0.93 x 1.33 x 0.55"
   ],
   "mesh_checks": {
-    "billet": {
-      "vertices": 12,
-      "faces": 10,
+    "cast iron": {
+      "vertices": 32,
+      "faces": 26,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.641,
+    "span": 1.774,
     "target": [
-      -0.036,
-      0.054,
-      0.16
+      0.121,
+      -0.12,
+      0.287
     ]
   }
 }

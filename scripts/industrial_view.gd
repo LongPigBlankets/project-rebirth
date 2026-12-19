@@ -142,7 +142,9 @@ static func controls(ui,b) -> void:
 	if b.kind=="process_chamber":
 		ui._hint(ui.inspector,"Iron comes from storage. Heat and Carbon come only from connected module buffers. Either Metallurgical Coal or Charcoal can supply both source modules. Refine Iron G2 at a Basic Furnace.")
 		ui._hint(ui.inspector,"Exhaust leaves through the chamber's built-in open flue. No additional exhaust connection is required; the separate air inlet still needs Ventilation.")
-	if b.kind in ["heat_source","carbon_feeder"]: ui._hint(ui.inspector,"Choose Metallurgical Coal or Charcoal in the recipe dropdown. Output stays inside the building and transfers only through matching module connections. No hauling, pipes or conveyor belts.")
+	if b.kind in ["heat_source","carbon_feeder"]:
+		var fuels:="Burn 2 kg of Wood or 1 kg of Solid Biofuel, Metallurgical Coal or Charcoal per unit of Heat." if b.kind=="heat_source" else "Choose Metallurgical Coal or Charcoal for Carbon."
+		ui._hint(ui.inspector,fuels+" Output transfers only through matching module connections.")
 	if b.kind in ["casting_mould","cooling"]: ui._hint(ui.inspector,"One worker processes the incoming steel grade; a second adds 25% speed. Cooling releases finished steel at its out-port for hauling.")
 	if b.kind=="cooling": ui._hint(ui.inspector,"Spray cooling reserves Water from Storage alongside each batch of Hot Cast Steel; quantities are shown in the recipe row. Deliver pumped Water to Storage first. Without Water the batch waits; paused or unstaffed work stops the spray and pump. The narrow conveyor retains its existing placement footprint for saved compounds.")
 	if b.kind in ["exhaust_tower","exhaust_chimneys"]: ui._hint(ui.inspector,"One south intake connects exclusively to Ventilation at 3.2m height. Its three stacks can vent Smoke, Steam and Other exhausts supplied by that ventilation system. Capacity: 12 nominal duct-load units/hour at full condition. No workers, fuel or electricity. This is an outlet, not a scrubber: pollutants are not removed. Unconnected or excess exhaust vents locally. Future electric ventilation bonuses are separate upgrades.")

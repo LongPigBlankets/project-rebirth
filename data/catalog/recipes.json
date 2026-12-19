@@ -366,8 +366,15 @@
     "remembered": true
   },
   {
-    "id":"boiler_wood", "name":"Heat water · Wood", "building_type":"boiler",
+    "id":"boiler_wood", "name":"Heat water · Firewood", "building_type":"boiler",
     "consumes":[{"good":"water","min_grade":1,"qty":2},{"good":"wood","min_grade":1,"qty":2}],
+    "produces":[{"good":"hot_water","grade":1,"qty":2}],
+    "duration":28800,"knowledge_domain":"mechanical","remembered":true,
+    "labour":[{"role":"labourer","domain":"mechanical","count":1,"min_skill":0}]
+  },
+  {
+    "id":"boiler_biofuel", "name":"Heat water · Solid Biofuel", "building_type":"boiler",
+    "consumes":[{"good":"water","min_grade":1,"qty":2},{"good":"solid_biofuel","min_grade":2,"qty":1}],
     "produces":[{"good":"hot_water","grade":1,"qty":2}],
     "duration":28800,"knowledge_domain":"mechanical","remembered":true,
     "labour":[{"role":"labourer","domain":"mechanical","count":1,"min_skill":0}]
@@ -380,8 +387,15 @@
     "labour":[{"role":"labourer","domain":"mechanical","count":1,"min_skill":0}]
   },
   {
-    "id":"boiler_steam_wood", "name":"Raise steam · Wood", "building_type":"boiler",
+    "id":"boiler_steam_wood", "name":"Raise steam · Firewood", "building_type":"boiler",
     "consumes":[{"good":"water","min_grade":1,"qty":2},{"good":"wood","min_grade":1,"qty":2}],
+    "produces":[{"good":"steam","grade":1,"qty":2}],
+    "duration":28800,"knowledge_domain":"mechanical","remembered":true,
+    "labour":[{"role":"labourer","domain":"mechanical","count":1,"min_skill":0}]
+  },
+  {
+    "id":"boiler_steam_biofuel", "name":"Raise steam · Solid Biofuel", "building_type":"boiler",
+    "consumes":[{"good":"water","min_grade":1,"qty":2},{"good":"solid_biofuel","min_grade":2,"qty":1}],
     "produces":[{"good":"steam","grade":1,"qty":2}],
     "duration":28800,"knowledge_domain":"mechanical","remembered":true,
     "labour":[{"role":"labourer","domain":"mechanical","count":1,"min_skill":0}]
@@ -1482,8 +1496,22 @@
     }
   },
   {
+    "id": "biofuel_ethanol", "name": "Make Ethanol · Solid Biofuel", "building_type": "advanced_workshop",
+    "consumes": [{"good": "solid_biofuel", "qty": 4, "min_grade": 1}, {"good": "water", "qty": 2, "min_grade": 1}],
+    "produces": [{"good": "ethanol", "qty": 1, "grade": 1}],
+    "duration": 28800, "knowledge_domain": "mechanical",
+    "labour": [{"role": "labourer", "domain": "mechanical", "count": 1, "min_skill": 0}]
+  },
+  {
+    "id": "biofuel_methanol", "name": "Make Methanol · Solid Biofuel", "building_type": "advanced_workshop",
+    "consumes": [{"good": "solid_biofuel", "qty": 4, "min_grade": 1}],
+    "produces": [{"good": "methanol", "qty": 1, "grade": 1}],
+    "duration": 28800, "knowledge_domain": "mechanical",
+    "labour": [{"role": "labourer", "domain": "mechanical", "count": 1, "min_skill": 0}]
+  },
+  {
     "id": "repair_weapons",
-    "name": "Repair Weapons G1",
+    "name": "Repair Melee Weapons G1",
     "building_type": "advanced_workshop",
     "consumes": [
       {
@@ -1500,7 +1528,7 @@
     ],
     "produces": [
       {
-        "good": "weapons",
+        "good": "melee_weapons",
         "qty": 1,
         "grade": 1
       }
@@ -1806,6 +1834,20 @@
     "module_process": "cool"
   },
   {
+    "id": "heat_wood", "name": "Generate Heat · Firewood", "building_type": "heat_source",
+    "consumes": [{"good": "wood", "qty": 2, "min_grade": 1}],
+    "produces": [{"good": "heat", "qty": 1, "grade": 1}],
+    "duration": 28800, "knowledge_domain": "metallurgy", "labour": [], "labour_profile": {},
+    "research": "steelmaking", "module_process": "supply"
+  },
+  {
+    "id": "heat_biofuel", "name": "Generate Heat · Solid Biofuel", "building_type": "heat_source",
+    "consumes": [{"good": "solid_biofuel", "qty": 1, "min_grade": 1}],
+    "produces": [{"good": "heat", "qty": 1, "grade": 1}],
+    "duration": 28800, "knowledge_domain": "metallurgy", "labour": [], "labour_profile": {},
+    "research": "steelmaking", "module_process": "supply"
+  },
+  {
     "id": "heat_coal",
     "name": "Generate Heat \u00b7 Metallurgical Coal",
     "building_type": "heat_source",
@@ -1906,8 +1948,8 @@
     "module_process": "supply"
   },
   {
-    "id": "blunt_from_tools",
-    "name": "Blunt Weapons G1 from Tools",
+    "id": "melee_from_tools",
+    "name": "Melee Weapons G1 from Tools",
     "building_type": "workshop",
     "consumes": [
       {
@@ -1918,7 +1960,7 @@
     ],
     "produces": [
       {
-        "good": "blunt_weapons",
+        "good": "melee_weapons",
         "qty": 1,
         "grade": 1
       }
@@ -1935,8 +1977,8 @@
     ]
   },
   {
-    "id": "blunt_from_scrap",
-    "name": "Blunt Weapons G1 from Metal Scrap",
+    "id": "melee_from_scrap",
+    "name": "Melee Weapons G1 from Metal Scrap",
     "building_type": "workshop",
     "consumes": [
       {
@@ -1952,7 +1994,7 @@
     ],
     "produces": [
       {
-        "good": "blunt_weapons",
+        "good": "melee_weapons",
         "qty": 1,
         "grade": 1
       }
@@ -1969,8 +2011,8 @@
     ]
   },
   {
-    "id": "blunt_steel",
-    "name": "Blunt Weapons G2",
+    "id": "melee_steel",
+    "name": "Melee Weapons G2",
     "building_type": "advanced_workshop",
     "consumes": [
       {
@@ -1981,7 +2023,7 @@
     ],
     "produces": [
       {
-        "good": "blunt_weapons",
+        "good": "melee_weapons",
         "qty": 1,
         "grade": 2
       }
@@ -2072,7 +2114,7 @@
         "min_grade": 1
       },
       {
-        "good": "plastic",
+        "good": "salvaged_plastic",
         "qty": 1,
         "min_grade": 1
       },

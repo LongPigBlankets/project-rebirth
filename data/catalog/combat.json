@@ -5,9 +5,8 @@
   "settler_sight": 25,
   "weapons": {
     "unarmed": {"damage": 1, "attacks_per_minute": 1, "range": 0},
-    "blunt_weapons": {"damage": 3, "attacks_per_minute": 1, "range": 0.5},
-    "ranged_weapons": {"damage": 6, "attacks_per_minute": 2, "range": 20},
-    "weapons": {"damage": 3, "attacks_per_minute": 1, "range": 0.5}
+    "melee_weapons": {"damage": 3, "attacks_per_minute": 1, "range": 0.5},
+    "ranged_weapons": {"damage": 6, "attacks_per_minute": 2, "range": 20}
   },
   "armour": {"1": 0.15, "2": 0.30},
   "darkness": {

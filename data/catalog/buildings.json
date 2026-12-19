@@ -1,7 +1,7 @@
 [
   {
     "color": "827d68",
-    "description": "Shelter for 6 sleepers. Costs 5 Plastic + 5 Leather; beds are reserved while settlers approach.",
+    "description": "Shelter for 6 sleepers. Costs 5 Salvaged Plastic + 5 Leather; beds are reserved while settlers approach.",
     "footprint": [
       6,
       4
@@ -10,7 +10,7 @@
     "name": "Communal tent",
     "worker_slots": 0,
     "construction_cost": {
-      "plastic": 5,
+      "salvaged_plastic": 5,
       "leather": 5
     },
     "sleep_capacity": 6,
@@ -62,8 +62,8 @@
       "steel_tools",
       "improved_tools_iron",
       "improved_tools_steel",
-      "blunt_from_tools",
-      "blunt_from_scrap",
+      "melee_from_tools",
+      "melee_from_scrap",
       "tan_leather",
       "armour_scrap"
     ],
@@ -106,10 +106,10 @@
   },
   {
     "allowed_recipes": [
-      "boiler", "boiler_wood", "boiler_steam", "boiler_steam_wood"
+      "boiler", "boiler_wood", "boiler_biofuel", "boiler_steam", "boiler_steam_wood", "boiler_steam_biofuel"
     ],
     "color": "59666e",
-    "description": "Internally fired boiler. Select hot water or Steam; metallurgical coal and wood recipes are available. West entry face: fuel in and raised steam out; south: water in; north: hot water out. Inputs and hot water still use settlement storage. Steam stays in an 8 kg local buffer; steam consumers and automatic pipe transfer are not implemented yet.",
+    "description": "Internally fired boiler. Select hot water or Steam; use 1 kg of Metallurgical Coal or Solid Biofuel G2+, or 2 kg of Wood as firewood. West entry face: fuel in and raised steam out; south: water in; north: hot water out. Inputs and hot water still use settlement storage. Steam stays in an 8 kg local buffer; steam consumers and automatic pipe transfer are not implemented yet.",
     "footprint": [
       3,
       2
@@ -628,7 +628,7 @@
     ],
     "worker_slots": 4,
     "color": "687567",
-    "description": "Unlock: produce 10 Iron G1. Inherits all Rudimentary Workshop recipes; makes Moving Parts and tools from graded metal. Weapon repair unlocks after 10 Steel.",
+    "description": "Unlock: produce 10 Iron G1. Inherits all Rudimentary Workshop recipes; makes Moving Parts and tools from graded metal. Converts Solid Biofuel into Ethanol or Methanol. Weapon repair unlocks after 10 Steel.",
     "allowed_recipes": [
       "workshop",
       "repair_tools",
@@ -646,12 +646,14 @@
       "steel_tools",
       "improved_tools_iron",
       "improved_tools_steel",
+      "biofuel_ethanol",
+      "biofuel_methanol",
       "repair_weapons",
-      "blunt_from_tools",
-      "blunt_from_scrap",
+      "melee_from_tools",
+      "melee_from_scrap",
       "tan_leather",
       "armour_scrap",
-      "blunt_steel",
+      "melee_steel",
       "armour_steel"
     ],
     "inherits": "workshop",
@@ -671,7 +673,7 @@
     ],
     "worker_slots": 2,
     "color": "786253",
-    "description": "Requires one worker; a second adds 25% speed. Convert Metallurgical Coal or Charcoal into Heat. Heat stays inside modules and can only pass through matching heat connections; no hauling, pipes or belts.",
+    "description": "Requires one worker; a second adds 25% speed. For one unit of Heat, burn 2 kg of Wood or 1 kg of Solid Biofuel, Metallurgical Coal or Charcoal. Heat stays inside modules and can only pass through matching heat connections; no hauling, pipes or belts.",
     "module": true,
     "ports": [
       {
@@ -721,7 +723,9 @@
     ],
     "allowed_recipes": [
       "heat_coal",
-      "heat_charcoal"
+      "heat_charcoal",
+      "heat_wood",
+      "heat_biofuel"
     ],
     "research": "steelmaking",
     "storage_capacity": 12,

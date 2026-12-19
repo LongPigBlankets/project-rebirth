@@ -49,7 +49,7 @@ func visit(world,s,b,task: String) -> bool:
 	world.command_move(s,target,false); s.activity="Going to "+b.display_name
 	return true
 func request_equipment(world,s,good: String,grade: int) -> bool:
-	if good not in ["blunt_weapons","ranged_weapons","weapons","armour",""] or grade<1 or grade>3: return false
+	if not good.is_empty() and grade not in world.Combat.equipment_grades(good): return false
 	if not good.is_empty() and world.Inventory.quantity(world.stock,good,grade,grade)<1: return false
 	for b in world.buildings:
 		if Definitions.ARMOURY_HEIGHTS.has(b.kind) and visit(world,s,b,"equip"):
