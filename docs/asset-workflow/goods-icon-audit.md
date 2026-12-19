@@ -88,16 +88,20 @@ Work in groups of five. Compare each revision against its saved illustration at 
 | 3 · installed | Platinum Catalyst, Vanadium Catalyst, Ziegler–Natta Catalyst, Munitions, Optics |
 | 4 · installed | Drill (stepped cone), Industrial Robots, Agri-Forestry Robots, Agricultural Equipment, Military Vehicles |
 | 5 · installed | Pickup Truck (metallic blue icon, playable model retained), Lorry (playable model), Flying Vehicles, Ship (broadside), Car |
-| 6 | Motorised Cart (original G1 model and icon installed), Wheelbarrow (industrial model installed), Berries (three-fruit icon installed), Mushrooms (paired edible mushrooms installed), Fish (one large river fish) |
-| 7 | Cooked Meat (detail), Hides (softer edges), Iron (ingot sprite installed), Pig Iron (merged into G1), Broken Tools (icon and loose model installed) |
+| 6 · installed | Motorised Cart (original G1 model and icon installed), Wheelbarrow (industrial model installed), Berries (three-fruit icon installed), Mushrooms (paired edible mushrooms installed), Fish (single rainbow trout) |
+| 7 · installed | Cooked Meat (two roasted drumsticks), Hides (rounded loose stacks), Iron (ingot sprite installed), Pig Iron (merged into G1), Broken Tools (icon and loose model installed) |
 
 Group 1 was checked against each reference at 60 px. The bottles now show an amber or pale yellow fill line. The painkillers show a bent arm with a tapered wrist, curled fingers and three red pain arcs above a caplet and two scored tablets. The bandage roll faces left with two plasters in front. The Thermoset Plastics icon groups the helmet, rotary phone and terminal housing together. The front flange was removed to let the remaining objects fill the square. All five retain the labelled crates and containers checked in Godot.
 
-The [G1 cart source](../../art_source/motorised_cart/motorised_cart_g1.blend) was recovered from the `mine-module-pr-series` checkout. The cart and lorry use the playable scenes when parked. The motorised cart icon follows the recovered chassis. Four crates fit inside the cargo trunk at full load. The three outstanding revisions are Fish, Cooked Meat and Hides.
+The [G1 cart source](../../art_source/motorised_cart/motorised_cart_g1.blend) was recovered from the `mine-module-pr-series` checkout. The cart and lorry use the playable scenes when parked. The motorised cart icon follows the recovered chassis. Four crates fit inside the cargo trunk at full load.
 
 The [approved concept sheet](../../art_source/goods_icons/ai/mushrooms_and_broken_tools.png) shows Mushrooms on the left and Broken Tools on the right. The [mushroom scene](../../tools/goods_icons/goods/foraging.py) pairs a chestnut cap with a smaller tilted golden cap and visible gills. The [tool scene](../../tools/goods_icons/goods/workstock.py) keeps the snapped claw hammer from the concept and replaces the spanner with a bent flat-head screwdriver with a red grip. The screwdriver runs alongside the handle in the icon. At 60 px the closest wooden splinters are about 8.3 px apart, up from 5.6 px in the crossed layout. Loose cargo keeps the crossed arrangement. All four revisions have 1.5–2 px margins at 60 px.
 
 Pig Iron shares G1 with Cast Iron. The foundry still holds 2,100 kg of G1 iron before salvage. Its freight uses three tapered, weathered ingots on a timber skid. Sponge Iron has no active recipe yet. Keep it as feedstock for the [planned hydrogen reduction route](../design/goods-recipes-catalogue.md#iron--three-competing-recipes).
+
+## Fish, Cooked Meat and Hides
+
+The final three [mockups and Blender revisions](reviews/river-fish-cooked-meat-hides.md) were compared at large size and 60 px. Fish and Cooked Meat use the revised labels on crates and lorry containers. Hides use a flatter version of the layered pelts for loose cargo. All three were checked on the ground and at 25%, 50%, 75% and 100% capacity on both vehicles.
 
 ## Catalyst review
 

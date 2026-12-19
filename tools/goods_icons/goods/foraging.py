@@ -496,16 +496,97 @@ def build_cooked_mushrooms():
 
 
 def build_hides():
-    e=MarketGoods('hides',37,-18)
-    contour=[(-.466,.582),(-.166,.455),(.171,.459),(.491,.578),(.362,.303),(.423,.038),(.344,-.295),(.482,-.539),(.161,-.416),(0,-.539),(-.167,-.431),(-.501,-.573),(-.354,-.294),(-.437,.022),(-.326,.324)]
-    for j in range(3):
-        e.loft('hide',[[(x-.042*j,y+.085*j,.081*j+z+.029*sin(6*x+7*y)) for x,y in contour] for z in [0,.087]],['umber','pearl','husk'][j],j+1)
+    e=MarketGoods('hides',52,29)
+    for name,tones in {
+        'russet':'501b15 94351d bc4e28','sand':'9f5628 db904a ffc87b',
+        'chestnut':'4b1f12 9c4215 bf601d','fur':'bd7033 ffd694 ffe4b6',
+        'crease':'461e16 743113 9e461c','tuft':'cf7429 ffbd69 ffe8b6'
+    }.items():
+        supply_paint(e,name,*tones.split())
+    # Rounded hocks, flared shoulders and uneven scallops on the two flanks.
+    contour=[(-.597,.581),(-.532,.67),(-.422,.674),(-.327,.606),(-.223,.568),
+        (-.08,.56),(.043,.58),(.148,.553),(.302,.571),(.446,.677),(.533,.69),
+        (.606,.616),(.609,.548),(.485,.417),(.45,.294),(.502,.148),(.509,.043),
+        (.464,-.112),(.488,-.259),(.592,-.432),(.614,-.529),(.582,-.601),
+        (.504,-.635),(.366,-.555),(.244,-.505),(.102,-.526),(-.004,-.482),
+        (-.13,-.505),(-.226,-.601),(-.324,-.609),(-.38,-.526),(-.476,-.501),
+        (-.567,-.565),(-.639,-.522),(-.646,-.434),(-.537,-.302),(-.449,-.13),
+        (-.46,.002),(-.514,.163),(-.473,.312),(-.478,.435),(-.568,.51)]
+    def outline(t):
+        i=int(t)
+        u=t-i
+        a,b,c,d=[Vector(contour[k%len(contour)]) for k in range(i-1,i+3)]
+        return b+.5*u*(c-a+u*(2*a-5*b+4*c-d+u*(3*(b-c)+d-a)))
+
+    # All layers follow the same broad folds, with a little independent curl
+    # at the tips. The flatter freight version stays within its bed slot.
+    def relief(x,y):
+        fold=x+.074*sin(6*y+.9)
+        return (.041*cos(17*fold+.36)+.012*sin(17*y+5*x)
+                +.023*sin(8*x-9*y)+.048*math.exp(-((fold-.202)/.065)**2))
+    shift=.045 if e.small else .115
+    rise=.056 if e.small else .091
+    wave=.53 if e.small else 1.04
+    def point(x,y,layer,dh=0):
+        X=x-(.024 if e.small else .105)*layer
+        Y=y+shift*layer
+        z=rise*(layer+1)+wave*relief(X,Y)
+        z+=wave*(x*x+y*y)**2*.048*sin(10*y+7*x+layer)
+        return Vector((X,Y,z+dh))
+
+    n=len(contour)*(2 if e.small else 6)
+    for layer,tone in enumerate(['russet','sand','chestnut']):
+        edge=[]
+        a=(layer-1)*.041+.085
+        for i in range(n):
+            x,y=outline(i*len(contour)/n)
+            edge.append((x*cos(a)-y*sin(a),x*sin(a)+y*cos(a)))
+        steps=([.012,.46,.81] if e.small else [.012]+[j/29 for j in range(1,26)])
+        # Turn the cut edge back under to avoid a square-sided extrusion.
+        levels=[(r,-rise) for r in steps]+[(.973,-rise*.82),(1,-rise*.48),(.985,-rise*.21),(.926,0)]
+        fringe=len(levels)-3
+        levels.extend((r,0) for r in reversed(steps))
+        loops=[]
+        for row,(r,h) in enumerate(levels):
+            ring=[]
+            for i,(x,y) in enumerate(edge):
+                k=r
+                if row==fringe+2:
+                    k+=.029*sin(2.73*i+layer)+.016*cos(i*.13)
+                ring.append(point(x*k,y*k,layer,h))
+            loops.append(ring)
+        hide=e.loft('draped hide',loops,tone,layer+1)
+        e.hosts.append(hide.name)
+        hide.data.materials.append(e.mat('fur'))
+        for f in hide.data.polygons[2:]:
+            f.use_smooth=True
+            row=(f.index-2)//n
+            if row in (fringe,fringe+1): f.material_index=1
+
+    # Pale markings follow the spine, not a regular grid.
+    for j in range(12):
+        x=.066+.092*(-1)**j+.037*sin(7*j)
+        y=-.39+.078*j
+        p=point(x,y,2)
+        r=.023+.005*cos(4*j)
+        if j==6:r=.038
+        tuft=e.oval(p,(r,r*1.34,.015 if e.small else .012),'fur',3,name='fawn spot')
+        normal=(point(x+.01,y,2)-p).cross(point(x,y+.01,2)-p)
+        rotation=Vector((0,0,1)).rotation_difference(normal.normalized())
+        tuft.data.transform(Matrix.Translation(p+Vector((0,0,.004))) @
+                            rotation.to_matrix().to_4x4() @ Matrix.Translation(-p))
     if not e.small:
-        for j in range(3):
-            edge=[(x-.042*j,y+.085*j,.081*j+.08+.029*sin(6*x+7*y)) for x,y in contour]
-            e.pipe('cut edge',edge+edge[:1],.011,'pearl',1+j)
-        for k in range(36):
-            x=.274*sin(9*k)-.07
-            y=.16+.342*cos(7*k)
-            e.oval((x,y,.256+.022*sin(6*x+7*y)),(.016,.029,.009),'pearl',3)
-    return e.done('Raw hides with uneven natural edges',[3])
+        for x,y,tone in [(-.344,.255,'crease'),(-.276,.103,'tuft'),(-.336,-.231,'crease'),
+                         (.298,.316,'tuft'),(.321,.063,'crease'),(.344,-.293,'tuft'),
+                         (.215,-.358,'crease'),(-.37,.428,'tuft'),
+                         (-.16,.288,'crease'),(.271,.237,'tuft'),(-.247,-.318,'tuft')]:
+            for j in range(4):
+                loops=[]
+                for i in range(13):
+                    t=i/12
+                    w=.001+.008*sin(pi*t)
+                    u=x+.022*j+.021*sin(2.7*t+j*.3)
+                    v=y+(.114+.027*sin(7*j))*(t-.46)+.017*sin(j*3)
+                    loops.append([point(u+s*w,v,2,h) for s,h in [(-1,.008),(1,.008),(1,-.012),(-1,-.012)]])
+                e.loft('fur accent',loops,tone,3)
+    return e.done('Stack of three raw hides with curled edges, soft folds and pale markings',[1,2,3])
