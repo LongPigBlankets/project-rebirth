@@ -313,23 +313,110 @@ def build_fish():
 def build_cooked_fish(): return fish_pair('cooked_fish',True)
 
 
-def game_leg(good,cooked):
-    e=MarketGoods(good,28)
+def build_cooked_meat():
+    e=MarketGoods('cooked_meat',79)
+    for name,tones in {
+        'porcelain':'ad7958 e7c799 ffeac6','cobalt':'14244b 213869 284884',
+        'crust':'340d11 641407 951d06',
+        'bone':'a75323 e5a559 ffdb9a','salt':'fff2c6','pepper':'271617','shade':'65403b b07956 c19369',
+        'glaze':'ffe196','sprig':'163626 47702d 90a73b','twig':'603024 bf7734 dca256'
+    }.items():
+        supply_paint(e,name,*tones.split())
+    # A continuous browning pattern follows the curved skin across the scores.
+    colors='340f13 6f1a0a 912407 bd3906 de5505 f77c09 ffaa29 ffd990'
+    steps=[(t,rb_lin(bytes.fromhex(c))) for t,c in zip((.38,.53,.65,.746,.824,.892,.941,1),colors.split())]
+    roast=pw_toon_rgb('caramelised skin',steps)
+    e.materials['roast']=roast
+    nodes,links=roast.node_tree.nodes,roast.node_tree.links
+    ramp=next(n for n in nodes if n.type=='VALTORGB')
+    shading=ramp.inputs['Fac'].links[0].from_socket
+    noise=nodes.new('ShaderNodeTexNoise')
+    noise.inputs['Scale'].default_value=7
+    noise.inputs['Detail'].default_value=5
+    noise.inputs['Roughness'].default_value=.67
+    mix=nodes.new('ShaderNodeMixRGB')
+    mix.inputs[0].default_value=.43
+    links.new(shading,mix.inputs[1])
+    links.new(noise.outputs['Fac'],mix.inputs[2])
+    links.new(mix.outputs[0],ramp.inputs['Fac'])
+    plate=e.spin((0,0),[(0,0),(.71,0),(.746,.017),(.91,.066),(.983,.109),
+          (1,.136),(.987,.15),(.951,.151),(.853,.112),(.731,.078),(0,.078)],'porcelain',1)
+    e.hosts.append(plate.name)
+    e.ring('blue glaze',(0,0,.15),(0,0,1),.937,.959,.008,'cobalt',1)
+    for x,y in [(-.278,.24),(.216,-.207)]:
+        prev=set(e.k.col.objects)
+        e.oval((0,0,0),(.557,.348,.012),'shade',1,name='contact shadow')
+        e.layout(prev,(x,y,.084),.55)
+    # Roast two tapered joints with the bones pointing to opposite corners.
     for j in range(2):
-        prior=set(e.k.col.objects)
-        e.rod((-.549,0,0),(.316,0,0),.067,'paper',j+1)
-        for y in [-.053,.053]:
-            e.oval((-.549,y,0),(.064,.065,.093),'milkwhite',j+1)
-        e.oval((.098,0,0),(.32,.313,.476),'husk' if cooked else 'scarlet',3+j,pi/2,-.381)
-        for k in range(4):
-            x=-.083+.107*k
-            e.pipe('score',[(x+.037*sin(u),-.318*cos(u),.329*sin(u)) for u in [.34,.65,.92,1.26,1.5,1.83]],.012,'umber' if cooked else 'pearl',3+j)
-        e.layout(prior,(.062*j,.134-.435*j,.391-.021*j),.661 if j else pi+.32)
-    if cooked: e.pin('plate',(0,0,.057),.766,.112,'paper',6,n=64)
-    return e.done('Roast joints on a plate' if cooked else 'Fresh bone-in game',[3,4])
-
-
-def build_cooked_meat(): return game_leg('cooked_meat',True)
+        prev=set(e.k.col.objects)
+        tag=2+2*j
+        def bone_ring(x,r):
+            return [(x,r*cos(tau*i/24),.017+r*.83*sin(tau*i/24)) for i in range(24)]
+        e.loft('shank',[bone_ring(x,r) for x,r in [(-.946,.074),(-.905,.123),
+               (-.824,.098),(-.714,.069),(-.534,.068),(-.437,.049)]],'bone',tag+1)
+        for side in (-1,1):
+            e.oval((-.911,side*.062,.031),(.097,.092,.099),'bone',tag+1)
+        cuts=[-.092,.164,.399]
+        def cut_x(x,a):
+            return x+.142*sin(a-.14)-.089
+        def surface(x,a,offset=0):
+            t=min(1,max(0,(x+.576)/1.307))
+            r=.133+.268*(.5-.5*cos(min(1,t/.646)*pi))
+            r*=math.sqrt(max(.001,1-((max(0,t-.682)/.318)**2)))
+            r*=1+.024*sin(6*a+7*x+j)+.014*cos(11*a-6*x)+.019*sin(26*x+2*a)
+            r+=.021*math.exp(-((x+.49)/.034)**2)
+            if .26<a<2.89:
+                for xc in cuts:
+                    r-=.029*math.exp(-((x-cut_x(xc,a))/.025)**2)*sin(a)**2
+            return (x,.029*sin(6*x+j)+(r+offset)*cos(a),(.82*r+offset)*sin(a)-.042*x)
+        sections=[-.59,-.586]+[-.576+1.307*i/134 for i in range(135)]
+        ob=e.loft('scored roast',[[surface(x,i*tau/64) for i in range(64)] for x in sections],'roast',tag+1)
+        e.hosts.append(ob.name)
+        for f in ob.data.polygons[2:]:
+            f.use_smooth=True
+        # Wrap tapered scores, caramelised edges and reflections onto the skin.
+        def stripe(name,fn,tone):
+            loops=[]
+            for k in range(33):
+                t=k/32
+                x,a,w=fn(t)
+                loops.append([surface(x+u*w,a,h) for u,h in
+                              [(-1,.007),(1,.007),(1,-.014),(-1,-.014)]])
+            e.loft(name,loops,tone,tag+1)
+        for i,xc in enumerate(cuts):
+            def score(t):
+                a=.893+1.579*t+.044*i
+                return cut_x(xc,a),a,.002+.026*sin(t*pi)**1.6
+            stripe('caramelised score',score,'crust')
+            def highlight(t):
+                x,a,w=score(.17+.58*t)
+                return x-w-.017,a,.001+.007*sin(pi*t)**2
+            stripe('score glint',highlight,'glaze')
+        for i,(x,a) in enumerate([(-.346,1.942),(.04,1.786),(.305,1.662),(.488,1.825)]):
+            stripe('roast shine',lambda t:(x+.033*sin(t*pi),a-.17+.36*t,.001+.015*sin(pi*t)*(1+.45*cos(27*t))),'glaze')
+        for k in range(39):
+            x=.087+.387*cos(17.3*k+j)
+            a=1.62+.874*sin(4.37*k+.9*j)
+            if any(abs(x-cut_x(xc,a))<.067 for xc in cuts): continue
+            r=.01+.008*sin(1.4*k)**2
+            e.oval(surface(x,a,.008),(r,r*.874,r*.9),'pepper' if k%4 else 'salt',tag+1)
+        pos=(-.161,.33,.403) if j==0 else (.081,-.205,.419)
+        e.layout(prev,pos,pi+.538 if j==0 else .572)
+    # A single small rosemary sprig follows the rim.
+    def stem(t):
+        return (.132+.574*t,-.693+.073*t+.328*t*t,.13+.021*t)
+    e.pipe('stem',[stem(i/16) for i in range(17)],.012,'twig',6)
+    for k in range(6):
+        base=Vector(stem(.116+.146*k))
+        for s in (-1,1):
+            a=.25+.121*k+.554*s
+            d=Vector((cos(a),sin(a),.048))
+            v=Vector((-sin(a),cos(a),0))
+            length=.247-.015*k
+            e.loft('rosemary',[[base+d*length*t+v*u*w+Vector((0,0,z+.024*sin(pi*t))) for u,z in
+                    [(-1,0),(0,.012),(1,0),(0,-.008)]] for t,w in [(0,.003),(.41,.024),(.78,.016),(1,.002)]],'sprig',6)
+    return e.done('Two glazed roast drumsticks on blue-rimmed stoneware with rosemary',[3,5])
 
 
 def build_cheese():
