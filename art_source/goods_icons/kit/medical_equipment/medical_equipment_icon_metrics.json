@@ -1,10 +1,11 @@
 {
-  "revision": "medical_equipment_v2",
-  "objects": 28,
+  "revision": "medical_equipment_v3",
+  "objects": 69,
   "structural_hosts": [
-    "caster"
+    "trolley",
+    "console"
   ],
-  "topology": "ECG trolley on four castors with bright trace and hose",
+  "topology": "Sloped ECG monitor with mask and ribbed hose on a four-caster trolley",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -23,12 +24,15 @@
     "version": 1,
     "dot_radius_fraction": 0.0031,
     "spacing_fraction": 0.013,
-    "strength": 0.44,
+    "strength": 0.21,
     "groups": [
       {
         "name": "shadowed_faces",
         "labels": [
-          4
+          3,
+          4,
+          7,
+          8
         ],
         "thresholds": [
           0.65,
@@ -52,27 +56,33 @@
   "standard": "rebirth_goods_v11",
   "view": "medical_equipment",
   "camera_degrees": [
-    73.99999750577815,
+    83.00000117132056,
     0.0,
-    18.999999959540737
+    25.00000012650595
   ],
   "validation": [
-    "bbox world 0.98 x 0.73 x 1.25"
+    "bbox world 1.29 x 0.73 x 1.28"
   ],
   "mesh_checks": {
-    "caster": {
-      "vertices": 32,
-      "faces": 18,
+    "trolley": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "console": {
+      "vertices": 96,
+      "faces": 98,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.542,
+    "span": 1.528,
     "target": [
-      -0.004,
-      -0.112,
-      0.65
+      -0.126,
+      -0.168,
+      0.654
     ]
   }
 }

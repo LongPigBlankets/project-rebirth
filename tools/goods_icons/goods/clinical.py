@@ -129,42 +129,188 @@ def build_vaccines():
 
 
 def build_iv_fluid():
-    e=MarketGoods('iv_fluid',8)
-    e.block('bag',(0,0,.665),(.572,.219,.594),'ice',1,.104)
-    e.block('fluid',(0,-.036,.541),(.535,.183,.26),'sky',1,.07)
-    e.pipe('shoulder',[(-.254,0,.899),(-.039,0,1.109),(.034,0,1.109),(.254,0,.899)],.042,'ice',1)
-    e.ring('eye',(0,0,1.089),(0,1,0),.042,.082,.074,'slate',2)
-    e.pipe('hook',[(0,0,1.094),(0,0,1.191)]+[(.078*sin(.168*j),0,1.267-.078*cos(.168*j)) for j in range(29)],.019,'slate',3)
-    for j in range(7):
-        e.block('graduation',(-.145,-.136,.474+.059*j),(.113 if j%2==0 else .06,.012,.013),'navy',1)
-    e.rod((.099,-.121,.492),(.099,-.121,.824),.013,'milkwhite',1)
-    e.pin('drip',(0,0,.284),.064,.222,'ice',4)
-    e.pin('coupling',(0,0,.361),.077,.049,'navy',4)
-    e.pin('drip fluid',(0,0,.218),.065,.057,'sky',4)
-    e.pipe('line',[(0,0,.214)]+[(.133-.133*cos(.144*j),0,.121-.128*sin(.144*j)) for j in range(23)],.018,'navy',5)
-    return e.done('Hanging IV bag, drip chamber and return loop')
+    e=MarketGoods('iv_fluid',4)
+    for key,shades in {
+        'seam':'045366 078798 55c6c7','pouch':'668fa8 92b0ca b8cde2',
+        'solution':'427d99 74b7db a6dbf4','clear':'eefaff',
+        'tube':'6994a8 9cc7dc deeaf2','fitting':'a29e96 f0d9b7 fff3db',
+        'shine':'fff0d7','seal':'264157'
+    }.items():
+        supply_paint(e,key,*shades.split())
+    # Matched sections give the film a narrow welded edge, a filled belly
+    # and continuous shoulders running right up to the hanging eye.
+    sections = [(.608,.046,.016),(.627,.073,.031),(.642,.188,.061),
+                (.667,.247,.086),(.701,.272,.11),(.748,.282,.125),
+                (.862,.286,.137),(.958,.286,.139),(1.096,.284,.128),
+                (1.156,.272,.109),(1.192,.249,.096),(1.221,.208,.077),
+                (1.262,.128,.056),(1.318,.086,.024),(1.369,.052,.012),
+                (1.378,.027,.009)]
+    angles=[tau*j/64 for j in range(64)]
+    def shell(name,extra,offset,depth,paint):
+        rings=[[(cos(a)*(w+extra),offset+sin(a)*d*depth,z) for a in angles]
+               for z,w,d in sections]
+        return e.soft_loft(name,rings,paint,1,1)
+    shell('heat seal',.049,.018,.29,'seam')
+    shell('clear rim',.015,.002,.61,'clear')
+    film=shell('pouch',0,0,1,'pouch')
+    # The lower portion of the same curved surface is tinted. Its meniscus
+    # is an elliptical glint, avoiding a second glass shell or a floating box.
+    film.data.materials.append(e.mat('solution'))
+    for face in film.data.polygons:
+        if face.center.z < .958:
+            face.material_index=1
+    for edge in (-1,1):
+        e.pipe('meniscus',[(.283*cos(a),-.011-.139*sin(a),.958+edge*.017*sin(a))
+                 for a in [pi*j/42 for j in range(43)]],.004,'clear',1)
+    # Curved reflections taper at both ends and track the swollen pouch.
+    def reflection(name,spans,tone):
+        ob=e.soft_loft(name,[[(x+r*cos(a),y+.005*sin(a),z) for a in angles[::4]]
+                          for z,x,y,r in spans],tone,1,2)
+        return ob
+    reflection('shoulder reflection',[(.99,-.235,-.088,.005),(.997,-.234,-.091,.02),
+            (1.075,-.214,-.106,.027),(1.134,-.181,-.10,.032),(1.174,-.123,-.098,.025),
+            (1.216,-.048,-.087,.012),(1.233,-.019,-.075,.002)],'shine')
+    reflection('lower reflection',[(.731,-.22,-.092,.002),(.785,-.235,-.091,.013),
+               (.913,-.234,-.099,.019),(.933,-.235,-.096,.003)],'shine')
+    e.pipe('bottom glint',[(.175*cos(j*pi/28),-.089-.032*sin(j*pi/28),
+           .716+.021*sin(j*pi/28)) for j in range(29)],.012,'clear',1)
+    # Grommet and hanging hook.
+    e.pin('grommet',(0,-.057,1.322),.069,.039,'fitting',2,'Y',40)
+    e.pin('eye',(0,-.08,1.322),.036,.013,'seal',2,'Y',32)
+    path=[(0,-.092,1.323),(0,-.098,1.41),(.009,-.098,1.441)]
+    path.extend([(.084*cos(a),-.098,1.527+.084*sin(a)) for a in
+                 [-1.24+4.37*j/36 for j in range(37)]])
+    e.pipe('hook',path,.024,'tube',3)
+    e.oval(path[-1],(.024,.024,.024),'tube',3)
+    e.pipe('hook highlight',[(x-.006,y-.021,z+.004) for x,y,z in path[4:]],.005,'clear',3)
+    # Ribbed connector, clear drip chamber and a flexible return line.
+    e.spin((0,0),[(0,.466),(.047,.466),(.06,.558),(.08,.572),(.08,.604),
+                  (.063,.618),(0,.618)],'fitting',4)
+    e.pin('socket band',(0,0,.525),.062,.021,'seal',4,n=40)
+    e.spin((0,0),[(0,.264),(.048,.264),(.063,.301),(.063,.459),(.053,.484),
+                  (0,.484)],'pouch',5)
+    e.pin('chamber fluid',(0,0,.336),.064,.084,'solution',5,n=48)
+    e.oval((0,-.014,.377),(.061,.052,.006),'clear',5)
+    e.rod((-.027,-.058,.309),(-.027,-.058,.438),.007,'clear',5)
+    for z in (.47,.285):
+        e.pin('chamber collar',(0,0,z),.068,.022,'clear',4,n=40)
+    e.pin('tube fitting',(0,0,.247),.039,.062,'fitting',4,n=28)
+    line=[(0,0,.224),(0,0,.181)]
+    line.extend([(.161-.161*cos(a),0,.172-.149*sin(a)) for a in
+                 [j*pi/40 for j in range(41)]])
+    e.pipe('return tube',line,.018,'tube',6)
+    e.pipe('line glint',[(x,-.016,z+.003) for x,y,z in line[2:]],.004,'clear',6)
+    e.oval(line[-1],(.018,.018,.018),'tube',6)
+    e.hosts.extend([film.name,'heat seal','hook','return tube'])
+    info=goods_finish(e,'Sealed IV pouch with fluid line, hanging eye, drip chamber and tubing',[3])
+    info['revision']='iv_fluid_v3'
+    return info
+
+
+def monitor_mask(e):
+    # A tapered nose bridge and broad cushion with a wraparound strap.
+    x,y,z = (-.449,-.321,.512) if e.small else (-.637,-.22,.49)
+    if e.small:
+        # Side hanger keeps the mask in the trolley envelope when parked or loaded.
+        e.rod((-.337,-.239,.611),(-.441,-.303,.595),.021,'steel',8)
+    size = .73 if e.small else 1
+    def point(dx,dy,dz):
+        return Vector((x+size*dx,y+size*dy,z+size*dz))
+    for radius,dy,tone in [(1.14,.017,'cushion'),(1.,0,'mask')]:
+        rings=[]
+        for h,w,d in [(-.136,.046,.024),(-.107,.133,.063),(-.037,.153,.092),
+                      (.035,.129,.095),(.182,.049,.032),(.192,.016,.014)]:
+            rings.append([point(w*radius*cos(a),dy+d*sin(a),h*radius) for a in
+                          [tau*i/18 for i in range(18)]])
+        e.soft_loft('mask seal' if dy else 'mask shell',rings,tone,8,1)
+    e.pipe('head strap',[point(.191*cos(j*pi/20),.138*sin(j*pi/20),-.004+.075*sin(j*pi/20))
+                        for j in range(21)],.019*size,'cushion',9)
+    for side in (-1,1):
+        e.rod(point(side*.2,0,0),point(side*.118,-.036,0),.021*size,'cushion',9)
+        e.block('buckle',point(side*.149,-.055,0),(.033*size,.03,.067*size),'ivory',9,.009)
+    if not e.small:
+        e.pipe('mask reflection',[point(-.093,-.062,.009),point(-.057,-.075,.085),
+                                  point(-.028,-.056,.134)],.011,'ivory',8)
+    e.rod(point(0,-.064,-.064),point(0,-.125,-.064),.067*size,'hose',9)
+    e.rod(point(0,-.115,-.064),point(0,-.159,-.064),.05*size,'ivory',9)
+    return point(0,-.152,-.064)
 
 
 def build_medical_equipment():
-    e=MarketGoods('medical_equipment',16,19)
+    e=MarketGoods('medical_equipment',7,25)
+    for key, shades in {
+        'ivory':'ad9880 f2dcb7 ffebc8','casing':'254153 507487 91a7a5',
+        'mask':'5386a0 96c7db bfe5ed','cushion':'102437 284958 527283',
+        'hose':'132631 213949 3b5461','dial':'665f50 b8ab90 f4e1b9',
+        'phosphor':'d6fa73','ecg glass':'033947','signal':'cb5035 eb684b ff9a65'
+    }.items():
+        supply_paint(e,key,*shades.split())
+    # Broad rubber tyres, hub faces and swivel forks under a rolled trolley shelf.
     for s in (-1,1):
-        for side in (-1,1):
-            e.pin('caster',(.338*s,.215*side,.096),.093,.087,'char',1,'X')
-            e.rod((.338*s,.215*side,.096),(.338*s,.215*side,.233),.027,'slate',1)
-    e.block('trolley',(0,0,.239),(.858,.55,.106),'ice',2,.038)
-    e.block('post',(0,0,.445),(.278,.183,.421),'slate',3,.037)
-    e.block('monitor',(0,0,.917),(.882,.478,.678),'paper',4,.064)
-    e.block('screen',(0,-.24,1.03),(.722,.048,.324),'navy',5,.022)
-    e.pipe('ecg',[(x,-.276,.99+z) for x,z in [(-.311,0),(-.222,0),(-.176,.067),(-.152,0),(-.093,0),(-.057,.142),(-.022,-.047),(.012,0),(.104,0),(.163,.062),(.192,0),(.302,0)]],.014,'limegreen',5)
-    for j,t in enumerate(['scarlet','scarlet','slate','navy']):
-        e.pin('switch',(-.31+.196*j,-.254,.737),.056 if j<2 else .079,.054,t,6,'Y')
-    if not e.small:
-        for j in range(6):
-            e.block('vent',(.442,-.073,.799+.048*j),(.012,.186,.017),'slate',4)
-        for x in [-.308,-.118,.088,.283]:
-            e.pin('button',(x,-.284,.739),.021,.01,'paper',6,'Y')
-    e.pipe('hose',[(.286,-.282,.741),(.252,-.363,.493),(.139,-.396,.393),(-.201,-.396,.357),(-.432,-.331,.428),(-.503,-.178,.674)],.031,'slate',7)
-    return e.done('ECG trolley on four castors with bright trace and hose',[4])
+        for t in (-1,1):
+            x,y=.323*s,.193*t
+            e.pin('caster',(x,y,.082),.082,.083,'hose',1,'Y',24)
+            for dy in (-.044,.044):
+                e.pin('hub',(x,y+dy,.082),.048,.012,'dial',1,'Y',20)
+            e.pin('stem',(x,y,.182),.028,.132,'casing',1)
+            e.block('fork',(x,y,.162),(.141,.128,.035),'casing',1,.014)
+    wheels=set(e.k.col.objects)
+    e.block('trolley',(0,0,.226),(.847,.524,.087),'casing',2,.036,True)
+    e.block('tray lip',(0,0,.269),(.824,.502,.028),'ivory',2,.013)
+    e.block('stand',(0,0,.41),(.471,.291,.294),'casing',3,.025)
+    e.block('stand inset',(0,-.15,.418),(.32,.016,.239),'casing',3,.006)
+    e.block('monitor base',(0,0,.581),(.884,.529,.124),'cushion',4,.046)
+    e.block('console',(0,.002,.712),(.876,.529,.251),'casing',4,.039,True)
+    goods_rim(e,'switch plate',(0,-.265,.717),(.839,.036,.229),.03,'ivory',4)
+    # The hood slopes back from the fascia. Panel details share its local plane.
+    e.loft('hood', [[(x,y,z) for y,z in [(-.265,.815),(-.112,1.226),
+            (-.09,1.241),(.204,1.241),(.264,1.18),(.264,.815)]]
+            for x in (-.423,.423)],'casing',4)
+    before=set(e.k.col.objects)
+    goods_rim(e,'bezel',(0,0,0),(.854,.056,.448),.052,'ivory',4)
+    goods_rim(e,'monitor seal',(0,-.026,0),(.746,.043,.357),.039,'cushion',5)
+    goods_rim(e,'ECG display',(0,-.048,0),(.692,.021,.302),.033,'ecg glass',5)
+    trace=[(-.306,-.032)]
+    for q in (-.156,.121):
+        trace.extend([(q+x,z) for x,z in [(-.058,-.032),(-.031,.021),(-.011,.069),
+                     (.003,.075),(.016,-.045),(.03,-.062),(.055,-.032)]])
+    trace.append((.315,-.032))
+    # Ease the sharp corners without losing the two distinct peaks.
+    for _ in range(2):
+        trace=[trace[0]]+[(a[0]*t+b[0]*(1-t),a[1]*t+b[1]*(1-t))
+              for a,b in zip(trace,trace[1:]) for t in (.75,.25)]+[trace[-1]]
+    e.pipe('pulse trace',[(x,-.063,z) for x,z in trace],.009,'phosphor',5)
+    e.layout(before,(0,-.191,1.026),-.354,'X')
+    for x in (-.33,-.187):
+        e.pin('alarm rim',(x,-.29,.715),.058,.022,'signal',6,'Y',28)
+        e.pin('alarm key',(x,-.305,.715),.035,.021,'hose',6,'Y',24)
+    for x in (.031,.255):
+        e.pin('socket',(x,-.302,.719),.096,.057,'hose',6,'Y',28)
+        e.pin('control',(x,-.337,.719),.077,.028,'dial',6,'Y',32)
+    e.rod((.031,-.356,.733),(.067,-.356,.786),.009,'hose',6)
+    e.pin('hose outlet',(.255,-.36,.706),.048,.073,'cushion',7,'Y',20)
+    if e.small:
+        for s in (-1,1):
+            for j in range(5):
+                e.block('vent',(s*.425,.129,.897+.048*j),(.018,.156,.019),'hose',4)
+        # Rear panel maintains the 554 mm shipping depth with the mask stowed.
+        e.block('battery access',(0,.266,.779),(.616,.042,.286),'cushion',4,.011)
+    # Continuous curved hose with a lighter rib at intervals.
+    start = monitor_mask(e)
+    end=Vector((.255,-.384,.697))
+    a=start+Vector((.012,-.06,-.26))
+    b=end+Vector((-.031,-.078,-.532))
+    n = 22 if e.small else 64
+    points=[start*(1-t)**3+3*a*t*(1-t)**2+3*b*t*t*(1-t)+end*t**3
+            for t in [i/n for i in range(n+1)]]
+    e.pipe('mask hose',points,.035,'hose',7)
+    for j in range(1,n,3 if e.small else 4):
+        d=(points[j+1]-points[j-1]).normalized()*.004
+        e.rod(points[j]-d,points[j]+d,.037,'rolled',7,12)
+    e.layout(wheels,(0,0,.041),0)
+    info = goods_finish(e,'Sloped ECG monitor with mask and ribbed hose on a four-caster trolley',[3,4,7,8])
+    info['revision']='medical_equipment_v3'
+    return info
 
 
 def build_field_supplies():

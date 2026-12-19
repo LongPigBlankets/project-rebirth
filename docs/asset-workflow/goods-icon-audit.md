@@ -65,6 +65,12 @@ The [crane builder](../../tools/blender/tower_crane.py) uses the yellow lattice 
 
 The builder compared the crane in Godot with the 45.4 m ruined office tower on level ground. The crane peaks at 50.4 m and the lower jib chords start at 46.1 m. Cab and base close-ups and a distant view were checked. The [crane test](../../tests/tower_crane_test.gd) checks the spawn command, all three heights, the working span and the Grade 2 dozer.
 
+## Clinical equipment
+
+The [clinical builder](../../tools/goods_icons/goods/clinical.py) matches the saved [Medical Equipment](../../art_source/goods_icons/ai/medical_equipment.png) and [IV Fluid](../../art_source/goods_icons/ai/iv_fluid.png) references. The ECG screen tilts with the housing. A mask connects to a front socket by a ribbed hose. For the parked model the mask hangs on a short bracket. The 735 × 554 mm footprint retains three trolley positions on a pickup and 54 on a lorry.
+
+The IV pouch keeps the vertical profile, clear drip chamber, curved fluid line and short tubing of the approved illustration. It deliberately leaves about 18 px clear on each side at 60 px, outside the standard two-pixel margin. The builder checked the two icons at inventory size and the labelled IV crates, container and trolley loads in Godot. Both revisions are ready for owner review.
+
 ## Blender coverage
 
 The [Blender kit](../../art_source/goods_icons/kit) contains a 2048 px export and icon metrics for all 271 active goods. The [hardware builder](../../tools/goods_icons/goods/hardware.py) uses the [loose models](../../art_source/goods_icons/kit/loose) to compose separate inventory views for Fastener, Frame, Insulator, Moving Parts, Sheet, Tool, Vessel and Wire. The ground models, load layouts and transport rules are unchanged.
