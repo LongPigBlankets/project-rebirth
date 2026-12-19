@@ -110,7 +110,7 @@ def work_boot(e,x,y,t,i):
 
 
 def build_rubber():
-    e=MarketGoods('rubber',23,32)
+    e=MarketGoods('rubber',16,26)
     if e.small:
         for i in range(3):
             e.block('sheet',(0,0,.072+.139*i),(.797,.534,.139),'char',1+i,.063)
@@ -127,7 +127,7 @@ def build_rubber():
     knots=[(.578,.052),(.13,.048),(-.484,.048),(-.673,.075),(-.739,.166),(-.69,.262),
            (-.531,.314),(-.221,.291),(.239,.226),(.439,.252),(.516,.343),(.484,.449),
            (.39,.494),(.169,.493),(-.177,.464),(-.346,.501),(-.398,.612),(-.347,.711),
-           (-.222,.771),(-.032,.773),(.213,.687),(.461,.594),(.686,.544)]
+           (-.222,.771),(-.032,.773),(.213,.687),(.451,.589),(.659,.514)]
     def curve(t):
         i=min(int(t),len(knots)-2)
         u=t-i
@@ -170,25 +170,44 @@ def build_rubber():
                 line.append([surface(centre+s*spread,v,h+q) for s,q in [(-1,0),(1,0),(1,.004),(-1,.004)]])
             e.loft('reflected streak',line,tone,1)
 
-    # Flared Wellington boots with a shaped instep, rolled welt and tread.
+    # Moulded Wellington boots. A hollow shaft narrows at the ankle and flows into
+    # the instep. The sole follows the same rounded toe as the upper.
+    supply_paint(e,'boot black','080d15','131b29','263141')
+    supply_paint(e,'boot lining','060a0e','090e16','0c131a')
+    supply_paint(e,'boot trim','987a52','dac29e','ffebc8')
     for i in range(2):
         prior=set(e.k.col.objects)
         label=3+i*2
-        e.block('sole',(0,-.108,.065),(.296,.588,.109),'char',label,.048)
-        for j in range(6):
-            e.block('tread',(0,-.359+j*.101,.026),(.291,.047,.049),'rubber edge',label,.009)
-        profile=[(-.103,.142,.287,.09),(-.103,.143,.289,.127),(-.115,.143,.287,.194),
-                 (-.101,.136,.269,.248),(-.003,.118,.169,.315),(.023,.111,.129,.388),
-                 (.021,.123,.131,.602),(.027,.151,.156,.833),(.024,.15,.149,.863)]
-        e.soft_loft('boot', [[(w*cos(a),y+r*sin(a),z) for a in [j*tau/32 for j in range(32)]]
-                            for y,w,r,z in profile],'rubber sheet',label,2)
-        e.ring('rolled welt',(0,.024,.861),(0,0,1),.129,.157,.043,'rubber edge',label+1)
-        e.pin('lining',(0,.024,.875),.134,.009,'char',label+1,n=40)
-        e.ring('lining trim',(0,.024,.882),(0,0,1),.132,.148,.009,'pearl',label+1)
-        e.pipe('shaft glint',[(-.045,-.113,.434),(-.047,-.106,.56),(-.059,-.121,.775)],.013,'rubber shine',label)
+        def section(y,w,r,z):
+            return [(w*cos(a),y+r*sin(a),z) for a in [j*tau/48 for j in range(48)]]
+        sole=[(-.151,.165,.356,.018),(-.151,.171,.366,.033),(-.151,.171,.366,.1),
+              (-.151,.166,.355,.122)]
+        e.loft('outsole',[section(*ring) for ring in sole],'boot black',label)
+        e.pipe('sole welt',section(-.151,.172,.367,.114),.009,'rubber edge',label)
+        for j in range(7):
+            y=-.449+j*.098
+            width=.325*(1-((y+.151)/.355)**2)**.5
+            e.block('lug',(0,y,.019),(width,.073,.048),'boot black',label,.012)
+        profile=[(-.151,.161,.351,.098),(-.152,.164,.351,.137),(-.151,.163,.352,.206),
+                 (-.142,.162,.349,.259),(-.131,.161,.309,.295),(-.077,.148,.245,.312),(-.01,.137,.176,.352),
+                 (.021,.118,.142,.431),(.035,.13,.15,.565),(.048,.168,.174,.79),
+                 (.055,.186,.182,.992),(.055,.188,.184,1.013),(.055,.151,.151,1.013),
+                 (.047,.143,.143,.905),(.045,.136,.14,.793)]
+        e.soft_loft('moulded boot',[section(*ring) for ring in profile],'boot black',label,2)
+        e.ring('rolled collar',(0,.055,.997),(0,0,1),.146,.194,.048,'rubber edge',label+1)
+        e.pin('dark inner shaft',(0,.055,1.009),.151,.008,'boot lining',label+1,n=48)
+        e.ring('pale lining',(0,.055,1.021),(0,0,1),.149,.175,.008,'boot trim',label+1)
+        # One tapered reflection on the shin and a shorter one over the toe.
+        e.loft('shin reflection',[[(-.068+d,y+q,z) for d,q in [(-w,0),(w,0),(w,.006),(-w,.006)]]
+                                  for z,y,w in [(.49,-.106,.003),(.617,-.113,.014),(.902,-.122,.029),(.932,-.121,.02)]],
+               'rubber shine',label)
+        e.pipe('toe reflection',[(.048,-.481,.249),(.068,-.414,.291),(.076,-.323,.304)],.009,'rubber shine',label)
+        e.loft('shin highlight', [[(x,y+q,z) for x,q in [(a,0),(b,0),(b,.005),(a,.005)]]
+               for a,b,y,z in [(.031,.037,-.106,.559),(.023,.064,-.121,.766),(.011,.084,-.127,.938)]],
+               'rubber shine',label)
         for ob in set(e.k.col.objects)-prior:
-            ob.data.transform(Matrix.Diagonal((1,1,1.21,1)))
-        e.layout(prior,(-.971+i*.306,.262+i*.135,.068),-.61)
+            ob.data.transform(Matrix.Diagonal((1.23,.978,.839,1)))
+        e.layout(prior,(-1.071+.359*i,.327+.054*i,.253+.067*i),-.543)
     e.block('raw gum',(.334,.706,.426),(.481,.405,.819),'gum',9,.075)
     for j in range(6):
         e.pipe('pressed ridges',[(.152+.045*k,.573+.048*j+.016*sin(k+j),.822+.012*sin(1.535*k+j)) for k in range(9)],.014,'amber',9)
@@ -197,11 +216,11 @@ def build_rubber():
         for v in ob.data.vertices:
             v.co.x*=.89
             if ob.get('part_label')==9:
-                v.co.z+=.11
+                v.co.z+=.156
                 v.co.x-=.067
             elif ob.get('part_label')==1:
-                v.co.z*=1.15
-    return e.done('Folded black rubber with hollow returns, work boots and a raw gum bale',[1,3,5,9])
+                v.co.z*=1.127
+    return e.done('Folded black rubber with hollow returns, work boots and a raw gum bale',[1,9])
 
 
 def jacket(good,t):

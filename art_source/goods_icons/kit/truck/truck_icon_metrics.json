@@ -1,10 +1,10 @@
 {
   "revision": "truck_v2",
-  "objects": 137,
+  "objects": 117,
   "structural_hosts": [
-    "tyre"
+    "frame"
   ],
-  "topology": "Teal three axle tractor with exposed fifth wheel",
+  "topology": "Three-axle teal cab-over tractor with raked screen, high roof and exposed fifth wheel",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -28,7 +28,6 @@
       {
         "name": "shadowed_faces",
         "labels": [
-          1,
           6
         ],
         "thresholds": [
@@ -53,27 +52,27 @@
   "standard": "rebirth_goods_v11",
   "view": "truck",
   "camera_degrees": [
-    68.99999850500534,
+    77.74999675635777,
     0.0,
-    37.999999919081475
+    28.99999966863366
   ],
   "validation": [
-    "bbox world 1.11 x 2.26 x 1.31"
+    "bbox world 1.33 x 2.53 x 1.87"
   ],
   "mesh_checks": {
-    "tyre": {
-      "vertices": 64,
-      "faces": 34,
+    "frame": {
+      "vertices": 96,
+      "faces": 98,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 2.352,
+    "span": 2.495,
     "target": [
-      0.129,
-      -0.09,
-      0.588
+      0.082,
+      -0.056,
+      0.798
     ]
   }
 }

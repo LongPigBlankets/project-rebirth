@@ -164,9 +164,106 @@ def build_pickup_truck():
 
 
 def build_truck():
-    e=MarketGoods('truck',21,38)
-    road_body(e,'enamel_teal',truck=True)
-    return e.done('Teal three axle tractor with exposed fifth wheel',[1,6])
+    if globals().get('RB_CARGO'):
+        e=MarketGoods('truck',21,38)
+        road_body(e,'enamel_teal',truck=True)
+        return e.done('Teal three axle tractor with exposed fifth wheel',[1,6])
+
+    # High-roof cab-over. The small icon needs a continuous curved roof and a
+    # large dark windscreen, with the pale trim tracing the actual panel edges.
+    e=MarketGoods('truck',12.25,29)
+    for key,tones in {
+        'sea green':'335856 507777 719b91', 'roof teal':'233e44 527574 83a399',
+        'truck ink':'0b141f 0e1925 162230', 'windscreen':'10202d 263844 445861',
+        'steel grey':'28313e 484e59 686b71', 'chrome trim':'937e60 d9bf9a ffe8be',
+        'sunlit':'ffecca', 'tyre':'09121c 101b25 182532',
+    }.items(): supply_paint(e,key,*tones.split())
+
+    supply_paint(e,'wheel cream','d5b88c','ead3ac','ffedcd')
+    supply_paint(e,'door teal','345556','527875','73978e')
+    # Cross sections include the radiused front corners, raked glass and roof brow.
+    def shell(name,profile,colour,label):
+        rows=[]
+        for z,w,front,rear,r in profile:
+            corners=[(w-r,front+r,-pi/2),(w-r,rear-r,0),(-w+r,rear-r,pi/2),(-w+r,front+r,pi)]
+            rows.append([(x+r*cos(phi+k*pi/12),y+r*sin(phi+k*pi/12),z) for x,y,phi in corners for k in range(7)])
+        ob=e.loft(name,rows,colour,label)
+        for face in ob.data.polygons: face.use_smooth=face.index>1
+    def panel(name,pts,y,colour,label,slope=0):
+        return e.loft(name,[[(x,y+dy+slope*(z-.876),z) for x,z in pts] for dy in [0,.014]],colour,label)
+
+    supply_paint(e,'wheel steel','2f3a47','485262','676e77')
+    e.block('frame',(0,.071,.342),(.796,2.15,.163),'truck ink',1,.046)
+    e.block('deck',(0,.592,.487),(.719,1.093,.076),'steel grey',1,.02)
+    e.pin('fifth wheel',(0,.749,.594),.246,.119,'truck ink',1,n=48)
+    e.pin('coupling plate',(0,.749,.658),.222,.023,'wheel steel',1,n=48)
+    e.pin('kingpin recess',(0,.751,.675),.059,.019,'truck ink',1,n=24)
+    for side in (-1,1):
+        e.pin('plate bolt',(.133*side,.785,.676),.019,.014,'truck ink',1,n=16)
+        for y in (-.635,.48,1.046):
+            e.pin('tyre',(.442*side,y,.273),.273,.203,'tyre',2,'X',56)
+            e.pin('rim',(.546*side,y,.273),.196,.029,'wheel steel',3,'X',48)
+            e.pin('hub',(.563*side,y,.273),.131,.02,'truck ink',3,'X',48)
+            e.pin('centre',(.578*side,y,.273),.091,.02,'wheel cream',3,'X',40)
+            e.ring('bright rim',(.576*side,y,.273),(1,0,0),.114,.127,.01,'sunlit',3)
+            arc=[(y+.308*cos(a),.265+.308*sin(a)) for a in [j*pi/32 for j in range(33)]]
+            e.loft('mudguard',[[(x*side,b,z+h) for x,h in [(.338,-.027),(.57,-.027),(.57,.027),(.338,.027)]] for b,z in arc],
+                   'steel grey',4)
+            e.pipe('mudguard trim',[(.558*side,b,z+.027) for b,z in arc],.014,'sunlit',4)
+        e.block('tank',(.423*side,-.025,.381),(.219,.342,.328),'chrome trim',5,.043)
+        e.block('tank strap',(.423*side,-.02,.381),(.234,.031,.338),'truck ink',5,.009)
+        e.block('step',(.402*side,-.256,.356),(.261,.139,.329),'steel grey',5,.021)
+
+    shell('sleeper',[(.44,.484,-1.067,-.148,.062),(.492,.51,-1.092,-.116,.087),
+        (.842,.512,-1.092,-.116,.088),(.912,.515,-1.053,-.116,.076),
+        (1.364,.519,-.994,-.116,.072),(1.411,.506,-.965,-.122,.076)],'sea green',6)
+    for side in (-1,1):
+        e.block('door skin',(.51*side,-.573,.951),(.017,.803,.769),'door teal',6,.008)
+    shell('raised roof',[(1.353,.505,-1.006,-.122,.061),(1.435,.502,-.974,-.125,.063),
+        (1.543,.487,-.884,-.134,.082),(1.602,.468,-.778,-.151,.092),
+        (1.628,.431,-.721,-.185,.103),(1.635,.402,-.705,-.211,.111)],'roof teal',7)
+    e.block('bumper',(0,-1.017,.307),(1.059,.214,.371),'steel grey',8,.061)
+    panel('lower intake',[(-.213,.211),(.213,.211),(.244,.332),(-.244,.332)],-1.135,'truck ink',8)
+    panel('grille',[(-.196,.438),(.196,.438),(.319,.763),(-.319,.763)],-1.113,'truck ink',9)
+    for j,z in enumerate([.511,.643]):
+        w=.201+.047*j
+        panel('chrome slat',[(-w,z),(w,z),(w+.013,z+.036),(-w-.013,z+.036)],-1.123,'sunlit',9)
+
+    panel('screen surround',[(-.412,.866),(.412,.866),(.454,.925),(.446,1.351),(-.446,1.351),(-.454,.925)],-1.09,'truck ink',10,.147)
+    panel('screen',[(-.381,.897),(.381,.897),(.419,.94),(.412,1.323),(-.412,1.323),(-.419,.94)],-1.097,'windscreen',10,.147)
+    panel('reflection',[(-.413,.943),(-.261,.943),(-.039,1.322),(-.193,1.322)],-1.106,'sunlit',10,.147)
+    e.pipe('steering wheel',[(.246+.137*cos(a),-1.11+.147*(z-.876),z) for a in [j*pi/20 for j in range(21)]
+                             for z in [.919+.145*sin(a)]],.016,'steel grey',10)
+    for side in (-1,1):
+        x=.37*side
+        e.block('headlamp bezel',(x,-1.126,.394),(.248,.033,.132),'truck ink',8,.02)
+        e.block('lamp',(x,-1.149,.394),(.199,.026,.091),'sunlit',8,.014)
+        e.block('fog light',(x,-1.129,.244),(.124,.017,.052),'chrome trim',8,.009)
+        e.block('lamp recess',(x,-.967,1.448),(.184,.106,.103),'truck ink',7,.019)
+        e.block('roof lamp',(x,-.996,1.45),(.15,.061,.075),'sunlit',7,.013)
+        e.block('side window',(side*.517,-.704,1.129),(.024,.473,.392),'truck ink',10,.011)
+        e.block('side glass',(side*.531,-.694,1.144),(.007,.392,.321),'windscreen',10)
+        e.block('door catch',(side*.521,-.445,.72),(.026,.127,.058),'truck ink',6,.009)
+        e.block('handle',(side*.537,-.445,.72),(.01,.085,.018),'steel grey',6,.004)
+        e.pipe('door seam',[(side*.518,-.43,.574),(side*.518,-.43,1.33)],.006,'truck ink',6)
+        e.pipe('mirror arm',[(side*.471,-.916,.86),(side*.596,-.946,.888),(side*.596,-.946,1.284),(side*.482,-.92,1.306)],.022,'truck ink',11)
+        for z,h in [(.983,.132),(1.158,.178)]:
+            e.block('mirror shell',(.595*side,-.979,z),(.138,.093,h),'truck ink',11,.029)
+            e.block('mirror back',(.595*side,-1.035,z),(.099,.035,h-.04),'wheel steel',11,.014)
+            e.rod((side*.551,-1.057,z-h*.32),(side*.551,-1.057,z+h*.32),.009,'sunlit',11)
+        e.pipe('wiper trim',[(side*.216+u,-1.14,z) for u,z in [(-.165,.952),(.096,.952),(.151,.896)]],.006,'sunlit',10)
+        e.pipe('wiper',[(side*.216+u,-1.122,z) for u,z in [(-.167,.939),(.097,.939),(.149,.886)]],.014,'truck ink',10)
+        e.pipe('body trim',[(side*.45,-1.093,.531),(side*.45,-1.093,.792),
+                           (side*.418,-1.089,.831),(0,-1.089,.831)],.011,'sunlit',6)
+    for side in (-1,1):
+        e.pipe('roof piping',[(0,-.967,1.499),(.392*side,-.967,1.499),(.446*side,-.898,1.537),
+                               (.448*side,-.772,1.594),(.441*side,-.258,1.601),(.379*side,-.189,1.616),(0,-.189,1.646)],.014,'sunlit',7)
+        e.pipe('mirror bracket',[(.508*side,-.933,1.308),(.596*side,-.978,1.295),(.594*side,-.954,1.239)],.012,'sunlit',11)
+        e.rod((.544*side,-.485,.723),(.544*side,-.407,.723),.01,'wheel steel',6)
+    for y in [-.353,-.577]:
+        e.block('roof crease',(0,y,1.634),(.539,.035,.014),'truck ink',7,.006)
+    e.rod((.111,-.79,1.6),(.142,-.622,1.865),.018,'truck ink',7)
+    return e.done('Three-axle teal cab-over tractor with raked screen, high roof and exposed fifth wheel',[6])
 
 
 def build_flying_vehicles():
