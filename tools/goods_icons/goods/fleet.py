@@ -560,3 +560,97 @@ def hand_cart(good):
 
 def build_wheelbarrow(): return hand_cart('wheelbarrow')
 def build_motorised_cart(): return hand_cart('motorised_cart')
+
+
+def build_wagon():
+    e=MarketGoods('wagon',7,90)
+    supply_paint(e,'oxide','a63624','c04629','e96939')
+    supply_paint(e,'rib','bc4327','dd5e32','f99358')
+    supply_paint(e,'sill','552523','943421','cd5732')
+    supply_paint(e,'tank','0b192d','1c3044','33475d')
+    supply_paint(e,'frame','142338','2c4055','57728a')
+    supply_paint(e,'sun','ffdf9e')
+    supply_paint(e,'brasswheel','bd5716','f59b0f','ffe36d')
+    # Open gondola with a heavy centre sill, separate steel floor and dark lining.
+    e.block('centre sill',(0,0,.277),(.214,2.79,.119),'frame',1,.009,True)
+    e.block('sole plate',(0,0,.334),(.778,2.782,.061),'sill',2,.007)
+    e.block('interior',(0,0,.372),(.737,2.718,.025),'tank',3)
+    for j in range(-4,5):
+        e.block('floor seam',(0,.29*j,.386),(.689,.01,.008),'frame',3)
+    for s in (-1,1):
+        x=s*.364
+        e.block('side sheet',(x,0,.699),(.034,2.739,.674),'oxide',2)
+        e.block('liner',(s*.343,0,.696),(.012,2.708,.653),'tank',3)
+        e.block('rolled top chord',(x,0,1.038),(.096,2.813,.052),'rib',4,.011)
+        e.block('lip',(s*.359,0,1.065),(.034,2.794,.005),'sun',4)
+        e.block('side beam',(s*.368,0,.309),(.064,2.791,.112),'frame',1,.006)
+        e.block('bottom chord',(s*.388,0,.372),(.041,2.81,.056),'rib',2,.004)
+        for j in range(9):
+            y=(j-4)*.342
+            if j<8:
+                fleet_panel(e,'recess',[(s*.383,y+u,z) for u,z in
+                    ((.027,.407),(.068,.494),(.068,.948),(.311,1.006),(.027,1.006))],
+                    (-s*.006,0,0),'sill',2)
+            e.block('post',(s*.392,y,.698),(.051,.054,.647),'rib',5,.004)
+            e.block('flange',(s*.418,y-.021,.698),(.006,.014,.628),'sun',5)
+            e.block('gusset',(s*.406,y,.316),(.024,.091,.073),'sill',2)
+            for k in range(7):
+                if e.small and k%2: continue
+                z=.317+.106*k
+                e.pin('rivet',(s*.422,y,z),.009,.011,'frame',5,'X',8)
+        y=1.364*s
+        e.block('end sheet',(0,y,.692),(.736,.038,.667),'oxide',2)
+        e.block('end liner',(0,1.34*s,.693),(.691,.013,.641),'tank',3)
+        e.block('end cap',(0,1.373*s,1.037),(.811,.081,.054),'rib',4,.011)
+        e.block('rim glint',(0,1.375*s,1.065),(.775,.021,.005),'sun',4)
+        e.block('end stiffener',(0,1.394*s,.654),(.735,.039,.044),'rib',2,.004)
+        e.block('end beam',(0,1.383*s,.298),(.788,.075,.103),'frame',1,.009)
+        for k in (-.35,-.142,.142,.35):
+            e.block('end post',(k,1.395*s,.691),(.052,.041,.662),'rib',5,.005)
+            if abs(k)>.3:
+                e.block('corner plate',(k,1.423*s,.299),(.083,.017,.086),'oxide',2)
+                for j in range(8):
+                    e.pin('end rivet',(k,1.43*s if j==0 else 1.418*s,.304+.095*j),.009,.017,'tank',5,'Y',8)
+        e.block('draft gear',(0,1.424*s,.255),(.171,.112,.096),'tank',1,.011)
+        e.block('drawbar',(0,1.497*s,.257),(.077,.128,.069),'rolled',1,.008)
+        e.block('knuckle',(s*.021,1.566*s,.258),(.103,.069,.092),'frame',1,.014)
+        e.block('jaw',(-s*.031,1.593*s,.256),(.058,.061,.074),'tank',1,.009)
+    # Two independently supported wheelsets per bogie, with exposed coil springs.
+    for centre in (-.908,.908):
+        e.block('bolster',(0,centre,.223),(.658,.121,.091),'frame',1,.013)
+        for y in (centre-.254,centre+.254):
+            e.pin('axle',(0,y,.124),.031,.724,'frame',1,'X')
+        for s in (-1,1):
+            for y in (centre-.254,centre+.254):
+                e.pin('wheel flange',(s*.208,y,.124),.124,.023,'frame',6,'X',32)
+                e.pin('tyre',(s*.239,y,.124),.117,.049,'tank',6,'X',32)
+                e.ring('tread',(s*.266,y,.124),(1,0,0),.088,.115,.013,'paper',6)
+                e.pin('wheel web',(s*.276,y,.124),.081,.027,'frame',6,'X',24)
+                e.pin('axle box',(s*.326,y,.126),.059,.102,'frame',1,'X')
+                e.pin('bearing cap',(s*.382,y,.126),.032,.021,'rolled',1,'X')
+            fleet_panel(e,'cast side frame',[(s*.304,centre+y,z) for y,z in
+                [(-.313,.123),(-.309,.176),(-.237,.228),(.237,.228),(.309,.176),
+                 (.313,.123),(.235,.131),(.167,.09),(-.167,.09),(-.235,.131)]],(s*.046,0,0),'frame',1)
+            e.block('bottom bar',(s*.346,centre,.094),(.068,.283,.03),'rolled',1,.008)
+            e.block('upper bar',(s*.348,centre,.222),(.069,.439,.025),'rolled',1,.007)
+            for offset in (-.071,0,.071):
+                e.pin('spring seat',(s*.367,centre+offset,.159),.026,.117,'tank',1)
+                for n in range(4):
+                    e.pin('spring coil',(s*.367,centre+offset,.121+.024*n),.033,.011,'rolled',1,n=10)
+    # Mount the hand brake at the side of the first bay so it reads in profile.
+    brake=set(e.k.col.objects)
+    e.block('brake bracket',(0,-1.419,.662),(.136,.067,.119),'sill',2,.009)
+    e.pin('gearbox',(0,-1.444,.662),.066,.064,'frame',7,'Y')
+    e.ring('handwheel',(0,-1.485,.662),(0,1,0),.094,.117,.023,'brasswheel',7)
+    for j in range(6):
+        a=tau*j/6
+        e.rod((0,-1.485,.662),(.103*cos(a),-1.485,.662+.103*sin(a)),.009,'brasswheel',7,10)
+    e.pin('hub',(0,-1.491,.662),.028,.032,'brasswheel',7,'Y')
+    e.pin('nut',(0,-1.512,.662),.013,.011,'frame',7,'Y',6)
+    e.pin('brake spindle',(0,-1.435,.474),.013,.279,'brasswheel',7)
+    for z in (.401,.495):
+        e.block('guide',(0,-1.424,z),(.063,.068,.027),'frame',7,.004)
+    e.layout(brake,(-1.002,-1.197,0),pi/2,'Z')
+    info=goods_finish(e,'Side view of an oxide-red open freight carriage with two bogies',[3])
+    info['stipple']['strength']=.12
+    return info

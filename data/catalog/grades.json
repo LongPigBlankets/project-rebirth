@@ -927,5 +927,10 @@
   {"good_id": "field_supplies", "level": 1, "name": "Basic", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "field_supplies", "level": 2, "name": "Comprehensive", "value_mult": 1.5, "icon_modifier": ""},
   {"good_id": "field_supplies", "level": 3, "name": "Flexible / Surplus", "value_mult": 2.3, "icon_modifier": ""},
-  {"good_id": "ranged_weapons", "level": 5, "name": "Night-capable weapons", "value_mult": 5, "icon_modifier": ""}
+  {"good_id": "ranged_weapons", "level": 5, "name": "Night-capable weapons", "value_mult": 5, "icon_modifier": ""},
+  {"good_id": "personal_electronics", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
+  {"good_id": "home_appliances", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
+  {"good_id": "furniture", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
+  {"good_id": "silicon_wafer", "level": 1, "name": "Standard", "value_mult": 1, "icon_modifier": ""},
+  {"good_id": "wagon", "level": 1, "name": "Freight wagon", "value_mult": 1, "icon_modifier": ""}
 ]

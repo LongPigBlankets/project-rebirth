@@ -39,7 +39,9 @@ CONSTRUCTION = {'wood': .49, 'insulation': .80, 'window_glazing': 1.04, 'copper_
                 'window_frame': 1.20, 'window_rack': 1.36, 'sawn_lumber': 1.90, 'lumber_plank': 1.90,
                 'concrete_block': .39, 'masonry_pallet': .84, 'roof_tiles': .39, 'roof_shingles': .39, 'roof_slate': .39,
                 'cement': .47, 'rebar': .47, 'rebar_pickup': 1.90, 'rebar_lorry': 9.50}
-WORLD_SIZES = {'hot_cast_steel': 1.05, 'semiconductor_gases': 0.878,
+WORLD_SIZES = {'personal_electronics': .29, 'home_appliances': 1.29, 'furniture': 1.69,
+               'silicon_wafer': .30, 'wagon': 12.0,
+               'hot_cast_steel': 1.05, 'semiconductor_gases': 0.878,
                'molten_hematite': 0.809, 'molten_steel': 0.809,
                'weapons': 0.472, 'broken_weapons': 0.472, 'ranged_weapons': 0.475,
                'broken_tools': 0.426, 'armour': 0.482,
@@ -308,7 +310,8 @@ def export(good,objects):
         parts = {'Bottle': join_piece(bottle), 'Tub': join_piece(tub)}
     else:
         # Parked vehicles appear once per pile. Retain their wheels, grilles and railings.
-        budget = {'car':9000, 'locomotive':14000, 'wool':1250, 'legumes':14000, 'oilseed':14000, 'grains':14000, 'rice':14000, 'rebar_lorry':7200, 'rebar_pickup':4200}.get(good,3000)
+        budget = {'personal_electronics':4800, 'home_appliances':4200, 'furniture':5200,
+                  'silicon_wafer':4600, 'wagon':12000, 'car':9000, 'locomotive':14000, 'wool':1250, 'legumes':14000, 'oilseed':14000, 'grains':14000, 'rice':14000, 'rebar_lorry':7200, 'rebar_pickup':4200}.get(good,3000)
         parts = {good: join_piece(objects, budget)}
     bounds = [(Vector(obj.bound_box[0]),Vector(obj.bound_box[6])) for obj in parts.values()]
     lo = Vector(min(a[i] for a,b in bounds) for i in range(3))

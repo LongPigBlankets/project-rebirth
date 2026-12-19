@@ -23,7 +23,7 @@ const BOXED := ["biowaste","fastener","insulator","milk","beer","wine","bottled_
 	"filter_media","catalyst_alumina","catalyst_co_mo","catalyst_cu_zn","catalyst_fischer_tropsch",
 	"catalyst_iron","catalyst_platinum","catalyst_vanadium","catalyst_zeolite",
 	"munitions","optics",
-	"communications_equipment",
+	"communications_equipment","silicon_wafer","personal_electronics",
 	"meat","cleaning_products","toiletries",
 	"alkali",
 	"pigment","explosive",
@@ -33,6 +33,7 @@ const BOXED := ["biowaste","fastener","insulator","milk","beer","wine","bottled_
 # Vehicles and local process materials are world units. Keep them out of
 # load_plan so a parked ship or train cannot appear on a pickup bed.
 const STANDALONE := {
+	"wagon": preload("res://assets/goods/props/loose_wagon.glb"),
 	"hot_cast_steel": preload("res://assets/goods/props/loose_hot_cast_steel.glb"),
 	"semiconductor_gases": preload("res://assets/goods/props/loose_semiconductor_gases.glb"),
 	"molten_hematite": preload("res://assets/goods/props/loose_molten_hematite.glb"),
@@ -50,6 +51,10 @@ const STANDALONE := {
 	"military_vehicles": preload("res://assets/goods/props/loose_military_vehicles.glb"),
 }
 const MODELS := {
+	"silicon_wafer": preload("res://assets/goods/props/loose_silicon_wafer.glb"),
+	"furniture": preload("res://assets/goods/props/loose_furniture.glb"),
+	"home_appliances": preload("res://assets/goods/props/loose_home_appliances.glb"),
+	"personal_electronics": preload("res://assets/goods/props/loose_personal_electronics.glb"),
 	"broken_weapons": preload("res://assets/goods/props/loose_broken_weapons.glb"),
 	"ranged_weapons": preload("res://assets/goods/props/loose_ranged_weapons.glb"),
 	"broken_tools": preload("res://assets/goods/props/loose_broken_tools.glb"),
@@ -324,7 +329,10 @@ static func _pack_containers(item: Node3D,seed_value: int,extra: bool = true) ->
 static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void:
 	if good in STANDALONE:
 		if good=="pickup_truck": PickupView.build(parent,false)
-		else: parent.add_child(STANDALONE[good].instantiate())
+		else:
+			var parked:=STANDALONE[good].instantiate() as Node3D
+			if good=="wagon": parked.rotation.y=-PI/2
+			parent.add_child(parked)
 		return
 	if good=="sawn_lumber":
 		Joinery.ground_lumber(parent,amount)
@@ -391,7 +399,7 @@ static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void
 		spots = [Vector3(-0.37,0,back),Vector3(0.37,0,back),Vector3(0,0,0.35)]
 	# Two large units fit on a two-metre ground tile.
 	var electrical := good in Electrical.GROUND
-	if good in ["medical_imaging_equipment","agri_forestry_robots"]:
+	if good in ["medical_imaging_equipment","agri_forestry_robots","home_appliances","furniture"]:
 		parent.add_child(create(good,grade,false))
 		return
 	if good=="transformer" or (good in Machinery.PICKUP and not electrical):

@@ -647,5 +647,10 @@
   {"id": "optics", "name": "Optics", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "fragile", "tags": ["haulable", "catalogue", "defence"]},
   {"id": "communications_equipment", "name": "Communications Equipment", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "fragile", "tags": ["haulable", "catalogue", "defence"]},
   {"id": "rations", "name": "Rations", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "palletized", "tags": ["haulable", "catalogue", "defence"]},
-  {"id": "field_supplies", "name": "Field Supplies", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "palletized", "tags": ["haulable", "catalogue", "defence"]}
+  {"id": "field_supplies", "name": "Field Supplies", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "palletized", "tags": ["haulable", "catalogue", "defence"]},
+  {"id": "personal_electronics", "name": "Personal Electronics", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "fragile", "tags": ["haulable", "catalogue", "electronics"]},
+  {"id": "home_appliances", "name": "Home Appliances", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "oversize", "tags": ["catalogue", "household"]},
+  {"id": "furniture", "name": "Furniture", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "oversize", "tags": ["catalogue", "household"]},
+  {"id": "silicon_wafer", "name": "Silicon Wafer", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "fragile", "tags": ["haulable", "catalogue", "electronics"]},
+  {"id": "wagon", "name": "Wagon", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "oversize", "tags": ["vehicle", "catalogue"]}
 ]

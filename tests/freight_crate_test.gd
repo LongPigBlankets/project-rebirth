@@ -792,12 +792,18 @@ func check_machinery() -> void:
 		var parked:=Node3D.new()
 		Cargo.pile(parked,good,1)
 		expect(parked.get_child_count()==1 and parked.get_child(0).scene_file_path==Cargo.STANDALONE[good].resource_path,good+" appears as a world unit")
+		if good=="wagon":
+			var wagon:=parked.get_child(0) as Node3D
+			var body:=wagon.get_child(0) as MeshInstance3D
+			var size:Vector3=(wagon.transform*body.transform*body.get_aabb()).size
+			expect(absf(size.x-12.0)<.01 and size.z<3.6,"Twelve-metre carriage parks broadside")
 		if good=="pickup_truck":
 			var pickup:=parked.get_node_or_null("PickupVisual") as Node3D
 			expect(pickup!=null and pickup.scene_file_path==preload("res://scripts/pickup_view.gd").REGULAR.resource_path and is_equal_approx(pickup.transform.basis.z.z,-1.0),"Park the driveable pickup with its usual facing")
 		expect(Cargo.load_plan({good:1},8,60,true).is_empty(),good+" stays off ordinary truck beds")
 		parked.free()
 	var loads:={
+		"home_appliances":[1,21,Vector2(1.29,.872)],"furniture":[1,12,Vector2(1.69,.985)],
 		"medical_imaging_equipment":[1,6,Vector2(1.315,1.82)],
 		"agri_forestry_robots":[1,12,Vector2(.853,1.76)],
 		"drones":[4,66,Vector2(.715,.517)],"drill":[2,28,Vector2(1.018,.764)],
@@ -851,6 +857,8 @@ func check_machines(parent:Node,good:String,size:Vector2,deck:Rect2,floor_y:floa
 		var dimensions:=mesh.get_aabb().size
 		expect(Vector2(dimensions.x,dimensions.z).distance_to(size)<.002,good+" full dimensions")
 		expect(deck.encloses(footprint) and absf(box.position.y-floor_y)<.001,good+" sits inside deck")
+		if good in ["home_appliances","furniture"] and floor_y>0 and deck.size.x<2:
+			expect(footprint.position.x>=-.55 and footprint.end.x<=.55,good+" clears pickup wheel arches")
 		var parts:=[footprint]
 		if good=="motor" and floor_y>0:
 			# Only the last 14 cm of the 75 mm shaft may interleave, never the housing.

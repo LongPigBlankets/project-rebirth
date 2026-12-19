@@ -2,6 +2,8 @@ extends RefCounted
 ## Full-size upright salvage. Pickup slots are (x, z, yaw), including the wheel
 ## arch clearances. Lorry rows run from the headboard to the rear of the deck.
 const PICKUP := {
+	"furniture":[Vector3(0,1.4,PI/2)],
+	"home_appliances":[Vector3(0,1.4,PI/2)],
 	"agri_forestry_robots":[Vector3(0,1.400,0)],
 	"medical_imaging_equipment":[Vector3(0,1.400,0)],
 	"medical_robots":[Vector3(0,0.707,0),Vector3(0,1.400,0),Vector3(0,2.093,0)],
@@ -18,6 +20,8 @@ const PICKUP := {
 	"compressor":[Vector3(0,.88,0),Vector3(0,1.92,0)],
 }
 const LORRY := {
+	"furniture":Vector2i(2,6),
+	"home_appliances":Vector2i(1,21),
 	"agri_forestry_robots":Vector2i(2,6),
 	"medical_imaging_equipment":Vector2i(1,6),
 	"medical_robots":Vector2i(2,19),
@@ -31,7 +35,7 @@ const LORRY := {
 	"compressor":Vector2i(2,16),
 }
 # Smaller carts use representative loads as they do for other oversize goods.
-const COMPACT := {"agri_forestry_robots":0.256,"medical_imaging_equipment":0.247,
+const COMPACT := {"furniture":.265,"home_appliances":.285,"agri_forestry_robots":0.256,"medical_imaging_equipment":0.247,
 	"medical_robots":0.442,"industrial_robots":0.419,"drill":0.442,"drones":0.629,"medical_equipment":0.612,
 	"compressor":.44,"engine":.45,"hydraulic_equipment":.39}
 
@@ -52,6 +56,15 @@ static func slot(good:String,kind:String,i:int) -> Vector3:
 		var x_motor:=column*.472+(.042 if facing_cab else -.042)
 		var z_motor:=-3.232+floori(row/2.0)*1.358+(.608 if facing_cab else 0.0)
 		return Vector3(x_motor,z_motor,PI if facing_cab else 0.0)
+	if good=="furniture":
+		return Vector3(column*1.06,-3.605+11.53/grid.y*(row+.5),PI/2 if column>0 else -PI/2)
+	if good=="home_appliances":
+		# A 1.29 x .872 m pallet fits in two lanes if one lane is turned.
+		# Alternate between lanes, distributing 13 straight and 8 sideways.
+		var straight:=floori(i*13.0/21.0)
+		if floori((i+1)*13.0/21.0)>straight:
+			return Vector3(-.47,-3.605+11.53/13*(straight+.5),0)
+		return Vector3(.68,-3.605+11.53/8*(i-straight+.5),PI/2)
 	if good=="engine": return Vector3(column*1.18,-3.112+row*.968,0)
 	if good=="hydraulic_equipment":
 		return Vector3(column*1.22,-3.224+row*.726,PI/2 if column>0 else -PI/2)
