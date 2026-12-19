@@ -1,10 +1,17 @@
 {
-  "revision": "fish_v1",
-  "objects": 74,
+  "revision": "fish_v2",
+  "objects": 180,
   "structural_hosts": [
-    "flank"
+    "rainbow trout",
+    "tail fan",
+    "dorsal",
+    "ventral",
+    "ventral.001",
+    "ventral.002",
+    "lower jaw",
+    "pectoral"
   ],
-  "topology": "Pair of fresh silver fish with blue backs",
+  "topology": "One rainbow trout with a pink lateral stripe, speckled back and forked tail",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -21,17 +28,16 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0042,
-    "spacing_fraction": 0.022,
-    "strength": 0.6,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
     "groups": [
       {
         "name": "shadowed_faces",
         "labels": [
+          1,
           2,
-          3,
-          8,
-          9
+          3
         ],
         "thresholds": [
           0.65,
@@ -55,27 +61,69 @@
   "standard": "rebirth_goods_v11",
   "view": "fish",
   "camera_degrees": [
-    31.999999752116263,
+    90.00000250447816,
     0.0,
     0.0
   ],
   "validation": [
-    "bbox world 1.29 x 0.97 x 0.20"
+    "bbox world 1.54 x 0.37 x 1.54"
   ],
   "mesh_checks": {
-    "flank": {
-      "vertices": 4866,
-      "faces": 4864,
+    "rainbow trout": {
+      "vertices": 3904,
+      "faces": 3842,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "tail fan": {
+      "vertices": 1066,
+      "faces": 986,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "dorsal": {
+      "vertices": 32,
+      "faces": 30,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "ventral": {
+      "vertices": 20,
+      "faces": 18,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "ventral.001": {
+      "vertices": 20,
+      "faces": 18,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "ventral.002": {
+      "vertices": 20,
+      "faces": 18,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "lower jaw": {
+      "vertices": 1154,
+      "faces": 1152,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "pectoral": {
+      "vertices": 20,
+      "faces": 18,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.441,
+    "span": 1.729,
     "target": [
-      -0.006,
-      -0.028,
-      0.281
+      0.023,
+      -0.076,
+      0.769
     ]
   }
 }

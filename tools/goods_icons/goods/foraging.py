@@ -205,7 +205,111 @@ def fish_pair(good,cooked):
     return e.finish('Two golden fish with lemon' if cooked else 'Pair of fresh silver fish with blue backs')
 
 
-def build_fish(): return fish_pair('fish',False)
+def build_fish():
+    e=MarketGoods('fish',0)
+    for name,tones in {
+        'trout back':'0d2734 205352 31675d','olive':'41452e 787133 9b9347',
+        'silver':'839398 c8c5a8 f9e6bf','belly':'718698 e9cfaa ffecc7',
+        'lateral stripe':'ab4136 ed7155 ff9871','ink':'112335',
+        'fin':'9a4527 e67729 fda340','ray':'603825 854227 b45021',
+        'iris':'aa5915 f5a228 ffc450','gleam':'fff3cd',
+    }.items():
+        supply_paint(e,name,*tones.split())
+    # The flank is swept along a bowed spine. Spots, jaw and gills use the
+    # same cross sections so that the markings follow the taper of the fish.
+    def spine(x):
+        return .15-.245*(x+.235)**2
+
+    stations=[(-.977,.01),(-.975,.034),(-.957,.064),(-.913,.104),(-.881,.128),(-.748,.193),(-.574,.235),
+              (-.347,.267),(-.127,.271),(.123,.245),(.322,.187),(.485,.096),(.587,.083)]
+    def flank(x,h,relief=0):
+        a,b=next((a,b) for a,b in zip(stations,stations[1:]) if a[0]<=x<=b[0])
+        r=a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])
+        jaw=max(0,(-.815-x)/.162)
+        return (x,-.61*r*math.sqrt(max(0,1-h*h))-relief,spine(x)+r*h+(.054-.033*h)*jaw)
+
+    rings=[]
+    for (x0,_),(x1,_) in zip(stations,stations[1:]):
+        for i in range(5):
+            x=x0+(x1-x0)*i/5
+            ring=[]
+            for j in range(64):
+                a=j*tau/64
+                _,y,z=flank(x,sin(a))
+                ring.append((x,y if cos(a)>=0 else -y,z))
+            rings.append(ring)
+    rings.append([(.587,-.05*cos(j*tau/64),spine(.587)+.083*sin(j*tau/64)) for j in range(64)])
+    body=e.loft('rainbow trout',rings,'belly',1)
+    e.hosts.append(body.name)
+    for tone in ['silver','lateral stripe','olive','trout back']:
+        body.data.materials.append(e.mat(tone))
+    for f in body.data.polygons[2:]:
+        h=sin(((f.index-2)%64+.5)*tau/64)
+        f.use_smooth=True
+        f.material_index=4 if h>.77 else 3 if h>.48 else 2 if -.075<h<.37 and f.center.x>-.83 else 1 if h>-.34 else 0
+
+    def fin(name,sections,depth,tone,tag):
+        # Sections run from the base to the curved trailing edge of the fin.
+        ob=e.loft(name,[[(x,y,z) for y,z in [(depth-.016,lo),(depth-.016,hi),
+                    (depth+.016,hi),(depth+.016,lo)]] for x,lo,hi in sections],tone,tag)
+        e.hosts.append(ob.name)
+
+    # Flex the tail and notch the centre of the trailing edge.
+    def fan(a,t):
+        x=.519+t*(.306+.11*abs(a)**1.42-.055*abs(a)**22)+.126*a*t
+        z=-.001+.074*a+t*(-.148+.148*a)+.064*sin(t*pi)
+        return Vector((x,0,z))
+    tail=e.loft('tail fan',[[fan(a,t)+Vector((0,y,0))
+             for y,ids in [(-.016,range(41)),(.016,range(40,-1,-1))]
+             for a in ((i-20)/20 for i in ids)] for t in [i/12 for i in range(13)]],'fin',2)
+    e.hosts.append(tail.name)
+    for j in range(10):
+        a=(j-4.5)/5
+        e.pipe('caudal ray',[fan(a,t)+Vector((0,-.019,0)) for t in (0,.25,.5,.75,.98)],.005,'ray',2)
+        for t in (.3,.57,.84):
+            e.oval(fan(a,t)+Vector((0,-.021,0)),(.012,.005,.009),'ink',2)
+    fin('dorsal', [(-.196,.367,.388),(-.114,.331,.471),(-.053,.314,.514),(.035,.307,.565),
+          (.078,.288,.571),(.124,.279,.523),(.211,.263,.345),(.245,.256,.286)],.021,'olive',3)
+    for j in range(8):
+        x=-.137+.044*j
+        tip=(.017+.025*j,.539-.008*j-.0033*j*j)
+        base=(x,.355-.255*(x+.137))
+        e.rod((base[0],0,base[1]),(tip[0],0,tip[1]),.005,'trout back',3,8)
+        for t in (.54,.82):
+            e.oval((base[0]+t*(tip[0]-base[0]),-.018,base[1]+t*(tip[1]-base[1])),(.009,.005,.008),'ink',3)
+
+    for x,w,z in [(-.615,.167,-.086),(-.024,.178,-.101),(.34,.137,-.09)]:
+        fin('ventral',[(x,z-.014,z+.076),(x+.2*w,z-.087,z+.061),(x+.68*w,z-.154,z+.038),
+                      (x+.88*w,z-.16,z+.024),(x+w,z-.022,z+.017)],.017,'fin',4)
+        for j in range(3):
+            e.rod((x+.024+.025*j,-.004,z),(x+.71*w+.012*j,-.004,z-.126+.028*j),.005,'ray',4,8)
+    # Irregular rows of dark spots above and below the pink lateral line.
+    for row,(h,n) in enumerate([(.846,22),(.647,24),(.434,21),(.167,17),(-.102,16)]):
+        for i in range(n):
+            x=-.826+1.347*(i+.23*sin(11*i+row))/(n-1)
+            if x<-.603 and h<.69: continue
+            r=(.008+.005*(1+sin(13*i+row))*.5)*(1.15-.37*x)
+            e.oval(flank(x,h+.047*sin(i*3.81+row),.003),(r,.006,r*.91),'ink',1)
+    for x,start in [(-.625,.583),(-.722,.345)]:
+        e.pipe('operculum',[flank(x+.092*sin(pi*t),start-(start+.84)*t,.009)
+                            for t in (j/20 for j in range(21))],.008,'ink',1)
+    jaw=e.soft_loft('lower jaw',[[(x,.064*f*cos(tau*j/16),z+.061*f*sin(tau*j/16)) for j in range(16)]
+                for x,z,f in [(-.96,-.047,.08),(-.95,-.067,.39),(-.891,-.068,.67),(-.824,-.052,1),(-.743,.007,.53)]],'belly',1)
+    e.hosts.append(jaw.name)
+    e.pipe('upper lip',[flank(x,h,.01) for x,h in [(-.961,-.38),(-.936,-.35),(-.903,-.31),(-.855,-.26),(-.827,-.335),(-.815,-.449)]],.008,'ink',1)
+    e.pipe('jaw line',[(-.945,-.03,-.057),(-.91,-.058,-.048),(-.846,-.07,-.043),(-.796,-.106,-.004)],.007,'iris',1)
+    x,y,z=flank(-.776,.319)
+    for r,d,tone in [(.058,.024,'ink'),(.043,.035,'iris'),(.029,.041,'ink')]:
+        e.pin('eye',(x,y-d,z),r,.019,tone,1,'Y',48)
+    e.oval((x-.008,y-.057,z+.014),(.009,.005,.009),'gleam',1)
+    fin('pectoral',[(-.547,.024,.029),(-.463,-.054,.054),(-.346,-.081,.048),
+                     (-.257,-.054,.012),(-.221,-.032,-.023)],-.174,'fin',5)
+    for j in range(5):
+        e.rod((-.519,-.196,.022),(-.321+.009*j,-.196,-.049+.018*j),.004,'ray',5,8)
+    e.layout(set(),(0,0,0),.75,'Y')
+    return e.done('One rainbow trout with a pink lateral stripe, speckled back and forked tail',[1,2,3])
+
+
 def build_cooked_fish(): return fish_pair('cooked_fish',True)
 
 
