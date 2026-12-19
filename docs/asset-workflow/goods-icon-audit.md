@@ -71,6 +71,12 @@ The [clinical builder](../../tools/goods_icons/goods/clinical.py) matches the sa
 
 The IV pouch keeps the vertical profile, clear drip chamber, curved fluid line and short tubing of the approved illustration. It deliberately leaves about 18 px clear on each side at 60 px, outside the standard two-pixel margin. The builder checked the two icons at inventory size and the labelled IV crates, container and trolley loads in Godot. Both revisions are ready for owner review.
 
+## Clothing review
+
+The [outerwear](../../tools/goods_icons/goods/garments.py) and [everyday clothing](../../tools/goods_icons/goods/textiles.py) scenes were checked against the original illustrations at full size and 60 px. The parka has a recessed fleece hood and draped scarf. The leather jacket has a shaped waist and welted boots. The high-visibility set uses separate gloves and curved eye protection. The gown has a bias fold and a scalloped hem.
+
+The everyday trousers and canvas shoes keep the narrow composition of the reference. This leaves 11.5 px of space on each side at 60 px, outside the usual two-pixel margin. The five sets retain their labelled ground crates, pickup crates and lorry containers. These were checked in Godot at quarter, half, three-quarter and full loads.
+
 ## Blender coverage
 
 The [Blender kit](../../art_source/goods_icons/kit) contains a 2048 px export and icon metrics for all 271 active goods. The [hardware builder](../../tools/goods_icons/goods/hardware.py) uses the [loose models](../../art_source/goods_icons/kit/loose) to compose separate inventory views for Fastener, Frame, Insulator, Moving Parts, Sheet, Tool, Vessel and Wire. The ground models, load layouts and transport rules are unchanged.

@@ -1,6 +1,6 @@
 {
-  "revision": "clothing_v2",
-  "objects": 50,
+  "revision": "clothing_v3",
+  "objects": 49,
   "structural_hosts": [
     "pressed leg"
   ],
@@ -27,11 +27,7 @@
     "groups": [
       {
         "name": "shadowed_faces",
-        "labels": [
-          1,
-          5,
-          8
-        ],
+        "labels": [],
         "thresholds": [
           0.65,
           0.53,
@@ -54,27 +50,27 @@
   "standard": "rebirth_goods_v11",
   "view": "clothing",
   "camera_degrees": [
-    72.00000200358254,
+    77.00000100435535,
     0.0,
-    0.9999999922536332
+    0.0
   ],
   "validation": [
-    "bbox world 1.82 x 0.84 x 1.71"
+    "bbox world 1.16 x 1.00 x 1.68"
   ],
   "mesh_checks": {
     "pressed leg": {
-      "vertices": 496,
-      "faces": 494,
+      "vertices": 121,
+      "faces": 112,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 2.064,
+    "span": 2.015,
     "target": [
-      0.488,
-      -0.005,
-      0.785
+      0.223,
+      -0.286,
+      0.853
     ]
   }
 }

@@ -1,10 +1,12 @@
 {
-  "revision": "leather_goods_v2",
-  "objects": 118,
+  "revision": "leather_goods_v3",
+  "objects": 124,
   "structural_hosts": [
-    "blouson"
+    "blouson",
+    "sleeve",
+    "sleeve.001"
   ],
-  "topology": "Leather jacket with standing collar, welt pockets and two oxblood lace-up boots",
+  "topology": "Fitted leather jacket with notched lapels and oxblood work boots",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -21,17 +23,14 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0031,
+    "dot_radius_fraction": 0.0022,
     "spacing_fraction": 0.013,
-    "strength": 0.44,
+    "strength": 0.24,
     "groups": [
       {
         "name": "shadowed_faces",
         "labels": [
-          1,
-          4,
-          6,
-          8
+          5
         ],
         "thresholds": [
           0.65,
@@ -60,22 +59,34 @@
     0.0
   ],
   "validation": [
-    "bbox world 1.29 x 1.10 x 1.34"
+    "bbox world 1.35 x 1.15 x 1.21"
   ],
   "mesh_checks": {
     "blouson": {
-      "vertices": 6658,
-      "faces": 6656,
+      "vertices": 8706,
+      "faces": 8704,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "sleeve": {
+      "vertices": 1826,
+      "faces": 1824,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "sleeve.001": {
+      "vertices": 1826,
+      "faces": 1824,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.644,
+    "span": 1.508,
     "target": [
-      0.0,
-      -0.225,
-      0.652
+      0.055,
+      -0.332,
+      0.598
     ]
   }
 }

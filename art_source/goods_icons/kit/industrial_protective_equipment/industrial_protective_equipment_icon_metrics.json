@@ -1,8 +1,12 @@
 {
-  "revision": "industrial_protective_equipment_v2",
-  "objects": 66,
+  "revision": "industrial_protective_equipment_v3",
+  "objects": 73,
   "structural_hosts": [
-    "two-tone shell"
+    "two-tone shell",
+    "sleeve",
+    "sleeve.001",
+    "work glove",
+    "work glove.001"
   ],
   "topology": "High-visibility jacket with fitted reflective tape, gripper gloves and a wraparound visor",
   "outline": {
@@ -27,12 +31,7 @@
     "groups": [
       {
         "name": "shadowed_faces",
-        "labels": [
-          1,
-          2,
-          9,
-          10
-        ],
+        "labels": [],
         "thresholds": [
           0.65,
           0.53,
@@ -55,12 +54,12 @@
   "standard": "rebirth_goods_v11",
   "view": "industrial_protective_equipment",
   "camera_degrees": [
-    83.00000117132056,
+    84.00000233751295,
     0.0,
     0.0
   ],
   "validation": [
-    "bbox world 1.54 x 0.95 x 1.55"
+    "bbox world 1.60 x 1.01 x 1.59"
   ],
   "mesh_checks": {
     "two-tone shell": {
@@ -68,14 +67,38 @@
       "faces": 386,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
+    },
+    "sleeve": {
+      "vertices": 720,
+      "faces": 674,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "sleeve.001": {
+      "vertices": 720,
+      "faces": 674,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "work glove": {
+      "vertices": 2818,
+      "faces": 2816,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "work glove.001": {
+      "vertices": 2818,
+      "faces": 2816,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.745,
+    "span": 1.822,
     "target": [
-      0.048,
-      -0.292,
-      0.801
+      0.037,
+      -0.334,
+      0.81
     ]
   }
 }

@@ -212,73 +212,118 @@ def build_rubber():
     return e.done('Folded black rubber with hollow returns, work boots and a raw gum bale',[1,9])
 
 
+def lace_up_boot(e,j):
+    prior=set(e.k.col.objects)
+    label=6+2*j
+    def section(y,w,r,z):
+        return [(w*cos(a)*(1-.137*sin(a)),y+r*sin(a),z) for a in [i*tau/48 for i in range(48)]]
+    # The sole curves up under the arch. Leave a gap between the heel and the tread.
+    def outsole(z):
+        return [(x,y,z+.03*math.exp(-((y-.014)/.066)**2))
+                for x,y,_ in section(-.114,.145,.315,z)]
+    e.loft('outsole',[outsole(.029),outsole(.081)],'sole',label)
+    e.pipe('welt',outsole(.083)+[outsole(.083)[0]],.009,'stitch',label)
+    e.block('heel',(0,.113,.027),(.221,.124,.051),'sole',label,.012)
+    for k in range(6):
+        y=-.372+k*.054
+        e.block('lug',(0,y,.021),(.28*(1-((y+.105)/.317)**2)**.5,.039,.041),'sole',label,.005)
+    profile=[(-.112,.138,.309,.083),(-.113,.141,.308,.117),(-.112,.139,.301,.158),
+             (-.096,.136,.283,.185),(-.063,.131,.237,.199),(.025,.126,.158,.247),
+             (.049,.116,.136,.317),(.062,.111,.133,.407),(.067,.123,.138,.466),
+             (.068,.127,.139,.488),(.068,.111,.119,.495),(.067,.105,.119,.441)]
+    e.soft_loft('burnished upper',[section(*row) for row in profile],'oxblood',label)
+    e.loft('boot lining',[section(.066,.106,.114,z) for z in (.421,.476)],'lining',label+1)
+    e.pipe('top binding',section(.067,.122,.135,.485),.008,'edge',label)
+    # A broad reflected streak and a narrow glint across the rounded toe.
+    e.oval((.023,-.355,.169),(.092,.03,.017),'edge',label,-.07)
+    e.oval((.022,-.357,.181),(.052,.018,.008),'polish',label,-.07)
+    e.pipe('quarter seam',[(.118,.124,.134),(.136,.048,.174),
+           (.132,-.043,.185),(.105,-.136,.184),(.082,-.205,.211)],.007,'lining',label+1)
+    stay=[(.075,-.198,.211),(.073,-.153,.249),(.066,-.123,.291),
+          (.06,-.095,.337),(.06,-.084,.384),(.064,-.081,.428)]
+    for sign in (-1,1):
+        e.pipe('eye stay',[(x*sign,y+.005,z) for x,y,z in stay],.013,'edge',label)
+    for x,y,z in stay[1:]:
+        for sign in (-1,1):
+            e.pin('eyelet',(x*sign,y-.005,z),.014,.013,'stitch',label+1,'Y')
+        e.pipe('lace',[(-x,y-.014,z),(-.027,y-.026,z+.01),
+                       (.021,y-.029,z+.007),(x,y-.014,z)],.009,'lining',label+1)
+    for ob in set(e.k.col.objects)-prior:
+        ob.data.transform(Matrix.Scale(.911,4))
+    e.layout(prior,(.305+.243*j,-.407-.214*j,.134),-.827)
+
+
 def build_leather_goods():
     e=MarketGoods('leather_goods',8)
-    supply_paint(e,'hide','622314','a2441c','dc7738')
-    supply_paint(e,'trim','321216','6e2511','9d4621')
-    supply_paint(e,'oxblood','28121a','5a1c18','933a21')
-    supply_paint(e,'cognac','9b4221','d57833','ffb364')
-    # Tapered body with a raised collar, a zipped front and slanted welt pockets.
-    e.soft_loft('blouson',[[(w*cos(a),d*sin(a),z) for a in [i*tau/64 for i in range(64)]]
-        for z,w,d in [(.243,.444,.236),(.321,.446,.229),(.5,.393,.214),(.85,.46,.234),
-                      (1.093,.488,.205),(1.17,.332,.19),(1.218,.221,.161)]],'hide',1)
-    e.block('waistband',(0,-.007,.284),(.868,.44,.093),'trim',1,.041)
-    e.pipe('hem',[(-.406,-.214,.326),(0,-.239,.326),(.406,-.214,.326)],.008,'cognac',1)
-    e.oval((0,0,1.24),(.182,.143,.092),'trim',2)
-    e.ring('standing collar',(0,0,1.276),(0,0,1),.171,.208,.114,'hide',2)
-    e.pin('lined opening',(0,0,1.316),.176,.011,'char',2,n=56)
-    e.loft('open neck',[[(x,y,z) for x,z in [(-.16,1.301),(.16,1.301),(0,.959)]] for y in [-.232,-.222]],'trim',2)
+    supply_paint(e,'hide','69250f','a1431b','da7231')
+    supply_paint(e,'trim','351615','6a2514','903912')
+    supply_paint(e,'oxblood','281219','571b17','8a2c1b')
+    supply_paint(e,'cognac','953715','da6b26','ffad53')
+    supply_paint(e,'lining','180f16','21161b','412226')
+    supply_paint(e,'sole','15151b','332221','563323')
+    supply_paint(e,'edge','792721','a64430','d46046')
+    supply_paint(e,'stitch','91522a','b57039','edac61')
+    supply_paint(e,'polish','ffe1a5')
+    # A close-cut shell with a pulled-in waist and a slanted yoke.
+    def body(z,w,d):
+        return [(w*cos(a),d*sin(a)*(1+.041*cos(5*a+z*4)),z) for a in [tau*k/64 for k in range(64)]]
+    shell=e.soft_loft('blouson',[body(*r) for r in [
+        (.308,.406,.221),(.347,.407,.23),(.472,.392,.206),(.644,.322,.189),
+        (.772,.342,.203),(.985,.422,.227),(1.133,.429,.202),
+        (1.218,.292,.173),(1.253,.179,.156)]],'hide',1)
+    e.hosts.append(shell.name)
+    e.loft('waistband',[body(.287,.405,.226),body(.359,.407,.231)],'hide',1)
+    e.pipe('waist seam',body(.359,.409,.232),.007,'trim',1)
+    e.ring('raised collar',(0,0,1.276),(0,0,1),.156,.187,.126,'hide',2)
+    e.pin('lined opening',(0,0,1.326),.154,.011,'lining',2,n=48)
+    clothing_panel(e,'open neck',[(-.156,1.298),(.156,1.298),(0,.976)],-.23,'trim',2)
+    e.pipe('inner neck binding',[(-.139,-.244,1.246),(0,-.248,1.256),(.139,-.244,1.246)],.009,'lining',2)
     for s in (-1,1):
-        def panel(name,points,y,paint):
-            e.loft(name,[[(s*x,d,z) for x,z in points] for d in (y,y+.013)],paint,3)
-        panel('lapel',[(0,.96),(.189,1.286),(.315,1.075),(.212,1.094)],-.251,'cognac')
-        panel('collar point',[(0,.96),(.154,1.337),(.286,1.128),(.17,1.166)],-.266,'hide')
-        e.pipe('piping',[(0,-.273,.96),(s*.158,-.273,1.33),(s*.285,-.273,1.127)],.009,'cognac',3)
-        panel('welt',[(.285,.641),(.331,.645),(.387,.408),(.343,.395)],-.222,'cognac')
-        e.rod((s*.309,-.236,.629),(s*.367,-.236,.403),.014,'char',1)
+        def panel(name,points,y,paint,label):
+            clothing_panel(e,name,[(s*x,z) for x,z in points],y,paint,label)
+        panel('lapel',[(0,.963),(.126,1.166),(.221,1.042)],-.25,'hide',3)
+        panel('collar point',[(0,.964),(.151,1.342),(.306,1.083),(.137,1.135)],-.266,'cognac',4)
+        panel('collar facing',[(.129,1.144),(.157,1.299),(.289,1.099)],-.275,'hide',4)
+        e.pipe('turned seam',[(0,-.283,.964),(s*.151,-.283,1.336),
+                              (s*.301,-.282,1.089)],.006,'cognac',4)
+        panel('welt',[(.187,.671),(.22,.673),(.312,.419),(.275,.404)],-.196,'cognac',3)
+        e.rod((s*.214,-.214,.653),(s*.295,-.213,.422),.008,'lining',3)
         rings=[]
-        for x,z,w,d in [(.386,1.132,.06,.093),(.425,1.086,.109,.16),(.473,.946,.119,.169),
-                         (.505,.726,.102,.13),(.514,.658,.119,.143),(.547,.602,.094,.128),
-                         (.529,.551,.11,.139),(.55,.407,.091,.125),(.547,.208,.079,.11)]:
-            rings.append([(s*(x+w*cos(a)),d*sin(a)-.042,z+.021*cos(a)) for a in [i*tau/48 for i in range(48)]])
-        e.soft_loft('sleeve',rings,'hide',4)
-        e.rod((s*.547,-.042,.201),(s*.55,-.042,.277),.094,'trim',4)
-        e.pipe('elbow crease',[(s*.594,-.139,.704),(s*.48,-.174,.598),(s*.562,-.177,.514)],.012,'trim',4)
-        e.pipe('shoulder seam',[(s*.373,-.163,1.112),(s*.415,-.218,.957),(s*.423,-.168,.811)],.008,'trim',1)
-    e.rod((0,-.241,.25),(0,-.241,.963),.014,'trim',5)
+        for x,z,w,d,dy in [(.345,1.161,.04,.07,.021),(.384,1.125,.086,.151,0),
+                (.44,1.006,.102,.154,-.022),(.469,.84,.1,.131,-.043),
+                (.483,.768,.11,.143,-.064),(.496,.705,.092,.119,-.059),
+                (.499,.656,.112,.146,-.086),(.517,.578,.101,.133,-.098),
+                (.528,.438,.091,.12,-.086),(.526,.213,.078,.105,-.066)]:
+            rings.append([(s*(x+w*cos(a)),d*sin(a)+dy,z+.023*cos(a))
+                          for a in [i*tau/48 for i in range(48)]])
+        arm=e.soft_loft('sleeve',rings,'hide',5,1)
+        e.hosts.append(arm.name)
+        e.loft('turned cuff',[[(s*.526+.081*cos(a),-.067+.104*sin(a),z)
+                for a in [i*tau/36 for i in range(36)]] for z in [.193,.273]],'hide',5)
+        e.pipe('cuff seam',[(s*.526+.082*cos(a),-.067+.106*sin(a),.271)
+                for a in [i*tau/36 for i in range(37)]],.006,'trim',5)
+        panel('elbow fold',[(.57,.777),(.48,.693),(.508,.663),(.461,.55),
+                            (.546,.671),(.524,.705)],-.226,'trim',5)
+        e.pipe('shoulder seam',[(s*.27,-.146,1.197),(s*.374,-.152,1.138),
+                    (s*.348,-.185,1.017),(s*.369,-.194,.886)],.006,'trim',5)
+    clothing_panel(e,'chest glint',[(-.324,1.052),(-.217,.962),(-.123,.931),
+                   (-.211,.714),(-.211,.864)],-.236,'cognac',1)
+    clothing_panel(e,'sleeve glint',[(-.404,1.05),(-.424,.914),(-.545,.716),
+                   (-.51,.876)],-.201,'cognac',5)
+    clothing_panel(e,'forearm glint',[(-.521,.626),(-.489,.57),(-.569,.318),
+                   (-.563,.507)],-.229,'cognac',5)
+    e.rod((0,-.243,.298),(0,-.243,.967),.016,'trim',3)
     for k in range(25):
-        e.rod((-.01,-.256,.271+k*.027),(.01,-.256,.271+k*.027),.004,'husk',5)
-    e.ring('pull',(0,-.271,.937),(0,1,0),.012,.024,.017,'golden',5)
-    for j in range(2):
-        prior=set(e.k.col.objects)
-        label=6+j*2
-        def section(y,w,r,z):
-            return [(w*cos(a),y+r*sin(a),z) for a in [i*tau/48 for i in range(48)]]
-        e.loft('sole',[section(-.107,.144,.304,z) for z in (.018,.078)],'char',label)
-        e.pipe('welt',section(-.107,.143,.303,.084),.009,'husk',label)
-        for k in range(7):
-            y=-.355+k*.081
-            e.block('tread',(0,y,.018),(.263*(1-((y+.107)/.304)**2)**.5,.058,.035),'char',label,.008)
-        profile=[(-.106,.136,.298,.073),(-.107,.138,.297,.149),(-.105,.135,.28,.195),
-                 (-.032,.13,.201,.214),(.029,.113,.144,.295),(.057,.119,.139,.409),(.058,.121,.135,.474)]
-        e.soft_loft('leather upper',[section(*row) for row in profile],'oxblood',label)
-        e.ring('padded cuff',(0,.054,.458),(0,0,1),.095,.13,.045,'oxblood',label+1)
-        e.pin('lining',(0,.054,.466),.094,.011,'char',label+1,n=36)
-        e.pipe('toe cap',[(.128*cos(a),-.24-.042*sin(a),.124+.067*sin(a)) for a in [i*pi/24 for i in range(25)]],.006,'trim',label)
-        for k,y in enumerate([-.18,-.132,-.111,-.096,-.085]):
-            z=.223+.043*k
-            for sign in (-1,1):
-                e.pin('eyelet',(.054*sign,y,z),.013,.012,'husk',label+1,'Y')
-                e.rod((.054*sign,y-.009,z),(-.054*sign,y+.007,z+.028),.009,'char',label+1)
-        e.layout(prior,(.14+.235*j,-.426-.141*j,0),-.879)
-    return e.done('Leather jacket with standing collar, welt pockets and two oxblood lace-up boots',[1,4,6,8])
+        e.rod((-.01,-.258,.31+k*.026),(.01,-.258,.31+k*.026),.004,'stitch',3)
+    e.block('brass pull',(0,-.28,.922),(.033,.023,.083),'golden',3,.007)
+    e.pin('pull slot',(0,-.297,.903),.008,.008,'lining',3,'Y')
+    for j in range(2): lace_up_boot(e,j)
+    return finish_outfit(e,'Fitted leather jacket with notched lapels and oxblood work boots',[5])
 
 
-def finish_outfit(e,description,labels,width):
-    # Keep the accessories and outerwear legible together in a square inventory tile.
-    for ob in e.k.col.objects:
-        ob.data.transform(Matrix.Diagonal((width,1,1,1)))
+def finish_outfit(e,description,labels):
     info=e.done(description,labels)
+    info['revision']=e.good+'_v3'
     info['stipple'].update(strength=.24,dot_radius_fraction=.0022)
     return info
 
@@ -287,35 +332,66 @@ def clothing_panel(e,name,outline,y,tone,label):
     return e.loft(name,[[(x,d,z) for x,z in outline] for d in (y,y+.012)],tone,label)
 
 
-def glove_pair(e,work):
+def knit_gloves(e):
     # Stagger the palms. Each finger tapers independently into its rounded tip.
-    leather=('992e12','e2541c','ff9032') if work else ('80441a','da8024','ffbb56')
-    supply_paint(e,'glove',*leather)
+    supply_paint(e,'glove','80441a','da8024','ffbb56')
     for j in range(2):
         before=set(e.k.col.objects)
         label=9+j
         e.oval((0,0,.198),(.131,.054,.123),'glove',label)
         e.loft('knit cuff',[[(w*cos(a),.054*sin(a),z) for a in (i*tau/32 for i in range(32))]
                            for w,z in [(.094,.256),(.105,.312),(.1,.351)]],'glove',label)
-        if work:
-            e.oval((0,-.051,.21),(.113,.023,.061),'char',label,-.14)
-        else:
-            for k in range(7):
-                x=(k-3)*.026
-                e.rod((x,-.055,.27),(x,-.055,.344),.006,'umber',label)
+        for k in range(7):
+            x=(k-3)*.026
+            e.rod((x,-.055,.27),(x,-.055,.344),.006,'umber',label)
         for k,length in enumerate([.103,.137,.153,.139]):
             a=Vector(((k-1.5)*.055,-.002,.172))
             b=Vector(((k-1.5)*.065,-.028,.175-length))
             e.rod(a,b,.032,'glove',label)
-            if work: e.rod(a.lerp(b,.62),b,.033,'char',label)
-            e.oval(b,(.033,.033,.032),'char' if work else 'glove',label)
-            if k<3: e.rod(a+Vector((.027,-.023,-.008)),b+Vector((.032,-.024,.008)),.004,'char' if work else 'umber',label)
+            e.oval(b,(.033,.033,.032),'glove',label)
+            if k<3: e.rod(a+Vector((.027,-.023,-.008)),b+Vector((.032,-.024,.008)),.004,'umber',label)
         thumb=Vector((.121 if j==0 else -.119,-.078,.146))
         e.rod((thumb.x*.47,-.042,.234),thumb,.041,'glove',label)
-        e.oval(thumb,(.041,.042,.043),'char' if work else 'glove',label)
-        if not work:
-            for ob in set(e.k.col.objects)-before: ob.data.transform(Matrix.Scale(.84,4))
-        e.layout(before,(-.568+.314*j,-.352-.133*j,.083+.019*j),.35 if j==0 else -.543,'Y')
+        e.oval(thumb,(.041,.042,.043),'glove',label)
+        for ob in set(e.k.col.objects)-before:
+            ob.data.transform(Matrix.Scale(.84,4))
+        e.layout(before,(-.568+.349*j,-.352-.133*j,.083+.019*j),.59 if j==0 else -.37,'Y')
+
+
+def work_gloves(e):
+    # Place the wrists together and fan the fingers outward. Only the front
+    # glove turns its black gripper palm toward the camera.
+    supply_paint(e,'glove','a63417','e75b20','ff8a33')
+    supply_paint(e,'grip','18202e','303944','485460')
+    for j in (0,1):
+        prev=set(e.k.col.objects)
+        label=9+j
+        hand=1 if j==0 else -1
+        palm=e.soft_loft('work glove',[[(w*cos(a),d*sin(a),z)
+                    for a in [i*tau/32 for i in range(32)]] for z,w,d in [
+                    (.143,.146,.042),(.179,.153,.064),(.255,.133,.072),
+                    (.31,.105,.062),(.369,.116,.056),(.386,.113,.053)]],'glove',label)
+        e.hosts.append(palm.name)
+        for k,length in enumerate([.117,.161,.181,.158]):
+            x=(k-1.5)*hand
+            a=Vector((x*.066,-.011,.196))
+            mid=Vector((x*.079,-.035,.196-.68*length))
+            b=Vector((x*.086,-.051,.196-length))
+            stick(e,'finger',[a,a.lerp(mid,.46),mid],[.037,.039,.036],'glove',label)
+            e.rod(mid,b,.036,'grip',label)
+            e.oval(b,(.036,.036,.037),'grip',label)
+            if k<3:
+                e.rod((a.x+hand*.033,-.063,.18),(mid.x+hand*.039,-.061,mid.z),.005,'grip',label)
+        if j:
+            e.oval((0,-.051,.213),(.135,.035,.062),'grip',label,-.109)
+        tip=Vector((hand*.156,-.091,.121))
+        stick(e,'thumb',[(hand*.038,-.041,.257),(hand*.105,-.077,.215),tip],
+              [.056,.051,.039],'grip' if j else 'glove',label)
+        e.oval(tip,(.041,.04,.04),'grip',label)
+        for h in (.308,.369):
+            e.pipe('gauntlet seam',[(.105*cos(a),.063*sin(a),h) for a in
+                    [pi+i*pi/20 for i in range(21)]],.006,'umber',label)
+        e.layout(prev,(-.647+.341*j,-.341-.203*j,.056-.012*j),.482 if not j else -.558,'Y')
 
 
 def high_visibility_piece(e,name,profile,label):
@@ -327,29 +403,46 @@ def high_visibility_piece(e,name,profile,label):
                       for a in (i*tau/48 for i in range(48))])
     ob=e.loft(name,rings,profile[0][-1],label)
     for tone in ('hi vis','silver tape','indigo'): ob.data.materials.append(e.mat(tone))
+    e.hosts.append(ob.name)
+    supply_paint(e,'tape glint','b7c5d4','d2d9df','f0f3ff')
+    ob.data.materials.append(e.mat('tape glint'))
     for f in ob.data.polygons[2:]:
-        f.material_index=1+('hi vis','silver tape','indigo').index(profile[(f.index-2)//48][-1])
+        row,k=divmod(f.index-2,48)
+        f.material_index=1+('hi vis','silver tape','indigo').index(profile[row][-1])
+        if f.material_index==2 and k in (30,31,36,37,43,44):
+            f.material_index=4
         f.use_smooth=True
 
 
 def build_industrial_protective_equipment():
-    e=MarketGoods('industrial_protective_equipment',7)
-    supply_paint(e,'hi vis','72810c','b5c812','e5ef36')
+    e=MarketGoods('industrial_protective_equipment',6)
+    supply_paint(e,'hi vis','69750c','b9c918','edf134')
     supply_paint(e,'silver tape','727d91','b6c1cf','e0e6f3')
     supply_paint(e,'indigo','0e192e','1b2e4c','2c476a')
     supply_paint(e,'visor','4a7696','8bb7d7','c4e5fa')
+    supply_paint(e,'hi vis shadow','899719')
+    supply_paint(e,'lemon','fdff75')
     high_visibility_piece(e,'two-tone shell',[(z,0,w,d,0,t) for z,w,d,t in [
         (.42,.37,.186,'indigo'),(.456,.374,.2,'indigo'),(.73,.334,.195,'silver tape'),
         (.819,.334,.196,'hi vis'),(.91,.343,.207,'silver tape'),(1,.351,.212,'hi vis'),
         (1.209,.386,.2,'hi vis'),(1.307,.341,.169,'hi vis'),(1.395,.155,.13,'hi vis')]],1)
     for s in (-1,1):
         high_visibility_piece(e,'sleeve',[(z,s*x,w,d,s*m,t) for z,x,w,d,m,t in [
-            (.463,.567,.092,.115,.017,'indigo'),(.536,.556,.102,.128,.026,'hi vis'),
+            (.476,.551,.086,.115,.017,'indigo'),(.549,.548,.094,.128,.026,'hi vis'),
+            (.575,.557,.108,.139,.029,'hi vis'),(.609,.552,.111,.134,.028,'hi vis'),
             (.64,.544,.111,.132,.027,'silver tape'),(.729,.527,.115,.131,.025,'hi vis'),
-            (.783,.508,.12,.134,.033,'hi vis'),(.861,.488,.106,.128,.034,'silver tape'),
-            (.947,.465,.111,.132,.034,'hi vis'),(1.162,.405,.109,.131,.038,'hi vis'),
+            (.774,.513,.119,.145,.033,'hi vis'),(.787,.49,.104,.127,.043,'hi vis'),
+            (.829,.504,.126,.141,.032,'hi vis'),(.861,.488,.114,.132,.034,'silver tape'),
+            (.947,.465,.111,.132,.034,'hi vis'),(1.105,.434,.118,.141,.033,'hi vis'),(1.191,.404,.105,.134,.01,'hi vis'),
             (1.295,.35,.074,.118,-.039,'hi vis'),(1.327,.28,.048,.076,-.021,'hi vis')]],2)
-        e.pipe('armhole',[(s*.343,-.164,.962),(s*.351,-.142,1.143),(s*.387,-.108,1.267)],.009,'khaki',1)
+        clothing_panel(e,'elbow fold',[(s*.397,.873),(s*.488,.824),(s*.571,.808),
+                (s*.462,.819),(s*.406,.768)],-.146,'hi vis shadow',2)
+        clothing_panel(e,'cuff gather',[(s*.446,.652),(s*.517,.598),(s*.615,.577),
+                (s*.572,.601)],-.14,'hi vis shadow',2)
+        clothing_panel(e,'armhole',[(s*.381,1.244),(s*.317,1.018),(s*.269,1.066),
+                (s*.312,.983),(s*.351,1.0)],-.156,'hi vis shadow',1)
+        clothing_panel(e,'shoulder light',[(s*.312,1.287),(s*.119,1.147),
+                (s*.218,1.171),(s*.193,1.121),(s*.36,1.261)],-.174,'lemon',1)
         e.rod((s*.28,-.157,.495),(s*.231,-.161,.685),.024,'char',1)
         e.rod((s*.278,-.179,.502),(s*.23,-.183,.681),.012,'navy',1)
     e.pipe('hem seam',[(.366*cos(a),.204*sin(a),.467) for a in (pi+i*pi/36 for i in range(37))],.009,'char',1)
@@ -361,113 +454,167 @@ def build_industrial_protective_equipment():
     e.rod((0,-.237,.441),(0,-.237,1.29),.005,'rolled',5)
     e.block('zip pull',(0,-.25,1.24),(.039,.022,.081),'rolled',5,.008)
     e.pin('zip hole',(0,-.264,1.226),.01,.009,'char',5,'Y')
-    glove_pair(e,True)
+    work_gloves(e)
     prior=set(e.k.col.objects)
     # A continuous shield curves past the temples, with a cutout for the nose.
     def visor(t,v,d=0):
-        return (.322*t+.347,-.452+.102*t*t+d,.053+.022*t*t+.196*v+(.094*math.exp(-41*(t+.14)**2)+.033*abs(t)**8)*(1-v))
+        return (.284*t+.347,-.452+.102*t*t+d,.029+.022*t*t+.184*v+(.084*math.exp(-41*(t+.14)**2)+.033*abs(t)**8)*(1-v))
     e.loft('wraparound lens',[[visor(i/32,v,d) for v,d in [(0,0),(1,0),(1,.02),(0,.02)]] for i in range(-32,33)],'visor',12)
     for v,r in [(0,.007),(1,.024)]: e.pipe('visor edge',[visor(i/32,v) for i in range(-32,33)],r,'char',13)
     for s in (-1,1):
         x,y,z=visor(s,1)
-        e.pipe('temple',[(x,y,z),(x+s*.041,-.249,.291),(x+s*.068,-.021,.276),
-                          (x+s*.055,.024,.215)],.019,'char',13)
+        e.pipe('temple',[(x,y,z),(x+s*.024,-.215,.298),(x+s*.021,-.066,.321),
+                          (x-s*.051,.028,.309),(x-s*.082,.034,.217)],.019,'char',13)
     for start,width in [(-.93,.158),(-.689,.063),(.54,.115)]:
         e.loft('glass reflection',[[visor(start+.251*v+dx,v,depth) for dx,depth in
                 [(0,-.004),(width,-.004),(width,.004),(0,.004)]] for v in [.081,.93]],'ice',12)
     for ob in set(e.k.col.objects)-prior:
-        ob.data.transform(Matrix.Translation((.363,0,.16)) @ Matrix.Rotation(.093,4,'Y') @
-                          Matrix.Rotation(.31,4,'Z') @ Matrix.Rotation(.22,4,'X') @
+        ob.data.transform(Matrix.Translation((.484,0,.114)) @ Matrix.Rotation(.043,4,'Y') @
+                          Matrix.Rotation(-.56,4,'Z') @ Matrix.Rotation(.159,4,'X') @
                           Matrix.Translation((-.347,.22,-.154)))
-    return finish_outfit(e,'High-visibility jacket with fitted reflective tape, gripper gloves and a wraparound visor',[1,2,9,10],1.084)
+    return finish_outfit(e,'High-visibility jacket with fitted reflective tape, gripper gloves and a wraparound visor',[])
+
+
+def parka_hood(e):
+    # Work from the crown over the fleece roll and back into the shadow of the hood.
+    # The low point opens into the throat instead of closing in a circular ring.
+    def hood_ring(w,h,y,fringe):
+        ring=[]
+        for j in range(80):
+            a=tau*j/80
+            notch=max(0,-sin(a))**3
+            r=1+fringe*(sin(13*a)+.55*sin(21*a))
+            x=w*r*cos(a)*(1-.33*notch)
+            z=1.355+h*r*sin(a)+.36*x-.085*notch
+            ring.append((x,y+.045*cos(a)-.044*notch,z))
+        return ring
+    rings=[(.095,.077,.205,0),(.27,.197,.13,0),(.329,.236,-.034,0),
+           (.314,.212,-.203,0),(.285,.186,-.275,0),(.254,.161,-.305,.027),
+           (.209,.127,-.288,.066),(.186,.111,-.234,.017),(.154,.096,-.149,0)]
+    ob=e.loft('lined hood',[hood_ring(*r) for r in rings],'parka',6)
+    for t in ('lining','fleece','hood shadow','nap'): ob.data.materials.append(e.mat(t))
+    ob.data.polygons[1].material_index=3
+    for f in ob.data.polygons[2:]:
+        row,j=divmod(f.index-2,80)
+        f.material_index=(0,0,0,0,1,2 if j%7 in (0,1) else 1,4,3)[row]
+        f.use_smooth=True
+    e.hosts.append(ob.name)
+    clothing_panel(e,'throat',[(-.143,1.266),(-.012,.979),(.178,1.309)],-.321,'hood shadow',6)
+    for s in (-1,1):
+        z=1.234+.07*s
+        clothing_panel(e,'standing storm collar',[(s*.028,1.024),(s*.096,1.211),
+            (s*.282,z+.062),(s*.285,z-.044),(s*.143,z-.069)],-.328,'parka',6)
+        e.pin('collar snap',(s*.222,-.346,z-.011),.017,.018,'golden',6,'Y')
+        stick(e,'turned fleece',[(s*.013,-.353,1.016),(s*.041,-.355,1.116),
+              (s*.071,-.355,1.182+s*.041),(s*.117,-.35,1.222+s*.051),
+              (s*.184,-.327,z+.041),(s*.239,-.28,z+.086),(s*.251,-.257,z+.128)],
+              [.024,.031,.034,.029,.026,.024,.008],'lining',7)
+
+
+def parka_scarf(e):
+    # Draped ribbon with a central trough and two curled edges. The same
+    # cross-section turns over the shoulder and hangs behind the right sleeve.
+    path=[(.241,-.271,.992,.027,.068),(.246,-.293,1.088,.03,.094),
+          (.346,-.225,1.202,.035,.105),(.438,-.127,1.246,.047,.097),
+          (.53,.008,1.238,.092,.084),(.578,.103,1.143,.111,.062),
+          (.59,.128,.973,.124,.029),(.611,.14,.791,.143,.006),
+          (.651,.156,.584,.151,-.022),(.672,.173,.435,.142,-.038),
+          (.673,.173,.413,.144,-.038)]
+    rings=[]
+    for j,(x,y,z,w,h) in enumerate(path):
+        def point(t,back):
+            r=.017*cos(5*t+j*.23)+.006*sin(7*t)
+            return (x+w*t,y+back+r,z+h*t)
+        rings.append([point(i/10,b) for b,d in [(0,1),(.061,-1)] for i in range(-10*d,11*d,d)])
+    scarf=e.soft_loft('scarf drape',rings,'wool scarf',10)
+    e.hosts.append(scarf.name)
+    for t in (-.61,.38):
+        points=[(x+w*t,y-.014,z+h*t) for x,y,z,w,h in path]
+        stick(e,'wool valley',points,[.006,.013,.017,.019,.018,.012,.012,.014,.009,.004],'wool shadow',10)
+    for i in range(8):
+        t=(i-3.5)/3.5
+        x=.671+t*.124
+        z=.463-.038*t
+        e.rod((x,.192,z),(x+.01,.158,z-.124+.01*cos(4*i)),.014,'wool scarf',10,10)
+    # Fold the short end back across the chest at the throat.
+    stick(e,'scarf roll',[(.233,-.256,1.026),(.268,-.279,1.139),(.385,-.217,1.24),
+          (.505,-.134,1.28),(.602,-.01,1.208),(.66,.076,1.07),(.68,.14,.957)],
+          [.018,.076,.09,.093,.079,.058,.016],'wool scarf',10)
+    stick(e,'turnback',[(.246,-.334,1.082),(.324,-.35,1.17),(.414,-.304,1.227),
+          (.515,-.234,1.27),(.609,-.104,1.195),(.668,.051,1.066)],
+          [.005,.013,.018,.017,.013,.004],'wool shadow',10)
 
 
 def build_cold_weather_clothing():
-    e=MarketGoods('cold_weather_clothing',9,13)
-    supply_paint(e,'parka','1c2921','495532','848544')
-    supply_paint(e,'pocket','273328','5c6435','979448')
-    supply_paint(e,'lining','8c6230','e9c68c','ffedbd')
-    supply_paint(e,'wool scarf','621c13','a6361c','e76332')
-    supply_paint(e,'wool shadow','441316','7b251b','ba4127')
-    # Long insulated shell with a gathered waist and a flared storm skirt.
+    e=MarketGoods('cold_weather_clothing',7,26)
+    supply_paint(e,'parka','202f28','485734','84884c')
+    supply_paint(e,'pocket','2d392a','606c38','99994f')
+    supply_paint(e,'lining','af8751','e5c48e','fff0c3')
+    supply_paint(e,'fleece','c08c54','f7d59f','fff1c6')
+    supply_paint(e,'nap','815b32','b48952','d8b178')
+    supply_paint(e,'hood shadow','291e18','4d3523','634737')
+    supply_paint(e,'wool scarf','661c13','b93d24','f07543')
+    supply_paint(e,'wool shadow','481716','71251b','992e17')
+    supply_paint(e,'crease','15272a','22302a','36432b')
     def section(x,y,z,w,d,tilt=0):
-        return [(x+w*cos(a),y+d*sin(a)*(1+.047*cos(6*a+4*z)),z+tilt*cos(a))
+        return [(x+w*cos(a),y+d*sin(a)*(1+.076*cos(6*a+3*z)),z+tilt*cos(a))
                 for a in [i*tau/48 for i in range(48)]]
-    e.soft_loft('winter coat',[section(0,0,*r) for r in [
-        (.061,.43,.246),(.087,.433,.25),(.268,.399,.226),(.539,.353,.222),
-        (.595,.384,.224),(.663,.335,.215),(.718,.376,.213),
-        (1.043,.401,.219),(1.172,.372,.208),(1.259,.19,.143)]],'parka',1)
-    e.pipe('bottom seam',[(.42*cos(a),.249*sin(a),.095) for a in
-                          [pi+i*pi/36 for i in range(37)]],.009,'char',1)
-    for s in [-1,1]:
-        # Sleeve folds follow the bent elbow, with cuffs angled forward.
-        profile=[(.511,-.254,.469,.095,.11,-.034),(.506,-.249,.514,.11,.123,-.035),
-                 (.526,-.193,.624,.125,.137,-.02),(.503,-.154,.68,.098,.112,.017),
-                 (.504,-.118,.755,.14,.156,.043),(.466,-.066,.818,.104,.12,.046),
-                 (.472,-.039,.855,.138,.135,.04),(.447,-.034,.97,.116,.136,-.024),
-                 (.397,-.021,1.15,.13,.173,-.047),(.307,.008,1.203,.059,.112,-.016)]
-        e.soft_loft('bent sleeve',[section(s*x,y,z,w,d,s*t) for x,y,z,w,d,t in profile],'parka',2)
-        e.loft('ribbed cuff',[section(s*.511,-.253,z,.103,.109,-s*.035) for z in [.439,.509]],'pocket',3)
-        e.oval((s*.51,-.287,.448),(.085,.109,.044),'char',3,.34*s)
-        for k in range(2):
-            z=.548+k*.146
-            y=-.372+k*.098
-            clothing_panel(e,'elbow fold',[(s*.406,z+.078),(s*.489,z+.048),(s*.575,z-.018),
-                          (s*.503,z+.017)],y,'parka',2)
-        x=.219*s
+    coat=e.soft_loft('winter coat',[section(0,0,*r) for r in [
+        (.054,.47,.278),(.084,.48,.28),(.26,.433,.25),(.49,.362,.222),
+        (.593,.373,.226),(.671,.336,.209),(.723,.379,.214),
+        (1.043,.402,.228),(1.172,.377,.212),(1.259,.19,.143)]],'parka',1)
+    e.hosts.append(coat.name)
+    e.pipe('bottom seam',[(.468*cos(a),.287*sin(a),.094) for a in
+                          [pi+i*pi/36 for i in range(37)]],.009,'crease',1)
+    for s in (-1,1):
+        # The forearm angles forward, with ridges of bunched fabric at the elbow.
+        profile=[(.449,-.312,.561,.078,.095,-.029),(.459,-.311,.606,.104,.126,-.037),
+                 (.473,-.28,.68,.121,.132,-.033),(.475,-.265,.708,.092,.107,.005),
+                 (.49,-.203,.764,.128,.161,.044),(.477,-.166,.822,.14,.158,.046),
+                 (.458,-.153,.846,.098,.116,.04),(.477,-.11,.891,.153,.162,.014),
+                 (.459,-.058,.995,.13,.151,-.065),(.409,-.02,1.153,.128,.166,-.054),
+                 (.296,.006,1.206,.074,.108,-.016)]
+        arm=e.soft_loft('bent sleeve',[section(s*x,y,z,w,d,s*t) for x,y,z,w,d,t in profile],'parka',2,1)
+        e.hosts.append(arm.name)
+        e.loft('ribbed cuff',[section(s*.454,-.309,z,.098,.112,-s*.035) for z in [.543,.595]],'pocket',3)
+        e.oval((s*.451,-.337,.544),(.085,.114,.041),'crease',3,.34*s)
+        for z,y in [(.628,-.418),(.766,-.364),(.912,-.276)]:
+            stick(e,'inside fold',[(s*.369,y+.021,z-.021),(s*.447,y,z+.022),
+                 (s*.524,y+.014,z+.041),(s*.587,y+.087,z+.018)],
+                 [.002,.016,.012,.002],'crease',2)
+        x=.224*s
         e.soft_loft('cargo pocket',[section(x,-.18,z,w,d) for z,w,d in
-                    [(.364,.122,.043),(.416,.127,.071),(.618,.119,.071),(.651,.106,.041)]],'pocket',4)
-        clothing_panel(e,'storm flap',[(x-.124,.657),(x+.124,.657),(x+.122,.567),
-                       (x,.537),(x-.122,.567)],-.259,'pocket',5)
-        e.pin('snap',(x,-.274,.582),.016,.014,'golden',5,'Y',24)
-        e.pipe('chest dart',[(s*.337,-.152,.667),(s*.271,-.183,.819),(s*.324,-.132,1.04)],.009,'char',1)
-        clothing_panel(e,'skirt pleat',[(s*.132,.357),(s*.185,.26),(s*.376,.141),
-                           (s*.255,.169)],-.216,'char',1)
-        clothing_panel(e,'pocket fold',[(s*.106,.412),(s*.139,.424),(s*.253,.524)],-.255,'parka',4)
-        clothing_panel(e,'chest fold',[(s*.225,.897),(s*.342,.719),(s*.307,.704)],-.186,'parka',1)
-    # Padded hood with a deep lining and a continuous fleece edge down to the hem.
-    e.oval((0,.022,1.329),(.344,.25,.313),'parka',6)
-    e.oval((0,-.121,1.312),(.318,.152,.28),'lining',7)
-    e.oval((0,-.218,1.319),(.245,.079,.2),'umber',8)
-    supply_paint(e,'hood shadow','271b19','412920','60472d')
-    e.oval((0,-.247,1.305),(.213,.07,.168),'hood shadow',8)
-    # Roll the fleece over the upper edge of the recessed lining.
-    clothing_panel(e,'fleece lip',[(-.245,1.32),(-.21,1.409),(-.066,1.49),
-                   (.152,1.521),(.086,1.467),(.132,1.469),(-.097,1.401),
-                   (-.064,1.425),(-.17,1.374)],-.317,'lining',7)
-    for s in [-1,1]:
-        clothing_panel(e,'storm collar',[(0,1.021),(s*.091,1.251),(s*.279,1.363),
-                       (s*.32,1.226),(s*.19,1.19)],-.321,'parka',6)
-        e.pin('collar snap',(s*.258,-.339,1.255),.013,.012,'golden',6,'Y')
-    trim=[(-.022,-.282,.086),(-.022,-.276,.549),(-.024,-.308,1.047),(-.094,-.347,1.224)]
-    trim+=[(.263*cos(a),-.329,.064*cos(a)+1.344+.183*sin(a))
-           for a in [pi-i*pi/24 for i in range(25)]]
-    trim+=[(.125,-.35,1.254),(.028,-.336,1.077),(.023,-.271,.587),(.023,-.282,.089)]
-    stick(e,'shearling',trim,[.021+.012*sin(i*4)**2 if 3<i<len(trim)-4 else .026
-                            for i in range(len(trim))],'lining',7)
-    clothing_panel(e,'inner collar',[(-.143,1.242),(0,1.05),(.142,1.244)],-.323,'hood shadow',8)
-    e.pipe('zip',[(0,-.313,.071),(0,-.31,.591),(0,-.348,1.071)],.007,'umber',7)
-    # A folded scarf sweeps across the shoulder, with a fringed tail behind the arm.
-    tail=[(.674,.074,.333,.114,.046),(.672,.074,.427,.125,.049),(.611,.083,.861,.101,.057),
-          (.569,.031,1.161,.122,.081),(.406,-.028,1.261,.116,.093),(.28,-.049,1.263,.067,.066)]
-    e.soft_loft('scarf tail',[section(*row) for row in tail],'wool scarf',10)
-    clothing_panel(e,'long wool fold',[(.644,1.003),(.683,.771),(.778,.394),(.721,.361)],.025,'wool shadow',10)
-    for i in range(10):
-        x=.574+.022*i
-        e.rod((x,.048,.361),(x-.013,.037,.242+.014*cos(i*4)),.009,'wool scarf',10)
-    for k,t in enumerate(['wool shadow','wool scarf','wool shadow','wool scarf']):
-        path=[(.213,-.252,1.019),(.257,-.257,1.109),(.349,-.246,1.167),
-              (.462,-.171,1.222),(.576,-.043,1.19),(.644,.069,1.027)]
-        stick(e,'scarf fold',[(x,y-.013*k,z+.028*k) for x,y,z in path],[.021,.043,.045,.046,.039,.018],t,10)
-    glove_pair(e,False)
-    return finish_outfit(e,'Olive shearling-lined parka with a fringed red scarf, snap pockets and knitted gloves',[1,2,4],1.095)
+                    [(.422,.122,.043),(.466,.132,.07),(.687,.116,.074),(.726,.107,.044)]],'pocket',4)
+        clothing_panel(e,'storm flap',[(x-.121,.74),(x+.121,.74),(x+.118,.647),
+                       (x,.62),(x-.119,.646)],-.261,'pocket',5)
+        e.pin('brass snap',(x,-.275,.656),.016,.013,'golden',5,'Y',24)
+        clothing_panel(e,'pocket gusset',[(x-.085,.463),(x+.059,.589),(x+.019,.476)],-.255,'parka',4)
+        clothing_panel(e,'chest fold',[(s*.102,.788),(s*.246,1.133),(s*.195,.879)],-.235,'crease',1)
+        clothing_panel(e,'skirt pleat',[(s*.111,.373),(s*.19,.238),(s*.392,.129),
+                       (s*.221,.158)],-.228,'crease',1)
+        e.pipe('placket seam',[(s*.101,-.293,.075),(s*.078,-.264,.603),
+                              (s*.093,-.259,1.042)],.008,'crease',1)
+    stick(e,'fleece facing',[(0,-.302,.078),(-.009,-.28,.219),(.004,-.261,.388),
+          (-.006,-.268,.625),(.011,-.251,.777),(0,-.317,.935),(0,-.353,1.075)],
+          [.047,.035,.041,.029,.036,.025,.042],'lining',7)
+    # Broader shadows and edge lights under the near pocket and shoulder.
+    clothing_panel(e,'hem fold',[(.119,.359),(.251,.217),(.441,.117),
+                    (.302,.131),(.224,.169)],-.172,'crease',1)
+    clothing_panel(e,'pocket tuck',[(.119,.414),(.151,.381),(.312,.324)],-.221,'pocket',1)
+    clothing_panel(e,'chest light',[(.109,.826),(.144,1.065),(.205,1.144)],-.252,'pocket',1)
+    parka_hood(e)
+    parka_scarf(e)
+    prior=set(e.k.col.objects)
+    knit_gloves(e)
+    e.layout(prior,(.023,-.036,.008),0)
+    return finish_outfit(e,'Three-quarter olive parka with recessed fleece hood, wrapped scarf and gloves',[1,2,4])
 
 
 def build_luxury_clothing():
     e=MarketGoods('luxury_clothing',12)
     supply_paint(e,'satin','02231e','063e31','116044')
     supply_paint(e,'gather','001515','03271e','043828')
-    supply_paint(e,'sheen','03412e','0b5b42','298160')
+    supply_paint(e,'sheen','13593e','237850','3e9666')
     supply_paint(e,'selvedge','04322a','197755','60b485')
     supply_paint(e,'lining','001611','052d25','0c4435')
     supply_paint(e,'wine silk','2c0818','551122','771029')
@@ -478,23 +625,22 @@ def build_luxury_clothing():
         points=[]
         for i in range(96):
             a=tau*i/96
-            fold=a
-            scale=1+ripple*(.58*cos(6*fold)+.34*sin(4*fold-.72))
-            hem=max(0,1-z/.28)*(.023*cos(6*fold)+.014*cos(3*a))
-            points.append((w*cos(a-phase)*scale,d*sin(a-phase)*(1+2.1*ripple*cos(6*a)),z+hem))
+            scale=1+ripple*(.39*cos(6*a)+.19*sin(4*a-.72))
+            hem=max(0,1-z/.23)*(.037*cos(8*a+.21)+.014*cos(3*a))
+            points.append((w*cos(a-phase)*scale,d*sin(a-phase)*(1+ripple*cos(6*a)),z+hem))
         return points
-    profile=[(.034,.495,.31,.104,.49),(.049,.486,.305,.104,.48),
-             (.18,.374,.24,.118,.42),(.412,.242,.175,.102,.31),
-             (.62,.165,.139,.067,.14),(.817,.187,.151,.061,-.09),
-             (.947,.206,.165,.048,-.25),(1.046,.179,.137,.025,-.49),
-             (1.104,.124,.095,.006,-.59),(1.113,.119,.09,0,-.61)]
+    profile=[(.048,.62,.317,.139,.51),(.057,.612,.315,.136,.498),
+             (.184,.434,.241,.121,.43),(.428,.247,.179,.088,.27),
+             (.654,.161,.133,.071,.078),(.802,.182,.151,.048,-.19),
+             (.945,.207,.164,.034,-.485),(1.048,.165,.132,.02,-.77),
+             (1.101,.116,.093,.006,-.916),(1.113,.115,.091,0,-.96)]
     skirt_mesh=e.loft('bias-cut skirt',[skirt(*row) for row in profile],'satin',1)
     skirt_mesh.data.materials.append(e.mat('gather'))
     skirt_mesh.data.materials.append(e.mat('sheen'))
     for f in skirt_mesh.data.polygons[2:]:
         k=(f.index-2)%96
-        if k in (63,64,73,74,75,76): f.material_index=1
-        if k in (65,66,72): f.material_index=2
+        if k in (70,71,72,73,83,84,85,86): f.material_index=1
+        if k in (58,59,60,74,75,76): f.material_index=2
     sub=skirt_mesh.modifiers.new('Bias folds','SUBSURF')
     sub.levels=2
     bpy.context.view_layer.objects.active=skirt_mesh
@@ -509,7 +655,12 @@ def build_luxury_clothing():
     e.loft('neckline',[neck(1.466,.229,.146,.044),neck(1.47,.219,.138,.044),
                        neck(1.45,.208,.132,.044)],'selvedge',1)
     e.loft('inner facing',[neck(1.418,.186,.114,.042),neck(1.47,.212,.135,.034)],'lining',1)
-    e.loft('waist seam',[neck(1.086,.139,.108,.003),neck(1.103,.131,.099,.003)],'lining',1)
+    e.loft('waist seam',[neck(1.094,.127,.104,.003),neck(1.104,.122,.097,.003)],'lining',1)
+
+    clothing_panel(e,'satin catchlight',[(-.171,1.44),(-.042,1.421),(-.116,1.348),
+        (-.074,1.193),(-.149,1.34)],-.168,'sheen',1)
+    clothing_panel(e,'dart',[(.209,1.417),(.073,1.27),(.026,1.191),
+        (.087,1.23),(.051,1.104),(.161,1.292)],-.153,'gather',1)
 
     # Double layer of burgundy silk. The crease narrows into a separate knot.
     def blade(z,w,depth,bow):
@@ -521,15 +672,17 @@ def build_luxury_clothing():
     ob.data.materials.append(e.mat('knot'))
     for face in ob.data.polygons[2:]:
         if (face.index-2)%8==1: face.material_index=1
-    loop=[(.576+.111*cos(a),.024+.022*sin(a),1.24+.086*sin(a)) for a in [i*tau/48 for i in range(49)]]
+    loop=[(.576+.111*cos(a),.022+.039*sin(a),1.245+.063*sin(a)) for a in [i*tau/48 for i in range(49)]]
     e.pipe('neck band',loop,.022,'wine silk',4)
     e.pipe('turned edge',[(x,y-.019,z+.007) for x,y,z in loop[:25]],.006,'knot',4)
     e.soft_loft('tie knot',[blade(*row) for row in [(1.103,.042,-.048,0),(1.13,.054,-.057,0),
                  (1.203,.094,-.056,0),(1.225,.079,-.036,0)]],'knot',5)
     for ob in e.k.col.objects:
         if ob.get('part_label') in (3,4,5):
-            ob.data.transform(Matrix.Translation((.117,0,0)))
-    return finish_outfit(e,'Bias-cut emerald satin gown with a scalloped train and knotted burgundy silk tie',[1,3],1.116)
+            ob.data.transform(Matrix.Translation((.804,0,.0)) @ Matrix.Rotation(-.091,4,'Y') @ Matrix.Translation((-.576,0,0)))
+        else:
+            ob.data.transform(Matrix.Rotation(.079,4,'Y'))
+    return finish_outfit(e,'Bias-cut emerald satin gown with a scalloped train and knotted burgundy silk tie',[])
 
 
 def build_thermoplastic():
