@@ -120,6 +120,12 @@ def register_candidates(folder=PROJECT / "tools/candidates"):
 register_candidates()
 
 
+# G3 Construction Equipment is a standalone world prop.
+INSTALLS["tower_crane"] = {"tower_crane.glb": "assets/buildings/construction/tower_crane.glb",
+                           "tower_crane.blend": "art_source/construction/tower_crane.blend"}
+EXAMPLES["tower_crane"] = ("tower_crane.py", "tower_crane", list(INSTALLS["tower_crane"]))
+PREVIEW["tower_crane"] = {"kinds": [], "tests": ["tower_crane_test"]}
+
 # Each tower can be staged independently. G1 retains the original save ID.
 for _name in ("watchtower_g1", "watchtower_g2", "watchtower_g3", "watchtower_g4"):
     INSTALLS[_name] = {_name + ext: folder + "/watchtower/" + _name + ext

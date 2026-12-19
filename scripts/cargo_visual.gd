@@ -2,6 +2,8 @@ extends RefCounted
 ## The same cargo travels in settlers' hands, on the ground and in vehicle beds.
 const PickupView := preload("res://scripts/pickup_view.gd")
 const FreightCrate := preload("res://scripts/freight_crate.gd")
+const TOWER_CRANE := preload("res://assets/buildings/construction/tower_crane.glb")
+const CRANE_RANGES := {"near":Vector2(0,90), "medium":Vector2(90,190), "far":Vector2(190,0)}
 const DROP_SIDES := preload("res://assets/vehicles/trailer_trucks/lorry_sides.glb")
 const Masonry := preload("res://scripts/masonry_loads.gd")
 const Joinery := preload("res://scripts/joinery_loads.gd")
@@ -328,7 +330,16 @@ static func _pack_containers(item: Node3D,seed_value: int,extra: bool = true) ->
 ## Loose loads spread across the ground. Boards stack within each load.
 static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void:
 	if good in STANDALONE:
-		if good=="pickup_truck": PickupView.build(parent,false)
+		if good=="construction_equipment" and grade==3:
+			var tower := TOWER_CRANE.instantiate() as Node3D
+			for part in tower.find_children("*","MeshInstance3D",true,false):
+				var limits: Vector2 = CRANE_RANGES[part.name.get_slice("_",1)]
+				part.visibility_range_begin = limits.x
+				part.visibility_range_end = limits.y
+				part.visibility_range_begin_margin = 0
+				part.visibility_range_end_margin = 0
+			parent.add_child(tower)
+		elif good=="pickup_truck": PickupView.build(parent,false)
 		else:
 			var parked:=STANDALONE[good].instantiate() as Node3D
 			if good=="wagon": parked.rotation.y=-PI/2

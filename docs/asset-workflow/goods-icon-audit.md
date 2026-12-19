@@ -51,11 +51,19 @@ The freight crate, catalogue validation, truck build time, goods accounting, goo
 
 ## Construction Equipment
 
-The [Blender builder](../../tools/goods_icons/goods/earthmoving.py) follows the [saved mockup](../../art_source/goods_icons/ai/construction_equipment.png). The inventory view groups a red breaker, a counterweighted tower crane with an open hook and a crawler dozer with a curved blade. Only the dozer appears as the stationary world unit. It has no work cycle, operator, new ports or changes to transport rules.
+The [Blender builder](../../tools/goods_icons/goods/earthmoving.py) follows the [saved mockup](../../art_source/goods_icons/ai/construction_equipment.png). The inventory view groups a red breaker, a counterweighted tower crane with an open hook and a crawler dozer with a curved blade. The dozer appears as the stationary world unit for the default grade and Grade 2. Grade 3 has its own tower crane. It has no work cycle, operator, new ports or changes to transport rules.
 
 The builder reviewed the installed icon at 60 px and checked both front quarters and the rear of the parked dozer in Godot. The [world mesh](../../assets/goods/props/loose_construction_equipment.glb) measures 4.80 m long, 3.79 m wide and 3.05 m high. The pivot is at ground level. The track shoes, cab fittings and blade increased the mesh from 3,000 to 8,500 triangles on one vertex-coloured surface with no textures. Frame time with multiple units has not been measured.
 
 All seven structural mesh checks and the icon margin check passed. The freight crate, installed icon render and catalogue validation suites passed. The revision is ready for owner review.
+
+### Grade 3 tower crane
+
+Use F12 and enter `spawn crane` to place one on clear, level ground near camp. The cheat creates a Grade 3 Construction Equipment pile. The pile uses a 6 m square base, an upright mast and a 40 m working jib. The model is stationary and has no lifting cycle. Its picking shapes cover the base and mast. It follows existing pile navigation rules.
+
+The [crane builder](../../tools/blender/tower_crane.py) uses the yellow lattice crane in the [construction mockup](../../art_source/goods_icons/ai/construction_equipment.png). Run `./tools/asset-build tower_crane --output .asset-image/builds/tower-crane-review --execute` with a fresh output directory. The [installed model](../../assets/buildings/construction/tower_crane.glb) uses the existing fortification weathering map. The mast, upper assembly, trolley and hook have separate meshes. The three detail levels have 10,324, 4,972 and 2,368 triangles respectively, each with five surfaces. They switch at 90 m and 190 m.
+
+The builder compared the crane in Godot with the 45.4 m ruined office tower on level ground. The crane peaks at 50.4 m and the lower jib chords start at 46.1 m. Cab and base close-ups and a distant view were checked. The [crane test](../../tests/tower_crane_test.gd) checks the spawn command, all three heights, the working span and the Grade 2 dozer.
 
 ## Blender coverage
 

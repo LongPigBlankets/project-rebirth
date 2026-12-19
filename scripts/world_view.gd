@@ -243,12 +243,17 @@ func _add_ground_goods(pile: Dictionary) -> void:
 	node.position.y+=state.walking_surface_height(node.position)
 	add_child(node)
 	_goods_visual(node, pile.good, int(pile.quantity), 1.35, int(pile.get("grade",1)))
-	_collider(node,Vector3(1.4,0.9,1.4),Vector3(0,0.45,0),"ground_good",pile.id)
-	var label = Label3D.new()
 	var grade:=int(pile.get("grade",1))
+	var crane: bool = pile.good=="construction_equipment" and grade==3
+	if crane:
+		_collider(node,Vector3(6,1.2,6),Vector3(0,.6,0),"ground_good",pile.id)
+		_collider(node,Vector3(2.8,43,2.8),Vector3(0,22.7,0),"ground_good",pile.id)
+	else:
+		_collider(node,Vector3(1.4,0.9,1.4),Vector3(0,0.45,0),"ground_good",pile.id)
+	var label = Label3D.new()
 	var title:String = Definitions.grade_name("diesel",1) if pile.good=="diesel" and grade==1 else Definitions.GOODS[pile.good].name
 	label.text = "%s G%d × %d" % [title,grade,int(pile.quantity)]
-	label.position.y = 1.2
+	label.position = Vector3(0,2.4,2.6) if crane else Vector3(0,1.2,0)
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.font_size = 24
 	label.pixel_size = 0.022
