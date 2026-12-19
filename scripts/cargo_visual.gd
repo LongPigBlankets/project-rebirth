@@ -1,5 +1,6 @@
 extends RefCounted
 ## The same cargo travels in settlers' hands, on the ground and in vehicle beds.
+const PickupView := preload("res://scripts/pickup_view.gd")
 const FreightCrate := preload("res://scripts/freight_crate.gd")
 const DROP_SIDES := preload("res://assets/vehicles/trailer_trucks/lorry_sides.glb")
 const Masonry := preload("res://scripts/masonry_loads.gd")
@@ -39,7 +40,7 @@ const STANDALONE := {
 	"car": preload("res://assets/goods/props/loose_car.glb"),
 	"motorised_cart": preload("res://assets/goods/props/loose_motorised_cart.glb"),
 	"wheelbarrow": preload("res://assets/goods/props/loose_wheelbarrow.glb"),
-	"pickup_truck": preload("res://assets/goods/props/loose_pickup_truck.glb"),
+	"pickup_truck": PickupView.REGULAR,
 	"truck": preload("res://assets/goods/props/loose_truck.glb"),
 	"flying_vehicles": preload("res://assets/goods/props/loose_flying_vehicles.glb"),
 	"locomotive": preload("res://assets/goods/props/loose_locomotive.glb"),
@@ -322,7 +323,8 @@ static func _pack_containers(item: Node3D,seed_value: int,extra: bool = true) ->
 ## Loose loads spread across the ground. Boards stack within each load.
 static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void:
 	if good in STANDALONE:
-		parent.add_child(STANDALONE[good].instantiate())
+		if good=="pickup_truck": PickupView.build(parent,false)
+		else: parent.add_child(STANDALONE[good].instantiate())
 		return
 	if good=="sawn_lumber":
 		Joinery.ground_lumber(parent,amount)

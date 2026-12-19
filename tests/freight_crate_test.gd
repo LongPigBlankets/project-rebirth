@@ -792,6 +792,9 @@ func check_machinery() -> void:
 		var parked:=Node3D.new()
 		Cargo.pile(parked,good,1)
 		expect(parked.get_child_count()==1 and parked.get_child(0).scene_file_path==Cargo.STANDALONE[good].resource_path,good+" appears as a world unit")
+		if good=="pickup_truck":
+			var pickup:=parked.get_node_or_null("PickupVisual") as Node3D
+			expect(pickup!=null and pickup.scene_file_path==preload("res://scripts/pickup_view.gd").REGULAR.resource_path and is_equal_approx(pickup.transform.basis.z.z,-1.0),"Park the driveable pickup with its usual facing")
 		expect(Cargo.load_plan({good:1},8,60,true).is_empty(),good+" stays off ordinary truck beds")
 		parked.free()
 	var loads:={

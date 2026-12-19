@@ -286,32 +286,106 @@ def build_flying_vehicles():
 
 
 def build_locomotive():
-    e=MarketGoods('locomotive',16,61)
-    e.block('frame',(0,0,.233),(.687,2.601,.193),'slate',1,.029)
-    e.block('hood',(0,.329,.601),(.47,1.836,.618),'enamel_teal',2,.046)
-    e.block('nose',(0,-1.021,.466),(.61,.538,.356),'enamel_teal',3,.056)
-    fleet_cab(e,0,-.657,.487,.632,.542,.542,'enamel_teal')
-    for s in [-1,1]:
-        e.block('sill',(.318*s,0,.334),(.045,2.601,.051),'golden',4,.008)
-        for j in range(10): e.block('louvre',(.237*s,.368+.067*j,.654),(.019,.036,.345),'slate',2,.006)
-        e.rod((.316*s,-1.264,.636),(.316*s,1.199,.636),.015,'golden',4)
-        for j in range(7): e.rod((.316*s,-1.264+.413*j,.329),(.316*s,-1.264+.413*j,.636),.013,'golden',4)
-        for y in [-1.052,-.754,-.462,.487,.776,1.05]:
-            e.pin('wheel',(.263*s,y,.127),.128,.129,'char',5,'X')
-            e.pin('rim',(.329*s,y,.127),.087,.016,'slate',5,'X')
-        e.pin('lamp',(.209*s,-1.292,.561),.049,.039,'paper',6,'Y')
-    if not e.small:
-        for y in [.361,.986]:
-            e.pin('roof fan',(0,y,.92),.174,.031,'char',5)
-            for j in range(4):
-                e.block('grille',(0,y-.091+j*.062,.944),(.288,.021,.019),'rolled',2,.004)
-        for side in [-1,1]:
-            e.block('bogie',(side*.336,side*.744,.131),(.042,.788,.07),'slate',5,.02)
-            for y in [-1.052,-.754,-.462,.487,.776,1.05]:
-                e.pin('wheel bearing',(side*.363,y,.134),.043,.047,'rolled',5,'X')
-            e.rod((.309*side,-1.268,.666),(.309*side,-.921,.666),.017,'golden',4)
-    e.pin('stack',(0,.051,.937),.06,.152,'char',7)
-    return e.done('Diesel locomotive with yellow rails, vents and twin bogies')
+    e=MarketGoods('locomotive',12,49)
+    supply_paint(e,'rail','24424b','41666b','698787')
+    supply_paint(e,'housing','1d353f','33565d','52747a')
+    supply_paint(e,'diesel','1a2330','303c4c','51606b')
+    supply_paint(e,'safety','d58c22','ffbb32','ffdc63')
+    supply_paint(e,'ivory','c5b59a','f4dfb8','fff2d4')
+    supply_paint(e,'cabglass','847f76','cebfa4','ecdbb9')
+    e.block('walkway',(0,0,.363),(.694,2.96,.098),'diesel',1,.014,True)
+    e.block('long hood',(0,.45,.713),(.492,1.952,.623),'rail',2,.054)
+    e.block('equipment skirt',(0,.45,.469),(.512,1.93,.124),'housing',2,.016)
+    e.block('fuel tank',(0,0,.21),(.589,.837,.256),'diesel',1,.046)
+    e.block('short hood',(0,-1.095,.605),(.525,.501,.396),'rail',2,.063)
+    # Cab with canted front panes and a rolled crown.
+    def cab_face(y,w,bottom,top):
+        return [(-w,y,bottom),(w,y,bottom),(w,y,top-.073),(w-.084,y,top),
+                (-w+.084,y,top),(-w,y,top-.073)]
+    e.loft('driving cab',[cab_face(-.97,.308,.41,1.13),cab_face(-.482,.308,.41,1.13)],'rail',3)
+    e.loft('raked cab front', [[(x,y,z) for x,y in [(-.308,f),(.308,f),(.308,-.94),(-.308,-.94)]]
+                              for z,f in [(.764,-1.019),(1.049,-.978)]],'rail',3)
+    e.loft('cream roof',[cab_face(-1.018,.33,1.06,1.157),cab_face(-.453,.33,1.06,1.157)],'ivory',3)
+    e.loft('visor',[cab_face(-1.03,.328,1.033,1.122),cab_face(-1.013,.328,1.033,1.122)],'housing',3)
+    e.block('headlight cluster',(0,-1.032,1.084),(.19,.061,.087),'char',4,.032)
+    for s in (-1,1):
+        # The front windows are raked back toward the sun visor.
+        def windshield(x,z):
+            return (s*x,-1.017+.145*(z-.78),z)
+        for x,w,h,H,depth,tone in [(.01,.294,.775,1.037,.009,'char'),(.023,.273,.805,1.019,.014,'cabglass')]:
+            fleet_panel(e,'windscreen',[windshield(i,z) for i,z in ((x,h),(w,h),(w,H),(x,H))],(0,-depth,0),tone,4)
+        fleet_panel(e,'reflection',[windshield(x,z) for x,z in ((.049,.812),(.118,.812),(.236,1.013),(.166,1.013))],
+                    (0,-.019,0),'ivory',4)
+        e.rod((s*.114,-1.061,.795),(s*.23,-1.03,.929),.007,'char',4,8)
+        e.pin('lamp',(s*.045,-1.067,1.085),.034,.021,'ivory',4,'Y')
+        e.block('door',(s*.311,-.601,.744),(.015,.218,.614),'housing',3,.006)
+        for y in (-.84,-.599):
+            for x,w,h,tone in [(.319,.158,.22,'char'),(.326,.13,.192,'ivory'),(.333,.099,.16,'slate')]:
+                e.block('side window',(s*x,y,.911),(.011,w,h),tone,4,.004)
+        e.block('latch',(s*.331,-.635,.732),(.021,.089,.026),'ivory',3,.006)
+        e.block('cab stripe',(s*.311,-.84,.661),(.012,.252,.031),'safety',3)
+        e.block('nose stripe',(s*.263,-1.123,.661),(.011,.351,.031),'safety',2)
+        e.pipe('nose chevron',[(0,-1.349,.588),(s*.21,-1.349,.645),(s*.255,-1.331,.655),
+                              (s*.265,-1.295,.661)],.016,'safety',2)
+        e.block('cantrail',(s*.245,.444,.981),(.012,1.86,.028),'ivory',2)
+        e.block('waist stripe',(s*.248,.444,.647),(.012,1.864,.034),'safety',2)
+        for j in range(3):
+            y=-.338+.192*j
+            e.block('access cover',(s*.247,y,.816),(.009,.182,.254),'housing',2,.004)
+            e.block('panel',(s*.252,y,.816),(.008,.167,.239),'rail',2)
+            e.block('catch',(s*.261,y+.056,.744),(.014,.025,.047),'diesel',2)
+        for y in (.425,.998):
+            e.block('radiator recess',(s*.252,y,.817),(.024,.518,.248),'char',5,.01)
+            for j in range(7):
+                e.block('horizontal louvre',(s*.268,y,.72+.032*j),(.015,.485,.012),'rail',5)
+        e.pipe('handrail',[(s*.34,-.452,.401),(s*.34,-.452,.61),(s*.34,-.417,.614),
+                           (s*.34,1.349,.614),(s*.34,1.447,.584),(s*.34,1.447,.371)],.019,'safety',6)
+        for y in (-.016,.445,.894,1.313):
+            e.rod((s*.34,y,.406),(s*.34,y,.615),.015,'safety',6,8)
+        for y in (-.266,.266):
+            e.block('tank strap',(s*.295,y,.212),(.015,.031,.212),'char',1)
+        # Twin three-axle trucks with flanged tyres, bearings and a cast equaliser.
+        for centre in (-.887,.887):
+            e.block('truck frame',(s*.236,centre,.281),(.149,.838,.096),'char',1,.02)
+            for y in (centre-.309,centre,centre+.309):
+                e.pin('flange',(s*.196,y,.145),.145,.027,'slate',7,'X',24)
+                e.pin('wheel',(s*.25,y,.145),.142,.085,'char',7,'X',24)
+                e.ring('tyre',(s*.295,y,.145),(1,0,0),.086,.122,.012,'ivory',7)
+                e.pin('wheel web',(s*.298,y,.145),.083,.021,'diesel',7,'X')
+                e.pin('axlebox',(s*.333,y,.166),.061,.058,'diesel',1,'X')
+                e.pin('bearing',(s*.369,y,.166),.033,.021,'slate',1,'X')
+            fleet_panel(e,'equaliser',[(s*.301,centre+y,z) for y,z in
+                [(-.434,.127),(-.434,.176),(-.31,.262),(.31,.262),(.405,.195),(.402,.137),(.303,.16),(-.319,.16)]],
+                (s*.049,0,0),'diesel',1)
+            e.block('beam edge',(s*.352,centre,.255),(.009,.623,.012),'slate',1)
+        for end in (-1,1):
+            e.pipe('step rail',[(s*.338,end*1.311,.337),(s*.338,end*1.311,.556),
+                     (s*.338,end*1.336,.589),(s*.338,end*1.448,.589),(s*.338,end*1.486,.553),
+                     (s*.338,end*1.486,.128)],.019,'safety',6)
+            for z in (.145,.216,.287):
+                e.block('step',(s*.296,end*1.411,z),(.098,.146,.019),'safety',6)
+            e.pipe('end grab',[(s*.111,end*1.462,.39),(s*.111,end*1.462,.501),
+                     (s*.239,end*1.462,.501),(s*.239,end*1.462,.39)],.018,'safety',6)
+            e.block('marker socket',(s*.212,end*1.486,.339),(.129,.037,.105),'char',1,.016)
+            e.block('marker lamp',(s*.212,end*1.509,.339),(.092,.019,.063),'ivory' if end<0 else 'scarlet',8,.009)
+    for end in (-1,1):
+        e.block('pilot',(0,end*1.434,.228),(.605,.112,.268),'diesel',1,.018)
+        e.block('buffer',(0,end*1.501,.211),(.187,.073,.143),'char',1,.021)
+        e.block('knuckle',(0,end*1.562,.216),(.136,.104,.101),'slate',1,.012)
+        for x in (-.219,-.152,.152,.219):
+            e.block('plough slot',(x,end*1.491,.168),(.043,.013,.089),'char',1)
+    for y in (.448,1.023):
+        e.pin('fan housing',(0,y,1.025),.196,.022,'housing',2,n=32)
+        e.pin('fan screen',(0,y,1.039),.173,.012,'char',2,n=32)
+        for j in range(-3,4):
+            e.block('fan guard',(j*.044,y,1.049),(.012,2*math.sqrt(.17**2-(j*.044)**2),.01),'rail',2)
+    e.pin('exhaust',(0,-.063,1.067),.069,.126,'diesel',1)
+    e.ring('exhaust collar',(0,-.063,1.13),(0,0,1),.059,.091,.035,'slate',1)
+    e.pin('soot',(0,-.063,1.132),.057,.007,'char',1)
+    info=e.done('Diesel locomotive with twin radiator banks, safety rails and six exposed axles',[2])
+    info['revision']='locomotive_v3'
+    info['stipple']['strength']=.19
+    return info
 
 
 def build_ship():
@@ -342,18 +416,114 @@ def build_ship():
     return e.done('Red waterline cargo vessel and multicolour container stacks')
 
 
+def fleet_panel(e,name,points,depth,tone,label):
+    """Give a shaped inset its own backing so it survives the world mesh export."""
+    return e.loft(name,[points,[Vector(p)+Vector(depth) for p in points]],tone,label)
+
+
 def build_car():
-    e=MarketGoods('car',21,52)
-    road_body(e,'scarlet',car=True)
-    for ob in e.k.col.objects:
-        for v in ob.data.vertices:
-            x,y,z=v.co
-            if z>.604:
-                v.co.y-=.184*max(0,(z-.623)/.31) if y>.34 else 0
-                v.co.x*=1-.12*(z-.61)
-            if z>.409: v.co.z=.409+.724*(z-.409)-.083*max(0,abs(y)-.649)
-        ob.data.update()
-    return e.done('Red four door saloon',[1,6])
+    e=MarketGoods('car',8,47)
+    supply_paint(e,'lacquer','873833','b84e42','db7160')
+    if e.small:
+        # Sunlit bodywork in the world receives a second highlight from the sky.
+        supply_paint(e,'lacquer','993d35')
+    supply_paint(e,'sill','642b29','933a36','ae4638')
+    supply_paint(e,'screen','344457','516779','738794')
+    supply_paint(e,'shine','93abba','adbfc5','dae3e1')
+    supply_paint(e,'polish','f5ddbb')
+    # Stations along the pressed shell. The lower edge follows the two tyre openings.
+    stations=[(-1.04,.324,.378),(-1.02,.37,.405),(-.957,.41,.441),
+              (-.89,.432,.464),(-.65,.44,.495),(-.39,.44,.519),
+              (.42,.44,.533),(.65,.44,.53),(.89,.427,.505),(.99,.396,.483),(1.03,.349,.448)]
+    ys={v[0] for v in stations}
+    for axle in (-.65,.65):
+        ys.update(axle+.214*cos(pi*j/20) for j in range(21) if j!=10)
+    loops=[]
+    for y in sorted(ys):
+        a,b=next((a,b) for a,b in zip(stations,stations[1:]) if a[0]<=y<=b[0])
+        t=(y-a[0])/(b[0]-a[0])
+        w,z=[a[k]+t*(b[k]-a[k]) for k in (1,2)]
+        d=abs(abs(y)-.65)
+        base=.19+math.sqrt(max(0,.214**2-d*d)) if d<=.215 else .14
+        half=[(.96*w,base),(w,base+.019),(w,z-.062),(.97*w,z-.039),(.87*w,z-.016),(.71*w,z)]
+        loops.append([(s*x,y,h) for s in (1,-1) for x,h in (half if s==1 else reversed(half))])
+    shell=e.loft('pressed wings and bonnet',loops,'lacquer',1)
+    for f in shell.data.polygons: f.use_smooth=True
+    e.block('floor',(0,0,.201),(.698,1.845,.135),'char',5,.029)
+    # Matching rakes on the glass and the roof pillars.
+    def glass(x,z,back=False):
+        return (x, (.731-1.31*(z-.50)) if back else (-.465+1.26*(z-.50)),z)
+    canopy=[]
+    for z in (.47,.534,.697,.731,.75,.768,.78):
+        w=.403-.25*(z-.5)-max(0,z-.73)*1.68
+        f=glass(0,z)[1]+max(0,z-.735)*2.5
+        r=glass(0,z,True)[1]-max(0,z-.735)*2.5
+        canopy.append([(x,y,z) for x,y in [(-w+.057,f),(w-.057,f),(w,f+.06),(w,r-.07),
+                                            (w-.057,r),(-w+.057,r),(-w,r-.07),(-w,f+.06)]])
+    roof=e.loft('arched roof',canopy,'lacquer',1)
+    for face in roof.data.polygons: face.use_smooth=True
+    for back in (False,True):
+        sign=1 if back else -1
+        for h,H,w,W,offset,tone in [(.532,.735,.342,.29,.006,'char'),(.546,.721,.328,.279,.012,'screen')]:
+            fleet_panel(e,'windscreen',[glass(x,z,back) for x,z in [(-w,h),(w,h),(W,H),(-W,H)]],(0,sign*offset,0),tone,2)
+        for a,b in [(-.232,-.147),(-.134,-.115)]:
+            fleet_panel(e,'sky in glass',[glass(x,z,back) for x,z in [(a,.548),(b,.548),(b+.114,.718),(a+.114,.718)]],
+                        (0,sign*.017,0),'shine',2)
+    for s in (-1,1):
+        def pane(outline,depth,tone):
+            fleet_panel(e,'side glass',[(s*(.403-.25*(z-.5)),y,z) for y,z in outline],(s*depth,0,0),tone,2)
+        pane([(-.345,.534),(-.078,.731),(.337,.731),(.608,.535)],.009,'char')
+        pane([(-.303,.551),(-.064,.718),(.107,.718),(.094,.551)],.014,'screen')
+        pane([(.142,.551),(.155,.718),(.33,.718),(.551,.551)],.014,'screen')
+        for y in (-.16,.144):
+            pane([(y,.554),(y+.052,.554),(y+.176,.713),(y+.126,.713)],.019,'shine')
+        e.rod((s*.399,-.277,.559),(s*.463,-.309,.568),.016,'char',2)
+        e.oval((s*.475,-.313,.58),(.061,.049,.034),'lacquer',3,name='wing mirror')
+        e.oval((s*.475,-.281,.58),(.05,.022,.028),'screen',2)
+        e.block('rocker',(s*.425,0,.157),(.038,.875,.045),'sill',1,.012)
+        e.rod((s*.441,-.43,.214),(s*.441,.434,.244),.006,'pearl',1,8)
+        for y in (-.35,.103,.557):
+            end=min(.394,y)
+            e.pipe('door shut',[(s*.429,y,.5),(s*.442,y,.447),(s*.442,end,.235),(s*.44,end,.181)],.0045,'sill',1)
+        for y in (.023,.446):
+            e.block('handle recess',(s*.44,y,.461),(.015,.102,.025),'char',1,.007)
+            e.block('chrome handle',(s*.449,y,.466),(.012,.085,.014),'polish',1,.005)
+        for axle in (-.65,.65):
+            e.pipe('wheel arch',[(s*.434,axle+.217*cos(pi*j/22),.19+.217*sin(pi*j/22)) for j in range(23)],.01,'sill',1)
+            e.pin('tyre',(s*.388,axle,.19),.19,.112,'char',5,'X',36)
+            e.ring('rim',(s*.448,axle,.19),(1,0,0),.101,.124,.014,'ice',5)
+            for j in range(5):
+                t=tau*j/5
+                fleet_panel(e,'spoke',[(s*.445,axle+r*cos(t+a),.19+r*sin(t+a)) for a,r in
+                             [(-.56,.033),(-.139,.111),(.139,.111),(.56,.033)]],(s*.012,0,0),'ice',5)
+            e.pin('hub',(s*.451,axle,.19),.044,.024,'slate',5,'X')
+            e.pin('hub cap',(s*.467,axle,.19),.026,.011,'ice',5,'X')
+        lamp=[(.187,-1.063,.307),(.342,-1.061,.317),(.402,-1.007,.361),
+              (.411,-.951,.418),(.346,-1.034,.405),(.258,-1.065,.394)]
+        fleet_panel(e,'swept headlight',[(s*x,y,z) for x,y,z in lamp],(0,.039,0),'polish',4)
+        e.rod((s*.315,-1.065,.32),(s*.362,-1.037,.4),.006,'pearl',4)
+        e.pipe('wing reflection',[(s*.412,-.949,.416),(s*.427,-.87,.436),(s*.429,-.73,.459),
+                                   (s*.43,-.612,.455),(s*.44,-.52,.437)],.008,'pearl',1)
+        e.block('fog light',(s*.311,-1.033,.238),(.103,.026,.043),'char',5,.013)
+        e.block('lamp surround',(s*.286,1.018,.388),(.19,.043,.089),'char',4,.017)
+        e.block('tail lamp',(s*.295,1.023,.388),(.161,.046,.07),'scarlet',4,.018)
+        e.block('reverse lamp',(s*.263,1.048,.391),(.068,.008,.018),'paper',4)
+        e.pipe('bonnet crease',[(s*.182,-1.017,.41),(s*.209,-.895,.469),(s*.245,-.655,.501),(s*.273,-.422,.523)],.006,'pearl',1)
+    for z,h,w,W in [(.309,.086,.193,.264),(.178,.074,.256,.208)]:
+        fleet_panel(e,'air intake',[(x,-1.051,v) for x,v in [(-w,z),(w,z),(W,z+h),(-W,z+h)]],(0,.036,0),'char',5)
+    for z,w in [(.318,.398),(.359,.464),(.39,.519),(.206,.425)]:
+        e.block('grille blade',(0,-1.054,z),(w,.009,.011),'ice' if z>.3 else 'slate',5)
+    e.block('boot trim',(0,1.032,.387),(.426,.017,.015),'ice',1,.006)
+    e.block('bumper',(0,1.006,.208),(.751,.093,.102),'sill',1,.036)
+    e.block('valance',(0,1.019,.163),(.621,.062,.048),'char',5,.021)
+    e.pin('exhaust',(-.222,1.042,.145),.024,.045,'slate',5,'Y')
+    e.pin('exhaust bore',(-.222,1.066,.145),.017,.005,'char',5,'Y')
+    e.block('rear inset',(0,1.033,.312),(.237,.018,.069),'char',5,.009)
+    e.block('plate',(0,1.045,.312),(.162,.011,.052),'paper',5)
+    info=e.done('Red saloon with swept headlamps, five spoke wheels and arched glass',[1])
+    info['revision']='car_v3'
+    info['stipple']['strength']=.16
+    return info
 
 
 def hand_cart(good):

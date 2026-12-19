@@ -51,7 +51,7 @@ WORLD_SIZES = {'hot_cast_steel': 1.05, 'semiconductor_gases': 0.878,
                'mineral_salts': 0.47, 'lithium_salt': 0.47,
                'fertiliser': 0.47, 'flux': 0.47, 'industrial_salt': 0.47, 'lime': 0.47,
                'water': 0.512, 'hot_water': 0.512,
-               'pickup_truck': 5.12, 'truck': 6.45, 'flying_vehicles': 10.1, 'locomotive': 16, 'ship': 62,
+               'truck': 6.45, 'flying_vehicles': 10.1, 'locomotive': 16, 'ship': 62,
                'medical_imaging_equipment': 1.82, 'agri_forestry_robots': 1.76,
                'agricultural_equipment': 4.12, 'construction_equipment': 4.8, 'military_vehicles': 5.17,
                'drones': 0.715, 'drill': 1.018, 'industrial_robots': 1.075, 'medical_robots': 1.018,
@@ -307,7 +307,8 @@ def export(good,objects):
         bottle = [o for o in objects if o not in tub]
         parts = {'Bottle': join_piece(bottle), 'Tub': join_piece(tub)}
     else:
-        budget = {'wool':1250, 'legumes':14000, 'oilseed':14000, 'grains':14000, 'rice':14000, 'rebar_lorry':7200, 'rebar_pickup':4200}.get(good,3000)
+        # Parked vehicles appear once per pile. Retain their wheels, grilles and railings.
+        budget = {'car':9000, 'locomotive':14000, 'wool':1250, 'legumes':14000, 'oilseed':14000, 'grains':14000, 'rice':14000, 'rebar_lorry':7200, 'rebar_pickup':4200}.get(good,3000)
         parts = {good: join_piece(objects, budget)}
     bounds = [(Vector(obj.bound_box[0]),Vector(obj.bound_box[6])) for obj in parts.values()]
     lo = Vector(min(a[i] for a,b in bounds) for i in range(3))

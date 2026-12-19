@@ -1,10 +1,10 @@
 {
-  "revision": "locomotive_v2",
-  "objects": 114,
+  "revision": "locomotive_v3",
+  "objects": 257,
   "structural_hosts": [
-    "frame"
+    "walkway"
   ],
-  "topology": "Diesel locomotive with yellow rails, vents and twin bogies",
+  "topology": "Diesel locomotive with twin radiator banks, safety rails and six exposed axles",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -23,12 +23,12 @@
     "version": 1,
     "dot_radius_fraction": 0.0031,
     "spacing_fraction": 0.013,
-    "strength": 0.44,
+    "strength": 0.19,
     "groups": [
       {
         "name": "shadowed_faces",
         "labels": [
-          1
+          2
         ],
         "thresholds": [
           0.65,
@@ -52,15 +52,15 @@
   "standard": "rebirth_goods_v11",
   "view": "locomotive",
   "camera_degrees": [
-    73.99999750577815,
+    78.00000217054775,
     0.0,
-    61.000002835844505
+    48.9999990868195
   ],
   "validation": [
-    "bbox world 0.77 x 2.61 x 1.07"
+    "bbox world 0.76 x 3.23 x 1.16"
   ],
   "mesh_checks": {
-    "frame": {
+    "walkway": {
       "vertices": 96,
       "faces": 98,
       "non_manifold_edges": 0,
@@ -68,11 +68,11 @@
     }
   },
   "frame": {
-    "span": 2.911,
+    "span": 3.051,
     "target": [
-      0.006,
-      -0.003,
-      0.458
+      0.025,
+      -0.022,
+      0.525
     ]
   }
 }

@@ -8,6 +8,23 @@ The [goods catalogue](../../data/catalog/goods.json) has **266 distinct IDs and 
 
 There are **285 top-level PNGs** in the runtime goods directory. Comparing decoded pixels with transparent background colours discarded found no identical pairs at native resolution or after scaling to 60 × 60. Iron now uses weathered cast ingots, and Steel shows stacked I-beams with exposed cut ends. Methanol and Ethanol still share similar silhouettes. The oils and gas cylinders also share silhouettes but differ in colour or labelling.
 
+## Vehicle and oil review
+
+The five [household, industrial and railway studies](../../art_source/goods_icons/ai/household-and-rail.md) are concepts for owner review. Catalogue counts are unchanged.
+
+The builder compared the [vehicle icons](../../tools/goods_icons/goods/fleet.py) with the WPA references at full size and 60 px. Godot captures covered both ends of each parked vehicle and a ground bottle. The saloon now uses wheel arches and five-spoke wheels. The second pass brought the headlights clear of the bonnet, kept the reflections within the glass and added the rear bumper. The locomotive uses six visible axles, a pair of radiator banks and thicker yellow rails. The cab backs the sloped windscreens. The [oil bottle](../../tools/goods_icons/goods/liquids.py) shows amber above and below the sunflower print, using vertex colours on the outer surface up to the fill line.
+
+| World model | Triangles in the source GLB | Surfaces | Scale and use |
+|---|---:|---:|---|
+| Car | 9,000 | 1 | 4.42 m long |
+| Locomotive | 14,000 | 1 | 16 m long |
+| Vegetable Oil | 3,000 | 1 | Existing cargo scale |
+| Pickup | 101,000 near, 17,625 medium, 6,187 far | 51 across all three levels | Shares the driveable pickup and its 30 m and 75 m transitions |
+
+These GLBs use no additional texture maps. The [pickup](../../scripts/pickup_view.gd) uses the weathered blue-grey body in the world and retains its existing gold inventory icon. The shared model costs more geometry up close than the previous parked prop. Frame times with many parked vehicles have not been measured. This pass changes appearance only.
+
+The freight crate, catalogue validation, truck build time, goods accounting, goods migration and installed icon render tests passed. This is a builder review pending owner feedback.
+
 ## Rifle and camp goods
 
 The [Blender kit](../../art_source/goods_icons/kit) now contains a 2048 px export and icon metrics for 258 active goods. The remaining eight already have runtime icons and physical models. Wire, Fastener, Insulator, Frame, Moving Parts, Sheet, Tool and Vessel still need dedicated Blender icon exports.

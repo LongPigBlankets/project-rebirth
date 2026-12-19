@@ -52,3 +52,45 @@ def _liquid_builder(good):
 
 for _liquid in RB_LIQUID_GOODS:
     globals()['build_' + _liquid] = _liquid_builder(_liquid)
+
+
+def cargo_vegetable_oil():
+    """The lit game mesh has one opaque surface. Colour the oil up to its meniscus
+    on the outside of the glass, leaving a clear neck and the original sunflower print."""
+    e=MarketGoods('vegetable_oil',20)
+    spec=RB_OIL_BOTTLE
+    level=spec['level']
+    low,high=spec['label']
+    colours={'heel':'9e4a09','amber':'f59304','honey':'ffb30b','glint':'ffde69',
+             'label':'ffefbc','rim':'bc5e04','clear':'e4dec5','olive':'747127','rib':'aca644'}
+    for key,colour in colours.items(): supply_paint(e,key,colour)
+    profile=[(.411,0),(.459,.014),(.496,.055),(.50,.10),(.50,low),(.506,low),
+             (.506,high),(.50,high)]+list(spec['shoulder'])+list(spec['lip'])
+    # A narrow amber band just under the air gap survives the distant view.
+    profile.insert(profile.index((.255,level)),(.277,level-.023))
+    body=e.loft('oil glass',[[(r*cos(i*tau/40),r*sin(i*tau/40),z) for i in range(40)]
+                              for r,z in profile],'heel',1)
+    for key in list(colours)[1:]: body.data.materials.append(e.mat(key))
+    for face in body.data.polygons:
+        z=face.center.z
+        a=math.atan2(face.center.x,-face.center.y)%pi
+        if z<.058: tone='heel'
+        elif low<=z<=high: tone='label'
+        elif z>=level: tone='clear'
+        elif z>=level-.023: tone='rim'
+        elif 2.40<a<2.62: tone='glint'
+        else: tone='honey' if a>1.5 else 'amber'
+        face.material_index=list(colours).index(tone)
+        face.use_smooth=abs(face.normal.z)<.97
+    flower=json.loads((RB_PARTS_DIR/'prints_vegetable_oil.json').read_text())
+    rb_print(e.k,'sunflower',[tuple(p) for p in flower['petals']],rb_wrap(.512,0),
+             rb_flat('sunflower_petal'),1,max_edge=.07)
+    u,v,r=flower['centre']
+    disc=[(u+r*cos(tau*j/32),v+r*sin(tau*j/32)) for j in range(32)]
+    rb_print(e.k,'seed head',disc,rb_wrap(.521,0),rb_flat('sunflower_centre'),1,max_edge=.05)
+    a,b,r=spec['cap']
+    e.pin('cap',(0,0,(a+b)/2),r,b-a,'olive',2,n=32)
+    for i in range(20):
+        t=tau*i/20
+        e.pin('grip',(r*cos(t),r*sin(t),(a+b)/2),.009,b-a-.038,'rib',2,n=6)
+    return e.done('Sunflower oil with amber fill and glass neck')

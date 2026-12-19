@@ -1,10 +1,10 @@
 {
-  "revision": "car_v1",
-  "objects": 72,
+  "revision": "car_v3",
+  "objects": 114,
   "structural_hosts": [
-    "tyre"
+    "pressed wings and bonnet"
   ],
-  "topology": "Red four door saloon",
+  "topology": "Red saloon with swept headlamps, five spoke wheels and arched glass",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -21,15 +21,14 @@
   },
   "stipple": {
     "version": 1,
-    "dot_radius_fraction": 0.0026,
-    "spacing_fraction": 0.015,
-    "strength": 0.29,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.16,
     "groups": [
       {
         "name": "shadowed_faces",
         "labels": [
-          1,
-          6
+          1
         ],
         "thresholds": [
           0.65,
@@ -53,27 +52,27 @@
   "standard": "rebirth_goods_v11",
   "view": "car",
   "camera_degrees": [
-    68.99999850500534,
+    82.00000000512816,
     0.0,
-    51.999999170302104
+    47.000000169529294
   ],
   "validation": [
-    "bbox world 1.03 x 2.08 x 0.78"
+    "bbox world 1.07 x 2.14 x 0.78"
   ],
   "mesh_checks": {
-    "tyre": {
-      "vertices": 64,
-      "faces": 34,
+    "pressed wings and bonnet": {
+      "vertices": 612,
+      "faces": 602,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 2.415,
+    "span": 2.267,
     "target": [
-      0.069,
-      -0.08,
-      0.365
+      0.03,
+      -0.027,
+      0.364
     ]
   }
 }
