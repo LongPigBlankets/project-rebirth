@@ -1,8 +1,9 @@
 {
-  "revision": "car_v3",
-  "objects": 114,
+  "revision": "car_v4",
+  "objects": 119,
   "structural_hosts": [
-    "pressed wings and bonnet"
+    "pressed wings and bonnet",
+    "arched roof"
   ],
   "topology": "Red saloon with swept headlamps, five spoke wheels and arched glass",
   "outline": {
@@ -23,7 +24,7 @@
     "version": 1,
     "dot_radius_fraction": 0.0031,
     "spacing_fraction": 0.013,
-    "strength": 0.16,
+    "strength": 0.055,
     "groups": [
       {
         "name": "shadowed_faces",
@@ -52,12 +53,12 @@
   "standard": "rebirth_goods_v11",
   "view": "car",
   "camera_degrees": [
-    82.00000000512816,
+    83.80000073823665,
     0.0,
     47.000000169529294
   ],
   "validation": [
-    "bbox world 1.07 x 2.14 x 0.78"
+    "bbox world 1.03 x 2.01 x 0.87"
   ],
   "mesh_checks": {
     "pressed wings and bonnet": {
@@ -65,14 +66,20 @@
       "faces": 602,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
+    },
+    "arched roof": {
+      "vertices": 240,
+      "faces": 218,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 2.267,
+    "span": 2.171,
     "target": [
-      0.03,
-      -0.027,
-      0.364
+      0.029,
+      -0.029,
+      0.412
     ]
   }
 }

@@ -879,10 +879,17 @@ func check_drop_sides() -> void:
 
 func check_machinery() -> void:
 	# Expected pickup/lorry capacities and full-size footprint in metres.
+	const LENGTHS := {"flying_vehicles":10.1,"ship":62.0,"car":4.42}
 	for good in Cargo.STANDALONE:
 		var parked:=Node3D.new()
 		Cargo.pile(parked,good,1)
 		expect(parked.get_child_count()==1 and parked.get_child(0).scene_file_path==Cargo.STANDALONE[good].resource_path,good+" appears as a world unit")
+		if good in LENGTHS:
+			var unit:=parked.get_child(0) as Node3D
+			var mesh:=unit.get_child(0) as MeshInstance3D
+			var bounds:AABB=unit.transform*mesh.transform*mesh.get_aabb()
+			var extent:=bounds.size.x if good=="flying_vehicles" else bounds.size.z
+			expect(absf(extent-LENGTHS[good])<.01 and absf(bounds.position.y)<.01,good+" full-size model sits on the ground")
 		if good=="wagon":
 			var wagon:=parked.get_child(0) as Node3D
 			var body:=wagon.get_child(0) as MeshInstance3D

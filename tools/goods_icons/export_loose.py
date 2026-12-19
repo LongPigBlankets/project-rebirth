@@ -328,7 +328,7 @@ def export(good,objects):
     else:
         # Parked vehicles appear once per pile. Retain their wheels, grilles and railings.
         budget = {'personal_electronics':4800, 'home_appliances':4200, 'furniture':5200,
-                  'silicon_wafer':4600, 'construction_equipment':8500, 'wagon':12000, 'car':9000, 'locomotive':14000, 'wool':1250, 'legumes':14000, 'oilseed':14000, 'grains':14000, 'rice':14000, 'rebar_lorry':7200, 'rebar_pickup':4200}.get(good,3000)
+                  'silicon_wafer':4600, 'construction_equipment':8500, 'wagon':12000, 'flying_vehicles':9800, 'ship':18000, 'car':9000, 'locomotive':14000, 'wool':1250, 'legumes':14000, 'oilseed':14000, 'grains':14000, 'rice':14000, 'rebar_lorry':7200, 'rebar_pickup':4200}.get(good,3000)
         parts = {good: join_piece(objects, budget)}
     bounds = [(Vector(obj.bound_box[0]),Vector(obj.bound_box[6])) for obj in parts.values()]
     lo = Vector(min(a[i] for a,b in bounds) for i in range(3))
