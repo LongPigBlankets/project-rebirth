@@ -1,0 +1,78 @@
+{
+  "revision": "waste_metal_v1",
+  "objects": 4,
+  "structural_hosts": [
+    "swarf"
+  ],
+  "topology": "Curled metal shavings and oxidised swarf",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0026,
+    "spacing_fraction": 0.015,
+    "strength": 0.29,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "waste_metal",
+  "camera_degrees": [
+    61.99999717184774,
+    0.0,
+    24.000000667860846
+  ],
+  "validation": [
+    "bbox world 1.02 x 0.96 x 0.83"
+  ],
+  "mesh_checks": {
+    "swarf": {
+      "vertices": 248,
+      "faces": 246,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.268,
+    "target": [
+      0.186,
+      0.122,
+      0.41
+    ]
+  }
+}

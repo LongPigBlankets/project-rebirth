@@ -6,7 +6,10 @@ const Masonry := preload("res://scripts/masonry_loads.gd")
 const Joinery := preload("res://scripts/joinery_loads.gd")
 const Staples := preload("res://scripts/staple_loads.gd")
 const Textiles := preload("res://scripts/textile_loads.gd")
-const BOXED := ["biowaste","window_hardware","thread","clothing","medicine","electrical_components","battery",
+# Keep individual models for handlers and storage, pack cases on trucks.
+const BOXED := ["biowaste","fastener","insulator","milk","beer","wine","bottled_water",
+	"carbonated_beverage","vinegar","vegetable_oil","ultrapure_water",
+	"window_hardware","thread","clothing","medicine","electrical_components","battery",
 	"preserved_fruit","preserved_vegetables","preserved_meat","preserved_fish",
 	"bread","cooked_food","cooked_rice","vegetables","fruit",
 	"eggs","honey","frozen_raw_food","frozen_cooked_food","rations",
@@ -18,9 +21,64 @@ const BOXED := ["biowaste","window_hardware","thread","clothing","medicine","ele
 	"filter_media","catalyst_alumina","catalyst_co_mo","catalyst_cu_zn","catalyst_fischer_tropsch",
 	"catalyst_iron","catalyst_platinum","catalyst_vanadium","catalyst_zeolite",
 	"munitions","optics",
-	"communications_equipment"]
+	"communications_equipment",
+	"meat","cleaning_products","toiletries",
+	"alkali",
+	"pigment","explosive",
+	"berries","mushrooms","fish","wild_game","dairy_products",
+	"cooked_fish","cooked_meat","cooked_mushrooms","beeswax",
+	"iron_parts",
+	"steel_parts","parts"]
 # Only goods with an authored in-world model belong here. Never infer cargo from a UI texture.
+# Vehicles and local process materials are world units. Keep them out of
+# load_plan so a parked ship or train cannot appear on a pickup bed.
+const STANDALONE := {
+	"hot_cast_steel": preload("res://assets/goods/props/loose_hot_cast_steel.glb"),
+	"semiconductor_gases": preload("res://assets/goods/props/loose_semiconductor_gases.glb"),
+	"molten_hematite": preload("res://assets/goods/props/loose_molten_hematite.glb"),
+	"molten_steel": preload("res://assets/goods/props/loose_molten_steel.glb"),
+	"car": preload("res://assets/goods/props/loose_car.glb"),
+	"motorised_cart": preload("res://assets/goods/props/loose_motorised_cart.glb"),
+	"wheelbarrow": preload("res://assets/goods/props/loose_wheelbarrow.glb"),
+	"pickup_truck": preload("res://assets/goods/props/loose_pickup_truck.glb"),
+	"truck": preload("res://assets/goods/props/loose_truck.glb"),
+	"flying_vehicles": preload("res://assets/goods/props/loose_flying_vehicles.glb"),
+	"locomotive": preload("res://assets/goods/props/loose_locomotive.glb"),
+	"ship": preload("res://assets/goods/props/loose_ship.glb"),
+	"agricultural_equipment": preload("res://assets/goods/props/loose_agricultural_equipment.glb"),
+	"construction_equipment": preload("res://assets/goods/props/loose_construction_equipment.glb"),
+	"military_vehicles": preload("res://assets/goods/props/loose_military_vehicles.glb"),
+}
 const MODELS := {
+	"weapons": preload("res://assets/goods/props/loose_weapons.glb"),
+	"broken_weapons": preload("res://assets/goods/props/loose_broken_weapons.glb"),
+	"ranged_weapons": preload("res://assets/goods/props/loose_ranged_weapons.glb"),
+	"basic_tools": preload("res://assets/goods/props/loose_basic_tools.glb"),
+	"broken_tools": preload("res://assets/goods/props/loose_broken_tools.glb"),
+	"armour": preload("res://assets/goods/props/loose_armour.glb"),
+	"iron": preload("res://assets/goods/props/loose_iron.glb"),
+	"pig_iron": preload("res://assets/goods/props/loose_pig_iron.glb"),
+	"steel": preload("res://assets/goods/props/loose_steel.glb"),
+	"sponge_iron": preload("res://assets/goods/props/loose_sponge_iron.glb"),
+	"fuels": preload("res://assets/goods/props/loose_fuels.glb"),
+	"brick": preload("res://assets/goods/props/loose_brick.glb"),
+	"concrete": preload("res://assets/goods/props/loose_concrete.glb"),
+	"glass": preload("res://assets/goods/props/loose_glass.glb"),
+	"copper_foil": preload("res://assets/goods/props/loose_copper_foil.glb"),
+	"hides": preload("res://assets/goods/props/loose_hides.glb"),
+	"car_engine": preload("res://assets/goods/props/loose_car_engine.glb"),
+	"tungsten": preload("res://assets/goods/props/loose_tungsten.glb"),
+	"tantalum": preload("res://assets/goods/props/loose_tantalum.glb"),
+	"mineral_salts": preload("res://assets/goods/props/loose_mineral_salts.glb"),
+	"lithium_salt": preload("res://assets/goods/props/loose_lithium_salt.glb"),
+	"fertiliser": preload("res://assets/goods/props/loose_fertiliser.glb"),
+	"flux": preload("res://assets/goods/props/loose_flux.glb"),
+	"industrial_salt": preload("res://assets/goods/props/loose_industrial_salt.glb"),
+	"lime": preload("res://assets/goods/props/loose_lime.glb"),
+	"water": preload("res://assets/goods/props/loose_water.glb"),
+	"hot_water": preload("res://assets/goods/props/loose_hot_water.glb"),
+	"medical_imaging_equipment": preload("res://assets/goods/props/loose_medical_imaging_equipment.glb"),
+	"agri_forestry_robots": preload("res://assets/goods/props/loose_agri_forestry_robots.glb"),
 	"drones": preload("res://assets/goods/props/loose_drones.glb"),
 	"drill": preload("res://assets/goods/props/loose_drill.glb"),
 	"industrial_robots": preload("res://assets/goods/props/loose_industrial_robots.glb"),
@@ -271,6 +329,9 @@ static func _pack_containers(item: Node3D,seed_value: int,extra: bool = true) ->
 
 ## Loose loads spread across the ground. Boards stack within each load.
 static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void:
+	if good in STANDALONE:
+		parent.add_child(STANDALONE[good].instantiate())
+		return
 	if good=="sawn_lumber":
 		Joinery.ground_lumber(parent,amount)
 		return
@@ -336,6 +397,9 @@ static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void
 		spots = [Vector3(-0.37,0,back),Vector3(0.37,0,back),Vector3(0,0,0.35)]
 	# Two large units fit on a two-metre ground tile.
 	var electrical := good in Electrical.GROUND
+	if good in ["medical_imaging_equipment","agri_forestry_robots"]:
+		parent.add_child(create(good,grade,false))
+		return
 	if good=="transformer" or (good in Machinery.PICKUP and not electrical):
 		for i in mini(2,amount):
 			var unit:=create(good,grade,false)
@@ -581,8 +645,8 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 	for i in range(plan.size()):
 		var token := plan[i]
 		var good := Inventory.good(token)
-		# Individual pails travel upright in small carts. Trucks carry secured freight.
-		var item := FreightCrate.create(good) if good=="biowaste" and kind=="pickup" else create(good,Inventory.grade(token))
+		# Keep the small vehicle models even when pickups use cases.
+		var item := FreightCrate.create(good) if good in BOXED and kind=="pickup" else create(good,Inventory.grade(token))
 		var x := (i%columns-(columns-1)*0.5)*0.55
 		if kind=="wheelbarrow":
 			item.scale*=.6

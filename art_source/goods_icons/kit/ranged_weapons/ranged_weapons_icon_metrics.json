@@ -1,0 +1,78 @@
+{
+  "revision": "ranged_weapons_v1",
+  "objects": 6,
+  "structural_hosts": [
+    "bow"
+  ],
+  "topology": "Wooden bow and red-fletched arrow",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0026,
+    "spacing_fraction": 0.015,
+    "strength": 0.29,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "ranged_weapons",
+  "camera_degrees": [
+    72.00000200358254,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.21 x 0.12 x 1.40"
+  ],
+  "mesh_checks": {
+    "bow": {
+      "vertices": 300,
+      "faces": 290,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.494,
+    "target": [
+      0.007,
+      -0.017,
+      0.705
+    ]
+  }
+}

@@ -15,7 +15,7 @@ class MarketGoods(Machine):
             'limegreen':'647526 b3c528 f7ed75', 'khaki':'42381a 83702c b5a149',
             'scarlet':'721d20 b52d24 f85136', 'navy':'112437 294568 4876ac',
             'sky':'0774c2 16bcf0 92eeff', 'ice':'7998b3 c2d6e6 f1ffff',
-            'slate':'27323b 596471 9faeb3', 'char':'151826 232c39 38485a',
+            'rolled':'35485f 7992a8 b7c8d2', 'slate':'27323b 596471 9faeb3', 'char':'151826 232c39 38485a',
             'pearl':'946445 dfa673 ffe5a9', 'amber':'63250d af550e ffad25'
         }.items():
             supply_paint(self,tone,*stops.split())

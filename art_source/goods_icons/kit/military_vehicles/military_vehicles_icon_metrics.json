@@ -1,0 +1,78 @@
+{
+  "revision": "military_vehicles_v1",
+  "objects": 85,
+  "structural_hosts": [
+    "tyre"
+  ],
+  "topology": "Armoured utility truck with tracked vehicle behind",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0026,
+    "spacing_fraction": 0.015,
+    "strength": 0.29,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "military_vehicles",
+  "camera_degrees": [
+    73.00000316977493,
+    0.0,
+    51.000001419204295
+  ],
+  "validation": [
+    "bbox world 1.96 x 2.49 x 1.11"
+  ],
+  "mesh_checks": {
+    "tyre": {
+      "vertices": 64,
+      "faces": 34,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 3.074,
+    "target": [
+      -0.256,
+      -0.204,
+      0.564
+    ]
+  }
+}

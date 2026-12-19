@@ -1,0 +1,78 @@
+{
+  "revision": "carbon_v1",
+  "objects": 2,
+  "structural_hosts": [
+    "badge"
+  ],
+  "topology": "Carbon hexagon and letter C",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0026,
+    "spacing_fraction": 0.015,
+    "strength": 0.29,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "carbon",
+  "camera_degrees": [
+    78.00000217054775,
+    0.0,
+    15.000000417413029
+  ],
+  "validation": [
+    "bbox world 0.88 x 0.23 x 1.01"
+  ],
+  "mesh_checks": {
+    "badge": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.142,
+    "target": [
+      0.019,
+      -0.069,
+      0.521
+    ]
+  }
+}

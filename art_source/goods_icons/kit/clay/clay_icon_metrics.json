@@ -1,0 +1,81 @@
+{
+  "revision": "clay_v1",
+  "objects": 16,
+  "structural_hosts": [
+    "cake"
+  ],
+  "topology": "Soft red clay with scrape marks",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0026,
+    "spacing_fraction": 0.015,
+    "strength": 0.29,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "clay",
+  "camera_degrees": [
+    62.99999833804013,
+    0.0,
+    21.00000058437824
+  ],
+  "validation": [
+    "bbox world 1.00 x 1.07 x 0.44"
+  ],
+  "mesh_checks": {
+    "cake": {
+      "vertices": 80,
+      "faces": 62,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.213,
+    "target": [
+      0.1,
+      -0.089,
+      0.261
+    ]
+  }
+}

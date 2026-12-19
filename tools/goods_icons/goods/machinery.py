@@ -113,7 +113,16 @@ def build_compressor():
 
 
 def build_engine():
-    e = Machine('engine',27,40)
+    return engine_casting('engine',27)
+
+
+def build_car_engine():
+    return engine_casting('car_engine',-24)
+
+
+def engine_casting(good,yaw):
+    e = Machine(good,yaw,40)
+    if good=='car_engine': e.materials['cap_red']=e.mat('galvanised')
     # A V8, seen from the crank pulley. The sump has a flat transport base.
     def casting(name, outline, front, back, tone, label):
         return e.loft(name,[[(x,y,z) for x,z in outline] for y in (front,back)],tone,label)

@@ -1,0 +1,78 @@
+{
+  "revision": "agri_forestry_robots_v1",
+  "objects": 80,
+  "structural_hosts": [
+    "body"
+  ],
+  "topology": "Knobbly wheeled harvester with camera and articulated fruit picker",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0026,
+    "spacing_fraction": 0.015,
+    "strength": 0.29,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "agri_forestry_robots",
+  "camera_degrees": [
+    68.99999850500534,
+    0.0,
+    -51.000001419204295
+  ],
+  "validation": [
+    "bbox world 0.92 x 1.89 x 1.21"
+  ],
+  "mesh_checks": {
+    "body": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.967,
+    "target": [
+      0.108,
+      0.182,
+      0.467
+    ]
+  }
+}

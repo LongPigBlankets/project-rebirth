@@ -5,19 +5,11 @@ const Icons := preload("res://scripts/good_icons.gd")
 const Cargo := preload("res://scripts/cargo_visual.gd")
 const Crates := preload("res://scripts/freight_crate.gd")
 const BIOMASS := ["biowaste","perished_food","solid_biofuel","agricultural_waste","forestry_waste","lignin"]
-const STARTER_ART := ["wood","scrap","plastic","leather","blunt_weapons","bottles","medicine"]
 const GOODS := ["scrap","wire","broken_glass","car"]
-const CONSTRUCTION := ["cement","rebar","concrete_block","roof_tiles","window_frame","sawn_lumber",
-	"insulation","window_glazing","window_hardware","copper_plates","sand","gypsum"]
-const STAPLES := ["flour","grains","rice","sugar"]
-const PRESERVES := ["preserved_fruit","preserved_vegetables","preserved_meat","preserved_fish"]
-const PRODUCE := ["vegetables","fruit","starch_roots"]
-const PREPARED := ["bread","cooked_food","cooked_rice"]
 const TEXTILES := ["clothing","fabric","thread","wool"]
 const MACHINERY := ["compressor","engine","hydraulic_equipment"]
 const ELECTRICAL := ["electrical_components","printed_circuit_board","transformer","battery",
 	"chips","computers","motor","lighting"]
-const RESTORED := ["alkali","cleaning_products","explosive","fertiliser","flux","hematite","industrial_salt","lime","limestone","lithium_salt","meat","mineral_salts","pigment","piping","sulfur","toiletries"]
 const FILES := ["mixed_scrap","broken_glass","car","e_waste","broken_electronics","stale_diesel","broken_car","wire","fastener","frame","insulator","moving_parts","sheet","tool","vessel"]
 var app
 var failures := 0
@@ -40,11 +32,11 @@ func capture(label: String) -> void:
 
 func run() -> void:
 	DirAccess.make_dir_recursive_absolute("res://test-results/goods-icons")
-	for file in FILES+STARTER_ART+RESTORED+ELECTRICAL+MACHINERY+TEXTILES+PRESERVES+PREPARED+STAPLES+PRODUCE+CONSTRUCTION+BIOMASS:
+	for file in FILES+Definitions.GOODS.keys():
 		var icon: Texture2D = Icons.icon(file)
 		expect(ResourceLoader.exists(Icons.INSTALLED%file) and icon!=null and icon.get_size()==Vector2(Icons.INSTALLED_SIZE,Icons.INSTALLED_SIZE),"Installed icon is used, scaled once: "+file)
 		expect(Icons.icon(file)==icon,"Installed icon is cached: "+file)
-	expect(Icons.installed("heat")==null and Icons.icon("heat").get_size()==Vector2(Icons.INSTALLED_SIZE,Icons.INSTALLED_SIZE),"A good with no installed icon keeps its silhouette")
+	expect(Icons.installed("unknown_test_good")==null and Icons.icon("unknown_test_good").get_size()==Vector2(Icons.INSTALLED_SIZE,Icons.INSTALLED_SIZE),"A good with no installed icon keeps its silhouette")
 
 	app = load("res://scenes/main.tscn").instantiate()
 	root.add_child(app)

@@ -21,7 +21,7 @@ class Staple(Machine):
                           (.021*scale,.011*scale,.046*scale),paint,label,hand*.84)
         self.oval('tip',(x,y,z+.148*scale),(.021*scale,.011*scale,.042*scale),paint,label)
 
-    def sack(self, height, ink):
+    def sack(self, height, ink, wheat=True):
         # A flattened, stitched pillow with pinched corners and a printable centre panel.
         profile = [(0,.156,.094),(.08,.195,.127),(.31,.218,.150),(.5,.227,.154),
                    (.64,.222,.153),(.9,.193,.127),(1,.154,.095)]
@@ -58,6 +58,7 @@ class Staple(Machine):
                 self.block('sugar_cube',(x,y,height+.0025),(.054,.049,.002),'rice_white',5)
             return
         self.block('patch',(0,0,height+.001),(.168,.155,.001),'label_paper',4,.0004)
+        if not wheat: return
         before = set(self.k.col.objects)
         self.wheat_print(0,0,0,.36,ink,4)
         for ob in set(self.k.col.objects)-before:

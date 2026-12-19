@@ -208,43 +208,8 @@ func _is_food(good: String) -> bool:
 	return Definitions.GOODS.has(good) and "food" in DataSchema.array(Definitions.GOODS[good].get("tags"))
 
 func _goods_visual(parent: Node3D, good: String, amount: int, scale_factor: float = 1.0, grade: int = 1) -> void:
-	if CargoVisual.supports(good):
+	if CargoVisual.supports(good) or good in CargoVisual.STANDALONE:
 		CargoVisual.pile(parent,good,amount,grade)
-	elif _is_food(good):
-		for i in range(5):
-			var x = (i % 3 - 1) * 0.15 * scale_factor
-			var y = (0.12 if i < 3 else 0.3) * scale_factor
-			var z = (0.06 if i % 2 == 0 else -0.06) * scale_factor
-			sphere(parent, 0.11 * scale_factor, Vector3(x, y, z), Color("b9473f"))
-	elif good == "water":
-		cylinder(parent, 0.27 * scale_factor, 0.45 * scale_factor, Vector3(0, 0.23 * scale_factor, 0), Color("765136"))
-		cylinder(parent, 0.225 * scale_factor, 0.025 * scale_factor, Vector3(0, 0.465 * scale_factor, 0), Color("49c9d6"))
-		var rim = TorusMesh.new()
-		rim.inner_radius = 0.22 * scale_factor
-		rim.outer_radius = 0.29 * scale_factor
-		rim.rings = 8
-		rim.ring_segments = 4
-		var rim_instance = MeshInstance3D.new()
-		rim_instance.mesh = rim
-		rim_instance.material_override = material(Color("765136"))
-		rim_instance.position.y = 0.48 * scale_factor
-		parent.add_child(rim_instance)
-	elif good == "wild_game":
-		box(parent, Vector3(0.55, 0.25, 0.3) * scale_factor, Vector3(0, 0.18, 0), Color("8c5140"))
-	elif good in ["broken_weapons","weapons"]:
-		for i in range(mini(amount,4)):
-			var p:=Vector3((i-1.5)*0.2,0.12,0)*scale_factor
-			box(parent,Vector3(0.08,0.07,0.8)*scale_factor,p,Color("ad9d79"))
-			box(parent,Vector3(0.13,0.08,0.45)*scale_factor,p+Vector3(0,0,0.12)*scale_factor,Color("9f7660") if good=="broken_weapons" else Color("bac8c8"))
-	elif good in ["steel","iron_parts","steel_parts"]:
-		for i in range(mini(amount,3)): box(parent,Vector3(0.65,0.16,0.24)*scale_factor,Vector3(0,0.15+i*0.17,0)*scale_factor,Color("8fabae") if good!="iron_parts" else Color("8c9390"))
-	elif good in ["broken_tools","basic_tools"]:
-		if amount>3:
-			box(parent,Vector3(0.9,0.4,0.7)*scale_factor,Vector3(0,0.2,0),Color("755035"))
-		for i in range(mini(amount,3)):
-			var anchor=Vector3((i-1)*0.25,0.45 if amount>3 else 0.12,0)*scale_factor
-			box(parent,Vector3(0.07,0.07,0.5)*scale_factor,anchor,Color("765136"))
-			box(parent,Vector3(0.24,0.12,0.12)*scale_factor,anchor+Vector3(0,0,0.2)*scale_factor,Color("87654e") if good=="broken_tools" else Color("9ca5a8"))
 	else:
 		box(parent,Vector3(0.4,0.2,0.3)*scale_factor,Vector3(0,0.1,0),Color("899d97"))
 
@@ -289,7 +254,7 @@ func _add_ground_goods(pile: Dictionary) -> void:
 		label.text="%s\nG%d × %d"%[Definitions.GOODS[pile.good].name,int(pile.get("grade",1)),int(pile.quantity)]
 		label.pixel_size=0.008
 		label.position.y=0.42
-		if pile.good in CargoVisual.BOXED and pile.good!="thread" and pile.quantity>2*CargoVisual.Textiles.PACK.get(pile.good,CargoVisual.PILE_UNITS):
+		if pile.good in CargoVisual.BOXED and pile.good not in CargoVisual.MODELS and pile.quantity>2*CargoVisual.Textiles.PACK.get(pile.good,CargoVisual.PILE_UNITS):
 			label.position.y *= 2
 		label.offset.y=72
 	label.modulate = Color("fff0cc")

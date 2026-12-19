@@ -39,7 +39,24 @@ CONSTRUCTION = {'wood': .49, 'insulation': .80, 'window_glazing': 1.04, 'copper_
                 'window_frame': 1.20, 'window_rack': 1.36, 'sawn_lumber': 1.90, 'lumber_plank': 1.90,
                 'concrete_block': .39, 'masonry_pallet': .84, 'roof_tiles': .39, 'roof_shingles': .39, 'roof_slate': .39,
                 'cement': .47, 'rebar': .47, 'rebar_pickup': 1.90, 'rebar_lorry': 9.50}
-WORLD_SIZES = {'drones': 0.715, 'drill': 1.018, 'industrial_robots': 1.075, 'medical_robots': 1.018,
+WORLD_SIZES = {'hot_cast_steel': 1.05, 'semiconductor_gases': 0.878,
+               'molten_hematite': 0.809, 'molten_steel': 0.809,
+               'weapons': 0.472, 'broken_weapons': 0.472, 'ranged_weapons': 0.475,
+               'basic_tools': 0.426, 'broken_tools': 0.426, 'armour': 0.482,
+               'iron': 0.811, 'pig_iron': 0.811, 'steel': 0.811, 'sponge_iron': 0.811,
+               'fuels': 0.197,
+               'brick': 0.812, 'concrete': 0.812, 'glass': 0.799, 'copper_foil': 0.812,
+               'hides': 0.491,
+               'car_engine': 0.941,
+               'car': 4.42, 'motorised_cart': 2.12, 'wheelbarrow': 1.68,
+               'tungsten': 0.811, 'tantalum': 0.811,
+               'mineral_salts': 0.47, 'lithium_salt': 0.47,
+               'fertiliser': 0.47, 'flux': 0.47, 'industrial_salt': 0.47, 'lime': 0.47,
+               'water': 0.512, 'hot_water': 0.512,
+               'pickup_truck': 5.12, 'truck': 6.45, 'flying_vehicles': 10.1, 'locomotive': 16, 'ship': 62,
+               'medical_imaging_equipment': 1.82, 'agri_forestry_robots': 1.76,
+               'agricultural_equipment': 4.12, 'construction_equipment': 4.8, 'military_vehicles': 5.17,
+               'drones': 0.715, 'drill': 1.018, 'industrial_robots': 1.075, 'medical_robots': 1.018,
                'melee_weapons': 0.476, 'broken_ranged_weapons': 0.48,
                'large_munitions': 0.83,
                'catalyst_ziegler_natta': 0.814,
@@ -84,7 +101,8 @@ def build_part(good):
     # Icon-only depth offsets pull the liquid, labels and tumblers apart in 3D.
     env['RB_CARGO'] = True
     env['rb_toward'] = lambda obj, distance: obj
-    env['build_'+good]()
+    builder = env.get('cargo_'+good) or env['build_'+good]
+    builder()
     bpy.context.view_layer.update()
     objects = [o for o in bpy.data.collections['ICON_'+good].objects if o.type == 'MESH' and not o.hide_render]
     for obj in objects:

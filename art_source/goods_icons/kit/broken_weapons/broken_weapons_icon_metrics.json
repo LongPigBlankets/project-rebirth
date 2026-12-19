@@ -1,0 +1,78 @@
+{
+  "revision": "broken_weapons_v1",
+  "objects": 6,
+  "structural_hosts": [
+    "rod"
+  ],
+  "topology": "Pair of crossed axes with damaged handles",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0026,
+    "spacing_fraction": 0.015,
+    "strength": 0.29,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "broken_weapons",
+  "camera_degrees": [
+    73.00000316977493,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.06 x 0.32 x 1.22"
+  ],
+  "mesh_checks": {
+    "rod": {
+      "vertices": 48,
+      "faces": 26,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.344,
+    "target": [
+      0.111,
+      0.06,
+      0.583
+    ]
+  }
+}

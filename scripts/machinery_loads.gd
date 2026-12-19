@@ -2,6 +2,9 @@ extends RefCounted
 ## Full-size upright salvage. Pickup slots are (x, z, yaw), including the wheel
 ## arch clearances. Lorry rows run from the headboard to the rear of the deck.
 const PICKUP := {
+	"car_engine":[Vector3(0,0.880,0),Vector3(0,1.920,0)],
+	"agri_forestry_robots":[Vector3(0,1.400,0)],
+	"medical_imaging_equipment":[Vector3(0,1.400,0)],
 	"medical_robots":[Vector3(0,0.707,0),Vector3(0,1.400,0),Vector3(0,2.093,0)],
 	"industrial_robots":[Vector3(0,0.707,0),Vector3(0,1.400,0),Vector3(0,2.093,0)],
 	"drill":[Vector3(0,0.880,0),Vector3(0,1.920,0)],
@@ -16,6 +19,9 @@ const PICKUP := {
 	"compressor":[Vector3(0,.88,0),Vector3(0,1.92,0)],
 }
 const LORRY := {
+	"car_engine":Vector2i(2,13),
+	"agri_forestry_robots":Vector2i(2,6),
+	"medical_imaging_equipment":Vector2i(1,6),
 	"medical_robots":Vector2i(2,19),
 	"industrial_robots":Vector2i(2,19),
 	"drill":Vector2i(2,14),
@@ -27,7 +33,9 @@ const LORRY := {
 	"compressor":Vector2i(2,16),
 }
 # Smaller carts use representative loads as they do for other oversize goods.
-const COMPACT := {"medical_robots":0.442,"industrial_robots":0.419,"drill":0.442,"drones":0.629,"medical_equipment":0.612,"compressor":.44,"engine":.45,"hydraulic_equipment":.39}
+const COMPACT := {"car_engine":0.478,"agri_forestry_robots":0.256,"medical_imaging_equipment":0.247,
+	"medical_robots":0.442,"industrial_robots":0.419,"drill":0.442,"drones":0.629,"medical_equipment":0.612,
+	"compressor":.44,"engine":.45,"hydraulic_equipment":.39}
 
 static func limit(good:String,kind:String) -> int:
 	if kind=="pickup": return PICKUP[good].size()

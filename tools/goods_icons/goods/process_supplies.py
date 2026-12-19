@@ -23,11 +23,10 @@ def build_filter_media():
 
 def catalyst(kind):
     e=MarketGoods("catalyst_"+kind,16)
-    for a,b in [((-.794,.46,.092),(0,.46,1.406)),((0,.46,1.406),(.796,.46,.092)),((-.846,.46,.092),(.968,.46,.092))]:
-        e.rod(a,b,.084,'navy',1,8)
-    e.loft('arrow',[[(.911,y,-.071),(.911,y,.254),(1.086,y,.092)] for y in [.372,.55]],'navy',1)
-    if e.small and kind=='ziegler_natta':
-        for ob in list(e.k.col.objects): bpy.data.objects.remove(ob,do_unlink=True)
+    if not e.small:
+        for a,b in [((-.794,.46,.092),(0,.46,1.406)),((0,.46,1.406),(.796,.46,.092)),((-.846,.46,.092),(.968,.46,.092))]:
+            e.rod(a,b,.084,'navy',1,8)
+        e.loft('arrow',[[(.911,y,-.071),(.911,y,.254),(1.086,y,.092)] for y in [.372,.55]],'navy',1)
     if kind=='alumina':
         for j in range(3):
             for i in range(3-j):

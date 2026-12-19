@@ -11,7 +11,16 @@ func expect(ok: bool,label: String) -> void:
 func _init() -> void: run.call_deferred()
 
 func run() -> void:
-	expect(Cargo.load_plan({"water":60,"scrap":0},8,60).is_empty(),"Unrelated and spent cargo are skipped")
+	# Every catalogue good has a dedicated HUD texture. Utility flows and
+	# inspection progress do not form items on the ground or the truck bed.
+	var nonphysical:=["steam","heat","electricity","mechanical_power","carbon","engine_knowledge"]
+	for good in Definitions.GOODS:
+		expect(ResourceLoader.exists("res://assets/goods/"+good+".png"),good+" installed HUD art")
+		var physical:bool=Cargo.supports(good) or good in Cargo.STANDALONE
+		expect(physical==(good not in nonphysical),good+" physical representation")
+		if good in Cargo.BOXED:
+			expect(Cargo.Freight.SHAPES.get(good,"")=="",good+" has one truck packing rule")
+	expect(Cargo.load_plan({"electricity":60,"scrap":0},8,60).is_empty(),"Unrelated and spent cargo are skipped")
 	for pair in [[1,2],[22,2],[23,4],[37,4],[38,6],[52,6],[53,8],[60,8],[61,8]]:
 		expect(Cargo.load_plan({"scrap":pair[0]},8,60).size()==pair[1],"Quarter load for %d units"%pair[0])
 	var mixed:=Cargo.load_plan({"wood":5,"scrap":5,"scrap@2":10},8,20)
@@ -89,8 +98,8 @@ func run() -> void:
 	check_bed("cart",4,Rect2(-0.65,-0.15,1.30,1.30),1.275)
 	for good in Cargo.BOXED:
 		if good=="thread": continue # Open spool box has its own pickup layout.
-		if good=="biowaste":
-			check_pails()
+		if good in Cargo.MODELS:
+			check_truck_cases(good)
 			continue
 		var held:=Cargo.create(good)
 		check_label(held,good)
@@ -273,19 +282,19 @@ func check_hopper_good(good: String, kind: String) -> void:
 	if lorry: check_flatbed_visibility(vehicle,true)
 	vehicle.free()
 
-func check_pails() -> void:
+func check_truck_cases(good:String) -> void:
 	var pile:=Node3D.new()
-	Cargo.pile(pile,"biowaste",21)
-	expect(pile.get_child_count()==3,"Three pails on the ground")
+	Cargo.pile(pile,good,21)
+	expect(pile.get_child_count()==3,good+" three units on the ground")
 	for item in pile.get_children():
-		expect(item.position.y==0 and item.get_child(0).scene_file_path==Cargo.MODELS.biowaste.resource_path,"Pail sits on the ground")
+		expect(item.position.y==0 and item.get_child(0).scene_file_path==Cargo.MODELS[good].resource_path,good+" stays loose on the ground")
 	pile.free()
 	for kind in ["cart","wheelbarrow","pickup"]:
 		var vehicle:=Node3D.new()
-		Cargo.update_vehicle(vehicle,{"vehicle_kind":kind,"cargo":{"biowaste":4}})
+		Cargo.update_vehicle(vehicle,{"vehicle_kind":kind,"cargo":{good:4}})
 		for item in vehicle.get_node("Cargo").get_children():
-			if kind=="pickup": check_label(item,"biowaste")
-			else: expect(item.get_child(0).scene_file_path==Cargo.MODELS.biowaste.resource_path,kind+" carries pails")
+			if kind=="pickup": check_label(item,good)
+			else: expect(item.get_child(0).scene_file_path==Cargo.MODELS[good].resource_path,kind+" carries individual "+good)
 		vehicle.free()
 
 func check_slab_load(kind:String) -> void:
@@ -311,7 +320,7 @@ func check_slab_load(kind:String) -> void:
 func check_freight() -> void:
 	var rotated_bounds:Dictionary={}
 	var freight:=Cargo.Freight.SHAPES
-	expect(freight.size()==90,"All 90 metre-scale exports registered")
+	expect(freight.size()==103,"All 103 metre-scale exports registered")
 	var heaps:=["perished_food","coal","fuel_coal","limestone","bog_iron_oxide","dirt","clay","spoil","sand","gypsum","charcoal","coke","waste_metal","starch_roots","sugar_beets",
 		"agricultural_waste","forestry_waste","lignin"]
 	expect(freight.solid_biofuel=="slabs","Biofuel uses stacked loads")
@@ -449,7 +458,7 @@ func check_textiles() -> void:
 			vehicle.free()
 
 func check_staples() -> void:
-	for good in ["flour","grains","rice","sugar","cement","animal_feed","oilseed","legumes"]:
+	for good in Cargo.Staples.SACKS.keys()+Cargo.Staples.BULK:
 		var loose:bool=good in ["grains","rice","oilseed","legumes"]
 		var pile:=Node3D.new()
 		Cargo.pile(pile,good,21)
@@ -778,14 +787,23 @@ func check_drop_sides() -> void:
 
 func check_machinery() -> void:
 	# Expected pickup/lorry capacities and full-size footprint in metres.
-	var loads:={"drones":[4,66,Vector2(.715,.517)],"drill":[2,28,Vector2(1.018,.764)],
+	for good in Cargo.STANDALONE:
+		var parked:=Node3D.new()
+		Cargo.pile(parked,good,1)
+		expect(parked.get_child_count()==1 and parked.get_child(0).scene_file_path==Cargo.STANDALONE[good].resource_path,good+" appears as a world unit")
+		expect(Cargo.load_plan({good:1},8,60,true).is_empty(),good+" stays off ordinary truck beds")
+		parked.free()
+	var loads:={"car_engine":[2,26,Vector2(.941,.805)],
+		"medical_imaging_equipment":[1,6,Vector2(1.315,1.82)],
+		"agri_forestry_robots":[1,12,Vector2(.853,1.76)],
+		"drones":[4,66,Vector2(.715,.517)],"drill":[2,28,Vector2(1.018,.764)],
 		"industrial_robots":[3,38,Vector2(1.075,.526)],"medical_robots":[3,38,Vector2(1.018,.509)],
 		"medical_equipment":[3,54,Vector2(.735,.554)],"compressor":[2,32,Vector2(1.162,.718)],"engine":[2,24,Vector2(1.12,.958)],
 		"hydraulic_equipment":[3,32,Vector2(.699,1.20)],"motor":[6,85,Vector2(.469,.74)]}
 	for good in loads:
 		var ground:=Node3D.new()
 		Cargo.pile(ground,good,12)
-		expect(ground.get_child_count()==2,good+" ground units")
+		expect(ground.get_child_count()==mini(2,loads[good][0]),good+" ground units")
 		check_machines(ground,good,loads[good][2],Rect2(-1,-1,2,2),0.0)
 		ground.free()
 		for kind in ["pickup","lorry"]:
@@ -797,10 +815,11 @@ func check_machinery() -> void:
 			expect(Cargo.Carts.load_cargo(cart,good,1)==1,"Load first "+good)
 			Cargo.update_vehicle(vehicle,cart)
 			expect(vehicle.get_node("Cargo").get_child_count()==1,"One visible "+good)
-			expect(Cargo.Carts.load_cargo(cart,good+"@2",1)==1,"Second unit across grades")
+			var first_pair:=mini(2,limit)
+			expect(Cargo.Carts.load_cargo(cart,good+"@2",1)==first_pair-1,"Second unit across grades")
 			Cargo.update_vehicle(vehicle,cart)
-			expect(vehicle.get_node("Cargo").get_child_count()==2,"Partial load updates within a quarter")
-			expect(Cargo.Carts.load_cargo(cart,good+"@2",1001)==limit-2,"Shared space across grades")
+			expect(vehicle.get_node("Cargo").get_child_count()==first_pair,"Partial load updates within a quarter")
+			expect(Cargo.Carts.load_cargo(cart,good+"@2",1001)==limit-first_pair,"Shared space across grades")
 			expect(Cargo.Carts.weight(cart)==limit*(20 if good=="engine" else 10 if good in ["compressor","hydraulic_equipment","motor"] else 1),"Full load weight for "+good)
 			expect(Cargo.Carts.full(cart) and Cargo.Carts.deck_full(cart),"Full bed of "+good)
 			expect(Cargo.Carts.load_cargo(cart,good,1)==0,"Cannot overfill "+good)
