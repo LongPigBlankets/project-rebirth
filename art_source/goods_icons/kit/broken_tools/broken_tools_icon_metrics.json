@@ -1,13 +1,13 @@
 {
   "revision": "broken_tools_v2",
-  "objects": 55,
+  "objects": 40,
   "structural_hosts": [
-    "open spanner",
+    "turned",
     "hammer cheek",
     "broken hickory",
     "broken hickory.001"
   ],
-  "topology": "Snapped claw hammer over a bent, chipped open-ended spanner",
+  "topology": "Snapped claw hammer over a bent flat-head screwdriver",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -63,12 +63,12 @@
     0.0
   ],
   "validation": [
-    "bbox world 1.62 x 0.68 x 1.62"
+    "bbox world 1.64 x 0.68 x 1.62"
   ],
   "mesh_checks": {
-    "open spanner": {
-      "vertices": 676,
-      "faces": 628,
+    "turned": {
+      "vertices": 706,
+      "faces": 768,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     },
@@ -92,10 +92,10 @@
     }
   },
   "frame": {
-    "span": 1.819,
+    "span": 1.837,
     "target": [
-      0.789,
-      -0.022,
+      0.798,
+      -0.165,
       0.812
     ]
   }

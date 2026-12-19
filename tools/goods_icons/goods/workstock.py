@@ -302,30 +302,41 @@ def build_broken_tools():
             bm.free()
         return obj
 
-    # Bent forged shank, one full jaw and one chipped jaw.
-    wrench=plate('open spanner',[
-        (.018,.283),(.004,.341),(.009,.402),(.037,.479),(.093,.529),(.149,.556),
-        (.281,.565),(.348,.592),(.426,.675),(.566,.809),(.713,.898),
-        (.944,.973),(1.063,1.025),(1.129,1.092),(1.164,1.195),
-        (1.175,1.285),(1.206,1.337),(1.256,1.378),(1.318,1.402),(1.397,1.403),
-        (1.427,1.393),(1.316,1.284),(1.367,1.178),(1.471,1.153),
-        (1.591,1.267),(1.602,1.194),(1.587,1.114),(1.558,1.073),(1.499,1.032),
-        (1.431,1.011),(1.295,1.0),(1.228,.977),(1.142,.901),(1.066,.863),
-        (.791,.779),(.669,.722),(.554,.62),(.508,.536),(.498,.413),
-        (.481,.307),(.434,.216),(.35,.151),(.27,.122),(.147,.133),(.183,.162),
-        (.176,.192),(.221,.194),(.267,.261),(.183,.359),(.101,.361)],0,.087,'face steel',1,.014)
-    e.hosts.append(wrench.name)
-    e.pipe('forged ridge',[(.292,-.008,.424),(.429,-.008,.52),(.635,-.008,.769),
-           (1.07,-.008,.946),(1.193,-.008,1.051)],.018,'forged',1)
-    for line in [[(.035,.416),(.108,.508),(.162,.532),(.268,.539)],
-                 [(.988,.967),(1.126,1.052),(1.202,1.289),(1.268,1.355)],
-                 [(1.473,1.139),(1.57,1.227)]]:
-        e.pipe('chipped edge',[(x,-.006,z) for x,z in line],.008,'wear',1)
-    for cx,cz in [(.147,.454),(.376,.326),(.475,.645),(1.193,1.07),(1.449,1.074)]:
-        for k in range(5):
-            x=cx+.041*sin(k*5.31)
-            z=cz+.039*cos(k*3.54)
-            e.oval((x,-.003,z),(.009+k*.004,.004,.007+k*.002),'weather',1,-.62)
+    # A fluted screwdriver grip leads into a bent shaft and flared flat tip.
+    supply_paint(e,'red resin','791f1d','bd3323','ee5533')
+    supply_paint(e,'groove','411c20','772220','a32c1b')
+    supply_paint(e,'chrome','526475','94a6af','d5dce0')
+    supply_paint(e,'shine','ffb270')
+    grip=e.spin((0,0),[(0,0),(.072,0),(.114,.016),(.14,.052),(.15,.112),
+            (.148,.238),(.137,.413),(.111,.511),(.105,.547),(.127,.584),
+            (.131,.621),(.117,.641),(0,.641)],'red resin',1)
+    e.hosts.append(grip.name)
+    for k in range(8):
+        a=tau*k/8-pi/2
+        stick(e,'rubber inset',[(r*cos(a),r*sin(a),z) for r,z in
+              [(.131,.053),(.141,.108),(.137,.244),(.125,.407),(.114,.471),(.108,.494)]],
+              [.007,.029,.032,.028,.019,.005],'groove',1,sides=12)
+    e.pin('ferrule',(0,0,.658),.091,.066,'forged',1,n=32)
+    e.ring('collar',(0,0,.689),(0,0,1),.047,.094,.019,'chrome',1)
+    e.pipe('grip glint',[(-.05,-.139,.113),(-.05,-.138,.23),(-.048,-.128,.37)],.009,'shine',1)
+    e.layout(set(),(.065,-.063,.205),.855,'Y')
+    # Roll the shaft through the kink. The blade widens in the plane of
+    # the bend and tapers in depth to a worn, squared-off edge.
+    path=[(.565,.641),(.888,.922),(1.093,1.101),(1.144,1.138),
+          (1.197,1.153),(1.252,1.149),(1.413,1.101)]
+    stick(e,'bent shaft',[(x,-.063,z) for x,z in path],[.052]*len(path),'chrome',1,sides=24)
+    e.pipe('shaft glint',[(x,-.107,z+.022) for x,z in path],.007,'wear',1)
+    blade=e.loft('flat blade',[[(x+.29*w*u,-.063+d*v,1.111-.296*(x-1.38)+w*u)
+            for u,v in [(-1,-.7),(-.74,-1),(.74,-1),(1,-.7),(1,.7),(.74,1),(-.74,1),(-1,.7)]]
+            for x,w,d in [(1.379,.05,.046),(1.443,.052,.037),(1.517,.084,.022),
+                         (1.584,.085,.014),(1.594,.082,.009)]],'face steel',1)
+    blade.data.materials.append(e.mat('chrome'))
+    for f in blade.data.polygons[2:]:
+        if (f.index-2)%8 in (1,2): f.material_index=1
+    if e.small:
+        # Pitch the shaft so the grip and the bend rest on the deck.
+        for ob in e.k.col.objects:
+            ob.data.transform(Matrix.Rotation(.1,4,'Z'))
 
     # Hammer-local coordinates put the eye at the origin and the handle
     # along -Z. Both wooden pieces use the same fractured cross-section.
@@ -407,20 +418,20 @@ def build_broken_tools():
         # edge of the handle broadside. Park both tools flat in cargo.
         yaw=0 if e.small else (.443 if ob in metal else .065)
         # At rest, the poll touches the deck and the handle rests across
-        # the spanner. Raise the snapped end slightly to bridge the shank.
-        ob.data.transform(Matrix.Translation((.433,-.076 if e.small else -.167,1.314)) @
+        # the screwdriver shaft near the break.
+        ob.data.transform(Matrix.Translation((.433,-.039 if e.small else -.198,1.314)) @
                           Matrix.Rotation(-.607,4,'Y') @ Matrix.Rotation(yaw,4,'Z') @
-                          Matrix.Rotation(-.048 if e.small else 0,4,'X'))
+                          Matrix.Rotation(-.148 if e.small else 0,4,'X'))
     before=set(e.k.col.objects)
     shaft(False)
     e.oval((0,0,-1.531),(.132,.084,.027),'end grain',5)
     for ob in set(e.k.col.objects)-before:
-        ob.data.transform(Matrix.Translation((.396,-.004 if e.small else .166,1.224)) @
+        ob.data.transform(Matrix.Translation((.396,.033 if e.small else .166,1.224)) @
                           Matrix.Rotation(-.661,4,'Y') @ Matrix.Rotation(0 if e.small else -.284,4,'X'))
     if e.small:
         e.layout(set(),(0,0,0),.215,'Y')
         e.layout(set(),(0,0,0),-pi/2,'X')
-    return e.done('Snapped claw hammer over a bent, chipped open-ended spanner',[1,2,4,5])
+    return e.done('Snapped claw hammer over a bent flat-head screwdriver',[1,2,4,5])
 
 
 def build_armour():
