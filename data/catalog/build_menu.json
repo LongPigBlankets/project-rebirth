@@ -44,6 +44,8 @@
       "pump",
       "water_pipe",
       "water_pipe_elbow",
+      "hot_water_pipe",
+      "hot_water_pipe_elbow",
       "garden_g1",
       "garden_g2",
       "garden_g3",

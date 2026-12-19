@@ -6,33 +6,33 @@
   "lods": [
     {
       "lod": 0,
-      "triangles": 1058,
-      "vertices": 760,
+      "triangles": 1042,
+      "vertices": 740,
       "height_m": 2.39,
       "width_m": 5.594,
       "depth_m": 2.255,
       "base_z": 0.0,
-      "bytes": 50944
+      "bytes": 51948
     },
     {
       "lod": 1,
-      "triangles": 454,
-      "vertices": 319,
+      "triangles": 446,
+      "vertices": 307,
       "height_m": 2.39,
       "width_m": 5.589,
       "depth_m": 2.249,
       "base_z": 0.0,
-      "bytes": 25244
+      "bytes": 26568
     },
     {
       "lod": 2,
-      "triangles": 152,
-      "vertices": 102,
+      "triangles": 144,
+      "vertices": 90,
       "height_m": 2.39,
       "width_m": 5.589,
       "depth_m": 2.249,
       "base_z": 0.0,
-      "bytes": 10644
+      "bytes": 11464
     }
   ]
 }

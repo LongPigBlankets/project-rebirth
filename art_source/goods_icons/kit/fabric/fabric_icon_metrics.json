@@ -1,6 +1,6 @@
 {
   "revision": "fabric_v1",
-  "objects": 16,
+  "objects": 14,
   "structural_hosts": [
     "bolt"
   ],
@@ -31,9 +31,7 @@
           1,
           2,
           3,
-          5,
-          6,
-          7
+          5
         ],
         "thresholds": [
           0.65,
@@ -62,7 +60,7 @@
     42.00000116875648
   ],
   "validation": [
-    "bbox world 1.01 x 1.01 x 0.99"
+    "bbox world 1.01 x 0.90 x 0.99"
   ],
   "mesh_checks": {
     "bolt": {
@@ -73,11 +71,11 @@
     }
   },
   "frame": {
-    "span": 1.532,
+    "span": 1.47,
     "target": [
-      0.024,
-      -0.059,
-      0.481
+      0.037,
+      -0.041,
+      0.475
     ]
   }
 }

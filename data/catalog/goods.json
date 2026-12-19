@@ -181,6 +181,9 @@
     "category": "volume",
     "display_unit": "L",
     "id": "hot_water",
+    "stack_size": 0,
+    "transport_class": "hot_water",
+    "tags": ["building_only", "utility", "hot", "pipe_only"],
     "name": "Hot Water",
     "unit": "L"
   },

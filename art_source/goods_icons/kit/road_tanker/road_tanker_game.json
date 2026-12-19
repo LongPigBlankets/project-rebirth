@@ -1,0 +1,38 @@
+{
+  "good": "road_tanker",
+  "standard": "rebirth_goods_v11",
+  "wall_width_m": 1.0,
+  "load": null,
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 3458,
+      "vertices": 2126,
+      "height_m": 2.51,
+      "width_m": 10.955,
+      "depth_m": 2.38,
+      "base_z": 0.0,
+      "bytes": 155844
+    },
+    {
+      "lod": 1,
+      "triangles": 1872,
+      "vertices": 1174,
+      "height_m": 2.51,
+      "width_m": 10.955,
+      "depth_m": 2.38,
+      "base_z": 0.0,
+      "bytes": 92172
+    },
+    {
+      "lod": 2,
+      "triangles": 788,
+      "vertices": 493,
+      "height_m": 2.435,
+      "width_m": 10.78,
+      "depth_m": 2.38,
+      "base_z": 0.0,
+      "bytes": 38240
+    }
+  ]
+}

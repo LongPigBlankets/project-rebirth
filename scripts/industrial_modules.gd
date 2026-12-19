@@ -148,7 +148,7 @@ func irrigate(world,pump,amount: float) -> float:
 	var previous = pump
 	var next = connected(world,pump,"water_out")
 	var visited := {}
-	while next!=null and next.kind in Definitions.WATER_PIPES:
+	while next!=null and next.kind in Definitions.COLD_WATER_PIPES:
 		if visited.has(next.id): return amount
 		visited[next.id]=true
 		var away := "b" if links[next.id].get("a")==previous.id else "a"
@@ -160,6 +160,32 @@ func irrigate(world,pump,amount: float) -> float:
 	var delivered:=minf(amount,maxf(0,capacity-stored))
 	next.inventory_buffers.water=stored+delivered
 	return amount-delivered
+
+# Each segment holds one batch, shared between its two reversible ports.
+# Charge the far end first and leave all excess in the boiler.
+func _fill_hot_line(world,boiler) -> void:
+	var available:=DataSchema.number(boiler.inventory_buffers.get("hot_water"))
+	if available<=0 or not world.usable_building(boiler) or boiler.mode!="production": return
+	var previous=boiler
+	var next=connected(world,boiler,"hot_water_out")
+	var line: Array=[]
+	var seen: Dictionary={}
+	while next!=null and next.kind in Definitions.HOT_WATER_PIPES and not seen.has(next.id):
+		seen[next.id]=true
+		line.append(next)
+		var away := "b" if links[next.id].get("a")==previous.id else "a"
+		previous=next
+		next=connected(world,previous,away)
+	line.reverse()
+	for segment in line:
+		var capacity:float=Definitions.BUILDING_TYPES[segment.kind].ports[0].storage_capacity
+		var free:=maxf(0,capacity-Inventory.quantity(segment.inventory_buffers,"hot_water"))
+		var sent:=minf(available,free)
+		if sent<=0: continue
+		Inventory.add(segment.inventory_buffers,"hot_water",sent)
+		available-=sent
+		boiler.inventory_buffers.hot_water=available
+		if available<=0: break
 
 static func engine_installed(b) -> bool:
 	return Inventory.quantity(b.inventory_buffers,"engine")>=1
@@ -180,6 +206,8 @@ func tick(world) -> void:
 	if dirty: rebuild(world)
 	var previous: Dictionary={}
 	for b in world.buildings:
+		if b.kind=="boiler":
+			_fill_hot_line(world,b)
 		if b.kind=="furnace":
 			b.stats.connections=links.get(b.id,{}).duplicate()
 			b.stats.ventilation_airflow=0.0

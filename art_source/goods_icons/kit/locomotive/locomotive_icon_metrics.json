@@ -1,5 +1,5 @@
 {
-  "revision": "locomotive_v3",
+  "revision": "locomotive_v4_side",
   "objects": 257,
   "structural_hosts": [
     "walkway"
@@ -52,9 +52,9 @@
   "standard": "rebirth_goods_v11",
   "view": "locomotive",
   "camera_degrees": [
-    78.00000217054775,
+    83.00000117132056,
     0.0,
-    48.9999990868195
+    90.00000250447816
   ],
   "validation": [
     "bbox world 0.76 x 3.23 x 1.16"
@@ -68,11 +68,11 @@
     }
   },
   "frame": {
-    "span": 3.051,
+    "span": 3.615,
     "target": [
-      0.025,
-      -0.022,
-      0.525
+      -0.013,
+      -0.0,
+      0.575
     ]
   }
 }

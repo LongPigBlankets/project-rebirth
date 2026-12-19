@@ -49,6 +49,15 @@ static func _record(item: Dictionary, grade_key: String = "grade") -> void:
 	item.good=good
 	item[grade_key]=_grade(old,level)
 
+# Legacy portable hot water cools in place. Preserve both the quantity
+# and the historical production entries, including across repeated loads.
+static func _cool_water(items: Dictionary) -> void:
+	for token in items.keys():
+		if Inventory.good(str(token))!="hot_water": continue
+		var litres:=DataSchema.number(items[token])
+		if litres>0: Inventory.add(items,"water",litres)
+		items.erase(token)
+
 static func apply(data: Dictionary) -> void:
 	var stock:=DataSchema.dictionary(data.get("stock"))
 	data.stock=stock
@@ -59,6 +68,7 @@ static func apply(data: Dictionary) -> void:
 		data.research_extracted=progress
 	progress.erase("engine_knowledge")
 	_inventory(stock)
+	_cool_water(stock)
 	_inventory(progress,false)
 	var frontier:=DataSchema.dictionary(data.get("frontier"))
 	for key in frontier:
@@ -70,9 +80,13 @@ static func apply(data: Dictionary) -> void:
 	for entry in DataSchema.array(frontier.get("carts")):
 		var cargo:=DataSchema.dictionary(DataSchema.dictionary(entry).get("cargo"))
 		_inventory(cargo)
+		_cool_water(cargo)
 	for entry in DataSchema.array(data.get("buildings")):
 		var building:=DataSchema.dictionary(entry)
-		_inventory(DataSchema.dictionary(building.get("inventory_buffers")))
+		var buffers:=DataSchema.dictionary(building.get("inventory_buffers"))
+		_inventory(buffers)
+		var kind:=DataSchema.string_value(building.get("building_type"),DataSchema.string_value(building.get("kind")))
+		if kind!="boiler" and kind not in Definitions.HOT_WATER_PIPES: _cool_water(buffers)
 		if building.get("current_recipe") in RENAMED_RECIPES:
 			building.current_recipe=RENAMED_RECIPES[building.current_recipe]
 		elif building.get("current_recipe") in REMOVED_RECIPES:
@@ -101,6 +115,9 @@ static func apply(data: Dictionary) -> void:
 			person.good="wood"
 			person.amount=0
 			person.carried_grade=1
+		if person.get("good")=="hot_water":
+			person.good="water"
+			person.carried_grade=1
 		_record(person,"carried_grade")
 	for entry in DataSchema.array(data.get("ground_goods")):
 		var pile:=DataSchema.dictionary(entry)
@@ -109,6 +126,9 @@ static func apply(data: Dictionary) -> void:
 			# Preserve pile indices for other settlers' pickup orders.
 			pile.quantity=0
 			pile.cheat_spawned=true
+		if pile.get("good")=="hot_water":
+			pile.good="water"
+			pile.grade=1
 		_record(pile)
 	for event in DataSchema.array(data.get("goods_history")):
 		if not event is Array or event.size()!=4 or not event[1] is String: continue

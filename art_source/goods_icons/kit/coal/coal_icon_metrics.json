@@ -1,10 +1,10 @@
 {
   "revision": "coal_v2",
-  "objects": 6,
+  "objects": 1,
   "structural_hosts": [
-    "fracture"
+    "rock"
   ],
-  "topology": "Lump of metallurgical coal with inclined shale seams",
+  "topology": "Metallurgical coal with silver shale seams",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -52,27 +52,27 @@
   "standard": "rebirth_goods_v11",
   "view": "coal",
   "camera_degrees": [
-    75.99999983816295,
+    42.00000116875648,
     0.0,
-    9.000000250447817
+    47.000000169529294
   ],
   "validation": [
-    "bbox world 1.67 x 1.16 x 1.26"
+    "bbox world 0.27 x 0.35 x 0.26"
   ],
   "mesh_checks": {
-    "fracture": {
-      "vertices": 85,
-      "faces": 70,
+    "rock": {
+      "vertices": 259,
+      "faces": 248,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.901,
+    "span": 0.447,
     "target": [
-      0.017,
-      -0.213,
-      0.66
+      0.097,
+      -0.091,
+      0.15
     ]
   }
 }

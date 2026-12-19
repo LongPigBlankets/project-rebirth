@@ -28,6 +28,11 @@ func _init() -> void:
 		"caches":[{"contents":[{"good":"parts","qty":10}]}],
 		"goods_history":[[0,"fuels:1",10,0],[0,"truck:2",1,0], [0,"frozen_raw_food:1",5,0], null]
 	}
+	var portable:={"stock":{"water":2,"hot_water":3},"frontier":{"carts":[{"cargo":{"hot_water":2}}]},
+		"ground_goods":[{"good":"hot_water","quantity":4}],"settlers":[{"good":"hot_water","amount":1}]}
+	Migration.apply(portable)
+	Migration.apply(portable)
+	check(portable.stock.water==5 and not portable.stock.has("hot_water") and portable.frontier.carts[0].cargo.water==2 and portable.ground_goods[0].good=="water" and portable.settlers[0].good=="water","Portable hot water cools once without loss")
 	var converted:=old.duplicate(true)
 	Migration.apply(converted)
 	var stock:Dictionary=converted.stock

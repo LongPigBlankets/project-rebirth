@@ -80,6 +80,7 @@ static func single_good(cart: Dictionary) -> bool:
 ## Compare base IDs so grades keep their own quantities. An older mixed
 ## save can unload normally, but cannot add to the mixed load.
 static func compatible(cart: Dictionary,good: String) -> bool:
+	if not Definitions.can_transport(good,"cart"): return false
 	if not single_good(cart): return true
 	for token in cart.cargo:
 		if cart.cargo[token]>0 and Inventory.good(token)!=good: return false

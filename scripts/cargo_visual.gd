@@ -77,7 +77,6 @@ const MODELS := {
 	"industrial_salt": preload("res://assets/goods/props/loose_industrial_salt.glb"),
 	"lime": preload("res://assets/goods/props/loose_lime.glb"),
 	"water": preload("res://assets/goods/props/loose_water.glb"),
-	"hot_water": preload("res://assets/goods/props/loose_hot_water.glb"),
 	"medical_imaging_equipment": preload("res://assets/goods/props/loose_medical_imaging_equipment.glb"),
 	"agri_forestry_robots": preload("res://assets/goods/props/loose_agri_forestry_robots.glb"),
 	"drones": preload("res://assets/goods/props/loose_drones.glb"),
@@ -675,7 +674,13 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 		var token := plan[i]
 		var good := Inventory.good(token)
 		# Keep the small vehicle models even when pickups use cases.
-		var item := FreightCrate.create(good) if good in BOXED and kind=="pickup" else create(good,Inventory.grade(token))
+		var item:Node3D
+		if good.begins_with("frozen_"):
+			item=FreightCrate.cooler(good)
+		elif good in BOXED and kind=="pickup":
+			item=FreightCrate.create(good)
+		else:
+			item=create(good,Inventory.grade(token))
 		var x := (i%columns-(columns-1)*0.5)*0.55
 		if kind=="wheelbarrow":
 			item.scale*=.6

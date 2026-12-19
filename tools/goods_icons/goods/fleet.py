@@ -286,7 +286,7 @@ def build_flying_vehicles():
 
 
 def build_locomotive():
-    e=MarketGoods('locomotive',12,49)
+    e=MarketGoods('locomotive',7,90)
     supply_paint(e,'rail','24424b','41666b','698787')
     supply_paint(e,'housing','1d353f','33565d','52747a')
     supply_paint(e,'diesel','1a2330','303c4c','51606b')
@@ -383,7 +383,7 @@ def build_locomotive():
     e.ring('exhaust collar',(0,-.063,1.13),(0,0,1),.059,.091,.035,'slate',1)
     e.pin('soot',(0,-.063,1.132),.057,.007,'char',1)
     info=e.done('Diesel locomotive with twin radiator banks, safety rails and six exposed axles',[2])
-    info['revision']='locomotive_v3'
+    info['revision']='locomotive_v4_side'
     info['stipple']['strength']=.19
     return info
 

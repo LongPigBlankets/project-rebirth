@@ -164,6 +164,8 @@ def rb_beer_foam(K, name, M, label, hosts):
 def rb_beer(K, P=RB_BEER):
     L = {'can': 1, 'lid': 2, 'mug': 3, 'foam': 4}; hosts = []
     rb_soda_can(K, 'rb_beer_can', P['can'], L, hosts)
+    if globals().get('RB_CARGO'):
+        return {'hosts': hosts, 'labels': L, 'P': {}}
     before = set(K.col.objects)
     rb_beer_mug(K, 'rb_beer_mug', P['mug'], L['mug'], hosts)
     for ob in rb_beer_foam(K, 'rb_beer_foam', P['mug'], L['foam'], hosts):     # over the rim, in front of the beer and the head inside

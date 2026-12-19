@@ -4,7 +4,7 @@
   "structural_hosts": [
     "insulated cabinet"
   ],
-  "topology": "Cream refrigerator with chrome pulls and turquoise front-loading washer",
+  "topology": "Brushed steel bottom-freezer fridge and digital front-loading washer",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -70,11 +70,11 @@
     }
   },
   "frame": {
-    "span": 1.763,
+    "span": 1.773,
     "target": [
-      0.055,
-      -0.221,
-      0.755
+      0.051,
+      -0.208,
+      0.757
     ]
   }
 }

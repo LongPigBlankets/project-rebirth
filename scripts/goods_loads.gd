@@ -4,11 +4,56 @@ extends RefCounted
 const Inventory := preload("res://scripts/graded_inventory.gd")
 const Labels := preload("res://scripts/freight_crate.gd")
 const TANK := preload("res://assets/goods/props/freight_tank_lod0.glb")
-# The unmarked, caged plastic tote shared by liquid loads.
-const TOTE := preload("res://assets/goods/props/amine_lod0.glb")
-const TANKER_LIQUIDS := ["diesel","kerosene","naphtha","crude_oil","light_oil","medium_oil_fraction",
-	"heavy_oil_fraction","vacuum_residue","tar","methanol","ethanol","black_water","sour_water","oil_waste",
-	"water","hot_water","milk","beer","wine","carbonated_beverage"]
+const TOTE := preload("res://assets/goods/props/freight_tote_lod0.glb")
+const ROAD_TANKER := preload("res://assets/goods/props/road_tanker_lod0.glb")
+const ROAD_LIQUIDS := ["water","diesel","kerosene","naphtha","crude_oil","light_oil","medium_oil_fraction",
+	"heavy_oil_fraction","vacuum_residue","tar","oil_waste","black_water","milk","beer","wine","carbonated_beverage"]
+const TANKER_LIQUIDS := ["methanol","ethanol","sour_water"]
+# Shell and frame, sampled from the subject and trim of each freight poster.
+# Keep fittings in bare steel and avoid repainting a shared mesh across goods.
+const TANK_COLOURS := {
+	"diesel":["efb006","96672c"], "stale_diesel":["bc8628","913f25"],
+	"water":["65b0e2","286699"],
+	"milk":["e8dfcb","6387a8"], "beer":["da8c14","244932"],
+	"wine":["781630","35392e"], "carbonated_beverage":["c02735","6babb2"],
+	"kerosene":["124899","e4b021"], "air_gas":["3f7c88","d8ac51"],
+	"hydrogen":["e5e5de","8594a4"], "nitrogen":["384eb0","ccd2d6"],
+	"oxygen":["cd3927","e4d4af"], "carbon_dioxide":["8c96a0","344253"],
+	"acetylene":["854b2c","2e3c4b"], "coal_gas":["222733","516277"],
+	"methane":["7d273c","45657a"], "ethane":["1084ba","31445c"],
+	"fuel_gas":["edb211","313d54"], "fluorine":["b6a0d4","39455b"],
+	"chlorine":["b6c02a","38455f"], "phosgene":["e4751f","354458"],
+	"ammonia":["579b42","344452"], "carbon_monoxide":["505660","aab4bc"],
+	"crude_oil":["be222a","38201a"], "heavy_oil_fraction":["50271b","8095aa"],
+	"medium_oil_fraction":["b86022","8296a9"], "light_oil":["e7a332","8398aa"],
+	"vacuum_residue":["402b22","556882"], "olefins":["7dbec3","485773"],
+	"naphtha":["eddb91","698299"], "ethanol":["acdad7","618093"],
+	"black_water":["1c202c","8194a2"], "sour_water":["22324b","5e8796"],
+	"oil_waste":["302219","536e87"], "tar":["1b2025","777f8b"],
+	"methanol":["c6b2e2","6995a7"],
+	# Caged totes match the pickup containers' body and cap.
+	"acid":["f4e6bc","e72922"], "ammonia_liquor":["a4c890","414b62"],
+	"formaldehyde":["d67516","38465c"], "solvent":["08434d","986836"],
+	"lubricant":["006149","ed9d22"], "ultrapure_water":["abcdda","4076a1"],
+	"vinegar":["a14326","721828"], "vegetable_oil":["e89805","6b6621"],
+}
+static var _paints:Dictionary={}
+
+static func _paint_tank(tank:Node3D, art:String) -> void:
+	var palette:Array=TANK_COLOURS.get(art,["ede7d7","455d70"])
+	var body:MeshInstance3D=tank.find_children("*","MeshInstance3D",true,false)[0]
+	for i in body.mesh.get_surface_count():
+		var surface:=body.mesh.surface_get_material(i).resource_name
+		if surface not in ["tank_shell","tank_frame"]: continue
+		var colour:String=palette[0 if surface=="tank_shell" else 1]
+		if not _paints.has(colour):
+			var paint:=StandardMaterial3D.new()
+			paint.albedo_color=Color(colour)
+			paint.roughness=.46
+			paint.metallic=.14
+			_paints[colour]=paint
+		body.set_surface_override_material(i,_paints[colour])
+
 const SHAPES := {
 	"iron":"pallet",
 	"pig_iron":"pallet",
@@ -20,7 +65,6 @@ const SHAPES := {
 	"tungsten":"pallet",
 	"tantalum":"pallet",
 	"water":"drum",
-	"hot_water":"drum",
 	"large_munitions":"pallet",
 	"catalyst_ziegler_natta":"pallet",
 	"fibre_crops":"pallet",
@@ -209,10 +253,11 @@ static func _lorry(shape:String,quarter:int) -> Array[Vector2]:
 
 static func needs_tank(good: String) -> bool:
 	var spec: Dictionary = Definitions.GOODS.get(good,{})
+	if Definitions.building_only(good): return false
 	return spec.get("transport_class") in ["liquid","gas"] or spec.get("category")=="volume"
 
 static func uses_vessel(good: String) -> bool:
-	return good in TANKER_LIQUIDS or Definitions.GOODS[good].transport_class=="gas"
+	return good in ROAD_LIQUIDS or good in TANKER_LIQUIDS or Definitions.GOODS[good].transport_class=="gas"
 
 static func _placard(tank: Node3D, art: String, point: Vector3, yaw: float, size: float) -> void:
 	var panel:=MeshInstance3D.new()
@@ -224,10 +269,31 @@ static func _placard(tank: Node3D, art: String, point: Vector3, yaw: float, size
 	panel.rotation.y=yaw
 	tank.add_child(panel)
 
+# One full-length cistern even at a partial load. Mixed diesel travels
+# in two labelled compartments, with the two distinct grades first in plan.
+static func _road_tanker(root:Node3D, good:String, plan:Array[String], floor_y:float) -> void:
+	var body:=ROAD_TANKER.instantiate() as Node3D
+	body.position=Vector3(0,floor_y,2.16)
+	body.rotation.y=PI/2
+	body.set_meta("good",good)
+	body.set_meta("grade",Inventory.grade(plan[0]))
+	root.add_child(body)
+	for i in 2:
+		var token:=plan[mini(i,plan.size()-1)]
+		var art:="stale_diesel" if token=="diesel" else good
+		if i==0: _paint_tank(body,art)
+		for side in [-1,1]:
+			_placard(body,art,Vector3(2.98 if i==0 else -2.98,1.18,side*1.177),0 if side>0 else PI,1.31)
+		if i==1: _placard(body,art,Vector3(-5.407,1.18,-.22),-PI/2,.95)
+
 # Two framed vessels fit end-to-end. Specialty liquids use 2 x 9 one-metre totes.
-# Use a separate vessel for each diesel grade even when the combined load is small.
 static func load_tanks(root: Node3D, good: String, plan: Array[String], floor_y: float, quarter: int) -> void:
+	if good in ROAD_LIQUIDS:
+		_road_tanker(root,good,plan,floor_y)
+		return
 	var vessel:=uses_vessel(good)
+	# Amine and aromatics already have dedicated coloured pickup totes.
+	var scene:PackedScene=TANK if vessel else (FILL[good][-1] if good in FILL else TOTE)
 	var spots:Array[Vector2]=[Vector2(0,-.69)]
 	if not vessel: spots=_lorry("tank",quarter)
 	# load_plan puts each distinct grade first, before repeating any grade.
@@ -235,22 +301,22 @@ static func load_tanks(root: Node3D, good: String, plan: Array[String], floor_y:
 		spots.append(Vector2(0,5.01))
 	for i in spots.size():
 		var token:=plan[i]
-		var art:="stale_diesel" if token=="diesel" else good
-		var item:Node3D=(TANK if vessel else TOTE).instantiate()
+		var item:Node3D=scene.instantiate()
 		item.position=Vector3(spots[i].x,floor_y,spots[i].y)
 		item.set_meta("good",good)
 		item.set_meta("grade",Inventory.grade(token))
 		root.add_child(item)
+		if scene==TANK or scene==TOTE: _paint_tank(item,good)
 		if vessel:
 			item.rotation.y=PI/2
 			for sign_x in [-1,1]:
-				_placard(item,art,Vector3(0,1.24,sign_x*1.01),0 if sign_x>0 else PI,1.14)
-			_placard(item,art,Vector3(-2.60,1.21,0),-PI/2,1.04)
+				_placard(item,good,Vector3(0,1.24,sign_x*1.01),0 if sign_x>0 else PI,1.14)
+			_placard(item,good,Vector3(-2.60,1.21,0),-PI/2,1.04)
 		else:
 			var side:=signf(item.position.x)
-			_placard(item,art,Vector3(side*.509,.64,0),side*PI/2,.57)
+			_placard(item,good,Vector3(side*.509,.64,0),side*PI/2,.57)
 			if i+2>=spots.size():
-				_placard(item,art,Vector3(0,.64,.61),0,.55)
+				_placard(item,good,Vector3(0,.64,.61),0,.55)
 
 static func load_truck(root:Node3D,kind:String,bed:Dictionary,good:String,base:PackedScene,plan:Array[String]) -> void:
 	var shape:String=SHAPES[good]

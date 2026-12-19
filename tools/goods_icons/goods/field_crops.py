@@ -90,16 +90,23 @@ def build_legumes():
         leaf_blade(e,(.561,.101,1.269),(x,.046,z),.052,.029,'pod',7)
     for j in range(2):
         before=set(e.k.col.objects)
+        # A rounded, slightly asymmetric kidney with a shallow concave hilum.
         rings=[]
-        for k in range(37):
-            a=(k/36-.5)*3.11
-            x=.319*sin(a)
-            rings.append([(x,.157*cos(a)**.67*cos(b),.186*cos(a)**.64*sin(b)+.103*sin(a)**2-.056*math.exp(-14*sin(a)**2))
-                          for b in (i*tau/36 for i in range(36))])
+        for k in range(49):
+            a=(k/48-.5)*3.136
+            u=sin(a)
+            radius=cos(a)**.86*(1+.065*u)
+            row=[]
+            for i in range(48):
+                b=i*tau/48
+                notch=math.exp(-10*u*u)*max(0,-sin(b))**2
+                row.append((.341*u,.166*radius*cos(b),.198*radius*sin(b)+.052*notch-.044*u*u))
+            rings.append(row)
         e.soft_loft('kidney',rings,'bean',8+j,1)
-        e.oval((0,-.073,.125),(.091,.043,.026),'pearl',8+j)
-        e.pipe('hilum',[(-.062,-.109,.127),(0,-.111,.123),(.062,-.109,.127)],.009,'umber',8+j)
-        e.layout(before,(.009+.477*j,-.316+.152*j,.19+.137*j),-.216+.91*j,'Y')
+        e.oval((0,-.157,-.026),(.081,.021,.023),'paper',8+j,-.06)
+        e.oval((-.135,-.111,.109),(.082,.024,.019),'husk',8+j,-.224)
+        e.pipe('hilum',[(-.053,-.176,-.029),(0,-.178,-.022),(.054,-.176,-.023)],.006,'husk',8+j)
+        e.layout(before,(.017+.417*j,-.36+.246*j,.192+.111*j),-.174+.842*j,'Y')
     return e.done('Pod with curled seams and four garden peas over two kidney beans',[1,8,9])
 
 

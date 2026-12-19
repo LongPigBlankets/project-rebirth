@@ -186,17 +186,19 @@ static func sync(parent:Node3D,b,progress:float,delta:float=0.) -> void:
 		gantry.set_meta("positioned",true)
 
 static func pipe(view,parent:Node3D,kind:String) -> void:
+	var height:float=Definitions.BUILDING_TYPES[kind].ports[0].height
+	var paint:=Color("edaa72") if kind in Definitions.HOT_WATER_PIPES else PIPE
 	for port in Definitions.BUILDING_TYPES[kind].ports:
 		var direction:Vector2i=preload("res://scripts/industrial_modules.gd").DIRECTIONS[port.direction]
 		var axis:=Vector3(direction.x,0,direction.y)
-		var center:=Vector3(0,.35,0)
+		var center:=Vector3.UP*height
 		var stub:=Marker3D.new()
 		stub.name="Port_"+port.id
 		stub.position=center+axis
 		parent.add_child(stub)
-		var tube:=view.cylinder(parent,.095,1.,center+axis*.5,PIPE) as MeshInstance3D
+		var tube:=view.cylinder(parent,.095,1.,center+axis*.5,paint) as MeshInstance3D
 		tube.rotation=Vector3(direction.y,0,-direction.x)*PI*.5
 		var collar:=view.cylinder(parent,.14,.13,center+axis*.91,STEEL) as MeshInstance3D
 		collar.rotation=tube.rotation
-		view.box(parent,Vector3(.22,.25,.22),axis*.65+Vector3.UP*.125,STEEL)
-	view.sphere(parent,.13,Vector3.UP*.35,PIPE)
+		view.box(parent,Vector3(.22,height-.1,.22),axis*.65+Vector3.UP*(height-.1)*.5,STEEL)
+	view.sphere(parent,.13,Vector3.UP*height,paint)

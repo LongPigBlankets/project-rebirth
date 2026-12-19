@@ -52,7 +52,7 @@ WORLD_SIZES = {'personal_electronics': .29, 'home_appliances': 1.29, 'furniture'
                'tungsten': 0.811, 'tantalum': 0.811,
                'mineral_salts': 0.47, 'lithium_salt': 0.47,
                'fertiliser': 0.47, 'flux': 0.47, 'industrial_salt': 0.47, 'lime': 0.47,
-               'water': 0.512, 'hot_water': 0.512,
+               'water': 0.512,
                'truck': 6.45, 'flying_vehicles': 10.1, 'locomotive': 16, 'ship': 62,
                'medical_imaging_equipment': 1.82, 'agri_forestry_robots': 1.76,
                'agricultural_equipment': 4.12, 'construction_equipment': 4.8, 'military_vehicles': 5.17,
@@ -92,6 +92,17 @@ def kit_color(mat):
             return tuple(node.inputs[0].default_value)
     return tuple(mat.diffuse_color)
 
+# Glass sits around a separate, opaque liquid volume. Keep the outer wall
+# in its own glTF surface so caps, contents and printed labels stay legible.
+CLEAR_WALLS = {
+    'milk': {'rb_milk_bottle','rb_milk_tumbler'},
+    'vinegar': {'rb_vinegar_red','rb_vinegar_amber'},
+    'carbonated_beverage': {'rb_soda_clear','rb_soda_orange'},
+    'bottled_water': {'rb_water_bottle'},
+    'ultrapure_water': {'rb_wash'},
+}
+
+
 def build_part(good):
     bpy.ops.wm.read_factory_settings(use_empty=False)
     env = runpy.run_path(str(TOOLS/'render.py'))['rb_setup'].__globals__
@@ -105,6 +116,10 @@ def build_part(good):
     builder()
     bpy.context.view_layer.update()
     objects = [o for o in bpy.data.collections['ICON_'+good].objects if o.type == 'MESH' and not o.hide_render]
+    if good in CLEAR_WALLS:
+        solid = bpy.data.materials.new('solid')
+        glass = bpy.data.materials.new('cargo_clear_wall')
+        assert CLEAR_WALLS[good] <= {obj.name for obj in objects}
     for obj in objects:
         mesh = obj.data
         colors = [kit_color(m) for m in mesh.materials]
@@ -158,6 +173,8 @@ def build_part(good):
             paint(mesh, [colors[f.material_index] for f in mesh.polygons], gain=1.0)
         else:
             paint(mesh, [colors[f.material_index] for f in mesh.polygons])
+        if good in CLEAR_WALLS:
+            mesh.materials.append(glass if obj.name in CLEAR_WALLS[good] else solid)
     return objects
 
 def leather():
@@ -342,7 +359,18 @@ def export(good,objects):
                 v.co.xy *= math.sqrt(2)
         obj.data.update()
         obj.location = (pivot-centre)*factor
-        obj.data.materials.append(mat)
+        if good in CLEAR_WALLS:
+            glass = bpy.data.materials['cargo_clear_wall']
+            glass.use_nodes = True
+            glass.surface_render_method = 'BLENDED'
+            glass.use_backface_culling = True
+            wall = glass.node_tree.nodes['Principled BSDF']
+            wall.inputs['Base Color'].default_value = (.59,.79,.9,1)
+            wall.inputs['Alpha'].default_value = .32 if good=='ultrapure_water' else .16
+            wall.inputs['Roughness'].default_value = .17
+            obj.data.materials[obj.data.materials.find('solid')] = mat
+        else:
+            obj.data.materials.append(mat)
         obj.name = obj.data.name = name
         obj.select_set(True)
     if good == 'leather':

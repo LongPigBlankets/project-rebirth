@@ -76,7 +76,7 @@ func check_cargo_rules() -> void:
 func _init() -> void:
 	check_cargo_rules()
 	var hours := {"tent": 2, "latrine": 6, "bridge_g2": 120, "bridge_g3": 360, "bridge_g4": 720,
-		"garden_g1": 4, "garden_g2": 12, "garden_g4": 96, "water_pipe": 1, "water_pipe_elbow": 1}
+		"garden_g1": 4, "garden_g2": 12, "garden_g4": 96, "water_pipe": 1, "water_pipe_elbow": 1, "hot_water_pipe": 1, "hot_water_pipe_elbow": 1}
 	for kind in Definitions.BUILDING_TYPES:
 		var expected: int = hours.get(kind, 48)
 		expect(preload("res://scripts/construction.gd").duration(kind)==expected*3600,"Duration: "+kind)

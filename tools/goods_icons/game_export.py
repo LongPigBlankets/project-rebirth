@@ -125,6 +125,21 @@ class Builder:
         me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
         ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob)
         me.materials.append(game_material())
+        if name.startswith(('freight_tank_', 'road_tanker_', 'freight_tote_')):
+            # Separate repaintable surfaces from the steel fittings. Keep the
+            # unpainted hardware on the standard vertex-colour material.
+            for part in ('tank_shell','tank_frame'):
+                me.materials.append(bpy.data.materials.new(part))
+            colours = me.color_attributes['Col'].data
+            paints = (tone('cream'),tone('drum_slate'))
+            if name.startswith('freight_tote_'):
+                paints = (FLAT['cube_yellow'], FLAT['cube_yellow_line'])
+            for face in me.polygons:
+                rgb = tuple(colours[face.loop_start].color[:3])
+                for i, colour in enumerate(paints,1):
+                    if all(abs(x-y)<.00001 for x,y in zip(rgb,colour)):
+                        face.material_index = i
+                        break
         return ob
 
 
@@ -445,11 +460,13 @@ def rounded_loop(hx, hy, r, steps):
     return out
 
 
-def caged_cube(lod, liquid, shown=loads.CUBE_FILLS[0][1], P=CUBE, **_):
+def caged_cube(lod, liquid, shown=loads.CUBE_FILLS[0][1], P=CUBE, tinted=False, **_):
     """`shown` is how full it is drawn, as a share. lod 0: rounded tank, square tubes, filler cap, valve, pallet blocks. lod 1: the cage as flat
     strips, a plainer tank and pallet. lod 2: a box with a few strips."""
     B = Builder(); B.wound = True; hx, hy = P['half']; t, gap = P['tube'], P['gap']
     steel, dark = tone('steel'), tone('steel_dark'); white, frosted = FLAT['cube_white'], FLAT['cube_frosted']; fluid, line = FLAT[liquid[0]], FLAT[liquid[1]]
+    if tinted:
+        white = frosted = fluid
     zb, z_low, z_sh, zt = P['tank']; tx, ty = hx - gap, hy - gap; zl = zb + shown * (z_sh - zb); zl1 = zl + P['line']
 
     def wall(loop0, z0, loop1, z1, colour):                     # a band between two matching loops
@@ -475,7 +492,8 @@ def caged_cube(lod, liquid, shown=loads.CUBE_FILLS[0][1], P=CUBE, **_):
     if lod < 2:
         x, y, r, h = P['lid']; seg = (12, 6)[lod]
         ring = [(x + r * math.cos(2 * math.pi * k / seg), y + r * math.sin(2 * math.pi * k / seg)) for k in range(seg)]
-        wall(ring, zt, ring, zt + h, dark); B.face([(*p, zt + h) for p in ring], dark)
+        lid = line if tinted else dark
+        wall(ring, zt, ring, zt + h, lid); B.face([(*p, zt + h) for p in ring], lid)
         B.box((-0.105, 0.105), (-ty - 0.004, -ty), (z_low, 0.316), OPENING, 'y')
         B.box((-0.040, 0.040), (-hy + 0.012, -ty), (0.195, 0.285), steel, 'xXyZz' if lod == 0 else 'y')
         if lod == 0:
@@ -524,6 +542,53 @@ def caged_cube(lod, liquid, shown=loads.CUBE_FILLS[0][1], P=CUBE, **_):
     return B
 
 
+def road_tanker(lod):
+    # Longitudinal shell over low saddles. The free end carries the ladder and outlet.
+    b = Builder()
+    b.wound = True
+    shell, trim, steel = tone('cream'), tone('drum_slate'), tone('cap_steel')
+    seg, steps = ((32,8),(20,4),(12,2))[lod]
+    # Oval cross-section spans the same width as the outer container rails.
+    along = lambda x,y,z: (z,y*(1.19/1.08),1.18-x)
+    def turn(profile, colour):
+        b.lathe(profile, [colour]*(len(profile)-1), seg, place=along)
+    end = [(1.055*math.sin(a), -4.96-.43*math.cos(a))
+           for a in (math.pi*.5*i/steps for i in range(steps+1))]
+    turn(end+[(r,-x) for r,x in reversed(end)], shell)
+    for x in (-4.5,-1.62,0,1.62,4.5):
+        turn([(1.05,x-.065),(1.08,x-.049),(1.08,x+.049),(1.05,x+.065)],trim)
+        if x:
+            b.box((x-.145,x+.145),(-.91,.91),(.074,.41),trim,'xXyYzZ')
+    for y in (-.72,.72):
+        b.box((-5,5),(y-.088,y+.088),(0,.12),INSIDE)
+    b.box((-5.17,4.55),(-.32,.32),(2.2,2.28),steel,'xXyYzZ')
+    for x in (-3.15,0,3.15):
+        profile = [(.26,2.276),(.26,2.36),(.31,2.36),(.31,2.435),(0,2.435)]
+        b.lathe(profile,[INSIDE,steel,trim,trim],seg,place=lambda u,v,w:(u+x,v,w))
+        if lod==0:
+            b.box((x-.165,x+.165),(-.04,.04),(2.435,2.488),steel)
+            for i in range(8):
+                a=i*math.pi/4
+                u,v=x+.267*math.cos(a),.267*math.sin(a)
+                b.box((u-.023,u+.023),(v-.023,v+.023),(2.434,2.459),steel)
+    if lod<2:
+        for y in (-.38,.38):
+            b.box((-5.19,4.55),(y-.023,y+.023),(2.47,2.51),trim,'xXyYzZ')
+            for i in range(7):
+                x=-5.15+1.61*i
+                b.box((x-.027,x+.027),(y-.022,y+.022),(2.14,2.47),trim)
+        for y in (.29,.77):
+            b.box((-5.56,-5.5),(y-.028,y+.028),(.24,2.51),steel,'xXyYzZ')
+            for h in (.62,1.87,2.455):
+                b.box((-5.51,-5.08),(y-.024,y+.024),(h,h+.045),trim,'xXyYzZ')
+        for i in range(9):
+            z=.27+i*.262
+            b.box((-5.565,-5.5),(.29,.77),(z,z+.037),steel,'xXyYzZ')
+        b.lathe([(0,-5.52),(.12,-5.52),(.12,-5.41),(.093,-5.41),(.093,-4.98)],
+                [INSIDE,steel,trim,steel],12,place=lambda u,v,w:(w,v-.28,.42-u))
+    return b
+
+
 # ------------------------------------------------------------------ the ISO frame tank
 def iso_tank(lod, body, formula_text, frame='drum_slate', corner='cap_steel', P=None, **_):
     """The icon's twenty-foot tank in its frame (RB_ISO_TANK), with the label on both long sides.
@@ -566,9 +631,10 @@ def iso_tank(lod, body, formula_text, frame='drum_slate', corner='cap_steel', P=
         return f
     w, h, _, tw, th = P['panel']
     for sign in (-1, 1):
+        if not formula_text: continue  # runtime placards replace the printed formula
         rows = [-h / 2 + h * k / (4, 2, 2)[lod] for k in range((4, 2, 2)[lod] + 1)]
         B.grid(-w / 2, w / 2, rows, label(sign, (0.004, 0.012, 0.026)[lod]), cream, nu=1)
-        if lod == 0 and formula_text:
+        if lod == 0:
             for tri in short_triangles(formula(formula_text, tw, th), 0.075):
                 (x0, y0), (x1, y1), (x2, y2) = tri
                 B.face([label(sign, 0.010)(*pt) for pt in (tri if (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0) > 0 else tri[::-1])], FLAT['ink_print'])
@@ -1998,6 +2064,8 @@ def pickup_load(good, shape):
 
 GOODS.update(chemical_goods())
 # Generic pressure vessel. Cargo labels are applied at runtime, including grade.
+GOODS['road_tanker'] = {'part': road_tanker, 'wall_width_m': 1., 'kwargs': {}}
+GOODS['freight_tote'] = {'part': caged_cube, 'wall_width_m': 1., 'kwargs': dict(RB_SHIPPING_CUBES['amine'], tinted=True)}
 GOODS['freight_tank'] = {'part': iso_tank, 'wall_width_m': 3.69,
                          'kwargs': {'body': 'cream', 'formula_text': ''}}
 for _good, _spec in GOODS.items():

@@ -13,7 +13,7 @@ func _init() -> void: run.call_deferred()
 func run() -> void:
 	# Every catalogue good has a dedicated HUD texture. Utility flows and
 	# inspection progress do not form items on the ground or the truck bed.
-	var nonphysical:=["steam","heat","electricity","mechanical_power","carbon"]
+	var nonphysical:=["hot_water","steam","heat","electricity","mechanical_power","carbon"]
 	for good in Definitions.GOODS:
 		expect(ResourceLoader.exists("res://assets/goods/"+good+".png"),good+" installed HUD art")
 		var physical:bool=Cargo.supports(good) or good in Cargo.STANDALONE
@@ -37,6 +37,8 @@ func run() -> void:
 		for other in scene.find_children("*","MeshInstance3D",true,false):
 			bounds=bounds.merge(scene.transform*other.transform*other.get_aabb())
 		expect(bounds.position.y>=-0.01 and bounds.position.y<=0.01,good+" rests on the deck")
+		if good=="silicon_wafer":
+			expect(bounds.size.y<.04 and bounds.size.x>.28 and bounds.size.z>.28,"Three flat silicon wafers")
 		if good=="leather":
 			expect(absf(bounds.size.x*bounds.size.z-2*0.51227*0.48)<0.001,"Double hide area")
 			expect(absf(bounds.size.y-0.11678)<0.001,"Unchanged hide thickness")
@@ -114,7 +116,10 @@ func run() -> void:
 			if kind=="lorry": continue
 			var carrier:=Node3D.new()
 			Cargo.update_vehicle(carrier,{"vehicle_kind":kind,"cargo":{good:1}})
-			check_label(carrier.get_node("Cargo").get_child(0),good)
+			var pack:=carrier.get_node("Cargo").get_child(0)
+			if good.begins_with("frozen_"):
+				expect(pack.scene_file_path==Crate.COOLER.resource_path and pack.get_child(-1).mesh.material==Crate.material(good),kind+" carries "+good+" in an insulated chest")
+			else: check_label(pack,good)
 			carrier.free()
 	print("FREIGHT_CRATE_TESTS: %d failures"%failures)
 	quit(1 if failures else 0)
@@ -321,34 +326,69 @@ func check_slab_load(kind:String) -> void:
 		expect(absf(bounds.size.z-(1.93 if pickup else (2*quarter-1)*1.344+1.212))<.012,"Strapped bays centred on the bed")
 	vehicle.free()
 
+func check_tank_paint(tank:Node3D, art:String) -> void:
+	var mesh:MeshInstance3D=tank.find_children("*","MeshInstance3D",true,false)[0]
+	var actual:={}
+	for i in mesh.mesh.get_surface_count():
+		var paint:=mesh.get_surface_override_material(i) as StandardMaterial3D
+		if paint!=null:
+			actual[mesh.mesh.surface_get_material(i).resource_name]=paint.albedo_color.to_html(false)
+	var expected:Array=Cargo.Freight.TANK_COLOURS[art]
+	expect(actual.get("tank_shell")==expected[0] and actual.get("tank_frame")==expected[1],art+" shell and frame match the poster palette")
+
 func check_liquids() -> void:
+	for good in ["milk","vinegar","carbonated_beverage","bottled_water","ultrapure_water"]:
+		var bottle:=Cargo.create(good)
+		var clear:=false
+		var solid:=false
+		for mesh in bottle.find_children("*","MeshInstance3D",true,false):
+			for surface in mesh.mesh.get_surface_count():
+				var mat:=mesh.get_active_material(surface) as StandardMaterial3D
+				if mat.transparency==BaseMaterial3D.TRANSPARENCY_DISABLED: solid=true
+				elif mat.albedo_color.a>0 and mat.albedo_color.a<.5: clear=true
+		expect(clear and solid,good+" keeps a transparent wall over opaque contents")
+		bottle.free()
+	expect(not Cargo.Freight.needs_tank("hot_water") and Cargo.load_plan({"hot_water":100},88,1000,true).is_empty(),"No portable hot water")
 	var vehicle:=Node3D.new()
 	for good in Definitions.GOODS:
 		var spec:Dictionary=Definitions.GOODS[good]
 		if spec.transport_class not in ["liquid","gas"] and spec.category!="volume": continue
 		if not Cargo.supports(good): continue
 		var vessel:=Cargo.Freight.uses_vessel(good)
+		var road:bool=good in Cargo.Freight.ROAD_LIQUIDS
 		var scene:PackedScene=Cargo.Freight.TANK if vessel else Cargo.Freight.TOTE
+		if road: scene=Cargo.Freight.ROAD_TANKER
+		if good in Cargo.Freight.FILL: scene=Cargo.MODELS[good]
 		for quarter in range(1,5):
 			Cargo.update_vehicle(vehicle,{"vehicle_kind":"lorry","cargo":{good:quarter*250}})
 			var tanks:=vehicle.get_node("Cargo").get_children()
-			var count:int=([1,1,2,2] if vessel else [5,9,14,18])[quarter-1]
+			var count:int=1 if road else ([1,1,2,2] if vessel else [5,9,14,18])[quarter-1]
 			expect(tanks.size()==count and not vehicle.has_node("DropSides"),good+" tank count and flatbed")
 			var placed:Array[AABB]=[]
 			for tank in tanks:
 				expect(tank.scene_file_path==scene.resource_path and tank.get_meta("good")==good,good+" uses the correct tank")
 				var mesh:MeshInstance3D=tank.find_children("*","MeshInstance3D",true,false)[0]
 				var bounds:AABB=tank.transform*mesh.transform*mesh.get_aabb()
-				expect(bounds.position.x>=-1.15 and bounds.end.x<=1.15 and bounds.position.z>=-3.63 and bounds.end.z<=7.95,good+" fits flatbed")
+				var half_width:=1.2 if road else 1.15
+				if road: expect(is_equal_approx(bounds.size.x,2.38),"Oval tanker spans the container rails")
+				expect(bounds.position.x>=-half_width and bounds.end.x<=half_width and bounds.position.z>=-3.63 and bounds.end.z<=7.95,good+" fits flatbed")
 				for other in placed: expect(not bounds.intersects(other),good+" tanks do not overlap")
 				placed.append(bounds)
 				var art:String="stale_diesel" if good=="diesel" else good
+				if good not in Cargo.Freight.FILL: check_tank_paint(tank,art)
 				var label:MeshInstance3D=tank.get_child(-1)
 				expect(label.mesh.material==Crate.material(art),good+" marked tank")
 	Cargo.update_vehicle(vehicle,{"vehicle_kind":"lorry","cargo":{"diesel":5,"diesel@2":5}})
 	var loads:=vehicle.get_node("Cargo").get_children()
-	expect(loads.size()==2 and loads[0].get_meta("grade")==1 and loads[1].get_meta("grade")==2,"Separate tanks for mixed diesel grades")
-	expect(loads[1].get_child(-1).mesh.material==Crate.material("diesel"),"Clean diesel poster")
+	expect(loads.size()==1,"One compartmented tanker carries both diesel grades")
+	for art in ["stale_diesel","diesel"]:
+		var signs:=0
+		for part in loads[0].get_children():
+			if part is MeshInstance3D and part.mesh is QuadMesh and part.mesh.material==Crate.material(art):
+				signs+=1
+		expect(signs>=2,art+" compartment labelled on both sides")
+	Cargo.update_vehicle(vehicle,{"vehicle_kind":"lorry","cargo":{"diesel@2":10}})
+	check_tank_paint(vehicle.get_node("Cargo").get_child(0),"diesel")
 	for token in ["diesel","diesel@2"]:
 		Cargo.update_vehicle(vehicle,{"vehicle_kind":"pickup","cargo":{token:60}})
 		var cans:=vehicle.get_node("Cargo").get_children()
@@ -366,7 +406,7 @@ func check_liquids() -> void:
 func check_freight() -> void:
 	var rotated_bounds:Dictionary={}
 	var freight:=Cargo.Freight.SHAPES
-	expect(freight.size()==103,"All 103 metre-scale exports registered")
+	expect(freight.size()==102,"All 102 metre-scale exports registered")
 	var heaps:=["salvaged_plastic","sulfur","perished_food","coal","fuel_coal","limestone","bog_iron_oxide","dirt","clay","spoil","sand","gypsum","charcoal","coke","waste_metal","starch_roots","sugar_beets",
 		"agricultural_waste","forestry_waste","lignin"]
 	expect(freight.solid_biofuel=="slabs","Biofuel uses stacked loads")
@@ -442,7 +482,7 @@ func check_textiles() -> void:
 		Cargo.update_vehicle(truck,cart)
 		var load_root:=truck.get_node("Cargo")
 		var box:Node3D=load_root.get_child(0)
-		expect(load_root.get_child_count()==1 and box.scene_file_path==Crate.CONTAINER.resource_path,"One long container for "+good)
+		expect(load_root.get_child_count()==1 and box.scene_file_path==(Crate.REFRIGERATED if good.begins_with("frozen_") else Crate.CONTAINER).resource_path,"One long container for "+good)
 		var posters:=0
 		for part in box.get_children():
 			if part is MeshInstance3D and part.mesh is QuadMesh and part.mesh.material==Crate.material(good):
@@ -792,7 +832,10 @@ func check_boxed_foods() -> void:
 			Cargo.update_vehicle(pickup,cart)
 			var crates:=pickup.get_node("Cargo")
 			expect(crates.get_child_count()==maxi(1,amount/15)*2,good+" fills the pickup in pairs")
-			for crate in crates.get_children(): check_label(crate,good)
+			for crate in crates.get_children():
+				if good.begins_with("frozen_"):
+					expect(crate.scene_file_path==Crate.COOLER.resource_path and crate.get_child(-1).mesh.material==Crate.material(good),good+" insulated pickup load")
+				else: check_label(crate,good)
 		expect(Cargo.Carts.full(cart),good+" fills pickup across grades")
 		pickup.free()
 
@@ -851,7 +894,7 @@ func check_machinery() -> void:
 		expect(Cargo.load_plan({good:1},8,60,true).is_empty(),good+" stays off ordinary truck beds")
 		parked.free()
 	var loads:={
-		"home_appliances":[1,21,Vector2(1.29,.872)],"furniture":[1,12,Vector2(1.69,.985)],
+		"home_appliances":[1,21,Vector2(1.29,.872)],"furniture":[1,12,Vector2(1.69,.993)],
 		"medical_imaging_equipment":[1,6,Vector2(1.315,1.82)],
 		"agri_forestry_robots":[1,12,Vector2(.853,1.76)],
 		"drones":[4,66,Vector2(.715,.517)],"drill":[2,28,Vector2(1.018,.764)],

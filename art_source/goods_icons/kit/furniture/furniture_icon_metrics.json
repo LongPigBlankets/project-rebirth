@@ -1,10 +1,10 @@
 {
   "revision": "furniture_v2",
-  "objects": 71,
+  "objects": 49,
   "structural_hosts": [
     "carcass"
   ],
-  "topology": "Golden buttoned armchair with walnut chest of drawers",
+  "topology": "Square teal lounge chair with orange cushion and beech chest",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -55,12 +55,12 @@
   "standard": "rebirth_goods_v11",
   "view": "furniture",
   "camera_degrees": [
-    73.00000316977493,
+    73.99999750577815,
     0.0,
-    30.000000834826057
+    22.999999501668448
   ],
   "validation": [
-    "bbox world 1.71 x 0.96 x 1.19"
+    "bbox world 1.68 x 0.95 x 1.18"
   ],
   "mesh_checks": {
     "carcass": {
@@ -71,11 +71,11 @@
     }
   },
   "frame": {
-    "span": 1.875,
+    "span": 1.939,
     "target": [
-      0.02,
-      0.071,
-      0.579
+      0.048,
+      0.025,
+      0.592
     ]
   }
 }

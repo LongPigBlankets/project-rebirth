@@ -70,7 +70,7 @@ def textile_bolt(good,cloth,edge,shadow,paints=None):
     cargo=globals().get('RB_CARGO')
     width=1.04 if cargo else .95
     r=.163 if cargo else .302
-    z=r if cargo else .392+r
+    z=r if cargo else .385+r
     e.pin('bolt',(0,0,z),r,width-.012,cloth,1,'X',64)
     for sign in (-1,1):
         x=sign*(width/2-.005)
@@ -97,25 +97,23 @@ def textile_bolt(good,cloth,edge,shadow,paints=None):
             e.loft('selvedge_glint',[
                 [(x,-r*cos(a),z+r*sin(a)) for a in (.77-w,.77,.77+w)]
                 for x,w in [(-.42,.087),(-.36,.098),(.18,.006)]],'cream',1)
-        # A folded length underneath the bolt, turned back on itself twice.
-        for j in range(2):
-            h=.10+.194*j
-            path=[(.30,h-.051),(-.365,h-.051)]
-            for i in range(1,17):
-                angle=pi*i/16
-                path.append((-.365-.051*sin(angle),h-.051*cos(angle)))
-            path.append((.361,h+.051))
-            if good=='fabric':
-                path += [(.397,h+.037),(.415,h),(.404,h-.037),(.361,h-.051)]
-            e.loft('fold',[[(-.478,y+.044*ny,a+.044*nz),(.478,y+.044*ny,a+.044*nz),
-                            (.478,y-.044*ny,a-.044*nz),(-.478,y-.044*ny,a-.044*nz)]
-                           for index,(y,a) in enumerate(path)
-                           for t in [(pi+pi*(index-18)/4) if index>18 else min(16,max(0,index-1))*pi/16]
-                           for ny,nz in [(sin(t),cos(t))]],cloth,5+j)
-        lip=[(-.22,.447),(-.32,.45),(-.4,.44),(-.46,.411),(-.505,.37),(-.54,.314)]
-        e.loft('overhang',[[(-.458,y,h),(.458,y,h),(.458,y,h-.058),(-.458,y,h-.058)]
-                           for y,h in lip],cloth,7)
-        e.pipe('edge', [(-.452,-.547,.32),(.452,-.547,.32)],.006,'cream',7)
+        # Follow one continuous strip through the two front folds and the return
+        # behind them. Its rolled end rests on the top face without a loose flap.
+        loops=[]
+        for j in range(3):
+            sign=1 if j%2==0 else -1
+            for i in range(17):
+                t=pi*i/16
+                y=-sign*(.356+.049*sin(t))
+                h=.094+.098*j-.049*cos(t)
+                dy,dz=.045*sin(t),.045*sign*cos(t)
+                loops.append([(-.478,y+dy,h+dz),(.478,y+dy,h+dz),
+                              (.478,y-dy,h-dz),(-.478,y-dy,h-dz)])
+        e.loft('continuous fold',[[(-.478,.345,.090),(.478,.345,.090),
+                                  (.478,.345,0),(-.478,.345,0)]]+loops+[
+                                 [(-.478,.345,.296),(.478,.345,.296),
+                                  (.478,.345,.386),(-.478,.345,.386)]],cloth,5)
+        e.pipe('fold glint',[(-.44,-.419,.359),(-.26,-.419,.359),(-.11,-.419,.359)],.007,'cream',5)
     return e.finish(good+' fabric bolt with a wound end and folded selvedges')
 
 

@@ -51,11 +51,36 @@ def cleaved_coal(e,centre,scale,label,thermal):
                 ((1,4),(2,7),(2,8),(1,6))],(0,0,-.031*h),'spark' if thermal else 'metal',label)
 
 
+def mineral_recolour(good, source, palette, description):
+    """Keep the approved mineral mesh, camera and UV-mapped facet masks intact."""
+    e=MarketGoods(good,48,47)
+    path=RB_ROOT.parents[1]/'art_source'/'goods_icons'/'kit'/'loose'/(source+'.blend')
+    with bpy.data.libraries.load(str(path)) as (data, icons):
+        icons.objects=[name for name in data.objects if not name.startswith('Icon camera')]
+    labels=[]
+    for label,ob in enumerate(icons.objects,1):
+        if ob.type!='MESH': continue
+        e.k.col.objects.link(ob)
+        ob.data.transform(ob.matrix_basis)
+        ob.matrix_basis=Matrix.Identity(4)
+        e.part(ob,label,True)
+        labels.append(label)
+        table=ob.data.materials[0].node_tree.nodes['Image Texture.001'].image
+    # Each row controls a facet group, with four lighting columns.
+    for i,colours in enumerate(palette):
+        for j,key in enumerate(colours.split() if ' ' in colours else [colours]*4):
+            start=4*(i*4+j)
+            table.pixels[start:start+4]=[v/255 for v in bytes.fromhex(key)]+[1.]
+    table.update()
+    table.pack()
+    return goods_finish(e,description,labels)
+
+
 def build_coal():
-    e=MarketGoods('coal',14,9)
-    fossil_palette(e)
-    cleaved_coal(e,(0,0,0),(.852,.825,1.057),1,False)
-    return goods_finish(e,'Lump of metallurgical coal with inclined shale seams',[1])
+    return mineral_recolour('coal','hematite',[
+        'c7cdd0 424c59 28303b 181e29','acb8c3','384454','28313e','171f2a',
+        '596577','727e8b','3b424c','272c37','131923'],
+        'Metallurgical coal with silver shale seams')
 
 
 def build_fuel_coal():
@@ -79,46 +104,10 @@ def build_fuel_coal():
 
 
 def build_coke():
-    e=MarketGoods('coke',13,6)
-    fossil_palette(e)
-    supply_paint(e,'ash','d6c8b8')
-    supply_paint(e,'rim','827b7d')
-    outline=[(-1,.23),(-.823,.516),(-.741,.741),(-.47,.804),(-.189,1.033),(.11,1.082),
-             (.501,1.36),(.81,1.3),(.893,.968),(1,.748),(.843,.388),(.48,.102),(-.23,0),(-.79,.053)]
-    for j,(x,y,z,w,d,h) in enumerate([(.01,.156,.003,.714,.608,.873),
-                                       (-.408,-.365,0,.349,.327,.408),(.389,-.39,0,.387,.33,.343)]):
-        rng=Random(739+j)
-        def point(u,v,depth):
-            return (x+w*u,y+d*depth,z+h*v)
-        rings=[]
-        for depth,f in ((-.68,.714),(-.361,.957),(.013,1),(.566,.864),(.778,.521)):
-            rings.append([point(u*f+rng.uniform(-.04,.04),v*f+.56*(1-f)+rng.uniform(-.043,.042),
-                                 depth) for u,v in outline])
-        ob=e.loft('porous clinker',rings,'rim',j+1)
-        for tone in ['jet','band','face','dust','metal','ash']: ob.data.materials.append(e.mat(tone))
-        for face in ob.data.polygons:
-            n=face.normal
-            if n.y<-.997: continue
-            k=.813*n.z-.49*n.x
-            face.material_index=6 if k>.89 else 5 if k>.63 else 4 if k>.38 else 3 if k>-.28 else 2
-        # A jagged lip, a sloping wall and a recessed dark floor on each pore.
-        for i,(u,v,r) in enumerate([(.205,.667,.229),(-.304,.52,.105),(-.101,.348,.07),
-                                    (.504,.557,.062),(.424,.889,.074),(-.065,.774,.045),(.304,.415,.04)]):
-            u+=rng.uniform(-.038,.038)
-            v+=rng.uniform(-.04,.041)
-            angles=[k*tau/13 for k in range(13)]
-            edge=[(cos(a)*rng.uniform(.76,1.15),.59*sin(a)*rng.uniform(.69,1.27)+.228*cos(a)) for a in angles]
-            pit=e.loft('pit',[[point(u+du*r*scale,v+dv*r*scale,-.677-r*lift) for du,dv in edge]
-                          for scale,lift in ((1.39,0),(1.075,.241),(.84,.083))],'jet',j+1)
-            for tone in ['dust','face','metal']: pit.data.materials.append(e.mat(tone))
-            for face in pit.data.polygons:
-                if face.index<2: continue
-                if face.index<15: face.material_index=3 if face.normal.z>.28 else 1
-                else: face.material_index=2 if face.normal.z>.2 else 0
-        for coords,tone in [([(-.66,.44),(-.332,.711),(-.162,.732),(.093,.848),(-.226,.625)],'ash'),
-                            ([(-.523,.291),(-.237,.43),(.073,.222),(.427,.335),(.314,.068),(-.22,.127)],'band')]:
-            fleet_panel(e,'fracture',[point(u,v,-.699) for u,v in coords],(0,d*.045,0),tone,1+j)
-    return goods_finish(e,'Petroleum coke with irregular pits and broken silver rims',[1])
+    return mineral_recolour('coke','sulfur',[
+        'd3c7ad 4e4c50 38373e 232630','bcb6ad','4c4b51','646067',
+        '413f46','35343b','242531','141923'],
+        'Four charcoal-grey petroleum coke chunks')
 
 
 def build_charcoal():
@@ -193,17 +182,84 @@ def build_waste_metal():
 
 
 def build_salvaged_plastic():
-    e=MarketGoods('salvaged_plastic',28)
-    e.block('offcut',(.087,.051,.076),(.774,.611,.106),'scarlet',1,.039)
-    e.oval((-.263,.151,.311),(.43,.117,.136),'khaki',2,-.75)
-    e.oval((-.275,.063,.341),(.212,.051,.058),'paper',3,-.75)
-    prior=set(e.k.col.objects)
-    for j in range(6):
-        e.oval((.039*sin(j*4),0,.133*j),(.208,.129,.121),'ice' if j%2 else 'enamel_teal',4,.39*cos(5*j))
-    e.pin('neck',(0,0,.817),.091,.172,'enamel_teal',5)
-    e.ring('rim',(0,0,.906),(0,0,1),.067,.106,.046,'sky',5)
-    e.layout(prior,(-.292,-.204,.141),.926,'Y')
-    return e.done('Crushed bottle and offcuts',[1,4])
+    e=MarketGoods('salvaged_plastic',48)
+    supply_paint(e,'olive','333922','77782a','a1a54b')
+    supply_paint(e,'tomato','8e2817','c9471f','eb592b')
+    supply_paint(e,'pet','165469','4596a2','92c9ca')
+    supply_paint(e,'pet_lit','458d95','9dd6d6','d6eeea')
+    supply_paint(e,'pet_dark','164053','215965','4a8d93')
+    supply_paint(e,'flare','fff5d7')
+
+    # Snapped corrugated lid, an ivory sliver and the open handle of a detergent jug.
+    def shard(points,z,tone,label):
+        fleet_panel(e,'torn edge',[(x,y,z) for x,y in points],(0,0,-.045),tone,label)
+    shard([(-.467,-.862),(.051,-1.04),(.13,-.963),(.269,-.985),(.482,-.827),
+           (.71,-.912),(.72,-.757),(.779,-.731),(.733,-.686),(.797,-.557),(.756,-.466),(.89,-.328),(.832,-.292),(.815,-.178),
+           (.987,.066),(.83,.168),(.81,.258),(.531,.326),(-.409,.192)],.066,'tomato',1)
+    for i in range(3):
+        e.rod((-.156,-.42+.305*i,.069),(.701,-.67+.305*i,.069),.024,'tomato',1)
+    shard([(-.45,-.91),(-.24,-1.031),(.233,-.694),(.439,-.678),(.473,-.552),
+           (.397,-.53),(.342,-.402),(-.195,-.281)],.139,'paper',2)
+    for j in range(3):
+        y=-.65+.305*j
+        e.pipe('lid glint',[(.45,y+.101,.097),(.57,y+.061,.097),(.68,y+.032,.097)],.008,'paper',1)
+    e.pipe('bright edge',[(-.367,-.915,.146),(-.179,-.741,.146),(.062,-.601,.146),(.38,-.573,.146)],.012,'flare',2)
+    shard([(-.83,-.41),(-.73,.155),(-.313,.578),(-.141,.872),(-.053,.898),
+           (.022,.977),(.016,.853),(.127,.808),(.252,.53),(.179,.141),(-.027,.009),(-.546,-.391)],.193,'olive',3)
+    e.pipe('jug handle',[(-.783,-.175,.163),(-.799,.114,.256),(-.783,.293,.318),
+                         (-.633,.554,.358),(-.428,.716,.353),(-.25,.779,.319),(-.12,.768,.192)],.124,'olive',3)
+    e.pipe('handle glint',[(-.877,.213,.356),(-.74,.446,.443),(-.536,.649,.459)],.014,'paper',3)
+
+    # A crumpled PET bottle. Pinch alternate cross sections, and connect the
+    # sharp creases with contrasting triangular planes. The base has five feet.
+    before=set(e.k.col.objects)
+    rings=[]
+    n=15
+    for i,(h,r,cx,cy) in enumerate([(0,.187,0,0),(.071,.25,0,0),(.22,.26,0,0),
+              (.414,.214,-.048,.006),(.605,.316,-.019,-.027),(.784,.193,.047,-.045),
+              (.972,.278,.019,.004),(1.152,.244,-.013,.02),(1.32,.275,.015,0),
+              (1.443,.234,.011,0),(1.592,.123,0,0),(1.623,.115,0,0)]):
+        ring=[]
+        for j in range(n):
+            a=tau*j/n
+            dent=.18*cos(a*5) if i<2 else .27*sin(3*a+i*2.86) if i<9 else 0
+            w=1.20*r*(1+dent*.66)
+            twist=.16*sin(i*2) if 1<i<9 else 0
+            ring.append((cx+w*cos(a+twist),cy+.86*w*sin(a+twist),h+(.055*sin(a*2-i) if 2<i<9 else 0)))
+        rings.append(ring)
+    ob=e.loft('creased bottle',rings,'pet',4)
+    for key in ('pet_lit','pet_dark','flare'): ob.data.materials.append(e.mat(key))
+    bm=bmesh.new()
+    bm.from_mesh(ob.data)
+    bmesh.ops.triangulate(bm,faces=[f for f in bm.faces if len(f.verts)==4])
+    bm.normal_update()
+    for f in bm.faces:
+        shade=f.normal.dot(Vector((-.58,.71,.35)))
+        if shade>.91: f.material_index=3
+        elif shade>.54: f.material_index=1
+        elif shade<-.28: f.material_index=2
+    bm.to_mesh(ob.data)
+    bm.free()
+    for i in range(5):
+        a=tau*i/5
+        e.oval((.168*cos(a),.143*sin(a),.033),(.116,.099,.078),'pet',4)
+    for points in [[(-.122,.235,.17),(-.162,.204,.215),(-.097,.202,.379)],
+                   [(-.074,.246,.54),(.021,.261,.589),(.094,.218,.728)],
+                   [(-.073,.221,1.258),(.074,.232,1.39),(-.055,.227,1.423)]]:
+        fleet_panel(e,'crease reflection',points,(0,-.015,.002),'flare',4)
+    e.pin('recess',(0,0,1.652),.106,.09,'pet_dark',5)
+    e.ring('open neck',(0,0,1.696),(0,0,1),.087,.115,.214,'pet_dark',5)
+    for z,r in [(1.616,.145),(1.68,.129),(1.742,.128),(1.805,.126)]:
+        e.ring('thread',(0,0,z),(0,0,1),.091,r,.023,'pet_lit',5)
+    e.pin('open mouth',(0,0,1.797),.084,.014,'char',5)
+    # Tip the threaded mouth toward the viewer where the crushed shoulder bends.
+    for piece in set(e.k.col.objects)-before:
+        if piece.get('part_label')==5:
+            piece.data.transform(Matrix.Translation((0,0,1.61)) @ Matrix.Rotation(-.97,4,'Y')
+                                 @ Matrix.Diagonal((1.21,1.21,1,1)) @ Matrix.Translation((0,0,-1.61)))
+    e.layout(before,(-.515,-.872,.415),1.527,'Y')
+    e.turn(set(e.k.col.objects)-before,(-.515,-.872,.415),47)
+    return goods_finish(e,'Crushed blue bottle, olive handle and torn plastic lids',[1,3,4])
 
 
 def build_spoil():

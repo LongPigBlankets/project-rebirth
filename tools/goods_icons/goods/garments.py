@@ -228,9 +228,6 @@ def jacket(good,t):
     winter=good=='cold_weather_clothing'
     high=good=='industrial_protective_equipment'
     hem='navy' if high else t
-    if good=='leather_goods':
-        supply_paint(e,'hide','592011','9a421c','cc6934')
-        t='hide'
     e.soft_loft('body',[[(w*cos(i*tau/56),d*sin(i*tau/56)*(1+.047*sin(i*tau/7+z*5)),z) for i in range(56)]
         for z,w,d in [(.16,.417,.242),(.44,.39,.216),(.792,.42,.222),(1.052,.378,.2),(1.171,.193,.157)]],t,1)
     if high:
@@ -283,7 +280,68 @@ def jacket(good,t):
     return e.done('Utility jacket with cuffs, lapels, zip and matching accessories',[1,3])
 
 
-def build_leather_goods(): return jacket('leather_goods','husk')
+def build_leather_goods():
+    e=MarketGoods('leather_goods',8)
+    supply_paint(e,'hide','622314','a2441c','dc7738')
+    supply_paint(e,'trim','321216','6e2511','9d4621')
+    supply_paint(e,'oxblood','28121a','5a1c18','933a21')
+    supply_paint(e,'cognac','9b4221','d57833','ffb364')
+    # Tapered body with a raised collar, a zipped front and slanted welt pockets.
+    e.soft_loft('blouson',[[(w*cos(a),d*sin(a),z) for a in [i*tau/64 for i in range(64)]]
+        for z,w,d in [(.243,.444,.236),(.321,.446,.229),(.5,.393,.214),(.85,.46,.234),
+                      (1.093,.488,.205),(1.17,.332,.19),(1.218,.221,.161)]],'hide',1)
+    e.block('waistband',(0,-.007,.284),(.868,.44,.093),'trim',1,.041)
+    e.pipe('hem',[(-.406,-.214,.326),(0,-.239,.326),(.406,-.214,.326)],.008,'cognac',1)
+    e.oval((0,0,1.24),(.182,.143,.092),'trim',2)
+    e.ring('standing collar',(0,0,1.276),(0,0,1),.171,.208,.114,'hide',2)
+    e.pin('lined opening',(0,0,1.316),.176,.011,'char',2,n=56)
+    e.loft('open neck',[[(x,y,z) for x,z in [(-.16,1.301),(.16,1.301),(0,.959)]] for y in [-.232,-.222]],'trim',2)
+    for s in (-1,1):
+        def panel(name,points,y,paint):
+            e.loft(name,[[(s*x,d,z) for x,z in points] for d in (y,y+.013)],paint,3)
+        panel('lapel',[(0,.96),(.189,1.286),(.315,1.075),(.212,1.094)],-.251,'cognac')
+        panel('collar point',[(0,.96),(.154,1.337),(.286,1.128),(.17,1.166)],-.266,'hide')
+        e.pipe('piping',[(0,-.273,.96),(s*.158,-.273,1.33),(s*.285,-.273,1.127)],.009,'cognac',3)
+        panel('welt',[(.285,.641),(.331,.645),(.387,.408),(.343,.395)],-.222,'cognac')
+        e.rod((s*.309,-.236,.629),(s*.367,-.236,.403),.014,'char',1)
+        rings=[]
+        for x,z,w,d in [(.386,1.132,.06,.093),(.425,1.086,.109,.16),(.473,.946,.119,.169),
+                         (.505,.726,.102,.13),(.514,.658,.119,.143),(.547,.602,.094,.128),
+                         (.529,.551,.11,.139),(.55,.407,.091,.125),(.547,.208,.079,.11)]:
+            rings.append([(s*(x+w*cos(a)),d*sin(a)-.042,z+.021*cos(a)) for a in [i*tau/48 for i in range(48)]])
+        e.soft_loft('sleeve',rings,'hide',4)
+        e.rod((s*.547,-.042,.201),(s*.55,-.042,.277),.094,'trim',4)
+        e.pipe('elbow crease',[(s*.594,-.139,.704),(s*.48,-.174,.598),(s*.562,-.177,.514)],.012,'trim',4)
+        e.pipe('shoulder seam',[(s*.373,-.163,1.112),(s*.415,-.218,.957),(s*.423,-.168,.811)],.008,'trim',1)
+    e.rod((0,-.241,.25),(0,-.241,.963),.014,'trim',5)
+    for k in range(25):
+        e.rod((-.01,-.256,.271+k*.027),(.01,-.256,.271+k*.027),.004,'husk',5)
+    e.ring('pull',(0,-.271,.937),(0,1,0),.012,.024,.017,'golden',5)
+    for j in range(2):
+        prior=set(e.k.col.objects)
+        label=6+j*2
+        def section(y,w,r,z):
+            return [(w*cos(a),y+r*sin(a),z) for a in [i*tau/48 for i in range(48)]]
+        e.loft('sole',[section(-.107,.144,.304,z) for z in (.018,.078)],'char',label)
+        e.pipe('welt',section(-.107,.143,.303,.084),.009,'husk',label)
+        for k in range(7):
+            y=-.355+k*.081
+            e.block('tread',(0,y,.018),(.263*(1-((y+.107)/.304)**2)**.5,.058,.035),'char',label,.008)
+        profile=[(-.106,.136,.298,.073),(-.107,.138,.297,.149),(-.105,.135,.28,.195),
+                 (-.032,.13,.201,.214),(.029,.113,.144,.295),(.057,.119,.139,.409),(.058,.121,.135,.474)]
+        e.soft_loft('leather upper',[section(*row) for row in profile],'oxblood',label)
+        e.ring('padded cuff',(0,.054,.458),(0,0,1),.095,.13,.045,'oxblood',label+1)
+        e.pin('lining',(0,.054,.466),.094,.011,'char',label+1,n=36)
+        e.pipe('toe cap',[(.128*cos(a),-.24-.042*sin(a),.124+.067*sin(a)) for a in [i*pi/24 for i in range(25)]],.006,'trim',label)
+        for k,y in enumerate([-.18,-.132,-.111,-.096,-.085]):
+            z=.223+.043*k
+            for sign in (-1,1):
+                e.pin('eyelet',(.054*sign,y,z),.013,.012,'husk',label+1,'Y')
+                e.rod((.054*sign,y-.009,z),(-.054*sign,y+.007,z+.028),.009,'char',label+1)
+        e.layout(prior,(.14+.235*j,-.426-.141*j,0),-.879)
+    return e.done('Leather jacket with standing collar, welt pockets and two oxblood lace-up boots',[1,4,6,8])
+
+
 def build_cold_weather_clothing(): return jacket('cold_weather_clothing','khaki')
 def build_industrial_protective_equipment(): return jacket('industrial_protective_equipment','limegreen')
 

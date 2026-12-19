@@ -1,6 +1,6 @@
 {
   "revision": "legumes_v2",
-  "objects": 41,
+  "objects": 43,
   "structural_hosts": [
     "pod"
   ],
@@ -59,7 +59,7 @@
     0.0
   ],
   "validation": [
-    "bbox world 1.64 x 0.88 x 1.43"
+    "bbox world 1.52 x 0.95 x 1.40"
   ],
   "mesh_checks": {
     "pod": {
@@ -70,11 +70,11 @@
     }
   },
   "frame": {
-    "span": 1.835,
+    "span": 1.703,
     "target": [
-      0.015,
-      -0.004,
-      0.699
+      -0.044,
+      -0.027,
+      0.683
     ]
   }
 }

@@ -14,7 +14,9 @@ const FORTIFICATION_HEIGHTS := {
 const ARMOURY_HEIGHTS := {"armoury": 3.4, "armoury_g2": 5.6, "armoury_g3": 8.0, "armoury_g4": 10.6}
 
 const GARDENS := ["garden_g1","garden_g2","garden_g3","garden_g4"]
-const WATER_PIPES := ["water_pipe","water_pipe_elbow"]
+const HOT_WATER_PIPES := ["hot_water_pipe","hot_water_pipe_elbow"]
+const COLD_WATER_PIPES := ["water_pipe","water_pipe_elbow"]
+const WATER_PIPES := COLD_WATER_PIPES + HOT_WATER_PIPES
 const KITCHENS := ["improvised_kitchen", "kitchen", "food_hall"]
 const PREPARED_FOODS := ["cooked_mushrooms", "cooked_meat", "cooked_fish", "bread", "cooked_food", "cooked_rice"]
 const WATCHTOWERS := ["watchtower", "watchtower_g2", "watchtower_g3", "watchtower_g4"]
@@ -138,6 +140,7 @@ static func units_that_fit(good: String, free_weight: float) -> int:
 	return floori(maxf(0.0,free_weight)/unit_weight(good))
 
 static func can_transport(good: String,method: String) -> bool:
+	if good=="hot_water": return method=="pipe"
 	if good=="steam": return method in ["building_connection","pipe"]
 	return GOODS.has(good) and (not building_only(good) or method=="building_connection")
 

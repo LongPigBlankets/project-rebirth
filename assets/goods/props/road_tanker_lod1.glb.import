@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://htx0ywlftss6"
-path="res://.godot/imported/loose_hot_water.glb-99923a3bc6749b6885a086a84cfa4491.scn"
+uid="uid://cdr0326gtg2kr"
+path="res://.godot/imported/road_tanker_lod1.glb-e75d631f28c07df3b9c16f3d7a1dbef5.scn"
 
 [deps]
 
-source_file="res://assets/goods/props/loose_hot_water.glb"
-dest_files=["res://.godot/imported/loose_hot_water.glb-99923a3bc6749b6885a086a84cfa4491.scn"]
+source_file="res://assets/goods/props/road_tanker_lod1.glb"
+dest_files=["res://.godot/imported/road_tanker_lod1.glb-e75d631f28c07df3b9c16f3d7a1dbef5.scn"]
 
 [params]
 

@@ -3,6 +3,8 @@ extends RefCounted
 ## with their inventory icon printed flat on its sides and lid. Used wherever the good is
 ## moved or set down: on vehicles, in a settler's hands and in piles on the ground.
 
+const REFRIGERATED := preload("res://assets/goods/props/refrigerated_container.glb")
+const COOLER := preload("res://assets/goods/props/cooler.glb")
 const CONTAINER := preload("res://assets/goods/props/freight_container.glb")
 const Icons := preload("res://scripts/good_icons.gd")
 const LODS := [
@@ -91,10 +93,23 @@ static func create(good: String) -> Node3D:
 		crate.add_child(part)
 	return crate
 
+static func cooler(good:String) -> Node3D:
+	var chest:=COOLER.instantiate() as Node3D
+	chest.set_meta("good",good)
+	var lid:=MeshInstance3D.new()
+	var face:=QuadMesh.new()
+	face.size=Vector2.ONE*.378
+	face.material=material(good)
+	lid.mesh=face
+	lid.position.y=.432
+	lid.rotation.x=-PI/2
+	chest.add_child(lid)
+	return chest
+
 ## One full-length container per boxed lorry load. Share the same printed art
 ## on both flanks and the roof so the good is legible from a high camera.
 static func container(good:String) -> Node3D:
-	var body:=CONTAINER.instantiate() as Node3D
+	var body:=(REFRIGERATED if good.begins_with("frozen_") else CONTAINER).instantiate() as Node3D
 	body.name="FreightContainer"
 	body.set_meta("good",good)
 	var sign:=QuadMesh.new()

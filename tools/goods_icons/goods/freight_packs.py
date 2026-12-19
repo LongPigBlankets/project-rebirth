@@ -1,27 +1,16 @@
 """Metre-scale packaging for existing icons. Keep these out of icon builds."""
 
 
-def utility_drum(good):
-    e=MarketGoods(good,21)
-    hot=good=='hot_water'
-    paint='ice' if hot else 'navy'
-    marking='scarlet' if hot else 'sky'
-    e.pin('shell',(0,0,.391),.245,.767,paint,1,n=40)
+def cargo_water():
+    e=MarketGoods('water',21)
+    e.pin('shell',(0,0,.391),.245,.767,'navy',1,n=40)
     for z in [.019,.271,.52,.769]:
         e.ring('rib',(0,0,z),(0,0,1),.223,.253,.033,'slate',2)
     e.pin('bung',(.131,0,.792),.046,.038,'slate',3,n=12)
-    e.pin('lid',(0,0,.781),.096,.016,marking,4,n=32)
-    e.pin('stripe',(0,0,.391),.247,.144,marking,4,n=40)
-    if hot:
-        for j in range(3):
-            e.pipe('heat',[(.031*(j-1)+.007*sin(i*.8),-.047+i*.011,.794) for i in range(10)],.005,'paper',4)
-    else:
-        e.oval((0,0,.793),(.032,.055,.004),'paper',4)
-    return e.done('Insulated hot-water drum' if hot else 'Water drum with blue lid')
-
-
-def cargo_water(): return utility_drum('water')
-def cargo_hot_water(): return utility_drum('hot_water')
+    e.pin('lid',(0,0,.781),.096,.016,'sky',4,n=32)
+    e.pin('stripe',(0,0,.391),.247,.144,'sky',4,n=40)
+    e.oval((0,0,.793),(.032,.055,.004),'paper',4)
+    return e.done('Water drum with blue lid')
 
 
 def dry_pack(good,base,ink):

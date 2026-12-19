@@ -1313,16 +1313,15 @@ func _production_tick(b: BuildingData) -> void:
 	output_multiplier*=DataSchema.efficiency(recipe,completed)
 	if recipe.remembered and recipe.learning_runs>0:
 		output_multiplier*=lerpf(clampf(recipe.remembered_yield,0,1),1.0,clampf(float(completed)/recipe.learning_runs,0,1))
-	# Steam is a local utility, not a haulable stockpile. Keep a bounded working
-	# buffer until consumers exist; never burn fuel for an overflowing batch.
+	# Check each local utility before paying the fuel or labour for a batch.
 	if b.kind=="boiler":
 		for output in recipe.produces:
-			if output.good=="steam":
-				var capacity:=8.0
-				for port in Definitions.BUILDING_TYPES.boiler.ports:
-					if port.id=="steam_out": capacity=DataSchema.number(port.storage_capacity,8)
-				if Inventory.quantity(b.inventory_buffers,"steam")+output.qty*output_multiplier>capacity+0.000001:
-					b.status="Steam buffer full · steam consumers not implemented; select hot water"
+			if output.good not in ["steam","hot_water"]: continue
+			for port in Definitions.BUILDING_TYPES.boiler.ports:
+				if port.id!=output.good+"_out": continue
+				var after:=Inventory.quantity(b.inventory_buffers,output.good)+float(output.qty)*output_multiplier
+				if after>port.storage_capacity+0.000001:
+					b.status="Steam buffer full · select hot water" if output.good=="steam" else "Hot water buffer full · extend the hot water pipe or select steam"
 					return
 	for s in workers:
 		s.working=true; s.activity="Working at "+b.display_name
@@ -1354,8 +1353,7 @@ func _production_tick(b: BuildingData) -> void:
 		var amount: float=entry.qty*output_multiplier
 		record_product(entry.good,amount,entry.grade)
 		match entry.good:
-			"steam": Inventory.add(b.inventory_buffers,entry.good,amount,entry.grade)
-			"molten_hematite": Inventory.add(b.inventory_buffers,entry.good,amount,entry.grade)
+			"steam","hot_water","molten_hematite": Inventory.add(b.inventory_buffers,entry.good,amount,entry.grade)
 			"motorised_cart": Carts.create(self,b.entrance_tile())
 			"wheelbarrow": Carts.create(self,b.entrance_tile(),"wheelbarrow")
 			"water":

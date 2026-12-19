@@ -17,8 +17,18 @@ The [freight layouts](../../scripts/goods_loads.gd) and [cargo renderer](../../s
 | Salvaged Plastic and Sulfur | Growing heap and a loose bed at four fill levels | Open hopper at four fill levels |
 | Flexible Alloy | Silver strip coil on a pallet | Pallet rows |
 | Molybdenum | Strapped rods on short transverse bearers, up to 15 bundles in the pickup | 3 across and 54 rows |
-| Diesel | G1 uses the stained can and G2 the clean can. Pickup rows narrow over the wheels. | One or two labelled tanks, with separate tanks for the two grades |
-| Other liquids and gases | Retain existing containers, drums and cylinders | Framed tanks for gases and bulk liquids, caged plastic totes for specialty liquids |
+| Diesel | G1 uses the stained can and G2 the clean can. Pickup rows narrow over the wheels. | One 2.38 m wide road tanker. Mixed loads have separate placards for each compartment. |
+| Water, milk, beverages, oil fractions, crude, fuel and industrial residues | Beer uses a tin and wine a bottle on the ground. The other goods keep their existing packages. | A single road tanker at all four fill levels |
+| Gases, methanol, ethanol and sour water | Existing cylinders or drums | One or two framed tanks with shell and frame colours from the icon |
+| Specialty liquids | Pickup cans, bottles or reservoirs | Caged reservoirs use the pickup colours. Amine and aromatics reuse the actual pickup reservoirs. |
+| Frozen fish, meat, vegetables, fruit, starches and cooked food | Labelled ground crates and insulated travel chests | Refrigerated container with twin condensers, snowflakes and cargo posters |
+| Hot Water | Pipe only. Old portable stock cools to water, litre for litre. | No vehicle freight |
+
+Hot water fills connected orange pipes at 1.05 m above the ground. Each segment stores 2 L. The boiler holds 8 L and stops before burning more fuel if the next batch would overflow. No hot water consuming building currently exists.
+
+The [loose exporter](../../tools/goods_icons/export_loose.py) keeps the translucent wall separate from the opaque liquid and print for bottled water, ultrapure water, vinegar, milk and carbonated beverages. Metal drums intentionally conceal their contents.
+
+The recent icon pass uses the sulfur mesh for Petroleum Coke and hematite for Metallurgical Coal. The locomotive is side-on. Fabric has a continuous drape. The redesigned salvaged plastic icon keeps its existing loose model. The household studies use early 2000s furniture and appliances. The ground wafer stack lies flat. Legumes have rounded kidney beans and Leather Goods has a fitted jacket, angled pockets and oxblood lace-up boots.
 
 Wood Ash replaces the retired Engine Knowledge catalogue entry. Burning wood returns 0.05 kg of ash per kg of firewood. The workshop leaches ash into G1 Alkali and uses Vegetable Oil with the alkali to make G1 Toiletries (Soap). The kiln continues to make Charcoal. Inspect Engine retains the engine and awards a research milestone. Knowledge and Research are interface icons under `assets/ui`.
 

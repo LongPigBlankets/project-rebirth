@@ -1,0 +1,38 @@
+{
+  "good": "freight_tote",
+  "standard": "rebirth_goods_v11",
+  "wall_width_m": 1.0,
+  "load": null,
+  "lods": [
+    {
+      "lod": 0,
+      "triangles": 934,
+      "vertices": 684,
+      "height_m": 1.16,
+      "width_m": 1.0,
+      "depth_m": 1.2,
+      "base_z": 0.0,
+      "bytes": 52060
+    },
+    {
+      "lod": 1,
+      "triangles": 286,
+      "vertices": 288,
+      "height_m": 1.16,
+      "width_m": 1.0,
+      "depth_m": 1.2,
+      "base_z": 0.0,
+      "bytes": 23892
+    },
+    {
+      "lod": 2,
+      "triangles": 100,
+      "vertices": 120,
+      "height_m": 1.16,
+      "width_m": 1.0,
+      "depth_m": 1.2,
+      "base_z": 0.0,
+      "bytes": 9264
+    }
+  ]
+}
