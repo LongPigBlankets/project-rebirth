@@ -19,7 +19,7 @@ func cache_signature(w) -> String:
 			rows.append([c.id,tile.x,tile.y,c.contents[0].good,int(c.contents[0].qty),int(c.contents[0].grade),c.discovered])
 	return JSON.stringify(rows)
 func _init() -> void:
-	var exact: Dictionary={"furnace":{"brick":15},"improvised_kitchen":{"brick":15},"kiln":{"brick":15},"workshop":{"brick":5,"wood":10},"tent":{"salvaged_plastic":5,"leather":5},"latrine":{"wood":5},"pump":{"wood":10,"brick":5,"scrap":5},"armoury":{"brick":5,"iron":5,"wood":5},"watchtower":{"wood":10},"trap":{"wood":5,"scrap":2}}
+	var exact: Dictionary={"furnace":{"brick":15},"improvised_kitchen":{"brick":15},"kiln":{"brick":15},"workshop":{"brick":5,"wood":10},"tent":{"salvaged_plastic":5,"leather":5},"latrine":{"wood":5},"pump":{"wood":10,"brick":5,"scrap":5},"armoury":{"brick":5,"iron":5,"wood":5,"roof_tiles":1},"watchtower":{"wood":10},"trap":{"wood":5,"scrap":2}}
 	for id in exact: expect(C.cost(id)==exact[id],"Exact requested cost: "+id)
 	# The original steelworks set shares a bill. Upgraded equipment has its own.
 	var basic_modules := ["heat_source", "carbon_feeder", "process_chamber", "rudimentary_ventilation",
@@ -32,10 +32,14 @@ func _init() -> void:
 			var bill: Dictionary = Definitions.BUILDING_TYPES[id].construction_cost
 			if id in basic_modules: bill = {"brick": 10, "iron": 10, "concrete_block": 10}
 			if id in ["ventilation_g2", "ventilation_g3"]: bill = fan_cost
+			bill=bill.duplicate()
+			for t in C.bill(id):
+				if not t.get("assignment",false): bill[t.good]=maxi(bill.get(t.good,0),t.qty)
 			var charged: Dictionary = C.cost(id)
 			expect(charged.size() == bill.size() and bill.keys().all(func(g): return charged.get(g, 0) == bill[g]), "Module bill charged in full: " + id)
 		if id!="tent": expect(not C.cost(id).has("salvaged_plastic") and not C.cost(id).has("leather"),"Only tents cost Salvaged Plastic/Leather: "+id)
-	for id in ["digsite","storage"]: expect(C.cost(id).keys()==["wood"],"Wood-only: "+id)
+	expect(C.cost("digsite").keys()==["wood"],"Wood-only digsite")
+	expect(C.cost("storage")=={"wood":10,"roof_tiles":1},"Storage needs a roof set")
 	var w:=clean_world(); var before:=w.next_id
 	expect(w.place_building("kiln",Vector2i(20,20),0)==null,"Unfunded building rejected")
 	expect(w.next_id==before and w.buildings.is_empty(),"Failed purchase creates nothing and consumes no ID")
@@ -49,8 +53,10 @@ func _init() -> void:
 	expect(w.place_building("improvised_kitchen",Vector2i(20,20),0)==null and w.stock.brick==15 and w.next_id==before,"Invalid footprint never consumes materials")
 	expect(w.relocate_building(b,Vector2i(26,20),0)=="" and w.stock.brick==15,"Relocation does not charge construction twice")
 	w=clean_world(); var s:=person(w); s.carried_good="wood"; s.carried_amount=2; w.stock.wood=8
+	expect(not C.plan(w,"storage").ok,"Ten timber alone cannot bypass the roof set")
+	w.stock.roof_tiles=1
 	b=w.place_building("storage",Vector2i(20,20),0)
-	expect(b!=null and s.carried_amount==0 and w.stock.wood==0,"Storage can bootstrap using stock plus carried wood")
+	expect(b!=null and s.carried_amount==0 and w.stock.wood==0,"Storage uses a roof set and stock plus carried wood")
 	w=clean_world(); w.Inventory.add(w.stock,"wood",5,2)
 	expect(w.place_building("latrine",Vector2i(20,20),0)!=null and w.Inventory.quantity(w.stock,"wood")==0,"Higher grades may meet minimum-grade construction costs")
 	# New game: exactly the user's manifest, no invisible duplicate stock.
@@ -68,7 +74,7 @@ func _init() -> void:
 	expect(w.stock.values().all(func(q): return q==0),"No extra communal starting stock")
 	expect(w.buildings.size()==1 and w.buildings[0].kind=="bridge_g2","Scenario bridge remains; not charged to founders")
 	expect(w.placement_error("tent",Vector2i(40,40),0)=="","Founders can afford first tent without Storage")
-	expect(w.placement_error("storage",Vector2i(40,40),0)=="","Enough wood to bootstrap Storage")
+	expect(w.placement_error("storage",Vector2i(40,40),0).contains("Roof Tiles"),"Founders still need a G1 roof set")
 	var carried:=C.available(w)
 	b=w.place_building("tent",Vector2i(40,40),0)
 	expect(b!=null and C.available(w).salvaged_plastic==carried.salvaged_plastic-5 and C.available(w).leather==carried.leather-5,"First tent consumes five of each carried material")
@@ -113,7 +119,7 @@ func _init() -> void:
 	w.Needs.interrupt(w,s,"sleep"); expect(s.resting_building_id==b.id,"Freed bed becomes available")
 	# Two-unit normal and special pickups preserve resource restrictions.
 	expect(s.carry_capacity("wood")==2 and s.carry_capacity("medicine")==2,"Cargo capacity is two")
-	expect(s.carry_capacity("heat")==0 and s.carry_capacity("carbon")==0,"Building-only utilities remain uncarryable")
+	expect(s.carry_capacity("heat")==0 and s.carry_capacity("carbon")==2,"Heat stays local and Carbon is haulable")
 	w.drop_goods("wood",10,Vector2i(45,45)); s.carried_amount=0; s.need_task=""; s.inside_building=-1
 	w.assign_pickup(s,w.ground_goods.size()-1); s.position=Definitions.tile_center(Vector2i(45,45)); s.path.clear(); w._loose_tick(s)
 	expect(s.carried_amount==2 and w.ground_goods[-1].quantity==8,"Pickup transfers two, leaving eight")

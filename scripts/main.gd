@@ -1428,6 +1428,10 @@ func _show_building(b) -> void:
 	if not b.under_construction: _recipe_controls(b)
 	_hint(inspector, d.description)
 	_goods_line("Construction", preload("res://scripts/construction.gd").cost(b.kind))
+	var equipment:=preload("res://scripts/construction.gd").installation_text(b.kind)
+	if not equipment.is_empty(): _hint(inspector,equipment)
+	if b.stats.has("robot_grade"):
+		_hint(inspector,"Robot G%d · +%d%% output · 1 Compute per cycle"%[b.stats.robot_grade,(int(b.stats.robot_grade)-1)*25])
 	if b.under_construction: _hint(inspector,"Requires 2 builders present. Pauses with fewer than two; materials already paid.")
 	preload("res://scripts/defence_panel.gd").building(self,b)
 	if not b.under_construction and b.worker_capacity()>0 and not state.Industry.is_module(b) and b.kind not in Definitions.WATCHTOWERS:
@@ -1495,25 +1499,94 @@ func _show_building(b) -> void:
 			message("No available worker slot or reachable idle settler."))
 	_refresh_live_details()
 
+func _fill_recipe_picker(picker:OptionButton, allowed:Array, selected:String, query:String) -> void:
+	picker.clear()
+	var terms:=query.to_lower().split(" ",false)
+	var current:=-1
+	for id in allowed:
+		var r:Dictionary=Definitions.RECIPES[id]
+		var meta:Dictionary=r.production
+		if not terms.is_empty():
+			var text:=str(r.name," ",meta.get("group","")," ",meta.get("station","")," ",meta.get("source",""))
+			for ingredient in r.consumes+r.produces:
+				text+=" "+Definitions.GOODS[ingredient.good].name
+			text=text.to_lower()
+			var matches:=true
+			for term in terms:
+				if not text.contains(term): matches=false; break
+			if not matches: continue
+		picker.add_item(r.name)
+		var idx:=picker.item_count-1
+		picker.set_item_disabled(idx,not state.recipe_unlocked(id))
+		picker.set_item_metadata(idx,id)
+		var tip:=str(r.name," · ",meta.get("station",Definitions.BUILDINGS[r.building_type].name))
+		var warning:String=preload("res://scripts/data/catalog.gd").document("production_warnings").get(id,"")
+		if not warning.is_empty(): tip+="\n"+warning
+		picker.get_popup().set_item_tooltip(idx,tip)
+		if selected==id: current=idx
+	picker.select(current)
+	picker.disabled=picker.item_count==0
+	if current<0: picker.text="No matching recipes" if picker.disabled else "Select a recipe (%d)"%picker.item_count
+
 func _recipe_controls(b) -> void:
 	var allowed: Array=Definitions.BUILDING_TYPES[b.kind].allowed_recipes
 	if allowed.is_empty(): return
 	_label(inspector,"RECIPE",13,GOLD)
-	if allowed.size()>1 and b.kind not in ["casting_mould","cooling"]:
+	var current:=Definitions.cached_recipe(b.kind,b.current_recipe)
+	if allowed.size()>1:
 		var picker:=OptionButton.new(); picker.name="RecipePicker"
 		picker.fit_to_longest_item=false
 		picker.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
-		for id in allowed:
-			picker.add_item(Definitions.RECIPES[id].name)
-			picker.set_item_disabled(picker.item_count-1,not state.recipe_unlocked(id))
-			picker.set_item_metadata(picker.item_count-1,id)
-			if Definitions.recipe_for(b.kind,b.current_recipe).id==id: picker.select(picker.item_count-1)
+		if allowed.size()>12:
+			var search:=LineEdit.new()
+			search.name="RecipeSearch"
+			search.placeholder_text="Search goods, ingredients or facilities"
+			search.clear_button_enabled=true
+			search.text_changed.connect(func(query:String): _fill_recipe_picker(picker,allowed,current.id,query))
+			inspector.add_child(search)
+		_fill_recipe_picker(picker,allowed,current.id,"")
 		picker.item_selected.connect(func(index: int):
 			var result:=_command("recipe",{"building":b.id,"recipe":picker.get_item_metadata(index)})
 			message("Recipe changed; work progress restarted." if result.ok else "Recipe unavailable or a batch is already in progress.")
 			# Rebind both selector and equation to the accepted simulation state.
 			_show_building.call_deferred(state.get_building(b.id)))
 		inspector.add_child(picker)
+	var warning:String=preload("res://scripts/data/catalog.gd").document("production_warnings").get(current.id,"")
+	if not warning.is_empty(): _hint(inspector,warning)
+	var spec:Dictionary=current.production
+	if not spec.is_empty():
+		_paragraph(inspector,str(spec.group,"  /  ",spec.station),GOLD)
+		if spec.get("temporary_host",false):
+			_hint(inspector,"Temporary production site until the dedicated facility is available.")
+		if spec.get("source","")!="":
+			var site:=str(spec.source)
+			if spec.get("finite",false):
+				var left:=int(spec.get("limit",1))-int(state.production_state.get(spec.reserve,0))
+				site+=" · %d remaining"%left
+			_paragraph(inspector,site)
+		if spec.get("detail","")!="": _paragraph(inspector,str(spec.detail))
+		if spec.get("repair",false):
+			if b.stats.get("repair_attachment",0)>=2:
+				_paragraph(inspector,"Workshop attachment fitted")
+			else:
+				_paragraph(inspector,"Assign an L3+ Mechanic or fit a G2+ repair attachment.")
+				_button(inspector,"Fit attachment · 1 Tool G2+",func():
+					if _command("fit_repair_attachment",{"building":b.id}).ok:
+						_show_building.call_deferred(state.get_building(b.id))
+					else: message("Requires one Tool G2 or better and a working Workshop."))
+		if spec.has("catalyst"):
+			_paragraph(inspector,"Retained catalyst · "+Definitions.GOODS[spec.catalyst.good].name+" G%d+"%spec.catalyst.min_grade)
+		if spec.has("installed") and not b.stats.get("equipped",{}).has(current.id):
+			for t in spec.installed:
+				_paragraph(inspector,"Install once · %s × %s G%d+"%[t.qty,Definitions.GOODS[t.good].name,t.min_grade])
+		if spec.get("separation",false):
+			_hint(inspector,"Target recovery varies with the parcel. Unrecovered minerals remain in Mixed Ore.")
+			if b.kind.begins_with("ore_sorter"):
+				_hint(inspector,["Hand sorting","Mechanical separation","Balanced separation"][int(Definitions.BUILDING_TYPES[b.kind].grade)-1])
+			if b.kind=="concentrate_beneficiation_g3" and current.product_family=="cassiterite":
+				_hint(inspector,"Tin priority · increased cassiterite recovery at the expense of iron.")
+		if spec.has("pool") or spec.has("randomMix"): _paragraph(inspector,"The output mix varies by batch.")
+		if spec.has("chance"): _paragraph(inspector,"Chance per batch · %s%%"%spec.chance.percent)
 	recipe_row=preload("res://scripts/recipe_row.gd").new()
 	inspector.add_child(recipe_row)
 	recipe_row.refresh(state,b)
@@ -1613,7 +1686,7 @@ func _refresh_live_details() -> void:
 			elif b.stats.has("exhaust_destination"):
 				var tower=state.get_building(int(b.stats.exhaust_destination))
 				live_details.text+="\nExhaust: "+(tower.display_name if tower!=null else "Local vent · optional exhaust module")
-			if b.kind=="process_chamber": live_details.text+="\n"+state.Industry.input_feedback(state,b)
+			if b.kind=="process_chamber" and not b.current_recipe.begins_with("order_"): live_details.text+="\n"+state.Industry.input_feedback(state,b)
 			var connected:=PackedStringArray()
 			for port in b.stats.get("connections",{}):
 				var other=state.get_building(int(b.stats.connections[port]))

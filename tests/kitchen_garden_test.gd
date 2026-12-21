@@ -51,7 +51,7 @@ func kitchens() -> void:
 		early.stock.wood=1
 		finish(early,kiln)
 		check(early.stock[item[1]]==3 and early.stock.wood==0 and early.stock[item[0]]==0,"Cook without research")
-	for meal in ["bread","cooked_rice","cooked_food"]:
+	for meal in ["bread","cooked_rice","cooked_food","cooked_food@5","tinned_goods@2","preserved_fruit"]:
 		var eater_world:=world()
 		eater_world.needs_enabled=true
 		eater_world.stock[meal]=1
@@ -60,6 +60,8 @@ func kitchens() -> void:
 		eater.position=Definitions.tile_center(eater_world.depot)
 		eater_world.settlers.append(eater)
 		eater_world.advance(Definitions.TICK)
+		check(eater.eating and eater.last_eaten_day==-1,"Meal reserved before credit "+meal)
+		eater_world.advance(Definitions.SECONDS_PER_HOUR-eater_world.elapsed)
 		check(eater.last_eaten_day==0 and not eater.starving and eater_world.stock[meal]==0,"Eat "+meal)
 	var batches:=[
 		["cook_food",{"vegetables":10,"meat":5,"flour":5,"water":5},"cooked_food",5],
@@ -105,6 +107,8 @@ func kitchens() -> void:
 func crops() -> void:
 	var map:=world()
 	map.create_map()
+	# Founders now arrive carrying supplies. Free the gatherer's two slots.
+	map._empty_hands(map.settlers[0])
 	var plots:=map.resources.filter(func(r): return r.good=="vegetables")
 	check(plots.size()==20,"One deposit per garden")
 	for r in plots:

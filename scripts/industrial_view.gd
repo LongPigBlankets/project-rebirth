@@ -94,6 +94,9 @@ static func port_markers(view,parent,b,origin: Vector3,valid: bool=true) -> void
 		var label:=Label3D.new(); label.text=p.id.replace("_"," ").to_upper()+(" · CONNECTED" if matches.has(p.id) else ""); label.font_size=24; label.pixel_size=0.012
 		label.billboard=BaseMaterial3D.BILLBOARD_ENABLED; label.position=point+Vector3.UP*0.65; parent.add_child(label)
 static func controls(ui,b) -> void:
+	if b.current_recipe.begins_with("order_"):
+		ui._hint(ui.inspector,"This order uses settlement stock and shared process supplies.")
+		return
 	if b.kind in Definitions.HOT_WATER_PIPES:
 		ui._hint(ui.inspector,"Join the orange ports to the boiler’s north outlet. Each segment holds 2 L. Cold water lines are separate.")
 		return

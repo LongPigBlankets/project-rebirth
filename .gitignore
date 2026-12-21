@@ -10,3 +10,7 @@ __pycache__/
 !.env.example
 
 /simulation_bin/
+
+# Design CSVs are reports. Ignore stale Godot localisation imports.
+/docs/design/*.translation
+/docs/design/*.csv.import

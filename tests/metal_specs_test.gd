@@ -12,9 +12,12 @@ func building(w,kind:String,tile:Vector2i) -> BuildingData:
 	b.display_name=Definitions.BUILDING_TYPES[kind].name
 	w.buildings.append(b); return b
 func _init() -> void:
-	var names={"iron":["Pig Iron / Cast Iron","Forgeable Iron","Refined Iron","High-Purity Iron"],"steel":["Basic Steel","Standard Steel","High-Quality Steel","Precision Steel"]}
+	var names={"iron":["Pig Iron / Cast Iron","Forgeable Iron","Refined Iron","High-Purity Iron"],"steel":["Basic Steel","Structural Steel","Engineering Steel"]}
+	for state in ["molten_steel","hot_cast_steel"]: names[state]=names.steel
 	for good in names:
-		for i in range(4): expect(Definitions.grade_name(good,i+1)==names[good][i],"Named grade "+good+str(i+1))
+		var rows:=Definitions.GOOD_GRADES.filter(func(row): return row.good_id==good)
+		expect(rows.size()==names[good].size(),"Grade count for "+good)
+		for i in range(names[good].size()): expect(Definitions.grade_name(good,i+1)==names[good][i],"Named grade "+good+str(i+1))
 	expect(not Definitions.GOODS.has("pig_iron") and not Definitions.GOODS.has("cast_iron") and not Definitions.GOODS.has("direct_reduced_iron"),"No proliferation of Iron goods")
 	var tools:Dictionary=Definitions.RECIPES.make_tools
 	expect(not I.plan({"iron":5,"wood":5},tools.consumes).ok,"Cast Iron cannot become forged tools directly")
@@ -70,7 +73,7 @@ func _init() -> void:
 	expect(w.industry.connected(w,source,"exhaust")==null and tower.stats.exhaust_received_per_hour==0,"Only ventilation connects to the tower")
 	Definitions.BUILDING_TYPES.heat_source=original
 	# Persistence: no automatic remapping of legacy metal stock or tower totals.
-	w.stock={"iron":7,"iron@2":3,"iron@4":1,"steel":2,"steel@4":1}
+	w.stock={"iron":7,"iron@2":3,"iron@4":1,"steel":2,"steel@3":1,"durable_alloy@2":1}
 	var path:="/private/tmp/rebirth-metal-specs-save.json"
 	expect(w.save_to(path)==OK,"Save with new grade definitions")
 	var loaded=WorldState.load_from(path)

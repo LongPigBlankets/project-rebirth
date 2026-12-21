@@ -66,7 +66,13 @@ func _init() -> void:
 	chamber.progress=Definitions.RECIPES.steel_g1.duration-1
 	w.industry.tick(w)
 	expect(chamber.batches==1 and n.heat_source.inventory_buffers.coal==0 and n.carbon_feeder.inventory_buffers.charcoal==0,"Legacy fuel reservations complete without duplication")
-	for good in ["heat","carbon"]:
+	for method in ["settler","cart","building_connection"]:
+		expect(Definitions.can_transport("carbon",method),"Carbon permits "+method)
+	expect(not Definitions.can_transport("carbon","pipe"),"Carbon powder is solid freight")
+	w.stock["carbon@3"]=12
+	expect(not w.industry.input_pool(w,chamber).has("carbon@3"),"Stored graphite cannot bypass the feeder")
+	expect(w.industry.input_pool(w,null).get("carbon@3")==12,"Stored graphite remains available for other uses")
+	for good in ["heat"]:
 		for method in ["settler","cart","pipe","conveyor"]: expect(not Definitions.can_transport(good,method),good+" blocks "+method)
 		expect(Definitions.can_transport(good,"building_connection"),"Matching building transfer permitted")
 		expect(not SettlerData.new().can_carry(good),"Not haulable")

@@ -89,7 +89,9 @@ static func refresh(ui,kind: String,id: int) -> void:
 		var goods: Dictionary = ui.state.Frontier.RUINS[id].goods
 		for good in goods:
 			var unit := " kg" if Definitions.GOODS[good].unit == "kg" else ""
-			items.append("%s  ×  %d%s" % [Definitions.GOODS[good].name, goods[good], unit])
+			var grade: int = ui.state.Frontier.ruin_grade(id,good)
+			var suffix := " G%d" % grade if grade>1 else ""
+			items.append("%s%s  ×  %d%s" % [Definitions.GOODS[good].name, suffix, goods[good], unit])
 		ui.live_details.text = "Salvaged — haul the goods to Storage" if recovered else "\n".join(items) + "\nRequires Survival"
 	elif kind=="excavation":
 		var exposed=0

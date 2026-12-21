@@ -4,7 +4,7 @@ static func distribute(world) -> void:
 	# Match the float quantities used by WorldState initialization and load.
 	for token in world.stock: world.stock[token]=0.0
 	var remaining:Dictionary=preload("res://scripts/data/catalog.gd").document("starting_supplies").duplicate()
-	# Keep the first Storage and tent affordable before any loose goods can be hauled.
+	# Prioritise available storage and tent materials. Missing materials still require gathering or salvage.
 	var priority:=preload("res://scripts/construction.gd").cost("storage")
 	priority.merge(preload("res://scripts/construction.gd").cost("tent"))
 	var index:=0

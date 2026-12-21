@@ -9,7 +9,7 @@ static func document(section: String) -> Variant:
 		if not (decoded is Array or decoded is Dictionary):
 			push_error("Invalid catalogue: " + path)
 			decoded = []
-		if section in ["goods", "grades"]:
+		if section in ["goods", "grades", "recipes", "buildings"]:
 			var production:Dictionary = document("production")
 			match section:
 				"goods":
@@ -18,6 +18,23 @@ static func document(section: String) -> Variant:
 					decoded.append_array(production.goods)
 				"grades":
 					decoded = production.grades
+				"recipes":
+					decoded.append_array(production.recipes)
+				"buildings":
+					var buildings := {}
+					for row in decoded: buildings[row.id] = row
+					for recipe in production.recipes:
+						for host in recipe.hosts:
+							var building:Dictionary=buildings[host]
+							if not building.has("capabilities"): building.capabilities={}
+							if not building.capabilities.has("production_orders"):
+								building.capabilities.production_orders=1
+								if host!="garden_g4" and building.get("worker_slots",0)==0:
+									building.worker_slots=2
+								if building.get("prototype",false) or host in ["retort","brick_retort","alloy_retort","condenser"] or host.begins_with("burner_g") or host.begins_with("process_chamber_g"):
+									building.description=building.name+" · Select a production recipe and assign a worker."
+								building.prototype=false
+							building.allowed_recipes.append(recipe.id)
 		cache[section] = decoded
 	return cache[section]
 static func rows(section: String) -> Array:

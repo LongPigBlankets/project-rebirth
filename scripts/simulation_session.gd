@@ -176,6 +176,8 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 			else: message="A poster needs a wall or a slope to face."
 		"remove_poster":
 			ok=_world.remove_poster(int(a.get("hall",-1)),int(a.get("index",-1)))
+		"fit_repair_attachment":
+			ok=_world.Production.fit_attachment(_world,b)
 		"recipe":
 			if b!=null: ok=_world.set_recipe(b,str(a.get("recipe","")))
 		"edit_settler":
