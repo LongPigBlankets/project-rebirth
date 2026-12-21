@@ -53,7 +53,7 @@ static var BUILDINGS: Dictionary = _building_views()
 static var GOODS: Dictionary = _goods()
 static var GOOD_GRADES: Array = _grades()
 static var TRANSPORT_CLASSES: Dictionary = _transport_classes()
-static var KNOWLEDGE_DOMAINS: Dictionary = {}
+static var KNOWLEDGE_DOMAINS: Dictionary = preload("res://scripts/skill_domains.gd").definitions()
 const RESOURCE_TYPES: Dictionary = {
 	"wood": {"name": "Trees", "color": Color("42664b")},
 	"coal": {"name": "Raw Coal", "color": Color("4a4844")},

@@ -20,6 +20,8 @@ static func document(section: String) -> Variant:
 					decoded = production.grades
 				"recipes":
 					decoded.append_array(production.recipes)
+					for row in decoded:
+						row.knowledge_domain=preload("res://scripts/skill_domains.gd").recipe_skill(row)
 				"buildings":
 					var buildings := {}
 					for row in decoded: buildings[row.id] = row

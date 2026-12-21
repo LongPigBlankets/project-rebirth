@@ -124,6 +124,19 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 	var id:=-1
 	var message:=""
 	match kind:
+		"appoint_lieutenant":
+			if not a.has("settler"): return _world.Frontier.Station.result(false,"Choose a settler.")
+			return _world.Frontier.Station.appoint(_world,int(a.settler))
+		"send_expedition":
+			return _world.Field.dispatch(_world,int(a.get("region",-1)),DataSchema.array(a.get("members")))
+		"cancel_expedition":
+			return _world.Field.cancel(_world,int(a.get("region",-1)))
+		"field_talk":
+			return _world.Field.talk(_world,int(a.get("region",-1)),str(a.get("action","")))
+		"settle_dispute":
+			return _world.Field.settle(_world,int(a.get("settler",-1)))
+		"negotiate_bandit":
+			return _world.combat.negotiate(_world,s,int(a.get("enemy",-1)))
 		"attack":
 			if s!=null: ok=_world.combat.order_attack(_world,s,int(a.get("enemy",-1)))
 		"equip_combat":
@@ -185,6 +198,9 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 		"place_turret", "remove_turret":
 			message = TurretSlot.change(b, kind == "place_turret")
 			ok = message.is_empty()
+		"host_manuals":
+			ok=_world.Skills.Manuals.transfer(_world,b,str(a.get("domain","")))
+			message="Manuals moved." if ok else "Choose a recovered subject and an operational workshop."
 		"edit_building":
 			if b!=null:
 				match str(a.get("field","")):

@@ -86,6 +86,8 @@ static func finish_survey(site: Dictionary, world, tile: Vector2i) -> bool:
 	for key in site.stock:
 		if door(site,key)!=tile: continue
 		if site.id not in world.frontier.omitted_houses and key not in surveys(site,world.frontier):
+			if surveys(site,world.frontier).is_empty() and not site.has("wreck") and not site.has("station_lorry"):
+				preload("res://scripts/workshop_manuals.gd").collect(world,site.id)
 			surveys(site,world.frontier).append(key)
 		return true
 	return false

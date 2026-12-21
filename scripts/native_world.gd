@@ -418,6 +418,11 @@ func applied_needs(i:int,s:SettlerData) -> void:
 	_revisions[i]=s._needs_revision
 
 func practice(w:WorldState,skills) -> void:
+	# The native proximity kernel handles beginner field parties. Skilled
+	# learners, workplace crews and study radii need the full rank resolver.
+	if not skills.Manuals.library(w).is_empty():
+		skills.finish_tick(w)
+		return
 	var actors:Array[SettlerData]=[]
 	var positions:=PackedVector3Array()
 	var jobs:=PackedInt32Array()
@@ -425,9 +430,12 @@ func practice(w:WorldState,skills) -> void:
 	for s:SettlerData in w.settlers:
 		if not w.practice_jobs.has(s.id): continue
 		var domain:String=w.practice_jobs[s.id].domain
+		if s.workplace_id>=0 or skills.level(s,domain)>0:
+			skills.finish_tick(w)
+			return
 		if not domains.has(domain): domains[domain]=domains.size()
 		jobs.append(domains[domain])
-		jobs.append(int(skills.level(s,domain)>=1))
+		jobs.append(0)
 		actors.append(s)
 		positions.append(s.position)
 	var t:=Time.get_ticks_usec() if audit!=null else 0

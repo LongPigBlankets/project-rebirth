@@ -31,7 +31,7 @@ func run() -> void:
 	app.simulation.publish()
 	app._sync_snapshot()
 	app._select("settler",w.settlers[0].id)
-	expect(app.skills_label.text.contains("Mechanical") and app.skills_label.text.contains("level 1"),"Selected settler visibly lists skill names and levels")
+	expect(app.skills_label.text.contains("Mechanics · L1 · 110%"),"Selected settler visibly lists skill names and levels")
 	await capture("01-skills-and-stock")
 	var workshop:=w.place_building("workshop",Vector2i(54,42),0,true)
 	w.set_recipe(workshop,"make_bottles")

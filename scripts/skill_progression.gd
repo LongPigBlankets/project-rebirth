@@ -1,10 +1,50 @@
 extends RefCounted
 ## Only productive work counts. Rates use actual hours, never output multipliers.
-const HOURS={"solo":480.0,"peer":360.0,"mentor":180.0}
-const DOMAINS=["medical","cooking","metallurgy","glassmaking","fishing","woodcutting","gathering","hunting","digging","mining","mechanical","survival","exploration","weaponry"]
+const Manuals=preload("res://scripts/workshop_manuals.gd")
+const Fields=preload("res://scripts/skill_domains.gd")
+const HOURS:=[160.0,320.0,480.0,800.0,1200.0]
+const MODES:=["solo","peer","mentor","senior","expert"]
+const DOMAINS=Fields.ALL
 const RECIPE_DOMAINS={"kiln":"digging","workshop":"metallurgy","pump":"mechanical","boiler":"mechanical","repair_tools":"mechanical","make_tools":"metallurgy","make_bottles":"glassmaking","bottle_water":"gathering","sort_glass":"glassmaking","melt_glass":"glassmaking","smelt_scrap":"metallurgy","melt_scrap":"metallurgy","melt_hematite":"metallurgy","preheat_hematite":"metallurgy","cast_hematite":"metallurgy","dismantle_car":"mechanical","inspect_engine":"mechanical","build_cart":"mechanical","dig":"digging","mine_hematite":"mining"}
 static func level(s,domain: String) -> int:
 	return maxi(0,int(DataSchema.number(s.skills.get(domain,s.skills.get(domain.capitalize())))))
+# Shared by a lieutenant, an expedition leader or the manager of a temporary site.
+static func command_rate(leader) -> float:
+	if leader==null or leader.combat.hp<=0: return 1.0
+	return 1.0+0.05*clampi(level(leader,"leadership"),0,5)
+
+static func can_negotiate(person,difficulty:int) -> bool:
+	return person!=null and person.combat.hp>0 and difficulty>0 and level(person,"negotiation")>=difficulty
+
+# Successful encounters promote immediately. A recruit keeps their initial rank.
+const SUCCESSES:=[1,1,2,4,8]
+static func successes(s) -> int:
+	return int(s.skill_practice.get("negotiation",{}).get("successes",0))
+
+static func negotiation_success(s) -> void:
+	var rank:=level(s,"negotiation")
+	if rank>=5 or s.combat.hp<=0: return
+	var count:=successes(s)+1
+	if count>=SUCCESSES[rank]:
+		s.skills.negotiation=rank+1
+		s.changed_data()
+		count=0
+	s.skill_practice.negotiation={"successes":count}
+	s.changed_practice()
+
+static func cooperation(s) -> float:
+	var rank:=clampi(level(s,"negotiation"),0,5)
+	return 0.0 if rank==0 else 30.0+17.5*(rank-1)
+
+static func cooperation_label(s) -> String:
+	return str(cooperation(s)).trim_suffix(".0")+"%"
+
+static func expedition_practice(person,domain:String,mentor_rank:int,seconds:float) -> void:
+	if domain not in ["survival","leadership"] or seconds<=0: return
+	var rank:=level(person,domain)
+	if rank>=5 or mentor_rank<=rank: return
+	credit(person,{"domain":domain,"seconds":seconds},MODES[mini(4,mentor_rank-rank+1)])
+
 static func recipe_domain(id: String) -> String:
 	return preload("res://scripts/data/catalog.gd").index("recipes").get(id,{}).get("knowledge_domain","")
 static func gathering_domain(good: String) -> String:
@@ -29,7 +69,7 @@ static func qualified(s,recipe: Dictionary) -> bool:
 		if not need.domain.is_empty() and level(s,need.domain)<need.min_skill: return false
 	return true
 static func multiplier(s,domain: String) -> float:
-	return 1.1 if not domain.is_empty() and level(s,domain)>=1 else 1.0
+	return Fields.PRODUCTIVITY[mini(5,level(s,domain))] if not domain.is_empty() else 1.0
 static func speed(s,domain: String) -> float: return s.working_speed*multiplier(s,domain)
 static func crew_speed(people: Array,domain: String) -> float:
 	# The strongest present operator leads; assistants contribute 25% each.
@@ -42,86 +82,122 @@ static func crew_speed(people: Array,domain: String) -> float:
 		lead=maxf(lead,rate)
 	return lead+0.25*(total-lead)
 static func active_domain(world,s) -> String:
+	if s.driving: return "logistics"
 	if s.workplace_id>=0:
 		var building=world.get_building(s.workplace_id)
+		if building!=null and building.under_construction: return "construction"
 		if building!=null: return "mechanical" if building.kind=="rudimentary_ventilation" else recipe_domain(building.current_recipe)
 	if s.job in ["wood","fish","meat","clay","coal","scrap","broken_glass","hematite","berries","mushrooms","vegetables","water"]: return gathering_domain(s.job)
 	return ""
 static func record(world,s,domain: String,seconds: float) -> void:
-	if not domain.is_empty() and seconds>0: world.practice_jobs[s.id]={"domain":domain,"seconds":seconds}
-static func progress(s,domain: String) -> float:
+	if domain not in Manuals.SPECIAL_ROLES and not domain.is_empty() and seconds>0: world.practice_jobs[s.id]={"domain":domain,"seconds":seconds}
+static func hours(s,domain:String) -> float:
 	var log:=DataSchema.dictionary(s.skill_practice.get(domain))
-	var result:=0.0
-	for mode in HOURS: result+=DataSchema.number(log.get(mode))/HOURS[mode]
-	return clampf(result,0,1)
-static func _cell(point: Vector3) -> Vector2i:
+	var total:=DataSchema.number(log.get("credit"))
+	for mode in Fields.PRACTICE: total+=DataSchema.number(log.get(mode))*Fields.PRACTICE[mode]
+	return total
+
+static func progress(s,domain:String) -> float:
+	var rank:=level(s,domain)
+	if rank>=5: return 1.0
+	if domain=="negotiation": return float(successes(s))/SUCCESSES[rank]
+	return clampf(hours(s,domain)/HOURS[rank],0,1)
+
+static func _cell(point:Vector3) -> Vector2i:
 	return Vector2i(floori(point.x/10.0),floori(point.z/10.0))
 
-static func _practice_mode(s,domain: String,by_cell: Dictionary) -> String:
+static func _practice_mode(s,rank:int,group:Dictionary) -> String:
 	var cell:=_cell(s.position)
-	var mode:="solo"
+	var best:=-1
+	# Only include actual colleagues, never the learner as their own peer.
+	if s.workplace_id>=0:
+		for other in group.get(s.workplace_id,[]):
+			if other[0]!=s: best=maxi(best,other[1])
 	for x in range(-1,2):
 		for y in range(-1,2):
-			for other in by_cell.get(cell+Vector2i(x,y),[]):
-				if other==s or s.position.distance_squared_to(other.position)>100: continue
-				# Only level-zero learners reach this point. Any mentor wins.
-				if level(other,domain)>0: return "mentor"
-				mode="peer"
-	return mode
+			for other in group.get(cell+Vector2i(x,y),[]):
+				if other[1]<=best or other[0]==s: continue
+				if s.position.distance_squared_to(other[0].position)<=100: best=other[1]
+				if best>=rank+3: return "expert"
+	return MODES[clampi(best-rank+1,0,4)]
 
 static func finish_tick(world) -> void:
 	if world.practice_jobs.is_empty(): return
-	var groups: Dictionary={}
+	var groups:={}
+	var active:=[]
 	for s in world.settlers:
-		if not world.practice_jobs.has(s.id): continue
-		var domain: String=world.practice_jobs[s.id].domain
-		var cell:=_cell(s.position)
+		var work:Dictionary=world.practice_jobs.get(s.id,{})
+		if work.is_empty(): continue
+		var domain:String=work.domain
+		var rank:=level(s,domain)
+		var actor:=[s,rank,work]
+		if rank<5: active.append(actor)
 		if not groups.has(domain): groups[domain]={}
-		if not groups[domain].has(cell): groups[domain][cell]=[]
-		groups[domain][cell].append(s)
-	# Resolve every rate before granting levels so iteration order cannot create mentors.
-	for s in world.settlers:
-		if not world.practice_jobs.has(s.id): continue
-		var work: Dictionary=world.practice_jobs[s.id]
-		var domain: String=work.domain
-		if level(s,domain)>=1: continue
-		var mode:=_practice_mode(s,domain,groups[domain])
-		credit(s,work,mode)
+		var group:Dictionary=groups[domain]
+		var cell:=_cell(s.position)
+		if not group.has(cell): group[cell]=[]
+		group[cell].append(actor)
+		if s.workplace_id>=0:
+			if not group.has(s.workplace_id): group[s.workplace_id]=[]
+			group[s.workplace_id].append(actor)
+	for actor in active:
+		var s:SettlerData=actor[0]
+		var work:Dictionary=actor[2]
+		var mode:=_practice_mode(s,actor[1],groups[work.domain])
+		credit(s,work,mode,Manuals.applies(world,s.position,work.domain,actor[1]+1))
 	world.practice_jobs.clear()
 
-static func credit(s:SettlerData,work:Dictionary,mode:String) -> void:
+static func credit(s:SettlerData,work:Dictionary,mode:String,manual:bool=false) -> void:
 	var domain:String=work.domain
 	var log:=DataSchema.dictionary(s.skill_practice.get(domain)).duplicate()
-	log[mode]=DataSchema.number(log.get(mode))+work.seconds/3600.0
+	var actual:float=work.seconds/3600.0
+	log[mode]=DataSchema.number(log.get(mode))+actual
+	# Keep actual hours separate. A manual saves 40% of time only while in range.
+	if manual:
+		log.credit=DataSchema.number(log.get("credit"))+actual*Fields.PRACTICE[mode]*(1.0/Manuals.TIME_FACTOR-1.0)
 	s.skill_practice[domain]=log
 	s.changed_practice()
 	if s.practice_mode.get(domain)!=mode:
 		s.changed_data()
 		s.practice_mode[domain]=mode
 
-# Resolve every award from the previous day's credited work before any
-# newly qualified person can mentor someone on the next day.
 static func midnight(world) -> void:
-	var awards:=[]
+	# Contexts were resolved at work time. Carry only the excess to the next rank.
 	for s in world.settlers:
-		for domain in s.skill_practice:
-			if level(s,domain)<1 and progress(s,domain)>=1.0-0.00000001: awards.append([s,domain])
-	for award in awards:
-		award[0].changed_data()
-		award[0].skills[award[1]]=1
-static func describe(s) -> String:
-	var lines:=PackedStringArray(["SKILLS · practical learning caps at level 1"])
+		for domain in s.skill_practice.keys():
+			if domain=="negotiation": continue
+			var rank:=level(s,domain)
+			if rank>=5: continue
+			var excess:float=hours(s,domain)-HOURS[rank]
+			if excess< -0.000001: continue
+			s.skills[domain]=rank+1
+			s.practice_mode.erase(domain)
+			if rank==4: s.skill_practice.erase(domain)
+			else: s.skill_practice[domain]={"credit":maxf(0,excess)}
+			s.changed_data()
+			s.changed_practice()
+
+static func describe(s,world=null) -> String:
+	var lines:=PackedStringArray(["SKILLS · practice awards at midnight"])
 	var domains:=DOMAINS.duplicate()
 	for key in s.skills:
 		if key not in domains: domains.append(key)
 	for domain in domains:
 		var rank:=level(s,domain)
-		if rank>=1:
-			lines.append("%s · L%d · +10%% relevant work speed"%[str(domain).capitalize(),rank])
+		var line:="%s · L%d"%[Manuals.subject(domain),rank]
+		if domain=="negotiation":
+			if rank<5: line+=" · %d/%d successes"%[successes(s),SUCCESSES[rank]]
+			line+=" · %s refugee chance"%cooperation_label(s)
+		elif domain in ["leadership","survival"]:
+			if rank<5: line+=" · %.1f%% to L%d · expedition mentor"%[100*progress(s,domain),rank+1]
 		else:
-			var mode: String=s.practice_mode.get(domain,"solo")
-			var target: float=HOURS.get(mode,480.0)
-			lines.append("%s · L0 · %.1f / %.0f credited h (%s)"%[str(domain).capitalize(),progress(s,domain)*target,target,mode])
+			line+=" · %.0f%%"%[multiplier(s,domain)*100]
+			if rank<5:
+				var mode:String=s.practice_mode.get(domain,"solo")
+				var manual:bool=world!=null and Manuals.applies(world,s.position,domain,rank+1)
+				var target:float=HOURS[rank]/Fields.PRACTICE[mode]*(Manuals.TIME_FACTOR if manual else 1.0)
+				line+=" · %.1f / %.1f credited h (%s%s)"%[progress(s,domain)*target,target,mode,", manual −40%" if manual else ""]
+		lines.append(line)
 	return "\n".join(lines)
-## How skills are learnt and what they unlock: for the inspector's ⓘ, not its visible text.
-const NOTES:="Skills: solo 480h · peers 360h · mentor 180h. Only active colleagues within 10m count. Mixed work retains proportional credit. Metallurgy: advanced furnace recipes. Survival: recover ruins. Exploration: reveal caches. Weaponry: doubles weapon and unarmed damage. Medical: 30 HP/hour treatment instead of 10."
+
+const NOTES:="Solo hours per level · 160, 320, 480, 800, 1,200. Survival and Leadership require a higher-ranked teacher on the same expedition. Negotiation advances immediately on completed expeditions and peaceful resolutions. Only colleagues practising the same skill within 10 m or at the same workplace count. Peers teach at 1.33×, mentors one level ahead at 2.67×, two ahead at 3× and three or more ahead at 3.5×. The best rate wins. Hours show equivalent progress at the last rate and current manual coverage. Complete the next level’s manual set to cut training time by 40% within 20 m of its workshop. Recruit leaders and negotiators through staffed watchtowers."

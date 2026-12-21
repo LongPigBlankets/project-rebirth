@@ -8,6 +8,8 @@ static func show_panel(ui,kind: String,id: int) -> void:
 	if kind == "ruin": title = (site if site.get("station_lorry",false) else ui.state.Frontier.RUINS[id]).name.to_upper()
 	ui._label(ui.inspector,title,18,ui.GOLD)
 	ui.live_details=ui._label(ui.inspector,"",14,ui.MUTED)
+	if kind=="ruin":
+		preload("res://scripts/manuals_panel.gd").cache_label(ui,id)
 	if kind=="cart":
 		var cart: Dictionary=ui.state.Carts.get_cart(ui.state,id)
 		if cart.get("broken",false):
@@ -63,6 +65,9 @@ static func show_panel(ui,kind: String,id: int) -> void:
 	refresh(ui,kind,id)
 
 static func refresh(ui,kind: String,id: int) -> void:
+	if kind=="ruin" and ui.inspector.has_node("ManualCache"):
+		var label:Label=ui.inspector.get_node("ManualCache")
+		label.text=label.get_meta("contents") if preload("res://scripts/workshop_manuals.gd").searched(ui.state,id) else "Survey to recover a training manual cache."
 	if kind=="cart":
 		var cart: Dictionary=ui.state.Carts.get_cart(ui.state,id)
 		if cart.is_empty(): ui.live_details.text="Salvaged · 30 Metal Scrap left for collection"; return
@@ -77,10 +82,12 @@ static func refresh(ui,kind: String,id: int) -> void:
 			contents.append("%s G%d × %d"%[Definitions.GOODS[good].name,ui.state.Inventory.grade(token),cart.cargo[token]])
 		ui.live_details.text="%s\nCargo %s / %d weight\n%s\nMode: %s"%[driver,Definitions.format_weight(ui.state.Carts.weight(cart)),ui.state.Carts.capacity(cart),"\n".join(contents),cart.mode]
 		if ui.state.Carts.deck_full(cart): ui.live_details.text+="\nCargo bed full"
+		var operator=ui.state.get_settler(int(cart.driver))
 		if ui.state.Carts.hand_pushed(cart):
-			ui.live_details.text+="\nHand-pushed · %.2fm / game-second"%SettlerData.CARRY_SPEED
+			ui.live_details.text+="\nHand-pushed · %.2fm / game-second"%(operator.walking_speed() if operator!=null and operator.driving else SettlerData.CARRY_SPEED)
 		else:
-			ui.live_details.text+="\nDriving speed: 0.30m / game-second\nFuel range: %.0fm · 1 Fuel / km"%DataSchema.number(cart.get("fuel_metres"))
+			var speed:float=operator.walking_speed() if operator!=null and operator.driving else 0.30
+			ui.live_details.text+="\nDriving speed %.2f m / game-second\nFuel range %.0fm · 1 Fuel / km"%[speed,DataSchema.number(cart.get("fuel_metres"))]
 	elif kind=="ruin" and ui.inspector.has_node("ShopInventory"):
 		ui.inspector.get_node("ShopInventory").refresh()
 	elif kind=="ruin":

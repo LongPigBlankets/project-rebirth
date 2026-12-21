@@ -167,6 +167,7 @@ var ruin_recovered:=false
 # Historical save keys include all non-garage ruins.
 var recovered_houses: Array[int] = []
 var omitted_houses: Array[int] = []
+var expeditions:Dictionary={}
 var refugees_arrived:=false
 var carts: Array[Dictionary]=[]
 
@@ -394,6 +395,7 @@ func _recover_on_arrival(world, s: SettlerData) -> void:
 		if SALVAGE_SITES.has(id) or ruin_approach(id,omitted_houses) != tile or id in omitted_houses: continue
 		if (ruin_recovered if id == 0 else id in recovered_houses): break
 		if DataSchema.number(s.skills.get("survival")) < 1: break
+		preload("res://scripts/workshop_manuals.gd").collect(world,id)
 		if id == 0:
 			ruin_recovered = true
 			world.research.record("ruin_recovered", 1)
@@ -433,6 +435,7 @@ func to_dict() -> Dictionary:
 	var data := {"depths":depths,"hematite_mined":hematite_mined,"focused_plots":focused_plots,"focused_plot":focused_plot,"ruin_recovered":ruin_recovered,"recovered_houses":recovered_houses,"omitted_houses":omitted_houses,"ruin_count":RUINS.size(),"factory_damage":factory_damage,"foundation_bricks":foundation_bricks,"refugees_arrived":refugees_arrived,"carts":carts}
 	data["ruin_overgrowth"]=ruin_overgrowth
 	data["station"]=station
+	data["expeditions"]=expeditions
 	data["wrecks"]=wrecks
 	for site in FACTORIES.values():
 		data[site.inventory]=self[site.inventory]
@@ -442,6 +445,10 @@ func to_dict() -> Dictionary:
 func restore(value: Variant) -> void:
 	var d:=DataSchema.dictionary(value)
 	station=Station.restore(d.get("station"))
+	expeditions={}
+	var trip:=DataSchema.dictionary(DataSchema.dictionary(d.get("expeditions")).get(str(Station.REGION_ID)))
+	if int(trip.get("region",-1))==Station.REGION_ID and trip.has("members") and trip.has("point") and trip.has("arrived"):
+		expeditions[str(Station.REGION_ID)]=trip
 	focused_plots.clear()
 	if d.get("focused_plots") is Array:
 		for value_index in d.focused_plots:

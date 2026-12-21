@@ -14,6 +14,9 @@ var workers:OptionButton
 var roles:OptionButton
 var operations:VBoxContainer
 var deliveries:VBoxContainer
+var command_box:VBoxContainer
+var candidates:OptionButton
+var candidates_key:=[]
 var roster_ids:=[]
 var cart_ids:=[]
 
@@ -71,7 +74,33 @@ func build(owner_ui) -> void:
 		var args:={"settler":selected(workers),"role":roles.selected}
 		order("station_delivery" if roles.selected==Station.ROLES.size() else "station_repair",args))
 	ui._hint(self,"All three specialists must work together for 24 hours. Breaks pause progress. Reassign a worker from the roster to free a slot. Finishing repairs claims the region automatically.")
+	command_box=VBoxContainer.new()
+	add_child(command_box)
+	ui._label(command_box,"REGIONAL LIEUTENANT",14,ui.GOLD)
+	candidates=picker(command_box)
+	candidates.name="LieutenantCandidates"
+	ui._button(command_box,"Appoint lieutenant",func():
+		if candidates.selected>=0: order("appoint_lieutenant",{"settler":selected(candidates)})).name="Appoint"
+	ui._button(command_box,"Relieve lieutenant",func(): order("appoint_lieutenant",{"settler":-1})).name="Relieve"
+	ui._hint(command_box,"Each Leadership level adds 5% construction speed in the Southwest, up to 25%. Recruit specialists through a staffed watchtower.")
 	refresh()
+
+func refresh_command(st:Dictionary) -> void:
+	var choices:=[]
+	for s in ui.state.settlers:
+		var rank:=Skills.level(s,"leadership")
+		if rank>0 and s.combat.hp>0: choices.append([s.id,s.display_name,rank])
+	if candidates_key!=choices:
+		candidates_key=choices
+		candidates.clear()
+		for c in choices: candidates.add_item("%s · Leadership L%d"%[c[1],c[2]],c[0])
+	var leader=ui.state.get_settler(int(st.lieutenant))
+	var info:="No lieutenant appointed." if leader==null else "%s · +%d%% construction speed"%[leader.display_name,roundi(100*(Skills.command_rate(leader)-1))]
+	if choices.is_empty(): info="No settler with Leadership L1 or higher."
+	candidates.visible=not choices.is_empty()
+	command_box.get_node("Appoint").disabled=choices.is_empty()
+	command_box.get_node("Relieve").disabled=leader==null
+	ui.live_details.text=Station.claim_label()+"\nPermanent construction is available.\n"+info
 
 func populate_workers() -> void:
 	workers.clear()
@@ -98,8 +127,9 @@ func refresh() -> void:
 	repair_button.disabled=blocked or st.repair_started
 	repair_button.tooltip_text="Clear the rubble and empty the lorry first." if blocked else "Open repair orders for the three specialists."
 	operations.visible=not finished
+	command_box.visible=finished
 	if finished:
-		ui.live_details.text=Station.claim_label()+"\nPermanent construction is available."
+		refresh_command(st)
 		return
 	var delivery_role:=Station.ROLES.size()
 	for i in delivery_role: roles.set_item_disabled(i,not st.repair_started)

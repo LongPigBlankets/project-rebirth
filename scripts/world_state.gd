@@ -10,6 +10,7 @@ const Needs = preload("res://scripts/settler_needs.gd")
 const Water = preload("res://scripts/water_access.gd")
 const Access = preload("res://scripts/site_access.gd")
 const Frontier=preload("res://scripts/frontier.gd")
+const Field=preload("res://scripts/field_expeditions.gd")
 const Carts=preload("res://scripts/cart_logistics.gd")
 const Inventory=preload("res://scripts/graded_inventory.gd")
 const Industry=preload("res://scripts/industrial_modules.gd")
@@ -101,6 +102,7 @@ const TerrainNavigation=preload("res://scripts/terrain_navigation.gd")
 var terrain_heights: Dictionary={}
 const Skills=preload("res://scripts/skill_progression.gd")
 var practice_jobs: Dictionary={}
+var _driver_metres: Dictionary={}
 var navigation: TerrainNavigation = TerrainNavigation.new()
 var navigation_revision:=0
 const Enclosures=preload("res://scripts/enclosures.gd")
@@ -490,6 +492,7 @@ func place_building(kind: String, tile: Vector2i, rotation: int, scenario: bool=
 	b.quarter_turns = rotation
 	if BridgeLayout.supports(kind): BridgeLayout.fit(self, b, b.id)
 	buildings.append(b)
+	if scenario and kind in Skills.Manuals.SHOPS: Skills.Manuals.file_pending(self)
 	_flatten_site(b)
 	rebuild_navigation()
 	_replan_paths()
@@ -872,6 +875,12 @@ func recipe_unlocked(id: String) -> bool:
 	return true
 
 func _begin_tick() -> void:
+	if not frontier.expeditions.is_empty(): Field.begin(self)
+	# Both movement backends maintain the odometer. Capture before movement
+	# so arrivals also earn the fraction of the minute spent driving.
+	_driver_metres.clear()
+	for cart in frontier.carts:
+		if cart.driver>=0: _driver_metres[cart.id]=cart.get("distance_driven",0.0)
 	if _profile!=null: _profile.mark(&"deposit_retirement")
 	if retire_deposits(): rebuild_navigation()
 	if _profile!=null: _profile.mark(&"research")
@@ -1335,6 +1344,7 @@ func _tick() -> void:
 	_update_foot_traffic()
 	_lookup.begin_services()
 	practice_jobs.clear()
+	if not frontier.expeditions.is_empty(): Field.tick(self)
 	frontier.tick(self)
 	if _profile!=null: _profile.mark(&"arrivals_and_work")
 	if _core!=null: Decisions.arrivals(self)
@@ -1380,6 +1390,13 @@ func _tick() -> void:
 	combat.watch_tick(self,Definitions.TICK)
 	_lookup.crews_ready=false
 	if _profile!=null: _profile.mark(&"skills")
+	for cart in frontier.carts:
+		if cart.driver<0 or not _driver_metres.has(cart.id): continue
+		var distance:float=cart.get("distance_driven",0.0)-_driver_metres[cart.id]
+		if distance<=0: continue
+		var driver:=get_settler(int(cart.driver))
+		if driver!=null and driver.driving:
+			Skills.record(self,driver,"logistics",minf(Definitions.TICK,distance/driver.walking_speed()))
 	if _core!=null and not practice_jobs.is_empty(): _core.practice(self,Skills)
 	else: Skills.finish_tick(self)
 	if int(elapsed)%int(Definitions.DAY_SECONDS)==0: Skills.midnight(self)
@@ -1644,6 +1661,7 @@ func _add_product(entry:Dictionary,amount:float,committed:float) -> void:
 	else: Inventory.add(stock,entry.good,amount,entry.grade)
 
 func _deliver_product(b:BuildingData,entry:Dictionary,amount:float,committed:float=-1.0) -> void:
+	Skills.Manuals.manufactured(self,entry.good,entry.grade,amount)
 	record_product(entry.good,amount,entry.grade)
 	match entry.good:
 		"steam","hot_water","molten_hematite": Inventory.add(b.inventory_buffers,entry.good,amount,entry.grade)
@@ -1937,6 +1955,7 @@ static func load_from(path: String) -> WorldState:
 			if shelter != null: state.command_move(s, shelter.entrance_tile(), false)
 	for enemy in state.combat.enemies: state.next_id=maxi(state.next_id,enemy.id+1)
 	state.combat.ensure_caches(state)
+	Skills.Manuals.restore(state)
 	Access.enforce_beds(state)
 	DebugLog.write("INFO", "load_completed", {"path": path}, state.elapsed)
 	return state

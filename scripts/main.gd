@@ -38,6 +38,22 @@ func _sync_snapshot() -> void:
 	if is_instance_valid(view):
 		if view.state!=null and Station.claimed(state.frontier.station) and not Station.claimed(view.state.frontier.station):
 			message(Station.claim_label()+" · Permanent construction unlocked")
+		if view.state!=null and is_instance_valid(notice):
+			for key in state.frontier.expeditions:
+				var trip:Dictionary=state.frontier.expeditions[key]
+				if trip.arrived and not view.state.frontier.expeditions.get(key,{}).get("arrived",false):
+					message("Expedition reached the Southwest · Open Regions to talk to a refugee")
+					break
+			var books=preload("res://scripts/workshop_manuals.gd")
+			if books.shared(state) and not books.shared(view.state):
+				message("Manual sharing unlocked · all workshops now share their libraries")
+			elif books.library(state)!=books.library(view.state) and books.library(state).size()>0:
+				for domain in books.library(state):
+					var entry:Dictionary=books.library(state)[domain]
+					var old:Dictionary=books.library(view.state).get(domain,{})
+					if books.count(entry)>books.count(old):
+						message("Training manuals recovered · check the ruin for volumes or a workshop for sets")
+						break
 		view.state=state
 	if is_instance_valid(research_panel): research_panel.model=state.research
 	if is_instance_valid(goods_graph): goods_graph.model=state
@@ -524,6 +540,7 @@ func _select(kind: String, id: int) -> void:
 			panel.name="Substation"
 			inspector.add_child(panel)
 			panel.build(self)
+			preload("res://scripts/expedition_panel.gd").new().build(self,Station.REGION_ID)
 		"cart", "ruin", "excavation":
 			if kind=="ruin" and id==Station.LORRY_ID:
 				view.frontier_view.station.select_lorry(view)
@@ -1267,7 +1284,7 @@ func _clear_inspector() -> void:
 
 func _show_overview() -> void:
 	_clear_inspector()
-	_hint(inspector, "Select a settler, building or deposit to inspect it. Open Build (B) to make camp.")
+	_hint(inspector, "Select a settler, building or deposit to inspect it. Open Build (B) to make camp. Open Regions to send an expedition to the Southwest.")
 
 func _name_field(value: String, callback: Callable) -> void:
 	var edit = LineEdit.new()
@@ -1324,6 +1341,11 @@ func _show_settler(s) -> void:
 		settler_facts[id] = _fact(facts, "resources" if id == "carry" else id)
 	live_details = _label(inspector, "", 13, MUTED)
 	preload("res://scripts/defence_panel.gd").person(self,s)
+	var dispute:=_button(inspector,"Negotiate",func():
+		var reply:=_command("settle_dispute",{"settler":s.id})
+		message(reply.message)
+		_refresh_live_details())
+	dispute.name="SettlementTalk"
 	skills_label=_paragraph(inspector,"",GOLD)
 	for component in ["food","water","sleep"]:
 		var meter=_slider(component.capitalize(),s.health_components[component],0,1,func(_v: float) -> void: pass)
@@ -1426,6 +1448,8 @@ func _show_building(b) -> void:
 	building_facts.size.text = "%d×%d" % [b.footprint().x, b.footprint().y]
 	building_facts.size.tooltip_text = "Footprint · %d × %d tiles (1 tile = 2 m)" % [b.footprint().x, b.footprint().y]
 	if not b.under_construction: _recipe_controls(b)
+	if not b.under_construction and b.kind in preload("res://scripts/workshop_manuals.gd").SHOPS:
+		preload("res://scripts/manuals_panel.gd").new().build(self,b)
 	_hint(inspector, d.description)
 	_goods_line("Construction", preload("res://scripts/construction.gd").cost(b.kind))
 	var equipment:=preload("res://scripts/construction.gd").installation_text(b.kind)
@@ -1440,7 +1464,7 @@ func _show_building(b) -> void:
 	if not skill_recipe.knowledge_domain.is_empty() and not state.Industry.is_module(b):
 		var skill := _fact(facts, "skill")
 		skill.text = skill_recipe.knowledge_domain.capitalize()
-		skill.tooltip_text = "Skill · each level works 10% faster"
+		skill.tooltip_text = "Productivity · L1 110% · L2 120% · L3 130% · L4 160% · L5 200%"
 		for need in skill_recipe.labour:
 			if need.min_skill>0: _paragraph(inspector,"Required: %s level %d"%[need.domain.capitalize(),need.min_skill],GOLD)
 	live_details = _label(inspector, "", 13, MUTED)
@@ -1620,6 +1644,7 @@ func _refresh_live_details() -> void:
 		for enemy in state.enemies:
 			if enemy.id==selected_id:
 				found=true
+				preload("res://scripts/defence_panel.gd").refresh_talk(self,enemy)
 				if is_instance_valid(live_details): live_details.text="%s\nCombat HP %.1f / 100\nUnarmed · 1 damage · 1 attack/min"%[enemy.display_name,enemy.combat.hp]
 				view.selection.position=enemy.position
 		if not found:
@@ -1629,6 +1654,7 @@ func _refresh_live_details() -> void:
 	preload("res://scripts/frontier_panel.gd").update_dig_grid(self)
 	if selected_kind=="substation":
 		inspector.get_node("Substation").refresh()
+		inspector.get_node("Expedition").refresh()
 		return
 	if selected_kind in ["cart","ruin","excavation"]:
 		preload("res://scripts/frontier_panel.gd").refresh(self,selected_kind,selected_id)
@@ -1639,8 +1665,18 @@ func _refresh_live_details() -> void:
 		if s == null:
 			selected_kind=""; view.selection.visible=false; _clear_inspector(); _label(inspector,"This settler has died.",16)
 			return
+		var talk:=inspector.get_node_or_null("SettlementTalk") as Button
+		if talk!=null:
+			var field=preload("res://scripts/field_expeditions.gd")
+			var issue:String=field.dispute(state,s)
+			talk.visible=not issue.is_empty()
+			if talk.visible:
+				var envoy=field.speaker_for(state,s.position,s.id)
+				talk.disabled=envoy==null
+				talk.text="Settle strike" if issue=="strike" else "Negotiate with breakaways"
+				talk.tooltip_text="Bring another negotiator within 10 m." if envoy==null else "Negotiator · "+envoy.display_name
 		if is_instance_valid(skills_label):
-			skills_label.text=preload("res://scripts/skill_progression.gd").describe(s)
+			skills_label.text=preload("res://scripts/skill_progression.gd").describe(s,state)
 		live_details.text = s.activity + (" · STARVING" if s.starving else "")
 		_refresh_settler_facts(s)
 		for pair in [[happy_slider, s.happiness], [health_slider, s.health]]:
@@ -1672,6 +1708,7 @@ func _refresh_live_details() -> void:
 	elif selected_kind == "building":
 		var b = state.get_building(selected_id)
 		if is_instance_valid(recipe_row): recipe_row.refresh(state,b)
+		if inspector.has_node("WorkshopManuals"): inspector.get_node("WorkshopManuals").refresh(state,b)
 		if inspector.get_meta("construction",false)!=b.under_construction:
 			_show_building.call_deferred(b); return
 		var count=state.staff_counts(b)

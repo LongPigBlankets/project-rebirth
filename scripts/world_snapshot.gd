@@ -115,7 +115,7 @@ func _init(world:WorldState=null,nav=null,prior:WorldSnapshot=null,edited:Varian
 	var t0:=Time.get_ticks_usec() if trace else 0
 	_query=WorldState.new(false,true)
 	for name in Record.properties(world):
-		if name in ["combat","support","industry","navigation","movement_index","movement_index_active","bridge_tiles","settlers","buildings","frontier","research","goods_history","practice_jobs","hour_wear","hour_cells","worn_cells","trip_lengths","river_banks"]: continue
+		if name in ["combat","support","industry","navigation","movement_index","movement_index_active","bridge_tiles","settlers","buildings","frontier","research","goods_history","practice_jobs","_driver_metres","hour_wear","hour_cells","worn_cells","trip_lengths","river_banks"]: continue
 		var old:Variant=prior._query.get(name) if prior!=null else null
 		if name=="foot_traffic" and prior!=null and world.foot_traffic_revision==prior.foot_traffic_revision:
 			_query.foot_traffic=old
@@ -228,7 +228,7 @@ func _init(world:WorldState=null,nav=null,prior:WorldSnapshot=null,edited:Varian
 	# No model may retain a live branch while the batch is being sealed.
 	for bridge in bridges: _query.buildings.append(bridge._model())
 	_query._lookup.index_sites(_query)
-	for name in ["stock","production_state","resources","ground_goods","caches","events","cells","water_tiles","water_surface","fixed_bridges","terrain_revision","elapsed","depot","pending_seconds","tick_remainder","foot_traffic","foot_traffic_revision","enclosures","enclosure_revision","terrain_heights"]:
+	for name in ["stock","production_state","cache_seed","resources","ground_goods","caches","events","cells","water_tiles","water_surface","fixed_bridges","terrain_revision","elapsed","depot","pending_seconds","tick_remainder","foot_traffic","foot_traffic_revision","enclosures","enclosure_revision","terrain_heights"]:
 		_fields[name]=_query.get(name)
 	for enemy in world.combat.enemies:
 		_enemies[enemy.id]=Record.person(enemy,prior._enemies.get(enemy.id) if prior!=null else null)

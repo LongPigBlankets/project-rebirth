@@ -399,7 +399,7 @@ func cached_production() -> void:
 			s.job="Work"
 			s.workplace_id=kiln.id
 			s.position=Definitions.tile_center(kiln.work_tiles()[i])
-	for step in 17:
+	for step in 21:
 		for w in [a,b]:
 			var site:BuildingData=w.buildings[0]
 			var s:SettlerData=w.settlers[0]
@@ -419,6 +419,9 @@ func cached_production() -> void:
 				14: site.current_recipe="unknown"
 				15: site.current_recipe="kiln"; s.workplace_id=-1
 				16: site.progress=Definitions.cached_recipe("kiln").duration-1
+				17,18,19,20:
+					s.workplace_id=site.id
+					s.skills[Definitions.cached_recipe("kiln").knowledge_domain]=step-15
 			w.elapsed+=60
 			for worker in w.settlers: worker.working=false
 			w._lookup.index_crews(w.settlers)
