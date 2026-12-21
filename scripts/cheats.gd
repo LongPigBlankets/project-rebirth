@@ -232,7 +232,7 @@ static func mill_site(world) -> Vector2i:
 	return NO_SITE
 
 static func _clear_site(world,area: Rect2i,blocked: Dictionary) -> bool:
-	if not world.navigation.region.encloses(area) or area.intersects(Enclosures.ANNEX) or area.has_point(world.depot): return false
+	if not world.navigation.bounds().encloses(area) or area.has_point(world.depot): return false
 	if area.intersects(Enclosures.Frontier.PATCH_TILES) or Enclosures.Frontier.overlaps_ruin(area,world.frontier.omitted_houses): return false
 	for bridge in world.fixed_bridges:
 		if area.intersects(bridge.rect): return false

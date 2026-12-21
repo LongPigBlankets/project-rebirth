@@ -167,8 +167,10 @@ static func error(world, kind: String, r: Rect2i, ignore_id: int=-1, scenario: b
 	var most:=int(k.get("max_side",24))
 	if r.size.x<least or r.size.y<least: return "Drag at least %d × %d tiles."%[least,least]
 	if r.size.x>most or r.size.y>most: return "A hall is at most %d tiles a side."%most
-	if not world.navigation.region.encloses(r.grow(1)): return "Keep the hall inside the map."
-	if r.grow(1).intersects(ANNEX) or r.grow(1).intersects(Definitions.SOUTHEAST_GAP): return "Keep the hall out of the western annex."
+	if not world.navigation.bounds().encloses(r.grow(1)): return "Keep the hall inside the map."
+	for z in range(r.position.y-1,r.end.y+1):
+		for x in range(r.position.x-1,r.end.x+1):
+			if not Definitions.Extent.usable(Vector2i(x,z)) or world.navigation.apron.has(Vector2i(x,z)): return "Keep the hall clear of the coast, rivers and mountains."
 	var region_error:=Frontier.Station.placement_error(world.frontier.station,"hall",r)
 	if not region_error.is_empty(): return region_error
 	if r.has_point(world.depot): return "The communal stockpile must remain accessible."

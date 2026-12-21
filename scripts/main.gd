@@ -397,6 +397,9 @@ func _unhandled_input(event: InputEvent) -> void:
 				if not build_kind.is_empty(): build_rotation = (build_rotation + 1) % 4
 			KEY_SPACE: _toggle_pause()
 			KEY_F: _focus_selected()
+			KEY_HOME: camera_controller.survey(Vector2(100,99),0.3,0.85,90)
+			KEY_C: camera_controller.survey(Vector2(Definitions.Extent.shore(0)+2,0),0.69,0.16,86)
+			KEY_M: camera_controller.survey(Vector2(4860,120),-1.08,0.15,540)
 			KEY_H: _set_roofs(not roofs_shown)
 			KEY_F5: _save()
 			KEY_F9: _load()
@@ -408,7 +411,7 @@ func _context_order(screen: Vector2, force_move: bool = false) -> void:
 	var s = _selected_settler()
 	var target: Dictionary = {}
 	var origin = camera.project_ray_origin(screen)
-	var query = PhysicsRayQueryParameters3D.create(origin, origin + camera.project_ray_normal(screen) * 700)
+	var query = PhysicsRayQueryParameters3D.create(origin, origin + camera.project_ray_normal(screen) * camera.far)
 	var hit = get_world_3d().direct_space_state.intersect_ray(query)
 	if not force_move and not hit.is_empty():
 		var collider: Object = hit.collider
@@ -509,7 +512,7 @@ func _context_order(screen: Vector2, force_move: bool = false) -> void:
 
 func _pick(screen: Vector2) -> void:
 	var origin = camera.project_ray_origin(screen)
-	var query = PhysicsRayQueryParameters3D.create(origin, origin + camera.project_ray_normal(screen) * 700)
+	var query = PhysicsRayQueryParameters3D.create(origin, origin + camera.project_ray_normal(screen) * camera.far)
 	var hit = get_world_3d().direct_space_state.intersect_ray(query)
 	if hit.is_empty():
 		selected_kind = ""
@@ -1110,7 +1113,7 @@ func _create_ui() -> void:
 	bottom_style.content_margin_top=6
 	bottom_style.content_margin_bottom=6
 	bottom_panel.add_theme_stylebox_override("panel",bottom_style)
-	bottom_panel.tooltip_text="Two-finger pan · pinch zoom · Shift + two fingers orbit/tilt · right-click or Command-click assign/move · WASD pan · F focus · Space pause · F11 fullscreen"
+	bottom_panel.tooltip_text="C coast · M mountains · Home settlement · Shift + WASD fast pan · pinch zoom · Shift + two fingers orbit/tilt · right-click or Command-click assign/move · WASD pan · F focus · Space pause · F11 fullscreen"
 	ui.add_child(bottom_panel)
 	var actions:=HBoxContainer.new()
 	actions.add_theme_constant_override("separation",6)

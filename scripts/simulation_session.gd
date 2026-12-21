@@ -29,6 +29,10 @@ func publish() -> void:
 	if _navigation==null or _nav_revision!=_world.navigation_revision:
 		_navigation=_world.TerrainNavigation.new()
 		_navigation.region=_world.navigation.region
+		_navigation.expanded=_world.navigation.expanded
+		_navigation.exterior_sites=_world.navigation.exterior_sites
+		_navigation.exterior=_world.navigation.exterior.duplicate()
+		_navigation.apron=_world.navigation.apron.duplicate()
 		_navigation.cell_size=_world.navigation.cell_size
 		_navigation.update()
 		_navigation.diagonal_mode=AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES

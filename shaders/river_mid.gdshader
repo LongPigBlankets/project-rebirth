@@ -90,15 +90,12 @@ float fbm(vec2 p) {
 	return v;
 }
 
-vec3 sky_color(vec3 dir, float t) {
-	// Matches ProceduralSkyMaterial's gradient (sky_curve 0.15), plus soft fair-weather
-	// clouds that exist only in reflections: the strategy camera never sees the sky.
+vec3 sky_color(vec3 dir, vec3 at) {
 	float c = asin(clamp(dir.y, 0.0, 1.0)) / 1.5707963;
 	vec3 sky = mix(sky_horizon, sky_zenith, clamp(1.0 - pow(1.0 - c, 1.0 / 0.15), 0.0, 1.0)) * sky_energy;
-	if (cloud_amount > 0.0 && dir.y > 0.03) {
-		vec2 plane = dir.xz / dir.y * 0.0022 + vec2(t * 0.0021, t * 0.0009);
-		float cover = fbm(plane * 3.0);
-		float cloud = smoothstep(0.62 - cloud_amount * 0.22, 0.86, cover) * smoothstep(0.03, 0.3, dir.y);
+	if (cloud_layer.z < 0.999 && dir.y > 0.03) {
+		vec2 plane = at.xz + dir.xz * (cloud_layer.x - at.y) / dir.y;
+		float cloud = cloud_cover(plane,0.08) * smoothstep(0.03,0.3,dir.y);
 		vec3 lit = mix(sky_horizon * 1.12, vec3(dot(sky_horizon, vec3(0.3333))) * 1.18, 0.5) * sky_energy;
 		sky = mix(sky, lit, cloud * 0.8);
 	}
@@ -288,7 +285,7 @@ void fragment() {
 	// screen-space hits on banks, trees and buildings where the trace finds them.
 	vec3 v = normalize(CAMERA_POSITION_WORLD - world);
 	float fresnel = 0.02 + 0.98 * pow(1.0 - clamp(dot(n, v), 0.0, 1.0), 5.0);
-	vec3 reflected = sky_color(reflect(-v, n), t) * reflection_boost;
+	vec3 reflected = sky_color(reflect(-v, n), world) * reflection_boost;
 
 	// Skylight on the water body and foam, from the same sky the reflections use, so
 	// both renderers light them alike (scene ambient is excluded above).

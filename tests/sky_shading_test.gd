@@ -34,7 +34,8 @@ func run() -> void:
 
 func canopy_checks() -> void:
 	var map:=CanopyMap.new()
-	check(is_equal_approx(map.open_at(50.5,40.5),1.0) and is_equal_approx(map.image.get_pixel(150,90).r,1.0),"A map without crowns leaves the sky open")
+	var texel:=Vector2i(Vector2(50.5,40.5)-CanopyMap.ORIGIN)
+	check(is_equal_approx(map.open_at(50.5,40.5),1.0) and is_equal_approx(map.image.get_pixelv(texel).r,1.0),"A map without crowns leaves the sky open")
 	# Real crowns from the tree factory: a broadleaf and a conifer.
 	var oak:=TreeFactory.create(4,Trees.OAK)
 	var fir:=TreeFactory.create(9,Trees.FIR)
@@ -53,7 +54,7 @@ func canopy_checks() -> void:
 	check(CanopyMap.crown_of(bare).is_empty(),"A node that is no tree has no crown")
 	bare.free()
 	var area:=map.set_crown("oak",a,true)
-	check(area.has_area() and area.has_point(Vector2i(150,90)),"Adding a crown reports the texels it touched")
+	check(area.has_area() and area.has_point(texel),"Adding a crown reports the texels it touched")
 	check(not map.set_crown("oak",a,true).has_area(),"Adding a crown twice changes nothing")
 	var centre:=map.open_at(50.5,40.5)
 	check(absf(centre-open_under(a))<1e-4,"Under an oak the open sky is the view factor's (%.3f, expected %.3f)"%[centre,open_under(a)])
@@ -62,7 +63,7 @@ func canopy_checks() -> void:
 	check(one_out>centre and one_out<1.0,"A radius out, the crown hides less (%.2f)"%one_out)
 	check(is_equal_approx(map.open_at(50.5+a[1]*(CanopyMap.REACH+1.0),40.5),1.0),"Past the crown's reach the sky is open")
 	map.refresh(area)
-	check(absf(map.image.get_pixel(150,90).r-centre)<=1.0/255.0+1e-4,"Refreshing writes the open sky into the texture")
+	check(absf(map.image.get_pixelv(texel).r-centre)<=1.0/255.0+1e-4,"Refreshing writes the open sky into the texture")
 	# Overlapping crowns hide the sky independently; either comes away again exactly.
 	var alone:=map.open_at(52.5,40.5)
 	map.set_crown("fir",b,true)

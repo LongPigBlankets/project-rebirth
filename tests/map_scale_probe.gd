@@ -25,7 +25,7 @@ func run() -> void:
 		var ray: Vector3 = rig.camera.project_ray_normal(top_center)
 		print("Camera tilt %.2f rad, top-centre elevation %.3f degrees" % [tilt, rad_to_deg(asin(ray.y))])
 	rig.free()
-	var region := Definitions.map_region()
+	var region := Definitions.valley_region()
 	var on_map := region.get_area() - Definitions.NORTHWEST_GAP.get_area() - Definitions.SOUTHEAST_GAP.get_area()
 	print("Map bounds %s, %d on-map tiles, %.0f proposed gross tiles" % [
 		region, on_map, WIDTH * LENGTH / pow(Definitions.TILE_SIZE, 2)])

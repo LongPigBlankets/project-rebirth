@@ -1,6 +1,7 @@
 extends SceneTree
 ## Headless, seed-42 full-day replay. Run from the game root with
 ## godot --headless --script tests/benchmark_day.gd -- 1
+## Use -- 5 24 --expanded-map to exercise the expanded world with the valley workload.
 ## Repeat with 5 and compare HOUR digests. Setup and hashing are untimed.
 ## Run --profile-stalls, --profile-work and --verify-publication separately.
 
@@ -570,7 +571,7 @@ func make_population(size:int):
 	w = WorldState.new(false)
 	w.elapsed = 12*3600
 	nav = TimedNav.new()
-	nav.region = Definitions.map_region()
+	nav.region = Definitions.valley_region()
 	nav.cell_size = Vector2.ONE*Definitions.TILE_SIZE
 	nav.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	nav.update()
@@ -608,7 +609,7 @@ func make_population(size:int):
 			s.workplace_id = work[0]
 			s.work_tile = tile
 			s.working = true
-		if not w.walkable(tile) or used.has(tile) or not Definitions.on_map(tile):
+		if not w.walkable(tile) or used.has(tile) or not Definitions.in_valley(tile):
 			push_error("Bad fixture tile %s" % tile)
 			valid = false
 		used[tile] = true
@@ -652,7 +653,8 @@ func fixture(size:int):
 	seed(42)
 	w=WorldState.new()
 	nav=TimedNav.new()
-	nav.region=Definitions.map_region()
+	nav.region=Definitions.valley_region()
+	nav.expanded=OS.get_cmdline_user_args().has("--expanded-map")
 	nav.cell_size=Vector2.ONE*Definitions.TILE_SIZE
 	nav.diagonal_mode=AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	nav.update()
@@ -669,6 +671,8 @@ func fixture(size:int):
 		w.next_id+=1
 		for tile in bridge.work_tiles(): banned[tile]=true
 	for tile in w.bridge_tiles: banned[tile]=true
+	# Anchor initial placements to the historical footprint even when travel
+	# can leave it. A change to an outer river should not move the whole fleet.
 	var region:=nav.region
 	var movers:=0
 	for y in range(region.position.y+1,region.end.y-1,2):
@@ -677,7 +681,7 @@ func fixture(size:int):
 			var free:=true
 			for d in range(7):
 				var p:=tile+Vector2i.RIGHT*d
-				if not w.walkable(p) or banned.has(p) or (d>0 and not w.terrain_edge_allowed(p-Vector2i.RIGHT,p)):
+				if not Definitions.in_valley(p) or not w.walkable(p) or banned.has(p) or (d>0 and not w.terrain_edge_allowed(p-Vector2i.RIGHT,p)):
 					free=false
 					break
 			if not free: continue
@@ -704,7 +708,7 @@ func fixture(size:int):
 			for py in range(area.position.y,area.end.y):
 				for px in range(area.position.x,area.end.x):
 					var p:=Vector2i(px,py)
-					if not w.walkable(p) or banned.has(p):
+					if not Definitions.in_valley(p) or not w.walkable(p) or banned.has(p):
 						free=false
 						break
 				if not free: break

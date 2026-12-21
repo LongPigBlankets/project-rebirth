@@ -99,7 +99,7 @@ static func placement_error(world,b,ignore_id: int) -> String:
 	if b.kind=="furnace" or b.kind=="pump" or b.kind in Definitions.GARDENS: needed.append_array(b.entry_tiles())
 	if b.kind=="cooling": needed.append(outlet(b,"steel"))
 	for tile in needed:
-		if not Definitions.on_map(tile) or world.water_tiles.has(tile): return "Keep worker access and the steel outlet clear."
+		if not Definitions.Extent.usable(tile) or world.navigation.apron.has(tile) or world.water_tiles.has(tile): return "Keep worker access and the steel outlet clear."
 		for r in world.resources:
 			if r.cell==tile and r.quantity>=1: return "Clear resources from module access."
 		for other in world.buildings:
@@ -120,7 +120,7 @@ static func placement_error(world,b,ignore_id: int) -> String:
 	for module in modules:
 		var free:=0
 		for tile in module.work_tiles():
-			if not Definitions.on_map(tile) or world.water_tiles.has(tile): continue
+			if not Definitions.Extent.usable(tile) or world.navigation.apron.has(tile) or world.water_tiles.has(tile): continue
 			var blocked:=false
 			for other in world.buildings+[b]:
 				if other!=b and other.id==ignore_id: continue

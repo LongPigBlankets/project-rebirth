@@ -1,5 +1,7 @@
 # Project Rebirth
 
+Explore the [10 × 20 km world](docs/expanded-world.md) with **C** for the western coast, **M** for the mountain edge and **Home** for camp. The sea and clouds follow the game clock. Use the Pristine look on Forward+ for the volumetric sky.
+
 The current art palette uses option 3's dark pine ground and grass, with original
 light-to-dark green trees and reduced distance haze. Rivers now have narrow,
 steeper earth banks instead of broad gravel beaches. See [river banks](docs/river-banks.md)
@@ -116,7 +118,8 @@ The game selects the extension automatically when available. See the
 
 | Action | Control |
 | --- | --- |
-| Pan | WASD or arrow keys |
+| Pan | WASD or arrow keys, hold Shift for fast travel |
+| Coast, mountains, camp | C, M, Home |
 | Orbit | Q / E |
 | Orbit and tilt | Middle-mouse drag |
 | Zoom | Mouse wheel |

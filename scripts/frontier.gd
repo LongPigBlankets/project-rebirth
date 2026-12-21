@@ -534,6 +534,6 @@ func restore(value: Variant) -> void:
 		if not Definitions.on_map(Definitions.world_tile(Vector3(x,0,z))):
 			var bounds:=Definitions.map_region()
 			x=clampf(x,bounds.position.x*2+1,bounds.end.x*2-1)
-			z=clampf(z,101 if x<0 else bounds.position.y*2+1,bounds.end.y*2-1 if x<0 else 199)
+			z=clampf(z,bounds.position.y*2+1,bounds.end.y*2-1)
 		carts.append({"id":id,"vehicle_kind":vehicle_kind,"broken":entry.get("broken")==true,"driver":int(DataSchema.number(entry.get("driver"),-1)),"position":[x,0,z],"site":[site.x,site.y],"mode":mode,"auto_haul":entry.get("auto_haul")==true,"body_good":str(entry.get("body_good","")),"cargo":cargo,"fuel_metres":clampf(DataSchema.number(entry.get("fuel_metres")),0,1000),"distance_driven":maxf(0,DataSchema.number(entry.get("distance_driven")))})
 	revision+=1

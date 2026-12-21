@@ -114,12 +114,10 @@ impl Map<'_> {
         self.graph.id(x, z)
     }
     fn walk(&self, p: V) -> bool {
-        self.tile(p).is_some_and(|i| self.graph.solid[i] == 0)
+        self.graph.walk_cell(p.tile())
     }
     fn edge(&self, a: V, b: V) -> bool {
-        self.tile(a)
-            .zip(self.tile(b))
-            .is_some_and(|(i, j)| self.graph.edge(i, j))
+        self.graph.walk_edge(a.tile(), b.tile())
     }
     fn deck(&self, p: V) -> Option<usize> {
         self.decks.get(&self.tile(p)?).copied()
@@ -168,7 +166,21 @@ impl Map<'_> {
         blocked: Vec<Cell>,
     ) -> (Status, Vec<V>) {
         let Some((a, b)) = self.tile(start).zip(self.tile(goal)) else {
-            return (Status::Invalid, vec![]);
+            let path = self.graph.long_route(start.tile(), goal.tile(), &blocked);
+            if path.len() < 2 {
+                return (Status::Invalid, vec![]);
+            }
+            let mut points: Vec<V> = path
+                .into_iter()
+                .map(|(x, z)| V((2 * x + 1) as f32, (2 * z + 1) as f32))
+                .collect();
+            if self.segment(start, points[1]) {
+                points.remove(0);
+            }
+            if motor {
+                self.align(&mut points, start, &routes.streets);
+            }
+            return (Status::Search, points);
         };
         let cells = blocked
             .into_iter()
@@ -291,11 +303,7 @@ impl Map<'_> {
         let z = p.1.floor();
         let u = (p.0 - x) as f64;
         let v = (p.1 - z) as f64;
-        let h = |i, j| {
-            self.graph
-                .id(x as i32 + i, z as i32 + j)
-                .map_or(0., |k| self.graph.heights[k] as f64)
-        };
+        let h = |i, j| self.graph.level((x as i32 + i, z as i32 + j));
         let lo = h(0, 0) + (h(1, 0) - h(0, 0)) * u;
         let hi = h(0, 1) + (h(1, 1) - h(0, 1)) * u;
         lo + (hi - lo) * v
@@ -622,7 +630,9 @@ impl<'a> Frame<'a> {
         for &b in &s.path[s.head..] {
             let (x, z) = at.tile();
             let (u, v) = b.tile();
-            if self.map.deck(at).is_some()
+            if self.map.tile(at).is_none()
+                || self.map.tile(b).is_none()
+                || self.map.deck(at).is_some()
                 || self.map.deck(b).is_some()
                 || !self.map.walk(b)
                 || !self.map.edge(at, b)

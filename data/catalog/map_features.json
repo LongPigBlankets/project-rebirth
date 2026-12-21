@@ -1,5 +1,6 @@
 {
-  "bounds_tiles": [
+  "bounds_tiles": [-2500, -5000, 5000, 10000],
+  "valley_bounds_tiles": [
     -130,
     -75,
     255,

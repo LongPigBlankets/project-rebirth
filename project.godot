@@ -45,6 +45,10 @@ cloud_offset={
 "type": "vec2",
 "value": Vector2(0, 0)
 }
+cloud_eye={
+"type": "vec3",
+"value": Vector3(100, 0, 100)
+}
 cloud_sun={
 "type": "vec3",
 "value": Vector3(0, 1, 0)

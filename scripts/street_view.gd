@@ -234,7 +234,7 @@ func _furnish(model) -> void:
 	crosswise=Vector3.BACK
 	for t in paving:
 		var rect:=Rect2i(t,Vector2i.ONE)
-		if t in blocked or t in model.water_tiles or not Definitions.on_map(t) or Plan.overlaps(rect): continue
+		if t in blocked or t in model.water_tiles or not Definitions.in_valley(t) or Plan.overlaps(rect): continue
 		sidewalks.append(rect)
 		var u:float=t.x*2.
 		var v:float=t.y*2.

@@ -4,6 +4,7 @@ mod economy;
 mod factory;
 mod movement;
 mod navigation;
+mod outskirts;
 mod publication;
 mod roster;
 mod routing;
@@ -53,6 +54,61 @@ impl RebirthNavigation {
         self.cache = Routes::new(&g, streets.as_slice());
         self.terrain = Some(Arc::new(g));
         true
+    }
+
+    #[func]
+    fn set_outskirts(
+        &mut self,
+        phases: PackedVector3Array,
+        blocked: PackedInt32Array,
+        changes: PackedFloat64Array,
+        walls: PackedInt32Array,
+    ) -> bool {
+        let Some(map) = self.terrain.as_mut().and_then(Arc::get_mut) else {
+            return false;
+        };
+        if phases.len() != 3 {
+            return false;
+        }
+        let mut o = outskirts::Outside::default();
+        for (dst, src) in o.phases.iter_mut().zip(phases.as_slice()) {
+            *dst = [src.x as f64, src.y as f64, src.z as f64];
+        }
+        for &[x, z] in blocked.as_slice().as_chunks::<2>().0 {
+            o.occupied.insert((x, z));
+        }
+        for &[x, z, h] in changes.as_slice().as_chunks::<3>().0 {
+            o.edits.insert((x as i32, z as i32), h);
+        }
+        for &[x, z, u, v] in walls.as_slice().as_chunks::<4>().0 {
+            let p = (x, z);
+            let q = (u, v);
+            o.walls.insert((p.min(q), p.max(q)));
+        }
+        map.outside = Some(o);
+        true
+    }
+
+    #[func]
+    fn world_path(
+        &self,
+        start: Vector2i,
+        end: Vector2i,
+        blocked: PackedInt32Array,
+    ) -> PackedInt32Array {
+        let Some(map) = &self.terrain else {
+            return PackedInt32Array::new();
+        };
+        let avoid: Vec<_> = blocked
+            .as_slice()
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .map(|&[x, z]| (x, z))
+            .collect();
+        let path = map.long_route((start.x, start.y), (end.x, end.y), &avoid);
+        let cells: Vec<i32> = path.into_iter().flat_map(|(x, z)| [x, z]).collect();
+        PackedInt32Array::from(cells.as_slice())
     }
 
     #[func]

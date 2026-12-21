@@ -302,9 +302,10 @@ func update_lighting(speed: float) -> void:
 	rain_view.amount=lighting.rain_shown()
 	rain_view.light=daylight
 	_apply_look_response()
+	var terrain=map_layer.get_node_or_null("Terrain") if map_layer!=null else null
+	if terrain!=null and terrain.horizon!=null: terrain.horizon.sync(state.elapsed)
 	if lighting.revision!=water_lighting_revision:
 		water_lighting_revision=lighting.revision
-		var terrain=map_layer.get_node_or_null("Terrain") if map_layer!=null else null
 		if terrain!=null and WaterLook.follows_sky(terrain.water_material):
 			WaterLook.sync_lighting(terrain.water_material,lighting)
 			WaterLook.sync_mist(terrain,lighting)
@@ -815,6 +816,7 @@ func show_preview(kind: String, tile: Vector2i, rotation: int, valid: bool) -> v
 func set_trees_shown(shown: bool) -> void:
 	if shown==trees_shown: return
 	trees_shown=shown
+	map_layer.get_node("Terrain").horizon.scenery.set_trees_shown(shown)
 	var changed:=Rect2i()
 	for r in state.resources:
 		if r.good!="wood" or not resource_nodes.has(r.id): continue

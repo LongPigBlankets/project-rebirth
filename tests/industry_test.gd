@@ -145,7 +145,7 @@ func _test_grades_and_cache() -> void:
 	w.save_to("/private/tmp/rebirth-industry-grades.json"); var restored:=WorldState.load_from("/private/tmp/rebirth-industry-grades.json")
 	expect(restored.settlers[0].tool_grade==3 and Inventory.quantity(restored.stock,"tool",3,3)==1,"Equipped and stored grades survive save/load")
 	w=WorldState.new(); w.create_map(); w.needs_enabled=false
-	expect(Definitions.on_map(Vector2i(124,-25)) and not Definitions.on_map(Vector2i(125,-25)),"Map extends fifty metres north and east")
+	expect(Definitions.in_valley(Vector2i(124,-25)) and not Definitions.in_valley(Vector2i(125,-25)) and Definitions.on_map(Vector2i(125,-25)),"Land continues past the original valley")
 	var cache: Dictionary={}
 	for c in w.caches:
 		if c.id=="northeast_weapons": cache=c
