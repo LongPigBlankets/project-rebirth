@@ -30,7 +30,7 @@ static func port_matches(world,b) -> Dictionary:
 				if ports_match(p,q): result[p.id]={"building":other.id,"port":q}
 	return result
 static func workers(world,b) -> Array:
-	return world.settlers.filter(func(s): return s.job=="Work" and s.workplace_id==b.id and s.need_task.is_empty() and not s.eating and not s.combat.engaged and world.at_building(s,b))
+	return world.workplace_candidates(b.id).filter(func(s): return s.job=="Work" and s.workplace_id==b.id and s.need_task.is_empty() and not s.eating and not s.combat.engaged and world.at_building(s,b))
 static func staffed(world,b) -> bool:
 	return b!=null and world.usable_building(b) and b.mode=="production" and (workers(world,b).size()>=1 or (b.kind=="rudimentary_ventilation" and engine_installed(b)))
 static func input_pool(world,b) -> Dictionary:
@@ -256,13 +256,14 @@ func tick(world) -> void:
 		if b.kind!="furnace" or not world.usable_building(b): continue
 		var vent=connected(world,b,"air","rudimentary_ventilation")
 		b.stats.ventilation_airflow=DataSchema.number(vent.stats.get("airflow")) if vent!=null else 0.0
-	for b in world.prioritized_buildings():
+	var ordered: Array=world.prioritized_buildings()
+	for b in ordered:
 		if b.kind in ["heat_source","carbon_feeder"] and world.usable_building(b) and b.mode=="production": supply(world,b)
-	for b in world.prioritized_buildings():
+	for b in ordered:
 		if b.kind=="process_chamber" and world.usable_building(b) and b.mode=="production": smelt(world,b)
 	# Casting and cooling choose the incoming grade automatically, not the inspector selection.
 	for kind in ["casting_mould","cooling"]:
-		for b in world.prioritized_buildings():
+		for b in ordered:
 			if b.kind==kind and world.usable_building(b) and b.mode=="production": finish_stage(world,b)
 	preload("res://scripts/power_network.gd").tick(world,self)
 	preload("res://scripts/exhaust_network.gd").tick(world,self)

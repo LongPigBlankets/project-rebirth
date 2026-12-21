@@ -8,9 +8,17 @@ func expect(ok: bool,label: String) -> void:
 	if not ok:
 		failures+=1
 		push_error(label)
+func finish_trip(w:WorldState,s:SettlerData) -> void:
+	for i in 30:
+		if s.path.is_empty(): break
+		w.Movement.advance(w,Definitions.TICK)
+	expect(s.path.is_empty() and s.position.distance_to(Definitions.tile_center(s.need_target))<1.5,"Reached drinking point")
+
 func _init() -> void:
 	var w:=WorldState.new()
-	w.create_map()
+	# Use the base map and its 20 units of communal water. New-game
+	# distribution would transfer starting supplies into carried loads.
+	w.create_map(42,false)
 	expect(w.river_banks.size()>100,"River has many possible drinking spots")
 	for tile in w.river_banks:
 		expect(tile.y<0 or tile.x<40,"Pond is not treated as river drinking access")
@@ -23,6 +31,10 @@ func _init() -> void:
 	expect(thirsty==0,"All 20 settlers hydrate without water stock or supply-point deadlock")
 	expect(w.stock.water==20,"River drinking does not draw down communal stock")
 	w.advance(10*3600)
+	# A half-hour drain can empty water at 19:00 before the next dispatch.
+	for person in w.settlers:
+		expect(person.water_seconds>0 or person._needs_due,"Thirst wakes dispatch at the next minute")
+	w.advance(Definitions.NEED_INTERVAL)
 	thirsty=0
 	for person in w.settlers:
 		if person.water_seconds<=0: thirsty+=1
@@ -39,20 +51,27 @@ func _init() -> void:
 	w=WorldState.new()
 	w.needs_enabled=false
 	w.water_tiles[Vector2i(9,10)]=true
-	var pump:=w.place_building("pump",Vector2i(10,10),0)
-	var store:=w.place_building("storage",Vector2i(18,10),0)
+	var pump:=w.place_building("pump",Vector2i(10,10),0,true)
+	var store:=w.place_building("storage",Vector2i(18,10),0,true)
+	if pump==null or store==null:
+		expect(false,"Completed pump and storage fixtures")
+		quit(1)
+		return
 	s=SettlerData.new()
-	s.id=1
+	s.id=w.next_id
+	w.next_id+=1
 	s.position=Definitions.tile_center(pump.work_tiles()[0])
 	w.settlers.append(s)
-	w.assign(s,"Work",pump.id)
+	expect(w.assign(s,"Work",pump.id),"Pump operator assigned")
+	s.position=Definitions.tile_center(s.work_tile)
 	s.path.clear()
 	pump.progress=Definitions.WORK_CYCLE_SECONDS-Definitions.TICK
 	w._production_tick(pump)
-	expect(w.stock.water==20 and w.ground_goods[0].quantity==4,"Pump produces four physical water units, not remote stock")
+	expect(w.stock.water==20 and not w.ground_goods.is_empty() and w.ground_goods[0].quantity==4,"Pump produces four physical water units, not remote stock")
 	expect(Water.stored(store)==0,"Empty storage is not a drinking source")
 	var carrier:=SettlerData.new()
-	carrier.id=2
+	carrier.id=w.next_id
+	w.next_id+=1
 	carrier.position=Definitions.tile_center(pump.entrance_tile()+Vector2i.RIGHT)
 	w.settlers.append(carrier)
 	w.advance(1800)
@@ -66,6 +85,7 @@ func _init() -> void:
 	carrier.water_seconds=0
 	Needs.begin(w,carrier)
 	expect(carrier.water_source.get("kind")=="storage","Nearby delivered storage water is chosen")
+	finish_trip(w,carrier)
 	Needs.service(w,carrier)
 	expect(carrier.water_seconds==21600 and Water.stored(store)==3 and w.stock.water==23,"Stored drink restores six hours and consumes exactly one delivered unit")
 	w.stock.bottles=1
@@ -75,12 +95,16 @@ func _init() -> void:
 	w.save_to("/private/tmp/rebirth-river-water.json")
 	var restored:=WorldState.load_from("/private/tmp/rebirth-river-water.json")
 	expect(Water.stored(restored.get_building(store.id))==1,"Delivered water inventory survives save/load")
-	# Depleted/moved storage reroutes an in-flight drink trip to a river bank.
+	# A drink trip to depleted storage reroutes at arrival.
 	w=WorldState.new()
-	w.create_map()
+	w.create_map(42,false)
 	w.settlers.resize(1)
 	s=w.settlers[0]
-	store=w.place_building("storage",Vector2i(55,53),0)
+	store=w.place_building("storage",Vector2i(55,53),0,true)
+	if store==null:
+		expect(false,"Completed storage fixture")
+		quit(1)
+		return
 	store.inventory_buffers.water=1
 	w.stock.water=1
 	s.water_seconds=0
@@ -88,6 +112,7 @@ func _init() -> void:
 	expect(s.water_source.kind=="storage","Stored water can be targeted before arrival")
 	store.inventory_buffers.water=0
 	w.stock.water=0
+	finish_trip(w,s)
 	Needs.service(w,s)
 	expect(s.water_source.kind=="river","Empty storage reroutes to river rather than waiting forever")
 	w.save_to("/private/tmp/rebirth-water-trip.json")

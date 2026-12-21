@@ -10,7 +10,7 @@ func _init() -> void:
 	var n:Dictionary={}
 	var offsets={"process_chamber":Vector2i.ZERO,"heat_source":Vector2i(-3,1),"carbon_feeder":Vector2i(1,-3),"rudimentary_ventilation":Vector2i(5,1),"casting_mould":Vector2i(1,5),"cooling":Vector2i(1,8)}
 	for kind in offsets:
-		n[kind]=w.place_building(kind,Vector2i(40,30)+offsets[kind],0,true)
+		n[kind]=w.place_building(kind,Vector2i(26,46)+offsets[kind],0,true)
 		expect(n[kind]!=null,"Completed fixture "+kind)
 		if n[kind]==null: quit(1); return
 	w.industry.rebuild(w)

@@ -80,7 +80,7 @@ static func sync_slot(view, visual: Node3D, b) -> void:
 
 func _show_operator(node: Node3D, s, taken: Dictionary) -> void:
 	if not s.working or s.job != "Work" or taken.has(s.workplace_id) or not node.visible: return
-	if not s.path.is_empty() or not s.need_task.is_empty() or s.eating or s.driving or s.combat.engaged: return
+	if s.moving or not s.need_task.is_empty() or s.eating or s.driving or s.combat.engaged: return
 	var b = view.state.get_building(s.workplace_id)
 	if b == null or b.kind != TurretSlot.MANNED_TOWER or not TurretSlot.occupied(b): return
 	if b.mode != "production" or not view.state.usable_building(b) or not view.building_nodes.has(b.id): return
@@ -132,7 +132,7 @@ func update_live() -> void:
 		view._animate_settler(node,s)
 		sync_rifle(node,s.combat.weapon=="ranged_weapons")
 	var taken := {}
-	for s in view.state.settlers:
+	for s in view.state.poses:
 		if not view.people_nodes.has(s.id): continue
 		var node: Node3D=view.people_nodes[s.id]
 		_show_operator(node,s,taken)

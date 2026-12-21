@@ -104,7 +104,13 @@ func _test_cooking() -> void:
 		eater.position=Definitions.tile_center(eater_world.depot)
 		eater_world.settlers.append(eater)
 		eater_world.advance(Definitions.TICK)
-		expect(eater.last_eaten_day == 0 and not eater.starving and eater_world.stock[pair[1]] == 0, "Cooked food satisfies the daily meal")
+		# Arrival at 00:01 consumes the serving. The first half-hour mark
+		# at least 30 minutes later is 01:00, when the daily credit applies.
+		expect(eater_world.stock[pair[1]] == 0 and eater.eating and eater.eating_until == Definitions.SECONDS_PER_HOUR, "Cooked serving consumed on arrival")
+		eater_world.advance(Definitions.SECONDS_PER_HOUR - eater_world.elapsed - Definitions.TICK)
+		expect(eater.eating and eater.last_eaten_day == -1 and eater.food_seconds == 0, "No early credit for cooked food")
+		eater_world.advance(Definitions.TICK)
+		expect(eater.last_eaten_day == 0 and not eater.starving and not eater.eating and eater.food_seconds == Definitions.DAY_SECONDS and eater_world.stock[pair[1]] == 0, "Cooked food satisfies the daily meal")
 	expect(world.stock.hides == 0 and not ("food" in Definitions.GOODS.hides.tags), "Hides are not treated as wild game or food")
 	world.save_to("res://test-results/cooking.json")
 	var loaded := WorldState.load_from("res://test-results/cooking.json")

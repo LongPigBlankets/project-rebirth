@@ -156,7 +156,7 @@ func build(model:WorldSnapshot) -> void:
 	map_layer.get_node("Terrain").set_canopy(canopy.texture)
 	for pile in state.ground_goods:
 		_add_ground_goods(pile)
-	for s in state.settlers:
+	for s in state.poses:
 		_add_person(s)
 	buildings_root = Node3D.new()
 	buildings_root.name = "Buildings"
@@ -537,7 +537,31 @@ func refresh_buildings() -> void:
 	applied_enclosure_revision=state.enclosure_revision
 	enclosure_view.refresh(state)
 
-func update_people(playback_delta: float = 0.0) -> void:
+var _frame_seconds:=0.0
+var _step_seconds:=0.0
+
+# Only interpolate the presentation. Commands, selection details and path
+# decisions always read the latest complete snapshot. Snap teleports and loads.
+func travel_pose(node:Node3D,target:Vector3) -> Vector3:
+	if _frame_seconds<=0 or not node.has_meta("travel_target"):
+		node.set_meta("travel_target",target)
+		node.set_meta("travel_left",0.0)
+		return target
+	var left:float=node.get_meta("travel_left",0.0)
+	var previous:Vector3=node.get_meta("travel_target")
+	if previous!=target:
+		node.set_meta("travel_target",target)
+		left=_step_seconds if previous.distance_to(target)<=18.1 else 0.0
+	if left<=_frame_seconds:
+		if left>0 or previous!=target: node.set_meta("travel_left",0.0)
+		return target
+	node.set_meta("travel_left",left-_frame_seconds)
+	return Vector3(node.position.x,0,node.position.z).lerp(target,_frame_seconds/left)
+
+func update_people(playback_delta:float=0.0,speed:float=1.0) -> void:
+	_frame_seconds=playback_delta
+	var step:=Definitions.SIMULATION_STEP if state.enemies.is_empty() else Definitions.COMBAT_STEP
+	_step_seconds=step/(Definitions.GAME_SECONDS_PER_REAL_SECOND*speed) if speed>0 else 0.0
 	# Paths settlers wear into the meadow (WorldState.foot_traffic).
 	if state.foot_traffic_revision!=applied_traffic_revision:
 		applied_traffic_revision=state.foot_traffic_revision
@@ -549,7 +573,7 @@ func update_people(playback_delta: float = 0.0) -> void:
 		if building_nodes.has(b.id) and building_nodes[b.id].get_meta("construction",false)!=b.under_construction:
 			refresh_buildings(); break
 	for id in people_nodes.keys():
-		if not state.settlers.any(func(s): return s.id==id):
+		if not state.has_settler(id):
 			remove_child(people_nodes[id]); people_nodes[id].queue_free(); people_nodes.erase(id)
 	if frontier_view!=null: frontier_view.update_live()
 	for cache in state.caches:
@@ -568,7 +592,7 @@ func update_people(playback_delta: float = 0.0) -> void:
 		tween.tween_property(flash,"light_energy",0.0,2.5)
 		tween.tween_property(beam,"scale",Vector3(0.01,1,0.01),2.5)
 		tween.chain().tween_callback(flash.queue_free)
-	for s in state.settlers:
+	for s in state.poses:
 		if not people_nodes.has(s.id): _add_person(s)
 		var node: Node3D = people_nodes[s.id]
 		var in_cab := false
@@ -579,17 +603,15 @@ func update_people(playback_delta: float = 0.0) -> void:
 		for child in node.get_children():
 			if child is StaticBody3D: child.collision_layer=1 if node.visible else 0
 		if not node.visible: continue
-		node.position = s.position + Vector3.UP * (state.walking_surface_height(s.position)+(0.65 if s.driving and not s.pushing else 0.0))
+		var pose:=travel_pose(node,s.position)
+		node.position=pose+Vector3.UP*(state.walking_surface_height(pose)+(0.65 if s.driving and not s.pushing else 0.0))
 		_update_carried_goods(node, s)
-		if not s.path.is_empty() and not s.eating:
-			var direction: Vector3 = s.path[0] - s.position
+		if s.moving and not s.eating:
+			var direction: Vector3 = s.next_point - s.position
 			if direction.length_squared() > 0.001:
 				node.rotation.y = atan2(-direction.x, -direction.z)
-		elif s.working:
-			var target = s.position
-			var workplace = state.get_building(s.workplace_id)
-			if workplace != null: target = workplace.world_position()
-			elif s.resource_id >= 0 and s.resource_id < state.resources.size(): target = Definitions.tile_center(state.resources[s.resource_id].cell)
+		elif s.working and s.workplace_id<0 and s.resource_id>=0 and s.resource_id<state.resources.size():
+			var target:=Definitions.tile_center(state.resources[s.resource_id].cell)
 			var direction = target - s.position
 			if direction.length_squared() > 0.001: node.rotation.y = atan2(-direction.x, -direction.z)
 		if s.driving and s.pushing:
@@ -710,11 +732,12 @@ func _animate_settler(node: Node3D, s) -> void:
 	right_arm.rotation = Vector3.ZERO
 	left_leg.rotation.x = 0
 	right_leg.rotation.x = 0
+	var moving:bool=s.moving if s is SnapshotRecord.Pose else not s.path.is_empty()
 	if s.eating:
 		left_arm.rotation.x = 1.9
 		right_arm.rotation.x = 1.9
-	elif not s.path.is_empty():
-		var swing = sin(s.animation_distance * TAU / 0.8) * 0.55
+	elif moving:
+		var swing = sin((s.animation_distance-Vector3(node.position.x,0,node.position.z).distance_to(s.position))*TAU/0.8) * 0.55
 		left_leg.rotation.x = swing
 		right_arm.rotation.x = swing
 		right_leg.rotation.x = -swing
@@ -729,7 +752,7 @@ func _animate_settler(node: Node3D, s) -> void:
 		left_arm.rotation.x=.60
 		right_arm.rotation.x=.60
 		return
-	if s.eating or (s.working and s.path.is_empty()): return
+	if s.eating or (s.working and not moving): return
 	if s.carried_amount > 0 and s.cargo_capacity() > 0 and CargoVisual.supports(s.carried_good):
 		if s.carried_good in CargoVisual.MODELS:
 			# Bring the palms together under the loose pieces.

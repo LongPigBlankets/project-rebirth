@@ -64,10 +64,10 @@ func _init() -> void:
 	var loaded:=WorldState.load_from("res://test-results/manual-pickup.json")
 	expect(loaded.settlers[0].manual_wait and loaded.settlers[0].carried_amount==2,"Manual hold survives save/load")
 	world.assign(s,"Idle")
-	world.advance(1200)
+	world.advance(2*Definitions.JOB_INTERVAL+600)
 	expect(s.carried_amount==0 and world.stock.wood==15,"Released idle settler brings carried goods to storage")
 	world.drop_goods("water",5,Vector2i(12,10))
-	world.advance(1800)
+	world.advance(3*Definitions.JOB_INTERVAL+600)
 	expect(world.stock.water==25 and world.ground_goods[1].quantity==0,"Idle hauler makes capacity-limited trips without duplicating goods")
 	world=WorldState.new()
 	world.needs_enabled=false
@@ -82,7 +82,7 @@ func _init() -> void:
 	world.research.record("clay",10)
 	var oven:=world.place_building("improvised_kitchen",Vector2i(15,10),0,true)
 	world.stock.mushrooms=3
-	world.advance(8*Definitions.SECONDS_PER_HOUR+1200)
+	world.advance(8*Definitions.SECONDS_PER_HOUR+2*Definitions.JOB_INTERVAL)
 	expect(world.stock.cooked_mushrooms==3 and s.workplace_id==-1,"Idle cook runs available recipe then releases oven: %s / %s / %s"%[world.stock.cooked_mushrooms,s.to_dict(),oven.status if oven else "no oven"])
 	var fire:=world.place_building("campfire",Vector2i(10,15),0,true)
 	world.place_building("tent",Vector2i(20,20),0,true)
@@ -95,21 +95,24 @@ func _init() -> void:
 	world=WorldState.new()
 	world.needs_enabled=false
 	var a:=person(world,Vector3(21,0,21))
-	var b:=person(world,Vector3(31,0,21))
-	world.command_move(a,Vector2i(15,10))
+	var b:=person(world,Vector3(35,0,21))
+	world.command_move(a,Vector2i(17,10))
 	world.command_move(b,Vector2i(10,10))
-	for i in range(240):
-		world.advance(2)
-		expect(a.position.distance_to(b.position)>=0.999,"Head-on walkers never overlap")
+	var crossed:=false
+	for i in range(8):
+		world.advance(Definitions.SIMULATION_STEP)
+		if a.position.distance_to(b.position)<0.999: crossed=true
+		expect(a.position.z==21 and b.position.z==21,"Walkers follow their own lane without side-stepping")
+	expect(crossed and a.position.x>b.position.x,"Walkers pass directly through each other")
 	expect(a.path.is_empty() and b.path.is_empty(),"Head-on walkers pass rather than deadlock")
 	if not a.path.is_empty() or not b.path.is_empty(): print("HEADON ",a.position," ",a.path," / ",b.position," ",b.path)
 	world.command_move(a,Vector2i(12,12))
 	world.command_move(b,Vector2i(12,12))
 	world.advance_real_seconds(2.0,5) # the same 100 game-minutes as before, at the new top speed
-	expect(a.position.distance_to(b.position)>=0.999,"Shared destination remains separated at 5x")
+	expect(a.position==b.position and a.path.is_empty() and b.path.is_empty(),"Walkers can share a commanded destination at 5x")
 	b.position=a.position
 	world.advance(Definitions.SIMULATION_STEP)
-	expect(a.position.distance_to(b.position)>=0.999,"Pre-existing stacked positions are separated safely")
+	expect(a.position==b.position,"Stacked pedestrians are not displaced by overlap repair")
 	world=WorldState.new()
 	world.needs_enabled=false
 	world.place_building("storage",Vector2i(20,20),0,true)
@@ -128,9 +131,11 @@ func _init() -> void:
 		resident.health_components.warmth=0
 	for i in range(50):
 		world.advance(60)
-		for left in range(20):
-			for right in range(left+1,20):
-				expect(world.settlers[left].position.distance_to(world.settlers[right].position)>=0.999,"Crowd remains separated around one campfire")
+		var spots:={}
+		for resident in world.settlers:
+			var point:Vector3=resident.position if resident.path.is_empty() else resident.path[-1]
+			expect(not spots.has(point),"Campfire destinations remain separately reserved while walking")
+			spots[point]=true
 	var warm_count:=0
 	for resident in world.settlers:
 		if resident.position.distance_to(crowd_fire.world_position())<=5: warm_count+=1

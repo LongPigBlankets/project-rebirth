@@ -12,6 +12,8 @@ func practice(world,s,domain: String,hours: float,other=null) -> void:
 	Skills.record(world,s,domain,hours*3600)
 	if other!=null: Skills.record(world,other,domain,hours*3600)
 	Skills.finish_tick(world)
+	# Each synthetic block of worked hours ends at the daily award pass.
+	Skills.midnight(world)
 func _init() -> void:
 	var w:=WorldState.new(); w.needs_enabled=false
 	var s:=person(w,1)

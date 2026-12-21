@@ -569,19 +569,44 @@ static func _set_flatbed(node: Node3D, shown: bool) -> void:
 		if part is MeshInstance3D and part.name.begins_with("Trailer_"):
 			part.visible=shown
 
+# Animate the detachable body on the trailer. The cab, chassis and
+# authoritative inventory never move with this presentation-only tween.
+static func _swap_body(body:Node3D,install:bool) -> void:
+	if body.has_meta("body_motion"):
+		var previous:Tween=body.get_meta("body_motion")
+		if previous.is_valid(): previous.kill()
+	var motion:=body.create_tween()
+	body.set_meta("body_motion",motion)
+	if install:
+		body.position.y=1.25
+		motion.tween_property(body,"position:y",0.0,0.46).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	else:
+		body.name="DepartingBody"
+		motion.tween_property(body,"position:y",1.25,0.30).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		motion.tween_callback(body.queue_free)
+
 static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 	var kind: String = cart.get("vehicle_kind","cart")
 	if not BEDS.has(kind): return
 	var cargo: Dictionary = {} if cart.get("broken",false) else DataSchema.dictionary(cart.get("cargo"))
 	var same_bed:bool = node.get_meta("cargo_kind","")==kind
-	if same_bed and node.get_meta("last_cargo",{}) == cargo: return
+	var body:String=cart.get("body_good","") if kind=="lorry" and not cart.get("broken",false) else ""
+	if same_bed and node.get_meta("last_cargo",{})==cargo and node.get_meta("fitted_good","")==body: return
+	node.set_meta("fitted_good",body)
 	node.set_meta("cargo_kind",kind)
 	node.set_meta("last_cargo",cargo.duplicate())
 	var bed: Dictionary = BEDS[kind]
 	var plan := load_plan(cargo,bed.rows*bed.columns,Carts.capacity(cart),Carts.single_good(cart))
+	# Fit a tank when the job is accepted. A single visual token labels
+	# the empty vessel, without inserting a unit into cargo or the ledger.
+	var empty_body:=plan.is_empty() and not body.is_empty() and Carts.count(cart)==0
+	if empty_body and Freight.needs_tank(Inventory.good(body)) and Carts.compatible(cart,Inventory.good(body)):
+		plan.append(body)
 	var first := Inventory.good(plan[0]) if not plan.is_empty() else ""
 	var quarter:=roundi(4.0*plan.size()/(bed.rows*bed.columns))
 	var tanks:=kind=="lorry" and Freight.needs_tank(first) and Carts.compatible(cart,first)
+	var switching:bool=same_bed and kind=="lorry" and node.is_inside_tree() and node.get_meta("tanker",false)!=tanks
+	node.set_meta("tanker",tanks)
 	var container:=not tanks and kind=="lorry" and not plan.is_empty() and plan[0] in BOXED and Carts.compatible(cart,plan[0])
 	if container: plan.resize(1)
 	var boards:=int(Inventory.quantity(cargo,"printed_circuit_board"))
@@ -618,14 +643,18 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 		return
 	if old != null:
 		if old.has_node("OreHopper"): _set_flatbed(node,true)
-		node.remove_child(old)
-		old.queue_free()
+		if switching and not tanks:
+			_swap_body(old as Node3D,false)
+		else:
+			node.remove_child(old)
+			old.queue_free()
 	if plan.is_empty(): return
 	var load_root := Node3D.new()
 	load_root.name = "Cargo"
 	node.add_child(load_root)
 	if tanks:
 		Freight.load_tanks(load_root,first,plan,bed.floor,quarter)
+		if switching: _swap_body(load_root,true)
 		return
 	if kind=="pickup" and first=="diesel" and Carts.compatible(cart,first):
 		_load_diesel(load_root,plan,bed.floor,quarter)

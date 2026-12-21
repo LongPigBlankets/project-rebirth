@@ -11,13 +11,15 @@ static func quantity(stock: Dictionary, id: String, minimum: int = 1, maximum: i
 		var level := grade(str(token))
 		if good(str(token)) == id and level >= minimum and (maximum == 0 or level <= maximum): total += DataSchema.number(stock[token])
 	return total
-static func plan(stock: Dictionary, entries: Array) -> Dictionary:
+static func plan(stock: Dictionary, entries: Array, grades: Dictionary={}) -> Dictionary:
 	var selected := {}
+	var keys: Array=[]
+	if grades.is_empty() and not entries.is_empty():
+		keys=stock.keys()
+		keys.sort_custom(func(a,b): return grade(str(a)) < grade(str(b)))
 	for entry in entries:
 		var left: float = entry.qty
-		var keys := stock.keys()
-		keys.sort_custom(func(a,b): return grade(str(a)) < grade(str(b)))
-		for token in keys:
+		for token in grades.get(entry.good,keys):
 			var level := grade(str(token))
 			if good(str(token)) != entry.good or level < int(entry.get("min_grade",1)) or (int(entry.get("max_grade",0)) > 0 and level > int(entry.max_grade)): continue
 			var amount := minf(left,maxf(0,DataSchema.number(stock[token])-DataSchema.number(selected.get(token))))

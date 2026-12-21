@@ -25,7 +25,10 @@ const MEDICAL_STATIONS := ["medical_station", "medical_station_g2", "medical_sta
 const TILE_SIZE: float = 2.0
 const MAP_SIZE: int = 100
 const TICK: float = 60.0 # One simulation minute.
-const SIMULATION_STEP: float = 20.0 # One step per frame at 2x/60 Hz (every other frame at 1x); movement still uses <=2-second swept substeps.
+const SIMULATION_STEP:=60.0
+const COMBAT_STEP:=20.0
+const JOB_INTERVAL:=900
+const NEED_INTERVAL:=1800
 const SECONDS_PER_HOUR: float = 3600.0
 const DAY_SECONDS: float = 24.0 * SECONDS_PER_HOUR
 # One game hour per six real seconds at 1x: a 144-second day. This is the rate that used to be called 0.5x,
@@ -110,13 +113,27 @@ static func _building_views() -> Dictionary:
 		result[row.id] = {"name":row.name,"size":DataSchema.vector2i_value(row.get("footprint"),Vector2i.ONE),"color":Color(row.get("color","786253")),"workers":int(row.get("worker_slots",0)),"description":row.get("description","")}
 	return result
 
+# The catalog is already normalized. Keep a separate source copy to detect
+# live recipe edits, including edits to individual grade requirements.
+static var _recipe_cache: Dictionary={}
+static var _missing_recipe: Dictionary={}
+
 static func recipe_for(type_id: String, recipe_id: String = "") -> Dictionary:
-	var type := DataSchema.normalize("building_type",BUILDING_TYPES.get(type_id))
+	return cached_recipe(type_id,recipe_id).duplicate(true)
+
+static func cached_recipe(type_id: String, recipe_id: String = "") -> Dictionary:
+	if _missing_recipe.is_empty(): _missing_recipe=DataSchema.placeholder("recipe")
+	var type: Dictionary=BUILDING_TYPES.get(type_id,{})
+	if type.is_empty(): return _missing_recipe
 	var selected := recipe_id
 	if selected.is_empty() and not type.allowed_recipes.is_empty(): selected = str(type.allowed_recipes[0])
-	if selected not in type.allowed_recipes: return DataSchema.placeholder("recipe")
-	var recipe := DataSchema.normalize("recipe",RECIPES.get(selected))
-	return recipe if recipe.building_type in [type_id,type.get("inherits","")] else DataSchema.placeholder("recipe")
+	if selected not in type.allowed_recipes: return _missing_recipe
+	var source: Variant=RECIPES.get(selected)
+	if not _recipe_cache.has(selected) or _recipe_cache[selected].source!=source:
+		var copy: Variant=source.duplicate(true) if source is Dictionary or source is Array else source
+		_recipe_cache[selected]={"source":copy,"recipe":DataSchema.normalize("recipe",source)}
+	var recipe: Dictionary=_recipe_cache[selected].recipe
+	return recipe if recipe.building_type in [type_id,type.get("inherits","")] else _missing_recipe
 
 static func worker_slots(type_id: String, _recipe_id: String = "") -> int:
 	return int(Catalog.index("buildings").get(type_id,{}).get("worker_slots",0))
@@ -140,6 +157,13 @@ static func units_that_fit(good: String, free_weight: float) -> int:
 	return floori(maxf(0.0,free_weight)/unit_weight(good))
 
 static func can_transport(good: String,method: String) -> bool:
+	if not GOODS.has(good): return false
+	if "pipe_only" in GOODS[good].get("tags",[]) and method!="pipe" and not (good=="steam" and method=="building_connection"): return false
+	if building_only(good) and method in ["settler","cart","lorry","pickup","wheelbarrow"]: return false
+	var allowed:Array=GOODS[good].get("allowed_transport",[])
+	if not allowed.is_empty():
+		if method in ["wheelbarrow","pickup","lorry"]: return method in allowed or "cart" in allowed
+		return method in allowed
 	if good=="hot_water": return method=="pipe"
 	if good=="steam": return method in ["building_connection","pipe"]
 	return GOODS.has(good) and (not building_only(good) or method=="building_connection")

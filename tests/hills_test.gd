@@ -24,6 +24,8 @@ func ramp() -> WorldState:
 	return w
 func travel(w: WorldState,delta: float) -> void:
 	Movement.advance(w,delta)
+	# End this independent travel sample on a needs boundary.
+	w.elapsed=Definitions.NEED_INTERVAL-delta
 	w.Needs.advance(w,w.settlers[0],delta)
 func _init() -> void:
 	var heights: Dictionary={Vector2i(1,0):0.5,Vector2i(2,0):1.0}

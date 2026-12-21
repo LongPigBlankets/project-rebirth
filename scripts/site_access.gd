@@ -4,6 +4,13 @@ static func sleep_capacity(b) -> int:
 	return maxi(0,int(DataSchema.number(Definitions.BUILDING_TYPES.get(b.kind,{}).get("sleep_capacity"))))
 
 static func beds_used(world,b,exclude_id: int=-1) -> int:
+	if world._lookup.assigning:
+		world._lookup.index_beds(world)
+		var own:=0
+		if exclude_id>=0:
+			var s=world.get_settler(exclude_id)
+			if s!=null and (s.inside_building==b.id or (s.need_task=="sleep" and s.resting_building_id==b.id)): own=1
+		return int(world._lookup.beds.get(b.id,0))-own
 	var total:=0
 	for person in world.settlers:
 		if person.id!=exclude_id and (person.inside_building==b.id or (person.need_task=="sleep" and person.resting_building_id==b.id)): total+=1
@@ -11,6 +18,16 @@ static func beds_used(world,b,exclude_id: int=-1) -> int:
 
 static func bed_available(world,b,s) -> bool:
 	return world.usable_building(b) and beds_used(world,b,s.id)<sleep_capacity(b)
+
+static func bed_entry(world,s,b) -> Vector2i:
+	# Beds are exclusive. Pedestrians can share the approach.
+	for tile in b.entry_tiles():
+		if world.walkable(tile) and world.navigation.can_reach(Definitions.world_tile(s.position),tile):
+			if world._lookup.assigning:
+				world._lookup.beds[b.id]=world._lookup.beds.get(b.id,0)+1
+				if world._lookup.beds[b.id]>=sleep_capacity(b): world._lookup.open_tents.erase(b)
+			return tile
+	return Vector2i(-1,-1)
 
 static func resource_tiles(cell: Vector2i) -> Array[Vector2i]:
 	return [cell+Vector2i(-1,-1),cell+Vector2i(0,-1),cell+Vector2i(1,-1),cell+Vector2i(-1,1),cell+Vector2i(0,1),cell+Vector2i(1,1)]
@@ -20,15 +37,17 @@ static func available(world,s: SettlerData,tiles: Array[Vector2i]) -> Vector2i:
 		if not world.walkable(tile): continue
 		var reserved:=false
 		for other in world.settlers:
-			if other==s or other.inside_building>=0: continue
-			if other.work_tile==tile or other.position.distance_to(Definitions.tile_center(tile))<1.0: reserved=true
-		if not reserved and not world.navigation.get_id_path(Definitions.world_tile(s.position),tile).is_empty(): return tile
+			if other==s: continue
+			if other.work_tile==tile or (other.inside_building<0 and other.position.distance_to(Definitions.tile_center(tile))<1.0): reserved=true
+		if not reserved and world.navigation.can_reach(Definitions.world_tile(s.position),tile): return tile
 	return Vector2i(-1,-1)
 
 static func exit_tent(world,s: SettlerData,spread: bool=false) -> bool:
 	var b=world.get_building(s.inside_building)
 	if b!=null and Definitions.visitor_slots(b.kind)>0: spread=true
-	var tiles: Array[Vector2i]=b.entry_tiles() if b!=null else [world.depot]
+	var tiles: Array[Vector2i]=[]
+	if b!=null: tiles=b.entry_tiles()
+	else: tiles.append(world.depot)
 	if spread and not tiles.is_empty():
 		var entry:=tiles[0]
 		for radius in range(1,10):
@@ -39,7 +58,8 @@ static func exit_tent(world,s: SettlerData,spread: bool=false) -> bool:
 					if world.walkable(tile): tiles.append(tile)
 	for tile in tiles:
 		var point:=Definitions.tile_center(tile)
-		if world.Movement.clear_position(world,s,point):
+		# Spread overflow occupants across distinct exit slots on load.
+		if world.Movement.clear_position(world,s,point,spread):
 			if spread and world.navigation.get_id_path(tiles[0],tile).is_empty(): continue
 			s.position=point
 			s.inside_building=-1
@@ -57,12 +77,13 @@ static func enforce_beds(world) -> void:
 			var s=guests[i]
 			if s.inside_building>=0 and not exit_tent(world,s,true): continue
 			s.resting_building_id=-1; s.need_task="sleep"; s.sleep_progress=0
-			s.need_target=Definitions.world_tile(s.position); s.path.clear()
+			s.need_target=Definitions.world_tile(s.position); s.clear_path()
 			s.activity="Needs a free tent bed (6 per tent)"
 
 static func hold(world,s: SettlerData) -> bool:
 	if s.hold_seconds<=0: return false
 	if s.food_seconds<=0 and s.water_seconds<=0 and s.sleep_seconds<=0:
+		s.changed_view()
 		s.hold_seconds=0
 		return false
 	if s.path.is_empty() and s.position.distance_to(Definitions.tile_center(s.hold_target))<1.5:
@@ -78,8 +99,11 @@ static func discover(world) -> void:
 			var condition: Dictionary=cache.discovery_condition
 			if s.inside_building>=0 or DataSchema.number(s.skills.get(condition.get("skill","exploration")))<=0: continue
 			if s.position.distance_to(point)>DataSchema.number(condition.get("radius"),10.0): continue
-			cache.discovered=true
-			cache.revealed_at=world.elapsed
-			for entry in cache.contents: world.drop_goods(entry.good,int(entry.qty),DataSchema.vector2i_value(cache.location),false,int(entry.get("grade",1)))
-			DebugLog.write("INFO","cache_discovered",{"settler":s.id,"cache":cache.id},world.elapsed)
+			reveal(world,cache,s.id)
 			break
+
+static func reveal(world,cache:Dictionary,settler_id:int) -> void:
+	cache.discovered=true
+	cache.revealed_at=world.elapsed
+	for entry in cache.contents: world.drop_goods(entry.good,int(entry.qty),DataSchema.vector2i_value(cache.location),false,int(entry.get("grade",1)))
+	DebugLog.write("INFO","cache_discovered",{"settler":settler_id,"cache":cache.id},world.elapsed)

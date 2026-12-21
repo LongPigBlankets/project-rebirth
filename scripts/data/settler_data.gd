@@ -1,82 +1,408 @@
 class_name SettlerData
 extends Resource
+
+# A session binds each actor to one slot until the roster changes. Store
+# integer slots only, so a held snapshot cannot retain a live actor. The
+# four native clock columns are published together, independently of this list.
+var _view_slot:=-1
+var _view_edits:Array[int]=[]
+var _view_dirty:=false
+# A negative mask requires a complete first row. Otherwise the detached
+# native generation carries forward all columns untouched since publication.
+enum Column { MOTION=1, WORK_TIME=2, FEAR=4, WARMTH=8, PROGRESS=16, UPHILL=32, LABEL=64, FLAGS=128, SOLVED=256, ROUTE=512 }
+var _view_columns:=-1
+var _view_label:=""
+var _view_flags:=0
+var _view_route:=false
+var _view_data_dirty:=false
+# Bound to this session's journal. Only mutable work containers enter it,
+# never actors. Repeated edits within a step overwrite the same column.
+var _view_work:Dictionary={}
+
+func changed_history() -> void:
+	if _view_slot>=0: _view_work[2*_view_slot]=work_history
+
+func changed_practice() -> void:
+	if _view_slot>=0: _view_work[2*_view_slot+1]=skill_practice
+
+# In-place dictionary and array edits do not reliably invoke setters.
+func changed_data() -> void:
+	_view_data_dirty=true
+	changed_view()
+
+func changed_view(columns:int=0) -> void:
+	_view_columns|=columns
+	if _view_slot>=0 and not _view_dirty:
+		_view_dirty=true
+		_view_edits.append(_view_slot)
+
+func clear_path() -> void:
+	if not path.is_empty():
+		changed_view()
+		path.clear()
+
+var _snapshot_revision:=0:
+	set(value):
+		_snapshot_revision=value
+		_crew_facts_dirty=true
+		changed_view()
+# A hint only. Check the previous frame's owning instance before reuse.
+var _motion_slot:=-1
+# Separate from snapshot tracking. Jobs can change during an advance,
+# even when the session does not publish a frame between minutes.
+var _crew_facts_dirty:=true
+var _crew_pose_dirty:=true
+var _crew_slot:=-1
+var _crew_edits:Array[int]=[]
+# A meal, drink or scheduled needs update leaves identity and assignment intact.
+var _needs_revision:=0:
+	set(value):
+		_needs_revision=value
+		_crew_facts_dirty=true
+		changed_view()
 ## Authoritative person record. Rendering nodes never own simulation state.
 
 const CARRY_CAPACITY: int = 2
 const EMPTY_SPEED: float = 0.06
 const CARRY_SPEED: float = 0.04
-var manual_wait: bool = false
-var work_tile:=Vector2i(-1,-1)
-var inside_building: int=-1
+var manual_wait: bool = false:
+	set(value):
+		if manual_wait!=value: _snapshot_revision+=1
+		manual_wait=value
+var work_tile:=Vector2i(-1,-1):
+	set(value):
+		if work_tile!=value: _snapshot_revision+=1
+		work_tile=value
+var inside_building: int=-1:
+	set(value):
+		if inside_building!=value: _snapshot_revision+=1
+		inside_building=value
 var hold_seconds: float=0
-var hold_arrived: bool=false
-var hold_target:=Vector2i.ZERO
-var loose_target: int = -1
-var auto_task: String = ""
-var avoidance_retry: float = 0.0 # Transient local path-planning cooldown.
-var food_seconds: float = 86400.0
-var sleep_seconds: float = 86400.0
-var water_seconds: float = 21600.0
-var water_capacity: float = 21600.0
-var fear: float = 0.0
-var combat: Dictionary=preload("res://scripts/combat_data.gd").normalize(null)
-var basic_tool: bool = false
-var tool_grade: int = 1
-var carried_grade: int = 1
-var bottle: String = "" # Empty, bottles, or bottled_water; independent of cargo.
-var need_task: String = ""
-var water_source: Dictionary = {}
-var need_target: Vector2i = Vector2i.ZERO
+var hold_arrived: bool=false:
+	set(value):
+		if hold_arrived!=value: _snapshot_revision+=1
+		hold_arrived=value
+var hold_target:=Vector2i.ZERO:
+	set(value):
+		if hold_target!=value: _snapshot_revision+=1
+		hold_target=value
+var loose_target: int = -1:
+	set(value):
+		if loose_target!=value: _snapshot_revision+=1
+		loose_target=value
+var auto_task: String = "":
+	set(value):
+		if auto_task!=value: _snapshot_revision+=1
+		auto_task=value
+var avoidance_retry: float = 0.0: # Transient local path-planning cooldown.
+	set(value):
+		if avoidance_retry!=value: changed_view(Column.MOTION)
+		avoidance_retry=value
+# Raise an alarm on depletion, including edits and uphill drain. Dispatch it
+# at the original minute boundary, in the original daily rotation.
+var _needs_due:=true
+# Partial half-hour consumption survives saves, including a change of speed.
+var water_credit:=0.0:
+	set(value):
+		if water_credit!=value: _needs_revision+=1
+		water_credit=value
+var need_drain:=0.0
+var awake_drain:=0.0
+var meal_good:="":
+	set(value):
+		if meal_good!=value: _snapshot_revision+=1
+		meal_good=value
+var pickup_units:=0:
+	set(value):
+		if pickup_units!=value: _snapshot_revision+=1
+		pickup_units=value
+var harvest_units:=0:
+	set(value):
+		if harvest_units!=value: _snapshot_revision+=1
+		harvest_units=value
+var incoming_units:=0:
+	set(value):
+		if incoming_units!=value: _snapshot_revision+=1
+		incoming_units=value
+var incoming_good:="":
+	set(value):
+		if incoming_good!=value: _snapshot_revision+=1
+		incoming_good=value
+var reserved_cart:=-1:
+	set(value):
+		if reserved_cart!=value: _snapshot_revision+=1
+		reserved_cart=value
+var water_retry_at:=0.0:
+	set(value):
+		if water_retry_at!=value: _snapshot_revision+=1
+		water_retry_at=value
+# Transient location tests are local to the current world and layout.
+var _crew_heat_world:=-1
+var _crew_heat_layout:=-1
+var _crew_heat_revision:=-1
+var _crew_heat_position:Vector3
+var _crew_heat_still:=false
+var _crew_stand_owner:=-1
+var _crew_stand_revision:=-1
+var _crew_stand_position:Vector3
+var _crew_stand_walls:Array=[]
+var _crew_stand_capacity:=-1
+var _crew_at_stand:=false
+var _heated:=false
+var food_seconds: float = 86400.0:
+	set(value):
+		if food_seconds!=value: _needs_revision+=1
+		food_seconds=value
+		if value<=0: _needs_due=true
+var sleep_seconds: float = 86400.0:
+	set(value):
+		if sleep_seconds!=value: _needs_revision+=1
+		sleep_seconds=value
+		if value<preload("res://scripts/settler_needs.gd").REST_THRESHOLD: _needs_due=true
+var water_seconds: float = 21600.0:
+	set(value):
+		if water_seconds!=value: _needs_revision+=1
+		water_seconds=value
+		if value<=0: _needs_due=true
+var water_capacity: float = 21600.0:
+	set(value):
+		if water_capacity!=value: _needs_revision+=1
+		water_capacity=value
+var fear: float = 0.0:
+	set(value):
+		if fear!=value: changed_view(Column.FEAR)
+		fear=value
+var combat: Dictionary=preload("res://scripts/combat_data.gd").normalize(null):
+	set(value):
+		changed_data()
+		combat=value
+var basic_tool: bool = false:
+	set(value):
+		if basic_tool!=value: _snapshot_revision+=1
+		basic_tool=value
+var tool_grade: int = 1:
+	set(value):
+		if tool_grade!=value: _snapshot_revision+=1
+		tool_grade=value
+var carried_grade: int = 1:
+	set(value):
+		if carried_grade!=value: _snapshot_revision+=1
+		carried_grade=value
+var bottle: String = "": # Empty, bottles, or bottled_water; independent of cargo.
+	set(value):
+		if bottle!=value: _snapshot_revision+=1
+		bottle=value
+var need_task: String = "":
+	set(value):
+		if need_task!=value: _snapshot_revision+=1
+		need_task=value
+var water_source: Dictionary = {}:
+	set(value):
+		changed_data()
+		water_source=value
+var need_target: Vector2i = Vector2i.ZERO:
+	set(value):
+		if need_target!=value: _snapshot_revision+=1
+		need_target=value
 var sleep_progress: float = 0.0
-var scheduled_wake_at: float = -1.0
-var suspended_task: Dictionary = {}
-var cart_id: int=-1
-var driving: bool=false
-var pushing: bool=false # Derived from the linked vehicle when the driver boards.
-var furnace_seconds: float=0.0
-var delivery_cart_id: int=-1
-var recovery_goods: Array[String] = [] # Derived from settlement research.
+var scheduled_wake_at: float = -1.0:
+	set(value):
+		if scheduled_wake_at!=value: _snapshot_revision+=1
+		scheduled_wake_at=value
+var suspended_task: Dictionary = {}:
+	set(value):
+		changed_data()
+		suspended_task=value
+var cart_id: int=-1:
+	set(value):
+		if cart_id!=value: _snapshot_revision+=1
+		cart_id=value
+var driving: bool=false:
+	set(value):
+		if driving!=value: changed_view(Column.FLAGS)
+		driving=value
+var pushing: bool=false: # Derived from the linked vehicle when the driver boards.
+	set(value):
+		if pushing!=value: changed_view(Column.FLAGS)
+		pushing=value
+var furnace_seconds: float=0.0:
+	set(value):
+		if furnace_seconds!=value: _snapshot_revision+=1
+		furnace_seconds=value
+var delivery_cart_id: int=-1:
+	set(value):
+		if delivery_cart_id!=value: _snapshot_revision+=1
+		delivery_cart_id=value
+var recovery_goods: Array[String] = []: # Derived from settlement research.
+	set(value):
+		changed_data()
+		recovery_goods=value
 
-@export var id: int = 0
-@export var display_name: String = "Settler"
-@export var position: Vector3 = Vector3.ZERO
-@export_range(-10, 10) var happiness: float = 3.0
-@export_range(-10, 10) var health: float = 6.0
-@export var carried_good: String = "wood"
-@export var carried_amount: int = 0
-var cheat_cargo: bool=false
-var uphill_seconds: float=0.0 # Actual climbing time in the current fixed step only.
-@export_range(0, 1) var food_access: float = 0.8
-@export_range(0, 1) var hot_water_access: float = 0.0
-@export_range(0, 1) var entertainment_access: float = 0.35
-@export var workplace_id: int = -1
-@export var job: String = "Idle"
-var path: PackedVector3Array = PackedVector3Array()
-var activity: String = "Resting"
-var task_progress: float = 0.0
-var resource_id: int = -1
-var preferred_resource_id: int = -1
-var returning: bool = false
-var work_history: Array = []
-var skills: Dictionary = {}
-var skill_practice: Dictionary = {}
-var practice_mode: Dictionary = {}
-var remembered_recipes: Array = []
-var loyalty: float = 0.0
-var stability: float = 0.0
-var home_cell: Vector2i = Vector2i.ZERO
-var health_components: Dictionary = {"food": 1.0, "warmth": 1.0, "water": 1.0, "sleep": 1.0, "pollution": 1.0, "disease": 1.0}
-var starving: bool = false
-var last_eaten_day: int = -1
-var needs_day: int = -1
-var warmth_seconds: float = 0.0
-var eating_until: float = 0.0
-var resting_building_id: int = -1
+@export var id: int = 0:
+	set(value):
+		if id!=value:
+			_snapshot_revision+=1
+			if _view_slot>=0: _view_edits.append(-1)
+		id=value
+@export var display_name: String = "Settler":
+	set(value):
+		if display_name!=value: _snapshot_revision+=1
+		display_name=value
+@export var position: Vector3 = Vector3.ZERO:
+	set(value):
+		if position!=value:
+			_crew_pose_dirty=true
+			changed_view(Column.MOTION)
+		position=value
+@export_range(-10, 10) var happiness: float = 3.0:
+	set(value):
+		if happiness!=value: _needs_revision+=1
+		happiness=value
+@export_range(-10, 10) var health: float = 6.0:
+	set(value):
+		if health!=value: _needs_revision+=1
+		health=value
+@export var carried_good: String = "wood":
+	set(value):
+		if carried_good!=value: _snapshot_revision+=1
+		carried_good=value
+@export var carried_amount: int = 0:
+	set(value):
+		if carried_amount!=value: _snapshot_revision+=1
+		carried_amount=value
+var cheat_cargo: bool=false:
+	set(value):
+		if cheat_cargo!=value: _snapshot_revision+=1
+		cheat_cargo=value
+var uphill_seconds: float=0.0: # Actual climbing time in the current fixed step only.
+	set(value):
+		if uphill_seconds!=value: changed_view(Column.UPHILL)
+		uphill_seconds=value
+@export_range(0, 1) var food_access: float = 0.8:
+	set(value):
+		if food_access!=value: _needs_revision+=1
+		food_access=value
+@export_range(0, 1) var hot_water_access: float = 0.0:
+	set(value):
+		if hot_water_access!=value: _needs_revision+=1
+		hot_water_access=value
+@export_range(0, 1) var entertainment_access: float = 0.35:
+	set(value):
+		if entertainment_access!=value: _needs_revision+=1
+		entertainment_access=value
+@export var workplace_id: int = -1:
+	set(value):
+		if workplace_id!=value:
+			_snapshot_revision+=1
+			if _crew_slot>=0:
+				_crew_edits.append(_crew_slot)
+				_crew_edits.append(value)
+		workplace_id=value
+@export var job: String = "Idle":
+	set(value):
+		if job!=value: _snapshot_revision+=1
+		job=value
+var path: PackedVector3Array = PackedVector3Array():
+	set(value):
+		changed_view()
+		path=value
+var activity: String = "Resting":
+	set(value):
+		if activity!=value: changed_view(Column.LABEL)
+		activity=value
+var task_progress: float = 0.0:
+	set(value):
+		if task_progress!=value: changed_view(Column.PROGRESS)
+		task_progress=value
+var resource_id: int = -1:
+	set(value):
+		if resource_id!=value: _snapshot_revision+=1
+		resource_id=value
+var preferred_resource_id: int = -1:
+	set(value):
+		if preferred_resource_id!=value: _snapshot_revision+=1
+		preferred_resource_id=value
+var returning: bool = false:
+	set(value):
+		if returning!=value: _snapshot_revision+=1
+		returning=value
+var work_history: Array = []:
+	set(value):
+		work_history=value
+		changed_history()
+var skills: Dictionary = {}:
+	set(value):
+		changed_data()
+		skills=value
+var skill_practice: Dictionary = {}:
+	set(value):
+		skill_practice=value
+		changed_practice()
+var practice_mode: Dictionary = {}:
+	set(value):
+		changed_data()
+		practice_mode=value
+var remembered_recipes: Array = []:
+	set(value):
+		changed_data()
+		remembered_recipes=value
+var loyalty: float = 0.0:
+	set(value):
+		if loyalty!=value: _snapshot_revision+=1
+		loyalty=value
+var stability: float = 0.0:
+	set(value):
+		if stability!=value: _snapshot_revision+=1
+		stability=value
+var home_cell: Vector2i = Vector2i.ZERO:
+	set(value):
+		if home_cell!=value: _snapshot_revision+=1
+		home_cell=value
+var health_components: Dictionary = {"food": 1.0, "warmth": 1.0, "water": 1.0, "sleep": 1.0, "pollution": 1.0, "disease": 1.0}:
+	set(value):
+		changed_data()
+		health_components=value
+var starving: bool = false:
+	set(value):
+		if starving!=value: _needs_revision+=1
+		starving=value
+var last_eaten_day: int = -1:
+	set(value):
+		if last_eaten_day!=value: _needs_revision+=1
+		last_eaten_day=value
+var needs_day: int = -1:
+	set(value):
+		if needs_day!=value: _needs_revision+=1
+		needs_day=value
+var warmth_seconds: float = 0.0:
+	set(value):
+		if warmth_seconds!=value: changed_view(Column.WARMTH)
+		warmth_seconds=value
+var eating_until: float = 0.0:
+	set(value):
+		if eating_until!=value: _needs_revision+=1
+		eating_until=value
+var resting_building_id: int = -1:
+	set(value):
+		if resting_building_id!=value: _snapshot_revision+=1
+		resting_building_id=value
 # Presentation/task state is derived each simulation tick.
-var eating: bool = false
-var working: bool = false
-var animation_distance: float = 0.0
-var work_animation_time: float = 0.0
+var eating: bool = false:
+	set(value):
+		if eating!=value: _snapshot_revision+=1
+		eating=value
+var working: bool = false:
+	set(value):
+		if working!=value: changed_view(Column.FLAGS)
+		working=value
+var animation_distance: float = 0.0:
+	set(value):
+		if animation_distance!=value: changed_view(Column.MOTION)
+		animation_distance=value
+var work_animation_time: float = 0.0:
+	set(value):
+		if work_animation_time!=value: changed_view(Column.WORK_TIME)
+		work_animation_time=value
 
 var working_speed: float:
 	get:
@@ -87,6 +413,9 @@ func health_target() -> float:
 	var total := 0.0
 	for component in health_components.values(): total += clampf(DataSchema.number(component, 1), 0, 1)
 	return -10.0 + 20.0 * total / 6.0
+
+func motor_vehicle() -> bool:
+	return driving and not pushing
 
 func walking_speed() -> float:
 	if driving and need_task.is_empty(): return (CARRY_SPEED if pushing else EMPTY_SPEED*5.0)*(0.5 if starving else 1.0)
@@ -140,6 +469,7 @@ func work_hours(now: float) -> float:
 	return seconds / Definitions.SECONDS_PER_HOUR
 
 func record_work(start: float, end: float) -> void:
+	changed_history()
 	if not work_history.is_empty() and is_equal_approx(float(work_history[-1][1]), start):
 		work_history[-1][1] = end
 	else:
@@ -154,6 +484,8 @@ func to_dict() -> Dictionary:
 		"water_source":water_source,
 		"scheduled_wake_at":scheduled_wake_at,
 		"work_tile":[work_tile.x,work_tile.y],"inside_building":inside_building,"hold_seconds":hold_seconds,"hold_arrived":hold_arrived,"hold_target":[hold_target.x,hold_target.y],
+		"water_credit":water_credit,"need_drain":need_drain,"awake_drain":awake_drain,"meal_good":meal_good,"pickup_units":pickup_units,"harvest_units":harvest_units,
+		"incoming_units":incoming_units,"incoming_good":incoming_good,"reserved_cart":reserved_cart,"water_retry_at":water_retry_at,
 		"food_seconds":food_seconds,"sleep_seconds":sleep_seconds,"water_seconds":water_seconds,"water_capacity":water_capacity,"fear":0.0,"basic_tool":basic_tool,"bottle":bottle,"need_task":need_task,"need_target":[need_target.x,need_target.y],"sleep_progress":sleep_progress,"suspended_task":suspended_task,
 		"happiness": happiness, "health": health, "good": carried_good, "amount": carried_amount,"cheat_cargo":cheat_cargo,
 		"tool_grade":tool_grade,"carried_grade":carried_grade,"combat":combat,
@@ -202,6 +534,13 @@ static func from_dict(source: Variant) -> SettlerData:
 	s.hold_target=DataSchema.vector2i_value(d.get("hold_target"))
 	s.loose_target = int(DataSchema.number(d.get("loose_target"), -1))
 	s.auto_task = DataSchema.string_value(d.get("auto_task"))
+	for field in ["water_credit","need_drain","awake_drain","water_retry_at"]:
+		s.set(field,maxf(0,DataSchema.number(d.get(field))))
+	for field in ["pickup_units","harvest_units","incoming_units"]:
+		s.set(field,maxi(0,int(DataSchema.number(d.get(field)))))
+	s.meal_good=DataSchema.string_value(d.get("meal_good"))
+	s.incoming_good=DataSchema.string_value(d.get("incoming_good"))
+	s.reserved_cart=int(DataSchema.number(d.get("reserved_cart"),-1))
 	s.food_seconds=clampf(DataSchema.number(d.get("food_seconds"),86400),0,86400)
 	s.sleep_seconds=clampf(DataSchema.number(d.get("sleep_seconds"),86400),0,86400)
 	s.water_capacity=86400.0 if DataSchema.number(d.get("water_capacity"),21600)>21600 else 21600.0

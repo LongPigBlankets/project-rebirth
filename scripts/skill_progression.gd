@@ -54,27 +54,61 @@ static func progress(s,domain: String) -> float:
 	var result:=0.0
 	for mode in HOURS: result+=DataSchema.number(log.get(mode))/HOURS[mode]
 	return clampf(result,0,1)
+static func _cell(point: Vector3) -> Vector2i:
+	return Vector2i(floori(point.x/10.0),floori(point.z/10.0))
+
+static func _practice_mode(s,domain: String,by_cell: Dictionary) -> String:
+	var cell:=_cell(s.position)
+	var mode:="solo"
+	for x in range(-1,2):
+		for y in range(-1,2):
+			for other in by_cell.get(cell+Vector2i(x,y),[]):
+				if other==s or s.position.distance_squared_to(other.position)>100: continue
+				# Only level-zero learners reach this point. Any mentor wins.
+				if level(other,domain)>0: return "mentor"
+				mode="peer"
+	return mode
+
 static func finish_tick(world) -> void:
+	if world.practice_jobs.is_empty(): return
+	var groups: Dictionary={}
+	for s in world.settlers:
+		if not world.practice_jobs.has(s.id): continue
+		var domain: String=world.practice_jobs[s.id].domain
+		var cell:=_cell(s.position)
+		if not groups.has(domain): groups[domain]={}
+		if not groups[domain].has(cell): groups[domain][cell]=[]
+		groups[domain][cell].append(s)
 	# Resolve every rate before granting levels so iteration order cannot create mentors.
-	var awards:=[]
 	for s in world.settlers:
 		if not world.practice_jobs.has(s.id): continue
 		var work: Dictionary=world.practice_jobs[s.id]
 		var domain: String=work.domain
 		if level(s,domain)>=1: continue
-		var mode: String="solo"
-		for other in world.settlers:
-			if other==s or not world.practice_jobs.has(other.id) or s.position.distance_squared_to(other.position)>100: continue
-			if world.practice_jobs[other.id].domain!=domain: continue
-			if level(other,domain)>level(s,domain): mode="mentor"; break
-			if level(other,domain)==level(s,domain): mode="peer"
-		var log:=DataSchema.dictionary(s.skill_practice.get(domain)).duplicate()
-		log[mode]=DataSchema.number(log.get(mode))+work.seconds/3600.0
-		s.skill_practice[domain]=log
-		s.practice_mode[domain]=mode
-		if progress(s,domain)>=1.0-0.00000001: awards.append([s,domain])
-	for award in awards: award[0].skills[award[1]]=1
+		var mode:=_practice_mode(s,domain,groups[domain])
+		credit(s,work,mode)
 	world.practice_jobs.clear()
+
+static func credit(s:SettlerData,work:Dictionary,mode:String) -> void:
+	var domain:String=work.domain
+	var log:=DataSchema.dictionary(s.skill_practice.get(domain)).duplicate()
+	log[mode]=DataSchema.number(log.get(mode))+work.seconds/3600.0
+	s.skill_practice[domain]=log
+	s.changed_practice()
+	if s.practice_mode.get(domain)!=mode:
+		s.changed_data()
+		s.practice_mode[domain]=mode
+
+# Resolve every award from the previous day's credited work before any
+# newly qualified person can mentor someone on the next day.
+static func midnight(world) -> void:
+	var awards:=[]
+	for s in world.settlers:
+		for domain in s.skill_practice:
+			if level(s,domain)<1 and progress(s,domain)>=1.0-0.00000001: awards.append([s,domain])
+	for award in awards:
+		award[0].changed_data()
+		award[0].skills[award[1]]=1
 static func describe(s) -> String:
 	var lines:=PackedStringArray(["SKILLS · practical learning caps at level 1"])
 	var domains:=DOMAINS.duplicate()

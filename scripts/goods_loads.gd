@@ -294,7 +294,7 @@ static func load_tanks(root: Node3D, good: String, plan: Array[String], floor_y:
 	# Amine and aromatics already have dedicated coloured pickup totes.
 	var scene:PackedScene=TANK if vessel else (FILL[good][-1] if good in FILL else TOTE)
 	var spots:Array[Vector2]=[Vector2(0,-.69)]
-	if not vessel: spots=_lorry("tank",quarter)
+	if not vessel and quarter>0: spots=_lorry("tank",quarter)
 	# load_plan puts each distinct grade first, before repeating any grade.
 	if vessel and (quarter>2 or (plan.size()>1 and plan[0]!=plan[1])):
 		spots.append(Vector2(0,5.01))

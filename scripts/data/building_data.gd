@@ -1,28 +1,71 @@
 class_name BuildingData
 extends Resource
+
+# Only infrequently edited scalar fields bump this counter. SnapshotRecord
+# samples motion and in-place container edits separately. Never serialized.
+var _snapshot_revision:=0
 const BridgeLayout = preload("res://scripts/bridge_layout.gd")
 ## Tile anchor is the only stored building position; world position is derived.
 
-@export var id: int = 0
-@export var kind: String = "tent"
-@export var display_name: String = "Communal tent"
-@export var tile: Vector2i = Vector2i.ZERO
-@export var quarter_turns: int = 0
-@export var enabled: bool = true
-var priority: int = 3 # 1 highest, 5 lowest.
-@export_range(0, 1) var condition: float = 1.0
-@export var hp: float = 100.0
-@export var current_recipe: String = ""
-@export var mode: String = "production"
+@export var id: int = 0:
+	set(value):
+		if id!=value: _snapshot_revision+=1
+		id=value
+@export var kind: String = "tent":
+	set(value):
+		if kind!=value: _snapshot_revision+=1
+		kind=value
+@export var display_name: String = "Communal tent":
+	set(value):
+		if display_name!=value: _snapshot_revision+=1
+		display_name=value
+@export var tile: Vector2i = Vector2i.ZERO:
+	set(value):
+		if tile!=value: _snapshot_revision+=1
+		tile=value
+@export var quarter_turns: int = 0:
+	set(value):
+		if quarter_turns!=value: _snapshot_revision+=1
+		quarter_turns=value
+@export var enabled: bool = true:
+	set(value):
+		if enabled!=value: _snapshot_revision+=1
+		enabled=value
+var priority: int = 3: # 1 highest, 5 lowest.
+	set(value):
+		if priority!=value: _snapshot_revision+=1
+		priority=value
+@export_range(0, 1) var condition: float = 1.0:
+	set(value):
+		if condition!=value: _snapshot_revision+=1
+		condition=value
+@export var hp: float = 100.0:
+	set(value):
+		if hp!=value: _snapshot_revision+=1
+		hp=value
+@export var current_recipe: String = "":
+	set(value):
+		if current_recipe!=value: _snapshot_revision+=1
+		current_recipe=value
+@export var mode: String = "production":
+	set(value):
+		if mode!=value: _snapshot_revision+=1
+		mode=value
 var staff_assigned: Array = []
 var inventory_buffers: Dictionary = {}
 var stats: Dictionary = {}
 var progress: float = 0.0
 var batches: int = 0
 var status: String = "Unstaffed"
-var under_construction: bool=false # Missing in older saves means already built.
+var under_construction: bool=false: # Missing in older saves means already built.
+	set(value):
+		if under_construction!=value: _snapshot_revision+=1
+		under_construction=value
 var construction_progress: float=0.0
-var furnace_layout: int=2 # 1: saved compact 3x3; 2: new long 6x3 furnace.
+var furnace_layout: int=2: # 1: saved compact 3x3; 2: new long 6x3 furnace.
+	set(value):
+		if furnace_layout!=value: _snapshot_revision+=1
+		furnace_layout=value
 ## Work stands on the far side of a hall's wall from the building, which its staff cannot
 ## use (enclosures.gd sets them whenever navigation is rebuilt; not saved).
 var walled_out: Array = []
@@ -32,6 +75,10 @@ var walled_out: Array = []
 var operation_batch := -1
 var operation_starts := 0
 var operation_working := false
+# Tick-local presentation state, never saved or published.
+var _view_before_progress:=0.0
+var _view_before_batches:=0
+var _view_before_status:=""
 var operation_plot := 0
 var operation_floor := 0.0
 
@@ -48,17 +95,52 @@ func worker_capacity() -> int:
 func bridge_span() -> int:
 	return clampi(int(stats.get("span",4)),1,50)
 
+# Derived only. Layout fields can change in place during placement, upgrades and loading.
+var _layout_kind := ""
+var _layout_turns := -1
+var _layout_variant := -1
+var _layout_size := Vector2i.ZERO
+var _layout_tile := Vector2i.ZERO
+var _layout_center := Vector3.ZERO
+var _layout_capacity := -1
+var _layout_door: Variant
+var _layout_entries: Variant
+var _layout_stands: Variant
+
 func footprint() -> Vector2i:
-	var type := DataSchema.normalize("building_type", Definitions.BUILDING_TYPES.get(kind))
-	var size := DataSchema.vector2i_value(type.footprint, Vector2i.ONE)
-	if kind=="furnace" and furnace_layout==1: size=Vector2i(3,3)
-	if kind=="trap" and stats.get("compact_pit",false): size=Vector2i.ONE
-	if BridgeLayout.supports(kind): size.x = BridgeLayout.deck_tiles(self) + 2
-	return Vector2i(size.y, size.x) if quarter_turns % 2 != 0 else size
+	var variant := furnace_layout
+	if kind=="trap": variant=int(bool(stats.get("compact_pit",false)))
+	elif BridgeLayout.supports(kind): variant=BridgeLayout.deck_tiles(self)
+	var resized:=kind!=_layout_kind or quarter_turns!=_layout_turns or variant!=_layout_variant
+	if resized:
+		_layout_kind=kind
+		_layout_turns=quarter_turns
+		_layout_variant=variant
+		var size: Vector2i=Definitions.BUILDINGS.get(kind,{}).get("size",Vector2i.ONE)
+		if kind=="furnace" and furnace_layout==1: size=Vector2i(3,3)
+		if kind=="trap" and variant==1: size=Vector2i.ONE
+		if BridgeLayout.supports(kind): size.x=variant+2
+		_layout_size=Vector2i(size.y,size.x) if quarter_turns%2!=0 else size
+		_layout_capacity=-1
+	if _layout_tile!=tile or resized:
+		_layout_tile=tile
+		_layout_capacity=-1
+		var center:=Vector2(tile)+Vector2(_layout_size)*0.5
+		_layout_center=Vector3(center.x*Definitions.TILE_SIZE,0,center.y*Definitions.TILE_SIZE)
+	return _layout_size
+
+func _refresh_layout() -> void:
+	footprint()
+	var capacity:=worker_capacity()
+	if _layout_capacity==capacity: return
+	_layout_capacity=capacity
+	_layout_entries=null
+	_layout_door=null
+	_layout_stands=null
 
 func world_position() -> Vector3:
-	var center: Vector2 = Vector2(tile) + Vector2(footprint()) * 0.5
-	return Vector3(center.x * Definitions.TILE_SIZE, 0, center.y * Definitions.TILE_SIZE)
+	footprint()
+	return _layout_center
 
 # Offsets on the public side of each sanitary block, including the central accessible bay.
 func sanitation_entries() -> Array[Vector2i]:
@@ -74,6 +156,13 @@ func front_tiles(columns: Array) -> Array[Vector2i]:
 	return result
 
 func entrance_tile() -> Vector2i:
+	_refresh_layout()
+	# Module doors depend on the current wall exclusions.
+	if Definitions.BUILDING_TYPES[kind].get("module",false): return work_tiles()[0]
+	if _layout_door==null: _layout_door=_compute_entrance()
+	return _layout_door
+
+func _compute_entrance() -> Vector2i:
 	if kind in Definitions.WATCHTOWERS: return front_tiles([1])[0]
 	if kind in ["frozen_storage_g1","frozen_storage_g2"]: return entry_tiles()[0]
 	if kind in Definitions.MEDICAL_STATIONS: return entry_tiles()[0]
@@ -84,8 +173,6 @@ func entrance_tile() -> Vector2i:
 		var depth: int = Definitions.BUILDINGS[kind].size.y
 		var approach := Vector3(-half_tile, 0, (depth + 1) * half_tile).rotated(Vector3.UP, -quarter_turns * PI / 2)
 		return Definitions.world_tile(world_position() + approach)
-	if Definitions.BUILDING_TYPES[kind].get("module",false):
-		return work_tiles()[0]
 	var size := footprint()
 	if BridgeLayout.supports(kind): return tile + (Vector2i(0, size.y / 2) if quarter_turns % 2 == 0 else Vector2i(size.x / 2, 0))
 	match quarter_turns % 4:
@@ -103,6 +190,11 @@ func to_dict() -> Dictionary:
 		"operation_batch": operation_batch, "progress": progress, "batches": batches,"under_construction":under_construction,"construction_progress":construction_progress}
 
 func entry_tiles() -> Array[Vector2i]:
+	_refresh_layout()
+	if _layout_entries==null: _layout_entries=_compute_entries()
+	return _layout_entries.duplicate()
+
+func _compute_entries() -> Array[Vector2i]:
 	if BridgeLayout.supports(kind): return work_tiles()
 	if kind in Definitions.WATCHTOWERS: return front_tiles([1,0])
 	if kind=="frozen_storage_g2": return front_tiles([7,1,3,5]) # Stair and three sealed bays.
@@ -144,6 +236,11 @@ func work_tiles() -> Array[Vector2i]:
 
 ## Every stand round the building, whichever side of a wall it lies.
 func stands() -> Array[Vector2i]:
+	_refresh_layout()
+	if _layout_stands==null: _layout_stands=_compute_stands()
+	return _layout_stands.duplicate()
+
+func _compute_stands() -> Array[Vector2i]:
 	if Definitions.BUILDING_TYPES[kind].get("module",false):
 		var around: Array[Vector2i]=[]
 		var size:=footprint()
@@ -162,13 +259,14 @@ func stands() -> Array[Vector2i]:
 		return around
 	var result: Array[Vector2i]=[]
 	var size:=footprint()
+	var entries:=entry_tiles()
 	if kind in Definitions.GARDENS:
 		# Keep crews on the two sides perpendicular to irrigation, even after rotation.
 		var plan: Vector2i=Definitions.BUILDINGS[kind].size
 		for x in plan.x:
 			for y in [-1,plan.y]:
 				var point:=tile+preload("res://scripts/industrial_modules.gd").rotate(Vector2i(x,y),quarter_turns,plan)
-				if point not in entry_tiles(): result.append(point)
+				if point not in entries: result.append(point)
 		result.resize(mini(result.size(),worker_capacity()))
 		return result
 	if kind=="medical_station_g3": return front_tiles([3,2])
@@ -177,11 +275,11 @@ func stands() -> Array[Vector2i]:
 	for x in range(size.x):
 		for y in [-1,size.y]:
 			var point:=tile+Vector2i(x,y)
-			if point not in entry_tiles(): result.append(point)
+			if point not in entries: result.append(point)
 	for y in range(size.y):
 		for x in [-1,size.x]:
 			var point:=tile+Vector2i(x,y)
-			if point not in entry_tiles(): result.append(point)
+			if point not in entries: result.append(point)
 	if kind=="boiler":
 		for p in preload("res://scripts/industrial_modules.gd").ports(self): result.erase(p.cell+p.direction)
 	if kind=="furnace":
