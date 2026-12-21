@@ -54,8 +54,14 @@ static func tick(world,b,delta: float) -> bool:
 			if other.under_construction and other.enabled and other.stats.get("starter_kit",false) and world.staff_counts(other).x>=2:
 				b.status="Waiting for the starter construction kit"
 				return true
-	b.construction_progress=minf(duration(b.kind),b.construction_progress+delta)
+	var crew_rate:=1.0
+	for s in builders:
+		world.Skills.record(world,s,"construction",delta)
+		crew_rate=maxf(crew_rate,world.Skills.multiplier(s,"construction"))
+	var command:float=world.Frontier.Station.regional_rate(world,b.tile)
+	b.construction_progress=minf(duration(b.kind),b.construction_progress+delta*crew_rate*command)
 	b.status="Constructing · %.1f / %.0f h · 2/2 builders"%[b.construction_progress/3600.0,duration(b.kind)/3600.0]
+	if command>1.0: b.status+=" · Leadership +%d%%"%roundi(100*(command-1))
 	if b.construction_progress>=duration(b.kind):
 		if b.stats.has("equipment_loan"):
 			var token:String=b.stats.equipment_loan
@@ -63,6 +69,7 @@ static func tick(world,b,delta: float) -> bool:
 			b.stats.erase("equipment_loan")
 		b.stats.erase("starter_kit")
 		b.under_construction=false; b.status="Construction complete"
+		if b.kind in world.Skills.Manuals.SHOPS: world.Skills.Manuals.file_pending(world)
 		for s in builders:
 			s.working=false
 			if b.worker_capacity()==0: world.assign(s,"Idle")

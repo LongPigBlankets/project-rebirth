@@ -65,3 +65,31 @@ static func show_enemy(ui,id: int) -> void:
 	ui.live_details=ui._label(ui.inspector,"",14)
 	for s in ui.state.enemies:
 		if s.id==id: ui.live_details.text="%s\nCombat HP %.1f / 100\nUnarmed · 1 damage · 1 attack/min\nSelect a settler, then secondary-click this attacker."%[s.display_name,s.combat.hp]
+		if s.id!=id or s.combat.bandit_rank<1: continue
+		var action:Button=ui._button(ui.inspector,"Negotiate withdrawal",func():
+			var button:Button=ui.inspector.get_node("Negotiate")
+			var reply:Dictionary=ui._command("negotiate_bandit",{"settler":button.get_meta("speaker",-1),"enemy":id})
+			if reply.ok:
+				ui.selected_kind=""
+				ui.view.selection.visible=false
+				ui._clear_inspector()
+				ui._paragraph(ui.inspector,reply.message)
+			ui.message(reply.message))
+		action.name="Negotiate"
+		ui._hint(ui.inspector,"Requires Negotiation L%d+ within 25 m. Success teaches the speaker, their expedition and witnesses within 10 m of the bandit."%s.combat.bandit_rank)
+		refresh_talk(ui,s)
+
+static func refresh_talk(ui,enemy) -> void:
+	var action:=ui.inspector.get_node_or_null("Negotiate") as Button
+	if action==null: return
+	var closest:float=INF
+	var speaker=null
+	for person in ui.state.settlers:
+		if not Combat.can_talk(person,enemy): continue
+		var distance:float=person.position.distance_to(enemy.position)
+		if distance<closest:
+			closest=distance
+			speaker=person
+	action.disabled=speaker==null
+	action.set_meta("speaker",speaker.id if speaker!=null else -1)
+	action.text="No negotiator in range" if speaker==null else "Negotiate · "+speaker.display_name
