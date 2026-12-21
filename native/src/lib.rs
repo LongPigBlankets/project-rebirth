@@ -4,6 +4,7 @@ mod economy;
 mod factory;
 mod movement;
 mod navigation;
+mod outskirts;
 mod publication;
 mod roster;
 mod routing;
@@ -53,6 +54,79 @@ impl RebirthNavigation {
         self.cache = Routes::new(&g, streets.as_slice());
         self.terrain = Some(Arc::new(g));
         true
+    }
+
+    #[func]
+    fn set_regional_terrain(
+        &mut self,
+        field: PackedByteArray,
+        blocked: PackedInt32Array,
+        changes: PackedFloat64Array,
+        walls: PackedInt32Array,
+    ) -> bool {
+        let Some(map) = self.terrain.as_mut().and_then(Arc::get_mut) else {
+            return false;
+        };
+        let Some(mut o) = outskirts::Outside::with_field(field.as_slice()) else {
+            return false;
+        };
+        for &[x, z] in blocked.as_slice().as_chunks::<2>().0 {
+            o.occupied.insert((x, z));
+        }
+        for &[x, z, h] in changes.as_slice().as_chunks::<3>().0 {
+            o.edits.insert((x as i32, z as i32), h);
+        }
+        for &[x, z, u, v] in walls.as_slice().as_chunks::<4>().0 {
+            let p = (x, z);
+            let q = (u, v);
+            o.walls.insert((p.min(q), p.max(q)));
+        }
+        map.outside = Some(o);
+        true
+    }
+
+    #[func]
+    fn set_mountain_trails(&mut self, tiles: PackedInt32Array) -> bool {
+        let Some(o) = self
+            .terrain
+            .as_mut()
+            .and_then(Arc::get_mut)
+            .and_then(|m| m.outside.as_mut())
+        else {
+            return false;
+        };
+        let (rows, rest) = tiles.as_slice().as_chunks::<5>();
+        if !rest.is_empty() {
+            return false;
+        }
+        o.trails = rows
+            .iter()
+            .map(|&[x, z, h, flags, id]| ((x, z), (h, flags, id)))
+            .collect();
+        true
+    }
+
+    #[func]
+    fn world_path(
+        &self,
+        start: Vector2i,
+        end: Vector2i,
+        blocked: PackedInt32Array,
+        access: u8,
+    ) -> PackedInt32Array {
+        let Some(map) = &self.terrain else {
+            return PackedInt32Array::new();
+        };
+        let avoid: Vec<_> = blocked
+            .as_slice()
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .map(|&[x, z]| (x, z))
+            .collect();
+        let path = map.long_route((start.x, start.y), (end.x, end.y), &avoid, access);
+        let cells: Vec<i32> = path.into_iter().flat_map(|(x, z)| [x, z]).collect();
+        PackedInt32Array::from(cells.as_slice())
     }
 
     #[func]
@@ -162,6 +236,7 @@ fn movement_map<'a>(
         graph,
         bridges: Vec::new(),
         decks: Default::default(),
+        single_track_loads: Default::default(),
     };
     for b in bridges.as_slice().as_chunks::<11>().0 {
         map.bridges.push(Bridge {
@@ -614,9 +689,9 @@ impl RebirthWorld {
         frame.repair_overlaps(initial.len());
         let mut nav = nav.bind_mut();
         let mut metrics = [0_i64; 5]; // requests, hits, searches, disconnected, microseconds
-        frame.advance(delta, &mut |map, start, goal, motor, blocked| {
+        frame.advance(delta, &mut |map, start, goal, access, blocked| {
             let now = profile.then(std::time::Instant::now);
-            let (status, path) = map.reroute(&mut nav.cache, start, goal, motor, blocked);
+            let (status, path) = map.reroute(&mut nav.cache, start, goal, access, blocked);
             metrics[0] += 1;
             match status {
                 Status::Hit => metrics[1] += 1,

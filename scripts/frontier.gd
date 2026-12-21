@@ -209,7 +209,7 @@ func _init() -> void:
 		var site:Dictionary=FACTORIES[id]
 		self[site.inventory]=site.stock.duplicate(true)
 	factory_damage=District.DAMAGE.duplicate()
-	for id in District.Streets.WRECKS:
+	for id in District.Streets.WRECKS.keys()+District.Land.blockades.keys():
 		wrecks[str(id)]={"stock":RUINS[id].stock.duplicate(true),"surveyed":[]}
 	depths.resize(100)
 	depths.fill(0)
@@ -369,7 +369,10 @@ func recover_ruin(world, s: SettlerData, id: int = 0, section: String = "") -> b
 	else:
 		var key := Factory.next_section(site,world,section)
 		if key.is_empty() or s.job=="ExploreRuin": return false
-		approach = Factory.door(site,key)
+		approach = Factory.work_position(site,key,s.position)
+	if site.has("blockade") and world.navigation.get_id_path(Definitions.world_tile(s.position),approach).is_empty():
+		var sides:Array=site.blockade.doors
+		approach=sides[1] if approach==sides[0] else sides[0]
 	if not world.assign(s, "ExploreRuin"): return false
 	if not s.need_task.is_empty():
 		var destination := Definitions.tile_center(approach)
@@ -491,7 +494,7 @@ func restore(value: Variant) -> void:
 		var level := DataSchema.number(appearances.get(str(site.id)))
 		if level in [1.0,2.0]: factory_damage[str(site.id)] = int(level)
 	var saved_wrecks:=DataSchema.dictionary(d.get("wrecks"))
-	for id in District.Streets.WRECKS:
+	for id in District.Streets.WRECKS.keys()+District.Land.blockades.keys():
 		Factory.restore(RUINS[id],self,DataSchema.dictionary(saved_wrecks.get(str(id))))
 	refugees_arrived=d.get("refugees_arrived")==true
 	carts.clear()
@@ -534,6 +537,6 @@ func restore(value: Variant) -> void:
 		if not Definitions.on_map(Definitions.world_tile(Vector3(x,0,z))):
 			var bounds:=Definitions.map_region()
 			x=clampf(x,bounds.position.x*2+1,bounds.end.x*2-1)
-			z=clampf(z,101 if x<0 else bounds.position.y*2+1,bounds.end.y*2-1 if x<0 else 199)
+			z=clampf(z,bounds.position.y*2+1,bounds.end.y*2-1)
 		carts.append({"id":id,"vehicle_kind":vehicle_kind,"broken":entry.get("broken")==true,"driver":int(DataSchema.number(entry.get("driver"),-1)),"position":[x,0,z],"site":[site.x,site.y],"mode":mode,"auto_haul":entry.get("auto_haul")==true,"body_good":str(entry.get("body_good","")),"cargo":cargo,"fuel_metres":clampf(DataSchema.number(entry.get("fuel_metres")),0,1000),"distance_driven":maxf(0,DataSchema.number(entry.get("distance_driven")))})
 	revision+=1

@@ -29,6 +29,10 @@ func publish() -> void:
 	if _navigation==null or _nav_revision!=_world.navigation_revision:
 		_navigation=_world.TerrainNavigation.new()
 		_navigation.region=_world.navigation.region
+		_navigation.expanded=_world.navigation.expanded
+		_navigation.exterior_sites=_world.navigation.exterior_sites
+		_navigation.exterior=_world.navigation.exterior.duplicate()
+		_navigation.apron=_world.navigation.apron.duplicate()
 		_navigation.cell_size=_world.navigation.cell_size
 		_navigation.update()
 		_navigation.diagonal_mode=AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
@@ -75,6 +79,11 @@ func publish() -> void:
 	# the next publication so that it rejoins the packed clock columns.
 	if _source_core!=null:
 		for slot in _snapshot._timer_overrides: _watched[slot].changed_view()
+# Include the unpublished fraction of a minute for smooth surface motion.
+# The solver only ever sees completed simulation steps.
+func water_clock() -> float:
+	return _world.elapsed+_world.pending_seconds
+
 func advance_real_seconds(delta:float,speed:float) -> void:
 	var before:=_world.elapsed
 	_world.advance_real_seconds(delta,speed)

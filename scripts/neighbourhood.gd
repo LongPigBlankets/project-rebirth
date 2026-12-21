@@ -2,6 +2,7 @@ extends RefCounted
 ## Stable site IDs follow the valley ruins. Coordinates are local two-metre
 ## tiles. Each parcel gives its valley prototype and north-west corner.
 const Streets=preload("res://scripts/street_plan.gd")
+const Land=preload("res://scripts/world_extent.gd")
 const FIRST_FLAT:=25
 const FLATS:=[
 	Vector3i(19,38,27),Vector3i(20,51,26),Vector3i(19,4,94),
@@ -51,9 +52,30 @@ static func wreck_site(id:int) -> Dictionary:
 		"titles":{"vehicle":"Vehicle"},"stock":{"vehicle":SALVAGE[kind]},
 		"inventory":"stock","surveys":"surveyed"}
 
+# A pileup has one persistent inventory, with a work position and a
+# separate loading position on each face of the obstruction.
+static func roadblock(site:Dictionary) -> Dictionary:
+	var area:=Rect2i(site.tiles[0],Vector2i.ONE)
+	for tile in site.tiles: area=area.merge(Rect2i(tile,Vector2i.ONE))
+	var goods:={}
+	var destroyed:=0
+	for vehicle in site.vehicles:
+		var parts:Dictionary=SALVAGE[vehicle.kind]
+		if vehicle.destroyed:
+			destroyed+=1
+			# Burned shells yield metal only. Damaged vehicles retain
+			# the normal inventory for their type.
+			parts={"scrap":parts.scrap}
+		for good in parts: goods[good]=goods.get(good,0)+parts[good]
+	return {"id":site.id,"wreck":"pileup","name":"Blocked mountain pass","title":"pileup",
+		"area":area,"height":4.1,"blockade":site,"destroyed":destroyed,
+		"doors":{"vehicle":site.doors[0]-area.position},"dock":site.docks[0],
+		"titles":{"vehicle":"Vehicles and debris"},"stock":{"vehicle":goods},
+		"inventory":"stock","surveys":"surveyed"}
+
 static func salvage_sites(factories:Dictionary,ruins:Dictionary) -> Dictionary:
 	var sites:=factories.duplicate()
-	for id in Streets.WRECKS: sites[id]=ruins[id]
+	for id in Streets.WRECKS.keys()+Land.blockades.keys(): sites[id]=ruins[id]
 	sites.make_read_only()
 	return sites
 
@@ -68,6 +90,9 @@ static func lots(valley:Dictionary) -> Dictionary:
 	for id in Streets.WRECKS:
 		assert(not result.has(id))
 		result[id]=wreck_site(id)
+	for id in Land.blockades:
+		assert(not result.has(id))
+		result[id]=roadblock(Land.blockades[id])
 	for id in OFFICES:
 		var spec:Array=OFFICES[id]
 		result[id]={"name":"Ruined "+spec[0],"area":Streets.global_rect(spec[1]),

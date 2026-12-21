@@ -1,6 +1,7 @@
 extends RefCounted
 ## Authoritative half-metre heights at centres of the existing 2m cells.
 const STEP:=0.5
+const Extent=preload("res://scripts/world_extent.gd")
 const RiverCourse=preload("res://scripts/river_course.gd")
 const NorthSwamp=preload("res://scripts/north_swamp.gd")
 const HILLS=[
@@ -61,6 +62,7 @@ static func generate(world) -> Dictionary:
 				h=minf(h,floorf(distance)*STEP)
 			if h>0: result[tile]=maxf(float(result.get(tile,0)),h)
 	grade_west_bank(result)
+	if world.navigation.expanded: extend_headwaters(result)
 	# Leave the G4 approach on the east bank level through its first
 	# builder tile. Blend the cut back into the upland in half-metre steps.
 	var crossing := preload("res://scripts/outer_rivers.gd")
@@ -94,9 +96,10 @@ static func generate(world) -> Dictionary:
 static func _floodplain(world,tile:Vector2i) -> bool:
 	return tile.x>=0 and (not world.has_method("water_level") or world.water_level(tile)<=RiverCourse.FLOODPLAIN_LEVEL+0.01)
 static func level(heights: Dictionary,tile: Vector2i) -> float:
-	return float(heights.get(tile,0.0))
+	if Extent.CORE.has_point(tile) or heights.has(tile): return float(heights.get(tile,0.0))
+	return Extent.level(tile)
 static func height_at(heights: Dictionary,point: Vector3) -> float:
-	if heights.is_empty(): return 0.0
+	if heights.is_empty() and Extent.CORE.has_point(Vector2i(floori(point.x/2.0),floori(point.z/2.0))): return 0.0
 	var grid:=Vector2(point.x,point.z)/2.0-Vector2(0.5,0.5)
 	var base:=Vector2i(floori(grid.x),floori(grid.y))
 	var f:=grid-Vector2(base)
@@ -104,9 +107,11 @@ static func height_at(heights: Dictionary,point: Vector3) -> float:
 static func edge_allowed(heights: Dictionary,a: Vector2i,b: Vector2i) -> bool:
 	var delta:=b-a
 	if absi(delta.x)>1 or absi(delta.y)>1: return false
+	if not Extent.connected(a,b): return false
 	if absf(level(heights,a)-level(heights,b))>STEP+0.00001: return false
 	if delta.x!=0 and delta.y!=0:
 		for middle in [Vector2i(a.x,b.y),Vector2i(b.x,a.y)]:
+			if not Extent.connected(a,middle) or not Extent.connected(middle,b): return false
 			if absf(level(heights,a)-level(heights,middle))>STEP+0.00001 or absf(level(heights,b)-level(heights,middle))>STEP+0.00001: return false
 	return true
 static func encode(heights: Dictionary) -> Array:
@@ -118,26 +123,47 @@ static func decode(value: Variant,region: Rect2i) -> Dictionary:
 	for row in DataSchema.array(value):
 		if not row is Array or row.size()!=3: continue
 		var tile:=Vector2i(int(DataSchema.number(row[0])),int(DataSchema.number(row[1])))
-		var h:=snappedf(clampf(DataSchema.number(row[2]),0,32),STEP)
-		if region.has_point(tile) and h>0: result[tile]=h
+		# Outer building pads can be well above the original valley's 32 m ceiling.
+		var h:=snappedf(clampf(DataSchema.number(row[2]),0,32 if Extent.CORE.has_point(tile) else 500),STEP)
+		if region.has_point(tile) and (h>0 or not Extent.CORE.has_point(tile)): result[tile]=h
 	return result
-static func raycast(heights: Dictionary,origin: Vector3,direction: Vector3) -> Variant:
+static func _pick_height(heights:Dictionary,point:Vector3,relief:Callable) -> float:
+	var base:=height_at(heights,point)
+	if relief.is_valid(): base=relief.call(point,base)
+	return maxf(Extent.SEA_LEVEL,base)
+
+static func raycast(heights: Dictionary,origin: Vector3,direction: Vector3,relief:Callable=Callable()) -> Variant:
 	var previous:=origin
-	var above:=previous.y-height_at(heights,previous)
-	for i in range(1,701):
-		var point:=origin+direction*float(i)
-		var next_above:=point.y-height_at(heights,point)
+	var above:=previous.y-_pick_height(heights,previous,relief)
+	var distance:=0.0
+	while distance<3600.0:
+		distance+=clampf(above*0.075,1.0,15.0)
+		var point:=origin+direction*distance
+		var next_above:=point.y-_pick_height(heights,point,relief)
 		if above>=0 and next_above<=0:
 			var lo:=previous
 			var hi:=point
 			for _j in range(12):
 				var mid: Vector3=(lo+hi)*0.5
-				if mid.y>height_at(heights,mid): lo=mid
+				if mid.y>_pick_height(heights,mid,relief): lo=mid
 				else: hi=mid
 			return (lo+hi)*0.5
 		previous=point
 		above=next_above
 	return null
+
+# The upstream rapids used to sit in scenery outside the playable valley.
+# Give their banks real heights now that people can approach them from either
+# side. Stop before the broad western channel, and leave the old valley alone.
+static func extend_headwaters(heights:Dictionary) -> void:
+	for y in range(-110,50):
+		var z:=y*2.0+1.0
+		var taper:=smoothstep(-110.0,-81.0,y)
+		for x in range(-65,-11):
+			var h:=RiverCourse.west_upland(x*2.0+1.0,z)
+			h*=taper*smoothstep(-65.0,-50.0,x)
+			h=snappedf(h,STEP)
+			if h>0.0: heights[Vector2i(x,y)]=h
 
 # Join the former western edge to the new floodplain at a walkable grade.
 static func grade_west_bank(heights: Dictionary) -> void:

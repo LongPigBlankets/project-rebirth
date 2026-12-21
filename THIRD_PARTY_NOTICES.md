@@ -29,3 +29,8 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+### Swash and Cloud Lab
+
+- [Swash by Zicore](https://github.com/Zicore/swash/tree/339d120f44c268ef43c3d9b30b94b7cc63fcadc8), [MIT](docs/licenses/Swash.txt). The swell component generator and phase packing in `scripts/swash.gd` adapt `src/ocean/longwaves.ts` to a southbound swell in Godot.
+- [Cloud Lab by Lovis Odin](https://github.com/lovisdotio/cloud-lab/tree/ca81df11147cdfc32b9a65cac83fc8c7dc6e5ba3), [MIT](docs/licenses/Cloud-Lab.txt). The cloud lighting and volume integration in `shaders/cloud_volume.gdshaderinc` adapt the phase, extinction and multiple scattering model in `engine/trace.glsl` to the game's weather field.

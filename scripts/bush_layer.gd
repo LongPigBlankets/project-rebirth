@@ -121,7 +121,7 @@ func update_clearings(clearings:Image) -> Array[Vector3]:
 	var cores:Array[Vector3]=[]
 	if clearings==null: return cores
 	var hidden:={}
-	var origin:=Definitions.map_region().position
+	var origin:=Definitions.valley_region().position
 	for bush in bushes:
 		var t:Transform3D=bush.transform
 		var reach:=float(Bushes.plan(bush.kind,bush.variant).width)*t.basis.x.length()*0.6

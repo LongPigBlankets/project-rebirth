@@ -98,7 +98,10 @@ void fragment() {
 	// above the third, so the mix changes smoothly wherever the ranking changes (a
 	// family's share never jumps). Both are sampled the same way, without their repeat
 	// (see untiled()); the surface follows the colour's blend so relief matches.
-	vec4 family=texture(meadow_families,vec3((world.xz-families_rect.xy)/families_rect.zw,0.0));
+	vec2 family_uv=(world.xz-families_rect.xy)/families_rect.zw;
+	vec2 family_edge=min(family_uv,vec2(1.0)-family_uv)*families_rect.zw;
+	float in_meadow=smoothstep(0.0,12.0,min(family_edge.x,family_edge.y));
+	vec4 family=texture(meadow_families,vec3(family_uv,0.0))*in_meadow;
 	// Near the camera, where tufts show every petal and the ground between them is seen,
 	// they carry the flowers themselves: the flowers family (baked from a mix of every
 	// flower, so poppies under a drift of ragwort) gives way to plain meadow there, and
@@ -195,7 +198,7 @@ void fragment() {
 	// Up to where pixels outgrow them, a drift is small flecks of petal colour covering
 	// about the share of the view flowers cover among the tufts (a few percent); beyond,
 	// the flecks average into the same coverage of petal colour over the grass.
-	vec4 bloom=texture(meadow_bloom,(world.xz-families_rect.xy)/families_rect.zw);
+	vec4 bloom=texture(meadow_bloom,family_uv)*in_meadow;
 	float drift=smoothstep(0.12,0.4,bloom.a);
 	if(drift>0.001) {
 		vec2 fleck_cell=floor(world.xz*9.0);
@@ -212,7 +215,9 @@ void fragment() {
 	float bank_soil=river*smoothstep(0.20+bank_shift,0.42+bank_shift,shore);
 	// Water here (surface, depth, current): the surface lies far below the ground away
 	// from water, so no bed or splash.
-	vec4 water=field_bound?texture(field_a,(world.xz-field_rect.xy)/field_rect.zw):vec4(-0.12,0.0,0.0,0.0);
+	vec2 valley_uv=(world.xz-field_rect.xy)/field_rect.zw;
+	bool in_field=field_bound && all(greaterThanEqual(valley_uv,vec2(0.0))) && all(lessThan(valley_uv,vec2(1.0)));
+	vec4 water=in_field?texture(field_a,valley_uv):vec4(-1000.0,0.0,0.0,0.0);
 	float level=water.r;
 	// Tall gorge walls show rock, dry above the splash zone; low banks stay earth.
 	float above=world.y-level;
@@ -348,7 +353,7 @@ void fragment() {
 	// Ground the water covered recently stays dark and glossy while it dries (the water
 	// field's wet memory, from a simulation's falling levels or floods).
 #if CURRENT_RENDERER != RENDERER_COMPATIBILITY
-	float memory=field_bound?texture(field_b,(world.xz-field_rect.xy)/field_rect.zw).a:0.0;
+	float memory=in_field?texture(field_b,valley_uv).a:0.0;
 	wet=max(wet,memory*(1.0-smoothstep(0.3,2.5,above)));
 #endif
 	// Rain darkens and glosses the ground while it lasts and as it dries (weather.gd).

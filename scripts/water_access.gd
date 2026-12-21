@@ -26,7 +26,7 @@ static func rebuild_banks(world) -> void:
 				if not visited.has(next):
 					visited[next]=true
 					queue.append(next)
-			elif Definitions.on_map(next) and Elevation.level(world.terrain_heights,next)-world.water_level(tile)<=DRINK_REACH: banks[next]=true
+			elif Definitions.in_valley(next) and Elevation.level(world.terrain_heights,next)-world.water_level(tile)<=DRINK_REACH: banks[next]=true
 	for tile in banks: world.river_banks.append(tile)
 
 static func stored(building) -> float:
@@ -75,7 +75,7 @@ static func choose(world,s: SettlerData) -> Dictionary:
 	if world._lookup.assigning and world._core!=null and world._core.water_choices.has(s):
 		return world._core.take_water(world,s)
 	var nav=world.navigation
-	if world._lookup.assigning and world._core!=null and nav._native!=null and not nav._components.is_empty() and nav._overlay.is_empty():
+	if world._lookup.assigning and world._core!=null and not nav.exterior_sites and nav.region.has_point(Definitions.world_tile(s.position)) and nav._native!=null and not nav._components.is_empty() and nav._overlay.is_empty():
 		return _native_choice(world,s)
 	world._lookup.water_map=0
 	return _script_choice(world,s)

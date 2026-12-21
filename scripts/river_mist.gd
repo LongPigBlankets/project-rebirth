@@ -28,6 +28,7 @@ func build(field,shore_mask:Texture2D) -> void:
 	var material:=ShaderMaterial.new()
 	material.shader=preload("res://shaders/river_mist.gdshader")
 	material.set_shader_parameter("shore_mask",shore_mask)
+	material.set_shader_parameter("field_rect",WaterField.uv_transform())
 	material_override=material
 
 ## Mist for an hour of the day: thick from first light until about 7:00, gone by 9:00,

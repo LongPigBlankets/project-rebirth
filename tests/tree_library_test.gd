@@ -38,7 +38,7 @@ func run() -> void:
 				var open_width:float=Library.plan(species,variant,Library.OPEN).width
 				var stand_width:float=Library.plan(species,variant,Library.STAND).width
 				check(stand_width<open_width,"%s %d grows narrower in a stand"%[Library.NAMES[species],variant])
-	print("TREE_LIBRARY built 84 meshes in %d ms; most triangles near %d, far %d"%[Time.get_ticks_msec()-started,most[0],most[1]])
+	print("TREE_LIBRARY built 96 meshes in %d ms; most triangles near %d, far %d"%[Time.get_ticks_msec()-started,most[0],most[1]])
 	check(Library.tree(0,0)==Library.tree(0,0),"Meshes are cached")
 	# Bushes (bush_library.gd), drawn by the tree library: squat mounds wider than tall,
 	# waist-high shrubs, thin wispy fountains; bark and leaves, light meshes, leaves that
@@ -101,9 +101,9 @@ func run() -> void:
 	var world:=WorldState.new()
 	world.create_map()
 	var counts:=PackedInt32Array()
-	counts.resize(Library.COUNT)
+	counts.resize(Library.VALLEY_COUNT)
 	var by_water:=PackedInt32Array()
-	by_water.resize(Library.COUNT)
+	by_water.resize(Library.VALLEY_COUNT)
 	var stands:=0
 	var total:=0
 	for r in world.resources:
@@ -116,9 +116,9 @@ func run() -> void:
 		for d in [Vector2i(1,0),Vector2i(-1,0),Vector2i(0,1),Vector2i(0,-1)]:
 			if world.water_tiles.has(cell+d): by_water[site.x]+=1
 	var names:=[]
-	for i in range(Library.COUNT): names.append("%s %d"%[Library.NAMES[i],counts[i]])
+	for i in range(Library.VALLEY_COUNT): names.append("%s %d"%[Library.NAMES[i],counts[i]])
 	print("TREE_SITES %d trees, %d in stands: %s"%[total,stands,", ".join(names)])
-	for i in range(Library.COUNT): check(counts[i]>0,"Some %s grow in the valley"%Library.NAMES[i])
+	for i in range(Library.VALLEY_COUNT): check(counts[i]>0,"Some %s grow in the valley"%Library.NAMES[i])
 	check(by_water[Library.SPRUCE]+by_water[Library.FIR]==0,"No conifers at the water's edge")
 	check(stands>total/3,"Most woodland trees grow as a stand (%d of %d)"%[stands,total])
 	print("TREE_LIBRARY_TEST: %d checks, %d failures"%[checks,failures])

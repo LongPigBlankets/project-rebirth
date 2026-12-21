@@ -190,7 +190,7 @@ func prepare_water(w,start:int) -> void:
 		if s.water_retry_at>w.elapsed: continue
 		if DataSchema.number(w.stock.get("bottled_water"))>=1 and w.Needs.at_supply(w,s): return
 		var tile:=Definitions.world_tile(s.position)
-		if not w.walkable(tile): return
+		if not nav.region.has_point(tile) or not w.walkable(tile): return
 		actors.append(s)
 		people.append(s.position)
 		groups.append(nav._components[nav._id(tile)])
@@ -257,12 +257,14 @@ func _sleep_pairs(w,slots:PackedInt32Array) -> PackedInt32Array:
 		var index:=tents.size()
 		tents.append(0)
 		for tile in b.entry_tiles():
+			if not nav.region.has_point(tile): return PackedInt32Array()
 			if w.walkable(tile): tents.append(nav._id(tile))
 		tents[index]=tents.size()-index-1
 	if tents.is_empty(): return PackedInt32Array()
 	var origins:=PackedInt32Array()
 	for i in slots:
 		var tile:=Definitions.world_tile(w.settlers[i].position)
+		if not nav.region.has_point(tile): return PackedInt32Array()
 		if w.walkable(tile): origins.append(nav._id(tile))
 	var t:=Time.get_ticks_usec() if audit!=null else 0
 	var pairs:PackedInt32Array=nav._native.bed_routes(origins,tents)

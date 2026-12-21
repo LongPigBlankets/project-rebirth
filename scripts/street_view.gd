@@ -234,7 +234,7 @@ func _furnish(model) -> void:
 	crosswise=Vector3.BACK
 	for t in paving:
 		var rect:=Rect2i(t,Vector2i.ONE)
-		if t in blocked or t in model.water_tiles or not Definitions.on_map(t) or Plan.overlaps(rect): continue
+		if t in blocked or t in model.water_tiles or not Definitions.in_valley(t) or Plan.overlaps(rect): continue
 		sidewalks.append(rect)
 		var u:float=t.x*2.
 		var v:float=t.y*2.
@@ -474,21 +474,7 @@ func _wreck(id:int,rect:Rect2i,kind:String) -> void:
 	var angle:=PI*.5 if rect.size.x>rect.size.y else 0.
 	var spread:=.065 if kind=="lorry" else .31
 	angle+=rng.randf_range(-spread,spread)+PI*(rng.randi()%2)
-	along=Vector3.RIGHT.rotated(Vector3.UP,angle)
-	crosswise=Vector3.BACK.rotated(Vector3.UP,angle)
-	if kind=="car":
-		_sedan()
-	else:
-		var scene:=preload("res://assets/vehicles/pickups/pickup_destroyed.glb") if kind=="pickup" else preload("res://assets/vehicles/trailer_trucks/flatbed_regular.glb")
-		var model:=scene.instantiate() as Node3D
-		wreck.add_child(model)
-		model.rotation=Vector3(.012,angle,-.108)
-		model.position=origin+Vector3.DOWN*.108
-		if kind=="lorry":
-			model.position+=crosswise*4.35
-			weather_lorry(model)
-			_bar(_at(-1.54,7.45,.18),_at(1.25,7.91,.68),.19,RUST)
-			_grass(-1.33,6.36,.02)
+	_vehicle(wreck,kind,angle)
 	if trim!=street_trim:
 		_finish(trim,furniture,"Bodywork",wreck)
 		trim=street_trim
@@ -510,6 +496,23 @@ func _wreck(id:int,rect:Rect2i,kind:String) -> void:
 	origin=saved
 	along=Vector3.RIGHT
 	crosswise=Vector3.BACK
+
+func _vehicle(wreck:Node3D,kind:String,angle:float) -> void:
+	along=Vector3.RIGHT.rotated(Vector3.UP,angle)
+	crosswise=Vector3.BACK.rotated(Vector3.UP,angle)
+	if kind=="car":
+		_sedan()
+	else:
+		var scene:=preload("res://assets/vehicles/pickups/pickup_destroyed.glb") if kind=="pickup" else preload("res://assets/vehicles/trailer_trucks/flatbed_regular.glb")
+		var model:=scene.instantiate() as Node3D
+		wreck.add_child(model)
+		model.rotation=Vector3(.012,angle,-.108)
+		model.position=origin+Vector3.DOWN*.108
+		if kind=="lorry":
+			model.position+=crosswise*4.35
+			weather_lorry(model)
+			_bar(_at(-1.54,7.45,.18),_at(1.25,7.91,.68),.19,RUST)
+			_grass(-1.33,6.36,.02)
 
 func _sedan() -> void:
 	var paint:Color=[Color("745047"),Color("718080"),Color("968563"),Color("616852")][rng.randi()%4]

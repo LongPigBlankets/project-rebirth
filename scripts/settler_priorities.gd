@@ -168,6 +168,7 @@ static func rest(world,s:SettlerData,reservations:Reservations,desired:String,pr
 				if reservations.counts.get(tile,0)>0 or not reservations.open_tile(world,tile): continue
 				if preview!=null:
 					var origin:=Definitions.world_tile(s.position)
+					if not world.navigation.region.has_point(origin) or not world.navigation.region.has_point(tile): return
 					if not world.navigation.connected_if_known(origin,tile): continue
 					preview.append(Vector2i(world.navigation._id(origin),world.navigation._id(tile)))
 					reservations.counts[tile]=reservations.counts.get(tile,0)+1
