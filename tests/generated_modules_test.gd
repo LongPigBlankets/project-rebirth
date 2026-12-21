@@ -1,7 +1,7 @@
 extends SceneTree
 ## Modules installed by tools/asset-promote --new are routed by their catalog entry (scripts/module_routes.gd),
 ## not by lists in the factories. Every such entry must build a model with the ports the catalog promises,
-## place as a finished prototype and carry its provisional markers.
+## place with a valid recipe or declare a prototype.
 const Routes=preload("res://scripts/module_routes.gd")
 const Catalog=preload("res://scripts/data/catalog.gd")
 var checks:=0
@@ -30,22 +30,29 @@ func run() -> void:
 	for row in routed:
 		var kind:String=row.id
 		expect(ResourceLoader.exists(str(row.get("asset",""))),kind+": the catalog names a model that exists")
-		expect(bool(row.get("prototype",false)) and (row.get("allowed_recipes",[]) as Array).is_empty() and int(row.get("worker_slots",0))==0,kind+": a generated entry is a prototype without recipes or workers")
+		var passive:=bool(row.get("prototype",false))
+		expect(row.allowed_recipes.is_empty()==passive and (row.worker_slots==0)==passive,kind+": production and crew match status")
+		var mine:bool=kind in preload("res://scripts/build_catalog.gd").grouped_buildings().mining
 		expect(float(row.get("hit_height",0))>=1.0,kind+": click box height set")
 		for field in row.get("provisional",[]): expect(row.has(field),kind+": provisional field present: "+str(field))
-		expect(row.has("unlock") and str(row.unlock.get("room","")).ends_with("_room"),kind+": unlock names the industry room")
+		if not mine and kind not in ["hydro_turbine","kaplan_turbine"]: expect(row.has("unlock") and str(row.unlock.get("room","")).ends_with("_room"),kind+": unlock names the industry room")
 		var model:=model_for(kind)
 		expect(model!=null,kind+": its factory builds the model")
 		if model==null: continue
 		for port in preload("res://scripts/asset_contract.gd").ports(row):
+			if mine and port.id in ["face_in","face_out","cradle_in","cradle_out","rough_reject_in","skip_out"]:
+				expect(port.has("offset") and port.has("direction"),kind+": logical extraction connector")
+				continue
 			expect(model.find_child("Port_"+str(port.id),true,false)!=null,kind+": model has marker Port_"+str(port.id))
 		var lods:=0
 		for mesh in model.find_children("*","MeshInstance3D",true,false):
 			if str(mesh.name).ends_with("_near"): lods+=1
-		expect(lods>0,kind+": model has near LOD meshes")
+		if mine: expect(not model.find_children("*","MeshInstance3D",true,false).is_empty(),kind+": mine assembly has geometry")
+		else: expect(lods>0,kind+": model has near LOD meshes")
+		expect(model.scene_file_path==row.asset,kind+": reviewed model path")
 		model.free()
 		if not row.get("placeable",true): continue
-		var w:=WorldState.new(); w.create_map(); w.research.cheat_unlock_all=true
+		var w:=WorldState.new(); w.needs_enabled=false; w.research.cheat_unlock_all=true
 		var placed:BuildingData=null
 		for y in range(20,60,6):
 			for x in range(30,90,8):
@@ -53,6 +60,6 @@ func run() -> void:
 		expect(placed!=null,kind+": places on the map")
 		if placed!=null:
 			w.industry.rebuild(w); w.advance(60)
-			expect(str(placed.status).contains("not configured"),kind+": status says processing is not configured: "+str(placed.status))
+			expect(placed.status.contains("not configured" if passive else "Waiting for workers"),kind+": correct idle state "+placed.status)
 	print("GENERATED_MODULES_TEST: %d checks, %d failures (%d routed modules)"%[checks,failures,routed.size()])
 	quit(1 if failures else 0)

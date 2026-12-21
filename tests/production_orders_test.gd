@@ -1,0 +1,79 @@
+extends SceneTree
+const Inventory=preload("res://scripts/graded_inventory.gd")
+const Orders=preload("res://scripts/production_orders.gd")
+var failures:=0
+var tested:=0
+func expect(ok:bool,msg:String) -> void:
+	if not ok: failures+=1; push_error(msg)
+
+func _init() -> void:
+	var w:=WorldState.new()
+	w.needs_enabled=false
+	w.research.cheat_unlock_all=true
+	var worker:=SettlerData.new()
+	worker.id=42
+	worker.job="Work"
+	worker.skills.mechanical=3
+	var b:=BuildingData.new()
+	b.id=1
+	b.tile=Vector2i(40,40)
+	w.buildings.append(b)
+	w.settlers.append(worker)
+	worker.workplace_id=b.id
+	worker.inside_building=b.id
+	w.water_tiles[b.tile+Vector2i.LEFT]=true
+	var site_job:Dictionary={}
+	var robot_job:Dictionary={}
+	for id in Definitions.RECIPES:
+		var r:Dictionary=Definitions.RECIPES[id]
+		var spec:Dictionary=r.production
+		if spec.is_empty(): continue
+		if not r.produces.is_empty():
+			expect(Definitions.RECIPE_DEFS[id].validate(Definitions.GOODS).is_empty(),"Invalid typed recipe "+id)
+		b.kind=r.building_type
+		b.stats={}
+		w.production_state={}
+		w.stock={"water":0.0}
+		expect(w.set_recipe(b,id),"Could not select "+id)
+		for t in r.consumes+r.produces:
+			expect(t.qty>0,"Missing quantity in "+id)
+		for t in Orders.required(r,b)+([spec.catalyst] if spec.has("catalyst") else []):
+			Inventory.add(w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
+		var before:=b.batches
+		b.progress=r.duration-1
+		var expected:=Orders.outputs(w,r)
+		w._production_tick(b)
+		expect(b.batches==before+1,id+" batch failed · "+b.status)
+		if spec.has("catalyst"):
+			expect(Inventory.quantity(w.stock,spec.catalyst.good,spec.catalyst.min_grade)>=spec.catalyst.qty,id+" lost catalyst")
+		if spec.has("randomMix"):
+			var total:=0.0
+			for product in expected: total+=product.qty
+			expect(is_equal_approx(total,6.0),"Rubbish conservation")
+		if spec.has("installed"):
+			expect(Orders.required(r,b).size()==r.consumes.size(),id+" charged equipment twice")
+		if spec.get("repair",false): robot_job=r
+		if id.begins_with("order_locomotive_1_"): site_job=r
+		if id=="order_cool_iron_3":
+			expect(w.stock.get("iron@3")==1,"Refined iron output")
+		tested+=1
+	expect(tested>900,"Missing review catalogue")
+	b.kind="workshop"
+	worker.skills.mechanical=2
+	expect(not Orders.qualification(w,b,robot_job,[worker]).is_empty(),"G1/L2 cannot repair")
+	w.stock["tool@2"]=1
+	expect(Orders.fit_attachment(w,b) and w.stock["tool@2"]==0,"Fitting consumes the supplied tool")
+	expect(not Orders.fit_attachment(w,b),"Prevent repeat charges")
+	expect(Orders.qualification(w,b,robot_job,[worker]).is_empty(),"G2 attachment alone qualifies")
+	b.stats={}
+	worker.skills.mechanical=3
+	expect(Orders.qualification(w,b,robot_job,[worker]).is_empty(),"L3 mechanic alone qualifies")
+	w.production_state={}
+	w.set_recipe(b,site_job.id)
+	b.progress=site_job.duration-1
+	w._production_tick(b)
+	var other:=BuildingData.new()
+	other.kind="workshop"
+	expect(not Orders.qualification(w,other,site_job,[worker]).is_empty(),"A second workshop cannot duplicate the wreck")
+	print("PRODUCTION_ORDERS_TEST: %d orders, %d failures"%[tested,failures])
+	quit(1 if failures else 0)

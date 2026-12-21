@@ -107,8 +107,9 @@ static func tick(world,network) -> void:
 				b.stats.electrical_kw=kw*conversion
 				var generated:=energy*conversion
 				b.stats.generated_mwh=DataSchema.number(b.stats.get("generated_mwh"))+generated
-				world.GoodsAccounting.record(world,"electricity",generated,generated)
-				b.status="Generating %.1f kW · no electrical consumers yet (not stored)"%b.stats.electrical_kw
+				var supplied:float=world.Production.supply_power(world,generated)
+				world.GoodsAccounting.record(world,"electricity",generated,generated-supplied)
+				b.status="Generating %.1f kW"%b.stats.electrical_kw+(" · production supply" if supplied>0 else " · no electrical consumers yet (not stored)")
 				if consumers>1: b.status+=" · sharing the shaft with %d other generator%s"%[consumers-1,"" if consumers==2 else "s"]
 			elif b.kind in SOURCES:
 				world.GoodsAccounting.record(world,"mechanical_power",energy,energy)

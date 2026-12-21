@@ -36,8 +36,7 @@ Right-click the pile with a selected settler to take up to two units and wait
 for another order. Right-click Storage to deliver. Idle haulers also collect
 these piles when storage is available. Explicit cheat piles permit pickup of
 any physical catalogue good, without changing normal extraction or research permissions.
-Heat and Carbon are building-only utilities: even cheats cannot turn them into
-pickup piles or bypass their hauling restrictions.
+Heat stays in connected buildings. Carbon can be spawned and hauled as loose powder.
 The pile/cargo marker survives save/load, and is cleared when hands are emptied.
 
 Grants count toward owned inventory, but not production, consumption or research

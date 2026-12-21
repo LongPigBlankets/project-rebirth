@@ -133,7 +133,7 @@ static func cached_recipe(type_id: String, recipe_id: String = "") -> Dictionary
 		var copy: Variant=source.duplicate(true) if source is Dictionary or source is Array else source
 		_recipe_cache[selected]={"source":copy,"recipe":DataSchema.normalize("recipe",source)}
 	var recipe: Dictionary=_recipe_cache[selected].recipe
-	return recipe if recipe.building_type in [type_id,type.get("inherits","")] else _missing_recipe
+	return recipe if recipe.building_type in [type_id,type.get("inherits","")] or not recipe.production.is_empty() else _missing_recipe
 
 static func worker_slots(type_id: String, _recipe_id: String = "") -> int:
 	return int(Catalog.index("buildings").get(type_id,{}).get("worker_slots",0))

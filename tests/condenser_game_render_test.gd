@@ -33,6 +33,6 @@ func run() -> void:
 	if app.view.building_nodes[b.id].find_child("CopperRetort",true,false)==null: push_error("Missing in-game retort"); quit(1); return
 	await capture("mixed-metal-compound-in-game")
 	app.ui.show(); app._select("building",condenser.id); app._refresh_live_details()
-	if not app.live_details.text.contains("processing not configured"): push_error("Missing prototype feedback"); quit(1); return
+	if not app.inspector.has_node("RecipePicker"): push_error("Missing recipe picker"); quit(1); return
 	await capture("steel-condenser-inspector")
 	print("CONDENSER_GAME_RENDER_TEST: completed"); quit()

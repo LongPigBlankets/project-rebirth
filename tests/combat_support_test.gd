@@ -45,7 +45,11 @@ func _init() -> void:
 			b.progress=recipe.duration-1; w._production_tick(b)
 			for entry in recipe.produces: expect(w.Inventory.quantity(w.stock,entry.good,entry.grade,entry.grade)==entry.qty,"Recipe output "+recipe_id)
 	for id in Definitions.RECIPES:
-		for output in Definitions.RECIPES[id].produces: expect(output.good not in ["salvaged_plastic","fabric","ranged_weapons"],"Cache-only goods have no manufacture recipe")
+		# These cache goods now also have reviewed sorting, weaving and armoury orders.
+		var recipe:Dictionary=Definitions.RECIPES[id]
+		for output in recipe.produces:
+			if output.good in ["salvaged_plastic","fabric","ranged_weapons"]:
+				expect(not recipe.consumes.is_empty() and recipe.production.get("station","") in ["Salvage and waste","Loom","Armoury refit"],"Cache goods require a supplied production route")
 	# Two latrine visitors, 30 minutes, one waste, once/day, local bounded storage.
 	w=world(); var latrine:=w.place_building("latrine",Vector2i(20,20),0, true); s=person(w); var other:=person(w,Vector2i(31,30))
 	expect(w.support.visit(w,s,latrine,"latrine"),"Reserve latrine")
@@ -103,6 +107,7 @@ func _init() -> void:
 	w.combat.discover(w); expect(w.combat.alert_revision==1 and w.ground_goods[0].quantity==2,"No duplicate warnings or cache contents")
 	w.combat.refuge_seconds=259200-60; var count:=w.settlers.size(); w.combat.watch_tick(w,60)
 	expect(w.settlers.size()==count+3,"First staffed interval attracts group of three")
+	expect(w.settlers[count].skills.get("leadership")==1 and w.settlers[count+1].skills.get("negotiation")==1,"First arrivals can lead and negotiate")
 	medic.need_task="sleep"; var seconds: float=w.combat.refuge_seconds; w.combat.watch_tick(w,60)
 	expect(w.combat.refuge_seconds==seconds,"Sleeping operator does not attract refugees")
 	# Trap is traversable and one-shot; barriers connect side-by-side.

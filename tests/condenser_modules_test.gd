@@ -47,6 +47,9 @@ func _init() -> void:
 		construction.stock.brick=100; construction.stock.copper_plates=100
 		expect(construction.placement_error(kind,Vector2i(40,42),0).contains("Iron"),"Missing iron blocks construction")
 		construction.stock.iron=100
+		if kind=="condenser":
+			construction.stock["vessel@2"]=2
+			construction.stock["piping@3"]=10
 		var site:=construction.place_building(kind,Vector2i(40,42),0)
 		expect(site!=null and site.under_construction and site.worker_capacity()==2,"Two construction slots")
 		if site!=null:
@@ -61,14 +64,14 @@ func _init() -> void:
 					construction.Construction.tick(construction,site,3600)
 					expect(site.construction_progress==0,"One builder insufficient")
 			construction.Construction.tick(construction,site,48*3600)
-			expect(not site.under_construction and site.worker_capacity()==0,"48h completed; no operators required")
-			expect(construction.settlers.all(func(worker): return worker.job=="Idle"),"Builders released")
+			expect(not site.under_construction and site.worker_capacity()==Definitions.worker_slots(kind),"48h completed with correct crew capacity")
+			expect(construction.settlers.all(func(worker): return worker.job=="Idle" if site.worker_capacity()==0 else worker.workplace_id==site.id),"Builders assigned only to operational machinery")
 	var retort:=w.place_building("retort",Vector2i(22,44),0,true)
 	var condenser:=w.place_building("condenser",Vector2i(26,44),0,true)
 	var valve:=w.place_building("coolant_valve",Vector2i(26,47),0,true)
 	expect(retort!=null and condenser!=null and valve!=null,"Adjacent compound placed")
 	if retort==null or condenser==null or valve==null: quit(1); return
-	w.industry.tick(w)
+	w.advance(Definitions.TICK)
 	expect(w.industry.connected(w,retort,"gas_out")==condenser,"Retort gas joins condenser")
 	expect(w.industry.connected(w,condenser,"coolant_in")==valve,"Coolant tank joins condenser")
 	expect(w.Industry.port_matches(w,condenser).size()==2,"Both ports get green matching feedback")
@@ -76,18 +79,18 @@ func _init() -> void:
 	var wrong:Dictionary=gas.duplicate(); wrong.cell=gas.cell+gas.direction; wrong.direction=-gas.direction; wrong.kind="in"; wrong.transport="liquid"
 	expect(not w.Industry.ports_match(gas,wrong),"Gas never connects to coolant")
 	var stock:Dictionary=w.stock.duplicate(true)
-	for i in range(10): w.industry.tick(w)
-	expect(w.stock==stock and condenser.batches==0 and valve.batches==0,"Prototype cannot create or consume fake goods")
-	expect(condenser.status=="Ports connected · processing not configured","Connected status honest")
-	valve.enabled=false; w.industry.tick(w)
-	expect(valve.status=="Unavailable" and condenser.status.contains("Connect coolant inlet"),"Disabled coolant source unavailable")
-	valve.enabled=true; condenser.stats={}; condenser.inventory_buffers={}; w.industry.tick(w)
-	expect(condenser.status.contains("Ports connected"),"Null/default state safe")
+	for i in range(10): w.advance(Definitions.TICK)
+	expect(w.stock==stock and condenser.batches==0 and valve.batches==0,"Unstaffed buildings stay idle")
+	expect(condenser.status=="Waiting for workers","Connected status honest")
+	valve.enabled=false; w.advance(Definitions.TICK)
+	expect(valve.status=="Unavailable" and w.industry.connected(w,condenser,"coolant_in")==null,"Disabled coolant source unavailable")
+	valve.enabled=true; condenser.stats={}; condenser.inventory_buffers={}; w.advance(Definitions.TICK)
+	expect(condenser.stats.connections.size()==2,"Null/default state safe")
 	var path:="/private/tmp/rebirth-condenser-modules.json"
 	expect(w.save_to(path)==OK,"Save succeeds")
 	var loaded:=WorldState.load_from(path)
 	expect(loaded!=null and loaded.get_building(valve.id).kind=="coolant_valve","New module loads")
 	if loaded!=null:
-		loaded.industry.tick(loaded)
-		expect(loaded.get_building(condenser.id).status.contains("Ports connected"),"Connections restored")
+		loaded.advance(Definitions.TICK)
+		expect(loaded.get_building(condenser.id).stats.connections.size()==2,"Connections restored")
 	print("CONDENSER_MODULES_TEST: %d checks, %d failures"%[checks,failures]); quit(1 if failures else 0)

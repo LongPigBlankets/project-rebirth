@@ -7,14 +7,13 @@ injection lances, chemical cooling or automated casting. Those remain future wor
 
 ## Catalogues and grades
 
-Iron remains a single good: G1 Cast Iron; G2 Forgeable Iron; G3 Refined Iron;
-G4 High-Purity Iron. Steel remains a single good: G1 Basic Steel; G2 Standard Steel;
-G3 High-Quality Steel; G4 Precision Steel. The same names are defined for existing
-Molten Steel and Hot Cast Steel intermediates. These are gameplay tiers, not an
-engineering classification. DRI, Austenite and GOES were not added as grades.
+Iron has four grades, from Pig Iron / Cast Iron to High-Purity Iron. Steel has
+three grades, Basic, Structural and Engineering. Molten Steel and Hot Cast
+Steel use the same three grades. The draft assigns tungsten tool steel to
+Durable Alloy G2 alongside cemented carbide.
 
-Definitions live in `data/catalog/grades.json`. All four rows appear in the
-resource table and goods graph. Recipe hovers describe named material subtypes.
+The resource table and goods graph use the grades in `data/catalog/grades.json`.
+Recipe hovers describe named material subtypes.
 
 - Tools G2 from Iron and Iron Parts G1 require Iron G2+ (not Cast Iron).
 - Tools G3 from Iron and Iron Parts G2 require Iron G3+.

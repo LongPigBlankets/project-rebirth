@@ -71,7 +71,7 @@ var _catalogue_generation:=0
 
 func _plan(w,b:BuildingData) -> Plan:
 	var plan:=Plan.new()
-	if w.support.handles(b.kind) or w.Industry.is_module(b) or b.kind=="digsite":
+	if b.current_recipe.begins_with("order_") or w.support.handles(b.kind) or w.Industry.is_module(b) or b.kind=="digsite":
 		plan.special=true
 		return plan
 	if preload("res://scripts/module_routes.gd").prototype(b.kind):
@@ -112,7 +112,7 @@ func visit_all(w:WorldState,ordered:Array) -> void:
 	finish(w)
 
 func visit(w:WorldState,b:BuildingData) -> void:
-	if b.under_construction:
+	if b.under_construction or b.stats.has("robot_grade"):
 		w._production_tick(b)
 		return
 	if not _plans.has(b.kind): _plans[b.kind]={}

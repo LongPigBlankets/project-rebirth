@@ -32,17 +32,17 @@ const OLD_HANGAR := Rect2i(103,12,5,13)
 const FIRST_WAREHOUSE := 6
 const VALLEY_RUINS := {
 	0: {"name":"Ruined garage", "area":Rect2i(RUIN-Vector2i.ONE,Vector2i(3,3)), "door":1, "height":3.5,
-		"goods":{"car":1, "diesel":10}},
+		"grades":{"diesel":2}, "goods":{"car":1, "diesel":10}},
 	1: {"overgrowth":true, "name":"Ruined bungalow", "area":Rect2i(-12,52,5,4), "door":2, "height":6.3,
 		"goods":{"fabric":3, "bottles":3, "roof_tiles":5}},
 	2: {"overgrowth":true, "name":"Ruined brick house", "area":Rect2i(-6,63,4,4), "door":1, "height":8.8,
-		"goods":{"brick":9, "clothing":3}},
+		"grades":{"silk":2}, "goods":{"brick":9, "clothing":3, "silk":1}},
 	3: {"overgrowth":true, "name":"Ruined L-shaped house", "area":Rect2i(-15,93,6,4), "door":3, "height":4.9,
 		"goods":{"sawn_lumber":8, "preserved_vegetables":3}},
 	4: {"overgrowth":true, "name":"Ruined solar house", "area":Rect2i(-4,93,4,4), "door":0, "height":8.3,
 		"goods":{"battery":1, "wire":6}},
 	5: {"overgrowth":true, "name":"Ruined concrete villa", "area":Rect2i(-8,83,6,5), "door":1, "height":7.0,
-		"goods":{"electrical_components":3, "window_hardware":3}},
+		"grades":{"silk":3}, "goods":{"electrical_components":3, "window_hardware":3, "silk":2}},
 	6: {"overgrowth":true, "name":"Ruined brick depot", "area":Rect2i(44,83,6,6), "door":3, "height":8.1,
 		"goods":{"preserved_fruit":8, "preserved_meat":6}},
 	7: {"overgrowth":true, "name":"Ruined storage hangar", "area":Rect2i(114,40,5,13), "door":2, "height":6.5,
@@ -112,6 +112,9 @@ static func ruin_approach(id: int, omitted: Array = []) -> Vector2i:
 
 static func supports_overgrowth(id: int) -> bool:
 	return FACTORIES.get(id,RUINS.get(id,{})).get("overgrowth",false)
+
+static func ruin_grade(id: int, good: String) -> int:
+	return RUINS[id].get("grades",{}).get(good,1)
 
 static func ruin_center(id: int, omitted: Array = []) -> Vector3:
 	var area := ruin_area(id,omitted)
@@ -402,7 +405,7 @@ func _recover_on_arrival(world, s: SettlerData) -> void:
 				# Register the whole vehicle for dismantling. It has no hand or truck slot.
 				world.Inventory.add(world.stock,good,goods[good])
 			else:
-				world.drop_goods(good,goods[good],tile,false,2 if good=="diesel" else 1)
+				world.drop_goods(good,goods[good],tile,false,ruin_grade(id,good))
 		break
 	world.assign(s, "Idle")
 

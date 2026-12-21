@@ -21,15 +21,19 @@ static func grade_text(entry: Dictionary,input: bool) -> String:
 	var minimum:=int(DataSchema.number(entry.get("min_grade" if input else "grade"),1))
 	var maximum:=int(DataSchema.number(entry.get("max_grade")))
 	var label: String="G%d"%minimum if not input or maximum==minimum else ("G%d–%d"%[minimum,maximum] if maximum>0 else "G%d+"%minimum)
-	if entry.get("good","") in ["iron","steel","molten_steel","hot_cast_steel"]:
-		label+=" · "+Definitions.grade_name(entry.good,minimum)+(" or better" if input and maximum==0 else "")
+	var grade_name:=Definitions.grade_name(entry.get("good",""),minimum)
+	if grade_name not in ["","Standard","G%d"%minimum,Definitions.GOODS.get(entry.get("good",""),{}).get("name","")]:
+		label+=" ("+grade_name+")"
 	return label
 
 static func availability(world,b,recipe: Dictionary) -> Dictionary:
 	var pool: Dictionary=DataSchema.dictionary(world.stock).duplicate()
 	var source: String="Storage"
 	var batch:=DataSchema.dictionary(b.stats.get("industrial_batch"))
-	if not batch.is_empty() and batch.get("recipe")==recipe.id:
+	if not recipe.get("production",{}).is_empty() or b.stats.has("robot_grade"):
+		pool=preload("res://scripts/production_orders.gd").pool_for(world,b)
+		source="Production supply"
+	elif not batch.is_empty() and batch.get("recipe")==recipe.id:
 		pool=DataSchema.dictionary(batch.get("inputs")).duplicate()
 		source="Reserved for this batch"
 	elif b.kind in Power.TRANSMISSIONS or b.kind in Power.CONSUMERS:
@@ -60,17 +64,25 @@ static func availability(world,b,recipe: Dictionary) -> Dictionary:
 		pool.molten_hematite=DataSchema.number(b.inventory_buffers.get("molten_hematite"))
 	var required: Array=[]
 	var inputs: Array=[]
-	for e in DataSchema.array(recipe.get("consumes")):
+	var lines:=DataSchema.array(recipe.get("consumes")).duplicate()
+	if b.stats.has("robot_grade"): lines.append({"good":"compute","min_grade":1,"qty":1})
+	for e in lines:
 		var optional: bool=e.get("optional")==true
 		if not optional: required.append(e)
 		var have:=Inventory.quantity(pool,e.good,int(e.get("min_grade",1)),int(e.get("max_grade",0)))
 		var location: String=source
-		if source!="Reserved for this batch":
+		if source!="Reserved for this batch" and recipe.get("production",{}).is_empty():
 			if b.kind=="cooling" and e.good=="water": location="Storage"
-			if Definitions.building_only(e.good) and b.kind not in Power.TRANSMISSIONS and b.kind not in Power.CONSUMERS: location="Connected module buffer"
+			if Modules.connected_input(recipe,e.good) and b.kind not in Power.TRANSMISSIONS and b.kind not in Power.CONSUMERS: location="Connected module buffer"
 			elif e.good=="molten_hematite" and not Modules.is_module(b): location="Building buffer"
 		inputs.append({"entry":e,"have":have,"need":e.qty,"ready":have>=e.qty,"optional":optional,"source":location})
-	return {"inputs":inputs,"ready":Inventory.plan(pool,required).ok,"source":source}
+	var ready:bool=Inventory.plan(pool,required).ok
+	if ready and (not recipe.get("production",{}).is_empty() or b.stats.has("robot_grade")):
+		var order:=preload("res://scripts/production_orders.gd")
+		ready=order.plan(world,b,recipe).ok
+		if recipe.production.get("finite",false):
+			ready=ready and world.production_state.get(recipe.production.reserve,0)<recipe.production.get("limit",1)
+	return {"inputs":inputs,"ready":ready,"source":source}
 
 func _init() -> void:
 	name="RecipeRow"
@@ -107,7 +119,7 @@ func term(entry: Dictionary,input: bool) -> void:
 	qty.add_theme_font_size_override("font_size",18)
 	qty.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	box.add_child(qty)
-	box.add_child(Icons.picture(entry.good))
+	box.add_child(Icons.process_picture(entry.good,int(entry.get("min_grade" if input else "grade",1))))
 	box.tooltip_text="%s %s · %s per cycle (base recipe)"%[Definitions.GOODS.get(entry.good,{}).get("name",str(entry.good)),grade_text(entry,input),amount(entry.qty)]
 	if entry.good in ["mechanical_power","electricity"]: box.tooltip_text+="\nMWh per game-hour at full flow; continuous power, not stored stock."
 	if input: terms.append(box); quantities.append(qty)
@@ -139,8 +151,13 @@ func refresh(world,b) -> void:
 	var recipe:=Definitions.recipe_for(b.kind,b.current_recipe)
 	visible=not recipe.placeholder
 	if not visible: return
-	if recipe_id!=recipe.id: rebuild(recipe)
 	var model:=availability(world,b,recipe)
+	if b.stats.has("robot_grade") or b.kind in Definitions.GARDENS:
+		var orders:=preload("res://scripts/production_orders.gd")
+		if b.stats.has("robot_grade"): recipe.consumes.append({"good":"compute","min_grade":1,"qty":1})
+		var factor:=orders.yield_factor(b,recipe)
+		for product in recipe.produces: product.qty*=factor
+	if recipe_id!=recipe.id: rebuild(recipe)
 	all_inputs_ready=model.ready
 	indicator.add_theme_color_override("font_color",GREEN if all_inputs_ready else AMBER)
 	var summary:=PackedStringArray()
