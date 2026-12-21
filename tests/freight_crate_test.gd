@@ -20,8 +20,14 @@ func run() -> void:
 	# Every catalogue good has a dedicated HUD texture. Utility flows and
 	# inspection progress do not form items on the ground or the truck bed.
 	var nonphysical:=["maintenance","compute","hot_water","steam","heat","electricity","mechanical_power","molten_glass","polluted_exhaust","supercritical_co2"]
+	var phases:Dictionary=preload("res://scripts/data/catalog.gd").document("production").rules.phases
 	for good in Definitions.GOODS:
 		expect(preload("res://scripts/good_icons.gd").installed(good)!=null,good+" installed HUD art")
+		if good in phases:
+			expect(Definitions.building_only(good),good+" is a local metal state")
+			for method in ["settler","wheelbarrow","pickup","lorry"]:
+				expect(not Definitions.can_transport(good,method),good+" stays off "+method)
+			if good!="molten_hematite": nonphysical.append(good)
 		var physical:bool=Cargo.supports(good) or good in Cargo.STANDALONE
 		expect(physical==(good not in nonphysical),good+" physical representation")
 		if good in Cargo.BOXED:
