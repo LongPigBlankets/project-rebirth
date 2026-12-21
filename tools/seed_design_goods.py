@@ -117,7 +117,7 @@ GOODS = [
     ('compressor', 'Compressor', 'machine', 'equipment', G('Bellows, water-powered blower', 'Piston / reciprocating', 'Multistage centrifugal', 'Hyper / hermetic')),
     ('motor', 'Motor', 'machine', 'equipment', G('Salvaged', 'DC brushed', 'AC induction', 'PM servo', 'SynRM / wound-rotor')),
     ('engine', 'Engine', 'machine', 'equipment', G('Salvaged and reconditioned', 'Stationary single-cylinder', 'Multi-cylinder diesel', 'Turbocharged with ECU')),
-    ('drill', 'Drill', 'machine', 'equipment', G('Hand auger and pick', 'Pneumatic rock drill', 'Rotary rig', 'Deep and directional')),
+    ('drill', 'Drill', 'item', 'equipment', G('Hand auger and pick', 'Pneumatic rock drill', 'Rotary rig', 'Deep and directional')),
     ('lighting', 'Lighting', 'item', 'equipment', G('Oil lamp', 'Gas mantle or carbon arc', 'Incandescent', 'LED')),
     ('hydraulic_equipment', 'Hydraulic Equipment', 'machine', 'equipment', G('Salvaged', 'Low pressure', 'High pressure', 'Servo')),
     ('battery', 'Battery', 'item', 'equipment', None),

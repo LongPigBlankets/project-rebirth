@@ -1,19 +1,12 @@
 {
   "revision": "drill_v2",
-  "objects": 130,
+  "objects": 4,
   "structural_hosts": [
+    "hex drive",
     "turned",
-    "shoulder web",
-    "shoulder web.001",
-    "shoulder web.002",
-    "forged leg",
-    "turned.002",
-    "forged leg.001",
-    "turned.003",
-    "forged leg.002",
-    "turned.004"
+    "stepped cutting head"
   ],
-  "topology": "Single threaded tricone rock bit with three toothed rollers",
+  "topology": "Single gold stepped cone drill with twin flutes and a steel hex shank",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -37,7 +30,8 @@
       {
         "name": "shadowed_faces",
         "labels": [
-          1
+          1,
+          2
         ],
         "thresholds": [
           0.65,
@@ -61,81 +55,39 @@
   "standard": "rebirth_goods_v11",
   "view": "drill",
   "camera_degrees": [
-    102.00000283840859,
+    78.00000217054775,
     0.0,
     0.0
   ],
   "validation": [
-    "bbox world 1.06 x 0.90 x 1.00"
+    "bbox world 1.11 x 0.73 x 1.13"
   ],
   "mesh_checks": {
+    "hex drive": {
+      "vertices": 48,
+      "faces": 44,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
     "turned": {
-      "vertices": 386,
-      "faces": 448,
+      "vertices": 322,
+      "faces": 384,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     },
-    "shoulder web": {
-      "vertices": 20,
-      "faces": 12,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "shoulder web.001": {
-      "vertices": 20,
-      "faces": 12,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "shoulder web.002": {
-      "vertices": 20,
-      "faces": 12,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "forged leg": {
-      "vertices": 48,
-      "faces": 42,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "turned.002": {
-      "vertices": 386,
-      "faces": 448,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "forged leg.001": {
-      "vertices": 48,
-      "faces": 42,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "turned.003": {
-      "vertices": 386,
-      "faces": 448,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "forged leg.002": {
-      "vertices": 48,
-      "faces": 42,
-      "non_manifold_edges": 0,
-      "zero_area_faces": 0
-    },
-    "turned.004": {
-      "vertices": 386,
-      "faces": 448,
+    "stepped cutting head": {
+      "vertices": 1400,
+      "faces": 1332,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.193,
+    "span": 1.242,
     "target": [
-      -0.0,
-      -0.008,
-      0.491
+      0.468,
+      -0.024,
+      0.57
     ]
   }
 }

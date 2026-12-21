@@ -8,7 +8,6 @@ const PICKUP := {
 	"medical_imaging_equipment":[Vector3(0,1.400,0)],
 	"medical_robots":[Vector3(0,0.707,0),Vector3(0,1.400,0),Vector3(0,2.093,0)],
 	"industrial_robots":[Vector3(0,0.707,0),Vector3(0,1.400,0),Vector3(0,2.093,0)],
-	"drill":[Vector3(0,0.880,0),Vector3(0,1.920,0)],
 	"drones":[Vector3(0,0.620,0),Vector3(0,1.140,0),Vector3(0,1.660,0),Vector3(0,2.180,0)],
 	"medical_equipment":[Vector3(0,0.707,0),Vector3(0,1.400,0),Vector3(0,2.093,0)],
 	# The first two rows face each other, with the shafts 90 mm apart.
@@ -26,7 +25,6 @@ const LORRY := {
 	"medical_imaging_equipment":Vector2i(1,6),
 	"medical_robots":Vector2i(2,19),
 	"industrial_robots":Vector2i(2,19),
-	"drill":Vector2i(2,14),
 	"drones":Vector2i(3,22),
 	"medical_equipment":Vector2i(3,18),
 	"motor":Vector2i(5,17),
@@ -36,7 +34,7 @@ const LORRY := {
 }
 # Smaller carts use representative loads as they do for other oversize goods.
 const COMPACT := {"furniture":.265,"home_appliances":.285,"agri_forestry_robots":0.256,"medical_imaging_equipment":0.247,
-	"medical_robots":0.442,"industrial_robots":0.419,"drill":0.442,"drones":0.629,"medical_equipment":0.612,
+	"medical_robots":0.442,"industrial_robots":0.419,"drones":0.629,"medical_equipment":0.612,
 	"compressor":.44,"engine":.45,"hydraulic_equipment":.39}
 
 static func limit(good:String,kind:String) -> int:
