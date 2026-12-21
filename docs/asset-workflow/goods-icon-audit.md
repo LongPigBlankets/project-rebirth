@@ -86,7 +86,7 @@ Work in groups of five. Compare each revision against its saved illustration at 
 | 1 · installed | Iodine, Painkillers, Antibacterials, Bandage, Thermoset Plastics |
 | 2 · installed | Thermoplastics, Field Supplies, CoMo Catalyst, Fischer–Tropsch Catalyst, Iron Catalyst |
 | 3 · installed | Platinum Catalyst, Vanadium Catalyst, Ziegler–Natta Catalyst, Munitions, Optics |
-| 4 · installed | Drill (single tricone), Industrial Robots, Agri-Forestry Robots, Agricultural Equipment, Military Vehicles |
+| 4 · installed | Drill (stepped cone), Industrial Robots, Agri-Forestry Robots, Agricultural Equipment, Military Vehicles |
 | 5 | Pickup Truck (metallic blue icon installed, playable model retained), Lorry (playable model installed), Flying Vehicles (icon and sprite), Ship (side view icon and new sprite), Car (closer to the illustration) |
 | 6 | Motorised Cart (original G1 model and icon installed), Wheelbarrow (industrial pattern), Berries (strawberry, raspberry, blueberry), Mushrooms (paired edible mushrooms installed), Fish (one large river fish) |
 | 7 | Cooked Meat (detail), Hides (softer edges), Iron (ingot sprite installed), Pig Iron (merged into G1), Broken Tools (icon and loose model installed) |
@@ -127,9 +127,9 @@ All five icons were compared with their saved illustrations at large size and 60
 | Field Supplies | Bowed canvas satchel, rolled gauze, folded cloth, open-ended spanner and a leather strap with a brass buckle |
 | Munitions | Olive tin with a paired gold stencil and three brass rounds in front |
 | Optics | Coated convex lens and a curved microscope stand with two objectives and a side focus wheel |
-| Drill | The single tricone bit from the lower right of the mockup fills the icon. The auger and cross bit have been omitted. |
+| Drill | A single gold stepped cone bit with twin flutes and a steel hex shank replaces the three-roller bit. |
 
-The first four use labelled crates on the ground and in pickups, and labelled containers on lorries. The [drill model](../../assets/goods/props/loose_drill.glb) carries one bit per timber skid. The footprint remains 1.018 × 0.764 m, with room for two on a pickup or 28 on a lorry. Ground and vehicle views were checked in Godot, including all four fill levels.
+All five use labelled crates on the ground and in pickups, and labelled containers on lorries. Drills follow the standard boxed payload limits of 60 on a pickup and 1,000 on a lorry. Ground and vehicle views were checked in Godot, including all four fill levels.
 
 ## Robots and vehicles
 

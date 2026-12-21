@@ -53,7 +53,7 @@ func run() -> void:
 	check_electrical()
 	check_machinery()
 	check_textiles()
-	check_boxed_foods()
+	check_palletized_crates()
 	check_staples()
 	check_rebar()
 	check_masonry()
@@ -818,8 +818,8 @@ func check_rebar() -> void:
 		expect(not truck.has_node("Cargo"),"Rebar clears on unloading")
 		truck.free()
 
-func check_boxed_foods() -> void:
-	for good in ["frozen_fish","frozen_meat","frozen_vegetables","frozen_fruit","frozen_starches","frozen_cooked_food",
+func check_palletized_crates() -> void:
+	for good in ["drill","frozen_fish","frozen_meat","frozen_vegetables","frozen_fruit","frozen_starches","frozen_cooked_food",
 		"cheese","butter","preserved_fruit","preserved_vegetables","preserved_meat","preserved_fish",
 		"bread","cooked_food","cooked_rice","vegetables","fruit"]:
 		var pickup:=Node3D.new()
@@ -906,7 +906,7 @@ func check_machinery() -> void:
 		"home_appliances":[1,21,Vector2(1.29,.872)],"furniture":[1,12,Vector2(1.69,.993)],
 		"medical_imaging_equipment":[1,6,Vector2(1.315,1.82)],
 		"agri_forestry_robots":[1,12,Vector2(.853,1.76)],
-		"drones":[4,66,Vector2(.715,.517)],"drill":[2,28,Vector2(1.018,.764)],
+		"drones":[4,66,Vector2(.715,.517)],
 		"industrial_robots":[3,38,Vector2(1.075,.526)],"medical_robots":[3,38,Vector2(1.018,.509)],
 		"medical_equipment":[3,54,Vector2(.735,.554)],"compressor":[2,32,Vector2(1.162,.718)],"engine":[2,24,Vector2(1.12,.958)],
 		"hydraulic_equipment":[3,32,Vector2(.699,1.20)],"motor":[6,85,Vector2(.469,.74)]}
