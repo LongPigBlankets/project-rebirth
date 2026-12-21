@@ -81,21 +81,24 @@ func _test_regeneration() -> void:
 	expect(is_equal_approx(world.resources[1].quantity, 11.0), "Half-unit daily wildlife growth survives save/reload")
 
 func _test_meals() -> void:
-	var world := WorldState.new()
-	world.stock.berries = 2
-	var s := person(world,Definitions.tile_center(world.depot))
+	var world:=WorldState.new()
+	world.stock.berries=2
+	var s:=person(world,Definitions.tile_center(world.depot))
 	s.manual_wait=true
 	world.advance(Definitions.TICK)
-	expect(world.stock.berries==2,"A full food meter does not consume a meal at midnight")
+	expect(world.stock.berries==2,"A full meter does not consume a meal at midnight")
 	s.food_seconds=0
 	world.advance(Definitions.TICK)
-	expect(world.stock.berries==1 and not s.starving,"Depleted food triggers one physical meal at supplies")
-	expect(s.food_seconds==86400,"Meal resets the 24-hour timer")
+	expect(world.stock.berries==1 and s.eating and s.eating_until==3600,"00:02 arrival starts a 58 minute meal")
+	world.advance(3540-world.elapsed)
+	expect(s.food_seconds==0 and s.eating,"No early credit before the deadline")
+	world.advance(60)
+	expect(s.food_seconds==86400 and not s.starving and not s.eating,"Meal restores the daily allowance on completion")
 	world.advance(3600)
-	expect(world.stock.berries==1 and s.food_seconds==82800,"Food drains linearly without consuming a second meal")
+	expect(world.stock.berries==1 and s.food_seconds==82800,"Two half hours drain one hour of food")
 	s.food_seconds=0
-	world.advance(Definitions.TICK)
-	expect(world.stock.berries==0,"Next depleted meter consumes one meal")
+	world.advance(3600)
+	expect(world.stock.berries==0 and s.food_seconds==86400,"Next depleted meter consumes one meal")
 	s.food_seconds=0
 	world.advance(Definitions.TICK)
 	expect(s.starving and s.health_components.food==0,"Missing meal causes starvation")
@@ -103,21 +106,22 @@ func _test_meals() -> void:
 	s.carried_amount=1
 	expect(is_equal_approx(s.walking_speed(),0.02),"Starvation halves loaded movement")
 	world.stock.fish=1
-	world.advance(Definitions.TICK)
-	expect(not s.starving and world.stock.fish==0,"New food clears starvation")
-	var tags: Array=Definitions.GOODS.moving_parts.tags
+	world.advance(3600-Definitions.TICK)
+	expect(not s.starving and world.stock.fish==0,"Finishing new food clears starvation")
+	var tags:Array=Definitions.GOODS.moving_parts.tags
 	Definitions.GOODS.moving_parts.tags=["food"]
 	world.stock.moving_parts=1
 	s.food_seconds=0
-	world.advance(Definitions.TICK)
-	expect(world.stock.moving_parts==0,"Any food-tagged good satisfies a meal")
+	world.advance(3600)
+	expect(world.stock.moving_parts==0 and s.food_seconds==86400,"Any food-tagged good satisfies a meal")
 	Definitions.GOODS.moving_parts.tags=tags
 	var second:=person(world,s.position+Vector3(1.1,0,0))
 	second.food_seconds=0
 	s.food_seconds=0
 	world.stock.berries=1
-	world.advance(Definitions.TICK*2)
+	world.advance(3600)
 	expect(world.stock.berries==0 and s.starving!=second.starving,"Two settlers cannot consume the same final food")
+
 func _test_work() -> void:
 	var world := WorldState.new()
 	world.needs_enabled = false

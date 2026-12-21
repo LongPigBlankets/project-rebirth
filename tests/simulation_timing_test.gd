@@ -10,7 +10,7 @@ func expect(ok: bool, message: String) -> void:
 func _init() -> void: run.call_deferred()
 func fixture() -> WorldState:
 	var w:=WorldState.new()
-	w.create_map()
+	w.create_map(42) # Give each speed the same hidden supply caches.
 	w.place_building("tent",Vector2i(50,50),0)
 	w.place_building("storage",Vector2i(43,54),0)
 	var kiln:=w.place_building("kiln",Vector2i(55,43),0,true) # scenario placement: the bare fixture holds no brick for the build cost
@@ -33,7 +33,7 @@ func run() -> void:
 		var submitted:=0.0
 		var frame:=0
 		var index:=0
-		for checkpoint in [21600.0,43200.0,86400.0]:
+		for checkpoint in [0.0,21600.0,43200.0,86400.0]:
 			while submitted<checkpoint-0.0000001:
 				var speed:=float(mode.trim_suffix("x")) if mode.ends_with("x") else 1.0
 				var real_delta:=1.0/60.0
@@ -69,9 +69,9 @@ func test_fractional_time() -> void:
 	expect(w.save_to(path)==OK,"Partial time can be saved")
 	var loaded:=WorldState.load_from(path)
 	expect(loaded.pending_seconds==1.25,"Partial time survives loading")
-	w.advance(18.75)
-	loaded.advance(18.75)
-	expect(w.elapsed==20 and loaded.elapsed==20 and loaded.pending_seconds==0,"Saved remainder completes exactly one step")
+	w.advance(58.75)
+	loaded.advance(58.75)
+	expect(w.elapsed==60 and loaded.elapsed==60 and loaded.pending_seconds==0,"Saved remainder completes exactly one step")
 	# Legacy saves can start between fixed boundaries. Both subdivisions must finish
 	# that partial minute identically without rerunning its beginning-of-minute work.
 	for source in [w,loaded]:
@@ -79,7 +79,7 @@ func test_fractional_time() -> void:
 		source.tick_remainder=58.5
 	w.advance(21.5)
 	for i in range(86): loaded.advance(0.25)
-	expect(w.elapsed==80 and loaded.elapsed==80 and w.tick_remainder==loaded.tick_remainder,"Legacy partial minute realigns independent of frame subdivision")
+	expect(w.elapsed==60 and loaded.elapsed==60 and w.tick_remainder==loaded.tick_remainder and w.pending_seconds==20 and loaded.pending_seconds==20,"Legacy partial minute realigns independent of frame subdivision")
 	var legacy:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(path))
 	legacy.erase("pending_seconds")
 	var file:=FileAccess.open(path,FileAccess.WRITE)

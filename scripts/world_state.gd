@@ -4,6 +4,7 @@ const MapGenerator = preload("res://scripts/map_generator.gd")
 const Research = preload("res://scripts/research.gd")
 const BridgeLayout = preload("res://scripts/bridge_layout.gd")
 const Priorities = preload("res://scripts/settler_priorities.gd")
+const Orders=preload("res://scripts/job_reservations.gd")
 const Movement = preload("res://scripts/settler_movement.gd")
 const Needs = preload("res://scripts/settler_needs.gd")
 const Water = preload("res://scripts/water_access.gd")
@@ -31,6 +32,22 @@ var river_banks: Array[Vector2i]=[]
 var research := Research.new()
 ## Pure simulation model: no camera, meshes or Control nodes.
 
+# Optional benchmark observer. Phase boundaries never drive game decisions.
+var _profile:RefCounted
+const Decisions=preload("res://scripts/native_dispatch.gd")
+const NativeWorld=preload("res://scripts/native_world.gd")
+var _core:RefCounted
+
+func native_world() -> RefCounted:
+	if not NativeWorld.available():
+		_core=null
+		return null
+	if _core==null: _core=NativeWorld.new()
+	_core.audit=_profile
+	return _core
+
+var _schedule:=preload("res://scripts/production_schedule.gd").new()
+var _lookup:=preload("res://scripts/world_lookup.gd").new()
 var settlers: Array[SettlerData] = []
 var buildings: Array[BuildingData] = []
 var resources: Array[Dictionary] = []
@@ -97,7 +114,10 @@ var next_id: int = 1
 var needs_enabled: bool = true
 var depot: Vector2i = Vector2i(49, 53)
 
-func _init(initialize_navigation:bool=true) -> void:
+func _init(initialize_navigation:bool=true,snapshot_query:bool=false) -> void:
+	# A detached query gets both the exact frozen stock and its navigation
+	# from the captured generation. No default catalogue is needed.
+	if snapshot_query: return
 	for good in Definitions.GOODS:
 		if not stock.has(good): stock[good] = 0.0
 	for grade in Definitions.GOOD_GRADES:
@@ -181,6 +201,7 @@ func knowledge_domain(id: String) -> Dictionary:
 var bridge_tiles: Dictionary = {}
 
 func rebuild_navigation() -> void:
+	if _lookup.sites_ready: _lookup.index_sites(self)
 	bridge_tiles.clear()
 	navigation_revision+=1
 	industry.dirty=true
@@ -248,7 +269,7 @@ func recipe_progress(b: BuildingData) -> float:
 			var work: float=s.task_progress if s.need_task.is_empty() else DataSchema.number(s.suspended_task.get("progress"))
 			progress+=work/Definitions.WORK_CYCLE_SECONDS
 		return clampf(progress,0,1)
-	var recipe:=Definitions.recipe_for(b.kind,b.current_recipe)
+	var recipe:=Definitions.cached_recipe(b.kind,b.current_recipe)
 	return clampf(b.progress/recipe.duration,0,1) if recipe.duration>0 else 0.0
 
 func carried_bottles() -> Vector2i:
@@ -312,7 +333,7 @@ func walking_surface_height(position: Vector3) -> float:
 	var tile := Definitions.world_tile(position)
 	for bridge in fixed_bridges:
 		if bridge.rect.has_point(tile): return float(bridge.deck)
-	for building in buildings:
+	for building in (_lookup.bridges.get(tile,[]) if _lookup.sites_ready else buildings):
 		if BridgeLayout.supports(building.kind) and usable_building(building) and Rect2i(building.tile, building.footprint()).has_point(tile): return BridgeLayout.height_at(building,position)
 	return Elevation.height_at(terrain_heights,position)
 
@@ -320,10 +341,23 @@ func terrain_edge_allowed(a: Vector2i,b: Vector2i) -> bool:
 	return Elevation.edge_allowed(terrain_heights,a,b) and not navigation.crosses_wall(a,b)
 
 func get_building(id: int) -> BuildingData:
-	for b in buildings:
-		if b.id == id:
-			return b
-	return null
+	return _lookup.buildings.find(buildings,id)
+
+func get_settler(id: int) -> SettlerData:
+	return _lookup.people.find(settlers,id)
+
+func get_cart(id: int) -> Dictionary:
+	var cart: Variant=_lookup.carts.find(frontier.carts,id)
+	return cart if cart!=null else {}
+
+func workplace_candidates(id: int) -> Array:
+	return _lookup.crews.get(id,[]) if _lookup.crews_ready else settlers
+
+func tent_candidates() -> Array[BuildingData]:
+	return _lookup.tents if _lookup.sites_ready else buildings
+
+func near_supply(s: SettlerData) -> bool:
+	return not _lookup.sites_ready or _lookup.supplies.has(Definitions.world_tile(s.position))
 
 func assigned_to(s: SettlerData, building_id: int) -> bool:
 	return s.workplace_id==building_id or int(s.suspended_task.get("workplace",-1))==building_id
@@ -548,8 +582,13 @@ func _replan_paths() -> void:
 	for s in movement_people():
 		if not s.path.is_empty():
 			var destination := Definitions.world_tile(s.path[-1])
-			s.path.clear()
+			s.clear_path()
 			if not command_move(s, destination, false):
+				if s.cart_id>=0:
+					var cart:=get_cart(s.cart_id)
+					if not cart.is_empty() and cart.mode=="collect": Carts.cancel_load(self,cart)
+				if not s.need_task.is_empty(): Needs.resume(self,s)
+				elif s.cart_id<0 and s in settlers: assign(s,"Idle")
 				s.activity = "Route blocked"
 				DebugLog.write("WARN", "route_blocked", {"settler": s.id, "destination": str(destination)}, elapsed)
 
@@ -562,12 +601,15 @@ func command_move(s: SettlerData, tile: Vector2i, clear_job: bool = true) -> boo
 	var from := Definitions.world_tile(s.position)
 	if not walkable(from):
 		return false
-	var ids := navigation.get_id_path(from, tile)
-	if ids.is_empty():
+	var route:=navigation.trip(from,tile,s.position)
+	var points:PackedVector3Array=route[2]
+	if points.is_empty():
 		if clear_job: DebugLog.write("WARN", "move_rejected", {"settler": s.id, "tile": str(tile), "reason": "unreachable"}, elapsed)
 		return false
 	if clear_job:
+		Orders.cancel(self,s)
 		support.cancel(self,s)
+		s.changed_data()
 		s.combat.target=-1; s.combat.engaged=false
 		s.work_tile=Vector2i(-1,-1)
 		s.resource_id=-1
@@ -587,19 +629,12 @@ func command_move(s: SettlerData, tile: Vector2i, clear_job: bool = true) -> boo
 		s.returning = false
 		s.task_progress = 0
 		s.preferred_resource_id = -1
-		DebugLog.write("INFO", "move_command", {"settler": s.id, "from": str(s.position), "tile": str(tile), "speed_m_s": s.walking_speed(), "waypoints": ids.size()}, elapsed)
-	s.path.clear()
-	# Return to the current tile centre before following a rerouted path. This
-	# prevents cutting through a newly placed footprint from a fractional position.
-	var trip:=0.0
-	var at:=s.position
-	for cell in ids:
-		s.path.append(Definitions.tile_center(cell))
-		trip+=at.distance_to(s.path[-1])
-		at=s.path[-1]
+		DebugLog.write("INFO", "move_command", {"settler": s.id, "from": str(s.position), "tile": str(tile), "speed_m_s": s.walking_speed(), "waypoints": points.size()}, elapsed)
+	s.changed_view()
+	s.path=points
+	var trip:float=route[1]
 	if s.driving and not s.pushing:
-		BridgeLayout.align_vehicles(bridge_tiles, s.path, s.position)
-		Frontier.District.Streets.align_vehicles(s.path,self)
+		Movement.NativeMovement.align_vehicle(self,s)
 	trip_lengths[s.id]=trip
 	s.activity = "Walking"
 	return true
@@ -607,6 +642,7 @@ func command_move(s: SettlerData, tile: Vector2i, clear_job: bool = true) -> boo
 func teleport(s: SettlerData, position: Vector3) -> bool:
 	if not Movement.clear_position(self,s,position):
 		return false
+	Orders.cancel(self,s)
 	support.cancel(self,s)
 	s.position = Vector3(position.x, 0, position.z)
 	s.inside_building=-1
@@ -618,7 +654,7 @@ func teleport(s: SettlerData, position: Vector3) -> bool:
 	s.manual_wait=false
 	s.loose_target=-1
 	s.auto_task=""
-	s.path.clear()
+	s.clear_path()
 	s.workplace_id = -1
 	s.resting_building_id = -1
 	s.working = false
@@ -637,6 +673,7 @@ func assign(s: SettlerData, job: String, workplace_id: int = -1) -> bool:
 	var b := get_building(workplace_id)
 	if b!=null and b.kind=="storage" and s.carried_amount>0 and usable_building(b):
 		if not command_move(s,b.entrance_tile(),false): return false
+		Orders.cancel(self,s)
 		s.job="Haul"
 		s.work_tile=Vector2i(-1,-1)
 		s.resource_id=-1
@@ -667,8 +704,10 @@ func assign(s: SettlerData, job: String, workplace_id: int = -1) -> bool:
 			return false
 		s.work_tile=slot
 	else:
-		s.path.clear()
+		s.clear_path()
+	Orders.cancel(self,s)
 	support.cancel(self,s)
+	s.changed_data()
 	s.combat.target=-1; s.combat.engaged=false
 	s.job = job
 	s.hold_seconds=0
@@ -695,8 +734,10 @@ func assign(s: SettlerData, job: String, workplace_id: int = -1) -> bool:
 
 func assign_rest(s: SettlerData, building: BuildingData) -> bool:
 	if building != null and BridgeLayout.supports(building.kind): return false
-	if not usable_building(building): return false
+	if s.cart_id>=0 or not usable_building(building): return false
+	if building.kind=="tent" and not Access.bed_available(self,building,s): return false
 	if not command_move(s, building.entrance_tile(), false): return false
+	Orders.cancel(self,s)
 	support.cancel(self,s)
 	s.job = "Rest"
 	s.hold_seconds=0
@@ -713,24 +754,57 @@ func assign_rest(s: SettlerData, building: BuildingData) -> bool:
 	s.resource_id = -1
 	s.preferred_resource_id = -1
 	s.task_progress = 0
+	if building.kind=="tent": Needs.interrupt(self,s,"sleep",building)
 	return true
 
 func usable_building(building: BuildingData) -> bool:
 	return building != null and not building.under_construction and building.enabled and building.condition > 0 and building.hp > 0
 
+# Waiting for inputs at a stand still counts as being on site. Walking
+# to work, leaving for a service or boarding a vehicle immediately restores
+# normal avoidance. An assignment alone never removes a street obstacle.
+func stationed_at_work(s:SettlerData) -> bool:
+	if s.job!="Work" or s.workplace_id<0 or s.driving or not s.path.is_empty(): return false
+	if not s.need_task.is_empty() or s.combat.engaged or s.inside_building>=0: return false
+	var b:=get_building(s.workplace_id)
+	if at_building(s,b): return true
+	# Construction sites accept builders before a building becomes usable.
+	return b!=null and b.under_construction and b.enabled and b.condition>0 and b.hp>0 \
+		and s.work_tile in b.work_tiles() and s.position.distance_to(Definitions.tile_center(s.work_tile))<1.2
+
 func at_building(s: SettlerData, building: BuildingData) -> bool:
 	if not usable_building(building): return false
 	if s.inside_building==building.id: return true
-	var tiles: Array[Vector2i]=building.work_tiles() if s.job=="Work" else building.entry_tiles()
+	if not s.path.is_empty(): return false
+	if s.job!="Work": return _at_tile(s.position,building.entry_tiles())
+	# Exclude footprints derived from mutable stats. For an ordinary
+	# building the scalar revision, wall mask and worker capacity determine
+	# its available stands. A new assignment still tests the actual position.
+	if building.kind=="trap" or BridgeLayout.supports(building.kind):
+		return _at_tile(s.position,building.work_tiles())
+	var owner:=building.get_instance_id()
+	var capacity:=building.worker_capacity()
+	if owner!=s._crew_stand_owner or building._snapshot_revision!=s._crew_stand_revision \
+			or s.position!=s._crew_stand_position or building.walled_out!=s._crew_stand_walls or capacity!=s._crew_stand_capacity:
+		s._crew_stand_owner=owner
+		s._crew_stand_revision=building._snapshot_revision
+		s._crew_stand_position=s.position
+		s._crew_stand_walls=building.walled_out.duplicate()
+		s._crew_stand_capacity=capacity
+		s._crew_at_stand=_at_tile(s.position,building.work_tiles())
+	return s._crew_at_stand
+
+static func _at_tile(point:Vector3,tiles:Array[Vector2i]) -> bool:
 	for tile in tiles:
-		if s.path.is_empty() and s.position.distance_to(Definitions.tile_center(tile))<1.2: return true
+		if point.distance_to(Definitions.tile_center(tile))<1.2: return true
 	return false
 
 func is_warm(s: SettlerData) -> bool:
 	var indoor_id := s.workplace_id if s.job == "Work" else (s.resting_building_id if s.job == "Rest" or s.need_task=="sleep" else -1)
 	var indoor := get_building(indoor_id)
 	if indoor != null and indoor.kind != "campfire" and at_building(s, indoor): return true
-	for building in buildings:
+	var candidates: Array=_lookup.fires.get(_lookup.fire_cell(s.position),[]) if _lookup.sites_ready else buildings
+	for building: BuildingData in candidates:
 		if building.kind == "campfire" and usable_building(building):
 			var offset := s.position - building.world_position()
 			if Vector2(offset.x, offset.z).length() <= Definitions.CAMPFIRE_RADIUS: return true
@@ -755,7 +829,8 @@ func advance_real_seconds(delta: float, speed: float) -> void:
 
 func apply_research() -> void:
 	var goods := research.goods()
-	for person in settlers: person.recovery_goods = goods.duplicate()
+	for person in settlers:
+		if person.recovery_goods!=goods: person.recovery_goods=goods.duplicate()
 
 func can_recover(good: String) -> bool:
 	return SettlerData.new().can_carry(good) or good in research.goods()
@@ -779,7 +854,9 @@ func set_recipe(building: BuildingData, recipe_id: String) -> bool:
 		for s in settlers:
 			if assigned_to(s,building.id):
 				s.task_progress=0
-				if not s.suspended_task.is_empty(): s.suspended_task.progress=0
+				if not s.suspended_task.is_empty():
+					s.changed_data()
+					s.suspended_task.progress=0
 	return true
 
 func recipe_unlocked(id: String) -> bool:
@@ -792,34 +869,94 @@ func recipe_unlocked(id: String) -> bool:
 	return true
 
 func _begin_tick() -> void:
+	if _profile!=null: _profile.mark(&"deposit_retirement")
 	if retire_deposits(): rebuild_navigation()
+	if _profile!=null: _profile.mark(&"research")
 	apply_research()
-	Access.discover(self)
+	if _profile!=null: _profile.mark(&"discovery")
+	if _core!=null: _core.discover(self)
+	else: Access.discover(self)
+	if _profile!=null: _profile.mark(&"bridge_check")
 	for bridge in buildings:
 		if BridgeLayout.supports(bridge.kind) and bridge.stats.get("navigation_open") != usable_building(bridge):
 			rebuild_navigation()
 			_replan_paths()
 			break
+	if _profile!=null: _profile.mark(&"dispatch")
+	_lookup.begin_services()
 	var day := day_index()
+	var night:=hour_of_day()>=22.0 or hour_of_day()<6.0
 	var start := (day * 7) % maxi(1, settlers.size())
-	for i in range(settlers.size()):
-		var s := settlers[(start + i) % settlers.size()]
-		Needs.begin(self,s)
+	var decisions:=PackedInt32Array()
+	if _core!=null:
+		_core.prepare_water(self,start)
+		decisions=Decisions.plan(self,Decisions.Phase.DISPATCH,night and int(elapsed)%Definitions.JOB_INTERVAL==0)
+		_core.prepare_sleep(self,start,decisions)
+	var probe:RefCounted=_profile.get("stall") if _profile!=null else null
+	# Keep the daily rotation and the live stock check. Most ordinary
+	# minutes only ask to clear fear and possibly fill a bottle.
+	const CLEAR=Decisions.Effect.CLEAR
+	const PROVISION=CLEAR|Decisions.Effect.PROVISION
+	var count:=settlers.size()
+	for i in count:
+		var slot:=start+i
+		if slot>=count: slot-=count
+		var s:=settlers[slot]
+		if _core!=null:
+			var op:=decisions[slot]
+			if probe!=null: probe.begin_service(op)
+			if op==CLEAR or op==PROVISION:
+				if s.fear!=0: s.fear=0
+				if op==PROVISION and near_supply(s) and Needs.can_provision(self,s) and Needs.at_supply(self,s):
+					Needs.equip_water(self,s)
+			elif op!=0: Decisions.apply_service(self,s,op)
+			if probe!=null: probe.end_service(s)
+		else: Needs.dispatch(self,s,night)
 		if not needs_enabled: continue
 		if s.needs_day != day:
+			s.changed_data()
 			s.health_components.warmth = 1.0 if s.needs_day >= 0 and s.warmth_seconds >= Definitions.DAY_SECONDS * 0.5 - 0.000001 else 0.0
 			s.warmth_seconds = 0
 			s.needs_day = day
-	for s in settlers:
-		Priorities.update(self,s)
+	_lookup.assigning=false
+	if _core!=null: _core.finish_services(self)
+	if int(elapsed)%Definitions.JOB_INTERVAL!=0: return
+	if _profile!=null: _profile.mark(&"priorities")
+	var reservations:=Priorities.Reservations.new()
+	_lookup.choosing_jobs=true
+	if _core!=null:
+		decisions=Decisions.plan(self,Decisions.Phase.PRIORITY)
+		reservations.remaining=decisions
+	for i in settlers.size():
+		var s:=settlers[i]
+		reservations.mark(s,-1)
+		if _core!=null: Decisions.apply_priority(self,s,decisions[i],reservations)
+		else: Priorities.update(self,s,reservations)
+		reservations.mark(s,1)
+	if reservations.staged: navigation.finish_batch()
+	_lookup.finish_jobs()
 
 func assign_pickup(s: SettlerData, id: int, manual: bool = true) -> bool:
 	apply_research()
 	if id<0 or id>=ground_goods.size(): return false
 	var pile := ground_goods[id]
+	if s.cart_id>=0:
+		return Carts.assign_load(self,s,id,manual)
 	if pile.quantity<1 or pickup_capacity(s,pile)<=0: return false
 	if s.carried_amount>0 and (s.carried_good!=pile.good or s.carried_grade!=int(pile.get("grade",1)) or s.carried_amount>=pickup_capacity(s,pile)): return false
-	if not command_move(s,pile.cell,false): return false
+	var units:=mini(Orders.available_pile(self,id,s),pickup_capacity(s,pile)-s.carried_amount)
+	var target:Dictionary={}
+	if not manual:
+		target=Carts.delivery_target(self,s,pile.good)
+		if target.is_empty():
+			if _delivery_target(s).get("mode")!="storage": return false
+		else: units=mini(units,Orders.room(self,get_cart(target.cart),pile.good,s))
+	if units<=0 or not command_move(s,pile.cell,false): return false
+	Orders.cancel(self,s)
+	if not target.is_empty(): Orders.reserve(self,s,get_cart(target.cart),pile.good,units)
+	s.resource_id=-1
+	s.preferred_resource_id=-1
+	s.pickup_units=units
 	support.cancel(self,s)
 	s.job="Pickup"
 	s.workplace_id=-1
@@ -836,6 +973,12 @@ func assign_pickup(s: SettlerData, id: int, manual: bool = true) -> bool:
 	s.auto_task="" if manual else "haul"
 	return true
 
+func sync_pile(pile:Dictionary) -> void:
+	for cache in caches:
+		if DataSchema.vector2i_value(cache.location)==pile.cell:
+			for entry in cache.contents:
+				if entry.good==pile.good: entry.qty=pile.quantity
+
 func _loose_tick(s: SettlerData) -> void:
 	if not s.path.is_empty(): return
 	if s.job=="Pickup":
@@ -845,17 +988,22 @@ func _loose_tick(s: SettlerData) -> void:
 				if command_move(s,pile.cell,false): return
 			else:
 				var amount := mini(int(pile.quantity),pickup_capacity(s,pile)-s.carried_amount)
+				if s.pickup_units>0: amount=mini(amount,s.pickup_units)
+				else: amount=mini(amount,Orders.available_pile(self,s.loose_target,s))
 				if amount>0:
 					s.carried_good=pile.good
 					s.carried_grade=int(pile.get("grade",1))
 					s.cheat_cargo=s.cheat_cargo or pile.get("cheat_spawned")==true
 					s.carried_amount+=amount
 					pile.quantity-=amount
-					for cache in caches:
-						if DataSchema.vector2i_value(cache.location)==pile.cell:
-							for entry in cache.contents:
-								if entry.good==pile.good: entry.qty=pile.quantity
+					sync_pile(pile)
 		s.loose_target=-1
+		s.pickup_units=0
+		if s.carried_amount<=0:
+			Orders.release_delivery(s)
+			s.job="Idle"
+			s.auto_task=""
+			return
 		s.job="Idle" if s.manual_wait else "Haul"
 		s.activity="Waiting for instructions" if s.manual_wait else "Taking goods to storage"
 	if s.job=="Haul":
@@ -883,6 +1031,7 @@ func _loose_tick(s: SettlerData) -> void:
 			s.workplace_id=-1
 			s.auto_task=""
 		elif not command_move(s,target.tile,false):
+			Orders.release_delivery(s)
 			s.job="Idle"
 			s.workplace_id=-1
 			s.auto_task=""
@@ -897,16 +1046,19 @@ func assign_resource(s: SettlerData, id: int) -> bool:
 		if person!=s and (person.preferred_resource_id==id or person.resource_id==id or int(person.suspended_task.get("preferred",-1))==id): count+=1
 	if count>=6: return false
 	if not s.can_carry(r.good): return false
-	# Validate before changing the old job, so rejected commands are non-destructive.
-	var reachable: bool = false
-	for target in Access.resource_tiles(r.cell):
-		if walkable(target) and not navigation.get_id_path(Definitions.world_tile(s.position), target).is_empty():
-			reachable = true
-			break
-	if not reachable: return false
-	if not assign(s, r.good): return false
-	s.preferred_resource_id = id
-	if not s.need_task.is_empty(): s.suspended_task.preferred=id
+	var units:=mini(s.carry_capacity(r.good,int(r.get("grade",1))),Orders.available_deposit(self,id,s))
+	if units<=0: return false
+	var slot:=Access.available(self,s,Access.resource_tiles(r.cell))
+	if slot==Vector2i(-1,-1) or not assign(s,r.good): return false
+	s.preferred_resource_id=id
+	s.resource_id=id
+	s.harvest_units=units
+	s.work_tile=slot
+	if not s.need_task.is_empty():
+		s.changed_data()
+		s.suspended_task.preferred=id
+		s.suspended_task.resource=id
+	else: command_move(s,slot,false)
 	DebugLog.write("INFO", "resource_assigned", {"settler": s.id, "resource": id, "good": r.good}, elapsed)
 	return true
 
@@ -914,22 +1066,39 @@ func _delivery_target(s: SettlerData, allow_cart: bool=false) -> Dictionary:
 	if allow_cart:
 		var cart_target:=Carts.delivery_target(self,s)
 		if not cart_target.is_empty(): return cart_target
-	var stores: Array[BuildingData] = []
-	var tents: Array[BuildingData] = []
-	for building in buildings:
-		if not usable_building(building): continue
-		if building.kind == "storage": stores.append(building)
-		elif building.kind == "tent": tents.append(building)
-	var nearer := func(a: BuildingData, b: BuildingData) -> bool:
-		return s.position.distance_squared_to(a.world_position()) < s.position.distance_squared_to(b.world_position())
-	stores.sort_custom(nearer)
-	tents.sort_custom(nearer)
-	var from := Definitions.world_tile(s.position)
-	for building in stores:
-		if walkable(from) and not navigation.get_id_path(from,building.entrance_tile()).is_empty(): return {"mode":"storage","tile":building.entrance_tile(),"building":building.id}
-	for building in tents:
-		if walkable(from) and not navigation.get_id_path(from,building.entrance_tile()).is_empty(): return {"mode":"drop","tile":building.entrance_tile(),"building":building.id}
+	var from:=Definitions.world_tile(s.position)
+	if not walkable(from): return {}
+	var store:=_nearest_delivery_building(s,from,_lookup.stores if _lookup.sites_ready else buildings,"storage")
+	if store!=null: return {"mode":"storage","tile":store.entrance_tile(),"building":store.id}
+	var tent:=_nearest_delivery_building(s,from,_lookup.tents if _lookup.sites_ready else buildings,"tent")
+	if tent!=null: return {"mode":"drop","tile":tent.entrance_tile(),"building":tent.id}
 	return {}
+
+func _nearest_delivery_building(s:SettlerData,from:Vector2i,sites:Array[BuildingData],kind:String) -> BuildingData:
+	var closest:BuildingData
+	var best:=INF
+	var tied:=false
+	for b in sites:
+		if b.kind!=kind or not usable_building(b): continue
+		var distance:=s.position.distance_squared_to(b.world_position())
+		if distance<best:
+			best=distance
+			closest=b
+			tied=false
+		elif distance==best: tied=true
+	if closest==null: return null
+	if not tied and navigation.can_reach(from,closest.entrance_tile()): return closest
+	# Preserve the original sort input and comparator for ties. Godot does
+	# not promise a stable sort, including ties behind an unreachable site.
+	var choices:Array[BuildingData]=[]
+	for b in sites:
+		if b.kind==kind and usable_building(b): choices.append(b)
+	choices.sort_custom(func(a:BuildingData,b:BuildingData)->bool:
+		return s.position.distance_squared_to(a.world_position())<s.position.distance_squared_to(b.world_position()))
+	for b in choices:
+		if b==closest and not tied: continue
+		if navigation.can_reach(from,b.entrance_tile()): return b
+	return null
 
 func pickup_capacity(s: SettlerData,pile: Dictionary) -> int:
 	if not Definitions.can_transport(pile.good,"settler"): return 0
@@ -939,7 +1108,7 @@ func pickup_capacity(s: SettlerData,pile: Dictionary) -> int:
 func drop_goods(good: String, amount: int, tile: Vector2i, cheat_spawned: bool=false, grade: int=1) -> void:
 	if Definitions.building_only(good): return
 	if amount <= 0 or not Definitions.GOODS.has(good): return
-	if not (cheat_spawned or SettlerData.new().can_carry(good,grade) or good in research.goods()): return
+	if not (cheat_spawned or SettlerData.new().can_carry(good,grade) or good in research.goods() or Orders.vehicle_only(good)): return
 	for pile in ground_goods:
 		if pile.good == good and pile.cell == tile and int(pile.get("grade",1))==grade:
 			pile.quantity += amount
@@ -950,6 +1119,7 @@ func drop_goods(good: String, amount: int, tile: Vector2i, cheat_spawned: bool=f
 	ground_goods.append(pile)
 
 func _empty_hands(s: SettlerData) -> void:
+	Orders.release_delivery(s)
 	s.cheat_cargo=false
 	s.carried_grade=1
 	s.carried_amount = 0
@@ -986,35 +1156,80 @@ func advance(delta: float) -> void:
 	# Only complete, fixed steps can mutate authoritative state. Frame-sized tails
 	# used to change avoidance, need thresholds and delivery timings at each speed.
 	if not is_finite(delta) or delta <= 0: return
+	if native_world()!=null:
+		_core.drive(self,delta)
+		return
 	pending_seconds += delta
 	while true:
 		# Finish an old save's partial minute before returning to the regular grid.
-		var cadence: float=Definitions.SIMULATION_STEP if combat.enemies.is_empty() else 2.0
+		var cadence: float=Definitions.SIMULATION_STEP if combat.enemies.is_empty() else Definitions.COMBAT_STEP
 		var step := minf(cadence, Definitions.TICK - tick_remainder)
 		if pending_seconds + 0.0000001 < step: break
 		pending_seconds = maxf(0, pending_seconds - step)
-		if tick_remainder < 0.000001: _begin_tick()
-		for deposit in resources:
-			if deposit.renewable and not deposit.get("exhausted",false):
-				deposit.quantity += deposit.regen_rate * step / Definitions.DAY_SECONDS
-				if deposit.capacity>0: deposit.quantity=minf(deposit.quantity,deposit.capacity)
-				deposit.depletion_state = "available" if deposit.quantity >= 1.0 else "depleted"
-		combat.plan(self)
-		Movement.advance(self,step)
-		for s in settlers:
+		var part:=tick_remainder+step
+		_fixed_step(step,elapsed+step,pending_seconds,0.0 if part>=Definitions.TICK-0.000001 else part)
+
+# The clock supplies the new time, but arrivals still observe it only after
+# movement and combat. A combat transition can change the very next cadence.
+func _fixed_step(step:float,now:float,left:float,part:float) -> bool:
+	pending_seconds=left
+	if _profile!=null: _profile.mark(&"site_refresh")
+	_lookup.refresh_sites(self)
+	if tick_remainder < 0.000001: _begin_tick()
+	if _profile!=null: _profile.mark(&"combat")
+	combat.plan(self)
+	if _profile!=null: _profile.mark(&"movement_grid")
+	var combine:=_core!=null and needs_enabled and part==0 and tick_remainder==0 and combat.enemies.is_empty() and not settlers.is_empty()
+	Movement.advance(self,step,now if combine else -1.0)
+	if _profile!=null: _profile.mark(&"needs_and_warmth")
+	var vitals:PackedFloat64Array=_core.advance_needs(self,step) if _core!=null else PackedFloat64Array()
+	var due:=int(now)%Definitions.NEED_INTERVAL==0
+	for i in settlers.size():
+		var s:=settlers[i]
+		if vitals.is_empty():
 			Needs.advance(self,s,step)
-			support.service(self,s,step)
-			if s.working: s.work_animation_time+=step*s.working_speed
-			if needs_enabled and is_warm(s):
-				s.warmth_seconds += step
-				if s.warmth_seconds >= Definitions.DAY_SECONDS * 0.5 - 0.000001: s.health_components.warmth = 1.0
-		combat.step(self,step)
-		elapsed += step
-		GoodsAccounting.prune(self)
-		tick_remainder += step
-		if tick_remainder >= Definitions.TICK - 0.000001:
-			tick_remainder = 0
-			_tick()
+		else:
+			s.uphill_seconds=0
+			s.fear=0
+			s.need_drain=vitals[4*i]
+			s.awake_drain=vitals[4*i+1]
+			s.sleep_progress=vitals[4*i+2]
+			s.hold_seconds=vitals[4*i+3]
+			if due:
+				var offset:=4*settlers.size()+3*i
+				s.food_seconds=vitals[offset]
+				s.water_seconds=vitals[offset+1]
+				s.sleep_seconds=vitals[offset+2]
+				s.water_credit=0
+				Needs.finish_drain(self,s)
+				_core.applied_needs(i,s)
+		if s.need_task in support.TASKS: support.service(self,s,step)
+		if s.working: s.work_animation_time+=step*s.working_speed
+		if needs_enabled and _warm_cached(s):
+			s.warmth_seconds += step
+			if s.warmth_seconds >= Definitions.DAY_SECONDS * 0.5 - 0.000001 and s.health_components.get("warmth")!=1.0:
+				s.changed_data()
+				s.health_components.warmth=1.0
+	if _profile!=null: _profile.mark(&"combat")
+	combat.step(self,step)
+	if _profile!=null: _profile.mark(&"clock")
+	elapsed=now
+	GoodsAccounting.prune(self)
+	tick_remainder=part
+	if part==0: _tick()
+	if _profile!=null: _profile.mark(&"")
+	return not combat.enemies.is_empty()
+
+func _warm_cached(s:SettlerData) -> bool:
+	if s._crew_heat_layout!=_lookup.warm_revision or s._crew_heat_revision!=s._snapshot_revision \
+			or s._crew_heat_position!=s.position or s._crew_heat_still!=s.path.is_empty() or s._crew_heat_world!=get_instance_id():
+		s._crew_heat_world=get_instance_id()
+		s._crew_heat_layout=_lookup.warm_revision
+		s._crew_heat_revision=s._snapshot_revision
+		s._crew_heat_position=s.position
+		s._crew_heat_still=s.path.is_empty()
+		s._heated=is_warm(s)
+	return s._heated
 
 func _encode_foot_traffic() -> Variant:
 	if worn_cells.is_empty(): return null
@@ -1090,10 +1305,7 @@ func _update_foot_traffic() -> void:
 	worn_cells=kept
 	foot_traffic_changed=true
 
-func _tick() -> void:
-	_update_foot_traffic()
-	practice_jobs.clear()
-	frontier.tick(self)
+func _reference_arrivals() -> void:
 	for s in settlers:
 		s.working = false
 		if s.combat.engaged: continue
@@ -1102,6 +1314,7 @@ func _tick() -> void:
 			continue
 		while not s.work_history.is_empty() and float(s.work_history[0][1]) < elapsed - 7 * Definitions.DAY_SECONDS:
 			s.work_history.pop_front()
+			s.changed_history()
 		if s.eating: continue
 		if s.job in ["Pickup","Haul"]:
 			_loose_tick(s)
@@ -1113,30 +1326,78 @@ func _tick() -> void:
 			_gather_tick(s)
 		elif s.path.is_empty():
 			s.activity = "Resting at workplace"
+
+func _tick() -> void:
+	if _profile!=null: _profile.mark(&"frontier_and_wear")
+	_update_foot_traffic()
+	_lookup.begin_services()
+	practice_jobs.clear()
+	frontier.tick(self)
+	if _profile!=null: _profile.mark(&"arrivals_and_work")
+	if _core!=null: Decisions.arrivals(self)
+	else: _reference_arrivals()
+	_lookup.assigning=false
 	Frontier.Station.tick(self,Definitions.TICK)
-	var poses_before:={}
+	if _profile!=null: _profile.mark(&"production")
+	var detail:RefCounted=_profile.get("detail") if _profile!=null else null
+	if detail!=null: detail.production(&"crews_and_catalogue")
+	if _core!=null:
+		_core.index_crews(self)
+		_core.factory.begin(self)
+	else:
+		_lookup.index_crews(settlers)
+		_schedule.begin(stock)
+	if detail!=null: detail.production(&"prepare_sites")
 	for b in buildings:
-		b.operation_working = false
-		poses_before[b.id]=[b.progress,b.batches]
-	for b in prioritized_buildings():
-		var previous_status: String = b.status
-		_production_tick(b)
-		if b.status != previous_status:
-			DebugLog.write("INFO", "building_status", {"building": b.id, "previous": previous_status, "status": b.status}, elapsed)
+		b.operation_working=false
+		b._view_before_progress=b.progress
+		b._view_before_batches=b.batches
+		b._view_before_status=b.status
+	var ordered:=prioritized_buildings()
+	if detail!=null:
+		detail.visits+=ordered.size()
+		detail.production(&"site_checks_and_special_cases")
+	if _core!=null:
+		_core.factory.visit_all(self,ordered)
+	else:
+		for b in ordered: _production_tick(b)
+		_schedule.finish()
+	if detail!=null: detail.production(&"status_changes")
+	for b:BuildingData in ordered:
+		var previous_status:=b._view_before_status
+		if b.status!=previous_status:
+			DebugLog.write("INFO","building_status",{"building":b.id,"previous":previous_status,"status":b.status},elapsed)
+	if detail!=null: detail.production(&"")
+	if _profile!=null: _profile.mark(&"industry_and_poses")
 	industry.tick(self)
 	for b in buildings:
-		var before:Array=poses_before.get(b.id,[b.progress,b.batches])
-		var progressed:=b.progress!=float(before[0]) or b.batches!=int(before[1])
+		var progressed:=b.progress!=b._view_before_progress or b.batches!=b._view_before_batches
 		b.stats.phase_state="active" if progressed or b.stats.get("power_running")==true else ("blocked" if b.progress>0 or not b.stats.get("industrial_batch",{}).is_empty() else "idle")
+	if _profile!=null: _profile.mark(&"combat")
 	combat.watch_tick(self,Definitions.TICK)
-	Skills.finish_tick(self)
-	if needs_enabled:
-		_needs_tick()
+	_lookup.crews_ready=false
+	if _profile!=null: _profile.mark(&"skills")
+	if _core!=null and not practice_jobs.is_empty(): _core.practice(self,Skills)
+	else: Skills.finish_tick(self)
+	if int(elapsed)%int(Definitions.DAY_SECONDS)==0: Skills.midnight(self)
+	if _profile!=null: _profile.mark(&"hourly")
+	if int(elapsed)%int(Definitions.SECONDS_PER_HOUR)==0:
+		for deposit in resources:
+			if deposit.renewable and not deposit.get("exhausted",false):
+				deposit.quantity+=deposit.regen_rate/24.0
+				if deposit.capacity>0: deposit.quantity=minf(deposit.quantity,deposit.capacity)
+				deposit.depletion_state="available" if deposit.quantity>=1.0 else "depleted"
+		if needs_enabled: _needs_tick()
+	if _profile!=null: _profile.mark(&"vehicles")
 	Carts.tick(self)
 
 func prioritized_buildings() -> Array:
+	if _lookup.sites_ready and not _lookup.ordered.is_empty(): return _lookup.ordered
 	var result: Array=buildings.duplicate()
 	result.sort_custom(func(a,b): return a.priority<b.priority if a.priority!=b.priority else a.id<b.id)
+	if _lookup.sites_ready:
+		result.make_read_only()
+		_lookup.ordered=result
 	return result
 
 func _gather_tick(s: SettlerData) -> void:
@@ -1206,10 +1467,13 @@ func _gather_tick(s: SettlerData) -> void:
 			for person in settlers:
 				if person!=s and (person.resource_id==int(r.id) or person.preferred_resource_id==int(r.id)): count+=1
 			if count>=6: continue
+			var units:=mini(s.carry_capacity(r.good,int(r.get("grade",1))),Orders.available_deposit(self,r.id,s))
+			if units<=0: continue
 			var slot:=Access.available(self,s,Access.resource_tiles(r.cell))
 			if slot!=Vector2i(-1,-1) and command_move(s,slot,false):
 				s.work_tile=slot
 				s.resource_id=int(r.id)
+				s.harvest_units=units
 				return
 		s.activity = "No reachable resource"
 		return
@@ -1220,7 +1484,9 @@ func _gather_tick(s: SettlerData) -> void:
 	Skills.record(self,s,domain,Definitions.TICK)
 	if s.task_progress >= Definitions.GATHER_CYCLE_SECONDS:
 		var r: Dictionary = resources[s.resource_id]
-		var amount: int = mini(s.carry_capacity(s.job), int(r.quantity))
+		var amount: int = mini(s.carry_capacity(s.job), Orders.available_deposit(self,s.resource_id,s))
+		if s.harvest_units>0: amount=mini(amount,s.harvest_units)
+		s.harvest_units=0
 		r.quantity = float(r.quantity) - amount
 		research.record(s.job, amount)
 		GoodsAccounting.record(self,s.job,amount,0,int(r.get("grade",1)))
@@ -1258,17 +1524,39 @@ func record_product(good: String, amount: float, grade: int=1) -> void:
 	if good=="iron" and grade==1: research.record("iron_g1_produced",int(amount))
 	if good=="steel": research.record("steel_produced",int(amount))
 
+# Only the output event needs the learning curve. Boilers also check whether
+# the pending output fits their local buffer before every minute of work.
+func _batch_yield(b: BuildingData, recipe: Dictionary, output_multiplier: float) -> float:
+	var run_counts:=DataSchema.dictionary(b.stats.get("recipe_runs"))
+	var completed:=int(DataSchema.number(run_counts.get(recipe.id)))
+	output_multiplier*=DataSchema.efficiency(recipe,completed)
+	if recipe.remembered and recipe.learning_runs>0:
+		output_multiplier*=lerpf(clampf(recipe.remembered_yield,0,1),1.0,clampf(float(completed)/recipe.learning_runs,0,1))
+	return output_multiplier
+
+func _worker_status(recipe:Dictionary) -> String:
+	return "Requires Ada" if recipe.id=="inspect_engine" else "Requires Metallurgy" if recipe.id in ["preheat_hematite","cast_hematite"] else "Requires Mechanical" if recipe.id=="repair_tools" else "Waiting for qualified workers / tools"
+
+func _work_recipe(s:SettlerData,b:BuildingData,recipe:Dictionary) -> void:
+	s.working=true
+	s.activity="Working at "+b.display_name
+	Skills.record(self,s,recipe.knowledge_domain,Definitions.TICK)
+	if b.kind=="furnace": s.furnace_seconds+=Definitions.TICK
+
 func _production_tick(b: BuildingData) -> void:
+	if _core!=null and (b.under_construction or b.kind=="digsite"): _core.factory.flush(self)
 	if Construction.tick(self,b,Definitions.TICK): return
 	if support.building_tick(self,b): return
 	if Industry.is_module(b): return
 	if b.kind=="digsite": frontier.dig_tick(self,b); return
-	var recipe := Definitions.recipe_for(b.kind,b.current_recipe)
+	var recipe := Definitions.cached_recipe(b.kind,b.current_recipe)
 	b.status="Idle"
 	if not usable_building(b): b.status="Unavailable"; return
 	if preload("res://scripts/module_routes.gd").prototype(b.kind):
 		b.status="Processing not configured · %s prototype"%Definitions.BUILDINGS[b.kind].name
 		return
+	if _core!=null and _core.factory.research_dirty and not recipe_unlocked(b.current_recipe):
+		_core.factory.flush(self)
 	if not recipe_unlocked(b.current_recipe): b.status="Research required"; return
 	if recipe.placeholder or recipe.duration<=0 or (recipe.produces.is_empty() and recipe.id!="inspect_engine"): b.status="Unconfigured recipe"; return
 	if b.mode!="production": b.status="Research mode pending"; return
@@ -1283,38 +1571,26 @@ func _production_tick(b: BuildingData) -> void:
 		if emission.must_be_captured: b.status="Requires captured emission sink"; return
 	for entry in recipe.consumes+recipe.produces:
 		if not Definitions.GOODS.has(entry.good): b.status="Unsupported good or grade"; return
+	if _core!=null:
+		_core.factory.queue(self,b,recipe)
+		return
 	var workers: Array=[]
-	for s in settlers:
+	for s in workplace_candidates(b.id):
 		if s.workplace_id!=b.id or not s.need_task.is_empty() or s.eating or s.combat.engaged or not at_building(s,b): continue
 		if not frontier.skilled(s,recipe.id) or not Skills.qualified(s,recipe): continue
 		if recipe.tooling_min_grade>1 and (not s.basic_tool or s.tool_grade<recipe.tooling_min_grade): continue
 		workers.append(s)
 	var automated := b.kind=="garden_g4"
 	if workers.is_empty() and not automated:
-		b.status="Requires Ada" if recipe.id=="inspect_engine" else "Requires Metallurgy" if recipe.id in ["preheat_hematite","cast_hematite"] else "Requires Mechanical" if recipe.id=="repair_tools" else "Waiting for qualified workers / tools"
+		b.status=_worker_status(recipe)
 		return
-	var available:=stock.duplicate()
 	var piped:=DataSchema.number(b.inventory_buffers.get("water")) if b.kind in Definitions.GARDENS else 0.0
-	available.water+=piped
-	available.molten_hematite=DataSchema.number(b.inventory_buffers.get("molten_hematite"))
-	var required: Array=[]
-	var output_multiplier:=1.0
-	for entry in recipe.consumes:
-		if not entry.optional: required.append(entry)
-	for entry in recipe.consumes:
-		if not entry.optional: continue
-		var trial:=required.duplicate(); trial.append(entry)
-		if Inventory.plan(available,trial).ok: required.append(entry)
-		else: output_multiplier*=entry.optional_penalty
-	var chosen:=Inventory.plan(available,required)
+	var chosen:=_schedule.inputs(stock,recipe,piped,DataSchema.number(b.inventory_buffers.get("molten_hematite")))
+	var output_multiplier: float=chosen.multiplier
 	if not chosen.ok: b.status="Needs "+chosen.missing; return
-	var run_counts:=DataSchema.dictionary(b.stats.get("recipe_runs"))
-	var completed:=int(DataSchema.number(run_counts.get(recipe.id)))
-	output_multiplier*=DataSchema.efficiency(recipe,completed)
-	if recipe.remembered and recipe.learning_runs>0:
-		output_multiplier*=lerpf(clampf(recipe.remembered_yield,0,1),1.0,clampf(float(completed)/recipe.learning_runs,0,1))
 	# Check each local utility before paying the fuel or labour for a batch.
 	if b.kind=="boiler":
+		output_multiplier=_batch_yield(b,recipe,output_multiplier)
 		for output in recipe.produces:
 			if output.good not in ["steam","hot_water"]: continue
 			for port in Definitions.BUILDING_TYPES.boiler.ports:
@@ -1323,16 +1599,16 @@ func _production_tick(b: BuildingData) -> void:
 				if after>port.storage_capacity+0.000001:
 					b.status="Steam buffer full · select hot water" if output.good=="steam" else "Hot water buffer full · extend the hot water pipe or select steam"
 					return
-	for s in workers:
-		s.working=true; s.activity="Working at "+b.display_name
-		Skills.record(self,s,recipe.knowledge_domain,Definitions.TICK)
-		if b.kind=="furnace": s.furnace_seconds+=Definitions.TICK
+	for s in workers: _work_recipe(s,b,recipe)
 	b.note_recipe_work()
-	b.progress+=Definitions.TICK*(1.0 if automated else Skills.crew_speed(workers,recipe.knowledge_domain))*b.condition
+	var complete:=_schedule.due(b,recipe,workers,automated,elapsed)
 	if b.kind=="kiln": research.record("kiln_seconds",int(Definitions.TICK))
 	b.status="Producing · automated" if automated else "Producing · %d worker%s"%[workers.size(),"s" if workers.size()>1 else ""]
-	if b.progress<recipe.duration-0.000001: return
+	if not complete: return
 	b.progress-=recipe.duration
+	if b.kind!="boiler": output_multiplier=_batch_yield(b,recipe,output_multiplier)
+	var run_counts:=DataSchema.dictionary(b.stats.get("recipe_runs"))
+	var completed:=int(DataSchema.number(run_counts.get(recipe.id)))
 	for token in chosen.items:
 		var good:=Inventory.good(token); var grade:=Inventory.grade(token); var amount: float=chosen.items[token]
 		# Inspection only observes the selected engine. Keep its exact grade and ledger intact.
@@ -1351,32 +1627,46 @@ func _production_tick(b: BuildingData) -> void:
 	if recipe.id=="inspect_engine": research.record("engines_inspected",1)
 	for entry in recipe.produces:
 		var amount: float=entry.qty*output_multiplier
-		record_product(entry.good,amount,entry.grade)
-		match entry.good:
-			"steam","hot_water","molten_hematite": Inventory.add(b.inventory_buffers,entry.good,amount,entry.grade)
-			"motorised_cart": Carts.create(self,b.entrance_tile())
-			"wheelbarrow": Carts.create(self,b.entrance_tile(),"wheelbarrow")
-			"water":
-				if b.kind=="pump":
-					var overflow:=industry.irrigate(self,b,amount)
-					if overflow>0: drop_goods("water",int(overflow),b.entrance_tile(),false,entry.grade)
-				else: Inventory.add(stock,entry.good,amount,entry.grade)
-			_: Inventory.add(stock,entry.good,amount,entry.grade)
+		_deliver_product(b,entry,amount)
+	_finish_batch(b,recipe,completed,chosen.items)
+
+func _add_product(entry:Dictionary,amount:float,committed:float) -> void:
+	if committed>=0: stock[Inventory.key(entry.good,entry.grade)]=committed
+	else: Inventory.add(stock,entry.good,amount,entry.grade)
+
+func _deliver_product(b:BuildingData,entry:Dictionary,amount:float,committed:float=-1.0) -> void:
+	record_product(entry.good,amount,entry.grade)
+	match entry.good:
+		"steam","hot_water","molten_hematite": Inventory.add(b.inventory_buffers,entry.good,amount,entry.grade)
+		"motorised_cart": Carts.create(self,b.entrance_tile())
+		"wheelbarrow": Carts.create(self,b.entrance_tile(),"wheelbarrow")
+		"water":
+			if b.kind=="pump":
+				var overflow:=industry.irrigate(self,b,amount)
+				if overflow>0: drop_goods("water",int(overflow),b.entrance_tile(),false,entry.grade)
+			else: _add_product(entry,amount,committed)
+		_: _add_product(entry,amount,committed)
+
+func _finish_batch(b:BuildingData,recipe:Dictionary,completed:int,inputs:Dictionary) -> void:
+	var run_counts:=DataSchema.dictionary(b.stats.get("recipe_runs"))
 	b.batches+=1; run_counts[recipe.id]=completed+1; b.stats.recipe_runs=run_counts
 	if not recipe.emits.is_empty():
 		var cell:=get_cell(b.pollution_cell())
 		for emission in recipe.emits: cell.pollution_fields[emission.field]=DataSchema.number(cell.pollution_fields.get(emission.field))+emission.qty
 		cells[b.pollution_cell()]=cell
-	DebugLog.write("INFO","production_batch",{"building":b.id,"kind":b.kind,"inputs":chosen.items,"outputs":recipe.produces,"batches":b.batches},elapsed)
+	DebugLog.write("INFO","production_batch",{"building":b.id,"kind":b.kind,"inputs":inputs,"outputs":recipe.produces,"batches":b.batches},elapsed)
 
 func _needs_tick() -> void:
+	if _core!=null:
+		_core.wellbeing(self)
+		return
 	for s in settlers:
 		var observed_days := clampf(elapsed / Definitions.DAY_SECONDS, 1.0 / 24.0, 7.0)
 		var daily_work := s.work_hours(elapsed) / observed_days
 		var overwork := clampf((daily_work - 8) / 8, 0, 2)
 		var happy_target := clampf(-6 + 8 * s.food_access + 3 * s.hot_water_access + 5 * s.entertainment_access - 5 * overwork, -10, 10)
-		s.happiness = move_toward(s.happiness, happy_target, 2.0 * Definitions.TICK / Definitions.DAY_SECONDS)
-		s.health = move_toward(s.health, s.health_target(), 2.0 * Definitions.TICK / Definitions.DAY_SECONDS)
+		s.happiness = move_toward(s.happiness, happy_target, 2.0 * Definitions.SECONDS_PER_HOUR / Definitions.DAY_SECONDS)
+		s.health = move_toward(s.health, s.health_target(), 2.0 * Definitions.SECONDS_PER_HOUR / Definitions.DAY_SECONDS)
 
 func save_to(path: String) -> Error:
 	var people: Array = []
@@ -1508,7 +1798,7 @@ static func load_from(path: String) -> WorldState:
 		if not entry is Dictionary: continue
 		var pile := DataSchema.normalize("ground_good", entry)
 		pile.cell = DataSchema.vector2i_value(pile.cell)
-		if Definitions.GOODS.has(pile.good) and (pile.get("cheat_spawned")==true or SettlerData.new().can_carry(pile.good,pile.grade) or pile.good in state.research.goods()) and pile.quantity >= 0 and state.navigation.region.has_point(pile.cell):
+		if Definitions.GOODS.has(pile.good) and (pile.get("cheat_spawned")==true or SettlerData.new().can_carry(pile.good,pile.grade) or pile.good in state.research.goods() or Orders.vehicle_only(pile.good)) and pile.quantity >= 0 and state.navigation.region.has_point(pile.cell):
 			pile.id = state.ground_goods.size()
 			state.ground_goods.append(pile)
 	# Append excess from old five-unit loads after restoring pile IDs used by active orders.
@@ -1580,40 +1870,50 @@ static func load_from(path: String) -> WorldState:
 		for s in state.settlers:
 			if s.id==int(cart.driver) and s.cart_id==int(cart.id) and not drivers.has(s.id): driver=s
 		if driver==null: cart.driver=-1
-		else: drivers[driver.id]=true
+		else:
+			drivers[driver.id]=true
+			if driver.need_task.is_empty() and driver.position.distance_to(Carts.position(cart))<1.2:
+				driver.driving=true
+				driver.pushing=Carts.hand_pushed(cart)
 	for s in state.settlers:
 		if s.cart_id>=0 and not drivers.has(s.id):
 			s.cart_id=-1
 			if s.job=="Cart": s.job="Idle"
 	if int(d.version)<6 and state.settlers.size()>1: state.settlers[1].skills.exploration=1
 	for s in state.settlers:
+		if s.eating_until>state.elapsed and s.need_task=="food":
+			s.eating=true
+			s.activity="Eating"
+			s.clear_path()
+			continue
 		if s.need_task=="latrine" and s.combat.in_latrine:
 			# Existing saves kept the visitor at the door. Restore the interior slot.
 			s.inside_building=int(s.combat.service_building)
 			s.eating=true
-			s.path.clear()
+			s.clear_path()
 			continue
 		if s.inside_building>=0:
 			s.need_task="sleep"
 			s.eating=true
 			s.activity="Sleeping"
-			s.path.clear()
+			s.clear_path()
 			continue
 		if s.hold_seconds>0:
 			if not s.hold_arrived: state.command_move(s,s.hold_target,false)
 			continue
 		s.eating = s.need_task=="sleep" and s.activity=="Sleeping"
 		if not s.need_task.is_empty():
+			if (s.need_task=="water" and s.water_source.is_empty()) or (s.need_task=="sleep" and s.resting_building_id<0) or (s.need_task=="food" and s.meal_good.is_empty()): continue
 			state.command_move(s,s.need_target,false)
 			continue # Resume the visit, not the suspended workplace/rest destination.
 		if s.combat.engaged:
-			s.path.clear()
+			s.clear_path()
 			continue # Combat restores the saved journey when the encounter ends.
 		if s.preferred_resource_id >= state.resources.size(): s.preferred_resource_id = -1
 		if s.resource_id>=state.resources.size(): s.resource_id=-1
 		if not s.path.is_empty() and s.need_task.is_empty() and s.workplace_id<0:
 			var destination:=Definitions.world_tile(s.path[-1])
-			s.path.clear()
+			s.clear_path()
 			state.command_move(s,destination,false)
 		if s.workplace_id >= 0:
 			var b := state.get_building(s.workplace_id)

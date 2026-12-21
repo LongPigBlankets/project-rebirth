@@ -434,7 +434,7 @@ func update_live() -> void:
 		mesh.material_override=soil_material
 		patch_root.add_child(mesh)
 	for id in cart_nodes.keys():
-		if not view.state.frontier.carts.any(func(c): return int(c.id)==int(id)):
+		if view.state.get_cart(int(id)).is_empty():
 			remove_child(cart_nodes[id]); cart_nodes[id].queue_free(); cart_nodes.erase(id)
 	for cart in view.state.frontier.carts:
 		if not cart_nodes.has(cart.id):
@@ -456,15 +456,16 @@ func update_live() -> void:
 			cart_nodes[cart.id]=node
 		var node: Node3D=cart_nodes[cart.id]
 		CargoVisual.update_vehicle(node,cart)
-		node.position=view.state.Carts.position(cart)
+		var destination:Vector3=view.state.Carts.position(cart)
 		var pushed:=false
-		for s in view.state.settlers:
-			if s.id==int(cart.driver) and s.driving and s.need_task.is_empty():
-				node.position=s.position
-				pushed=true
-				if not s.path.is_empty():
-					var direction: Vector3=s.path[0]-s.position
-					if direction.length()>0.001: node.rotation.y=atan2(-direction.x,-direction.z)
+		var s=view.state.get_pose(int(cart.driver))
+		if s!=null and s.driving and s.need_task.is_empty():
+			destination=s.position
+			pushed=true
+			if s.moving:
+				var direction: Vector3=s.next_point-s.position
+				if direction.length()>0.001: node.rotation.y=atan2(-direction.x,-direction.z)
+		node.position=view.travel_pose(node,destination)
 		node.position.y=view.state.walking_surface_height(node.position)
 		var forward:=Vector3(-sin(node.rotation.y),0,-cos(node.rotation.y))
 		var right:=Vector3(cos(node.rotation.y),0,-sin(node.rotation.y))

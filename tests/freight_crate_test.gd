@@ -360,8 +360,20 @@ func check_liquids() -> void:
 		if road: scene=Cargo.Freight.ROAD_TANKER
 		if good in Cargo.Freight.FILL: scene=Cargo.MODELS[good]
 		for quarter in range(1,5):
-			Cargo.update_vehicle(vehicle,{"vehicle_kind":"lorry","cargo":{good:quarter*250}})
-			var tanks:=vehicle.get_node("Cargo").get_children()
+			# Pipe-only gases have tank art, but cannot enter a playable lorry.
+			# Exercise the tank builder directly so all palette and bounds checks still run.
+			var fixture:Node3D
+			var tanks:Array
+			if "pipe_only" in spec.tags:
+				var cart:={"vehicle_kind":"lorry","cargo":{}}
+				expect(Cargo.Carts.load_cargo(cart,good,1)==0,good+" cannot be trucked")
+				fixture=Node3D.new()
+				var plan:Array[String]=[good,good]
+				Cargo.Freight.load_tanks(fixture,good,plan,Cargo.BEDS.lorry.floor,quarter)
+				tanks=fixture.get_children()
+			else:
+				Cargo.update_vehicle(vehicle,{"vehicle_kind":"lorry","cargo":{good:quarter*250}})
+				tanks=vehicle.get_node("Cargo").get_children()
 			var count:int=1 if road else ([1,1,2,2] if vessel else [5,9,14,18])[quarter-1]
 			expect(tanks.size()==count and not vehicle.has_node("DropSides"),good+" tank count and flatbed")
 			var placed:Array[AABB]=[]
@@ -378,6 +390,7 @@ func check_liquids() -> void:
 				if good not in Cargo.Freight.FILL: check_tank_paint(tank,art)
 				var label:MeshInstance3D=tank.get_child(-1)
 				expect(label.mesh.material==Crate.material(art),good+" marked tank")
+			if fixture: fixture.free()
 	Cargo.update_vehicle(vehicle,{"vehicle_kind":"lorry","cargo":{"diesel":5,"diesel@2":5}})
 	var loads:=vehicle.get_node("Cargo").get_children()
 	expect(loads.size()==1,"One compartmented tanker carries both diesel grades")
@@ -861,7 +874,8 @@ func check_drop_sides() -> void:
 	for token in ["clothing@2","fabric","copper","scrap","amine","diesel@2","alloy_scrap","wood","motor","transformer","air_gas@2"]:
 		cart.cargo = {token:1}
 		Cargo.update_vehicle(truck,cart)
-		var loose: bool = token in ["fabric","wood"]
+		# An injected, non-haulable gas load falls back to loose cylinders.
+		var loose: bool = token in ["fabric","wood","air_gas@2"]
 		expect(truck.has_node("DropSides") == loose,"Correct gate state for "+token)
 	cart.cargo.clear()
 	Cargo.update_vehicle(truck,cart)

@@ -14,6 +14,7 @@ static func waste_space(b) -> int:
 	return int(Definitions.BUILDING_TYPES[b.kind].storage_capacity) - int(b.inventory_buffers.get("biowaste",0))
 
 func cancel(world,s) -> void:
+	s.changed_data()
 	if s.combat.in_latrine and s.inside_building>=0:
 		if not world.Access.exit_tent(world,s,true): s.inside_building=-1
 	var b=world.get_building(int(s.combat.service_building))
@@ -28,8 +29,10 @@ func available(world,b) -> bool:
 	if slots>0:
 		return reserved(world,b) < mini(slots,waste_space(b))
 	var id:=int(b.stats.get("visitor",-1))
-	return not world.settlers.any(func(s): return s.id==id and s.need_task in TASKS and int(s.combat.service_building)==b.id)
+	var visitor=world.get_settler(id)
+	return visitor==null or visitor.need_task not in TASKS or int(visitor.combat.service_building)!=b.id
 func visit(world,s,b,task: String) -> bool:
+	s.changed_data()
 	if not world.usable_building(b) or not s.need_task.is_empty() or s.combat.engaged or s.inside_building>=0: return false
 	if task=="latrine" and (Definitions.visitor_slots(b.kind)==0 or int(s.combat.last_latrine_day)>=world.day_index()): return false
 	if task!="equip" and not available(world,b): return false
@@ -62,9 +65,11 @@ func auto_visit(world,s) -> void:
 		for b in world.prioritized_buildings():
 			if b.kind in Definitions.MEDICAL_STATIONS and b.mode=="production" and world.combat.staff(world,b).any(func(medic): return medic.id!=s.id) and visit(world,s,b,"medical"): return
 	if int(s.combat.last_latrine_day)>=world.day_index(): return
-	for b in world.buildings:
+	var options: Array=world._lookup.sanitation if world._lookup.sites_ready else world.buildings
+	for b in options:
 		if Definitions.visitor_slots(b.kind)>0 and visit(world,s,b,"latrine"): return
 func service(world,s,delta: float) -> void:
+	s.changed_data()
 	if s.need_task not in TASKS: return
 	var b=world.get_building(int(s.combat.service_building))
 	if not world.usable_building(b): finish(world,s); return
@@ -73,7 +78,7 @@ func service(world,s,delta: float) -> void:
 	if not s.combat.in_latrine and s.position.distance_to(Definitions.tile_center(s.need_target))>=1.5:
 		if s.path.is_empty(): world.command_move(s,s.need_target,false)
 		return
-	s.path.clear(); s.eating=true
+	s.clear_path(); s.eating=true
 	match s.need_task:
 		"latrine":
 			# Once inside, the visitor no longer blocks the approach tile.
@@ -116,16 +121,17 @@ func service(world,s,delta: float) -> void:
 					s.combat.weapon=good; s.combat.weapon_grade=grade
 			else: DebugLog.write("WARN","equipment_unavailable",{"settler":s.id,"good":good},world.elapsed)
 			s.combat.equipment_request={}; finish(world,s)
+static func handles(kind:String) -> bool:
+	return Definitions.visitor_slots(kind)!=0 or kind in Definitions.MEDICAL_STATIONS or kind in Definitions.WATCHTOWERS or Definitions.ARMOURY_HEIGHTS.has(kind) or Definitions.is_field_defence(kind)
+
 func building_tick(world,b) -> bool:
-	if Definitions.visitor_slots(b.kind)==0 and b.kind not in Definitions.MEDICAL_STATIONS and b.kind not in Definitions.WATCHTOWERS and not Definitions.ARMOURY_HEIGHTS.has(b.kind) and not Definitions.is_field_defence(b.kind): return false
+	if not handles(b.kind): return false
 	if not world.usable_building(b): b.status="Destroyed / unavailable"; return true
 	match b.kind:
 		"medical_station", "medical_station_g2", "medical_station_g3":
 			var people: Array=world.combat.staff(world,b)
 			b.status="Needs 1 worker present" if people.is_empty() else "Ready for patients" if available(world,b) else "Healing patient"
-			var patient=null
-			for person in world.settlers:
-				if person.id==int(b.stats.get("visitor",-1)): patient=person; break
+			var patient=world.get_settler(int(b.stats.get("visitor",-1)))
 			if b.mode=="production" and patient!=null and patient.need_task=="medical" and patient.position.distance_to(Definitions.tile_center(patient.need_target))<1.5:
 				for s in people: s.working=true; s.activity="Treating injured settler"; world.Skills.record(world,s,"medical",Definitions.TICK)
 		_ when b.kind in Definitions.WATCHTOWERS: pass # Combat system updates staff and attraction timer once/tick.

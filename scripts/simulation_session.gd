@@ -5,6 +5,14 @@ const TurretSlot = preload("res://scripts/data/g4_turret_slot.gd")
 const Snapshot=preload("res://scripts/world_snapshot.gd")
 var _world:WorldState
 var _snapshot:WorldSnapshot
+# Only an uninterrupted, session-owned native step may reuse the journal.
+# Commands and explicit publications validate arbitrary nested edits.
+var _watched:Array[SettlerData]=[]
+var _edits:Array[int]=[]
+var _work_edits:Dictionary={}
+var _step_publish:=false
+var _source_core:RefCounted
+var _source_epoch:=-1
 const TerrainNavigation=preload("res://scripts/terrain_navigation.gd")
 var _navigation: TerrainNavigation
 var _nav_revision:=-1
@@ -31,16 +39,55 @@ func publish() -> void:
 			for x in range(region.position.x,region.end.x):
 				_navigation.set_point_solid(Vector2i(x,y),_world.navigation.is_point_solid(Vector2i(x,y)))
 		_nav_revision=_world.navigation_revision
-	_snapshot=Snapshot.new(_world,_navigation)
+	var core:=_world._core
+	var can_track:bool=core!=null and core._prior.size()>=4*_world.settlers.size() and _world.needs_enabled
+	var same_roster:bool=can_track and core==_source_core and _watched==_world.settlers and not _edits.has(-1)
+	var incremental:bool=_step_publish and same_roster and _source_epoch==core.view_epoch and _snapshot!=null
+	if not same_roster:
+		for s in _watched:
+			if is_same(s._view_edits,_edits): s._view_slot=-1
+		_watched=[]
+		_edits=[]
+		_work_edits.clear()
+		_work_edits={}
+		_source_core=null
+		if can_track and _world.settlers.all(func(s):return s.get_script()==SettlerData):
+			_source_core=core
+			_watched=_world.settlers.duplicate()
+			for i in _watched.size():
+				var s:=_watched[i]
+				# A different session may have taken ownership of these resources.
+				if s._view_slot>=0: s._view_edits.append(-1)
+				s._view_slot=i
+				s._view_edits=_edits
+				s._view_work=_work_edits
+				s._view_dirty=false
+				s._view_data_dirty=false
+	if _source_core!=null: _source_epoch=core.view_epoch
+	_snapshot=Snapshot.new(_world,_navigation,_snapshot,_edits if incremental else null, _work_edits if incremental else null)
+	_work_edits.clear()
+	for slot in _edits:
+		if slot>=0 and slot<_watched.size():
+			_watched[slot]._view_dirty=false
+			_watched[slot]._view_data_dirty=false
+	_edits.clear()
+	# A service may have changed a timer after movement. Revisit it on
+	# the next publication so that it rejoins the packed clock columns.
+	if _source_core!=null:
+		for slot in _snapshot._timer_overrides: _watched[slot].changed_view()
 func advance_real_seconds(delta:float,speed:float) -> void:
 	var before:=_world.elapsed
 	_world.advance_real_seconds(delta,speed)
-	if _world.elapsed!=before: publish()
+	if _world.elapsed!=before:
+		_step_publish=true
+		publish()
+		_step_publish=false
 func save_to(path:String) -> Error: return _world.save_to(path)
 func load_from(path:String) -> bool:
 	var loaded:=WorldState.load_from(path)
 	if loaded==null: return false
 	_world=loaded
+	_snapshot=null
 	_commands.clear()
 	_nav_revision=-1
 	publish()
@@ -68,9 +115,7 @@ func _value_only(value:Variant) -> bool:
 			if not _value_only(item): return false
 	return true
 func _person(id:int) -> SettlerData:
-	for s in _world.settlers:
-		if s.id==id: return s
-	return null
+	return _world.get_settler(id)
 func _execute(kind:String,a:Dictionary) -> Dictionary:
 	var s:=_person(int(a.get("settler",-1)))
 	var b:=_world.get_building(int(a.get("building",-1)))
@@ -199,7 +244,10 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 		"cart_release":
 			if not cart.is_empty(): _world.Carts.release(_world,cart); ok=true
 		"cart_unload":
-			if not cart.is_empty(): cart.mode="unload"; ok=true
+			if not cart.is_empty():
+				_world.Carts.cancel_load(_world,cart)
+				cart.mode="unload"
+				ok=true
 		"cart_order":
 			if not cart.is_empty(): ok=_world.Carts.order(_world,cart,DataSchema.vector2i_value(a.get("tile")),a.get("site")==true)
 		"ventilation_engine":

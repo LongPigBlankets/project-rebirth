@@ -8,7 +8,7 @@ func expect(ok: bool,label: String) -> void:
 		push_error(label)
 func _init() -> void:
 	var w:=WorldState.new()
-	var tent:=w.place_building("tent",Vector2i(20,20),0)
+	var tent:=w.place_building("tent",Vector2i(20,20),0,true)
 	var s:=SettlerData.new()
 	s.id=1
 	s.position=Definitions.tile_center(tent.entrance_tile())
@@ -76,21 +76,24 @@ func _init() -> void:
 	expect(s.need_task.is_empty(),"No tent does not trap healthy settlers in an overnight supplies queue")
 	# Exercise the actual clock, movement and shared entrance for a whole camp.
 	w=WorldState.new()
-	tent=w.place_building("tent",Vector2i(20,20),0)
+	# The current six-bed tents need four completed shelters for twenty sleepers.
+	var shelters: Array[int]=[]
+	for x in [0,8,16,24]:
+		shelters.append(w.place_building("tent",Vector2i(x,10),0,true).id)
 	w.elapsed=22*3600
 	for i in range(20):
 		var sleeper:=SettlerData.new()
 		sleeper.id=i+1
-		sleeper.position=Definitions.tile_center(Vector2i(12+i%10,27+i/10))
+		sleeper.position=Definitions.tile_center(Vector2i(2+8*(i/6)+i%3,16+(i%6)/3))
 		sleeper.food_seconds=1000000
 		sleeper.water_seconds=1000000
 		w.settlers.append(sleeper)
 	w.advance(1800)
 	for sleeper in w.settlers:
-		expect(sleeper.inside_building==tent.id,"All twenty routine sleepers enter without blocking")
+		expect(sleeper.inside_building in shelters,"All twenty routine sleepers enter without blocking")
 	w.advance(7*3600+29*60)
 	for sleeper in w.settlers:
-		expect(sleeper.inside_building==tent.id,"Whole camp stays asleep until 06:00")
+		expect(sleeper.inside_building in shelters,"Whole camp stays asleep until 06:00")
 	w.advance(11*60)
 	for sleeper in w.settlers:
 		expect(sleeper.inside_building<0 and sleeper.need_task.is_empty(),"Whole camp exits after 06:00 without restarting sleep")

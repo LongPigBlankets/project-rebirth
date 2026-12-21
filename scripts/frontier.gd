@@ -268,6 +268,7 @@ func dig_tick(world,b: BuildingData) -> void:
 				b.progress+=s.task_progress; s.task_progress=0
 			else:
 				b.progress+=DataSchema.number(s.suspended_task.get("progress"))
+				s.changed_data()
 				s.suspended_task.progress=0.0
 		b.stats.pooled_dig_progress=true
 	var mining: bool=b.current_recipe=="mine_hematite"
@@ -368,6 +369,7 @@ func recover_ruin(world, s: SettlerData, id: int = 0, section: String = "") -> b
 	if not world.assign(s, "ExploreRuin"): return false
 	if not s.need_task.is_empty():
 		var destination := Definitions.tile_center(approach)
+		s.changed_data()
 		s.suspended_task.destination = [destination.x, destination.y, destination.z]
 	elif not world.command_move(s, approach, false):
 		world.assign(s, "Idle")
@@ -416,6 +418,7 @@ func tick(world) -> void:
 			s.id=world.next_id
 			world.next_id+=1
 			s.display_name=["Sable","Anika","Bram"][i]
+			s.changed_data()
 			s.skills[["survival","metallurgy","weaponry"][i]]=1
 			s.home_cell=world.depot
 			s.position=Definitions.tile_center(Vector2i(-24+i*2,51))
@@ -494,7 +497,7 @@ func restore(value: Variant) -> void:
 		if p.size()!=3: p=[0,0,0]
 		var site:=DataSchema.vector2i_value(entry.get("site"))
 		var mode:=DataSchema.string_value(entry.get("mode"),"manual")
-		if mode not in ["site","manual","unload","substation"]: mode="manual"
+		if mode not in ["site","manual","unload","substation","collect"]: mode="manual"
 		var cargo: Dictionary={}
 		# Restore by weight, preserving heavy loads allowed under old unit limits.
 		var capacity:=Carts.capacity(entry)
@@ -522,5 +525,5 @@ func restore(value: Variant) -> void:
 			var bounds:=Definitions.map_region()
 			x=clampf(x,bounds.position.x*2+1,bounds.end.x*2-1)
 			z=clampf(z,101 if x<0 else bounds.position.y*2+1,bounds.end.y*2-1 if x<0 else 199)
-		carts.append({"id":id,"vehicle_kind":vehicle_kind,"broken":entry.get("broken")==true,"driver":int(DataSchema.number(entry.get("driver"),-1)),"position":[x,0,z],"site":[site.x,site.y],"mode":mode,"cargo":cargo,"fuel_metres":clampf(DataSchema.number(entry.get("fuel_metres")),0,1000),"distance_driven":maxf(0,DataSchema.number(entry.get("distance_driven")))})
+		carts.append({"id":id,"vehicle_kind":vehicle_kind,"broken":entry.get("broken")==true,"driver":int(DataSchema.number(entry.get("driver"),-1)),"position":[x,0,z],"site":[site.x,site.y],"mode":mode,"auto_haul":entry.get("auto_haul")==true,"body_good":str(entry.get("body_good","")),"cargo":cargo,"fuel_metres":clampf(DataSchema.number(entry.get("fuel_metres")),0,1000),"distance_driven":maxf(0,DataSchema.number(entry.get("distance_driven")))})
 	revision+=1

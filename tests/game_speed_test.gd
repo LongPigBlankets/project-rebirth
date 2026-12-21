@@ -50,6 +50,21 @@ func run() -> void:
 	app.view.update_lighting(1)
 	expect(app.view.daylight==0.0,"Returning to 1x shows the real hour again")
 
+	# The paused view needs poses only. Selecting or editing one person must
+	# still show exact details immediately without changing the old snapshot.
+	app.view.update_people(0.0,0.0)
+	app._refresh_summary()
+	var paused:WorldSnapshot=app.state
+	expect(paused._settlers.is_empty(),"Drawing, roster and HUD leave the full detail list lazy")
+	var chosen:=w.settlers[0].id
+	app._select("settler",chosen)
+	var original:String=app._selected_settler().display_name
+	app._edit_settler(chosen,"display_name","Paused edit")
+	expect(app._selected_settler().display_name=="Paused edit" and paused.get_settler(chosen).display_name==original,"Paused selection and edit retain the preceding details")
+	expect(app.state.get_pose(chosen).display_name=="Paused edit" and app.state.elapsed==paused.elapsed,"Roster sees paused command without a simulation step")
+	app._select("settler",w.settlers[1].id)
+	expect(app._selected_settler().id==w.settlers[1].id,"Paused selection changes by ID")
+
 	# An enemy sighting drops fast-forward to the slowest level; a paused game stays paused and resumes there.
 	var s: SettlerData=w.settlers[0]
 	var e:=SettlerData.new(); e.id=w.next_id; w.next_id+=1; e.display_name="Test attacker"; e.position=s.position+Vector3(4,0,0); w.combat.enemies.append(e)

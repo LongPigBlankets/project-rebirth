@@ -106,6 +106,12 @@ Open `project.godot` in Godot 4.6 or newer and press **F5**, or run
 Godot 4.6.2 installation on this computer; another executable can be supplied
 with `-GodotPath`.
 
+For the native simulation, install stable Rust and run
+`python3 tools/build_simulation.py` here before starting Godot.
+The game selects the extension automatically when available. See the
+[Cargo project](native/README.md) for instructions and the
+[snapshot, production and boundary audit](docs/simulation-throughput.md) for measured performance.
+
 ## Controls
 
 | Action | Control |
@@ -145,9 +151,9 @@ the entity. Position changes are debug operations, not walking or construction.
   movement/work and freezes while paused. Their five repeating colours are muted
   yellow, blue, pink, green and off-white.
 - Movement is **0.06 metres per in-game second empty-handed**, or **0.04 carrying**.
-  Starvation halves both speeds. Short swept steps and local side-stepping prevent
-  settlers overlapping, including at shared destinations and in fast-forward.
-  Settlers retain one metre of separation and reroute around stationary crowds.
+  Starvation halves both speeds. People and wheelbarrows can pass through
+  each other. Short swept steps and side-stepping keep motor vehicles apart
+  from pedestrians and other motor vehicles, including parked ones.
 - Secondary-click a loose ground pile to pick up up to three units and wait for
   further instructions. This manual hold survives save/load and overrides idle AI.
 - Idle priorities, in order: haul loose goods to reachable storage; cook an
@@ -274,24 +280,20 @@ older glass deposits/stocks migrate to Broken Glass and receive the NW tool cach
 Rendering never owns
 authoritative simulation state.
 
-Simulation timing uses fixed 20-game-second steps (one per frame at 2x and 60 FPS,
-one every other frame at 1x), with collision-safe movement substeps of at most 2
-game seconds and production/AI decisions every game minute. Frame-sized fractional tails are
-queued, not executed; `pending_seconds` persists across saves and speed changes.
-The authoritative clock can therefore trail requested time by less than 20 game
-seconds (under 34 ms of real time at 1x). Old saves default to zero queued time
+The simulation advances by one game minute in peace and 20 game seconds
+during combat. Swept collision checks use steps of at most two game seconds.
+The accumulator preserves partial time through saves and speed changes.
+Old saves default to zero queued time
 and finish their existing partial minute before returning to the regular grid.
 `tests/simulation_timing_test.gd` compares complete camp state at 6h, 12h and 24h
 across 1x/2x/5x, jittery frames with speed changes, and large time advances.
 Commands must be applied at the same simulation boundaries when comparing runs.
-This establishes deterministic stepping; it does not add threads, interpolate
-visuals, increase the speed cap, or change recipe durations.
 
 The UI now sends ID-based commands to `SimulationSession` and reads immutable,
 detached snapshots. Collision avoidance queries nearby spatial buckets using a
 speed-dependent lookahead radius. See [simulation boundary](docs/simulation-boundary.md)
-for the contract, radius formula, and regression tests. Execution remains
-single-threaded; a worker thread is a separate next step.
+for the schedule, collision rules and regression tests. Independent route searches can run
+in parallel. The simulation applies results in request order.
 
 ## Project structure
 

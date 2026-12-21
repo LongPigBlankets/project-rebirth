@@ -22,6 +22,7 @@ func _init() -> void:
 	print("SIMULATION_TESTS: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures > 0 else 0)
 
+# Test completed sites here. The construction suite covers costs and build time.
 func empty_world() -> WorldState:
 	var world := WorldState.new()
 	world.needs_enabled = false
@@ -55,30 +56,30 @@ func _test_movement() -> void:
 	b.path = a.path.duplicate()
 	coarse.settlers.append(a)
 	fine.settlers.append(b)
-	coarse.advance(20)
-	for i in range(1200): fine.advance(1.0 / 60.0)
+	coarse.advance(60)
+	for i in range(3600): fine.advance(1.0 / 60.0)
 	expect(a.position.distance_to(b.position) < 0.0001, "Movement is independent of frame subdivision")
-	expect(absf(fine.elapsed - 20.0) < 0.0001, "Simulation clock preserves elapsed time")
+	expect(absf(fine.elapsed - 60.0) < 0.0001, "Simulation clock preserves elapsed time")
 
 func _test_placement() -> void:
 	var w := empty_world()
-	var b := w.place_building("tent", Vector2i(10, 10), 0)
+	var b := w.place_building("tent", Vector2i(10, 10), 0, true)
 	expect(b != null, "Clear land accepts a building")
 	expect(b.footprint() == Vector2i(6, 4), "Tent footprint matches definition")
 	expect(b.world_position() == Vector3(26, 0, 24), "World position derives from anchor plus half footprint")
-	expect(not w.placement_error("kiln", Vector2i(12, 12), 0).is_empty(), "Overlapping building rejected")
-	expect(not w.placement_error("tent", Vector2i(98, 98), 0).is_empty(), "Out of map placement rejected")
-	expect(not w.placement_error("kiln", b.entrance_tile(), 0).is_empty(), "Existing entrance cannot be obstructed")
-	expect(not w.placement_error("kiln", Vector2i(48, 52), 0).is_empty(), "Stockpile footprint protected")
+	expect(not w.placement_error("kiln", Vector2i(12, 12), 0, -1, true).is_empty(), "Overlapping building rejected")
+	expect(not w.placement_error("tent", w.navigation.region.end-Vector2i.ONE, 0, -1, true).is_empty(), "Out of map placement rejected")
+	expect(not w.placement_error("kiln", b.entrance_tile(), 0, -1, true).is_empty(), "Existing entrance cannot be obstructed")
+	expect(not w.placement_error("kiln", Vector2i(48, 52), 0, -1, true).is_empty(), "Stockpile footprint protected")
 	w.water_tiles[Vector2i(30, 30)] = true
 	w.rebuild_navigation()
-	expect(not w.placement_error("kiln", Vector2i(30, 30), 0).is_empty(), "Water footprint rejected")
-	expect(not w.placement_error("pump", Vector2i(70, 70), 0).is_empty(), "Pump far from water rejected")
-	expect(w.placement_error("pump", Vector2i(31, 31), 0).is_empty(), "Pump beside water accepted")
+	expect(not w.placement_error("kiln", Vector2i(30, 30), 0, -1, true).is_empty(), "Water footprint rejected")
+	expect(not w.placement_error("pump", Vector2i(70, 70), 0, -1, true).is_empty(), "Pump far from water rejected")
+	expect(w.placement_error("pump", Vector2i(31, 31), 0, -1, true).is_empty(), "Pump beside water accepted")
 	var s := SettlerData.new()
 	s.position = Definitions.tile_center(Vector2i(40, 40))
 	w.settlers.append(s)
-	expect(not w.placement_error("kiln", Vector2i(40, 40), 0).is_empty(), "Building cannot be placed over a settler")
+	expect(not w.placement_error("kiln", Vector2i(40, 40), 0, -1, true).is_empty(), "Building cannot be placed over a settler")
 	expect(w.relocate_building(b, Vector2i(10, 10), 1).is_empty(), "Building can rotate at existing anchor")
 	expect(b.footprint() == Vector2i(4, 6), "Rotation swaps non-square footprint")
 	expect(b.world_position() == Vector3(24, 0, 26), "Rotation updates derived world position")
@@ -91,7 +92,7 @@ func _test_pathfinding() -> void:
 	s.position = Definitions.tile_center(Vector2i(5, 8))
 	w.settlers.append(s)
 	expect(w.command_move(s, Vector2i(18, 8)), "Move command accepts reachable tile")
-	var b := w.place_building("workshop", Vector2i(10, 7), 0)
+	var b := w.place_building("workshop", Vector2i(10, 7), 0, true)
 	expect(b != null, "Building can interrupt an existing route")
 	for point in s.path:
 		expect(not Rect2i(b.tile, b.footprint()).has_point(Definitions.world_tile(point)), "Replanned route avoids new footprint")
@@ -114,7 +115,7 @@ func _test_pathfinding() -> void:
 
 func _test_economy() -> void:
 	var w := empty_world()
-	var b := w.place_building("kiln", Vector2i(10, 10), 0)
+	var b := w.place_building("kiln", Vector2i(10, 10), 0, true)
 	var worker := SettlerData.new()
 	worker.position = Definitions.tile_center(b.work_tiles()[0])
 	w.settlers.append(worker)
@@ -144,7 +145,7 @@ func _test_economy() -> void:
 func _test_gathering() -> void:
 	var w := empty_world()
 	w.depot = Vector2i(10, 10)
-	var storage := w.place_building("storage", Vector2i(5, 5), 0)
+	var storage := w.place_building("storage", Vector2i(5, 5), 0, true)
 	expect(storage != null, "Storage can be placed for gathered deliveries")
 	w._add_resource("wood", Vector2i(11, 12), 3)
 	w.rebuild_navigation()
@@ -152,7 +153,8 @@ func _test_gathering() -> void:
 	s.position = Definitions.tile_center(w.depot)
 	w.settlers.append(s)
 	w.assign(s, "wood")
-	w.advance(Definitions.GATHER_CYCLE_SECONDS + 1500)
+	# Two trips for three units at two per hand load.
+	w.advance(2 * Definitions.GATHER_CYCLE_SECONDS + 1500)
 	expect(int(w.stock.wood) == 15, "Gatherer physically returns exactly 3 wood to Storage")
 	expect(int(w.resources[0].quantity) == 0, "Gathering depletes deposit")
 	expect(w.walkable(Vector2i(11, 12)), "Depleted deposit releases tile")
@@ -176,6 +178,8 @@ func _test_wellbeing() -> void:
 	s.food_seconds=0
 	w.advance(Definitions.TICK)
 	expect(w.stock.berries == 0 and w.stock.hot_water == 1, "A depleted meter consumes food without consuming unrelated stock")
+	expect(s.eating and s.food_seconds==0,"Food restoration waits until mealtime ends")
+	w.advance(s.eating_until-w.elapsed)
 	expect(s.food_access == 1 and not s.starving, "A meal updates food access")
 	w.advance(Definitions.DAY_SECONDS)
 	expect(s.food_access == 0 and s.starving, "Missing next day's meal causes starvation")
@@ -186,7 +190,7 @@ func _test_persistence() -> void:
 	w.create_map()
 	w.needs_enabled = false
 	expect(w.settlers.size() == 20, "New game has exactly 20 settlers")
-	var b := w.place_building("workshop", Vector2i(53, 40), 1)
+	var b := w.place_building("workshop", Vector2i(53, 40), 1, true)
 	expect(b != null, "Persistence fixture places workshop")
 	var s := w.settlers[0]
 	s.display_name = "Test founder"
@@ -237,7 +241,7 @@ func _test_context_assignments() -> void:
 	var target := w.nearby_work_target(Definitions.tile_center(Vector2i(11, 12)) + Vector3(2.5, 0, 0))
 	expect(target.get("kind", "") == "resource", "Near-resource ground click finds a work target")
 	expect(w.nearby_work_target(Vector3(190, 0, 190)).is_empty(), "Empty ground leaves move command available")
-	var b := w.place_building("kiln", Vector2i(20, 20), 0)
+	var b := w.place_building("kiln", Vector2i(20, 20), 0, true)
 	target = w.nearby_work_target(Definitions.tile_center(b.work_tiles()[0]))
 	expect(target.get("kind", "") == "building" and target.id == b.id, "Building entrance resolves to workplace")
 	for tile in w.Access.resource_tiles(w.resources[0].cell):
@@ -249,7 +253,7 @@ func _test_logging() -> void:
 	expect(DebugLog.start("res://test-results/logs") == OK, "Structured logger starts")
 	var log_path := DebugLog.path
 	var w := empty_world()
-	var b := w.place_building("kiln", Vector2i(10, 10), 0)
+	var b := w.place_building("kiln", Vector2i(10, 10), 0, true)
 	var s := SettlerData.new()
 	s.position = Definitions.tile_center(b.work_tiles()[0])
 	w.settlers.append(s)

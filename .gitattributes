@@ -1,1 +1,4 @@
 * text=auto eol=lf
+docs/simulation-*-results.json linguist-generated=true
+docs/benchmarks/*.csv linguist-generated=true
+docs/benchmarks/*-results.json linguist-generated=true

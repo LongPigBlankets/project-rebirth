@@ -201,7 +201,7 @@ func _physics_process(delta: float) -> void:
 	if speed > 0:
 		simulation.advance_real_seconds(delta, speed)
 		_sync_snapshot()
-	view.update_people(delta if speed > 0 else 0.0)
+	view.update_people(delta if speed > 0 else 0.0,speed)
 	if not game_menu.visible: view.update_lighting(speed)
 	shadow_settings.update_distance(view,distance)
 	if selected_kind == "settler":
@@ -408,6 +408,10 @@ func _context_order(screen: Vector2, force_move: bool = false) -> void:
 		var cart=state.Carts.get_cart(state,selected_id)
 		if point==null or cart.is_empty(): return
 		var tile=Definitions.world_tile(point)
+		if target.get("kind")=="ground_good":
+			var accepted:bool=_command("pickup",{"settler":int(cart.driver),"pile":int(target.id)}).ok
+			message("Driver dispatched to load goods." if accepted else "Needs a boarded driver, compatible cargo, free capacity and a reachable load.")
+			return
 		if target.get("kind")=="substation":
 			message(_command("station_vehicle",{"cart":selected_id}).message)
 			return
@@ -570,9 +574,7 @@ func _select(kind: String, id: int) -> void:
 
 func _selected_settler() :
 	if selected_kind != "settler": return null
-	for s in state.settlers:
-		if s.id == selected_id: return s
-	return null
+	return state.get_settler(selected_id)
 
 func _update_preview() -> void:
 	if poster_tool:
@@ -1644,27 +1646,27 @@ func _refresh_live_details() -> void:
 		live_details.text="%d units on the ground · G%d"%[int(pile.quantity),int(pile.get("grade",1))]
 
 func _refresh_roster() -> void:
-	roster.refresh(state.settlers)
+	roster.refresh(state.poses)
 
 func _refresh_summary() -> void:
-	roster.update_labels(state.settlers)
-	var happiness: float = 0
-	var health: float = 0
-	for s in state.settlers:
-		happiness += s.happiness
-		health += s.health
+	roster.update_labels(state.poses)
 	var counts = [0,0,0,0,0,0,0]
 	var loyalty := 0.0
-	for person in state.settlers:
+	var unmet := 0
+	for person in state.poses:
 		if person.working: counts[0]+=1
 		if person.job in ["Idle","Rest"]: counts[1]+=1
 		if person.food_seconds/86400.0<0.2: counts[2]+=1
 		if person.water_seconds/person.water_capacity<0.2: counts[3]+=1
-		if person.sleep_seconds/86400.0<0.2: counts[4]+=1
-		if person.fear>0.8: counts[5]+=1
-		if DataSchema.number(person.health_components.get("warmth", 1.0)) < 1.0: counts[6]+=1
+		var tired:bool=person.sleep_seconds/86400.0<0.2
+		var afraid:bool=person.fear>0.8
+		var cold:=DataSchema.number(person.health_components.get("warmth",1.0))<1.0
+		if tired: counts[4]+=1
+		if afraid: counts[5]+=1
+		if cold: counts[6]+=1
+		if tired or afraid or cold: unmet+=1
 		loyalty += person.loyalty
-	var people: int = state.settlers.size()
+	var people: int = state.poses.size()
 	metrics.text = str(people)
 	metrics.tooltip_text = "Settlers %d · working %d · idle %d" % [people, counts[0], counts[1]]
 	food_stat.text = str(int(state.food_total()))
@@ -1674,9 +1676,6 @@ func _refresh_summary() -> void:
 	water_stat.text = str(int(water))
 	water_stat.tooltip_text = "Water in store · %d thirsty" % counts[3]
 	_warn(water_stat, counts[3] > 0)
-	var unmet: int = 0
-	for person in state.settlers:
-		if person.sleep_seconds/86400.0<0.2 or person.fear>0.8 or DataSchema.number(person.health_components.get("warmth", 1.0)) < 1.0: unmet += 1
 	needs_stat.text = str(unmet)
 	needs_stat.tooltip_text = "Other needs · %d tired · %d afraid · %d cold" % [counts[4], counts[5], counts[6]]
 	_warn(needs_stat, unmet > 0)

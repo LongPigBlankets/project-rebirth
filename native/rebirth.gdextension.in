@@ -1,0 +1,11 @@
+[configuration]
+entry_symbol = "gdext_rust_init"
+compatibility_minimum = "4.6"
+reloadable = false
+
+[libraries]
+macos.arm64 = "res://simulation_bin/librebirth_sim.arm64.dylib"
+macos.x86_64 = "res://simulation_bin/librebirth_sim.x86_64.dylib"
+windows.x86_64 = "res://simulation_bin/rebirth_sim.x86_64.dll"
+linux.x86_64 = "res://simulation_bin/librebirth_sim.x86_64.so"
+linux.arm64 = "res://simulation_bin/librebirth_sim.arm64.so"

@@ -1,0 +1,5599 @@
+{
+  "scenario": {
+    "seed": 42,
+    "start": "noon",
+    "map": "current generated map",
+    "deposits": 874,
+    "people_including_drivers": 1000,
+    "pickups": 200,
+    "lorries": 30,
+    "buildings": 520,
+    "engine": "Godot 4.6.2 headless, release Rust extension, macOS arm64",
+    "cpu_count": 18,
+    "ram_gib": 24,
+    "input_hz": 60,
+    "order": [
+      "before1",
+      "after1",
+      "after5",
+      "before5"
+    ],
+    "timing": "Advance and publication only. Includes profiler overhead. Setup, initial publication, logging, checkpoints, UI queries and rendering excluded.",
+    "boundary": "Logical numeric sizes in bytes, relative to Rust. References counted separately. Inclusive microseconds include work inside the call. No sums of nested timings."
+  },
+  "host_samples": [
+    {
+      "timestamp": 1797807445,
+      "utc": "2026-12-20T22:57:25+00:00",
+      "idle_percent": 96.58,
+      "system_percent": 1.55,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807448,
+      "utc": "2026-12-20T22:57:28+00:00",
+      "idle_percent": 95.9,
+      "system_percent": 1.71,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807451,
+      "utc": "2026-12-20T22:57:31+00:00",
+      "idle_percent": 93.15,
+      "system_percent": 1.69,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807454,
+      "utc": "2026-12-20T22:57:34+00:00",
+      "idle_percent": 91.6,
+      "system_percent": 1.68,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807457,
+      "utc": "2026-12-20T22:57:37+00:00",
+      "idle_percent": 91.44,
+      "system_percent": 1.42,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807461,
+      "utc": "2026-12-20T22:57:41+00:00",
+      "idle_percent": 90.93,
+      "system_percent": 1.44,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807464,
+      "utc": "2026-12-20T22:57:44+00:00",
+      "idle_percent": 91.59,
+      "system_percent": 1.24,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807467,
+      "utc": "2026-12-20T22:57:47+00:00",
+      "idle_percent": 91.69,
+      "system_percent": 1.35,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807470,
+      "utc": "2026-12-20T22:57:50+00:00",
+      "idle_percent": 91.81,
+      "system_percent": 1.15,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807473,
+      "utc": "2026-12-20T22:57:53+00:00",
+      "idle_percent": 91.31,
+      "system_percent": 1.15,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807476,
+      "utc": "2026-12-20T22:57:56+00:00",
+      "idle_percent": 91.81,
+      "system_percent": 1.23,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807479,
+      "utc": "2026-12-20T22:57:59+00:00",
+      "idle_percent": 91.68,
+      "system_percent": 1.35,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807482,
+      "utc": "2026-12-20T22:58:02+00:00",
+      "idle_percent": 91.75,
+      "system_percent": 1.28,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807485,
+      "utc": "2026-12-20T22:58:05+00:00",
+      "idle_percent": 91.39,
+      "system_percent": 1.59,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807488,
+      "utc": "2026-12-20T22:58:08+00:00",
+      "idle_percent": 91.65,
+      "system_percent": 1.35,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807491,
+      "utc": "2026-12-20T22:58:11+00:00",
+      "idle_percent": 91.79,
+      "system_percent": 1.51,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807494,
+      "utc": "2026-12-20T22:58:14+00:00",
+      "idle_percent": 91.97,
+      "system_percent": 1.29,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807497,
+      "utc": "2026-12-20T22:58:17+00:00",
+      "idle_percent": 92.13,
+      "system_percent": 1.2,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807500,
+      "utc": "2026-12-20T22:58:20+00:00",
+      "idle_percent": 91.78,
+      "system_percent": 1.33,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807503,
+      "utc": "2026-12-20T22:58:23+00:00",
+      "idle_percent": 91.57,
+      "system_percent": 1.27,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807506,
+      "utc": "2026-12-20T22:58:26+00:00",
+      "idle_percent": 91.78,
+      "system_percent": 1.38,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807509,
+      "utc": "2026-12-20T22:58:29+00:00",
+      "idle_percent": 91.57,
+      "system_percent": 1.33,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807512,
+      "utc": "2026-12-20T22:58:32+00:00",
+      "idle_percent": 91.98,
+      "system_percent": 1.18,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807515,
+      "utc": "2026-12-20T22:58:35+00:00",
+      "idle_percent": 91.29,
+      "system_percent": 1.62,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807518,
+      "utc": "2026-12-20T22:58:38+00:00",
+      "idle_percent": 91.99,
+      "system_percent": 1.24,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807521,
+      "utc": "2026-12-20T22:58:41+00:00",
+      "idle_percent": 91.7,
+      "system_percent": 1.57,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807524,
+      "utc": "2026-12-20T22:58:44+00:00",
+      "idle_percent": 91.48,
+      "system_percent": 1.31,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807528,
+      "utc": "2026-12-20T22:58:48+00:00",
+      "idle_percent": 91.48,
+      "system_percent": 1.2,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807531,
+      "utc": "2026-12-20T22:58:51+00:00",
+      "idle_percent": 92.23,
+      "system_percent": 1.26,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807534,
+      "utc": "2026-12-20T22:58:54+00:00",
+      "idle_percent": 92.59,
+      "system_percent": 0.98,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807537,
+      "utc": "2026-12-20T22:58:57+00:00",
+      "idle_percent": 92.58,
+      "system_percent": 1.1,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807540,
+      "utc": "2026-12-20T22:59:00+00:00",
+      "idle_percent": 92.61,
+      "system_percent": 0.91,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807543,
+      "utc": "2026-12-20T22:59:03+00:00",
+      "idle_percent": 91.34,
+      "system_percent": 1.23,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807546,
+      "utc": "2026-12-20T22:59:06+00:00",
+      "idle_percent": 91.15,
+      "system_percent": 1.7,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807549,
+      "utc": "2026-12-20T22:59:09+00:00",
+      "idle_percent": 92.31,
+      "system_percent": 0.91,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807552,
+      "utc": "2026-12-20T22:59:12+00:00",
+      "idle_percent": 92.58,
+      "system_percent": 0.98,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807555,
+      "utc": "2026-12-20T22:59:15+00:00",
+      "idle_percent": 92.66,
+      "system_percent": 0.89,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807558,
+      "utc": "2026-12-20T22:59:18+00:00",
+      "idle_percent": 92.52,
+      "system_percent": 1.0,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807561,
+      "utc": "2026-12-20T22:59:21+00:00",
+      "idle_percent": 92.17,
+      "system_percent": 1.4,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807564,
+      "utc": "2026-12-20T22:59:24+00:00",
+      "idle_percent": 92.44,
+      "system_percent": 0.96,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807567,
+      "utc": "2026-12-20T22:59:27+00:00",
+      "idle_percent": 92.82,
+      "system_percent": 1.8,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807570,
+      "utc": "2026-12-20T22:59:30+00:00",
+      "idle_percent": 91.61,
+      "system_percent": 1.42,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807573,
+      "utc": "2026-12-20T22:59:33+00:00",
+      "idle_percent": 91.66,
+      "system_percent": 1.33,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807576,
+      "utc": "2026-12-20T22:59:36+00:00",
+      "idle_percent": 92.26,
+      "system_percent": 1.24,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807579,
+      "utc": "2026-12-20T22:59:39+00:00",
+      "idle_percent": 90.83,
+      "system_percent": 1.4,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807582,
+      "utc": "2026-12-20T22:59:42+00:00",
+      "idle_percent": 91.32,
+      "system_percent": 1.44,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807585,
+      "utc": "2026-12-20T22:59:45+00:00",
+      "idle_percent": 91.39,
+      "system_percent": 1.33,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807588,
+      "utc": "2026-12-20T22:59:48+00:00",
+      "idle_percent": 91.11,
+      "system_percent": 1.59,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807591,
+      "utc": "2026-12-20T22:59:51+00:00",
+      "idle_percent": 89.97,
+      "system_percent": 1.95,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807595,
+      "utc": "2026-12-20T22:59:55+00:00",
+      "idle_percent": 92.52,
+      "system_percent": 0.98,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807598,
+      "utc": "2026-12-20T22:59:58+00:00",
+      "idle_percent": 92.3,
+      "system_percent": 1.21,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807601,
+      "utc": "2026-12-20T23:00:01+00:00",
+      "idle_percent": 92.34,
+      "system_percent": 0.95,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807604,
+      "utc": "2026-12-20T23:00:04+00:00",
+      "idle_percent": 92.14,
+      "system_percent": 1.26,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807607,
+      "utc": "2026-12-20T23:00:07+00:00",
+      "idle_percent": 92.65,
+      "system_percent": 1.16,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807610,
+      "utc": "2026-12-20T23:00:10+00:00",
+      "idle_percent": 92.8,
+      "system_percent": 1.37,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807613,
+      "utc": "2026-12-20T23:00:13+00:00",
+      "idle_percent": 92.32,
+      "system_percent": 1.11,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807616,
+      "utc": "2026-12-20T23:00:16+00:00",
+      "idle_percent": 91.5,
+      "system_percent": 1.6,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807619,
+      "utc": "2026-12-20T23:00:19+00:00",
+      "idle_percent": 91.55,
+      "system_percent": 1.28,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807622,
+      "utc": "2026-12-20T23:00:22+00:00",
+      "idle_percent": 90.65,
+      "system_percent": 1.31,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807625,
+      "utc": "2026-12-20T23:00:25+00:00",
+      "idle_percent": 92.4,
+      "system_percent": 1.27,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807628,
+      "utc": "2026-12-20T23:00:28+00:00",
+      "idle_percent": 91.36,
+      "system_percent": 1.36,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807631,
+      "utc": "2026-12-20T23:00:31+00:00",
+      "idle_percent": 91.97,
+      "system_percent": 1.22,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807634,
+      "utc": "2026-12-20T23:00:34+00:00",
+      "idle_percent": 90.78,
+      "system_percent": 1.78,
+      "swapouts": 0
+    },
+    {
+      "timestamp": 1797807637,
+      "utc": "2026-12-20T23:00:37+00:00",
+      "idle_percent": 91.67,
+      "system_percent": 1.4,
+      "swapouts": 0
+    }
+  ],
+  "runs": {
+    "before1": {
+      "budget_s": 144.0,
+      "mean_ms": 24.345002083333334,
+      "capacity": 4.107619282910652,
+      "over_budget": 6,
+      "percentiles_ms": {
+        "50": 22.094,
+        "95": 37.908,
+        "99": 56.326
+      },
+      "peak_elapsed": 79260.0,
+      "movement_ms": 6200.271000000001,
+      "routes_ms": 1857.579,
+      "water_selection_ms": 117.299,
+      "totals": {
+        "calls": 47066,
+        "in_bytes": 132794146,
+        "out_bytes": 119871221,
+        "records": 1807267,
+        "total_numeric_bytes": 252665367
+      },
+      "selected_minutes": [
+        {
+          "advance_ms": 215.274,
+          "cache_hits": 0,
+          "component_hits": 0,
+          "elapsed": 44160.0,
+          "paths": 219,
+          "people_ms": 3.666,
+          "profile_ms": {
+            "arrivals_and_work": 1.978,
+            "bridge_check": 0.092,
+            "clock": 0.003,
+            "combat": 0.419,
+            "deposit_retirement": 0.162,
+            "discovery": 0.21,
+            "dispatch": 1.942,
+            "frontier_and_wear": 0.048,
+            "hourly": 0.0,
+            "industry_and_poses": 0.937,
+            "movement_apply": 1.047,
+            "movement_grid": 2.441,
+            "movement_native": 1.57,
+            "needs_and_warmth": 1.721,
+            "priorities": 28.051,
+            "production": 3.652,
+            "research": 0.166,
+            "site_refresh": 0.272,
+            "skills": 1.654,
+            "vehicles": 1.087
+          },
+          "publish_ms": 6.755,
+          "search_ms": 161.058,
+          "searches": 219,
+          "water": {}
+        },
+        {
+          "advance_ms": 188.601,
+          "banks": 754,
+          "cache_hits": 13,
+          "component_hits": 755,
+          "distinct_targets": 705,
+          "elapsed": 64860.0,
+          "fetching": 997,
+          "paths": 952,
+          "people_ms": 15.95,
+          "profile_ms": {
+            "arrivals_and_work": 1.522,
+            "batch_routes": 79.933,
+            "bridge_check": 0.093,
+            "clock": 0.003,
+            "combat": 0.538,
+            "deposit_retirement": 0.148,
+            "discovery": 0.251,
+            "dispatch": 33.956,
+            "frontier_and_wear": 0.125,
+            "hourly": 0.001,
+            "industry_and_poses": 0.962,
+            "movement_apply": 3.387,
+            "movement_grid": 0.565,
+            "movement_native": 4.414,
+            "needs_and_warmth": 2.446,
+            "priorities": 2.956,
+            "production": 2.671,
+            "research": 0.188,
+            "river_reservations": 1.775,
+            "site_refresh": 0.261,
+            "skills": 0.001,
+            "vehicles": 0.356
+          },
+          "publish_ms": 21.044,
+          "search_ms": 30.998,
+          "searches": 939,
+          "stationed": 0,
+          "thirsty": 997,
+          "travelling": 708,
+          "water": {
+            "choose_cache_hits": 0,
+            "choose_path_us": 0,
+            "choose_requests": 0,
+            "choose_searches": 0,
+            "choose_us": 2795,
+            "river": 708,
+            "route_cache_hits": 0,
+            "route_path_us": 29736,
+            "route_requests": 708,
+            "route_searches": 708,
+            "route_us": 47382,
+            "routed": 708,
+            "unavailable": 292
+          }
+        },
+        {
+          "advance_ms": 298.61,
+          "cache_hits": 57,
+          "component_hits": 15756,
+          "elapsed": 79260.0,
+          "paths": 746,
+          "people_ms": 8.049,
+          "profile_ms": {
+            "arrivals_and_work": 1.273,
+            "batch_routes": 54.536,
+            "bridge_check": 0.096,
+            "clock": 0.003,
+            "combat": 0.502,
+            "deposit_retirement": 0.143,
+            "discovery": 0.26,
+            "dispatch": 60.403,
+            "frontier_and_wear": 0.073,
+            "hourly": 0.001,
+            "industry_and_poses": 0.944,
+            "movement_apply": 2.777,
+            "movement_grid": 1.193,
+            "movement_native": 4.879,
+            "needs_and_warmth": 3.342,
+            "priorities": 2.497,
+            "production": 5.057,
+            "research": 0.172,
+            "river_reservations": 0.0,
+            "site_refresh": 0.254,
+            "skills": 0.646,
+            "sleep_plan": 1.091,
+            "vehicles": 2.952
+          },
+          "publish_ms": 12.615,
+          "search_ms": 142.893,
+          "searches": 689,
+          "water": {}
+        },
+        {
+          "advance_ms": 103.358,
+          "cache_hits": 34,
+          "component_hits": 1,
+          "elapsed": 108000.0,
+          "paths": 248,
+          "people_ms": 13.26,
+          "profile_ms": {
+            "arrivals_and_work": 12.693,
+            "batch_routes": 0.0,
+            "bridge_check": 0.09,
+            "clock": 0.003,
+            "combat": 0.357,
+            "deposit_retirement": 0.124,
+            "discovery": 0.194,
+            "dispatch": 1.853,
+            "frontier_and_wear": 0.265,
+            "hourly": 2.53,
+            "industry_and_poses": 0.941,
+            "movement_apply": 0.444,
+            "movement_grid": 1.222,
+            "movement_native": 2.132,
+            "needs_and_warmth": 3.787,
+            "priorities": 0.0,
+            "production": 5.729,
+            "research": 0.168,
+            "river_reservations": 0.0,
+            "site_refresh": 0.266,
+            "skills": 0.883,
+            "sleep_plan": 0.0,
+            "vehicles": 0.808
+          },
+          "publish_ms": 18.369,
+          "search_ms": 50.492,
+          "searches": 214,
+          "water": {}
+        },
+        {
+          "advance_ms": 112.954,
+          "cache_hits": 27,
+          "component_hits": 285,
+          "elapsed": 108060.0,
+          "paths": 316,
+          "people_ms": 6.746,
+          "profile_ms": {
+            "arrivals_and_work": 1.69,
+            "batch_routes": 0.0,
+            "bridge_check": 0.09,
+            "clock": 0.003,
+            "combat": 0.444,
+            "deposit_retirement": 0.139,
+            "discovery": 0.288,
+            "dispatch": 19.05,
+            "frontier_and_wear": 0.089,
+            "hourly": 0.001,
+            "industry_and_poses": 0.958,
+            "movement_apply": 1.781,
+            "movement_grid": 1.234,
+            "movement_native": 3.057,
+            "needs_and_warmth": 2.304,
+            "priorities": 7.034,
+            "production": 5.197,
+            "research": 0.217,
+            "river_reservations": 0.0,
+            "site_refresh": 0.26,
+            "skills": 0.818,
+            "sleep_plan": 0.0,
+            "vehicles": 0.763
+          },
+          "publish_ms": 10.658,
+          "search_ms": 56.871,
+          "searches": 289,
+          "water": {
+            "candidates_us": 1439,
+            "choose_cache_hits": 0,
+            "choose_path_us": 0,
+            "choose_requests": 0,
+            "choose_searches": 0,
+            "choose_us": 8860,
+            "indexes_us": 2084,
+            "river": 210,
+            "route_cache_hits": 1,
+            "route_path_us": 55219,
+            "route_requests": 283,
+            "route_searches": 282,
+            "route_us": 59539,
+            "routed": 283,
+            "storage": 73,
+            "storage_us": 4326
+          }
+        },
+        {
+          "advance_ms": 70.944,
+          "cache_hits": 84,
+          "component_hits": 174,
+          "elapsed": 111660.0,
+          "paths": 323,
+          "people_ms": 5.682,
+          "profile_ms": {
+            "arrivals_and_work": 1.636,
+            "batch_routes": 0.0,
+            "bridge_check": 0.095,
+            "clock": 0.003,
+            "combat": 0.458,
+            "deposit_retirement": 0.145,
+            "discovery": 0.311,
+            "dispatch": 11.396,
+            "frontier_and_wear": 0.071,
+            "hourly": 0.001,
+            "industry_and_poses": 0.948,
+            "movement_apply": 2.343,
+            "movement_grid": 1.554,
+            "movement_native": 3.605,
+            "needs_and_warmth": 2.37,
+            "priorities": 19.017,
+            "production": 5.166,
+            "research": 0.222,
+            "river_reservations": 0.0,
+            "site_refresh": 0.274,
+            "skills": 0.978,
+            "sleep_plan": 0.0,
+            "vehicles": 0.455
+          },
+          "publish_ms": 9.533,
+          "search_ms": 10.356,
+          "searches": 239,
+          "water": {
+            "candidates_us": 574,
+            "choose_cache_hits": 0,
+            "choose_path_us": 0,
+            "choose_requests": 0,
+            "choose_searches": 0,
+            "choose_us": 4936,
+            "indexes_us": 1679,
+            "river": 141,
+            "route_cache_hits": 45,
+            "route_path_us": 1517,
+            "route_requests": 145,
+            "route_searches": 100,
+            "route_us": 2262,
+            "routed": 145,
+            "storage": 4,
+            "storage_us": 2195
+          }
+        },
+        {
+          "advance_ms": 163.124,
+          "cache_hits": 70,
+          "component_hits": 13688,
+          "elapsed": 113460.0,
+          "paths": 340,
+          "people_ms": 11.73,
+          "profile_ms": {
+            "arrivals_and_work": 3.086,
+            "batch_routes": 30.718,
+            "bridge_check": 0.1,
+            "clock": 0.003,
+            "combat": 0.453,
+            "deposit_retirement": 0.138,
+            "discovery": 0.171,
+            "dispatch": 50.41,
+            "frontier_and_wear": 0.065,
+            "hourly": 0.001,
+            "industry_and_poses": 0.938,
+            "movement_apply": 2.271,
+            "movement_grid": 0.662,
+            "movement_native": 3.882,
+            "needs_and_warmth": 2.837,
+            "priorities": 16.532,
+            "production": 3.332,
+            "research": 0.086,
+            "river_reservations": 0.0,
+            "site_refresh": 0.251,
+            "skills": 0.237,
+            "sleep_plan": 0.882,
+            "vehicles": 0.374
+          },
+          "publish_ms": 17.436,
+          "search_ms": 28.251,
+          "searches": 270,
+          "water": {
+            "candidates_us": 61,
+            "choose_cache_hits": 0,
+            "choose_path_us": 0,
+            "choose_requests": 0,
+            "choose_searches": 0,
+            "choose_us": 3248,
+            "indexes_us": 3007,
+            "river": 9,
+            "route_cache_hits": 6,
+            "route_path_us": 131,
+            "route_requests": 9,
+            "route_searches": 3,
+            "route_us": 195,
+            "routed": 9,
+            "storage_us": 143
+          }
+        }
+      ],
+      "host": {
+        "start": 1797807450,
+        "end": 1797807489,
+        "samples": 13,
+        "mean_idle": 91.67692307692309,
+        "min_idle": 90.93,
+        "swapouts": 0
+      },
+      "day": {
+        "boundary": {
+          "align_lanes": {
+            "calls": 466,
+            "in_bytes": 177140,
+            "inclusive_us": 1303,
+            "out_bytes": 11244
+          },
+          "arrivals": {
+            "calls": 1440,
+            "in_bytes": 4207528,
+            "inclusive_us": 9950,
+            "out_bytes": 5760000
+          },
+          "bed_routes": {
+            "calls": 9,
+            "in_bytes": 21664,
+            "inclusive_us": 155,
+            "out_bytes": 4592
+          },
+          "choose_water": {
+            "calls": 2501,
+            "in_bytes": 228364,
+            "inclusive_us": 11259,
+            "out_bytes": 25040
+          },
+          "components": {
+            "calls": 1,
+            "in_bytes": 0,
+            "inclusive_us": 729,
+            "out_bytes": 341700
+          },
+          "discard_routes": {
+            "calls": 3,
+            "in_bytes": 0,
+            "inclusive_us": 7,
+            "out_bytes": 0
+          },
+          "discovery": {
+            "calls": 1440,
+            "in_bytes": 1128960,
+            "inclusive_us": 4202,
+            "out_bytes": 0
+          },
+          "dispatch": {
+            "calls": 1440,
+            "in_bytes": 3084416,
+            "inclusive_us": 11187,
+            "out_bytes": 5760000
+          },
+          "drive": {
+            "calls": 8640,
+            "in_bytes": 492480,
+            "inclusive_us": 8044,
+            "out_bytes": 115200
+          },
+          "eligibility": {
+            "calls": 11520,
+            "in_bytes": 1244160,
+            "inclusive_us": 17965,
+            "out_bytes": 46080
+          },
+          "exit_clear": {
+            "calls": 289,
+            "in_bytes": 3468,
+            "inclusive_us": 153,
+            "out_bytes": 289
+          },
+          "exit_vehicles": {
+            "calls": 1,
+            "in_bytes": 2760,
+            "inclusive_us": 5,
+            "out_bytes": 1
+          },
+          "index_water": {
+            "calls": 38,
+            "in_bytes": 1911096,
+            "inclusive_us": 626,
+            "out_bytes": 38
+          },
+          "job_claims": {
+            "calls": 78,
+            "in_bytes": 1085256,
+            "inclusive_us": 1656,
+            "out_bytes": 542904
+          },
+          "movement": {
+            "calls": 1440,
+            "in_bytes": 18893108,
+            "inclusive_us": 2086444,
+            "out_bytes": 40457868
+          },
+          "occupancy": {
+            "calls": 57,
+            "in_bytes": 881640,
+            "inclusive_us": 3732,
+            "out_bytes": 695988
+          },
+          "practice": {
+            "calls": 1353,
+            "in_bytes": 7308920,
+            "inclusive_us": 79259,
+            "out_bytes": 1461784
+          },
+          "priorities": {
+            "calls": 96,
+            "in_bytes": 376624,
+            "inclusive_us": 562,
+            "out_bytes": 384000
+          },
+          "produce": {
+            "calls": 1440,
+            "in_bytes": 4483800,
+            "inclusive_us": 44903,
+            "out_bytes": 13724632
+          },
+          "publish_buildings": {
+            "calls": 483,
+            "in_bytes": 0,
+            "inclusive_us": 4576,
+            "out_bytes": 0,
+            "records": 2065
+          },
+          "publish_people": {
+            "calls": 847,
+            "in_bytes": 33072,
+            "inclusive_us": 46525,
+            "out_bytes": 0,
+            "records": 8268
+          },
+          "publish_staff": {
+            "calls": 736,
+            "in_bytes": 159136,
+            "inclusive_us": 3210,
+            "out_bytes": 39768
+          },
+          "publish_view": {
+            "calls": 1439,
+            "in_bytes": 61441784,
+            "inclusive_us": 69027,
+            "out_bytes": 0,
+            "records": 733481
+          },
+          "publish_work": {
+            "calls": 1440,
+            "in_bytes": 8513384,
+            "inclusive_us": 432848,
+            "out_bytes": 0,
+            "records": 1063453
+          },
+          "register_recipe": {
+            "calls": 4,
+            "in_bytes": 656,
+            "inclusive_us": 9,
+            "out_bytes": 16
+          },
+          "reserve_banks": {
+            "calls": 1,
+            "in_bytes": 28064,
+            "inclusive_us": 391,
+            "out_bytes": 4000
+          },
+          "route": {
+            "calls": 8303,
+            "in_bytes": 66424,
+            "inclusive_us": 1070725,
+            "out_bytes": 2784464
+          },
+          "routes": {
+            "calls": 3,
+            "in_bytes": 10044,
+            "inclusive_us": 164917,
+            "out_bytes": 5012
+          },
+          "sleep_requests": {
+            "calls": 93,
+            "in_bytes": 372837,
+            "inclusive_us": 364,
+            "out_bytes": 90600
+          },
+          "terrain": {
+            "calls": 1,
+            "in_bytes": 431961,
+            "inclusive_us": 15567,
+            "out_bytes": 1
+          },
+          "vitals": {
+            "calls": 1440,
+            "in_bytes": 14861016,
+            "inclusive_us": 9092,
+            "out_bytes": 47232000
+          },
+          "wellbeing": {
+            "calls": 24,
+            "in_bytes": 1344384,
+            "inclusive_us": 122,
+            "out_bytes": 384000
+          }
+        },
+        "cache_hits": 27361,
+        "capture_us": {
+          "buildings": 1677709,
+          "frontier_and_research": 386346,
+          "indexes_and_fields": 41766,
+          "people": 3538654,
+          "world": 1280520
+        },
+        "component_hits": 51374,
+        "detour_hits": 25705,
+        "hours": 24,
+        "ms": 35056.803,
+        "native_searches": 8289,
+        "native_steps": 1440,
+        "paths": 35650,
+        "peak_ms": 298.61,
+        "pending": 0.0,
+        "people_ms": 3537.194,
+        "profile_ms": {
+          "arrivals_and_work": 2503.947,
+          "batch_routes": 165.214,
+          "bridge_check": 137.891,
+          "clock": 3.793,
+          "combat": 561.384,
+          "deposit_retirement": 184.851,
+          "discovery": 304.826,
+          "dispatch": 3139.545,
+          "frontier_and_wear": 94.326,
+          "hourly": 56.625,
+          "industry_and_poses": 1357.166,
+          "movement_apply": 1269.763,
+          "movement_grid": 1748.903,
+          "movement_native": 3181.605,
+          "needs_and_warmth": 2687.39,
+          "priorities": 880.406,
+          "production": 4615.217,
+          "research": 208.491,
+          "river_reservations": 1.775,
+          "site_refresh": 385.892,
+          "skills": 1146.007,
+          "sleep_plan": 13.747,
+          "vehicles": 1085.472
+        },
+        "publish_ms": 7588.866,
+        "publishes": 1440,
+        "reused_people": 529445,
+        "sampled_people": 910555,
+        "search_ms": 1692.365,
+        "searches": 8289,
+        "speed": 1,
+        "valid": true
+      },
+      "log_sha256": "565ab19603e678ea5b99e3aee7a330f33e243907e8fc04b757b26d04ca25aec4"
+    },
+    "before5": {
+      "budget_s": 28.8,
+      "mean_ms": 24.135916666666667,
+      "capacity": 4.143202903004167,
+      "over_budget": 1174,
+      "percentiles_ms": {
+        "50": 21.851,
+        "95": 37.741,
+        "99": 55.235
+      },
+      "peak_elapsed": 79260.0,
+      "movement_ms": 6165.691,
+      "routes_ms": 1862.339,
+      "water_selection_ms": 116.022,
+      "totals": {
+        "calls": 40154,
+        "in_bytes": 132400162,
+        "out_bytes": 119815925,
+        "records": 1807267,
+        "total_numeric_bytes": 252216087
+      },
+      "selected_minutes": [
+        {
+          "advance_ms": 212.126,
+          "cache_hits": 0,
+          "component_hits": 0,
+          "elapsed": 44160.0,
+          "paths": 219,
+          "people_ms": 3.659,
+          "profile_ms": {
+            "arrivals_and_work": 1.946,
+            "bridge_check": 0.089,
+            "clock": 0.003,
+            "combat": 0.401,
+            "deposit_retirement": 0.156,
+            "discovery": 0.198,
+            "dispatch": 1.737,
+            "frontier_and_wear": 0.049,
+            "hourly": 0.001,
+            "industry_and_poses": 0.946,
+            "movement_apply": 1.029,
+            "movement_grid": 2.205,
+            "movement_native": 1.478,
+            "needs_and_warmth": 1.692,
+            "priorities": 27.566,
+            "production": 3.379,
+            "research": 0.152,
+            "site_refresh": 0.268,
+            "skills": 1.584,
+            "vehicles": 0.983
+          },
+          "publish_ms": 6.613,
+          "search_ms": 159.642,
+          "searches": 219,
+          "water": {}
+        },
+        {
+          "advance_ms": 186.632,
+          "banks": 754,
+          "cache_hits": 13,
+          "component_hits": 755,
+          "distinct_targets": 705,
+          "elapsed": 64860.0,
+          "fetching": 997,
+          "paths": 952,
+          "people_ms": 16.099,
+          "profile_ms": {
+            "arrivals_and_work": 1.429,
+            "batch_routes": 79.592,
+            "bridge_check": 0.095,
+            "clock": 0.002,
+            "combat": 0.484,
+            "deposit_retirement": 0.14,
+            "discovery": 0.195,
+            "dispatch": 33.115,
+            "frontier_and_wear": 0.109,
+            "hourly": 0.001,
+            "industry_and_poses": 0.958,
+            "movement_apply": 3.448,
+            "movement_grid": 0.556,
+            "movement_native": 4.389,
+            "needs_and_warmth": 2.36,
+            "priorities": 2.89,
+            "production": 2.735,
+            "research": 0.134,
+            "river_reservations": 1.699,
+            "site_refresh": 0.282,
+            "skills": 0.002,
+            "vehicles": 0.383
+          },
+          "publish_ms": 21.144,
+          "search_ms": 30.48,
+          "searches": 939,
+          "stationed": 0,
+          "thirsty": 997,
+          "travelling": 708,
+          "water": {
+            "choose_cache_hits": 0,
+            "choose_path_us": 0,
+            "choose_requests": 0,
+            "choose_searches": 0,
+            "choose_us": 2680,
+            "river": 708,
+            "route_cache_hits": 0,
+            "route_path_us": 29226,
+            "route_requests": 708,
+            "route_searches": 708,
+            "route_us": 46586,
+            "routed": 708,
+            "unavailable": 292
+          }
+        },
+        {
+          "advance_ms": 304.947,
+          "cache_hits": 57,
+          "component_hits": 15756,
+          "elapsed": 79260.0,
+          "paths": 746,
+          "people_ms": 8.136,
+          "profile_ms": {
+            "arrivals_and_work": 1.262,
+            "batch_routes": 55.647,
+            "bridge_check": 0.092,
+            "clock": 0.004,
+            "combat": 0.444,
+            "deposit_retirement": 0.165,
+            "discovery": 0.321,
+            "dispatch": 60.599,
+            "frontier_and_wear": 0.064,
+            "hourly": 0.0,
+            "industry_and_poses": 0.951,
+            "movement_apply": 2.881,
+            "movement_grid": 1.191,
+            "movement_native": 5.082,
+            "needs_and_warmth": 3.279,
+            "priorities": 2.528,
+            "production": 5.06,
+            "research": 0.25,
+            "river_reservations": 0.0,
+            "site_refresh": 0.268,
+            "skills": 0.665,
+            "sleep_plan": 1.085,
+            "vehicles": 3.087
+          },
+          "publish_ms": 12.672,
+          "search_ms": 147.341,
+          "searches": 689,
+          "water": {}
+        },
+        {
+          "advance_ms": 102.536,
+          "cache_hits": 34,
+          "component_hits": 1,
+          "elapsed": 108000.0,
+          "paths": 248,
+          "people_ms": 13.225,
+          "profile_ms": {
+            "arrivals_and_work": 12.56,
+            "batch_routes": 0.0,
+            "bridge_check": 0.088,
+            "clock": 0.004,
+            "combat": 0.318,
+            "deposit_retirement": 0.145,
+            "discovery": 0.193,
+            "dispatch": 1.805,
+            "frontier_and_wear": 0.258,
+            "hourly": 2.452,
+            "industry_and_poses": 0.962,
+            "movement_apply": 0.447,
+            "movement_grid": 1.152,
+            "movement_native": 2.032,
+            "needs_and_warmth": 3.845,
+            "priorities": 0.0,
+            "production": 5.605,
+            "research": 0.173,
+            "river_reservations": 0.0,
+            "site_refresh": 0.281,
+            "skills": 0.871,
+            "sleep_plan": 0.0,
+            "vehicles": 0.761
+          },
+          "publish_ms": 18.369,
+          "search_ms": 50.169,
+          "searches": 214,
+          "water": {}
+        },
+        {
+          "advance_ms": 111.66,
+          "cache_hits": 27,
+          "component_hits": 285,
+          "elapsed": 108060.0,
+          "paths": 316,
+          "people_ms": 6.759,
+          "profile_ms": {
+            "arrivals_and_work": 1.63,
+            "batch_routes": 0.0,
+            "bridge_check": 0.09,
+            "clock": 0.004,
+            "combat": 0.412,
+            "deposit_retirement": 0.15,
+            "discovery": 0.273,
+            "dispatch": 18.71,
+            "frontier_and_wear": 0.082,
+            "hourly": 0.0,
+            "industry_and_poses": 0.974,
+            "movement_apply": 1.778,
+            "movement_grid": 1.196,
+            "movement_native": 2.933,
+            "needs_and_warmth": 2.241,
+            "priorities": 6.811,
+            "production": 5.195,
+            "research": 0.217,
+            "river_reservations": 0.0,
+            "site_refresh": 0.256,
+            "skills": 0.762,
+            "sleep_plan": 0.0,
+            "vehicles": 0.706
+          },
+          "publish_ms": 10.514,
+          "search_ms": 56.717,
+          "searches": 289,
+          "water": {
+            "candidates_us": 1411,
+            "choose_cache_hits": 0,
+            "choose_path_us": 0,
+            "choose_requests": 0,
+            "choose_searches": 0,
+            "choose_us": 8743,
+            "indexes_us": 2059,
+            "river": 210,
+            "route_cache_hits": 1,
+            "route_path_us": 55151,
+            "route_requests": 283,
+            "route_searches": 282,
+            "route_us": 59428,
+            "routed": 283,
+            "storage": 73,
+            "storage_us": 4242
+          }
+        },
+        {
+          "advance_ms": 68.682,
+          "cache_hits": 84,
+          "component_hits": 174,
+          "elapsed": 111660.0,
+          "paths": 323,
+          "people_ms": 5.412,
+          "profile_ms": {
+            "arrivals_and_work": 1.628,
+            "batch_routes": 0.0,
+            "bridge_check": 0.089,
+            "clock": 0.003,
+            "combat": 0.459,
+            "deposit_retirement": 0.153,
+            "discovery": 0.241,
+            "dispatch": 10.917,
+            "frontier_and_wear": 0.07,
+            "hourly": 0.001,
+            "industry_and_poses": 0.935,
+            "movement_apply": 2.306,
+            "movement_grid": 1.319,
+            "movement_native": 3.5,
+            "needs_and_warmth": 2.419,
+            "priorities": 18.368,
+            "production": 5.158,
+            "research": 0.186,
+            "river_reservations": 0.0,
+            "site_refresh": 0.26,
+            "skills": 0.922,
+            "sleep_plan": 0.0,
+            "vehicles": 0.425
+          },
+          "publish_ms": 9.048,
+          "search_ms": 10.267,
+          "searches": 239,
+          "water": {
+            "candidates_us": 577,
+            "choose_cache_hits": 0,
+            "choose_path_us": 0,
+            "choose_requests": 0,
+            "choose_searches": 0,
+            "choose_us": 4852,
+            "indexes_us": 1735,
+            "river": 141,
+            "route_cache_hits": 45,
+            "route_path_us": 1513,
+            "route_requests": 145,
+            "route_searches": 100,
+            "route_us": 2228,
+            "routed": 145,
+            "storage": 4,
+            "storage_us": 2064
+          }
+        },
+        {
+          "advance_ms": 163.288,
+          "cache_hits": 70,
+          "component_hits": 13688,
+          "elapsed": 113460.0,
+          "paths": 340,
+          "people_ms": 11.439,
+          "profile_ms": {
+            "arrivals_and_work": 3.21,
+            "batch_routes": 30.855,
+            "bridge_check": 0.089,
+            "clock": 0.005,
+            "combat": 0.515,
+            "deposit_retirement": 0.151,
+            "discovery": 0.226,
+            "dispatch": 49.996,
+            "frontier_and_wear": 0.074,
+            "hourly": 0.001,
+            "industry_and_poses": 0.927,
+            "movement_apply": 2.285,
+            "movement_grid": 0.703,
+            "movement_native": 3.901,
+            "needs_and_warmth": 2.951,
+            "priorities": 16.526,
+            "production": 3.128,
+            "research": 0.147,
+            "river_reservations": 0.0,
+            "site_refresh": 0.254,
+            "skills": 0.184,
+            "sleep_plan": 0.869,
+            "vehicles": 0.353
+          },
+          "publish_ms": 17.143,
+          "search_ms": 28.786,
+          "searches": 270,
+          "water": {
+            "candidates_us": 58,
+            "choose_cache_hits": 0,
+            "choose_path_us": 0,
+            "choose_requests": 0,
+            "choose_searches": 0,
+            "choose_us": 3296,
+            "indexes_us": 3059,
+            "river": 9,
+            "route_cache_hits": 6,
+            "route_path_us": 144,
+            "route_requests": 9,
+            "route_searches": 3,
+            "route_us": 203,
+            "routed": 9,
+            "storage_us": 142
+          }
+        }
+      ],
+      "host": {
+        "start": 1797807567,
+        "end": 1797807606,
+        "samples": 12,
+        "mean_idle": 91.62083333333334,
+        "min_idle": 89.97,
+        "swapouts": 0
+      },
+      "day": {
+        "boundary": {
+          "align_lanes": {
+            "calls": 466,
+            "in_bytes": 177140,
+            "inclusive_us": 1333,
+            "out_bytes": 11244
+          },
+          "arrivals": {
+            "calls": 1440,
+            "in_bytes": 4207528,
+            "inclusive_us": 9815,
+            "out_bytes": 5760000
+          },
+          "bed_routes": {
+            "calls": 9,
+            "in_bytes": 21664,
+            "inclusive_us": 158,
+            "out_bytes": 4592
+          },
+          "choose_water": {
+            "calls": 2501,
+            "in_bytes": 228364,
+            "inclusive_us": 11207,
+            "out_bytes": 25040
+          },
+          "components": {
+            "calls": 1,
+            "in_bytes": 0,
+            "inclusive_us": 670,
+            "out_bytes": 341700
+          },
+          "discard_routes": {
+            "calls": 3,
+            "in_bytes": 0,
+            "inclusive_us": 6,
+            "out_bytes": 0
+          },
+          "discovery": {
+            "calls": 1440,
+            "in_bytes": 1128960,
+            "inclusive_us": 4078,
+            "out_bytes": 0
+          },
+          "dispatch": {
+            "calls": 1440,
+            "in_bytes": 3084416,
+            "inclusive_us": 10919,
+            "out_bytes": 5760000
+          },
+          "drive": {
+            "calls": 1728,
+            "in_bytes": 98496,
+            "inclusive_us": 4188,
+            "out_bytes": 59904
+          },
+          "eligibility": {
+            "calls": 11520,
+            "in_bytes": 1244160,
+            "inclusive_us": 17983,
+            "out_bytes": 46080
+          },
+          "exit_clear": {
+            "calls": 289,
+            "in_bytes": 3468,
+            "inclusive_us": 161,
+            "out_bytes": 289
+          },
+          "exit_vehicles": {
+            "calls": 1,
+            "in_bytes": 2760,
+            "inclusive_us": 5,
+            "out_bytes": 1
+          },
+          "index_water": {
+            "calls": 38,
+            "in_bytes": 1911096,
+            "inclusive_us": 653,
+            "out_bytes": 38
+          },
+          "job_claims": {
+            "calls": 78,
+            "in_bytes": 1085256,
+            "inclusive_us": 1647,
+            "out_bytes": 542904
+          },
+          "movement": {
+            "calls": 1440,
+            "in_bytes": 18893108,
+            "inclusive_us": 2090657,
+            "out_bytes": 40457868
+          },
+          "occupancy": {
+            "calls": 57,
+            "in_bytes": 881640,
+            "inclusive_us": 3675,
+            "out_bytes": 695988
+          },
+          "practice": {
+            "calls": 1353,
+            "in_bytes": 7308920,
+            "inclusive_us": 80737,
+            "out_bytes": 1461784
+          },
+          "priorities": {
+            "calls": 96,
+            "in_bytes": 376624,
+            "inclusive_us": 547,
+            "out_bytes": 384000
+          },
+          "produce": {
+            "calls": 1440,
+            "in_bytes": 4483800,
+            "inclusive_us": 44034,
+            "out_bytes": 13724632
+          },
+          "publish_buildings": {
+            "calls": 483,
+            "in_bytes": 0,
+            "inclusive_us": 4614,
+            "out_bytes": 0,
+            "records": 2065
+          },
+          "publish_people": {
+            "calls": 847,
+            "in_bytes": 33072,
+            "inclusive_us": 46059,
+            "out_bytes": 0,
+            "records": 8268
+          },
+          "publish_staff": {
+            "calls": 736,
+            "in_bytes": 159136,
+            "inclusive_us": 3280,
+            "out_bytes": 39768
+          },
+          "publish_view": {
+            "calls": 1439,
+            "in_bytes": 61441784,
+            "inclusive_us": 66802,
+            "out_bytes": 0,
+            "records": 733481
+          },
+          "publish_work": {
+            "calls": 1440,
+            "in_bytes": 8513384,
+            "inclusive_us": 438219,
+            "out_bytes": 0,
+            "records": 1063453
+          },
+          "register_recipe": {
+            "calls": 4,
+            "in_bytes": 656,
+            "inclusive_us": 13,
+            "out_bytes": 16
+          },
+          "reserve_banks": {
+            "calls": 1,
+            "in_bytes": 28064,
+            "inclusive_us": 373,
+            "out_bytes": 4000
+          },
+          "route": {
+            "calls": 8303,
+            "in_bytes": 66424,
+            "inclusive_us": 1070127,
+            "out_bytes": 2784464
+          },
+          "routes": {
+            "calls": 3,
+            "in_bytes": 10044,
+            "inclusive_us": 165836,
+            "out_bytes": 5012
+          },
+          "sleep_requests": {
+            "calls": 93,
+            "in_bytes": 372837,
+            "inclusive_us": 386,
+            "out_bytes": 90600
+          },
+          "terrain": {
+            "calls": 1,
+            "in_bytes": 431961,
+            "inclusive_us": 16111,
+            "out_bytes": 1
+          },
+          "vitals": {
+            "calls": 1440,
+            "in_bytes": 14861016,
+            "inclusive_us": 9190,
+            "out_bytes": 47232000
+          },
+          "wellbeing": {
+            "calls": 24,
+            "in_bytes": 1344384,
+            "inclusive_us": 130,
+            "out_bytes": 384000
+          }
+        },
+        "cache_hits": 27361,
+        "capture_us": {
+          "buildings": 1660287,
+          "frontier_and_research": 378465,
+          "indexes_and_fields": 41506,
+          "people": 3521879,
+          "world": 1257446
+        },
+        "component_hits": 51374,
+        "detour_hits": 25705,
+        "hours": 24,
+        "ms": 34755.72,
+        "native_searches": 8289,
+        "native_steps": 1440,
+        "paths": 35650,
+        "peak_ms": 304.947,
+        "pending": 0.0,
+        "people_ms": 3520.325,
+        "profile_ms": {
+          "arrivals_and_work": 2498.705,
+          "batch_routes": 166.114,
+          "bridge_check": 132.962,
+          "clock": 3.758,
+          "combat": 540.001,
+          "deposit_retirement": 192.953,
+          "discovery": 295.264,
+          "dispatch": 3116.281,
+          "frontier_and_wear": 91.612,
+          "hourly": 55.952,
+          "industry_and_poses": 1345.229,
+          "movement_apply": 1259.749,
+          "movement_grid": 1734.232,
+          "movement_native": 3171.71,
+          "needs_and_warmth": 2667.37,
+          "priorities": 873.103,
+          "production": 4590.22,
+          "research": 208.174,
+          "river_reservations": 1.699,
+          "site_refresh": 386.972,
+          "skills": 1101.672,
+          "sleep_plan": 13.374,
+          "vehicles": 1070.246
+        },
+        "publish_ms": 7517.394,
+        "publishes": 1440,
+        "reused_people": 529445,
+        "sampled_people": 910555,
+        "search_ms": 1696.225,
+        "searches": 8289,
+        "speed": 5,
+        "valid": true
+      },
+      "log_sha256": "2bcadbdf41915b118878eeea9b89296eb69c6f70469602f2179d407842f9eed4"
+    },
+    "after1": {
+      "budget_s": 144.0,
+      "mean_ms": 23.984030555555556,
+      "capacity": 4.16944098567438,
+      "over_budget": 6,
+      "percentiles_ms": {
+        "50": 21.578,
+        "95": 37.675,
+        "99": 56.227
+      },
+      "peak_elapsed": 79260.0,
+      "movement_ms": 6226.412,
+      "routes_ms": 1844.0339999999999,
+      "water_selection_ms": 116.627,
+      "totals": {
+        "calls": 36110,
+        "in_bytes": 86068814,
+        "out_bytes": 115851437,
+        "records": 1163540,
+        "total_numeric_bytes": 201920251
+      },
+      "selected_minutes": [
+        {
+          "advance_ms": 211.653,
+          "cache_hits": 0,
+          "component_hits": 0,
+          "elapsed": 44160.0,
+          "paths": 219,
+          "people_ms": 3.444,
+          "profile_ms": {
+            "arrivals_and_work": 1.97,
+            "bridge_check": 0.087,
+            "clock": 0.003,
+            "combat": 0.412,
+            "deposit_retirement": 0.091,
+            "discovery": 0.17,
+            "dispatch": 1.806,
+            "frontier_and_wear": 0.052,
+            "hourly": 0.001,
+            "industry_and_poses": 0.919,
+            "movement_apply": 1.04,
+            "movement_grid": 2.081,
+            "movement_native": 1.459,
+            "needs_and_warmth": 1.758,
+            "priorities": 27.514,
+            "production": 3.315,
+            "research": 0.106,
+            "site_refresh": 0.26,
+            "skills": 1.605,
+            "vehicles": 1.009
+          },
+          "publish_ms": 6.191,
+          "search_ms": 159.798,
+          "searches": 219,
+          "water": {}
+        },
+        {
+          "advance_ms": 187.327,
+          "banks": 754,
+          "cache_hits": 13,
+          "component_hits": 755,
+          "distinct_targets": 705,
+          "elapsed": 64860.0,
+          "fetching": 997,
+          "paths": 952,
+          "people_ms": 15.277,
+          "profile_ms": {
+            "arrivals_and_work": 1.47,
+            "batch_routes": 80.12,
+            "bridge_check": 0.091,
+            "clock": 0.002,
+            "combat": 0.476,
+            "deposit_retirement": 0.116,
+            "discovery": 0.221,
+            "dispatch": 33.602,
+            "frontier_and_wear": 0.12,
+            "hourly": 0.001,
+            "industry_and_poses": 0.922,
+            "movement_apply": 3.468,
+            "movement_grid": 0.571,
+            "movement_native": 4.367,
+            "needs_and_warmth": 2.356,
+            "priorities": 2.944,
+            "production": 2.713,
+            "research": 0.145,
+            "river_reservations": 1.734,
+            "site_refresh": 0.267,
+            "skills": 0.002,
+            "vehicles": 0.357
+          },
+          "publish_ms": 20.279,
+          "search_ms": 30.976,
+          "searches": 939,
+          "stationed": 0,
+          "thirsty": 997,
+          "travelling": 708,
+          "water": {
+            "choose_cache_hits": 0,
+            "choose_path_us": 0,
+            "choose_requests": 0,
+            "choose_searches": 0,
+            "choose_us": 2665,
+            "river": 708,
+            "route_cache_hits": 0,
+            "route_path_us": 29721,
+            "route_requests": 708,
+            "route_searches": 708,
+            "route_us": 47176,
+            "routed": 708,
+            "unavailable": 292
+          }
+        },
+        {
+          "advance_ms": 295.264,
+          "cache_hits": 57,
+          "component_hits": 15756,
+          "elapsed": 79260.0,
+          "paths": 746,
+          "people_ms": 7.803,
+          "profile_ms": {
+            "arrivals_and_work": 1.256,
+            "batch_routes": 54.195,
+            "bridge_check": 0.093,
+            "clock": 0.003,
+            "combat": 0.524,
+            "deposit_retirement": 0.146,
+            "discovery": 0.283,
+            "dispatch": 60.434,
+            "frontier_and_wear": 0.064,
+            "hourly": 0.0,
+            "industry_and_poses": 0.986,
+            "movement_apply": 2.847,
+            "movement_grid": 1.223,
+            "movement_native": 4.803,
+            "needs_and_warmth": 3.198,
+            "priorities": 2.618,
+            "production": 4.871,
+            "research": 0.221,
+            "river_reservations": 0.0,
+            "site_refresh": 0.265,
+            "skills": 0.617,
+            "sleep_plan": 1.148,
+            "vehicles": 2.907
+          },
+          "publish_ms": 12.207,
+          "search_ms": 140.347,
+          "searches": 689,
+          "water": {}
+        },
+        {
+          "advance_ms": 101.979,
+          "cache_hits": 34,
+          "component_hits": 1,
+          "elapsed": 108000.0,
+          "paths": 248,
+          "people_ms": 12.94,
+          "profile_ms": {
+            "arrivals_and_work": 12.451,
+            "batch_routes": 0.0,
+            "bridge_check": 0.103,
+            "clock": 0.003,
+            "combat": 0.327,
+            "deposit_retirement": 0.109,
+            "discovery": 0.159,
+            "dispatch": 1.816,
+            "frontier_and_wear": 0.268,
+            "hourly": 2.532,
+            "industry_and_poses": 0.931,
+            "movement_apply": 0.411,
+            "movement_grid": 1.176,
+            "movement_native": 2.035,
+            "needs_and_warmth": 3.824,
+            "priorities": 0.0,
+            "production": 5.513,
+            "research": 0.09,
+            "river_reservations": 0.0,
+            "site_refresh": 0.269,
+            "skills": 0.79,
+            "sleep_plan": 0.0,
+            "vehicles": 0.759
+          },
+          "publish_ms": 18.03,
+          "search_ms": 50.376,
+          "searches": 214,
+          "water": {}
+        },
+        {
+          "advance_ms": 111.303,
+          "cache_hits": 27,
+          "component_hits": 285,
+          "elapsed": 108060.0,
+          "paths": 316,
+          "people_ms": 6.585,
+          "profile_ms": {
+            "arrivals_and_work": 1.724,
+            "batch_routes": 0.0,
+            "bridge_check": 0.093,
+            "clock": 0.003,
+            "combat": 0.417,
+            "deposit_retirement": 0.141,
+            "discovery": 0.272,
+            "dispatch": 19.07,
+            "frontier_and_wear": 0.082,
+            "hourly": 0.0,
+            "industry_and_poses": 0.87,
+            "movement_apply": 1.724,
+            "movement_grid": 1.189,
+            "movement_native": 2.958,
+            "needs_and_warmth": 2.132,
+            "priorities": 6.861,
+            "production": 5.031,
+            "research": 0.206,
+            "river_reservations": 0.0,
+            "site_refresh": 0.263,
+            "skills": 0.739,
+            "sleep_plan": 0.0,
+            "vehicles": 0.734
+          },
+          "publish_ms": 10.099,
+          "search_ms": 56.688,
+          "searches": 289,
+          "water": {
+            "candidates_us": 1442,
+            "choose_cache_hits": 0,
+            "choose_path_us": 0,
+            "choose_requests": 0,
+            "choose_searches": 0,
+            "choose_us": 8860,
+            "indexes_us": 2144,
+            "river": 210,
+            "route_cache_hits": 1,
+            "route_path_us": 55070,
+            "route_requests": 283,
+            "route_searches": 282,
+            "route_us": 59307,
+            "routed": 283,
+            "storage": 73,
+            "storage_us": 4301
+          }
+        },
+        {
+          "advance_ms": 72.564,
+          "cache_hits": 84,
+          "component_hits": 174,
+          "elapsed": 111660.0,
+          "paths": 323,
+          "people_ms": 5.673,
+          "profile_ms": {
+            "arrivals_and_work": 1.737,
+            "batch_routes": 0.0,
+            "bridge_check": 0.09,
+            "clock": 0.003,
+            "combat": 0.439,
+            "deposit_retirement": 0.142,
+            "discovery": 0.294,
+            "dispatch": 11.404,
+            "frontier_and_wear": 0.086,
+            "hourly": 0.0,
+            "industry_and_poses": 0.925,
+            "movement_apply": 2.403,
+            "movement_grid": 1.606,
+            "movement_native": 3.775,
+            "needs_and_warmth": 2.434,
+            "priorities": 19.96,
+            "production": 5.124,
+            "research": 0.223,
+            "river_reservations": 0.0,
+            "site_refresh": 0.258,
+            "skills": 0.985,
+            "sleep_plan": 0.0,
+            "vehicles": 0.489
+          },
+          "publish_ms": 9.539,
+          "search_ms": 10.64,
+          "searches": 239,
+          "water": {
+            "candidates_us": 572,
+            "choose_cache_hits": 0,
+            "choose_path_us": 0,
+            "choose_requests": 0,
+            "choose_searches": 0,
+            "choose_us": 4994,
+            "indexes_us": 1824,
+            "river": 141,
+            "route_cache_hits": 45,
+            "route_path_us": 1490,
+            "route_requests": 145,
+            "route_searches": 100,
+            "route_us": 2224,
+            "routed": 145,
+            "storage": 4,
+            "storage_us": 2122
+          }
+        },
+        {
+          "advance_ms": 163.247,
+          "cache_hits": 70,
+          "component_hits": 13688,
+          "elapsed": 113460.0,
+          "paths": 340,
+          "people_ms": 11.293,
+          "profile_ms": {
+            "arrivals_and_work": 3.124,
+            "batch_routes": 31.344,
+            "bridge_check": 0.091,
+            "clock": 0.004,
+            "combat": 0.476,
+            "deposit_retirement": 0.143,
+            "discovery": 0.281,
+            "dispatch": 50.785,
+            "frontier_and_wear": 0.066,
+            "hourly": 0.0,
+            "industry_and_poses": 0.896,
+            "movement_apply": 2.325,
+            "movement_grid": 0.613,
+            "movement_native": 3.719,
+            "needs_and_warmth": 2.822,
+            "priorities": 16.399,
+            "production": 3.135,
+            "research": 0.191,
+            "river_reservations": 0.0,
+            "site_refresh": 0.263,
+            "skills": 0.178,
+            "sleep_plan": 0.843,
+            "vehicles": 0.328
+          },
+          "publish_ms": 16.909,
+          "search_ms": 28.304,
+          "searches": 270,
+          "water": {
+            "candidates_us": 69,
+            "choose_cache_hits": 0,
+            "choose_path_us": 0,
+            "choose_requests": 0,
+            "choose_searches": 0,
+            "choose_us": 3298,
+            "indexes_us": 3038,
+            "river": 9,
+            "route_cache_hits": 6,
+            "route_path_us": 143,
+            "route_requests": 9,
+            "route_searches": 3,
+            "route_us": 204,
+            "routed": 9,
+            "storage_us": 150
+          }
+        }
+      ],
+      "host": {
+        "start": 1797807490,
+        "end": 1797807528,
+        "samples": 13,
+        "mean_idle": 91.73153846153846,
+        "min_idle": 91.29,
+        "swapouts": 0
+      },
+      "day": {
+        "boundary": {
+          "align_lanes": {
+            "calls": 466,
+            "in_bytes": 177140,
+            "inclusive_us": 1394,
+            "out_bytes": 11244
+          },
+          "arrivals": {
+            "calls": 1440,
+            "in_bytes": 4207528,
+            "inclusive_us": 9665,
+            "out_bytes": 5760000
+          },
+          "bed_routes": {
+            "calls": 9,
+            "in_bytes": 21664,
+            "inclusive_us": 160,
+            "out_bytes": 4592
+          },
+          "choose_water": {
+            "calls": 2501,
+            "in_bytes": 228364,
+            "inclusive_us": 11186,
+            "out_bytes": 25040
+          },
+          "components": {
+            "calls": 1,
+            "in_bytes": 0,
+            "inclusive_us": 717,
+            "out_bytes": 341700
+          },
+          "crew_changes": {
+            "calls": 556,
+            "in_bytes": 60492,
+            "inclusive_us": 2464,
+            "out_bytes": 58168
+          },
+          "discard_routes": {
+            "calls": 3,
+            "in_bytes": 0,
+            "inclusive_us": 5,
+            "out_bytes": 0
+          },
+          "discovery": {
+            "calls": 1440,
+            "in_bytes": 1128960,
+            "inclusive_us": 3995,
+            "out_bytes": 0
+          },
+          "dispatch": {
+            "calls": 1440,
+            "in_bytes": 3084416,
+            "inclusive_us": 10784,
+            "out_bytes": 5760000
+          },
+          "drive": {
+            "calls": 8640,
+            "in_bytes": 492480,
+            "inclusive_us": 8066,
+            "out_bytes": 115200
+          },
+          "eligibility": {
+            "calls": 8,
+            "in_bytes": 864,
+            "inclusive_us": 21,
+            "out_bytes": 32
+          },
+          "exit_clear": {
+            "calls": 289,
+            "in_bytes": 3468,
+            "inclusive_us": 146,
+            "out_bytes": 289
+          },
+          "exit_vehicles": {
+            "calls": 1,
+            "in_bytes": 2760,
+            "inclusive_us": 4,
+            "out_bytes": 1
+          },
+          "index_water": {
+            "calls": 38,
+            "in_bytes": 1911096,
+            "inclusive_us": 629,
+            "out_bytes": 38
+          },
+          "job_claims": {
+            "calls": 78,
+            "in_bytes": 1085256,
+            "inclusive_us": 1670,
+            "out_bytes": 542904
+          },
+          "movement": {
+            "calls": 1440,
+            "in_bytes": 18893108,
+            "inclusive_us": 2077160,
+            "out_bytes": 40457868
+          },
+          "occupancy": {
+            "calls": 57,
+            "in_bytes": 881640,
+            "inclusive_us": 3730,
+            "out_bytes": 695988
+          },
+          "practice": {
+            "calls": 1353,
+            "in_bytes": 7308920,
+            "inclusive_us": 79776,
+            "out_bytes": 1461784
+          },
+          "priorities": {
+            "calls": 96,
+            "in_bytes": 376624,
+            "inclusive_us": 542,
+            "out_bytes": 384000
+          },
+          "produce": {
+            "calls": 1440,
+            "in_bytes": 892056,
+            "inclusive_us": 41822,
+            "out_bytes": 9692728
+          },
+          "publish_buildings": {
+            "calls": 483,
+            "in_bytes": 0,
+            "inclusive_us": 4527,
+            "out_bytes": 0,
+            "records": 2065
+          },
+          "publish_people": {
+            "calls": 847,
+            "in_bytes": 33072,
+            "inclusive_us": 45451,
+            "out_bytes": 0,
+            "records": 8268
+          },
+          "publish_staff": {
+            "calls": 736,
+            "in_bytes": 159136,
+            "inclusive_us": 3112,
+            "out_bytes": 39768
+          },
+          "publish_view": {
+            "calls": 1439,
+            "in_bytes": 19491000,
+            "inclusive_us": 50968,
+            "out_bytes": 0,
+            "records": 89754
+          },
+          "publish_work": {
+            "calls": 1440,
+            "in_bytes": 8513384,
+            "inclusive_us": 434325,
+            "out_bytes": 0,
+            "records": 1063453
+          },
+          "register_recipe": {
+            "calls": 4,
+            "in_bytes": 656,
+            "inclusive_us": 8,
+            "out_bytes": 16
+          },
+          "reserve_banks": {
+            "calls": 1,
+            "in_bytes": 28064,
+            "inclusive_us": 370,
+            "out_bytes": 4000
+          },
+          "route": {
+            "calls": 8303,
+            "in_bytes": 66424,
+            "inclusive_us": 1062973,
+            "out_bytes": 2784464
+          },
+          "routes": {
+            "calls": 3,
+            "in_bytes": 10044,
+            "inclusive_us": 165407,
+            "out_bytes": 5012
+          },
+          "sleep_requests": {
+            "calls": 93,
+            "in_bytes": 372837,
+            "inclusive_us": 432,
+            "out_bytes": 90600
+          },
+          "terrain": {
+            "calls": 1,
+            "in_bytes": 431961,
+            "inclusive_us": 15108,
+            "out_bytes": 1
+          },
+          "vitals": {
+            "calls": 1440,
+            "in_bytes": 14861016,
+            "inclusive_us": 8881,
+            "out_bytes": 47232000
+          },
+          "wellbeing": {
+            "calls": 24,
+            "in_bytes": 1344384,
+            "inclusive_us": 144,
+            "out_bytes": 384000
+          }
+        },
+        "cache_hits": 27361,
+        "capture_us": {
+          "buildings": 1572387,
+          "frontier_and_research": 387332,
+          "indexes_and_fields": 42387,
+          "people": 3393366,
+          "world": 1253916
+        },
+        "component_hits": 51374,
+        "detour_hits": 25705,
+        "hours": 24,
+        "ms": 34537.004,
+        "native_searches": 8289,
+        "native_steps": 1440,
+        "paths": 35650,
+        "peak_ms": 295.264,
+        "pending": 0.0,
+        "people_ms": 3391.903,
+        "profile_ms": {
+          "arrivals_and_work": 2503.143,
+          "batch_routes": 165.686,
+          "bridge_check": 134.156,
+          "clock": 3.819,
+          "combat": 557.19,
+          "deposit_retirement": 180.19,
+          "discovery": 304.941,
+          "dispatch": 3160.675,
+          "frontier_and_wear": 94.498,
+          "hourly": 57.588,
+          "industry_and_poses": 1336.686,
+          "movement_apply": 1282.743,
+          "movement_grid": 1749.279,
+          "movement_native": 3194.39,
+          "needs_and_warmth": 2678.829,
+          "priorities": 885.313,
+          "production": 4449.415,
+          "research": 215.937,
+          "river_reservations": 1.734,
+          "site_refresh": 385.243,
+          "skills": 1098.488,
+          "sleep_plan": 13.542,
+          "vehicles": 1071.615
+        },
+        "publish_ms": 7292.099,
+        "publishes": 1440,
+        "reused_people": 529445,
+        "sampled_people": 910555,
+        "search_ms": 1678.348,
+        "searches": 8289,
+        "speed": 1,
+        "valid": true
+      },
+      "log_sha256": "5ad285572e9a15cccd7947a679305e78a7999a30116f530231e88038dbf03175"
+    },
+    "after5": {
+      "budget_s": 28.8,
+      "mean_ms": 23.553749305555552,
+      "capacity": 4.245608573935756,
+      "over_budget": 1076,
+      "percentiles_ms": {
+        "50": 21.012,
+        "95": 37.325,
+        "99": 55.216
+      },
+      "peak_elapsed": 79260.0,
+      "movement_ms": 6121.2119999999995,
+      "routes_ms": 1823.7389999999998,
+      "water_selection_ms": 115.453,
+      "totals": {
+        "calls": 29198,
+        "in_bytes": 85674830,
+        "out_bytes": 115796141,
+        "records": 1163540,
+        "total_numeric_bytes": 201470971
+      },
+      "selected_minutes": [
+        {
+          "advance_ms": 211.792,
+          "cache_hits": 0,
+          "component_hits": 0,
+          "elapsed": 44160.0,
+          "paths": 219,
+          "people_ms": 3.481,
+          "profile_ms": {
+            "arrivals_and_work": 1.995,
+            "bridge_check": 0.092,
+            "clock": 0.003,
+            "combat": 0.416,
+            "deposit_retirement": 0.096,
+            "discovery": 0.151,
+            "dispatch": 1.736,
+            "frontier_and_wear": 0.05,
+            "hourly": 0.001,
+            "industry_and_poses": 0.915,
+            "movement_apply": 1.053,
+            "movement_grid": 2.121,
+            "movement_native": 1.486,
+            "needs_and_warmth": 1.749,
+            "priorities": 27.618,
+            "production": 3.244,
+            "research": 0.076,
+            "site_refresh": 0.258,
+            "skills": 1.725,
+            "vehicles": 1.042
+          },
+          "publish_ms": 6.518,
+          "search_ms": 159.44,
+          "searches": 219,
+          "water": {}
+        },
+        {
+          "advance_ms": 184.983,
+          "banks": 754,
+          "cache_hits": 13,
+          "component_hits": 755,
+          "distinct_targets": 705,
+          "elapsed": 64860.0,
+          "fetching": 997,
+          "paths": 952,
+          "people_ms": 15.609,
+          "profile_ms": {
+            "arrivals_and_work": 1.492,
+            "batch_routes": 76.904,
+            "bridge_check": 0.091,
+            "clock": 0.003,
+            "combat": 0.502,
+            "deposit_retirement": 0.192,
+            "discovery": 0.294,
+            "dispatch": 33.406,
+            "frontier_and_wear": 0.127,
+            "hourly": 0.001,
+            "industry_and_poses": 0.942,
+            "movement_apply": 3.481,
+            "movement_grid": 0.615,
+            "movement_native": 4.645,
+            "needs_and_warmth": 2.438,
+            "priorities": 2.985,
+            "production": 2.706,
+            "research": 0.2,
+            "river_reservations": 1.709,
+            "site_refresh": 0.264,
+            "skills": 0.001,
+            "vehicles": 0.414
+          },
+          "publish_ms": 20.715,
+          "search_ms": 30.847,
+          "searches": 939,
+          "stationed": 0,
+          "thirsty": 997,
+          "travelling": 708,
+          "water": {
+            "choose_cache_hits": 0,
+            "choose_path_us": 0,
+            "choose_requests": 0,
+            "choose_searches": 0,
+            "choose_us": 2691,
+            "river": 708,
+            "route_cache_hits": 0,
+            "route_path_us": 29605,
+            "route_requests": 708,
+            "route_searches": 708,
+            "route_us": 46944,
+            "routed": 708,
+            "unavailable": 292
+          }
+        },
+        {
+          "advance_ms": 285.401,
+          "cache_hits": 57,
+          "component_hits": 15756,
+          "elapsed": 79260.0,
+          "paths": 746,
+          "people_ms": 7.926,
+          "profile_ms": {
+            "arrivals_and_work": 1.256,
+            "batch_routes": 45.574,
+            "bridge_check": 0.091,
+            "clock": 0.004,
+            "combat": 0.471,
+            "deposit_retirement": 0.161,
+            "discovery": 0.235,
+            "dispatch": 59.597,
+            "frontier_and_wear": 0.061,
+            "hourly": 0.001,
+            "industry_and_poses": 0.923,
+            "movement_apply": 2.854,
+            "movement_grid": 1.166,
+            "movement_native": 4.771,
+            "needs_and_warmth": 3.163,
+            "priorities": 2.543,
+            "production": 4.787,
+            "research": 0.18,
+            "river_reservations": 0.0,
+            "site_refresh": 0.265,
+            "skills": 0.613,
+            "sleep_plan": 1.098,
+            "vehicles": 2.828
+          },
+          "publish_ms": 12.421,
+          "search_ms": 140.33,
+          "searches": 689,
+          "water": {}
+        },
+        {
+          "advance_ms": 103.083,
+          "cache_hits": 34,
+          "component_hits": 1,
+          "elapsed": 108000.0,
+          "paths": 248,
+          "people_ms": 12.827,
+          "profile_ms": {
+            "arrivals_and_work": 12.448,
+            "batch_routes": 0.0,
+            "bridge_check": 0.097,
+            "clock": 0.003,
+            "combat": 0.323,
+            "deposit_retirement": 0.107,
+            "discovery": 0.162,
+            "dispatch": 1.831,
+            "frontier_and_wear": 0.275,
+            "hourly": 2.515,
+            "industry_and_poses": 0.946,
+            "movement_apply": 0.425,
+            "movement_grid": 1.188,
+            "movement_native": 2.043,
+            "needs_and_warmth": 3.804,
+            "priorities": 0.0,
+            "production": 5.431,
+            "research": 0.091,
+            "river_reservations": 0.0,
+            "site_refresh": 0.272,
+            "skills": 0.863,
+            "sleep_plan": 0.0,
+            "vehicles": 0.77
+          },
+          "publish_ms": 17.912,
+          "search_ms": 51.562,
+          "searches": 214,
+          "water": {}
+        },
+        {
+          "advance_ms": 111.34,
+          "cache_hits": 27,
+          "component_hits": 285,
+          "elapsed": 108060.0,
+          "paths": 316,
+          "people_ms": 6.648,
+          "profile_ms": {
+            "arrivals_and_work": 1.682,
+            "batch_routes": 0.0,
+            "bridge_check": 0.097,
+            "clock": 0.004,
+            "combat": 0.424,
+            "deposit_retirement": 0.154,
+            "discovery": 0.289,
+            "dispatch": 18.778,
+            "frontier_and_wear": 0.086,
+            "hourly": 0.0,
+            "industry_and_poses": 0.932,
+            "movement_apply": 1.664,
+            "movement_grid": 1.191,
+            "movement_native": 2.941,
+            "needs_and_warmth": 2.244,
+            "priorities": 6.822,
+            "production": 5.052,
+            "research": 0.208,
+            "river_reservations": 0.0,
+            "site_refresh": 0.262,
+            "skills": 0.802,
+            "sleep_plan": 0.0,
+            "vehicles": 0.757
+          },
+          "publish_ms": 10.21,
+          "search_ms": 56.733,
+          "searches": 289,
+          "water": {
+            "candidates_us": 1463,
+            "choose_cache_hits": 0,
+            "choose_path_us": 0,
+            "choose_requests": 0,
+            "choose_searches": 0,
+            "choose_us": 8763,
+            "indexes_us": 2055,
+            "river": 210,
+            "route_cache_hits": 1,
+            "route_path_us": 55155,
+            "route_requests": 283,
+            "route_searches": 282,
+            "route_us": 59356,
+            "routed": 283,
+            "storage": 73,
+            "storage_us": 4233
+          }
+        },
+        {
+          "advance_ms": 70.877,
+          "cache_hits": 84,
+          "component_hits": 174,
+          "elapsed": 111660.0,
+          "paths": 323,
+          "people_ms": 5.638,
+          "profile_ms": {
+            "arrivals_and_work": 1.809,
+            "batch_routes": 0.0,
+            "bridge_check": 0.091,
+            "clock": 0.004,
+            "combat": 0.484,
+            "deposit_retirement": 0.163,
+            "discovery": 0.298,
+            "dispatch": 11.126,
+            "frontier_and_wear": 0.076,
+            "hourly": 0.001,
+            "industry_and_poses": 0.958,
+            "movement_apply": 2.355,
+            "movement_grid": 1.38,
+            "movement_native": 3.539,
+            "needs_and_warmth": 2.407,
+            "priorities": 18.793,
+            "production": 5.33,
+            "research": 0.224,
+            "river_reservations": 0.0,
+            "site_refresh": 0.256,
+            "skills": 1.03,
+            "sleep_plan": 0.0,
+            "vehicles": 0.561
+          },
+          "publish_ms": 9.585,
+          "search_ms": 10.397,
+          "searches": 239,
+          "water": {
+            "candidates_us": 579,
+            "choose_cache_hits": 0,
+            "choose_path_us": 0,
+            "choose_requests": 0,
+            "choose_searches": 0,
+            "choose_us": 4849,
+            "indexes_us": 1754,
+            "river": 141,
+            "route_cache_hits": 45,
+            "route_path_us": 1478,
+            "route_requests": 145,
+            "route_searches": 100,
+            "route_us": 2192,
+            "routed": 145,
+            "storage": 4,
+            "storage_us": 2047
+          }
+        },
+        {
+          "advance_ms": 159.335,
+          "cache_hits": 70,
+          "component_hits": 13688,
+          "elapsed": 113460.0,
+          "paths": 340,
+          "people_ms": 11.464,
+          "profile_ms": {
+            "arrivals_and_work": 3.124,
+            "batch_routes": 29.089,
+            "bridge_check": 0.092,
+            "clock": 0.003,
+            "combat": 0.449,
+            "deposit_retirement": 0.16,
+            "discovery": 0.165,
+            "dispatch": 49.449,
+            "frontier_and_wear": 0.065,
+            "hourly": 0.0,
+            "industry_and_poses": 0.969,
+            "movement_apply": 2.251,
+            "movement_grid": 0.738,
+            "movement_native": 3.822,
+            "needs_and_warmth": 2.736,
+            "priorities": 16.424,
+            "production": 3.126,
+            "research": 0.083,
+            "river_reservations": 0.0,
+            "site_refresh": 0.258,
+            "skills": 0.208,
+            "sleep_plan": 0.864,
+            "vehicles": 0.338
+          },
+          "publish_ms": 17.082,
+          "search_ms": 27.832,
+          "searches": 270,
+          "water": {
+            "candidates_us": 65,
+            "choose_cache_hits": 0,
+            "choose_path_us": 0,
+            "choose_requests": 0,
+            "choose_searches": 0,
+            "choose_us": 3257,
+            "indexes_us": 3012,
+            "river": 9,
+            "route_cache_hits": 6,
+            "route_path_us": 128,
+            "route_requests": 9,
+            "route_searches": 3,
+            "route_us": 189,
+            "routed": 9,
+            "storage_us": 143
+          }
+        }
+      ],
+      "host": {
+        "start": 1797807528,
+        "end": 1797807567,
+        "samples": 13,
+        "mean_idle": 92.30769230769229,
+        "min_idle": 91.15,
+        "swapouts": 0
+      },
+      "day": {
+        "boundary": {
+          "align_lanes": {
+            "calls": 466,
+            "in_bytes": 177140,
+            "inclusive_us": 1257,
+            "out_bytes": 11244
+          },
+          "arrivals": {
+            "calls": 1440,
+            "in_bytes": 4207528,
+            "inclusive_us": 9040,
+            "out_bytes": 5760000
+          },
+          "bed_routes": {
+            "calls": 9,
+            "in_bytes": 21664,
+            "inclusive_us": 166,
+            "out_bytes": 4592
+          },
+          "choose_water": {
+            "calls": 2501,
+            "in_bytes": 228364,
+            "inclusive_us": 11248,
+            "out_bytes": 25040
+          },
+          "components": {
+            "calls": 1,
+            "in_bytes": 0,
+            "inclusive_us": 706,
+            "out_bytes": 341700
+          },
+          "crew_changes": {
+            "calls": 556,
+            "in_bytes": 60492,
+            "inclusive_us": 2451,
+            "out_bytes": 58168
+          },
+          "discard_routes": {
+            "calls": 3,
+            "in_bytes": 0,
+            "inclusive_us": 6,
+            "out_bytes": 0
+          },
+          "discovery": {
+            "calls": 1440,
+            "in_bytes": 1128960,
+            "inclusive_us": 3770,
+            "out_bytes": 0
+          },
+          "dispatch": {
+            "calls": 1440,
+            "in_bytes": 3084416,
+            "inclusive_us": 10386,
+            "out_bytes": 5760000
+          },
+          "drive": {
+            "calls": 1728,
+            "in_bytes": 98496,
+            "inclusive_us": 4034,
+            "out_bytes": 59904
+          },
+          "eligibility": {
+            "calls": 8,
+            "in_bytes": 864,
+            "inclusive_us": 20,
+            "out_bytes": 32
+          },
+          "exit_clear": {
+            "calls": 289,
+            "in_bytes": 3468,
+            "inclusive_us": 137,
+            "out_bytes": 289
+          },
+          "exit_vehicles": {
+            "calls": 1,
+            "in_bytes": 2760,
+            "inclusive_us": 4,
+            "out_bytes": 1
+          },
+          "index_water": {
+            "calls": 38,
+            "in_bytes": 1911096,
+            "inclusive_us": 636,
+            "out_bytes": 38
+          },
+          "job_claims": {
+            "calls": 78,
+            "in_bytes": 1085256,
+            "inclusive_us": 1632,
+            "out_bytes": 542904
+          },
+          "movement": {
+            "calls": 1440,
+            "in_bytes": 18893108,
+            "inclusive_us": 2058675,
+            "out_bytes": 40457868
+          },
+          "occupancy": {
+            "calls": 57,
+            "in_bytes": 881640,
+            "inclusive_us": 3711,
+            "out_bytes": 695988
+          },
+          "practice": {
+            "calls": 1353,
+            "in_bytes": 7308920,
+            "inclusive_us": 80397,
+            "out_bytes": 1461784
+          },
+          "priorities": {
+            "calls": 96,
+            "in_bytes": 376624,
+            "inclusive_us": 517,
+            "out_bytes": 384000
+          },
+          "produce": {
+            "calls": 1440,
+            "in_bytes": 892056,
+            "inclusive_us": 38582,
+            "out_bytes": 9692728
+          },
+          "publish_buildings": {
+            "calls": 483,
+            "in_bytes": 0,
+            "inclusive_us": 4525,
+            "out_bytes": 0,
+            "records": 2065
+          },
+          "publish_people": {
+            "calls": 847,
+            "in_bytes": 33072,
+            "inclusive_us": 45612,
+            "out_bytes": 0,
+            "records": 8268
+          },
+          "publish_staff": {
+            "calls": 736,
+            "in_bytes": 159136,
+            "inclusive_us": 3039,
+            "out_bytes": 39768
+          },
+          "publish_view": {
+            "calls": 1439,
+            "in_bytes": 19491000,
+            "inclusive_us": 49598,
+            "out_bytes": 0,
+            "records": 89754
+          },
+          "publish_work": {
+            "calls": 1440,
+            "in_bytes": 8513384,
+            "inclusive_us": 424211,
+            "out_bytes": 0,
+            "records": 1063453
+          },
+          "register_recipe": {
+            "calls": 4,
+            "in_bytes": 656,
+            "inclusive_us": 9,
+            "out_bytes": 16
+          },
+          "reserve_banks": {
+            "calls": 1,
+            "in_bytes": 28064,
+            "inclusive_us": 382,
+            "out_bytes": 4000
+          },
+          "route": {
+            "calls": 8303,
+            "in_bytes": 66424,
+            "inclusive_us": 1061068,
+            "out_bytes": 2784464
+          },
+          "routes": {
+            "calls": 3,
+            "in_bytes": 10044,
+            "inclusive_us": 151320,
+            "out_bytes": 5012
+          },
+          "sleep_requests": {
+            "calls": 93,
+            "in_bytes": 372837,
+            "inclusive_us": 380,
+            "out_bytes": 90600
+          },
+          "terrain": {
+            "calls": 1,
+            "in_bytes": 431961,
+            "inclusive_us": 15118,
+            "out_bytes": 1
+          },
+          "vitals": {
+            "calls": 1440,
+            "in_bytes": 14861016,
+            "inclusive_us": 8527,
+            "out_bytes": 47232000
+          },
+          "wellbeing": {
+            "calls": 24,
+            "in_bytes": 1344384,
+            "inclusive_us": 140,
+            "out_bytes": 384000
+          }
+        },
+        "cache_hits": 27361,
+        "capture_us": {
+          "buildings": 1548413,
+          "frontier_and_research": 368711,
+          "indexes_and_fields": 40616,
+          "people": 3346460,
+          "world": 1239611
+        },
+        "component_hits": 51374,
+        "detour_hits": 25705,
+        "hours": 24,
+        "ms": 33917.399,
+        "native_searches": 8289,
+        "native_steps": 1440,
+        "paths": 35650,
+        "peak_ms": 285.401,
+        "pending": 0.0,
+        "people_ms": 3345.075,
+        "profile_ms": {
+          "arrivals_and_work": 2475.071,
+          "batch_routes": 151.59,
+          "bridge_check": 134.578,
+          "clock": 3.742,
+          "combat": 524.634,
+          "deposit_retirement": 182.78,
+          "discovery": 285.71,
+          "dispatch": 3071.159,
+          "frontier_and_wear": 91.144,
+          "hourly": 56.254,
+          "industry_and_poses": 1334.497,
+          "movement_apply": 1270.922,
+          "movement_grid": 1708.162,
+          "movement_native": 3142.128,
+          "needs_and_warmth": 2651.532,
+          "priorities": 873.045,
+          "production": 4377.259,
+          "research": 191.266,
+          "river_reservations": 1.709,
+          "site_refresh": 384.376,
+          "skills": 1085.55,
+          "sleep_plan": 13.078,
+          "vehicles": 1051.246
+        },
+        "publish_ms": 7160.194,
+        "publishes": 1440,
+        "reused_people": 529445,
+        "sampled_people": 910555,
+        "search_ms": 1672.149,
+        "searches": 8289,
+        "speed": 5,
+        "valid": true
+      },
+      "log_sha256": "598d00729269803d82e67d7e1e35c490dbd744d0716c7bb2c8fe1022aca25128"
+    }
+  },
+  "checkpoints": [
+    {
+      "cache_hits": 15,
+      "detour_hits": 0,
+      "digest": "85c141bbdae096bfc5f75a856d2bc61f34f31f06f4a30448c531cbbd9d9f29f9",
+      "drinking": 0,
+      "elapsed": 46800.0,
+      "hour": 1,
+      "moving": 200,
+      "paths": 240,
+      "people": 1000,
+      "producing": 285,
+      "searches": 225,
+      "sleeping": 0,
+      "undiscovered": 28
+    },
+    {
+      "cache_hits": 4,
+      "detour_hits": 0,
+      "digest": "de3595b527e357cf77fde68f513abda438efdeef8f1cf3512610a8d19425d1ab",
+      "drinking": 0,
+      "elapsed": 50400.0,
+      "hour": 2,
+      "moving": 197,
+      "paths": 26,
+      "people": 1000,
+      "producing": 285,
+      "searches": 22,
+      "sleeping": 0,
+      "undiscovered": 28
+    },
+    {
+      "cache_hits": 1,
+      "detour_hits": 0,
+      "digest": "5bbd60a491c0965ed313c8e4c66d45acf480c95bc7df5aeb87a951eacd9a5791",
+      "drinking": 0,
+      "elapsed": 54000.0,
+      "hour": 3,
+      "moving": 157,
+      "paths": 10,
+      "people": 1000,
+      "producing": 285,
+      "searches": 9,
+      "sleeping": 0,
+      "undiscovered": 28
+    },
+    {
+      "cache_hits": 27,
+      "detour_hits": 0,
+      "digest": "4986b5d5d1f507d754e5fd050c206b289c3cd297f451c0377b1016fd46967ac0",
+      "drinking": 0,
+      "elapsed": 57600.0,
+      "hour": 4,
+      "moving": 122,
+      "paths": 33,
+      "people": 1000,
+      "producing": 285,
+      "searches": 6,
+      "sleeping": 0,
+      "undiscovered": 28
+    },
+    {
+      "cache_hits": 45,
+      "detour_hits": 0,
+      "digest": "933a2c3b92bd25086b926de5fb73afa75d7ca18c52713ea154ad33759ab10b3c",
+      "drinking": 0,
+      "elapsed": 61200.0,
+      "hour": 5,
+      "moving": 77,
+      "paths": 49,
+      "people": 1000,
+      "producing": 285,
+      "searches": 4,
+      "sleeping": 0,
+      "undiscovered": 28
+    },
+    {
+      "cache_hits": 71,
+      "detour_hits": 0,
+      "digest": "e405a32bd80c374fc7f85a3df54ce62ce5d9914bfb7a856b45652d9df057b6e7",
+      "drinking": 0,
+      "elapsed": 64800.0,
+      "hour": 6,
+      "moving": 21,
+      "paths": 81,
+      "people": 1000,
+      "producing": 285,
+      "searches": 10,
+      "sleeping": 0,
+      "undiscovered": 28
+    },
+    {
+      "cache_hits": 1191,
+      "detour_hits": 1190,
+      "digest": "a8f39586a61de30f0c97797f221e263cf2057f139817eca94c3f94fe3fb6ef02",
+      "drinking": 766,
+      "elapsed": 68400.0,
+      "hour": 7,
+      "moving": 626,
+      "paths": 2681,
+      "people": 1000,
+      "producing": 0,
+      "searches": 1490,
+      "sleeping": 0,
+      "undiscovered": 28
+    },
+    {
+      "cache_hits": 1258,
+      "detour_hits": 1258,
+      "digest": "f25aa61d12cc128c2b26a45d3b207fdccf442a47e5832798aeba9f2ef553f492",
+      "drinking": 487,
+      "elapsed": 72000.0,
+      "hour": 8,
+      "moving": 702,
+      "paths": 1802,
+      "people": 1000,
+      "producing": 34,
+      "searches": 544,
+      "sleeping": 0,
+      "undiscovered": 28
+    },
+    {
+      "cache_hits": 1340,
+      "detour_hits": 1340,
+      "digest": "77cf47fbe9c92595359b076f34a1bb5bb20fee56b1126ae2d95256997786c772",
+      "drinking": 262,
+      "elapsed": 75600.0,
+      "hour": 9,
+      "moving": 606,
+      "paths": 1724,
+      "people": 1000,
+      "producing": 58,
+      "searches": 384,
+      "sleeping": 0,
+      "undiscovered": 28
+    },
+    {
+      "cache_hits": 1668,
+      "detour_hits": 1632,
+      "digest": "2ffd604f49ac5bacb2d1aa78cc921a9abf4479c204b7d4cf14824f3c8043762d",
+      "drinking": 218,
+      "elapsed": 79200.0,
+      "hour": 10,
+      "moving": 479,
+      "paths": 1892,
+      "people": 1000,
+      "producing": 115,
+      "searches": 224,
+      "sleeping": 0,
+      "undiscovered": 28
+    },
+    {
+      "cache_hits": 1497,
+      "detour_hits": 1485,
+      "digest": "2946e838c2c30e29c40e282c8aca97df62648ec820064b4629820a7a1ee3b066",
+      "drinking": 189,
+      "elapsed": 82800.0,
+      "hour": 11,
+      "moving": 583,
+      "paths": 2377,
+      "people": 1000,
+      "producing": 159,
+      "searches": 880,
+      "sleeping": 69,
+      "undiscovered": 28
+    },
+    {
+      "cache_hits": 1442,
+      "detour_hits": 1442,
+      "digest": "a402637168cee7822377af9bec157c89b8875b3351eb3f62f7d5928b1f5593b6",
+      "drinking": 157,
+      "elapsed": 86400.0,
+      "hour": 12,
+      "moving": 438,
+      "paths": 1536,
+      "people": 1000,
+      "producing": 193,
+      "searches": 94,
+      "sleeping": 143,
+      "undiscovered": 28
+    },
+    {
+      "cache_hits": 1556,
+      "detour_hits": 1477,
+      "digest": "8efec09bc5f80b4e5b1049ad72dc830414b2e0baa4f56e23219b50637d8de3e0",
+      "drinking": 212,
+      "elapsed": 90000.0,
+      "hour": 13,
+      "moving": 458,
+      "paths": 2489,
+      "people": 1000,
+      "producing": 130,
+      "searches": 933,
+      "sleeping": 220,
+      "undiscovered": 28
+    },
+    {
+      "cache_hits": 1686,
+      "detour_hits": 1449,
+      "digest": "3f730f9e4841bf5b2d1f2c264cf93b6ab4cb9cc9bdcacfa6579827e7792e6ead",
+      "drinking": 164,
+      "elapsed": 93600.0,
+      "hour": 14,
+      "moving": 393,
+      "paths": 1900,
+      "people": 1000,
+      "producing": 130,
+      "searches": 214,
+      "sleeping": 273,
+      "undiscovered": 28
+    },
+    {
+      "cache_hits": 1845,
+      "detour_hits": 1443,
+      "digest": "53c511b656c9b72fa8768af38dca2d8ecab02396f7a184de0146bb3d6905bf2f",
+      "drinking": 201,
+      "elapsed": 97200.0,
+      "hour": 15,
+      "moving": 436,
+      "paths": 2136,
+      "people": 1000,
+      "producing": 88,
+      "searches": 291,
+      "sleeping": 288,
+      "undiscovered": 28
+    },
+    {
+      "cache_hits": 1650,
+      "detour_hits": 1440,
+      "digest": "b797aefe598f6fcdc0cc781d2ab2beb7609325eb0ce36c19203ba7387d3eafed",
+      "drinking": 151,
+      "elapsed": 100800.0,
+      "hour": 16,
+      "moving": 447,
+      "paths": 1886,
+      "people": 1000,
+      "producing": 78,
+      "searches": 236,
+      "sleeping": 289,
+      "undiscovered": 28
+    },
+    {
+      "cache_hits": 1516,
+      "detour_hits": 1438,
+      "digest": "93b93d8acd50bd4d01fb973fa9af7d71d7c9be4ebd5920c7f54828e6bedfc519",
+      "drinking": 126,
+      "elapsed": 104400.0,
+      "hour": 17,
+      "moving": 351,
+      "paths": 1632,
+      "people": 1000,
+      "producing": 135,
+      "searches": 116,
+      "sleeping": 289,
+      "undiscovered": 28
+    },
+    {
+      "cache_hits": 1533,
+      "detour_hits": 1440,
+      "digest": "ae43fd4f494bc6e72c827b028f11c10a5bf1d3ebb9431fd519ecf61f051c6b39",
+      "drinking": 109,
+      "elapsed": 108000.0,
+      "hour": 18,
+      "moving": 531,
+      "paths": 1864,
+      "people": 1000,
+      "producing": 144,
+      "searches": 331,
+      "sleeping": 0,
+      "undiscovered": 28
+    },
+    {
+      "cache_hits": 1524,
+      "detour_hits": 1441,
+      "digest": "c868c9e42ef71cd5a0b7df566c6d47a16e9983d30800971859cfb8061c25ef78",
+      "drinking": 193,
+      "elapsed": 111600.0,
+      "hour": 19,
+      "moving": 557,
+      "paths": 2173,
+      "people": 1000,
+      "producing": 172,
+      "searches": 649,
+      "sleeping": 0,
+      "undiscovered": 28
+    },
+    {
+      "cache_hits": 1671,
+      "detour_hits": 1463,
+      "digest": "782ea270b17f2646eb8d23e364cac34abf7e65a39ca703b77c13dddac4748088",
+      "drinking": 138,
+      "elapsed": 115200.0,
+      "hour": 20,
+      "moving": 613,
+      "paths": 2594,
+      "people": 1000,
+      "producing": 12,
+      "searches": 923,
+      "sleeping": 15,
+      "undiscovered": 28
+    },
+    {
+      "cache_hits": 1464,
+      "detour_hits": 1447,
+      "digest": "688dd7a07923ba28ccda7eec506c21a86949e85eee3bc7803284aa5728e6b2f7",
+      "drinking": 118,
+      "elapsed": 118800.0,
+      "hour": 21,
+      "moving": 366,
+      "paths": 1840,
+      "people": 1000,
+      "producing": 40,
+      "searches": 376,
+      "sleeping": 147,
+      "undiscovered": 28
+    },
+    {
+      "cache_hits": 1464,
+      "detour_hits": 1440,
+      "digest": "b3cec2065a1c39167d3bfe27bd198e0f6bfcdd45c21a9e85bffc43c355779417",
+      "drinking": 61,
+      "elapsed": 122400.0,
+      "hour": 22,
+      "moving": 218,
+      "paths": 1647,
+      "people": 1000,
+      "producing": 50,
+      "searches": 183,
+      "sleeping": 204,
+      "undiscovered": 28
+    },
+    {
+      "cache_hits": 1452,
+      "detour_hits": 1440,
+      "digest": "f794bb8bdfc0d9cc76c464bfa5739cc2a12fb50391bfcb558f2c54ea849ad886",
+      "drinking": 58,
+      "elapsed": 126000.0,
+      "hour": 23,
+      "moving": 181,
+      "paths": 1515,
+      "people": 1000,
+      "producing": 51,
+      "searches": 63,
+      "sleeping": 230,
+      "undiscovered": 28
+    },
+    {
+      "cache_hits": 1441,
+      "detour_hits": 1440,
+      "digest": "6dfee68684fa82d45a3379f709d2da22d9440c279d3b121796d1e98d4abca41e",
+      "drinking": 70,
+      "elapsed": 129600.0,
+      "hour": 24,
+      "moving": 183,
+      "paths": 1523,
+      "people": 1000,
+      "producing": 59,
+      "searches": 82,
+      "sleeping": 240,
+      "undiscovered": 28
+    }
+  ],
+  "comparisons": {
+    "1": {
+      "time_saved_percent": 1.48273360808171,
+      "time_to_save_ms": 0,
+      "delta": {
+        "align_lanes": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": 91
+        },
+        "arrivals": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -285
+        },
+        "bed_routes": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": 5
+        },
+        "choose_water": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -73
+        },
+        "components": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -12
+        },
+        "crew_changes": {
+          "calls": 556,
+          "in_bytes": 60492,
+          "out_bytes": 58168,
+          "records": 0,
+          "inclusive_us": 2464
+        },
+        "discard_routes": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -2
+        },
+        "discovery": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -207
+        },
+        "dispatch": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -403
+        },
+        "drive": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": 22
+        },
+        "eligibility": {
+          "calls": -11512,
+          "in_bytes": -1243296,
+          "out_bytes": -46048,
+          "records": 0,
+          "inclusive_us": -17944
+        },
+        "exit_clear": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -7
+        },
+        "exit_vehicles": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -1
+        },
+        "index_water": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": 3
+        },
+        "job_claims": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": 14
+        },
+        "movement": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -9284
+        },
+        "occupancy": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -2
+        },
+        "practice": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": 517
+        },
+        "priorities": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -20
+        },
+        "produce": {
+          "calls": 0,
+          "in_bytes": -3591744,
+          "out_bytes": -4031904,
+          "records": 0,
+          "inclusive_us": -3081
+        },
+        "publish_buildings": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -49
+        },
+        "publish_people": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -1074
+        },
+        "publish_staff": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -98
+        },
+        "publish_view": {
+          "calls": 0,
+          "in_bytes": -41950784,
+          "out_bytes": 0,
+          "records": -643727,
+          "inclusive_us": -18059
+        },
+        "publish_work": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": 1477
+        },
+        "register_recipe": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -1
+        },
+        "reserve_banks": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -21
+        },
+        "route": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -7752
+        },
+        "routes": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": 490
+        },
+        "sleep_requests": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": 68
+        },
+        "terrain": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -459
+        },
+        "vitals": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -211
+        },
+        "wellbeing": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": 22
+        }
+      }
+    },
+    "5": {
+      "time_saved_percent": 2.4120375005898365,
+      "time_to_save_ms": 5117.398999999998,
+      "delta": {
+        "align_lanes": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -76
+        },
+        "arrivals": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -775
+        },
+        "bed_routes": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": 8
+        },
+        "choose_water": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": 41
+        },
+        "components": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": 36
+        },
+        "crew_changes": {
+          "calls": 556,
+          "in_bytes": 60492,
+          "out_bytes": 58168,
+          "records": 0,
+          "inclusive_us": 2451
+        },
+        "discard_routes": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": 0
+        },
+        "discovery": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -308
+        },
+        "dispatch": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -533
+        },
+        "drive": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -154
+        },
+        "eligibility": {
+          "calls": -11512,
+          "in_bytes": -1243296,
+          "out_bytes": -46048,
+          "records": 0,
+          "inclusive_us": -17963
+        },
+        "exit_clear": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -24
+        },
+        "exit_vehicles": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -1
+        },
+        "index_water": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -17
+        },
+        "job_claims": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -15
+        },
+        "movement": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -31982
+        },
+        "occupancy": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": 36
+        },
+        "practice": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -340
+        },
+        "priorities": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -30
+        },
+        "produce": {
+          "calls": 0,
+          "in_bytes": -3591744,
+          "out_bytes": -4031904,
+          "records": 0,
+          "inclusive_us": -5452
+        },
+        "publish_buildings": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -89
+        },
+        "publish_people": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -447
+        },
+        "publish_staff": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -241
+        },
+        "publish_view": {
+          "calls": 0,
+          "in_bytes": -41950784,
+          "out_bytes": 0,
+          "records": -643727,
+          "inclusive_us": -17204
+        },
+        "publish_work": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -14008
+        },
+        "register_recipe": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -4
+        },
+        "reserve_banks": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": 9
+        },
+        "route": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -9059
+        },
+        "routes": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -14516
+        },
+        "sleep_requests": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -6
+        },
+        "terrain": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -993
+        },
+        "vitals": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": -663
+        },
+        "wellbeing": {
+          "calls": 0,
+          "in_bytes": 0,
+          "out_bytes": 0,
+          "records": 0,
+          "inclusive_us": 10
+        }
+      }
+    }
+  },
+  "diagnostics": {
+    "after/verify": {
+      "log_sha256": "07956b648c2d20d240045c8f55e6627852a5fde979934df451801e04da3bb4c3",
+      "hourly_hashes_checked": 24,
+      "minutes_checked": 1440,
+      "actors_checked": 1440000,
+      "buildings_checked": 748800,
+      "decision_words": 2976000,
+      "water_choices": 2501,
+      "crew_indexes": 1440
+    },
+    "before/stalls": {
+      "log_sha256": "5f065c8f7ea3f21705088a67eab2e015d76a193fd0794c11bada8bdb81d6be59",
+      "hourly_hashes_checked": 24,
+      "minutes_checked": 1440,
+      "routes_by_phase": {
+        "arrivals_and_work": {
+          "calls": 2551,
+          "inclusive_us": 518664,
+          "out_bytes": 922324
+        },
+        "arrivals_and_work/water": {
+          "calls": 441,
+          "inclusive_us": 99358,
+          "out_bytes": 178692
+        },
+        "dispatch": {
+          "calls": 1639,
+          "inclusive_us": 60597,
+          "out_bytes": 542424
+        },
+        "dispatch/water": {
+          "calls": 1832,
+          "inclusive_us": 82098,
+          "out_bytes": 598896
+        },
+        "priorities": {
+          "calls": 1008,
+          "inclusive_us": 302180,
+          "out_bytes": 533588
+        },
+        "vehicles": {
+          "calls": 832,
+          "inclusive_us": 1538,
+          "out_bytes": 8540
+        }
+      },
+      "trace": "6572ea99f118af89572dc2bb98dcc34c47c2f7035b9cc6d4b4e6930c93f3086d",
+      "stalls": [
+        {
+          "capture_us": {
+            "buildings": 1291,
+            "frontier_and_research": 211,
+            "indexes_and_fields": 37,
+            "people": 3572,
+            "world": 841
+          },
+          "elapsed": 44160.0,
+          "movement_routes": {
+            "disconnected": 0,
+            "hits": 0,
+            "requests": 0,
+            "searches": 0,
+            "us": 0
+          },
+          "native_us": {
+            "arrivals": 8,
+            "components": 902,
+            "discovery": 4,
+            "dispatch": 7,
+            "drive": 5,
+            "eligibility": 14,
+            "job_claims": 21,
+            "movement": 643,
+            "occupancy": 68,
+            "practice": 141,
+            "priorities": 5,
+            "produce": 62,
+            "publish_people": 122,
+            "publish_view": 83,
+            "publish_work": 432,
+            "route": 153774,
+            "vitals": 13
+          },
+          "paths": {
+            "priorities": {
+              "cells": 49947,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 184,
+              "hits": 0,
+              "longest": 345,
+              "max_us": 2383,
+              "most_requested": 10,
+              "pairs": 219,
+              "requests": 219,
+              "searches": 219,
+              "us": 169524
+            }
+          },
+          "release_us": 508,
+          "services": {
+            "NONE": {
+              "actors": 1000,
+              "inclusive_us": 1212,
+              "tasks": {
+                "Cart": 230,
+                "Idle": 200,
+                "Work": 570
+              }
+            }
+          },
+          "staged": 0,
+          "used": 0
+        },
+        {
+          "capture_us": {
+            "buildings": 1750,
+            "frontier_and_research": 504,
+            "indexes_and_fields": 41,
+            "people": 15900,
+            "world": 892
+          },
+          "elapsed": 64860.0,
+          "movement_routes": {
+            "disconnected": 0,
+            "hits": 12,
+            "requests": 241,
+            "searches": 229,
+            "us": 1217
+          },
+          "native_us": {
+            "arrivals": 6,
+            "discard_routes": 2,
+            "discovery": 3,
+            "dispatch": 11,
+            "drive": 6,
+            "eligibility": 10,
+            "movement": 3854,
+            "priorities": 11,
+            "produce": 30,
+            "publish_buildings": 305,
+            "publish_people": 5494,
+            "publish_staff": 46,
+            "publish_view": 22,
+            "publish_work": 8,
+            "reserve_banks": 380,
+            "route": 730,
+            "routes": 80529,
+            "vitals": 11
+          },
+          "paths": {
+            "NONE+IF_WATER": {
+              "cells": 100624,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 708,
+              "hits": 0,
+              "longest": 289,
+              "max_us": 96,
+              "most_requested": 1,
+              "pairs": 708,
+              "requests": 708,
+              "searches": 708,
+              "us": 30023
+            },
+            "arrivals_and_work": {
+              "cells": 5,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 3,
+              "hits": 1,
+              "longest": 2,
+              "max_us": 13,
+              "most_requested": 1,
+              "pairs": 3,
+              "requests": 3,
+              "searches": 2,
+              "us": 24
+            }
+          },
+          "release_us": 2111,
+          "services": {
+            "NONE+IF_WATER": {
+              "actors": 1000,
+              "inclusive_us": 64559,
+              "tasks": {
+                "water": 1000
+              }
+            }
+          },
+          "staged": 708,
+          "used": 708
+        },
+        {
+          "capture_us": {
+            "buildings": 1142,
+            "frontier_and_research": 815,
+            "indexes_and_fields": 35,
+            "people": 8185,
+            "world": 850
+          },
+          "elapsed": 79260.0,
+          "movement_routes": {
+            "disconnected": 0,
+            "hits": 45,
+            "requests": 257,
+            "searches": 212,
+            "us": 123121
+          },
+          "native_us": {
+            "align_lanes": 179,
+            "arrivals": 9,
+            "bed_routes": 42,
+            "discard_routes": 2,
+            "discovery": 4,
+            "dispatch": 13,
+            "drive": 8,
+            "eligibility": 17,
+            "movement": 126585,
+            "practice": 40,
+            "priorities": 12,
+            "produce": 48,
+            "publish_buildings": 6,
+            "publish_people": 1945,
+            "publish_staff": 8,
+            "publish_view": 47,
+            "publish_work": 278,
+            "route": 633,
+            "routes": 55876,
+            "sleep_requests": 5,
+            "vitals": 12
+          },
+          "paths": {
+            "BEDTIME": {
+              "cells": 60787,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 151,
+              "hits": 12,
+              "longest": 370,
+              "max_us": 121,
+              "most_requested": 6,
+              "pairs": 399,
+              "requests": 411,
+              "searches": 399,
+              "us": 18006
+            },
+            "vehicles": {
+              "cells": 156,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 78,
+              "hits": 0,
+              "longest": 2,
+              "max_us": 56,
+              "most_requested": 1,
+              "pairs": 78,
+              "requests": 78,
+              "searches": 78,
+              "us": 440
+            }
+          },
+          "release_us": 1415,
+          "services": {
+            "BEDTIME": {
+              "actors": 782,
+              "inclusive_us": 78957,
+              "tasks": {
+                "Cart": 99,
+                "Work": 371,
+                "sleep": 312
+              }
+            },
+            "NONE": {
+              "actors": 218,
+              "inclusive_us": 197,
+              "tasks": {
+                "water": 218
+              }
+            }
+          },
+          "staged": 300,
+          "used": 300
+        },
+        {
+          "capture_us": {
+            "buildings": 1245,
+            "frontier_and_research": 261,
+            "indexes_and_fields": 32,
+            "people": 12866,
+            "world": 1102
+          },
+          "elapsed": 108000.0,
+          "movement_routes": {
+            "disconnected": 0,
+            "hits": 24,
+            "requests": 24,
+            "searches": 0,
+            "us": 5
+          },
+          "native_us": {
+            "arrivals": 8,
+            "discovery": 2,
+            "dispatch": 8,
+            "drive": 2,
+            "eligibility": 14,
+            "exit_clear": 153,
+            "exit_vehicles": 4,
+            "movement": 939,
+            "practice": 55,
+            "produce": 39,
+            "publish_people": 1128,
+            "publish_staff": 10,
+            "publish_view": 53,
+            "publish_work": 413,
+            "route": 43687,
+            "vitals": 24,
+            "wellbeing": 5
+          },
+          "paths": {
+            "arrivals_and_work": {
+              "cells": 24452,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 213,
+              "hits": 9,
+              "longest": 370,
+              "max_us": 1828,
+              "most_requested": 7,
+              "pairs": 216,
+              "requests": 223,
+              "searches": 214,
+              "us": 51108
+            },
+            "vehicles": {
+              "cells": 1,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 1,
+              "hits": 1,
+              "longest": 1,
+              "max_us": 9,
+              "most_requested": 1,
+              "pairs": 1,
+              "requests": 1,
+              "searches": 0,
+              "us": 9
+            }
+          },
+          "release_us": 2148,
+          "services": {
+            "NONE": {
+              "actors": 1000,
+              "inclusive_us": 986,
+              "tasks": {
+                "Cart": 177,
+                "Haul": 11,
+                "Idle": 18,
+                "Pickup": 8,
+                "Work": 365,
+                "sleep": 312,
+                "water": 109
+              }
+            }
+          },
+          "staged": 0,
+          "used": 0
+        },
+        {
+          "capture_us": {
+            "buildings": 1243,
+            "frontier_and_research": 299,
+            "indexes_and_fields": 36,
+            "people": 6541,
+            "world": 867
+          },
+          "elapsed": 108060.0,
+          "movement_routes": {
+            "disconnected": 0,
+            "hits": 24,
+            "requests": 24,
+            "searches": 0,
+            "us": 9
+          },
+          "native_us": {
+            "arrivals": 9,
+            "choose_water": 1287,
+            "discovery": 3,
+            "dispatch": 11,
+            "drive": 6,
+            "eligibility": 13,
+            "index_water": 15,
+            "job_claims": 23,
+            "movement": 1619,
+            "occupancy": 75,
+            "practice": 52,
+            "priorities": 9,
+            "produce": 49,
+            "publish_people": 1850,
+            "publish_staff": 9,
+            "publish_view": 51,
+            "publish_work": 476,
+            "route": 50239,
+            "sleep_requests": 3,
+            "vitals": 9
+          },
+          "paths": {
+            "NONE+IF_WATER": {
+              "cells": 21322,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 283,
+              "hits": 1,
+              "longest": 261,
+              "max_us": 1910,
+              "most_requested": 1,
+              "pairs": 283,
+              "requests": 283,
+              "searches": 282,
+              "us": 55708
+            },
+            "arrivals_and_work": {
+              "cells": 165,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 1,
+              "hits": 0,
+              "longest": 165,
+              "max_us": 614,
+              "most_requested": 1,
+              "pairs": 1,
+              "requests": 1,
+              "searches": 1,
+              "us": 614
+            },
+            "priorities": {
+              "cells": 520,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 6,
+              "hits": 1,
+              "longest": 165,
+              "max_us": 530,
+              "most_requested": 2,
+              "pairs": 6,
+              "requests": 7,
+              "searches": 6,
+              "us": 909
+            },
+            "vehicles": {
+              "cells": 1,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 1,
+              "hits": 1,
+              "longest": 1,
+              "max_us": 11,
+              "most_requested": 1,
+              "pairs": 1,
+              "requests": 1,
+              "searches": 0,
+              "us": 11
+            }
+          },
+          "release_us": 1072,
+          "services": {
+            "NONE": {
+              "actors": 717,
+              "inclusive_us": 850,
+              "tasks": {
+                "Cart": 218,
+                "Haul": 12,
+                "Idle": 20,
+                "Pickup": 8,
+                "Work": 350,
+                "water": 109
+              }
+            },
+            "NONE+IF_WATER": {
+              "actors": 283,
+              "inclusive_us": 72843,
+              "tasks": {
+                "water": 283
+              }
+            }
+          },
+          "staged": 0,
+          "used": 0
+        },
+        {
+          "capture_us": {
+            "buildings": 1296,
+            "frontier_and_research": 276,
+            "indexes_and_fields": 29,
+            "people": 5573,
+            "world": 1083
+          },
+          "elapsed": 111660.0,
+          "movement_routes": {
+            "disconnected": 0,
+            "hits": 37,
+            "requests": 137,
+            "searches": 100,
+            "us": 354
+          },
+          "native_us": {
+            "arrivals": 9,
+            "choose_water": 509,
+            "discovery": 3,
+            "dispatch": 13,
+            "drive": 7,
+            "eligibility": 17,
+            "index_water": 16,
+            "job_claims": 22,
+            "movement": 2646,
+            "occupancy": 80,
+            "practice": 81,
+            "priorities": 9,
+            "produce": 53,
+            "publish_buildings": 11,
+            "publish_people": 1105,
+            "publish_staff": 7,
+            "publish_view": 55,
+            "publish_work": 446,
+            "route": 8017,
+            "sleep_requests": 4,
+            "vitals": 14
+          },
+          "paths": {
+            "NONE+IF_WATER": {
+              "cells": 1921,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 145,
+              "hits": 45,
+              "longest": 46,
+              "max_us": 44,
+              "most_requested": 1,
+              "pairs": 145,
+              "requests": 145,
+              "searches": 100,
+              "us": 1610
+            },
+            "RECOVER": {
+              "cells": 3273,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 5,
+              "hits": 2,
+              "longest": 241,
+              "max_us": 571,
+              "most_requested": 6,
+              "pairs": 23,
+              "requests": 25,
+              "searches": 23,
+              "us": 6288
+            },
+            "arrivals_and_work": {
+              "cells": 247,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 1,
+              "hits": 0,
+              "longest": 247,
+              "max_us": 628,
+              "most_requested": 1,
+              "pairs": 1,
+              "requests": 1,
+              "searches": 1,
+              "us": 628
+            },
+            "priorities": {
+              "cells": 1314,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 13,
+              "hits": 0,
+              "longest": 180,
+              "max_us": 382,
+              "most_requested": 2,
+              "pairs": 15,
+              "requests": 15,
+              "searches": 15,
+              "us": 2043
+            }
+          },
+          "release_us": 948,
+          "services": {
+            "NONE": {
+              "actors": 830,
+              "inclusive_us": 966,
+              "tasks": {
+                "Cart": 88,
+                "Haul": 10,
+                "Idle": 165,
+                "Pickup": 7,
+                "Work": 366,
+                "sleep": 1,
+                "water": 193
+              }
+            },
+            "NONE+IF_WATER": {
+              "actors": 145,
+              "inclusive_us": 9106,
+              "tasks": {
+                "water": 145
+              }
+            },
+            "RECOVER": {
+              "actors": 25,
+              "inclusive_us": 7636,
+              "tasks": {
+                "sleep": 25
+              }
+            }
+          },
+          "staged": 0,
+          "used": 0
+        },
+        {
+          "capture_us": {
+            "buildings": 1642,
+            "frontier_and_research": 300,
+            "indexes_and_fields": 35,
+            "people": 11505,
+            "world": 1107
+          },
+          "elapsed": 113460.0,
+          "movement_routes": {
+            "disconnected": 0,
+            "hits": 24,
+            "requests": 42,
+            "searches": 18,
+            "us": 13734
+          },
+          "native_us": {
+            "arrivals": 10,
+            "bed_routes": 34,
+            "choose_water": 56,
+            "discard_routes": 2,
+            "discovery": 2,
+            "dispatch": 9,
+            "drive": 4,
+            "eligibility": 11,
+            "index_water": 33,
+            "job_claims": 26,
+            "movement": 15786,
+            "occupancy": 85,
+            "practice": 8,
+            "priorities": 10,
+            "produce": 29,
+            "publish_buildings": 243,
+            "publish_people": 3402,
+            "publish_staff": 27,
+            "publish_view": 27,
+            "publish_work": 108,
+            "route": 1616,
+            "routes": 30616,
+            "sleep_requests": 5,
+            "vitals": 7
+          },
+          "paths": {
+            "NONE+IF_WATER": {
+              "cells": 61,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 3,
+              "hits": 0,
+              "longest": 31,
+              "max_us": 52,
+              "most_requested": 1,
+              "pairs": 3,
+              "requests": 3,
+              "searches": 3,
+              "us": 91
+            },
+            "RECOVER": {
+              "cells": 43767,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 48,
+              "hits": 40,
+              "longest": 320,
+              "max_us": 1181,
+              "most_requested": 6,
+              "pairs": 246,
+              "requests": 286,
+              "searches": 246,
+              "us": 14272
+            },
+            "arrivals_and_work": {
+              "cells": 70,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 6,
+              "hits": 6,
+              "longest": 15,
+              "max_us": 12,
+              "most_requested": 1,
+              "pairs": 6,
+              "requests": 6,
+              "searches": 0,
+              "us": 55
+            },
+            "priorities": {
+              "cells": 139,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 3,
+              "hits": 0,
+              "longest": 67,
+              "max_us": 70,
+              "most_requested": 1,
+              "pairs": 3,
+              "requests": 3,
+              "searches": 3,
+              "us": 146
+            }
+          },
+          "release_us": 2537,
+          "services": {
+            "NONE": {
+              "actors": 420,
+              "inclusive_us": 443,
+              "tasks": {
+                "Cart": 21,
+                "Haul": 3,
+                "Idle": 142,
+                "Pickup": 9,
+                "Work": 71,
+                "sleep": 26,
+                "water": 148
+              }
+            },
+            "NONE+IF_WATER": {
+              "actors": 3,
+              "inclusive_us": 1783,
+              "tasks": {
+                "water": 3
+              }
+            },
+            "RECOVER": {
+              "actors": 577,
+              "inclusive_us": 63320,
+              "tasks": {
+                "sleep": 577
+              }
+            }
+          },
+          "staged": 245,
+          "used": 245
+        }
+      ]
+    },
+    "after/stalls": {
+      "log_sha256": "9cd7b3a1a28569e19e35d940c5f2f7c2e1ccee168cd1e562a6096793b3a9b5b7",
+      "hourly_hashes_checked": 24,
+      "minutes_checked": 1440,
+      "routes_by_phase": {
+        "arrivals_and_work": {
+          "calls": 2551,
+          "inclusive_us": 531831,
+          "out_bytes": 922324
+        },
+        "arrivals_and_work/water": {
+          "calls": 441,
+          "inclusive_us": 102050,
+          "out_bytes": 178692
+        },
+        "dispatch": {
+          "calls": 1639,
+          "inclusive_us": 63099,
+          "out_bytes": 542424
+        },
+        "dispatch/water": {
+          "calls": 1832,
+          "inclusive_us": 82301,
+          "out_bytes": 598896
+        },
+        "priorities": {
+          "calls": 1008,
+          "inclusive_us": 295302,
+          "out_bytes": 533588
+        },
+        "vehicles": {
+          "calls": 832,
+          "inclusive_us": 1552,
+          "out_bytes": 8540
+        }
+      },
+      "trace": "6572ea99f118af89572dc2bb98dcc34c47c2f7035b9cc6d4b4e6930c93f3086d",
+      "stalls": [
+        {
+          "capture_us": {
+            "buildings": 1117,
+            "frontier_and_research": 225,
+            "indexes_and_fields": 30,
+            "people": 3406,
+            "world": 807
+          },
+          "elapsed": 44160.0,
+          "movement_routes": {
+            "disconnected": 0,
+            "hits": 0,
+            "requests": 0,
+            "searches": 0,
+            "us": 0
+          },
+          "native_us": {
+            "arrivals": 7,
+            "components": 797,
+            "discovery": 3,
+            "dispatch": 6,
+            "drive": 4,
+            "job_claims": 23,
+            "movement": 639,
+            "occupancy": 62,
+            "practice": 148,
+            "priorities": 4,
+            "produce": 45,
+            "publish_people": 107,
+            "publish_view": 39,
+            "publish_work": 428,
+            "route": 144768,
+            "vitals": 7
+          },
+          "paths": {
+            "priorities": {
+              "cells": 49947,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 184,
+              "hits": 0,
+              "longest": 345,
+              "max_us": 2101,
+              "most_requested": 10,
+              "pairs": 219,
+              "requests": 219,
+              "searches": 219,
+              "us": 159746
+            }
+          },
+          "release_us": 416,
+          "services": {
+            "NONE": {
+              "actors": 1000,
+              "inclusive_us": 1228,
+              "tasks": {
+                "Cart": 230,
+                "Idle": 200,
+                "Work": 570
+              }
+            }
+          },
+          "staged": 0,
+          "used": 0
+        },
+        {
+          "capture_us": {
+            "buildings": 1684,
+            "frontier_and_research": 439,
+            "indexes_and_fields": 35,
+            "people": 15841,
+            "world": 829
+          },
+          "elapsed": 64860.0,
+          "movement_routes": {
+            "disconnected": 0,
+            "hits": 12,
+            "requests": 241,
+            "searches": 229,
+            "us": 1243
+          },
+          "native_us": {
+            "arrivals": 7,
+            "crew_changes": 48,
+            "discard_routes": 3,
+            "discovery": 3,
+            "dispatch": 12,
+            "drive": 7,
+            "movement": 3818,
+            "priorities": 11,
+            "produce": 27,
+            "publish_buildings": 274,
+            "publish_people": 5669,
+            "publish_staff": 42,
+            "publish_view": 12,
+            "publish_work": 8,
+            "reserve_banks": 385,
+            "route": 733,
+            "routes": 80158,
+            "vitals": 9
+          },
+          "paths": {
+            "NONE+IF_WATER": {
+              "cells": 100624,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 708,
+              "hits": 0,
+              "longest": 289,
+              "max_us": 91,
+              "most_requested": 1,
+              "pairs": 708,
+              "requests": 708,
+              "searches": 708,
+              "us": 30062
+            },
+            "arrivals_and_work": {
+              "cells": 5,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 3,
+              "hits": 1,
+              "longest": 2,
+              "max_us": 15,
+              "most_requested": 1,
+              "pairs": 3,
+              "requests": 3,
+              "searches": 2,
+              "us": 27
+            }
+          },
+          "release_us": 1838,
+          "services": {
+            "NONE+IF_WATER": {
+              "actors": 1000,
+              "inclusive_us": 65339,
+              "tasks": {
+                "water": 1000
+              }
+            }
+          },
+          "staged": 708,
+          "used": 708
+        },
+        {
+          "capture_us": {
+            "buildings": 1105,
+            "frontier_and_research": 850,
+            "indexes_and_fields": 35,
+            "people": 8012,
+            "world": 903
+          },
+          "elapsed": 79260.0,
+          "movement_routes": {
+            "disconnected": 0,
+            "hits": 45,
+            "requests": 257,
+            "searches": 212,
+            "us": 125475
+          },
+          "native_us": {
+            "align_lanes": 205,
+            "arrivals": 9,
+            "bed_routes": 33,
+            "crew_changes": 4,
+            "discard_routes": 2,
+            "discovery": 4,
+            "dispatch": 11,
+            "drive": 7,
+            "movement": 128956,
+            "practice": 40,
+            "priorities": 9,
+            "produce": 42,
+            "publish_buildings": 8,
+            "publish_people": 1823,
+            "publish_staff": 6,
+            "publish_view": 42,
+            "publish_work": 295,
+            "route": 617,
+            "routes": 54345,
+            "sleep_requests": 5,
+            "vitals": 11
+          },
+          "paths": {
+            "BEDTIME": {
+              "cells": 60787,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 151,
+              "hits": 12,
+              "longest": 370,
+              "max_us": 103,
+              "most_requested": 6,
+              "pairs": 399,
+              "requests": 411,
+              "searches": 399,
+              "us": 17939
+            },
+            "vehicles": {
+              "cells": 156,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 78,
+              "hits": 0,
+              "longest": 2,
+              "max_us": 58,
+              "most_requested": 1,
+              "pairs": 78,
+              "requests": 78,
+              "searches": 78,
+              "us": 443
+            }
+          },
+          "release_us": 1431,
+          "services": {
+            "BEDTIME": {
+              "actors": 782,
+              "inclusive_us": 78591,
+              "tasks": {
+                "Cart": 99,
+                "Work": 371,
+                "sleep": 312
+              }
+            },
+            "NONE": {
+              "actors": 218,
+              "inclusive_us": 193,
+              "tasks": {
+                "water": 218
+              }
+            }
+          },
+          "staged": 300,
+          "used": 300
+        },
+        {
+          "capture_us": {
+            "buildings": 1296,
+            "frontier_and_research": 247,
+            "indexes_and_fields": 31,
+            "people": 12928,
+            "world": 1134
+          },
+          "elapsed": 108000.0,
+          "movement_routes": {
+            "disconnected": 0,
+            "hits": 24,
+            "requests": 24,
+            "searches": 0,
+            "us": 5
+          },
+          "native_us": {
+            "arrivals": 8,
+            "crew_changes": 14,
+            "discovery": 3,
+            "dispatch": 6,
+            "drive": 2,
+            "exit_clear": 144,
+            "exit_vehicles": 4,
+            "movement": 959,
+            "practice": 51,
+            "produce": 36,
+            "publish_people": 1138,
+            "publish_staff": 10,
+            "publish_view": 44,
+            "publish_work": 384,
+            "route": 43202,
+            "vitals": 8,
+            "wellbeing": 6
+          },
+          "paths": {
+            "arrivals_and_work": {
+              "cells": 24452,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 213,
+              "hits": 9,
+              "longest": 370,
+              "max_us": 1690,
+              "most_requested": 7,
+              "pairs": 216,
+              "requests": 223,
+              "searches": 214,
+              "us": 50475
+            },
+            "vehicles": {
+              "cells": 1,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 1,
+              "hits": 1,
+              "longest": 1,
+              "max_us": 11,
+              "most_requested": 1,
+              "pairs": 1,
+              "requests": 1,
+              "searches": 0,
+              "us": 11
+            }
+          },
+          "release_us": 2264,
+          "services": {
+            "NONE": {
+              "actors": 1000,
+              "inclusive_us": 969,
+              "tasks": {
+                "Cart": 177,
+                "Haul": 11,
+                "Idle": 18,
+                "Pickup": 8,
+                "Work": 365,
+                "sleep": 312,
+                "water": 109
+              }
+            }
+          },
+          "staged": 0,
+          "used": 0
+        },
+        {
+          "capture_us": {
+            "buildings": 1182,
+            "frontier_and_research": 267,
+            "indexes_and_fields": 33,
+            "people": 6610,
+            "world": 869
+          },
+          "elapsed": 108060.0,
+          "movement_routes": {
+            "disconnected": 0,
+            "hits": 24,
+            "requests": 24,
+            "searches": 0,
+            "us": 9
+          },
+          "native_us": {
+            "arrivals": 8,
+            "choose_water": 1293,
+            "crew_changes": 18,
+            "discovery": 4,
+            "dispatch": 11,
+            "drive": 7,
+            "index_water": 10,
+            "job_claims": 20,
+            "movement": 1593,
+            "occupancy": 81,
+            "practice": 54,
+            "priorities": 9,
+            "produce": 45,
+            "publish_people": 1824,
+            "publish_staff": 9,
+            "publish_view": 41,
+            "publish_work": 433,
+            "route": 50213,
+            "sleep_requests": 2,
+            "vitals": 9
+          },
+          "paths": {
+            "NONE+IF_WATER": {
+              "cells": 21322,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 283,
+              "hits": 1,
+              "longest": 261,
+              "max_us": 1456,
+              "most_requested": 1,
+              "pairs": 283,
+              "requests": 283,
+              "searches": 282,
+              "us": 55563
+            },
+            "arrivals_and_work": {
+              "cells": 165,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 1,
+              "hits": 0,
+              "longest": 165,
+              "max_us": 732,
+              "most_requested": 1,
+              "pairs": 1,
+              "requests": 1,
+              "searches": 1,
+              "us": 732
+            },
+            "priorities": {
+              "cells": 520,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 6,
+              "hits": 1,
+              "longest": 165,
+              "max_us": 533,
+              "most_requested": 2,
+              "pairs": 6,
+              "requests": 7,
+              "searches": 6,
+              "us": 910
+            },
+            "vehicles": {
+              "cells": 1,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 1,
+              "hits": 1,
+              "longest": 1,
+              "max_us": 9,
+              "most_requested": 1,
+              "pairs": 1,
+              "requests": 1,
+              "searches": 0,
+              "us": 9
+            }
+          },
+          "release_us": 1058,
+          "services": {
+            "NONE": {
+              "actors": 717,
+              "inclusive_us": 850,
+              "tasks": {
+                "Cart": 218,
+                "Haul": 12,
+                "Idle": 20,
+                "Pickup": 8,
+                "Work": 350,
+                "water": 109
+              }
+            },
+            "NONE+IF_WATER": {
+              "actors": 283,
+              "inclusive_us": 73082,
+              "tasks": {
+                "water": 283
+              }
+            }
+          },
+          "staged": 0,
+          "used": 0
+        },
+        {
+          "capture_us": {
+            "buildings": 1258,
+            "frontier_and_research": 262,
+            "indexes_and_fields": 33,
+            "people": 5694,
+            "world": 1072
+          },
+          "elapsed": 111660.0,
+          "movement_routes": {
+            "disconnected": 0,
+            "hits": 37,
+            "requests": 137,
+            "searches": 100,
+            "us": 347
+          },
+          "native_us": {
+            "arrivals": 7,
+            "choose_water": 512,
+            "crew_changes": 8,
+            "discovery": 4,
+            "dispatch": 11,
+            "drive": 8,
+            "index_water": 13,
+            "job_claims": 21,
+            "movement": 2627,
+            "occupancy": 92,
+            "practice": 83,
+            "priorities": 6,
+            "produce": 50,
+            "publish_buildings": 10,
+            "publish_people": 1069,
+            "publish_staff": 7,
+            "publish_view": 44,
+            "publish_work": 398,
+            "route": 7569,
+            "sleep_requests": 3,
+            "vitals": 8
+          },
+          "paths": {
+            "NONE+IF_WATER": {
+              "cells": 1921,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 145,
+              "hits": 45,
+              "longest": 46,
+              "max_us": 45,
+              "most_requested": 1,
+              "pairs": 145,
+              "requests": 145,
+              "searches": 100,
+              "us": 1596
+            },
+            "RECOVER": {
+              "cells": 3273,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 5,
+              "hits": 2,
+              "longest": 241,
+              "max_us": 475,
+              "most_requested": 6,
+              "pairs": 23,
+              "requests": 25,
+              "searches": 23,
+              "us": 5912
+            },
+            "arrivals_and_work": {
+              "cells": 247,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 1,
+              "hits": 0,
+              "longest": 247,
+              "max_us": 563,
+              "most_requested": 1,
+              "pairs": 1,
+              "requests": 1,
+              "searches": 1,
+              "us": 563
+            },
+            "priorities": {
+              "cells": 1314,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 13,
+              "hits": 0,
+              "longest": 180,
+              "max_us": 376,
+              "most_requested": 2,
+              "pairs": 15,
+              "requests": 15,
+              "searches": 15,
+              "us": 2001
+            }
+          },
+          "release_us": 944,
+          "services": {
+            "NONE": {
+              "actors": 830,
+              "inclusive_us": 909,
+              "tasks": {
+                "Cart": 88,
+                "Haul": 10,
+                "Idle": 165,
+                "Pickup": 7,
+                "Work": 366,
+                "sleep": 1,
+                "water": 193
+              }
+            },
+            "NONE+IF_WATER": {
+              "actors": 145,
+              "inclusive_us": 9029,
+              "tasks": {
+                "water": 145
+              }
+            },
+            "RECOVER": {
+              "actors": 25,
+              "inclusive_us": 7162,
+              "tasks": {
+                "sleep": 25
+              }
+            }
+          },
+          "staged": 0,
+          "used": 0
+        },
+        {
+          "capture_us": {
+            "buildings": 1654,
+            "frontier_and_research": 286,
+            "indexes_and_fields": 36,
+            "people": 11409,
+            "world": 1058
+          },
+          "elapsed": 113460.0,
+          "movement_routes": {
+            "disconnected": 0,
+            "hits": 24,
+            "requests": 42,
+            "searches": 18,
+            "us": 14142
+          },
+          "native_us": {
+            "arrivals": 9,
+            "bed_routes": 32,
+            "choose_water": 55,
+            "crew_changes": 41,
+            "discard_routes": 1,
+            "discovery": 2,
+            "dispatch": 8,
+            "drive": 3,
+            "index_water": 36,
+            "job_claims": 22,
+            "movement": 16281,
+            "occupancy": 78,
+            "practice": 9,
+            "priorities": 9,
+            "produce": 37,
+            "publish_buildings": 247,
+            "publish_people": 3513,
+            "publish_staff": 37,
+            "publish_view": 15,
+            "publish_work": 111,
+            "route": 1740,
+            "routes": 29975,
+            "sleep_requests": 5,
+            "vitals": 6
+          },
+          "paths": {
+            "NONE+IF_WATER": {
+              "cells": 61,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 3,
+              "hits": 0,
+              "longest": 31,
+              "max_us": 53,
+              "most_requested": 1,
+              "pairs": 3,
+              "requests": 3,
+              "searches": 3,
+              "us": 88
+            },
+            "RECOVER": {
+              "cells": 43767,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 48,
+              "hits": 40,
+              "longest": 320,
+              "max_us": 1304,
+              "most_requested": 6,
+              "pairs": 246,
+              "requests": 286,
+              "searches": 246,
+              "us": 14322
+            },
+            "arrivals_and_work": {
+              "cells": 70,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 6,
+              "hits": 6,
+              "longest": 15,
+              "max_us": 12,
+              "most_requested": 1,
+              "pairs": 6,
+              "requests": 6,
+              "searches": 0,
+              "us": 56
+            },
+            "priorities": {
+              "cells": 139,
+              "disconnected": 0,
+              "empty": 0,
+              "goals": 3,
+              "hits": 0,
+              "longest": 67,
+              "max_us": 77,
+              "most_requested": 1,
+              "pairs": 3,
+              "requests": 3,
+              "searches": 3,
+              "us": 160
+            }
+          },
+          "release_us": 2535,
+          "services": {
+            "NONE": {
+              "actors": 420,
+              "inclusive_us": 443,
+              "tasks": {
+                "Cart": 21,
+                "Haul": 3,
+                "Idle": 142,
+                "Pickup": 9,
+                "Work": 71,
+                "sleep": 26,
+                "water": 148
+              }
+            },
+            "NONE+IF_WATER": {
+              "actors": 3,
+              "inclusive_us": 1836,
+              "tasks": {
+                "water": 3
+              }
+            },
+            "RECOVER": {
+              "actors": 577,
+              "inclusive_us": 63554,
+              "tasks": {
+                "sleep": 577
+              }
+            }
+          },
+          "staged": 245,
+          "used": 245
+        }
+      ]
+    },
+    "before/work": {
+      "log_sha256": "10416b15c076ca87802d55f7bdd9930de126da7f0944399924830644cab7e0eb",
+      "hourly_hashes_checked": 24,
+      "minutes_checked": 1440,
+      "work": {
+        "building_changes": {
+          "containers": 202,
+          "operation": 196328,
+          "operation+containers": 1863,
+          "same_row": 550407
+        },
+        "changed_orders": 7046,
+        "completed_orders": 229,
+        "crew_candidates": 472082,
+        "header_only": 0,
+        "native_people": 537153,
+        "native_sites": 196328,
+        "people_changes": {
+          "activity_timers": 176514,
+          "history": 243902,
+          "identity": 509,
+          "identity+activity_timers": 6,
+          "identity+activity_timers+other_data": 1,
+          "identity+needs": 415,
+          "identity+needs+activity_timers": 8,
+          "identity+needs+activity_timers+other_data": 92,
+          "identity+needs+pose": 1,
+          "identity+needs+pose+activity_timers+other_data+route": 2664,
+          "identity+needs+pose+activity_timers+route": 46,
+          "identity+needs+pose+route": 2,
+          "identity+needs+pose+route+capacity": 7,
+          "identity+pose+activity_timers+other_data": 555,
+          "identity+pose+activity_timers+other_data+route": 3196,
+          "identity+pose+activity_timers+route": 1001,
+          "identity+pose+activity_timers+route+capacity": 8,
+          "identity+pose+other_data+route": 4,
+          "identity+pose+route": 3,
+          "identity+pose+route+capacity": 221,
+          "needs": 9565,
+          "needs+activity_timers": 6438,
+          "needs+activity_timers+history": 69,
+          "needs+history": 8854,
+          "needs+pose": 268,
+          "needs+pose+activity_timers": 5,
+          "needs+pose+activity_timers+history": 4,
+          "needs+pose+activity_timers+history+practice": 12810,
+          "needs+pose+activity_timers+history+practice+route": 18,
+          "needs+pose+activity_timers+history+route": 134,
+          "needs+pose+activity_timers+other_data+history+practice": 13,
+          "needs+pose+activity_timers+other_data+history+practice+route": 18,
+          "needs+pose+activity_timers+route": 321,
+          "needs+pose+history": 39,
+          "needs+pose+history+route": 2435,
+          "needs+pose+route": 6971,
+          "pose": 7648,
+          "pose+activity_timers": 49,
+          "pose+activity_timers+history": 88,
+          "pose+activity_timers+history+practice": 351082,
+          "pose+activity_timers+history+practice+route": 408,
+          "pose+activity_timers+history+route": 3808,
+          "pose+activity_timers+other_data+history+practice": 801,
+          "pose+activity_timers+other_data+history+practice+route": 296,
+          "pose+activity_timers+route": 7533,
+          "pose+history": 1639,
+          "pose+history+route": 70959,
+          "pose+route": 232487,
+          "route": 2,
+          "same_row": 280736,
+          "same_values": 5347
+        },
+        "production_us": {
+          "apply_completions": 7179,
+          "apply_workers_and_status": 750608,
+          "attendance_and_skills": 970983,
+          "compare_and_pack": 289526,
+          "crews_and_catalogue": 191746,
+          "native_ledger": 42062,
+          "order_inputs": 777978,
+          "prepare_sites": 211145,
+          "site_checks_and_special_cases": 1653141,
+          "status_changes": 111646,
+          "stock_reconciliation": 6000
+        },
+        "queued": 449280,
+        "reused_workers": 376859,
+        "script_us": {
+          "arrival_flags": 843079,
+          "building_rows": 1597699,
+          "dispatch_flags": 1077420,
+          "movement_input": 1507901,
+          "people_and_staff": 3008237,
+          "priority_flags": 92571,
+          "vitals_input": 519207
+        },
+        "visits": 748800,
+        "world_fields_us": {
+          "cache_seed": 3472,
+          "caches": 15449,
+          "cells": 985,
+          "depot": 802,
+          "elapsed": 970,
+          "enclosure_revision": 547,
+          "enclosures": 826,
+          "events": 800,
+          "fixed_bridges": 1106,
+          "foot_traffic": 142,
+          "foot_traffic_changed": 746,
+          "foot_traffic_day": 502,
+          "foot_traffic_hour": 538,
+          "foot_traffic_revision": 650,
+          "goods_totals": 4880,
+          "ground_goods": 23686,
+          "navigation_revision": 616,
+          "needs_enabled": 624,
+          "next_id": 591,
+          "pending_seconds": 589,
+          "resources": 251326,
+          "stock": 119865,
+          "terrain_heights": 86462,
+          "terrain_revision": 807,
+          "tick_remainder": 649,
+          "water_surface": 8152,
+          "water_tiles": 158889
+        }
+      },
+      "reads": {
+        "read_actors": {
+          "calls": 1439,
+          "in_bytes": 0,
+          "inclusive_us": 543902,
+          "out_bytes": 0,
+          "records": 1439000
+        },
+        "read_sites": {
+          "calls": 1439,
+          "in_bytes": 0,
+          "inclusive_us": 69267,
+          "out_bytes": 0,
+          "records": 196328
+        }
+      }
+    },
+    "after/work": {
+      "log_sha256": "789be5607226d3abbd1029bb3df271ea3782066fd344bf773c7cc38225b99936",
+      "hourly_hashes_checked": 24,
+      "minutes_checked": 1440,
+      "work": {
+        "building_changes": {
+          "containers": 202,
+          "operation": 196328,
+          "operation+containers": 1863,
+          "same_row": 550407
+        },
+        "changed_orders": 7046,
+        "completed_orders": 229,
+        "crew_candidates": 472082,
+        "explicit_poses": 19287,
+        "header_only": 0,
+        "labels": 22949,
+        "native_people": 536741,
+        "native_sites": 196328,
+        "people_changes": {
+          "activity_timers": 176514,
+          "history": 243902,
+          "identity": 509,
+          "identity+activity_timers": 6,
+          "identity+activity_timers+other_data": 1,
+          "identity+needs": 415,
+          "identity+needs+activity_timers": 8,
+          "identity+needs+activity_timers+other_data": 92,
+          "identity+needs+pose": 1,
+          "identity+needs+pose+activity_timers+other_data+route": 2664,
+          "identity+needs+pose+activity_timers+route": 46,
+          "identity+needs+pose+route": 2,
+          "identity+needs+pose+route+capacity": 7,
+          "identity+pose+activity_timers+other_data": 555,
+          "identity+pose+activity_timers+other_data+route": 3196,
+          "identity+pose+activity_timers+route": 1001,
+          "identity+pose+activity_timers+route+capacity": 8,
+          "identity+pose+other_data+route": 4,
+          "identity+pose+route": 3,
+          "identity+pose+route+capacity": 221,
+          "needs": 9565,
+          "needs+activity_timers": 6438,
+          "needs+activity_timers+history": 69,
+          "needs+history": 8854,
+          "needs+pose": 268,
+          "needs+pose+activity_timers": 5,
+          "needs+pose+activity_timers+history": 4,
+          "needs+pose+activity_timers+history+practice": 12810,
+          "needs+pose+activity_timers+history+practice+route": 18,
+          "needs+pose+activity_timers+history+route": 134,
+          "needs+pose+activity_timers+other_data+history+practice": 13,
+          "needs+pose+activity_timers+other_data+history+practice+route": 18,
+          "needs+pose+activity_timers+route": 321,
+          "needs+pose+history": 39,
+          "needs+pose+history+route": 2435,
+          "needs+pose+route": 6971,
+          "pose": 7648,
+          "pose+activity_timers": 49,
+          "pose+activity_timers+history": 88,
+          "pose+activity_timers+history+practice": 351082,
+          "pose+activity_timers+history+practice+route": 408,
+          "pose+activity_timers+history+route": 3808,
+          "pose+activity_timers+other_data+history+practice": 801,
+          "pose+activity_timers+other_data+history+practice+route": 296,
+          "pose+activity_timers+route": 7533,
+          "pose+history": 1639,
+          "pose+history+route": 70959,
+          "pose+route": 232487,
+          "route": 2,
+          "same_row": 280736,
+          "same_values": 5347
+        },
+        "production_us": {
+          "apply_completions": 7152,
+          "apply_workers_and_status": 771339,
+          "attendance_and_skills": 972980,
+          "compare_and_pack": 283895,
+          "crews_and_catalogue": 59361,
+          "native_ledger": 41147,
+          "order_inputs": 812955,
+          "prepare_sites": 212661,
+          "site_checks_and_special_cases": 1615464,
+          "status_changes": 112961,
+          "stock_reconciliation": 6947
+        },
+        "progress_only": 129523,
+        "queued": 449280,
+        "reused_poses": 508358,
+        "reused_workers": 376859,
+        "script_us": {
+          "arrival_flags": 850131,
+          "building_rows": 1526608,
+          "dispatch_flags": 1082059,
+          "movement_input": 1516872,
+          "people_and_staff": 2901990,
+          "priority_flags": 91828,
+          "vitals_input": 525201
+        },
+        "solved_poses": 9096,
+        "visits": 748800,
+        "world_fields_us": {
+          "cache_seed": 3440,
+          "caches": 15333,
+          "cells": 1040,
+          "depot": 811,
+          "elapsed": 978,
+          "enclosure_revision": 558,
+          "enclosures": 771,
+          "events": 842,
+          "fixed_bridges": 990,
+          "foot_traffic": 153,
+          "foot_traffic_changed": 820,
+          "foot_traffic_day": 515,
+          "foot_traffic_hour": 583,
+          "foot_traffic_revision": 702,
+          "goods_totals": 4962,
+          "ground_goods": 24772,
+          "navigation_revision": 683,
+          "needs_enabled": 606,
+          "next_id": 574,
+          "pending_seconds": 582,
+          "resources": 234239,
+          "stock": 120360,
+          "terrain_heights": 88153,
+          "terrain_revision": 751,
+          "tick_remainder": 647,
+          "water_surface": 8308,
+          "water_tiles": 160767
+        }
+      },
+      "reads": {
+        "read_actors": {
+          "calls": 1439,
+          "in_bytes": 0,
+          "inclusive_us": 561883,
+          "out_bytes": 0,
+          "records": 1439000
+        },
+        "read_sites": {
+          "calls": 1439,
+          "in_bytes": 0,
+          "inclusive_us": 36990,
+          "out_bytes": 0,
+          "records": 196328
+        }
+      }
+    }
+  },
+  "tests": {
+    "godot": {
+      "nativeTests/kiln_recipe.out": 23,
+      "nativeTests/native_core.out": 536,
+      "nativeTests/native_simulation.out": 140,
+      "nativeTests/publication_routes.out": 1102,
+      "nativeTests/pump_production.out": 8,
+      "nativeTests/river_water.out": 816,
+      "nativeTests/simulation_boundary.out": 35,
+      "nativeTests/sleep_schedule.out": 73,
+      "referenceTests/publication_routes.out": 1101,
+      "referenceTests/river_water.out": 816
+    },
+    "rust": 32
+  },
+  "inputs": {
+    "before": {
+      "tests/benchmark_day.gd": "32992abeab70fab65fd14abd9c403601dabead2333ab1d40c239bf134b0eb39f",
+      "simulation_bin/librebirth_sim.arm64.dylib": "66cb572a7c1c47db1f71efa85d21497b919299d7adc166baac6bd8fe82ee0f8a",
+      "data/catalog/build_menu.json": "6ba50113b80a3065581148219402dfdc7f0a71d4704d640e86f789cea9cdef62",
+      "data/catalog/buildings.json": "ebed8f4f5a4190e63d4c8d74d90be2b885f9a35093ba68afa1ac1711182dddd8",
+      "data/catalog/combat.json": "38b0f9506017bac4beefd23284211ca9f37ba74afa4e59f0c828dedc3dea1942",
+      "data/catalog/enclosures.json": "f336502466308bafb4f5c69f2503f55246e8972e0068e8dba2a94aa404dbe213",
+      "data/catalog/goods.json": "7801c0d4426b35e1c4f7f9ede10705f7667777ba6bb5ebc8177667707a3d73e1",
+      "data/catalog/grades.json": "8cf1ef16517e74179b85aa1daeb2cd3d2466b19a00bdd2ca25869e80ee9456a6",
+      "data/catalog/ladders.json": "083e14fb75d76b664abbeee753bcb8a3985ae86fe3461c2af369309d4887593e",
+      "data/catalog/map_features.json": "7a89a82a78d403c8c4770ece7bb3917d87e1a3c258cfd20e2dcce84ad8f0c568",
+      "data/catalog/recipes.json": "c36cd7fb8490305f635af58e1378f1e1c64794deefb2cd8797bfe0ea2b5bb0ed",
+      "data/catalog/research.json": "57b66d19cf0cc9429e22736bd4c4a28b7afc04795fa187c296d7fd65c88ce330",
+      "data/catalog/starting_supplies.json": "28df9c7dee3003e8608463b0150cac6475aa7cff7dedc2fd896a099381d08b3e",
+      "data/catalog/style_tokens.json": "4b9249e0f1dee59356d1cf5b08240bd73b310b61b7923eca1da614253598db2a"
+    },
+    "after": {
+      "tests/benchmark_day.gd": "85ae7b92eb5ae7be0167af976103c0649c739b39e3720c625d52cd70022491a8",
+      "simulation_bin/librebirth_sim.arm64.dylib": "92b0a2361f2eb4a0d707761a0aa6707d560e2b1574c20e8b2396a389462514f0",
+      "data/catalog/build_menu.json": "6ba50113b80a3065581148219402dfdc7f0a71d4704d640e86f789cea9cdef62",
+      "data/catalog/buildings.json": "ebed8f4f5a4190e63d4c8d74d90be2b885f9a35093ba68afa1ac1711182dddd8",
+      "data/catalog/combat.json": "38b0f9506017bac4beefd23284211ca9f37ba74afa4e59f0c828dedc3dea1942",
+      "data/catalog/enclosures.json": "f336502466308bafb4f5c69f2503f55246e8972e0068e8dba2a94aa404dbe213",
+      "data/catalog/goods.json": "7801c0d4426b35e1c4f7f9ede10705f7667777ba6bb5ebc8177667707a3d73e1",
+      "data/catalog/grades.json": "8cf1ef16517e74179b85aa1daeb2cd3d2466b19a00bdd2ca25869e80ee9456a6",
+      "data/catalog/ladders.json": "083e14fb75d76b664abbeee753bcb8a3985ae86fe3461c2af369309d4887593e",
+      "data/catalog/map_features.json": "7a89a82a78d403c8c4770ece7bb3917d87e1a3c258cfd20e2dcce84ad8f0c568",
+      "data/catalog/recipes.json": "c36cd7fb8490305f635af58e1378f1e1c64794deefb2cd8797bfe0ea2b5bb0ed",
+      "data/catalog/research.json": "57b66d19cf0cc9429e22736bd4c4a28b7afc04795fa187c296d7fd65c88ce330",
+      "data/catalog/starting_supplies.json": "28df9c7dee3003e8608463b0150cac6475aa7cff7dedc2fd896a099381d08b3e",
+      "data/catalog/style_tokens.json": "4b9249e0f1dee59356d1cf5b08240bd73b310b61b7923eca1da614253598db2a"
+    }
+  }
+}

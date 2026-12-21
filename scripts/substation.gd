@@ -167,14 +167,16 @@ static func migrate(world,saved:Dictionary) -> void:
 					break
 		elif job==DELIVERY: s.work_tile=dock(st)+Vector2i.UP
 		else: continue
-		if s.job==job: s.path.clear()
-		else: s.suspended_task.erase("destination")
+		if s.job==job: s.clear_path()
+		else:
+			s.changed_data()
+			s.suspended_task.erase("destination")
 	for cart in world.frontier.carts:
 		if cart.mode!="substation": continue
 		var tile:=dock(st)
 		cart.site=[tile.x,tile.y]
 		for s in world.settlers:
-			if s.id==cart.driver and s.driving and s.need_task.is_empty(): s.path.clear()
+			if s.id==cart.driver and s.driving and s.need_task.is_empty(): s.clear_path()
 
 static func placement_error(st:Dictionary,kind:String,r:Rect2i) -> String:
 	if not REGION.intersects(r): return ""

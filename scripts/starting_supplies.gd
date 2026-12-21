@@ -1,7 +1,8 @@
 extends RefCounted
 ## New-game cargo, never a load-time grant. Same seed reproduces salvage contents/sites.
 static func distribute(world) -> void:
-	for token in world.stock: world.stock[token]=0
+	# Match the float quantities used by WorldState initialization and load.
+	for token in world.stock: world.stock[token]=0.0
 	var remaining:Dictionary=preload("res://scripts/data/catalog.gd").document("starting_supplies").duplicate()
 	# Keep the first Storage and tent affordable before any loose goods can be hauled.
 	var priority:=preload("res://scripts/construction.gd").cost("storage")

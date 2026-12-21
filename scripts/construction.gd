@@ -7,7 +7,7 @@ static func tick(world,b,delta: float) -> bool:
 	if not b.under_construction: return false
 	if not b.enabled or b.hp<=0 or b.condition<=0:
 		b.status="Construction paused · site disabled or damaged"; return true
-	var builders: Array=world.settlers.filter(func(s): return s.workplace_id==b.id and s.job=="Work" and s.need_task.is_empty() and not s.eating and not s.combat.engaged and s.work_tile in b.work_tiles() and s.position.distance_to(Definitions.tile_center(s.work_tile))<1.2)
+	var builders: Array=world.workplace_candidates(b.id).filter(func(s): return s.workplace_id==b.id and s.job=="Work" and s.need_task.is_empty() and not s.eating and not s.combat.engaged and s.work_tile in b.work_tiles() and s.position.distance_to(Definitions.tile_center(s.work_tile))<1.2)
 	if builders.size()<2:
 		b.status="Construction needs 2 builders present · %d/2"%builders.size(); return true
 	for s in builders:
@@ -30,11 +30,15 @@ static func cost(kind: String) -> Dictionary:
 		var amount:=maxi(0,int(DataSchema.number(Definitions.BUILDING_TYPES[kind].construction_cost[good])))
 		if Definitions.GOODS.has(good) and amount>0: result[good]=amount
 	return result
+static func free_load(s) -> int:
+	if s.job=="DeliverCart" or s.suspended_task.get("job")=="DeliverCart": return 0
+	return maxi(0,s.carried_amount-s.incoming_units)
+
 static func available(world) -> Dictionary:
 	var inventory: Dictionary={}
 	for token in world.stock: inventory[token]=floorf(maxf(0,DataSchema.number(world.stock[token])))
 	for s in world.settlers:
-		if s.carried_amount>0: world.Inventory.add(inventory,s.carried_good,s.carried_amount,s.carried_grade)
+		if s.carried_amount>0: world.Inventory.add(inventory,s.carried_good,free_load(s),s.carried_grade)
 	return inventory
 static func plan(world,kind: String) -> Dictionary:
 	return plan_for(world,cost(kind))
@@ -68,7 +72,7 @@ static func pay_for(world,amounts: Dictionary) -> bool:
 		for s in world.settlers:
 			if left<=0: break
 			if world.Inventory.key(s.carried_good,s.carried_grade)!=token: continue
-			var taken:=mini(left,s.carried_amount); s.carried_amount-=taken; left-=taken
+			var taken:=mini(left,free_load(s)); s.carried_amount-=taken; left-=taken
 			if s.carried_amount==0: s.cheat_cargo=false
 		world.GoodsAccounting.record(world,world.Inventory.good(token),0,selected.items[token],world.Inventory.grade(token))
 	return true

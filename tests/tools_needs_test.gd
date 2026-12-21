@@ -26,9 +26,13 @@ func _init() -> void:
 	s.position=Definitions.tile_center(water_store.entrance_tile())
 	expect(Needs.equip_water(w,s),"Automatically fills bottle from water")
 	expect(w.stock.bottles==0 and w.stock.water==19 and s.water_seconds==86400,"Bottle hydration lasts 24h and consumes stock")
-	Needs.advance(w,s,86399)
-	expect(s.bottle=="bottled_water" and s.water_seconds==1,"Bottle lasts a complete day")
+	Needs.advance(w,s,84600)
+	w.elapsed=84600
+	Needs.advance(w,s,1799)
+	expect(s.bottle=="bottled_water" and s.water_seconds==1800 and s.need_drain==1799,"Bottle lasts until the last half-hour boundary")
+	w.elapsed=86399
 	Needs.advance(w,s,1)
+	w.elapsed=86400
 	expect(s.bottle=="bottles" and s.water_seconds==0,"Bottle becomes empty at expiry")
 	expect(Needs.equip_water(w,s) and w.stock.water==18 and w.stock.bottles==0,"Empty bottle refills without duplicating bottle")
 	s.position=Definitions.tile_center(w.depot)+Vector3(20,0,0)
@@ -36,9 +40,12 @@ func _init() -> void:
 	s.food_seconds=0
 	s.sleep_seconds=86400 # Isolate hunger from the earlier bottle-expiry clock.
 	Needs.begin(w,s)
-	expect(s.need_task=="food" and s.job=="Needs" and w.stock.berries==50,"Hunger interrupts work without remotely consuming stock")
+	expect(s.need_task=="food" and s.job=="Needs" and w.stock.berries==49 and s.meal_good=="berries" and w.GoodsAccounting.report(w).berries.consumed==0,"Hunger reserves food but consumption waits for arrival")
 	s.position=Definitions.tile_center(s.need_target)
 	s.path.clear()
+	Needs.service(w,s)
+	expect(s.eating and s.food_seconds==0 and s.eating_until==88200,"Meal lasts thirty minutes on a half-hour start")
+	w.elapsed=s.eating_until
 	Needs.service(w,s)
 	expect(s.job=="wood" and s.need_task.is_empty() and w.stock.berries==49 and s.food_seconds==86400,"Meal consumes exactly one unit and restores assignment")
 	w.needs_enabled=false

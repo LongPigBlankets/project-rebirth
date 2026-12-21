@@ -8,6 +8,9 @@ func _init() -> void: run.call_deferred()
 func run() -> void:
 	var world:=WorldState.new()
 	world.needs_enabled=false
+	# Provision this empty fixture for the workshop construction command.
+	var cost:=world.Construction.cost("workshop")
+	for good in cost: world.stock[good]=float(cost[good])
 	var s:=SettlerData.new()
 	s.id=1
 	s.position=Vector3(21,0,21)
