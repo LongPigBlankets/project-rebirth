@@ -193,5 +193,6 @@ static func can_cook(world,recipe: Dictionary) -> bool:
 
 static func cooked_total(world) -> float:
 	var total := 0.0
-	for good in Definitions.PREPARED_FOODS: total+=DataSchema.number(world.stock.get(good))
+	for token in world.stock:
+		if world.stock[token]>0 and world.Inventory.good(token) in Definitions.PREPARED_FOODS: total+=world.stock[token]
 	return total

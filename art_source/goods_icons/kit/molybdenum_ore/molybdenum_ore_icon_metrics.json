@@ -1,0 +1,304 @@
+{
+  "revision": "molybdenum_ore_v2",
+  "objects": 33,
+  "structural_hosts": [
+    "quartz",
+    "quartz ridge",
+    "ochre",
+    "chip",
+    "chip.001",
+    "lamellar crystal",
+    "cleavage",
+    "silver edge",
+    "silver edge.001",
+    "hexagonal face",
+    "upper rim",
+    "sky",
+    "highlight",
+    "reflection",
+    "edge",
+    "lamellar crystal.001",
+    "cleavage.001",
+    "silver edge.002",
+    "silver edge.003",
+    "hexagonal face.001",
+    "sky.001",
+    "sheen",
+    "reflection.001",
+    "edge.001",
+    "lamellar crystal.002",
+    "cleavage.002",
+    "silver edge.004",
+    "silver edge.005",
+    "hexagonal face.002",
+    "sky.002",
+    "highlight.001",
+    "reflection.002",
+    "edge.002"
+  ],
+  "topology": "Three layered molybdenite plates on pale quartz",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0024,
+    "spacing_fraction": 0.013,
+    "strength": 0.24,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          2,
+          3,
+          4
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "molybdenum_ore",
+  "camera_degrees": [
+    89.00000133828577,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.93 x 0.32 x 1.95"
+  ],
+  "mesh_checks": {
+    "quartz": {
+      "vertices": 28,
+      "faces": 16,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "quartz ridge": {
+      "vertices": 22,
+      "faces": 13,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "ochre": {
+      "vertices": 10,
+      "faces": 7,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "chip": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "chip.001": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "lamellar crystal": {
+      "vertices": 16,
+      "faces": 10,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "cleavage": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "silver edge": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "silver edge.001": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "hexagonal face": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "upper rim": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "sky": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "highlight": {
+      "vertices": 10,
+      "faces": 7,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "reflection": {
+      "vertices": 6,
+      "faces": 5,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "edge": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "lamellar crystal.001": {
+      "vertices": 16,
+      "faces": 10,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "cleavage.001": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "silver edge.002": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "silver edge.003": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "hexagonal face.001": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "sky.001": {
+      "vertices": 6,
+      "faces": 5,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "sheen": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "reflection.001": {
+      "vertices": 6,
+      "faces": 5,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "edge.001": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "lamellar crystal.002": {
+      "vertices": 16,
+      "faces": 10,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "cleavage.002": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "silver edge.004": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "silver edge.005": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "hexagonal face.002": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "sky.002": {
+      "vertices": 6,
+      "faces": 5,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "highlight.001": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "reflection.002": {
+      "vertices": 6,
+      "faces": 5,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "edge.002": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.183,
+    "target": [
+      0.0,
+      -0.124,
+      0.994
+    ]
+  }
+}

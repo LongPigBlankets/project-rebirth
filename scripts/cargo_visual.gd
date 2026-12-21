@@ -10,7 +10,7 @@ const Joinery := preload("res://scripts/joinery_loads.gd")
 const Staples := preload("res://scripts/staple_loads.gd")
 const Textiles := preload("res://scripts/textile_loads.gd")
 # Keep individual models for handlers and storage, pack cases on trucks.
-const BOXED := ["biowaste","fastener","insulator","milk","beer","wine","bottled_water",
+const BOXED := ["mining_equipment","tinned_goods","dry_carbs","packaging","books","cardboard","paper","paint","integrated_electronics","welding_equipment","ceramics","diamond","biowaste","fastener","insulator","milk","beer","wine","bottled_water",
 	"carbonated_beverage","vinegar","vegetable_oil","ultrapure_water",
 	"window_hardware","thread","clothing","medicine","electrical_components","battery",
 	"preserved_fruit","preserved_vegetables","preserved_meat","preserved_fish",
@@ -19,7 +19,7 @@ const BOXED := ["biowaste","fastener","insulator","milk","beer","wine","bottled_
 	"frozen_cooked_food","rations",
 	"tea_and_coffee","yeast","hops","tallow",
 	"leather_goods",
-	"luxury_clothing","cold_weather_clothing","industrial_protective_equipment","thermoplastic","thermoset_plastic",
+	"luxury_goods","cold_weather_clothing","industrial_protective_equipment","thermoplastic","thermoset_plastic",
 	"bandage","antibiotics","antibacterials","painkillers","iodine",
 	"anaesthetics","vaccines","iv_fluid","field_supplies",
 	"filter_media","catalyst_alumina","catalyst_co_mo","catalyst_cu_zn","catalyst_fischer_tropsch",
@@ -53,6 +53,52 @@ const STANDALONE := {
 	"military_vehicles": preload("res://assets/goods/props/loose_military_vehicles.glb"),
 }
 const MODELS := {
+	"vanadium_ore": preload("res://assets/goods/props/loose_tantalum_ore.glb"),
+	"magnesium_ore": preload("res://assets/goods/props/loose_gypsum.glb"),
+	"brine": preload("res://assets/goods/props/loose_water.glb"),
+	"e_waste": preload("res://assets/goods/props/metal_scrap.glb"),
+	"alumina": preload("res://assets/goods/props/loose_industrial_salt.glb"),
+	"vanadium": preload("res://assets/goods/props/aluminium_lod0.glb"),
+	"solid_rubbish": preload("res://assets/goods/props/loose_solid_rubbish.glb"),
+	"wastewater": preload("res://assets/goods/props/loose_wastewater.glb"),
+	"sludge": preload("res://assets/goods/props/loose_sludge.glb"),
+	"toxic_sludge": preload("res://assets/goods/props/loose_toxic_sludge.glb"),
+	"mining_equipment": preload("res://assets/goods/props/loose_mining_equipment.glb"),
+	"red_mud": preload("res://assets/goods/props/loose_red_mud.glb"),
+	"tinned_goods": preload("res://assets/goods/props/loose_tinned_goods.glb"),
+	"dry_carbs": preload("res://assets/goods/props/loose_dry_carbs.glb"),
+	"packaging": preload("res://assets/goods/props/loose_packaging.glb"),
+	"books": preload("res://assets/goods/props/loose_books.glb"),
+	"cardboard": preload("res://assets/goods/props/loose_cardboard.glb"),
+	"paper": preload("res://assets/goods/props/loose_paper.glb"),
+	"woodchips": preload("res://assets/goods/props/loose_woodchips.glb"),
+	"paint": preload("res://assets/goods/props/loose_paint.glb"),
+	"integrated_electronics": preload("res://assets/goods/props/loose_integrated_electronics.glb"),
+	"welding_equipment": preload("res://assets/goods/props/loose_welding_equipment.glb"),
+	"ceramics": preload("res://assets/goods/props/loose_ceramics.glb"),
+	"platinum_group_ore": preload("res://assets/goods/props/loose_platinum_group_ore.glb"),
+	"molybdenum_ore": preload("res://assets/goods/props/loose_molybdenum_ore.glb"),
+	"nickel_ore": preload("res://assets/goods/props/loose_nickel_ore.glb"),
+	"rare_earth_ore": preload("res://assets/goods/props/loose_rare_earth_ore.glb"),
+	"silver_ore": preload("res://assets/goods/props/loose_silver_ore.glb"),
+	"tantalum_ore": preload("res://assets/goods/props/loose_tantalum_ore.glb"),
+	"zinc_ore": preload("res://assets/goods/props/loose_zinc_ore.glb"),
+	"cassiterite": preload("res://assets/goods/props/loose_cassiterite.glb"),
+	"galena": preload("res://assets/goods/props/loose_galena.glb"),
+	"ilmenite": preload("res://assets/goods/props/loose_ilmenite.glb"),
+	"lithium_ore": preload("res://assets/goods/props/loose_lithium_ore.glb"),
+	"manganese_ore": preload("res://assets/goods/props/loose_manganese_ore.glb"),
+	"gold_ore": preload("res://assets/goods/props/loose_gold_ore.glb"),
+	"copper_ore": preload("res://assets/goods/props/loose_copper_ore.glb"),
+	"cobalt_ore": preload("res://assets/goods/props/loose_cobalt_ore.glb"),
+	"chromium_ore": preload("res://assets/goods/props/loose_chromium_ore.glb"),
+	"bauxite": preload("res://assets/goods/props/loose_bauxite.glb"),
+	"tyre": preload("res://assets/goods/props/loose_tyre.glb"),
+	"window": Joinery.WINDOW,
+	"carbon_fibre": preload("res://assets/goods/props/loose_carbon_fibre.glb"),
+	"carbon": preload("res://assets/goods/props/loose_carbon.glb"),
+	"tungsten_ore": preload("res://assets/goods/props/loose_tungsten_ore.glb"),
+	"mixed_ore": preload("res://assets/goods/props/loose_mixed_ore.glb"),
 	"wood_ash": preload("res://assets/goods/props/loose_wood_ash.glb"),
 	"silicon_wafer": preload("res://assets/goods/props/loose_silicon_wafer.glb"),
 	"furniture": preload("res://assets/goods/props/loose_furniture.glb"),
@@ -254,8 +300,16 @@ const BEDS := {
 	"lorry": {"columns":4, "rows":22, "floor":1.492, "first":-3.30, "spacing":0.52},
 	"cart": {"columns":2, "rows":2, "floor":0.648, "first":0.394, "spacing":0.52},
 }
+# Smaller cases fit between the pickup wheel arches three abreast.
+# Use standard slots for mixed cargo so bigger items keep their clearance.
+const SMALL_CASE_BEDS := {
+	"pickup": {"columns":3, "rows":6, "first":0.5575, "spacing":0.335},
+	"cart": {"columns":3, "rows":3, "first":0.319, "spacing":0.335},
+}
 # Dedicated loose piles grow in volume instead of repeating slot-sized models.
-const GROUND_HEAPS := ["salvaged_plastic","sulfur","wood_ash","perished_food","silicon","coal","fuel_coal","limestone","bog_iron_oxide","dirt","clay",
+const GROUND_HEAPS := ["vanadium_ore","magnesium_ore","alumina","e_waste","solid_rubbish","woodchips","platinum_group_ore","molybdenum_ore","nickel_ore","rare_earth_ore","silver_ore","tantalum_ore","zinc_ore",
+	"cassiterite","galena","ilmenite","lithium_ore","manganese_ore",
+	"gold_ore","copper_ore","cobalt_ore","chromium_ore","bauxite","carbon","tungsten_ore","mixed_ore","salvaged_plastic","sulfur","wood_ash","perished_food","silicon","coal","fuel_coal","limestone","bog_iron_oxide","dirt","clay",
 	"spoil","sand","gypsum","charcoal","coke","waste_metal","starch_roots","sugar_beets",
 	"solid_biofuel","agricultural_waste","forestry_waste","lignin"]
 ## A pile on the ground shows one load for each of these many units, up to PILE_MAX.
@@ -280,6 +334,8 @@ static func create(good: String,grade: int = 1,compact: bool = true, amount:int 
 		elif good in ["slag","alloy_scrap"]: model.scale *= .225
 		elif good in ["ferrochrome","ferromanganese"]: model.scale *= .64
 		elif compact and (good in Textiles.BOLTS or good=="insulation"): model.scale *= .5
+		elif compact and good=="tyre": model.scale *= .78
+		elif compact and good=="mining_equipment": model.scale *= .30
 		elif compact and good in Joinery.COMPACT: model.scale *= Joinery.COMPACT[good]
 		elif compact and good in Machinery.COMPACT: model.scale *= Machinery.COMPACT[good]
 		elif compact and good in Electrical.CARRY: model.scale *= Electrical.CARRY[good]
@@ -329,7 +385,9 @@ static func _pack_containers(item: Node3D,seed_value: int,extra: bool = true) ->
 static func build_vehicle(parent: Node3D, good: String) -> void:
 	var model:=STANDALONE[good].instantiate() as Node3D
 	model.rotation.y=PI
-	if good=="truck":
+	if good=="wheelbarrow":
+		model.name="WheelbarrowVisual"
+	elif good=="truck":
 		model.name="LorryVisual"
 		# The flatbed's origin is at the fifth wheel.
 		model.position.z=-4.35
@@ -350,11 +408,14 @@ static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void
 				part.visibility_range_end_margin = 0
 			parent.add_child(tower)
 		elif good=="pickup_truck": PickupView.build(parent,false)
-		elif good in ["truck","motorised_cart"]: build_vehicle(parent,good)
+		elif good in ["truck","motorised_cart","wheelbarrow"]: build_vehicle(parent,good)
 		else:
 			var parked:=STANDALONE[good].instantiate() as Node3D
 			if good=="wagon": parked.rotation.y=-PI/2
 			parent.add_child(parked)
+		return
+	if good=="tyre":
+		Carts.Tyres.ground(parent,MODELS.tyre,amount)
 		return
 	if good=="sawn_lumber":
 		Joinery.ground_lumber(parent,amount)
@@ -411,6 +472,9 @@ static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void
 		return
 	var top := Vector3(0,FreightCrate.SIZE.y,0) if good in BOXED and good not in MODELS else Vector3(0,0,0.51)
 	var spots := [Vector3(-0.29,0,0),Vector3(0.29,0,0),top]
+	if good in FreightCrate.SMALL_GOODS:
+		for i in spots.size():
+			spots[i] *= FreightCrate.SMALL_SCALE
 	if good=="diesel" and count>1:
 		var spacing:=.365 if grade==1 else .332
 		for i in count:
@@ -425,7 +489,7 @@ static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void
 		spots = [Vector3(-0.37,0,back),Vector3(0.37,0,back),Vector3(0,0,0.35)]
 	# Two large units fit on a two-metre ground tile.
 	var electrical := good in Electrical.GROUND
-	if good in ["medical_imaging_equipment","agri_forestry_robots","home_appliances","furniture"]:
+	if good in ["mining_equipment","medical_imaging_equipment","agri_forestry_robots","home_appliances","furniture"]:
 		parent.add_child(create(good,grade,false))
 		return
 	if good=="transformer" or (good in Machinery.PICKUP and not electrical):
@@ -481,6 +545,8 @@ static func load_plan(cargo: Dictionary,slots: int,capacity: int,truck: bool = f
 	# Use the same proportional allocator for exact pack counts and mixed roof grades.
 	if truck:
 		var first:=Inventory.good(amounts.keys()[0])
+		if first=="mining_equipment" and amounts.size()==1:
+			count=1 # One full-bed case or one sealed lorry container.
 		if first in Masonry.PACK_UNITS and cargo.keys().all(func(id): return cargo[id]<=0 or Inventory.good(id)==first):
 			count=Masonry.packs(first,mini(int(total),capacity))
 	# Share the visible slots proportionally. Start with the largest loads
@@ -595,7 +661,13 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 	node.set_meta("cargo_kind",kind)
 	node.set_meta("last_cargo",cargo.duplicate())
 	var bed: Dictionary = BEDS[kind]
+	var small_cases := kind in SMALL_CASE_BEDS and not cargo.is_empty() and cargo.keys().all(
+		func(token): return Inventory.good(token) in FreightCrate.SMALL_GOODS)
+	if small_cases:
+		bed = bed.merged(SMALL_CASE_BEDS[kind],true)
 	var plan := load_plan(cargo,bed.rows*bed.columns,Carts.capacity(cart),Carts.single_good(cart))
+	if small_cases:
+		plan.resize(clampi(Carts.count(cart),0,plan.size()))
 	# Fit a tank when the job is accepted. A single visual token labels
 	# the empty vessel, without inserting a unit into cargo or the ledger.
 	var empty_body:=plan.is_empty() and not body.is_empty() and Carts.count(cart)==0
@@ -614,9 +686,12 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 	var textile:=not container and not plan.is_empty() and plan[0] in Textiles.PACK
 	var staple:=Carts.single_good(cart) and not plan.is_empty() and (plan[0] in Staples.SACKS or plan[0] in Staples.BULK)
 	var rebar:=kind in REBAR and not plan.is_empty() and plan[0]=="rebar" and Carts.compatible(cart,"rebar")
+	var tyres:=Carts.single_good(cart) and first=="tyre" and Carts.compatible(cart,first)
 	var joinery:=Carts.single_good(cart) and first in Joinery.COMPACT and Carts.compatible(cart,first)
 	var masonry:=Carts.single_good(cart) and first in Masonry.PACK_UNITS and Carts.compatible(cart,first)
 	var exact_counts:=Vector2i(boards,Carts.count(cart) if machinery or textile or staple else int(Inventory.quantity(cargo,"transformer")))
+	if tyres:
+		exact_counts.y=mini(Carts.count(cart),Carts.Tyres.limit(kind))
 	if joinery:
 		if first=="sawn_lumber":
 			exact_counts.y=Joinery.plank_count(kind,Carts.count(cart),Carts.capacity(cart))
@@ -651,9 +726,19 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 	var load_root := Node3D.new()
 	load_root.name = "Cargo"
 	node.add_child(load_root)
+	if tyres:
+		Carts.Tyres.load_deck(load_root,MODELS.tyre,kind,exact_counts.y,bed.floor)
+		return
 	if tanks:
 		Freight.load_tanks(load_root,first,plan,bed.floor,quarter)
 		if switching: _swap_body(load_root,true)
+		return
+	if kind=="pickup" and first=="mining_equipment":
+		var kit:=FreightCrate.create(first)
+		# Keep the case between the wheel wells and clear of the cab and tailgate.
+		kit.scale=Vector3(1.06,0.86,1.86)/FreightCrate.SIZE
+		kit.position=Vector3(0,bed.floor,bed.first+0.5*(bed.rows-1)*bed.spacing)
+		load_root.add_child(kit)
 		return
 	if kind=="pickup" and first=="diesel" and Carts.compatible(cart,first):
 		_load_diesel(load_root,plan,bed.floor,quarter)
@@ -733,8 +818,12 @@ static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 		else:
 			item=create(good,Inventory.grade(token))
 		var x := (i%columns-(columns-1)*0.5)*0.55
+		if small_cases:
+			var row_count := mini(columns,plan.size()-i+i%columns)
+			x = (i%columns-(row_count-1)*0.5)*0.35
 		if kind=="wheelbarrow":
-			item.scale*=.6
+			if good not in FreightCrate.SMALL_GOODS:
+				item.scale*=.6
 			x*=.6
 		item.position = Vector3(x,bed.floor,bed.first+floori(float(i)/columns)*bed.spacing)
 		if good in Electrical.GROUND:

@@ -16,6 +16,8 @@ const LODS := [
 # holds on to a level already showing: a crate made inside it would show none at all.
 const RANGES := [Vector2(0,25),Vector2(24.9,60),Vector2(59.9,0)]
 const SIZE := Vector3(0.54,0.42,0.50)
+const SMALL_GOODS := ["diamond", "luxury_goods"]
+const SMALL_SCALE := 0.60
 const POSTER_MATERIAL := "crate_poster"
 
 # The printed sheet, as on the packaged-solids trailer: cream paper, a thin border line.
@@ -81,6 +83,8 @@ static func create(good: String) -> Node3D:
 	var crate := Node3D.new()
 	crate.name = "Crate"
 	crate.set_meta("good",good)
+	if good in SMALL_GOODS:
+		crate.scale = Vector3.ONE * SMALL_SCALE
 	for level in range(_meshes.size()):
 		var part := MeshInstance3D.new()
 		part.name = "Lod%d" % level

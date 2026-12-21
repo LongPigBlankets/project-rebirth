@@ -8,6 +8,9 @@ const DISPLAY:=60
 ## An icon installed as assets/goods/<good>.png replaces the silhouette. Icons and silhouettes are made
 ## once at three times 60 px, so they stay sharp in the goods graph's 1.5x cards on a 2x display.
 const INSTALLED:="res://assets/goods/%s.png"
+# Borrow existing silhouettes until these six production goods have dedicated art.
+const TEMPORARY_ART:={"vanadium_ore":"tantalum_ore","magnesium_ore":"gypsum","brine":"water",
+	"e_waste":"scrap","alumina":"industrial_salt","vanadium":"aluminium"}
 const INSTALLED_SIZE:=DISPLAY*3
 const Slot:="res://scripts/good_icon_rect.gd"
 static func root_window() -> Window:
@@ -95,8 +98,32 @@ static func tooltip(text: String,lines: Array) -> Control:
 		row.add_child(sum(line[1],false,true))
 		column.add_child(row)
 	return column
+# Two 60 px illustrations share ten pixels. Keep the material in front.
+static func process_picture(good:String,grade:int) -> Control:
+	var cast:=good.begins_with("hot_cast_")
+	if good=="heat":
+		return picture("process/heat_g%d"%clampi(grade,1,4))
+	if good=="molten_glass" or not (cast or good.begins_with("molten_")): return picture(good)
+	var metal:=good.trim_prefix("hot_cast_").trim_prefix("molten_")
+	if metal=="hematite": metal="iron"
+	var phases:Dictionary=preload("res://scripts/data/catalog.gd").document("production").rules.phases
+	var heat:=int(phases.get(good,{}).get(str(grade),3))
+	var markers:=["cast_red","cast_orange","cast_gold","cast_white"] if cast else ["molten_hematite","molten_orange","molten_steel","molten_white"]
+	var pair:=HBoxContainer.new()
+	pair.name="MetalState"
+	pair.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	pair.add_theme_constant_override("separation",-roundi(size()/6.0))
+	pair.add_child(picture("process/"+markers[heat-1]))
+	pair.add_child(picture(metal))
+	return pair
+
 static func installed(good: String) -> Texture2D:
+	if good=="heat": good="process/heat_g1"
+	if good!="molten_glass" and good not in ["hot_cast_steel","molten_steel","molten_hematite"] and (good.begins_with("molten_") or good.begins_with("hot_cast_")):
+		good=good.trim_prefix("hot_cast_").trim_prefix("molten_")
 	var path: String=INSTALLED%good
+	if not ResourceLoader.exists(path) and good in TEMPORARY_ART:
+		path=INSTALLED%TEMPORARY_ART[good]
 	if not ResourceLoader.exists(path): return null
 	var texture:=load(path) as Texture2D
 	if texture==null: return null

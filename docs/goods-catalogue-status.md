@@ -1,5 +1,25 @@
 # Goods catalogue: what is in the game, and what the design still has to say
 
+## Installed production catalogue
+
+The runtime combines the original catalogue with `data/catalog/production.json` in `scripts/data/catalog.gd`. The 321 reviewed goods and 637 grades are joined by 47 internal metal states with 87 grades for casting and cooling. The 1,125 recipes include 80 original recipes, 957 review orders, 87 casting and cooling stages and one generator conversion. See [module coverage and current hosts](design/production-facilities.md) and the [recipe index](design/production-orders.csv).
+
+The production file is checked in. The game requires no external review export. To regenerate it from the reviewed snapshot, run `python3 tools/install_recipe_review.py /path/to/recipe-source/data.json` with its sibling review folder containing `Source-review.csv`, followed by `python3 tools/production_facilities.py` and `python3 tools/production_dependencies.py`. The latter runs Godot headless to refresh the [dependency review](design/production-dependencies.md), CSV and advisory in-game tooltips. Missing goods quantities default to one. Initial cycle duration for added orders is one game hour. Grade windows, coproducts, fractional quantities and one-time installations come from the draft.
+
+The module report uses a checked-in snapshot of the mine review branch. To verify the models and refresh that snapshot, run `python3 tools/reviewed_modules.py <review-commit> <checkout-with-LFS-models>` before rebuilding the report. The defaults use the pinned review commit and the sibling `mine-module-pr-series` checkout.
+
+### Provisional behaviour
+
+- 134 building types host production. 182 orders use temporary sites. Field orders abstract harvesting, extraction and salvage. Mixed Ore uses one finite deposit with 100 parcels, each representing 100 kg. The first matches the review example and later parcels vary by seed. Site reservations are settlement-wide. Recovered vehicles use inventory entries until the dedicated vehicle sites and fleet systems are available.
+- Workshop repairs require a Mechanic at L3 or a fitted G2+ attachment. Fitting costs one Tool G2+ as a temporary cost. The six incoming goods use existing visual assets.
+- Reviewed orders draw from settlement stock. Utilities and hot metals use a shared, non-haulable supply pool. Original port-based recipes retain their own buffers. Graded construction, equipment loans and robot operation are active. The catalogue also carries proposal data for service coverage, expeditions, settler demand and healthcare. Those systems still need individual runtime integration. Named research requirements and production sites in the draft are descriptive until their gameplay unlocks are available.
+- Use `godot --headless --script res://tests/production_orders_test.gd` for supplied batch checks and `godot --headless --script res://tests/production_selection_test.gd` for the picker, simulation, snapshot and save path.
+
+## Earlier catalogue assessment
+
+The following notes describe the base tables before the production import.
+
+
 Status on 2026-09-18, against [design/goods-recipes-catalogue.md](design/goods-recipes-catalogue.md).
 
 ## Owner decisions applied on 2026-09-18
@@ -33,7 +53,7 @@ Goods the game already had keep their rows and only gained missing grades; a pla
 | Game good | Catalogue good | Note |
 | --- | --- | --- |
 | `charcoal` | Coke G1 | both exist now; recipes still use `charcoal` |
-| `iron`, `steel` | Iron G1–G3, Steel G1–G4 | the game's grade names differ (Cast / Forgeable / Refined / High-Purity; Basic / Standard / High-Quality / Precision) and iron has a fourth grade; left as they are |
+| `iron`, `steel` | Iron G1–G4, Steel G1–G3 | Steel uses Basic, Structural and Engineering grades. Tool steel belongs to Durable Alloy G2. |
 | `parts`, `iron_parts`, `steel_parts`, `basic_tools` | the nine part goods, Tool G1–G6 | both exist |
 | `plastic` | Thermoset, Thermoplastic, Salvaged Plastic | both exist |
 | `fuels` | Diesel, Naphtha, Kerosene | both exist (Motor Spirit was removed from the game by the owner, 6 December 2026) |

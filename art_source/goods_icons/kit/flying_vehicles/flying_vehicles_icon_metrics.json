@@ -1,10 +1,14 @@
 {
   "revision": "flying_vehicles_v2",
-  "objects": 16,
+  "objects": 50,
   "structural_hosts": [
-    "fuselage"
+    "airframe",
+    "engine cowl",
+    "aerofoil",
+    "aerofoil.001",
+    "spinner"
   ],
-  "topology": "High-wing single prop aircraft with red cowling",
+  "topology": "Ivory high-wing taildragger with a red cowl, cabin glazing and wing struts",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -28,7 +32,9 @@
       {
         "name": "shadowed_faces",
         "labels": [
-          1
+          1,
+          2,
+          7
         ],
         "thresholds": [
           0.65,
@@ -52,27 +58,51 @@
   "standard": "rebirth_goods_v11",
   "view": "flying_vehicles",
   "camera_degrees": [
-    73.99999750577815,
+    79.99999767274336,
     0.0,
-    57.99999933726732
+    59.00000050345972
   ],
   "validation": [
-    "bbox world 2.64 x 2.40 x 0.85"
+    "bbox world 2.92 x 2.31 x 0.93"
   ],
   "mesh_checks": {
-    "fuselage": {
-      "vertices": 140,
-      "faces": 114,
+    "airframe": {
+      "vertices": 224,
+      "faces": 194,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "engine cowl": {
+      "vertices": 160,
+      "faces": 130,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "aerofoil": {
+      "vertices": 81,
+      "faces": 74,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "aerofoil.001": {
+      "vertices": 81,
+      "faces": 74,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "spinner": {
+      "vertices": 128,
+      "faces": 98,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 2.647,
+    "span": 2.549,
     "target": [
-      0.286,
-      -0.123,
-      0.57
+      0.12,
+      -0.039,
+      0.496
     ]
   }
 }

@@ -1,0 +1,85 @@
+{
+  "revision": "window_v2",
+  "objects": 33,
+  "structural_hosts": [
+    "jamb",
+    "jamb.001"
+  ],
+  "topology": "Two glazed casements with recessed beads, brass latch and a pair of reflected stripes",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0024,
+    "spacing_fraction": 0.013,
+    "strength": 0.24,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "window",
+  "camera_degrees": [
+    84.99999667351618,
+    0.0,
+    -18.000000500895634
+  ],
+  "validation": [
+    "bbox world 1.20 x 0.09 x 1.15"
+  ],
+  "mesh_checks": {
+    "jamb": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "jamb.001": {
+      "vertices": 96,
+      "faces": 98,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.324,
+    "target": [
+      -0.003,
+      -0.008,
+      0.576
+    ]
+  }
+}

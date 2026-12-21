@@ -1,0 +1,24 @@
+{
+ "good": "ilmenite",
+ "revision": "ilmenite_v4",
+ "overlapping_triangle_pairs": {},
+ "fold_points_on_mesh": {},
+ "pieces": {
+  "rock": {
+   "triangles": 152,
+   "size_m": [
+    0.2945,
+    0.353,
+    0.2557
+   ],
+   "lowest_point_m": 0.0,
+   "stretch": 1.0,
+   "location_m": [
+    0.1081,
+    -0.1001,
+    0.0
+   ]
+  }
+ },
+ "stacking_agreement": 1.0
+}
