@@ -209,7 +209,7 @@ func _init() -> void:
 		var site:Dictionary=FACTORIES[id]
 		self[site.inventory]=site.stock.duplicate(true)
 	factory_damage=District.DAMAGE.duplicate()
-	for id in District.Streets.WRECKS:
+	for id in District.Streets.WRECKS.keys()+District.Land.blockades.keys():
 		wrecks[str(id)]={"stock":RUINS[id].stock.duplicate(true),"surveyed":[]}
 	depths.resize(100)
 	depths.fill(0)
@@ -369,7 +369,10 @@ func recover_ruin(world, s: SettlerData, id: int = 0, section: String = "") -> b
 	else:
 		var key := Factory.next_section(site,world,section)
 		if key.is_empty() or s.job=="ExploreRuin": return false
-		approach = Factory.door(site,key)
+		approach = Factory.work_position(site,key,s.position)
+	if site.has("blockade") and world.navigation.get_id_path(Definitions.world_tile(s.position),approach).is_empty():
+		var sides:Array=site.blockade.doors
+		approach=sides[1] if approach==sides[0] else sides[0]
 	if not world.assign(s, "ExploreRuin"): return false
 	if not s.need_task.is_empty():
 		var destination := Definitions.tile_center(approach)
@@ -491,7 +494,7 @@ func restore(value: Variant) -> void:
 		var level := DataSchema.number(appearances.get(str(site.id)))
 		if level in [1.0,2.0]: factory_damage[str(site.id)] = int(level)
 	var saved_wrecks:=DataSchema.dictionary(d.get("wrecks"))
-	for id in District.Streets.WRECKS:
+	for id in District.Streets.WRECKS.keys()+District.Land.blockades.keys():
 		Factory.restore(RUINS[id],self,DataSchema.dictionary(saved_wrecks.get(str(id))))
 	refugees_arrived=d.get("refugees_arrived")==true
 	carts.clear()

@@ -1,6 +1,14 @@
-// Same geography in metres as world_extent.gd and native/src/outskirts.rs.
-float shoreline(float z) {
-	return -4500.0 + dot(vec3(90.0,35.0,15.0),sin(TAU*z/vec3(4800.0,1650.0,460.0)));
+// One 10 m sample per point plus a header row for the north shore.
+// Use linear filtering without colour conversion for packed data.
+uniform sampler2D region_map : filter_linear, repeat_disable;
+vec4 regional_field(vec2 p) {
+	vec2 size=vec2(textureSize(region_map,0));
+	vec2 cell=clamp((p+vec2(5000.,10000.))*.1,vec2(0.),size-vec2(1.,2.));
+	return textureLod(region_map,(cell+vec2(.5,1.5))/size,0.)*255.;
+}
+float shoreline(float x) {
+	vec2 uv=vec2((x+5000.)*.1+.5,.5)/vec2(textureSize(region_map,0));
+	return dot(textureLod(region_map,uv,0.).rg,vec2(255.,65280.))/32.-10000.;
 }
 
 float grid_span(float q) {
@@ -10,5 +18,5 @@ float grid_span(float q) {
 }
 
 float shore_wash(vec2 p, vec4 primary) {
-	return sin(dot(p,primary.xy)+primary.z+0.44*sin(0.29*p.y));
+	return sin(dot(p,primary.xy)+primary.z+0.44*sin(0.29*p.x));
 }

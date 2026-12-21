@@ -3,7 +3,7 @@ extends RefCounted
 ## Rust shares one index for overlap repair, travel and validated pedestrian exits.
 const Bridge=preload("res://scripts/bridge_layout.gd")
 # Keep flag values and row layout aligned with native/src/lib.rs and movement.rs.
-enum Flags { INDOORS=1, EATING=2, DRIVING=4, WEAR=8, MOTOR=16, ENGAGED=32 }
+enum Flags { INDOORS=1, EATING=2, DRIVING=4, WEAR=8, MOTOR=16, ENGAGED=32, HEAVY=64 }
 enum Mirror { OWNER, PATH, ID, POSITION, SPEED, FLAGS, RETRY, DISTANCE, FUEL, DRIVEN }
 enum Patch { POSE=1, PARAMETERS=2, VEHICLE=4, ROUTE=8 }
 const OUTPUT_SIZE:=7
@@ -58,12 +58,15 @@ static func advance(world:WorldState,people:Array[SettlerData],delta:float,now:f
 		if s.eating: flags|=Flags.EATING
 		if s.driving: flags|=Flags.DRIVING
 		if not world.combat.enemies.has(s) and float(world.trip_lengths.get(s.id,INF))>=world.SHORT_TRIP: flags|=Flags.WEAR
-		if s.motor_vehicle(): flags|=Flags.MOTOR
+		var cart:Dictionary
+		if s.driving:
+			cart=world.get_cart(s.cart_id)
+			if not s.pushing: flags|=Flags.MOTOR
+			if cart.get("vehicle_kind")=="lorry": flags|=Flags.HEAVY
 		if s.combat.engaged: flags|=Flags.ENGAGED
 		var fuel:=0.0
 		var driven:=0.0
 		if not s.path.is_empty() and s.driving and not s.eating:
-			var cart:Dictionary=world.get_cart(s.cart_id)
 			if cart.is_empty() or cart.get("broken",false) or s.pushing!=world.Carts.hand_pushed(cart): return false
 			fuel=DataSchema.number(cart.get("fuel_metres"))
 			driven=DataSchema.number(cart.get("distance_driven"))

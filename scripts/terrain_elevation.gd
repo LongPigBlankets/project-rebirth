@@ -107,9 +107,11 @@ static func height_at(heights: Dictionary,point: Vector3) -> float:
 static func edge_allowed(heights: Dictionary,a: Vector2i,b: Vector2i) -> bool:
 	var delta:=b-a
 	if absi(delta.x)>1 or absi(delta.y)>1: return false
+	if not Extent.connected(a,b): return false
 	if absf(level(heights,a)-level(heights,b))>STEP+0.00001: return false
 	if delta.x!=0 and delta.y!=0:
 		for middle in [Vector2i(a.x,b.y),Vector2i(b.x,a.y)]:
+			if not Extent.connected(a,middle) or not Extent.connected(middle,b): return false
 			if absf(level(heights,a)-level(heights,middle))>STEP+0.00001 or absf(level(heights,b)-level(heights,middle))>STEP+0.00001: return false
 	return true
 static func encode(heights: Dictionary) -> Array:
@@ -121,23 +123,29 @@ static func decode(value: Variant,region: Rect2i) -> Dictionary:
 	for row in DataSchema.array(value):
 		if not row is Array or row.size()!=3: continue
 		var tile:=Vector2i(int(DataSchema.number(row[0])),int(DataSchema.number(row[1])))
-		var h:=snappedf(clampf(DataSchema.number(row[2]),0,32),STEP)
+		# Outer building pads can be well above the original valley's 32 m ceiling.
+		var h:=snappedf(clampf(DataSchema.number(row[2]),0,32 if Extent.CORE.has_point(tile) else 500),STEP)
 		if region.has_point(tile) and (h>0 or not Extent.CORE.has_point(tile)): result[tile]=h
 	return result
-static func raycast(heights: Dictionary,origin: Vector3,direction: Vector3) -> Variant:
+static func _pick_height(heights:Dictionary,point:Vector3,relief:Callable) -> float:
+	var base:=height_at(heights,point)
+	if relief.is_valid(): base=relief.call(point,base)
+	return maxf(Extent.SEA_LEVEL,base)
+
+static func raycast(heights: Dictionary,origin: Vector3,direction: Vector3,relief:Callable=Callable()) -> Variant:
 	var previous:=origin
-	var above:=previous.y-height_at(heights,previous)
+	var above:=previous.y-_pick_height(heights,previous,relief)
 	var distance:=0.0
 	while distance<3600.0:
 		distance+=clampf(above*0.075,1.0,15.0)
 		var point:=origin+direction*distance
-		var next_above:=point.y-maxf(Extent.SEA_LEVEL,height_at(heights,point))
+		var next_above:=point.y-_pick_height(heights,point,relief)
 		if above>=0 and next_above<=0:
 			var lo:=previous
 			var hi:=point
 			for _j in range(12):
 				var mid: Vector3=(lo+hi)*0.5
-				if mid.y>maxf(Extent.SEA_LEVEL,height_at(heights,mid)): lo=mid
+				if mid.y>_pick_height(heights,mid,relief): lo=mid
 				else: hi=mid
 			return (lo+hi)*0.5
 		previous=point

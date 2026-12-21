@@ -209,9 +209,13 @@ static func release(world,cart: Dictionary) -> void:
 	cart.driver=-1
 	cart.mode="manual"
 
+static func access(cart:Dictionary) -> int:
+	if hand_pushed(cart): return Definitions.Extent.Access.FOOT
+	return Definitions.Extent.Access.HEAVY if cart.get("vehicle_kind")=="lorry" else Definitions.Extent.Access.LIGHT
+
 static func order(world,cart: Dictionary,tile: Vector2i,site: bool) -> bool:
 	if cart.get("broken",false) or int(cart.driver)<0 or not world.walkable(tile): return false
-	if world.navigation.get_id_path(Definitions.world_tile(position(cart)),tile).is_empty(): return false
+	if world.navigation.get_id_path(Definitions.world_tile(position(cart)),tile,false,access(cart)).is_empty(): return false
 	cancel_load(world,cart)
 	cart.auto_haul=false
 	cart.site=[tile.x,tile.y]

@@ -19,6 +19,8 @@ through the same factory. The library also draws the valley's bushes (see
 | Spruce | 13–18 | spire, branches sweeping down, tips up | small reddish scales | uplands, woods |
 | Fir | 12–16 | bushy cone, wide at its foot, on a bare trunk for the lowest quarter | smooth grey, resin blisters | uplands, woods |
 
+The [outer woodland](expanded-world.md) also grows pine. Its 14–19 m trunk carries a loose crown of ascending branches above a long bare lower section. It uses the fir needle sprays. The seven original species keep their settlement seed assignments.
+
 A tree **grown in the open** (fewer than two other trees within 5 m) spreads its crown to
 its species' full width. One **grown in a stand** is 10% taller, with a crown 60% as wide
 starting higher up. Each species has three variants. A tree's id picks its variant,

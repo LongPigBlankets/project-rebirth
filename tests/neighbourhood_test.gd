@@ -47,6 +47,11 @@ func _init():
 		for other in sites:
 			check(not area.intersects(other),"Overlapping ruins %s %s"%[area,other])
 		sites.append(area)
+		if Frontier.RUINS[id].has("blockade"):
+			# Regional wrecks use mountain_blockades_test for both sets of
+			# doors and docks. Keep the street-footprint check local.
+			check(not Plan.overlaps(area),"Remote pass overlaps streets")
+			continue
 		check(Plan.overlaps(area)==Frontier.RUINS[id].has("wreck"),"Street footprint %s"%area)
 		var points:=[Frontier.ruin_approach(id)]
 		if Frontier.SALVAGE_SITES.has(id):

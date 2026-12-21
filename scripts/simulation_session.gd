@@ -79,6 +79,11 @@ func publish() -> void:
 	# the next publication so that it rejoins the packed clock columns.
 	if _source_core!=null:
 		for slot in _snapshot._timer_overrides: _watched[slot].changed_view()
+# Include the unpublished fraction of a minute for smooth surface motion.
+# The solver only ever sees completed simulation steps.
+func water_clock() -> float:
+	return _world.elapsed+_world.pending_seconds
+
 func advance_real_seconds(delta:float,speed:float) -> void:
 	var before:=_world.elapsed
 	_world.advance_real_seconds(delta,speed)

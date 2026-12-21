@@ -43,6 +43,7 @@ static func set_quality(view,quality:String) -> void:
 	var high:=level=="high"
 	var shader:Shader={"high":HIGH,"medium":MEDIUM,"standard":STANDARD}[level]
 	if material.shader!=shader: material.shader=shader
+	if terrain.horizon!=null: terrain.horizon.sea.set_shader_parameter("local_reflections",high)
 	# Ground, hills and outcrops share one material; the bed shows through High and Medium.
 	terrain.get_node("Ground").material_override.set_shader_parameter("riverbed_detail",level!="standard")
 	# Spray and mist belong to High; Standard keeps the original water's cost.

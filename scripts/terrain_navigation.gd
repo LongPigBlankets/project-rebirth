@@ -54,6 +54,8 @@ func record_detours(stats:PackedInt64Array) -> void:
 
 const Extent=preload("res://scripts/world_extent.gd")
 const Outskirts=preload("res://scripts/outskirts.gd")
+const Guide=preload("res://scripts/regional_guide.gd")
+var _guide:Guide
 var expanded:=false
 var exterior:Dictionary={}
 var apron:Dictionary={}
@@ -66,6 +68,7 @@ func bounds() -> Rect2i:
 # Keep visual river continuations solid without turning them into fresh
 # water sources or changing the original connected river catchments.
 func reset_exterior() -> void:
+	_guide=null
 	exterior.clear()
 	exterior_sites=false
 	if apron.is_empty():
@@ -91,16 +94,52 @@ func _outside(engine:RefCounted) -> bool:
 	for k in walls:
 		if not region.has_point(Vector2i(k.x,k.y)) or not region.has_point(Vector2i(k.z,k.w)):
 			edges.append_array([k.x,k.y,k.z,k.w])
-	return engine.set_outskirts(Extent.phases,occupied,changes,edges)
+	return engine.set_regional_terrain(Extent.samples,occupied,changes,edges) and engine.set_mountain_trails(Extent.trail_data)
 
-func _world_path(a:Vector2i,b:Vector2i) -> Array[Vector2i]:
+func _entrance(tile:Vector2i,toward:Vector2i) -> Vector2i:
+	# A worker approaching a wreck must enter from their side of the cut.
+	if Extent.trails.has(tile) and Extent.trails[tile].y&Extent.PAVED:
+		var road:Dictionary=Extent.passes[Extent.trails[tile].z-Extent.heads.size()]
+		var gate:Dictionary=Extent.blockades[road.gate]
+		if exterior.has(gate.tiles[0]):
+			var delta:=Vector2(tile)*2.+Vector2.ONE-Vector2(gate.centre)
+			return ((road.start if delta.dot(gate.direction)<0 else road.goal)-Vector2i.ONE)/2
+	return Extent.approach(tile,toward)
+
+func _world_path(a:Vector2i,b:Vector2i,access:int=0) -> Array[Vector2i]:
 	var result:Array[Vector2i]=[]
 	if not expanded or is_point_solid(a) or is_point_solid(b): return result
+	if not Extent.permits(a,access) or not Extent.permits(b,access): return result
 	searches+=1
-	if native_map()==null: return Outskirts.path(self,a,b)
+	if Extent.same_climb(a,b): return _fine_route(a,b,access)
+	# Guide nodes are 20 m apart. Route to the entrance first so the
+	# guide cannot jump across switchbacks or target the wrong mountainside.
+	var start:=_entrance(a,b)
+	var end:=_entrance(b,a)
+	var via:Array[Vector2i]=[]
+	if a!=start: via.append(start)
+	if start.distance_squared_to(end)>120*120:
+		if _guide==null: _guide=Guide.new(exterior)
+		via.append_array(_guide.via(self,start,end,access))
+	if end!=b: via.append(end)
+	if via.is_empty(): return _fine_route(a,b,access)
+	via.append(b)
+	var previous:=a
+	for point in via:
+		if point==previous: continue
+		var part:=_fine_route(previous,point,access)
+		if part.is_empty(): return _fine_route(a,b,access)
+		if not result.is_empty(): result.pop_back()
+		result.append_array(part)
+		previous=point
+	return result
+
+func _fine_route(a:Vector2i,b:Vector2i,access:int) -> Array[Vector2i]:
+	var result:Array[Vector2i]=[]
+	if native_map()==null: return Outskirts.path(self,a,b,access)
 	var avoid:=PackedInt32Array()
 	for p in _overlay: avoid.append_array([p.x,p.y])
-	var pairs:PackedInt32Array=_native.world_path(a,b,avoid)
+	var pairs:PackedInt32Array=_native.world_path(a,b,avoid,access)
 	native_searches+=1
 	for i in range(0,pairs.size(),2): result.append(Vector2i(pairs[i],pairs[i+1]))
 	return result
@@ -357,7 +396,7 @@ func _label_components() -> void:
 
 # Apply an overlay only to the editable graph. The canonical list is part
 # of the route key and never changes once inserted in the cache.
-func detour(a:Vector2i,b:Vector2i,blocked:Array[Vector2i]) -> Array[Vector2i]:
+func detour(a:Vector2i,b:Vector2i,blocked:Array[Vector2i],access:int=0) -> Array[Vector2i]:
 	var cells:Array[Vector2i]=[]
 	for tile in blocked:
 		if is_point_solid(tile): continue
@@ -365,7 +404,7 @@ func detour(a:Vector2i,b:Vector2i,blocked:Array[Vector2i]) -> Array[Vector2i]:
 		cells.append(tile)
 	cells.sort()
 	_overlay=cells
-	var result:=get_id_path(a,b)
+	var result:=get_id_path(a,b,false,access)
 	for tile in cells: _set_solid(tile,false)
 	_overlay=[]
 	return result
@@ -398,12 +437,12 @@ func _record_route(status:int,stable:bool) -> void:
 
 # Commands need a packed world path and its exact trip length. Keep tile
 # queries for the editor, partial routes and calls with temporary obstacles.
-func trip(a:Vector2i,b:Vector2i,at:Vector3) -> Array:
+func trip(a:Vector2i,b:Vector2i,at:Vector3,access:int=0) -> Array:
 	if graph!=null and region.has_point(a) and region.has_point(b) and _overlay.is_empty() and not is_point_solid(a) and not is_point_solid(b) and native_map()!=null:
 		return _native_trip(a,b,at)
 	var points:=PackedVector3Array()
 	var length:=0.0
-	for cell in get_id_path(a,b):
+	for cell in get_id_path(a,b,false,access):
 		var point:=Definitions.tile_center(cell)
 		points.append(point)
 		length+=at.distance_to(point)
@@ -418,9 +457,9 @@ func _native_trip(a:Vector2i,b:Vector2i,at:Vector3) -> Array:
 	_record_route(result[0],true)
 	return result
 
-func get_id_path(from:Vector2i,to:Vector2i,allow_partial:bool=false) -> Array[Vector2i]:
+func get_id_path(from:Vector2i,to:Vector2i,allow_partial:bool=false,access:int=0) -> Array[Vector2i]:
 	var result:Array[Vector2i]=[]
-	if not region.has_point(from) or not region.has_point(to): return _world_path(from,to)
+	if not region.has_point(from) or not region.has_point(to): return _world_path(from,to,access)
 	if graph!=null and (is_point_solid(from) or is_point_solid(to)): return result
 	var pair:=Vector2i(_id(from),_id(to))
 	if not allow_partial and graph!=null and native_map()!=null:

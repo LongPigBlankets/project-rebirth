@@ -295,7 +295,7 @@ func _settler_rig(node: Node3D, color: Color) -> void:
 		var foot = box(leg, Vector3(0.23, 0.13, 0.37), Vector3(0, -0.695, -0.065), Color("424238"))
 		foot.name = "Foot"
 
-func update_lighting(speed: float) -> void:
+func update_lighting(speed: float,water_time:float=-1.) -> void:
 	lighting.game_hours=state.elapsed/Definitions.SECONDS_PER_HOUR
 	daylight=lighting.update(state.hour_of_day(),speed)
 	CloudShade.set_enabled(lighting.cloud_layer.w>0.0 or lighting.wetness>0.0)
@@ -303,7 +303,11 @@ func update_lighting(speed: float) -> void:
 	rain_view.light=daylight
 	_apply_look_response()
 	var terrain=map_layer.get_node_or_null("Terrain") if map_layer!=null else null
-	if terrain!=null and terrain.horizon!=null: terrain.horizon.sync(state.elapsed)
+	if terrain!=null and terrain.horizon!=null:
+		if water_time<0.: water_time=state.elapsed
+		terrain.horizon.sync(water_time)
+		terrain.water_material.set_shader_parameter("river_seconds",water_time/Definitions.GAME_SECONDS_PER_REAL_SECOND)
+		terrain.horizon.reaches.sync(state.river_frame,terrain.horizon.sea,terrain.water_material)
 	if lighting.revision!=water_lighting_revision:
 		water_lighting_revision=lighting.revision
 		if terrain!=null and WaterLook.follows_sky(terrain.water_material):
@@ -541,6 +545,20 @@ func refresh_buildings() -> void:
 var _frame_seconds:=0.0
 var _step_seconds:=0.0
 
+# Axles and animated feet can sit between the 2 m pathfinding samples.
+# At the edge of a cut the next cell can be metres above the road.
+func travel_height(point:Vector3) -> float:
+	if not Definitions.Extent.CORE.has_point(Definitions.world_tile(point)):
+		var p:=Vector2(point.x,point.z)
+		const Trails=preload("res://scripts/mountain_trails.gd")
+		var i:=Trails.index_at(p)
+		if i>=0:
+			var cut:=Trails.field(p,i)
+			if cut.a>0.: return preload("res://scripts/ridge_spurs.gd").cut_height(p,cut)
+		var road:=Trails.road_field(p)
+		if road.a>0.: return preload("res://scripts/ridge_spurs.gd").cut_height(p,road)
+	return state.walking_surface_height(point)
+
 # Only interpolate the presentation. Commands, selection details and path
 # decisions always read the latest complete snapshot. Snap teleports and loads.
 func travel_pose(node:Node3D,target:Vector3) -> Vector3:
@@ -605,7 +623,7 @@ func update_people(playback_delta:float=0.0,speed:float=1.0) -> void:
 			if child is StaticBody3D: child.collision_layer=1 if node.visible else 0
 		if not node.visible: continue
 		var pose:=travel_pose(node,s.position)
-		node.position=pose+Vector3.UP*(state.walking_surface_height(pose)+(0.65 if s.driving and not s.pushing else 0.0))
+		node.position=pose+Vector3.UP*(travel_height(pose)+(0.65 if s.driving and not s.pushing else 0.0))
 		_update_carried_goods(node, s)
 		if s.moving and not s.eating:
 			var direction: Vector3 = s.next_point - s.position
@@ -619,7 +637,7 @@ func update_people(playback_delta:float=0.0,speed:float=1.0) -> void:
 			var barrow:Node3D=frontier_view.cart_nodes[s.cart_id]
 			node.rotation.y=barrow.rotation.y
 			node.position=barrow.position+barrow.basis.z*1.105
-			node.position.y=state.walking_surface_height(node.position)
+			node.position.y=travel_height(node.position)
 		_animate_settler(node, s)
 	if defence_view!=null: defence_view.update_live()
 	for r in state.resources:

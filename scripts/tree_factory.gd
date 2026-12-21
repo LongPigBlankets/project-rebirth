@@ -17,7 +17,7 @@ static var _woods: Dictionary = {}
 static var _woods_source: int = 0
 
 static func create(seed_id: int, species: int = -1, form: int = Library.OPEN) -> MeshInstance3D:
-	if species<0: species=posmod(seed_id,Library.COUNT)
+	if species<0: species=posmod(seed_id,Library.VALLEY_COUNT)
 	var variant:=posmod(seed_id*7+3,Library.VARIANTS)
 	var tree:=MeshInstance3D.new()
 	tree.name="%s_%d"%[str(Library.NAMES[species]).capitalize(),variant]

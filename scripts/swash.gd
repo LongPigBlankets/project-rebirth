@@ -1,14 +1,20 @@
 extends RefCounted
 ## Godot port of Zicore's Swash longwaves.ts. See docs/licenses/Swash.txt.
-## Rotate the shore normal to +X. One long groundswell crosses a shorter
+## Rotate the shore normal to +Z. One long groundswell crosses a shorter
 ## JONSWAP sea. Each of the eleven younger components carries equal energy.
 const COUNT:=12
 const SHELF:=12.0
 const PERIOD:=7.7
 const REGULAR:=0.9
 const LIMIT:=PI/4.0
+# Independent of the fast swell clock. A lunar day has two high waters.
+const TIDE_PERIOD:=44700.0
+const TIDE_AMPLITUDE:=1.05
 var components:=PackedVector4Array()
 var packed:=PackedVector4Array()
+
+static func tide_height(game_seconds:float) -> float:
+	return TIDE_AMPLITUDE*sin(TAU*fposmod(game_seconds,TIDE_PERIOD)/TIDE_PERIOD)
 
 static func _wavenumber(omega:float) -> float:
 	var k:=omega*omega/9.81
@@ -58,7 +64,7 @@ func _init() -> void:
 		var omega:=TAU*frequencies[i]/PERIOD
 		var k:=_wavenumber(omega)
 		var share:=REGULAR if i==0 else (1.0-REGULAR)/young
-		components.append(Vector4(k*cos(dir),k*sin(dir),omega,0.27*sqrt(2.0*share)))
+		components.append(Vector4(k*sin(dir),k*cos(dir),omega,0.27*sqrt(2.0*share)))
 	packed.resize(COUNT)
 
 func sample(seconds:float) -> PackedVector4Array:

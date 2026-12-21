@@ -6,11 +6,14 @@ const APRON:=Rect2i(-270,-150,504,504)
 const PATCH:=512
 var land:=ShaderMaterial.new()
 var sea:=ShaderMaterial.new()
+var reaches:=preload("res://scripts/water/reach_textures.gd").new()
 var ground:MeshInstance3D
 var water:MeshInstance3D
 var swash:=Swash.new()
 var edits:Dictionary={}
 var scenery:=preload("res://scripts/outer_scenery.gd").new()
+var trails:=preload("res://scripts/mountain_trails.gd").new()
+var spurs:=preload("res://scripts/ridge_spurs.gd").new()
 var origin:=Vector2i.MAX
 var last_seconds:=-1.0
 var elapsed_seconds:=0.0
@@ -26,23 +29,41 @@ func _surface(label:String,material:ShaderMaterial,steps:int) -> MeshInstance3D:
 	surface.material_override=material
 	surface.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	# Vertex shaders work directly in world coordinates.
-	surface.custom_aabb=AABB(Vector3(-10000,-32,-15000),Vector3(20000,320,30000))
+	surface.custom_aabb=AABB(Vector3(-10000,-32,-15000),Vector3(20000,600,30000))
 	add_child(surface)
 	return surface
 
 func build(heights:Dictionary) -> void:
 	add_child(scenery)
+	add_child(spurs)
+	scenery.cover.material=land
 	land.shader=preload("res://shaders/outer_land.gdshader")
-	land.set_shader_parameter("edge_phase",Extent.phases)
+	var relief:=ImageTexture.create_from_image(Extent.FIELD)
+	var inlet:=ImageTexture.create_from_image(Extent.estuary)
+	land.set_shader_parameter("estuary_map",inlet)
+	land.set_shader_parameter("region_map",relief)
+	var ridges:=ImageTexture.create_from_image(spurs.RELIEF)
+	land.set_shader_parameter("ridge_map",ridges)
+	spurs.material.set_shader_parameter("region_map",relief)
+	spurs.material.set_shader_parameter("ridge_map",ridges)
+	scenery.granite.set_shader_parameter("region_map",relief)
 	land.set_shader_parameter("grass",preload("res://assets/terrain/meadow_meadow_color.png"))
 	land.set_shader_parameter("straw",preload("res://assets/terrain/meadow_dry_color.png"))
+	land.set_shader_parameter("cliff_color",preload("res://assets/terrain/cliff_color.png"))
+	land.set_shader_parameter("fracture",preload("res://assets/terrain/cliff_surface.png"))
 	land.set_shader_parameter("granite",preload("res://assets/terrain/rock_color.png"))
 	land.set_shader_parameter("sand",preload("res://assets/terrain/riverbed_color.png"))
-	ground=_surface("OuterTerrain",land,512)
-	sea.shader=preload("res://shaders/western_sea.gdshader")
+
+	ground=_surface("OuterTerrain",land,704)
+	add_child(trails)
+	trails.build(land)
+	sea.shader=preload("res://shaders/northern_sea.gdshader")
+	sea.set_shader_parameter("estuary_map",inlet)
+	sea.set_shader_parameter("region_map",relief)
 	sea.set_shader_parameter("ripples",preload("res://assets/water/water_normal.png"))
 	sea.set_shader_parameter("foam",preload("res://assets/water/water_foam.png"))
-	water=_surface("WesternSea",sea,352)
+	scenery.shoals.bind(sea,scenery.granite)
+	water=_surface("RiversAndNorthernSea",sea,704)
 	water.visible=false
 	set_edits(heights)
 
@@ -56,14 +77,18 @@ func set_edits(heights:Dictionary) -> void:
 
 func sync(elapsed:float) -> void:
 	elapsed_seconds=elapsed
-	if water==null or not water.visible: return
+	if water==null or not ground.visible: return
 	var seconds:=elapsed/Definitions.GAME_SECONDS_PER_REAL_SECOND
 	if seconds==last_seconds: return
 	last_seconds=seconds
+	sea.set_shader_parameter("river_phase",fposmod(seconds*.16,1.))
+	var tide:=Swash.tide_height(elapsed)
+	sea.set_shader_parameter("tide_level",tide)
+	land.set_shader_parameter("tide_level",tide)
 	var waves:=swash.sample(seconds)
 	sea.set_shader_parameter("swell",waves)
 	land.set_shader_parameter("primary",waves[0])
-	sea.set_shader_parameter("drift",Vector2(fposmod(seconds*0.044,1.0),fposmod(seconds*0.009,1.0)))
+	sea.set_shader_parameter("drift",Vector2(fposmod(seconds*0.009,1.0),fposmod(seconds*0.044,1.0)))
 
 # When all four rays stay inside the valley down to below the riverbed,
 # skip drawing the entire outer grid, including its displacement work.
@@ -89,9 +114,15 @@ func _process(_delta:float) -> void:
 	var focus:=p-camera.global_basis.z*clampf(p.y/maxf(0.1,camera.global_basis.z.y),0.0,700.0)
 	ground.visible=not _inside_apron(camera)
 	scenery.visible=ground.visible
-	if scenery.visible: scenery.follow(focus)
-	water.visible=p.x-camera.far < -4340.0
-	if water.visible: sync(elapsed_seconds)
+	spurs.visible=ground.visible
+	trails.follow(focus if ground.visible else Vector3.INF)
+	if ground.visible:
+		scenery.follow(focus)
+		spurs.follow(focus)
+	var was_visible:=water.visible
+	water.visible=ground.visible
+	if not was_visible and water.visible: last_seconds=-1.0
+	if ground.visible: sync(elapsed_seconds)
 	if edits.is_empty(): return
 	# Only edited pads near the viewer need texels. The procedural base is
 	# evaluated on the GPU, including under the bilinearly filtered deltas.

@@ -68,8 +68,19 @@ static func door(site: Dictionary, section: String) -> Vector2i:
 	if point is Vector2i: return site.area.position + point
 	return Vector2i(site.area.position.x+point,site.area.end.y)
 
+static func _near_side(points:Array,position:Vector3) -> Vector2i:
+	var tile:=Definitions.world_tile(position)
+	return points[0] if tile.distance_squared_to(points[0])<=tile.distance_squared_to(points[1]) else points[1]
+
+static func work_position(site:Dictionary,section:String,position:Vector3) -> Vector2i:
+	if site.has("blockade"): return _near_side(site.blockade.doors,position)
+	return door(site,section)
+
 # The long flatbed needs its centre further back from the wall.
 static func dock(site: Dictionary, cart: Dictionary) -> Vector2i:
+	if site.has("blockade"):
+		var p:=preload("res://scripts/cart_logistics.gd").position(cart)
+		return _near_side(site.blockade.docks,p)
 	if site.has("wreck"): return site.dock
 	var depth := 4 if cart.get("vehicle_kind")=="lorry" else 2 if cart.get("vehicle_kind")=="pickup" else 1
 	return Vector2i(site.lane.position)+Vector2i.DOWN*depth
@@ -78,13 +89,14 @@ static func next_section(site: Dictionary, world, requested: String) -> String:
 	for key in site.stock:
 		if (requested!="" and key!=requested) or key in surveys(site,world.frontier): continue
 		var tile := door(site,key)
-		if world.settlers.any(func(p): return p.job=="ExploreRuin" and p.work_tile==tile): continue
+		var doors:Array=site.blockade.doors if site.has("blockade") else [tile]
+		if world.settlers.any(func(p): return p.job=="ExploreRuin" and p.work_tile in doors): continue
 		return key
 	return ""
 
 static func finish_survey(site: Dictionary, world, tile: Vector2i) -> bool:
 	for key in site.stock:
-		if door(site,key)!=tile: continue
+		if door(site,key)!=tile and (not site.has("blockade") or tile not in site.blockade.doors): continue
 		if site.id not in world.frontier.omitted_houses and key not in surveys(site,world.frontier):
 			if surveys(site,world.frontier).is_empty() and not site.has("wreck") and not site.has("station_lorry"):
 				preload("res://scripts/workshop_manuals.gd").collect(world,site.id)
@@ -102,7 +114,7 @@ static func parked(site: Dictionary, world, cart: Dictionary) -> bool:
 	return false
 
 static func can_collect(site: Dictionary, person, section: String) -> bool:
-	return person!=null and person.cart_id<0 and person.inside_building<0 and person.job=="Idle" and person.need_task.is_empty() and person.path.is_empty() and Definitions.world_tile(person.position)==door(site,section)
+	return person!=null and person.cart_id<0 and person.inside_building<0 and person.job=="Idle" and person.need_task.is_empty() and person.path.is_empty() and Definitions.world_tile(person.position)==work_position(site,section,person.position)
 
 static func result(site: Dictionary, amount: int, message: String) -> Dictionary:
 	return {"ok":amount>0,"message":message,"amount":amount,"id":site.id}
@@ -178,6 +190,7 @@ static func collect(site: Dictionary, world, args: Dictionary, person, cart: Dic
 		for contents in record(site,f)[site.inventory].values():
 			for good in contents: contents[good]=0
 		if site.has("wreck"): world.rebuild_navigation()
+		if site.has("blockade"): return result(site,moved,"Wreckage removed. The pass is open.")
 	return result(site,moved,"Loaded %d units. %d remain in the %s." % [moved,left,site.title])
 
 # Move only idle trees and keep their IDs, quantities and generation order.

@@ -1,6 +1,6 @@
 # Project Rebirth | 10 × 20 km feasibility
 
-This is the original sizing study. See [Expanded world](expanded-world.md) for the implemented terrain, navigation, controls and rendering checks.
+This original sizing study used a western sea. The playable map now has its sea along the 10 km northern edge. See [Expanded world](expanded-world.md) for the implemented terrain, navigation, controls and rendering checks.
 
 **Proceed with a streamed map and a short stretch of working coast first.** Keep the existing Valley and Southwest at their saved coordinates. The most expensive change is how the simulation finds routes and publishes world state. The mountain shape is inexpensive. Swash and Cloud Lab both need native Godot rendering work.
 

@@ -1,6 +1,6 @@
 # Project Rebirth
 
-Explore the [10 × 20 km world](docs/expanded-world.md) with **C** for the western coast, **M** for the mountain edge and **Home** for camp. The sea and clouds follow the game clock. Use the Pristine look on Forward+ for the volumetric sky.
+Explore the [seven regions](docs/expanded-world.md) with **C** for the north coast, **V** for the delta, **P** to visit low crossings and salvage wrecks, **M** for the eastern rim, **L** for the southern lake and **Home** for camp. Press **J** or **U** for the new southern valleys and **K** for a plateau. Press **N** to cycle through six mountain paths leading to 300–500 m² terraces. The sea and clouds follow the game clock. Use the Pristine look on Forward+ for the volumetric sky.
 
 The current art palette uses option 3's dark pine ground and grass, with original
 light-to-dark green trees and reduced distance haze. Rivers now have narrow,

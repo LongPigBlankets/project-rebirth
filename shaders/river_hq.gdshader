@@ -20,7 +20,7 @@ uniform float interaction_strength : hint_range(0.0, 1.0) = 1.0;
 // whole landscape, plus turbulence, sediment, pollutant and wet memory.
 uniform sampler2D field_a : filter_linear, repeat_disable;
 uniform sampler2D field_b : filter_linear, repeat_disable;
-uniform vec4 field_rect = vec4(-160.0, -160.0, 520.0, 520.0);
+#include "res://shaders/river_coordinates.gdshaderinc"
 // The detailed rapid (rapid_detail.gd): a quarter-metre surface over one patch, with
 // height (m), aeration and current (m/s, x and z). A zero-width rect means none.
 uniform sampler2D water_detail : filter_linear, repeat_disable;
@@ -69,9 +69,6 @@ varying vec3 world;
 #include "res://shaders/clouds.gdshaderinc"
 varying float water_clouds;
 
-// Filtered water fraction at 2 m tile corners from world -160 m (terrain_layer.gd).
-vec2 shore_uv(vec2 p) { return ((p + 160.0) * 0.5 + 0.5) / 261.0; }
-vec2 field_uv(vec2 p) { return (p - field_rect.xy) / field_rect.zw; }
 vec2 detail_uv(vec2 p) { return ((p - detail_rect.xy) / 0.25 + 0.5) / detail_texels; }
 // None at the patch's edge and all of it 1.5 m in, so the patch meets the field's
 // surface exactly where the main water mesh stops (rapid_detail.gd weight()).
@@ -92,15 +89,7 @@ float fbm(vec2 p) {
 	return v;
 }
 
-vec3 view_from_depth(vec2 uv, float d, mat4 inv_proj) {
-#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
-	vec3 ndc = vec3(uv, d) * 2.0 - 1.0;
-#else
-	vec3 ndc = vec3(uv * 2.0 - 1.0, d);
-#endif
-	vec4 v = inv_proj * vec4(ndc, 1.0);
-	return v.xyz / v.w;
-}
+#include "res://shaders/river_reflections.gdshaderinc"
 
 vec3 sky_color(vec3 dir, vec3 at) {
 	float c = asin(clamp(dir.y, 0.0, 1.0)) / 1.5707963;
@@ -116,38 +105,8 @@ vec3 sky_color(vec3 dir, vec3 at) {
 
 vec2 ripple(vec2 uv) { return texture(water_normal, uv).rg * 2.0 - 1.0; }
 
-vec4 trace_reflection(vec3 origin, vec3 dir, mat4 proj, mat4 inv_proj, int steps) {
-	float t = 0.12;
-	float previous = 0.0;
-	for (int i = 0; i < 48; i++) {
-		if (i >= steps) break;
-		vec3 pos = origin + dir * t;
-		vec4 clip = proj * vec4(pos, 1.0);
-		if (clip.w <= 0.0) break;
-		vec2 uv = clip.xy / clip.w * 0.5 + 0.5;
-		if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) break;
-		vec3 scene = view_from_depth(uv, texture(depth_tex, uv).r, inv_proj);
-		float behind = scene.z - pos.z;
-		if (behind > 0.0 && behind < 0.5 + t * 0.12) {
-			float lo = previous, hi = t;
-			for (int j = 0; j < 5; j++) {
-				float mid = (lo + hi) * 0.5;
-				vec4 mc = proj * vec4(origin + dir * mid, 1.0);
-				vec2 muv = mc.xy / mc.w * 0.5 + 0.5;
-				vec3 ms = view_from_depth(muv, texture(depth_tex, muv).r, inv_proj);
-				if (ms.z - (origin + dir * mid).z > 0.0) hi = mid; else lo = mid;
-			}
-			vec4 hc = proj * vec4(origin + dir * hi, 1.0);
-			vec2 huv = hc.xy / hc.w * 0.5 + 0.5;
-			vec2 edge = smoothstep(vec2(0.0), vec2(0.07), huv) * smoothstep(vec2(0.0), vec2(0.07), 1.0 - huv);
-			float fade = edge.x * edge.y * (1.0 - smoothstep(30.0, 60.0, hi));
-			return vec4(textureLod(screen_tex, huv, 0.0).rgb, fade);
-		}
-		previous = t;
-		t *= 1.27;
-	}
-	return vec4(0.0);
-}
+#include "res://shaders/hydraulics.gdshaderinc"
+#include "res://shaders/surface_water.gdshaderinc"
 
 void vertex() {
 	world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -156,12 +115,15 @@ void vertex() {
 	float level = textureLod(field_a, field_uv(world.xz), 0.0).r;
 	float detail = detail_weight(world.xz);
 	if (level > -500.0 && detail > 0.0) level = mix(level, textureLod(water_detail, detail_uv(world.xz), 0.0).r, detail);
+	vec4 hydraulic,tracers;
+	sample_reach(world.xz,hydraulic,tracers);
+	level+=hydraulic.z*tracers.a;
 	if (level > -500.0) { VERTEX.y += level - world.y; world.y = level; }
 }
 
 void fragment() {
 	if (texture(shore_mask, shore_uv(world.xz)).r < 0.42) discard;
-	float t = motion_time >= 0.0 ? motion_time : TIME;
+	float t = motion_time >= 0.0 ? motion_time : (river_seconds>=0.?river_seconds:TIME);
 	float river = 1.0 - smoothstep(75.0, 100.0, world.x);
 	vec2 p = world.xz;
 	float camera_distance = distance(CAMERA_POSITION_WORLD, world);
@@ -194,6 +156,14 @@ void fragment() {
 		float hz = texture(water_detail, detail_uv(p + vec2(0.0, 0.2))).r - texture(water_detail, detail_uv(p - vec2(0.0, 0.2))).r;
 		detail_slope = -vec2(hx, hz) / 0.4 * detail;
 	}
+	vec4 hydraulic,tracers;
+	sample_reach(p,hydraulic,tracers);
+	vec2 measured=mix(direction*speed*.8,hydraulic.xy,tracers.a);
+	if(tracers.a>0.) {
+		direction=normalize(measured+vec2(.00001));
+		speed=length(measured)/.8;
+		turbulence=max(turbulence,tracers.x*tracers.a);
+	}
 	vec2 velocity = direction * speed * current_speed;
 
 	// Two-phase flow-map advection with a per-area phase offset (no global pulsing).
@@ -213,6 +183,14 @@ void fragment() {
 	float calm = texture(water_foam, (p - offset_a) / 13.0).b * weight_a + texture(water_foam, (p - offset_b) / 13.0).b * weight_b;
 	float agitation = mix(mix(0.30, 1.0, clamp(speed, 0.0, 1.0)), 0.45, 1.0 - river) * mix(0.35, 1.35, smoothstep(0.25, 0.75, calm)) + turbulence * 1.4;
 	vec2 slope = (mid * 0.74 + fine * 0.22) * ripple_strength * agitation + broad * ripple_strength * 0.35 + detail_slope;
+	float live_froth=0.;
+	if(tracers.a>0.) {
+		vec2 waves;
+		float glint;
+		surface_motion(p+mid,measured,fract(t*.16),tracers.x,waves,live_froth,glint);
+		slope+=waves*.19*tracers.a;
+		live_froth=(live_froth+.05*glint)*tracers.a;
+	}
 	// Whitewater where fast water tumbles down a rapid (turbulence and speed from the
 	// water field): standing waves stay put across the current while aerated streaks
 	// race along it. Slow water, even around rocks, keeps the ordinary foam below.
@@ -307,6 +285,7 @@ void fragment() {
 	// Silt and pollution carried by the water field (a simulation's sediment and pollutant)
 	// blend each cell toward the silty and polluted presets.
 	vec4 quality = texture(field_b, field_uv(p));
+	quality.gb=max(quality.gb,water_load(tracers)*tracers.a);
 	vec3 absorb = mix(mix(absorption, vec3(0.26, 0.24, 0.31), quality.g), vec3(0.30, 0.55, 0.95), quality.b);
 	silt_scatter = mix(mix(silt_scatter, vec3(1.05, 1.02, 0.95), quality.g), vec3(1.6, 1.3, 0.9), quality.b);
 	albedo = mix(mix(albedo, vec3(0.150, 0.158, 0.140), quality.g), vec3(0.17, 0.115, 0.05), quality.b);
@@ -335,6 +314,7 @@ void fragment() {
 	float lace = texture(water_foam, (p - offset_a) / 4.0, 0.6).r * weight_a + texture(water_foam, (p - offset_b) / 4.0, 0.6).r * weight_b;
 	float amount = clamp(turbulence * 0.5 + trail * 0.7 + contact * mix(0.06, 0.26, speed) + max(speed - 0.6, 0.0) * 0.12, 0.0, 0.9) * foam_strength;
 	float foam = smoothstep(1.0 - amount - 0.08, min(1.0, 1.0 - amount + 0.5), lace) * amount * 1.5;
+	foam=max(foam,.58*live_froth);
 	foam = max(foam * (1.0 - white * 0.85), aerated * 0.9);
 	foam = clamp(foam, 0.0, 0.92) * smoothstep(0.0, 0.03, column);
 

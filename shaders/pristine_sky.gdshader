@@ -113,7 +113,11 @@ void sky() {
 	float clouded=clamp(volume.a,0.0,1.0);
 	vec3 cloud_seen=volume.rgb/max(0.001,clouded);
 	// Below the horizon: the valley's far ground, seen only past the hills.
-	color=mix(color,ground_color,smoothstep(0.0,-0.08,up));
+	// A high survey can see beyond the last ridge. Continue the blue
+	// aerial haze there without changing the sky light or ground bounce.
+	float altitude=AT_CUBEMAP_PASS ? 0. : smoothstep(90.,320.,cloud_eye.y);
+	vec3 below=mix(ground_color,color*.84,.93*altitude);
+	color=mix(color,below,1.-smoothstep(-.08,.0,up));
 	// The sun itself, soft-edged, with a bright aureole, hidden behind cloud (laid over it
 	// below).
 	if(LIGHT0_ENABLED && !AT_CUBEMAP_PASS) {
