@@ -1,0 +1,205 @@
+{
+ "good": "silver_ore",
+ "revision": "ore_crystals_v3",
+ "overlapping_triangle_pairs": {
+  "ground_shadow / behind": 0,
+  "ground_shadow / top": 4,
+  "ground_shadow / right": 0,
+  "ground_shadow / far": 0,
+  "ground_shadow / left": 0,
+  "ground_shadow / centre": 4,
+  "ground_shadow / pebble_left": 0,
+  "ground_shadow / pebble_centre": 0,
+  "ground_shadow / pebble_right": 0,
+  "behind / top": 0,
+  "behind / right": 0,
+  "behind / far": 0,
+  "behind / left": 0,
+  "behind / centre": 0,
+  "behind / pebble_left": 0,
+  "behind / pebble_centre": 0,
+  "behind / pebble_right": 0,
+  "top / right": 8,
+  "top / far": 0,
+  "top / left": 0,
+  "top / centre": 0,
+  "top / pebble_left": 0,
+  "top / pebble_centre": 0,
+  "top / pebble_right": 0,
+  "right / far": 0,
+  "right / left": 0,
+  "right / centre": 0,
+  "right / pebble_left": 0,
+  "right / pebble_centre": 0,
+  "right / pebble_right": 0,
+  "far / left": 0,
+  "far / centre": 0,
+  "far / pebble_left": 0,
+  "far / pebble_centre": 0,
+  "far / pebble_right": 0,
+  "left / centre": 0,
+  "left / pebble_left": 0,
+  "left / pebble_centre": 0,
+  "left / pebble_right": 0,
+  "centre / pebble_left": 0,
+  "centre / pebble_centre": 0,
+  "centre / pebble_right": 0,
+  "pebble_left / pebble_centre": 0,
+  "pebble_left / pebble_right": 0,
+  "pebble_centre / pebble_right": 0
+ },
+ "fold_points_on_mesh": {},
+ "pieces": {
+  "ground_shadow": {
+   "triangles": 10,
+   "size_m": [
+    0.2591,
+    0.2389,
+    0.0
+   ],
+   "lowest_point_m": 0.0,
+   "stretch": 1.0,
+   "location_m": [
+    0.0915,
+    -0.0655,
+    0.0
+   ]
+  },
+  "behind": {
+   "triangles": 56,
+   "size_m": [
+    0.0686,
+    0.085,
+    0.0675
+   ],
+   "lowest_point_m": 0.0,
+   "stretch": 1.0,
+   "location_m": [
+    -0.0808,
+    -0.0878,
+    0.0
+   ]
+  },
+  "top": {
+   "triangles": 128,
+   "size_m": [
+    0.1895,
+    0.2014,
+    0.1679
+   ],
+   "lowest_point_m": -0.0,
+   "stretch": 1.0,
+   "location_m": [
+    0.0138,
+    0.0157,
+    0.0
+   ]
+  },
+  "right": {
+   "triangles": 80,
+   "size_m": [
+    0.1091,
+    0.0944,
+    0.0821
+   ],
+   "lowest_point_m": 0.0,
+   "stretch": 1.0,
+   "location_m": [
+    0.1481,
+    0.0563,
+    0.0
+   ]
+  },
+  "far": {
+   "triangles": 48,
+   "size_m": [
+    0.0371,
+    0.0284,
+    0.0276
+   ],
+   "lowest_point_m": 0.0,
+   "stretch": 1.0,
+   "location_m": [
+    0.2461,
+    0.0491,
+    0.0
+   ]
+  },
+  "left": {
+   "triangles": 96,
+   "size_m": [
+    0.1384,
+    0.1475,
+    0.1133
+   ],
+   "lowest_point_m": 0.0,
+   "stretch": 1.0,
+   "location_m": [
+    0.0221,
+    -0.1926,
+    0.0
+   ]
+  },
+  "centre": {
+   "triangles": 88,
+   "size_m": [
+    0.1242,
+    0.1279,
+    0.1064
+   ],
+   "lowest_point_m": 0.0,
+   "stretch": 1.0,
+   "location_m": [
+    0.1609,
+    -0.0752,
+    0.0
+   ]
+  },
+  "pebble_left": {
+   "triangles": 48,
+   "size_m": [
+    0.0347,
+    0.034,
+    0.0187
+   ],
+   "lowest_point_m": 0.0,
+   "stretch": 1.0,
+   "location_m": [
+    -0.0019,
+    -0.2778,
+    0.0
+   ]
+  },
+  "pebble_centre": {
+   "triangles": 72,
+   "size_m": [
+    0.0653,
+    0.0721,
+    0.0421
+   ],
+   "lowest_point_m": 0.0,
+   "stretch": 1.0,
+   "location_m": [
+    0.122,
+    -0.1761,
+    0.0
+   ]
+  },
+  "pebble_right": {
+   "triangles": 56,
+   "size_m": [
+    0.0586,
+    0.0588,
+    0.0421
+   ],
+   "lowest_point_m": -0.0,
+   "stretch": 1.0,
+   "location_m": [
+    0.2407,
+    -0.0015,
+    0.0
+   ]
+  }
+ },
+ "stacking_agreement": 0.99849
+}

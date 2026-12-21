@@ -254,7 +254,9 @@ EXAMPLES["silicon_freight"] = ("silicon_freight.py", "silicon_freight", list(INS
 PREVIEW["silicon_freight"] = {"kinds": [], "tests": ["freight_crate_test"]}
 
 
-_loose_goods = ("solid_biofuel", "perished_food", "agricultural_waste", "forestry_waste", "lignin",
+_loose_goods = ("solid_rubbish", "woodchips", "platinum_group_ore", "molybdenum_ore", "nickel_ore", "rare_earth_ore", "silver_ore", "tantalum_ore", "zinc_ore",
+                "cassiterite", "galena", "ilmenite", "lithium_ore", "manganese_ore",
+                "gold_ore", "copper_ore", "cobalt_ore", "chromium_ore", "bauxite", "carbon", "tungsten_ore", "mixed_ore", "solid_biofuel", "perished_food", "agricultural_waste", "forestry_waste", "lignin",
                 "sugar_beets", "starch_roots", "coal", "fuel_coal", "limestone", "bog_iron_oxide", "dirt", "clay",
                 "spoil", "sand", "gypsum", "charcoal", "coke", "waste_metal")
 for _good in _loose_goods + ("hematite", "slag", "ferrochrome", "ferromanganese", "scrap", "alloy_scrap", "broken_glass", "glass"):

@@ -18,7 +18,7 @@ const HOT_WATER_PIPES := ["hot_water_pipe","hot_water_pipe_elbow"]
 const COLD_WATER_PIPES := ["water_pipe","water_pipe_elbow"]
 const WATER_PIPES := COLD_WATER_PIPES + HOT_WATER_PIPES
 const KITCHENS := ["improvised_kitchen", "kitchen", "food_hall"]
-const PREPARED_FOODS := ["cooked_mushrooms", "cooked_meat", "cooked_fish", "bread", "cooked_food", "cooked_rice"]
+const PREPARED_FOODS := ["preserved_meat","preserved_fish","preserved_vegetables","preserved_fruit","tinned_goods","cooked_mushrooms", "cooked_meat", "cooked_fish", "bread", "cooked_food", "cooked_rice"]
 const WATCHTOWERS := ["watchtower", "watchtower_g2", "watchtower_g3", "watchtower_g4"]
 const MEDICAL_STATIONS := ["medical_station", "medical_station_g2", "medical_station_g3"]
 
@@ -56,7 +56,7 @@ static var TRANSPORT_CLASSES: Dictionary = _transport_classes()
 static var KNOWLEDGE_DOMAINS: Dictionary = {}
 const RESOURCE_TYPES: Dictionary = {
 	"wood": {"name": "Trees", "color": Color("42664b")},
-	"coal": {"name": "Metallurgical Coal", "color": Color("4a4844")},
+	"coal": {"name": "Raw Coal", "color": Color("4a4844")},
 	"scrap": {"name": "Metal Scrap", "color": Color("9a6550")},
 	"broken_glass": {"name": "Broken glass", "color": Color("96c1bf")},
 	"clay": {"name": "Clay bank", "color": Color("b99165")},
@@ -164,13 +164,19 @@ static func can_transport(good: String,method: String) -> bool:
 	if not allowed.is_empty():
 		if method in ["wheelbarrow","pickup","lorry"]: return method in allowed or "cart" in allowed
 		return method in allowed
+	if good=="carbon": return method in ["building_connection","settler","cart","conveyor","wheelbarrow","pickup","lorry"]
 	if good=="hot_water": return method=="pipe"
 	if good=="steam": return method in ["building_connection","pipe"]
 	return GOODS.has(good) and (not building_only(good) or method=="building_connection")
 
 static func _goods() -> Dictionary:
 	var result := {}
-	for row in Catalog.rows("goods"): result[row.id] = DataSchema.normalize("good",row)
+	for row in Catalog.rows("goods"):
+		var good:=DataSchema.normalize("good",row)
+		if good.id in ["molten_hematite","molten_steel","hot_cast_steel","molten_glass"] and "building_only" not in good.tags:
+			good.tags.append("building_only")
+		if "preserved_food" in good.tags and "food" not in good.tags: good.tags.append("food")
+		result[row.id] = good
 	return result
 
 static func _grades() -> Array:

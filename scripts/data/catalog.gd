@@ -9,6 +9,15 @@ static func document(section: String) -> Variant:
 		if not (decoded is Array or decoded is Dictionary):
 			push_error("Invalid catalogue: " + path)
 			decoded = []
+		if section in ["goods", "grades"]:
+			var production:Dictionary = document("production")
+			match section:
+				"goods":
+					for row in decoded:
+						if production.names.has(row.id): row.name = production.names[row.id]
+					decoded.append_array(production.goods)
+				"grades":
+					decoded = production.grades
 		cache[section] = decoded
 	return cache[section]
 static func rows(section: String) -> Array:

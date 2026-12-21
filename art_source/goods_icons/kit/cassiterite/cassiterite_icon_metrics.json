@@ -1,0 +1,76 @@
+{
+ "good": "cassiterite",
+ "revision": "cassiterite_v2",
+ "overlapping_triangle_pairs": {
+  "water_back / rock": 0,
+  "water_back / water_front": 0,
+  "water_back / pebble": 0,
+  "rock / water_front": 2,
+  "rock / pebble": 0,
+  "water_front / pebble": 0
+ },
+ "fold_points_on_mesh": {},
+ "pieces": {
+  "water_back": {
+   "triangles": 124,
+   "size_m": [
+    0.0681,
+    0.1177,
+    0.0
+   ],
+   "lowest_point_m": 0.0,
+   "stretch": 1.0,
+   "location_m": [
+    0.2084,
+    0.0248,
+    0.0
+   ]
+  },
+  "rock": {
+   "triangles": 136,
+   "size_m": [
+    0.2377,
+    0.3318,
+    0.2051
+   ],
+   "lowest_point_m": -0.040873,
+   "stretch": 1.0,
+   "location_m": [
+    0.0597,
+    -0.0466,
+    0.0
+   ]
+  },
+  "water_front": {
+   "triangles": 202,
+   "size_m": [
+    0.1766,
+    0.2252,
+    0.0
+   ],
+   "lowest_point_m": 0.0,
+   "stretch": 1.0,
+   "location_m": [
+    0.0729,
+    -0.1693,
+    0.0
+   ]
+  },
+  "pebble": {
+   "triangles": 80,
+   "size_m": [
+    0.068,
+    0.0791,
+    0.0383
+   ],
+   "lowest_point_m": 0.0,
+   "stretch": 1.0,
+   "location_m": [
+    0.1954,
+    -0.0809,
+    0.0
+   ]
+  }
+ },
+ "stacking_agreement": 0.99692
+}

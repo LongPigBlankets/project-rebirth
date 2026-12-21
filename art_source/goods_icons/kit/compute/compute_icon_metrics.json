@@ -1,0 +1,80 @@
+{
+  "revision": "compute_v2",
+  "objects": 41,
+  "structural_hosts": [
+    "cloud"
+  ],
+  "topology": "Cloud service with a lightning bolt and five gold circuit contacts",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "compute",
+  "camera_degrees": [
+    4.99999985454646,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 2.00 x 2.00 x 0.22"
+  ],
+  "mesh_checks": {
+    "cloud": {
+      "vertices": 378,
+      "faces": 191,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.251,
+    "target": [
+      0.0,
+      -0.015,
+      0.144
+    ]
+  }
+}

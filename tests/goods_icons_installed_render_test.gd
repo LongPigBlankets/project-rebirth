@@ -221,6 +221,13 @@ func check_wheelbarrow(w:WorldState) -> void:
 	sync_cargo()
 	var vehicle:Node3D=app.view.frontier_view.cart_nodes[barrow.id]
 	var rig:Node3D=app.view.people_nodes[pusher.id]
+	var model:=vehicle.get_node("WheelbarrowVisual") as Node3D
+	expect(model.scene_file_path==Cargo.STANDALONE.wheelbarrow.resource_path,"Parked and pushed barrows share one model")
+	var wheel:=model.get_node("Wheel") as MeshInstance3D
+	expect((model.transform*wheel.position).distance_to(Vector3(0,.26,-.51))<.002,"Tyre turns about the front axle")
+	expect(absf((wheel.transform*wheel.get_aabb()).position.y)<.005,"Barrow tyre touches the ground")
+	for leg in ["LegL","LegR"]:
+		expect(model.get_node(leg).rotation.x<-.6,"Raise the barrow supports while pushing")
 	expect(vehicle.get_node("Cargo").get_child_count()==4,"Full wheelbarrow tray")
 	for arm in ["LeftArm","RightArm"]:
 		var grip:=vehicle.to_local(rig.get_node("Waist/"+arm+"/Hand").global_position)

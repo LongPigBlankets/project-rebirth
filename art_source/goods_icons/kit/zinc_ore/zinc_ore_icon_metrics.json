@@ -1,0 +1,76 @@
+{
+ "good": "zinc_ore",
+ "revision": "ore_cluster_v3",
+ "overlapping_triangle_pairs": {
+  "back / left": 12,
+  "back / right": 28,
+  "back / front": 0,
+  "left / right": 0,
+  "left / front": 12,
+  "right / front": 0
+ },
+ "fold_points_on_mesh": {},
+ "pieces": {
+  "back": {
+   "triangles": 144,
+   "size_m": [
+    0.225,
+    0.2612,
+    0.1666
+   ],
+   "lowest_point_m": 0.0,
+   "stretch": 1.0,
+   "location_m": [
+    0.0451,
+    -0.0373,
+    0.0
+   ]
+  },
+  "left": {
+   "triangles": 96,
+   "size_m": [
+    0.133,
+    0.1501,
+    0.0995
+   ],
+   "lowest_point_m": 0.0,
+   "stretch": 1.0,
+   "location_m": [
+    0.0208,
+    -0.1797,
+    0.0
+   ]
+  },
+  "right": {
+   "triangles": 88,
+   "size_m": [
+    0.1381,
+    0.1441,
+    0.1004
+   ],
+   "lowest_point_m": 0.0,
+   "stretch": 1.0,
+   "location_m": [
+    0.1672,
+    -0.0183,
+    0.0
+   ]
+  },
+  "front": {
+   "triangles": 80,
+   "size_m": [
+    0.0961,
+    0.1093,
+    0.0604
+   ],
+   "lowest_point_m": 0.0,
+   "stretch": 1.0,
+   "location_m": [
+    0.1234,
+    -0.1432,
+    0.0
+   ]
+  }
+ },
+ "stacking_agreement": 0.99796
+}

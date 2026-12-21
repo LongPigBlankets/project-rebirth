@@ -1,10 +1,13 @@
 {
   "revision": "ship_v2",
-  "objects": 99,
+  "objects": 234,
   "structural_hosts": [
-    "hull"
+    "underbody",
+    "hull",
+    "bulwark",
+    "deck"
   ],
-  "topology": "Red waterline cargo vessel and multicolour container stacks",
+  "topology": "Broadside cargo ship with a flared bow, three container bays and aft bridge",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -28,7 +31,9 @@
       {
         "name": "shadowed_faces",
         "labels": [
-          1
+          1,
+          2,
+          10
         ],
         "thresholds": [
           0.65,
@@ -52,27 +57,45 @@
   "standard": "rebirth_goods_v11",
   "view": "ship",
   "camera_degrees": [
-    66.00000183661733,
+    84.00000233751295,
     0.0,
-    63.99999950423253
+    90.00000250447816
   ],
   "validation": [
-    "bbox world 1.10 x 3.29 x 1.29"
+    "bbox world 0.77 x 3.38 x 1.18"
   ],
   "mesh_checks": {
+    "underbody": {
+      "vertices": 88,
+      "faces": 68,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
     "hull": {
-      "vertices": 18,
-      "faces": 11,
+      "vertices": 66,
+      "faces": 46,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "bulwark": {
+      "vertices": 44,
+      "faces": 24,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "deck": {
+      "vertices": 44,
+      "faces": 24,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 3.575,
+    "span": 3.78,
     "target": [
-      -0.024,
-      0.088,
-      0.575
+      0.004,
+      -0.079,
+      0.578
     ]
   }
 }

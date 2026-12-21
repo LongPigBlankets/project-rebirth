@@ -6,12 +6,13 @@ const Labels := preload("res://scripts/freight_crate.gd")
 const TANK := preload("res://assets/goods/props/freight_tank_lod0.glb")
 const TOTE := preload("res://assets/goods/props/freight_tote_lod0.glb")
 const ROAD_TANKER := preload("res://assets/goods/props/road_tanker_lod0.glb")
-const ROAD_LIQUIDS := ["water","diesel","kerosene","naphtha","crude_oil","light_oil","medium_oil_fraction",
+const ROAD_LIQUIDS := ["wastewater","sludge","water","diesel","kerosene","naphtha","crude_oil","light_oil","medium_oil_fraction",
 	"heavy_oil_fraction","vacuum_residue","tar","oil_waste","black_water","milk","beer","wine","carbonated_beverage"]
-const TANKER_LIQUIDS := ["methanol","ethanol","sour_water"]
+const TANKER_LIQUIDS := ["toxic_sludge","red_mud","methanol","ethanol","sour_water"]
 # Shell and frame, sampled from the subject and trim of each freight poster.
 # Keep fittings in bare steel and avoid repainting a shared mesh across goods.
 const TANK_COLOURS := {
+	"brine":["65b0e2","286699"],
 	"diesel":["efb006","96672c"], "stale_diesel":["bc8628","913f25"],
 	"water":["65b0e2","286699"],
 	"milk":["e8dfcb","6387a8"], "beer":["da8c14","244932"],
@@ -28,6 +29,10 @@ const TANK_COLOURS := {
 	"medium_oil_fraction":["b86022","8296a9"], "light_oil":["e7a332","8398aa"],
 	"vacuum_residue":["402b22","556882"], "olefins":["7dbec3","485773"],
 	"naphtha":["eddb91","698299"], "ethanol":["acdad7","618093"],
+	"sludge":["814420","52758d"],
+	"wastewater":["827b69","52758d"],
+	"toxic_sludge":["ffc939","192e40"],
+	"red_mud":["b82e0d","15536a"],
 	"black_water":["1c202c","8194a2"], "sour_water":["22324b","5e8796"],
 	"oil_waste":["302219","536e87"], "tar":["1b2025","777f8b"],
 	"methanol":["c6b2e2","6995a7"],
@@ -55,6 +60,7 @@ static func _paint_tank(tank:Node3D, art:String) -> void:
 		body.set_surface_override_material(i,_paints[colour])
 
 const SHAPES := {
+	"vanadium_ore":"ore","magnesium_ore":"ore","alumina":"ore","e_waste":"ore","vanadium":"pallet","brine":"drum",
 	"iron":"pallet",
 	"steel":"pallet",
 	"sponge_iron":"pallet",
@@ -85,6 +91,27 @@ const SHAPES := {
 	"spoil":"ore",
 	"clay":"ore",
 	"dirt":"ore",
+	"mixed_ore":"ore",
+	"tungsten_ore":"ore",
+	"carbon":"ore",
+	"bauxite":"ore",
+	"chromium_ore":"ore",
+	"cobalt_ore":"ore",
+	"copper_ore":"ore",
+	"gold_ore":"ore",
+	"cassiterite":"ore",
+	"galena":"ore",
+	"ilmenite":"ore",
+	"lithium_ore":"ore",
+	"manganese_ore":"ore",
+	"nickel_ore":"ore",
+	"rare_earth_ore":"ore",
+	"silver_ore":"ore",
+	"tantalum_ore":"ore",
+	"zinc_ore":"ore",
+	"molybdenum_ore":"ore",
+	"platinum_group_ore":"ore",
+	"woodchips":"ore",
 	"bog_iron_oxide":"ore",
 	"limestone":"ore",
 	"fuel_coal":"ore",
@@ -111,6 +138,11 @@ const SHAPES := {
 	"formaldehyde":"can",
 	"lubricant":"can",
 	"black_water":"drum",
+	"solid_rubbish":"ore",
+	"sludge":"drum",
+	"toxic_sludge":"drum",
+	"wastewater":"drum",
+	"red_mud":"drum",
 	"crude_oil":"drum",
 	"ethanol":"drum",
 	"heavy_oil_fraction":"drum",
@@ -162,6 +194,7 @@ const ORE_HOPPER := preload("res://assets/vehicles/trailer_trucks/ore_hopper.glb
 # Load the current fill on demand. Each heap stays resident for the life
 # of its visible instances, so unused haulage variants cost no mesh memory.
 static func heap_path(good:String,kind:String,quarter:int) -> String:
+	good={"vanadium_ore":"tantalum_ore","magnesium_ore":"gypsum","alumina":"gypsum","e_waste":"scrap"}.get(good,good)
 	return "res://assets/goods/props/%s_%s_%d.glb" % [good,kind,25*quarter]
 
 const CARRY_SCALE := {"rods":0.82,"pallet":0.64,"can":1.0,"bottle":0.69,"tall":0.49,"drum":0.52,"tank":0.395,"ore":1.0,"slabs":1.0}

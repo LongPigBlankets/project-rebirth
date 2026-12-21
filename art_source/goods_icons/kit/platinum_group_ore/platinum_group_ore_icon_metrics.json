@@ -1,0 +1,394 @@
+{
+  "revision": "platinum_group_ore_v2",
+  "objects": 46,
+  "structural_hosts": [
+    "chromitite",
+    "cleft",
+    "crown",
+    "crown.001",
+    "ridge",
+    "shale",
+    "cleavage",
+    "cleavage.001",
+    "cleavage.002",
+    "lower edge",
+    "wedge",
+    "split",
+    "matrix",
+    "olivine",
+    "olivine.001",
+    "olivine.002",
+    "sulfide",
+    "sulfide.001",
+    "sulfide.002",
+    "spall",
+    "spall face",
+    "spall vein",
+    "platinum",
+    "platinum.001",
+    "platinum.002",
+    "platinum.003",
+    "platinum.004",
+    "platinum.005",
+    "platinum.006",
+    "platinum.007",
+    "platinum.008",
+    "platinum.009",
+    "platinum.010",
+    "platinum.011",
+    "platinum.012",
+    "platinum.013",
+    "platinum.014",
+    "platinum.015",
+    "platinum.016",
+    "platinum.017",
+    "platinum.018",
+    "platinum.019",
+    "platinum.020",
+    "platinum.021",
+    "platinum.022",
+    "platinum.023"
+  ],
+  "topology": "Fractured chromitite with a pale platinum-bearing vein and broken spall",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0024,
+    "spacing_fraction": 0.013,
+    "strength": 0.24,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          6
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "platinum_group_ore",
+  "camera_degrees": [
+    89.00000133828577,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.93 x 0.18 x 1.95"
+  ],
+  "mesh_checks": {
+    "chromitite": {
+      "vertices": 62,
+      "faces": 33,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "cleft": {
+      "vertices": 30,
+      "faces": 17,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "crown": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "crown.001": {
+      "vertices": 14,
+      "faces": 9,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "ridge": {
+      "vertices": 46,
+      "faces": 25,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "shale": {
+      "vertices": 28,
+      "faces": 16,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "cleavage": {
+      "vertices": 10,
+      "faces": 7,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "cleavage.001": {
+      "vertices": 18,
+      "faces": 11,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "cleavage.002": {
+      "vertices": 32,
+      "faces": 18,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "lower edge": {
+      "vertices": 20,
+      "faces": 12,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "wedge": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "split": {
+      "vertices": 6,
+      "faces": 5,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "matrix": {
+      "vertices": 92,
+      "faces": 48,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "olivine": {
+      "vertices": 10,
+      "faces": 7,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "olivine.001": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "olivine.002": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "sulfide": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "sulfide.001": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "sulfide.002": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "spall": {
+      "vertices": 20,
+      "faces": 12,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "spall face": {
+      "vertices": 18,
+      "faces": 11,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "spall vein": {
+      "vertices": 22,
+      "faces": 13,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "platinum": {
+      "vertices": 18,
+      "faces": 11,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "platinum.001": {
+      "vertices": 18,
+      "faces": 11,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "platinum.002": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "platinum.003": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "platinum.004": {
+      "vertices": 18,
+      "faces": 11,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "platinum.005": {
+      "vertices": 18,
+      "faces": 11,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "platinum.006": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "platinum.007": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "platinum.008": {
+      "vertices": 18,
+      "faces": 11,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "platinum.009": {
+      "vertices": 18,
+      "faces": 11,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "platinum.010": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "platinum.011": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "platinum.012": {
+      "vertices": 18,
+      "faces": 11,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "platinum.013": {
+      "vertices": 18,
+      "faces": 11,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "platinum.014": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "platinum.015": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "platinum.016": {
+      "vertices": 18,
+      "faces": 11,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "platinum.017": {
+      "vertices": 18,
+      "faces": 11,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "platinum.018": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "platinum.019": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "platinum.020": {
+      "vertices": 18,
+      "faces": 11,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "platinum.021": {
+      "vertices": 18,
+      "faces": 11,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "platinum.022": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "platinum.023": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.184,
+    "target": [
+      0.0,
+      -0.076,
+      0.993
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+ "good": "rare_earth_ore",
+ "revision": "rare_earth_ore_r4",
+ "overlapping_triangle_pairs": {
+  "scandium / hafnium": 0
+ },
+ "fold_points_on_mesh": {},
+ "pieces": {
+  "scandium": {
+   "triangles": 1332,
+   "size_m": [
+    0.2888,
+    0.3015,
+    0.3201
+   ],
+   "lowest_point_m": 0.0,
+   "stretch": 1.0,
+   "location_m": [
+    0.0418,
+    -0.1329,
+    0.0
+   ]
+  },
+  "hafnium": {
+   "triangles": 60000,
+   "size_m": [
+    0.184,
+    0.3676,
+    0.2066
+   ],
+   "lowest_point_m": 0.0,
+   "stretch": 0.997,
+   "location_m": [
+    0.2612,
+    -0.1589,
+    0.0
+   ]
+  }
+ },
+ "stacking_agreement": 1.0
+}

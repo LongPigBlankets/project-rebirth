@@ -1,0 +1,24 @@
+{
+ "good": "nickel_ore",
+ "revision": "nickel_ore_v2",
+ "overlapping_triangle_pairs": {},
+ "fold_points_on_mesh": {},
+ "pieces": {
+  "nickel": {
+   "triangles": 120000,
+   "size_m": [
+    0.3553,
+    0.4163,
+    0.4046
+   ],
+   "lowest_point_m": 0.0,
+   "stretch": 1.0,
+   "location_m": [
+    0.2775,
+    -0.297,
+    0.0
+   ]
+  }
+ },
+ "stacking_agreement": 1.0
+}

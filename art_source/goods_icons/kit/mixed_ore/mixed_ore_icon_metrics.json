@@ -1,0 +1,170 @@
+{
+  "revision": "mixed_ore_v3",
+  "objects": 38,
+  "structural_hosts": [
+    "ore matrix",
+    "haft",
+    "heartwood",
+    "grain",
+    "grain.001",
+    "grain.002",
+    "grain.003",
+    "grain.004",
+    "end grain",
+    "eye",
+    "forged rim",
+    "socket",
+    "steel band",
+    "socket glint"
+  ],
+  "topology": "Banded ore, forged pick with a fitted collar and a cream question mark",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0024,
+    "spacing_fraction": 0.013,
+    "strength": 0.24,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          5
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "mixed_ore",
+  "camera_degrees": [
+    89.00000133828577,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.92 x 0.66 x 1.93"
+  ],
+  "mesh_checks": {
+    "ore matrix": {
+      "vertices": 60,
+      "faces": 32,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "haft": {
+      "vertices": 16,
+      "faces": 10,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "heartwood": {
+      "vertices": 8,
+      "faces": 6,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "grain": {
+      "vertices": 6,
+      "faces": 5,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "grain.001": {
+      "vertices": 6,
+      "faces": 5,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "grain.002": {
+      "vertices": 6,
+      "faces": 5,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "grain.003": {
+      "vertices": 6,
+      "faces": 5,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "grain.004": {
+      "vertices": 6,
+      "faces": 5,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "end grain": {
+      "vertices": 14,
+      "faces": 9,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "eye": {
+      "vertices": 14,
+      "faces": 9,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "forged rim": {
+      "vertices": 14,
+      "faces": 9,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "socket": {
+      "vertices": 18,
+      "faces": 11,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "steel band": {
+      "vertices": 16,
+      "faces": 10,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "socket glint": {
+      "vertices": 12,
+      "faces": 8,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.167,
+    "target": [
+      0.017,
+      -0.098,
+      1.001
+    ]
+  }
+}

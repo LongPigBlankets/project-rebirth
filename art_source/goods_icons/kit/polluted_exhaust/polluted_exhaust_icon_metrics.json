@@ -1,0 +1,101 @@
+{
+  "revision": "polluted_exhaust_v2",
+  "objects": 33,
+  "structural_hosts": [
+    "band",
+    "band.001",
+    "band.002",
+    "band.003"
+  ],
+  "topology": "Striped stack with riveted cap and windblown industrial soot",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0024,
+    "spacing_fraction": 0.013,
+    "strength": 0.24,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          4
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "polluted_exhaust",
+  "camera_degrees": [
+    90.00000250447816,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.93 x 0.82 x 1.95"
+  ],
+  "mesh_checks": {
+    "band": {
+      "vertices": 144,
+      "faces": 74,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "band.001": {
+      "vertices": 144,
+      "faces": 74,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "band.002": {
+      "vertices": 144,
+      "faces": 74,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "band.003": {
+      "vertices": 144,
+      "faces": 74,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.18,
+    "target": [
+      0.017,
+      -0.124,
+      0.994
+    ]
+  }
+}

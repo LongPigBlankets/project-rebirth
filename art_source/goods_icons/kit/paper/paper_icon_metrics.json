@@ -1,0 +1,81 @@
+{
+  "revision": "paper_v2",
+  "objects": 14,
+  "structural_hosts": [
+    "A4"
+  ],
+  "topology": "Three fanned A4 pages with printed bars and a folded corner",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "paper",
+  "camera_degrees": [
+    0.9999999922536332,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.18 x 1.19 x 0.07"
+  ],
+  "mesh_checks": {
+    "A4": {
+      "vertices": 10,
+      "faces": 7,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.327,
+    "target": [
+      -0.019,
+      0.033,
+      0.029
+    ]
+  }
+}
