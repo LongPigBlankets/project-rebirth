@@ -55,10 +55,12 @@ func _init() -> void:
 	expect(not Definitions.GOODS.has("engine_knowledge") and not w.stock.has("engine_knowledge"),"Knowledge is a research milestone only")
 	expect(w.research.progress("engines_inspected")==1 and not w.recipe_unlocked("inspect_engine"),"Inspection awards knowledge once")
 	var start_count:=w.frontier.carts.size()
+	w.stock.frame=1; w.stock["diesel@2"]=DataSchema.number(w.stock.get("diesel@2"))+1
 	w.set_recipe(workshop,"build_cart")
 	workshop.progress=28800-60
 	w._production_tick(workshop)
 	expect(w.stock.engine==0 and w.frontier.carts.size()==start_count+1,"Build Cart consumes exactly one engine and creates vehicle")
+	expect(w.stock.frame==0 and w.frontier.carts.back().fuel_metres==5000,"The cart takes a chassis and leaves with a full tank")
 	w.stock.wood=3
 	expect(w.set_recipe(workshop,"build_wheelbarrow"),"Wheelbarrow recipe at the rudimentary workshop")
 	workshop.progress=14400-60
@@ -174,7 +176,7 @@ func _test_cart() -> void:
 	w.Carts.order(w,cart,Vector2i(30,30),true)
 	var before:=s.position
 	w.Movement.advance(w,10)
-	expect(is_equal_approx(s.animation_distance,3) and is_equal_approx(cart.fuel_metres,997) and w.stock["diesel@2"]==1,"Ten seconds driving moves three metres and consumes three metres of fuel range")
+	expect(is_equal_approx(s.animation_distance,3) and is_equal_approx(cart.fuel_metres,1997) and w.stock["diesel@2"]==0,"Ten seconds driving moves three metres and consumes three metres of fuel range")
 	# Reserve 1000m per fuel unit and charge every travelled metre.
 	w.Carts.record_travel(w,s,997)
 	s.position=Definitions.tile_center(storage.entrance_tile())

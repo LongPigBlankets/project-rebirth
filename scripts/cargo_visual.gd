@@ -392,6 +392,8 @@ static func build_vehicle(parent: Node3D, good: String) -> void:
 		model.name="LorryVisual"
 		# The flatbed's origin is at the fifth wheel.
 		model.position.z=-4.35
+	elif good=="car":
+		model.name="CarVisual"
 	else:
 		model.name="MotorisedCartVisual"
 	parent.add_child(model)

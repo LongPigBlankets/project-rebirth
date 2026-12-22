@@ -5,6 +5,7 @@ extends RefCounted
 const Fields=preload("res://scripts/underground_fields.gd")
 const Ore=preload("res://scripts/ore_parcels.gd")
 const Inventory = preload("res://scripts/graded_inventory.gd")
+const Carts = preload("res://scripts/cart_logistics.gd")
 const Skills = preload("res://scripts/skill_progression.gd")
 const Rest = preload("res://scripts/accommodation.gd")
 const Catalog = preload("res://scripts/data/catalog.gd")
@@ -31,6 +32,7 @@ static func supply_power(world, amount:float) -> float:
 	# Never turn unused generator output into a haulable item. Supply only
 	# outstanding cycle demand, including simultaneous consumers.
 	var demand:=0.0
+	for cart in world.frontier.carts: demand+=Carts.charge_demand(world,cart)
 	for building in world.buildings:
 		demand+=Rest.power_demand(building)
 		if not building.enabled or building.under_construction or building.stats.get("derelict",false): continue
@@ -51,9 +53,20 @@ static func pool_for(world,b) -> Dictionary:
 			pool[token]=world.production_state[token]
 	if b.kind in Definitions.IRRIGATED_SITES:
 		Inventory.add(pool,"water",b.inventory_buffers.get("water",0.0))
+	# Built vehicles are never in Storage. Refits take one parked empty.
+	if Definitions.RECIPES.get(b.current_recipe,{}).get("consumes",[]).any(func(t): return t.good in Carts.FLEET):
+		for cart in world.frontier.carts:
+			if Carts.spare(world,cart): Inventory.add(pool,Carts.fleet_good(cart),1,maxi(1,int(cart.get("grade",1))))
 	return pool
 
 const REPAIR_SITES := ["workshop","advanced_workshop","modern_workshop","advanced_workshop_g4","maintenance_g2","maintenance_g3"]
+
+static func _take_vehicles(world,token:String,amount:int) -> void:
+	for cart in world.frontier.carts.duplicate():
+		if amount<=0: return
+		if Carts.fleet_token(cart)!=token or not Carts.spare(world,cart): continue
+		world.frontier.carts.erase(cart)
+		amount-=1
 
 static func fit_attachment(world,b) -> bool:
 	if b==null or b.kind not in REPAIR_SITES or not world.usable_building(b): return false
@@ -167,6 +180,8 @@ static func spend(world,b,items:Dictionary) -> void:
 			if amount>piped: world.Water.consume_stock(world,amount-piped)
 		else:
 			var flow:bool=good in FLOWS and world.production_state.has(token)
+			if good in Carts.FLEET:
+				_take_vehicles(world,token,ceili(amount-DataSchema.number(world.stock.get(token))))
 			Inventory.take(world.production_state if flow else world.stock,{token:amount})
 			world.GoodsAccounting.record(world,good,0,amount,grade)
 
@@ -177,6 +192,12 @@ static func yield_factor(b,recipe:Dictionary) -> float:
 	if b.kind in Definitions.GARDENS and recipe.production.get("label","") in ["Base harvest","Organic dressing","Chemical dressing","Advanced dressing"]:
 		factor=[0.25,1.0,4.0,25.0][Definitions.GARDENS.find(b.kind)]
 	return factor*(1.0+0.25*(int(b.stats.get("robot_grade",1))-1))
+
+## A building one grade below the recipe's own works at half speed. A batch
+## takes twice as long, so ingredients per item stay the same.
+const LOWER_GRADE_PACE:=0.5
+static func pace(kind:String,recipe_id:String) -> float:
+	return LOWER_GRADE_PACE if recipe_id in Definitions.BUILDING_TYPES[kind].half_speed else 1.0
 
 static func tick(world,b,recipe:Dictionary) -> void:
 	var workers:Array=[]
@@ -193,7 +214,7 @@ static func tick(world,b,recipe:Dictionary) -> void:
 	b.note_recipe_work()
 	var speed:=Lines.rate(world,b,recipe.production)
 	b.status="Producing · "+recipe.name
-	if not world._schedule.due(b,recipe,workers,automated,world.elapsed,speed): return
+	if not world._schedule.due(b,recipe,workers,automated,world.elapsed,speed*pace(b.kind,recipe.id)): return
 	b.progress-=recipe.duration
 	var spec:Dictionary=recipe.production
 	var results:=outputs(world,recipe)

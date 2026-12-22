@@ -61,7 +61,7 @@ func exercise(kinds:Array,counts:Array,moving:Array,size:Vector2i) -> void:
 		s.position=Definitions.tile_center(s.work_tile)
 		s.path.clear()
 		var recipes:Array=Definitions.BUILDING_TYPES[kind].allowed_recipes
-		expect(recipes.size()==counts[i],"Order count "+kind)
+		expect(recipes.size()-Definitions.BUILDING_TYPES[kind].half_speed.size()==counts[i],"Order count "+kind)
 		for id in orders: expect(id in recipes,"Keep "+id)
 		for id in recipes:
 			orders[id]=true
@@ -78,8 +78,8 @@ func exercise(kinds:Array,counts:Array,moving:Array,size:Vector2i) -> void:
 			w.advance(Definitions.TICK)
 			expect(b.batches==before+1,"Finish "+id+" "+b.status)
 			for line in r.produces:
-				if line.good in ["wheelbarrow","motorised_cart"]:
-					var vehicle_kind:="cart" if line.good=="motorised_cart" else "wheelbarrow"
+				var vehicle_kind:String=w.Carts.BUILT.get(Inventory.key(line.good,int(line.grade)),"")
+				if not vehicle_kind.is_empty():
 					expect(w.frontier.carts.size()==fleet_size+1 and w.frontier.carts.back().vehicle_kind==vehicle_kind,"Vehicle produced "+id)
 					continue
 				expect(Inventory.plan(w.stock,[{"good":line.good,"qty":line.qty,"min_grade":line.grade,"max_grade":line.grade}]).ok,"Correct output "+id)
@@ -123,7 +123,7 @@ func exercise(kinds:Array,counts:Array,moving:Array,size:Vector2i) -> void:
 					"books","packaging": expect(active==["Bindingplaten"],"Binding "+id)
 					"sawn_lumber": expect(("Circularsaw" if i==0 else "Feeddrum") in active,"Saw "+id)
 					"woodchips": expect(active==["Chipperdrive" if i==0 else "Feeddrum"],"Chipper "+id)
-					"paper","cardboard": expect("Finishedreel" in active and active.size()==7,"Web "+id)
+					"paper","cardboard": expect(active==["Chipperdrive"] if i==0 else "Finishedreel" in active and active.size()==7,"Web "+id)
 					_: expect(false,"Unknown paper order "+id)
 				b.operation_working=false
 				for key in parts: initial[key]=parts[key].transform

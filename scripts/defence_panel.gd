@@ -36,7 +36,9 @@ static func building(ui,b) -> void:
 	if Definitions.ARMOURY_HEIGHTS.has(b.kind): ui._hint(ui.inspector,"Select a settler and choose equipment in their Combat section. They collect it here from Storage. No workers required.")
 	if Definitions.visitor_slots(b.kind)>0:
 		var text=ui._paragraph(ui.inspector,"",ui.GOLD); text.name="ServiceDetails"
-	if b.kind in Definitions.MEDICAL_STATIONS: ui._hint(ui.inspector,"Injured settlers return here automatically when staff and a patient slot are available. One patient at a time. Jonah (settler 4) starts with Medical.")
+	if b.kind in Definitions.MEDICAL_STATIONS:
+		var text=ui._paragraph(ui.inspector,"",ui.GOLD); text.name="ServiceDetails"
+		ui._hint(ui.inspector,"Injured settlers come here on their own when there is staff, a free bed and Medicine. Treating a settler uses 1 Medicine, which lasts them until midnight. Jonah (settler 4) starts with Medical.")
 	if b.kind=="watchtower_g4":
 		ui._hint(ui.inspector,"Automated lookout with a fixed cosmetic turret. No workers required. Does not attract refugees.")
 	elif b.kind in Definitions.WATCHTOWERS:
@@ -58,6 +60,9 @@ static func refresh(ui) -> void:
 		if Definitions.visitor_slots(b.kind)>0:
 			var used := preload("res://scripts/settlement_support.gd").reserved(ui.state,b)
 			label.text="VISITOR SLOTS · %d / %d reserved\nBIOWASTE · %.0f / %d\n%s" % [used,Definitions.visitor_slots(b.kind),DataSchema.number(b.inventory_buffers.get("biowaste")),Definitions.BUILDING_TYPES[b.kind].storage_capacity,b.status.get_slice(" · ",0)]
+		if b.kind in Definitions.MEDICAL_STATIONS:
+			var support:=preload("res://scripts/settlement_support.gd")
+			label.text="TREATED TODAY · %d / %d\nBEDS · %d / %d taken\nMEDICINE IN STORAGE · %.0f\n%s"%[support.treated_today(ui.state,b),Definitions.care_limit(b.kind),support.patients(ui.state,b).size(),Definitions.care_beds(b.kind),ui.state.Inventory.quantity(ui.state.stock,"medicine"),support.care_status(ui.state,b,support.patients(ui.state,b).filter(func(s): return s.combat.in_latrine).size())]
 		if b.kind in Definitions.WATCHTOWERS: label.text="Next refugee group: %.1f / 72 staffed hours\n%s"%[ui.state.refuge_seconds/3600.0,ui.state.last_refugees]
 static func show_enemy(ui,id: int) -> void:
 	ui._clear_inspector()

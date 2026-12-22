@@ -47,7 +47,10 @@ static func show_panel(ui,kind: String,id: int) -> void:
 			refresh(ui,kind,id)
 			return
 		ui._hint(ui.inspector,"Secondary-click ground to drive, or a deposit / workplace to wait there. Nearby workers deliver to the cart. When full it unloads at the nearest reachable Storage and returns. The driver remains linked during food, water and sleep breaks.")
-		ui._paragraph(ui.inspector,"Out of fuel? Select a settler carrying Diesel G2 and secondary-click the vehicle to refuel it. It can also refuel from stored Diesel G2 near Storage or a Workshop. One litre lasts 1 km.")
+		if ui.state.Carts.electric(cart):
+			ui._paragraph(ui.inspector,"Charges from the settlement's electricity while it stands near Storage or a Workshop. Run flat elsewhere? Select a settler carrying a Battery and secondary-click the car. One Battery recharges it fully.")
+		else:
+			ui._paragraph(ui.inspector,"Out of fuel? Select a settler carrying Diesel G2 and secondary-click the vehicle to refuel it. It fills up from stored Diesel G2 whenever its driver passes Storage or a Workshop. One unit lasts %.0f km."%(ui.state.Carts.unit_metres(cart)/1000.0))
 	elif not site.is_empty():
 		var shop := preload("res://scripts/machine_shop_panel.gd").new()
 		shop.name = "ShopInventory"
@@ -63,6 +66,11 @@ static func show_panel(ui,kind: String,id: int) -> void:
 		dig_controls(ui)
 		ui._hint(ui.inspector,"100 plots, each 1×1m. Build a Digsite within 5m of the edge. One worker digs 1m per eight effective work-hours; each assistant adds 25% speed to the shared shift. Hematite starts at 2m. Select Mine Hematite at the Digsite to extract one unit per shift with a Tool.")
 	refresh(ui,kind,id)
+
+static func fuel_text(carts,cart:Dictionary) -> String:
+	var left:=DataSchema.number(cart.get("fuel_metres"))
+	if carts.electric(cart): return "Battery %.0f%% · range %.1f km"%[100.0*left/carts.tank_metres(cart),left/1000.0]
+	return "Tank %.1f / %d Diesel G2 · range %.1f km"%[left/carts.unit_metres(cart),carts.tank_units(cart),left/1000.0]
 
 static func refresh(ui,kind: String,id: int) -> void:
 	if kind=="ruin" and ui.inspector.has_node("ManualCache"):
@@ -87,7 +95,7 @@ static func refresh(ui,kind: String,id: int) -> void:
 			ui.live_details.text+="\nHand-pushed · %.2fm / game-second"%(operator.walking_speed() if operator!=null and operator.driving else SettlerData.CARRY_SPEED)
 		else:
 			var speed:float=operator.walking_speed() if operator!=null and operator.driving else 0.30
-			ui.live_details.text+="\nDriving speed %.2f m / game-second\nFuel range %.0fm · 1 Fuel / km"%[speed,DataSchema.number(cart.get("fuel_metres"))]
+			ui.live_details.text+="\nDriving speed %.2f m / game-second\n%s"%[speed,fuel_text(ui.state.Carts,cart)]
 	elif kind=="ruin" and ui.inspector.has_node("ShopInventory"):
 		ui.inspector.get_node("ShopInventory").refresh()
 	elif kind=="ruin":

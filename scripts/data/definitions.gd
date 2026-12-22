@@ -106,6 +106,16 @@ static func kitchen_hearths(kind: String) -> Array[float]:
 static func visitor_slots(kind: String) -> int:
 	return int(BUILDING_TYPES.get(kind, {}).get("visitor_slots", 0))
 
+## Settlers a clinic can treat in a day. Its beds turn over five times.
+static func care_limit(kind: String) -> int:
+	if kind not in MEDICAL_STATIONS: return 0
+	for station in preload("res://scripts/data/catalog.gd").document("production").rules.healthcare.stations:
+		if int(station.grade)==int(BUILDING_TYPES[kind].grade): return int(station.daily)
+	return 0
+
+static func care_beds(kind: String) -> int:
+	return ceili(care_limit(kind)/5.0)
+
 const TRAPS := ["trap", "trap_g2"]
 
 # One-tile traps in older saves keep their original reservation.
@@ -200,12 +210,12 @@ static func units_that_fit(good: String, free_weight: float) -> int:
 static func can_transport(good: String,method: String) -> bool:
 	if not GOODS.has(good): return false
 	if "pipe_only" in GOODS[good].get("tags",[]) and method!="pipe" and not (good=="steam" and method=="building_connection"): return false
-	if building_only(good) and method in ["settler","cart","lorry","pickup","wheelbarrow"]: return false
+	if building_only(good) and method in ["settler","cart","lorry","pickup","car","wheelbarrow"]: return false
 	var allowed:Array=GOODS[good].get("allowed_transport",[])
 	if not allowed.is_empty():
-		if method in ["wheelbarrow","pickup","lorry"]: return method in allowed or "cart" in allowed
+		if method in ["wheelbarrow","pickup","lorry","car"]: return method in allowed or "cart" in allowed
 		return method in allowed
-	if good=="carbon": return method in ["building_connection","settler","cart","conveyor","wheelbarrow","pickup","lorry"]
+	if good=="carbon": return method in ["building_connection","settler","cart","conveyor","wheelbarrow","pickup","lorry","car"]
 	if good=="hot_water": return method=="pipe"
 	if good=="steam": return method in ["building_connection","pipe"]
 	return GOODS.has(good) and (not building_only(good) or method=="building_connection")

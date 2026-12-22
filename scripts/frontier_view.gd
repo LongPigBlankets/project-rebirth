@@ -3,7 +3,7 @@ extends Node3D
 const CargoVisual := preload("res://scripts/cargo_visual.gd")
 const PICKUP = preload("res://scripts/pickup_view.gd")
 const FLATBED: PackedScene = CargoVisual.STANDALONE.truck
-const VEHICLE_BOUNDS := {"cart": Vector3(1.48, 1.16, 2.55), "wheelbarrow": Vector3(0.86, 1.05, 1.72), "pickup": Vector3(2.45, 2.05, 5.4), "lorry": Vector3(3.4, 4.1, 16.2)}
+const VEHICLE_BOUNDS := {"cart": Vector3(1.48, 1.16, 2.55), "wheelbarrow": Vector3(0.86, 1.05, 1.72), "pickup": Vector3(2.45, 2.05, 5.4), "car": Vector3(1.9, 1.61, 4.5), "lorry": Vector3(3.4, 4.1, 16.2)}
 
 const RUIN_SCENES := [
 	preload("res://assets/buildings/ruins/ruined_garage.glb"),
@@ -449,7 +449,7 @@ func update_live() -> void:
 			elif kind == "pickup":
 				PICKUP.build(node, cart.get("broken", false))
 			else:
-				CargoVisual.build_vehicle(node, "truck" if kind=="lorry" else "motorised_cart")
+				CargoVisual.build_vehicle(node, {"lorry":"truck","car":"car"}.get(kind,"motorised_cart"))
 			var size: Vector3 = VEHICLE_BOUNDS.get(kind, Vector3(2, 2, 3))
 			var title:=label(node, view.state.Carts.display_name(cart).to_upper(), Vector3.UP * (size.y + 0.7))
 			if kind=="wheelbarrow":

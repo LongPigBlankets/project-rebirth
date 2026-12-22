@@ -545,7 +545,7 @@ func restore(value: Variant) -> void:
 			cargo[good]=amount
 			free_weight-=amount*Definitions.unit_weight(base)
 		var vehicle_kind := str(entry.get("vehicle_kind", "cart"))
-		if vehicle_kind not in ["pickup", "lorry", "wheelbarrow"]: vehicle_kind = "cart"
+		if vehicle_kind not in ["pickup", "lorry", "wheelbarrow", "car"]: vehicle_kind = "cart"
 		# Preserve parking positions in both arms of the expanded map.
 		var x:=DataSchema.number(p[0])
 		var z:=DataSchema.number(p[2])
@@ -553,5 +553,5 @@ func restore(value: Variant) -> void:
 			var bounds:=Definitions.map_region()
 			x=clampf(x,bounds.position.x*2+1,bounds.end.x*2-1)
 			z=clampf(z,bounds.position.y*2+1,bounds.end.y*2-1)
-		carts.append({"id":id,"vehicle_kind":vehicle_kind,"broken":entry.get("broken")==true,"driver":int(DataSchema.number(entry.get("driver"),-1)),"position":[x,0,z],"site":[site.x,site.y],"mode":mode,"yard":yard,"auto_haul":entry.get("auto_haul")==true,"body_good":str(entry.get("body_good","")),"cargo":cargo,"fuel_metres":clampf(DataSchema.number(entry.get("fuel_metres")),0,1000),"distance_driven":maxf(0,DataSchema.number(entry.get("distance_driven")))})
+		carts.append({"id":id,"vehicle_kind":vehicle_kind,"grade":clampi(int(DataSchema.number(entry.get("grade"),1)),1,4),"broken":entry.get("broken")==true,"driver":int(DataSchema.number(entry.get("driver"),-1)),"position":[x,0,z],"site":[site.x,site.y],"mode":mode,"yard":yard,"auto_haul":entry.get("auto_haul")==true,"body_good":str(entry.get("body_good","")),"cargo":cargo,"fuel_metres":clampf(DataSchema.number(entry.get("fuel_metres")),0,Carts.tank_metres(entry)),"distance_driven":maxf(0,DataSchema.number(entry.get("distance_driven")))})
 	revision+=1
