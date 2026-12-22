@@ -274,7 +274,7 @@ func round_trips(kind:String,trips:int):
 	var origin:Vector2i=w.Frontier.Factory.dock(works,{"vehicle_kind":kind})
 	var cart:=w.Carts.create(w,origin,kind)
 	driver.position=Definitions.tile_center(origin)
-	cart.fuel_metres=1000.0
+	cart.fuel_metres=w.Carts.tank_metres(cart)
 	check(w.Carts.assign_driver(w,cart,driver),"Assign "+kind+" at assembly plant")
 	driver.driving=true
 	driver.path.clear()
@@ -297,7 +297,7 @@ func round_trips(kind:String,trips:int):
 	check(Station.ready(w.frontier.station),"%d %s trips complete the bill"%[trips,kind])
 	check(initial-w.Frontier.Factory.total(w.frontier.store_34_stock)==300,"Exactly 300 deducted from works")
 	print(trips," ",kind," supply runs ",cart.distance_driven," metres")
-	check(cart.distance_driven>0 and cart.fuel_metres<1000,"Fuel is required on supply runs")
+	check(cart.distance_driven>0 and cart.fuel_metres<w.Carts.tank_metres(cart),"Fuel is required on supply runs")
 
 
 func storage_trip():

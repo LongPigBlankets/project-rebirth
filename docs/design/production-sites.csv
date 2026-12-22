@@ -6,9 +6,9 @@ Additive Works G4 · Electron beam and powder recovery,additive_works_g4,Product
 Advanced Workshop,advanced_workshop_g4,Production,142,19,10 × Steel,,1 × Construction Equipment G1+,res://assets/buildings/reviewed/advanced_workshop_g4.glb
 Apartment block,apartment_g1,Host-mounted,0,0,,,,
 Armoury G1,armoury,Production,6,0,5 × Brick + 5 × Iron + 5 × Wood,1 × Roof Tiles G1,1 × Construction Equipment G1+,res://assets/buildings/armoury/armoury_g1.glb
-Armoury G2,armoury_g2,Production,12,0,15 × Concrete Blocks + 10 × Iron + 10 × Metal Scrap,1 × Roof Tiles G2,1 × Construction Equipment G1+,res://assets/buildings/armoury/armoury_g2.glb
-Armoury G3,armoury_g3,Production,18,0,20 × Concrete Blocks + 20 × Steel + 5 × Window Glazing,1 × Roof Tiles G2,1 × Construction Equipment G2+,res://assets/buildings/armoury/armoury_g3.glb
-Armoury G4,armoury_g4,Production,23,0,35 × Concrete Blocks + 35 × Steel + 10 × Window Glazing,,1 × Construction Equipment G3+,res://assets/buildings/armoury/armoury_g4.glb
+Armoury G2,armoury_g2,Production,13,0,15 × Concrete Blocks + 10 × Iron + 10 × Metal Scrap,1 × Roof Tiles G2,1 × Construction Equipment G1+,res://assets/buildings/armoury/armoury_g2.glb
+Armoury G3,armoury_g3,Production,19,0,20 × Concrete Blocks + 20 × Steel + 5 × Window Glazing,1 × Roof Tiles G2,1 × Construction Equipment G2+,res://assets/buildings/armoury/armoury_g3.glb
+Armoury G4,armoury_g4,Production,24,0,35 × Concrete Blocks + 35 × Steel + 10 × Window Glazing,,1 × Construction Equipment G3+,res://assets/buildings/armoury/armoury_g4.glb
 Assembly G1 · Bench,assembly_g1,Production,14,0,10 × Moving Parts + 5 × Wire,,1 × Construction Equipment G1+,res://assets/buildings/reviewed/assembly_g1.glb
 Assembly G2 · Fitting shop,assembly_g2,Production,46,0,10 × Iron + 5 × Wire,,1 × Construction Equipment G1+,res://assets/buildings/reviewed/assembly_g2.glb
 Assembly G3 · Production line,assembly_g3,Production,76,0,10 × Steel + 1 × Compressor + 5 × Wire,3 × Tool G5+ + 1 × Hydraulic Equipment G2+,1 × Construction Equipment G2+,res://assets/buildings/reviewed/assembly_g3.glb
