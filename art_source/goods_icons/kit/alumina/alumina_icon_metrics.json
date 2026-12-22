@@ -1,0 +1,182 @@
+{
+  "revision": "alumina_v2",
+  "objects": 14,
+  "structural_hosts": [
+    "alumina pellet",
+    "alumina pellet.001",
+    "alumina pellet.002",
+    "alumina pellet.003",
+    "alumina pellet.004",
+    "alumina pellet.005",
+    "alumina pellet.006",
+    "alumina pellet.007",
+    "alumina pellet.008",
+    "alumina pellet.009",
+    "alumina pellet.010",
+    "alumina pellet.011",
+    "alumina pellet.012",
+    "alumina pellet.013"
+  ],
+  "topology": "Fourteen ivory alumina pellets in a square pyramid",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0023,
+    "spacing_fraction": 0.011,
+    "strength": 0.29,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "alumina",
+  "camera_degrees": [
+    63.99999950423253,
+    0.0,
+    33.99999866940647
+  ],
+  "validation": [
+    "bbox world 1.17 x 1.17 x 0.94"
+  ],
+  "mesh_checks": {
+    "alumina pellet": {
+      "vertices": 840,
+      "faces": 802,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "alumina pellet.001": {
+      "vertices": 840,
+      "faces": 802,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "alumina pellet.002": {
+      "vertices": 840,
+      "faces": 802,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "alumina pellet.003": {
+      "vertices": 840,
+      "faces": 802,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "alumina pellet.004": {
+      "vertices": 840,
+      "faces": 802,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "alumina pellet.005": {
+      "vertices": 840,
+      "faces": 802,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "alumina pellet.006": {
+      "vertices": 840,
+      "faces": 802,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "alumina pellet.007": {
+      "vertices": 840,
+      "faces": 802,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "alumina pellet.008": {
+      "vertices": 840,
+      "faces": 802,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "alumina pellet.009": {
+      "vertices": 840,
+      "faces": 802,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "alumina pellet.010": {
+      "vertices": 840,
+      "faces": 802,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "alumina pellet.011": {
+      "vertices": 840,
+      "faces": 802,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "alumina pellet.012": {
+      "vertices": 840,
+      "faces": 802,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "alumina pellet.013": {
+      "vertices": 840,
+      "faces": 802,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 1.649,
+    "target": [
+      -0.006,
+      0.008,
+      0.334
+    ]
+  }
+}

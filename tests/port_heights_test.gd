@@ -13,6 +13,14 @@ func model_for(kind:String) -> Node3D:
 	# Modules installed by asset-promote --new are routed by their catalog entry (scripts/module_routes.gd).
 	var routed:String=preload("res://scripts/module_routes.gd").factory(kind)
 	if routed in ["power","retort","workshop"]: return load("res://scripts/"+routed+"_factory.gd").create(kind)
+	if kind in Definitions.INDUSTRIAL_FARMS:
+		var farm:=Node3D.new()
+		preload("res://scripts/industrial_farm_view.gd").build(farm,{"kind":kind,"current_recipe":Definitions.recipe_for(kind).id})
+		return farm
+	if kind in Definitions.WELLHEADS or kind in Definitions.PROCESS_EQUIPMENT or kind in Definitions.WATER_TREATMENT or kind in Definitions.WASTE_TREATMENT:
+		var craft:=Node3D.new()
+		preload("res://scripts/craft_works_view.gd").build(craft,{"kind":kind,"id":0})
+		return craft
 	if kind=="pump": return preload("res://scripts/pump_factory.gd").create()
 	if kind in Definitions.GARDENS or kind in Definitions.WATER_PIPES:
 		var model:=Node3D.new()

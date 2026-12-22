@@ -1,0 +1,23 @@
+{
+  "id": "fields_g1",
+  "tech": 2,
+  "triangles": 319608,
+  "assemblies": 22,
+  "bounds": [
+    [
+      -11.94,
+      11.84
+    ],
+    [
+      -9.87,
+      9.87
+    ],
+    [
+      0,
+      5.765
+    ]
+  ],
+  "cycle_parts": [
+    "Water gate"
+  ]
+}

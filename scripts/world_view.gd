@@ -436,6 +436,8 @@ func refresh_buildings() -> void:
 		node.position.y=state.walking_surface_height(node.position) if not BridgeLayout.supports(b.kind) else 0.0
 		buildings_root.add_child(node)
 		var visual = Node3D.new()
+		if b.kind in Definitions.LIQUID_VALVES:
+			node.position.y=state.walking_surface_height(Definitions.tile_center(b.valve_tile(2,1)))
 		visual.rotation.y = -b.quarter_turns * PI * 0.5
 		node.add_child(visual)
 		var size: Vector2i = Definitions.BUILDINGS[b.kind].size
@@ -450,12 +452,21 @@ func refresh_buildings() -> void:
 		if b.under_construction and not b.stats.has("yard"):
 			preload("res://scripts/construction_view.gd").build(self,visual,width,depth)
 		else:
-			if b.kind not in ["tent", "apartment_g1", "storage", "workshop", "advanced_workshop", "kiln", "digsite", "pump", "campfire", "boiler"] and b.kind not in Definitions.KITCHENS and b.kind not in Definitions.GARDENS and b.kind not in Definitions.WATER_PIPES and b.kind not in preload("res://scripts/retort_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/steel_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/power_factory.gd").SUPPORTED and preload("res://scripts/module_routes.gd").factory(b.kind).is_empty() and not Definitions.FORTIFICATION_HEIGHTS.has(b.kind) and not Definitions.ARMOURY_HEIGHTS.has(b.kind) and Definitions.visitor_slots(b.kind)==0 and b.kind not in Definitions.MEDICAL_STATIONS and b.kind not in Definitions.WATCHTOWERS and b.kind not in Definitions.TRAPS and not BridgeLayout.supports(b.kind):
+			if b.kind not in ["tent", "apartment_g1", "storage", "workshop", "advanced_workshop", "kiln", "digsite", "pump", "campfire", "boiler"] and b.kind not in Definitions.KITCHENS and b.kind not in Definitions.CRAFT_WORKS and b.kind not in Definitions.IRRIGATED_SITES and b.kind not in Definitions.WATER_PIPES and b.kind not in preload("res://scripts/retort_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/steel_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/power_factory.gd").SUPPORTED and preload("res://scripts/module_routes.gd").factory(b.kind).is_empty() and not Definitions.FORTIFICATION_HEIGHTS.has(b.kind) and not Definitions.ARMOURY_HEIGHTS.has(b.kind) and Definitions.visitor_slots(b.kind)==0 and b.kind not in Definitions.MEDICAL_STATIONS and b.kind not in Definitions.WATCHTOWERS and b.kind not in Definitions.TRAPS and not BridgeLayout.supports(b.kind):
 				box(visual, Vector3(width, 0.18, depth), Vector3(0, 0.09, 0), color.darkened(0.25))
 			if Definitions.BUILDING_TYPES[b.kind].get("module",false) or not preload("res://scripts/module_routes.gd").factory(b.kind).is_empty(): IndustrialView.build(self,visual,b)
 			if b.kind=="water_wheel": _set_wheel_river(node,visual,b)
 			preload("res://scripts/defence_view.gd").build(self,visual,b,width,depth,ramparts)
-			if b.kind in Definitions.GARDENS:
+			if b.kind in Definitions.CRAFT_WORKS:
+				preload("res://scripts/craft_works_view.gd").build(visual,b)
+				var terrain=map_layer.get_node_or_null("Terrain") if map_layer!=null else null
+				if b.kind in Definitions.LIQUID_VALVES and terrain!=null:
+					var mouth:=Definitions.tile_center(b.valve_tile(2,Definitions.BUILDINGS[b.kind].size.y-1))
+					var flow:Node3D=visual.get_meta("mechanisms").Discharge
+					flow.scale.y=clampf((flow.position.y+node.position.y-terrain.water_level_at(mouth.x,mouth.z))/(flow.position.y-.12),.5,5.)
+			elif b.kind in Definitions.INDUSTRIAL_FARMS:
+				preload("res://scripts/industrial_farm_view.gd").build(visual,b)
+			elif b.kind in Definitions.GARDENS:
 				GardenView.new().build(visual,b)
 			elif b.kind in Definitions.WATER_PIPES:
 				GardenView.pipe(self,visual,b.kind)
@@ -504,6 +515,11 @@ func refresh_buildings() -> void:
 		var hit_height: float = preload("res://scripts/building_height.gd").of(b.kind,b.furnace_layout)
 		if not b.under_construction and b.kind=="garden_g1":
 			_collider(node,Vector3(3,hit_height,3),Vector3.UP*hit_height*.5,"building",b.id)
+		elif not b.under_construction and b.kind in Definitions.INDUSTRIAL_FARMS:
+			# Local-space picking volumes rotate with the visual. Leave the apron
+			# clear so the building never intercepts orders for a harvest or truck.
+			_collider(visual,Vector3(80,3,50),Vector3(10,1.5,0),"building",b.id)
+			_collider(visual,Vector3(20,hit_height,44),Vector3(-40,hit_height*.5,-3),"building",b.id)
 		elif not b.under_construction and b.kind in Definitions.TRAPS:
 			var side := Definitions.trap_width(b)
 			var h: float = Definitions.BUILDING_TYPES[b.kind].hit_height
@@ -684,6 +700,8 @@ func update_people(playback_delta:float=0.0,speed:float=1.0) -> void:
 		if building_nodes.has(b.id):
 			var visual: Node3D = building_nodes[b.id].get_child(0)
 			operations.sync(b, visual, playback_delta)
+			if b.kind in Definitions.CRAFT_WORKS: preload("res://scripts/craft_works_view.gd").sync(visual,b,playback_delta)
+			if b.kind in Definitions.INDUSTRIAL_FARMS: preload("res://scripts/industrial_farm_view.gd").sync(visual,b,state,playback_delta)
 			if b.kind in Definitions.GARDENS: GardenView.sync(visual,b,state.recipe_progress(b) if b.kind=="garden_g4" else 0.,playback_delta)
 			if visual.has_meta("field_lights"):
 				preload("res://scripts/defence_view.gd").sync_lights(self,visual,b)
@@ -835,6 +853,8 @@ func show_preview(kind: String, tile: Vector2i, rotation: int, valid: bool) -> v
 	if not graded:
 		var floor_mesh = box(preview, Vector3(b.footprint().x * 2, 0.05, b.footprint().y * 2), Vector3(0, 0.02, 0), color.darkened(0.15))
 		floor_mesh.transparency = 0.45
+	if preload("res://scripts/underground_fields.gd").supports(kind):
+		preload("res://scripts/field_survey_view.gd").draw(state,preview,kind)
 	if state.Industry.is_connectable(b): IndustrialView.port_markers(self,preview,b,preview.position,valid)
 	for entry in b.entry_tiles():
 		var marker=box(preview,Vector3(1.8,0.035,1.8),Definitions.tile_center(entry)-preview.position+Vector3(0,state.walking_surface_height(Definitions.tile_center(entry))+0.035,0),color)

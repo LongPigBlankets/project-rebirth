@@ -7,6 +7,8 @@ const VENTILATION_GRADES := ["rudimentary_ventilation", "ventilation_g2", "venti
 const VENTILATION_HOSTS := ["furnace", "furnace_g2", "furnace_g3", "exhaust_tower", "exhaust_chimneys"]
 var dirty:=true
 var links: Dictionary={}
+var direct: Dictionary={} # Opposing port IDs for flush, face-to-face joints.
+var reservations: Variant=null # Per scheduler pass, never serialized.
 var flowing_water:Dictionary={} # Rebuilt with topology, not every simulation minute.
 static func is_module(b) -> bool: return b!=null and Definitions.BUILDING_TYPES.get(b.kind,{}).get("module",false)
 static func is_connectable(b) -> bool: return b!=null and (is_module(b) or not Contract.ports(Definitions.BUILDING_TYPES.get(b.kind,{})).is_empty())
@@ -87,7 +89,9 @@ static func ports(b) -> Array:
 		var endpoint:Dictionary=p.duplicate(true)
 		endpoint.merge({"id":p.id,"cell":b.tile+rotate(offset,b.quarter_turns,base_size),"direction":rotate(DIRECTIONS[p.direction],b.quarter_turns),"kind":p.kind,"transport":p.transport_class,"height":float(p.height),"owner_kind":b.kind},true)
 		var direction:Vector2i=endpoint.direction
-		endpoint["position"]=Definitions.tile_center(endpoint.cell)+Vector3(direction.x,float(p.height),direction.y)+Vector3(-direction.y,0,direction.x)*float(p.get("lateral_m",0))
+		var reach:=1.0-float(p.get("inset_m",0))
+		var sideways:=Vector3(-direction.y,0,direction.x)*float(p.get("lateral_m",0))
+		endpoint["position"]=Definitions.tile_center(endpoint.cell)+Vector3(direction.x*reach,float(p.height),direction.y*reach)+sideways
 		result.append(endpoint)
 	return result
 static func outlet(b, id: String) -> Vector2i:
@@ -96,7 +100,7 @@ static func outlet(b, id: String) -> Vector2i:
 	return b.entrance_tile()
 static func placement_error(world,b,ignore_id: int) -> String:
 	var needed: Array[Vector2i]=[]
-	if b.kind=="furnace" or b.kind=="pump" or b.kind in Definitions.GARDENS: needed.append_array(b.entry_tiles())
+	if b.kind=="furnace" or b.kind=="pump" or b.kind in Definitions.IRRIGATED_SITES: needed.append_array(b.entry_tiles())
 	if b.kind=="cooling": needed.append(outlet(b,"steel"))
 	for tile in needed:
 		if not Definitions.Extent.usable(tile) or world.navigation.apron.has(tile) or world.water_tiles.has(tile): return "Keep worker access and the steel outlet clear."
@@ -108,7 +112,7 @@ static func placement_error(world,b,ignore_id: int) -> String:
 	var footprint:=Rect2i(b.tile,b.footprint())
 	for other in world.buildings:
 		if other.id==ignore_id or not is_connectable(other): continue
-		var keep: Array=other.entry_tiles() if other.kind in ["furnace","pump"] or other.kind in Definitions.GARDENS else []
+		var keep: Array=other.entry_tiles() if other.kind in ["furnace","pump"] or other.kind in Definitions.IRRIGATED_SITES else []
 		if other.kind=="cooling": keep.append(outlet(other,"steel"))
 		for tile in keep:
 			if footprint.has_point(tile): return "Keep worker access and outlets clear."
@@ -132,17 +136,24 @@ static func placement_error(world,b,ignore_id: int) -> String:
 	return ""
 func rebuild(world) -> void:
 	links.clear()
+	direct.clear()
 	flowing_water=preload("res://scripts/power_network.gd").flowing_cells(world) if world.buildings.any(func(b): return b.kind=="water_wheel") else {}
-	var modules: Array=[]
+	var at_cell:Dictionary={}
 	for b in world.buildings:
-		if is_connectable(b): modules.append(b); links[b.id]={}
-	for a in modules:
-		for p in ports(a):
-			for b in modules:
-				if a==b: continue
-				for q in ports(b):
-					if ports_match(p,q):
-						links[a.id][p.id]=b.id
+		if not is_connectable(b): continue
+		links[b.id]={}
+		direct[b.id]={}
+		for p in ports(b):
+			p.site_id=b.id
+			for q in at_cell.get(p.cell+p.direction,[]):
+				if q.site_id==b.id or not ports_match(p,q): continue
+				links[b.id][p.id]=q.site_id
+				links[q.site_id][q.id]=b.id
+				if p.position.distance_to(q.position)<.001:
+					direct[b.id][p.id]=q.id
+					direct[q.site_id][q.id]=p.id
+			if not at_cell.has(p.cell): at_cell[p.cell]=[]
+			at_cell[p.cell].append(p)
 	dirty=false
 func connected(world,b,id: String,kind: String=""):
 	var other=world.get_building(int(links.get(b.id,{}).get(id,-1)))
@@ -160,7 +171,7 @@ func irrigate(world,pump,amount: float) -> float:
 		var away := "b" if links[next.id].get("a")==previous.id else "a"
 		previous=next
 		next=connected(world,previous,away)
-	if next==null or next.kind not in Definitions.GARDENS: return amount
+	if next==null or next.kind not in Definitions.IRRIGATED_SITES: return amount
 	var capacity: float=Definitions.BUILDING_TYPES[next.kind].ports[0].storage_capacity
 	var stored:=DataSchema.number(next.inventory_buffers.get("water"))
 	var delivered:=minf(amount,maxf(0,capacity-stored))
@@ -219,7 +230,7 @@ func tick(world) -> void:
 			b.stats.ventilation_airflow=0.0
 			continue # Normal recipe production owns furnace status, progress and skills.
 		if not is_module(b) or b.under_construction or b.stats.has("derelict"): continue
-		if b.current_recipe.begins_with("order_"):
+		if b.stats.has("process_owner") or b.current_recipe.begins_with("order_"):
 			b.stats.connections=links.get(b.id,{}).duplicate()
 			b.stats.workers_present=workers(world,b).size()
 			continue

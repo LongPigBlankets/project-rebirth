@@ -1,0 +1,207 @@
+extends SceneTree
+const Fixture=preload("res://tests/process_fixture.gd")
+const Modules=preload("res://scripts/industrial_modules.gd")
+const Contract=preload("res://scripts/asset_contract.gd")
+const Orders=preload("res://scripts/production_orders.gd")
+const Inventory=preload("res://scripts/graded_inventory.gd")
+var checks:=0
+var failures:=0
+var layouts:=0
+var sockets:={}
+var exercised:={}
+
+func expect(ok:bool,label:String) -> void:
+	checks+=1
+	if not ok:
+		failures+=1
+		if failures<=15: push_error(label)
+
+# Read actual marker positions, including any transforms on imported GLB children.
+func position(b,port:String) -> Vector3:
+	if not sockets.has(b.kind):
+		var model:Node3D
+		if b.kind in Definitions.CRAFT_WORKS:
+			model=Node3D.new()
+			preload("res://scripts/craft_works_view.gd").build(model,b)
+		elif preload("res://scripts/power_factory.gd").supports(b.kind):
+			model=preload("res://scripts/power_factory.gd").create(b.kind)
+		else:
+			model=preload("res://scripts/workshop_factory.gd").create(b.kind)
+		var points:={}
+		for marker in model.find_children("Port_*","Node3D",true,false):
+			var p:Vector3=marker.position
+			var node=marker.get_parent()
+			while node!=model:
+				if node is Node3D: p=node.transform*p
+				node=node.get_parent()
+			points[str(marker.name).trim_prefix("Port_")]=p
+		sockets[b.kind]=points
+		model.free()
+	var center:=Definitions.tile_center(b.tile)+Vector3(b.footprint().x-1,0,b.footprint().y-1)
+	expect(sockets[b.kind].has(port),"Missing model socket "+b.kind+"."+port)
+	return center+Contract.rotate_position(sockets[b.kind].get(port,Vector3.ZERO),b.quarter_turns)
+
+func exercise(r:Dictionary,kind:String,choices:Array,turn:int) -> void:
+	var w:=WorldState.new(false)
+	w.needs_enabled=false
+	w.research.cheat_unlock_all=true
+	var b:=BuildingData.new()
+	b.id=1
+	b.kind=kind
+	b.quarter_turns=turn
+	w.buildings.append(b)
+	var tag:=str(r.id," ",kind," ",choices," turn ",turn)
+	expect(w.set_recipe(b,r.id),"Select "+tag)
+	var nodes:=Fixture.assemble(w,b,r.production,choices)
+	var corner:=Vector2i.ZERO
+	for node in nodes: corner=corner.min(node.tile)
+	for node in nodes: node.tile+=Vector2i(4,-56)-corner
+	for node in nodes:
+		var error:=w.placement_error(node.kind,node.tile,node.quarter_turns,node.id,true)
+		expect(error.is_empty(),str(tag," ",node.kind," ",error))
+	var worker:=SettlerData.new()
+	worker.id=50
+	worker.workplace_id=b.id
+	worker.inside_building=b.id
+	worker.job="Work"
+	w.settlers.append(worker)
+	w.stock={}
+	for term in Orders.required(r,b)+([r.production.catalyst] if r.production.has("catalyst") else []):
+		Inventory.add(w.production_state if term.good in Orders.FLOWS else w.stock,term.good,term.qty,term.min_grade)
+	var before:=w.stock.duplicate()
+	var flows:=w.production_state.duplicate()
+	b.progress=r.duration-1
+	var edges:Array=r.production.line
+	for i in edges.size():
+		var edge:Dictionary=edges[i]
+		var source=nodes[int(edge.source)]
+		var helper=nodes[i+1]
+		var p:=Fixture.socket(source,edge.port)
+		var q:=Fixture.socket(helper,edge.peer)
+		expect(Modules.ports_match(p,q) and p.position.distance_to(q.position)<.001,"Dock "+tag)
+		for pair in [[source,p],[helper,q]]:
+			var point:=position(pair[0],pair[1].id)
+			expect(point.distance_to(pair[1].position)<.001,str("Model ",pair[0].kind,".",pair[1].id," offset ",point-pair[1].position))
+		helper.enabled=false
+		w._production_tick(b)
+		expect(b.status.begins_with("Connect ") and b.progress==r.duration-1 and b.batches==0 and before==w.stock and flows==w.production_state,"Disabled "+tag)
+		helper.enabled=true
+		helper.quarter_turns=(helper.quarter_turns+2)%4
+		w.industry.dirty=true
+		w._production_tick(b)
+		expect(b.status.begins_with("Connect ") and b.batches==0 and before==w.stock,"Wrong direction "+tag)
+		helper.quarter_turns=(helper.quarter_turns+2)%4
+		w.industry.dirty=true
+	# Try both visit orders. The crew is only at the first building.
+	w.industry.reservations=Orders.Lines.plan(w,w.prioritized_buildings())
+	var visits:=nodes.duplicate()
+	if turn%2: visits.reverse()
+	b.progress=0
+	for node in visits: w._production_tick(node)
+	var fast:=nodes.any(func(n): return n.kind in Definitions.PROCESS_G2) and not nodes.any(func(n): return n.kind in Definitions.PROCESS_G1)
+	var step:=Definitions.TICK*preload("res://scripts/skill_progression.gd").crew_speed([worker],r.knowledge_domain)
+	expect(is_equal_approx(b.progress,step*(2 if fast else 1)) and w.stock==before,"Speed "+tag+" "+b.status)
+	b.progress=r.duration-1
+	for node in visits: w._production_tick(node)
+	w.industry.reservations=null
+	w.industry.tick(w)
+	expect(b.batches==1,"Complete "+tag+" "+b.status)
+	for helper in nodes.slice(1):
+		expect(helper.batches==0 and helper.stats.get("process_owner")==b.id and helper.operation_working and helper.status.begins_with("Running with "),"Support "+helper.kind+" "+tag)
+	for product in r.produces:
+		var pool:=w.production_state if product.good in Orders.FLOWS else w.stock
+		expect(Inventory.quantity(pool,product.good,product.grade)>=product.qty,"Output "+product.good+" "+tag)
+	b.enabled=false
+	expect(Orders.line_owner(w,nodes[1])==null,"Release "+tag)
+	layouts+=1
+	exercised[r.id]=true
+
+func variants(r,kind,choices:Array) -> void:
+	if choices.size()==r.production.line.size():
+		for turn in 4: exercise(r,kind,choices,turn)
+		return
+	for peer in r.production.line[choices.size()].kinds:
+		variants(r,kind,choices+[peer])
+
+func live_line() -> void:
+	# Exercise a real placement, assignment, interruption and restart through
+	# the game's production scheduler, not just isolated recipe ticks.
+	var w:=WorldState.new()
+	w.needs_enabled=false
+	w.research.cheat_unlock_all=true
+	var nodes:=[]
+	for item in [["flow_heater_g1",4,4],["heat_exchanger_g1",12,4],["condenser_g3",20,6],["process_column_g1",23,4]]:
+		var machine:=w.place_building(item[0],Vector2i(item[1],item[2]),0,true)
+		expect(machine!=null,"Place live machine "+str(item))
+		if machine==null: return
+		nodes.append(machine)
+	var b=nodes[0]
+	var r:Dictionary=Definitions.RECIPES["order_olefins_2_6289d6061530"]
+	expect(w.set_recipe(b,r.id),"Select G2 olefins")
+	var worker:=SettlerData.new()
+	worker.id=w.next_id
+	w.next_id+=1
+	worker.position=Definitions.tile_center(b.work_tiles()[0])
+	w.settlers.append(worker)
+	expect(w.assign(worker,"Work",b.id),"Staff live line")
+	worker.position=Definitions.tile_center(worker.work_tile)
+	worker.path.clear()
+	for term in Orders.required(r,b):
+		Inventory.add(w.production_state if term.good in Orders.FLOWS else w.stock,term.good,term.qty,term.min_grade)
+	w.advance(Definitions.TICK)
+	expect(b.progress>0 and b.batches==0,"Line starts "+b.status)
+	var done:float=b.progress
+	nodes[3].enabled=false
+	w.advance(Definitions.TICK)
+	expect(b.progress==done and w.stock.ethane==1 and b.status.contains("Process Column"),"Disconnected column pauses batch "+b.status)
+	for node in nodes.slice(1):
+		expect(not node.stats.has("process_owner") and not node.operation_working,"Release "+node.kind)
+	nodes[3].enabled=true
+	b.progress=r.duration-1
+	w.advance(Definitions.TICK)
+	expect(b.batches==1 and w.stock.ethane==0 and w.stock["olefins@2"]==1 and w.stock.hydrogen==1,"One batch on restart "+b.status)
+	var session:=SimulationSession.new(w)
+	session.publish()
+	for node in nodes.slice(1):
+		var published=session.snapshot.get_building(node.id)
+		expect(published.stats.get("process_owner")==b.id and published.operation_working,"Published state "+node.kind)
+
+func contention() -> void:
+	# The same mixer can be the end of an acid line or start a resin line.
+	var w:=WorldState.new(false)
+	w.research.cheat_unlock_all=true
+	var column:=BuildingData.new()
+	column.kind="process_column_g1"
+	column.id=1
+	w.buildings.append(column)
+	expect(w.set_recipe(column,"order_acid_1_bcdc1f766cb3"),"Select acid")
+	var mixer=Fixture.assemble(w,column,Definitions.RECIPES[column.current_recipe].production)[1]
+	expect(w.set_recipe(mixer,"order_thermoset_plastic_1_4f2cbe9ed8cb"),"Select resin")
+	var reactor=Fixture.assemble(w,mixer,Definitions.RECIPES[mixer.current_recipe].production)[1]
+	for node in [column,mixer]:
+		var s:=SettlerData.new()
+		s.id=node.id+10
+		s.workplace_id=node.id
+		w.settlers.append(s)
+	expect(Orders.line_owner(w,mixer)==column and Orders.line_owner(w,reactor)==null,"Primary has first claim")
+	mixer.priority=column.priority-1
+	expect(Orders.line_owner(w,mixer)==null and Orders.line_owner(w,reactor)==mixer,"Higher priority wins")
+	expect(Orders.Lines.reservation(w,column).get("reason","").begins_with("Already in use"),"Report contention")
+	w.settlers.clear()
+	expect(Orders.line_owner(w,mixer)==null and Orders.line_owner(w,reactor)==null,"No unstaffed reservation")
+
+func _init() -> void:
+	live_line()
+	contention()
+	var available:={}
+	for group in preload("res://scripts/build_catalog.gd").grouped_buildings().values():
+		for kind in group: available[kind]=true
+	for entry in Orders.Catalog.document("production").recipes:
+		var r:Dictionary=Definitions.RECIPES[entry.id]
+		if not r.production.has("line"): continue
+		for edge in r.production.line:
+			for kind in edge.kinds: expect(available.has(kind),"Build menu "+kind)
+		for host in entry.hosts: variants(r,host,[])
+	expect(exercised.size()==30,"24 new lines and six existing orders")
+	print("PROCESS_LINES_TEST: %d orders, %d layouts, %d checks, %d failures"%[exercised.size(),layouts,checks,failures])
+	quit(1 if failures else 0)

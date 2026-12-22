@@ -35,6 +35,7 @@ func run() -> void:
 	check(w.Carts.assign_driver(w,cart,driver),"Assign a driver")
 	driver.path.clear()
 	driver.driving=true
+	check(w.Carts.order(w,cart,lorry.dock,false),"Set manual return point at the wreck")
 	cart.fuel_metres=800.
 	# A newly assigned driver starts on automatic haulage. The player's
 	# Send to wreck order sets the return site for repeated salvage runs.

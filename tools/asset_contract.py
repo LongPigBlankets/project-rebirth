@@ -28,8 +28,9 @@ def position(port, footprint):
     i, j = port['offset']
     dx, dz = DIRECTIONS[port['direction']]
     lateral = port.get('lateral_m', 0.0)
-    return [(i + .5) * 2 - w + dx - dz * lateral,
-            float(port['height']), (j + .5) * 2 - h + dz + dx * lateral]
+    reach = 1.0 - port.get('inset_m', 0.0)
+    return [(i + .5) * 2 - w + dx * reach - dz * lateral,
+            float(port['height']), (j + .5) * 2 - h + dz * reach + dx * lateral]
 
 
 def ports(spec, tokens):
@@ -88,7 +89,11 @@ def port_problems(spec, tokens):
     for p in spec.get('ports', []):
         name(p.get('id'), 'port'); edge(p, 'port ' + str(p.get('id')))
         # Area geometry cannot be smuggled into an ordinary port to bypass class tiers.
-        if any(k in p for k in ('area_id', 'area_type', 'lateral_m', 'connection_mode')):
+        # Single fittings can be centred on the actual pipe within their edge tile.
+        displacement = [p.get('lateral_m', 0), p.get('inset_m', 0)]
+        if not vector(displacement, 2) or abs(displacement[0]) > 1 or not 0 <= displacement[1] <= 1:
+            problems.append('ordinary fitting must remain on its edge tile')
+        if any(k in p for k in ('area_id', 'area_type', 'connection_mode')):
             problems.append('ordinary ports cannot carry derived area fields')
         occupied.add((p.get('direction'), tuple(p.get('offset', []))))
     for area in spec.get('port_areas', []):

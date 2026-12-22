@@ -548,6 +548,7 @@
   {"id": "high_temperature_alloy", "name": "High-Temperature Alloy", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "alloy"]},
   {"id": "fastener", "name": "Fastener", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "palletized", "tags": ["haulable", "catalogue", "part"]},
   {"id": "insulator", "name": "Insulator", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "palletized", "tags": ["haulable", "catalogue", "part"]},
+  {"id": "chassis", "name": "Chassis", "weight": 50, "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "oversize", "tags": ["haulable", "catalogue", "part"]},
   {"id": "frame", "name": "Frame", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "palletized", "tags": ["haulable", "catalogue", "part"]},
   {"id": "sheet", "name": "Sheet", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "palletized", "tags": ["haulable", "catalogue", "part"]},
   {"id": "vessel", "name": "Vessel", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "palletized", "tags": ["haulable", "catalogue", "part"]},

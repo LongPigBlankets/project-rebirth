@@ -1,0 +1,26 @@
+{
+  "id": "insulation_g2",
+  "tech": 5,
+  "triangles": 107272,
+  "assemblies": 20,
+  "bounds": [
+    [
+      -6.925,
+      6.925
+    ],
+    [
+      -4.925,
+      4.925
+    ],
+    [
+      0,
+      7.743
+    ]
+  ],
+  "cycle_parts": [
+    "Wool roll 0",
+    "Wool roll 1",
+    "Wool roll 2",
+    "Panel cutter"
+  ]
+}

@@ -10,14 +10,14 @@ var _active:=false
 var _runs:Dictionary={}
 
 # Reference scheduler. The native path uses a single ordered transaction.
-func due(b:BuildingData,recipe:Dictionary,workers:Array,automated:bool,now:float) -> bool:
-	var key:=[b.condition,automated,recipe.duration,recipe.knowledge_domain]
+func due(b:BuildingData,recipe:Dictionary,workers:Array,automated:bool,now:float,process_speed:float=1.0) -> bool:
+	var key:=[b.condition,automated,process_speed,recipe.duration,recipe.knowledge_domain]
 	for s:SettlerData in workers:
 		key.append([s.id,s.working_speed,Skills.level(s,recipe.knowledge_domain)])
 	var run:Dictionary=_runs.get(b.id,{})
 	if run.is_empty() or not is_same(run.recipe,recipe) or run.key!=key or run.next!=now or run.progress!=b.progress:
 		var rate:=1.0 if automated else Skills.crew_speed(workers,recipe.knowledge_domain)
-		var increment:=Definitions.TICK*rate*b.condition
+		var increment:=Definitions.TICK*rate*b.condition*process_speed
 		if increment<=0: return false
 		var ticks:=maxi(1,ceili((recipe.duration-0.000001-b.progress)/increment))
 		run={"key":key,"recipe":recipe,"step":increment,"end":now+(ticks-1)*Definitions.TICK}

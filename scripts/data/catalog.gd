@@ -25,6 +25,12 @@ static func document(section: String) -> Variant:
 				"buildings":
 					var buildings := {}
 					for row in decoded: buildings[row.id] = row
+					for adapter in document("process_ports"):
+						for port in adapter.ports: port.process_adapter=true
+						for host in adapter.hosts:
+							var site:Dictionary=buildings[host]
+							if not site.has("ports"): site.ports=[]
+							site.ports.append_array(adapter.ports)
 					for recipe in production.recipes:
 						for host in recipe.hosts:
 							var building:Dictionary=buildings[host]
@@ -36,7 +42,11 @@ static func document(section: String) -> Variant:
 								if building.get("prototype",false) or host in ["retort","brick_retort","alloy_retort","condenser"] or host.begins_with("burner_g") or host.begins_with("process_chamber_g"):
 									building.description=building.name+" · Select a production recipe and assign a worker."
 								building.prototype=false
-							building.allowed_recipes.append(recipe.id)
+							# Default to the centre's full service radius, never a finite robot salvage order.
+							if recipe.product_family=="compute" or (recipe.product_family=="maintenance" and recipe.produces[0].grade==building.grade):
+								building.allowed_recipes.push_front(recipe.id)
+							else:
+								building.allowed_recipes.append(recipe.id)
 		cache[section] = decoded
 	return cache[section]
 static func rows(section: String) -> Array:

@@ -642,17 +642,25 @@ def spoil(rnd):
 
 
 def tungsten_ore(rnd):
-    # Short silver-grey prisms with small metallic crystals on their ridges.
-    base = rnd.choice(((149,149,152),(116,123,137),(165,162,154),(98,106,123)))
-    width = rnd.uniform(.31,.49)
-    yield from stratified(rnd, base, width=width, height=.32, sides=6, ragged=.045)
-    for _ in range(rnd.randrange(1,4)):
-        x, y = rnd.uniform(-.36,.36), rnd.uniform(-.38,.38)*width
-        r = rnd.uniform(.042,.105)
-        ring = [(x-r,y,.273),(x,y-r,.273),(x+r,y,.273),(x,y+r,.273)]
-        mineral = rnd.choice(((91,95,114),(212,205,184),(80,103,141),(181,124,57)))
-        for i in range(4):
-            yield (ring[i-1],ring[i],(x,y,.327+r)), tint(mineral,.61+.22*i)
+    # Cleaved wolframite blades and shorter pale quartz points. Fragments
+    # share the archived specimen's palette even in a half-full hopper.
+    quartz = rnd.random() < .29
+    base = ((177,191,213) if quartz else rnd.choice(((40,46,63),(64,72,94),(50,54,72))))
+    cap = (247,239,213) if quartz else (144,155,175)
+    r = rnd.uniform(.20,.28) if quartz else rnd.uniform(.15,.215)
+    length = rnd.uniform(.54,.80) if quartz else rnd.uniform(.77,1.07)
+    outline = [(-1,-.43),(-.68,-.79),(.62,-.79),(1,-.32),(.79,.71),(-.68,.75)]
+    heel = [(0,y*r,z*r) for y,z in outline]
+    edge = [(length-.11+y*.06,y*r,z*r) for y,z in outline]
+    cut = .21 if quartz else .73
+    tip = [(length+y*.06,(y*cut+.14)*r,z*r*cut) for y,z in outline]
+    yield heel[::-1],tint(base,.75)
+    yield tip,tint(cap,1)
+    rust = rnd.randrange(6) if not quartz and rnd.random()<.22 else -1
+    for i in range(6):
+        yield (heel[i-1],heel[i],edge[i],edge[i-1]),tint(base,rnd.uniform(.72,1.22))
+        tone = (163,79,46) if i==rust else cap
+        yield (edge[i-1],edge[i],tip[i],tip[i-1]),tint(tone,rnd.uniform(.64,1.02))
 
 
 def gypsum(rnd):
@@ -1048,7 +1056,7 @@ LOOSE_GOODS = {
     'tantalum_ore': (tantalum_ore, 869, 1.15, .94, ((45,46,54),(66,75,101),(104,94,73),(167,141,93))),
     'zinc_ore': (zinc_ore, 870, 1.13, .94, ((48,63,77),(71,85,95),(113,124,137),(114,76,51))),
     'carbon': (None, 820, 0., 1.22, ((20,21,23),(29,30,32),(57,58,61),(68,69,71))),
-    'tungsten_ore': (tungsten_ore, 819, 1.28, 1.03, ((71,74,86),(94,98,110),(126,129,135),(116,113,121))),
+    'tungsten_ore': (tungsten_ore, 819, 1.28, 1.03, ((49,51,65),(74,81,99),(120,117,118),(143,136,122))),
     'mixed_ore': (mixed_ore, 817, 1.07, .94, ((66,63,61),(83,79,72),(94,96,99),(119,102,85))),
     'salvaged_plastic': (salvaged_plastic,2034,1.10,1.08,((64,90,100),(56,84,95),(89,115,112))),
     'sulfur': (sulfur,2036,.68,1.48,((167,115,20),(207,153,19),(195,142,17))),

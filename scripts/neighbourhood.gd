@@ -33,9 +33,9 @@ const DAMAGE:={"25":1,"27":1,"28":1,"29":2,"32":1,"35":1}
 
 # Grade 1 throughout, including stale diesel. Each wreck owns separate stock.
 const SALVAGE:={
-	"car":{"wire":2,"diesel":1,"scrap":4,"broken_glass":1,"electrical_components":1},
-	"pickup":{"wire":4,"diesel":3,"scrap":8,"broken_glass":2,"electrical_components":2},
-	"lorry":{"wire":8,"diesel":10,"scrap":20,"broken_glass":4,"electrical_components":4},
+	"car":{"wire":2,"diesel":1,"scrap":4,"broken_glass":1,"electrical_components":1,"chassis":1},
+	"pickup":{"wire":4,"diesel":3,"scrap":8,"broken_glass":2,"electrical_components":2,"chassis":1},
+	"lorry":{"wire":8,"diesel":10,"scrap":20,"broken_glass":4,"electrical_components":4,"chassis":1},
 }
 # Some vehicles keep larger parts. Chances and quantities are provisional.
 const ELECTRIC_CHANCE:=.12

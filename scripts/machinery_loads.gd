@@ -2,6 +2,7 @@ extends RefCounted
 ## Full-size upright salvage. Pickup slots are (x, z, yaw), including the wheel
 ## arch clearances. Lorry rows run from the headboard to the rear of the deck.
 const PICKUP := {
+	"chassis":[Vector3(0,1.4,0)],
 	"furniture":[Vector3(0,1.4,PI/2)],
 	"home_appliances":[Vector3(0,1.4,PI/2)],
 	"agri_forestry_robots":[Vector3(0,1.400,0)],
@@ -19,6 +20,7 @@ const PICKUP := {
 	"compressor":[Vector3(0,.88,0),Vector3(0,1.92,0)],
 }
 const LORRY := {
+	"chassis":Vector2i(2,6),
 	"furniture":Vector2i(2,6),
 	"home_appliances":Vector2i(1,21),
 	"agri_forestry_robots":Vector2i(2,6),

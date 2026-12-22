@@ -1,0 +1,26 @@
+{
+  "id": "waste_g1",
+  "tech": 3,
+  "triangles": 253212,
+  "assemblies": 23,
+  "bounds": [
+    [
+      -7.425,
+      7.427
+    ],
+    [
+      -4.925,
+      4.925
+    ],
+    [
+      0,
+      7.301
+    ]
+  ],
+  "cycle_parts": [
+    "Feed roller",
+    "Rotary screen",
+    "Compost shaft 0",
+    "Compost shaft 1"
+  ]
+}

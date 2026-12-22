@@ -21,6 +21,7 @@ const WORLD_SOURCES:={
 	"fabric":"seeded salvage caches (starting_supplies.gd)",
 	"broken_tools":"seeded salvage caches (starting_supplies.gd)",
 	"steel":"seeded salvage caches (starting_supplies.gd)",
+	"chassis":"abandoned road vehicle salvage (neighbourhood.gd)",
 	"car":"frontier ruin salvage (frontier.gd)",
 	"diesel":"frontier ruin salvage (frontier.gd)",
 }
