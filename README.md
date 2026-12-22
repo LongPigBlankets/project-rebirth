@@ -263,10 +263,19 @@ Campfires currently need no fuel. Workers stay on duty until unassigned, with
 automatic return trips for food, water and sleep, then resume their assignment.
 Goods and wellbeing can be created or changed with the debug inspector.
 
+Manufacturing includes the [Tannery and Leatherworks](docs/asset-workflow/reviews/production-module-pass/08-leather.md).
+G1 handles two orders, salt-cured leather and simple leather goods. G2 retains both
+and adds dyed leather and two further grades of leather goods.
+
+[Timber, Pulp and Packaging Works](docs/asset-workflow/reviews/production-module-pass/09-paper.md)
+also appears under Manufacturing. G1 processes logs and offcuts, binds books
+and folds cartons. G2 retains these five orders and adds six for pulping, board,
+printing and die-cutting.
+
 Buildings access the communal inventory directly. Physical hauling currently
 applies to gathering and water-pump output, not other transfers between factories. Pipes, roads, cables,
 module swapping, steam pressure, chemistry, advanced metallurgy,
-leather processing, combat, injuries, population growth, and group agents are
+combat, injuries, population growth, and group agents are
 future work. Food has raw and cooked goods, but no nutritional differentiation.
 Fish, Wild Game, berries and mushrooms replenish at their defined daily rates
 until exhausted; exhausted deposits never reappear, including after loading.

@@ -1,0 +1,25 @@
+{
+  "id": "insulation_g1",
+  "tech": 2,
+  "triangles": 106432,
+  "assemblies": 22,
+  "bounds": [
+    [
+      -6.925,
+      6.925
+    ],
+    [
+      -4.925,
+      4.925
+    ],
+    [
+      0,
+      7.908
+    ]
+  ],
+  "cycle_parts": [
+    "Screw platen",
+    "Felt roller 1",
+    "Felt roller 2"
+  ]
+}

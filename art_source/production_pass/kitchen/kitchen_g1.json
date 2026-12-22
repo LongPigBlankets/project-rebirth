@@ -1,0 +1,23 @@
+{
+  "id": "kitchen_g1",
+  "tech": 1,
+  "triangles": 35408,
+  "assemblies": 13,
+  "bounds": [
+    [
+      -4.925,
+      4.925
+    ],
+    [
+      -3.925,
+      3.925
+    ],
+    [
+      0,
+      3.975
+    ]
+  ],
+  "cycle_parts": [
+    "Cooking pot"
+  ]
+}

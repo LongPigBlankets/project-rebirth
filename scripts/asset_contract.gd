@@ -22,8 +22,10 @@ static func ports(spec:Dictionary) -> Array:
 static func position(port:Dictionary,footprint:Array) -> Vector3:
 	var direction:Vector2i=DIRECTIONS[str(port.direction)]
 	var lateral:=float(port.get("lateral_m",0))
-	return Vector3((float(port.offset[0])+.5)*2-float(footprint[0])+direction.x-direction.y*lateral,
-		float(port.height),(float(port.offset[1])+.5)*2-float(footprint[1])+direction.y+direction.x*lateral)
+	# Odd metre plots sit centrally inside a whole number of 2 m tiles.
+	var reach:=1.0-float(port.get("inset_m",0))
+	return Vector3((float(port.offset[0])+.5)*2-float(footprint[0])+direction.x*reach-direction.y*lateral,
+		float(port.height),(float(port.offset[1])+.5)*2-float(footprint[1])+direction.y*reach+direction.x*lateral)
 static func rotate_position(point:Vector3,turns:int) -> Vector3:
 	for i in range(posmod(turns,4)): point=Vector3(-point.z,point.y,point.x)
 	return point

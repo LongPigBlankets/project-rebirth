@@ -21,7 +21,6 @@ func _init() -> void:
 	w.settlers.append(worker)
 	worker.workplace_id=b.id
 	worker.inside_building=b.id
-	w.water_tiles[b.tile+Vector2i.LEFT]=true
 	var site_job:Dictionary={}
 	var robot_job:Dictionary={}
 	for id in Definitions.RECIPES:
@@ -31,6 +30,18 @@ func _init() -> void:
 		if not r.produces.is_empty():
 			expect(Definitions.RECIPE_DEFS[id].validate(Definitions.GOODS).is_empty(),"Invalid typed recipe "+id)
 		b.kind=r.building_type
+		b.tile=Vector2i(40,40)
+		if spec.get("coastal",false): b.tile=Vector2i(-900,-8701)
+		if spec.has("deposit"):
+			var field=Orders.Catalog.rows("underground_fields").filter(func(f):return f.type==spec.deposit)[0]
+			b.tile=DataSchema.vector2i_value(field.center)-b.footprint()/2
+		w.buildings.resize(1)
+		preload("res://tests/process_fixture.gd").assemble(w,b,spec)
+		w.water_tiles.clear()
+		if b.kind in Definitions.LIQUID_VALVES:
+			var size:Vector2i=Definitions.BUILDINGS[b.kind].size
+			for y in range(b.valve_bank().size.y,size.y):
+				for x in size.x: w.water_tiles[b.valve_tile(x,y)]=true
 		b.stats={}
 		w.production_state={}
 		w.stock={"water":0.0}
@@ -41,9 +52,21 @@ func _init() -> void:
 			Inventory.add(w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
 		var before:=b.batches
 		b.progress=r.duration-1
+		if r.product_family=="phosgene":
+			for good in ["carbon_monoxide","chlorine","electricity"]:
+				var pool:Dictionary=w.production_state if good=="electricity" else w.stock
+				expect(pool.get(good)==1,"Missing catalogue input "+good)
+				pool[good]=0
+				var stock:=w.stock.duplicate()
+				var flows:=w.production_state.duplicate()
+				w._production_tick(b)
+				expect(b.batches==before and b.progress==r.duration-1 and w.stock==stock and w.production_state==flows,"Incomplete bill spent inputs without "+good)
+				pool[good]=1
 		var expected:=Orders.outputs(w,r)
 		w._production_tick(b)
 		expect(b.batches==before+1,id+" batch failed · "+b.status)
+		if r.product_family=="phosgene":
+			expect(w.stock.carbon_monoxide==0 and w.stock.chlorine==0 and w.production_state.electricity==0 and w.stock.phosgene==1,"Charge the full bill once")
 		if spec.has("catalyst"):
 			expect(Inventory.quantity(w.stock,spec.catalyst.good,spec.catalyst.min_grade)>=spec.catalyst.qty,id+" lost catalyst")
 		if spec.has("randomMix"):

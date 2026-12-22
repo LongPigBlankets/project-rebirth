@@ -1,0 +1,24 @@
+{
+  "id": "flow_heater_g2",
+  "tech": 6,
+  "triangles": 89836,
+  "assemblies": 35,
+  "bounds": [
+    [
+      -13.0,
+      13.0
+    ],
+    [
+      -10.0,
+      10.0
+    ],
+    [
+      0,
+      7.401
+    ]
+  ],
+  "cycle_parts": [
+    "Glow",
+    "Glow Twin"
+  ]
+}

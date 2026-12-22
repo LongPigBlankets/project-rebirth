@@ -56,7 +56,7 @@ static func availability(world,b,recipe: Dictionary) -> Dictionary:
 				if Inventory.good(token)=="water": pool.erase(token)
 			for token in world.stock:
 				if Inventory.good(token)=="water": pool[token]=world.stock[token]
-	elif b.kind in Definitions.GARDENS:
+	elif b.kind in Definitions.IRRIGATED_SITES:
 		pool.water=DataSchema.number(pool.get("water"))+DataSchema.number(b.inventory_buffers.get("water"))
 		source="Water inlet + storage"
 	elif not Modules.is_module(b):
@@ -80,8 +80,11 @@ static func availability(world,b,recipe: Dictionary) -> Dictionary:
 	if ready and (not recipe.get("production",{}).is_empty() or b.stats.has("robot_grade")):
 		var order:=preload("res://scripts/production_orders.gd")
 		ready=order.plan(world,b,recipe).ok
+		ready=ready and order.Fields.site_issue(world,b,recipe.production).is_empty()
 		if recipe.production.get("finite",false):
 			ready=ready and world.production_state.get(recipe.production.reserve,0)<recipe.production.get("limit",1)
+	if recipe.get("id")=="pump":
+		ready=ready and preload("res://scripts/underground_fields.gd").fresh_water(world,b)
 	return {"inputs":inputs,"ready":ready,"source":source}
 
 func _init() -> void:
@@ -152,7 +155,7 @@ func refresh(world,b) -> void:
 	visible=not recipe.placeholder
 	if not visible: return
 	var model:=availability(world,b,recipe)
-	if b.stats.has("robot_grade") or b.kind in Definitions.GARDENS:
+	if b.stats.has("robot_grade") or b.kind in Definitions.IRRIGATED_SITES:
 		var orders:=preload("res://scripts/production_orders.gd")
 		if b.stats.has("robot_grade"): recipe.consumes.append({"good":"compute","min_grade":1,"qty":1})
 		var factor:=orders.yield_factor(b,recipe)

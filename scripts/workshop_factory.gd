@@ -27,6 +27,7 @@ static func create(kind:String) -> Node3D:
 	var node:Node3D=MODELS[kind].instantiate() if MODELS.has(kind) else load(path).instantiate()
 	node.name="DetailedRudimentaryWorkshop" if kind=="workshop" else "DetailedWorkshop"
 	configure(node,preload("res://scripts/building_finish.gd").industry(kind))
+	preload("res://scripts/process_couplings.gd").fit(node,kind)
 	preload("res://scripts/module_pose_model.gd").bind(node,preload("res://scripts/module_routes.gd").row(kind))
 	return node
 

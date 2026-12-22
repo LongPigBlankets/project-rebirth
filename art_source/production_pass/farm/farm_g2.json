@@ -1,0 +1,23 @@
+{
+  "id": "farm_g2",
+  "tech": 4,
+  "triangles": 229196,
+  "assemblies": 27,
+  "bounds": [
+    [
+      -11.86,
+      11.928
+    ],
+    [
+      -9.8,
+      9.8
+    ],
+    [
+      0,
+      8.527
+    ]
+  ],
+  "cycle_parts": [
+    "Cooler pump drive"
+  ]
+}

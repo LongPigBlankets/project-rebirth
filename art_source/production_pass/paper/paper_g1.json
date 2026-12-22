@@ -1,0 +1,25 @@
+{
+  "id": "paper_g1",
+  "tech": 2,
+  "triangles": 163844,
+  "assemblies": 18,
+  "bounds": [
+    [
+      -8.925,
+      8.925
+    ],
+    [
+      -6.925,
+      6.925
+    ],
+    [
+      0,
+      9.268
+    ]
+  ],
+  "cycle_parts": [
+    "Binding platen",
+    "Circular saw",
+    "Chipper drive"
+  ]
+}

@@ -38,7 +38,7 @@ def rb_droplet_toon(name, steps, colours):
     return m
 
 
-def rb_droplets(K, P=RB_DROPLETS):
+def rb_droplets(K, P=RB_DROPLETS, palettes=None):
     L = {'front': 1, 'left': 2, 'right': 3}; hosts = []
     right, up, back = RB_VIEW['right'], RB_VIEW['up'], RB_VIEW['back']
     prints = json.loads((RB_PARTS_DIR / 'prints_water.json').read_text())
@@ -49,7 +49,11 @@ def rb_droplets(K, P=RB_DROPLETS):
     out = {}
     for key, (k, du, dv, depth) in P['drops'].items():
         tone = '' if key == 'front' else 'back_'
-        mat = rb_droplet_toon('rb_water_%s' % key, P['steps']['front' if key == 'front' else 'back'], [rb_lin(RB_FLAT['water_%s%s' % (tone, s)]) for s in ('shade', 'mid', 'lit')])
+        colours = (palettes or {}).get(key)
+        if colours is None:
+            colours = [RB_FLAT['water_%s%s' % (tone, s)] for s in ('shade', 'mid', 'lit')]
+        mat = rb_droplet_toon('rb_water_%s' % key, P['steps']['front' if key == 'front' else 'back'],
+                              [rb_lin(c) for c in colours])
         centre = bulb0 + right * du + up * dv - back * depth          # its bulb's centre
         base = centre - Vector((0.0, 0.0, P['bulb'] * k))
         ob = pw_lathe_z(K, 'rb_water_' + key, [(r * k, z * k) for r, z in prof], mat, (0.0, 0.0), 384)     # fine, so the tone edges run smooth

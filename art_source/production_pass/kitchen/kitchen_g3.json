@@ -1,0 +1,25 @@
+{
+  "id": "kitchen_g3",
+  "tech": 4,
+  "triangles": 144680,
+  "assemblies": 28,
+  "bounds": [
+    [
+      -9.998,
+      9.92
+    ],
+    [
+      -7.92,
+      7.914
+    ],
+    [
+      0,
+      7.437
+    ]
+  ],
+  "cycle_parts": [
+    "Oven door 1",
+    "Oven door 2",
+    "Oven door 3"
+  ]
+}

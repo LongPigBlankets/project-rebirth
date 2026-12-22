@@ -1,0 +1,27 @@
+{
+  "id": "waste_g2",
+  "tech": 5,
+  "triangles": 225828,
+  "assemblies": 35,
+  "bounds": [
+    [
+      -15.0,
+      14.925
+    ],
+    [
+      -7.425,
+      7.5
+    ],
+    [
+      0,
+      7.72
+    ]
+  ],
+  "cycle_parts": [
+    "Feed roller",
+    "Rotary screen",
+    "Compost shaft 0",
+    "Compost shaft 1",
+    "Oil pump coupling"
+  ]
+}

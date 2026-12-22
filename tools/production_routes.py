@@ -80,14 +80,14 @@ STATIONS = {
     'Press': (PRESS,), 'Press / machine tool': (PRESS, TOOLS),
     'Press / rolling mill': (ROLLING, PRESS), 'Rolling mill': (ROLLING,),
     'Alloys and parts': (DRAWING,), 'Drying rack or workshop press': (PRESS, SHOPS),
-    'Assembly': (ASSEMBLY,), 'Heavy assembly yard': (ASSEMBLY[2:], ('machine_works',)),
+    'Assembly': (ASSEMBLY,),
     'Workshop / machine tool': (TOOLS, SHOPS), 'Machine tool': (TOOLS, PRINT),
     'Optical workshop': (FINISH, CLEAN), 'Electronics': (ASSEMBLY, CLEAN),
     'Electronics assembly': (ASSEMBLY, CLEAN), 'Cell assembly': (ASSEMBLY,),
     'Server assembly': (ASSEMBLY, CLEAN), 'Medical assembly': (ASSEMBLY, CLEAN),
     'Cleanroom': (CLEAN,), 'Mature-node cleanroom': (CLEAN[1:],),
     'Integrated-circuit line': (CLEAN[2:],), 'Leading-edge cleanroom': (CLEAN[3:],),
-    'Diamond synthesis': (PRESS[2:],), 'Drone assembly': (ASSEMBLY,),
+    'Diamond synthesis': (PRESS[2:],),
     'Clinic': (CLINICS,), 'Clinic supply bench': (CLINICS,), 'Surgical stores': (CLINICS,),
     'Dispense medicine allocation': (CLINICS,), 'Hygiene kit assembly': (CLINICS,),
     'Medical production order': (CLINICS,), 'Surgical kit assembly': (CLINICS,),
@@ -101,15 +101,119 @@ STATIONS = {
 
 # The closest available hosts for stations with no dedicated production building.
 PROXIES={
-    'O&M Centre G1': SHOPS, 'O&M Centre G2': SHOPS[1:], 'O&M Centre G3': SHOPS[2:],
-    'Data Centre G1': SHOPS[2:], 'Salvage and waste': SORTERS,
-    'Fleet conversion': ASSEMBLY, 'Vehicle overhaul': ASSEMBLY, 'Garage': ASSEMBLY,
-    'Hangar': ASSEMBLY[2:], 'Rail works': ASSEMBLY, 'Shipyard': ASSEMBLY,
-    'Transport': SHOPS, 'Fleet depot refit': ASSEMBLY, 'Liquid Valve': ('pump',),
+    'Salvage and waste': SORTERS,
+}
+
+
+# A line has one crew and bill, at node zero. Each edge adds a mandatory
+# machine, with a choice of compatible grades. Ports are named at BOTH ends.
+def link(port, kinds, peer, source=0):
+    return dict(source=source, port=port, kinds=list(kinds), peer=peer)
+
+
+HEATERS = ladder('flow_heater', 2)
+MIXERS = ladder('mixer', 2)
+DRYERS = ladder('granulator', 2)
+SETTLERS = ladder('settling_tank', 2)
+COOL = link('hot_out', ladder('heat_exchanger', 2), 'gas_in')
+ABSORB = link('product_out', CONTACT, 'gas_in')
+COOLED = (link('product_out', ladder('heat_exchanger', 2), 'gas_in'),
+          link('gas_out', CONTACT, 'gas_in', 1))
+RESIN = link('mix_out', LIQUID, 'process_in')
+CONDENSE = link('vapour_out', CONDENSERS[1:], 'gas_in')
+CLOSED = link('vapour_out', CONTACT, 'gas_in')
+
+
+# Keyed by family, product grade and the reviewed route (including alternatives).
+# The split reclamation batch has two independent outlets on the sorting plant.
+PROCESS_LINES = {
+    ('olefins', 1, 'Steam cracking'): (HEATERS, COOL),
+    ('olefins', 2, 'Ethane steam cracking and separation'): (
+        HEATERS, COOL, link('gas_out', CONDENSERS[2:], 'gas_in', 1),
+        link('gas_out', COLUMNS, 'gas_in', 2)),
+    ('thermoset_plastic', 1, 'Polymer plant'): (MIXERS, RESIN),
+    ('thermoset_plastic', 1, 'Coal-tar phenolics'): (
+        COLUMNS, link('fraction_out', MIXERS, 'feed_in'), link('mix_out', LIQUID, 'process_in', 1)),
+    ('thermoset_plastic', 1, 'Sort and reclaim · 50 / 50'): (
+        ladder('waste', 2), link('filler_out', DRYERS, 'slurry_in'), link('stock_out', DRAWING, 'stock_in')),
+    ('thermoset_plastic', 2, 'Polymer plant'): (
+        MIXERS, RESIN, link('liquor_out', DRYERS, 'slurry_in', 1)),
+    ('thermoset_plastic', 3, 'Polymer plant'): (
+        MIXERS, RESIN, link('vapour_out', CONDENSERS[1:], 'gas_in', 1)),
+    ('thermoset_plastic', 4, 'Polymer plant'): (
+        MIXERS, RESIN, link('liquor_out', SETTLERS, 'feed_in', 1)),
+    ('thermoplastic', 1, 'Polymer plant'): (LIQUID, link('liquor_out', DRYERS, 'slurry_in')),
+    ('thermoplastic', 2, 'Polyolefin line'): (
+        GAS[1:2], link('product_out', DRAWING, 'process_in'), link('melt_out', DRYERS, 'slurry_in', 1)),
+    ('thermoplastic', 3, 'Polymer plant'): (
+        LIQUID, CONDENSE, link('liquor_out', DRYERS, 'slurry_in', 1)),
+    ('thermoplastic', 3, 'Polycarbonate line'): (
+        LIQUID, CLOSED, link('liquor_out', SETTLERS, 'feed_in', 1)),
+    ('thermoplastic', 4, 'Specialist polymer line'): (LIQUID, CLOSED),
+    ('phosgene', 1, 'Chemical plant'): (GAS, ABSORB),
+    ('formaldehyde', 1, 'Chemical plant'): (GAS, *COOLED),
+    ('acid', 1, 'Chemical plant'): (COLUMNS, link('fraction_out', MIXERS, 'feed_in')),
+    ('acid', 2, 'Contact process'): (GAS[:1], *COOLED),
+    ('acid', 3, 'Acid works'): (GAS, ABSORB),
+    ('acid', 3, 'Recover hydrochloric acid from mineral chlorides'): (
+        HEATERS, link('hot_out', CONTACT, 'gas_in')),
+    ('alkali', 2, 'Chemical plant'): (
+        MIXERS, link('mix_out', SETTLERS, 'feed_in'), link('clear_out', DRYERS, 'slurry_in', 1)),
+    ('alkali', 3, 'Chemical plant'): (ELECTROLYSERS, link('liquor_out', SETTLERS, 'feed_in')),
+    ('alkali', 3, 'Press bauxite residue'): (FILTER[1:2], link('filtrate_out', SETTLERS, 'feed_in')),
+    ('alkali', 4, 'Chemical plant'): (COLUMNS, link('fraction_out', DRYERS, 'slurry_in')),
+    ('amine', 1, 'Chemical plant'): (LIQUID, link('liquor_out', COLUMNS, 'process_in')),
 }
 
 
 def resolve(r):
+    spec=r['production']
+    label=spec.get('label',r['name'])
+    k=r['product_family']
+    grade=r['produces'][0]['grade'] if r['produces'] else 1
+    # Underground sources are local. A field's ledger is shared by every
+    # pump or well on that deposit, independent of machine grade or order.
+    deposit=None
+    if k=='crude_oil' and grade in (1,2,3,4) and spec.get('field'):
+        deposit=f'crude_g{grade}'
+    elif k=='methane' and spec.get('field'):
+        deposit='helium_gas' if any(t['good']=='air_gas' for t in r['produces']) else 'gas'
+    elif k=='brine' and label=='Pump natural brine':
+        deposit='brine'
+    elif k=='brine' and label=='Concentrate seawater':
+        spec['coastal']=True
+    if deposit:
+        spec['deposit']=deposit
+        for flag in ('finite','renewable','reserve'):
+            spec.pop(flag,None)
+    route=PROCESS_LINES.get((k, grade, label))
+    if route:
+        hosts, *edges = route
+        spec['line'] = edges
+        if k=='olefins':
+            spec['station']='Continuous Flow Heating Container'
+        return hosts
+    if (k=='fuel_gas' and label in ('Reform light fuel gas','Gas plant')
+            and any(t['good']=='steam' for t in r['consumes'])):
+        spec.update(station='Continuous Flow Heating Container',line=[COOL])
+        return HEATERS
+    if k=='fertiliser' and grade>=2:
+        spec.update(station='Granulator',line=[link('slurry_in', MIXERS, 'mix_out')])
+        return DRYERS
+    if (k=='paint' or k=='cleaning_products' and label!='Specialist cleaning line'
+            or k=='lubricant' and label in ('Lithium soap grease','Fluid blending plant')):
+        spec['station']='Mixer'
+        return ('mixer_g1','mixer_g2',)
+    hosts=base_hosts(r)
+    if (k=='water' and label in ('Settle and filter','Clarify and polish','Recover coal fines')
+            or k=='dirt' and label=='Screen and wash spoil' or k=='sand' and label=='Wash and screen'):
+        return (*hosts,'settling_tank_g1','settling_tank_g2')
+    if (k=='industrial_salt' and label=='Evaporate salt from brine'
+            or k=='lithium_salt' and label=='Concentrate lithium brine'):
+        return (*hosts,'granulator_g1','granulator_g2')
+    return hosts
+
+def base_hosts(r):
     spec=r['production']
     station=spec['station']
     label=spec['label'] if 'label' in spec else r['name']
@@ -125,6 +229,33 @@ def resolve(r):
         spec['temporary_host']=True
         return hosts
 
+    if label in ('Compost plant waste','Compost spoiled food','Treat organic waste',
+                 'Sort discarded devices','Sort mixed solid rubbish','Recover oil from refinery waste'):
+        spec.pop('temporary_host',None)
+        spec['station']='Waste Treatment Plant'
+        return tier(ladder('waste',2),level=2 if k=='heavy_oil_fraction' else 1)
+    if k=='compute':
+        # The 100 server installation is paid by construction, once.
+        spec.pop('installed',None)
+        spec.pop('temporary_host',None)
+        return ('data_centre_g1',)
+    if station=='Server assembly':
+        return (*tier(*STATIONS[station]),'data_centre_g1')
+    if k=='maintenance':
+        spec.pop('temporary_host',None)
+        # All permanent kit, including servers, is already in the graded build bill.
+        spec.pop('installed',None)
+        return tier(ladder('maintenance',3))
+    if spec.get('repair') and k in ('industrial_robots','agri_forestry_robots','medical_robots'):
+        return SHOPS+tier(ladder('maintenance',3),level=3 if k=='medical_robots' else 2)
+    if (k=='water' and label in ('Clarify and polish','Recover coal fines','Settle and filter',
+                                'Press ordinary sludge','Biological treatment','Nutrient-assisted treatment')) or (
+            k=='wastewater' and label=='Sanitation return'):
+        minimum=2 if label in ('Biological treatment','Nutrient-assisted treatment') else 1
+        spec.pop('temporary_host',None)
+        spec['station']='Water Treatment Facility'
+        if k=='water': spec['gate']=f'Water Treatment Facility G{minimum}'
+        return tier(ladder('water',2),level=minimum)
     if spec.get('field'):
         if k=='mixed_ore':
             spec.update(finite=True, renewable=False, reserve='vein_parcels', limit=100,
@@ -134,12 +265,41 @@ def resolve(r):
             return ('pit_development_g1','shaft_development_g1','digsite')
         if k in ('gypsum','limestone','clay','bog_iron_oxide'):
             return ('quarry_development_g1','digsite')
-        if k in ('crude_oil','ethane'): return proxy(PUMPS)
+        if k in ('crude_oil','methane'):
+            spec['station']='Production wellhead'
+            return ladder('oil',2) if k=='crude_oil' else ('oil_g2',)
         return SHOPS
     if spec.get('action') in ('repair','scrap') or (spec.get('source') and not r['consumes'] and spec.get('finite')):
         return SHOPS
     if spec.get('repair'): return SHOPS
     if label=='Thaw' or label=='Reheat meal': return KITCHENS
+    if station in ('Spinning','Loom','Tailor','Tailor and jeweller'):
+        spec.pop('temporary_host',None)
+        minimum=3 if k=='luxury_goods' else 2 if k in ('industrial_protective_equipment','cold_weather_clothing') else 1
+        return tier(ladder('textiles',3),level=max(g,minimum))
+    if station in ('Tannery','Leatherworker'):
+        spec.pop('temporary_host',None)
+        return tier(ladder('leather',2),level=g-1 if station=='Tannery' else g)
+    if station in ('Sawpit','Chipper','Paper mill','Board mill','Print and binding workshop','Packing workshop'):
+        spec.pop('temporary_host',None)
+        powered=station in ('Paper mill','Board mill') or 'electricity' in materials
+        return tier(ladder('paper',2),level=2 if powered else 1)
+    if station=='Hangar': return tier(ladder('hangar',2))
+    if station in ('Drone assembly','Fleet depot refit'): return ('hangar_g2',)
+    if station=='Shipyard': return ('marine_g1',)
+    if station=='Rail works':
+        return ladder('rail',2) if k=='wagon' or g==2 else ('rail_g2',)
+    if station=='Heavy assembly yard':
+        return ('rail_g2',)+ASSEMBLY[2:]+('machine_works',)
+    if station in ('Garage','Transport','Fleet conversion','Vehicle overhaul') or (station=='Assembly' and k=='truck'):
+        if station=='Transport':
+            return ladder('garage',3)+SHOPS
+        first={'truck':2,'car':max(1,g-1),'military_vehicles':min(g,3),'chassis':max(1,g-1)}.get(k,1)
+        return tier(ladder('garage',3),level=first)
+    if station=='Liquid Valve': return ladder('valve',2)
+    if station=='Insulation works':
+        spec.pop('temporary_host',None)
+        return tier(ladder('insulation',2))
     if station=='Kitchen': return KITCHENS[(g-1)//2:]
     if station=='Garden or field': return GARDENS
     if station in ('Field','Plantation','Trellis','Irrigated paddy','Pasture'):
@@ -176,7 +336,6 @@ def resolve(r):
     if k=='light_oil': return COLUMNS[1:] if 'Advanced' in label else COLUMNS
     if k=='heavy_oil_fraction' and 'oil_waste' in materials: return proxy(SEPARATE[1:])
     if station=='Refinery': return LIQUID+FURNACES[1:] if spec['group']=='Metals' else COLUMNS
-    if k=='methane': return CONDENSERS[-1:]
     if k=='hydrogen' and 'water' not in materials and 'Electrolysis' not in label: return GAS
     if k=='oxygen' and 'Recover' in label: return COLUMNS[1:]+SEPARATE[1:]
     if k=='diesel': return GAS[2:] if 'Fischer' in label else LIQUID
@@ -193,7 +352,7 @@ def resolve(r):
     if k in ('mining_equipment','agricultural_equipment'): return tier(SHOPS,ASSEMBLY)
     if k in ('industrial_robots','medical_robots','agri_forestry_robots'): return tier(ASSEMBLY,PRINT)
     if k=='construction_equipment' and g==1: return ASSEMBLY+SHOPS
-    if station in ('Heavy assembly yard','Mature-node cleanroom','Integrated-circuit line','Leading-edge cleanroom','Vacuum column','Water polishing plant'):
+    if station in ('Mature-node cleanroom','Integrated-circuit line','Leading-edge cleanroom','Vacuum column','Water polishing plant'):
         return tier(*STATIONS[station], level=1)
     if station in STATIONS: return tier(*STATIONS[station])
     if station in PROXIES: return proxy(PROXIES[station])
@@ -205,6 +364,11 @@ def grades(prefix, first, last):
 
 
 MATCHES = {
+    'Data Centre G1': ('data_centre_g1',),
+    **{f'O&M Centre G{g}': (f'maintenance_g{g}',) for g in range(1,4)},
+    **{f'Waste Treatment Plant G{g}': (f'waste_g{g}',) for g in (1,2)},
+    'Water Treatment Facility G1': ('water_g1',),
+    'Water Treatment Facility G2': ('water_g2',),
     'Workshop · tools room': ('workshop_room_tools', 'workshop_room_tools_g2'),
     'Machine Tool G4 · CNC / EDM': ('machine_tool_g4',),
     'Hydraulic Press G3': ('press_g3',),
@@ -260,8 +424,20 @@ def compile_bills(rules, buildings):
         for site in sites:
             for line in row['inputs']:
                 add(site,line)
+    equipment={
+        'mixer_g1':dict(concrete_block=3,vessel=1,piping=2,motor=1,moving_parts=1),
+        'heat_exchanger_g1':dict(concrete_block=2,vessel=1,piping=6),
+        'settling_tank_g1':dict(concrete_block=6,piping=3,motor=1,moving_parts=1),
+        'flow_heater_g1':dict(concrete_block=3,brick=6,piping=6,vessel=1),
+        'granulator_g1':dict(concrete_block=3,vessel=2,piping=4,motor=2,moving_parts=2),
+    }
     for b in buildings:
         site=b['id']
+        base=site.removesuffix('_g2')+'_g1' if site.endswith('_g2') else site
+        for good,qty in equipment.get(base,{}).items():
+            if site!=base: qty=(3*qty+1)//2
+            precision=b['tech_level']>=4 and good in ('brick','piping','vessel','motor')
+            add(site,dict(good=good,qty=qty,min_grade=2 if precision else 1))
         if b.get('industry')=='manufacturing' and b.get('grade')==4 and b.get('ladder') and b['ladder'] in ('assembly','machine_tool','press','joining','surface_treatment','additive_works','cleanroom'):
             add(site,dict(good='industrial_robots',qty=1,min_grade=1))
             add(site,dict(good='computers',qty=2,min_grade=3))

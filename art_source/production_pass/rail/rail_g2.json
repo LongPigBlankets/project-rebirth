@@ -1,0 +1,25 @@
+{
+  "id": "rail_g2",
+  "tech": 5,
+  "triangles": 151036,
+  "assemblies": 34,
+  "bounds": [
+    [
+      -14.799,
+      14.948
+    ],
+    [
+      -10.966,
+      10.966
+    ],
+    [
+      0,
+      11.46
+    ]
+  ],
+  "cycle_parts": [
+    "Overhead crane",
+    "Winch",
+    "Lifting hook"
+  ]
+}

@@ -13,7 +13,28 @@ const FORTIFICATION_HEIGHTS := {
 # The original Armoury retains its building ID and 3 × 2 footprint.
 const ARMOURY_HEIGHTS := {"armoury": 3.4, "armoury_g2": 5.6, "armoury_g3": 8.0, "armoury_g4": 10.6}
 
+const LEATHER_WORKS := ["leather_g1","leather_g2"]
+const TEXTILE_WORKS := ["textiles_g1","textiles_g2","textiles_g3"]
+const PAPER_WORKS := ["paper_g1","paper_g2"]
+const INSULATION_WORKS := ["insulation_g1","insulation_g2"]
+const LIQUID_VALVES := ["valve_g1","valve_g2"]
+const GARAGES := ["garage_g1","garage_g2","garage_g3"]
+const RAIL_WORKS := ["rail_g1","rail_g2"]
+const SHIPWORKS := ["marine_g1"]
+const HANGARS := ["hangar_g1","hangar_g2"]
+const WELLHEADS := ["oil_g1","oil_g2"]
+const WATER_TREATMENT := ["water_g1","water_g2"]
+const WASTE_TREATMENT := ["waste_g1","waste_g2"]
+const MAINTENANCE_CENTRES := ["maintenance_g1","maintenance_g2","maintenance_g3"]
+const PROCESS_G2 := ["mixer_g2","heat_exchanger_g2","settling_tank_g2","flow_heater_g2","granulator_g2"]
+const PROCESS_G1 := ["mixer_g1","heat_exchanger_g1","settling_tank_g1","flow_heater_g1","granulator_g1"]
+const PROCESS_EQUIPMENT := PROCESS_G1 + PROCESS_G2
+const DATA_CENTRES := ["data_centre_g1"]
+const CRAFT_WORKS := DATA_CENTRES + PROCESS_EQUIPMENT + WASTE_TREATMENT + MAINTENANCE_CENTRES + WATER_TREATMENT + WELLHEADS + HANGARS + SHIPWORKS + RAIL_WORKS + GARAGES + LIQUID_VALVES + TEXTILE_WORKS + LEATHER_WORKS + PAPER_WORKS + INSULATION_WORKS
+const INDUSTRIAL_FARMS := ["industrial_farm_g1","industrial_farm_g2"]
 const GARDENS := ["garden_g1","garden_g2","garden_g3","garden_g4"]
+const IRRIGATED_SITES := GARDENS + INDUSTRIAL_FARMS
+
 const HOT_WATER_PIPES := ["hot_water_pipe","hot_water_pipe_elbow"]
 const COLD_WATER_PIPES := ["water_pipe","water_pipe_elbow"]
 const WATER_PIPES := COLD_WATER_PIPES + HOT_WATER_PIPES
@@ -66,6 +87,15 @@ const RESOURCE_TYPES: Dictionary = {
 	"vegetables": {"name": "Vegetable garden", "color": Color("7f963c")},
 	"meat": {"name": "Wild Game", "color": Color("9d825f")}
 }
+
+# Local cells 0..9 by 22..24 form a 20 × 6 m vehicle apron, open on two sides.
+static func farm_tile(b, local:Vector2i) -> Vector2i:
+	return b.tile+preload("res://scripts/industrial_modules.gd").rotate(local,b.quarter_turns,BUILDINGS[b.kind].size)
+
+static func farm_yard(b) -> Rect2i:
+	var a:=farm_tile(b,Vector2i(0,22))
+	var c:=farm_tile(b,Vector2i(9,24))
+	return Rect2i(Vector2i(mini(a.x,c.x),mini(a.y,c.y)),(a-c).abs()+Vector2i.ONE)
 
 static func kitchen_hearths(kind: String) -> Array[float]:
 	var offsets: Array[float] = []
@@ -133,7 +163,18 @@ static func cached_recipe(type_id: String, recipe_id: String = "") -> Dictionary
 		var copy: Variant=source.duplicate(true) if source is Dictionary or source is Array else source
 		_recipe_cache[selected]={"source":copy,"recipe":DataSchema.normalize("recipe",source)}
 	var recipe: Dictionary=_recipe_cache[selected].recipe
+	# The six streams share their order IDs. Cache a separate cycle for the pumped outlet.
+	if type_id=="valve_g2" and recipe.production.get("action")=="discharge":
+		if not _recipe_cache[selected].has("pumped"):
+			var pumped:=recipe.duplicate(true)
+			pumped.duration=recipe.duration/4.0
+			_recipe_cache[selected].pumped=pumped
+		return _recipe_cache[selected].pumped
 	return recipe if recipe.building_type in [type_id,type.get("inherits","")] or not recipe.production.is_empty() else _missing_recipe
+
+# Both grades use the same order IDs and process port roles.
+static func process_base(kind:String) -> String:
+	return kind.trim_suffix("_g2")+"_g1" if kind in PROCESS_G2 else kind
 
 static func worker_slots(type_id: String, _recipe_id: String = "") -> int:
 	return int(Catalog.index("buildings").get(type_id,{}).get("worker_slots",0))

@@ -1,0 +1,30 @@
+{
+  "id": "garage_g3",
+  "tech": 5,
+  "triangles": 58016,
+  "assemblies": 30,
+  "bounds": [
+    [
+      -8.925,
+      8.925
+    ],
+    [
+      -6.925,
+      6.925
+    ],
+    [
+      0,
+      8.488
+    ]
+  ],
+  "cycle_parts": [
+    "Robot -1 shoulder",
+    "Robot -1 link 1",
+    "Robot -1 link 2",
+    "Robot -1 link 3",
+    "Robot 1 shoulder",
+    "Robot 1 link 1",
+    "Robot 1 link 2",
+    "Robot 1 link 3"
+  ]
+}

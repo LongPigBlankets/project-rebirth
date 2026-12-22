@@ -1,0 +1,24 @@
+{
+  "id": "heat_exchanger_g1",
+  "tech": 4,
+  "triangles": 47452,
+  "assemblies": 16,
+  "bounds": [
+    [
+      -8.0,
+      8.0
+    ],
+    [
+      -7.5,
+      7.5
+    ],
+    [
+      0,
+      4.497
+    ]
+  ],
+  "cycle_parts": [
+    "Needle hot",
+    "Needle cold"
+  ]
+}

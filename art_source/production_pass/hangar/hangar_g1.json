@@ -1,0 +1,25 @@
+{
+  "id": "hangar_g1",
+  "tech": 3,
+  "triangles": 225504,
+  "assemblies": 41,
+  "bounds": [
+    [
+      -50.0,
+      50.0
+    ],
+    [
+      -20.0,
+      20.0
+    ],
+    [
+      0.0,
+      9.958
+    ]
+  ],
+  "cycle_parts": [
+    "Travelling hook",
+    "Inspection lamp",
+    "Wood propeller"
+  ]
+}

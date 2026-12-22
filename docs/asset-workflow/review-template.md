@@ -8,6 +8,11 @@
 - Footprint/scale/entrance/worker clearance:
 - Port alignment across all rotations:
 - Silhouette and near/medium/far readability:
+- Grade-by-grade close views compared with the concept and a finished module:
+- Inset frames, clear panes, sill depth and obstructions on both sides:
+- Wall texture, masonry bond, mortar, timber grain or cladding seams:
+- Roof courses, weathering, flashing, drainage and duct clearance:
+- Detail retained or lost after Godot export:
 - Materials, lighting and ground contact in actual Godot:
 - Measured LOD triangles, surfaces, textures and new runtime cost:
 - Automated checks run and actual results:

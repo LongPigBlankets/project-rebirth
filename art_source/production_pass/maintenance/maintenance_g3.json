@@ -1,0 +1,30 @@
+{
+  "id": "maintenance_g3",
+  "tech": 5,
+  "triangles": 94492,
+  "assemblies": 35,
+  "bounds": [
+    [
+      -11.925,
+      11.925
+    ],
+    [
+      -8.925,
+      8.925
+    ],
+    [
+      0,
+      13.491
+    ]
+  ],
+  "cycle_parts": [
+    "Diagnostic turntable",
+    "Test robot shoulder",
+    "Test robot link 1",
+    "Test robot link 2",
+    "Test robot link 3",
+    "Roof Overhead crane",
+    "Roof Winch",
+    "Roof Lifting hook"
+  ]
+}

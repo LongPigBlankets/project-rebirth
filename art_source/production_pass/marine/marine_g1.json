@@ -1,0 +1,32 @@
+{
+  "id": "marine_g1",
+  "tech": 4,
+  "triangles": 659792,
+  "assemblies": 43,
+  "bounds": [
+    [
+      -119.8,
+      119.99
+    ],
+    [
+      -39.93,
+      39.93
+    ],
+    [
+      0,
+      52.544
+    ]
+  ],
+  "cycle_parts": [
+    "Forward Portal crane",
+    "Forward Overhead crane",
+    "Forward Winch",
+    "Forward Lifting hook",
+    "Forward Container spreader",
+    "Portal crane",
+    "Overhead crane",
+    "Winch",
+    "Lifting hook",
+    "Container spreader"
+  ]
+}

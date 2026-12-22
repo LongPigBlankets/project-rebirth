@@ -1,0 +1,24 @@
+{
+  "id": "industrial_farm_g1",
+  "tech": 4,
+  "triangles": 1368940,
+  "assemblies": 37,
+  "bounds": [
+    [
+      -50.0,
+      49.972
+    ],
+    [
+      -25.0,
+      24.973
+    ],
+    [
+      0,
+      16.028
+    ]
+  ],
+  "cycle_parts": [
+    "Loader0",
+    "Loader1"
+  ]
+}
