@@ -259,6 +259,9 @@ def runtime(m):
         mesh.materials.clear()
         ob.select_set(True);copies.append(ob)
         ob.name='Farm'+obj.name.replace(' ','')
+    port=pipe_marker('water_in',bpy.data.objects['FarmWaterandnutrientmanifold'],(-50,4,.35),0)
+    port.select_set(True)
+    copies.append(port)
     bpy.ops.export_scene.gltf(filepath=str(out/(m.name+'.glb')),use_selection=True,export_format='GLB',export_materials='NONE',export_vertex_color='ACTIVE',export_active_vertex_color_when_no_material=True,export_yup=True,export_texcoords=False,export_animations=False)
     for ob in copies:bpy.data.objects.remove(ob,do_unlink=True)
 

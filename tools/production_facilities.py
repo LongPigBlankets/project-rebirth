@@ -96,7 +96,8 @@ def main():
     survey = ['# Underground fields', '',
               'Choose an Oil and Gas Wellhead or water pump to see surveyed fields on the map. '
               'The footprint centre must fall inside the ring. Terrain, surface resources and access still matter. '
-              'A new well defaults to the local order. For a pump, select Pump natural brine.', '',
+              'New wells and pumps away from fresh water default to their local order. Near fresh water, select Pump natural brine.', '',
+              'See the [extraction audit](extraction-audit.md) for the orders that still lack local checks.', '',
               'Each successful batch draws once, including gas recipes with multiple products. '
               'All machines at a field share its reserve. Replacing a building or changing a recipe preserves depletion. '
               'G1 heavy crude also needs heat. Seawater concentration requires a pump within three tiles of the sea. Rivers and ponds cannot supply it. Inland brine wells do not produce fresh water.', '',
@@ -168,7 +169,7 @@ def main():
         w.writerow(['Building','ID','Role','Added orders','Temporary orders','Base materials','Graded requirements (included where overlapping)','Construction kit on loan','Model'])
         for k,b in sorted(buildings.items(),key=lambda entry:entry[1]['name']):
             role='Line support' if helpers[k] and not counts[k] else 'Production' if counts[k] or farm_counts[k] else ('Host-mounted' if not b.get('placeable',True) else 'Prototype' if b.get('prototype') else 'Existing gameplay')
-            lines=p['rules']['module_bills'].get(k,[])
+            lines=p['rules']['module_bills'][k]
             base=' + '.join(f"{qty} × {goods[good]}" for good,qty in b['construction_cost'].items())
             w.writerow([b['name'],k,role,counts[k]+farm_counts[k],temp[k],base,terms([t for t in lines if not t.get('assignment')]),terms([t for t in lines if t.get('assignment')]),b.get('asset','')])
     text=['# Production facilities and module coverage','',

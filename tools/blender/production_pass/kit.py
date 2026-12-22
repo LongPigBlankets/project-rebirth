@@ -104,6 +104,20 @@ def material(k):
     link(grit.outputs[0],bump.inputs['Height']);link(bump.outputs[0],b.inputs['Normal'])
     return m
 
+def pipe_marker(name, obj, location, axis):
+    """Anchor the gameplay connection to the centre of the actual pipe rim."""
+    expected = Vector(location)
+    ring = [v.co for v in obj.data.vertices
+            if abs(v.co[axis] - expected[axis]) < .0001 and (v.co - expected).length < .22]
+    assert len(ring) >= 12, name
+    center = sum(ring, Vector()) / len(ring)
+    assert (center - expected).length < .001, (name, center)
+    marker = bpy.data.objects.new('Port_' + name, None)
+    marker.location = center
+    bpy.context.collection.objects.link(marker)
+    return marker
+
+
 class Studio:
     def __init__(self,key,g):
         bpy.ops.wm.read_factory_settings(use_empty=True)

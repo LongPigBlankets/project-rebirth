@@ -1,6 +1,8 @@
 # Underground fields
 
-Choose an Oil and Gas Wellhead or water pump to see surveyed fields on the map. The footprint centre must fall inside the ring. Terrain, surface resources and access still matter. A new well defaults to the local order. For a pump, select Pump natural brine.
+Choose an Oil and Gas Wellhead or water pump to see surveyed fields on the map. The footprint centre must fall inside the ring. Terrain, surface resources and access still matter. New wells and pumps away from fresh water default to their local order. Near fresh water, select Pump natural brine.
+
+See the [extraction audit](extraction-audit.md) for the orders that still lack local checks.
 
 Each successful batch draws once, including gas recipes with multiple products. All machines at a field share its reserve. Replacing a building or changing a recipe preserves depletion. G1 heavy crude also needs heat. Seawater concentration requires a pump within three tiles of the sea. Rivers and ponds cannot supply it. Inland brine wells do not produce fresh water.
 

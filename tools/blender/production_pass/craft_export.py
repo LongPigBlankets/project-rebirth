@@ -127,6 +127,12 @@ def export_model(m,grade):
         else:
             col.data.foreach_set('color',[v for f in mesh.polygons for _ in f.loop_indices for v in colours[f.material_index]])
         mesh.materials.clear()
+    if m.key=='oil':
+        pipe_marker('heat_in',bpy.data.objects['Heatingjacket'],(-15,0,.45),0)
+        pipe_marker('oil_out',bpy.data.objects['Oiloutlet'],(15,-6,.45),0)
+        if grade==2:
+            pipe_marker('gas_out',bpy.data.objects['Closedgasheader'],(8,15,.45),1)
+            pipe_marker('water_out',bpy.data.objects['Producedwaterandcondensate'],(14,15,.45),1)
     # Keep both west-facing oil connections distinct on the same assembly.
     ports={
         'water':[('dirty_in','Westrawinlet',0,-m.w/2),('water_out','Eastcleanoutlet',0,m.w/2),

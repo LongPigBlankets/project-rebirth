@@ -433,6 +433,10 @@ def compile_bills(rules, buildings):
     }
     for b in buildings:
         site=b['id']
+        # The apartment is a restoration site with its own repair bill.
+        if site=='apartment_g1' and not b.get('placeable',True):
+            bills[site]={}
+            continue
         base=site.removesuffix('_g2')+'_g1' if site.endswith('_g2') else site
         for good,qty in equipment.get(base,{}).items():
             if site!=base: qty=(3*qty+1)//2
