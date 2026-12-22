@@ -37,6 +37,17 @@ Select an abandoned vehicle, choose a settler with Survival and use **Survey wre
 | Pickup | 4 | 3 L | 8 kg | 2 kg | 2 |
 | Lorry | 8 | 10 L | 20 kg | 4 kg | 4 |
 
+Some vehicles also keep larger parts. Chances and quantities are provisional.
+
+| Part | Vehicles that can have it | Chance | Amount |
+| --- | --- | ---: | ---: |
+| Engine | Fuel vehicles | 35% | 1 |
+| Motor | Electric cars | 60% | 1 |
+| Battery | All | 40% | 1 |
+| Tyres | All | 50% | 2, or 4 on a lorry |
+
+About one car in eight is electric and has no diesel. The site fixes each vehicle's contents, so they stay the same in every game and after loading. Engines and motors are too heavy to carry by hand. The mountain pass pileups follow the same rules, except that burned vehicles yield only scrap. The lorry at the substation keeps its original load.
+
 All goods use grade one. Each vehicle stores its own survey and remaining goods. A partial load leaves the wreck in place. The last collection removes it and reopens its tiles. The starting camp's broken pickup retains its original dismantling order.
 
 ## Verification

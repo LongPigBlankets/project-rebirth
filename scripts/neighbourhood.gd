@@ -36,6 +36,22 @@ const SALVAGE:={
 	"pickup":{"wire":4,"diesel":3,"scrap":8,"broken_glass":2,"electrical_components":2},
 	"lorry":{"wire":8,"diesel":10,"scrap":20,"broken_glass":4,"electrical_components":4},
 }
+# Some vehicles keep larger parts. Chances and quantities are provisional.
+const ELECTRIC_CHANCE:=.12
+const PART_CHANCE:={"engine":.35,"motor":.6,"battery":.4,"tyre":.5}
+const TYRES:={"car":2,"pickup":2,"lorry":4}
+
+# The site ID and queue position fix each vehicle's contents, so every load
+# of the map gives the same parts. An electric car has a motor and no diesel.
+static func vehicle_parts(kind:String,id:int,index:int=0) -> Dictionary:
+	var parts:Dictionary=SALVAGE[kind].duplicate()
+	var rng:=RandomNumberGenerator.new()
+	rng.seed=hash([id,index,"parts"])
+	var electric:=kind=="car" and rng.randf()<ELECTRIC_CHANCE
+	if electric: parts.erase("diesel")
+	for good in ["motor" if electric else "engine","battery","tyre"]:
+		if rng.randf()<PART_CHANCE[good]: parts[good]=TYRES[kind] if good=="tyre" else 1
+	return parts
 
 static func wreck_site(id:int) -> Dictionary:
 	var spec:Array=Streets.WRECKS[id]
@@ -49,7 +65,7 @@ static func wreck_site(id:int) -> Dictionary:
 	return {"id":id,"wreck":kind,"name":title.capitalize(),"title":title,"area":area,
 		"height":{"car":1.45,"pickup":2.05,"lorry":4.1}[kind],
 		"doors":{"vehicle":access},"dock":area.position+access+side,
-		"titles":{"vehicle":"Vehicle"},"stock":{"vehicle":SALVAGE[kind]},
+		"titles":{"vehicle":"Vehicle"},"stock":{"vehicle":vehicle_parts(kind,id)},
 		"inventory":"stock","surveys":"surveyed"}
 
 # A pileup has one persistent inventory, with a work position and a
@@ -59,8 +75,9 @@ static func roadblock(site:Dictionary) -> Dictionary:
 	for tile in site.tiles: area=area.merge(Rect2i(tile,Vector2i.ONE))
 	var goods:={}
 	var destroyed:=0
-	for vehicle in site.vehicles:
-		var parts:Dictionary=SALVAGE[vehicle.kind]
+	for i in site.vehicles.size():
+		var vehicle:Dictionary=site.vehicles[i]
+		var parts:=vehicle_parts(vehicle.kind,site.id,i)
 		if vehicle.destroyed:
 			destroyed+=1
 			# Burned shells yield metal only. Damaged vehicles retain

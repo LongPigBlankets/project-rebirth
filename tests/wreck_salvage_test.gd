@@ -29,6 +29,7 @@ func run() -> void:
 	w._empty_hands(driver)
 	check(w.place_building("storage",Streets.ORIGIN+Vector2i(91,86),0,true)!=null,"Storage south of the depot")
 	var lorry:Dictionary=Frontier.RUINS[64]
+	var full:=Factory.total(lorry.stock)
 	var cart:=w.Carts.create(w,lorry.dock,"pickup")
 	driver.position=w.Carts.position(cart)
 	check(w.Carts.assign_driver(w,cart,driver),"Assign a driver")
@@ -55,10 +56,10 @@ func run() -> void:
 	hand.good="wire"
 	var taken:int=session.submit("factory_collect",hand).amount
 	check(taken>0 and survivor.carried_good=="wire","Recover wire by hand")
-	check(Factory.total(Factory.available(lorry,w.frontier))==46-taken,"Hand load deducted")
+	check(Factory.total(Factory.available(lorry,w.frontier))==full-taken,"Hand load deducted")
 	cart.cargo.wood=55
 	check(not session.submit("factory_collect",load_args).ok,"Cannot mix salvage into wood")
-	check(Factory.total(Factory.available(lorry,w.frontier))==46-taken,"Incompatible loading preserves stock")
+	check(Factory.total(Factory.available(lorry,w.frontier))==full-taken,"Incompatible loading preserves stock")
 	cart.cargo={"scrap":55}
 	check(session.submit("factory_collect",load_args).amount==5,"Partial load limited by capacity")
 	check(not session.submit("factory_collect",load_args).ok,"Full pickup cannot load again")
@@ -67,8 +68,8 @@ func run() -> void:
 	w=session._world
 	cart=w.Carts.get_cart(w,int(cart.id))
 	check(Definitions.world_tile(w.Carts.position(cart))==lorry.dock,"Vehicle remains beside wreck")
-	check(Factory.total(Factory.available(lorry,w.frontier))==41-taken,"Partial stock survives")
-	check(Factory.total(Factory.available(Frontier.RUINS[67],w.frontier))==46,"Other lorry independent")
+	check(Factory.total(Factory.available(lorry,w.frontier))==full-5-taken,"Partial stock survives")
+	check(Factory.total(Factory.available(Frontier.RUINS[67],w.frontier))==Factory.total(Frontier.RUINS[67].stock),"Other lorry independent")
 	check(w.Carts.count(cart)==60,"Cargo survives reload")
 	w.Carts.tick(w)
 	for i in 80:
@@ -105,10 +106,13 @@ func run() -> void:
 		check(w.stock[good]==lorry.stock.vehicle[good]-(taken if good=="wire" else 0)+(55 if good=="scrap" else 0),"Delivered "+good)
 	var restored:=Frontier.new()
 	restored.restore({})
-	var amounts:={"car":9,"pickup":19,"lorry":46}
+	var found:={}
 	for id in Streets.WRECKS:
 		var site:Dictionary=Frontier.RUINS[id]
-		check(Factory.total(Factory.available(site,restored))==amounts[site.wreck],"Legacy stock %d"%id)
+		var parts:Dictionary=Frontier.District.vehicle_parts(site.wreck,id)
+		check(Factory.available(site,restored).vehicle==parts,"Same parts on every load %d"%id)
+		check(not (parts.has("motor") and (parts.has("engine") or parts.has("diesel"))),"Electric cars have no engine or diesel %d"%id)
+		for good in parts: found[good]=true
 		if id==64: continue
 		var person:=w.settlers[2]
 		person.position=Definitions.tile_center(Frontier.ruin_approach(id))
@@ -129,6 +133,7 @@ func run() -> void:
 			recovered.merge(pickup.cargo)
 		check(recovered==site.stock.vehicle,"Correct grade-one cargo %d"%id)
 		check(w.walkable(site.area.position),"Clear road %d"%id)
+	for good in ["engine","battery","tyre"]: check(found.has(good),"Some street wrecks hold "+good)
 	for crater in Streets.CRATERS:
 		check(not w.walkable(Streets.global_rect(crater).position),"Crater stays blocked")
 	DirAccess.remove_absolute(SAVE)
