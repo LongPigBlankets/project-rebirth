@@ -1,4 +1,5 @@
 extends RefCounted
+const Rest:=preload("res://scripts/accommodation.gd")
 ## Ordered batches. The Rust ledger commits inputs and outputs together.
 ## Game-specific effects (irrigation, achievements and vehicle spawns) run
 ## in the returned order. Flush before another subsystem can observe stock.
@@ -245,7 +246,7 @@ class CrewInputs:
 			var prior:Array=workers[i]
 			# Assignment, ID, job, service, eating, indoors and tools all
 			# bump the scalar revision. Nested and motion inputs need guards.
-			if prior[0]!=s.get_instance_id() or prior[1]!=s._snapshot_revision or prior[2]!=s.health or prior[7]!=s.starving \
+			if prior[0]!=s.get_instance_id() or prior[1]!=s._snapshot_revision or prior[2]!=s.health or prior[7]!=s.starving or prior[8]!=Rest.speed(s) \
 					or prior[3]!=s.position or prior[4]!=s.path.is_empty() or prior[5]!=s.combat.engaged or prior[6]!=s.skills: return false
 		return true
 
@@ -255,7 +256,7 @@ class CrewInputs:
 		spec=id
 		walls=b.walled_out.duplicate()
 		for s:SettlerData in crew:
-			workers.append([s.get_instance_id(),s._snapshot_revision,s.health,s.position,s.path.is_empty(),s.combat.engaged,s.skills.duplicate(true),s.starving])
+			workers.append([s.get_instance_id(),s._snapshot_revision,s.health,s.position,s.path.is_empty(),s.combat.engaged,s.skills.duplicate(true),s.starving,Rest.speed(s)])
 		values=inputs
 
 var _verify_workers:=false

@@ -25,7 +25,7 @@ The block takes 60 concrete blocks, 80 bricks, 40 wire, 20 electrical components
 
 The repaired block's panel lists its residents. **Assign mine workers** gives a bed to everyone working at the mine, and any other settler can be added or moved out. Residents walk home at 22:00, sleep inside and leave at 06:00, with meals from Storage. A resident more than 600 m away at nightfall sleeps wherever other settlers there would.
 
-The walk takes between one and two hours each way at a settler's usual pace, so residents sleep about seven hours. Camping at the mine is still free and loses no time.
+The walk takes between one and two hours each way at a settler's usual pace, so residents sleep about seven hours. Camping at the mine loses no time but gives very little [rest](rest-and-housing.md). The block can be insulated and heated from its panel.
 
 ## The storehouse and the wrecks
 

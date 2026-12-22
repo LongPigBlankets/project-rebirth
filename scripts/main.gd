@@ -139,6 +139,7 @@ var settler_facts: Dictionary = {}
 const HudIcons = preload("res://scripts/hud_icons.gd")
 const Power = preload("res://scripts/power_network.gd")
 const AMBER = Color("e5b66a")
+const WELL = Color("9fd08a")
 var happy_slider: HSlider
 var health_slider: HSlider
 var access_sliders: Dictionary = {}
@@ -1496,9 +1497,10 @@ func _show_settler(s) -> void:
 	facts.add_theme_constant_override("h_separation", 4)
 	facts.add_theme_constant_override("v_separation", 4)
 	inspector.add_child(facts)
-	for id in ["food", "water", "sleep", "warmth", "carry", "work", "walk"]:
+	for id in ["food", "water", "sleep", "bed", "warmth", "carry", "work", "walk"]:
 		settler_facts[id] = _fact(facts, "resources" if id == "carry" else id)
 	live_details = _label(inspector, "", 13, MUTED)
+	live_details.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	preload("res://scripts/defence_panel.gd").person(self,s)
 	var dispute:=_button(inspector,"Negotiate",func():
 		var reply:=_command("settle_dispute",{"settler":s.id})
@@ -1605,7 +1607,9 @@ func _show_building(b) -> void:
 	inspector.add_child(facts)
 	if b.under_construction: building_facts.build = _fact(facts, "build")
 	if b.worker_capacity() > 0: building_facts.staff = _fact(facts, "people")
-	if state.Access.sleep_capacity(b)>0: building_facts.beds = _fact(facts, "bed")
+	if state.Access.sleep_capacity(b)>0:
+		building_facts.beds = _fact(facts, "bed")
+		building_facts.rest = _fact(facts, "sleep")
 	if b.kind in Power.KINDS: building_facts.power = _fact(facts, "power")
 	building_facts.size = _fact(facts, "footprint")
 	building_facts.size.text = "%d×%d" % [b.footprint().x, b.footprint().y]
@@ -1851,6 +1855,9 @@ func _refresh_live_details() -> void:
 		if is_instance_valid(skills_label):
 			skills_label.text=preload("res://scripts/skill_progression.gd").describe(s,state)
 		live_details.text = s.activity + (" · STARVING" if s.starving else "")
+		var rest := preload("res://scripts/accommodation.gd")
+		if rest.right_side(s): live_details.text += "\n%s · +10%% work speed for %.1f h" % [rest.RIGHT_SIDE, maxf(0, s.right_side_until - state.elapsed) / 3600.0]
+		elif rest.well_rested(s): live_details.text += "\nWell Rested · +5%% work speed for %.1f h" % ((s.sleep_seconds - rest.DAY) / 3600.0)
 		_refresh_settler_facts(s)
 		for pair in [[happy_slider, s.happiness], [health_slider, s.health]]:
 			var slider: HSlider = pair[0]
@@ -2012,6 +2019,11 @@ func _refresh_facts(b, count: Vector2i) -> void:
 	if is_instance_valid(chip):
 		chip.text = "%d/%d" % [state.Access.beds_used(state, b), state.Access.sleep_capacity(b)]
 		chip.tooltip_text = "Beds reserved / occupied · %s" % chip.text
+	chip = building_facts.get("rest")
+	if is_instance_valid(chip):
+		var rest := preload("res://scripts/accommodation.gd")
+		chip.text = "%d%%" % roundi(100 * rest.night_share(state, b))
+		chip.tooltip_text = "8 hours here restore %s of a day's rest · quality %.2f × heating %.2f · people who worked need 25%% more · above 100%% they wake Well Rested" % [chip.text, rest.quality(b), rest.heating(state, b)]
 	chip = building_facts.get("power")
 	if is_instance_valid(chip):
 		var mechanical: float = DataSchema.number(b.stats.get("mechanical_kw"))
@@ -2028,7 +2040,13 @@ func _refresh_settler_facts(s) -> void:
 	f.water.text = "%.0f h" % (s.water_seconds / 3600.0)
 	f.water.tooltip_text = "Water lasts %.1f h · %s" % [s.water_seconds / 3600.0, Icons.name_of(s.bottle) if not s.bottle.is_empty() else "No container"]
 	f.sleep.text = "%.0f h" % (s.sleep_seconds / 3600.0)
-	f.sleep.tooltip_text = "Awake for %.1f h more" % (s.sleep_seconds / 3600.0)
+	f.sleep.tooltip_text = "Rest reserve %.1f / 24 h" % (minf(s.sleep_seconds, 86400.0) / 3600.0)
+	var rest := preload("res://scripts/accommodation.gd")
+	if rest.well_rested(s): f.sleep.tooltip_text = "Well Rested · %.1f h left on top of a full 24 h reserve" % ((s.sleep_seconds - rest.DAY) / 3600.0)
+	var tent_bonus := lerpf(1.0, rest.TENT_BONUS, s.tent_novelty)
+	var housing_bonus := lerpf(1.0, rest.HOUSING_BONUS, s.housing_novelty)
+	f.bed.text = "×%.1f / ×%.1f" % [tent_bonus, housing_bonus]
+	f.bed.tooltip_text = "Habituation · a tent rests them ×%.1f, a house or flat ×%.1f · fades to ×1 over %d days of living there" % [tent_bonus, housing_bonus, rest.ADJUSTMENT_DAYS]
 	f.warmth.text = "%.1f/12 h" % (s.warmth_seconds / Definitions.SECONDS_PER_HOUR)
 	f.warmth.tooltip_text = "Warm today %.1f / 12 h" % (s.warmth_seconds / Definitions.SECONDS_PER_HOUR)
 	f.carry.text = "%d/%d" % [s.carried_amount, s.cargo_capacity()]
@@ -2048,6 +2066,7 @@ func _refresh_settler_facts(s) -> void:
 		var seconds: float = s.get(id + "_seconds")
 		var full: float = s.water_capacity if id == "water" else 86400.0
 		if seconds / full < 0.2: f[id].add_theme_color_override("font_color", AMBER)
+		elif id == "sleep" and rest.well_rested(s): f[id].add_theme_color_override("font_color", WELL)
 		else: f[id].remove_theme_color_override("font_color")
 
 ## A corner figure turns amber while someone goes without.
