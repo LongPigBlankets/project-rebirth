@@ -1,5 +1,6 @@
 class_name SettlerData
 extends Resource
+const Rest:=preload("res://scripts/accommodation.gd")
 
 # A session binds each actor to one slot until the roster changes. Store
 # integer slots only, so a held snapshot cannot retain a live actor. The
@@ -205,6 +206,31 @@ var need_target: Vector2i = Vector2i.ZERO:
 		if need_target!=value: _snapshot_revision+=1
 		need_target=value
 var sleep_progress: float = 0.0
+# The part of this sleep spent in a heated building.
+var heated_seconds: float = 0.0:
+	set(value):
+		if heated_seconds!=value: _needs_revision+=1
+		heated_seconds=value
+# How new a tent or a house still feels, from 1 to 0. Everyone starts out
+# used to the open ground (accommodation.gd).
+var tent_novelty: float = 1.0:
+	set(value):
+		if tent_novelty!=value: _needs_revision+=1
+		tent_novelty=value
+var housing_novelty: float = 1.0:
+	set(value):
+		if housing_novelty!=value: _needs_revision+=1
+		housing_novelty=value
+# End of the bonus for waking on the right side of the bed, or -1.
+var right_side_until: float = -1.0:
+	set(value):
+		if right_side_until!=value: _needs_revision+=1
+		right_side_until=value
+# When the last sleep of any quality ended. A missed night shows up here.
+var slept_at: float = -86400.0:
+	set(value):
+		if slept_at!=value: _needs_revision+=1
+		slept_at=value
 var scheduled_wake_at: float = -1.0:
 	set(value):
 		if scheduled_wake_at!=value: _snapshot_revision+=1
@@ -408,7 +434,7 @@ var work_animation_time: float = 0.0:
 var working_speed: float:
 	get:
 		# Health 6 is the existing baseline; zero health is 62.5% capacity.
-		return clampf((health + 10.0) / 16.0, 0.25, 1.25) * (0.5 if starving else 1.0)
+		return clampf((health + 10.0) / 16.0, 0.25, 1.25) * (0.5 if starving else 1.0) * Rest.speed(self)
 
 func health_target() -> float:
 	var total := 0.0
@@ -487,7 +513,7 @@ func to_dict() -> Dictionary:
 		"work_tile":[work_tile.x,work_tile.y],"inside_building":inside_building,"hold_seconds":hold_seconds,"hold_arrived":hold_arrived,"hold_target":[hold_target.x,hold_target.y],
 		"water_credit":water_credit,"need_drain":need_drain,"awake_drain":awake_drain,"meal_good":meal_good,"pickup_units":pickup_units,"harvest_units":harvest_units,
 		"incoming_units":incoming_units,"incoming_good":incoming_good,"reserved_cart":reserved_cart,"water_retry_at":water_retry_at,
-		"food_seconds":food_seconds,"sleep_seconds":sleep_seconds,"water_seconds":water_seconds,"water_capacity":water_capacity,"fear":0.0,"basic_tool":basic_tool,"bottle":bottle,"need_task":need_task,"need_target":[need_target.x,need_target.y],"sleep_progress":sleep_progress,"suspended_task":suspended_task,
+		"food_seconds":food_seconds,"sleep_seconds":sleep_seconds,"water_seconds":water_seconds,"water_capacity":water_capacity,"fear":0.0,"basic_tool":basic_tool,"bottle":bottle,"need_task":need_task,"need_target":[need_target.x,need_target.y],"sleep_progress":sleep_progress,"heated_seconds":heated_seconds,"slept_at":slept_at,"right_side_until":right_side_until,"tent_novelty":tent_novelty,"housing_novelty":housing_novelty,"suspended_task":suspended_task,
 		"happiness": happiness, "health": health, "good": carried_good, "amount": carried_amount,"cheat_cargo":cheat_cargo,
 		"tool_grade":tool_grade,"carried_grade":carried_grade,"combat":combat,
 		"manual_wait": manual_wait, "loose_target": loose_target, "auto_task": auto_task,
@@ -543,7 +569,7 @@ static func from_dict(source: Variant) -> SettlerData:
 	s.incoming_good=DataSchema.string_value(d.get("incoming_good"))
 	s.reserved_cart=int(DataSchema.number(d.get("reserved_cart"),-1))
 	s.food_seconds=clampf(DataSchema.number(d.get("food_seconds"),86400),0,86400)
-	s.sleep_seconds=clampf(DataSchema.number(d.get("sleep_seconds"),86400),0,86400)
+	s.sleep_seconds=clampf(DataSchema.number(d.get("sleep_seconds"),86400),0,2*86400)
 	s.water_capacity=86400.0 if DataSchema.number(d.get("water_capacity"),21600)>21600 else 21600.0
 	s.water_seconds=clampf(DataSchema.number(d.get("water_seconds"),s.water_capacity),0,s.water_capacity)
 	s.basic_tool=d.get("basic_tool")==true
@@ -555,6 +581,11 @@ static func from_dict(source: Variant) -> SettlerData:
 	if s.need_task not in ["food","water","sleep","tool","provision","latrine","medical","equip"]: s.need_task=""
 	s.need_target=DataSchema.vector2i_value(d.get("need_target"))
 	s.sleep_progress=maxf(0,DataSchema.number(d.get("sleep_progress")))
+	s.heated_seconds=maxf(0,DataSchema.number(d.get("heated_seconds")))
+	s.tent_novelty=clampf(DataSchema.number(d.get("tent_novelty"),1.0),0,1)
+	s.housing_novelty=clampf(DataSchema.number(d.get("housing_novelty"),1.0),0,1)
+	s.right_side_until=DataSchema.number(d.get("right_side_until"),-1.0)
+	s.slept_at=DataSchema.number(d.get("slept_at"),-86400.0)
 	s.scheduled_wake_at=DataSchema.number(d.get("scheduled_wake_at"),-1.0)
 	s.suspended_task=DataSchema.dictionary(d.get("suspended_task"))
 	s.preferred_resource_id = int(d.get("preferred_resource_id", -1))

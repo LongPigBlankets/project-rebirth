@@ -66,10 +66,17 @@ func run() -> void:
 	flats.condition=1.
 	flats.status="Repaired"
 	for s in w.settlers.slice(3,9): Restoration.house(w,flats,[s])
+	w.stock.insulation=60
+	flats.stats.heating="wood"
 	publish()
 	app.view.refresh_buildings()
 	app._select("building",flats.id)
 	await shot("panel_residents")
+	w.settlers[3].sleep_seconds=86400+30000
+	Restoration.Rest.rise(w,w.settlers[3])
+	publish()
+	app._select("settler",w.settlers[3].id)
+	await shot("panel_settler")
 	var store:=preload("res://scripts/outskirt_sites.gd").STOREHOUSE
 	w.frontier.store_83_surveyed.append_array(["dispatch","rubble"])
 	publish()

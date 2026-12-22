@@ -79,7 +79,7 @@ static func enforce_beds(world) -> void:
 		for i in range(sleep_capacity(b),guests.size()):
 			var s=guests[i]
 			if s.inside_building>=0 and not exit_tent(world,s,true): continue
-			s.resting_building_id=-1; s.need_task="sleep"; s.sleep_progress=0
+			s.resting_building_id=-1; s.need_task="sleep"; s.sleep_progress=0; s.heated_seconds=0
 			s.need_target=Definitions.world_tile(s.position); s.clear_path()
 			s.activity="Needs a free tent bed (6 per tent)"
 
