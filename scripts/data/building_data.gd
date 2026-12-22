@@ -5,6 +5,7 @@ extends Resource
 # samples motion and in-place container edits separately. Never serialized.
 var _snapshot_revision:=0
 const BridgeLayout = preload("res://scripts/bridge_layout.gd")
+const Restoration = preload("res://scripts/restoration.gd")
 ## Tile anchor is the only stored building position; world position is derived.
 
 @export var id: int = 0:
@@ -89,7 +90,9 @@ func note_recipe_work() -> void:
 		operation_starts += 1
 
 func worker_capacity() -> int:
-	return 2 if under_construction else Definitions.worker_slots(kind,current_recipe)
+	if stats.has("derelict"): return 0
+	if under_construction: return Restoration.places(self) if stats.has("yard") else 2
+	return Definitions.worker_slots(kind,current_recipe)
 
 # Older wooden bridges stored no span and crossed four water tiles.
 func bridge_span() -> int:
@@ -256,6 +259,13 @@ func _compute_stands() -> Array[Vector2i]:
 			for x in [-1,size.x]:
 				var point:=tile+Vector2i(x,y)
 				if point not in port_access: around.append(point)
+		if under_construction and stats.has("yard"):
+			# A repair crew is larger than the operating crew. The outer ring gives it room.
+			var ring:=Rect2i(tile,size).grow(2)
+			for x in range(ring.position.x,ring.end.x):
+				for y in [ring.position.y,ring.end.y-1]: around.append(Vector2i(x,y))
+			for y in range(ring.position.y+1,ring.end.y-1):
+				for x in [ring.position.x,ring.end.x-1]: around.append(Vector2i(x,y))
 		return around
 	var result: Array[Vector2i]=[]
 	var size:=footprint()

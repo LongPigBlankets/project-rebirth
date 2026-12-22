@@ -117,7 +117,7 @@ def woodland(folder, field, ground, relief, table, atlas, wall_index, habitat=No
     p = np.vstack(groups)
     del groups
     x, z = p.T
-    core = (abs(x+36) <= 509) & (abs(z-204) <= 509)
+    core = (abs(x-geo.CENTRE[0]) <= 509) & (abs(z-geo.CENTRE[1]) <= 509)
     samples = np.arange(-5000, 5001, 10)
     shore = np.interp(x, samples, geo.coast(samples))
     p = p[~core & (z-shore > 38) & (sample(field[..., 2], p, 10) > 136)]
@@ -125,6 +125,8 @@ def woodland(folder, field, ground, relief, table, atlas, wall_index, habitat=No
     # patches to their own terrain and roadside decoration.
     for cx, cz, rx, rz, _ in geo.PLATEAUS:
         p = p[((p[:, 0]-cx)/rx)**2+((p[:, 1]-cz)/rz)**2 > .34**2]
+    for cx, cz, rx, rz in geo.YARDS.values():
+        p = p[(abs(p[:, 0]-cx) > rx+4) | (abs(p[:, 1]-cz) > rz+4)]
     for site in json.loads((folder/'trails.json').read_text()):
         p = p[np.abs(p-site['origin']-160).max(axis=1) > 166]
     p = p[wall_index.query(p)[0] > 6.]

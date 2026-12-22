@@ -11,8 +11,9 @@ from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import dijkstra
 
 import geography as geo
+import minescape
 from forest import woodland
-from pass_scenery import retaining_walls
+from pass_scenery import retaining_walls, road_field
 from trails import CLIMBS, SEED, check_route, sample, smooth
 
 # Surveyed approaches on opposite banks of the divide, both snapped to
@@ -38,7 +39,7 @@ PASSES = [
     (3, 4, 0.25, (-3789, 1031), (-3949, 1591), (31.01, -32.66, -72.02)),
     (3, 4, 0.5, (-3609, 971), (-3229, 1771), (5.48, -1.13, 67.97)),
     (4, 5, 0.25, (-2109, 4791), (-1509, 5211), (45.12, 69.44, 72.67)),
-    (4, 5, 0.5, (-3509, 6051), (-3189, 6951), (70.07, 8.77, 50.75)),
+    (4, 5, 0.5, (-3509, 6051), (-3149, 6951), (70.07, 8.77, 50.75)),
     (4, 5, 0.75, (-1209, 3711), (-789, 4371), (-73.07, 52.73, 43.39)),
     (5, 6, 0.25, (371, 5451), (1611, 5251), (2.51, 74.71, 60.54)),
     (5, 6, 0.5, (351, 4731), (1451, 4991), (-62.53, 32.86, -7.84)),
@@ -544,6 +545,17 @@ def saddle_roads(blocks, table, grid, ground, relief):
             data[write, 3] = weight[write]
 
 
+def pack(blocks, table):
+    cols = int(np.ceil(np.sqrt(len(blocks))))
+    atlas = np.zeros((cols*(BLOCK+1), cols*(BLOCK+1), 4), 'u1')
+    for i, ((x, z), data) in enumerate(blocks.items()):
+        u, v = i%cols, i//cols
+        table[z, x, :2] = u, v
+        row, col = v*(BLOCK+1), u*(BLOCK+1)
+        atlas[row:row+BLOCK+1, col:col+BLOCK+1] = data
+    return atlas
+
+
 def bake_passes(folder, habitat=None):
     field = np.fromfile(folder/'world.bin', 'u1').reshape(-1, 1001, 4)[1:]
     ground = (field[..., 0] + 256.*field[..., 1])*.01 - 16
@@ -678,15 +690,13 @@ def bake_passes(folder, habitat=None):
                                   2*half, info['gate'], number-len(CLIMBS)))
         tiles.append(road)
     saddle_roads(blocks, table, grid, ground, relief)
-    cols = int(np.ceil(np.sqrt(len(blocks))))
-    atlas = np.zeros((cols*(BLOCK+1), cols*(BLOCK+1), 4), 'u1')
-    for i, ((x, z), data) in enumerate(blocks.items()):
-        u, v = i%cols, i//cols
-        table[z, x, :2] = u, v
-        row, col = v*(BLOCK+1), u*(BLOCK+1)
-        atlas[row:row+BLOCK+1, col:col+BLOCK+1] = data
+    atlas = pack(blocks, table)
     wall_index = retaining_walls(folder, surveys, sites, props, ground, relief, table, atlas)
     woodland(folder, field, ground, relief, table, atlas, wall_index, habitat)
+    # The mine comes last. Its roads and trees must not reroll the regional ones.
+    minescape.lay_roads(blocks, table, folder/'mine_base.npy', ground, relief, BLOCK)
+    atlas = pack(blocks, table)
+    minescape.grove(folder, field, ground, relief, table, atlas, road_field)
     # The packer applies these indices to a copy, keeping repeat bakes
     # independent of whether a previous version of the roads was present.
     np.flatnonzero(banks).astype('<i4').tofile(folder/'pass_banks.bin')

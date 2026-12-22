@@ -42,7 +42,7 @@ func run() -> void:
 	var args:=OS.get_cmdline_user_args()
 	for view in VIEWS:
 		if args.size()>1 and not args.has(view[0]): continue
-		var point:=Vector2(view[1],view[2])
+		var point:=Definitions.Extent.placed(Vector2(view[1],view[2]))
 		app.camera_controller.survey(point,view[3],.86 if view[4]>160. else .57,view[4])
 		for frame in 5:
 			await process_frame

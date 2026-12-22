@@ -27,7 +27,7 @@ static func _stable(w,s:SettlerData) -> int:
 	if s.job in ["Pickup","Haul"]: bits|=1<<19
 	if s.job=="Idle": bits|=1<<20
 	if s.job=="Rest": bits|=1<<21
-	if s.job==w.Frontier.Station.REPAIR or s.job==w.Frontier.Station.DELIVERY: bits|=1<<22
+	if s.job==w.Frontier.Station.REPAIR or s.job==w.Frontier.Station.DELIVERY or s.job in w.Restoration.JOBS: bits|=1<<22
 	if s.workplace_id<0: bits|=1<<23
 	if s.carried_amount>0: bits|=1<<18
 	if s.job=="Cart": bits|=1<<24
@@ -111,7 +111,7 @@ static func reference_actions(w,phase:int,bedtime:bool) -> PackedInt32Array:
 		if phase==Phase.ARRIVAL and s.need_task.is_empty():
 			if s.job in ["Pickup","Haul"]: bits|=1<<19
 			if s.job=="Rest": bits|=1<<21
-			if s.job==w.Frontier.Station.REPAIR or s.job==w.Frontier.Station.DELIVERY: bits|=1<<22
+			if s.job==w.Frontier.Station.REPAIR or s.job==w.Frontier.Station.DELIVERY or s.job in w.Restoration.JOBS: bits|=1<<22
 			if s.workplace_id<0: bits|=1<<23
 		if phase!=Phase.DISPATCH and s.job=="Idle": bits|=1<<20
 		if phase==Phase.PRIORITY:

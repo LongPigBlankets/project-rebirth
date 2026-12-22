@@ -95,9 +95,10 @@ static func interrupt(world,s: SettlerData, task: String,requested_bed:BuildingD
 		s.activity="Waiting for food"
 		return
 	if task=="sleep":
-		var candidates:Array=[requested_bed] if requested_bed!=null else world._lookup.bed_candidates(world)
+		var home:BuildingData=requested_bed if requested_bed!=null else world.Restoration.home(world,s)
+		var candidates:Array=[home] if home!=null else world._lookup.bed_candidates(world)
 		for b in candidates:
-			if b.kind=="tent" and world.Access.bed_available(world,b,s):
+			if world.Access.bed_available(world,b,s):
 				var entry: Vector2i=world.Access.bed_entry(world,s,b)
 				if entry==Vector2i(-1,-1): continue
 				s.need_target=entry
@@ -207,7 +208,8 @@ static func resume(world,s: SettlerData) -> void:
 			return
 	elif s.workplace_id>=0:
 		var b=world.get_building(s.workplace_id)
-		if world.usable_building(b):
+		# Builders return to an open site too, not only to a finished building.
+		if world.usable_building(b) or (b!=null and b.under_construction and b.enabled and b.condition>0 and b.hp>0):
 			var slot:=s.work_tile
 			if slot not in b.work_tiles() or not world.walkable(slot):
 				slot=world.Access.available(world,s,b.work_tiles())
@@ -245,7 +247,8 @@ static func begin(world,s: SettlerData) -> void:
 		service(world,s)
 		return
 	# A missed night triggers recovery before ordinary move-order holds.
-	if world.needs_enabled and s.sleep_seconds<REST_THRESHOLD:
+	# Crews at a remote site camp there at nightfall instead.
+	if world.needs_enabled and s.sleep_seconds<REST_THRESHOLD and not world.Restoration.encamped(world,s):
 		s.hold_seconds=0
 		if s.need_task not in ["sleep","water"]:
 			interrupt(world,s,"sleep")
@@ -266,9 +269,11 @@ static func begin(world,s: SettlerData) -> void:
 		bedtime(world,s)
 
 static func bedtime(world,s:SettlerData) -> void:
+	var home:BuildingData=world.Restoration.home(world,s)
+	if home==null and world.Restoration.encamped(world,s): return
 	# No tent: keep existing work instead of trapping everyone at supplies.
-	var available:=false
-	for building in world._lookup.bed_candidates(world):
+	var available:=home!=null
+	for building in ([] if available else world._lookup.bed_candidates(world)):
 		if building.kind=="tent" and world.Access.bed_available(world,building,s):
 			available=true
 			break

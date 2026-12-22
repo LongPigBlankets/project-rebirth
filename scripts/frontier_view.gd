@@ -34,8 +34,12 @@ const RUIN_SCENES := [
 	preload("res://assets/buildings/ruins/ruined_municipal_office.glb"),
 	preload("res://assets/buildings/ruins/ruined_headquarters.glb"),
 	preload("res://assets/buildings/ruins/ruined_office_tower.glb"),
+	preload("res://assets/buildings/ruins/ruined_warehouse_5.glb"),
 ]
 const DAMAGE_SCENES := {
+	# Already flat. Further damage leaves only the brick.
+	28:[preload("res://assets/buildings/ruins/ruined_warehouse_5.glb"),
+		preload("res://assets/buildings/ruins/ruined_chemical_store_foundation.glb")],
 	25:[preload("res://assets/buildings/ruins/ruined_municipal_office_damaged.glb"),
 		preload("res://assets/buildings/ruins/ruined_municipal_office_foundation.glb")],
 	26:[preload("res://assets/buildings/ruins/ruined_headquarters_damaged.glb"),
@@ -178,6 +182,9 @@ func _build_ruins() -> void:
 			var size:=Vector2(site.area.size)*Definitions.TILE_SIZE
 			if site.has("blockade"):
 				wreck_colliders[id]=queues.place(view,site)
+				wreck=wreck_colliders[id].get_parent()
+			elif site.has("roadside"):
+				wreck_colliders[id]=queues.park(view,site)
 				wreck=wreck_colliders[id].get_parent()
 			else:
 				wreck=streets.wreck_nodes[id]

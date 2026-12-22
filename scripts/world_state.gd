@@ -17,6 +17,7 @@ const Industry=preload("res://scripts/industrial_modules.gd")
 var industry:=Industry.new()
 const Combat=preload("res://scripts/combat_system.gd")
 const Construction=preload("res://scripts/construction.gd")
+const Restoration=preload("res://scripts/restoration.gd")
 const StartingSupplies=preload("res://scripts/starting_supplies.gd")
 var cache_seed: int=0
 var combat:=Combat.new()
@@ -163,6 +164,7 @@ func create_map(seed_value: int=0, fresh: bool=true) -> void:
 				settler.remembered_recipes.append(recipe_id)
 		settlers.append(settler)
 	place_building("bridge_g2", Vector2i(19, 49), 0, true)
+	if fresh: Restoration.populate(self)
 	combat.ensure_caches(self)
 	if fresh:
 		cache_seed=seed_value if seed_value!=0 else int(randi())
@@ -233,6 +235,7 @@ func rebuild_navigation() -> void:
 		navigation.fill_solid_region(Frontier.District.Streets.global_rect(crater),true)
 	navigation.fill_solid_region(Frontier.PATCH_TILES,true)
 	Frontier.Station.reserve(navigation,frontier.station)
+	Restoration.reserve(navigation)
 	for id in Frontier.RUINS:
 		if Frontier.RUINS[id].has("wreck") and id in frontier.recovered_houses: continue
 		if id not in frontier.omitted_houses:
@@ -275,7 +278,7 @@ func retire_deposits() -> bool:
 	return changed
 
 func recipe_progress(b: BuildingData) -> float:
-	if b.under_construction: return clampf(b.construction_progress/Construction.duration(b.kind),0,1)
+	if b.under_construction: return clampf(b.construction_progress/(Restoration.duration(b) if b.stats.has("yard") else Construction.duration(b.kind)),0,1)
 	if b.kind=="digsite":
 		var progress:=b.progress/Definitions.WORK_CYCLE_SECONDS
 		if b.stats.get("pooled_dig_progress",false): return clampf(progress,0,1)
@@ -406,6 +409,8 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 	var rect := Rect2i(candidate.tile, candidate.footprint())
 	var region_error:=Frontier.Station.placement_error(frontier.station,kind,rect)
 	if not region_error.is_empty(): return region_error
+	var yard_error:=Restoration.placement_error(rect)
+	if not yard_error.is_empty(): return yard_error
 	if ignore_id<0 and not scenario:
 		var shortage:=Construction.shortage(self,kind)
 		if not shortage.is_empty(): return shortage
@@ -714,7 +719,7 @@ func assign(s: SettlerData, job: String, workplace_id: int = -1) -> bool:
 		s.auto_task=""
 		s.working=false
 		return true
-	if (job == "Rest" or (b != null and b.kind in ["tent", "campfire"])) and (b==null or not b.under_construction):
+	if (job == "Rest" or (b != null and (b.kind == "campfire" or Access.sleep_capacity(b)>0))) and (b==null or not b.under_construction):
 		return assign_rest(s, b)
 	if workplace_id >= 0:
 		if b == null or b.worker_capacity() == 0:
@@ -761,7 +766,7 @@ func assign(s: SettlerData, job: String, workplace_id: int = -1) -> bool:
 func assign_rest(s: SettlerData, building: BuildingData) -> bool:
 	if building != null and BridgeLayout.supports(building.kind): return false
 	if s.cart_id>=0 or not usable_building(building): return false
-	if building.kind=="tent" and not Access.bed_available(self,building,s): return false
+	if Access.sleep_capacity(building)>0 and not Access.bed_available(self,building,s): return false
 	if not command_move(s, building.entrance_tile(), false): return false
 	Orders.cancel(self,s)
 	support.cancel(self,s)
@@ -780,7 +785,7 @@ func assign_rest(s: SettlerData, building: BuildingData) -> bool:
 	s.resource_id = -1
 	s.preferred_resource_id = -1
 	s.task_progress = 0
-	if building.kind=="tent": Needs.interrupt(self,s,"sleep",building)
+	if Access.sleep_capacity(building)>0: Needs.interrupt(self,s,"sleep",building)
 	return true
 
 func usable_building(building: BuildingData) -> bool:
@@ -1356,7 +1361,7 @@ func _reference_arrivals() -> void:
 			continue
 		if s.job not in ["Idle", "Rest"]:
 			s.record_work(elapsed - Definitions.TICK, elapsed)
-		if s.job in [Frontier.Station.REPAIR,Frontier.Station.DELIVERY]: continue
+		if s.job in [Frontier.Station.REPAIR,Frontier.Station.DELIVERY] or s.job in Restoration.JOBS: continue
 		if s.workplace_id < 0:
 			_gather_tick(s)
 		elif s.path.is_empty():
@@ -1374,6 +1379,7 @@ func _tick() -> void:
 	else: _reference_arrivals()
 	_lookup.assigning=false
 	Frontier.Station.tick(self,Definitions.TICK)
+	Restoration.tick(self)
 	if _profile!=null: _profile.mark(&"production")
 	var detail:RefCounted=_profile.get("detail") if _profile!=null else null
 	if detail!=null: detail.production(&"crews_and_catalogue")
@@ -1455,7 +1461,7 @@ func _gather_tick(s: SettlerData) -> void:
 		return
 	if s.job == "Rest":
 		var shelter := get_building(s.resting_building_id)
-		if at_building(s,shelter) and shelter.kind=="tent":
+		if at_building(s,shelter) and Access.sleep_capacity(shelter)>0:
 			Needs.interrupt(self,s,"sleep")
 			return
 		s.activity = "Resting at " + shelter.display_name if at_building(s, shelter) else "Shelter unavailable"

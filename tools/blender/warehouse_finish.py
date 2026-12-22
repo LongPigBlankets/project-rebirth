@@ -16,7 +16,7 @@ class WarehouseFinish(ApartmentFinish):
         self.number=number
         keys={1:('bond','brick','clay','enamel'),2:('sheet','steel'),
               3:('bond','brick','zinc','steel','yellow','enamel'),
-              4:('sheet','yellow','steel','paint')}[number]
+              4:('sheet','yellow','steel','paint'),5:('bond','brick','clay','enamel')}[number]
         self.maps=[(k,'ruins/'+self.shared[k]+'_color.png') for k in ('concrete','scale',*keys)]
         self.maps.extend((k,p) for k,p in ApartmentFinish.maps if k in ('iron','glass'))
         super().__init__(shell,[])
@@ -28,7 +28,7 @@ class WarehouseFinish(ApartmentFinish):
             mat.node_tree.nodes.get('Principled BSDF').inputs['Metallic'].default_value=metal[key]
 
     def material(self,c):
-        if self.label not in ('Shell','Salvage'): return 'finish'
+        if self.label!='Shell' and not self.label.startswith(('Salvage','Bay')): return 'finish'
         if c.startswith('wall_'): return 'bond'
         if '_' in c: return c.split('_')[0]
         if c in ('8A8071','B6AA95','968C7F','928980','A29A8A','9A8D80','B0A28C'): return 'concrete'
@@ -48,7 +48,7 @@ class WarehouseFinish(ApartmentFinish):
 
     def paint(self,key,rgb,poly,pos,uv):
         x,y,z=pos
-        if self.label not in ('Shell','Salvage'):
+        if self.label!='Shell' and not self.label.startswith(('Salvage','Bay')):
             k=(.72+.17*cos(3*x+2*z)+.15*sin(2*y+z))*(.64+.36*min(1,z/.81))
             if self.label=='Meadow' and key!='grass': k*=.71
             return uv,(rgb[0]*k,rgb[1]*k*.86,rgb[2]*k*.58)
@@ -59,7 +59,7 @@ class WarehouseFinish(ApartmentFinish):
         age=.87+.098*cos(1.78*u-.5*v)+.075*sin(3*v+.43*u)
         if key=='bond':
             uv=(u/2.45,(v-.24)/1.94)
-            rgb=(1.12,.95,.82) if self.number==1 else (1.16,2.36,.82)
+            rgb=(1.12,.95,.82) if self.number in (1,5) else (1.16,2.36,.82)
             k*=age
         elif key=='concrete':
             uv=(u/3.63,v/3.63)

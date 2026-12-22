@@ -9,9 +9,9 @@ Build and recipe tooltips flag these paths. The warnings are static catalogue no
 | Result | Affected entries |
 |---|---|
 | Blocked before map salvage | 57 buildings · 332 goods grades · 515 recipes |
-| Still blocked with salvage | 52 buildings · 293 goods grades · 471 recipes |
-| On a circular path | 23 buildings · 163 goods grades · 225 recipes |
-| Blocked downstream | 29 buildings · 130 goods grades · 246 recipes |
+| Still blocked with salvage | 7 buildings · 35 goods grades · 62 recipes |
+| On a circular path | 3 buildings · 5 goods grades · 10 recipes |
+| Blocked downstream | 4 buildings · 30 goods grades · 52 recipes |
 
 ## What existing salvage can supply
 
@@ -24,11 +24,56 @@ Build and recipe tooltips flag these paths. The warnings are static catalogue no
 
 With those potential sources, the following buildings have a route to all their requirements.
 
+- Armoury G3
+- Armoury G4
+- Assembly G3 · Production line
+- Automated Surveillance Tower G4
+- Burner G3
+- Burner G4
+- Cleanroom G3 · ULPA, airlocks and gowning
+- Cleanroom G4 · Vibration-isolated fab
+- Composite suspension bridge G3
+- Concentrate Beneficiation G1
+- Concentrate Beneficiation G2
+- Concentrate Beneficiation G3
+- Concrete Bunker G4
+- Concrete Bunker G4 + Tower
 - Condenser
 - Condenser G2 · Electric condenser
 - Condenser G3 · Cryogenic condenser
+- Crusher G1 · Jaw crusher
+- Crusher G2 · Fine grinder
+- Drawing & Extrusion G3 · Automated extrusion line
+- Dry Storage G3 · Industrial dry storage
+- Dry Storage G4 · Automated high-bay warehouse
+- Food Hall
 - Frozen Storage G1 · Cold store
 - Frozen Storage G2 · Automated high-bay cold store
+- Furnace G3 · Twin electric arc furnace
+- Garden G3
+- Garden G4
+- Gas Reactor G3 · High-pressure synthesis
+- Gas Turbine G1 · Open-cycle industrial turbine
+- Gas Turbine G2 · Modern heat-recovery turbine
+- Gas storage G3 · Industrial pressure spheres
+- Joining G4 · Vacuum brazing
+- Machine tools G3 · Precision grinder
+- Masonry Wall G3
+- Masonry Wall G3 + Tower
+- Medical Centre G3
+- Modern Public Toilets G3
+- Precision Casting Mould
+- Press G3 · Hydraulic forging press
+- Process Heat Recovery G1 · Buried-header heat connector
+- Process Heat Recovery G2 · Induced-draught heat main
+- Reinforced Tower G3
+- Retort G3
+- Rolling Mill (G3)
+- Steel and concrete bridge G2
+- Surface Treatment G4 · Coating
+- Ultra High Temperature Process Chamber G3
+- Ultra High Temperature Process Chamber G4
+- Ventilation G3 · Vacuum pump set
 
 ## Hypothetical salvage for review
 
@@ -36,12 +81,7 @@ Each row independently treats one more grade as available in sufficient quantity
 
 | Additional grade | More building types | More recipes | Example buildings |
 |---|---:|---:|---|
-| Construction Equipment G3 (Tower crane, hoist, concrete pump) | 20 | 64 | Armoury G3, Armoury G4, Automated Surveillance Tower G4 |
-| Construction Equipment G2 (Excavator, loader, mixer, dump truck) | 14 | 61 | Armoury G3, Burner G3, Dry Storage G3 · Industrial dry storage |
-| Hydraulic Equipment G3 (High pressure) | 5 | 72 | Concentrate Beneficiation G1, Concentrate Beneficiation G2, Concentrate Beneficiation G3 |
-| Tool G5 (Machine tool) | 2 | 9 | Precision Casting Mould, Process Column G3 |
-| Computers · Servers G3 (Rack server) | 0 | 1 | — |
-| Industrial Robots G1 (Salvaged) | 0 | 0 | — |
+| Tool G5 (Machine tool) | 1 | 9 | Process Column G3 |
 
 ## Construction loops after salvage
 
@@ -49,60 +89,15 @@ Each row follows an unmet requirement back to the same building. No salvage, gra
 
 | Building | Example path |
 |---|---|
-| Additive Works G4 · Electron beam and powder recovery | Construction Equipment G4 (Heavy lift, automated plant) [accepts G3–G4] → Construction Equipment G4 · Heavy assembly yard → Moving Parts G4 (Superalloy, single-crystal, magnetic bearings) → Moving Parts G4 · Refit previous grade → Additive Works G4 · Electron beam and powder recovery |
-| Assembly G3 · Production line | Construction Equipment G3 (Tower crane, hoist, concrete pump) [accepts G2–G4] → Construction Equipment G3 · Assembly → Assembly G3 · Production line |
-| Assembly G4 · Clean / precision | Computers · Servers G3 (Rack server) [accepts G3–G4] → Computers · Servers G3 · Server assembly → Assembly G4 · Clean / precision |
-| Burner G3 | Construction Equipment G2 (Excavator, loader, mixer, dump truck) [accepts G2–G4] → Construction Equipment G2 · Assembly → Durable Alloy G4 (Diamond or coated composite) [accepts G3–G4] → Durable Alloy G4 · Diamond facing → Diamond G2 (Selected crystals) [accepts G2–G3] → Diamond G2 · HPHT · controlled crystal growth → Heat G3 (High heat) [accepts G3–G4] → Heat G3 · Oxy-fuel furnace · gas → Burner G3 |
-| Burner G4 | Construction Equipment G3 (Tower crane, hoist, concrete pump) [accepts G3–G4] → Construction Equipment G3 · Assembly → Durable Alloy G4 (Diamond or coated composite) [accepts G3–G4] → Durable Alloy G4 · Diamond facing → Diamond G2 (Selected crystals) [accepts G2–G3] → Diamond G2 · HPHT · controlled crystal growth → Heat G3 (High heat) [accepts G3–G4] → Heat G3 · Oxy-fuel furnace · gas → Burner G4 |
-| Cleanroom G3 · ULPA, airlocks and gowning | Construction Equipment G3 (Tower crane, hoist, concrete pump) [accepts G2–G4] → Construction Equipment G3 · Assembly → Integrated Electronics G3 (Embedded controller) [accepts G2–G4] → Integrated Electronics G3 · Populate and test → Cleanroom G3 · ULPA, airlocks and gowning |
-| Cleanroom G4 · Vibration-isolated fab | Computers · Servers G3 (Rack server) [accepts G3–G4] → Computers · Servers G3 · Server assembly → Cleanroom G4 · Vibration-isolated fab |
-| Concentrate Beneficiation G1 | Hydraulic Equipment G3 (High pressure) [accepts G3–G4] → Hydraulic Equipment G3 · Refit previous grade → Flexible Alloy G4 (Shape memory or precision spring) [accepts G2–G4] → Flexible Alloy G4 · Precision spring → Molybdenum G1 → Molybdenum · Refinery → Molybdenum Ore G1 → Molybdenum Ore · Beneficiation → Concentrate Beneficiation G1 |
-| Concentrate Beneficiation G2 | Hydraulic Equipment G3 (High pressure) [accepts G3–G4] → Hydraulic Equipment G3 · Refit previous grade → Flexible Alloy G4 (Shape memory or precision spring) [accepts G2–G4] → Flexible Alloy G4 · Precision spring → Molybdenum G1 → Molybdenum · Refinery → Molybdenum Ore G1 → Molybdenum Ore · Beneficiation → Concentrate Beneficiation G2 |
-| Concentrate Beneficiation G3 | Hydraulic Equipment G3 (High pressure) [accepts G3–G4] → Hydraulic Equipment G3 · Refit previous grade → Flexible Alloy G4 (Shape memory or precision spring) [accepts G2–G4] → Flexible Alloy G4 · Precision spring → Molybdenum G1 → Molybdenum · Refinery → Molybdenum Ore G1 → Molybdenum Ore · Beneficiation → Concentrate Beneficiation G3 |
-| Drawing & Extrusion G3 · Automated extrusion line | Construction Equipment G2 (Excavator, loader, mixer, dump truck) [accepts G2–G4] → Construction Equipment G2 · Assembly → Welding Equipment G2 (Powered welding set) [accepts G1–G2] → Welding Equipment G2 · Workshop → Wire G3 (Insulated stranded cable) [accepts G3–G4] → Wire G3 · Strand and insulate → Drawing & Extrusion G3 · Automated extrusion line |
-| Furnace G3 · Twin electric arc furnace | High-Temperature Alloy G3 (Nickel superalloy) [accepts G2–G4] → Cool High-Temperature Alloy G3 → Hot Cast High-Temperature Alloy G3 (Nickel superalloy) → Cast High-Temperature Alloy G3 → Molten High-Temperature Alloy G3 (Nickel superalloy) → Molten High-Temperature Alloy G3 · Selected remelt → Furnace G3 · Twin electric arc furnace |
-| Joining G4 · Vacuum brazing | Computers · Servers G4 (Compute cluster) [accepts G3–G4] → Computers · Servers G4 · Server assembly → Frame G4 (Reinforced composite) [accepts G3–G4] → Frame G4 · Composite frame → Joining G4 · Vacuum brazing |
-| Machine Tool G4 · CNC and EDM cell | Computers · Servers G4 (Compute cluster) [accepts G3–G4] → Computers · Servers G4 · Server assembly → Fastener G3 (High-tensile alloy steel, plated) [accepts G3–G4] → Fastener G3 · Press / machine tool → Machine Tool G4 · CNC and EDM cell |
-| Machine tools G3 · Precision grinder | Construction Equipment G3 (Tower crane, hoist, concrete pump) [accepts G2–G4] → Construction Equipment G3 · Assembly → Frame G3 (Alloy steel and aluminium extrusion) [accepts G3–G4] → Frame G3 · Joinery / assembly → Fastener G3 (High-tensile alloy steel, plated) [accepts G3–G4] → Fastener G3 · Press / machine tool → Machine tools G3 · Precision grinder |
-| Press G3 · Hydraulic forging press | Hydraulic Equipment G4 (Servo) [accepts G3–G4] → Hydraulic Equipment G4 · Refit previous grade → Fastener G3 (High-tensile alloy steel, plated) [accepts G3–G4] → Fastener G3 · Press / machine tool → Press G3 · Hydraulic forging press |
-| Press G4 · Hot isostatic press | Computers · Servers G4 (Compute cluster) [accepts G3–G4] → Computers · Servers G4 · Server assembly → Fastener G3 (High-tensile alloy steel, plated) [accepts G3–G4] → Fastener G3 · Press / machine tool → Press G4 · Hot isostatic press |
-| Process Column G3 | Tool G5 (Machine tool) [accepts G5–G6] → Tool G5 · Workshop / machine tool → Drill G3 (Rotary rig) → Drill G3 · Refit previous grade · Diamond G2 → Diamond G2 (Selected crystals) [accepts G2–G3] → Diamond G2 · HPHT · controlled crystal growth → Carbon G4 (Synthetic graphite) [accepts G3–G4] → Carbon G4 · Graphitise calcined coke → Tar G3 (Pitch) → Tar G3 · Retort / column → Process Column G3 |
-| Retort G3 | High-Temperature Alloy G3 (Nickel superalloy) [accepts G2–G4] → Cool High-Temperature Alloy G3 → Hot Cast High-Temperature Alloy G3 (Nickel superalloy) → Cast High-Temperature Alloy G3 → Molten High-Temperature Alloy G3 (Nickel superalloy) → Molten High-Temperature Alloy G3 · Selected remelt → Ultra High Temperature Process Chamber G4 → Construction Equipment G3 (Tower crane, hoist, concrete pump) [accepts G3–G4] → Construction Equipment G3 · Assembly → Durable Alloy G4 (Diamond or coated composite) [accepts G3–G4] → Durable Alloy G4 · Diamond facing → Diamond G2 (Selected crystals) [accepts G2–G3] → Diamond G2 · HPHT · controlled crystal growth → Carbon G3 (Graphite) [accepts G3–G4] → Carbon G3 · Carbon recovery · research → Retort G3 |
-| Rolling Mill (G3) | Construction Equipment G3 (Tower crane, hoist, concrete pump) [accepts G2–G4] → Construction Equipment G3 · Assembly → Assembly G4 · Clean / precision → Computers · Servers G4 (Compute cluster) [accepts G3–G4] → Computers · Servers G4 · Server assembly → Sheet G3 (Cold-rolled, galvanised, coated) [accepts G3–G4] → Sheet G3 · Press / rolling mill → Rolling Mill (G3) |
-| Surface Treatment G4 · Coating | Computers · Servers G3 (Rack server) [accepts G3–G4] → Computers · Servers G3 · Server assembly → Cleanroom G3 · ULPA, airlocks and gowning → Optics G4 (Lithographic) → Optics G4 · Precision finishing → Surface Treatment G4 · Coating |
-| Ultra High Temperature Process Chamber G3 | High-Temperature Alloy G3 (Nickel superalloy) [accepts G2–G4] → Cool High-Temperature Alloy G3 → Hot Cast High-Temperature Alloy G3 (Nickel superalloy) → Cast High-Temperature Alloy G3 → Molten High-Temperature Alloy G3 (Nickel superalloy) → Molten High-Temperature Alloy G3 · Selected remelt → Ultra High Temperature Process Chamber G3 |
-| Ultra High Temperature Process Chamber G4 | Construction Equipment G3 (Tower crane, hoist, concrete pump) [accepts G3–G4] → Construction Equipment G3 · Assembly → Durable Alloy G3 (Advanced wear materials) [accepts G3–G4] → Durable Alloy G3 · Hard facing → Ultra High Temperature Process Chamber G4 |
+| Additive Works G4 · Electron beam and powder recovery | Tool G6 (Precision / CNC) → Tool G6 · Refit previous grade → Moving Parts G4 (Superalloy, single-crystal, magnetic bearings) → Moving Parts G4 · Refit previous grade → Additive Works G4 · Electron beam and powder recovery |
+| Machine Tool G4 · CNC and EDM cell | Tool G6 (Precision / CNC) → Tool G6 · Refit previous grade → Fastener G4 (Stainless, titanium, Inconel) → Fastener G4 · Press / machine tool → Machine Tool G4 · CNC and EDM cell |
+| Press G4 · Hot isostatic press | Tool G6 (Precision / CNC) → Tool G6 · Refit previous grade → Fastener G4 (Stainless, titanium, Inconel) → Fastener G4 · Press / machine tool → Press G4 · Hot isostatic press |
 
 ## Other blocked buildings
 
 | Building | Still needs |
 |---|---|
-| Armoury G3 | (Construction Equipment G2 (Excavator, loader, mixer, dump truck) OR Construction Equipment G3 (Tower crane, hoist, concrete pump) OR Construction Equipment G4 (Heavy lift, automated plant)) |
-| Armoury G4 | (Construction Equipment G3 (Tower crane, hoist, concrete pump) OR Construction Equipment G4 (Heavy lift, automated plant)) |
-| Automated Surveillance Tower G4 | (Construction Equipment G3 (Tower crane, hoist, concrete pump) OR Construction Equipment G4 (Heavy lift, automated plant)) |
+| Assembly G4 · Clean / precision | (Tool G6 (Precision / CNC)) |
 | Cable-stayed bridge G4 | (Construction Equipment G4 (Heavy lift, automated plant)) |
-| Composite suspension bridge G3 | (Construction Equipment G3 (Tower crane, hoist, concrete pump) OR Construction Equipment G4 (Heavy lift, automated plant)) |
-| Concrete Bunker G4 | (Construction Equipment G3 (Tower crane, hoist, concrete pump) OR Construction Equipment G4 (Heavy lift, automated plant)) |
-| Concrete Bunker G4 + Tower | (Construction Equipment G3 (Tower crane, hoist, concrete pump) OR Construction Equipment G4 (Heavy lift, automated plant)) |
-| Crusher G1 · Jaw crusher | (Hydraulic Equipment G3 (High pressure) OR Hydraulic Equipment G4 (Servo)) |
-| Crusher G2 · Fine grinder | (Hydraulic Equipment G3 (High pressure) OR Hydraulic Equipment G4 (Servo)) |
-| Dry Storage G3 · Industrial dry storage | (Construction Equipment G2 (Excavator, loader, mixer, dump truck) OR Construction Equipment G3 (Tower crane, hoist, concrete pump) OR Construction Equipment G4 (Heavy lift, automated plant)) |
-| Dry Storage G4 · Automated high-bay warehouse | (Construction Equipment G3 (Tower crane, hoist, concrete pump) OR Construction Equipment G4 (Heavy lift, automated plant)) |
-| Food Hall | (Construction Equipment G2 (Excavator, loader, mixer, dump truck) OR Construction Equipment G3 (Tower crane, hoist, concrete pump) OR Construction Equipment G4 (Heavy lift, automated plant)) |
-| Garden G3 | (Construction Equipment G2 (Excavator, loader, mixer, dump truck) OR Construction Equipment G3 (Tower crane, hoist, concrete pump) OR Construction Equipment G4 (Heavy lift, automated plant)) |
-| Garden G4 | (Agricultural Equipment G4 (Combine and precision)) AND (Agri-Forestry Robots G1 (Salvaged) OR Agri-Forestry Robots G2 (Human-operated) OR Agri-Forestry Robots G3 (Autonomous)) AND (Construction Equipment G3 (Tower crane, hoist, concrete pump) OR Construction Equipment G4 (Heavy lift, automated plant)) |
-| Gas Reactor G3 · High-pressure synthesis | (Construction Equipment G2 (Excavator, loader, mixer, dump truck) OR Construction Equipment G3 (Tower crane, hoist, concrete pump) OR Construction Equipment G4 (Heavy lift, automated plant)) |
-| Gas Turbine G1 · Open-cycle industrial turbine | (High-Temperature Alloy G4 (Blade alloy)) |
-| Gas Turbine G2 · Modern heat-recovery turbine | (Vessel G5 (Stainless, Monel, Inconel)) AND (High-Temperature Alloy G4 (Blade alloy)) |
-| Gas storage G3 · Industrial pressure spheres | (Construction Equipment G2 (Excavator, loader, mixer, dump truck) OR Construction Equipment G3 (Tower crane, hoist, concrete pump) OR Construction Equipment G4 (Heavy lift, automated plant)) |
-| Masonry Wall G3 | (Construction Equipment G2 (Excavator, loader, mixer, dump truck) OR Construction Equipment G3 (Tower crane, hoist, concrete pump) OR Construction Equipment G4 (Heavy lift, automated plant)) |
-| Masonry Wall G3 + Tower | (Construction Equipment G2 (Excavator, loader, mixer, dump truck) OR Construction Equipment G3 (Tower crane, hoist, concrete pump) OR Construction Equipment G4 (Heavy lift, automated plant)) |
-| Medical Centre G3 | (Construction Equipment G2 (Excavator, loader, mixer, dump truck) OR Construction Equipment G3 (Tower crane, hoist, concrete pump) OR Construction Equipment G4 (Heavy lift, automated plant)) |
-| Modern Public Toilets G3 | (Construction Equipment G2 (Excavator, loader, mixer, dump truck) OR Construction Equipment G3 (Tower crane, hoist, concrete pump) OR Construction Equipment G4 (Heavy lift, automated plant)) |
-| Precision Casting Mould | (Tool G5 (Machine tool) OR Tool G6 (Precision / CNC)) |
-| Process Heat Recovery G1 · Buried-header heat connector | (High-Temperature Alloy G2 (Nickel–chromium family) OR High-Temperature Alloy G3 (Nickel superalloy) OR High-Temperature Alloy G4 (Blade alloy)) |
-| Process Heat Recovery G2 · Induced-draught heat main | (High-Temperature Alloy G2 (Nickel–chromium family) OR High-Temperature Alloy G3 (Nickel superalloy) OR High-Temperature Alloy G4 (Blade alloy)) |
-| Reinforced Tower G3 | (Construction Equipment G2 (Excavator, loader, mixer, dump truck) OR Construction Equipment G3 (Tower crane, hoist, concrete pump) OR Construction Equipment G4 (Heavy lift, automated plant)) |
-| Steel and concrete bridge G2 | (Construction Equipment G2 (Excavator, loader, mixer, dump truck) OR Construction Equipment G3 (Tower crane, hoist, concrete pump) OR Construction Equipment G4 (Heavy lift, automated plant)) |
-| Supercritical Turbine | (High-Temperature Alloy G3 (Nickel superalloy) OR High-Temperature Alloy G4 (Blade alloy)) AND (Construction Equipment G4 (Heavy lift, automated plant)) |
-| Ventilation G3 · Vacuum pump set | (Construction Equipment G2 (Excavator, loader, mixer, dump truck) OR Construction Equipment G3 (Tower crane, hoist, concrete pump) OR Construction Equipment G4 (Heavy lift, automated plant)) |
+| Process Column G3 | (Tool G5 (Machine tool) OR Tool G6 (Precision / CNC)) |
+| Supercritical Turbine | (Construction Equipment G4 (Heavy lift, automated plant)) |

@@ -9,7 +9,12 @@ const ROW: usize = 1001 * 4;
 // One header row followed by a 10 m grid. The southern border follows the
 // mountain mask, including the connected land beyond the old rectangle.
 const ROWS: usize = 2262;
-const SOUTH_END: i32 = (ROWS as i32 - 2) * 5 - 5000;
+// Northwest corner in metres from camp, as in world_extent.gd.
+const CORNER: Tile = (-2280, -17680);
+const WEST: i32 = CORNER.0 / 2;
+const NORTH: i32 = CORNER.1 / 2;
+const EAST_END: i32 = WEST + 5000;
+const SOUTH_END: i32 = (ROWS as i32 - 2) * 5 + NORTH;
 
 // Same byte layout as world_extent.gd. One immutable copy for the lifetime
 // of the extension, regardless of how many maps and snapshots are configured.
@@ -33,8 +38,8 @@ struct Sample {
 
 impl Sample {
     fn at(p: Tile) -> Self {
-        let x = p.0 * 2 + 5001;
-        let z = p.1 * 2 + 10001;
+        let x = p.0 * 2 + 1 - CORNER.0;
+        let z = p.1 * 2 + 1 - CORNER.1;
         Self {
             offset: (z as usize / 10 + 1) * ROW + (x as usize / 10) * 4,
             u: x % 10,
@@ -66,18 +71,18 @@ impl Outside {
     }
 
     fn land(&self, (i, j): Tile) -> bool {
-        if !(-2500..2500).contains(&i)
-            || !(-5000..SOUTH_END).contains(&j)
+        if !(WEST..EAST_END).contains(&i)
+            || !(NORTH..SOUTH_END).contains(&j)
             || self.occupied.contains(&(i, j))
         {
             return false;
         }
         let t = Sample::at((i, j));
         let field = &self.terrain;
-        if j < -4200 {
+        if j < NORTH + 800 {
             let x = t.offset % ROW;
             let shore = (10 - t.u) * short(field, x) + t.u * short(field, x + 4);
-            if (2 * j + 10000) * 320 < shore {
+            if (2 * j - CORNER.1) * 320 < shore {
                 return false;
             }
         }
@@ -95,7 +100,7 @@ impl Outside {
         if let Some(&(cm, _, _)) = self.trails.get(&p) {
             return f64::from(cm) * 0.01;
         }
-        if !(-2500..2500).contains(&p.0) || !(-5000..SOUTH_END).contains(&p.1) {
+        if !(WEST..EAST_END).contains(&p.0) || !(NORTH..SOUTH_END).contains(&p.1) {
             return 0.;
         }
         f64::from(Sample::at(p).blend(|a| short(&self.terrain, a))) / 10000. - 16.
@@ -257,7 +262,7 @@ mod tests {
         }
         assert!(Outside::with_field(&[]).is_none());
         g.outside = Some(Outside::with_field(&data).unwrap());
-        for end in [(-2300, 0), (0, -4740), (2300, 4800)] {
+        for end in [(WEST + 200, 0), (0, NORTH + 260), (EAST_END - 200, SOUTH_END - 1500)] {
             let path = g.long_route((0, 0), end, &[], 0);
             assert_eq!(path.last(), Some(&end));
             assert!(path.windows(2).all(|w| g.walk_edge(w[0], w[1])));
@@ -270,13 +275,13 @@ mod tests {
         assert!(!g.walk_cell((210, 210)));
         assert!(!g.walk_cell((240, 210)));
         assert!(g.walk_cell((270, 210)));
-        assert!(!g.walk_cell((12, -4751)));
-        assert!(g.walk_cell((12, -4750)));
-        assert!(!g.walk_cell((-2501, 0)));
-        assert!(!g.walk_cell((2500, 0)));
-        assert!(g.walk_cell((-1700, 5300)));
-        assert!(g.walk_cell((2499, SOUTH_END - 1)));
+        assert!(!g.walk_cell((12, NORTH + 249)));
+        assert!(g.walk_cell((12, NORTH + 250)));
+        assert!(!g.walk_cell((WEST - 1, 0)));
+        assert!(!g.walk_cell((EAST_END, 0)));
+        assert!(g.walk_cell((-300, SOUTH_END - 1000)));
+        assert!(g.walk_cell((EAST_END - 1, SOUTH_END - 1)));
         assert!(!g.walk_cell((0, SOUTH_END)));
-        assert!(!g.walk_cell((0, -5001)));
+        assert!(!g.walk_cell((0, NORTH - 1)));
     }
 }

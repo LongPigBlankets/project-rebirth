@@ -12,7 +12,7 @@ func check(ok:bool,message:String) -> void:
 	if failures<=6: push_error(message)
 
 func wake(p:Vector2) -> Color:
-	var cell:=(p+Vector2(5000,10000))/32.
+	var cell:=(p-Vector2(Land.CORNER))/32.
 	var address:=table.get_pixelv(Vector2i(cell))
 	var pixel:=Vector2i(address.r8,address.g8)*65+Vector2i(((cell-cell.floor())*64.).round())
 	return atlas.get_pixelv(pixel)
@@ -26,10 +26,10 @@ func _init() -> void:
 			check(Vector2i((p/160.).floor())==key,"Wrong river scenery patch")
 			check(stone.w>0. and absf(Land.ground(p.x,p.y)-stone.y)<.003,"Disconnected river stone")
 			check(Land.bank(p.x,p.y)<-stone.w,"Stone on dry land")
-			check(p.y-Land.shore(p.x)>47. and p.y<9560.,"Stone at sea, dam or lake")
+			check(p.y-Land.shore(p.x)>47. and p.y<Land.CORNER.y+19560.,"Stone at sea, dam or lake")
 			var tile:=Vector2i((p/2.).floor())
 			check(not Land.trails.has(tile),"Stone on mountain road")
-			var q:=(p+Vector2(5000,10000))*.1
+			var q:=(p-Vector2(Land.CORNER))*.1
 			var i:=Vector2i(q.floor())
 			for step in [Vector2i.ZERO,Vector2i.RIGHT,Vector2i.DOWN,Vector2i.ONE]:
 				check(Land.FIELD.get_pixelv(i+step+Vector2i.DOWN).a8>=128,"Stone in a ford")

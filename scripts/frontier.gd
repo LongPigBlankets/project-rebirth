@@ -74,6 +74,9 @@ static var FACTORIES:Dictionary=District.sections(VALLEY_FACTORIES,RUINS)
 static var SALVAGE_SITES:Dictionary=District.salvage_sites(FACTORIES,RUINS)
 const Station=preload("res://scripts/substation.gd")
 var station:=Station.fresh()
+const Restoration=preload("res://scripts/restoration.gd")
+# Parts and equipment held at the repairable sites, by site key.
+var yards:=Restoration.fresh()
 var wrecks:Dictionary={}
 # Sections already taken apart, listed by site ID.
 var dismantled:Dictionary={}
@@ -204,6 +207,8 @@ var office_81_stock:Dictionary={}
 var office_81_surveyed:Array[String]=[]
 var office_82_stock:Dictionary={}
 var office_82_surveyed:Array[String]=[]
+var store_83_stock:Dictionary={}
+var store_83_surveyed:Array[String]=[]
 
 func _init() -> void:
 	for id in FACTORIES:
@@ -211,7 +216,7 @@ func _init() -> void:
 		var site:Dictionary=FACTORIES[id]
 		self[site.inventory]=site.stock.duplicate(true)
 	factory_damage=District.DAMAGE.duplicate()
-	for id in District.Streets.WRECKS.keys()+District.Land.blockades.keys():
+	for id in District.wreck_ids():
 		wrecks[str(id)]={"stock":RUINS[id].stock.duplicate(true),"surveyed":[]}
 	depths.resize(100)
 	depths.fill(0)
@@ -440,6 +445,7 @@ func to_dict() -> Dictionary:
 	var data := {"depths":depths,"hematite_mined":hematite_mined,"focused_plots":focused_plots,"focused_plot":focused_plot,"ruin_recovered":ruin_recovered,"recovered_houses":recovered_houses,"omitted_houses":omitted_houses,"ruin_count":RUINS.size(),"factory_damage":factory_damage,"foundation_bricks":foundation_bricks,"refugees_arrived":refugees_arrived,"carts":carts}
 	data["ruin_overgrowth"]=ruin_overgrowth
 	data["station"]=station
+	data["yards"]=yards
 	data["expeditions"]=expeditions
 	data["wrecks"]=wrecks
 	data["dismantled"]=dismantled
@@ -451,6 +457,7 @@ func to_dict() -> Dictionary:
 func restore(value: Variant) -> void:
 	var d:=DataSchema.dictionary(value)
 	station=Station.restore(d.get("station"))
+	yards=Restoration.restore(d.get("yards"))
 	expeditions={}
 	var trip:=DataSchema.dictionary(DataSchema.dictionary(d.get("expeditions")).get(str(Station.REGION_ID)))
 	if int(trip.get("region",-1))==Station.REGION_ID and trip.has("members") and trip.has("point") and trip.has("arrived"):
@@ -498,7 +505,7 @@ func restore(value: Variant) -> void:
 		var level := DataSchema.number(appearances.get(str(site.id)))
 		if level in [1.0,2.0]: factory_damage[str(site.id)] = int(level)
 	var saved_wrecks:=DataSchema.dictionary(d.get("wrecks"))
-	for id in District.Streets.WRECKS.keys()+District.Land.blockades.keys():
+	for id in District.wreck_ids():
 		var saved_wreck:=DataSchema.dictionary(saved_wrecks.get(str(id))).duplicate()
 		saved_wreck["dismantled"]=d.get("dismantled")
 		Factory.restore(RUINS[id],self,saved_wreck)
@@ -516,7 +523,9 @@ func restore(value: Variant) -> void:
 		if p.size()!=3: p=[0,0,0]
 		var site:=DataSchema.vector2i_value(entry.get("site"))
 		var mode:=DataSchema.string_value(entry.get("mode"),"manual")
-		if mode not in ["site","manual","unload","substation","collect"]: mode="manual"
+		if mode not in ["site","manual","unload","substation","collect","yard"]: mode="manual"
+		var yard:=str(entry.get("yard",""))
+		if mode=="yard" and not Restoration.SITES.has(yard): mode="manual"
 		var cargo: Dictionary={}
 		# Restore by weight, preserving heavy loads allowed under old unit limits.
 		var capacity:=Carts.capacity(entry)
@@ -544,5 +553,5 @@ func restore(value: Variant) -> void:
 			var bounds:=Definitions.map_region()
 			x=clampf(x,bounds.position.x*2+1,bounds.end.x*2-1)
 			z=clampf(z,bounds.position.y*2+1,bounds.end.y*2-1)
-		carts.append({"id":id,"vehicle_kind":vehicle_kind,"broken":entry.get("broken")==true,"driver":int(DataSchema.number(entry.get("driver"),-1)),"position":[x,0,z],"site":[site.x,site.y],"mode":mode,"auto_haul":entry.get("auto_haul")==true,"body_good":str(entry.get("body_good","")),"cargo":cargo,"fuel_metres":clampf(DataSchema.number(entry.get("fuel_metres")),0,1000),"distance_driven":maxf(0,DataSchema.number(entry.get("distance_driven")))})
+		carts.append({"id":id,"vehicle_kind":vehicle_kind,"broken":entry.get("broken")==true,"driver":int(DataSchema.number(entry.get("driver"),-1)),"position":[x,0,z],"site":[site.x,site.y],"mode":mode,"yard":yard,"auto_haul":entry.get("auto_haul")==true,"body_good":str(entry.get("body_good","")),"cargo":cargo,"fuel_metres":clampf(DataSchema.number(entry.get("fuel_metres")),0,1000),"distance_driven":maxf(0,DataSchema.number(entry.get("distance_driven")))})
 	revision+=1

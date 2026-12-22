@@ -38,6 +38,7 @@ static func duration(kind: String) -> float:
 	return maxf(60,DataSchema.number(Definitions.BUILDING_TYPES.get(kind,{}).get("construction_hours"),48)*3600.0)
 
 static func tick(world,b,delta: float) -> bool:
+	if b.stats.has("yard"): return world.Restoration.work(world,b,delta)
 	if not b.under_construction: return false
 	if not b.enabled or b.hp<=0 or b.condition<=0:
 		b.status="Construction paused · site disabled or damaged"; return true

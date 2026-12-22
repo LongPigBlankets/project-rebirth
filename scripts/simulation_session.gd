@@ -159,7 +159,9 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 			if s!=null: ok=_world.command_move(s,DataSchema.vector2i_value(a.get("tile")))
 		"assign":
 			var job:=str(a.get("job","Idle"))
-			if b!=null and job=="Work" and b.worker_capacity()==0 and b.kind not in ["tent","campfire"] and not (b.kind=="storage" and s!=null and s.carried_amount>0):
+			# Sending someone to the flats also gives them a bed there.
+			if s!=null and job in ["Work","Rest"] and _world.Restoration.housing(b) and _world.usable_building(b): _world.Restoration.house(_world,b,[s])
+			if b!=null and job=="Work" and b.worker_capacity()==0 and b.kind!="campfire" and _world.Access.sleep_capacity(b)==0 and not (b.kind=="storage" and s!=null and s.carried_amount>0):
 				message="This building doesn't need workers"
 			elif s!=null:
 				ok=_world.assign(s,job,int(a.get("building",-1)))
@@ -235,6 +237,15 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 			var loaded:=_world.Frontier.Factory.collect(site,_world,load_args,null,cart)
 			if not loaded.ok: return _world.Frontier.Station.result(false,loaded.message)
 			return _world.Frontier.Station.dispatch(_world,cart)
+		"yard_vehicle": return _world.Restoration.dispatch(_world,str(a.get("yard","")),cart)
+		"yard_equipment": return _world.Restoration.load_equipment(_world,str(a.get("yard","")),cart)
+		"yard_delivery": return _world.Restoration.errand(_world,str(a.get("yard","")),s,_world.Restoration.DELIVERY)
+		"yard_search": return _world.Restoration.errand(_world,str(a.get("yard","")),s,_world.Restoration.SEARCH)
+		"restore_module": return _world.Restoration.start(_world,b)
+		"restore_crew": return _world.Restoration.send_crew(_world,b)
+		"house": return _world.Restoration.house(_world,b,[s] if s!=null else [])
+		"house_miners": return _world.Restoration.house(_world,b,_world.Restoration.miners(_world,b) if _world.Restoration.housing(b) else [])
+		"evict": return _world.Restoration.evict(_world,b,int(a.get("settler",-1)))
 		"station_vehicle": return _world.Frontier.Station.dispatch(_world,cart)
 		"station_delivery": return _world.Frontier.Station.send(_world,s,-1)
 		"station_repair": return _world.Frontier.Station.send(_world,s,int(a.get("role",-2)))

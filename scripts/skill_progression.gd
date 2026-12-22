@@ -85,7 +85,7 @@ static func active_domain(world,s) -> String:
 	if s.driving: return "logistics"
 	if s.workplace_id>=0:
 		var building=world.get_building(s.workplace_id)
-		if building!=null and building.under_construction: return "construction"
+		if building!=null and building.under_construction: return "mechanical" if building.stats.has("yard") else "construction"
 		if building!=null: return "mechanical" if building.kind=="rudimentary_ventilation" else recipe_domain(building.current_recipe)
 	if s.job in ["wood","fish","meat","clay","coal","scrap","broken_glass","hematite","berries","mushrooms","vegetables","water"]: return gathering_domain(s.job)
 	return ""

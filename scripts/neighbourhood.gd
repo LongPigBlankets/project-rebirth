@@ -3,6 +3,7 @@ extends RefCounted
 ## tiles. Each parcel gives its valley prototype and north-west corner.
 const Streets=preload("res://scripts/street_plan.gd")
 const Land=preload("res://scripts/world_extent.gd")
+const Outskirts=preload("res://scripts/outskirt_sites.gd")
 const FIRST_FLAT:=25
 const FLATS:=[
 	Vector3i(19,38,27),Vector3i(20,51,26),Vector3i(19,4,94),
@@ -53,6 +54,10 @@ static func vehicle_parts(kind:String,id:int,index:int=0) -> Dictionary:
 		if rng.randf()<PART_CHANCE[good]: parts[good]=TYRES[kind] if good=="tyre" else 1
 	return parts
 
+## Every wreck with a record of its own in Frontier.
+static func wreck_ids() -> Array:
+	return Streets.WRECKS.keys()+Outskirts.WRECKS.keys()+Land.blockades.keys()
+
 static func wreck_site(id:int) -> Dictionary:
 	var spec:Array=Streets.WRECKS[id]
 	var area:=Streets.global_rect(spec[0])
@@ -92,7 +97,7 @@ static func roadblock(site:Dictionary) -> Dictionary:
 
 static func salvage_sites(factories:Dictionary,ruins:Dictionary) -> Dictionary:
 	var sites:=factories.duplicate()
-	for id in Streets.WRECKS.keys()+Land.blockades.keys(): sites[id]=ruins[id]
+	for id in wreck_ids(): sites[id]=ruins[id]
 	sites.make_read_only()
 	return sites
 
@@ -114,6 +119,9 @@ static func lots(valley:Dictionary) -> Dictionary:
 		var spec:Array=OFFICES[id]
 		result[id]={"name":"Ruined "+spec[0],"area":Streets.global_rect(spec[1]),
 			"door":spec[1].size.x/2,"height":spec[2],"model":25+id-80}
+	result.merge(Outskirts.lots())
+	for id in Outskirts.WRECKS:
+		result[id]=Outskirts.wreck(id,vehicle_parts(Outskirts.WRECKS[id][0],id))
 	result.make_read_only()
 	return result
 
@@ -139,6 +147,7 @@ static func sections(valley:Dictionary,ruins:Dictionary) -> Dictionary:
 			"stock":{"west":spec[3],"east":spec[4]},"foundation_good":"brick" if id==80 else "concrete_block",
 			"inventory":"office_%d_stock"%id,"surveys":"office_%d_surveyed"%id,
 			"woodland":Streets.global_rect(Rect2i(85,-25,19,8))}
+	result.merge(Outskirts.sections())
 	result.make_read_only()
 	return result
 

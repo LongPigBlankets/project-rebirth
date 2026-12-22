@@ -3,6 +3,11 @@ import numpy as np
 from scipy.interpolate import PchipInterpolator
 
 SEED = 24062026
+# World origin of the settlement in these survey coordinates. The level inset
+# (504 m to each side of CENTRE) keeps its own detailed terrain. pack.gd
+# subtracts CAMP, and WorldExtent.ORIGIN must hold the same value.
+CAMP = (-2720, 7680)
+CENTRE = (CAMP[0]-36, CAMP[1]+204)
 # Godot RNG edge phases for SEED, along the west and east walls.
 PHASES = [(1.10531533, 3.05930996, 5.04776573), (4.44297409, 1.0876919, 5.01286936)]
 
@@ -98,7 +103,7 @@ PASSES = [(-2010,-3270,430),(-640,-3720,430),(3650,-2880,500),
 # Stable atlas identities and interior route targets, independent of flood-fill order.
 REGIONS = {
     "Coastal plain": (0,-7750),
-    "Settlement valley": (100,100),
+    "Central valley": (100,100),
     "Northwest foothills": (-3880,-740),
     "Western basin": (-3780,4000),
     "Southwest highlands": (-3400,8650),
@@ -120,15 +125,23 @@ PLATEAUS = [
     (-3190,10490,455,335,96), (40,10290,155,140,92),
 ]
 
+# Level yards for the two repairable facilities: centre and half extents.
+# restoration.gd lays its modules out around the same centres.
+YARDS = {"mine": (-3820,8384,44,36), "works": (-2880,9800,46,42)}
+
 
 # Each entry has source and terminal half width, then points in flow order.
 # Endpoints are shared at tributary junctions. The delta splits below the last confluence.
+# The first four spans of the western river pass around the settlement. The
+# source keeps the length of the FORMER_HEAD spans, so every bend and ford
+# further downstream stays where it was surveyed.
+FORMER_HEAD = [(-2790,9480),(-2470,8370),(-1960,7590),(-2220,6740)]
 WEST = [
-    (13,43,[(-2790,9480),(-2470,8370),(-1960,7590),(-2220,6740),(-2850,6420),(-2650,5910),(-2970,5540),
+    (13,43,[(-2729.4456,9013.4449),(-2690,8740),(-1980,8600),(-1790,7640),(-2220,6740),(-2850,6420),(-2650,5910),(-2970,5540),
             (-2660,4300),(-2890,3570),(-3370,3050),(-3180,2030),(-3140,1100),(-3610,300),
             (-3430,-810),(-2850,-1530),(-3120,-2510),(-3250,-3520),(-3040,-4570),
             (-3350,-5400),(-3550,-6050),(-3030,-6310),(-2950,-6950),(-3200,-7550),(-3260,-8780)]),
-    (11,25,[(-4640,8050),(-4170,7570),(-3760,7760),(-3000,6990),(-2220,6740)]),
+    (11,25,[(-4640,8050),(-4270,7500),(-3650,7250),(-3250,7140),(-2900,6960),(-2220,6740)]),
     (10,19,[(-1760,6160),(-2430,5970),(-2970,5540)]),
     (10,21,[(-4450,4450),(-3990,3780),(-3370,3050)]),
     (10,17,[(-4370,-1300),(-4150,-125),(-3610,300)]),
