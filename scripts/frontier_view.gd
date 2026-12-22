@@ -34,8 +34,12 @@ const RUIN_SCENES := [
 	preload("res://assets/buildings/ruins/ruined_municipal_office.glb"),
 	preload("res://assets/buildings/ruins/ruined_headquarters.glb"),
 	preload("res://assets/buildings/ruins/ruined_office_tower.glb"),
+	preload("res://assets/buildings/ruins/ruined_warehouse_5.glb"),
 ]
 const DAMAGE_SCENES := {
+	# Already flat. Further damage leaves only the brick.
+	28:[preload("res://assets/buildings/ruins/ruined_warehouse_5.glb"),
+		preload("res://assets/buildings/ruins/ruined_chemical_store_foundation.glb")],
 	25:[preload("res://assets/buildings/ruins/ruined_municipal_office_damaged.glb"),
 		preload("res://assets/buildings/ruins/ruined_municipal_office_foundation.glb")],
 	26:[preload("res://assets/buildings/ruins/ruined_headquarters_damaged.glb"),
@@ -179,6 +183,9 @@ func _build_ruins() -> void:
 			if site.has("blockade"):
 				wreck_colliders[id]=queues.place(view,site)
 				wreck=wreck_colliders[id].get_parent()
+			elif site.has("roadside"):
+				wreck_colliders[id]=queues.park(view,site)
+				wreck=wreck_colliders[id].get_parent()
 			else:
 				wreck=streets.wreck_nodes[id]
 				wreck_colliders[id]=view._collider(wreck,Vector3(size.x,site.height,size.y),Vector3.UP*site.height*.5,"ruin",id)
@@ -302,7 +309,7 @@ func _update_factory(id: int, site: Dictionary) -> void:
 		var machines := Vector2i.ZERO
 		for good in site.stock[key]:
 			var count := Vector2i(stock[key][good],site.stock[key][good])
-			if good in ["motor","compressor","engine","hydraulic_equipment","transformer"]:
+			if Factory.Inventory.good(good) in ["motor","compressor","engine","hydraulic_equipment","transformer"]:
 				machines+=count
 			else: bulk+=count
 		if machines.y==0: machines=bulk

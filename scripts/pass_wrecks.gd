@@ -98,6 +98,57 @@ func _point(view:WorldView,p:Vector2) -> Vector3:
 	point.y=view.travel_height(point)
 	return point
 
+## One vehicle left beside the road, on whatever slope the road has there.
+func park(view:WorldView,site:Dictionary) -> StaticBody3D:
+	var wreck:=Node3D.new()
+	wreck.name="RoadWreck%d"%site.id
+	add_child(wreck)
+	var mid:Vector2=(Vector2(site.area.position)+Vector2(site.area.size)*.5)*Definitions.TILE_SIZE
+	wreck.position=_point(view,mid)
+	rng.seed=site.id*7919
+	var axis:=Vector2(sin(site.yaw),cos(site.yaw))
+	var reach:=5. if site.wreck=="lorry" else 1.8
+	var pitch:=-atan2(_point(view,mid+axis*reach).y-_point(view,mid-axis*reach).y,2.*reach)
+	var hull:=Node3D.new()
+	hull.basis=Basis(Vector3.UP,site.yaw)*Basis(Vector3.RIGHT,pitch)
+	wreck.add_child(hull)
+	trim=SurfaceTool.new()
+	trim.begin(Mesh.PRIMITIVE_TRIANGLES)
+	origin=Vector3.ZERO
+	if site.wreck=="lorry":
+		_vehicle(hull,"lorry",0.)
+	else:
+		var body:=MultiMesh.new()
+		body.transform_format=MultiMesh.TRANSFORM_3D
+		body.use_custom_data=true
+		body.mesh=_shell(site.wreck,site.burnt)
+		body.instance_count=1
+		body.set_instance_transform(0,Transform3D(Basis(Vector3.BACK,rng.randf_range(.02,.07)),Vector3.ZERO))
+		var paint:Color=PAINT[rng.randi()%PAINT.size()]
+		paint.a=rng.randf()
+		body.set_instance_custom_data(0,paint)
+		var shell:=MultiMeshInstance3D.new()
+		shell.multimesh=body
+		shell.visibility_range_end=1150.
+		hull.add_child(shell)
+		along=Vector3.RIGHT
+		crosswise=Vector3.BACK
+	# Oil, torn panels and weeds around the wheels.
+	for i in 26:
+		var patch:=_at(rng.randf_range(-1.1,1.1),rng.randf_range(-reach,reach),.05)
+		var arm:=along.rotated(Vector3.UP,rng.randf()*TAU)*rng.randf_range(.2,.7)
+		var side:=arm.cross(Vector3.UP)
+		_quad(patch-arm,patch+side,patch+arm,patch-side,Color("282420").darkened(rng.randf()*.32))
+	for j in 30:
+		var size:=rng.randf_range(.03,.26)
+		var u:=rng.randf_range(-1.9,1.9)
+		var v:=rng.randf_range(-reach-1.,reach+1.)
+		_box(u,v,.05,size,size*.56,size*.43,IRON if j%3 else RUST)
+		if j%6==0: _grass(u,v,.03)
+	_finish(trim,furniture,"Debris",hull)
+	var size:=Vector2(site.area.size)*Definitions.TILE_SIZE
+	return view._collider(wreck,Vector3(size.x,site.height,size.y),Vector3.UP*site.height*.5,"ruin",site.id)
+
 func place(view:WorldView,site:Dictionary) -> StaticBody3D:
 	var gate:Dictionary=site.blockade
 	var pile:=Node3D.new()

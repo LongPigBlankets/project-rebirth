@@ -464,9 +464,9 @@ func _get(name:StringName) -> Variant:
 	return value.duplicate() if typeof(value)>=TYPE_PACKED_BYTE_ARRAY else value
 func _set(name:StringName,_value:Variant) -> bool: return _fields.has(name) or _indices.has(name) or _needs.has(name)
 func walking_speed() -> float: return _model().walking_speed()
-func can_carry(good:String) -> bool: return _model().can_carry(good)
+func can_carry(good:String,grade:int=1) -> bool: return _model().can_carry(good,grade)
 func cargo_capacity() -> int: return _model().cargo_capacity()
-func carry_capacity(good:String) -> int: return _model().carry_capacity(good)
+func carry_capacity(good:String,grade:int=1) -> int: return _model().carry_capacity(good,grade)
 func work_hours(now:float) -> float: return _model().work_hours(now)
 func footprint() -> Vector2i: return _model().footprint()
 func bridge_span() -> int: return _model().bridge_span()

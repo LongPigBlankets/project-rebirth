@@ -158,7 +158,7 @@ for _index in range(1, 6):
     PREVIEW[_name] = {"kinds": [], "tests": ["ruined_houses_test"]}
 
 
-for _index in range(1, 5):
+for _index in range(1, 6):
     _name = f"ruined_warehouse_{_index}"
     INSTALLS[_name] = {_name + ext: folder + "/ruins/" + _name + ext
                        for ext, folder in ((".glb", "assets/buildings"), (".blend", "art_source"))}
@@ -222,6 +222,14 @@ for _site in ("machine_shop", "textile_mill", "bottling_plant", "foundry", "asse
     if _site in ("tower", "garden_tower"): _builder = "apartment_towers.py"
     EXAMPLES[_name] = ("chemical_ruins.py" if _site in _chemical_sites else _builder, _name, list(INSTALLS[_name]))
     PREVIEW[_name] = {"kinds": [], "tests": ["ruined_factories_test"]}
+
+
+# The apartment block at the mine, after its repair.
+_name = "restored_apartment"
+INSTALLS[_name] = {_name + ext: folder + "/ruins/" + _name + ext
+                   for ext, folder in ((".glb", "assets/buildings"), (".blend", "art_source"))}
+EXAMPLES[_name] = ("ruined_apartment.py", _name, list(INSTALLS[_name]))
+PREVIEW[_name] = {"kinds": [], "tests": ["restoration_test"]}
 
 
 INSTALLS["substation"] = {

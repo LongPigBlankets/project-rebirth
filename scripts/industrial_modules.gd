@@ -218,7 +218,7 @@ func tick(world) -> void:
 			b.stats.connections=links.get(b.id,{}).duplicate()
 			b.stats.ventilation_airflow=0.0
 			continue # Normal recipe production owns furnace status, progress and skills.
-		if not is_module(b) or b.under_construction: continue
+		if not is_module(b) or b.under_construction or b.stats.has("derelict"): continue
 		if b.current_recipe.begins_with("order_"):
 			b.stats.connections=links.get(b.id,{}).duplicate()
 			b.stats.workers_present=workers(world,b).size()

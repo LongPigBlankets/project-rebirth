@@ -146,7 +146,11 @@ static func try_cook(world,s:SettlerData,reservations:Reservations) -> bool:
 static func rest(world,s:SettlerData,reservations:Reservations,desired:String,preview:Variant=null) -> void:
 	for kind in (["campfire","tent"] if desired=="fire" else ["tent"]):
 		var offsets:=PackedVector3Array()
-		for site in reservations.rest_sites(world,kind):
+		# Residents of the mine apartments wait at their own door.
+		var home:BuildingData=world.Restoration.home(world,s) if kind=="tent" else null
+		var sites:Array=reservations.rest_sites(world,kind) if home==null else \
+			[{"anchor":Definitions.tile_center(home.entrance_tile()),"entries":home.entry_tiles()}]
+		for site in sites:
 			var anchor:Vector3=site.anchor
 			if s.auto_task==desired:
 				if kind=="campfire" and s.position.distance_to(anchor)<5.0:

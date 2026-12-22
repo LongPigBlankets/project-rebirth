@@ -29,13 +29,24 @@ The layout is defined in `scripts/neighbourhood.gd` and `scripts/street_plan.gd`
 
 ## Wreck salvage
 
-Select an abandoned vehicle, choose a settler with Survival and use **Survey wreck**. Once surveyed, eligible goods can be collected by hand. Stale diesel requires a vehicle. Assign a driver, select the vehicle in the wreck inspector and use **Send to wreck**. For pickups and lorries, use **Load next good** and **Unload at Storage** for each good. Motorised carts can use **Load all salvage** for a mixed load.
+Select an abandoned vehicle, choose a settler with Survival and use **Survey wreck**. Once surveyed, [dismantle](frontier-progression.md#dismantling-equipment) the vehicle to free its wiring, electrical components, engine and motor. Without a mechanic these become scrap. Eligible goods can then be collected by hand. Stale diesel requires a vehicle. Assign a driver, select the vehicle in the wreck inspector and use **Send to wreck**. For pickups and lorries, use **Load next good** and **Unload at Storage** for each good. Motorised carts can use **Load all salvage** for a mixed load.
 
 | Vehicle | Wire | Stale diesel | Metal Scrap | Broken glass | Electrical components |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Car | 2 | 1 L | 4 kg | 1 kg | 1 |
 | Pickup | 4 | 3 L | 8 kg | 2 kg | 2 |
 | Lorry | 8 | 10 L | 20 kg | 4 kg | 4 |
+
+Some vehicles also keep larger parts. Chances and quantities are provisional.
+
+| Part | Vehicles that can have it | Chance | Amount |
+| --- | --- | ---: | ---: |
+| Engine | Fuel vehicles | 35% | 1 |
+| Motor | Electric cars | 60% | 1 |
+| Battery | All | 40% | 1 |
+| Tyres | All | 50% | 2, or 4 on a lorry |
+
+About one car in eight is electric and has no diesel. The site fixes each vehicle's contents, so they stay the same in every game and after loading. Engines and motors are too heavy to carry by hand. The mountain pass pileups follow the same rules, except that burned vehicles yield only scrap. The lorry at the substation keeps its original load.
 
 All goods use grade one. Each vehicle stores its own survey and remaining goods. A partial load leaves the wreck in place. The last collection removes it and reopens its tiles. The starting camp's broken pickup retains its original dismantling order.
 

@@ -4,6 +4,7 @@ Run with the review's recipe-source/data.json. Keep authored legacy recipe IDs
 intact for specialised modules, scripted milestones and the review's own imports.
 """
 from production_routes import resolve, compile_bills, metal_stages
+from recipe_revisions import revise, save
 import argparse
 import csv
 import hashlib
@@ -190,7 +191,7 @@ def compile_review(path):
     hosts = {b['id'] for b in buildings if b.get('placeable', True)}
     for recipe in recipes:
         assert recipe['hosts'] and set(recipe['hosts']) <= hosts, recipe['id']
-    return dict(goods=additions, names=names, grades=ladder, recipes=recipes, rules=rules)
+    return revise(dict(goods=additions, names=names, grades=ladder, recipes=recipes, rules=rules))
 
 
 if __name__ == '__main__':
@@ -198,11 +199,5 @@ if __name__ == '__main__':
     parser.add_argument('review', type=Path)
     args = parser.parse_args()
     export = compile_review(args.review)
-    def encode(x):
-        return json.dumps(x, ensure_ascii=False, separators=(',',':'))
-    chunks = []
-    for key, value in export.items():
-        content = '[\n'+',\n'.join(encode(row) for row in value)+'\n]' if isinstance(value,list) else encode(value)
-        chunks.append(encode(key)+':'+content)
-    (CAT/'production.json').write_text('{\n'+',\n'.join(chunks)+'\n}\n')
+    save(export)
     print(len(export['grades']), 'grades,', len(export['recipes']), 'new production and acquisition orders')

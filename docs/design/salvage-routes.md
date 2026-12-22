@@ -2,6 +2,8 @@
 
 **Recommendation** — Guarantee a few specific finds in separate ruins. Start with ordinary industrial components and keep CNC tooling and servo equipment in the hardest sites. Leave the recipes, construction bills and starter stock alone. The quantities below are proposed allocations, not existing stock.
 
+**Partly superseded.** This review predates two recipe changes. Metal pipe no longer needs plastic, and salvaged Hydraulic Equipment G1 can be reworked to G2. The Piping G2 and Hydraulic Equipment G2 finds are now optional. The tables below keep the original counts. See the [current audit](production-dependencies.md) for the remaining loops.
+
 The [current audit](production-dependencies.md) counts a grade as available wherever it could be found. This review reserves each proposed find for one named use, except for the construction kit, which returns after each build. It counts a grade as locally available only after a production route opens. All 32 buildings, the 39 other blocked buildings and all 627 blocked orders then have a route. All eight proposed grades can eventually be produced locally.
 
 ## Suggested finds

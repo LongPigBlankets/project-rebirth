@@ -9,7 +9,7 @@ void sample_reach(vec2 p,out vec4 hydraulic,out vec4 quality) {
 	quality=vec4(0.);
 	if(!reaches_enabled) return;
 	vec2 key=(p+vec2(0.,16.))/32.;
-	vec2 address=floor(key)+vec2(157.,313.);
+	vec2 address=floor(key)+vec2(72.,553.);
 	float page=textureLod(reach_index,(address+.5)/vec2(textureSize(reach_index,0)),0.).r-1.;
 	if(page<0.) return;
 	// Paired RGBA cells: velocity, stage offset, depth / mixing, kg/m³,

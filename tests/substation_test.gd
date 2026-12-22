@@ -100,6 +100,8 @@ func run():
 	hand.good="diesel"
 	check(not session.submit("factory_collect",hand).ok,"Stale diesel needs a vehicle")
 	hand.good="wire"
+	survivor.skills.mechanical=5
+	check(session.submit("factory_dismantle",survey).ok,"Dismantle the lorry")
 	var carried:int=session.submit("factory_collect",hand).amount
 	check(carried>0 and not Station.cleared(st),"Partial salvage keeps the wreck")
 	check(session.save_to(SAVE)==OK and session.load_from(SAVE),"Save partial station wreck")
@@ -281,6 +283,7 @@ func round_trips(kind:String,trips:int):
 	var initial:=w.Frontier.Factory.total(w.frontier.store_34_stock)
 	w.frontier.store_34_surveyed.append("electrical_stores")
 	w.frontier.store_34_surveyed.append("conveyor_hall")
+	w.frontier.dismantled["34"]=["electrical_stores","conveyor_hall"]
 	for trip in trips:
 		var sent:=session.submit("station_salvage",order)
 		check(sent.ok,"Dispatch %d %s"%[trip,sent.message])

@@ -86,7 +86,7 @@ func run() -> void:
 	var clocks:=[]
 	for camera in Capture.VIEWS:
 		if not camera[0] in ["delta_lip","inland"]: continue
-		app.camera_controller.survey(Vector2(camera[1],camera[2]),camera[3],camera[5],camera[4])
+		app.camera_controller.survey(Definitions.Extent.placed(Vector2(camera[1],camera[2])),camera[3],camera[5],camera[4])
 		for i in 8:
 			await process_frame
 			RenderingServer.force_draw(false)

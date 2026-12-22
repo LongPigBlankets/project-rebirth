@@ -4,6 +4,7 @@ extends Node3D
 const ATLAS:Image=preload("res://data/mountain_trails.res")
 const ROADS:Image=preload("res://data/pass_roads.res")
 static var lookup:Image=ROADS.get_meta("lookup")
+const Land=preload("res://scripts/world_extent.gd")
 const SIDE:=641
 const SPAN:=320
 static var sites:Array=ATLAS.get_meta("sites")
@@ -26,7 +27,7 @@ static func field(p:Vector2,i:int) -> Color:
 
 # Sparse 64 m blocks, each with a shared border sample on two sides.
 static func road_field(p:Vector2) -> Color:
-	var q:=p+Vector2(5000,10000)
+	var q:=p-Vector2(Land.CORNER)
 	var block:=Vector2i((q/64.).floor())
 	if block.x<0 or block.y<0 or block.x>=lookup.get_width() or block.y>=lookup.get_height(): return Color.TRANSPARENT
 	var cell:=lookup.get_pixelv(block)
@@ -60,7 +61,7 @@ func build(land:ShaderMaterial) -> void:
 	patch.mesh=mesh
 	patch.material_override=land
 	patch.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	patch.custom_aabb=AABB(Vector3(-5000,-32,-10000),Vector3(10000,650,22600))
+	patch.custom_aabb=AABB(Vector3(Land.CORNER.x,-32,Land.CORNER.y),Vector3(10000,650,22600))
 	add_child(patch)
 	var stone:=ShaderMaterial.new()
 	stone.shader=preload("res://shaders/retaining_wall.gdshader")

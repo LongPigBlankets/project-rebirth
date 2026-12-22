@@ -1,7 +1,9 @@
-"""Five-storey walk-up, 22 x 12 metres, entrance south. tools/asset-build ruined_apartment."""
+"""Five-storey walk-up, 22 x 12 metres, entrance south. tools/asset-build ruined_apartment.
+The same structure without its breach, vines or broken glass is restored_apartment."""
 from math import cos, sin, pi
 from pathlib import Path
 from random import Random
+from shutil import copy
 import sys
 
 HERE = Path(__file__).resolve().parent
@@ -17,6 +19,7 @@ SLAB, TRIM, FRAME = '988C7C', 'BFB199', 'DDD4BE'
 IRON, RUST, DARK, GREEN = '48453E', '894A2D', '292522', '607655'
 TEAL, WOOD, FELT = '61928D', 'wood_976B47', '554F47'
 BASE, FRONT, BACK, EDGE = .88, -3.83, 5.43, 10.27
+REPAIRED = False
 DUST = ('BDAB93','A15B3E','817767','6D5A48','B7805D',SLAB)
 
 
@@ -92,6 +95,13 @@ def opening(m,x,y,z,w,h,seed,door=False):
     for dh in (.056,h*.71,h+.053):
         m.box(x,y-.11,z+dh,w,.08,.057,FRAME)
     if door: m.box(x-w*.25,y-.09,z+.07,w*.443,.06,.56,SLAB)
+    if REPAIRED:
+        for sign in (-1,1):
+            a,b=sorted((x+sign*.046,x+sign*(w/2-.036)))
+            for lo,hi in ((.63 if door and sign<0 else .098,h*.69),(h*.734,h*1.01)):
+                m.poly([(a,y-.1,z+lo),(b,y-.1,z+lo),(b,y-.1,z+hi),(a,y-.1,z+hi)],
+                       ('56605F','6D898B')[(seed+sign)%2])
+        return
     # Tilt some broken frames out over the street. The back elevation
     # has less clearance against the edge of the lot.
     if m.near and seed%9==2 and not door and y<0:
@@ -161,7 +171,7 @@ def balcony(m,x,z,index,torn=False):
 
 def spall(m,x,y,z,w,h,seed):
     """Local losses of plaster and branching cracks, facing the street."""
-    if m.far: return
+    if m.far or REPAIRED: return
     rng=Random(seed)
     for i in range(9 if m.near else 4):
         dx=rng.uniform(-.4,.4)*w
@@ -184,7 +194,7 @@ def frontage(m,k,heavy):
         opening(m,0,FRONT-.188,z+.19,1.55,2.36,k)
     for side in [-1,1]:
         if side>0 and heavy: continue
-        edge=4.54 if side>0 and k>=3 else EDGE
+        edge=4.54 if side>0 and k>=3 and not REPAIRED else EDGE
         m.box(side*(1.64+edge)/2,FRONT,z,edge-1.64,.32,2.81,WALL)
         spall(m,side*(edge-.48),-4.005,z+.62,.81,1.21,47*k+side)
         if (side+k)%3 and edge>5:
@@ -194,7 +204,7 @@ def frontage(m,k,heavy):
             door=i==1 and k>0
             opening(m,u*side,FRONT-.187,z+(.04 if door else .78),
                     1.94 if i==1 else 1.54,2.31 if door else 1.54,57*k+14*side+i,door)
-            if door: balcony(m,u*side,z,k,(side==1 and k==2) or (heavy and k==4))
+            if door: balcony(m,u*side,z,k,not REPAIRED and ((side==1 and k==2) or (heavy and k==4)))
         if not m.far:
             # Streaks under fractured concrete and failed lintels.
             rng=Random(177*k+side)
@@ -223,7 +233,7 @@ def walls(m,k,heavy):
         turn(m,start,x,BACK,pi)
     for s in [-1,1]:
         if heavy and s==1: continue
-        front=1.43 if s==1 and k>=3 else FRONT+.16
+        front=1.43 if s==1 and k>=3 and not REPAIRED else FRONT+.16
         length=BACK-.16-front
         x=s*(EDGE-.16)
         m.box(x,front+length/2,z,.32,length,2.81,WALL)
@@ -235,7 +245,7 @@ def walls(m,k,heavy):
                 turn(m,start,x,-1.47,s*pi/2)
             m.box(x+s*.226,4.92,z,.107,.119,3.0,IRON)
             m.box(x+s*.226,4.92,z+.52,.16,.175,.09,RUST)
-    if heavy or k>=3:
+    if (heavy or k>=3) and not REPAIRED:
         # Domestic partitions close the back of the exposed rooms.
         start=-1.64 if heavy else 4.42
         if heavy and k==4:
@@ -262,7 +272,7 @@ def floorplate(m,k,heavy):
         corner=[EDGE,1.64,1.38,-1.5,-1.69,-2.29][k]
     else:
         end=EDGE+.026
-        corner=[end,end,end,9.84,6.44,4.29][k]
+        corner=end if REPAIRED else [end,end,end,9.84,6.44,4.29][k]
     plan=[(a,y)]
     if corner==end:
         plan.append((end,y))
@@ -735,7 +745,7 @@ def build(root,out,level):
             for x in [-5.31,5.34]:
                 m.box(x,-4.898,0,7.81,1.76,F,'756C5A')
             entry(m,heavy)
-            ivy(m,-9.81,-4.09,1.82)
+            if not REPAIRED: ivy(m,-9.81,-4.09,1.82)
             for k in range(6): floorplate(m,k,heavy)
     if level==2:
         add('Footings',foundation)
@@ -747,20 +757,27 @@ def build(root,out,level):
         for k in range(5):
             add('Front%d'%k,frontage,k,heavy)
             add('Walls%d'%k,walls,k,heavy)
-        add('Breach',collapse,heavy)
-        add('Rooms',torn_rooms,heavy)
+        if not REPAIRED:
+            add('Breach',collapse,heavy)
+            add('Rooms',torn_rooms,heavy)
         if heavy: add('Stairs',stairwell)
         mounds=[(8.69,-4.04,1.81,1.64)]
         if heavy: mounds += [(5.68,-1.38,3.05,4.15),(8.32,.68,2.24,2.44),(3.39,-3.1,1.53,2.71)]
-        for i in range(3):
+        if REPAIRED: mounds=[]
+        for i in range(0 if REPAIRED else 3):
             for j in range(5): add('Bay%d%s%d'%(i,'A' if j<3 else 'B',j%3+1),household,i,j,heavy)
     for i,point in enumerate(mounds): add('Heap%d'%i,debris,*point,73+i)
-    name='ruined_apartment'+('','_damaged','_foundation')[level]
-    export(root,out,name,'Apartment','Shell',shell,(11,6,19.5),growth=vegetation(level),wood=True,lamps=False,
+    name='restored_apartment' if REPAIRED else 'ruined_apartment'+('','_damaged','_foundation')[level]
+    export(root,out,name,'Apartment','Shell',shell,(11,6,19.5),growth=() if REPAIRED else vegetation(level),wood=True,lamps=False,
            tint_all=True,parts=parts,surfaces=ApartmentFinish(shell,parts))
 
 
 if __name__=='__main__':
     root,out=[Path(sys.argv[sys.argv.index(k)+1]) for k in ('--project','--output')]
-    weather_walkup(out)
-    for level in range(3): build(root,out,level)
+    if 'restored' in sys.argv[sys.argv.index('--kind')+1]:
+        REPAIRED=True
+        for file in (root/'assets/buildings/ruins').glob('walkup_*.png'): copy(file,out/file.name)
+        build(root,out,0)
+    else:
+        weather_walkup(out)
+        for level in range(3): build(root,out,level)

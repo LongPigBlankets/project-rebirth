@@ -23,7 +23,7 @@ uniform sampler2D road_table : filter_nearest, repeat_disable;
 uniform sampler2D road_atlas : filter_linear, repeat_disable;
 
 vec4 road_at(vec2 p, out float lanes) {
-	vec2 cell=(p+vec2(5000.,10000.))/64.;
+	vec2 cell=(p-FIELD)/64.;
 	vec4 addr=textureLod(road_table,(floor(cell)+.5)/vec2(textureSize(road_table,0)),0.);
 	lanes=round(addr.b*255.);
 	if(addr.a==0.) return vec4(0.);
@@ -222,7 +222,27 @@ void fragment() {
 	vec4 road=road_at(p,lanes);
 	float offset_m=abs(road.b*25.5-12.8);
 	float aa=clamp(length(fwidth(p))*.46,.03,1.);
-	if(lanes>0. && road.a>.02) {
+	if(lanes==3.) {
+		// Works roads and yards. The blue channel holds the wear itself:
+		// tarmac above .55, trodden earth and broken stone below, zero for turf.
+		if(road.a>.02 && road.b>.0) {
+			float gravel=texture(granite,p/1.8).g;
+			float mottle=.53+.68*grit.r+.9*gravel+.35*patch;
+			float wear=road.b+.13*(patch-.5)+.16*(gravel-.24);
+			vec3 earth=mix(vec3(.25,.165,.095),vec3(.21,.185,.15),smoothstep(.35,.7,macro))*mottle;
+			earth*=.80+.42*road.b;
+			vec3 asphalt=vec3(.074,.076,.075)*mottle*(.86+.3*macro);
+			// Old seams and frost cracks, filled with dust and moss.
+			vec2 seam=abs(fract(p/vec2(7.3,8.9)+.24*vec2(noise(p*.23),noise(p*.19+7.)))-.5);
+			float crack=1.-smoothstep(.0,.011+aa*.05,min(seam.x,seam.y));
+			crack=max(.55*crack,smoothstep(.70,.86,.62*noise(p*.41+vec2(3.1*macro))+.38*noise(p*1.7)+.5*(gravel-.24)));
+			asphalt=mix(asphalt,earth*vec3(.72,.86,.62),.62*crack*(1.-smoothstep(.1,.5,aa)));
+			vec3 worn=mix(earth,asphalt,smoothstep(.545,.60+aa*.1,road.b+.07*(gravel-.24)+.05*(patch-.5)));
+			float cover_mix=smoothstep(.09,.34,wear)*smoothstep(.0,.06,road.b)*road.a;
+			land=mix(land,worn,cover_mix);
+			NORMAL=normalize(mix(NORMAL,mat3(VIEW_MATRIX)*n,cover_mix));
+		}
+	} else if(lanes>0. && road.a>.02) {
 		float gravel=texture(granite,p/1.8).g;
 		float texture_mix=.53+.68*grit.r+.9*gravel+.35*patch;
 		vec3 dirt=vec3(.25,.155,.081)*texture_mix;

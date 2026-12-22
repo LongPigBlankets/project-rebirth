@@ -674,6 +674,18 @@ Existing pickup deployments use `pickup_truck` and lorries use `truck`. When an 
 save contains a Truck G2, it becomes a G1 pickup. All other old Truck grades count
 as G1 lorries. Neither change alters a deployed vehicle's load capacity.
 
+### Reworking salvaged machines
+
+Five machines reuse their salvaged G1 rung to reach G2 with fewer materials than a new build. The savings apply only to this step. Quantities are placeholders.
+
+| Machine | Replace | Reuse |
+|---|---|---|
+| Motor | Wire G2+, Lubricant | Core, shaft and housing |
+| Engine | Moving Parts, Fastener, Lubricant | Block and pipework |
+| Compressor | Moving Parts G2+, Fastener, Lubricant | Pressure vessel and frame |
+| Hydraulic Equipment | Moving Parts G2+, Insulator G2+, Lubricant | Cylinders and pipework |
+| Transformer | Wire G2+, Insulator G2+ | Core and tank |
+
 ### Vehicle recovery
 
 A broken vehicle stays at its discovery site. It cannot carry people or goods. Send workers with Moving Parts and Tools G2+ to repair it in place, or dismantle it there for Metal Scrap. Both actions claim the same wreck. Repair restores the existing asset and scrapping removes it permanently. Workshops cannot repair vehicles. This restriction also covers damaged pickups, lorries and other passenger vehicles regardless of their grade. Drones cannot carry passengers and use the Workshop rules below.
@@ -792,7 +804,7 @@ G1 Stainless steel · G2 Nichrome · G3 Inconel · G4 Single-crystal blade alloy
 | **Frame** | Beams, angle, rail, chassis, structural sections, brackets | Steel, Lightweight | Rolling mill, Press, Joining |
 | **Sheet** | Plate, sheet, foil, stamped panels, cladding | Steel, Lightweight, Conductive | Rolling mill, Press |
 | **Vessel** | Tanks, drums, housings, pump bodies, engine blocks, pressure shells | Iron, Steel, High-Temp | Casting mould, Press, Joining |
-| **Piping** | Pipe, tube, ducting, manifolds, heat exchanger tube | Clay or Lead · Steel *or* Thermoplastic G2+ · Copper G3+ · High-Temp G2+ | Drawing & Extrusion, Rolling mill |
+| **Piping** | Pipe, tube, ducting, manifolds, heat exchanger tube | Clay · Steel with ceramic lining *or* Lead · Copper G3+ · High-Temp G2+ | Drawing & Extrusion, Rolling mill |
 | **Wire** | Wire, cable core, rod, springs, mesh, filament | Conductive Alloy, Flexible | Drawing & Extrusion, Process chamber (anneal, varnish) |
 | **Tool** | Cutting tools, dies, moulds, jigs, hand tools, drill bits | Durable Alloy G2, Engineering Steel | Machine Tool, Press, Burner (heat treat) |
 | **Moving Parts** | Gears, bearings, shafts, valves, cams, blades, impellers, pistons, linkages | Steel, Durable, High-Temp, Flexible | Machine Tool, Casting mould, Press, Additive |
@@ -831,10 +843,10 @@ G1 Stainless steel · G2 Nichrome · G3 Inconel · G4 Single-crystal blade alloy
 *Three properties are in play at the top of this ladder and they pull different ways. **Durable** resists wear and abrasion (slurry vessels, reactor liners). **High-Temp** resists heat and corrosion (pressure shells, chemical service). **Conductive** moves heat through the wall (jackets, coils, heat exchanger bodies, condenser shells) — which is the opposite of what an insulated pressure vessel wants. A recipe should name which it needs rather than accepting any G5 vessel.*
 
 **Piping** — the only pipe good; each grade has its own materials
-- G1 Clay or Lead — gravity drainage, no pressure
-- G2 Steel **or** Thermoplastic G2+ — welded or seamless steel, HDPE/PP pressure pipe; water, gas and bulk runs
+- G1 Clay — gravity drainage, no pressure
+- G2 Steel with a Ceramics G1 lining, **or** Lead — water, gas and bulk runs. Never use lead for drinking water. Metal pipe needs no plastic. HDPE/PP pressure pipe is a possible later route
 - G3 Copper G3+ — drawn and thin-wall seamless tube; plumbing, heat exchanger tube, refrigeration
-- G4 High-Temperature Alloy G2+ — high pressure, chemical service, furnace and turbine piping
+- G4 High-Temperature Alloy G2+ with a Ceramics G2 (Porcelain) lining — high pressure, chemical service, furnace and turbine piping
 
 **Wire**
 - G1 Iron — fencing, mesh, chain, springs, and as a poor conductor (telegraph). *Textile braiding is the insulation, not the wire*

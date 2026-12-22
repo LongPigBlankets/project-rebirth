@@ -25,7 +25,7 @@ const Factory=preload("res://scripts/factory_salvage.gd")
 
 static func fresh() -> Dictionary:
 	return {"lieutenant":-1,"x":HOME_X,"large":true,"delivered":{},"seconds":0.0,"repair_started":false,"modifiers":{},
-		"lorry":{"stock":{"vehicle":SALVAGE.duplicate()},"surveyed":[]}}
+		"lorry":{"stock":{"vehicle":SALVAGE.duplicate()},"surveyed":[],"dismantled":[]}}
 
 static func region_label(id:int) -> String:
 	return "Region %d · %s"%[id,REGIONS[id]]
@@ -130,9 +130,10 @@ static func restore(data:Variant) -> Dictionary:
 	var contents:=DataSchema.dictionary(DataSchema.dictionary(lorry.get("stock")).get("vehicle"))
 	# Older saves with repairs already underway have already passed this step.
 	var legacy_clear:=not saved.has("lorry") and ready(st) and DataSchema.number(saved.get("seconds"))>0
-	for good in SALVAGE:
-		var limit:int=SALVAGE[good]
-		st.lorry.stock.vehicle[good]=0 if legacy_clear else clampi(int(DataSchema.number(contents.get(good),limit)),0,limit)
+	if "vehicle" in DataSchema.array(lorry.get("dismantled")): st.lorry.dismantled.append("vehicle")
+	st.lorry.stock.vehicle=Factory.restore_section(SALVAGE,contents,not st.lorry.dismantled.is_empty())
+	if legacy_clear:
+		for good in st.lorry.stock.vehicle: st.lorry.stock.vehicle[good]=0
 	if "vehicle" in DataSchema.array(lorry.get("surveyed")) or Factory.total(st.lorry.stock)==0:
 		st.lorry.surveyed.append("vehicle")
 	# Rebuild the empty modifier from verified progress, including old saves

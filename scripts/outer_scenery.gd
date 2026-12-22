@@ -105,7 +105,7 @@ func _gradient(p:Vector2) -> Vector2:
 
 func placements(key:Vector2i) -> Array:
 	var base:=Vector2(key)*SIZE
-	if base.x < -5160. or base.x>=5000. or base.y < -10160. or base.y>=12600.: return []
+	if not Rect2(Vector2(Land.CORNER)-Vector2(160.,160.),Vector2(10160.,22760.)).has_point(base): return []
 	var rng:=RandomNumberGenerator.new()
 	rng.seed=hash(Vector3i(key.x,Land.SEED,key.y))
 	var batches:=[]

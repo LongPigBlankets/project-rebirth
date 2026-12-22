@@ -4,7 +4,8 @@ static func sleep_capacity(b) -> int:
 	return maxi(0,int(DataSchema.number(Definitions.BUILDING_TYPES.get(b.kind,{}).get("sleep_capacity"))))
 
 static func beds_used(world,b,exclude_id: int=-1) -> int:
-	if world._lookup.assigning:
+	# The interface asks too, with a snapshot that keeps no lookup.
+	if world is WorldState and world._lookup.assigning:
 		world._lookup.index_beds(world)
 		var own:=0
 		if exclude_id>=0:
@@ -17,6 +18,8 @@ static func beds_used(world,b,exclude_id: int=-1) -> int:
 	return total
 
 static func bed_available(world,b,s) -> bool:
+	# Flats have named residents. Tents take whoever comes first.
+	if world.Restoration.housing(b) and s.id not in world.Restoration.residents(world,b): return false
 	return world.usable_building(b) and beds_used(world,b,s.id)<sleep_capacity(b)
 
 static func bed_entry(world,s,b) -> Vector2i:

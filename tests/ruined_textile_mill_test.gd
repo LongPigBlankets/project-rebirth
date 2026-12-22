@@ -63,6 +63,7 @@ func test_round_trips(kind: String) -> void:
 	w.Carts.tick(w)
 	var args:={"cart":int(cart.id),"section":"stores","all":true}
 	w.frontier.mill_surveyed.assign(Mill.STOCK.keys())
+	w.frontier.dismantled[str(Mill.ID)]=Mill.STOCK.keys()
 	expect(not Factory.collect(Mill.SITE,w,args,null,cart).ok,"No remote loading")
 	expect(w.Carts.order(w,cart,Factory.dock(Mill.SITE,cart),true),"Route to mill")
 	var manifest:=preload("res://tests/salvage_manifest.gd").new(Mill.STOCK,kind)
@@ -125,6 +126,7 @@ func run() -> void:
 	for kind in ["pickup","cart","lorry"]:
 		var dock:=Factory.dock(Mill.SITE,{"vehicle_kind":kind})
 		expect(w.walkable(dock) and not w.frontier.placement_error(w,"tent",dock,0,-1).is_empty(),"Keep bay clear")
+	survivor.skills.mechanical=5
 	await capture("intact")
 	for i in Mill.STOCK.size():
 		var section: String=Mill.STOCK.keys()[i]
@@ -140,6 +142,11 @@ func run() -> void:
 		expect(section in w.frontier.mill_surveyed,"Survey "+section)
 		publish()
 		panel.refresh()
+		if section!="stores":
+			expect(panel.dismantle.visible and not panel.dismantle.disabled,"Ready to dismantle "+section)
+			panel.dismantle.pressed.emit()
+			expect(section in Factory.dismantled(Mill.SITE,w.frontier) and not panel.dismantle.visible,"Dismantled "+section)
+		else: expect(not panel.dismantle.visible,"Loose goods need no dismantling")
 		if section=="drives":
 			var heavy: Dictionary=app._command("factory_collect",{"ruin":Mill.ID,"settler":survivor.id,"section":section,"good":"motor"})
 			expect(not heavy.ok and w.frontier.mill_stock.drives.motor==32,"Vehicle required for motor")
