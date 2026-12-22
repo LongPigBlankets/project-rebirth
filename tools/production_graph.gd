@@ -1,6 +1,7 @@
 extends SceneTree
 ## Export the reconciled runtime catalogue for the dependency audit.
 const Frontier=preload("res://scripts/frontier.gd")
+const Factory=preload("res://scripts/factory_salvage.gd")
 const Construction=preload("res://scripts/construction.gd")
 const Catalog=preload("res://scripts/data/catalog.gd")
 
@@ -26,7 +27,7 @@ func _init() -> void:
 		var name:=str(site.title," #",site.id)
 		for section in site.stock.values():
 			for good in section:
-				var key:String=good+"@1"
+				var key:String="%s@%d"%[Factory.Inventory.good(good),Factory.Inventory.grade(good)]
 				if not salvage.has(key): salvage[key]={}
 				salvage[key][name]=salvage[key].get(name,0)+section[good]
 	var start:Array=Catalog.document("starting_supplies").keys()

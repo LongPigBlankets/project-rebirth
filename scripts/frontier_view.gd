@@ -302,7 +302,7 @@ func _update_factory(id: int, site: Dictionary) -> void:
 		var machines := Vector2i.ZERO
 		for good in site.stock[key]:
 			var count := Vector2i(stock[key][good],site.stock[key][good])
-			if good in ["motor","compressor","engine","hydraulic_equipment","transformer"]:
+			if Factory.Inventory.good(good) in ["motor","compressor","engine","hydraulic_equipment","transformer"]:
 				machines+=count
 			else: bulk+=count
 		if machines.y==0: machines=bulk

@@ -73,6 +73,20 @@ Recover its hardware at the first shutter inside the yard.
 | Freight warehouse | 26 × 22 m, L-shaped | 102, 41 | 16 fasteners, 6 piping, 4 steel parts |
 | Distribution centre | 32 × 22 m | 117, 75 | 8 cleaning products, 10 toiletries, 6 bandages |
 
+### Dismantling equipment
+
+Survey a section, then send any settler there and press **Dismantle equipment**. Pipes, vessels, moving parts, motors, engines, compressors, hydraulics, transformers, wiring, electrical components, circuit boards and computers stay locked until someone does this. Fuel, chemicals, metals, tools, batteries, tyres and packed goods need no dismantling.
+
+The best mechanic within 10 m decides how much survives. Intact parts keep their grade. The rest of the weight becomes scrap, which depends on the item.
+
+| Mechanics | L0 | L1 | L2 | L3 | L4 | L5 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Intact | 0% | 20% | 40% | 65% | 85% | 100% |
+
+Each section can be dismantled once. The inspector shows what your best mechanic would save and what the people already there would save, so you can wait for someone better. Anyone can carry the results. The rates and scrap shares in [`dismantling.gd`](../scripts/dismantling.gd) are provisional.
+
+The same rule covers wrecked vehicles, the substation lorry and apartment services. It does not cover the small ruins whose goods appear outside after recovery. Trip counts below assume an L5 mechanic.
+
 ### Factory vegetation
 
 The machine shop, textile mill, bottling plant, foundry and assembly works
@@ -141,13 +155,13 @@ Use **Fill from surveyed sections** to collect one good across all surveyed sect
 | Section | Survey tile | Contents |
 | --- | --- | --- |
 | Tank enclosure | 97, −17 | 8,000 L stale diesel |
-| Process towers | 97, −28 | 2,000 L kerosene and 1,000 piping |
+| Process towers | 97, −28 | 2,000 L kerosene, 1,000 piping (700 G2, 200 G3, 100 G4) and 118 vessels (80 G2, 30 G3, 8 G4) |
 | Blending hall | 102, −33 | 2,500 L solvent |
-| Maintenance bay | 97, −34 | 1,500 L lubricant, 950 moving parts, 40 motors and 10 compressors |
-| Electrical room | 102, −23 | 1,500 wire and 500 electrical components |
+| Maintenance bay | 97, −34 | 1,500 L lubricant, 950 moving parts (750 G2, 200 G3), 40 motors (30 G2, 10 G3) and 10 compressors (8 G2, 2 G3) |
+| Electrical room | 102, −23 | 1,500 wire and 500 electrical components (150 G2) |
 | Dispatch dock | 102, −18 | 800 kg alkali, 900 kg industrial salt and 300 kg pigment |
 
-Hauling all 20,000 units takes 348 pickup trips or 25 lorry trips. Stale diesel goes into
+Hauling all 20,118 units takes 350 pickup trips or 26 lorry trips. Stale diesel goes into
 Storage as grade 1 diesel. Vehicles still consume Fuels. The normal and
 heavily damaged ruins share their remaining stock. The shelled foundation
 yields only bricks, up to 36 per section. Emptying the last section clears

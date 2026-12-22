@@ -29,7 +29,7 @@ The layout is defined in `scripts/neighbourhood.gd` and `scripts/street_plan.gd`
 
 ## Wreck salvage
 
-Select an abandoned vehicle, choose a settler with Survival and use **Survey wreck**. Once surveyed, eligible goods can be collected by hand. Stale diesel requires a vehicle. Assign a driver, select the vehicle in the wreck inspector and use **Send to wreck**. For pickups and lorries, use **Load next good** and **Unload at Storage** for each good. Motorised carts can use **Load all salvage** for a mixed load.
+Select an abandoned vehicle, choose a settler with Survival and use **Survey wreck**. Once surveyed, [dismantle](frontier-progression.md#dismantling-equipment) the vehicle to free its wiring, electrical components, engine and motor. Without a mechanic these become scrap. Eligible goods can then be collected by hand. Stale diesel requires a vehicle. Assign a driver, select the vehicle in the wreck inspector and use **Send to wreck**. For pickups and lorries, use **Load next good** and **Unload at Storage** for each good. Motorised carts can use **Load all salvage** for a mixed load.
 
 | Vehicle | Wire | Stale diesel | Metal Scrap | Broken glass | Electrical components |
 | --- | ---: | ---: | ---: | ---: | ---: |

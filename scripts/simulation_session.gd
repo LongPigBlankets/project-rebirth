@@ -256,6 +256,11 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 			if not site.is_empty():
 				return _world.Frontier.Factory.collect(site,_world,a,s,cart)
 			message="Unknown salvage site."
+		"factory_dismantle":
+			var target:=_world.Frontier.salvage_site(int(a.get("ruin",-1)),_world.frontier.station)
+			if not target.is_empty():
+				return _world.Frontier.Factory.dismantle(target,_world,str(a.get("section","")),s)
+			message="Unknown salvage site."
 		"recover_ruin":
 			if s!=null: ok=_world.frontier.recover_ruin(_world,s,int(a.get("ruin",0)),str(a.get("section","")))
 		"cart_salvage":

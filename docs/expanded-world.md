@@ -97,7 +97,7 @@ At the start, wrecks block the four-lane roads through 13 low saddles and all 11
 Each road closure contains 30–50 vehicles, including angled cars on both verges. Seed 24062026 places 1,096 vehicles across the 24 sites. The game reuses the car, pickup and flatbed models. The main crash blocks the centre, and the queues follow the road grade and bends. Broken concrete barriers, exposed rebar and boulders fill gaps along the edges. Cars can straddle the asphalt and verge. Each boulder stays off the pavement, with clearance for its rotation and the maximum displacement applied by the rock shader. The vehicles are scenery with a shared inventory per site. Damaged vehicles contribute ordinary salvage for their type and [sometimes an engine, motor, battery or tyres](neighbourhood.md#wreck-salvage), while burned shells yield scrap only.
 
 1. Press **P** to find a crossing. Select the pileup and send a settler with at least one point in Survival to **Survey wreck**.
-2. Collect the salvage by hand or send a staffed vehicle. Stale diesel, engines and motors need a vehicle. Each side has a work position and a separate loading point, and both sides draw from the same stock.
+2. [Dismantle](frontier-progression.md#dismantling-equipment) the vehicles with your best mechanic, then collect the salvage by hand or send a staffed vehicle. Stale diesel, engines and motors need a vehicle. Each side has a work position and a separate loading point, and both sides draw from the same stock.
 3. Take the final load to clear the road. The game saves the survey, remaining goods and cleared state separately for each crossing. Clearing one route leaves the others unchanged.
 
 #### Traffic and terrain

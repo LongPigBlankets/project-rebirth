@@ -75,6 +75,8 @@ static var SALVAGE_SITES:Dictionary=District.salvage_sites(FACTORIES,RUINS)
 const Station=preload("res://scripts/substation.gd")
 var station:=Station.fresh()
 var wrecks:Dictionary={}
+# Sections already taken apart, listed by site ID.
+var dismantled:Dictionary={}
 
 static func salvage_site(id:int,st:Dictionary) -> Dictionary:
 	if id==Station.LORRY_ID: return Station.lorry_site(st)
@@ -440,6 +442,7 @@ func to_dict() -> Dictionary:
 	data["station"]=station
 	data["expeditions"]=expeditions
 	data["wrecks"]=wrecks
+	data["dismantled"]=dismantled
 	for site in FACTORIES.values():
 		data[site.inventory]=self[site.inventory]
 		data[site.surveys]=self[site.surveys]
@@ -488,6 +491,7 @@ func restore(value: Variant) -> void:
 		if supports_overgrowth(id) and vegetation.get(key) is bool:
 			ruin_overgrowth[key]=vegetation[key]
 	foundation_bricks.clear()
+	dismantled.clear()
 	var appearances := DataSchema.dictionary(d.get("factory_damage"))
 	for site in FACTORIES.values():
 		Factory.restore(site,self,d)
@@ -495,7 +499,9 @@ func restore(value: Variant) -> void:
 		if level in [1.0,2.0]: factory_damage[str(site.id)] = int(level)
 	var saved_wrecks:=DataSchema.dictionary(d.get("wrecks"))
 	for id in District.Streets.WRECKS.keys()+District.Land.blockades.keys():
-		Factory.restore(RUINS[id],self,DataSchema.dictionary(saved_wrecks.get(str(id))))
+		var saved_wreck:=DataSchema.dictionary(saved_wrecks.get(str(id))).duplicate()
+		saved_wreck["dismantled"]=d.get("dismantled")
+		Factory.restore(RUINS[id],self,saved_wreck)
 	refugees_arrived=d.get("refugees_arrived")==true
 	carts.clear()
 	for entry in DataSchema.array(d.get("carts")):

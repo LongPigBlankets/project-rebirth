@@ -111,7 +111,9 @@ func salvage(session:SimulationSession,id:int,side:int) -> void:
 	w.Movement.advance(w,5.)
 	w.frontier.tick(w)
 	check(Factory.surveys(site,w.frontier)==["vehicle"],label+"survey")
-	var stock:=Factory.total(site.stock)
+	worker.skills.mechanical=2
+	check(session.submit("factory_dismantle",{"settler":worker.id,"ruin":id,"section":"vehicle"}).ok,label+"dismantle")
+	var stock:=Factory.total(Factory.available(site,w.frontier))
 	for i in 64:
 		cart.cargo.clear()
 		var result:=session.submit("factory_collect",args)

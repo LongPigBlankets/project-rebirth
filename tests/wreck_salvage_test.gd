@@ -54,6 +54,9 @@ func run() -> void:
 	var hand:={"settler":survivor.id,"ruin":64,"section":"vehicle","good":"diesel"}
 	check(not session.submit("factory_collect",hand).ok,"Diesel requires vehicle")
 	hand.good="wire"
+	check(not session.submit("factory_collect",hand).ok,"Dismantle the vehicle first")
+	survivor.skills.mechanical=5
+	check(session.submit("factory_dismantle",{"settler":survivor.id,"ruin":64,"section":"vehicle"}).ok,"Dismantle the lorry")
 	var taken:int=session.submit("factory_collect",hand).amount
 	check(taken>0 and survivor.carried_good=="wire","Recover wire by hand")
 	check(Factory.total(Factory.available(lorry,w.frontier))==full-taken,"Hand load deducted")
@@ -119,6 +122,8 @@ func run() -> void:
 		check(w.frontier.recover_ruin(w,person,id),"Accepted survey %d"%id)
 		person.path.clear()
 		w.frontier.tick(w)
+		person.skills.mechanical=5
+		check(Factory.dismantle(site,w,"vehicle",person).ok,"Dismantle %d"%id)
 		var pickup:=w.Carts.get_cart(w,int(cart.id))
 		pickup.cargo.clear()
 		check(not Factory.collect(site,w,load_args,null,pickup).ok,"Cannot load remotely")

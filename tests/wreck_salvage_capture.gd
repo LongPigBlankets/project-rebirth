@@ -57,6 +57,12 @@ func run():
 		camera.position=point+Vector3(9,19,22)
 		camera.look_at(point)
 		await capture(site.wreck)
+		worker.skills.mechanical=5
+		assert(panel.dismantle.visible and not panel.dismantle.disabled)
+		panel.dismantle.pressed.emit()
+		app.simulation.publish()
+		app._sync_snapshot()
+		panel.refresh()
 		for trip in site.stock.vehicle.size():
 			cart.cargo.clear()
 			app.simulation.publish()
