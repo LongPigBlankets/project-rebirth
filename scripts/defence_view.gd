@@ -44,8 +44,6 @@ static func build(view,root,b,_width: float,_depth: float,ramparts: Dictionary =
 				var limits: Vector2 = DETAIL_RANGES[level]
 				mesh.visibility_range_begin = limits.x
 				mesh.visibility_range_end = limits.y
-				mesh.visibility_range_begin_margin = 2 if limits.x > 0 else 0
-				mesh.visibility_range_end_margin = 2 if limits.y > 0 else 0
 
 # All five glows share one instanced surface. Anchor positions come from the GLB.
 static func add_halos(model: Node3D) -> void:

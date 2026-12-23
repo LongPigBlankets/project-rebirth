@@ -82,6 +82,7 @@ func _belt(belt:Dictionary,origin:Vector3) -> void:
 			mesh.visibility_range_begin=limits.x
 			mesh.visibility_range_end=limits.y
 			parts.append(mesh)
+		preload("res://scripts/detail_levels.gd").join(section)
 	var size:=Vector3(4 if double else 2,1,belt.sections*4)
 	if along.x!=0: size=Vector3(size.z,1,size.x)
 	view._collider(self,size,first+along*belt.sections*2.+Vector3.UP*.5,"yard",index(key))

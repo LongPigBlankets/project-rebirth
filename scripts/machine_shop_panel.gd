@@ -181,7 +181,7 @@ func collect(vehicle: bool, all_sections: bool) -> void:
 func good_name(good: String) -> String:
 	if good=="diesel": return Definitions.grade_name(good,1)
 	var grade: int = Factory.Inventory.grade(good)
-	return Definitions.GOODS[Factory.Inventory.good(good)].name+(" G%d"%grade if grade>1 else "")
+	return Definitions.GOODS[Factory.Inventory.good(good)].name+(" "+preload("res://scripts/oxide.gd").roman(grade) if grade>1 else "")
 
 func refresh() -> void:
 	var f = ui.state.frontier

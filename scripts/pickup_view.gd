@@ -8,4 +8,5 @@ static func build(root: Node3D, broken: bool) -> void:
 	visual.name = "PickupVisual"
 	# The asset faces +Z; the cart controller drives along local -Z.
 	visual.rotation.y = PI
+	preload("res://scripts/detail_levels.gd").join(visual)
 	root.add_child(visual)
