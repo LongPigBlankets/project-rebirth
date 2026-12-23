@@ -234,6 +234,7 @@ func _mount(ruin: Node3D, scene: PackedScene) -> Node3D:
 		# Adjacent ranges must meet even on the first frame after a model swap.
 		mesh.visibility_range_begin_margin = 0
 		mesh.visibility_range_end_margin = 0
+	preload("res://scripts/detail_levels.gd").join(model)
 	return model
 
 func _update_factory(id: int, site: Dictionary) -> void:

@@ -396,6 +396,7 @@ static func build_vehicle(parent: Node3D, good: String) -> void:
 		model.name="CarVisual"
 	else:
 		model.name="MotorisedCartVisual"
+	preload("res://scripts/detail_levels.gd").join(model)
 	parent.add_child(model)
 
 ## Loose loads spread across the ground. Boards stack within each load.
@@ -409,12 +410,14 @@ static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void
 				part.visibility_range_end = limits.y
 				part.visibility_range_begin_margin = 0
 				part.visibility_range_end_margin = 0
+			preload("res://scripts/detail_levels.gd").join(tower)
 			parent.add_child(tower)
 		elif good=="pickup_truck": PickupView.build(parent,false)
 		elif good in ["truck","motorised_cart","wheelbarrow"]: build_vehicle(parent,good)
 		else:
 			var parked:=STANDALONE[good].instantiate() as Node3D
 			if good=="wagon": parked.rotation.y=-PI/2
+			preload("res://scripts/detail_levels.gd").join(parked)
 			parent.add_child(parked)
 		return
 	if good=="tyre":

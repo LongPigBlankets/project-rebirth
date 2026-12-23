@@ -550,6 +550,7 @@ func refresh_buildings() -> void:
 			glow.shadow_enabled=false
 			visual.add_child(glow)
 			node.set_meta("hearth",glow)
+		preload("res://scripts/detail_levels.gd").join(node)
 		building_nodes[b.id] = node
 		if b.worker_capacity()>0:
 			var label=Label3D.new()

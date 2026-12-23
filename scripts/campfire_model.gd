@@ -49,8 +49,6 @@ func _init(seed:int=0) -> void:
 					"Campfire_Wood": mesh.set_surface_override_material(i,wood_material())
 			var limits:Vector2=RANGES[str(mesh.name)]
 			mesh.visibility_range_begin=limits.x; mesh.visibility_range_end=limits.y
-			mesh.visibility_range_begin_margin=2 if limits.x>0 else 0
-			mesh.visibility_range_end_margin=2 if limits.y>0 else 0
 	flame.name="Flame"; flame.material_override=fire_material()
 	flame.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(flame)
