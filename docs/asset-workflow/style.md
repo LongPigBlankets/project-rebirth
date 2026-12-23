@@ -6,7 +6,7 @@
 - One or two deep accent colours per plant on 2–13% of what shows, plus safety yellow on stairs and rails.
 - Matt surfaces with fine grain, faint streaks and light yard stains. No blank flat areas, no mirror-dark steel and no heavy rust.
 
-Measured values and their source: `finish_standard` in `data/catalog/style_tokens.json`. Any chemistry module may use any of the four plants' accents (owner, same day), but a family keeps one at every grade: see `family_accents` under chemistry. The pale palette stops at Tech Level 4 (owner, same day: "No, keep them darker"): Tech Level 2 is dark iron, brick and brass, and Tech Level 3 is dark painted steel.
+Measured values and their source: `finish_standard` in `data/catalog/style_tokens.json`. Any chemistry module may use any of the four plants' accents (owner, same day), but a family keeps one at every grade: see `family_accents` under chemistry. There the colour names the function: oxide red for hot reactors and heaters, teal for separation towers, blue for gas and cooling, dark green for liquids. Yellow is for safety only. The pale palette stops at Tech Level 4 (owner, same day: "No, keep them darker"): Tech Level 2 is dark iron, brick and brass, and Tech Level 3 is dark painted steel.
 
 Realistic, legible industrial/survival game assets. Material choices must follow the real mechanism, not a default preference for copper, brick or square primitives. Use physically credible joints, supports, curved pipes and grounded structures. Human-operated controls must be reachable and proportionate to an adult settler.
 

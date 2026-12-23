@@ -65,6 +65,10 @@ contracts to dock with, the ladder registry, goods), `example-brief.json` (the s
 - **Chemistry follows the new plants** (owner, 2026-12-23), not forest green. Any module may use any of their accents,
   but a family keeps one at every grade: oxide red for hot reactors, teal for separation towers, blue for gas and
   cooling, dark green for liquids. Add a new family to `family_accents` in `style_tokens.json`; the game tints it.
+- **In chemistry the colour is the function** (owner, 2026-12-23). Yellow is for safety only and never names a function,
+  and red means hot, so a gas receiver is blue even where a real one may be red. Two exceptions follow from this:
+  `contactor_g4` has plain steel rails and no safety yellow, and `compressor_g3` has a
+  blue receiver. Power and the mechanical transmission keep their reds.
 - **Accents are 3–12 % and functional**: a cable runs from somewhere to a motor; a yellow guard guards something.
   Put the level cue on one tall element and near the drive. No yellow within 1 m of a port.
 - **The hero** is the defining vessel or machine. It takes a large share of the footprint, stands where the

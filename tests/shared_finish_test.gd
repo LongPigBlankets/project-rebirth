@@ -37,6 +37,73 @@ func surfaces(visual:Node3D) -> Array:
 			if m!=null: found.append([m,str(mesh.name)])
 	return found
 
+## Material names of every surface that shows, node by node.
+func named(visual:Node3D,kind:String) -> Array:
+	Shared.refine(visual,kind)
+	var found:=[]
+	for mesh:MeshInstance3D in visual.find_children("*","MeshInstance3D",true,false):
+		if mesh.mesh==null: continue
+		for i in mesh.mesh.get_surface_count():
+			var m:=mesh.get_active_material(i)
+			if m!=null: found.append([m.resource_name,m,str(mesh.name),mesh])
+	return found
+func triangles(visual:Node3D) -> int:
+	var count:=0
+	for mesh:MeshInstance3D in visual.find_children("*","MeshInstance3D",true,false):
+		if mesh.mesh==null or mesh.name=="FinishFittings": continue
+		for i in mesh.mesh.get_surface_count():
+			var arrays:=mesh.mesh.surface_get_arrays(i)
+			var index=arrays[Mesh.ARRAY_INDEX]
+			count+=(index.size() if index!=null and not index.is_empty() else arrays[Mesh.ARRAY_VERTEX].size())/3
+	return count
+
+## The single faults: every table entry finds its part, carving loses no triangle, and the owner's rulings hold.
+func faults() -> void:
+	for kind:String in Shared.RECOATED.keys()+Shared.CARVED.keys()+Shared.FITTED.keys()+Shared.DULLED.keys()+Shared.GRAINED.keys():
+		expect(Definitions.BUILDINGS.has(kind),"%s is a building"%kind)
+	for table:Dictionary in [Shared.RECOATED,Shared.CARVED,Shared.DULLED]:
+		for kind:String in table:
+			var visual:=model(kind)
+			var parts:=surfaces(visual).map(func(row): return [Shared.part(row[0].resource_name),row[0].resource_name,row[1]])
+			if kind in ["pump","bridge"]: visual.free(); continue
+			for key:String in table[kind]:
+				var id:=key.get_slice("/",key.get_slice_count("/")-1)
+				var node:=key.get_slice("/",0) if key.contains("/") else ""
+				expect(parts.any(func(row): return id in [row[0],row[1]] and row[2].begins_with(node)),"%s has a %s part"%[kind,key])
+			visual.free()
+	for kind:String in Shared.RECOATED:
+		for key:String in Shared.RECOATED[kind]: expect(Shared.COATS.has(Shared.RECOATED[kind][key]),"%s names a real coat"%kind)
+	for kind:String in Shared.CARVED:
+		var visual:=model(kind)
+		var before:=triangles(visual)
+		var after:=named(visual,kind)
+		expect(kind in Shared.NO_FAR_VERSION or triangles(visual)==before,"%s keeps every triangle"%kind)
+		for id:String in Shared.CARVED[kind]:
+			expect(after.any(func(row): return row[0]=="Carved_"+str(Shared.CARVED[kind][id][0])),"%s: %s has a carved part"%[kind,id])
+		visual.free()
+	for kind:String in Shared.FITTED:
+		var visual:=model(kind)
+		named(visual,kind)
+		expect(visual.find_children("FinishFittings","MeshInstance3D",true,false).size()==1,"%s takes its fittings once"%kind)
+		visual.free()
+	for kind:String in ["contactor_g3","contactor_g4"]:
+		var visual:=model(kind)
+		var rows:=named(visual,kind).filter(func(row): return row[0].contains("SafetyYellow"))
+		expect(rows.all(func(row): return not row[2].begins_with("Access") or row[1].albedo_color.s<.2),"%s: access rails are plain steel"%kind)
+		if kind=="contactor_g3": expect(rows.any(func(row): return row[2].begins_with("PumpSkid") and row[1].albedo_color.s>.8),"contactor_g3 keeps the pump skid's yellow")
+		visual.free()
+	var compressor:=model("compressor_g3")
+	var rows:=named(compressor,"compressor_g3")
+	expect(rows.any(func(row): return row[0]=="Carved_paint" and row[1].albedo_color.is_equal_approx(Tokens.kind_paint("compressor_g3","chemistry"))),"compressor_g3: the tall receiver is compressor blue")
+	expect(rows.any(func(row): return row[0].contains("SignalRed")),"compressor_g3: the stop button stays red")
+	compressor.free()
+	expect(Tokens.section("industries").chemistry.exceptions.keys()==["contactor_g4","compressor_g3"],"the two colour exceptions are written down")
+	var press:=model("drawing_extrusion_g3")
+	var parts:=named(press,"drawing_extrusion_g3")
+	var far:=parts.filter(func(row): return row[2]=="Static_far")
+	expect(not far.is_empty() and far[0][3].mesh==press.find_child("Static_medium",true,false).mesh,"drawing_extrusion_g3 keeps its guards at a distance")
+	press.free()
+
 func run() -> void:
 	var steel:=plain("Power_SatinSteel",Color(.5,.5,.5))
 	var worn:=Shared.finished(steel,"no_such_kind","Static")
@@ -62,6 +129,7 @@ func run() -> void:
 			expect(id in names,"%s has a %s part"%[kind,id])
 	expect(Shared.finished(plain("Workshop_SheetGrey"),"modern_workshop","Static").albedo_color.is_equal_approx(Color.html(Shared.COATS.grey[0])),"a pale panel takes its darker coat")
 	expect(Shared.finished(plain("Conveyor_Rubber"),"flat_conveyor_g2_single","Static").detail_enabled,"belts have a surface")
+	faults()
 	var kinds:={}
 	for list in [Shared.BRICK_KINDS,Shared.BRICK_HALF_KINDS,Shared.BRICK_MIXED_KINDS,Shared.PAINTED.keys(),Shared.PAINT_KEPT.keys()]:
 		for kind in list: kinds[kind]=true

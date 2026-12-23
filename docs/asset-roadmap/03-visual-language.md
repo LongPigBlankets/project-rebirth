@@ -57,6 +57,7 @@ Rules:
 - Body luminance for any building, mean over its silhouette at the strategy camera, in 0.15–0.72 (0.55 before; the new plants measure 0.67–0.71) and at least 0.10 away from the surrounding ground mean; the boiler and the all-black machines fail this today and get a lighter riveted-iron value or visible brick piers.
 - Silver (`Shared_SatinSteel`, `Shared_Stainless`) is a TL4–TL5 material (the new TL4 plants use pale metal and lagging widely) and a chimney material; below TL4 the G1 condenser and coolant tank move to painted steel with the chemistry accent band, which also fixes their mutual similarity.
 - Emissives (ember, hot bath, beacons, LEDs) are the only surfaces allowed above luminance 0.9 (0.8 before; a fifth of each new plant sits between the two), so "hot" and "on" remain unmistakable.
+- In chemistry the accent names the function: oxide red hot reactors and heaters, teal separation towers, blue gas and cooling, dark green liquids; yellow is safety only (owner, 23 December 2026). `contactor_g4` (no safety yellow) and `compressor_g3` (blue receiver, not red) are the two exceptions, recorded under `exceptions` in the tokens.
 - Red stays rare (real pressure vessels at TL4; fire points were removed on 2026-09-18) as the grade language says; the power trial (dark red paint) must be dark enough not to read as a safety colour.
 
 ## 3.5 Shape rules: one archetype and one signature per role
