@@ -36,7 +36,7 @@ static func build(parent:Node3D,b) -> void:
 	var parts:Dictionary={}
 	for part in model.find_children("*","MeshInstance3D",true,false):
 		var key:=String(part.name)
-		part.material_override=glass if key.begins_with("WindowPane") else surface
+		part.material_override=_well_finish(key,false)
 		if b.kind in Definitions.PROCESS_EQUIPMENT:
 			var mechanism:=key.trim_suffix("Twin")
 			part.material_override=basin if mechanism in ["Settledwater","Slurry"] else _well_finish(key,false)

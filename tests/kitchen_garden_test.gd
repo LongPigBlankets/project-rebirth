@@ -190,7 +190,6 @@ func irrigation() -> void:
 
 func _init() -> void:
 	DirAccess.make_dir_recursive_absolute("res://test-results")
-	var view:=WorldView.new()
 	var visuals=preload("res://scripts/garden_view.gd")
 	for kind in Definitions.GARDENS+Definitions.WATER_PIPES:
 		var b:=BuildingData.new()
@@ -205,10 +204,8 @@ func _init() -> void:
 				visuals.sync(node,preload("res://scripts/snapshot_record.gd").new(b),.5)
 				if kind=="garden_g4": check(node.get_node("Gantry").position.z>13,"Gantry traverses the beds")
 				check(node.get_node("Lights").visible and node.get_node("GrowLight").visible,"Running grow lights")
-		else: visuals.pipe(view,node,kind)
+		else: visuals.pipe(node,kind)
 		node.free()
-	view.operations.free()
-	view.free()
 	kitchens()
 	crops()
 	irrigation()

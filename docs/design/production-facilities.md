@@ -237,7 +237,7 @@ An order available in multiple buildings counts once. The site list also counts 
 
 ## Module integration
 
-The active catalogue has 295 entries. All 189 IDs in the [review branch inventory](reviewed-modules.csv) are present. Its prototype and recipe columns describe the source commit `7077474b02`. Use the tables on this page for current availability.
+The active catalogue has 319 entries. All 189 IDs in the [review branch inventory](reviewed-modules.csv) are present. Its prototype and recipe columns describe the source commit `7077474b02`. Use the tables on this page for current availability.
 
 | Family | Current gameplay |
 |---|---|
@@ -383,6 +383,30 @@ These buildings can be placed. They have no reviewed production order. The site 
 - Liquid Storage G1 · Riveted tank
 - Liquid Storage G2 · Industrial floating-roof tank
 - Liquid Storage G3 · Automated twin-tank farm
+- Flat conveyor G1 · Single short section
+- Flat conveyor G1 · Single corner
+- Flat conveyor G1 · Single merge
+- Flat conveyor G1 · Paired short section
+- Flat conveyor G1 · Paired corner
+- Flat conveyor G1 · Paired merge
+- Flat conveyor G2 · Single short section
+- Flat conveyor G2 · Single corner
+- Flat conveyor G2 · Single merge
+- Flat conveyor G2 · Paired short section
+- Flat conveyor G2 · Paired corner
+- Flat conveyor G2 · Paired merge
+- Flat conveyor G3 · Single short section
+- Flat conveyor G3 · Single corner
+- Flat conveyor G3 · Single merge
+- Flat conveyor G3 · Paired short section
+- Flat conveyor G3 · Paired corner
+- Flat conveyor G3 · Paired merge
+- Flat conveyor G4 · Single short section
+- Flat conveyor G4 · Single corner
+- Flat conveyor G4 · Single merge
+- Flat conveyor G4 · Paired short section
+- Flat conveyor G4 · Paired corner
+- Flat conveyor G4 · Paired merge
 
 ## Station lookup
 

@@ -1,7 +1,5 @@
 extends RefCounted
 ## Blender supplies local bed centres, planting depth, pipe ends and mechanical pivots.
-const STEEL:=Color("78918c")
-const PIPE:=Color("386475")
 const LIBRARY:=preload("res://assets/buildings/gardens/garden_crops.glb")
 const LOD:={"near":Vector2(0,34),"medium":Vector2(34,88),"far":Vector2(88,0)}
 static var plants:Dictionary={}
@@ -185,20 +183,18 @@ static func sync(parent:Node3D,b,progress:float,delta:float=0.) -> void:
 			gantry.position.z=target
 		gantry.set_meta("positioned",true)
 
-static func pipe(view,parent:Node3D,kind:String) -> void:
-	var height:float=Definitions.BUILDING_TYPES[kind].ports[0].height
-	var paint:=Color("edaa72") if kind in Definitions.HOT_WATER_PIPES else PIPE
+## Copper pipe on iron and concrete stands. The rings are blue for cold water and orange for hot.
+static func pipe(parent:Node3D,kind:String) -> void:
 	for port in Definitions.BUILDING_TYPES[kind].ports:
 		var direction:Vector2i=preload("res://scripts/industrial_modules.gd").DIRECTIONS[port.direction]
-		var axis:=Vector3(direction.x,0,direction.y)
-		var center:=Vector3.UP*height
 		var stub:=Marker3D.new()
 		stub.name="Port_"+port.id
-		stub.position=center+axis
+		stub.position=Vector3(direction.x,port.height,direction.y)
 		parent.add_child(stub)
-		var tube:=view.cylinder(parent,.095,1.,center+axis*.5,paint) as MeshInstance3D
-		tube.rotation=Vector3(direction.y,0,-direction.x)*PI*.5
-		var collar:=view.cylinder(parent,.14,.13,center+axis*.91,STEEL) as MeshInstance3D
-		collar.rotation=tube.rotation
-		view.box(parent,Vector3(.22,height-.1,.22),axis*.65+Vector3.UP*(height-.1)*.5,STEEL)
-	view.sphere(parent,.13,Vector3.UP*height,paint)
+	pipework(parent,kind)
+
+static func pipework(parent:Node3D,piece:String) -> Node3D:
+	var model:Node3D=load("res://assets/buildings/pipes/%s.glb"%piece).instantiate()
+	for mesh in model.find_children("*","MeshInstance3D",true,false): detail(mesh,str(mesh.name).get_slice("_",str(mesh.name).count("_")))
+	parent.add_child(model)
+	return model

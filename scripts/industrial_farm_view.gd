@@ -20,7 +20,7 @@ static func build(parent:Node3D,b) -> void:
 			crops[str(item.name).trim_prefix("FarmPlants_")]=item.mesh
 			item.free()
 		else:
-			item.material_override=glass if item.name=="FarmWindowglass" else finish
+			item.material_override=glass if item.name=="FarmWindowglass" else preload("res://scripts/craft_works_view.gd")._well_finish(String(item.name).trim_prefix("Farm"),false)
 	parent.add_child(model)
 	parent.set_meta("farm_crops",crops)
 	var field:=MultiMeshInstance3D.new()

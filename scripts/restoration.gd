@@ -22,7 +22,8 @@ const TRADES:={"mechanical":["Mechanics","mechanics"],"construction":["Construct
 const KIT:={"welding_equipment":2,"construction_equipment":1}
 
 ## Belts list the module that feeds them, the first tile, the direction and
-## the number of 4 m sections. Tiles are relative to the area's corner.
+## the number of 4 m sections. "merges" names the sections that open onto a
+## belt at their side. Tiles are relative to the area's corner.
 static var SITES:Dictionary=_layout()
 
 static func _tile(survey:Vector2,offset:Vector2i) -> Vector2i:
@@ -73,7 +74,7 @@ static func _layout() -> Dictionary:
 					"bill":{"concrete_block":15,"moving_parts@2":10,"motor":4,"compressor":1,"wire":20}},
 			],
 			"belts":[
-				{"from":1,"start":Vector2i(3,8),"along":south,"sections":9,"model":"flat_conveyor_g2_double"},
+				{"from":1,"start":Vector2i(3,8),"along":south,"sections":9,"merges":[1,5,8],"model":"flat_conveyor_g2_double"},
 				{"from":1,"start":Vector2i(5,11),"along":east,"sections":1,"model":"flat_conveyor_g2_single"},
 				{"from":1,"start":Vector2i(5,18),"along":east,"sections":1,"model":"flat_conveyor_g2_single"},
 				{"from":1,"start":Vector2i(5,25),"along":east,"sections":1,"model":"flat_conveyor_g2_single"},

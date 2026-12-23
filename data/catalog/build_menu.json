@@ -288,7 +288,15 @@
       "flat_conveyor_g3_single",
       "flat_conveyor_g3_double",
       "flat_conveyor_g4_single",
-      "flat_conveyor_g4_double"
+      "flat_conveyor_g4_double",
+      "flat_conveyor_g1_single_merge",
+      "flat_conveyor_g1_double_merge",
+      "flat_conveyor_g2_single_merge",
+      "flat_conveyor_g2_double_merge",
+      "flat_conveyor_g3_single_merge",
+      "flat_conveyor_g3_double_merge",
+      "flat_conveyor_g4_single_merge",
+      "flat_conveyor_g4_double_merge"
     ]
   },
   {

@@ -67,16 +67,18 @@ func build(owner_view,site:String) -> void:
 
 func _belt(belt:Dictionary,origin:Vector3) -> void:
 	var double:bool="double" in belt.model
-	var model:=load("res://assets/conveyors/flat/%s.glb"%belt.model) as PackedScene
+	const Runs:=preload("res://scripts/conveyor_runs.gd")
 	var along:=Vector3(belt.along.x,0,belt.along.y)
 	var across:=Vector3(absf(along.z),0,absf(along.x))
 	var first:=origin+(Vector3(belt.start.x,0,belt.start.y)+across*(1. if double else .5))*Definitions.TILE_SIZE
 	var parts:=[]
+	var pieces:=Runs.parts(belt.sections,belt.get("merges",[]))
 	for i in belt.sections:
-		var section:=model.instantiate() as Node3D
+		var section:=Runs.model(belt.model,pieces[i])
 		section.position=first+along*(i*4.+2.)
 		section.rotation.y=atan2(along.x,along.z)
 		add_child(section)
+		preload("res://scripts/shared_finish.gd").refine(section,belt.model)
 		for mesh in section.find_children("*","MeshInstance3D",true,false):
 			var limits:Vector2=RANGES[mesh.name.get_slice("_",mesh.name.get_slice_count("_")-1)]
 			mesh.visibility_range_begin=limits.x

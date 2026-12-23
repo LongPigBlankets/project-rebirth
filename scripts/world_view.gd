@@ -2,6 +2,7 @@ class_name WorldView
 extends Node3D
 ## A replaceable visual representation of WorldState.
 
+var belt_parts:={} # Which part of a run each joined conveyor draws.
 var state:WorldSnapshot
 var people_nodes: Dictionary = {}
 var building_nodes: Dictionary = {}
@@ -433,6 +434,7 @@ func refresh_buildings() -> void:
 	for building in state.buildings:
 		if building.kind == "fortification" and not building.under_construction:
 			ramparts[building.tile] = building
+	belt_parts=preload("res://scripts/conveyor_runs.gd").survey(state.buildings)
 	for b in state.buildings:
 		var node = Node3D.new()
 		node.position = b.world_position()
@@ -472,7 +474,7 @@ func refresh_buildings() -> void:
 			elif b.kind in Definitions.GARDENS:
 				GardenView.new().build(visual,b)
 			elif b.kind in Definitions.WATER_PIPES:
-				GardenView.pipe(self,visual,b.kind)
+				GardenView.pipe(visual,b.kind)
 			elif b.kind in Definitions.KITCHENS:
 				for x in Definitions.kitchen_hearths(b.kind):
 					var hearth := preload("res://scripts/oven_factory.gd").create()
@@ -504,13 +506,14 @@ func refresh_buildings() -> void:
 					var pump:=preload("res://scripts/pump_factory.gd").create()
 					visual.add_child(pump)
 					if state.Industry.port_matches(state,b).has("water_out"):
-						var outlet:=pump.get_node("Port_water_out")
-						cylinder(outlet,.095,1.8,Vector3(-.9,0,0),GardenView.PIPE).rotation.z=PI*.5
-						cylinder(outlet,.14,.13,Vector3(-.09,0,0),GardenView.STEEL).rotation.z=PI*.5
+						# The spur is drawn at its own height above the ground.
+						var outlet:Node3D=pump.get_node("Port_water_out")
+						GardenView.pipework(outlet,"pump_outlet").position.y=-outlet.position.y
 				"boiler":
 					visual.add_child(preload("res://scripts/boiler_factory.gd").create())
 				"storage":
 					visual.add_child(StorageFactory.create())
+		preload("res://scripts/shared_finish.gd").refine(visual,b.kind)
 		if b.stats.has("yard") and state.Restoration.broken(b):
 			if b.kind!="apartment_g1": RestorationView.weather(visual)
 			if b.under_construction: preload("res://scripts/construction_view.gd").build(self,visual,width,depth)
