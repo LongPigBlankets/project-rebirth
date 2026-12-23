@@ -97,7 +97,7 @@ func refresh() -> void:
 			if now!=signature: _drop(); signature=now; _settler(s)
 			_update_settler(s)
 		"build":
-			now=str([site_kind,app.site_tile!=null,Icons.size()])
+			now=str([site_kind,app.site_tile!=null,app.site_cost(),app.route_plan.get("pieces",[]).size(),app.route.size(),Icons.size()])
 			if now!=signature: _drop(); signature=now; _site()
 			_update_site()
 	_arrange()
@@ -761,7 +761,7 @@ func _site() -> void:
 	info.add_note(about)
 	top.add_child(info)
 	Oxide.mark(top,"close","Stop placing",app._cancel_build).name="CloseMark"
-	var price: Dictionary=Construction.cost(site_kind)
+	var price: Dictionary=app.site_cost()
 	if not price.is_empty():
 		var paper:=PanelContainer.new()
 		paper.name="Cost"
@@ -783,9 +783,14 @@ func _site() -> void:
 			live.price.append([number,picture,good,need])
 	var facts:=Oxide.row(stack,7)
 	var area: Vector2i=definition.size
-	Oxide.symbol(facts,"grid",20,"Footprint"); Oxide.text(facts,"%d×%d  "%[area.x,area.y],16)
+	var pieces: Array=app.route_plan.get("pieces",[])
+	var laid:=pieces.size()>1
+	if laid:
+		var turns:=pieces.filter(func(piece): return piece.kind.ends_with("_corner")).size()
+		Oxide.symbol(facts,"grid",20,"Sections to build"); Oxide.text(facts,"%d%s  "%[pieces.size()," · %d bend%s"%[turns,"" if turns==1 else "s"] if turns>0 else ""],16)
+	else: Oxide.symbol(facts,"grid",20,"Footprint"); Oxide.text(facts,"%d×%d  "%[area.x,area.y],16)
 	if definition.workers>0: Oxide.symbol(facts,"person",20,"Workers"); Oxide.text(facts,"%d  "%definition.workers,16)
-	Oxide.symbol(facts,"clock",20,"Building time with two builders"); Oxide.text(facts,"%.0f h"%(Construction.duration(site_kind)/3600.0),16)
+	Oxide.symbol(facts,"clock",20,"Building time with two builders"); Oxide.text(facts,"%.0f h"%(app.ConveyorRoute.hours(pieces) if laid else Construction.duration(site_kind)/3600.0),16)
 	live.trouble=Oxide.text(stack,"",15,Oxide.AMBER)
 	live.trouble.name="Trouble"
 	live.trouble.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
@@ -796,8 +801,8 @@ func _site() -> void:
 		return
 	var control:=_plate("PlacementPlate",14,func(c,z): return Vector2(c.get_center().x-z.x*0.5,c.end.y+GAP*0.6),"top",[],9)
 	var keys:=Oxide.row(control,9)
-	Oxide.key(keys,"loop","Turn · R",app.rotate_site,Vector2(46,42)).name="RotateSite"
-	Oxide.key(keys,"red_cross","Pick it up again · right-click stops",app.unpin_site,Vector2(46,42)).name="CancelSite"
+	Oxide.key(keys,"loop","Bend the other way · R" if laid else "Turn · R",app.rotate_site,Vector2(46,42)).name="RotateSite"
+	Oxide.key(keys,"red_cross","Take back the last point · right-click" if app.routing() else "Pick it up again · right-click stops",app.unpin_site,Vector2(46,42)).name="CancelSite"
 	live.confirm=Oxide.key(keys,"check","Build here · Enter",app.confirm_site,Vector2(46,42),true)
 	live.confirm.name="ConfirmSite"
 
@@ -842,6 +847,10 @@ func _measure() -> Rect2:
 			var f: Vector2i=Definitions.BUILDINGS[site_kind].size
 			if app.build_rotation%2==1: f=Vector2i(f.y,f.x)
 			middle=app.view.preview.global_position+Vector3.UP*1.4
+			# A route's plates keep to its last anchor, where the pointer can reach them.
+			if not app.route.is_empty():
+				var at:=Definitions.tile_center(app.route[-1][-1])
+				middle=Vector3(at.x,app.state.walking_surface_height(at)+1.4,at.z)
 			half=Vector3(f.x,1.4,f.y)
 	if camera.is_position_behind(middle): return Rect2()
 	var box:=Rect2(camera.unproject_position(middle),Vector2.ZERO)

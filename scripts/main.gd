@@ -108,10 +108,20 @@ const Fields=preload("res://scripts/underground_fields.gd")
 var build_kind: String = ""
 var build_rotation: int = 0
 var last_preview: String = ""
+const ConveyorRoute = preload("res://scripts/conveyor_route.gd")
 const Enclosures = preload("res://scripts/enclosures.gd")
 ## Goods show as 60 px icons, named only on hover (owner, 10 December 2026).
 const Icons = preload("res://scripts/good_icons.gd")
 ## Drawing a hall (enclosures.gd): its kind, and the corner tile the drag began on.
+## A conveyor being laid (conveyor_route.gd): for each anchor set so far, the turning points up to it.
+var route: Array = []
+## Take the other way round where two are open.
+var route_other := false
+## What is shown now: {points, error, pieces, key, at}.
+var route_plan: Dictionary = {}
+## Section -> [why it cannot stand there or "", when that was found].
+var route_checks: Dictionary = {}
+const ROUTE_CHECK_LASTS := 3000
 var enclosure_kind: String = ""
 var enclosure_anchor: Variant = null
 ## Hanging a poster on a hall: the halls stay closed while it is chosen.
@@ -397,7 +407,9 @@ func _unhandled_input(event: InputEvent) -> void:
 				else:
 					_pick(event.position)
 			MOUSE_BUTTON_RIGHT:
-				if not build_kind.is_empty() or not enclosure_kind.is_empty() or poster_tool:
+				if not route.is_empty():
+					step_back_route()
+				elif not build_kind.is_empty() or not enclosure_kind.is_empty() or poster_tool:
 					_cancel_build()
 				else:
 					_context_order(event.position, event.shift_pressed)
@@ -777,6 +789,9 @@ func _update_preview() -> void:
 	if build_kind.is_empty():
 		view.preview.visible = false
 		return
+	if not route.is_empty():
+		_update_route_preview(_route_target())
+		return
 	var tile: Vector2i
 	if site_tile != null: tile = site_tile
 	else:
@@ -801,6 +816,9 @@ func _click_site(event: InputEventMouseButton) -> void:
 	var point: Variant = _ground_point(event.position)
 	if point == null: return
 	var tile: Vector2i = Definitions.world_tile(point)
+	if routing():
+		_click_route(tile)
+		return
 	if site_tile != null:
 		var size: Vector2i = Definitions.BUILDINGS[build_kind].size
 		if build_rotation % 2 == 1: size = Vector2i(size.y, size.x)
@@ -812,14 +830,126 @@ func _click_site(event: InputEventMouseButton) -> void:
 	_update_preview()
 
 func confirm_site() -> void:
+	if route_plan.get("points", []).size() > 1:
+		_place_route()
+		return
 	if site_tile != null and not build_kind.is_empty(): _place_tile(site_tile)
 
 func unpin_site() -> void:
+	if not route.is_empty():
+		step_back_route()
+		return
 	site_tile = null
 	last_preview = ""
 
 func rotate_site() -> void:
+	if route_plan.get("points", []).size() > 1:
+		route_other = not route_other
+		route_plan = {}
+		return
 	if not build_kind.is_empty(): build_rotation = (build_rotation + 1) % 4
+
+## Conveyors are laid from anchor to anchor, and bend by themselves on the way.
+func routing() -> bool:
+	return not build_kind.is_empty() and ConveyorRoute.supports(build_kind)
+
+## The first click sets where the belt starts and each one after it fixes the way so far.
+## Clicking the last anchor again, or a double click, builds.
+func _click_route(tile: Vector2i) -> void:
+	if route.is_empty():
+		route = [[tile]]
+	elif _on_last_anchor(tile):
+		_update_route_preview(route[-1][-1])
+		confirm_site()
+		return
+	else:
+		_update_route_preview(tile)
+		if route_plan.error.is_empty(): _check_route(route_plan.pieces.size())
+		if not route_plan.error.is_empty():
+			message(route_plan.error)
+			return
+		route.append(route_plan.points)
+	site_tile = route[-1][-1]
+	route_other = false
+	route_plan = {}
+	_update_route_preview(site_tile)
+
+func _on_last_anchor(tile: Vector2i) -> bool:
+	return Rect2i(route[-1][-1], Vector2i.ONE * ConveyorRoute.width(build_kind)).has_point(tile)
+
+## Takes back the last anchor; with none left the belt follows the pointer again.
+func step_back_route() -> void:
+	route.pop_back()
+	route_other = false
+	route_plan = {}
+	last_preview = ""
+	site_tile = null if route.is_empty() else route[-1][-1]
+
+## Where the belt should reach: the tile under the pointer, or the last anchor while the pointer is on the interface.
+func _route_target() -> Vector2i:
+	if get_viewport().gui_get_hovered_control() == null:
+		var point: Variant = _ground_point(get_viewport().get_mouse_position())
+		if point != null and not _on_last_anchor(Definitions.world_tile(point)): return Definitions.world_tile(point)
+	return route[-1][-1]
+
+func _update_route_preview(to: Vector2i) -> void:
+	var key := [to, route.size(), route_other, build_rotation]
+	var now := Time.get_ticks_msec()
+	# The world moves on under a waiting plan: people cross, stores run down.
+	if route_plan.get("key") == key and now - route_plan.at < 500:
+		if route_plan.points.size() > 1: _check_route(1)
+		return
+	var plan: Dictionary = state.conveyor_plan(build_kind, route[-1], to, route_other)
+	var pieces: Array = state.conveyor_pieces(build_kind, plan.points)
+	if plan.points.size() < 2:
+		plan.error = state.placement_error(build_kind, to, build_rotation)
+		pieces = [{"kind": build_kind, "tile": to, "turn": build_rotation}]
+	elif plan.error.is_empty():
+		plan.error = _route_trouble(pieces, 0)
+	var changed: bool = route_plan.get("pieces") != pieces or route_plan.get("error", "").is_empty() != plan.error.is_empty()
+	route_plan = {"points": plan.points, "error": plan.error, "pieces": pieces, "key": key, "at": now}
+	if changed: view.show_route(pieces, plan.error.is_empty())
+	site_error = plan.error
+	build_hint.text = site_error
+
+## Looks at the sites of up to `count` more sections of the route on show, and turns it red if one cannot stand.
+func _check_route(count: int) -> void:
+	var trouble := _route_trouble(route_plan.pieces, count)
+	if trouble.is_empty() or trouble == route_plan.error: return
+	route_plan.error = trouble
+	site_error = trouble
+	build_hint.text = trouble
+	view.show_route(route_plan.pieces, false)
+
+## Why the first section known not to stand cannot, or "". A full look at one site takes milliseconds, so only
+## `count` are looked at now: new ones, and those last looked at a while ago. The rest go by what was found before.
+func _route_trouble(pieces: Array, count: int) -> String:
+	var now := Time.get_ticks_msec()
+	var trouble := ""
+	for piece in pieces:
+		var found: Array = route_checks.get(piece, [])
+		if count > 0 and (found.is_empty() or now - found[1] > ROUTE_CHECK_LASTS):
+			count -= 1
+			found = [state.placement_error(piece.kind, piece.tile, piece.turn), now]
+			route_checks[piece] = found
+		if trouble.is_empty() and not found.is_empty(): trouble = found[0]
+	return trouble
+
+func _place_route() -> void:
+	if not route_plan.error.is_empty():
+		message(route_plan.error)
+		return
+	var laid := _command("build_conveyor", {"kind": build_kind, "points": route_plan.points})
+	if not laid.ok:
+		message(laid.message)
+		return
+	view.refresh_buildings()
+	message("Conveyor laid: %d sections." % route_plan.pieces.size())
+	_select("building", laid.id)
+
+## The materials of what is being placed: a whole route's while one is drawn.
+func site_cost() -> Dictionary:
+	return ConveyorRoute.cost(route_plan.pieces) if route_plan.has("pieces") else ConveyorRoute.Construction.cost(build_kind)
 
 func _place_at(screen: Vector2) -> void:
 	var point: Variant = _ground_point(screen)
@@ -845,6 +975,7 @@ func _cancel_build() -> void:
 	site_tile = null
 	site_error = ""
 	last_preview = ""
+	_drop_route()
 	view.preview.visible = false
 	if build_hint != null: build_hint.text = ""
 	if plates != null and plates.mode == "build": plates.clear()
@@ -860,8 +991,16 @@ func _begin_build(kind: String) -> void:
 	site_tile = null
 	site_error = ""
 	last_preview = ""
+	_drop_route()
 	build_panel.get_node("BuildCatalogue").choose(kind)
 	plates.show_site(kind)
+	if routing(): message("Click where the belt starts, then where it should go. It finds its way and bends by itself.")
+
+func _drop_route() -> void:
+	route_checks = {}
+	route = []
+	route_other = false
+	route_plan = {}
 
 func _focus_selected() -> void:
 	var s = _selected_settler()

@@ -887,6 +887,38 @@ func show_preview(kind: String, tile: Vector2i, rotation: int, valid: bool) -> v
 		var marker=box(preview,Vector3(1.1,0.035,1.1),Definitions.tile_center(stand)-preview.position+Vector3(0,state.walking_surface_height(Definitions.tile_center(stand))+0.04,0),Color("6daab8") if valid else color)
 		marker.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
+## A conveyor being laid: its real sections and bends, tinted, with an arrow on each the way goods will go.
+func show_route(pieces: Array, valid: bool) -> void:
+	const Runs:=preload("res://scripts/conveyor_runs.gd")
+	const Route:=preload("res://scripts/conveyor_route.gd")
+	for child in preview.get_children():
+		preview.remove_child(child)
+		child.queue_free()
+	preview.visible=true
+	preview.position=Vector3.ZERO
+	var color:=Color("a2d2ac") if valid else Color("e88f7d")
+	var tint:=StandardMaterial3D.new()
+	tint.albedo_color=Color(color,.3); tint.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA; tint.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	var belts:Array[BuildingData]=[]
+	for piece in pieces: belts.append(Route.data(piece)); belts[-1].id=belts.size()
+	var parts:=Runs.survey(belts)
+	for b in belts:
+		var spot:=Node3D.new(); preview.add_child(spot)
+		spot.position=b.world_position()
+		spot.position.y=state.walking_surface_height(spot.position)
+		var ground:=box(spot,Vector3(b.footprint().x*2,.05,b.footprint().y*2),Vector3(0,.02,0),color.darkened(.15))
+		ground.transparency=.45
+		ground.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var model:=Runs.model(b.kind,parts.get(b.id,"")); spot.add_child(model)
+		model.rotation.y=-b.quarter_turns*PI/2
+		for mesh in model.find_children("*","MeshInstance3D",true,false):
+			if not str(mesh.name).ends_with("_medium"): mesh.hide(); continue
+			mesh.material_overlay=tint; mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if b.kind.ends_with("_corner"): continue
+		var arrow:=MeshInstance3D.new(); var shape:=PrismMesh.new(); shape.size=Vector3(.5,.45,.02); arrow.mesh=shape
+		arrow.material_override=material(Color("f4d99a")); arrow.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		arrow.position.y=.9; arrow.rotation=Vector3(PI/2,-b.quarter_turns*PI/2,0); spot.add_child(arrow)
+
 ## Shows or hides every tree, with its shade on the ground and its picking.
 func set_trees_shown(shown: bool) -> void:
 	if shown==trees_shown: return

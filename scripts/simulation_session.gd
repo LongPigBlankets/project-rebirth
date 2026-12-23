@@ -182,6 +182,12 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 			var created:=_world.place_building(str(a.get("kind","")),DataSchema.vector2i_value(a.get("tile")),int(a.get("rotation",0)))
 			ok=created!=null
 			if ok: id=created.id
+		"build_conveyor":
+			var points:=DataSchema.array(a.get("points")).map(func(p): return DataSchema.vector2i_value(p))
+			message=_world.ConveyorRoute.error(_world,str(a.get("kind","")),points)
+			var laid:=_world.build_conveyor(str(a.get("kind","")),points) if message.is_empty() else []
+			ok=not laid.is_empty()
+			if ok: id=laid[-1]
 		"build_enclosure":
 			var r:=DataSchema.array(a.get("rect"))
 			if r.size()==4:

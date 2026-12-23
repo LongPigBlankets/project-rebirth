@@ -109,6 +109,7 @@ var _driver_metres: Dictionary={}
 var navigation: TerrainNavigation = TerrainNavigation.new()
 var navigation_revision:=0
 const Enclosures=preload("res://scripts/enclosures.gd")
+const ConveyorRoute=preload("res://scripts/conveyor_route.gd")
 ## Player-built halls (enclosures.gd): id, kind, name, rect [x, y, w, h], doors, paid.
 var enclosures: Array=[]
 var enclosure_revision:=0
@@ -320,8 +321,9 @@ func _site_range(rect: Rect2i, shore:bool=false) -> Vector2:
 	return Vector2(lo,hi)
 
 ## Levels a new building's footprint and access ring at the median of the ground there,
-## on the half-metre lattice. Water, trees and other buildings' ground keep their height.
-func _flatten_site(b: BuildingData) -> void:
+## on the half-metre lattice, or at `to` when it is one of several laid on one level.
+## Water, trees and other buildings' ground keep their height.
+func _flatten_site(b: BuildingData, to: float=NAN) -> void:
 	if BridgeLayout.supports(b.kind): return
 	var rect:=b.shore_bank()
 	var heights:=PackedFloat32Array()
@@ -330,7 +332,7 @@ func _flatten_site(b: BuildingData) -> void:
 			if not water_tiles.has(Vector2i(x,z)): heights.append(Elevation.level(terrain_heights,Vector2i(x,z)))
 	if heights.is_empty(): return
 	heights.sort()
-	var pad:=snappedf(heights[heights.size()/2],Elevation.STEP)
+	var pad:=snappedf(heights[heights.size()/2],Elevation.STEP) if is_nan(to) else to
 	var changed:=false
 	for z in range(rect.position.y-1,rect.end.y+1):
 		for x in range(rect.position.x-1,rect.end.x+1):
@@ -524,6 +526,41 @@ func place_building(kind: String, tile: Vector2i, rotation: int, scenario: bool=
 	if not error.is_empty():
 		DebugLog.write("WARN", "placement_rejected", {"kind": kind, "tile": str(tile), "reason": error}, elapsed)
 		return null
+	var b := _set_down(kind,tile,rotation,scenario)
+	if b==null: return null
+	_flatten_site(b)
+	rebuild_navigation()
+	_replan_paths()
+	DebugLog.write("INFO", "building_placed", b.to_dict(), elapsed)
+	return b
+
+## Lays a conveyor along these points (conveyor_route.gd): every section and bend, on one level, or nothing at all.
+## Returns the ids in the order goods meet them.
+func build_conveyor(kind: String, points: Array, scenario: bool=false) -> Array:
+	var error := ConveyorRoute.error(self,kind,points,scenario)
+	if not error.is_empty():
+		DebugLog.write("WARN", "conveyor_rejected", {"kind": kind, "points": str(points), "reason": error}, elapsed)
+		return []
+	var route := ConveyorRoute.laid(self,kind,points)
+	var level := ConveyorRoute.level(self,points,route)
+	var built: Array = []
+	for piece in route:
+		var b := _set_down(piece.kind,piece.tile,piece.turn,scenario)
+		if b!=null: built.append(b)
+	for b in built: _flatten_site(b,level)
+	rebuild_navigation()
+	_replan_paths()
+	DebugLog.write("INFO", "conveyor_placed", {"kind": kind, "points": str(points), "sections": built.size()}, elapsed)
+	return built.map(func(b): return b.id)
+
+## The way on to `to` from the points fixed so far, as {points, error}.
+func conveyor_plan(kind: String, points: Array, to: Vector2i, other: bool=false) -> Dictionary:
+	return ConveyorRoute.plan(self,kind,points,to,other)
+func conveyor_pieces(kind: String, points: Array) -> Array:
+	return ConveyorRoute.laid(self,kind,points)
+
+## Pays for a building already checked by placement_error and stands it on its tiles.
+func _set_down(kind: String, tile: Vector2i, rotation: int, scenario: bool) -> BuildingData:
 	var b := BuildingData.new()
 	if not scenario and not Construction.pay(self,kind,b): return null
 	b.id = next_id
@@ -542,10 +579,6 @@ func place_building(kind: String, tile: Vector2i, rotation: int, scenario: bool=
 	if BridgeLayout.supports(kind): BridgeLayout.fit(self, b, b.id)
 	buildings.append(b)
 	if scenario and kind in Skills.Manuals.SHOPS: Skills.Manuals.file_pending(self)
-	_flatten_site(b)
-	rebuild_navigation()
-	_replan_paths()
-	DebugLog.write("INFO", "building_placed", b.to_dict(), elapsed)
 	return b
 
 ## Why a hall of this kind cannot enclose these tiles, or "" (enclosures.gd).
