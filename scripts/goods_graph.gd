@@ -160,7 +160,7 @@ func good_body(good: String) -> String:
 		status = "\nRecovery " + ("unlocked" if good in model.research.goods() else "locked by research")
 	var grades:=PackedStringArray()
 	for g in Definitions.GOOD_GRADES:
-		if g.good_id==good: grades.append("G%d %s: %.1f"%[g.level,g.name,preload("res://scripts/graded_inventory.gd").quantity(model.stock,good,g.level,g.level) if model!=null else 0.0])
+		if g.good_id==good: grades.append("%s %s: %.1f"%[preload("res://scripts/oxide.gd").roman(int(g.level)),g.name,preload("res://scripts/graded_inventory.gd").quantity(model.stock,good,g.level,g.level) if model!=null else 0.0])
 	return "Stock %.1f · %s%s\n%s" % [available, record.get("display_unit", ""), status," · ".join(grades)]
 
 func show_all(world = null) -> void:
