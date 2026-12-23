@@ -16,6 +16,8 @@ Goal: a player can read how advanced a module is from the strategy camera, witho
 | TL5 | Modern automated, about 1990 on | Shiny grey or stainless; light-grey cabinets (RAL 7035) | **Clean automation**: glass guard panels, **LED status strips** (teal or cool white emissive), **orange robot arms or manipulators**, emissive HMI screens. Cables hidden in trays; few loose pipes | Modern automated lines |
 
 ## Industry colour (owner, 2026-09-17)
+> **Superseded.** The colours are in `data/catalog/style_tokens.json`. Since 23 December 2026 the four new plants are the finish standard (its `finish_standard` section): chemistry takes their oxide red, teal, blue and dark green instead of purple or forest green, and pale bodies are right at TL4.
+
 The painted accent colour identifies the building's industry. Model it with the kit's `blue` material; the game factory tints it by the spec's `category`:
 - manufacturing: burgundy
 - metallurgy: muted blue
@@ -25,7 +27,7 @@ The painted accent colour identifies the building's industry. Model it with the 
 Silver and stainless parts, black iron, brick and timber are never recoloured. Safety yellow (TL4 accents) is brighter and more saturated than the mustard power paint, so the two stay distinct. Blender renders still show `blue`; judge the colour in the game preview.
 
 ## Rules for builders
-- **Red is rare and deep:** real red pressure vessels and receivers at TL4 only. **No fire points** (owner, 2026-09-18): fire suppression will be its own amenity module, so modules carry no fire signs, extinguishers or bucket racks. Never large red boards, bucket racks or unexplained red tanks.
+- **Red is rare and deep:** real red pressure vessels and receivers at TL4 only, and oxide red coats on fired heaters and furnaces, as on the Petrochemical Plant (owner, 2026-12-23). **No fire points** (owner, 2026-09-18): fire suppression will be its own amenity module, so modules carry no fire signs, extinguishers or bucket racks. Never large red boards, bucket racks or unexplained red tanks.
 - **Module ladders start with brick** (owner): a module's lowest rung is TL2 at the earliest, brick and dark iron. TL1 timber belongs to primitive buildings such as tents and rudimentary workshops, not modules.
 - **Follow the rung's `tech_level`, not its grade.** If the spec has none, propose one from the design's era.
 - **Accent materials** come from the kit: `safety_yellow`, `signal_red`, `cable_black`, `brass`, `cabinet_grey`, `beacon_green`, `beacon_amber`, `beacon_red`, `led_teal`. Each costs one surface, so use at most 2–3 per asset, on parts facing the sw/ne game cameras.
