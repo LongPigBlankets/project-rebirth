@@ -1,0 +1,1894 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manufacturing · Project Rebirth</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f5f2e9;color:#1c3438;max-width:1160px;padding:30px 4% 70px;font:16px/1.5 system-ui}
+header,footer,.row,nav,.filters>div{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header,footer{justify-content:space-between}
+header{border-top:4px solid #1c3438;padding-top:14px;font-size:13px;letter-spacing:1.2px}a{color:#116258}
+h1{font-size:clamp(30px,5vw,50px);letter-spacing:-.045em;line-height:1.1;margin:32px 0 10px}p{max-width:83ch;margin:8px 0 22px}
+button,input,select{font:inherit;color:inherit;border:1px solid #b8c4be;border-radius:6px;padding:8px 12px;background:#fffdf7}
+button,summary,select{cursor:pointer}button b{margin-left:6px}button:hover,summary:hover{background:#e1eee6}
+button[aria-pressed=true]{background:#145d56;border-color:#145d56;color:white}nav button{font-weight:650}
+.filters{margin:15px 0;font-size:14px}.filters>div{margin:12px 0}.row input{flex:1;min-width:165px}
+[hidden]{display:none!important}details{background:#fffdf7;border-bottom:1px solid #d8ddd3}summary{display:grid;align-items:center;gap:14px;grid-template-columns:48px 1fr 26% 52px;padding:8px 16px;list-style:none}
+summary::-webkit-details-marker{display:none}summary img{width:48px;height:48px;object-fit:contain}summary span{font-size:14px}
+summary b{text-align:right;color:#116258}details[data-kind=none] summary b{color:#a24b20}
+details[open] summary{background:#e1eee6}.bill{display:grid;grid-template-columns:95px 1fr;font-size:14px;gap:8px;padding:16px 24px;overflow-wrap:anywhere}
+.bill div:nth-child(odd){font-weight:650}.hint{font-size:14px}.row{margin-bottom:14px}footer{font-size:13px;margin:18px 0}#count{font-weight:650}
+@media(max-width:650px){summary{grid-template-columns:42px 1fr 40px;gap:5px 10px;font-size:14px;padding:10px}summary img{grid-row:1/3;width:42px;height:42px}summary span{grid-column:2}summary b{grid-column:3;grid-row:1/3}.bill{padding:12px;grid-template-columns:65px minmax(0,1fr)}}
+section{margin-top:16px;padding:14px;background:#e1eee6;border-radius:8px}
+section>label{font-weight:650}#stats{display:block;margin:4px 0 0 4px;font-size:14px}
+.bays{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:10px;margin:14px 0}
+.bays label{font-size:14px}.bay{display:block;width:100%;margin-top:4px;padding:8px}
+details.base summary b{color:#a24b20}#layout small{display:block;max-width:80ch}
+</style>
+<header><strong>PROJECT REBIRTH &nbsp; / &nbsp; INDUSTRY</strong><a href="recipe-bonuses.csv" download>Download CSV ↓</a></header>
+<h1>Manufacturing recipes</h1>
+<p>Each core has two jobs and four bays. Each attachment adds two jobs. A matching job runs 50% faster in that attachment. Output per batch stays the same. G2 doubles both rates.</p>
+<nav>
+<button data-page="core">Core recipes <b>142</b></button>
+<button data-page="related">Outside the core <b>77</b></button>
+</nav>
+<section data-scope="core"><label><input id="plan" type="checkbox"> Compare a four-bay layout</label>
+<span id="stats" aria-live="polite"></span><div id="layout" hidden><div class="bays">
+<label>Northwest<select class="bay"><option value="">Empty</option>
+<option value="machining_fabrication" selected>Machining and Fabrication</option>
+<option value="mechanical_assembly">Mechanical Assembly</option>
+<option value="forming_drawing">Forming &amp; Drawing</option>
+<option value="power_electrics">Power Electrics</option>
+<option value="robotics_automation">Robotics &amp; Automation</option>
+<option value="electronics_assembly">Electronics Assembly</option>
+</select></label>
+<label>Northeast<select class="bay"><option value="">Empty</option>
+<option value="machining_fabrication">Machining and Fabrication</option>
+<option value="mechanical_assembly" selected>Mechanical Assembly</option>
+<option value="forming_drawing">Forming &amp; Drawing</option>
+<option value="power_electrics">Power Electrics</option>
+<option value="robotics_automation">Robotics &amp; Automation</option>
+<option value="electronics_assembly">Electronics Assembly</option>
+</select></label>
+<label>Southwest<select class="bay"><option value="">Empty</option>
+<option value="machining_fabrication">Machining and Fabrication</option>
+<option value="mechanical_assembly">Mechanical Assembly</option>
+<option value="forming_drawing" selected>Forming &amp; Drawing</option>
+<option value="power_electrics">Power Electrics</option>
+<option value="robotics_automation">Robotics &amp; Automation</option>
+<option value="electronics_assembly">Electronics Assembly</option>
+</select></label>
+<label>Southeast<select class="bay"><option value="">Empty</option>
+<option value="machining_fabrication">Machining and Fabrication</option>
+<option value="mechanical_assembly">Mechanical Assembly</option>
+<option value="forming_drawing">Forming &amp; Drawing</option>
+<option value="power_electrics" selected>Power Electrics</option>
+<option value="robotics_automation">Robotics &amp; Automation</option>
+<option value="electronics_assembly">Electronics Assembly</option>
+</select></label>
+</div>
+<div class="row"><button id="broad">Most recipes</button><button id="devices">Electronics &amp; power</button><button id="robots">Robotics &amp; electronics</button>
+<select id="rate" aria-label="Filter by speed"><option value="">All speeds</option>
+<option value="fast">Boosted only</option><option value="base">Base speed only</option></select></div>
+<small>Each row names the specialist. Speed reflects the best bay in this layout. A duplicate workshop adds two job slots for the same recipes.</small>
+</div></section><div class="filters">
+<div data-scope="core"><button data-tag="all">All</button>
+<button data-tag="machining_fabrication">Machining and Fabrication <b>45</b></button>
+<button data-tag="mechanical_assembly">Mechanical Assembly <b>31</b></button>
+<button data-tag="forming_drawing">Forming &amp; Drawing <b>27</b></button>
+<button data-tag="power_electrics">Power Electrics <b>20</b></button>
+<button data-tag="robotics_automation">Robotics &amp; Automation <b>10</b></button>
+<button data-tag="electronics_assembly">Electronics Assembly <b>9</b></button>
+</div>
+<div data-scope="related"><button data-tag="all">All</button>
+<button data-tag="primary">Primary machine <b>52</b></button>
+<button data-tag="alternate">Alternative machine <b>25</b></button>
+</div>
+</div>
+<p class="hint" data-scope="core">Speed is relative to the same core grade. At standard staffing, a one-hour order takes 40 minutes in a matching G1 bay and 20 minutes in G2. Robotics &amp; Automation (TL6) covers all three robot families and medical imaging. G1 robot repairs stay at repair sites.</p>
+<p class="hint" data-scope="related">These recipes can run on a standalone press, drawing line, joining station, machine tool or assembly line. The machine may be the primary host or an alternative. None is selectable on a manufacturing core.</p>
+<div class="row"><input type="search" id="q" placeholder="Search products, ingredients or machines" aria-label="Search recipes">
+<select id="grade" aria-label="Output grade"><option value="">All output grades</option></select>
+<button id="reset">Reset</button></div>
+<footer><span id="count" aria-live="polite"></span><span>Select a row for inputs, outputs and hosts. G2+ accepts G2 or better.</span></footer>
+<main>
+<details data-group="core" data-kind="robotics_automation" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/agri_forestry_robots.png"><strong>Agri-Forestry Robots G2 · Assembly</strong>
+<span>Robotics &amp; Automation</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Motor G2+ (DC brushed) · 1 × Agricultural Equipment G2+ (Animal-drawn) · 1 × Frame G1+ (Timber and wrought iron) · 1 × Integrated Electronics G2+ (Basic controller) · 1 × Hydraulic Equipment G2+ (Low pressure) · 6 × Compute G1 (Compute capacity)</div>
+<div>Outputs</div><div>1 × Agri-Forestry Robots G2 (Human-operated)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision · Additive Works G2 · Wire-arc deposition · Additive Works G3 · Laser powder-bed fusion · Additive Works G4 · Electron beam and powder recovery</div>
+<div>Order ID</div><code>order_agri_forestry_robots_2_1cb6a5254595</code></div></details>
+<details data-group="core" data-kind="robotics_automation" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/agri_forestry_robots.png"><strong>Agri-Forestry Robots G3 · Assembly</strong>
+<span>Robotics &amp; Automation</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Motor G4+ (PM servo) · 1 × Optics G2+ (Coated optics) · 1 × Frame G2+ (Rolled steel section) · 1 × Integrated Electronics G3+ (Embedded controller) · 1 × Hydraulic Equipment G3+ (High pressure) · 10 × Compute G1 (Compute capacity)</div>
+<div>Outputs</div><div>1 × Agri-Forestry Robots G3 (Autonomous)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G3 · Production line · Assembly G4 · Clean / precision · Additive Works G3 · Laser powder-bed fusion · Additive Works G4 · Electron beam and powder recovery</div>
+<div>Order ID</div><code>order_agri_forestry_robots_3_89920ad7d280</code></div></details>
+<details data-group="core" data-kind="power_electrics" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/battery.png"><strong>Battery · High-nickel lithium-ion cell</strong>
+<span>Power Electrics</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Lithium Salt G3 (Lithium hydroxide) · 1 × Nickel G1 · 1 × Cobalt G1 · 1 × Carbon G3+ (Graphite) · 1 × Insulator G3+ (Engineered polymer, silicone, mica) · 1 × Electricity G1</div>
+<div>Outputs</div><div>1 × Battery G1</div>
+<div>Group</div><div>Electronics</div>
+<div>Other hosts</div><div>Assembly G1 · Bench · Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_battery_1_5ca34bb02d02</code></div></details>
+<details data-group="core" data-kind="power_electrics" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/battery.png"><strong>Battery · Lead-acid cell</strong>
+<span>Power Electrics</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Lead G1 · 1 × Acid G2 (Sulfuric) · 1 × Insulator G1+ (Fired ceramic and cork)</div>
+<div>Outputs</div><div>1 × Battery G1 · 1 × Toxic Sludge G1</div>
+<div>Group</div><div>Electronics</div>
+<div>Other hosts</div><div>Assembly G1 · Bench · Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_battery_1_985f60ce4313</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/compressor.png"><strong>Compressor G1 · Assembly</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Wood G1 · 1 × Leather G1+ (Rawhide and bark-tanned)</div>
+<div>Outputs</div><div>1 × Compressor G1 (Bellows, water-powered blower)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G1 · Bench · Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_compressor_1_073f4feb8227</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/compressor.png"><strong>Compressor G2 · Assembly</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Vessel G2+ (Steel) · 1 × Moving Parts G2+ (Alloy steel, ball bearings) · 1 × Fastener G1+ (Forged nail and rivet) · 1 × Frame G1+ (Timber and wrought iron)</div>
+<div>Outputs</div><div>1 × Compressor G2 (Piston / reciprocating)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_compressor_2_9c29f73e68ed</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/compressor.png"><strong>Compressor G2 · Refit previous grade</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Compressor G1 (Bellows, water-powered blower) · 1 × Moving Parts G2+ (Alloy steel, ball bearings) · 1 × Fastener G1+ (Forged nail and rivet) · 1 × Lubricant G1+ (Mineral oil and wax)</div>
+<div>Outputs</div><div>1 × Compressor G2 (Piston / reciprocating)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_compressor_2_eee45e93ad6a</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/compressor.png"><strong>Compressor G3 · Assembly</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Vessel G3+ (Hard plastic and aluminium) · 1 × Moving Parts G3+ (Hardened, ground, ceramic hybrid) · 1 × Fastener G2+ (Cut thread, standard sizes) · 1 × Frame G2+ (Rolled steel section)</div>
+<div>Outputs</div><div>1 × Compressor G3 (Multistage centrifugal)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_compressor_3_ed0280364952</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/compressor.png"><strong>Compressor G3 · Refit previous grade</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Compressor G2 (Piston / reciprocating) · 1 × Vessel G3+ (Hard plastic and aluminium) · 1 × Moving Parts G3+ (Hardened, ground, ceramic hybrid) · 1 × Fastener G2+ (Cut thread, standard sizes) · 1 × Frame G2+ (Rolled steel section)</div>
+<div>Outputs</div><div>1 × Compressor G3 (Multistage centrifugal)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_compressor_3_725ed340badd</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/compressor.png"><strong>Compressor G4 · Assembly</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Vessel G5 (Stainless, Monel, Inconel) · 1 × Moving Parts G4 (Superalloy, single-crystal, magnetic bearings) · 1 × Chips G2+ (Integrated circuit) · 1 × Fastener G3+ (High-tensile alloy steel, plated) · 1 × Frame G3+ (Alloy steel and aluminium extrusion)</div>
+<div>Outputs</div><div>1 × Compressor G4 (Hyper / hermetic)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_compressor_4_a4d73904f676</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/compressor.png"><strong>Compressor G4 · Refit previous grade</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Compressor G3 (Multistage centrifugal) · 1 × Vessel G5 (Stainless, Monel, Inconel) · 1 × Moving Parts G4 (Superalloy, single-crystal, magnetic bearings) · 1 × Chips G2+ (Integrated circuit) · 1 × Fastener G3+ (High-tensile alloy steel, plated) · 1 × Frame G3+ (Alloy steel and aluminium extrusion)</div>
+<div>Outputs</div><div>1 × Compressor G4 (Hyper / hermetic)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_compressor_4_fb5b512437c5</code></div></details>
+<details data-group="core" data-kind="electronics_assembly" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/computers.png"><strong>Computers · Servers G2 · Server assembly</strong>
+<span>Electronics Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Integrated Electronics G2+ (Basic controller) · 1 × Frame G1+ (Timber and wrought iron) · 1 × Fastener G1+ (Forged nail and rivet) · 1 × Sheet G1+ (Hand-beaten or reclaimed corrugated sheet)</div>
+<div>Outputs</div><div>1 × Computers · Servers G2 (Local server)</div>
+<div>Group</div><div>Electronics</div>
+<div>Other hosts</div><div>Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision · Cleanroom G2 · HEPA and positive pressure · Cleanroom G3 · ULPA, airlocks and gowning · Cleanroom G4 · Vibration-isolated fab · Data Centre G1</div>
+<div>Order ID</div><code>order_computers_2_da5daa85a952</code></div></details>
+<details data-group="core" data-kind="electronics_assembly" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/computers.png"><strong>Computers · Servers G3 · Server assembly</strong>
+<span>Electronics Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>2 × Integrated Electronics G3+ (Embedded controller) · 1 × Frame G2+ (Rolled steel section) · 1 × Fastener G2+ (Cut thread, standard sizes) · 1 × Sheet G2+ (Hot-rolled)</div>
+<div>Outputs</div><div>1 × Computers · Servers G3 (Rack server)</div>
+<div>Group</div><div>Electronics</div>
+<div>Other hosts</div><div>Assembly G3 · Production line · Assembly G4 · Clean / precision · Cleanroom G3 · ULPA, airlocks and gowning · Cleanroom G4 · Vibration-isolated fab · Data Centre G1</div>
+<div>Order ID</div><code>order_computers_3_258fce58102d</code></div></details>
+<details data-group="core" data-kind="electronics_assembly" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/computers.png"><strong>Computers · Servers G4 · Server assembly</strong>
+<span>Electronics Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>4 × Integrated Electronics G4 (High-performance controller) · 1 × Frame G3+ (Alloy steel and aluminium extrusion) · 1 × Fastener G3+ (High-tensile alloy steel, plated) · 1 × Sheet G3+ (Cold-rolled, galvanised, coated)</div>
+<div>Outputs</div><div>1 × Computers · Servers G4 (Compute cluster)</div>
+<div>Group</div><div>Electronics</div>
+<div>Other hosts</div><div>Assembly G4 · Clean / precision · Cleanroom G4 · Vibration-isolated fab · Data Centre G1</div>
+<div>Order ID</div><code>order_computers_4_84efc55b8c7e</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/construction_equipment.png"><strong>Construction Equipment G1 · Assembly</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Frame G1+ (Timber and wrought iron) · 1 × Tool G1+ (Hand tool)</div>
+<div>Outputs</div><div>1 × Construction Equipment G1 (Hand tools, winch, scaffold, jackhammer)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G1 · Bench · Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision · Rudimentary Workshop · Workshop · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_construction_equipment_1_f2047ed678d4</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/construction_equipment.png"><strong>Construction Equipment G2 · Assembly</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Engine G3+ (Multi-cylinder diesel) · 1 × Hydraulic Equipment G2+ (Low pressure) · 1 × Frame G1+ (Timber and wrought iron) · 1 × Tyre G1 · 1 × Flexible Alloy G2+ (Spring copper) · 1 × Durable Alloy G3+ (Advanced wear materials) · 1 × Welding Equipment G1+ (Oxy-fuel kit)</div>
+<div>Outputs</div><div>1 × Construction Equipment G2 (Excavator, loader, mixer, dump truck)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_construction_equipment_2_e60da300e330</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/construction_equipment.png"><strong>Construction Equipment G3 · Assembly</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Frame G3+ (Alloy steel and aluminium extrusion) · 1 × Moving Parts G3+ (Hardened, ground, ceramic hybrid) · 1 × Hydraulic Equipment G3+ (High pressure) · 1 × Flexible Alloy G3+ (High-strength springs) · 1 × Durable Alloy G3+ (Advanced wear materials) · 1 × Welding Equipment G2 (Powered welding set) · 1 × Integrated Electronics G2+ (Basic controller)</div>
+<div>Outputs</div><div>1 × Construction Equipment G3 (Tower crane, hoist, concrete pump)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_construction_equipment_3_6439a1c98031</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/drill.png"><strong>Drill G1 · Workshop</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Wood G1 · 1 × Iron G2+ (Forgeable Iron) · 1 × Fastener G1+ (Forged nail and rivet)</div>
+<div>Outputs</div><div>1 × Drill G1 (Hand auger and pick)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Machine Tool G1 · Lathe and drill · Machine Tool G2 · Milling machine · Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell · Rudimentary Workshop · Workshop · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_drill_1_fc29bceea425</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/drill.png"><strong>Drill G2 · Refit previous grade</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Drill G1 (Hand auger and pick) · 1 × Steel G1+ (Basic Steel) · 1 × Moving Parts G1+ (Wood, fired clay or cast metal) · 1 × Fastener G1+ (Forged nail and rivet)</div>
+<div>Outputs</div><div>1 × Drill G2 (Pneumatic rock drill)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Machine Tool G2 · Milling machine · Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell · Workshop · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_drill_2_bc6e8fa437ae</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/drill.png"><strong>Drill G2 · Workshop</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Steel G1+ (Basic Steel) · 1 × Moving Parts G1+ (Wood, fired clay or cast metal) · 1 × Fastener G1+ (Forged nail and rivet)</div>
+<div>Outputs</div><div>1 × Drill G2 (Pneumatic rock drill)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Machine Tool G2 · Milling machine · Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell · Workshop · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_drill_2_e1c794f9db6e</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/drill.png"><strong>Drill G3 · Diamond tooling</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Durable Alloy G1+ (Hardened steels) · 1 × Hydraulic Equipment G2+ (Low pressure) · 1 × Diamond G2+ (Selected crystals) · 1 × Fastener G2+ (Cut thread, standard sizes)</div>
+<div>Outputs</div><div>1 × Drill G3 (Rotary rig)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_drill_3_b7af47a9a53b</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/drill.png"><strong>Drill G3 · Refit previous grade · Diamond G2</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Drill G2 (Pneumatic rock drill) · 1 × Durable Alloy G1+ (Hardened steels) · 1 × Hydraulic Equipment G2+ (Low pressure) · 1 × Diamond G2+ (Selected crystals) · 1 × Fastener G2+ (Cut thread, standard sizes)</div>
+<div>Outputs</div><div>1 × Drill G3 (Rotary rig)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_drill_3_7caea9871011</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/drill.png"><strong>Drill G3 · Refit previous grade · Tungsten G1</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Drill G2 (Pneumatic rock drill) · 1 × Durable Alloy G1+ (Hardened steels) · 1 × Hydraulic Equipment G2+ (Low pressure) · 1 × Tungsten G1 · 1 × Fastener G2+ (Cut thread, standard sizes)</div>
+<div>Outputs</div><div>1 × Drill G3 (Rotary rig)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_drill_3_c4120f67f2d0</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/drill.png"><strong>Drill G3 · Tungsten tooling</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Durable Alloy G1+ (Hardened steels) · 1 × Hydraulic Equipment G2+ (Low pressure) · 1 × Tungsten G1 · 1 × Fastener G2+ (Cut thread, standard sizes)</div>
+<div>Outputs</div><div>1 × Drill G3 (Rotary rig)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_drill_3_1ef4ea314b65</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/drill.png"><strong>Drill G4 · Diamond tooling</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Durable Alloy G2+ (Tool steel or cemented carbide) · 1 × Moving Parts G4 (Superalloy, single-crystal, magnetic bearings) · 1 × Chips G1+ (Discrete and mature node) · 1 × Diamond G3 (Precision diamond) · 1 × Fastener G3+ (High-tensile alloy steel, plated)</div>
+<div>Outputs</div><div>1 × Drill G4 (Deep and directional)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Machine Tool G4 · CNC and EDM cell · Advanced Workshop</div>
+<div>Order ID</div><code>order_drill_4_0f988d90c14a</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/drill.png"><strong>Drill G4 · Refit previous grade · Diamond G3</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Drill G3 (Rotary rig) · 1 × Durable Alloy G2+ (Tool steel or cemented carbide) · 1 × Moving Parts G4 (Superalloy, single-crystal, magnetic bearings) · 1 × Chips G1+ (Discrete and mature node) · 1 × Diamond G3 (Precision diamond) · 1 × Fastener G3+ (High-tensile alloy steel, plated)</div>
+<div>Outputs</div><div>1 × Drill G4 (Deep and directional)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Machine Tool G4 · CNC and EDM cell · Advanced Workshop</div>
+<div>Order ID</div><code>order_drill_4_e8dc44117ad4</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/drill.png"><strong>Drill G4 · Refit previous grade · Tungsten G1</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Drill G3 (Rotary rig) · 1 × Durable Alloy G2+ (Tool steel or cemented carbide) · 1 × Moving Parts G4 (Superalloy, single-crystal, magnetic bearings) · 1 × Chips G1+ (Discrete and mature node) · 1 × Tungsten G1 · 1 × Fastener G3+ (High-tensile alloy steel, plated)</div>
+<div>Outputs</div><div>1 × Drill G4 (Deep and directional)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Machine Tool G4 · CNC and EDM cell · Advanced Workshop</div>
+<div>Order ID</div><code>order_drill_4_2de0a9c25cec</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/drill.png"><strong>Drill G4 · Tungsten tooling</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Durable Alloy G2+ (Tool steel or cemented carbide) · 1 × Moving Parts G4 (Superalloy, single-crystal, magnetic bearings) · 1 × Chips G1+ (Discrete and mature node) · 1 × Tungsten G1 · 1 × Fastener G3+ (High-tensile alloy steel, plated)</div>
+<div>Outputs</div><div>1 × Drill G4 (Deep and directional)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Machine Tool G4 · CNC and EDM cell · Advanced Workshop</div>
+<div>Order ID</div><code>order_drill_4_b105ea677ff7</code></div></details>
+<details data-group="core" data-kind="power_electrics" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/electrical_components.png"><strong>Electrical Components G2 · Electronics</strong>
+<span>Power Electrics</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Wire G2+ (Copper) · 1 × Insulator G1+ (Fired ceramic and cork)</div>
+<div>Outputs</div><div>1 × Electrical Components G2 (Basic)</div>
+<div>Group</div><div>Electronics</div>
+<div>Other hosts</div><div>Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision · Cleanroom G2 · HEPA and positive pressure · Cleanroom G3 · ULPA, airlocks and gowning · Cleanroom G4 · Vibration-isolated fab</div>
+<div>Order ID</div><code>order_electrical_components_2_a1f10ea7492e</code></div></details>
+<details data-group="core" data-kind="power_electrics" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/electrical_components.png"><strong>Electrical Components G2 · Stamp contacts</strong>
+<span>Power Electrics</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Copper Plates G1 (Rolled copper plate) · 1 × Insulator G1+ (Fired ceramic and cork) · 1 × Fastener G1+ (Forged nail and rivet)</div>
+<div>Outputs</div><div>1 × Electrical Components G2 (Basic)</div>
+<div>Group</div><div>Electronics</div>
+<div>Other hosts</div><div>Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision · Cleanroom G2 · HEPA and positive pressure · Cleanroom G3 · ULPA, airlocks and gowning · Cleanroom G4 · Vibration-isolated fab</div>
+<div>Order ID</div><code>order_electrical_components_2_e6c78ce462e2</code></div></details>
+<details data-group="core" data-kind="power_electrics" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/electrical_components.png"><strong>Electrical Components G3 · Electronics</strong>
+<span>Power Electrics</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Insulator G3+ (Engineered polymer, silicone, mica) · 1 × Conductive Alloy G2+ (Refined copper conductor) · 1 × Copper Foil G1</div>
+<div>Outputs</div><div>1 × Electrical Components G3 (Precision)</div>
+<div>Group</div><div>Electronics</div>
+<div>Other hosts</div><div>Assembly G3 · Production line · Assembly G4 · Clean / precision · Cleanroom G3 · ULPA, airlocks and gowning · Cleanroom G4 · Vibration-isolated fab</div>
+<div>Order ID</div><code>order_electrical_components_3_8a9ce8b37526</code></div></details>
+<details data-group="core" data-kind="power_electrics" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/electrical_components.png"><strong>Electrical Components G4 · Air-insulated switchgear</strong>
+<span>Power Electrics</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Conductive Alloy G3+ (Precious-metal conductor) · 1 × Insulator G4 (PTFE, polyimide, high-voltage porcelain) · 1 × Air Gas G1 (Dry compressed air)</div>
+<div>Outputs</div><div>1 × Electrical Components G4 (Power / high-reliability)</div>
+<div>Group</div><div>Electronics</div>
+<div>Other hosts</div><div>Assembly G4 · Clean / precision · Cleanroom G4 · Vibration-isolated fab</div>
+<div>Order ID</div><code>order_electrical_components_4_86b9997932e8</code></div></details>
+<details data-group="core" data-kind="power_electrics" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/electrical_components.png"><strong>Electrical Components G4 · Electronics</strong>
+<span>Power Electrics</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Conductive Alloy G3+ (Precious-metal conductor) · 1 × Insulator G4 (PTFE, polyimide, high-voltage porcelain)</div>
+<div>Outputs</div><div>1 × Electrical Components G4 (Power / high-reliability)</div>
+<div>Group</div><div>Electronics</div>
+<div>Other hosts</div><div>Assembly G4 · Clean / precision · Cleanroom G4 · Vibration-isolated fab</div>
+<div>Order ID</div><code>order_electrical_components_4_dab846e6f992</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/engine.png"><strong>Engine G2 · Assembly</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Vessel G2+ (Steel) · 1 × Moving Parts G1+ (Wood, fired clay or cast metal) · 1 × Piping G1+ (Clay) · 1 × Fastener G1+ (Forged nail and rivet)</div>
+<div>Outputs</div><div>1 × Engine G2 (Stationary single-cylinder)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_engine_2_fbb67cdcc640</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/engine.png"><strong>Engine G2 · Refit previous grade</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Engine G1 (Salvaged and reconditioned) · 1 × Moving Parts G1+ (Wood, fired clay or cast metal) · 1 × Fastener G1+ (Forged nail and rivet) · 1 × Lubricant G1+ (Mineral oil and wax)</div>
+<div>Outputs</div><div>1 × Engine G2 (Stationary single-cylinder)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_engine_2_789c1df6539d</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/engine.png"><strong>Engine G3 · Assembly</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Vessel G3+ (Hard plastic and aluminium) · 1 × Moving Parts G2+ (Alloy steel, ball bearings) · 1 × Fastener G2+ (Cut thread, standard sizes)</div>
+<div>Outputs</div><div>1 × Engine G3 (Multi-cylinder diesel)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_engine_3_1da0c35d4261</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/engine.png"><strong>Engine G3 · Refit previous grade</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Engine G2 (Stationary single-cylinder) · 1 × Vessel G3+ (Hard plastic and aluminium) · 1 × Moving Parts G2+ (Alloy steel, ball bearings) · 1 × Fastener G2+ (Cut thread, standard sizes)</div>
+<div>Outputs</div><div>1 × Engine G3 (Multi-cylinder diesel)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_engine_3_51bc201c7b4a</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/engine.png"><strong>Engine G4 · Assembly</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Vessel G4+ (Hardened and lined) · 1 × Moving Parts G3+ (Hardened, ground, ceramic hybrid) · 1 × Fastener G3+ (High-tensile alloy steel, plated) · 1 × High-Temperature Alloy G4 (Blade alloy) · 1 × Integrated Electronics G2+ (Basic controller)</div>
+<div>Outputs</div><div>1 × Engine G4 (Turbocharged with ECU)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_engine_4_c42e31c0a160</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/engine.png"><strong>Engine G4 · Refit previous grade</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Engine G3 (Multi-cylinder diesel) · 1 × Vessel G4+ (Hardened and lined) · 1 × Moving Parts G3+ (Hardened, ground, ceramic hybrid) · 1 × Fastener G3+ (High-tensile alloy steel, plated) · 1 × High-Temperature Alloy G4 (Blade alloy) · 1 × Integrated Electronics G2+ (Basic controller)</div>
+<div>Outputs</div><div>1 × Engine G4 (Turbocharged with ECU)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_engine_4_af509c1d5045</code></div></details>
+<details data-group="core" data-kind="forming_drawing" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/fastener.png"><strong>Fastener G1 · Press / machine tool</strong>
+<span>Forming &amp; Drawing</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Iron G2+ (Forgeable Iron)</div>
+<div>Outputs</div><div>1 × Fastener G1 (Forged nail and rivet)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Press G1 · Hand hammer and helve · Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press · Machine Tool G1 · Lathe and drill · Machine Tool G2 · Milling machine · Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell</div>
+<div>Order ID</div><code>order_fastener_1_7e748f6760d6</code></div></details>
+<details data-group="core" data-kind="forming_drawing" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/fastener.png"><strong>Fastener G2 · Press / machine tool</strong>
+<span>Forming &amp; Drawing</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Steel G1+ (Basic Steel)</div>
+<div>Outputs</div><div>1 × Fastener G2 (Cut thread, standard sizes)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press · Machine Tool G2 · Milling machine · Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell</div>
+<div>Order ID</div><code>order_fastener_2_a4528222fd32</code></div></details>
+<details data-group="core" data-kind="forming_drawing" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/fastener.png"><strong>Fastener G2 · Reforge stock</strong>
+<span>Forming &amp; Drawing</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Fastener G1 (Forged nail and rivet) · 1 × Steel G1+ (Basic Steel)</div>
+<div>Outputs</div><div>1 × Fastener G2 (Cut thread, standard sizes)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press · Machine Tool G2 · Milling machine · Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell</div>
+<div>Order ID</div><code>order_fastener_2_9416fc22bc7d</code></div></details>
+<details data-group="core" data-kind="forming_drawing" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/fastener.png"><strong>Fastener G3 · Press / machine tool</strong>
+<span>Forming &amp; Drawing</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Steel G3 (Engineering Steel) · 1 × Zinc G1</div>
+<div>Outputs</div><div>1 × Fastener G3 (High-tensile alloy steel, plated)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press · Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell</div>
+<div>Order ID</div><code>order_fastener_3_26374bed29aa</code></div></details>
+<details data-group="core" data-kind="forming_drawing" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/fastener.png"><strong>Fastener G3 · Reforge and plate</strong>
+<span>Forming &amp; Drawing</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Fastener G2 (Cut thread, standard sizes) · 1 × Steel G3 (Engineering Steel) · 1 × Zinc G1</div>
+<div>Outputs</div><div>1 × Fastener G3 (High-tensile alloy steel, plated)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press · Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell</div>
+<div>Order ID</div><code>order_fastener_3_d283d8d01821</code></div></details>
+<details data-group="core" data-kind="forming_drawing" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/fastener.png"><strong>Fastener G4 · High-temperature refit</strong>
+<span>Forming &amp; Drawing</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Fastener G3 (High-tensile alloy steel, plated) · 1 × High-Temperature Alloy G1+ (Heat-resistant steel)</div>
+<div>Outputs</div><div>1 × Fastener G4 (Stainless, titanium, Inconel)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Press G4 · Hot isostatic press · Machine Tool G4 · CNC and EDM cell</div>
+<div>Order ID</div><code>order_fastener_4_fbac1a35ff24</code></div></details>
+<details data-group="core" data-kind="forming_drawing" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/fastener.png"><strong>Fastener G4 · Press / machine tool</strong>
+<span>Forming &amp; Drawing</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × High-Temperature Alloy G1+ (Heat-resistant steel)</div>
+<div>Outputs</div><div>1 × Fastener G4 (Stainless, titanium, Inconel)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Press G4 · Hot isostatic press · Machine Tool G4 · CNC and EDM cell</div>
+<div>Order ID</div><code>order_fastener_4_3cc1a49ad4b6</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/home_appliances.png"><strong>Home Appliances · Assembly</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Sheet G2+ (Hot-rolled) · 1 × Motor G2+ (DC brushed) · 1 × Electrical Components G2+ (Basic) · 1 × Frame G1+ (Timber and wrought iron)</div>
+<div>Outputs</div><div>1 × Home Appliances G1</div>
+<div>Group</div><div>Electronics</div>
+<div>Other hosts</div><div>Assembly G1 · Bench · Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_home_appliances_1_24a2ab90b5ff</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/hydraulic_equipment.png"><strong>Hydraulic Equipment G2 · Assembly</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Vessel G2+ (Steel) · 1 × Piping G2+ (Steel or lead) · 1 × Moving Parts G2+ (Alloy steel, ball bearings) · 1 × Insulator G2+ (Thermoset mouldings and rubber) · 1 × Lubricant G1+ (Mineral oil and wax) · 1 × Fastener G1+ (Forged nail and rivet) · 1 × Flexible Alloy G2+ (Spring copper)</div>
+<div>Outputs</div><div>1 × Hydraulic Equipment G2 (Low pressure)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_hydraulic_equipment_2_6ce81fe54900</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/hydraulic_equipment.png"><strong>Hydraulic Equipment G2 · Refit previous grade</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Hydraulic Equipment G1 (Salvaged) · 1 × Moving Parts G2+ (Alloy steel, ball bearings) · 1 × Insulator G2+ (Thermoset mouldings and rubber) · 1 × Lubricant G1+ (Mineral oil and wax)</div>
+<div>Outputs</div><div>1 × Hydraulic Equipment G2 (Low pressure)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_hydraulic_equipment_2_dfb4ea1eadbc</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/hydraulic_equipment.png"><strong>Hydraulic Equipment G3 · Assembly</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Steel G3 (Engineering Steel) · 1 × Piping G3+ (Copper G3+) · 1 × Lubricant G2+ (Synthetic oil and formulated grease) · 1 × Fastener G2+ (Cut thread, standard sizes) · 1 × Flexible Alloy G2+ (Spring copper)</div>
+<div>Outputs</div><div>1 × Hydraulic Equipment G3 (High pressure)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_hydraulic_equipment_3_4c76ba68c545</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/hydraulic_equipment.png"><strong>Hydraulic Equipment G3 · Refit previous grade</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Hydraulic Equipment G2 (Low pressure) · 1 × Steel G3 (Engineering Steel) · 1 × Piping G3+ (Copper G3+) · 1 × Lubricant G2+ (Synthetic oil and formulated grease) · 1 × Fastener G2+ (Cut thread, standard sizes) · 1 × Flexible Alloy G2+ (Spring copper)</div>
+<div>Outputs</div><div>1 × Hydraulic Equipment G3 (High pressure)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_hydraulic_equipment_3_1ba6a3f0a8bd</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/hydraulic_equipment.png"><strong>Hydraulic Equipment G4 · Assembly</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Moving Parts G4 (Superalloy, single-crystal, magnetic bearings) · 1 × Lubricant G3 (Fire-resistant phosphate ester) · 1 × Fastener G3+ (High-tensile alloy steel, plated) · 1 × Flexible Alloy G2+ (Spring copper) · 1 × Integrated Electronics G2+ (Basic controller)</div>
+<div>Outputs</div><div>1 × Hydraulic Equipment G4 (Servo)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_hydraulic_equipment_4_9e85ae03772e</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/hydraulic_equipment.png"><strong>Hydraulic Equipment G4 · Refit previous grade</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Hydraulic Equipment G3 (High pressure) · 1 × Moving Parts G4 (Superalloy, single-crystal, magnetic bearings) · 1 × Lubricant G3 (Fire-resistant phosphate ester) · 1 × Fastener G3+ (High-tensile alloy steel, plated) · 1 × Flexible Alloy G2+ (Spring copper) · 1 × Integrated Electronics G2+ (Basic controller)</div>
+<div>Outputs</div><div>1 × Hydraulic Equipment G4 (Servo)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_hydraulic_equipment_4_0322f33a1873</code></div></details>
+<details data-group="core" data-kind="robotics_automation" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/industrial_robots.png"><strong>Industrial Robots G2 · Assembly</strong>
+<span>Robotics &amp; Automation</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Motor G3+ (AC induction) · 1 × Hydraulic Equipment G2+ (Low pressure) · 1 × Frame G1+ (Timber and wrought iron) · 1 × Integrated Electronics G2+ (Basic controller) · 6 × Compute G1 (Compute capacity)</div>
+<div>Outputs</div><div>1 × Industrial Robots G2 (Human-operated)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision · Additive Works G2 · Wire-arc deposition · Additive Works G3 · Laser powder-bed fusion · Additive Works G4 · Electron beam and powder recovery</div>
+<div>Order ID</div><code>order_industrial_robots_2_ce973cb5529b</code></div></details>
+<details data-group="core" data-kind="robotics_automation" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/industrial_robots.png"><strong>Industrial Robots G3 · Assembly</strong>
+<span>Robotics &amp; Automation</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Motor G4+ (PM servo) · 1 × Optics G3+ (Precision) · 1 × Frame G2+ (Rolled steel section) · 1 × Integrated Electronics G3+ (Embedded controller) · 1 × Hydraulic Equipment G3+ (High pressure) · 10 × Compute G1 (Compute capacity)</div>
+<div>Outputs</div><div>1 × Industrial Robots G3 (Autonomous)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G3 · Production line · Assembly G4 · Clean / precision · Additive Works G3 · Laser powder-bed fusion · Additive Works G4 · Electron beam and powder recovery</div>
+<div>Order ID</div><code>order_industrial_robots_3_11b922eac758</code></div></details>
+<details data-group="core" data-kind="forming_drawing" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/insulator.png"><strong>Insulator G1 · Fit terminals and mounting hardware</strong>
+<span>Forming &amp; Drawing</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Clay G1 · 1 × Fastener G1+ (Forged nail and rivet)</div>
+<div>Outputs</div><div>1 × Insulator G1 (Fired ceramic and cork)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Press G1 · Hand hammer and helve · Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press · Rolling Mill · Rolling Mill (G2) · Rolling Mill (G3)</div>
+<div>Order ID</div><code>order_insulator_1_9289a7a310d9</code></div></details>
+<details data-group="core" data-kind="forming_drawing" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/insulator.png"><strong>Insulator G2 · Fit terminals and mounting hardware</strong>
+<span>Forming &amp; Drawing</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Rubber G1+ (Natural / reclaimed) · 1 × Fastener G1+ (Forged nail and rivet)</div>
+<div>Outputs</div><div>1 × Insulator G2 (Thermoset mouldings and rubber)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press · Rolling Mill (G2) · Rolling Mill (G3)</div>
+<div>Order ID</div><code>order_insulator_2_a24f860d4a40</code></div></details>
+<details data-group="core" data-kind="forming_drawing" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/insulator.png"><strong>Insulator G2 · Rebuild insulation</strong>
+<span>Forming &amp; Drawing</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Insulator G1 (Fired ceramic and cork) · 1 × Fastener G1+ (Forged nail and rivet) · 1 × Rubber G1+ (Natural / reclaimed)</div>
+<div>Outputs</div><div>1 × Insulator G2 (Thermoset mouldings and rubber)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press · Rolling Mill (G2) · Rolling Mill (G3)</div>
+<div>Order ID</div><code>order_insulator_2_a1fc497e4ff4</code></div></details>
+<details data-group="core" data-kind="forming_drawing" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/insulator.png"><strong>Insulator G3 · Fit terminals and mounting hardware</strong>
+<span>Forming &amp; Drawing</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Thermoplastics G3+ (Acetal, polycarbonate, nylon, ABS) · 1 × Fastener G2+ (Cut thread, standard sizes)</div>
+<div>Outputs</div><div>1 × Insulator G3 (Engineered polymer, silicone, mica)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press · Rolling Mill (G3)</div>
+<div>Order ID</div><code>order_insulator_3_0633650797d2</code></div></details>
+<details data-group="core" data-kind="forming_drawing" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/insulator.png"><strong>Insulator G3 · Porcelain bushings</strong>
+<span>Forming &amp; Drawing</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Ceramics G2+ (Porcelain) · 1 × Fastener G2+ (Cut thread, standard sizes)</div>
+<div>Outputs</div><div>1 × Insulator G3 (Engineered polymer, silicone, mica)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press · Rolling Mill (G3)</div>
+<div>Order ID</div><code>order_insulator_3_e0380857f00f</code></div></details>
+<details data-group="core" data-kind="forming_drawing" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/insulator.png"><strong>Insulator G3 · Rebuild insulation</strong>
+<span>Forming &amp; Drawing</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Insulator G2 (Thermoset mouldings and rubber) · 1 × Fastener G2+ (Cut thread, standard sizes) · 1 × Thermoplastics G3+ (Acetal, polycarbonate, nylon, ABS)</div>
+<div>Outputs</div><div>1 × Insulator G3 (Engineered polymer, silicone, mica)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press · Rolling Mill (G3)</div>
+<div>Order ID</div><code>order_insulator_3_3cb850efd052</code></div></details>
+<details data-group="core" data-kind="forming_drawing" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/insulator.png"><strong>Insulator G4 · Alumina insulation</strong>
+<span>Forming &amp; Drawing</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Ceramics G3 (Technical alumina) · 1 × Fastener G3+ (High-tensile alloy steel, plated)</div>
+<div>Outputs</div><div>1 × Insulator G4 (PTFE, polyimide, high-voltage porcelain)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Press G4 · Hot isostatic press · Rolling Mill (G3)</div>
+<div>Order ID</div><code>order_insulator_4_62e6ad69888d</code></div></details>
+<details data-group="core" data-kind="forming_drawing" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/insulator.png"><strong>Insulator G4 · Fit terminals and mounting hardware</strong>
+<span>Forming &amp; Drawing</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Insulator G3 (Engineered polymer, silicone, mica) · 1 × Thermoplastics G4 (PTFE, polyimide) · 1 × Fastener G3+ (High-tensile alloy steel, plated)</div>
+<div>Outputs</div><div>1 × Insulator G4 (PTFE, polyimide, high-voltage porcelain)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Press G4 · Hot isostatic press · Rolling Mill (G3)</div>
+<div>Order ID</div><code>order_insulator_4_ccba2bc38619</code></div></details>
+<details data-group="core" data-kind="electronics_assembly" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/integrated_electronics.png"><strong>Integrated Electronics G2 · Populate a tested salvaged board</strong>
+<span>Electronics Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Printed Circuit Board G1 (Salvaged board) · 1 × Chips G1+ (Discrete and mature node) · 1 × Wire G2+ (Copper) · 1 × Electrical Components G2+ (Basic) · 1 × Tin G1 · 1 × Electricity G1</div>
+<div>Outputs</div><div>1 × Integrated Electronics G2 (Basic controller)</div>
+<div>Group</div><div>Electronics</div>
+<div>Other hosts</div><div>Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision · Cleanroom G2 · HEPA and positive pressure · Cleanroom G3 · ULPA, airlocks and gowning · Cleanroom G4 · Vibration-isolated fab</div>
+<div>Order ID</div><code>order_integrated_electronics_2_5dd4de751748</code></div></details>
+<details data-group="core" data-kind="electronics_assembly" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/integrated_electronics.png"><strong>Integrated Electronics G2 · Populate and test</strong>
+<span>Electronics Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Printed Circuit Board G2+ (Phenolic paper) · 1 × Chips G1+ (Discrete and mature node) · 1 × Wire G2+ (Copper) · 1 × Electrical Components G2+ (Basic) · 1 × Tin G1</div>
+<div>Outputs</div><div>1 × Integrated Electronics G2 (Basic controller)</div>
+<div>Group</div><div>Electronics</div>
+<div>Other hosts</div><div>Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision · Cleanroom G2 · HEPA and positive pressure · Cleanroom G3 · ULPA, airlocks and gowning · Cleanroom G4 · Vibration-isolated fab</div>
+<div>Order ID</div><code>order_integrated_electronics_2_17aec2409ce7</code></div></details>
+<details data-group="core" data-kind="electronics_assembly" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/integrated_electronics.png"><strong>Integrated Electronics G3 · Populate and test</strong>
+<span>Electronics Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Printed Circuit Board G3+ (FR-4) · 1 × Chips G2+ (Integrated circuit) · 1 × Wire G3+ (Insulated stranded cable) · 1 × Electrical Components G3+ (Precision) · 1 × Tin G1</div>
+<div>Outputs</div><div>1 × Integrated Electronics G3 (Embedded controller)</div>
+<div>Group</div><div>Electronics</div>
+<div>Other hosts</div><div>Assembly G3 · Production line · Assembly G4 · Clean / precision · Cleanroom G3 · ULPA, airlocks and gowning · Cleanroom G4 · Vibration-isolated fab</div>
+<div>Order ID</div><code>order_integrated_electronics_3_a9503612e9eb</code></div></details>
+<details data-group="core" data-kind="electronics_assembly" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/integrated_electronics.png"><strong>Integrated Electronics G4 · Flexible controller</strong>
+<span>Electronics Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Printed Circuit Board G5 (Flex / RF) · 1 × Chips G3 (Leading edge) · 1 × Wire G3+ (Insulated stranded cable) · 1 × Electrical Components G4 (Power / high-reliability) · 1 × Tin G1</div>
+<div>Outputs</div><div>1 × Integrated Electronics G4 (High-performance controller)</div>
+<div>Group</div><div>Electronics</div>
+<div>Other hosts</div><div>Assembly G4 · Clean / precision · Cleanroom G4 · Vibration-isolated fab</div>
+<div>Order ID</div><code>order_integrated_electronics_4_0a7c0ab8e602</code></div></details>
+<details data-group="core" data-kind="electronics_assembly" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/integrated_electronics.png"><strong>Integrated Electronics G4 · Populate and test</strong>
+<span>Electronics Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Printed Circuit Board G4+ (Multilayer) · 1 × Chips G3 (Leading edge) · 1 × Wire G3+ (Insulated stranded cable) · 1 × Electrical Components G4 (Power / high-reliability) · 1 × Tin G1</div>
+<div>Outputs</div><div>1 × Integrated Electronics G4 (High-performance controller)</div>
+<div>Group</div><div>Electronics</div>
+<div>Other hosts</div><div>Assembly G4 · Clean / precision · Cleanroom G4 · Vibration-isolated fab</div>
+<div>Order ID</div><code>order_integrated_electronics_4_8beb925dc42b</code></div></details>
+<details data-group="core" data-kind="power_electrics" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/lighting.png"><strong>Lighting G1 · Assembly</strong>
+<span>Power Electrics</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Glass Cullet G1+ (Bottle cullet) · 1 × Vegetable Oil G1</div>
+<div>Outputs</div><div>1 × Lighting G1 (Oil lamp)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G1 · Bench · Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_lighting_1_fd3b37844666</code></div></details>
+<details data-group="core" data-kind="power_electrics" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/lighting.png"><strong>Lighting G2 · Assembly</strong>
+<span>Power Electrics</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Glass Cullet G1+ (Bottle cullet) · 1 × Coal Gas G2+ (Scrubbed town gas) · 1 × Fastener G1+ (Forged nail and rivet)</div>
+<div>Outputs</div><div>1 × Lighting G2 (Gas mantle or carbon arc)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_lighting_2_7432938e7ffb</code></div></details>
+<details data-group="core" data-kind="power_electrics" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/lighting.png"><strong>Lighting G2 · Refit previous grade</strong>
+<span>Power Electrics</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Lighting G1 (Oil lamp) · 1 × Glass Cullet G1+ (Bottle cullet) · 1 × Coal Gas G2+ (Scrubbed town gas) · 1 × Fastener G1+ (Forged nail and rivet)</div>
+<div>Outputs</div><div>1 × Lighting G2 (Gas mantle or carbon arc)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_lighting_2_4dc170ef18d8</code></div></details>
+<details data-group="core" data-kind="power_electrics" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/lighting.png"><strong>Lighting G3 · Assembly</strong>
+<span>Power Electrics</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Glass Cullet G2+ (Flat-glass cullet) · 1 × Tungsten G1 · 1 × Wire G2+ (Copper) · 1 × Fastener G2+ (Cut thread, standard sizes)</div>
+<div>Outputs</div><div>1 × Lighting G3 (Incandescent)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_lighting_3_5c02ffe207c9</code></div></details>
+<details data-group="core" data-kind="power_electrics" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/lighting.png"><strong>Lighting G3 · Refit previous grade</strong>
+<span>Power Electrics</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Lighting G2 (Gas mantle or carbon arc) · 1 × Glass Cullet G2+ (Flat-glass cullet) · 1 × Tungsten G1 · 1 × Wire G2+ (Copper) · 1 × Fastener G2+ (Cut thread, standard sizes)</div>
+<div>Outputs</div><div>1 × Lighting G3 (Incandescent)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_lighting_3_d748df8ccfb4</code></div></details>
+<details data-group="core" data-kind="power_electrics" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/lighting.png"><strong>Lighting G4 · Assembly</strong>
+<span>Power Electrics</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Chips G1+ (Discrete and mature node) · 1 × Glass Cullet G2+ (Flat-glass cullet) · 1 × Fastener G3+ (High-tensile alloy steel, plated)</div>
+<div>Outputs</div><div>1 × Lighting G4 (LED)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_lighting_4_22bb92718902</code></div></details>
+<details data-group="core" data-kind="power_electrics" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/lighting.png"><strong>Lighting G4 · Refit previous grade</strong>
+<span>Power Electrics</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Lighting G3 (Incandescent) · 1 × Chips G1+ (Discrete and mature node) · 1 × Glass Cullet G2+ (Flat-glass cullet) · 1 × Fastener G3+ (High-tensile alloy steel, plated)</div>
+<div>Outputs</div><div>1 × Lighting G4 (LED)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_lighting_4_fe07201784b7</code></div></details>
+<details data-group="core" data-kind="forming_drawing" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/magnetic_core.png"><strong>Magnetic Core G1 · Lamination</strong>
+<span>Forming &amp; Drawing</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Iron G2+ (Forgeable Iron) · 1 × Sheet G1+ (Hand-beaten or reclaimed corrugated sheet)</div>
+<div>Outputs</div><div>1 × Magnetic Core G1 (Soft iron, plain laminations)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Press G1 · Hand hammer and helve · Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_magnetic_core_1_ae0c203be139</code></div></details>
+<details data-group="core" data-kind="forming_drawing" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/magnetic_core.png"><strong>Magnetic Core G2 · Lamination</strong>
+<span>Forming &amp; Drawing</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Steel G2+ (Structural Steel) · 1 × Silicon G1+ (Metallurgical silicon)</div>
+<div>Outputs</div><div>1 × Magnetic Core G2 (Non-oriented electrical steel)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_magnetic_core_2_11e07fd59a0c</code></div></details>
+<details data-group="core" data-kind="forming_drawing" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/magnetic_core.png"><strong>Magnetic Core G2 · Rebuild magnetic core</strong>
+<span>Forming &amp; Drawing</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Magnetic Core G1 (Soft iron, plain laminations) · 1 × Steel G2+ (Structural Steel) · 1 × Silicon G1+ (Metallurgical silicon)</div>
+<div>Outputs</div><div>1 × Magnetic Core G2 (Non-oriented electrical steel)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_magnetic_core_2_fc4b02b8877e</code></div></details>
+<details data-group="core" data-kind="forming_drawing" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/magnetic_core.png"><strong>Magnetic Core G3 · Lamination</strong>
+<span>Forming &amp; Drawing</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Steel G3 (Engineering Steel) · 1 × Silicon G1+ (Metallurgical silicon)</div>
+<div>Outputs</div><div>1 × Magnetic Core G3 (Grain-oriented electrical steel)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_magnetic_core_3_45904cbd0941</code></div></details>
+<details data-group="core" data-kind="forming_drawing" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/magnetic_core.png"><strong>Magnetic Core G3 · Rebuild magnetic core</strong>
+<span>Forming &amp; Drawing</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Magnetic Core G2 (Non-oriented electrical steel) · 1 × Steel G3 (Engineering Steel) · 1 × Silicon G1+ (Metallurgical silicon)</div>
+<div>Outputs</div><div>1 × Magnetic Core G3 (Grain-oriented electrical steel)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_magnetic_core_3_e5e01ed8bf48</code></div></details>
+<details data-group="core" data-kind="forming_drawing" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/magnetic_core.png"><strong>Magnetic Core G4 · Lamination</strong>
+<span>Forming &amp; Drawing</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Iron G4 (High-Purity Iron) · 1 × Nickel G1</div>
+<div>Outputs</div><div>1 × Magnetic Core G4 (Amorphous / nanocrystalline)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_magnetic_core_4_c168a04d1b22</code></div></details>
+<details data-group="core" data-kind="forming_drawing" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/magnetic_core.png"><strong>Magnetic Core G4 · Rebuild magnetic core</strong>
+<span>Forming &amp; Drawing</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Magnetic Core G3 (Grain-oriented electrical steel) · 1 × Iron G4 (High-Purity Iron) · 1 × Nickel G1</div>
+<div>Outputs</div><div>1 × Magnetic Core G4 (Amorphous / nanocrystalline)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_magnetic_core_4_4b70bb065cc3</code></div></details>
+<details data-group="core" data-kind="robotics_automation" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/medical_imaging_equipment.png"><strong>Medical Imaging Equipment G1 · Medical assembly</strong>
+<span>Robotics &amp; Automation</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Tungsten G1 · 1 × Electrical Components G2+ (Basic) · 1 × Frame G1+ (Timber and wrought iron)</div>
+<div>Outputs</div><div>1 × Medical Imaging Equipment G1 (X-ray)</div>
+<div>Group</div><div>Health</div>
+<div>Other hosts</div><div>Assembly G1 · Bench · Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision · Cleanroom G1 · Filtered room · Cleanroom G2 · HEPA and positive pressure · Cleanroom G3 · ULPA, airlocks and gowning · Cleanroom G4 · Vibration-isolated fab</div>
+<div>Order ID</div><code>order_medical_imaging_equipment_1_2968ff550f30</code></div></details>
+<details data-group="core" data-kind="robotics_automation" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/medical_imaging_equipment.png"><strong>Medical Imaging Equipment G2 · Medical assembly</strong>
+<span>Robotics &amp; Automation</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Frame G1+ (Timber and wrought iron) · 1 × Integrated Electronics G2+ (Basic controller)</div>
+<div>Outputs</div><div>1 × Medical Imaging Equipment G2 (Ultrasound, fluoroscopy)</div>
+<div>Group</div><div>Health</div>
+<div>Other hosts</div><div>Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision · Cleanroom G2 · HEPA and positive pressure · Cleanroom G3 · ULPA, airlocks and gowning · Cleanroom G4 · Vibration-isolated fab</div>
+<div>Order ID</div><code>order_medical_imaging_equipment_2_395cb3a837b2</code></div></details>
+<details data-group="core" data-kind="robotics_automation" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/medical_imaging_equipment.png"><strong>Medical Imaging Equipment G3 · Medical assembly</strong>
+<span>Robotics &amp; Automation</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Computers · Servers G3+ (Rack server) · 1 × Optics G3+ (Precision) · 1 × Frame G2+ (Rolled steel section)</div>
+<div>Outputs</div><div>1 × Medical Imaging Equipment G3 (CT)</div>
+<div>Group</div><div>Health</div>
+<div>Other hosts</div><div>Assembly G3 · Production line · Assembly G4 · Clean / precision · Cleanroom G3 · ULPA, airlocks and gowning · Cleanroom G4 · Vibration-isolated fab</div>
+<div>Order ID</div><code>order_medical_imaging_equipment_3_8a9a1182dd44</code></div></details>
+<details data-group="core" data-kind="robotics_automation" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/medical_imaging_equipment.png"><strong>Medical Imaging Equipment G4 · Medical assembly</strong>
+<span>Robotics &amp; Automation</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Conductive Alloy G4 (Advanced composite conductor) · 1 × Air Gas G4 (Cryogenic supply · helium) · 1 × Computers · Servers G4 (Compute cluster) · 1 × Frame G3+ (Alloy steel and aluminium extrusion)</div>
+<div>Outputs</div><div>1 × Medical Imaging Equipment G4 (MRI)</div>
+<div>Group</div><div>Health</div>
+<div>Other hosts</div><div>Assembly G4 · Clean / precision · Cleanroom G4 · Vibration-isolated fab</div>
+<div>Order ID</div><code>order_medical_imaging_equipment_4_51cfae59a521</code></div></details>
+<details data-group="core" data-kind="robotics_automation" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/medical_robots.png"><strong>Medical Robots G2 · Assembly</strong>
+<span>Robotics &amp; Automation</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Motor G4+ (PM servo) · 1 × Medical Equipment G3+ (Diagnostic and powered) · 1 × Frame G1+ (Timber and wrought iron) · 1 × Integrated Electronics G3+ (Embedded controller) · 1 × Hydraulic Equipment G3+ (High pressure) · 6 × Compute G1 (Compute capacity) · 1 × Optics G2+ (Coated optics)</div>
+<div>Outputs</div><div>1 × Medical Robots G2 (Human-operated)</div>
+<div>Group</div><div>Health</div>
+<div>Other hosts</div><div>Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision · Additive Works G2 · Wire-arc deposition · Additive Works G3 · Laser powder-bed fusion · Additive Works G4 · Electron beam and powder recovery</div>
+<div>Order ID</div><code>order_medical_robots_2_d9b4bfccd309</code></div></details>
+<details data-group="core" data-kind="robotics_automation" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/medical_robots.png"><strong>Medical Robots G3 · Assembly</strong>
+<span>Robotics &amp; Automation</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Motor G5 (SynRM / wound-rotor) · 1 × Medical Equipment G4 (Surgical suite) · 1 × Frame G2+ (Rolled steel section) · 1 × Integrated Electronics G4 (High-performance controller) · 1 × Hydraulic Equipment G4 (Servo) · 10 × Compute G1 (Compute capacity) · 1 × Optics G3+ (Precision)</div>
+<div>Outputs</div><div>1 × Medical Robots G3 (Autonomous)</div>
+<div>Group</div><div>Health</div>
+<div>Other hosts</div><div>Assembly G3 · Production line · Assembly G4 · Clean / precision · Additive Works G3 · Laser powder-bed fusion · Additive Works G4 · Electron beam and powder recovery</div>
+<div>Order ID</div><code>order_medical_robots_3_1d2d3d208429</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/motor.png"><strong>Motor G2 · Assembly</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Wire G2+ (Copper) · 1 × Magnetic Core G1+ (Soft iron, plain laminations) · 1 × Moving Parts G1+ (Wood, fired clay or cast metal) · 1 × Fastener G1+ (Forged nail and rivet)</div>
+<div>Outputs</div><div>1 × Motor G2 (DC brushed)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_motor_2_77ddbd632552</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/motor.png"><strong>Motor G2 · Refit previous grade</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Motor G1 (Salvaged) · 1 × Wire G2+ (Copper) · 1 × Lubricant G1+ (Mineral oil and wax)</div>
+<div>Outputs</div><div>1 × Motor G2 (DC brushed)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_motor_2_50c7bfdef302</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/motor.png"><strong>Motor G3 · Assembly</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Wire G2+ (Copper) · 1 × Magnetic Core G2+ (Non-oriented electrical steel) · 1 × Moving Parts G2+ (Alloy steel, ball bearings) · 1 × Fastener G2+ (Cut thread, standard sizes)</div>
+<div>Outputs</div><div>1 × Motor G3 (AC induction)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_motor_3_ce4cfc8504d2</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/motor.png"><strong>Motor G3 · Refit previous grade</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Motor G2 (DC brushed) · 1 × Wire G2+ (Copper) · 1 × Magnetic Core G2+ (Non-oriented electrical steel) · 1 × Moving Parts G2+ (Alloy steel, ball bearings) · 1 × Fastener G2+ (Cut thread, standard sizes)</div>
+<div>Outputs</div><div>1 × Motor G3 (AC induction)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_motor_3_3a80ddc57eff</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/motor.png"><strong>Motor G4 · Assembly</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Wire G3+ (Insulated stranded cable) · 1 × Magnetic Core G3+ (Grain-oriented electrical steel) · 1 × Rare Earths G1 · 1 × Fastener G3+ (High-tensile alloy steel, plated)</div>
+<div>Outputs</div><div>1 × Motor G4 (PM servo)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_motor_4_30be8c65879f</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/motor.png"><strong>Motor G4 · Refit previous grade</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Motor G3 (AC induction) · 1 × Wire G3+ (Insulated stranded cable) · 1 × Magnetic Core G3+ (Grain-oriented electrical steel) · 1 × Rare Earths G1 · 1 × Fastener G3+ (High-tensile alloy steel, plated)</div>
+<div>Outputs</div><div>1 × Motor G4 (PM servo)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_motor_4_1323feed12c9</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="5">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/motor.png"><strong>Motor G5 · Assembly</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Wire G3+ (Insulated stranded cable) · 1 × Magnetic Core G4 (Amorphous / nanocrystalline) · 1 × Chips G2+ (Integrated circuit) · 1 × Fastener G4 (Stainless, titanium, Inconel)</div>
+<div>Outputs</div><div>1 × Motor G5 (SynRM / wound-rotor)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_motor_5_038d2d6540f3</code></div></details>
+<details data-group="core" data-kind="mechanical_assembly" data-grade="5">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/motor.png"><strong>Motor G5 · Refit previous grade</strong>
+<span>Mechanical Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Motor G4 (PM servo) · 1 × Wire G3+ (Insulated stranded cable) · 1 × Magnetic Core G4 (Amorphous / nanocrystalline) · 1 × Chips G2+ (Integrated circuit) · 1 × Fastener G4 (Stainless, titanium, Inconel)</div>
+<div>Outputs</div><div>1 × Motor G5 (SynRM / wound-rotor)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_motor_5_ff5ec7125852</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/moving_parts.png"><strong>Moving Parts G1 · Carve wooden components</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Wood G1</div>
+<div>Outputs</div><div>1 × Moving Parts G1 (Wood, fired clay or cast metal)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Machine Tool G1 · Lathe and drill · Machine Tool G2 · Milling machine · Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell · Additive Works G1 · Press and sinter · Additive Works G2 · Wire-arc deposition · Additive Works G3 · Laser powder-bed fusion · Additive Works G4 · Electron beam and powder recovery</div>
+<div>Order ID</div><code>order_moving_parts_1_a667cf9006bf</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/moving_parts.png"><strong>Moving Parts G1 · Fit ceramic components</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Ceramics G1+ (Fired clay)</div>
+<div>Outputs</div><div>1 × Moving Parts G1 (Wood, fired clay or cast metal)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Machine Tool G1 · Lathe and drill · Machine Tool G2 · Milling machine · Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell · Additive Works G1 · Press and sinter · Additive Works G2 · Wire-arc deposition · Additive Works G3 · Laser powder-bed fusion · Additive Works G4 · Electron beam and powder recovery</div>
+<div>Order ID</div><code>order_moving_parts_1_91b20375c075</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/moving_parts.png"><strong>Moving Parts G2 · Degrease recovered parts</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Metal Scrap G1 · 1 × Solvent G3+ (Chlorinated) · 1 × Electricity G1</div>
+<div>Outputs</div><div>1 × Moving Parts G2 (Alloy steel, ball bearings)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Machine Tool G2 · Milling machine · Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell · Additive Works G2 · Wire-arc deposition · Additive Works G3 · Laser powder-bed fusion · Additive Works G4 · Electron beam and powder recovery</div>
+<div>Order ID</div><code>order_moving_parts_2_01cca660fef0</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/moving_parts.png"><strong>Moving Parts G2 · Machine tool</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Steel G3 (Engineering Steel) · 1 × Fastener G1+ (Forged nail and rivet)</div>
+<div>Outputs</div><div>1 × Moving Parts G2 (Alloy steel, ball bearings)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Machine Tool G2 · Milling machine · Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell · Additive Works G2 · Wire-arc deposition · Additive Works G3 · Laser powder-bed fusion · Additive Works G4 · Electron beam and powder recovery</div>
+<div>Order ID</div><code>order_moving_parts_2_0ba34ace76fe</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/moving_parts.png"><strong>Moving Parts G2 · Refit previous grade</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Moving Parts G1 (Wood, fired clay or cast metal) · 1 × Steel G3 (Engineering Steel) · 1 × Fastener G1+ (Forged nail and rivet)</div>
+<div>Outputs</div><div>1 × Moving Parts G2 (Alloy steel, ball bearings)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Machine Tool G2 · Milling machine · Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell · Additive Works G2 · Wire-arc deposition · Additive Works G3 · Laser powder-bed fusion · Additive Works G4 · Electron beam and powder recovery</div>
+<div>Order ID</div><code>order_moving_parts_2_dabea47ab6dc</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/moving_parts.png"><strong>Moving Parts G3 · Ceramic hybrid bearings</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Ceramics G3 (Technical alumina) · 1 × Durable Alloy G2+ (Tool steel or cemented carbide) · 1 × Fastener G2+ (Cut thread, standard sizes)</div>
+<div>Outputs</div><div>1 × Moving Parts G3 (Hardened, ground, ceramic hybrid)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell · Additive Works G3 · Laser powder-bed fusion · Additive Works G4 · Electron beam and powder recovery</div>
+<div>Order ID</div><code>order_moving_parts_3_27b14dad4d26</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/moving_parts.png"><strong>Moving Parts G3 · Machine tool</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Durable Alloy G2+ (Tool steel or cemented carbide) · 1 × Fastener G2+ (Cut thread, standard sizes)</div>
+<div>Outputs</div><div>1 × Moving Parts G3 (Hardened, ground, ceramic hybrid)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell · Additive Works G3 · Laser powder-bed fusion · Additive Works G4 · Electron beam and powder recovery</div>
+<div>Order ID</div><code>order_moving_parts_3_41cdbc4a3e16</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/moving_parts.png"><strong>Moving Parts G3 · Refit previous grade</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Moving Parts G2 (Alloy steel, ball bearings) · 1 × Durable Alloy G2+ (Tool steel or cemented carbide) · 1 × Fastener G2+ (Cut thread, standard sizes)</div>
+<div>Outputs</div><div>1 × Moving Parts G3 (Hardened, ground, ceramic hybrid)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell · Additive Works G3 · Laser powder-bed fusion · Additive Works G4 · Electron beam and powder recovery</div>
+<div>Order ID</div><code>order_moving_parts_3_05dde55adbcd</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/moving_parts.png"><strong>Moving Parts G4 · Machine tool</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × High-Temperature Alloy G3+ (Nickel superalloy) · 1 × Fastener G3+ (High-tensile alloy steel, plated)</div>
+<div>Outputs</div><div>1 × Moving Parts G4 (Superalloy, single-crystal, magnetic bearings)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Machine Tool G4 · CNC and EDM cell · Additive Works G4 · Electron beam and powder recovery</div>
+<div>Order ID</div><code>order_moving_parts_4_6d2269d49974</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/moving_parts.png"><strong>Moving Parts G4 · Refit previous grade</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Moving Parts G3 (Hardened, ground, ceramic hybrid) · 1 × High-Temperature Alloy G3+ (Nickel superalloy) · 1 × Fastener G3+ (High-tensile alloy steel, plated)</div>
+<div>Outputs</div><div>1 × Moving Parts G4 (Superalloy, single-crystal, magnetic bearings)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Machine Tool G4 · CNC and EDM cell · Additive Works G4 · Electron beam and powder recovery</div>
+<div>Order ID</div><code>order_moving_parts_4_0d3ca5518b8d</code></div></details>
+<details data-group="core" data-kind="electronics_assembly" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/personal_electronics.png"><strong>Personal Electronics · Assembly</strong>
+<span>Electronics Assembly</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Battery G1 · 1 × Fastener G1+ (Forged nail and rivet) · 1 × Thermoplastics G3+ (Acetal, polycarbonate, nylon, ABS) · 1 × Integrated Electronics G3+ (Embedded controller)</div>
+<div>Outputs</div><div>1 × Personal Electronics G1</div>
+<div>Group</div><div>Electronics</div>
+<div>Other hosts</div><div>Assembly G1 · Bench · Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_personal_electronics_1_5aed3c32b407</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/tool.png"><strong>Tool G2 · Forge with Iron</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Iron G2+ (Forgeable Iron) · 1 × Wood G1 · 1 × Drill G1–G3 (Hand auger and pick)</div>
+<div>Outputs</div><div>1 × Tool G2 (Steel hand tool)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Machine Tool G1 · Lathe and drill · Machine Tool G2 · Milling machine · Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell · Rudimentary Workshop · Workshop · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_tool_2_f6240072cf4f</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/tool.png"><strong>Tool G2 · Forge with Steel</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Steel G1 (Basic Steel) · 1 × Wood G1 · 1 × Drill G1–G3 (Hand auger and pick)</div>
+<div>Outputs</div><div>1 × Tool G2 (Steel hand tool)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Machine Tool G1 · Lathe and drill · Machine Tool G2 · Milling machine · Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell · Rudimentary Workshop · Workshop · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_tool_2_0c288d0e7686</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/tool.png"><strong>Tool G2 · Refit previous grade</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Tool G1 (Hand tool) · 1 × Steel G1+ (Basic Steel) · 1 × Wood G1 · 1 × Drill G1–G3 (Hand auger and pick)</div>
+<div>Outputs</div><div>1 × Tool G2 (Steel hand tool)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Machine Tool G1 · Lathe and drill · Machine Tool G2 · Milling machine · Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell · Rudimentary Workshop · Workshop · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_tool_2_ba21e0ed0ebe</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/tool.png"><strong>Tool G3 · Refined iron powered tool</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Iron G3+ (Refined Iron) · 1 × Wood G1 · 1 × Battery G1 · 1 × Rubber G1+ (Natural / reclaimed) · 1 × Thermoplastics G1+ (PVC, polystyrene) · 1 × Wire G2+ (Copper) · 1 × Fastener G2+ (Cut thread, standard sizes) · 1 × Drill G2–G3 (Pneumatic rock drill)</div>
+<div>Outputs</div><div>1 × Tool G3 (Powered hand tool)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Machine Tool G2 · Milling machine · Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell · Workshop · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_tool_3_8c26e609d0d5</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/tool.png"><strong>Tool G3 · Refit previous grade · Tool G2, Iron G3</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Tool G2 (Steel hand tool) · 1 × Iron G3+ (Refined Iron) · 1 × Wood G1 · 1 × Battery G1 · 1 × Rubber G1+ (Natural / reclaimed) · 1 × Thermoplastics G1+ (PVC, polystyrene) · 1 × Wire G2+ (Copper) · 1 × Fastener G2+ (Cut thread, standard sizes) · 1 × Drill G2–G3 (Pneumatic rock drill)</div>
+<div>Outputs</div><div>1 × Tool G3 (Powered hand tool)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Machine Tool G2 · Milling machine · Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell · Workshop · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_tool_3_fbe0785a7861</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/tool.png"><strong>Tool G3 · Refit previous grade · Tool G2, Steel G2</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Tool G2 (Steel hand tool) · 1 × Steel G2+ (Structural Steel) · 1 × Wood G1 · 1 × Battery G1 · 1 × Rubber G1+ (Natural / reclaimed) · 1 × Thermoplastics G1+ (PVC, polystyrene) · 1 × Wire G2+ (Copper) · 1 × Fastener G2+ (Cut thread, standard sizes) · 1 × Drill G2–G3 (Pneumatic rock drill)</div>
+<div>Outputs</div><div>1 × Tool G3 (Powered hand tool)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Machine Tool G2 · Milling machine · Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell · Workshop · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_tool_3_1d51a43de755</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/tool.png"><strong>Tool G3 · Steel powered tool</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Steel G2+ (Structural Steel) · 1 × Wood G1 · 1 × Battery G1 · 1 × Rubber G1+ (Natural / reclaimed) · 1 × Thermoplastics G1+ (PVC, polystyrene) · 1 × Wire G2+ (Copper) · 1 × Fastener G2+ (Cut thread, standard sizes) · 1 × Drill G2–G3 (Pneumatic rock drill)</div>
+<div>Outputs</div><div>1 × Tool G3 (Powered hand tool)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Machine Tool G2 · Milling machine · Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell · Workshop · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_tool_3_d12ca88b1e95</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/tool.png"><strong>Tool G4 · Bench tool assembly</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Steel G3 (Engineering Steel) · 1 × Moving Parts G2+ (Alloy steel, ball bearings) · 1 × Thermoplastics G3+ (Acetal, polycarbonate, nylon, ABS) · 1 × Rubber G1+ (Natural / reclaimed) · 1 × Wire G3+ (Insulated stranded cable) · 1 × Fastener G3+ (High-tensile alloy steel, plated) · 1 × Frame G3+ (Alloy steel and aluminium extrusion) · 1 × Drill G3 (Rotary rig)</div>
+<div>Outputs</div><div>1 × Tool G4 (Bench tool)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_tool_4_09c2435db9b0</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/tool.png"><strong>Tool G4 · Refit previous grade</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Tool G3 (Powered hand tool) · 1 × Steel G3 (Engineering Steel) · 1 × Moving Parts G2+ (Alloy steel, ball bearings) · 1 × Thermoplastics G3+ (Acetal, polycarbonate, nylon, ABS) · 1 × Rubber G1+ (Natural / reclaimed) · 1 × Wire G3+ (Insulated stranded cable) · 1 × Fastener G3+ (High-tensile alloy steel, plated) · 1 × Frame G3+ (Alloy steel and aluminium extrusion) · 1 × Drill G3 (Rotary rig)</div>
+<div>Outputs</div><div>1 × Tool G4 (Bench tool)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_tool_4_b5779f7ce03c</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="5">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/tool.png"><strong>Tool G5 · Refit previous grade</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Tool G4 (Bench tool) · 1 × Durable Alloy G2+ (Tool steel or cemented carbide) · 1 × Moving Parts G3+ (Hardened, ground, ceramic hybrid) · 1 × Motor G3+ (AC induction) · 1 × Fastener G4 (Stainless, titanium, Inconel) · 1 × Frame G4 (Reinforced composite) · 1 × Drill G3 (Rotary rig)</div>
+<div>Outputs</div><div>1 × Tool G5 (Machine tool)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Machine Tool G4 · CNC and EDM cell · Advanced Workshop</div>
+<div>Order ID</div><code>order_tool_5_d591c1caa37b</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="5">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/tool.png"><strong>Tool G5 · Workshop / machine tool</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Durable Alloy G2+ (Tool steel or cemented carbide) · 1 × Moving Parts G3+ (Hardened, ground, ceramic hybrid) · 1 × Motor G3+ (AC induction) · 1 × Fastener G4 (Stainless, titanium, Inconel) · 1 × Frame G4 (Reinforced composite) · 1 × Drill G3 (Rotary rig)</div>
+<div>Outputs</div><div>1 × Tool G5 (Machine tool)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Machine Tool G4 · CNC and EDM cell · Advanced Workshop</div>
+<div>Order ID</div><code>order_tool_5_b5c17962d2ff</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="6">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/tool.png"><strong>Tool G6 · Refit previous grade</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Tool G5 (Machine tool) · 1 × Durable Alloy G4 (Diamond or coated composite) · 1 × Moving Parts G4 (Superalloy, single-crystal, magnetic bearings) · 1 × Fastener G4 (Stainless, titanium, Inconel) · 1 × Frame G4 (Reinforced composite) · 1 × Integrated Electronics G3+ (Embedded controller) · 1 × Drill G3 (Rotary rig)</div>
+<div>Outputs</div><div>1 × Tool G6 (Precision / CNC)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Machine Tool G4 · CNC and EDM cell · Advanced Workshop</div>
+<div>Order ID</div><code>order_tool_6_30b7cb4da253</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="6">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/tool.png"><strong>Tool G6 · Workshop / machine tool</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Durable Alloy G4 (Diamond or coated composite) · 1 × Moving Parts G4 (Superalloy, single-crystal, magnetic bearings) · 1 × Fastener G4 (Stainless, titanium, Inconel) · 1 × Frame G4 (Reinforced composite) · 1 × Integrated Electronics G3+ (Embedded controller) · 1 × Drill G3 (Rotary rig)</div>
+<div>Outputs</div><div>1 × Tool G6 (Precision / CNC)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Machine Tool G4 · CNC and EDM cell · Advanced Workshop</div>
+<div>Order ID</div><code>order_tool_6_785de12ad2bd</code></div></details>
+<details data-group="core" data-kind="power_electrics" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/transformer.png"><strong>Transformer G2 · Assembly</strong>
+<span>Power Electrics</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Wire G2+ (Copper) · 1 × Magnetic Core G2+ (Non-oriented electrical steel) · 1 × Insulator G2+ (Thermoset mouldings and rubber) · 1 × Fastener G1+ (Forged nail and rivet) · 1 × Frame G1+ (Timber and wrought iron)</div>
+<div>Outputs</div><div>1 × Transformer G2 (Distribution)</div>
+<div>Group</div><div>Electronics</div>
+<div>Other hosts</div><div>Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_transformer_2_5ff32b9dd35c</code></div></details>
+<details data-group="core" data-kind="power_electrics" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/transformer.png"><strong>Transformer G2 · Refit previous grade</strong>
+<span>Power Electrics</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Transformer G1 (Salvaged / rewound) · 1 × Wire G2+ (Copper) · 1 × Insulator G2+ (Thermoset mouldings and rubber)</div>
+<div>Outputs</div><div>1 × Transformer G2 (Distribution)</div>
+<div>Group</div><div>Electronics</div>
+<div>Other hosts</div><div>Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_transformer_2_67038a99c98a</code></div></details>
+<details data-group="core" data-kind="power_electrics" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/transformer.png"><strong>Transformer G3 · Assembly</strong>
+<span>Power Electrics</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Wire G3+ (Insulated stranded cable) · 1 × Magnetic Core G3+ (Grain-oriented electrical steel) · 1 × Insulator G3+ (Engineered polymer, silicone, mica) · 1 × Fastener G2+ (Cut thread, standard sizes) · 1 × Frame G2+ (Rolled steel section)</div>
+<div>Outputs</div><div>1 × Transformer G3 (Power)</div>
+<div>Group</div><div>Electronics</div>
+<div>Other hosts</div><div>Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_transformer_3_b76f797e936a</code></div></details>
+<details data-group="core" data-kind="power_electrics" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/transformer.png"><strong>Transformer G3 · Refit previous grade</strong>
+<span>Power Electrics</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Transformer G2 (Distribution) · 1 × Wire G3+ (Insulated stranded cable) · 1 × Magnetic Core G3+ (Grain-oriented electrical steel) · 1 × Insulator G3+ (Engineered polymer, silicone, mica) · 1 × Fastener G2+ (Cut thread, standard sizes) · 1 × Frame G2+ (Rolled steel section)</div>
+<div>Outputs</div><div>1 × Transformer G3 (Power)</div>
+<div>Group</div><div>Electronics</div>
+<div>Other hosts</div><div>Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_transformer_3_7695b8f7c7dc</code></div></details>
+<details data-group="core" data-kind="power_electrics" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/transformer.png"><strong>Transformer G4 · Assembly</strong>
+<span>Power Electrics</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Wire G4 (High voltage, fine filament) · 1 × Magnetic Core G4 (Amorphous / nanocrystalline) · 1 × Insulator G4 (PTFE, polyimide, high-voltage porcelain) · 1 × Fastener G3+ (High-tensile alloy steel, plated) · 1 × Frame G3+ (Alloy steel and aluminium extrusion)</div>
+<div>Outputs</div><div>1 × Transformer G4 (Low-loss)</div>
+<div>Group</div><div>Electronics</div>
+<div>Other hosts</div><div>Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_transformer_4_cab61f594ca8</code></div></details>
+<details data-group="core" data-kind="power_electrics" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/transformer.png"><strong>Transformer G4 · Refit previous grade</strong>
+<span>Power Electrics</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Transformer G3 (Power) · 1 × Wire G4 (High voltage, fine filament) · 1 × Magnetic Core G4 (Amorphous / nanocrystalline) · 1 × Insulator G4 (PTFE, polyimide, high-voltage porcelain) · 1 × Fastener G3+ (High-tensile alloy steel, plated) · 1 × Frame G3+ (Alloy steel and aluminium extrusion)</div>
+<div>Outputs</div><div>1 × Transformer G4 (Low-loss)</div>
+<div>Group</div><div>Electronics</div>
+<div>Other hosts</div><div>Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_transformer_4_7571bdd77ac6</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/vessel.png"><strong>Vessel G1 · Casting / joining</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Iron G1+ (Pig Iron / Cast Iron)</div>
+<div>Outputs</div><div>1 × Vessel G1 (Clay or iron)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Joining G1 · Riveting · Joining G2 · Forge welding · Joining G3 · Arc welding · Joining G4 · Vacuum brazing · Casting Mould · Precision Casting Mould · Automated Precision Casting Cell</div>
+<div>Order ID</div><code>order_vessel_1_849e4bbfee66</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/vessel.png"><strong>Vessel G2 · Casting / joining</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Steel G1+ (Basic Steel)</div>
+<div>Outputs</div><div>1 × Vessel G2 (Steel)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Joining G2 · Forge welding · Joining G3 · Arc welding · Joining G4 · Vacuum brazing · Precision Casting Mould · Automated Precision Casting Cell</div>
+<div>Order ID</div><code>order_vessel_2_4a8e923b9cc8</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/vessel.png"><strong>Vessel G2 · Refit previous grade</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Vessel G1 (Clay or iron) · 1 × Steel G1+ (Basic Steel)</div>
+<div>Outputs</div><div>1 × Vessel G2 (Steel)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Joining G2 · Forge welding · Joining G3 · Arc welding · Joining G4 · Vacuum brazing · Precision Casting Mould · Automated Precision Casting Cell</div>
+<div>Order ID</div><code>order_vessel_2_8cdcd9d833d5</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/vessel.png"><strong>Vessel G3 · Casting / joining</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Steel G3 (Engineering Steel)</div>
+<div>Outputs</div><div>1 × Vessel G3 (Hard plastic and aluminium)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Joining G3 · Arc welding · Joining G4 · Vacuum brazing · Automated Precision Casting Cell</div>
+<div>Order ID</div><code>order_vessel_3_2d620acc6469</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/vessel.png"><strong>Vessel G3 · Refit previous grade</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Vessel G2 (Steel) · 1 × Steel G3 (Engineering Steel)</div>
+<div>Outputs</div><div>1 × Vessel G3 (Hard plastic and aluminium)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Joining G3 · Arc welding · Joining G4 · Vacuum brazing · Automated Precision Casting Cell</div>
+<div>Order ID</div><code>order_vessel_3_0e896106ccbd</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/vessel.png"><strong>Vessel G4 · Casting / joining</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × High-Temperature Alloy G4 (Blade alloy)</div>
+<div>Outputs</div><div>1 × Vessel G4 (Hardened and lined)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Joining G4 · Vacuum brazing · Automated Precision Casting Cell</div>
+<div>Order ID</div><code>order_vessel_4_0431d6c2aa13</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/vessel.png"><strong>Vessel G4 · Refit previous grade</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Vessel G3 (Hard plastic and aluminium) · 1 × High-Temperature Alloy G4 (Blade alloy)</div>
+<div>Outputs</div><div>1 × Vessel G4 (Hardened and lined)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Joining G4 · Vacuum brazing · Automated Precision Casting Cell</div>
+<div>Order ID</div><code>order_vessel_4_91f9376bf206</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="5">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/vessel.png"><strong>Vessel G5 · Casting / joining</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × High-Temperature Alloy G4 (Blade alloy)</div>
+<div>Outputs</div><div>1 × Vessel G5 (Stainless, Monel, Inconel)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Joining G4 · Vacuum brazing · Automated Precision Casting Cell</div>
+<div>Order ID</div><code>order_vessel_5_dee116b3ffbb</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="5">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/vessel.png"><strong>Vessel G5 · Refit previous grade</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Vessel G4 (Hardened and lined) · 1 × High-Temperature Alloy G4 (Blade alloy)</div>
+<div>Outputs</div><div>1 × Vessel G5 (Stainless, Monel, Inconel)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Joining G4 · Vacuum brazing · Automated Precision Casting Cell</div>
+<div>Order ID</div><code>order_vessel_5_f201947db897</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/welding_equipment.png"><strong>Welding Equipment G1 · Workshop</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Copper Plates G1 (Rolled copper plate) · 1 × Rubber G1+ (Natural / reclaimed) · 1 × Vessel G2+ (Steel) · 1 × Fastener G2+ (Cut thread, standard sizes) · 1 × Oxygen G1 · 1 × Acetylene G1</div>
+<div>Outputs</div><div>1 × Welding Equipment G1 (Oxy-fuel kit)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Machine Tool G1 · Lathe and drill · Machine Tool G2 · Milling machine · Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell · Rudimentary Workshop · Workshop · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_welding_equipment_1_93cdabb62673</code></div></details>
+<details data-group="core" data-kind="machining_fabrication" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/welding_equipment.png"><strong>Welding Equipment G2 · Workshop</strong>
+<span>Machining and Fabrication</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Welding Equipment G1 (Oxy-fuel kit) · 1 × Transformer G2+ (Distribution) · 1 × Wire G3+ (Insulated stranded cable) · 1 × Electrical Components G2+ (Basic) · 1 × Electricity G1</div>
+<div>Outputs</div><div>1 × Welding Equipment G2 (Powered welding set)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Machine Tool G2 · Milling machine · Machine tools G3 · Precision grinder · Machine Tool G4 · CNC and EDM cell · Workshop · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_welding_equipment_2_cabf8ab197d5</code></div></details>
+<details data-group="core" data-kind="forming_drawing" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/wire.png"><strong>Wire G1 · Draw basic wire</strong>
+<span>Forming &amp; Drawing</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Conductive Alloy G1+ (Basic conductor)</div>
+<div>Outputs</div><div>1 × Wire G1 (Basic wire)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Drawing &amp; Extrusion G1 · Draw bench and screw press · Drawing &amp; Extrusion G2 · Hydraulic extrusion press · Drawing &amp; Extrusion G3 · Automated extrusion line</div>
+<div>Order ID</div><code>order_wire_1_5c362ec9329f</code></div></details>
+<details data-group="core" data-kind="forming_drawing" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/wire.png"><strong>Wire G2 · Draw copper wire</strong>
+<span>Forming &amp; Drawing</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Copper G1+ (Fire-refined)</div>
+<div>Outputs</div><div>1 × Wire G2 (Copper)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Drawing &amp; Extrusion G2 · Hydraulic extrusion press · Drawing &amp; Extrusion G3 · Automated extrusion line</div>
+<div>Order ID</div><code>order_wire_2_e47445a95529</code></div></details>
+<details data-group="core" data-kind="forming_drawing" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/wire.png"><strong>Wire G3 · Strand and insulate</strong>
+<span>Forming &amp; Drawing</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Wire G2 (Copper) · 1 × Conductive Alloy G2+ (Refined copper conductor) · 1 × Rubber G1+ (Natural / reclaimed)</div>
+<div>Outputs</div><div>1 × Wire G3 (Insulated stranded cable)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Drawing &amp; Extrusion G3 · Automated extrusion line</div>
+<div>Order ID</div><code>order_wire_3_bbe6ac1fd09e</code></div></details>
+<details data-group="core" data-kind="forming_drawing" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/wire.png"><strong>Wire G4 · Diamond die · fine filament</strong>
+<span>Forming &amp; Drawing</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Wire G3 (Insulated stranded cable) · 1 × Conductive Alloy G3+ (Precious-metal conductor) · 1 × Insulator G2+ (Thermoset mouldings and rubber) · 1 × Diamond G2+ (Selected crystals)</div>
+<div>Outputs</div><div>1 × Wire G4 (High voltage, fine filament)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Drawing &amp; Extrusion G3 · Automated extrusion line</div>
+<div>Order ID</div><code>order_wire_4_9b69ae77574e</code></div></details>
+<details data-group="core" data-kind="forming_drawing" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/wire.png"><strong>Wire G4 · Precision cable</strong>
+<span>Forming &amp; Drawing</span><b>1.5×</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Wire G3 (Insulated stranded cable) · 1 × Conductive Alloy G3+ (Precious-metal conductor) · 1 × Insulator G2+ (Thermoset mouldings and rubber)</div>
+<div>Outputs</div><div>1 × Wire G4 (High voltage, fine filament)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Drawing &amp; Extrusion G3 · Automated extrusion line</div>
+<div>Order ID</div><code>order_wire_4_1d1eaf967e1b</code></div></details>
+<details data-group="related" data-kind="alternate" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/agricultural_equipment.png"><strong>Agricultural Equipment G1 · Workshop</strong>
+<span>Alternative machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Wood G1 · 1 × Iron G2+ (Forgeable Iron) · 1 × Fastener G1+ (Forged nail and rivet)</div>
+<div>Outputs</div><div>1 × Agricultural Equipment G1 (Hand tools)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Rudimentary Workshop · Workshop · Modern Workshop · Advanced Workshop · Assembly G1 · Bench · Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_agricultural_equipment_1_368b26421d18</code></div></details>
+<details data-group="related" data-kind="alternate" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/agricultural_equipment.png"><strong>Agricultural Equipment G2 · Refit previous grade</strong>
+<span>Alternative machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Agricultural Equipment G1 (Hand tools) · 1 × Moving Parts G1+ (Wood, fired clay or cast metal) · 1 × Wire G1+ (Basic wire) · 1 × Frame G1+ (Timber and wrought iron) · 1 × Fastener G1+ (Forged nail and rivet)</div>
+<div>Outputs</div><div>1 × Agricultural Equipment G2 (Animal-drawn)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Workshop · Modern Workshop · Advanced Workshop · Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_agricultural_equipment_2_3c474f18311f</code></div></details>
+<details data-group="related" data-kind="alternate" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/agricultural_equipment.png"><strong>Agricultural Equipment G2 · Workshop</strong>
+<span>Alternative machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Moving Parts G1+ (Wood, fired clay or cast metal) · 1 × Wire G1+ (Basic wire) · 1 × Frame G1+ (Timber and wrought iron) · 1 × Fastener G1+ (Forged nail and rivet)</div>
+<div>Outputs</div><div>1 × Agricultural Equipment G2 (Animal-drawn)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Workshop · Modern Workshop · Advanced Workshop · Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_agricultural_equipment_2_57d604b80507</code></div></details>
+<details data-group="related" data-kind="alternate" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/agricultural_equipment.png"><strong>Agricultural Equipment G3 · Refit previous grade</strong>
+<span>Alternative machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Agricultural Equipment G2 (Animal-drawn) · 1 × Engine G2+ (Stationary single-cylinder) · 1 × Frame G2+ (Rolled steel section) · 1 × Hydraulic Equipment G2+ (Low pressure) · 1 × Fastener G2+ (Cut thread, standard sizes) · 1 × Tyre G1</div>
+<div>Outputs</div><div>1 × Agricultural Equipment G3 (Tractor and implements)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Modern Workshop · Advanced Workshop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_agricultural_equipment_3_de7cfca383ae</code></div></details>
+<details data-group="related" data-kind="alternate" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/agricultural_equipment.png"><strong>Agricultural Equipment G3 · Workshop</strong>
+<span>Alternative machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Engine G2+ (Stationary single-cylinder) · 1 × Frame G2+ (Rolled steel section) · 1 × Hydraulic Equipment G2+ (Low pressure) · 1 × Fastener G2+ (Cut thread, standard sizes) · 1 × Tyre G1</div>
+<div>Outputs</div><div>1 × Agricultural Equipment G3 (Tractor and implements)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Modern Workshop · Advanced Workshop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_agricultural_equipment_3_75a48c066e74</code></div></details>
+<details data-group="related" data-kind="alternate" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/agricultural_equipment.png"><strong>Agricultural Equipment G4 · Refit previous grade</strong>
+<span>Alternative machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Agricultural Equipment G3 (Tractor and implements) · 1 × Engine G3+ (Multi-cylinder diesel) · 1 × Hydraulic Equipment G3+ (High pressure) · 1 × Fastener G3+ (High-tensile alloy steel, plated) · 1 × Frame G3+ (Alloy steel and aluminium extrusion) · 1 × Tyre G1 · 1 × Integrated Electronics G3+ (Embedded controller)</div>
+<div>Outputs</div><div>1 × Agricultural Equipment G4 (Combine and precision)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Advanced Workshop · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_agricultural_equipment_4_b19e3db27c78</code></div></details>
+<details data-group="related" data-kind="alternate" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/agricultural_equipment.png"><strong>Agricultural Equipment G4 · Workshop</strong>
+<span>Alternative machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Engine G3+ (Multi-cylinder diesel) · 1 × Hydraulic Equipment G3+ (High pressure) · 1 × Fastener G3+ (High-tensile alloy steel, plated) · 1 × Frame G3+ (Alloy steel and aluminium extrusion) · 1 × Tyre G1 · 1 × Integrated Electronics G3+ (Embedded controller)</div>
+<div>Outputs</div><div>1 × Agricultural Equipment G4 (Combine and precision)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Advanced Workshop · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_agricultural_equipment_4_093e19d5cd3d</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/communications_equipment.png"><strong>Communications Equipment G1 · Electronics</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Integrated Electronics G1+ (Salvaged controller) · 1 × Thermoplastics G1+ (PVC, polystyrene) · 1 × Aluminium G1 · 1 × Wire G1+ (Basic wire) · 1 × Battery G1</div>
+<div>Outputs</div><div>1 × Communications Equipment G1 (Field radio)</div>
+<div>Group</div><div>Defence and fieldwork</div>
+<div>Other hosts</div><div>Assembly G1 · Bench · Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision · Cleanroom G1 · Filtered room · Cleanroom G2 · HEPA and positive pressure · Cleanroom G3 · ULPA, airlocks and gowning · Cleanroom G4 · Vibration-isolated fab</div>
+<div>Order ID</div><code>order_communications_equipment_1_c5c8391ef288</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/communications_equipment.png"><strong>Communications Equipment G2 · Electronics</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Integrated Electronics G2+ (Basic controller) · 1 × Thermoplastics G3 (Acetal, polycarbonate, nylon, ABS) · 1 × Aluminium G1 · 1 × Molten Glass G2+ (Flat-glass melt) · 1 × Wire G2+ (Copper) · 1 × Fastener G1+ (Forged nail and rivet) · 1 × Battery G1</div>
+<div>Outputs</div><div>1 × Communications Equipment G2 (Field computer)</div>
+<div>Group</div><div>Defence and fieldwork</div>
+<div>Other hosts</div><div>Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision · Cleanroom G2 · HEPA and positive pressure · Cleanroom G3 · ULPA, airlocks and gowning · Cleanroom G4 · Vibration-isolated fab</div>
+<div>Order ID</div><code>order_communications_equipment_2_d77b27384c88</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/communications_equipment.png"><strong>Communications Equipment G3 · Electronics</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Integrated Electronics G3+ (Embedded controller) · 1 × Thermoplastics G3 (Acetal, polycarbonate, nylon, ABS) · 1 × Aluminium G1 · 1 × Molten Glass G2+ (Flat-glass melt) · 1 × Wire G3+ (Insulated stranded cable) · 1 × Fastener G2+ (Cut thread, standard sizes) · 2 × Battery G1</div>
+<div>Outputs</div><div>1 × Communications Equipment G3 (Rugged laptop)</div>
+<div>Group</div><div>Defence and fieldwork</div>
+<div>Other hosts</div><div>Assembly G3 · Production line · Assembly G4 · Clean / precision · Cleanroom G3 · ULPA, airlocks and gowning · Cleanroom G4 · Vibration-isolated fab</div>
+<div>Order ID</div><code>order_communications_equipment_3_039f9bf4331f</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/communications_equipment.png"><strong>Communications Equipment G4 · Electronics</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Integrated Electronics G4 (High-performance controller) · 1 × Thermoplastics G3 (Acetal, polycarbonate, nylon, ABS) · 1 × Thermoset Plastics G4 (Epoxy) · 1 × Aluminium G1 · 1 × Molten Glass G3+ (Low-iron melt) · 1 × Wire G3+ (Insulated stranded cable) · 1 × Electrical Components G3+ (Precision) · 1 × Fastener G3+ (High-tensile alloy steel, plated) · 2 × Battery G1</div>
+<div>Outputs</div><div>1 × Communications Equipment G4 (Long-distance terminal)</div>
+<div>Group</div><div>Defence and fieldwork</div>
+<div>Other hosts</div><div>Assembly G4 · Clean / precision · Cleanroom G4 · Vibration-isolated fab</div>
+<div>Order ID</div><code>order_communications_equipment_4_751129b28dc4</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/concrete_block.png"><strong>Concrete Blocks G1 · Bind screened aggregate</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>2 × Spoil G1 · 1 × Sand G1+ (Pit / river sand) · 1 × Cement G1+ (Lime mortar) · 1 × Water G1</div>
+<div>Outputs</div><div>1 × Concrete Blocks G1 (CMU)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Press G1 · Hand hammer and helve · Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_concrete_block_1_51db432eb380</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/concrete_block.png"><strong>Concrete Blocks G1 · Block yard</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Cement G1+ (Lime mortar) · 1 × Sand G1+ (Pit / river sand) · 1 × Water G1</div>
+<div>Outputs</div><div>1 × Concrete Blocks G1 (CMU)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Press G1 · Hand hammer and helve · Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_concrete_block_1_94ec3309ed03</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/concrete_block.png"><strong>Concrete Blocks G2 · Block yard</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Cement G3+ (Portland) · 1 × Sand G2+ (Washed or manufactured sand) · 1 × Rebar G1+ (Mild steel) · 1 × Water G1</div>
+<div>Outputs</div><div>1 × Concrete Blocks G2 (Precast panel)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_concrete_block_2_d138444cfce8</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/concrete_block.png"><strong>Concrete Blocks G3 · Block yard</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Cement G3+ (Portland) · 1 × Rebar G2+ (Galvanised or epoxy-coated) · 1 × Sand G2+ (Washed or manufactured sand) · 1 × Water G1</div>
+<div>Outputs</div><div>1 × Concrete Blocks G3 (Prestressed)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_concrete_block_3_ef1b269ca1e7</code></div></details>
+<details data-group="related" data-kind="alternate" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/construction_equipment.png"><strong>Construction Equipment G4 · Heavy assembly yard</strong>
+<span>Alternative machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Frame G4 (Reinforced composite) · 1 × Moving Parts G4 (Superalloy, single-crystal, magnetic bearings) · 1 × Hydraulic Equipment G4 (Servo) · 1 × Lightweight Alloy G3+ (Light structural alloys) · 1 × Flexible Alloy G4 (Shape memory or precision spring) · 1 × Durable Alloy G3+ (Advanced wear materials) · 1 × Welding Equipment G2 (Powered welding set) · 1 × Integrated Electronics G3+ (Embedded controller)</div>
+<div>Outputs</div><div>1 × Construction Equipment G4 (Heavy lift, automated plant)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Rail Works G2 · Assembly G3 · Production line · Assembly G4 · Clean / precision · Machine Works</div>
+<div>Order ID</div><code>order_construction_equipment_4_374b4b0d235f</code></div></details>
+<details data-group="related" data-kind="alternate" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/construction_equipment.png"><strong>Construction Equipment G4 · Retrofit existing crane</strong>
+<span>Alternative machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Construction Equipment G3 (Tower crane, hoist, concrete pump) · 1 × Hydraulic Equipment G4 (Servo) · 1 × Frame G4 (Reinforced composite) · 1 × Flexible Alloy G4 (Shape memory or precision spring) · 1 × Durable Alloy G3+ (Advanced wear materials) · 1 × Welding Equipment G2 (Powered welding set) · 1 × Integrated Electronics G3+ (Embedded controller)</div>
+<div>Outputs</div><div>1 × Construction Equipment G4 (Heavy lift, automated plant)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Rail Works G2 · Assembly G3 · Production line · Assembly G4 · Clean / precision · Machine Works</div>
+<div>Order ID</div><code>order_construction_equipment_4_1ad3957e0807</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/copper_plates.png"><strong>Copper Plates · Press</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Copper G1+ (Fire-refined)</div>
+<div>Outputs</div><div>1 × Copper Plates G1 (Rolled copper plate)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Press G1 · Hand hammer and helve · Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_copper_plates_1_bd2e36c05265</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/diamond.png"><strong>Diamond G1 · HPHT · industrial grit</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Carbon G3+ (Graphite) · 1 × Heat G3+ (High heat) · 1 × Electricity G1</div>
+<div>Outputs</div><div>1 × Diamond G1 (Industrial grit)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_diamond_1_c9b188fc7681</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/diamond.png"><strong>Diamond G2 · HPHT · controlled crystal growth</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Carbon G3+ (Graphite) · 1 × Heat G3+ (High heat) · 1 × Electricity G1</div>
+<div>Outputs</div><div>1 × Diamond G2 (Selected crystals)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_diamond_2_1c2f36b85497</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/diamond.png"><strong>Diamond G3 · CVD · grow and polish</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Diamond G2 (Selected crystals) · 1 × Methane G1 · 1 × Hydrogen G1 · 1 × Electricity G1</div>
+<div>Outputs</div><div>1 × Diamond G3 (Precision diamond)</div>
+<div>Group</div><div>Alloys and parts</div>
+<div>Other hosts</div><div>Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_diamond_3_4cb0d2da4da3</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/frame.png"><strong>Frame G1 · Joinery / assembly</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Sawn Lumber G1 · 1 × Iron G2+ (Forgeable Iron) · 1 × Fastener G1+ (Forged nail and rivet)</div>
+<div>Outputs</div><div>1 × Frame G1 (Timber and wrought iron)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Joining G1 · Riveting · Joining G2 · Forge welding · Joining G3 · Arc welding · Joining G4 · Vacuum brazing · Assembly G1 · Bench · Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_frame_1_77db5ca890b5</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/frame.png"><strong>Frame G2 · Joinery / assembly</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Steel G1+ (Basic Steel) · 1 × Fastener G2+ (Cut thread, standard sizes)</div>
+<div>Outputs</div><div>1 × Frame G2 (Rolled steel section)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Joining G2 · Forge welding · Joining G3 · Arc welding · Joining G4 · Vacuum brazing · Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_frame_2_f3e775c7073d</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/frame.png"><strong>Frame G2 · Rebuild frame</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Frame G1 (Timber and wrought iron) · 1 × Steel G1+ (Basic Steel) · 1 × Fastener G2+ (Cut thread, standard sizes)</div>
+<div>Outputs</div><div>1 × Frame G2 (Rolled steel section)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Joining G2 · Forge welding · Joining G3 · Arc welding · Joining G4 · Vacuum brazing · Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_frame_2_5131ed599f77</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/frame.png"><strong>Frame G3 · Joinery / assembly</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Durable Alloy G1+ (Hardened steels) · 1 × Aluminium G1 · 1 × Fastener G3+ (High-tensile alloy steel, plated)</div>
+<div>Outputs</div><div>1 × Frame G3 (Alloy steel and aluminium extrusion)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Joining G3 · Arc welding · Joining G4 · Vacuum brazing · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_frame_3_3ead14dac9ba</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/frame.png"><strong>Frame G3 · Rebuild frame</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Frame G2 (Rolled steel section) · 1 × Durable Alloy G1+ (Hardened steels) · 1 × Aluminium G1 · 1 × Fastener G3+ (High-tensile alloy steel, plated)</div>
+<div>Outputs</div><div>1 × Frame G3 (Alloy steel and aluminium extrusion)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Joining G3 · Arc welding · Joining G4 · Vacuum brazing · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_frame_3_f3943f873538</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/frame.png"><strong>Frame G4 · Composite frame</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Durable Alloy G2+ (Tool steel or cemented carbide) · 1 × Lightweight Alloy G4 (Aerospace alloys) · 1 × Fastener G4 (Stainless, titanium, Inconel)</div>
+<div>Outputs</div><div>1 × Frame G4 (Reinforced composite)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Joining G4 · Vacuum brazing · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_frame_4_843f7e3d137d</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/frame.png"><strong>Frame G4 · Rebuild frame</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Frame G3 (Alloy steel and aluminium extrusion) · 1 × Durable Alloy G2+ (Tool steel or cemented carbide) · 1 × Lightweight Alloy G4 (Aerospace alloys) · 1 × Fastener G4 (Stainless, titanium, Inconel)</div>
+<div>Outputs</div><div>1 × Frame G4 (Reinforced composite)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Joining G4 · Vacuum brazing · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_frame_4_871d2a6b5477</code></div></details>
+<details data-group="related" data-kind="alternate" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/mining_equipment.png"><strong>Mining Equipment G1 · Workshop</strong>
+<span>Alternative machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Frame G1+ (Timber and wrought iron) · 1 × Tool G1+ (Hand tool) · 1 × Moving Parts G1+ (Wood, fired clay or cast metal) · 1 × Fastener G1+ (Forged nail and rivet)</div>
+<div>Outputs</div><div>1 × Mining Equipment G1 (Hand extraction kit)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Rudimentary Workshop · Workshop · Modern Workshop · Advanced Workshop · Assembly G1 · Bench · Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_mining_equipment_1_d0865fac2365</code></div></details>
+<details data-group="related" data-kind="alternate" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/mining_equipment.png"><strong>Mining Equipment G2 · Workshop</strong>
+<span>Alternative machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Drill G1–G3 (Hand auger and pick) · 1 × Frame G1+ (Timber and wrought iron) · 1 × Moving Parts G1+ (Wood, fired clay or cast metal) · 1 × Fastener G1+ (Forged nail and rivet) · 1 × Wire G1+ (Basic wire)</div>
+<div>Outputs</div><div>1 × Mining Equipment G2 (Auger and winch)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Workshop · Modern Workshop · Advanced Workshop · Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_mining_equipment_2_e742d5146457</code></div></details>
+<details data-group="related" data-kind="alternate" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/mining_equipment.png"><strong>Mining Equipment G3 · Assembly</strong>
+<span>Alternative machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Drill G2–G3 (Pneumatic rock drill) · 1 × Frame G2+ (Rolled steel section) · 1 × Moving Parts G2+ (Alloy steel, ball bearings) · 1 × Compressor G2+ (Piston / reciprocating) · 1 × Hydraulic Equipment G2+ (Low pressure) · 1 × Piping G2+ (Steel or lead)</div>
+<div>Outputs</div><div>1 × Mining Equipment G3 (Pneumatic rig)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Modern Workshop · Advanced Workshop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_mining_equipment_3_626f94ce3540</code></div></details>
+<details data-group="related" data-kind="alternate" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/mining_equipment.png"><strong>Mining Equipment G4 · Assembly</strong>
+<span>Alternative machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Drill G3 (Rotary rig) · 1 × Frame G3+ (Alloy steel and aluminium extrusion) · 1 × Moving Parts G3+ (Hardened, ground, ceramic hybrid) · 1 × Engine G3+ (Multi-cylinder diesel) · 1 × Hydraulic Equipment G3+ (High pressure) · 1 × Durable Alloy G2+ (Tool steel or cemented carbide)</div>
+<div>Outputs</div><div>1 × Mining Equipment G4 (Hydraulic rotary rig)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Advanced Workshop · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_mining_equipment_4_d1e1b471d471</code></div></details>
+<details data-group="related" data-kind="alternate" data-grade="5">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/mining_equipment.png"><strong>Mining Equipment G5 · Assembly</strong>
+<span>Alternative machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Drill G4 (Deep and directional) · 1 × Frame G4 (Reinforced composite) · 1 × Moving Parts G4 (Superalloy, single-crystal, magnetic bearings) · 1 × Motor G4+ (PM servo) · 1 × Hydraulic Equipment G4 (Servo) · 1 × Durable Alloy G3+ (Advanced wear materials) · 1 × Integrated Electronics G3+ (Embedded controller) · 1 × Optics G2+ (Coated optics)</div>
+<div>Outputs</div><div>1 × Mining Equipment G5 (Deep directional rig)</div>
+<div>Group</div><div>Machinery</div>
+<div>Other hosts</div><div>Advanced Workshop · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_mining_equipment_5_8cddc211f0dc</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/piping.png"><strong>Piping G1 · Forming</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Clay G1 · 1 × Heat G2+ (Medium heat)</div>
+<div>Outputs</div><div>1 × Piping G1 (Clay)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Drawing &amp; Extrusion G1 · Draw bench and screw press · Drawing &amp; Extrusion G2 · Hydraulic extrusion press · Drawing &amp; Extrusion G3 · Automated extrusion line</div>
+<div>Order ID</div><code>order_piping_1_8099125b5a7a</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/piping.png"><strong>Piping G2 · Lead pipe · industrial use</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Lead G1</div>
+<div>Outputs</div><div>1 × Piping G2 (Steel or lead)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Drawing &amp; Extrusion G2 · Hydraulic extrusion press · Drawing &amp; Extrusion G3 · Automated extrusion line</div>
+<div>Order ID</div><code>order_piping_2_6a2c9b8f2c2c</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/piping.png"><strong>Piping G2 · Steel pipe</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Steel G1+ (Basic Steel) · 1 × Ceramics G1+ (Fired clay)</div>
+<div>Outputs</div><div>1 × Piping G2 (Steel or lead)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Drawing &amp; Extrusion G2 · Hydraulic extrusion press · Drawing &amp; Extrusion G3 · Automated extrusion line</div>
+<div>Order ID</div><code>order_piping_2_74152a7803b1</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/piping.png"><strong>Piping G3 · Copper pipe</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Copper G3+ (Electrolytic)</div>
+<div>Outputs</div><div>1 × Piping G3 (Copper G3+)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Drawing &amp; Extrusion G3 · Automated extrusion line</div>
+<div>Order ID</div><code>order_piping_3_513d77ea719b</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/piping.png"><strong>Piping G4 · Specialist pipe</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × High-Temperature Alloy G2+ (Nickel–chromium family) · 1 × Ceramics G2+ (Porcelain)</div>
+<div>Outputs</div><div>1 × Piping G4 (High-Temperature Alloy G2+)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Drawing &amp; Extrusion G3 · Automated extrusion line</div>
+<div>Order ID</div><code>order_piping_4_71c677a13b76</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/roof_tiles.png"><strong>Roof Tiles G1 · Forming</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Sawn Lumber G1</div>
+<div>Outputs</div><div>1 × Roof Tiles G1 (Wood shingles)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Press G1 · Hand hammer and helve · Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press · Rolling Mill · Rolling Mill (G2) · Rolling Mill (G3)</div>
+<div>Order ID</div><code>order_roof_tiles_1_544c6d137fad</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/roof_tiles.png"><strong>Roof Tiles G2 · Forming</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Sheet G2 (Hot-rolled) · 1 × Fastener G1+ (Forged nail and rivet)</div>
+<div>Outputs</div><div>1 × Roof Tiles G2 (Steel roofing)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press · Rolling Mill (G2) · Rolling Mill (G3)</div>
+<div>Order ID</div><code>order_roof_tiles_2_976f424d05da</code></div></details>
+<details data-group="related" data-kind="alternate" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/roof_tiles.png"><strong>Roof Tiles G3 · Forming</strong>
+<span>Alternative machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Ceramics G1+ (Fired clay) · 1 × Rubber G1+ (Natural / reclaimed)</div>
+<div>Outputs</div><div>1 × Roof Tiles G3 (Ceramic tiles with rubber seals)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Rudimentary kiln · Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_roof_tiles_3_681156491dd3</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/rubber.png"><strong>Rubber G2 · Rubber works</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Olefins G1+ (Mixed) · 1 × Aromatics G1</div>
+<div>Outputs</div><div>1 × Rubber G2 (SBR / butyl)</div>
+<div>Group</div><div>Chemicals</div>
+<div>Other hosts</div><div>Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_rubber_2_066f33d361e7</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/rubber.png"><strong>Rubber G3 · Rubber works</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Olefins G1+ (Mixed) · 1 × Chlorine G1</div>
+<div>Outputs</div><div>1 × Rubber G3 (Neoprene / nitrile)</div>
+<div>Group</div><div>Chemicals</div>
+<div>Other hosts</div><div>Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_rubber_3_8bfa565aab53</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/rubber.png"><strong>Rubber G4 · Rubber works</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Silicon G1+ (Metallurgical silicon) · 1 × Methanol G1</div>
+<div>Outputs</div><div>1 × Rubber G4 (Silicone)</div>
+<div>Group</div><div>Chemicals</div>
+<div>Other hosts</div><div>Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_rubber_4_4bb07f299f74</code></div></details>
+<details data-group="related" data-kind="alternate" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/sheet.png"><strong>Sheet G1 · Press / rolling mill</strong>
+<span>Alternative machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Iron G2+ (Forgeable Iron)</div>
+<div>Outputs</div><div>1 × Sheet G1 (Hand-beaten or reclaimed corrugated sheet)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Rolling Mill · Rolling Mill (G2) · Rolling Mill (G3) · Press G1 · Hand hammer and helve · Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_sheet_1_04be13b6122f</code></div></details>
+<details data-group="related" data-kind="alternate" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/sheet.png"><strong>Sheet G2 · Press / rolling mill</strong>
+<span>Alternative machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Steel G1+ (Basic Steel)</div>
+<div>Outputs</div><div>1 × Sheet G2 (Hot-rolled)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Rolling Mill (G2) · Rolling Mill (G3) · Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_sheet_2_fbbcb13324b3</code></div></details>
+<details data-group="related" data-kind="alternate" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/sheet.png"><strong>Sheet G2 · Re-roll or clad stock</strong>
+<span>Alternative machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Sheet G1 (Hand-beaten or reclaimed corrugated sheet) · 1 × Steel G1+ (Basic Steel)</div>
+<div>Outputs</div><div>1 × Sheet G2 (Hot-rolled)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Rolling Mill (G2) · Rolling Mill (G3) · Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_sheet_2_cc033a3113ea</code></div></details>
+<details data-group="related" data-kind="alternate" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/sheet.png"><strong>Sheet G3 · Press / rolling mill</strong>
+<span>Alternative machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Aluminium G1</div>
+<div>Outputs</div><div>1 × Sheet G3 (Cold-rolled, galvanised, coated)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Rolling Mill (G3) · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_sheet_3_a9b3618d5ecb</code></div></details>
+<details data-group="related" data-kind="alternate" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/sheet.png"><strong>Sheet G3 · Re-roll or clad stock</strong>
+<span>Alternative machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Sheet G2 (Hot-rolled) · 1 × Aluminium G1</div>
+<div>Outputs</div><div>1 × Sheet G3 (Cold-rolled, galvanised, coated)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Rolling Mill (G3) · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_sheet_3_c31dfe0457e2</code></div></details>
+<details data-group="related" data-kind="alternate" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/sheet.png"><strong>Sheet G4 · Press / rolling mill</strong>
+<span>Alternative machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × High-Temperature Alloy G2+ (Nickel–chromium family)</div>
+<div>Outputs</div><div>1 × Sheet G4 (Foil, clad, precision-gauge)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Rolling Mill (G3) · Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_sheet_4_8fe661ede3e4</code></div></details>
+<details data-group="related" data-kind="alternate" data-grade="4">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/sheet.png"><strong>Sheet G4 · Re-roll or clad stock</strong>
+<span>Alternative machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Sheet G3 (Cold-rolled, galvanised, coated) · 1 × High-Temperature Alloy G2+ (Nickel–chromium family)</div>
+<div>Outputs</div><div>1 × Sheet G4 (Foil, clad, precision-gauge)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Rolling Mill (G3) · Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_sheet_4_86061e943320</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/solid_biofuel.png"><strong>Solid Biofuel G1 · Dry and bind agricultural waste</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>5 × Agricultural Waste G1</div>
+<div>Outputs</div><div>3 × Solid Biofuel G1 (Dried fuel slabs)</div>
+<div>Group</div><div>Heat and fuels</div>
+<div>Other hosts</div><div>Press G1 · Hand hammer and helve · Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press · Rudimentary Workshop · Workshop · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_solid_biofuel_1_57417ffc65f5</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/solid_biofuel.png"><strong>Solid Biofuel G1 · Dry and bind forestry waste</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>5 × Forestry Waste G1</div>
+<div>Outputs</div><div>3 × Solid Biofuel G1 (Dried fuel slabs)</div>
+<div>Group</div><div>Heat and fuels</div>
+<div>Other hosts</div><div>Press G1 · Hand hammer and helve · Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press · Rudimentary Workshop · Workshop · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_solid_biofuel_1_608b2b9a7f94</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/solid_biofuel.png"><strong>Solid Biofuel G1 · Dry and bind grasses</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>5 × Grasses G1</div>
+<div>Outputs</div><div>3 × Solid Biofuel G1 (Dried fuel slabs)</div>
+<div>Group</div><div>Heat and fuels</div>
+<div>Other hosts</div><div>Press G1 · Hand hammer and helve · Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press · Rudimentary Workshop · Workshop · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_solid_biofuel_1_4f2a6f34aabe</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/solid_biofuel.png"><strong>Solid Biofuel G1 · Dry and bind wood</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>5 × Wood G1</div>
+<div>Outputs</div><div>3 × Solid Biofuel G1 (Dried fuel slabs)</div>
+<div>Group</div><div>Heat and fuels</div>
+<div>Other hosts</div><div>Press G1 · Hand hammer and helve · Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press · Rudimentary Workshop · Workshop · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_solid_biofuel_1_d2d4399eb9a4</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/solid_biofuel.png"><strong>Solid Biofuel G2 · Press grasses</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>5 × Grasses G1</div>
+<div>Outputs</div><div>4 × Solid Biofuel G2 (Compressed fuel slabs) · 1 × Lignin G1</div>
+<div>Group</div><div>Heat and fuels</div>
+<div>Other hosts</div><div>Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press · Workshop · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_solid_biofuel_2_fc15caa411fe</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/solid_biofuel.png"><strong>Solid Biofuel G2 · Press wood</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>5 × Wood G1</div>
+<div>Outputs</div><div>4 × Solid Biofuel G2 (Compressed fuel slabs) · 1 × Lignin G1</div>
+<div>Group</div><div>Heat and fuels</div>
+<div>Other hosts</div><div>Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press · Workshop · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_solid_biofuel_2_ecf41d8c543e</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/solid_biofuel.png"><strong>Solid Biofuel G2 · Press woodchips</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>5 × Woodchips G1</div>
+<div>Outputs</div><div>4 × Solid Biofuel G2 (Compressed fuel slabs) · 1 × Lignin G1</div>
+<div>Group</div><div>Heat and fuels</div>
+<div>Other hosts</div><div>Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press · Workshop · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_solid_biofuel_2_77c362c81a63</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/solid_biofuel.png"><strong>Solid Biofuel G2 · Repress dried slabs</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>3 × Solid Biofuel G1 (Dried fuel slabs) · 1 × Lignin G1</div>
+<div>Outputs</div><div>4 × Solid Biofuel G2 (Compressed fuel slabs)</div>
+<div>Group</div><div>Heat and fuels</div>
+<div>Other hosts</div><div>Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press · Workshop · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_solid_biofuel_2_257f1cf9a7eb</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/tyre.png"><strong>Tyre · Basic tyre</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Rubber G1+ (Natural / reclaimed) · 1 × Sulfur G1</div>
+<div>Outputs</div><div>1 × Tyre G1</div>
+<div>Group</div><div>Transport</div>
+<div>Other hosts</div><div>Press G1 · Hand hammer and helve · Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_tyre_1_b0ecb0c78fc7</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/tyre.png"><strong>Tyre · Steel belt tyre</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Rubber G1+ (Natural / reclaimed) · 1 × Sulfur G1 · 1 × Steel G1+ (Basic Steel)</div>
+<div>Outputs</div><div>1 × Tyre G1</div>
+<div>Group</div><div>Transport</div>
+<div>Other hosts</div><div>Press G1 · Hand hammer and helve · Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_tyre_1_c126b25d2003</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/tyre.png"><strong>Tyre · Textile cord tyre</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Rubber G1+ (Natural / reclaimed) · 1 × Sulfur G1 · 1 × Fabric G2+ (Woven cloth)</div>
+<div>Outputs</div><div>1 × Tyre G1</div>
+<div>Group</div><div>Transport</div>
+<div>Other hosts</div><div>Press G1 · Hand hammer and helve · Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_tyre_1_953b3913db47</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/vegetable_oil.png"><strong>Vegetable Oil · Press oil crops</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>4 × Oil Crops G1</div>
+<div>Outputs</div><div>1 × Vegetable Oil G1 · 2 × Animal Feed G2 (Compounded) · 1 × Agricultural Waste G1</div>
+<div>Group</div><div>Food and drink</div>
+<div>Other hosts</div><div>Press G1 · Hand hammer and helve · Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press · Liquid Filter G1 · Sand and cloth · Liquid Filter G2 · Plate-and-frame press · Liquid Filter G3 · Rotary vacuum drum · Liquid Filter G4 · Membrane</div>
+<div>Order ID</div><code>order_vegetable_oil_1_284ab058d46b</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/window.png"><strong>Window G1 · Assemble one window</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Window Glazing G1+ (Single float) · 1 × Window Frame G1+ (Timber or PVC) · 1 × Window Hardware G1+ (Basic fittings)</div>
+<div>Outputs</div><div>1 × Window G1 (Single)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Assembly G1 · Bench · Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_window_1_5510e96bf2ab</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/window.png"><strong>Window G2 · Assemble one window</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Window Glazing G2+ (Double, low-E and argon) · 1 × Window Frame G2+ (Insulated frame) · 1 × Window Hardware G2 (Precision fittings)</div>
+<div>Outputs</div><div>1 × Window G2 (Double)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_window_2_b47a163d4dca</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/window.png"><strong>Window G2 · Refit previous grade</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Window G1 (Single) · 1 × Window Glazing G2+ (Double, low-E and argon) · 1 × Window Frame G2+ (Insulated frame) · 1 × Window Hardware G2 (Precision fittings)</div>
+<div>Outputs</div><div>1 × Window G2 (Double)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_window_2_432d9f6dce87</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/window.png"><strong>Window G3 · Assemble one window</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Window Glazing G3 (Triple / laminated and krypton) · 1 × Window Frame G3 (Composite with PU break) · 1 × Window Hardware G2 (Precision fittings)</div>
+<div>Outputs</div><div>1 × Window G3 (Triple)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_window_3_5812c8f78b31</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/window.png"><strong>Window G3 · Refit previous grade</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Window G2 (Double) · 1 × Window Glazing G3 (Triple / laminated and krypton) · 1 × Window Frame G3 (Composite with PU break) · 1 × Window Hardware G2 (Precision fittings)</div>
+<div>Outputs</div><div>1 × Window G3 (Triple)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_window_3_f1ef0175a3bf</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/window_frame.png"><strong>Window Frame G1 · Joinery / forming</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Sawn Lumber G1</div>
+<div>Outputs</div><div>1 × Window Frame G1 (Timber or PVC)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Drawing &amp; Extrusion G1 · Draw bench and screw press · Drawing &amp; Extrusion G2 · Hydraulic extrusion press · Drawing &amp; Extrusion G3 · Automated extrusion line · Rudimentary Workshop · Workshop · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_window_frame_1_f06f087eaafd</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/window_frame.png"><strong>Window Frame G2 · Fit thermal break</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Frame G1+ (Timber and wrought iron) · 1 × Insulation G1+ (Straw, sawdust, EPS) · 1 × Fastener G1+ (Forged nail and rivet)</div>
+<div>Outputs</div><div>1 × Window Frame G2 (Insulated frame)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Drawing &amp; Extrusion G2 · Hydraulic extrusion press · Drawing &amp; Extrusion G3 · Automated extrusion line · Workshop · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_window_frame_2_18761b875727</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/window_frame.png"><strong>Window Frame G3 · Composite assembly</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Lightweight Alloy G1+ (Cast aluminium) · 1 × Insulation G3+ (Polyurethane foam) · 1 × Fastener G2+ (Cut thread, standard sizes)</div>
+<div>Outputs</div><div>1 × Window Frame G3 (Composite with PU break)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Drawing &amp; Extrusion G3 · Automated extrusion line · Modern Workshop · Advanced Workshop</div>
+<div>Order ID</div><code>order_window_frame_3_7ed59c5db1bc</code></div></details>
+<details data-group="related" data-kind="alternate" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/window_glazing.png"><strong>Window Glazing G1 · Form glazing</strong>
+<span>Alternative machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Molten Glass G1+ (Container melt)</div>
+<div>Outputs</div><div>1 × Window Glazing G1 (Single float)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Casting Mould · Precision Casting Mould · Automated Precision Casting Cell · Press G1 · Hand hammer and helve · Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_window_glazing_1_9195b38a76ab</code></div></details>
+<details data-group="related" data-kind="alternate" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/window_glazing.png"><strong>Window Glazing G2 · Form glazing</strong>
+<span>Alternative machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Molten Glass G2+ (Flat-glass melt) · 1 × Air Gas G2+ (Industrial supply · argon)</div>
+<div>Outputs</div><div>1 × Window Glazing G2 (Double, low-E and argon)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Precision Casting Mould · Automated Precision Casting Cell · Press G2 · Board drop hammer · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_window_glazing_2_a0c406f22896</code></div></details>
+<details data-group="related" data-kind="alternate" data-grade="3">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/window_glazing.png"><strong>Window Glazing G3 · Form glazing</strong>
+<span>Alternative machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Molten Glass G3+ (Low-iron melt) · 1 × Air Gas G3+ (Specialty supply · purified argon and krypton)</div>
+<div>Outputs</div><div>1 × Window Glazing G3 (Triple / laminated and krypton)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Automated Precision Casting Cell · Press G3 · Hydraulic forging press · Press G4 · Hot isostatic press</div>
+<div>Order ID</div><code>order_window_glazing_3_789d8a83d76a</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="1">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/window_hardware.png"><strong>Window Hardware G1 · Hardware assembly</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Moving Parts G1+ (Wood, fired clay or cast metal) · 1 × Fastener G1+ (Forged nail and rivet) · 1 × Flexible Alloy G1+ (Ductile copper alloys)</div>
+<div>Outputs</div><div>1 × Window Hardware G1 (Basic fittings)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Assembly G1 · Bench · Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_window_hardware_1_3838ae5dc526</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/window_hardware.png"><strong>Window Hardware G2 · Hardware assembly</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Moving Parts G2+ (Alloy steel, ball bearings) · 1 × Fastener G2+ (Cut thread, standard sizes) · 1 × Flexible Alloy G1+ (Ductile copper alloys)</div>
+<div>Outputs</div><div>1 × Window Hardware G2 (Precision fittings)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_window_hardware_2_d856ddfbd733</code></div></details>
+<details data-group="related" data-kind="primary" data-grade="2">
+<summary><img alt="" loading="lazy" src="../../../../../../assets/goods/window_hardware.png"><strong>Window Hardware G2 · Refit previous grade</strong>
+<span>Primary machine</span><b>—</b></summary>
+<div class="bill"><div>Inputs</div><div>1 × Window Hardware G1 (Basic fittings) · 1 × Moving Parts G2+ (Alloy steel, ball bearings) · 1 × Fastener G2+ (Cut thread, standard sizes) · 1 × Flexible Alloy G1+ (Ductile copper alloys)</div>
+<div>Outputs</div><div>1 × Window Hardware G2 (Precision fittings)</div>
+<div>Group</div><div>Construction</div>
+<div>Other hosts</div><div>Assembly G2 · Fitting shop · Assembly G3 · Production line · Assembly G4 · Clean / precision</div>
+<div>Order ID</div><code>order_window_hardware_2_389de4b41068</code></div></details>
+</main><footer>Verified in Godot on both core grades with equal crews and supplies. Speed excludes staffing and skill modifiers.</footer>
+<script>
+const all = s => [...document.querySelectorAll(s)], rows = all('details')
+const plan = document.querySelector('#plan'), bays = all('.bay'), rate = document.querySelector('#rate')
+const coreRows = rows.filter(r=>r.dataset.group==='core')
+const types = [...bays[0].options].map(o=>o.value).filter(Boolean)
+function loadBays(kinds){
+  bays.forEach((b,i)=>b.value=kinds[i] || '')
+  show()
+}
+document.querySelector('#broad').onclick=()=>loadBays(types)
+document.querySelector('#devices').onclick=()=>loadBays(['electronics_assembly','power_electrics','forming_drawing','machining_fabrication'])
+document.querySelector('#robots').onclick=()=>loadBays(['robotics_automation','electronics_assembly','mechanical_assembly','power_electrics'])
+for(const field of [plan,...bays,rate]) field.onchange=show
+const q = document.querySelector('#q'), grade = document.querySelector('#grade')
+let page = 'core', tag = 'all'
+for (const n of [...new Set(rows.map(r=>r.dataset.grade))].sort()) grade.add(new Option('G'+n,n))
+const words = rows.map(r=>r.textContent.toLowerCase())
+function show(){
+  const fitted = bays.map(b=>b.value).filter(Boolean)
+  const eligible = new Set(plan.checked ? fitted : types)
+  const boosted = r=>eligible.has(r.dataset.kind)
+  const jobs = 2+2*fitted.length
+  const count = coreRows.filter(boosted).length
+  document.querySelector('#layout').hidden=!plan.checked
+  document.querySelector('#stats').textContent = plan.checked
+    ? count+' of '+coreRows.length+' recipes can run at 1.5× · '+(coreRows.length-count)+' at base speed · '+jobs+' job slots'
+    : count+' of '+coreRows.length+' recipes have a specialist across all '+types.length+' workshop types.'
+  const terms=q.value.toLowerCase().trim().split(/\s+/)
+  all('[data-scope]').forEach(e=>e.hidden=e.dataset.scope!==page)
+  all('[data-page]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.page===page))
+  all('[data-tag]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.tag===tag))
+  let n=0
+  rows.forEach((r,i)=>{
+    if(r.dataset.group==='core'){
+      r.querySelector('summary b').textContent=boosted(r)?'1.5×':'1×'
+      r.classList.toggle('base', !boosted(r))
+    }
+    r.hidden = r.dataset.group!==page || (tag!=='all' && r.dataset.kind!==tag) ||
+      (page==='core' && plan.checked && rate.value && (rate.value==='fast')!==boosted(r)) ||
+      (grade.value && r.dataset.grade!==grade.value) || !terms.every(t=>words[i].includes(t))
+    if (!r.hidden) n++
+  })
+  document.querySelector('#count').textContent=n===0?'No matching recipes':n+' recipe'+(n===1?'':'s')
+}
+all('[data-page]').forEach(b=>b.onclick=()=>{page=b.dataset.page;tag='all';show()})
+all('[data-tag]').forEach(b=>b.onclick=()=>{tag=b.dataset.tag;show()})
+document.querySelector('#reset').onclick=()=>{tag='all';grade.value=q.value=rate.value='';rows.forEach(r=>r.open=false);plan.checked=false;loadBays(types)}
+q.oninput=grade.onchange=show
+show()
+</script></html>
