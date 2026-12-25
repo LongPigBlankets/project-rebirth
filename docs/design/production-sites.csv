@@ -90,6 +90,7 @@ Flat conveyor G1 · Paired short section,flat_conveyor_g1_double_half,Prototype,
 Flat conveyor G1 · Single,flat_conveyor_g1_single,Prototype,0,0,10 × Iron + 5 × Wood + 10 × Moving Parts,,1 × Construction Equipment G1+,res://assets/conveyors/flat/flat_conveyor_g1_single.glb
 Flat conveyor G1 · Single corner,flat_conveyor_g1_single_corner,Prototype,0,0,10 × Iron + 5 × Wood + 10 × Moving Parts,,1 × Construction Equipment G1+,res://assets/conveyors/flat/flat_conveyor_g1_single_corner.glb
 Flat conveyor G1 · Single merge,flat_conveyor_g1_single_merge,Prototype,0,0,10 × Iron + 5 × Wood + 10 × Moving Parts,,1 × Construction Equipment G1+,res://assets/conveyors/flat/flat_conveyor_g1_single_merge.glb
+Flat conveyor G1 · Splitter,flat_conveyor_g1_single_splitter,Production,0,0,10 × Iron + 5 × Wood + 15 × Moving Parts,,1 × Construction Equipment G1+,res://assets/conveyors/flat/flat_conveyor_g1_single_splitter.glb
 Flat conveyor G1 · Single short section,flat_conveyor_g1_single_half,Prototype,0,0,5 × Iron + 3 × Wood + 5 × Moving Parts,,1 × Construction Equipment G1+,res://assets/conveyors/flat/flat_conveyor_g1_single_half.glb
 Flat conveyor G2 · Paired,flat_conveyor_g2_double,Prototype,0,0,10 × Steel + 10 × Iron + 1 × Motor + 5 × Moving Parts,,1 × Construction Equipment G1+,res://assets/conveyors/flat/flat_conveyor_g2_double.glb
 Flat conveyor G2 · Paired corner,flat_conveyor_g2_double_corner,Prototype,0,0,10 × Steel + 10 × Iron + 1 × Motor + 5 × Moving Parts,,1 × Construction Equipment G1+,res://assets/conveyors/flat/flat_conveyor_g2_double_corner.glb

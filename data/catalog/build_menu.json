@@ -316,6 +316,7 @@
       "flat_conveyor_g4_single",
       "flat_conveyor_g4_double",
       "flat_conveyor_g1_single_merge",
+      "flat_conveyor_g1_single_splitter",
       "flat_conveyor_g1_double_merge",
       "flat_conveyor_g2_single_merge",
       "flat_conveyor_g2_double_merge",

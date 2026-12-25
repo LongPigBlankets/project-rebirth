@@ -148,6 +148,7 @@ static func keepers(ui,b) -> void:
 
 static func controls(ui,b) -> void:
 	if Definitions.keeper_slots(b.kind)>0 and not b.under_construction: keepers(ui,b)
+	if Modules.Lines.Splitter.is_splitter(b.kind): Modules.Lines.Splitter.panel(ui,b); return
 	if b.kind.begins_with("flat_conveyor_"):
 		ui._hint(ui.inspector,"Joins a goods outlet to a store, or to a module that uses the goods. A belt from a Manufacturing Core that ends in the open sets them down past its last section, so keep that tile clear.")
 		return

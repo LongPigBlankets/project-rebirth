@@ -23,6 +23,15 @@ Most other modules put their products straight into the stock and draw their inp
 a module therefore only shows the goods; it does not limit the module. One grade 1 belt carries 30 of the 48 ore an hour that a fully
 worked dig site digs, and the rest waits at the pit.
 
+**A splitter shares one belt between others.** The Flat conveyor G1 · Splitter (`scripts/conveyor_splitter.gd`, one 2 x 2 m tile) is a
+turntable: a load runs on from any side, the table turns, and it leaves by another. Each way out has a share from 0 to 3 in its details
+panel. A share of 2 gets twice what 1 gets, and 0 shuts it. A way that cannot take the goods is passed over and its part goes to the
+others; it may not claim it back later. Splitters can stand one behind another. It carries packed and loose goods at 30 an hour, and
+carbon for a chamber or a lance, but like a merge it cannot climb into their hoppers itself. A plain merge still shares evenly.
+It works by itself: no worker, and no power yet. Grades 2 to 4 and a paired one are not made. Cost and build time are provisional.
+[Mockup](plans/conveyor-splitter-g1.jpg). Model: `tools/blender/conveyor_splitter_builder.py`.
+Test: `tests/conveyor_splitter_test.gd`.
+
 **When the far end is blocked,** goods wait at the outlet, 60 at most, and the panel says so. Taking up a belt sets its load down at the outlet.
 
 The Mixed Storage G2 has a place for each: packed goods at the ends of its back, loose goods and a Water Pipe along it (docs/mixed-store.md).
