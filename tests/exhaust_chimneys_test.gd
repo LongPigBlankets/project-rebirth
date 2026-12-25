@@ -10,10 +10,10 @@ func building(w,kind:String,tile:Vector2i,turns:int=0) -> BuildingData:
 	var b:=BuildingData.new(); b.kind=kind; b.id=w.next_id; w.next_id+=1; b.tile=tile; b.quarter_turns=turns
 	b.display_name=Definitions.BUILDING_TYPES[kind].name; w.buildings.append(b); return b
 func _init() -> void:
-	expect(Definitions.BUILDING_TYPES.exhaust_tower.name=="Rudimentary Exhaust","Original type renamed without changing its ID")
-	expect(Definitions.BUILDING_TYPES.exhaust_chimneys.name=="Large Exhaust","New type named")
+	expect(Definitions.BUILDING_TYPES.exhaust_tower.name=="Exhaust Chimney" and not Definitions.BUILDING_TYPES.exhaust_tower.has("ladder"),"The small one has one grade only")
+	expect(Definitions.BUILDING_TYPES.exhaust_chimneys.name=="Large Exhaust Chimney G1" and Definitions.BUILDING_TYPES.exhaust_chimneys.grade==1,"The large one is a grade 1 of three")
 	var legacy:=BuildingData.from_dict({"kind":"exhaust_tower","name":"Exhaust Tower"})
-	expect(legacy.display_name=="Rudimentary Exhaust","Old default save name migrated")
+	expect(legacy.display_name=="Exhaust Chimney","Old default save name migrated")
 	legacy=BuildingData.from_dict({"kind":"exhaust_tower","name":"My north exhaust"})
 	expect(legacy.display_name=="My north exhaust","Custom save names preserved")
 	var profile:Dictionary=Definitions.BUILDING_TYPES.rudimentary_ventilation.exhaust_profile.duplicate()

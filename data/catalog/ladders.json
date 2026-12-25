@@ -635,6 +635,7 @@
           }
         }
       ]
-    }
+    },
+    {"id": "large_exhaust_chimney", "name": "Large Exhaust Chimney", "role": "exhaust", "industry": "metallurgy", "contract": {"footprint": [5, 5]}, "rungs": [{"grade": 1, "building": "exhaust_chimneys", "tech_level": 2, "type_name": "Brick and steel chimney"}], "planned_grades": [2, 3]}
   ]
 }
