@@ -245,7 +245,7 @@ static func dispatch(world,cart:Dictionary) -> Dictionary:
 	var useful:=false
 	for token in cart.cargo:
 		if int(cart.cargo[token])>0 and missing(st,Inventory.good(token))>0: useful=true
-	if space>0 and not useful and world.buildings.any(func(b): return b.kind=="storage" and world.usable_building(b) and p.distance_to(Definitions.tile_center(b.entrance_tile()))<3.0):
+	if space>0 and not useful and world.buildings.any(func(b): return Definitions.general_store(b.kind) and world.usable_building(b) and p.distance_to(Definitions.tile_center(b.entrance_tile()))<3.0):
 		for good in BILL:
 			if not world.Carts.compatible(cart,good): continue
 			var left:=missing(st,good)-int(Inventory.quantity(cart.cargo,good))

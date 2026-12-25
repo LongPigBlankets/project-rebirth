@@ -10,6 +10,7 @@ const Thermal=preload("res://scripts/thermal_pipes.gd")
 const Inventory = preload("res://scripts/graded_inventory.gd")
 const Carts = preload("res://scripts/cart_logistics.gd")
 const Skills = preload("res://scripts/skill_progression.gd")
+const Coolant = preload("res://scripts/coolant.gd")
 const Rest = preload("res://scripts/accommodation.gd")
 const Catalog = preload("res://scripts/data/catalog.gd")
 static var FLOWS: Array = ["electricity","mechanical_power","steam","hot_water","heat","compute",
@@ -125,6 +126,7 @@ static func qualification(world,b,recipe:Dictionary,workers:Array) -> String:
 	if spec.get("action")=="discharge" and outfall(world,b)==Vector2i(-9999,-9999):
 		return "Requires a water-facing outlet"
 	var issue:=Fields.site_issue(world,b,spec)
+	if issue.is_empty() and b.kind in Coolant.STATIONS: issue=Coolant.issue(world,b)
 	if not issue.is_empty(): return issue
 	if spec.get("finite",false) and world.production_state.get(spec.reserve,0)>=spec.get("limit",1):
 		return "Depleted · "+str(spec.source)
@@ -306,12 +308,21 @@ static func run_order(world,b,recipe:Dictionary,workers:Array,speed:float=-1.,se
 		return
 	var chosen:=plan(world,b,recipe)
 	if not chosen.ok: b.status=chosen.get("site_issue","Needs "+chosen.missing); return
+	var flow:=Coolant.draw(world,b) if b.kind in Coolant.STATIONS else 1.
+	if flow<=0.: b.status="Its Coolant Tank already gives all it can"; return
 	for s in workers: world._work_recipe(s,b,recipe)
 	b.note_recipe_work()
 	Casting.note_work(b,recipe,secondary)
 	if speed<0.: speed=Lines.rate(world,b,recipe.production)
+	speed*=flow
+	# An order takes its carbon from Storage, so a chamber's worker shovels it in.
+	if b.kind.begins_with("process_chamber"): speed=minf(speed,world.Industry.feed_limit(recipe,"hand")/maxf(.01,Skills.crew_speed(workers,recipe.knowledge_domain)))
 	b.status="Producing · "+recipe.name
-	if not world._schedule.due(b,recipe,workers,automated,world.elapsed,speed*pace(b.kind,recipe.id),secondary): return
+	speed*=pace(b.kind,recipe.id)
+	# Batches an hour, as gas is measured by the hour.
+	var share:=Lines.gas_share(world,b,recipe,speed*b.condition*(1. if automated else Skills.crew_speed(workers,recipe.knowledge_domain))*3600./recipe.duration)
+	if share<.999: b.status+=" · Gas Pipe full, %.0f%% speed"%(share*100.)
+	if not world._schedule.due(b,recipe,workers,automated,world.elapsed,speed*share,secondary): return
 	if secondary: b.stats.second_progress-=recipe.duration
 	else: b.progress-=recipe.duration
 	var spec:Dictionary=recipe.production

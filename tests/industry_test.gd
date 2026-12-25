@@ -1,5 +1,9 @@
 extends SceneTree
 const Inventory=preload("res://scripts/graded_inventory.gd")
+## Clear, level ground for 36 tiles each way.
+const SITE:=Vector2i(60,98)
+const AT:=SITE+Vector2i(10,4)
+const Line=preload("res://tests/steel_line.gd")
 var checks:=0
 var failures:=0
 func expect(ok: bool,label: String) -> void:
@@ -21,13 +25,14 @@ func staff_modules(w,n) -> void:
 		if kind=="rudimentary_ventilation": continue
 		for i in range(2): worker(w,n[kind],100+w.settlers.size())
 func network(w) -> Dictionary:
-	var offsets={"process_chamber":Vector2i(0,0),"heat_source":Vector2i(-3,1),"carbon_feeder":Vector2i(1,-3),"rudimentary_ventilation":Vector2i(5,1),"casting_mould":Vector2i(1,5),"cooling":Vector2i(1,8)}
+	var offsets={"process_chamber":Vector2i(0,0),"heat_source":Vector2i(3,-10),"carbon_feeder":Vector2i(10,-6),"rudimentary_ventilation":Vector2i(20,0),"casting_mould":Vector2i(-10,20),"cooling":Vector2i(-21,20)}
 	var result: Dictionary={}
 	for kind in offsets:
-		var tile: Vector2i=Vector2i(26,46)+offsets[kind]
-		expect(w.placement_error(kind,tile,0,-1,true).is_empty(),"Place completed module "+kind+": "+w.placement_error(kind,tile,0,-1,true))
-		result[kind]=w.place_building(kind,tile,0,true)
+		var tile: Vector2i=AT+offsets[kind]
+		var turn:=3 if kind in ["heat_source","carbon_feeder"] else 2 if kind=="rudimentary_ventilation" else 1 if kind in ["casting_mould","cooling"] else 0; expect(w.placement_error(kind,tile,turn,-1,true).is_empty(),"Place completed module "+kind+": "+w.placement_error(kind,tile,turn,-1,true))
+		result[kind]=w.place_building(kind,tile,turn,true)
 		if kind=="carbon_feeder": w.set_recipe(result[kind],"carbon_charcoal")
+	preload("res://tests/steel_line.gd").coolant(w,AT)
 	w.industry.rebuild(w)
 	return result
 func _init() -> void:
@@ -75,40 +80,46 @@ func _init() -> void:
 	expect(w.stock.melee_weapons==1 and w.stock.broken_weapons==0 and w.stock.steel==0,"Weapon repair consumes broken weapon and steel")
 	_test_modules(); _test_grades_and_cache(); _test_rotations_and_migration(); _test_staffing_feedback()
 	print("INDUSTRY_TESTS: %d checks, %d failures"%[checks,failures]); quit(1 if failures else 0)
+func near(value:float,wanted:float,label:String) -> void: expect(absf(value-wanted)<=1e-6+absf(wanted)*1e-4,"%s: %s, wanted %s"%[label,value,wanted])
 func _test_modules() -> void:
-	var w:=world(); var n:=network(w)
+	var w:=world(); var n:=network(w); var furnace:=Line.iron(w,AT,24.)
 	var chamber: BuildingData=n.process_chamber; var vent: BuildingData=n.rudimentary_ventilation
 	expect(w.walkable(w.Industry.outlet(chamber,"iron")),"Iron input remains accessible with all modules attached")
 	for port in ["heat","carbon","air","molten"]: expect(w.industry.connected(w,chamber,port)!=null,"Matching port connects: "+port)
 	for turns in range(4):
 		var a:=BuildingData.new(); a.kind="heat_source"; a.quarter_turns=turns
 		var ports:=w.Industry.ports(a)
-		expect(ports.size()==4,"Rotated Heat Source has one input and three heat sides")
+		expect(ports.size()==4,"Rotated Heat Source has two inputs, one heat side and one outlet for its fumes")
 		for p in ports: expect(Rect2i(a.tile,a.footprint()).has_point(p.cell),"Rotated port stays on footprint")
-	for id in range(2): worker(w,vent,id+1)
 	var extra:=SettlerData.new(); extra.id=99; extra.position=Definitions.tile_center(Vector2i(60,50)); w.settlers.append(extra)
-	expect(not w.assign(extra,"Work",vent.id),"Third ventilation worker refused")
-	w.industry.tick(w); expect(vent.stats.airflow==1.25,"Two manual workers generate airflow")
+	expect(not w.assign(extra,"Work",vent.id),"Ventilation takes no workers")
+	w.industry.tick(w); expect(vent.stats.airflow==0 and "No cable" in vent.status,"The motor stands still without a cable: "+vent.status)
+	# 5 kW for one minute, in MWh. power_line_test.gd covers the cables.
+	var minute:=5./1000./60.; near(vent.stats.fan_draw,minute,"It asks for 5 kW")
+	w.production_state.electricity=1.; w.industry.tick(w); near(vent.stats.airflow,0.,"The settlement's pool does not reach it"); w.production_state.electricity=0.
+	near(w.Production.supply_power(w,1.),0.,"And it asks nothing of the pool")
+	vent.stats.wired=minute; w.industry.tick(w); near(vent.stats.airflow,6.,"With all of it the blower runs flat out"); expect("Motor running" in vent.status,vent.status); near(DataSchema.number(vent.stats.wired),0.,"And uses it up")
+	vent.stats.wired=minute*.5; w.industry.tick(w); near(vent.stats.airflow,3.,"Half the electricity, half the air"); expect("Short of electricity" in vent.status,vent.status)
+	vent.mode="paused"; w.industry.tick(w); expect(vent.stats.fan_draw==0,"A paused one asks for nothing"); vent.mode="production"
 	w.stock["engine@3"]=1
 	expect(w.Industry.install_engine(w,vent,true) and vent.inventory_buffers.get("engine@3")==1,"Mount a graded engine")
 	expect(w.Industry.install_engine(w,vent,false) and w.stock["engine@3"]==1,"Removal preserves the original engine grade")
 	w.stock.engine=1
 	expect(w.Industry.install_engine(w,vent,true) and w.stock.engine==0,"Engine is withdrawn from stock exactly once")
 	expect(not w.Industry.install_engine(w,vent,true),"Cannot install twice")
-	w.industry.tick(w); expect(vent.stats.airflow==6,"Engine and manual workers never stack above six")
+	w.industry.tick(w); expect(vent.stats.airflow==6 and vent.stats.fan_draw==0,"The Engine takes over and the motor asks for nothing")
 	for s in w.settlers: s.need_task="sleep"
 	w.industry.tick(w); expect(vent.stats.airflow==6,"Engine keeps ventilation running without staff")
 	staff_modules(w,n)
-	w.stock["iron@2"]=4; w.stock.charcoal=2; w.stock.coal=4; w.stock.water=4
+	w.stock.charcoal=4
 	for i in range(2):
-		n.heat_source.progress=Definitions.RECIPES.heat_coal.duration-1
 		n.carbon_feeder.progress=Definitions.RECIPES.carbon_charcoal.duration-1
 		w.industry.tick(w)
-	expect(chamber.progress>0 and chamber.inventory_buffers.heat==2 and chamber.inventory_buffers.carbon==1,"Real Heat and Carbon are reserved from source outputs")
+	expect(chamber.progress>0 and chamber.inventory_buffers.molten_hematite==12 and chamber.inventory_buffers.carbon==2 and furnace.inventory_buffers.molten_hematite==12,"Molten iron comes down the channel, and carbon from its source")
 	expect(not w.set_recipe(chamber,"steel_g2"),"Cannot overwrite an active batch with a different grade")
-	n.heat_source.enabled=false; var progress: float=chamber.progress
-	w.industry.tick(w); expect(chamber.progress==progress,"Disabled heat pauses processing")
-	n.heat_source.enabled=true
+	n.carbon_feeder.enabled=false; var progress: float=chamber.progress
+	w.industry.tick(w); expect(chamber.progress==progress,"A disabled carbon source pauses processing")
+	n.carbon_feeder.enabled=true
 	w.save_to("/private/tmp/rebirth-industry-batch.json")
 	var loaded:=WorldState.load_from("/private/tmp/rebirth-industry-batch.json")
 	for s in loaded.settlers:
@@ -118,19 +129,19 @@ func _test_modules() -> void:
 	var steel:=0
 	for pile in loaded.ground_goods:
 		if pile.good=="steel": steel+=pile.quantity; expect(pile.grade==1,"Cooling preserves steel grade")
-	expect(steel==4 and loaded.research.progress("steel_produced")==4,"Cooling outputs exactly four physical steel; no lost/duplicated batches after load")
+	expect(steel==12 and loaded.research.progress("steel_produced")==12,"Cooling outputs exactly twelve physical steel; no lost/duplicated batches after load")
 	expect(loaded.stock.steel==0,"Finished steel awaits hauling; not remote stock credit")
-	expect(loaded.stock["iron@2"]==0 and loaded.stock.coal==0 and loaded.stock.charcoal==0,"Steel chain conserves all recipe inputs")
+	expect(is_zero_approx(loaded.get_building(furnace.id).inventory_buffers.molten_hematite) and loaded.stock.charcoal==0,"Steel chain conserves all recipe inputs")
 	w=world(); n=network(w); chamber=n.process_chamber; vent=n.rudimentary_ventilation
 	w.stock.engine=1; w.Industry.install_engine(w,vent,true)
 	staff_modules(w,n)
-	w.stock["iron@2"]=3; w.stock.charcoal=2; w.stock.coal=3; w.stock.water=2
+	w.stock["iron@2"]=3; w.stock.charcoal=4; w.stock.coal=3
 	w.set_recipe(chamber,"steel_g2")
 	n.carbon_feeder.tile+=Vector2i.UP; w.industry.dirty=true; w.industry.tick(w)
 	expect(chamber.progress==0 and w.stock["iron@2"]==3,"A one-tile connection gap prevents consuming inputs")
 	n.carbon_feeder.tile-=Vector2i.UP; w.industry.dirty=true
-	# Three 6.4h heat cycles, 12.8h chamber, then two 0.8h stages.
-	for i in range(2200): w.industry.tick(w)
+	# Three 8h heat cycles, 16h chamber, then two 1h stages.
+	for i in range(2700): w.industry.tick(w)
 	expect(w.ground_goods.size()==1 and w.ground_goods[0].good=="steel" and w.ground_goods[0].grade==2,"Higher-grade steel flows automatically through mould and cooling")
 func _test_grades_and_cache() -> void:
 	var w:=world(); var storage:=w.place_building("storage",Vector2i(20,20),0,true)
@@ -166,9 +177,9 @@ func _test_grades_and_cache() -> void:
 func _test_staffing_feedback() -> void:
 	var w:=world(); var n:=network(w)
 	staff_modules(w,n)
-	for i in range(2): worker(w,n.rudimentary_ventilation,200+i)
 	w.stock["iron@2"]=2; w.stock.charcoal=1; w.stock.coal=2
 	for kind in n:
+		if kind=="rudimentary_ventilation": continue
 		var b=n[kind]
 		expect(Definitions.worker_slots(kind)==2,"Two worker capacity: "+kind)
 		var people:=w.Industry.workers(w,b)
@@ -182,7 +193,7 @@ func _test_staffing_feedback() -> void:
 		people[1].need_task=""
 		people[0].need_task=""
 	var p: Dictionary=w.Industry.ports(n.process_chamber).filter(func(port): return port.id=="heat")[0]
-	var q: Dictionary=w.Industry.ports(n.heat_source).filter(func(port): return port.id=="heat_e")[0]
+	var q: Dictionary=w.Industry.ports(n.heat_source).filter(func(port): return port.id=="heat_w")[0]
 	expect(w.Industry.ports_match(p,q),"Preview uses real matching-port predicate")
 	var wrong: Dictionary=q.duplicate(); wrong.kind="in"
 	expect(not w.Industry.ports_match(p,wrong),"Input-input must not flash")
@@ -194,27 +205,37 @@ func _test_staffing_feedback() -> void:
 	expect(not w.Industry.ports_match(p,wrong),"Separated ports must not flash")
 	expect(w.Industry.port_matches(w,n.process_chamber).size()==4,"All four compound connections found")
 	w.stock["iron@2"]=0; w.stock.charcoal=0
-	var missing:=w.Industry.missing_inputs(w,Definitions.RECIPES.steel_g1)
-	expect(missing.contains("Iron G2") and missing.contains("Carbon G1") and missing.contains("Heat G1"),"All shortages reported together")
-	var storage:=w.place_building("storage",Vector2i(70,60),0,true)
+	var missing:=w.Industry.missing_inputs(w,Definitions.RECIPES.steel_g2)
+	expect(missing.contains("Iron G2") and missing.contains("Carbon G1") and missing.contains("Heat G3"),"All shortages reported together")
+	missing=w.Industry.missing_inputs(w,Definitions.RECIPES.steel_g1)
+	expect(missing.contains("Molten Iron") and missing.contains("Carbon G1") and not missing.contains("Heat"),"Steel G1 asks for molten iron and carbon, not heat: "+missing)
+	var storage:=w.place_building("exhaust_tower",Vector2i(70,60),0,true)
 	var s:=SettlerData.new(); s.id=999; s.position=Definitions.tile_center(Vector2i(65,55)); w.settlers.append(s)
 	var session:=SimulationSession.new(w)
 	var result:=session.submit("assign",{"settler":s.id,"job":"Work","building":storage.id})
 	expect(not result.ok and result.message=="This building doesn't need workers","Exact zero-worker rejection feedback")
 
 func _test_rotations_and_migration() -> void:
-	var offsets={"process_chamber":Vector2i(0,0),"heat_source":Vector2i(-3,1),"carbon_feeder":Vector2i(1,-3),"rudimentary_ventilation":Vector2i(5,1),"casting_mould":Vector2i(1,5),"cooling":Vector2i(1,8)}
+	var offsets={"process_chamber":Vector2i(0,0),"heat_source":Vector2i(3,-10),"carbon_feeder":Vector2i(10,-6),"rudimentary_ventilation":Vector2i(20,0),"casting_mould":Vector2i(-10,20),"cooling":Vector2i(-21,20)}
 	for turns in range(4):
 		var w:=world(); var n: Dictionary={}
+		var spots:={}
 		for kind in offsets:
-			var size:=DataSchema.vector2i_value(Definitions.BUILDING_TYPES[kind].footprint)
+			var own:=3 if kind in ["heat_source","carbon_feeder"] else 2 if kind=="rudimentary_ventilation" else 1 if kind in ["casting_mould","cooling"] else 0; var size:=DataSchema.vector2i_value(Definitions.BUILDING_TYPES[kind].footprint)
+			if own%2==1: size=Vector2i(size.y,size.x)
 			var corner:=Vector2i(999,999)
 			for point in [offsets[kind],offsets[kind]+Vector2i(size.x-1,0),offsets[kind]+size-Vector2i.ONE,offsets[kind]+Vector2i(0,size.y-1)]:
 				var rotated:=w.Industry.rotate(point,turns)
 				corner=Vector2i(mini(corner.x,rotated.x),mini(corner.y,rotated.y))
-			var tile:=Vector2i(26,46)+corner
-			expect(w.placement_error(kind,tile,turns,-1,true).is_empty(),"Whole network rotated: "+kind+" turn "+str(turns))
-			n[kind]=w.place_building(kind,tile,turns,true)
+			spots[kind]=[corner,(turns+own)%4]
+		# The nearest ground to SITE that has room for all of it.
+		var homes:=[]
+		for y in range(-20,60,4): for x in range(-20,80,4): homes.append(SITE+Vector2i(x,y))
+		var fitting:=homes.filter(func(at): return spots.keys().all(func(k): return w.placement_error(k,at+spots[k][0],spots[k][1],-1,true).is_empty()))
+		expect(not fitting.is_empty(),"Room for the whole network, turn %d"%turns)
+		if fitting.is_empty(): continue
+		for kind in spots:
+			n[kind]=w.place_building(kind,fitting[0]+spots[kind][0],spots[kind][1],true); expect(n[kind]!=null,"Whole network rotated: %s turn %d"%[kind,turns])
 		w.industry.rebuild(w)
 		for port in ["heat","carbon","air","molten"]: expect(w.industry.connected(w,n.process_chamber,port)!=null,"Rotated network connects "+port)
 		expect(w.industry.connected(w,n.casting_mould,"casting")==n.cooling,"Rotated mould touches cooling")

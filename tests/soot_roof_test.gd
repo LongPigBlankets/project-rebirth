@@ -6,7 +6,8 @@ func expect(ok:bool,label:String) -> void:
 	checks+=1
 	if not ok: failures+=1; push_error(label)
 func _init() -> void:
-	var model:=Factory.create("heat_source")
+	# The octagonal Heat Source, which the brick fire tunnel replaced on 24 December 2026. It is still in the project.
+	var model:Node3D=load("res://assets/buildings/steelworks/octagonal/heat_source_octagonal.glb").instantiate(); Factory.configure(model)
 	for level in ["near","medium","far"]:
 		var mesh:MeshInstance3D=model.find_child("Steel_"+level,true,false)
 		var soot_vertices:=0

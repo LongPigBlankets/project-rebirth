@@ -31,6 +31,7 @@ func model_for(kind:String) -> Node3D:
 			garden.pipe(model,kind)
 		return model
 	if kind=="boiler": return load("res://scripts/boiler_factory.gd").create()
+	if kind=="digsite": return load("res://scripts/digsite_factory.gd").create()
 	return null
 func marker_height(anchor:Node3D,root:Node3D) -> float:
 	var t:=anchor.transform; var parent:=anchor.get_parent()

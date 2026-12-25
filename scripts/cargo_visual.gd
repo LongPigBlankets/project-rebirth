@@ -656,6 +656,13 @@ static func _swap_body(body:Node3D,install:bool) -> void:
 		motion.tween_property(body,"position:y",1.25,0.30).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		motion.tween_callback(body.queue_free)
 
+## Heaps are modelled at each quarter of a load. While one is being poured it grows between them, so that it rises evenly.
+static func raise_heap(node: Node3D,cart: Dictionary) -> void:
+	var pile:=node.get_node_or_null("Cargo/BulkHeap") as Node3D
+	if pile==null: return
+	var share:=Carts.weight(cart)/Carts.capacity(cart)
+	pile.scale.y=clampf(4.0*share/clampi(roundi(4.0*share),1,4),0.05,1.5)
+
 static func update_vehicle(node: Node3D,cart: Dictionary) -> void:
 	var kind: String = cart.get("vehicle_kind","cart")
 	if not BEDS.has(kind): return

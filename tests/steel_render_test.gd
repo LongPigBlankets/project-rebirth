@@ -15,10 +15,11 @@ func visible_surfaces(model:Node3D,level:String,with_engine:bool=false) -> int:
 		if not str(mesh.name).ends_with("_"+level): continue
 		if not with_engine and str(mesh.get_parent().name)=="MountedEngine": continue
 		if str(mesh.get_parent().name)=="ChamberHot" and not mesh.get_parent().visible: continue
-		if kind in ["casting_mould","cooling"] and not mesh.is_visible_in_tree(): continue
+		if kind in ["casting_mould","cooling","process_chamber","heat_source"] and not mesh.is_visible_in_tree(): continue
 		count+=mesh.mesh.get_surface_count()
 	return count
 func capture(label:String,markers:bool=false) -> void:
+	DirAccess.make_dir_recursive_absolute(OUT)
 	for node in app.view.people_nodes.values(): node.hide()
 	app.view.selection.hide()
 	if not markers: app.view.show_access_markers(-1)
@@ -39,14 +40,15 @@ func run() -> void:
 		if count not in draw_counts: draw_counts.append(count)
 		var powered:=visible_surfaces(model,level,true)
 		if powered not in powered_draw_counts: powered_draw_counts.append(powered)
-	for distance in [20,39,40,41,43,70,99,100,101,103,130,101,97,41,37]:
+	# The 40 m chamber needs room to be seen whole. Cooling's moving parts stand up to 8 m from its middle and change over by themselves. Its parts, and the Carbon Source's, change over a few metres apart.
+	for distance in [20,28,54,70,86,114,130,114,86,54,28] if kind in ["cooling","heat_source"] else [20,35,45,70,95,105,130,105,95,45,35] if kind in ["carbon_feeder","rudimentary_ventilation"] else [20,39,40,41,43,70,99,100,101,103,130,101,97,41,37] if kind!="process_chamber" else [58,62,110,150,240,300,240,150,110,60]:
 		camera.position=Vector3(0,1.2,distance); camera.look_at(Vector3(0,1.2,0))
 		for i in range(4): await process_frame
 		RenderingServer.force_draw(false)
-		expect(root.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE,Viewport.RENDER_INFO_OBJECTS_IN_FRAME) in draw_counts,"One LOD draws at "+str(distance))
+		expect(root.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE,Viewport.RENDER_INFO_OBJECTS_IN_FRAME) in draw_counts,"One LOD draws at %s: %d of %s"%[distance,root.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE,Viewport.RENDER_INFO_OBJECTS_IN_FRAME),draw_counts])
 	model.queue_free(); camera.queue_free(); await process_frame
 	# Cold-start directly inside former hysteresis gaps, including an oblique view.
-	for distance in [39,40,41,99,100,101]:
+	for distance in [28,54,86,114] if kind in ["cooling","heat_source"] else [35,45,95,105] if kind in ["carbon_feeder","rudimentary_ventilation"] else [39,40,41,99,100,101] if kind!="process_chamber" else [60,110,150,240,300]:
 		model=Factory.create(kind); camera=Camera3D.new(); root.add_child(model); root.add_child(camera); camera.current=true
 		camera.position=Vector3(0,distance*.7,distance*.7141428); camera.look_at(Vector3(0,1.2,0))
 		for i in range(4): await process_frame
@@ -54,7 +56,7 @@ func run() -> void:
 		expect(root.get_render_info(Viewport.RENDER_INFO_TYPE_VISIBLE,Viewport.RENDER_INFO_OBJECTS_IN_FRAME) in draw_counts,"Cold-start one LOD at "+str(distance))
 		model.queue_free(); camera.queue_free(); await process_frame
 	if kind=="rudimentary_ventilation":
-		for distance in [39,40,41,99,100,101]:
+		for distance in [35,45,95,105] if kind in ["carbon_feeder","rudimentary_ventilation"] else [39,40,41,99,100,101] if kind!="process_chamber" else [60,110,150,240,300]:
 			model=Factory.create(kind); model.find_child("MountedEngine",true,false).show()
 			camera=Camera3D.new(); root.add_child(model); root.add_child(camera); camera.current=true
 			camera.position=Vector3(0,distance*.7,distance*.7141428); camera.look_at(Vector3(0,1.2,0))
@@ -66,13 +68,13 @@ func run() -> void:
 	app.speed=0; app.set_process(false); app.set_physics_process(false)
 	root.content_scale_size=Vector2i(1920,1080); root.content_scale_mode=Window.CONTENT_SCALE_MODE_VIEWPORT
 	var w:WorldState=app.simulation._world; w.needs_enabled=false; w.research.cheat_unlock_all=true
-	var region:=Rect2i(34,25,24,22)
+	var region:=Rect2i(46,98,32,38) if kind in ["process_chamber","rudimentary_ventilation","casting_mould","cooling","heat_source"] else Rect2i(34,25,24,22)
 	for r in w.resources:
 		if region.has_point(r.cell): r.quantity=0; r.exhausted=true
 	for y in range(region.position.y,region.end.y):
 		for x in range(region.position.x,region.end.x): w.terrain_heights.erase(Vector2i(x,y))
 	w.rebuild_navigation()
-	var b:BuildingData=w.place_building(kind,Vector2i(40,30),0,true)
+	var b:BuildingData=w.place_building(kind,Vector2i(50,104) if kind in ["process_chamber","rudimentary_ventilation","casting_mould","cooling","heat_source"] else Vector2i(40,30),0,true)
 	expect(b!=null,"Completed model fixture placed"); if b==null: quit(1); return
 	w.elapsed=9*3600; app.simulation.publish(); app._sync_snapshot(); app.view.refresh_buildings(); app.view.update_lighting(1)
 	app.shadow_settings.lighting_look="balanced"; app.shadow_settings.apply_to(app.view,30)
@@ -82,40 +84,33 @@ func run() -> void:
 	app.view.map_layer.get_node("Terrain/MeadowTufts").material_override.set_shader_parameter("motion_time",5.)
 	var visual:Node3D=app.view.building_nodes[b.id].get_child(0)
 	expect(visual.find_child("DetailedSteel_"+kind,true,false)!=null,"Detailed module in actual game")
-	expect(b.worker_capacity()==2,"Two staffing slots preserved")
+	expect(b.worker_capacity()==(0 if kind=="rudimentary_ventilation" else 2),"Staffing slots")
 	var reference:=Node3D.new(); app.view.add_child(reference); app.view._settler_rig(reference,Definitions.SETTLER_COLORS[0])
 	reference.position=b.world_position()+Vector3(1.29,0,-2.70); reference.position.y=app.view.building_nodes[b.id].position.y+.24
 	reference.rotation.y=PI
 	if kind=="process_chamber": reference.position=b.world_position()+Vector3(1.20,.24,2.70); reference.position.y+=app.view.building_nodes[b.id].position.y
-	if kind=="rudimentary_ventilation": reference.position=b.world_position()+Vector3(3.28,0,-.90); reference.position.y+=app.view.building_nodes[b.id].position.y; reference.rotation.y=PI*.5
-	if kind=="carbon_feeder": reference.position=b.world_position()+Vector3(2.38,0,-.8); reference.position.y+=app.view.building_nodes[b.id].position.y; reference.rotation.y=PI*.5
-	if kind=="casting_mould": reference.position=b.world_position()+Vector3(2.22,.24,1.2); reference.position.y+=app.view.building_nodes[b.id].position.y; reference.rotation.y=PI*.5
-	if kind=="cooling": reference.position=b.world_position()+Vector3(-1.3,0,.25); reference.position.y+=app.view.building_nodes[b.id].position.y; reference.rotation.y=-PI*.5
-	app.camera_target=b.world_position()+Vector3(0,1.05,0); app.distance=13 if kind!="process_chamber" else 19
+	if kind=="rudimentary_ventilation": reference.position=b.world_position()+Vector3(2.4,.15,7.4); reference.position.y+=app.view.building_nodes[b.id].position.y
+	if kind=="carbon_feeder": reference.position=b.world_position()+Vector3(-2.7,0,2.6); reference.position.y+=app.view.building_nodes[b.id].position.y; reference.rotation.y=PI*.5
+	if kind=="casting_mould": reference.position=b.world_position()+Vector3(6.5,.15,6.); reference.position.y+=app.view.building_nodes[b.id].position.y; reference.rotation.y=PI*.5
+	if kind=="cooling": reference.position=b.world_position()+Vector3(6.2,0,7.5); reference.position.y+=app.view.building_nodes[b.id].position.y; reference.rotation.y=-PI*.5
+	app.camera_target=b.world_position()+Vector3(0,1.05,0); app.distance=75 if kind=="process_chamber" else 42 if kind=="rudimentary_ventilation" else 58 if kind=="casting_mould" else 48 if kind=="cooling" else 13
 	app.yaw=2.50; app.tilt=.48; app._update_camera(); await capture("front")
 	app.yaw=-.65; app._update_camera(); await capture("back")
 	if kind=="rudimentary_ventilation":
 		app.yaw=1.05; app.tilt=.40; app._update_camera(); await capture("drive-side")
-		var crank:Node3D=visual.find_child("VentilationCrank",true,false)
 		var engine:Node3D=visual.find_child("MountedEngine",true,false)
-		expect(crank!=null and engine!=null,"Existing animation and engine hooks preserved")
+		expect(engine!=null,"Engine on its bed")
 		expect(not engine.visible,"No engine visible before installation")
 		b.inventory_buffers.engine=1; b.stats.airflow=6; w.elapsed+=1
 		app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
 		expect(engine.visible,"Installed engine visible")
-		expect(is_equal_approx(crank.rotation.x,fposmod(w.elapsed*.03,TAU)),"Existing airflow-driven crank animation preserved")
-		var pinion:Node3D=visual.find_child("VentilationPinion",true,false)
-		if pinion!=null:
-			expect(is_equal_approx(pinion.rotation.x,-crank.rotation.x*1.5),"Gear pair counter-rotates at 1.5x")
-			var coupling:Node3D=visual.find_child("VentilationCoupling",true,false)
-			expect(is_equal_approx(coupling.rotation.x,crank.rotation.x),"Engine drive coupling synchronized")
 		await capture("engine")
 		b.inventory_buffers.engine=0; b.stats.airflow=0
 		app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
 		expect(not engine.visible,"Removing engine hides assembly")
-		var stopped_phase:float=crank.rotation.x
+		var blower:Node3D=visual.find_child("DetailedSteel_rudimentary_ventilation",true,false); blower.speed=0.; var stopped:float=blower.phase
 		w.elapsed+=30; app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
-		expect(is_equal_approx(crank.rotation.x,stopped_phase),"Crank stops with no airflow")
+		expect(is_equal_approx(blower.phase,stopped),"The blower stands still with no airflow")
 		app.yaw=1.05; app.tilt=1.25; app._update_camera(); await capture("mount-top")
 		app.yaw=1.05; app.tilt=.4; app._update_camera()
 		w.elapsed=15*3600; app.simulation.publish(); app._sync_snapshot(); app.view.update_lighting(1)
@@ -131,15 +126,15 @@ func run() -> void:
 		b.stats.workers_present=1; b.status="Producing Carbon"; b.progress=100; b.batches=0
 		app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
 		expect(absf(loading.rotation.x)>0.01 and is_zero_approx(grinding.rotation.x),"Solo worker loads before grinding")
-		b.progress=10000; app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
+		b.progress=2000; app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
 		var loader_phase:float=loading.rotation.x
 		var grinder_phase:float=grinding.rotation.x
-		b.progress=10100; app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
+		b.progress=2100; app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
 		expect(is_equal_approx(loader_phase,loading.rotation.x) and not is_equal_approx(grinder_phase,grinding.rotation.x),"Solo worker switches to grinder")
-		b.status="Needs Coal"; grinder_phase=grinding.rotation.x; b.progress=10300
+		b.status="Needs Coal"; grinder_phase=grinding.rotation.x; b.progress=2300
 		app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
 		expect(is_equal_approx(grinder_phase,grinding.rotation.x),"Blocked production stops drive")
-		b.status="Producing Carbon"; b.stats.workers_present=2; b.progress=10400
+		b.status="Producing Carbon"; b.stats.workers_present=2; b.progress=2400
 		app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
 		expect(not is_equal_approx(loader_phase,loading.rotation.x) and not is_equal_approx(grinder_phase,grinding.rotation.x),"Two workers can assist both drives")
 		b.status="Waiting"; app.simulation.publish(); app._sync_snapshot()
@@ -154,11 +149,12 @@ func run() -> void:
 			var hot:Node3D=chamber.find_child("ChamberHot",true,false)
 			b.status="Waiting"; b.inventory_buffers={}
 			app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
-			expect(lid.rotation.x<0 and not hot.visible,"Snapshot cold chamber presentation")
+			expect(is_zero_approx(lid.rotation.x) and not hot.visible,"Idle: shut and cold")
 			reference.hide(); app.yaw=-.65; app.tilt=.65; app._update_camera(); await capture("idle")
 			b.status="Processing · airflow 1.0 / 6"
 			app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
-			expect(is_zero_approx(lid.rotation.x) and hot.visible,"Processing status closes lid and activates heat")
+			expect(is_zero_approx(lid.rotation.x) and hot.visible,"Processing heats it; the lid is shut until its turn")
+			chamber.play(5.); chamber.play(8.); expect(absf(lid.rotation_degrees.x+90.)<.1,"Then the lid stands open at 90 degrees"); await capture("open"); chamber.play(9.)
 			await capture("processing")
 			b.status="Blocked"; b.inventory_buffers={"molten_steel":1}
 			app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
@@ -168,99 +164,45 @@ func run() -> void:
 			w.elapsed=15*3600; app.simulation.publish(); app._sync_snapshot(); app.view.update_lighting(1)
 			await capture("afternoon")
 	if kind=="casting_mould":
-		var casting:Node3D=visual.find_child("DetailedSteel_casting_mould",true,false)
-		var cooling:BuildingData=w.place_building("cooling",b.tile+Vector2i(0,3),0,true)
-		expect(cooling!=null,"Connected Cooling supports the extended roller exit")
+		var cooling:BuildingData=w.place_building("cooling",b.tile+Vector2i(0,18),0,true)
+		expect(cooling!=null,"Cooling touches the end of the rollers")
 		app.simulation.publish(); app._sync_snapshot(); app.view.refresh_buildings()
 		visual=app.view.building_nodes[b.id].get_child(0)
-		casting=visual.find_child("DetailedSteel_casting_mould",true,false)
-		reference.hide(); app.yaw=-.65; app.tilt=.65; app._update_camera()
-		b.current_recipe="cast_steel_g1"; b.mode="production"
-		b.stats.industrial_batch={"recipe":"cast_steel_g1","inputs":{"molten_steel":2}}
-		b.inventory_buffers={"molten_steel":2}; b.status="Casting"
-		for slot in range(3):
-			for pose in range(12):
-				b.batches=slot; b.progress=(float(pose)+.5)/12*3600
-				app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
-				expect(casting.active_slot==slot and casting.pose_index==pose,"Snapshot drives slot %d pose %d"%[slot,pose])
-				if slot==1: await capture("pose-%d"%pose)
-			b.progress=7.5/12*3600
-			app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
-			await capture("pickup-slot-%d"%(slot+1))
-		var ram:Vector3=casting.parts.PressRam.position
-		var bar:Vector3=casting.parts.CastingBar.position
-		b.status="Needs 1 worker present"; app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
-		expect(casting.parts.PressRam.position==ram and casting.parts.CastingBar.position==bar and not casting.parts.CastingStream.visible,"Blocked snapshot freezes pose and stops pouring")
-		var loaded:=BuildingData.from_dict(JSON.parse_string(JSON.stringify(b.to_dict())))
-		var replacement:=Factory.create(kind)
-		replacement.sync_cycle(loaded.progress/3600,loaded.batches,false,not DataSchema.dictionary(loaded.stats.get("industrial_batch")).is_empty(),0,true)
-		expect(replacement.parts.PressRam.position==ram and replacement.parts.CastingBar.position==bar,"JSON save roundtrip reconstructs active slot and pose")
-		replacement.free()
-		if "--casting-preview" in OS.get_cmdline_user_args():
-			DirAccess.make_dir_recursive_absolute(OUT+"rollout")
-			root.content_scale_size=Vector2i(1280,720)
-			b.status="Casting"
-			for slot in range(3):
-				for sample in range(144):
-					b.batches=slot; b.progress=float(sample)/143*3599.99
-					app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
-					for i in range(2): await process_frame
-					RenderingServer.force_draw(false)
-					root.get_texture().get_image().save_png(OUT+"rollout/%03d.png"%(slot*144+sample))
-			root.content_scale_size=Vector2i(1920,1080)
-		b.progress=0; b.batches=3; b.stats.industrial_batch={}; b.inventory_buffers={"hot_cast_steel":2}; b.status="Waiting"
+		var casting:Node3D=visual.find_child("DetailedSteel_casting_mould",true,false)
+		reference.hide(); app.camera_target=b.world_position()+Vector3(0,2,0); app.distance=58; app.yaw=-.55; app.tilt=.62; app._update_camera()
+		b.current_recipe="cast_steel_g1"; b.mode="production"; b.stats.industrial_batch={"recipe":"cast_steel_g1","inputs":{"molten_steel":6}}
+		b.inventory_buffers={"molten_steel":6}; b.status="Casting"; b.batches=14
+		for moment in [["turning",.07],["pouring",.40],["lifting",.28],["lowering",.50],["rolling",.80],["filling",.95]]:
+			b.progress=moment[1]*1800; app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
+			var alone:Node3D=Factory.create(kind); alone.sync_cycle(moment[1],14,true,true,0.,true)
+			expect(casting.pose.hash()==alone.pose.hash(),"The game's own state drives the wheel: "+moment[0]); alone.free(); await capture(moment[0])
+		var kept:Dictionary=casting.pose.duplicate(); b.status="Needs 1 worker present"; app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
+		expect(casting.pose.hash()==kept.hash() and not casting.parts.metal_fill.visible,"Without a worker it keeps its pose and nothing flows")
+		var loaded:=BuildingData.from_dict(JSON.parse_string(JSON.stringify(b.to_dict()))); var again:Node3D=Factory.create(kind)
+		again.sync_cycle(loaded.progress/1800,loaded.batches,false,not DataSchema.dictionary(loaded.stats.get("industrial_batch")).is_empty(),0,true)
+		expect(again.pose.hash()==kept.hash(),"A saved game reopens in the same pose"); again.free()
+		b.progress=0; b.batches=15; b.stats.industrial_batch={}; b.inventory_buffers={"hot_cast_steel":6}; b.status="Waiting"
 		app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
-		expect(casting.parts.OutputBar.visible and not casting.parts.CastingBar.visible,"Completed hot output remains on rollers")
-		await capture("hot-output")
+		expect(casting.parts.LooseIngots.visible and not casting.carried.visible,"Finished ingots wait on the rollers"); await capture("hot-output")
 	if kind=="cooling":
 		var cooler:Node3D=visual.find_child("DetailedSteel_cooling",true,false)
-		if cooler.has_method("sync_cooling"):
-			reference.hide(); app.yaw=-.65; app.tilt=.48; app._update_camera()
-			b.current_recipe="cool_steel_g1"; b.mode="production"; b.status="Cooling steel"
-			b.stats.industrial_batch={"recipe":"cool_steel_g1","inputs":{"hot_cast_steel":2,"water":2}}
-			b.inventory_buffers={"hot_cast_steel":2,"water":2}
-			for p in [.0,.15,.45,.8,1.0]:
-				b.progress=p*3600; app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
-				expect(cooler.spraying==(p>=.18 and p<.78),"Snapshot water/spray phase "+str(p))
-				await capture("phase-"+str(int(p*100)))
-			b.progress=1800; b.status="Needs 1 worker present"
-			app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
-			var pose:Vector3=cooler.parts.PumpPiston.position
-			expect(not cooler.spraying,"Unstaffed snapshot stops spraying")
-			b.status="Cooling steel"; b.stats.industrial_batch.inputs.erase("water")
-			app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
-			expect(not cooler.spraying and cooler.parts.PumpPiston.position==pose,"Legacy waterless batch has no decorative spray")
-			b.stats.industrial_batch.inputs.water=2
-			app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
-			expect(cooler.spraying,"Reserved water enables spray")
-			if "--cooling-preview" in OS.get_cmdline_user_args():
-				DirAccess.make_dir_recursive_absolute(OUT+"cooling-animation")
-				for sample in range(120):
-					b.progress=float(sample)/119*3599.99
-					app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
-					for i in range(2): await process_frame
-					RenderingServer.force_draw(false)
-					root.get_texture().get_image().save_png(OUT+"cooling-animation/%03d.png"%sample)
-			b.progress=1800; app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
-			var upstream=w.place_building("casting_mould",b.tile+Vector2i(0,-3),0,true)
-			expect(upstream!=null,"UI fixture has connected hot-steel source")
-			if upstream!=null:
-				upstream.inventory_buffers={"hot_cast_steel":2}
-				b.stats.industrial_batch={}; b.progress=0; b.inventory_buffers={}; w.stock.water=0
-				var operator:=SettlerData.new(); operator.id=w.next_id; w.next_id+=1; w.settlers.append(operator)
-				operator.position=Definitions.tile_center(Vector2i(65,55)); w.assign(operator,"Work",b.id)
-				operator.path.clear(); operator.position=Definitions.tile_center(operator.work_tile)
-				w.industry.tick(w)
-				expect(b.status.contains("Needs Water"),"Actual staffed cooler reports missing Water")
-				app.simulation.publish(); app._sync_snapshot(); app.view.refresh_buildings()
-				app.ui.show(); app._select("building",b.id); app._refresh_live_details()
-				expect(not app.recipe_row.all_inputs_ready,"Actual inspector shows missing water")
-				expect(app.recipe_row.terms[1].tooltip_text.contains("0/2") and app.recipe_row.terms[1].tooltip_text.contains("Storage"),"Water hover displays real Storage quantity")
-				await capture("water-inspector")
-				w.stock.water=2; w.industry.tick(w); app.simulation.publish(); app._sync_snapshot(); app._refresh_live_details()
-				expect(app.recipe_row.all_inputs_ready,"Actual inspector turns green after Water delivery")
-				app.ui.hide()
-			visual=app.view.building_nodes[b.id].get_child(0)
+		reference.hide(); app.yaw=-.65; app.tilt=.55; app._update_camera()
+		var tank:BuildingData=w.place_building("coolant_tank_g1",b.tile+Vector2i(7,0),3,true); expect(tank!=null,"A Coolant Tank stands against it")
+		tank.inventory_buffers.water=500.; w.industry.rebuild(w); expect(w.Industry.Coolant.source(w,b)==tank,"And feeds it with no pipe between"); b.stats.coolant_tank=tank.id # As a game minute would write it.
+		b.current_recipe="cool_steel_g1"; b.mode="production"; b.status="Cooling steel"; b.batches=20
+		b.stats.industrial_batch={"recipe":"cool_steel_g1","inputs":{"hot_cast_steel":6}}; b.inventory_buffers={"hot_cast_steel":6}
+		app.simulation.publish(); app._sync_snapshot(); app.view.refresh_buildings(); visual=app.view.building_nodes[b.id].get_child(0); cooler=visual.find_child("DetailedSteel_cooling",true,false)
+		for p in [.0,.15,.45,.8,1.0]:
+			b.progress=p*1800; app.simulation.publish(); app._sync_snapshot(); app.view.update_people()
+			var alone:Node3D=Factory.create(kind); alone.sync_cooling(p,20,true,true,true,true)
+			expect(cooler.pose.hash()==alone.pose.hash() and cooler.parts.Spray.visible,"The game's own state drives it: %s"%p); alone.free()
+			await capture("phase-"+str(int(p*100)))
+		b.progress=900; b.status="Needs 1 worker present"
+		app.simulation.publish(); app._sync_snapshot(); app.view.update_people(); var kept:Dictionary=cooler.pose.duplicate()
+		expect(not cooler.parts.Spray.visible and cooler.ingots.visible,"Without a worker the water stops and the ingots stay")
+		var loaded:=BuildingData.from_dict(JSON.parse_string(JSON.stringify(b.to_dict()))); var again:Node3D=Factory.create(kind)
+		again.sync_cooling(loaded.progress/1800,loaded.batches,false,true,true,true); expect(again.pose.hash()==kept.hash(),"A saved game reopens in the same pose"); again.free()
+		await capture("stopped")
 	# Forced medium at the same framing reveals material/silhouette discontinuities.
 	var detail:Node3D=visual.find_child("DetailedSteel_"+kind,true,false)
 	for lod in detail.find_children("*","MeshInstance3D",true,false):

@@ -13,16 +13,16 @@ func run() -> void:
 	app.speed=0; app.set_process(false); app.set_physics_process(false)
 	root.content_scale_size=Vector2i(1920,1080); root.content_scale_mode=Window.CONTENT_SCALE_MODE_VIEWPORT
 	var w:WorldState=app.simulation._world; w.needs_enabled=false; w.research.cheat_unlock_all=true
-	var region:=Rect2i(34,23,30,29)
+	var region:=Rect2i(46,106,30,29)
 	for r in w.resources:
 		if region.has_point(r.cell): r.quantity=0; r.exhausted=true
 	for y in range(region.position.y,region.end.y):
 		for x in range(region.position.x,region.end.x): w.terrain_heights.erase(Vector2i(x,y))
 	w.rebuild_navigation()
-	var old:BuildingData=w.place_building("exhaust_tower",Vector2i(40,28),0,true)
-	var modern:BuildingData=w.place_building("exhaust_chimneys",Vector2i(45,28),0,true)
-	var vent:BuildingData=w.place_building("rudimentary_ventilation",Vector2i(45,31),0,true)
-	if old==null or modern==null or vent==null: push_error("Unable to stage exhausts"); quit(1); return
+	var old:BuildingData=w.place_building("exhaust_tower",Vector2i(50,111),0,true)
+	var modern:BuildingData=w.place_building("exhaust_chimneys",Vector2i(54,109),0,true)
+	var vent:BuildingData=w.place_building("rudimentary_ventilation",Vector2i(50,114),0,true)
+	if old==null or modern==null or vent==null: push_error("Unable to stage exhausts: %s, %s, %s"%[w.placement_error("exhaust_tower",Vector2i(50,111),0,-1,true),w.placement_error("exhaust_chimneys",Vector2i(54,109),0,-1,true),w.placement_error("rudimentary_ventilation",Vector2i(50,114),0,-1,true)]); quit(1); return
 	w.industry.rebuild(w)
 	if w.industry.connected(w,vent,"exhaust")!=modern: failures+=1
 	w.industry.tick(w) # Publish normal per-tick status and connection feedback.
@@ -33,17 +33,17 @@ func run() -> void:
 	for node in app.view.people_nodes.values(): node.hide()
 	for node in app.view.ground_good_nodes.values(): node.hide()
 	app.view.show_access_markers(-1)
-	app.camera_target=(old.world_position()+modern.world_position())*.5+Vector3(0,4.4,0)
-	app.distance=32; app.yaw=-.38; app.tilt=.30; app._update_camera()
+	app.camera_target=(old.world_position()+modern.world_position())*.5+Vector3(0,17,0)
+	app.distance=82; app.yaw=-.38; app.tilt=.30; app._update_camera()
 	await capture("comparison")
-	app.camera_target=modern.world_position()+Vector3(0,4.7,0); app.distance=24; app.yaw=-.65; app.tilt=.28; app._update_camera()
+	app.camera_target=modern.world_position()+Vector3(0,6,0); app.distance=36; app.yaw=2.4; app.tilt=.4; app._update_camera()
 	await capture("chimneys-close")
-	app.camera_target=modern.world_position()+Vector3(0,2.4,1); app.distance=15; app.yaw=.65; app.tilt=.3; app._update_camera()
+	app.camera_target=modern.world_position()+Vector3(3,3.2,6); app.distance=20; app.yaw=.65; app.tilt=.3; app._update_camera()
 	await capture("chimneys-inlet")
-	app.camera_target=modern.world_position()+Vector3(0,4.0,0); app.distance=64; app.yaw=-.6; app.tilt=.5; app._update_camera()
+	app.camera_target=modern.world_position()+Vector3(0,16,0); app.distance=90; app.yaw=-.6; app.tilt=.5; app._update_camera()
 	await capture("chimneys-medium")
-	app.distance=110; app._update_camera(); await capture("chimneys-far")
-	app.distance=28; app._update_camera(); app.ui.show(); app._select("building",modern.id); app._refresh_live_details()
+	app.distance=160; app._update_camera(); await capture("chimneys-far")
+	app.distance=95; app._update_camera(); app.ui.show(); app._select("building",modern.id); app._refresh_live_details()
 	if not app.live_details.text.contains("This building doesn't need workers"): failures+=1
 	if not app.live_details.text.contains(vent.display_name): failures+=1
 	await capture("chimneys-inspector")

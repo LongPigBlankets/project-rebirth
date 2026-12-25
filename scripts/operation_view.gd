@@ -15,18 +15,25 @@ const PROFILES = {
 	"food_hall": KITCHEN_SMOKE,
 	"boiler": [SMOKE, Vector3(1.98,3.92,.52), Vector2(1.8,2.4)],
 	"coking_furnace": [SMOKE, Vector3(-2.7,5.07,-1.05), Vector2(2,2.7)],
-	"furnace": [EMBERS, Vector3(2,.58,1.85), Vector2(1.35,1.3)],
-	"heat_source": [EMBERS, Vector3(0,.83,-2.02), Vector2(1.1,1.15)],
-	"process_chamber": [SMOKE, Vector3(2.05,3.91,-2.05), Vector2(1.9,2.5)],
-	"carbon_feeder": [COAL, Vector3(0,3.30,0), Vector2(1.8,1.65)],
-	"casting_mould": [EMBERS, Vector3(0,.43,.27), Vector2(.95,.95)],
-	"cooling": [STEAM, Vector3(0,.95,-1.95), Vector2(1.25,1.65)],
+	"furnace": [EMBERS, Vector3(7.7,.9,3.4), Vector2(1.8,1.7)],
+	"heat_source": [EMBERS, Vector3(-5.60,.75,3.75), Vector2(1.2,1.25)],
+	"process_chamber": [SMOKE, Vector3(16.7,21.1,-16.2), Vector2(5.2,7.)],
+	"exhaust_tower": [SMOKE, Vector3(0,21.8,0), Vector2(2.8,3.8)],
+	"exhaust_chimneys": [SMOKE, Vector3(0,39.7,0), Vector2(5.2,7.)],
+	"carbon_feeder": [COAL, Vector3(3.7,2.0,-5.0), Vector2(1.5,1.35)],
+	"casting_mould": [EMBERS, Vector3(-4.1,1.5,1.4), Vector2(1.6,1.5)],
+	"cooling": [STEAM, Vector3(-4.43,8.7,-7.77), Vector2(2.4,3.2)],
 	"pump": [WATER, Vector3(0,.48,.82), Vector2(.74,.60)],
 	"workshop": [TOOL, Vector3(-2.25,1.09,2.45), Vector2(.86,.88)],
 	"advanced_workshop": [TOOL, Vector3(-1.75,1.33,-.25), Vector2(.86,.88)],
 	"digsite": [DUST, Vector3.ZERO, Vector2(1.6,1.5)],
 }
 
+# Fumes that no Exhaust takes leave through the machine's own top, dark and wide, in place of its embers.
+const FUMES = {
+	"furnace": [SMOKE, Vector3(4.6,29.7,0), Vector2(5.2,7.)],
+	"heat_source": [SMOKE, Vector3(0,9.6,0), Vector2(4.,5.4)],
+}
 var seen: Dictionary = {}
 var active: Dictionary = {}
 
@@ -37,6 +44,8 @@ func sync(b, visual: Node3D, delta: float) -> void:
 		stop(b.id)
 		if b.operation_working and PROFILES.has(b.kind):
 			start(b, visual)
+	# Fumes with nowhere to go smoke for as long as the machine burns, not only as a batch begins.
+	if not active.has(b.id) and delta > 0 and b.operation_working and fuming(b): start(b, visual)
 	if not active.has(b.id): return
 	if not b.operation_working or not b.enabled or b.mode != "production" or b.hp <= 0 or b.condition <= 0 or b.under_construction:
 		stop(b.id)
@@ -54,19 +63,22 @@ func sync(b, visual: Node3D, delta: float) -> void:
 	if not clip.parts.is_empty():
 		apply_stroke(clip, lerpf(stroke(floorf(pose)/19.), stroke(ceilf(pose)/19.), pose - floorf(pose)))
 
+static func fuming(b) -> bool: return FUMES.has(b.kind) and int(b.stats.get("exhaust_destination",-1))<0
+
 func start(b, visual: Node3D) -> void:
-	var profile: Array = PROFILES[b.kind]
+	# Without the small flue of a found chamber, its smoke leaves through the Ventilation's Exhaust.
+	if b.kind == "process_chamber" and "flue" not in b.stats.get("starter", []): return
+	var profile: Array = FUMES[b.kind] if fuming(b) else PROFILES[b.kind]
 	var row: int = profile[0]
 	var anchor: Vector3 = profile[1]
 	if b.kind in Definitions.KITCHENS:
 		anchor.x += Definitions.kitchen_hearths(b.kind)[0]
+	elif b.kind == "furnace" and row == EMBERS:
+		var model := visual.find_child("DetailedSteel_furnace", true, false)
+		if model != null: anchor.z *= model.get_meta("tap", 1.) # The tap its iron leaves by.
 	elif b.kind == "boiler":
 		var stack := visual.find_child("Chimney_tip", true, false) as Node3D
 		if stack != null: anchor = visual.to_local(stack.global_position)
-	elif b.kind == "casting_mould":
-		anchor.x = preload("res://scripts/casting_model.gd").SLOT_X[posmod(b.operation_batch,3)]
-	elif b.kind == "furnace" and b.furnace_layout == 1:
-		anchor.x = 0
 	elif row == TOOL:
 		if b.current_recipe == "bottle_water":
 			row = WATER

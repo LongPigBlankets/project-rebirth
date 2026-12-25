@@ -228,7 +228,7 @@
     "id": "motorised_cart",
     "name": "Motorised Cart"
   },
-  {"id": "wood_ash", "name": "Wood Ash", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "waste"]},
+  {"id": "wood_ash", "name": "Ash", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "waste"]},
   {
     "category": "mass",
     "display_unit": "kg",

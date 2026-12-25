@@ -14,17 +14,26 @@
       "storage_g2",
       "storage_g3",
       "storage_g4",
+      "loose_store_g1",
+      "loose_store_g2",
+      "loose_store_g3",
+      "loose_store_g4",
+      "pallet_store_g1",
+      "mixed_store_g1",
+      "mixed_store_g2",
       "gas_storage_g1",
       "gas_storage_g2",
       "gas_storage_g3",
       "frozen_storage_g1",
       "frozen_storage_g2",
       "coolant_tank_g1",
+      "coolant_tank_g2",
       "coolant_tank_g3",
       "coolant_tank_g4",
       "liquid_storage_g1",
       "liquid_storage_g2",
-      "liquid_storage_g3"
+      "liquid_storage_g3",
+      "liquid_storage_g4"
     ]
   },
   {
@@ -313,7 +322,11 @@
       "flat_conveyor_g3_single_merge",
       "flat_conveyor_g3_double_merge",
       "flat_conveyor_g4_single_merge",
-      "flat_conveyor_g4_double_merge"
+      "flat_conveyor_g4_double_merge",
+      "molten_channel_g1",
+      "molten_channel_g1_splitter",
+      "gas_pipe",
+      "gas_pipe_splitter"
     ]
   },
   {

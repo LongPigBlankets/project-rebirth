@@ -126,7 +126,7 @@ func care(kind: String, turn: int) -> void:
 	w.support.service(w,patient,3600)
 	expect(patient.inside_building==b.id and w.stock.medicine==9,kind+" patient goes inside and uses one Medicine")
 	expect(w.support.building_tick(w,b) and b.status=="Healing 1 patient",kind+" treatment status")
-	expect(patient.combat.hp==87.5,kind+" lead and assistant treatment")
+	expect(patient.combat.hp==80,kind+" treatment at the lead's pace")
 	w.support.service(w,patient,3600)
 	expect(patient.combat.hp==100 and patient.need_task.is_empty() and patient.inside_building<0 and w.stock.medicine==9,kind+" patient discharged")
 	if kind=="medical_station_g3":

@@ -46,24 +46,22 @@ static func availability(world,b,recipe: Dictionary) -> Dictionary:
 	elif b.kind in ["casting_mould","cooling"]:
 		pool={}
 		source="Connected "+("Process Chamber" if b.kind=="casting_mould" else "Casting Mould")
-		var matches:=Modules.port_matches(world,b)
 		var port: String="molten" if b.kind=="casting_mould" else "casting"
+		var matches:=DataSchema.dictionary(b.stats.get("connections")) # Follows a Molten Metal Channel to its far end.
+		if matches.is_empty():
+			var touching:=Modules.port_matches(world,b)
+			for id in touching: matches[id]=touching[id].building
 		if matches.has(port):
-			var upstream=world.get_building(int(matches[port].building))
+			var upstream=world.get_building(int(matches[port]))
 			if upstream!=null and upstream.enabled and upstream.hp>0 and upstream.condition>0 and upstream.mode=="production":
 					pool=DataSchema.dictionary(upstream.inventory_buffers).duplicate()
-		if b.kind=="cooling":
-			# Water comes from Storage, never from the Casting module's buffer.
-			for token in pool.keys():
-				if Inventory.good(token)=="water": pool.erase(token)
-			for token in world.stock:
-				if Inventory.good(token)=="water": pool[token]=world.stock[token]
 	elif b.kind in Definitions.IRRIGATED_SITES:
 		pool.water=DataSchema.number(pool.get("water"))+DataSchema.number(b.inventory_buffers.get("water"))
 		source="Water inlet + storage"
 	elif not Modules.is_module(b):
 		# This intermediate is local to furnaces, never drawn from global stock.
 		pool.molten_hematite=DataSchema.number(b.inventory_buffers.get("molten_hematite"))
+		if b.kind=="furnace": pool.merge(Modules.Heat.at_hand(world,b),true)
 	if b.kind in Definitions.GAS_POWER_PLANTS:
 		var bays=preload("res://scripts/gas_turbine_bays.gd")
 		var batch_plan:=bays.plan(world,b,b,recipe.consumes[0].qty)
@@ -91,8 +89,7 @@ static func availability(world,b,recipe: Dictionary) -> Dictionary:
 		if e.good.begins_with("molten_") and (b.kind in Definitions.METAL_REFINERIES or b.kind in Definitions.METAL_ATTACHMENTS):
 			location="Refinery ladle + standalone production"
 		if source!="Reserved for this batch" and recipe.get("production",{}).is_empty():
-			if b.kind=="cooling" and e.good=="water": location="Storage"
-			if Modules.connected_input(recipe,e.good) and b.kind not in Power.TRANSMISSIONS and b.kind not in Power.CONSUMERS: location="Connected module buffer"
+			if Modules.connected_input(recipe,e.good,b) and b.kind not in Power.TRANSMISSIONS and b.kind not in Power.CONSUMERS: location="Connected module buffer"
 			elif e.good=="molten_hematite" and not Modules.is_module(b): location="Building buffer"
 		inputs.append({"entry":e,"have":have,"need":e.qty,"ready":have>=e.qty,"optional":optional,"source":location})
 	var ready:bool=Inventory.plan(pool,required).ok
@@ -102,6 +99,7 @@ static func availability(world,b,recipe: Dictionary) -> Dictionary:
 		ready=ready and order.Fields.site_issue(world,b,recipe.production).is_empty()
 		if recipe.production.get("finite",false):
 			ready=ready and world.production_state.get(recipe.production.reserve,0)<recipe.production.get("limit",1)
+	if b.kind in Modules.Coolant.STATIONS: ready=ready and Modules.Coolant.issue(world,b).is_empty()
 	if recipe.get("id")=="pump":
 		ready=ready and preload("res://scripts/underground_fields.gd").fresh_water(world,b)
 	return {"inputs":inputs,"ready":ready,"source":source}

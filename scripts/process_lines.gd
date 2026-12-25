@@ -1,4 +1,6 @@
 extends RefCounted
+const Gas=preload("res://scripts/gas_pipes.gd")
+const Goods=preload("res://scripts/goods_lines.gd")
 ## One reservation per machine for the entire scheduler pass. The primary
 ## pays and runs the clock. Other nodes cannot also run their own orders.
 static func names(kinds:Array) -> String:
@@ -22,10 +24,28 @@ static func guide(kind:String,edges:Array) -> String:
 	for edge in edges:
 		hints.append(instruction(kind,edge) if edge.source==0 else
 			"Then join %s on that module to %s (%s)" % [edge.port.replace("_"," "),names(edge.kinds),edge.peer.replace("_"," ")])
-	return ".\n".join(hints)+".\nAssign workers here for the whole line."
+	var piped:=edges.any(func(edge): return edge.kinds.any(func(to): return gas_port(to,edge.peer)))
+	return ".\n".join(hints)+"."+("\nGas goes from one to the next where they touch, or by Gas Pipe." if piped else "")+"\nAssign workers here for the whole line."
+
+static func gas_port(kind:String,id:String) -> bool:
+	return DataSchema.array(Definitions.BUILDING_TYPES[kind].get("ports")).any(func(p): return p.id==id and p.transport_class=="gas")
+
+## Every module that stands ready at an outlet: the one that touches it, then those a finished Gas Pipe leads to.
+## Each is [module, the pipes on the way, the pipe line they belong to].
+static func choices(world,source,edge:Dictionary) -> Array:
+	var net=world.industry; var found:=[]
+	var near=net.connected(world,source,edge.port)
+	if near!=null and near.kind in edge.kinds and net.direct.get(source.id,{}).get(edge.port)==edge.peer and net.connected(world,near,edge.peer)==source:
+		found.append([near,[],-1])
+	for end in DataSchema.array(net.gases.ends.get(source.id,{}).get(edge.port)):
+		var far=world.get_building(int(end.site))
+		if end.port==edge.peer and net.open(world,end) and world.usable_building(far) and far.mode=="production" and far.kind in edge.kinds:
+			found.append([far,end.via,int(net.gases.pieces[end.via[0]].run)])
+	return found
 
 static func plan(world,ordered:Array) -> Dictionary:
 	var reservations:={}
+	var piped:={} # Which gas each pipe line holds, as [recipe, step]. One gas to a pipe.
 	# Ignore default selections at unstaffed sites. If two orders compete
 	# for the same machine, use normal building priority and then ID.
 	for b in ordered:
@@ -40,23 +60,35 @@ static func plan(world,ordered:Array) -> Dictionary:
 		if world.industry.dirty: world.industry.rebuild(world)
 		var nodes:=[b]
 		var reason:=""
+		var pipes:=[]
+		var holds:={}
 		for edge in spec.line:
 			var source=nodes[int(edge.source)]
-			var helper=world.industry.connected(world,source,edge.port)
-			if (helper==null or helper.kind not in edge.kinds or helper in nodes
-					or world.industry.direct.get(source.id,{}).get(edge.port)!=edge.peer
-					or world.industry.connected(world,helper,edge.peer)!=source):
+			var ready:=choices(world,source,edge).filter(func(one): return one[0] not in nodes)
+			if ready.is_empty():
 				reason=instruction(source.kind,edge)
 				break
-			if reservations.get(helper.id,{}).has("owner"):
-				reason="Already in use · "+names([helper.kind])
+			var free:=ready.filter(func(one): return not reservations.get(one[0].id,{}).has("owner"))
+			if free.is_empty():
+				reason="Already in use · "+names([ready[0][0].kind])
 				break
+			var gas:=[b.current_recipe,nodes.size()]
+			free=free.filter(func(one): return one[2]<0 or holds.get(one[2],piped.get(one[2],gas))==gas)
+			if free.is_empty():
+				reason=Gas.MIXED
+				break
+			var helper=free[0][0]
+			if free[0][2]>=0: holds[free[0][2]]=gas
+			if gas_port(helper.kind,edge.peer):
+				if free[0][1].is_empty(): pipes.append([[source.id,edge.port],Gas.RATE[mini(Goods.grade(source.kind),Goods.grade(helper.kind))-1]])
+				for id in free[0][1]: pipes.append([id,Gas.RATE[0]])
 			nodes.append(helper)
 		if not reason.is_empty():
 			reservations[b.id]={"reason":reason}
 			continue
+		piped.merge(holds)
 		var ids:=nodes.map(func(node): return node.id)
-		for node in nodes: reservations[node.id]={"owner":b.id,"members":ids}
+		for node in nodes: reservations[node.id]={"owner":b.id,"members":ids,"pipes":pipes}
 	return reservations
 
 static func reservation(world,b) -> Dictionary:
@@ -84,3 +116,25 @@ static func rate(world,b,spec:Dictionary) -> float:
 		member.operation_working=true
 		member.status="Running with "+Definitions.BUILDINGS[b.kind].name
 	return 2.0 if fast and not slow else 1.0
+
+## The gas one batch sends down the line: what it uses or makes of gas, whichever is more. A line with steam or vapour
+## only between its machines counts as one.
+static func gas_in(recipe:Dictionary) -> float:
+	var sum:=func(entries:Array) -> float:
+		return entries.reduce(func(total,e): return total+(float(e.qty) if Definitions.GOODS[e.good].transport_class=="gas" else 0.),0.)
+	return maxf(1.,maxf(sum.call(recipe.consumes),sum.call(recipe.produces)))
+
+## How much of its speed the pipes leave this line, from 0 to 1, and books that much gas. Buildings are visited by
+## priority, so the most important line takes its gas first.
+static func gas_share(world,b,recipe:Dictionary,batches:float) -> float:
+	var pipes:Array=DataSchema.array(reservation(world,b).get("pipes")) if recipe.production.has("line") else []
+	if pipes.is_empty() or batches<=0.: return 1.
+	var net=world.industry
+	# A tick outside the scheduler, as previews make, shares its pipes with nobody.
+	if net.reservations==null or net.gas_used.get("at",-1.)!=world.elapsed: net.gas_used={"at":world.elapsed,"sent":{},"for":{}}
+	var need:=gas_in(recipe)*batches; var share:=1.
+	for pipe in pipes: share=minf(share,maxf(0.,pipe[1]-float(net.gas_used.sent.get(pipe[0],0.)))/need)
+	for pipe in pipes:
+		net.gas_used.sent[pipe[0]]=float(net.gas_used.sent.get(pipe[0],0.))+need*share
+		net.gas_used["for"][pipe[0]]=recipe.produces[0].good
+	return share

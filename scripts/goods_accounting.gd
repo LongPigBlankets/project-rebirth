@@ -74,7 +74,7 @@ static func report(world) -> Dictionary:
 		if s.combat.armour_grade>0: add_quantity(result,"armour",1,"Equipped",int(s.combat.armour_grade))
 	for b in world.buildings:
 		# Storage water buffers mirror communal stock; never count both.
-		if b.kind=="storage": continue
+		if Definitions.general_store(b.kind): continue
 		for token in b.inventory_buffers: add_quantity(result,world.Inventory.good(token),DataSchema.number(b.inventory_buffers[token]),"Building buffers",world.Inventory.grade(token))
 	for cart in world.frontier.carts:
 		add_quantity(result,world.Carts.fleet_good(cart),1,"Deployed",maxi(1,int(cart.get("grade",1))))

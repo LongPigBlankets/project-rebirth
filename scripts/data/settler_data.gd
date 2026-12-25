@@ -64,6 +64,8 @@ var _needs_revision:=0:
 ## Authoritative person record. Rendering nodes never own simulation state.
 
 const CARRY_CAPACITY: int = 2
+## A storekeeper takes as much as a Wheelbarrow holds. Provisional.
+const KEEPER_LOAD: float = 6.0
 const EMPTY_SPEED: float = 0.06
 const CARRY_SPEED: float = 0.04
 var manual_wait: bool = false:
@@ -468,6 +470,7 @@ func can_carry(good: String, grade: int = 1) -> bool:
 
 func cargo_capacity() -> int:
 	if not Definitions.can_transport(carried_good,"settler"): return 0
+	if auto_task=="keep" or suspended_task.get("auto")=="keep": return maxi(1,Definitions.units_that_fit(carried_good,KEEPER_LOAD))
 	# Only an explicitly supplied/spawned load bypasses normal hauling restrictions.
 	return Definitions.units_that_fit(carried_good,CARRY_CAPACITY) if cheat_cargo and Definitions.GOODS.has(carried_good) else carry_capacity(carried_good,carried_grade)
 
@@ -543,6 +546,8 @@ static func from_dict(source: Variant) -> SettlerData:
 	s.carried_grade=maxi(1,int(DataSchema.number(d.get("carried_grade"),1)))
 	s.carried_good = str(d.good)
 	s.cheat_cargo=d.get("cheat_cargo")==true
+	s.auto_task = DataSchema.string_value(d.get("auto_task"))
+	s.suspended_task = DataSchema.dictionary(d.get("suspended_task"))
 	s.carried_amount = clampi(int(d.amount), 0, s.cargo_capacity())
 	s.food_access = clampf(float(d.food), 0, 1)
 	s.hot_water_access = clampf(float(d.water), 0, 1)

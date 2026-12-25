@@ -5,9 +5,15 @@ extends RefCounted
 ## A route is a list of points: the first anchor, each tile where the belt turns, and the last anchor. For a double
 ## belt a point is the north-west tile of the 2 x 2 the belt covers there. The world turns points into sections
 ## itself (`pieces`), so a saved order needs nothing else.
+##
+## A single belt between a Carbon Source and a Process Chamber or Injection Lance is their carbon trough.
+## Molten channels (molten_channel.gd) and Gas Pipes (gas_pipes.gd) are laid the same way, but level: they run either way
+## and dock with their own kinds of port.
 const Runs:=preload("res://scripts/conveyor_runs.gd")
 const Elevation:=preload("res://scripts/terrain_elevation.gd")
 const Construction:=preload("res://scripts/construction.gd")
+const Channel:=preload("res://scripts/molten_channel.gd")
+const Modules:=preload("res://scripts/industrial_modules.gd")
 ## Flow by quarter turn, as conveyor_runs.gd.
 const FLOW:=[Vector2i(0,1),Vector2i(-1,0),Vector2i(0,-1),Vector2i(1,0)]
 ## A bend is worth a detour of this many tiles.
@@ -16,8 +22,16 @@ const BEND:=6
 const DETOUR:=14
 const EFFORT:=9000
 const NONE:=Vector2i.ZERO
+const Lines:=preload("res://scripts/goods_lines.gd")
+const Gas:=preload("res://scripts/gas_pipes.gd")
 
-static func supports(kind:String) -> bool: return Runs.straight(kind)
+static func supports(kind:String) -> bool: return Runs.straight(kind) or kind in [Channel.STRAIGHT,Gas.STRAIGHT]
+## What the player reads about: a belt, a channel or a pipe.
+static func noun(kind:String) -> String: return "channel" if Channel.is_channel(kind) else "pipe" if Gas.is_pipe(kind) else "belt"
+## Runs either way, so it has no head or tail.
+static func level_run(kind:String) -> bool: return Channel.is_channel(kind) or Gas.is_pipe(kind)
+## What its own kind of piece is called.
+static func family(kind:String) -> String: return "molten_channel_" if Channel.is_channel(kind) else Gas.STRAIGHT if Gas.is_pipe(kind) else "flat_conveyor_"
 static func width(kind:String) -> int: return 2 if "_double" in kind else 1
 
 # ---------------------------------------------------------------- the pieces of a route
@@ -94,6 +108,7 @@ static func data(piece:Dictionary) -> BuildingData:
 ## Where goods can leave or enter a standing belt: [{edge: outward way, gives, takes}].
 static func _mouths(b) -> Array:
 	var turn:int=posmod(b.quarter_turns,4)
+	if level_run(b.kind): return Channel.openings(b).map(func(out): return {"edge":out,"gives":true,"takes":true})
 	var flow:Vector2i=FLOW[turn]
 	var side:Vector2i=[Vector2i(1,0),Vector2i(0,1),Vector2i(-1,0),Vector2i(0,-1)][turn]
 	if b.kind.ends_with("_corner"): return [{"edge":-flow,"gives":true,"takes":true},{"edge":side,"gives":true,"takes":true}]
@@ -102,21 +117,51 @@ static func _mouths(b) -> Array:
 	return result
 
 ## How a route of this kind must enter its first point and leave its last to join the belts that already end there,
-## and the id of one of those belts.
+## and the id of one of those belts. A channel also joins the molten ports it ends at, a single belt the carbon ports, and a Gas Pipe
+## the ports for gas and fumes, or else the wall of an Exhaust.
 static func joins(buildings:Array,kind:String,first:Vector2i,last:Vector2i) -> Dictionary:
 	var wide:=width(kind)
 	var result:={"arriving":NONE,"leaving":NONE,"belt":-1}
+	var trough:=Channel.is_trough(kind); var gas:=Gas.is_pipe(kind)
 	for b in buildings:
-		if not b.kind.begins_with("flat_conveyor_"): continue
+		if not b.kind.begins_with(family(kind)):
+			if not Modules.is_connectable(b): continue
+			for p in Modules.ports(b):
+				if Channel.is_channel(kind) and not Channel.takes(p): continue
+				if gas and not Gas.takes(p): continue
+				if not level_run(kind) and not (Lines.docks(p,wide==2) or (trough and Channel.loads(p))): continue
+				if _meets(first,wide,p) and result.arriving==NONE: result.arriving=p.direction; result.belt=b.id
+				elif _meets(last,wide,p) and result.leaving==NONE:
+					result.leaving=-p.direction
+					if result.belt<0: result.belt=b.id
+			continue
 		var r:=Rect2i(b.tile,b.footprint())
 		for mouth in _mouths(b):
 			var out:Vector2i=mouth.edge
 			for at in _outside(r,out,wide):
-				if at==first and mouth.gives and (result.arriving==NONE or not mouth.takes): result.arriving=out; result.belt=b.id
+				if at==first and mouth.gives and (result.arriving==NONE or not mouth.takes):
+					result.arriving=out; result.belt=b.id
+					# One tile between two channels: each end of it meets another one.
+					if first==last and level_run(kind): continue
 				if at==last and mouth.takes and (result.leaving==NONE or not mouth.gives):
 					result.leaving=-out
 					if result.belt<0: result.belt=b.id
+	if gas: # No port there: the wall of an Exhaust will do.
+		for ending in ["leaving","arriving"]:
+			var at:Vector2i=last if ending=="leaving" else first
+			var other:Vector2i=result.arriving if ending=="leaving" else result.leaving
+			for b in buildings:
+				for way in FLOW:
+					var travel:Vector2i=way if ending=="leaving" else -way
+					if result[ending]!=NONE or (first==last and travel==-other) or Gas.wall(b,at+way,-way).is_empty(): continue
+					result[ending]=travel
+					if result.belt<0: result.belt=b.id
 	return result
+
+## Whether a belt `wide` tiles across, standing here, has the port in front of its edge.
+static func _meets(at:Vector2i,wide:int,p:Dictionary) -> bool:
+	var r:=Rect2i(at,Vector2i(wide,wide))
+	return r.has_point(p.cell+p.direction) and not r.has_point(p.cell)
 
 ## The points just outside one edge of a belt where a belt `wide` tiles across would meet it squarely.
 static func _outside(r:Rect2i,out:Vector2i,wide:int) -> Array:
@@ -287,7 +332,7 @@ static func plan(world,kind:String,points:Array,to:Vector2i,other:=false) -> Dic
 	if way.is_empty():
 		# Nothing is open: show the plain way there and say what stands in it.
 		var plain:=find(from,to,wide,func(_tile): return false,arriving,ends.leaving,other,room)
-		if plain.is_empty(): return {"points":points,"error":"There is no room for the belt to turn here."}
+		if plain.is_empty(): return {"points":points,"error":"There is no room for the %s to turn here."%noun(kind)}
 		var shown:=tidy(points+plain.slice(1))
 		var why:=route_error(world,kind,shown)
 		for piece in laid(world,kind,shown):
@@ -296,7 +341,7 @@ static func plan(world,kind:String,points:Array,to:Vector2i,other:=false) -> Dic
 			for x in range(r.position.x,r.end.x):
 				for y in range(r.position.y,r.end.y):
 					if why.is_empty() and ground.blocked(Vector2i(x,y)): why=world.placement_error(piece.kind,piece.tile,piece.turn)
-		return {"points":shown,"error":why if not why.is_empty() else "There is no clear way for the belt to get here."}
+		return {"points":shown,"error":why if not why.is_empty() else "There is no clear way for the %s to get here."%noun(kind)}
 	var whole:=tidy(points+way.slice(1))
 	return {"points":whole,"error":route_error(world,kind,whole)}
 
@@ -304,7 +349,14 @@ static func plan(world,kind:String,points:Array,to:Vector2i,other:=false) -> Dic
 static func laid(world,kind:String,points:Array) -> Array:
 	if points.is_empty(): return []
 	var ends:=joins(world.buildings,kind,points[0],points[-1])
+	if points.size()==1 and level_run(kind): return _one(kind,points[0],ends)
 	return pieces(kind,points,ends.arriving,ends.leaving)
+
+## One tile of channel, when something is there to join it to: it fits a gap a full section is too long for.
+static func _one(kind:String,at:Vector2i,ends:Dictionary) -> Array:
+	var a:Vector2i=ends.arriving; var b:Vector2i=ends.leaving
+	if a==NONE or b==NONE or a==-b: return []
+	return [{"kind":kind+("_half" if a==b else "_corner"),"tile":at,"turn":FLOW.find(b) if a==b else corner_turn(a,b)}]
 
 static func cost(route:Array) -> Dictionary:
 	var total:Dictionary={}
@@ -350,9 +402,9 @@ static func error(world,kind:String,points:Array,scenario:=false) -> String:
 
 ## The part of that which looks at the route as a whole: its price, its ground and whether it meets itself.
 static func route_error(world,kind:String,points:Array,scenario:=false) -> String:
-	if not supports(kind) or not Definitions.BUILDING_TYPES.has(kind): return "Unknown conveyor."
+	if not supports(kind) or not Definitions.BUILDING_TYPES.has(kind): return "Unknown %s."%noun(kind)
 	var route:=laid(world,kind,points)
-	if route.is_empty(): return "There is no room for the belt to turn here."
+	if route.is_empty(): return "There is no room for the %s to turn here."%noun(kind)
 	if not scenario:
 		var shortage:=Construction.shortage_for(world,cost(route))
 		if not shortage.is_empty(): return shortage
@@ -361,11 +413,11 @@ static func route_error(world,kind:String,points:Array,scenario:=false) -> Strin
 		var r:=rect(piece)
 		for x in range(r.position.x,r.end.x):
 			for y in range(r.position.y,r.end.y):
-				if covered.has(Vector2i(x,y)): return "The belt would run into itself."
+				if covered.has(Vector2i(x,y)): return "The %s would run into itself."%noun(kind)
 				covered[Vector2i(x,y)]=true
 	var heights:=_heights(world,route)
 	heights.append(level(world,points,route))
 	heights.sort()
 	if not heights.is_empty() and heights[-1]-heights[0]>world.FLATTEN_LIMIT+.001:
-		return "The ground along this route varies by more than 1 m. Flatten it first, or take the belt another way."
+		return "The ground along this route varies by more than 1 m. Flatten it first, or take the %s another way."%noun(kind)
 	return ""
