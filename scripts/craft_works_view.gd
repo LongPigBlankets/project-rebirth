@@ -175,7 +175,9 @@ static func build(parent:Node3D,b,world=null) -> void:
 				parts[key]=part
 				var datum:Node3D=model.find_child("LadleStroke" if key=="Ladlecarriage" else "ChargeStep",true,false)
 				part.set_meta("travel",datum.position)
-			if key=="LiquidMetal" or key in Casting.STREAMS:
+			# Power exhaust ducts also use ReturnES and ReturnWS. Only the
+			# refinery versions carry molten metal and follow the pour cycle.
+			if key=="LiquidMetal" or (key in Casting.STREAMS and (b.kind in Definitions.METAL_REFINERIES or b.kind in Definitions.METAL_ATTACHMENTS)):
 				var melt:=StandardMaterial3D.new()
 				melt.albedo_color=Color("ff8425")
 				melt.emission_enabled=true

@@ -126,7 +126,11 @@ func check_site(turn:int) -> void:
 		expect(plant.stats.electrical_kw==base*(1+.5*count),"Rated output")
 		var shafts:Dictionary=node.get_meta("mechanisms")
 		View.sync(node,b,.2)
-		expect(shafts.size()==2 and absf(shafts.values()[0].rotation.z)>.01,"Turning shafts")
+		expect(shafts.size()==2,"Only the two shafts animate")
+		for shaft in shafts.values():
+			expect(shaft.name.begins_with("Blockshaft") and absf(shaft.rotation.z)>.01,"Turning shafts")
+		if branch:
+			expect(branch.visible and branch.rotation.is_zero_approx(),"Fixed exhaust duct "+key)
 		node.free()
 	var bank:=Bays.blocks(world,plant)
 	expect(bank.size()==4,"Four occupied bays")
