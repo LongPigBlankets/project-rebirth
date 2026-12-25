@@ -1,5 +1,7 @@
 class_name WorldState
 extends RefCounted
+const Manufacturing=preload("res://scripts/manufacturing_bays.gd")
+const TurbineBays=preload("res://scripts/gas_turbine_bays.gd")
 const MapGenerator = preload("res://scripts/map_generator.gd")
 const Research = preload("res://scripts/research.gd")
 const BridgeLayout = preload("res://scripts/bridge_layout.gd")
@@ -236,7 +238,7 @@ func rebuild_navigation() -> void:
 		navigation.fill_solid_region(Frontier.District.Streets.global_rect(crater),true)
 	navigation.fill_solid_region(Frontier.PATCH_TILES,true)
 	Frontier.Station.reserve(navigation,frontier.station)
-	Restoration.reserve(navigation)
+	Restoration.reserve(navigation,buildings)
 	for id in Frontier.RUINS:
 		if Frontier.RUINS[id].has("wreck") and id in frontier.recovered_houses: continue
 		if id not in frontier.omitted_houses:
@@ -333,6 +335,9 @@ func _flatten_site(b: BuildingData, to: float=NAN) -> void:
 	if heights.is_empty(): return
 	heights.sort()
 	var pad:=snappedf(heights[heights.size()/2],Elevation.STEP) if is_nan(to) else to
+	if is_nan(to) and (b.kind in Definitions.POWER_ATTACHMENTS or b.kind in Definitions.JOB_ATTACHMENTS):
+		var core:=get_building(int(b.stats.get("refinery_core",b.stats.get("manufacturing_core",b.stats.get("power_core",-1)))))
+		pad=Elevation.level(terrain_heights,core.tile)
 	var changed:=false
 	for z in range(rect.position.y-1,rect.end.y+1):
 		for x in range(rect.position.x-1,rect.end.x+1):
@@ -402,7 +407,24 @@ func staff_counts(b: BuildingData) -> Vector2i:
 
 func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int = -1, scenario: bool=false) -> String:
 	if not Definitions.BUILDING_TYPES.has(kind): return "Unknown building type."
-	if not Definitions.BUILDING_TYPES[kind].get("placeable",true): return "This part mounts on a compatible host."
+	if kind in Definitions.JOB_ATTACHMENTS:
+		if ignore_id>=0: return "Mounted attachments stay with their core."
+		if Manufacturing.mount(self,tile,rotation,kind).is_empty():
+			if kind in Definitions.METAL_ATTACHMENTS: return "Choose the matching bay on a completed Metal Refinery."
+			return "Choose an empty bay on a completed Manufacturing Core."
+	elif kind in Definitions.POWER_ATTACHMENTS:
+		if ignore_id>=0: return "Mounted attachments stay with their gas plant."
+		var mount:=TurbineBays.mount(self,tile,rotation)
+		if mount.is_empty(): return "Choose an empty bay on a completed Gas Power Plant."
+		if kind==Definitions.CONDITIONER and TurbineBays.conditioner(self,get_building(mount.power_core))!=null:
+			return "One conditioning block serves the whole plant."
+		if kind in [Definitions.HEAT_RECOVERY,Definitions.EXHAUST_TREATMENT] and not TurbineBays.available(TurbineBays.blocks(self,get_building(mount.power_core)),kind):
+			return "One exhaust treatment block serves the whole plant." if kind==Definitions.EXHAUST_TREATMENT else "Up to two heat recovery blocks per plant."
+	elif not Definitions.BUILDING_TYPES[kind].get("placeable",true): return "This part mounts on a compatible host."
+	if ignore_id>=0 and (kind in Definitions.MANUFACTURING_CORES or kind in Definitions.METAL_REFINERIES) and not Manufacturing.blocks(self,ignore_id).is_empty():
+		return "This core has mounted attachments."
+	if ignore_id>=0 and kind in Definitions.GAS_POWER_PLANTS and get_building(ignore_id)!=null and not TurbineBays.blocks(self,get_building(ignore_id)).is_empty():
+		return "This plant has attached power blocks."
 	var unlocked_by: String=Definitions.BUILDING_TYPES[kind].get("research","")
 	if not unlocked_by.is_empty() and not research.unlocked(unlocked_by): return "Research required: "+research.TOPICS[unlocked_by].name
 	var frontier_error:=frontier.placement_error(self,kind,tile,rotation,ignore_id)
@@ -420,7 +442,7 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 	var rect := Rect2i(candidate.tile, candidate.footprint())
 	var region_error:=Frontier.Station.placement_error(frontier.station,kind,rect)
 	if not region_error.is_empty(): return region_error
-	var yard_error:=Restoration.placement_error(rect)
+	var yard_error:=Restoration.placement_error(rect,buildings)
 	if not yard_error.is_empty(): return yard_error
 	if ignore_id<0 and not scenario:
 		var shortage:=Construction.shortage(self,kind)
@@ -567,9 +589,18 @@ func _set_down(kind: String, tile: Vector2i, rotation: int, scenario: bool) -> B
 	next_id += 1
 	b.kind = kind
 	if kind=="trap": b.stats.compact_pit=false
+	if kind in Definitions.POWER_ATTACHMENTS:
+		b.stats.merge(TurbineBays.mount(self,tile,rotation))
+	elif kind in Definitions.JOB_ATTACHMENTS:
+		b.stats.merge(Manufacturing.mount(self,tile,rotation,kind))
 	b.under_construction=not scenario
 	b.status="Construction needs 2 builders present · 0/2" if b.under_construction else "Unstaffed"
 	b.current_recipe = Definitions.recipe_for(kind).id
+	if kind in Definitions.METAL_ATTACHMENTS:
+		for order in Definitions.BUILDING_TYPES[kind].allowed_recipes:
+			if Manufacturing.matches(Definitions.RECIPES[order],kind) and recipe_unlocked(order):
+				b.current_recipe=order
+				break
 	b.hp = DataSchema.normalize("building_type", Definitions.BUILDING_TYPES[kind]).max_hp
 	b.display_name = Definitions.BUILDINGS[kind].name
 	b.tile = tile
@@ -1199,18 +1230,19 @@ func pickup_capacity(s: SettlerData,pile: Dictionary) -> int:
 	if pile.get("cheat_spawned")==true and Definitions.GOODS.has(pile.good): return Definitions.units_that_fit(pile.good,SettlerData.CARRY_CAPACITY)
 	return s.carry_capacity(pile.good,int(pile.get("grade",1)))
 
-func drop_goods(good: String, amount: int, tile: Vector2i, cheat_spawned: bool=false, grade: int=1) -> void:
-	if Definitions.building_only(good): return
-	if amount <= 0 or not Definitions.GOODS.has(good): return
-	if not (cheat_spawned or SettlerData.new().can_carry(good,grade) or good in research.goods() or Orders.vehicle_only(good)): return
+func drop_goods(good: String, amount: int, tile: Vector2i, cheat_spawned: bool=false, grade: int=1) -> bool:
+	if Definitions.building_only(good): return false
+	if amount <= 0 or not Definitions.GOODS.has(good): return false
+	if not (cheat_spawned or SettlerData.new().can_carry(good,grade) or good in research.goods() or Orders.vehicle_only(good)): return false
 	for pile in ground_goods:
 		if pile.good == good and pile.cell == tile and int(pile.get("grade",1))==grade:
 			pile.quantity += amount
 			pile.cheat_spawned=pile.get("cheat_spawned",false) or cheat_spawned
-			return
+			return true
 	var pile := DataSchema.normalize("ground_good", {"id": ground_goods.size(), "good": good, "cell": [tile.x, tile.y], "quantity": amount,"grade":grade,"cheat_spawned":cheat_spawned})
 	pile.cell = tile
 	ground_goods.append(pile)
+	return true
 
 func _empty_hands(s: SettlerData) -> void:
 	Orders.release_delivery(s)
@@ -1464,6 +1496,10 @@ func _tick() -> void:
 	industry.reservations=null
 	if detail!=null: detail.production(&"status_changes")
 	for b:BuildingData in ordered:
+		if b.operation_working and b.kind in Definitions.JOB_ATTACHMENTS:
+			var factory=Manufacturing.Dispatch.owner(self,b)
+			if factory!=null and (factory.kind==Manufacturing.Dispatch.CORE or b.kind=="steelmaking"):
+				factory.operation_working=true
 		var previous_status:=b._view_before_status
 		if b.status!=previous_status:
 			DebugLog.write("INFO","building_status",{"building":b.id,"previous":previous_status,"status":b.status},elapsed)
@@ -1472,7 +1508,7 @@ func _tick() -> void:
 	industry.tick(self)
 	for b in buildings:
 		var progressed:=b.progress!=b._view_before_progress or b.batches!=b._view_before_batches
-		b.stats.phase_state="active" if progressed or ((b.kind in Definitions.PROCESS_EQUIPMENT or b.stats.has("process_owner")) and b.operation_working) or b.stats.get("power_running")==true else ("blocked" if b.progress>0 or not b.stats.get("industrial_batch",{}).is_empty() else "idle")
+		b.stats.phase_state="active" if progressed or (b.operation_working and (b.kind in Definitions.DUAL_JOB_SITES or b.kind in Definitions.PROCESS_EQUIPMENT or b.stats.has("process_owner"))) or b.stats.get("power_running")==true else ("blocked" if b.progress>0 or not b.stats.get("industrial_batch",{}).is_empty() else "idle")
 	if _profile!=null: _profile.mark(&"combat")
 	combat.watch_tick(self,Definitions.TICK)
 	_lookup.crews_ready=false
@@ -1651,8 +1687,21 @@ func _work_recipe(s:SettlerData,b:BuildingData,recipe:Dictionary) -> void:
 	if b.kind=="furnace": s.furnace_seconds+=Definitions.TICK
 
 func _production_tick(b: BuildingData) -> void:
+	if b.kind in Definitions.GAS_POWER_PLANTS:
+		# Reset before every early return, including construction and pause.
+		TurbineBays.reset(self,b)
+		b.stats.electrical_kw=0.0
+		b.stats.power_running=false
+		b.operation_working=false
 	if _core!=null and (b.under_construction or b.kind=="digsite" or b.kind in Definitions.INDUSTRIAL_FARMS or b.current_recipe.begins_with("order_") or b.stats.has("robot_grade")): _core.factory.flush(self)
 	if Construction.tick(self,b,Definitions.TICK): return
+	if b.kind in Definitions.POWER_ATTACHMENTS: return
+	if b.kind in Definitions.DUAL_JOB_SITES:
+		Manufacturing.tick(self,b)
+		return
+	if b.kind==Definitions.SCRUBBER:
+		TurbineBays.Byproducts.standalone(self,b)
+		return
 	b.stats.erase("process_owner")
 	var owner=Production.line_owner(self,b)
 	if owner!=null:
@@ -1771,6 +1820,19 @@ func _deliver_product(b:BuildingData,entry:Dictionary,amount:float,committed:flo
 				return
 	Skills.Manuals.manufactured(self,entry.good,entry.grade,amount)
 	record_product(entry.good,amount,entry.grade)
+	if (b.kind in Definitions.MANUFACTURING_SITES or b.kind in Definitions.METAL_REFINERIES) and Manufacturing.Dispatch.deliver(self,b,entry,amount): return
+	if b.kind in Definitions.POLYMER_WORKS and entry.good in ["thermoplastic","thermoset_plastic"]:
+		# Consolidate each grade at a reachable dock. Either vehicle can collect it.
+		var docks:=[b.local_tile(7,-1),b.local_tile(4,-1)]
+		var bay:Vector2i=docks[b.batches%2]
+		for pile in ground_goods:
+			if pile.cell in docks and pile.quantity>0 and pile.good==entry.good and int(pile.get("grade",1))==entry.grade:
+				bay=pile.cell
+				break
+		if not walkable(bay): bay=docks[1-docks.find(bay)]
+		if walkable(bay):
+			drop_goods(entry.good,roundi(amount),bay,false,entry.grade)
+			return
 	if b.kind in Definitions.INDUSTRIAL_FARMS and entry.good!="agricultural_waste":
 		# Keep the primary harvest local for the normal pickup/lorry loading orders.
 		# Reuse an existing pile and keep the second crane free for a different crop.

@@ -618,7 +618,7 @@ def build(folder):
     # Refit only roots affected by erosion at the new edge.
     original = np.rint((surface+16)*100).astype('<u2')
     surface[BASIN] += bank_cut
-    # Level the two repairable sites after the survey, so the passes keep their lines.
+    # Level the repairable sites after the survey, so the passes keep their lines.
     for cx,cz,rx,rz in geo.YARDS.values():
         i,j = (cz+10000)//STEP, (cx+5000)//STEP
         box = np.s_[i-12:i+13,j-12:j+13]

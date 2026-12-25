@@ -261,7 +261,7 @@ class Ground:
 		if world.water_tiles.has(tile) or not world.navigation.is_in_boundsv(tile) or not Definitions.Extent.usable(tile): return false
 		if absf(Elevation.level(world.terrain_heights,tile)-level)>world.FLATTEN_LIMIT+.001: return false
 		var one:=Rect2i(tile,Vector2i.ONE)
-		return tile!=world.depot and not world.NorthSwamp.boggy(tile) and world.Restoration.placement_error(one).is_empty() \
+		return tile!=world.depot and not world.NorthSwamp.boggy(tile) and world.Restoration.placement_error(one,world.buildings).is_empty() \
 			and world.frontier.placement_error(world,"flat_conveyor_g1_single_half",tile,0,-1).is_empty()
 
 ## The route on from `points` (what the player has fixed so far) to `to`, as the full list of points and any reason

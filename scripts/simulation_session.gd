@@ -178,6 +178,24 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 				ok=true
 		"teleport":
 			if s!=null and a.get("position") is Vector3: ok=_world.teleport(s,a.position)
+		"steam_heat":
+			var level:=int(a.get("level",-1))
+			if b!=null and b.kind in _world.Industry.Thermal.BOILERS and level>=0 and level<=4:
+				if level==0: b.stats.erase("steam_heat")
+				else: b.stats.steam_heat=level
+				ok=true
+		"recovery_mode":
+			if b!=null and b.kind==Definitions.HEAT_RECOVERY and a.get("output") in ["steam","hot_water"]:
+				b.stats.recovery_mode=a.output
+				ok=true
+		"power_fuel":
+			var token:=str(a.get("token",""))
+			if b!=null and b.kind in Definitions.GAS_POWER_PLANTS and token in _world.TurbineBays.PENALTY:
+				var disabled:Array=b.stats.get("disabled_fuels",[])
+				disabled.erase(token)
+				if not a.get("enabled",true): disabled.append(token)
+				b.stats.disabled_fuels=disabled
+				ok=true
 		"place_building":
 			var created:=_world.place_building(str(a.get("kind","")),DataSchema.vector2i_value(a.get("tile")),int(a.get("rotation",0)))
 			ok=created!=null
@@ -208,6 +226,10 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 			ok=_world.remove_poster(int(a.get("hall",-1)),int(a.get("index",-1)))
 		"fit_repair_attachment":
 			ok=_world.Production.fit_attachment(_world,b)
+		"manufacturing_dispatch":
+			ok=_world.Manufacturing.Dispatch.select(_world,b,str(a.get("route","")))
+		"second_recipe":
+			if b!=null: ok=_world.Manufacturing.select_second(_world,b,str(a.get("recipe","")))
 		"recipe":
 			if b!=null: ok=_world.set_recipe(b,str(a.get("recipe","")))
 		"edit_settler":

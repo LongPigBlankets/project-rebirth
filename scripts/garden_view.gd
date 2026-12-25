@@ -194,7 +194,15 @@ static func pipe(parent:Node3D,kind:String) -> void:
 	pipework(parent,kind)
 
 static func pipework(parent:Node3D,piece:String) -> Node3D:
-	var model:Node3D=load("res://assets/buildings/pipes/%s.glb"%piece).instantiate()
+	# Steam runs in the hot water piece, lagged in pale tin.
+	var steam:=piece in Definitions.STEAM_PIPES
+	var model:Node3D=load("res://assets/buildings/pipes/%s.glb"%(piece.replace("steam","hot_water") if steam else piece)).instantiate()
+	if steam:
+		for mesh in model.find_children("*","MeshInstance3D",true,false):
+			for i in mesh.mesh.get_surface_count():
+				var paint:BaseMaterial3D=mesh.mesh.surface_get_material(i).duplicate()
+				paint.albedo_color=paint.albedo_color.lerp(Color("c1c9cd"),.75)
+				mesh.set_surface_override_material(i,paint)
 	for mesh in model.find_children("*","MeshInstance3D",true,false): detail(mesh,str(mesh.name).get_slice("_",str(mesh.name).count("_")))
 	parent.add_child(model)
 	return model

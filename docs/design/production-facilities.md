@@ -91,6 +91,7 @@ Use the recipe search in a building inspector to find a good, ingredient, site o
 | Water Treatment Facility G1, Water Treatment Facility G2, Settling Tank G1, Settling Tank G2 | 3 |
 | Process Chamber, Process Chamber G2, Ultra High Temperature Process Chamber G3, Ultra High Temperature Process Chamber G4 | 3 |
 | Liquid Reactor G1 · Four-stage hydroprocessing with recycle, Electrolyser G1 · Early cell bank, Electrolyser G2 · Industrial paired cell bank, Electrolyser G3 · Automated process-cell line | 3 |
+| Retort G1, Retort G2, Retort G3 | 3 |
 | Contactor G1 · Basic scrubber, Contactor G2 · Packed contactor, Contactor G3 · Tray tower with regeneration, Contactor G4 · Catalytic reactor, Separator G1 · Hand jig, Separator G2 · Pulsating jig, Separator G3 · Dense medium with magnetite, Separator G4 · Froth flotation and pressure filtration | 3 |
 | Liquid Reactor G1 · Four-stage hydroprocessing with recycle, Gas Reactor G2 · Fluidised regenerating bed, Gas Reactor G3 · High-pressure synthesis | 3 |
 | Crusher G2 · Fine grinder | 3 |
@@ -117,7 +118,6 @@ Use the recipe search in a building inspector to find a good, ingredient, site o
 | Crusher G2 · Fine grinder, Separator G3 · Dense medium with magnetite, Separator G4 · Froth flotation and pressure filtration | 2 |
 | Water pump, Water Pump G2 · Groundwater header tower, Water Pump G3 · Atmospheric collection tower | 2 |
 | Controlled Quench Cooling Station | 2 |
-| Retort G1, Retort G2, Retort G3 | 2 |
 | Retort G2, Retort G3 | 2 |
 | Retort G3, Process Column G3 | 2 |
 | Oil and Gas Wellhead G2 | 2 |
@@ -174,7 +174,6 @@ Use the recipe search in a building inspector to find a good, ingredient, site o
 | Ore Sorter G2, Ore Sorter G3, Separator G2 · Pulsating jig, Separator G3 · Dense medium with magnetite, Separator G4 · Froth flotation and pressure filtration | 1 |
 | Crusher G1 · Jaw crusher, Crusher G2 · Fine grinder, Pure Carbon Source | 1 |
 | Retort G3 | 1 |
-| Retort G1, Retort G2, Retort G3, Process Column G1, Process Column G2, Process Column G3 | 1 |
 | Retort G2, Retort G3, Process Column G2, Process Column G3 | 1 |
 | Coking Furnace, Rudimentary kiln | 1 |
 | Retort G1, Retort G2, Retort G3, Contactor G1 · Basic scrubber, Contactor G2 · Packed contactor, Contactor G3 · Tray tower with regeneration, Contactor G4 · Catalytic reactor | 1 |
@@ -232,6 +231,7 @@ Use the recipe search in a building inspector to find a good, ingredient, site o
 | O&M Centre G3 | 1 |
 | Data Centre G1 | 1 |
 | Generator G2, Generator G3, Generator G4, Generator G5 · Permanent-magnet package, Generator G6 · Brushless wound-field package | 1 |
+| Burner G1, Burner G2, Burner G3, Burner G4 | 1 |
 
 An order available in multiple buildings counts once. The site list also counts the 55 Industrial Farm schedules from the main recipe catalogue. A field order represents a crew working away from its host. Railway depots and ports are currently represented by finite recovery orders. They have no dedicated ruins on the map.
 
@@ -431,6 +431,7 @@ The review also names processes, building types and production families. This ta
 | Bottling | Improvised Kitchen, Kitchen, Food Hall | 1 |
 | Brewery | Improvised Kitchen, Kitchen, Food Hall | 3 |
 | Brine works or chemical plant | Liquid Reactor G1 · Four-stage hydroprocessing with recycle, Granulator G1, Granulator G2 / Liquid Reactor G1 · Four-stage hydroprocessing with recycle | 4 |
+| Burner | Burner G1, Burner G2, Burner G3, Burner G4 | 1 |
 | Burner or electric furnace | Burner G1, Burner G2, Burner G3, Burner G4, Rudimentary kiln / Burner G2, Burner G3, Burner G4 / Furnace G3 · Twin electric arc furnace / Burner G3, Burner G4 | 19 |
 | CO₂ power plant | Compressor G3, Compressor G4 | 1 |
 | Cannery | Improvised Kitchen, Kitchen, Food Hall | 7 |
@@ -451,6 +452,7 @@ The review also names processes, building types and production families. This ta
 | Cold store | Frozen Storage G1 · Cold store, Frozen Storage G2 · Automated high-bay cold store / Frozen Storage G2 · Automated high-bay cold store | 10 |
 | Column | Process Column G1, Process Column G2, Process Column G3 | 2 |
 | Compressor and air separation plant | Compressor G1, Compressor G2, Compressor G3, Compressor G4 / Compressor G1, Compressor G2, Compressor G3, Compressor G4, Separator G1 · Hand jig, Separator G2 · Pulsating jig, Separator G3 · Dense medium with magnetite, Separator G4 · Froth flotation and pressure filtration | 2 |
+| Condenser | Condenser, Condenser G2 · Electric condenser, Condenser G3 · Cryogenic condenser | 1 |
 | Continuous Flow Heating Container | Continuous Flow Heating Container G1, Continuous Flow Heating Container G2 | 4 |
 | Cooling | Cooling, Controlled Quench Cooling Station / Controlled Quench Cooling Station | 47 |
 | Cracker / separator | Gas Reactor G2 · Fluidised regenerating bed, Gas Reactor G3 · High-pressure synthesis, Separator G1 · Hand jig, Separator G2 · Pulsating jig, Separator G3 · Dense medium with magnetite, Separator G4 · Froth flotation and pressure filtration / Gas Reactor G3 · High-pressure synthesis, Separator G2 · Pulsating jig, Separator G3 · Dense medium with magnetite, Separator G4 · Froth flotation and pressure filtration / Gas Reactor G3 · High-pressure synthesis, Separator G3 · Dense medium with magnetite, Separator G4 · Froth flotation and pressure filtration | 3 |
@@ -560,10 +562,10 @@ The review also names processes, building types and production families. This ta
 | Refinery | Retort G2, Retort G3, Condenser G2 · Electric condenser, Condenser G3 · Cryogenic condenser / Liquid Reactor G1 · Four-stage hydroprocessing with recycle, Furnace G2 · Hot-blast furnace, Furnace G3 · Twin electric arc furnace / Process Column G1, Process Column G2, Process Column G3 / Process Column G2, Process Column G3 | 13 |
 | Refinery / synthesis | Liquid Reactor G1 · Four-stage hydroprocessing with recycle, Gas Reactor G1 · Fixed bed, Gas Reactor G2 · Fluidised regenerating bed, Gas Reactor G3 · High-pressure synthesis / Liquid Reactor G1 · Four-stage hydroprocessing with recycle, Gas Reactor G2 · Fluidised regenerating bed, Gas Reactor G3 · High-pressure synthesis | 2 |
 | Refinery and electrolyser | Electrolyser G1 · Early cell bank, Electrolyser G2 · Industrial paired cell bank, Electrolyser G3 · Automated process-cell line | 1 |
-| Retort / column | Retort G1, Retort G2, Retort G3, Process Column G1, Process Column G2, Process Column G3 / Retort G2, Retort G3, Process Column G2, Process Column G3 / Retort G3, Process Column G3 | 4 |
+| Retort | Retort G1, Retort G2, Retort G3 | 1 |
+| Retort / column | Retort G2, Retort G3, Process Column G2, Process Column G3 / Retort G3, Process Column G3 | 3 |
 | Retort / scrubber | Retort G1, Retort G2, Retort G3, Contactor G1 · Basic scrubber, Contactor G2 · Packed contactor, Contactor G3 · Tray tower with regeneration, Contactor G4 · Catalytic reactor / Retort G2, Retort G3, Contactor G2 · Packed contactor, Contactor G3 · Tray tower with regeneration, Contactor G4 · Catalytic reactor / Retort G3, Contactor G3 · Tray tower with regeneration, Contactor G4 · Catalytic reactor | 3 |
 | Retort and condenser | Retort G1, Retort G2, Retort G3, Condenser, Condenser G2 · Electric condenser, Condenser G3 · Cryogenic condenser | 1 |
-| Retort condensate | Condenser, Condenser G2 · Electric condenser, Condenser G3 · Cryogenic condenser | 1 |
 | Rolling mill | Rolling Mill, Rolling Mill (G2), Rolling Mill (G3) / Rolling Mill (G2), Rolling Mill (G3) / Rolling Mill (G3) | 4 |
 | Rubber works | Press G2 · Board drop hammer, Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press / Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press / Press G4 · Hot isostatic press / Press G1 · Hand hammer and helve, Press G2 · Board drop hammer, Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press | 6 |
 | Salvage / column | Process Column G2, Process Column G3 | 2 |

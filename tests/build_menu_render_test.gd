@@ -18,7 +18,7 @@ func run() -> void:
 	expect(groups.defence==["trap","trap_g2","fortification","fortification_g2","fortification_g2_long",
 		"fortification_g3","fortification_g3_tower","fortification_g4","fortification_g4_tower",
 		"watchtower","watchtower_g2","watchtower_g3","watchtower_g4","armoury","armoury_g2","armoury_g3","armoury_g4"],"Defence includes all fortification variants")
-	expect(groups.extraction==["pump","water_pipe","water_pipe_elbow","hot_water_pipe","hot_water_pipe_elbow","garden_g1","garden_g2","garden_g3","garden_g4","digsite"],"Extraction includes water supply and gardens")
+	expect(groups.extraction==["pump","water_pipe","water_pipe_elbow","hot_water_pipe","hot_water_pipe_elbow","steam_pipe","steam_pipe_elbow","garden_g1","garden_g2","garden_g3","garden_g4","digsite"],"Extraction includes water supply and gardens")
 	expect(groups.transport.is_empty(),"Transport is deliberately empty")
 	expect("bridge" in groups.production,"Everything else, including bridge, is in Production")
 	var all: Array=[]

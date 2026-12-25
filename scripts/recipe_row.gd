@@ -9,6 +9,7 @@ const Oxide:=preload("res://scripts/oxide.gd")
 const GREEN=Color("8cdb91")
 const AMBER=Color("e5b66a")
 var recipe_id: String=""
+var _equation_variant: String=""
 var indicator: Label
 var equation: HBoxContainer
 var terms: Array[Control]=[]
@@ -24,7 +25,7 @@ static func grade_text(entry: Dictionary,input: bool) -> String:
 	var label: String=Oxide.roman(minimum) if not input or maximum==minimum else ("%s–%s"%[Oxide.roman(minimum),Oxide.roman(maximum)] if maximum>0 else Oxide.roman(minimum)+"+")
 	var grade_name:=Definitions.grade_name(entry.get("good",""),minimum)
 	if grade_name not in ["","Standard","G%d"%minimum,Definitions.GOODS.get(entry.get("good",""),{}).get("name","")]:
-		label+=" ("+grade_name+")"
+		label+=" ("+grade_name+(" or better" if input and maximum==0 else "")+")"
 	return label
 
 static func availability(world,b,recipe: Dictionary) -> Dictionary:
@@ -32,8 +33,8 @@ static func availability(world,b,recipe: Dictionary) -> Dictionary:
 	var source: String="Storage"
 	var batch:=DataSchema.dictionary(b.stats.get("industrial_batch"))
 	if not recipe.get("production",{}).is_empty() or b.stats.has("robot_grade"):
-		pool=preload("res://scripts/production_orders.gd").pool_for(world,b)
-		source="Production supply"
+		pool=preload("res://scripts/production_orders.gd").pool_for(world,b,recipe)
+		source="Fuel reserved for this hour" if b.stats.has("gas_charge") else "Production supply"
 	elif not batch.is_empty() and batch.get("recipe")==recipe.id:
 		pool=DataSchema.dictionary(batch.get("inputs")).duplicate()
 		source="Reserved for this batch"
@@ -63,15 +64,32 @@ static func availability(world,b,recipe: Dictionary) -> Dictionary:
 	elif not Modules.is_module(b):
 		# This intermediate is local to furnaces, never drawn from global stock.
 		pool.molten_hematite=DataSchema.number(b.inventory_buffers.get("molten_hematite"))
+	if b.kind in Definitions.GAS_POWER_PLANTS:
+		var bays=preload("res://scripts/gas_turbine_bays.gd")
+		var batch_plan:=bays.plan(world,b,b,recipe.consumes[0].qty)
+		if batch_plan.ok:
+			var fuels:=[]
+			for token in batch_plan.items:
+				var level:=Inventory.grade(token)
+				var qty:float=batch_plan.items[token]
+				var entry:={"good":Inventory.good(token),"min_grade":level,"max_grade":level,"qty":qty}
+				fuels.append({"entry":entry,"have":pool[token],"need":qty,"ready":true,"optional":false,"source":source})
+			return {"inputs":fuels,"ready":true,"source":source,"penalty":bays.penalty(batch_plan.items)}
+		source=batch_plan.missing
 	var required: Array=[]
 	var inputs: Array=[]
 	var lines:=DataSchema.array(recipe.get("consumes")).duplicate()
+	if (recipe.get("product_family")=="steam" or lines.any(func(t): return t.good=="steam")) and not recipe.get("production",{}).is_empty():
+		lines=Modules.Thermal.adjust_inputs(b,lines)
 	if b.stats.has("robot_grade"): lines.append({"good":"compute","min_grade":1,"qty":1})
 	for e in lines:
 		var optional: bool=e.get("optional")==true
 		if not optional: required.append(e)
 		var have:=Inventory.quantity(pool,e.good,int(e.get("min_grade",1)),int(e.get("max_grade",0)))
-		var location: String=source
+		var location: String="Connected retort buffer" if e.good=="retort_gas" else source
+		if e.good=="steam": location="Local steam inlet · "+Modules.Thermal.summary(b)
+		if e.good.begins_with("molten_") and (b.kind in Definitions.METAL_REFINERIES or b.kind in Definitions.METAL_ATTACHMENTS):
+			location="Refinery ladle + standalone production"
 		if source!="Reserved for this batch" and recipe.get("production",{}).is_empty():
 			if b.kind=="cooling" and e.good=="water": location="Storage"
 			if Modules.connected_input(recipe,e.good) and b.kind not in Power.TRANSMISSIONS and b.kind not in Power.CONSUMERS: location="Connected module buffer"
@@ -152,18 +170,29 @@ func rebuild(recipe: Dictionary) -> void:
 		if i>0: symbol("+")
 		term(outputs[i],false)
 
-func refresh(world,b) -> void:
+func refresh(world,b,order_id:String="") -> void:
 	if b==null: hide(); return
-	var recipe:=Definitions.recipe_for(b.kind,b.current_recipe)
+	var recipe:=Definitions.recipe_for(b.kind,b.current_recipe if order_id.is_empty() else order_id)
 	visible=not recipe.placeholder
 	if not visible: return
 	var model:=availability(world,b,recipe)
+	var variant:=""
+	if (recipe.get("product_family")=="steam" or recipe.consumes.any(func(t): return t.good=="steam")) and not recipe.production.is_empty():
+		recipe.consumes=model.inputs.map(func(item): return item.entry)
+		variant=str(recipe.consumes)
+	if model.has("penalty"):
+		recipe=recipe.duplicate(true)
+		recipe.consumes=model.inputs.map(func(item): return item.entry)
+		recipe.produces[0].qty*=1.-model.penalty/100.
+		variant=str(recipe.consumes)
 	if b.stats.has("robot_grade") or b.kind in Definitions.IRRIGATED_SITES:
 		var orders:=preload("res://scripts/production_orders.gd")
 		if b.stats.has("robot_grade"): recipe.consumes.append({"good":"compute","min_grade":1,"qty":1})
 		var factor:=orders.yield_factor(b,recipe)
 		for product in recipe.produces: product.qty*=factor
-	if recipe_id!=recipe.id: rebuild(recipe)
+	if recipe_id!=recipe.id or _equation_variant!=variant:
+		_equation_variant=variant
+		rebuild(recipe)
 	all_inputs_ready=model.ready
 	indicator.add_theme_color_override("font_color",GREEN if all_inputs_ready else AMBER)
 	var summary:=PackedStringArray()
@@ -174,4 +203,9 @@ func refresh(world,b) -> void:
 		terms[i].tooltip_text=text
 		quantities[i].add_theme_color_override("font_color",GREEN if item.ready else AMBER)
 		summary.append(text)
+	if recipe.production.has("retort"):
+		var issue:=preload("res://scripts/retort_gas.gd").issue(world,b,recipe)
+		if not issue.is_empty():
+			indicator.tooltip_text=issue+"\n"+"\n".join(summary)
+			return
 	indicator.tooltip_text=("All required inputs available" if all_inputs_ready else "Missing recipe inputs")+"\n"+("No goods required" if summary.is_empty() else "\n".join(summary))+"\nInput readiness only; workers, research and connections may still be required."

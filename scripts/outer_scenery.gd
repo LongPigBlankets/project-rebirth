@@ -13,6 +13,7 @@ const DistantTree=preload("res://scripts/distant_conifer.gd")
 const DETAIL_RANGE:=260.
 const FIR:=Trees.FIR
 enum {FRACTURE=Trees.COUNT, BLOCK, SLAB}
+const Valley=preload("res://scripts/valley_station.gd")
 var patches:Dictionary={}
 var cleared:Dictionary={}
 var trees_shown:=true
@@ -43,6 +44,8 @@ func clear_sites(buildings:Array) -> void:
 	var fresh:={}
 	for b in buildings:
 		var area:=Rect2i(b.tile,b.footprint()).grow(3)
+		if b.kind in Definitions.GAS_POWER_PLANTS and b.stats.get("yard","")=="valley_power":
+			area=Rect2i(Valley.CENTRE-Vector2i(40,40),Vector2i(80,80))
 		if Land.CORE.encloses(area): continue
 		for z in range(area.position.y,area.end.y):
 			for x in range(area.position.x,area.end.x):
@@ -134,6 +137,21 @@ func placements(key:Vector2i) -> Array:
 			return Land.mountain(p.x,p.z)<=.012 and not Trails.cut(Vector2(p.x,p.z)))
 	_roadside(key,batches,rng)
 	_woodland(key,batches)
+	if cleared.has(Valley.CENTRE) and base.distance_to(Vector2(Valley.CENTRE)*2.)<375.:
+		# Uneven tree belts beyond the ring. Leave the approaches open.
+		var grove:=RandomNumberGenerator.new()
+		grove.seed=981233
+		for side in 4:
+			var normal:=Vector2.RIGHT.rotated(side*PI/2.)
+			for i in 41:
+				var offset:=grove.randf_range(-82.,82.)
+				var p:=Vector2(Valley.CENTRE)*2.+normal*grove.randf_range(82.,104.)+normal.orthogonal()*offset
+				var kind:=grove.randi_range(0,Trees.FIR)
+				var scale_factor:=grove.randf_range(.74,1.44)
+				if absf(offset)<10. or not Rect2(base,Vector2.ONE*SIZE).has_point(p):continue
+				var anchor:=Vector3(p.x,Land.ground(p.x,p.y)-.36*scale_factor,p.y)
+				if not cleared.has(Definitions.world_tile(anchor)):
+					batches[kind].append(Transform3D(Basis(Vector3.UP,i*2.4).scaled(Vector3.ONE*scale_factor),anchor))
 	_rockfall(key,batches,rng)
 	return batches
 

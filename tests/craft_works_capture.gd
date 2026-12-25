@@ -59,6 +59,22 @@ func go():
 			camera.size=43 if kind in Definitions.PROCESS_G2 else 30
 			camera.position=Vector3(12,23 if tall else 29,32)
 			camera.look_at(Vector3(0,3.28 if tall else 1.61,0))
+		if kind in Definitions.INDUSTRIAL_CORES:
+			camera.size=158
+			camera.position=Vector3(130,106,141)
+			camera.look_at(Vector3(0,15,0))
+		if kind=="polymer_works_g2":
+			camera.size=161
+			camera.position=Vector3(180,117,130)
+			camera.look_at(Vector3(0,16,0))
+		if kind=="petrochemical_plant_g2":
+			camera.size=170
+			camera.position=Vector3(180,117,131)
+			camera.look_at(Vector3(0,25,0))
+		if kind=="petroleum_refinery_g2":
+			camera.size=193
+			camera.position=Vector3(215,134,100)
+			camera.look_at(Vector3(0,30,0))
 		var b=BuildingData.new()
 		b.kind=kind
 		b.current_recipe=Definitions.recipe_for(kind).id
@@ -108,7 +124,78 @@ func go():
 		await process_frame
 		for i in 3:RenderingServer.force_draw(false)
 		print("Capturing ",kind)
-		root.get_texture().get_image().save_png("res://art_source/production_pass/"+kind.rsplit("_g",true,1)[0]+"/"+kind+"_godot.png")
+		if kind in Definitions.METAL_REFINERIES:
+			var path:="res://art_source/industrial_cores/large/metals_g2/" if kind=="metal_refinery_g2" else "res://art_source/industrial_cores/large/metals/"
+			root.get_texture().get_image().save_png(path+"godot.png")
+			camera.size=41
+			camera.position=Vector3(37,15,31)
+			camera.look_at(Vector3(10,6,11))
+			await process_frame
+			for i in 3:RenderingServer.force_draw(false)
+			root.get_texture().get_image().save_png(path+"godot-channel.png")
+		elif kind in Definitions.CHEMICAL_PLANTS:
+			var path:="res://art_source/industrial_cores/large/chemical_g2/" if kind=="chemical_plant_g2" else "res://art_source/industrial_cores/large/chemical/"
+			root.get_texture().get_image().save_png(path+"godot.png")
+			camera.size=89
+			camera.position=Vector3(71,64,9)
+			camera.look_at(Vector3(0,11,-31))
+			await process_frame
+			for i in 3:RenderingServer.force_draw(false)
+			root.get_texture().get_image().save_png(path+"godot-terraces.png")
+		elif kind in Definitions.PETROCHEMICAL_PLANTS:
+			var path:="res://art_source/industrial_cores/large/cracker_g2/" if kind=="petrochemical_plant_g2" else "res://art_source/industrial_cores/large/cracker/"
+			root.get_texture().get_image().save_png(path+"godot.png")
+			camera.size=60
+			camera.position=Vector3(29,47,96)
+			camera.look_at(Vector3(0,10,26))
+			await process_frame
+			for i in 3:RenderingServer.force_draw(false)
+			root.get_texture().get_image().save_png(path+"godot-heaters.png")
+			if kind=="petrochemical_plant_g2":
+				camera.size=32
+				camera.position=Vector3(-25,27,-93)
+				camera.look_at(Vector3(-8,3,-52))
+				await process_frame
+				for i in 3:RenderingServer.force_draw(false)
+				root.get_texture().get_image().save_png(path+"godot-dispatch.png")
+		elif kind in Definitions.PETROLEUM_REFINERIES:
+			var path:="res://art_source/industrial_cores/large/refinery_g2/" if kind=="petroleum_refinery_g2" else "res://art_source/industrial_cores/large/refinery/"
+			root.get_texture().get_image().save_png(path+"godot.png")
+			camera.size=52
+			camera.position=Vector3(37,38,111)
+			camera.look_at(Vector3(0,8,43))
+			await process_frame
+			for i in 3:RenderingServer.force_draw(false)
+			root.get_texture().get_image().save_png(path+"godot-yard.png")
+		elif kind=="manufacturing_core_g2":
+			var path:="res://art_source/industrial_cores/large/manufacturing_g2/"
+			root.get_texture().get_image().save_png(path+"godot.png")
+			for shot in [["dock",49,Vector3(22,40,-156),Vector3(0,5,-55)],["tower",57,Vector3(25,44,88),Vector3(7,25,-21.62)]]:
+				camera.size=shot[1]
+				camera.position=shot[2]
+				camera.look_at(shot[3])
+				Works.sync(n,b,1.47)
+				await process_frame
+				for i in 3:RenderingServer.force_draw(false)
+				root.get_texture().get_image().save_png(path+"godot-"+shot[0]+".png")
+		elif kind in Definitions.POLYMER_WORKS:
+			var path:="res://art_source/industrial_cores/large/polymer_g2/" if kind=="polymer_works_g2" else "res://art_source/industrial_cores/large/polymer/"
+			root.get_texture().get_image().save_png(path+"godot.png")
+			camera.size=31
+			camera.position=Vector3(-23,19,-93)
+			camera.look_at(Vector3(-5,6,-56))
+			await process_frame
+			for i in 3:RenderingServer.force_draw(false)
+			root.get_texture().get_image().save_png(path+"godot-dock.png")
+			if kind=="polymer_works_g2":
+				camera.size=40
+				camera.position=Vector3(103,41.37,-29.175)
+				camera.look_at(Vector3(3,8.57,-43.275))
+				await process_frame
+				for i in 3:RenderingServer.force_draw(false)
+				root.get_texture().get_image().save_png(path+"godot-lines.png")
+		else:
+			root.get_texture().get_image().save_png("res://art_source/production_pass/"+kind.rsplit("_g",true,1)[0]+"/"+kind+"_godot.png")
 		if kind in Definitions.WELLHEADS:
 			var centre:=Vector3(7.38,5.32,-8.367) if kind=="oil_g1" else Vector3(-6.25,4.92,-7.43)
 			camera.position=centre+Vector3(7.5 if kind=="oil_g1" else -8.0,11,15)

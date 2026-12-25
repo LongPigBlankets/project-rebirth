@@ -103,10 +103,11 @@ static func ruin_blocks(id: int, omitted: Array = []) -> Array[Rect2i]:
 	if RUINS[id].get("east",false): blocks.append(Rect2i(area.end-side,side))
 	return blocks
 
-static func overlaps_ruin(area: Rect2i, omitted: Array) -> bool:
+static func overlaps_ruin(area: Rect2i, omitted: Array, recovered:Array=[]) -> bool:
 	for id in FACTORIES:
 		if id not in omitted and area.intersects(FACTORIES[id].lane): return true
 	for id in RUINS:
+		if id in recovered and RUINS[id].has("wreck"): continue
 		if id not in omitted and area.intersects(ruin_area(id,omitted)): return true
 	return false
 
@@ -251,7 +252,7 @@ func placement_error(world,kind: String,tile: Vector2i,rotation: int,ignore_id: 
 	if District.Streets.overlaps(rect): return "Keep the road clear."
 	if rect.intersects(PATCH_TILES): return "Keep the excavation patch clear."
 	# Keep one tile free for salvage and hauling.
-	if overlaps_ruin(rect.grow(1), omitted_houses):
+	if overlaps_ruin(rect.grow(1), omitted_houses, recovered_houses):
 		return "The ruined building occupies this site."
 	if kind=="digsite":
 		var footprint:=Rect2(Vector2(tile)*2,Vector2(candidate.footprint())*2)

@@ -35,6 +35,28 @@ func run() -> void:
 	app.view.lighting.rain_override=0.
 	app.view.update_lighting(1)
 	interface(false)
+	if "ruin_references" in OS.get_cmdline_user_args():
+		for v in [[1,"bungalow",16.],[11,"mill",32.],[15,"refinery",78.]]:
+			var p:=w.Frontier.ruin_center(v[0])
+			app.camera_controller.survey(Vector2(p.x,p.z),.58,.75,v[2])
+			await shot(v[1])
+		quit()
+		return
+	if "valley_power" in OS.get_cmdline_user_args():
+		var centre:=Restoration.centre("valley_power")
+		for v in [["central_valley",0.,14.,.46,1.02,285.],["station",11.,0.,.51,.78,181.],["west_lot",-42.,-34.,-.28,.85,55.],
+				["fallen_stack",27.,15.,-.78,1.3,62.],["hinge",9.,1.,1.99,.71,38.],
+				["stack_plan",28.,14.,0.,1.43,72.],
+				["hall",5.,-35.,.63,.76,31.],["boiler",3.,27.,.64,.54,37.],["switchyard",0.,-44.,1.99,.92,48.],["tank",8.,-15.,.95,.52,26.],
+				["filter_hall",46.,-53.,1.98,1.05,59.],["cracked",9.,20.,.9,.97,83.]]:
+			if "stack_only" in OS.get_cmdline_user_args() and v[0] not in ["fallen_stack","hinge","stack_plan"]: continue
+			app.camera_controller.survey(Vector2(centre.x+v[1],centre.z+v[2]),v[3],v[4],v[5])
+			await shot(v[0])
+		interface(true)
+		app._visit_yard("valley_power")
+		await shot("valley_panel")
+		quit()
+		return
 	for key in Restoration.SITES:
 		var c:=Restoration.centre(key)
 		for v in [["",.35,.62,62.],["_wide",-.6,.42,260.]]:

@@ -1,5 +1,7 @@
 extends RefCounted
 ## Runtime catalogues are authored JSON. No game state or renderer dependencies.
+# Local bay keys before rotating the site. WS and ES return melts. ES also receives molten iron.
+const METAL_BAYS := {"WS":"smelting","ES":"steelmaking","WN":"wet_refining","EN":"electrolysis"}
 static var cache: Dictionary = {}
 static var indexes: Dictionary = {}
 # Lines whose members do not share an ID with a _g2 style suffix.
@@ -46,11 +48,15 @@ static func document(section: String) -> Variant:
 									building.description=building.name+" · Select a production recipe and assign a worker."
 								building.prototype=false
 							# Default to the centre's full service radius, never a finite robot salvage order.
-							if recipe.product_family=="compute" or (recipe.product_family=="maintenance" and recipe.produces[0].grade==building.grade):
+							if recipe.production.get("retort","") in ["produce","condense"] or recipe.product_family=="compute" or (recipe.product_family=="maintenance" and recipe.produces[0].grade==building.grade):
 								building.allowed_recipes.push_front(recipe.id)
 							else:
 								building.allowed_recipes.append(recipe.id)
 					_lend_recipes(buildings,production.recipes)
+					# Only manufacturing shares the entire catalogue. Metal orders name their bay explicitly.
+					for id in ["machining_fabrication","mechanical_assembly","forming_drawing","power_electrics","electronics_assembly","robotics_automation"]:
+						buildings[id].allowed_recipes=buildings.manufacturing_core_g1.allowed_recipes.duplicate()
+						buildings[id].half_speed=buildings.manufacturing_core_g1.get("half_speed",[]).duplicate()
 		cache[section] = decoded
 	return cache[section]
 ## The next grade down in the same line of buildings, or nothing.
