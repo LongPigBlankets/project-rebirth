@@ -30,7 +30,7 @@ static func openings(b) -> Array[Vector2i]:
 	var turn:int=posmod(b.quarter_turns,4)
 	var flow:Vector2i=FLOW[turn]
 	if b.kind.ends_with("_corner"): return [-flow,SIDE[turn]]
-	if b.kind.ends_with("_splitter") and not is_channel(b.kind): return [flow,-flow,SIDE[turn],-SIDE[turn]] # A turntable: conveyor_splitter.gd.
+	if b.kind.begins_with("flat_conveyor_") and b.kind.ends_with("_splitter"): return [flow,-flow,SIDE[turn],-SIDE[turn]] # A turntable: conveyor_splitter.gd.
 	if b.kind.ends_with("_splitter") or b.kind.ends_with("_merge"): return [flow,-flow,SIDE[turn]]
 	return [flow,-flow]
 ## The piece's own tile at that opening.

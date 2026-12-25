@@ -111,7 +111,7 @@ static func _mouths(b) -> Array:
 	if level_run(b.kind): return Channel.openings(b).map(func(out): return {"edge":out,"gives":true,"takes":true})
 	var flow:Vector2i=FLOW[turn]
 	var side:Vector2i=[Vector2i(1,0),Vector2i(0,1),Vector2i(-1,0),Vector2i(0,-1)][turn]
-	if b.kind.ends_with("_splitter"): return Channel.openings(b).map(func(out): return {"edge":out,"gives":true,"takes":true})
+	if b.kind.begins_with("flat_conveyor_") and b.kind.ends_with("_splitter"): return Channel.openings(b).map(func(out): return {"edge":out,"gives":true,"takes":true})
 	if b.kind.ends_with("_corner"): return [{"edge":-flow,"gives":true,"takes":true},{"edge":side,"gives":true,"takes":true}]
 	var result:=[{"edge":flow,"gives":true,"takes":false},{"edge":-flow,"gives":false,"takes":true}]
 	if b.kind.ends_with("_merge"): result.append({"edge":side,"gives":true,"takes":true})
