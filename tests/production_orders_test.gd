@@ -43,13 +43,23 @@ func _init() -> void:
 			for y in range(b.valve_bank().size.y,size.y):
 				for x in size.x: w.water_tiles[b.valve_tile(x,y)]=true
 		b.stats={}
+		b.inventory_buffers={}
 		w.production_state={}
 		w.stock={"water":0.0}
 		expect(w.set_recipe(b,id),"Could not select "+id)
 		for t in r.consumes+r.produces:
 			expect(t.qty>0,"Missing quantity in "+id)
 		for t in Orders.required(r,b)+([spec.catalyst] if spec.has("catalyst") else []):
-			Inventory.add(w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
+			if t.good=="steam":
+				Orders.Thermal.add(b,Inventory.key("steam",t.min_grade),t.qty,100)
+			else:
+				Inventory.add(w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
+		if spec.get("retort","") in ["burn","condense"]:
+			var gas_port:="gas_in" if spec.retort=="condense" else "fuel_in"
+			var fixture=preload("res://tests/process_fixture.gd")
+			var nodes:=fixture.assemble(w,b,{"line":[{"source":0,"port":gas_port,"peer":"gas_out","kinds":["retort"]}]})
+			nodes[1].inventory_buffers.retort_gas=w.stock.retort_gas
+			w.stock.erase("retort_gas")
 		var before:=b.batches
 		b.progress=r.duration-1
 		if r.product_family=="phosgene":

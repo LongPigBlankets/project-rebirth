@@ -169,14 +169,155 @@ func storehouse() -> void:
 func amount_in(site:Dictionary) -> int:
 	return WorldState.Frontier.Factory.total(site.stock)
 
+func valley_power(w:WorldState) -> void:
+	var F:=WorldState.Frontier
+	var valley:=Restoration.Valley
+	var yards:=preload("res://scripts/outskirt_sites.gd")
+	var parts:=Restoration.modules(w,"valley_power")
+	for road in valley.ring():
+		check("road" in Restoration.placement_error(road,w.buildings),"Ring road remains clear")
+	for strip in valley.debris:
+		check("chimney" in Restoration.placement_error(strip,w.buildings) and not w.walkable(strip.position),"Debris blocks construction and walking")
+	check(parts.size()==2,"One valley station and one treatment block after reload")
+	if parts.size()!=2:return
+	var core=parts[0]
+	var block=parts[1]
+	var land=Definitions.Extent
+	check(land.region_name(core.tile)=="Central valley" and land.region_id(core.tile)!=land.region_id(w.depot),"Non-starting valley")
+	check(core.world_position().distance_to(Definitions.tile_center(land.REGION.get_center()))<500,"Within 500 m of map centre")
+	check(w.TurbineBays.blocks(w,core)=={"EN":block} and block.tile==w.TurbineBays.layout(core,"EN").tile,"Scrubber occupies northeast bay")
+	var view:=preload("res://scripts/craft_works_view.gd")
+	check(block.stats.core_wrecked,"Duct is disconnected at the collapsed chimney")
+	for b in parts:
+		var ruin:=Node3D.new()
+		view.build(ruin,b)
+		view.sync(ruin,b,.1)
+		check(ruin.find_child("Collapsedhall",true,false)!=null and ruin.find_child("Overgrowth",true,false)!=null,"Ruined hall and ivy")
+		var pad_name:="Expansionjointslab" if b==core else "Pavingandfalls"
+		for key in [pad_name,"Masonrycourses","Buckledcladding","Collapsedhall","Waterstorage31" if b==core else "Burstscrubberloop"]:
+			var mesh:=ruin.find_child(key,true,false) as MeshInstance3D
+			check(mesh!=null and mesh.has_meta("ruin_finish"),"Ruined finish on "+key)
+			if not mesh: continue
+			var finish:=mesh.material_override as ShaderMaterial
+			for channel in ["color","normal","roughness"]:
+				check(finish.get_shader_parameter("map_"+channel) is Texture2D,key+" "+channel)
+			if key==pad_name:
+				check(finish.get_shader_parameter("contact") is Texture2D and finish.get_shader_parameter("pad_depth")==(120. if b==core else 60.),"Contact bake matches pad")
+		for detail in ["near","medium","far"]:
+			var leaves:=ruin.find_child("Trailing0_"+detail,true,false) as MeshInstance3D
+			check(leaves!=null and leaves.has_meta("foliage") and not leaves.has_meta("ruin_finish"),"Separate ivy at "+detail)
+		if b==core:
+			for key in ["Buckledbase","Fallenshaft","Transformerwreck895","Transformerwreck4198","Shearedconcretechimney","Spallingandcracks","Rupturedtank"]:
+				check(ruin.find_child(key,true,false)!=null,"Damage "+key)
+			# Anchor the collapse to the same axis used by the parking cutout and
+			# navigation. Check actual glTF vertices rather than the mesh centre.
+			var heel:=ruin.find_child("Buckledbase",true,false) as MeshInstance3D
+			var shaft:=ruin.find_child("Fallenshaft",true,false) as MeshInstance3D
+			if heel and shaft:
+				var base_ring:=Rect2()
+				var count:=0
+				for point in heel.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+					# The horizontal courses also descend below the plinth height.
+					# Only the first course is seated on the circular footing.
+					if absf(point.y-3.23)>.03: continue
+					if Vector2(point.x,point.z).distance_to(valley.START)>2.25: continue
+					var xz:=Vector2(point.x,point.z)
+					base_ring=base_ring.expand(xz) if count>0 else Rect2(xz,Vector2.ZERO)
+					count+=1
+				check(count>=12 and base_ring.get_center().distance_to(valley.START)<.05 and base_ring.size.distance_to(Vector2(4.14,4.14))<.08,"Stump is on the original stack axis")
+				var reach:=0.
+				var across:=0.
+				for point in shaft.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+					var delta:=Vector2(point.x,point.z)-valley.START
+					reach=maxf(reach,delta.dot(valley.FALL))
+					across=maxf(across,absf(delta.cross(valley.FALL)))
+				check(absf(reach-valley.LENGTH)<4. and across<8.,"Fallen stack follows the cleared strip")
+			check(ruin.find_child("Exhaustchimney13",true,false)==null and not ruin.has_meta("stack_generator"),"No intact stack or generator in rubble")
+		else: check(ruin.find_children("Hallflue*","MeshInstance3D",true,false).size()==4,"Two toppled flues")
+		ruin.free()
+	w.elapsed=10*3600.
+	w.research.cheat_unlock_all=true
+	var dock:=Restoration.dock("valley_power")
+	var mechanics:=w.settlers.filter(func(s):return s.cart_id<0)
+	var stores:Dictionary=w.frontier.yards.valley_power.stores
+	for token in Restoration.KIT: stores[token]=Restoration.KIT[token]
+	for b in parts:
+		for token in Restoration.module(b).bill: stores[token]=Restoration.module(b).bill[token]
+		check(Restoration.start(w,b).ok,"Begin "+b.kind+" repair")
+		var stands:Array=b.work_tiles()
+		check(stands.size()>=Restoration.CREW,"Room for all mechanics")
+		if stands.size()<Restoration.CREW:return
+		for i in Restoration.CREW:
+			var s=mechanics[i]
+			w.assign(s,"Idle")
+			s.skills.mechanical=3
+			s.skills.electrical_engineering=3
+			s.position=Definitions.tile_center(stands[i])
+			check(not w.navigation.get_id_path(dock,stands[i]).is_empty(),"Reach repair stand "+str(i))
+			check(w.assign(s,"Work",b.id),"Assign mechanic to "+b.kind)
+			s.position=Definitions.tile_center(s.work_tile)
+			s.path.clear()
+		Restoration.work(w,b,Restoration.duration(b))
+		check(w.usable_building(b),"Repair complete "+b.status)
+		w.TurbineBays.reset(w,core)
+		var repaired:=Node3D.new()
+		view.build(repaired,b)
+		check(repaired.find_child("Overgrowth",true,false)==null and repaired.find_child("Collapsedhall",true,false)==null,"Site cleared")
+		for mesh in repaired.find_children("*","MeshInstance3D",true,false):
+			if mesh.has_meta("ruin_finish"): check(false,"Weathered material left on "+mesh.name)
+		if b==core:
+			check(repaired.get_meta("stack_generator").visible and Restoration.broken(block),"Generator commissioned independently")
+		else:
+			check(repaired.get_meta("diverted_routes").visible and repaired.find_children("Hallflue*","MeshInstance3D",true,false).size()==6,"Duct restored and all flues rebuilt")
+		repaired.free()
+	for strip in valley.debris:
+		check(w.walkable(strip.position),"Repair opens the grass under the fallen chimney")
+	for bay in valley.LOTS:
+		var area:=w.TurbineBays.layout(core,bay)
+		check(not w.placement_error(Definitions.TURBINE_BLOCK,area.tile,area.rotation,-1,true).is_empty(),bay+" needs salvage before construction")
+	var person=mechanics[0]
+	var driver=mechanics[1]
+	var pickup:=w.Carts.create(w,dock,"pickup")
+	pickup.driver=driver.id
+	driver.cart_id=int(pickup.id)
+	driver.driving=true
+	driver.path.clear()
+	person.skills.mechanical=5
+	for id in yards.POWER_WRECKS:
+		var site:Dictionary=F.SALVAGE_SITES[id]
+		var door:=F.Factory.door(site,"vehicle")
+		check(not w.navigation.get_id_path(dock,door).is_empty(),"Walk to car %d"%id)
+		for vehicle in [pickup,{"vehicle_kind":"lorry"}]:
+			var access:int=land.Access.HEAVY if vehicle.vehicle_kind=="lorry" else land.Access.LIGHT
+			check(not w.navigation.get_id_path(dock,F.Factory.dock(site,vehicle),false,access).is_empty(),"Reach car %d by %s"%[id,vehicle.vehicle_kind])
+		person.position=Definitions.tile_center(door)
+		person.path.clear()
+		F.Factory.surveys(site,w.frontier).append("vehicle")
+		check(F.Factory.dismantle(site,w,"vehicle",person).ok,"Dismantle car %d"%id)
+		var pos:=Definitions.tile_center(F.Factory.dock(site,pickup))
+		pickup.position=[pos.x,0,pos.z]
+		driver.position=pos
+		for trip in site.stock.vehicle.size():
+			pickup.cargo.clear()
+			var load_args:={"cart":pickup.id,"ruin":id,"section":"vehicle","all":true}
+			check(F.Factory.collect(site,w,load_args,null,pickup).ok,"Load car parts %d"%id)
+		check(w.walkable(site.area.position),"Removed car %d"%id)
+	driver.position=Definitions.tile_center(dock)
+	person.position=driver.position
+	pickup.position=[driver.position.x,0,driver.position.z]
+	for bay in ["WN","WS","ES"]:
+		var site:=w.TurbineBays.layout(core,bay)
+		var error:=w.placement_error(Definitions.TURBINE_BLOCK,site.tile,site.rotation,-1,true)
+		check(error.is_empty(),bay+" available after repair "+error)
+
 func run():
 	var w:=WorldState.new()
 	w.create_map(812)
 	w.needs_enabled=false
 	var session:=SimulationSession.new(w)
 	var camp:=Definitions.tile_center(w.depot)
-	var range:={"mine":Vector2(1000,1500),"works":Vector2(2000,3000),"apartments":Vector2(1000,1500)}
-	var count:={"mine":4,"works":7,"apartments":1}
+	var range:={"mine":Vector2(1000,1500),"works":Vector2(2000,3000),"apartments":Vector2(1000,1500),"valley_power":Vector2(7000,7600)}
+	var count:={"mine":4,"works":7,"apartments":1,"valley_power":2}
 	for key in Restoration.SITES:
 		var site:Dictionary=Restoration.SITES[key]
 		var away:=camp.distance_to(Restoration.centre(key))
@@ -219,7 +360,11 @@ func run():
 				if span.grow(1).intersects(Restoration.blocks(key)[site.belts.find(other)]): touches=true
 			check(touches,"%s belt at %s is fed"%[key,belt.start])
 		var start:=w.depot+Vector2i(0,3)
+		# The starting region's mountain passes admit pickups. Check the
+		# separate local approach for heavy freight in the Central Valley.
 		for access in [Definitions.Extent.Access.FOOT,Definitions.Extent.Access.LIGHT,Definitions.Extent.Access.HEAVY]:
+			if key=="valley_power" and access==Definitions.Extent.Access.HEAVY:
+				start=Restoration.dock(key)+Vector2i(0,30)
 			var path:=w.navigation.get_id_path(start,Restoration.dock(key),false,access)
 			check(not path.is_empty(),"%s route for access %d"%[key,access])
 			print("  route %d · %d steps"%[access,path.size()])
@@ -306,6 +451,7 @@ func run():
 		check(Restoration.modules(copy,"mine").size()==4 and Restoration.modules(copy,"works").all(func(b): return Restoration.derelict(b)),"Modules load once")
 		check(copy.staff_counts(twin).x==Restoration.CREW,"Crew kept")
 		check(copy.frontier.yards==w.frontier.yards,"Yards match")
+		valley_power(copy)
 	shaft.construction_progress=Restoration.duration(shaft)-1
 	w._tick()
 	check(w.usable_building(shaft) and shaft.condition==1 and not Restoration.broken(shaft),"Shaft repaired")

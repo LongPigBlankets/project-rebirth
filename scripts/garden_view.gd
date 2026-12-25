@@ -187,7 +187,7 @@ static func sync(parent:Node3D,b,progress:float,delta:float=0.) -> void:
 
 static func pipe(view,parent:Node3D,kind:String) -> void:
 	var height:float=Definitions.BUILDING_TYPES[kind].ports[0].height
-	var paint:=Color("edaa72") if kind in Definitions.HOT_WATER_PIPES else PIPE
+	var paint:=Color("edaa72") if kind in Definitions.HOT_WATER_PIPES else (Color("c1c9cd") if kind in Definitions.STEAM_PIPES else PIPE)
 	for port in Definitions.BUILDING_TYPES[kind].ports:
 		var direction:Vector2i=preload("res://scripts/industrial_modules.gd").DIRECTIONS[port.direction]
 		var axis:=Vector3(direction.x,0,direction.y)

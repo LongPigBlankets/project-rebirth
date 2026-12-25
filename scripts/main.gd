@@ -93,9 +93,11 @@ var speed: float = Definitions.DEFAULT_SPEED
 var previous_speed: float = Definitions.DEFAULT_SPEED
 var selected_kind: String = ""
 var selected_id: int = -1
+const RetortGas=preload("res://scripts/retort_gas.gd")
 const Fields=preload("res://scripts/underground_fields.gd")
 var build_kind: String = ""
 var build_rotation: int = 0
+var retort_preview:BuildingData
 var last_preview: String = ""
 const Enclosures = preload("res://scripts/enclosures.gd")
 ## Goods show as 60 px icons, named only on hover (owner, 10 December 2026).
@@ -398,7 +400,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				else: _set_build_panel(false)
 			KEY_B: _set_build_panel(not build_panel.visible)
 			KEY_R:
-				if not build_kind.is_empty(): build_rotation = (build_rotation + 1) % 4
+				if not build_kind.is_empty() and retort_preview==null: build_rotation = (build_rotation + 1) % 4
 			KEY_SPACE: _toggle_pause()
 			KEY_F: _focus_selected()
 			KEY_HOME: camera_controller.survey(Vector2(100,99),0.3,0.85,90)
@@ -643,7 +645,7 @@ func _yard_of(target:Dictionary) -> String:
 
 func _visit_yard(key:String) -> void:
 	camera_target=state.Restoration.centre(key)
-	distance=70
+	distance=maxf(70.,state.Restoration.SITES[key].area.size.y*2.5)
 	_update_camera()
 	_select("yard",state.Restoration.SITES.keys().find(key))
 
@@ -764,7 +766,7 @@ func _update_preview() -> void:
 		return
 	var point: Variant = _ground_point(get_viewport().get_mouse_position())
 	if point == null: return
-	var tile = Definitions.world_tile(point)
+	var tile = retort_preview.tile if retort_preview!=null else Definitions.world_tile(point)
 	var error = state.placement_error(build_kind, tile, build_rotation)
 	var survey:=Fields.placement_hint(state,build_kind,tile) if Fields.supports(build_kind) else ""
 	var key: String = "%s:%s:%d:%s:%s" % [build_kind, tile, build_rotation, error, survey]
@@ -772,24 +774,35 @@ func _update_preview() -> void:
 		last_preview = key
 		view.show_preview(build_kind, tile, build_rotation, error.is_empty())
 		build_hint.text = "%s · tile %d, %d · R rotate · right-click cancel" % [Definitions.BUILDINGS[build_kind].name, tile.x, tile.y] if error.is_empty() else error
+		if retort_preview!=null:
+			build_hint.text=(Definitions.BUILDINGS[build_kind].name+" · Click the highlighted site to build" if error.is_empty() else error)+" · Right-click to cancel"
 		if not survey.is_empty(): build_hint.text+=" · "+survey
 
 func _place_at(screen: Vector2) -> void:
 	var point: Variant = _ground_point(screen)
 	if point == null: return
 	var tile = Definitions.world_tile(point)
+	if retort_preview!=null:
+		if not Rect2i(retort_preview.tile,retort_preview.footprint()).has_point(tile):
+			message("Click the highlighted site or right-click to cancel.")
+			return
+		tile=retort_preview.tile
 	var error = state.placement_error(build_kind, tile, build_rotation)
 	if not error.is_empty():
 		DebugLog.write("WARN", "placement_rejected", {"kind": build_kind, "tile": str(tile), "reason": error}, state.elapsed)
 		message(error)
 		return
 	var placed=_command("place_building",{"kind":build_kind,"tile":tile,"rotation":build_rotation})
+	if not placed.ok: return
+	if retort_preview!=null and build_kind in RetortGas.BURNERS:
+		_command("recipe",{"building":placed.id,"recipe":"order_burn_retort_gas"})
 	var b=state.get_building(placed.id)
 	view.refresh_buildings()
 	message("%s placed. Select it to inspect or edit." % b.display_name)
 	_select("building", b.id)
 
 func _cancel_build() -> void:
+	retort_preview=null
 	build_kind = ""
 	enclosure_kind = ""
 	enclosure_anchor = null
@@ -800,6 +813,7 @@ func _cancel_build() -> void:
 		build_hint.text = ""
 
 func _begin_build(kind: String) -> void:
+	retort_preview=null
 	view.show_access_markers()
 	enclosure_kind = ""
 	enclosure_anchor = null
@@ -1613,19 +1627,34 @@ func _show_building(b) -> void:
 	if state.Access.sleep_capacity(b)>0:
 		building_facts.beds = _fact(facts, "bed")
 		building_facts.rest = _fact(facts, "sleep")
-	if b.kind in Power.KINDS: building_facts.power = _fact(facts, "power")
+	if b.kind in Power.KINDS or b.kind in Definitions.GAS_POWER_PLANTS or b.kind in [Definitions.TURBINE_BLOCK,Definitions.STEAM_BLOCK]: building_facts.power = _fact(facts, "power")
 	building_facts.size = _fact(facts, "footprint")
 	building_facts.size.text = "%d×%d" % [b.footprint().x, b.footprint().y]
 	building_facts.size.tooltip_text = "Footprint · %d × %d tiles (1 tile = 2 m)" % [b.footprint().x, b.footprint().y]
-	if b.kind in Definitions.PROCESS_EQUIPMENT:
+	if b.kind in Definitions.JOB_ATTACHMENTS or b.kind in Definitions.PROCESS_EQUIPMENT or b.kind in Definitions.INDUSTRIAL_CORES or b.kind in Definitions.POWER_ATTACHMENTS:
 		var site:Dictionary=Definitions.Catalog.index("buildings")[b.kind]
 		var metres:Array=site.footprint_m
 		building_facts.size.text="%d × %d m"%[metres[0],metres[1]]
-		building_facts.size.tooltip_text="TL%d · %d × %d tiles including couplings"%[int(site.tech_level),d.size.x,d.size.y]
+		var tier:="TL%d"%int(site.tech_level)
+		if b.kind in Definitions.INDUSTRIAL_CORES and site.grade==2:
+			if site.tech_level==5: tier+="+"
+			tier+=" · 2× speed"
+		if b.kind in Definitions.GAS_POWER_PLANTS and site.grade==2: tier="TL5+ · 2× power"
+		building_facts.size.tooltip_text="%s · %d × %d tiles including couplings"%[tier,d.size.x,d.size.y]
 	if not b.under_construction:
 		building_facts.maintenance=_paragraph(inspector,"")
 		if Fields.supports(b.kind): building_facts.deposit=_paragraph(inspector,"")
-		_recipe_controls(b)
+		if b.kind not in Definitions.POWER_ATTACHMENTS and b.kind!=Definitions.SCRUBBER: _recipe_controls(b)
+		if b.kind in Definitions.DUAL_JOB_SITES:
+			preload("res://scripts/manufacturing_bays.gd").panel(self,b)
+		if b.kind in Definitions.GAS_POWER_PLANTS:
+			preload("res://scripts/gas_turbine_bays.gd").panel(self,b)
+	if b.kind in Definitions.POWER_ATTACHMENTS and b.stats.has("power_core"):
+		if b.kind==Definitions.HEAT_RECOVERY and not b.under_construction:
+			for output in ["steam","hot_water"]:
+				var text:="Steam + Low Heat" if output=="steam" else "Hot water"
+				_button(inspector,text,_command.bind("recovery_mode",{"building":b.id,"output":output}))
+		_button(inspector,"Inspect gas power plant",_select.bind("building",int(b.stats.power_core)))
 	if not b.under_construction and b.kind in preload("res://scripts/workshop_manuals.gd").SHOPS:
 		preload("res://scripts/manuals_panel.gd").new().build(self,b)
 	_hint(inspector, d.description)
@@ -1726,11 +1755,13 @@ func _fill_recipe_picker(picker:OptionButton, allowed:Array, selected:String, qu
 			for term in terms:
 				if not text.contains(term): matches=false; break
 			if not matches: continue
-		picker.add_item(r.name)
+		var bonus:=(host in Definitions.JOB_ATTACHMENTS or host in Definitions.METAL_REFINERIES) and preload("res://scripts/manufacturing_bays.gd").matches(r,host)
+		picker.add_item(("1.5× · " if bonus else "")+r.name)
 		var idx:=picker.item_count-1
 		picker.set_item_disabled(idx,not state.recipe_unlocked(id))
 		picker.set_item_metadata(idx,id)
 		var tip:=str(r.name," · ",meta.get("station",Definitions.BUILDINGS[r.building_type].name))
+		if meta.has("retort"): tip+="\n"+meta.detail
 		if meta.has("line"):
 			tip+="\n"+preload("res://scripts/process_lines.gd").guide(host,meta.line)
 		var warning:String=preload("res://scripts/data/catalog.gd").document("production_warnings").get(id,"")
@@ -1740,6 +1771,15 @@ func _fill_recipe_picker(picker:OptionButton, allowed:Array, selected:String, qu
 	picker.select(current)
 	picker.disabled=picker.item_count==0
 	if current<0: picker.text="No matching recipes" if picker.disabled else "Select a recipe (%d)"%picker.item_count
+
+func _preview_retort_receiver(id:int,kind:String) -> void:
+	var retort=state.get_building(id)
+	if retort==null: return
+	var site:=RetortGas.receiver_site(retort,kind)
+	if site==null: return
+	_begin_build(kind)
+	retort_preview=site
+	build_rotation=site.quarter_turns
 
 func _recipe_controls(b) -> void:
 	var process_kind:=Definitions.process_base(b.kind)
@@ -1753,7 +1793,7 @@ func _recipe_controls(b) -> void:
 		return
 	var allowed: Array=Definitions.BUILDING_TYPES[b.kind].allowed_recipes
 	if allowed.is_empty(): return
-	_label(inspector,"RECIPE",13,GOLD)
+	_label(inspector,"JOB 1" if b.kind in Definitions.DUAL_JOB_SITES else "RECIPE",13,GOLD)
 	var current:=Definitions.cached_recipe(b.kind,b.current_recipe)
 	if allowed.size()>1:
 		var picker:=OptionButton.new(); picker.name="RecipePicker"
@@ -1773,6 +1813,17 @@ func _recipe_controls(b) -> void:
 			# Rebind both selector and equation to the accepted simulation state.
 			_show_building.call_deferred(state.get_building(b.id)))
 		inspector.add_child(picker)
+	if current.production.has("retort") or b.kind in RetortGas.RETORTS:
+		building_facts.retort_gas=_paragraph(inspector,"",GOLD)
+	if current.production.get("retort")=="produce" and RetortGas.peer(state,b,"gas_out")==null:
+		var choices:=HBoxContainer.new()
+		inspector.add_child(choices)
+		_button(choices,"Preview burner",func(): _preview_retort_receiver(b.id,"burner_g1"))
+		_button(choices,"Preview condenser",func(): _preview_retort_receiver(b.id,"condenser"))
+	if b.kind in RetortGas.BURNERS and current.id!="order_burn_retort_gas" and RetortGas.source(state,b)!=null:
+		_button(inspector,"Burn connected Retort Gas",func():
+			if _command("recipe",{"building":b.id,"recipe":"order_burn_retort_gas"}).ok:
+				_show_building.call_deferred(state.get_building(b.id)))
 	var warning:String=preload("res://scripts/data/catalog.gd").document("production_warnings").get(current.id,"")
 	if not warning.is_empty(): _hint(inspector,warning)
 	var spec:Dictionary=current.production
@@ -1933,6 +1984,14 @@ func _refresh_live_details() -> void:
 		var count=state.staff_counts(b)
 		if is_instance_valid(building_progress_bar): building_progress_bar.value=state.recipe_progress(b)*100
 		live_details.text = b.status
+		if b.kind==Definitions.SCRUBBER: live_details.text+="\nPower draw · %.0f kW"%b.stats.get("draw_kw",0.)
+		if b.stats.has("exhaust_rate"):
+			var exhaust:Dictionary=b.stats.exhaust_rate
+			live_details.text+="\nVenting %.2f CO₂/h · %.2f toxic exhaust/h"%[exhaust.carbon_dioxide,exhaust.polluted_exhaust]
+			for good in exhaust.recovered:
+				live_details.text+="\nRecovered · %s %.3f/h"%[Definitions.GOODS[good].name,exhaust.recovered[good]]
+		if b.kind==Definitions.HEAT_RECOVERY:
+			live_details.text+="\nSelected · "+("Steam + Low Heat" if b.stats.get("recovery_mode","steam")=="steam" else "Hot water")
 		_refresh_facts(b, count)
 		if state.Industry.is_module(b):
 			live_details.text+="\nThis building doesn't need workers" if b.worker_capacity()==0 else "\nPresent operators: %d / %d slots · minimum 1"%[int(b.stats.get("workers_present",0)),b.worker_capacity()]
@@ -1953,6 +2012,10 @@ func _refresh_live_details() -> void:
 				if DataSchema.number(b.inventory_buffers[token])<=0: continue
 				stored.append("%s G%d: %.1f"%[Definitions.GOODS[state.Inventory.good(token)].name,state.Inventory.grade(token),b.inventory_buffers[token]])
 			if not stored.is_empty(): live_details.text+="\nBuffers: "+" · ".join(stored)
+		if b.kind in Definitions.THERMAL_PIPES or b.kind in state.Industry.Thermal.BOILERS or b.stats.has("thermal"):
+			if b.stats.has("pipe_metres"): live_details.text+="\nPipe run · %d m · %s"%[b.stats.pipe_metres,state.Industry.Thermal.describe(b.stats.pipe_range)]
+			var thermal:=state.Industry.Thermal.summary(b)
+			if not thermal.is_empty(): live_details.text+="\n"+thermal
 		if b.kind=="storage": live_details.text+="\nWater delivered here: %d\nUsable for drinking and refilling small containers\nSettlement stock: Hematite %d\nCars %d · Engines %d · Diesel %d L" % [state.Water.stored(b),state.stock.hematite,state.stock.car,state.Inventory.quantity(state.stock,"engine"),state.stock.get("diesel@2",0)]
 		if b.kind=="pump": live_details.text+="\nA connected garden or industrial farm fills first. Haul surplus water to storage."
 		if b.kind in Definitions.IRRIGATED_SITES and b.kind!="garden_g1":
@@ -2012,8 +2075,9 @@ func _refresh_summary() -> void:
 	var electric := 0.0
 	for b in state.buildings:
 		shaft += DataSchema.number(b.stats.get("mechanical_kw")) if b.kind in Power.SOURCES else 0.0
-		electric += DataSchema.number(b.stats.get("electrical_kw")) if b.kind in Power.CONSUMERS else 0.0
-	power_stat.text = "%d kW" % int(round(shaft))
+		if b.kind in Power.CONSUMERS or b.kind in Definitions.GAS_POWER_PLANTS:
+			electric += DataSchema.number(b.stats.get("electrical_kw"))
+	power_stat.text = "%d kW" % roundi(electric if electric>0 else shaft)
 	power_stat.tooltip_text = "Power · %.0f kW shaft · %.0f kW electric" % [shaft, electric]
 	var st:Dictionary=state.frontier.station
 	region_stat.text = "%d/%d"%[Station.held_count(st),Station.REGIONS.size()]
@@ -2045,6 +2109,15 @@ func _fact(parent: Node, icon: String) -> Button:
 	return chip
 
 func _refresh_facts(b, count: Vector2i) -> void:
+	var melt:Label=building_facts.get("melt")
+	if is_instance_valid(melt): melt.text=preload("res://scripts/manufacturing_bays.gd").melt_summary(state,b)
+	var second:Label=building_facts.get("second_job")
+	if is_instance_valid(second) and b.stats.has("second_recipe"):
+		building_facts.second_equation.refresh(state,b,b.stats.second_recipe)
+		var order:=Definitions.cached_recipe(b.kind,b.stats.second_recipe)
+		second.text="Job 2 · %d%%"%floori(100.*b.stats.get("second_progress",0.)/maxf(1.,order.duration))
+	var gas:Label=building_facts.get("retort_gas")
+	if is_instance_valid(gas): gas.text=RetortGas.summary(state,b)
 	var deposit:Label=building_facts.get("deposit")
 	if is_instance_valid(deposit):
 		var field:=Fields.at_site(b)
@@ -2081,9 +2154,13 @@ func _refresh_facts(b, count: Vector2i) -> void:
 	if is_instance_valid(chip):
 		var mechanical: float = DataSchema.number(b.stats.get("mechanical_kw"))
 		var electric: float = DataSchema.number(b.stats.get("electrical_kw"))
-		chip.text = "%.1f kW" % (electric if b.kind in Power.CONSUMERS else mechanical)
+		var generator:bool=b.kind in Power.CONSUMERS or b.kind in Definitions.GAS_POWER_PLANTS or b.kind in [Definitions.TURBINE_BLOCK,Definitions.STEAM_BLOCK]
+		chip.text = "%.1f kW" % (electric if generator else mechanical)
 		chip.tooltip_text = "Shaft %.2f kW · electric %.2f kW" % [mechanical, electric]
-		if b.kind == "electric_turbine": chip.tooltip_text += " · %.3f MWh made, not stored" % DataSchema.number(b.stats.get("generated_mwh"))
+		if b.kind==Definitions.TURBINE_BLOCK:
+			chip.tooltip_text = "Included in plant output · %.0f min of prepaid fuel left"%(float(b.stats.get("fuel_seconds",0))/60.)
+		elif b.kind==Definitions.STEAM_BLOCK: chip.tooltip_text="Included in plant output · consumes steam only"
+		elif generator: chip.tooltip_text += " · %.3f MWh generated" % DataSchema.number(b.stats.get("generated_mwh"))
 
 func _refresh_settler_facts(s) -> void:
 	if settler_facts.is_empty(): return

@@ -38,10 +38,14 @@ def compile_review(path):
     data = quantities(json.loads(path.read_text()))
     items = data['items']
     base = {g['id']: g for g in json.loads((CAT/'goods.json').read_text())}
-    assert set(items) == set(base) | set(EXTRA)
+    # Local intermediates are installed by recipe_revisions along with their
+    # connection rules, and are also listed in newer reviews as live orders.
+    assert set(items) - {'retort_gas'} == set(base) | set(EXTRA)
     grades = {(g['good_id'], g['level']): g for g in json.loads((CAT/'grades.json').read_text())}
     additions, ladder, recipes, names, seen = [], [], [], {}, set()
     for key, item in items.items():
+        if key == 'retort_gas':
+            continue
         if key in EXTRA:
             transport, tag = EXTRA[key]
             unit = 'L' if transport == 'liquid' else 'kg'
@@ -107,6 +111,9 @@ def compile_review(path):
             return (t['good'],t.get('grade',t.get('min_grade',1)),t.get('max_grade',0))
         identity = [desc, list(map(key,inputs)), list(map(key,out)), key(route['cat']) if route.get('cat') else None]
         token = hashlib.sha256(json.dumps(identity).encode()).hexdigest()[:12]
+        # One hour at 200 kW is 0.2 MWh in the production catalogue.
+        if token in ('7098bf9535d8','8e0b188e7114','a1a31aa7903a'):
+            inputs = [dict(t, qty=.2) if t['good']=='electricity' else t for t in inputs]
         recipes.append(dict(id=f'order_{k}_{g}_{token}', name=label, product_family=k,
                             duration=3600,
                             knowledge_domain='exploration' if field else DOMAINS.get(group,'mechanical'),

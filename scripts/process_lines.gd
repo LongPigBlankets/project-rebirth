@@ -66,6 +66,10 @@ static func reservation(world,b) -> Dictionary:
 	return lines.get(b.id,{})
 
 static func rate(world,b,spec:Dictionary) -> float:
+	# Gas plant orders already specify the hourly rating of each grade.
+	if b.kind in Definitions.GAS_POWER_PLANTS: return 1.0
+	if b.kind in Definitions.INDUSTRIAL_CORES:
+		return 2.0 if Definitions.BUILDING_TYPES[b.kind].grade==2 else 1.0
 	var speed:=2.0 if b.kind in Definitions.PROCESS_G2 else 1.0
 	if not spec.has("line"): return speed
 	# Only the five scalable equipment families throttle the process.

@@ -1,6 +1,5 @@
 extends RefCounted
-## Derelict facilities the settlement can bring back: a mine, a factory and
-## a block of flats beside the mine where its workers can sleep.
+## Recoverable yards include the mine, apartments, works and valley gas station.
 ## Their modules are ordinary catalogue buildings that start damaged. Parts
 ## and equipment gather in the site's yard, then a crew of mechanics repairs
 ## one module at a time. Belts carry the work from one module to the next.
@@ -8,6 +7,7 @@ extends RefCounted
 const Inventory:=preload("res://scripts/graded_inventory.gd")
 const Skills:=preload("res://scripts/skill_progression.gd")
 const Extent:=preload("res://scripts/world_extent.gd")
+const Valley:=preload("res://scripts/valley_station.gd")
 const Rest:=preload("res://scripts/accommodation.gd")
 const DELIVERY:="SupplyYard"
 const SEARCH:="SearchYard"
@@ -92,6 +92,18 @@ static func _layout() -> Dictionary:
 					"bill":{"concrete_block":60,"brick":80,"wire":40,"electrical_components":20,"window":24}},
 			],
 			"belts":[]},
+		# Survey metres. Reserve access at the front, outside all four bay footprints.
+		"valley_power":{
+			"title":"Central Valley Gas Power Plant",
+			"area":Rect2i(Valley.CENTRE-Vector2i(30,34),Vector2i(60,68)),
+			"skill":"electrical_engineering","level":3,"hours":48,"height":55.0,
+			"dock":Vector2i(30,66),"belts":[],
+			"modules":[
+				{"kind":"gas_power_plant_g1","tile":Vector2i(20,4),
+					"bill":{"concrete_block":60,"steel":40,"wire":80,"electrical_components@2":20,"moving_parts@2":10,"piping@2":20}},
+				{"kind":"exhaust_treatment","bay":"EN",
+					"bill":{"concrete_block":20,"steel":15,"piping@2":16,"vessel@2":4,"motor@2":2}},
+			]},
 	}
 	result.make_read_only()
 	return result
@@ -117,6 +129,7 @@ static func restore(value:Variant) -> Dictionary:
 static func populate(world) -> void:
 	for key in SITES:
 		var site:Dictionary=SITES[key]
+		var core:BuildingData
 		for index in site.modules.size():
 			var spec:Dictionary=site.modules[index]
 			var b:=BuildingData.new()
@@ -126,11 +139,20 @@ static func populate(world) -> void:
 			b.current_recipe=Definitions.recipe_for(b.kind).id
 			b.hp=DataSchema.normalize("building_type",Definitions.BUILDING_TYPES[b.kind]).max_hp
 			b.display_name=Definitions.BUILDINGS[b.kind].name
-			b.tile=site.area.position+spec.tile
 			b.condition=0.0
 			b.stats={"yard":key,"module":index,"derelict":true}
+			if spec.has("bay"):
+				var mount:Dictionary=world.TurbineBays.layout(core,spec.bay)
+				b.tile=mount.tile
+				b.quarter_turns=mount.rotation
+				b.stats.merge({"power_core":core.id,"bay":spec.bay})
+			else:
+				b.tile=site.area.position+spec.tile
+				if b.kind in Definitions.GAS_POWER_PLANTS: core=b
 			b.status="Derelict"
 			world.buildings.append(b)
+			if core!=null: world._flatten_site(b)
+		if core!=null: world.TurbineBays.reset(world,core)
 	world.rebuild_navigation()
 
 static func derelict(b) -> bool:
@@ -171,11 +193,24 @@ static func blocks(key:String) -> Array[Rect2i]:
 	if site.has("shed"): result.append(Rect2i(site.area.position+site.shed.tile,Vector2i(3,3)))
 	return result
 
-static func reserve(nav) -> void:
+static func fallen_stack(buildings:Array) -> bool:
+	for b in buildings:
+		if b.kind in Definitions.GAS_POWER_PLANTS and b.stats.get("yard","")=="valley_power": return broken(b)
+	return false
+
+static func reserve(nav,buildings:Array) -> void:
+	if fallen_stack(buildings):
+		for r in Valley.debris: nav.fill_solid_region(r,true)
 	for key in SITES:
 		for r in blocks(key): nav.fill_solid_region(r,true)
 
-static func placement_error(rect:Rect2i) -> String:
+static func placement_error(rect:Rect2i,buildings:Array) -> String:
+	if SITES.valley_power.area.grow(8).intersects(rect):
+		for r in Valley.ring():
+			if rect.intersects(r): return "Keep the power station road clear."
+		if fallen_stack(buildings):
+			for r in Valley.debris:
+				if rect.intersects(r): return "Repair the power plant to clear the fallen chimney."
 	for key in SITES:
 		if not SITES[key].area.intersects(rect): continue
 		for r in blocks(key):

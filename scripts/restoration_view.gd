@@ -15,6 +15,7 @@ var marker:Label3D
 var lines:=[] # Each belt: its start, direction, length and the crates it carries.
 var worn:=[] # Meshes that stay rusted until the module feeding them works again.
 var travelled:=0.0
+var lots:={}
 
 static func index(site:String) -> int:
 	return Restoration.SITES.keys().find(site)
@@ -28,14 +29,18 @@ static func weathering() -> ShaderMaterial:
 ## Headless runs draw nothing, and Godot's stand-in renderer rejects overlays.
 static func stain(meshes:Array,on:bool) -> void:
 	if DisplayServer.get_name()=="headless": return
-	for mesh in meshes: mesh.material_overlay=weathering() if on else null
+	for mesh in meshes:
+		mesh.material_overlay=weathering() if on else null
 
 ## The flats have a ruined model of their own.
 static func apartment(broken:bool) -> Node3D:
 	return (RUIN if broken else HOME).instantiate()
 
 static func weather(root:Node3D) -> void:
-	stain(root.find_children("*","MeshInstance3D",true,false),true)
+	if DisplayServer.get_name()=="headless": return
+	for mesh in root.find_children("*","MeshInstance3D",true,false):
+		if mesh.has_meta("foliage") or mesh.has_meta("ruin_finish"): continue
+		mesh.material_overlay=weathering()
 
 func build(owner_view,site:String) -> void:
 	view=owner_view
@@ -44,6 +49,12 @@ func build(owner_view,site:String) -> void:
 	var spec:Dictionary=Restoration.SITES[key]
 	position=Restoration.centre(key)
 	position.y=view.state.walking_surface_height(position)
+	if key=="valley_power":
+		for bay in ["ring"]+Restoration.Valley.LOTS.keys():
+			var ground:=preload("res://scripts/valley_station_view.gd").new()
+			ground.setup(position,bay)
+			add_child(ground)
+			if bay!="ring": lots[bay]=ground
 	var origin:=Vector3(spec.area.position.x,0,spec.area.position.y)*Definitions.TILE_SIZE-Vector3(position.x,0,position.z)
 	for belt in spec.belts: _belt(belt,origin)
 	if spec.has("shed"):
@@ -96,6 +107,9 @@ func _belt(belt:Dictionary,origin:Vector3) -> void:
 func update(delta:float=0.) -> void:
 	travelled+=delta*BELT_SPEED
 	var modules:=Restoration.modules(view.state,key)
+	if not lots.is_empty() and not modules.is_empty():
+		var occupied:=preload("res://scripts/gas_turbine_bays.gd").blocks(view.state,modules[0])
+		for bay in lots: lots[bay].visible=not occupied.has(bay)
 	var left:=0
 	for b in modules: if Restoration.broken(b): left+=1
 	for i in lines.size():

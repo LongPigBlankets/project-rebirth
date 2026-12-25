@@ -65,6 +65,16 @@ static func build(view,visual,b) -> void:
 			for x in [-1,0,1]: view.box(visual,Vector3(0.5,0.18,3),Vector3(x,0.9,0),Color("8a9c9e"))
 static func port_markers(view,parent,b,origin: Vector3,valid: bool=true) -> void:
 	var matches:=Modules.port_matches(view.state,b) if valid else {}
+	if parent==view.preview and b.kind in Definitions.THERMAL_PIPES:
+		var text:=Modules.Thermal.preview(view.state,b,matches)
+		if not text.is_empty():
+			var forecast:=Label3D.new()
+			forecast.text=text
+			forecast.font_size=30
+			forecast.pixel_size=.014
+			forecast.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+			forecast.position=Vector3.UP*4.2
+			parent.add_child(forecast)
 	for p in Modules.ports(b):
 		var point:=Definitions.tile_center(p.cell)-origin+Vector3(p.direction.x,0,p.direction.y)*0.95
 		point.y=0.3
@@ -94,18 +104,33 @@ static func port_markers(view,parent,b,origin: Vector3,valid: bool=true) -> void
 		var label:=Label3D.new(); label.text=p.id.replace("_"," ").to_upper()+(" · CONNECTED" if matches.has(p.id) else ""); label.font_size=24; label.pixel_size=0.012
 		label.billboard=BaseMaterial3D.BILLBOARD_ENABLED; label.position=point+Vector3.UP*0.65; parent.add_child(label)
 static func controls(ui,b) -> void:
+	if b.kind.begins_with("flat_conveyor_"):
+		ui._hint(ui.inspector,"Face the inlet towards a Manufacturing G2 outlet. Leave a clear tile after the last section to collect finished batches.")
+		return
+	if b.kind in Definitions.STEAM_PIPES:
+		ui._hint(ui.inspector,"Connect the raised boiler outlet to a steam inlet or end the run against a steam-consuming building. Each 50 tiles costs one heat grade.")
+		return
+	if b.kind in Modules.Thermal.BOILERS:
+		var current:=Definitions.cached_recipe(b.kind,b.current_recipe)
+		if current.get("product_family")=="steam" and current.consumes.any(func(t): return t.good=="heat"):
+			ui._label(ui.inspector,"Steam heat input",14,ui.GOLD)
+			var picker:=OptionButton.new()
+			picker.add_item("Automatic · lowest available")
+			for grade in range(1,5): picker.add_item("G%d %s Heat · %d m to condensation"%[grade,Modules.Thermal.LABELS[grade],grade*Modules.Thermal.STEP])
+			picker.select(int(b.stats.get("steam_heat",0)))
+			var id:int=b.id
+			picker.item_selected.connect(func(i): ui._command("steam_heat",{"building":id,"level":i}))
+			ui.inspector.add_child(picker)
+		ui._hint(ui.inspector,"Raised steam outlet · 8 kg. Steam loses a heat grade every 1 km. Hot water cools to water after another 5 km.")
+		return
 	if b.current_recipe.begins_with("order_"):
 		ui._hint(ui.inspector,"This order uses settlement stock and shared process supplies.")
 		return
 	if b.kind in Definitions.HOT_WATER_PIPES:
-		ui._hint(ui.inspector,"Join the orange ports to the boiler’s north outlet. Each segment holds 2 L. Cold water lines are separate.")
+		ui._hint(ui.inspector,"Join the orange ports to the boiler’s north outlet. Each segment holds 2 L. Hot water becomes water after 5 km.")
 		return
 	if b.kind in Definitions.COLD_WATER_PIPES or b.kind=="pump" or (b.kind in Definitions.IRRIGATED_SITES and b.kind!="garden_g1"):
 		ui._hint(ui.inspector,"Join Water OUT on a pump to Water IN on a garden or industrial farm. Use straight pipe or elbows for longer runs. Rotate with R. Matching ports flash green.")
-		return
-	if b.kind=="boiler":
-		ui._hint(ui.inspector,"West entry face: fuel IN + raised steam OUT · South: water IN · North: hot water OUT. Rotate with R. Select one product and fuel in the recipe menu. Hot water travels only through orange pipes. The boiler stores up to 8 L. There are no downstream consumers yet.")
-		ui._hint(ui.inspector,"Steam is kept in the boiler buffer (8 kg maximum), not carried by settlers. A full buffer stops steam production without consuming more fuel. See Resources → Steam for the live quantity.")
 		return
 	if b.kind in ["condenser", "coolant_valve"]:
 		ui._hint(ui.inspector,"Rotate with R when placing; matching ports flash green. Construction needs two builders for 48 hours.")

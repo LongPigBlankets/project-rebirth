@@ -1,9 +1,12 @@
 extends RefCounted
+const Casting=preload("res://scripts/refinery_casting.gd")
 ## Additional catalogue orders use the same worker clock and graded stock as
 ## authored recipes. Both the native and reference scheduler call this path
 ## for site claims, reusable equipment and variable batch yields.
+const RetortGas=preload("res://scripts/retort_gas.gd")
 const Fields=preload("res://scripts/underground_fields.gd")
 const Ore=preload("res://scripts/ore_parcels.gd")
+const Thermal=preload("res://scripts/thermal_pipes.gd")
 const Inventory = preload("res://scripts/graded_inventory.gd")
 const Skills = preload("res://scripts/skill_progression.gd")
 const Rest = preload("res://scripts/accommodation.gd")
@@ -33,22 +36,55 @@ static func supply_power(world, amount:float) -> float:
 	var demand:=0.0
 	for building in world.buildings:
 		demand+=Rest.power_demand(building)
+		if building.kind==Definitions.SCRUBBER and Bays.Byproducts.request_power(world,building):
+			demand+=Bays.Byproducts.DRAW_MWH
 		if not building.enabled or building.under_construction or building.stats.get("derelict",false): continue
 		var r:Dictionary=Definitions.RECIPES.get(building.current_recipe,{})
 		if r.get("production",{}).is_empty(): continue
 		if not Fields.site_issue(world,building,r.production).is_empty(): continue
 		for t in r.consumes:
 			if t.good=="electricity": demand+=t.qty
+		if building.kind in Definitions.DUAL_JOB_SITES and building.stats.has("second_recipe"):
+			for t in Definitions.cached_recipe(building.kind,building.stats.second_recipe).consumes:
+				if t.good=="electricity": demand+=t.qty
 	var supplied:=minf(amount,maxf(0,demand-world.production_state.get("electricity",0.0)))
 	if supplied>0: Inventory.add(world.production_state,"electricity",supplied)
 	return supplied
 
-static func pool_for(world,b) -> Dictionary:
+# Refinery bays share their own graded ladles. Standalone production orders
+# can still supply the core before the first TL4 bay is fitted.
+static func melt_owner(world,b):
+	if b.kind in Definitions.METAL_REFINERIES or b.kind in Definitions.METAL_ATTACHMENTS:
+		var owner=preload("res://scripts/manufacturing_dispatch.gd").owner(world,b)
+		if b.kind in Casting.HOT_BAYS and Casting.port(owner,b)=="": return null
+		return owner
+	return null
+
+static func pool_for(world,b,recipe:Dictionary={}) -> Dictionary:
+	if b.kind in Definitions.GAS_POWER_PLANTS and b.stats.has("gas_charge"):
+		return b.stats.gas_charge.duplicate()
 	var pool:Dictionary=world.stock.duplicate()
+	var core=melt_owner(world,b)
+	if core!=null:
+		# A stock entry is never a valid ladle. Only count actual production flows.
+		for token in pool.keys():
+			if token.begins_with("molten_"): pool.erase(token)
 	for token in world.production_state:
 		if Inventory.good(token) in FLOWS:
 			if token=="compute" and world.elapsed>=world.production_state.get("compute_expires",INF): continue
 			pool[token]=world.production_state[token]
+	if core!=null:
+		for token in core.inventory_buffers:
+			if token.begins_with("molten_"):
+				pool[token]=pool.get(token,0.)+core.inventory_buffers[token]
+	if recipe.get("consumes",[]).any(func(t): return t.good=="steam"):
+		for token in pool.keys():
+			if Inventory.good(token)=="steam": pool.erase(token)
+		for token in b.inventory_buffers:
+			if Inventory.good(token)=="steam": pool[token]=b.inventory_buffers[token]
+	if recipe.get("production",{}).get("retort","") in ["burn","condense"]:
+		# Never substitute global stock or another machine's gas.
+		pool.retort_gas=RetortGas.amount(RetortGas.source(world,b))
 	if b.kind in Definitions.IRRIGATED_SITES:
 		Inventory.add(pool,"water",b.inventory_buffers.get("water",0.0))
 	return pool
@@ -64,6 +100,7 @@ static func fit_attachment(world,b) -> bool:
 	b.stats.repair_attachment=Inventory.grade(tools.items.keys()[0])
 	return true
 
+const Bays=preload("res://scripts/gas_turbine_bays.gd")
 const Lines=preload("res://scripts/process_lines.gd")
 
 static func line_owner(world,b):
@@ -108,8 +145,20 @@ static func required(recipe:Dictionary,b) -> Array:
 	return entries
 
 static func plan(world,b,recipe:Dictionary) -> Dictionary:
-	var pool:=pool_for(world,b)
+	if b.kind in Casting.HOT_BAYS and melt_owner(world,b)==null:
+		return {"ok":false,"missing":"molten return","items":{},"site_issue":"Molten return disconnected"}
+	if b.kind in Definitions.GAS_POWER_PLANTS:
+		return Bays.plan(world,b,b,recipe.consumes[0].qty)
+	if recipe.production.has("retort"):
+		var issue:=RetortGas.issue(world,b,recipe)
+		if not issue.is_empty(): return {"ok":false,"missing":issue,"items":{},"site_issue":issue}
+	var pool:=pool_for(world,b,recipe)
 	var inputs:=required(recipe,b)
+	if b.kind in Thermal.BOILERS and recipe.product_family in ["steam","hot_water"]:
+		if Inventory.quantity(b.inventory_buffers,recipe.product_family)+recipe.produces[0].qty>8.:
+			return {"ok":false,"items":{},"missing":"output space","site_issue":"Output full · check the pipe"}
+	if recipe.product_family=="steam" or inputs.any(func(t): return t.good=="steam"):
+		inputs=Thermal.adjust_inputs(b,inputs)
 	var cut:Dictionary={}
 	if recipe.production.get("separation",false) and world.production_state.has("ore_parcels"):
 		cut=Ore.separate(world,b,recipe)
@@ -155,12 +204,25 @@ static func outfall(world,b) -> Vector2i:
 	return Vector2i(-9999,-9999)
 
 static func spend(world,b,items:Dictionary) -> void:
+	var core=melt_owner(world,b)
 	for token in items:
 		var good:=Inventory.good(token)
 		var grade:=Inventory.grade(token)
 		var amount:float=items[token]
-		if good=="water" and grade==1:
-			var piped:=minf(amount,b.inventory_buffers.get("water",0.0)) if b.kind in Definitions.IRRIGATED_SITES else 0.0
+		if core!=null and good.begins_with("molten_"):
+			var local:=minf(amount,core.inventory_buffers.get(token,0.))
+			if local>0: Inventory.take(core.inventory_buffers,{token:local})
+			if amount>local: Inventory.take(world.production_state,{token:amount-local})
+			world.GoodsAccounting.record(world,good,0,amount,grade)
+		elif good=="steam":
+			Thermal.take(b,token,amount)
+			world.GoodsAccounting.record(world,good,0,amount,grade)
+		elif good=="retort_gas":
+			var source=RetortGas.source(world,b)
+			Inventory.take(source.inventory_buffers,{token:amount})
+			world.GoodsAccounting.record(world,good,0,amount,grade)
+		elif good=="water" and grade==1:
+			var piped:=minf(amount,b.inventory_buffers.get("water",0.0)) if b.kind in Definitions.IRRIGATED_SITES or b.kind==Definitions.HEAT_RECOVERY else 0.0
 			if piped>0:
 				b.inventory_buffers.water-=piped
 				world.GoodsAccounting.record(world,good,0,piped)
@@ -178,23 +240,59 @@ static func yield_factor(b,recipe:Dictionary) -> float:
 		factor=[0.25,1.0,4.0,25.0][Definitions.GARDENS.find(b.kind)]
 	return factor*(1.0+0.25*(int(b.stats.get("robot_grade",1))-1))
 
+static func generate(world,b,kw:float) -> float:
+	var energy:float=kw*Definitions.TICK/3600000.0
+	b.stats.electrical_kw=kw
+	b.stats.generated_mwh=DataSchema.number(b.stats.get("generated_mwh"))+energy
+	var supplied:=supply_power(world,energy)
+	world.GoodsAccounting.record(world,"electricity",energy,energy-supplied)
+	return supplied
+
+static func _gas_power(world,b,recipe:Dictionary,workers:Array) -> void:
+	# Pay for each operating hour up front. A partial charge survives pauses
+	# and saves. The electricity is supplied continuously, never as a batch.
+	var qty:float=recipe.consumes[0].qty
+	if not Bays.charge(world,b,b,qty): return
+	for s in workers: world._work_recipe(s,b,recipe)
+	b.note_recipe_work()
+	b.stats.power_running=true
+	var kw:float=recipe.produces[0].qty*3600000.0/recipe.duration*clampf(b.condition,0.,1.)
+	kw=Bays.run(world,b,kw,qty)
+	var supplied:=generate(world,b,kw)
+	b.status="Generating %.0f kW"%kw+(" · supplying demand" if supplied>0 else " · no outstanding demand")
+	b.status+=" · "+Bays.summary(b.stats.fuel_blend)
+	b.progress+=Definitions.TICK
+	if b.progress>=recipe.duration:
+		b.progress=0.
+		var runs:=int(b.stats.get("recipe_runs",{}).get(recipe.id,0))
+		world._finish_batch(b,recipe,runs,b.stats.gas_charge)
+		b.stats.erase("gas_charge")
+
 static func tick(world,b,recipe:Dictionary) -> void:
 	var workers:Array=[]
 	for s in world.workplace_candidates(b.id):
 		if s.workplace_id!=b.id or not s.need_task.is_empty() or s.eating or s.combat.engaged: continue
 		if world.at_building(s,b) and Skills.qualified(s,recipe): workers.append(s)
+	run_order(world,b,recipe,workers)
+
+static func run_order(world,b,recipe:Dictionary,workers:Array,speed:float=-1.,secondary:bool=false) -> void:
 	var automated:bool=b.kind in ["garden_g4","industrial_farm_g2"]
 	var reason:=qualification(world,b,recipe,workers)
 	if not reason.is_empty(): b.status=reason; return
 	if workers.is_empty() and not automated: b.status="Waiting for workers"; return
+	if b.kind in Definitions.GAS_POWER_PLANTS:
+		_gas_power(world,b,recipe,workers)
+		return
 	var chosen:=plan(world,b,recipe)
-	if not chosen.ok: b.status="Needs "+chosen.missing; return
+	if not chosen.ok: b.status=chosen.get("site_issue","Needs "+chosen.missing); return
 	for s in workers: world._work_recipe(s,b,recipe)
 	b.note_recipe_work()
-	var speed:=Lines.rate(world,b,recipe.production)
+	Casting.note_work(b,recipe,secondary)
+	if speed<0.: speed=Lines.rate(world,b,recipe.production)
 	b.status="Producing · "+recipe.name
-	if not world._schedule.due(b,recipe,workers,automated,world.elapsed,speed): return
-	b.progress-=recipe.duration
+	if not world._schedule.due(b,recipe,workers,automated,world.elapsed,speed,secondary): return
+	if secondary: b.stats.second_progress-=recipe.duration
+	else: b.progress-=recipe.duration
 	var spec:Dictionary=recipe.production
 	var results:=outputs(world,recipe)
 	if chosen.has("cut"):
@@ -222,12 +320,20 @@ static func tick(world,b,recipe:Dictionary) -> void:
 	if spec.has("chance") or spec.has("pool") or spec.has("randomMix"):
 		world.production_state[recipe.id]=world.production_state.get(recipe.id,0)+1
 	for product in results:
-		if product.good in FLOWS:
+		if product.good in ["steam","hot_water"] and b.kind in Thermal.BOILERS:
+			var heat:=Thermal.heat_used(chosen.items) if product.good=="steam" else 0
+			Thermal.add(b,Inventory.key(product.good,product.grade),product.qty,heat*Thermal.STEP)
+			world.record_product(product.good,product.qty,product.grade)
+		elif product.good=="retort_gas":
+			Inventory.add(b.inventory_buffers,product.good,product.qty)
+			world.record_product(product.good,product.qty,product.grade)
+		elif product.good in FLOWS:
 			if product.good=="compute":
 				if world.production_state.get("compute_expires",-1)<=world.elapsed:
 					world.production_state.compute=0
 				world.production_state.compute_expires=world.elapsed+recipe.duration
-			Inventory.add(world.production_state,product.good,product.qty,product.grade)
+			var core=melt_owner(world,b) if product.good.begins_with("molten_") else null
+			Inventory.add(core.inventory_buffers if core!=null else world.production_state,product.good,product.qty,product.grade)
 			world.record_product(product.good,product.qty,product.grade)
 		elif product.good=="maintenance":
 			b.stats.coverage_radius=spec.get("radius",0)

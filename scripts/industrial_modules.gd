@@ -171,38 +171,14 @@ func irrigate(world,pump,amount: float) -> float:
 		var away := "b" if links[next.id].get("a")==previous.id else "a"
 		previous=next
 		next=connected(world,previous,away)
-	if next==null or next.kind not in Definitions.IRRIGATED_SITES: return amount
+	if next==null or (next.kind not in Definitions.IRRIGATED_SITES and next.kind!=Definitions.HEAT_RECOVERY): return amount
 	var capacity: float=Definitions.BUILDING_TYPES[next.kind].ports[0].storage_capacity
 	var stored:=DataSchema.number(next.inventory_buffers.get("water"))
 	var delivered:=minf(amount,maxf(0,capacity-stored))
 	next.inventory_buffers.water=stored+delivered
 	return amount-delivered
 
-# Each segment holds one batch, shared between its two reversible ports.
-# Charge the far end first and leave all excess in the boiler.
-func _fill_hot_line(world,boiler) -> void:
-	var available:=DataSchema.number(boiler.inventory_buffers.get("hot_water"))
-	if available<=0 or not world.usable_building(boiler) or boiler.mode!="production": return
-	var previous=boiler
-	var next=connected(world,boiler,"hot_water_out")
-	var line: Array=[]
-	var seen: Dictionary={}
-	while next!=null and next.kind in Definitions.HOT_WATER_PIPES and not seen.has(next.id):
-		seen[next.id]=true
-		line.append(next)
-		var away := "b" if links[next.id].get("a")==previous.id else "a"
-		previous=next
-		next=connected(world,previous,away)
-	line.reverse()
-	for segment in line:
-		var capacity:float=Definitions.BUILDING_TYPES[segment.kind].ports[0].storage_capacity
-		var free:=maxf(0,capacity-Inventory.quantity(segment.inventory_buffers,"hot_water"))
-		var sent:=minf(available,free)
-		if sent<=0: continue
-		Inventory.add(segment.inventory_buffers,"hot_water",sent)
-		available-=sent
-		boiler.inventory_buffers.hot_water=available
-		if available<=0: break
+const Thermal=preload("res://scripts/thermal_pipes.gd")
 
 static func engine_installed(b) -> bool:
 	return Inventory.quantity(b.inventory_buffers,"engine")>=1
@@ -223,13 +199,23 @@ func tick(world) -> void:
 	if dirty: rebuild(world)
 	var previous: Dictionary={}
 	for b in world.buildings:
-		if b.kind=="boiler":
-			_fill_hot_line(world,b)
+		if b.kind in Definitions.THERMAL_PIPES:
+			b.stats.erase("pipe_metres")
+			b.stats.erase("pipe_range")
+	for b in world.buildings:
+		if b.kind in Thermal.SOURCES:
+			if b.kind!=Definitions.STEAM_BLOCK: Thermal.route(world,self,b,true)
+			Thermal.route(world,self,b,false)
+	for b in world.buildings:
 		if b.kind=="furnace":
 			b.stats.connections=links.get(b.id,{}).duplicate()
 			b.stats.ventilation_airflow=0.0
 			continue # Normal recipe production owns furnace status, progress and skills.
 		if not is_module(b) or b.under_construction or b.stats.has("derelict"): continue
+		if b.kind.begins_with("flat_conveyor_"):
+			b.stats.connections=links.get(b.id,{}).duplicate()
+			b.status="Unavailable" if not world.usable_building(b) else ("Connected" if b.stats.connections.has("in1") or b.stats.connections.has("in2") else "Connect a conveyor inlet")
+			continue
 		if b.stats.has("process_owner") or b.current_recipe.begins_with("order_"):
 			b.stats.connections=links.get(b.id,{}).duplicate()
 			b.stats.workers_present=workers(world,b).size()

@@ -21,6 +21,21 @@ const WRECKS:={
 	105:["car",Vector2(76,1),Vector2i(3,2),100,Vector2i.DOWN,true],
 	106:["car",Vector2(100,18),Vector2i(2,3),-28,Vector2i.LEFT,false],
 }
+# North-west corner in metres from the power station. Leave the diagonal
+# between (24,6) and (52,43) open for the fallen stack.
+const POWER_WRECKS:={
+	1010:["car",Vector2(-54,-52),Vector2i(2,3),8,Vector2i.DOWN,true],
+	1011:["car",Vector2(-48,-52),Vector2i(2,3),-5,Vector2i.DOWN,false],
+	1012:["car",Vector2(-36,-52),Vector2i(2,3),14,Vector2i.DOWN,true],
+	1013:["car",Vector2(-40,-20),Vector2i(3,2),68,Vector2i.UP,true],
+	1014:["car",Vector2(-54,10),Vector2i(2,3),-14,Vector2i.DOWN,false],
+	1015:["car",Vector2(-48,10),Vector2i(2,3),2,Vector2i.DOWN,true],
+	1016:["car",Vector2(-36,32),Vector2i(2,3),38,Vector2i.RIGHT,true],
+	1017:["car",Vector2(-44,46),Vector2i(3,2),92,Vector2i.UP,false],
+	1018:["car",Vector2(46,8),Vector2i(2,3),-4,Vector2i.DOWN,true],
+	1019:["car",Vector2(52,8),Vector2i(2,3),9,Vector2i.DOWN,false],
+	1020:["car",Vector2(28,48),Vector2i(3,2),71,Vector2i.UP,true],
+}
 const HEIGHT:={"car":1.61,"pickup":2.05,"lorry":4.1}
 
 static func storehouse_area() -> Rect2i:
@@ -39,11 +54,13 @@ static func sections() -> Dictionary:
 		"inventory":"store_83_stock","surveys":"store_83_surveyed"}}
 
 static func wreck(id:int,parts:Dictionary) -> Dictionary:
-	var spec:Array=WRECKS[id]
+	var valley:=POWER_WRECKS.has(id)
+	var spec:Array=POWER_WRECKS[id] if valley else WRECKS[id]
 	var kind:String=spec[0]
 	var size:Vector2i=spec[2]
 	var side:Vector2i=spec[4]
-	var area:=Rect2i(Restoration._tile(Vector2(-3820,8384)+spec[1],Vector2i.ZERO),size)
+	var centre:=Restoration.Valley.CENTRE if valley else Restoration._tile(Vector2(-3820,8384),Vector2i.ZERO)
+	var area:=Rect2i(centre+Vector2i(spec[1])/2,size)
 	var access:=size/2
 	var axis:=0 if side.x!=0 else 1
 	access[axis]=-1 if side[axis]<0 else size[axis]

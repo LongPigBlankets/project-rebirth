@@ -63,10 +63,19 @@ void fragment() {
 		asphalt = mix(asphalt,tint,paint*(.07+.41*age)*(.37+.63*chips));
 	}
 	if (lanes<-.5) {
+		if (lanes < -1.5) {
+			// UV2.y is signed distance in metres to the overgrown apron edge.
+			float margin = UV2.y + 5.1*(mottling-.5) + 1.81*(moss-.5) + .87*(grain-.5);
+			if (margin < 0.) discard;
+		}
 		vec2 q = p + vec2(.026*grain,.014*moss);
 		vec2 joint = abs(fract(q*.5)-.5);
 		float line = smoothstep(.46,.5,max(joint.x,joint.y));
 		asphalt = texture(slabs,p*.237).rgb*(.34+.16*noise+.09*hash(floor(q*.5)))*(1.-.54*line);
+		if (lanes < -1.5) {
+			float stains = smoothstep(.33,.73,noise);
+			asphalt *= mix(vec3(.62,.62,.51),vec3(.96),stains);
+		}
 	}
 	ALBEDO = asphalt;
 	NORMAL_MAP = texture(relief,st).rgb;

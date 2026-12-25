@@ -170,7 +170,7 @@ static func error(world, kind: String, r: Rect2i, ignore_id: int=-1, scenario: b
 		for x in range(r.position.x-1,r.end.x+1):
 			if not Definitions.Extent.usable(Vector2i(x,z)) or world.navigation.apron.has(Vector2i(x,z)): return "Keep the hall clear of the coast, rivers and mountains."
 	var region_error:=Frontier.Station.placement_error(world.frontier.station,"hall",r)
-	if region_error.is_empty(): region_error=world.Restoration.placement_error(r)
+	if region_error.is_empty(): region_error=world.Restoration.placement_error(r,world.buildings)
 	if not region_error.is_empty(): return region_error
 	if r.has_point(world.depot): return "The communal stockpile must remain accessible."
 	if Frontier.District.Streets.overlaps(r): return "Keep the road clear."

@@ -56,7 +56,7 @@ static func vehicle_parts(kind:String,id:int,index:int=0) -> Dictionary:
 
 ## Every wreck with a record of its own in Frontier.
 static func wreck_ids() -> Array:
-	return Streets.WRECKS.keys()+Outskirts.WRECKS.keys()+Land.blockades.keys()
+	return Streets.WRECKS.keys()+Outskirts.WRECKS.keys()+Outskirts.POWER_WRECKS.keys()+Land.blockades.keys()
 
 static func wreck_site(id:int) -> Dictionary:
 	var spec:Array=Streets.WRECKS[id]
@@ -120,6 +120,9 @@ static func lots(valley:Dictionary) -> Dictionary:
 		result[id]={"name":"Ruined "+spec[0],"area":Streets.global_rect(spec[1]),
 			"door":spec[1].size.x/2,"height":spec[2],"model":25+id-80}
 	result.merge(Outskirts.lots())
+	for id in Outskirts.POWER_WRECKS:
+		assert(not result.has(id))
+		result[id]=Outskirts.wreck(id,vehicle_parts("car",id))
 	for id in Outskirts.WRECKS:
 		result[id]=Outskirts.wreck(id,vehicle_parts(Outskirts.WRECKS[id][0],id))
 	result.make_read_only()
