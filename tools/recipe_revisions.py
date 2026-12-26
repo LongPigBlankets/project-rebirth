@@ -109,14 +109,21 @@ BATCHES = {
     'order_fastener_2_a4528222fd32': ('From steel', [line('steel', 4)], 36),
     'order_fastener_2_9416fc22bc7d': ('Reforge grade 1', [line('fastener', 24, 1, 1), line('steel', 2)], 30),
     'order_frame_1_77db5ca890b5': ('Lumber and iron', [line('sawn_lumber', 6), line('iron', 2), line('fastener', 12)], 4),
+    'order_frame_2_f3e775c7073d': ('From steel', [line('steel', 6), line('fastener', 12, 2)], 4),
+    'order_frame_2_5131ed599f77': ('Rebuild frame', [line('frame', 6, 1, 1), line('steel', 2), line('fastener', 12, 2)], 4),
 }
 # (order it stands next to, label): (inputs, output, detail)
 VARIANTS = {
     ('order_fastener_1_7e748f6760d6', 'From steel'): ([line('steel', 2)], 24, ''),
+    ('order_fastener_2_a4528222fd32', 'From durable alloy'): ([line('durable_alloy', 2)], 36, ''),
     ('order_frame_1_77db5ca890b5', 'Lumber only'): ([line('sawn_lumber', 8), line('fastener', 12)], 2, ''),
     ('order_frame_1_77db5ca890b5', 'Lumber and steel'): ([line('sawn_lumber', 8), line('steel', 2), line('fastener', 12)], 6, ''),
+    ('order_frame_1_77db5ca890b5', 'Lumber and metal scrap'): (
+        [line('sawn_lumber', 8), line('scrap', 4), line('fastener', 12)], 3, ''),
     ('order_frame_1_77db5ca890b5', 'Lumber and leather'): (
         [line('sawn_lumber', 12), line('leather', 4)], 2, 'Pegged joints lashed with leather. Needs no Fasteners.'),
+    ('order_frame_2_f3e775c7073d', 'From steel and durable alloy'): (
+        [line('steel', 4), line('durable_alloy', 2), line('fastener', 12, 2)], 6, ''),
 }
 
 
@@ -128,6 +135,7 @@ def owner_batches(orders):
         order['production']['label'] = label
         order['consumes'] = [dict(x) for x in consumes]
         order['produces'][0]['qty'] = qty
+        order['production']['detail'] = order['production'].get('detail', '').replace(' Final saving is open.', '')
     for (key, label), (consumes, qty, detail) in VARIANTS.items():
         near = known[key]
         good, level = near['produces'][0]['good'], near['produces'][0]['grade']

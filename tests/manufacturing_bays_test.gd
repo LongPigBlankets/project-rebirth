@@ -46,10 +46,10 @@ func check_display_goods(model:Node3D,kind:String) -> void:
 
 func run() -> void:
 	var kinds:Array=Definitions.BUILDING_TYPES[Definitions.MACHINING].allowed_recipes
-	check(kinds.size()==143 and kinds.filter(func(id):return Bays.matches(Definitions.RECIPES[id],Definitions.MACHINING)).size()==45,"Recipe coverage")
+	check(kinds.size()==144 and kinds.filter(func(id):return Bays.matches(Definitions.RECIPES[id],Definitions.MACHINING)).size()==45,"Recipe coverage")
 	check(Definitions.BUILDING_TYPES[Definitions.MECHANICAL_ASSEMBLY].allowed_recipes==kinds,"Assembly catalogue")
 	check(Definitions.BUILDING_TYPES[Definitions.FORMING_DRAWING].allowed_recipes==kinds,"Forming catalogue")
-	check(kinds.filter(func(id):return Bays.matches(Definitions.RECIPES[id],Definitions.FORMING_DRAWING)).size()==28,"Drawing and press bonus")
+	check(kinds.filter(func(id):return Bays.matches(Definitions.RECIPES[id],Definitions.FORMING_DRAWING)).size()==29,"Drawing and press bonus")
 	check(kinds.filter(func(id):return Bays.matches(Definitions.RECIPES[id],Definitions.MECHANICAL_ASSEMBLY)).size()==31,"Assembly bonus")
 	check(Definitions.BUILDING_TYPES[Definitions.POWER_ELECTRICS].allowed_recipes==kinds,"Power Electrics catalogue")
 	check(kinds.filter(func(id):return Bays.matches(Definitions.RECIPES[id],Definitions.POWER_ELECTRICS)).size()==20,"Power Electrics bonus")
@@ -329,7 +329,7 @@ func production(grade:int) -> void:
 	app.inspector=VBoxContainer.new()
 	root.add_child(app.inspector)
 	Bays.panel(app,app.state.get_building(block.id))
-	check(app.inspector.get_node("SecondRecipePicker").item_count==143,"Second picker")
+	check(app.inspector.get_node("SecondRecipePicker").item_count==144,"Second picker")
 	var dispatch:=app.inspector.get_node_or_null("ManufacturingDispatch") as OptionButton
 	check((dispatch!=null)==(grade==2),"Dispatch only on G2")
 	if grade==2:

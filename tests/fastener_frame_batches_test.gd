@@ -7,10 +7,15 @@ const RUNS:=[
 	["order_fastener_1_a94b14a9eebf","press_g1",{"steel":3},"fastener",24,{"steel":1}],
 	["order_fastener_2_a4528222fd32","press_g2",{"steel":5},"fastener@2",36,{"steel":1}],
 	["order_fastener_2_9416fc22bc7d","press_g2",{"fastener":25,"steel":3},"fastener@2",30,{"fastener":1,"steel":1}],
+	["order_fastener_2_22c1949e1afa","press_g2",{"durable_alloy":3},"fastener@2",36,{"durable_alloy":1}],
 	["order_frame_1_f276f2f2d754","assembly_g1",{"sawn_lumber":9,"fastener":13},"frame",2,{"sawn_lumber":1,"fastener":1}],
 	["order_frame_1_77db5ca890b5","assembly_g1",{"sawn_lumber":7,"iron":3,"fastener":13},"frame",4,{"sawn_lumber":1,"iron":1,"fastener":1}],
 	["order_frame_1_7b67e856fff2","assembly_g1",{"sawn_lumber":9,"steel":3,"fastener":13},"frame",6,{"sawn_lumber":1,"steel":1,"fastener":1}],
 	["order_frame_1_bfa7e4eac417","assembly_g1",{"sawn_lumber":13,"leather":5},"frame",2,{"sawn_lumber":1,"leather":1}],
+	["order_frame_1_1d3b36f40ad3","assembly_g1",{"sawn_lumber":9,"scrap":5,"fastener":13},"frame",3,{"sawn_lumber":1,"scrap":1,"fastener":1}],
+	["order_frame_2_f3e775c7073d","assembly_g2",{"steel":7,"fastener@2":13},"frame@2",4,{"steel":1,"fastener@2":1}],
+	["order_frame_2_c4ab09785ecd","assembly_g2",{"steel":5,"durable_alloy":3,"fastener@2":13},"frame@2",6,{"steel":1,"durable_alloy":1,"fastener@2":1}],
+	["order_frame_2_5131ed599f77","assembly_g2",{"frame":7,"steel":3,"fastener@2":13},"frame@2",4,{"frame":1,"steel":1,"fastener@2":1}],
 ]
 var checks:=0
 var failures:=0

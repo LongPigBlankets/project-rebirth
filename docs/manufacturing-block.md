@@ -144,27 +144,40 @@ Fasteners, insulators and magnetic cores are asked by no building, but go into t
 *Proposal:* 0.01 MWh for G1 goods and 0.02 for G2.
 
 **6. One steel in, one piece out.** 95 of the 107 G1-G2 orders on press, machine tool, joining, assembly, drawing and rolling modules make 1 piece an hour. Such a machine uses 0.5 to 1 steel an hour of the 12.
-*Proposal* (per 1 h of recipe):
+*Proposal*, an hour each, waiting for the owner's amounts (numbered so they can answer by number):
 
-| Good | Batch |
-|---|---|
-| Frame G2, `order_frame_2_f3e775c7073d` | 4 steel + 8 fasteners to 4 |
-| Vessel G2, `order_vessel_2_4a8e923b9cc8` | 4 steel to 4 |
-| Wire G2, `order_wire_2_e47445a95529` | 4 copper to 24 |
-| Motor G2, `order_motor_2_77ddbd632552` | 4 wire + 2 cores + 2 moving parts + 4 fasteners to 2 |
-| Electrical components G2, `order_electrical_components_2_a1f10ea7492e` | 4 wire + 4 insulators to 8 |
-| Insulator G1, `order_insulator_1_9289a7a310d9` | 6 clay + 6 fasteners to 6 |
-| Copper plates, `order_copper_plates_1_bd2e36c05265` | 6 copper to 6 |
+| # | Good | Today | Proposed |
+|---|---|---|---|
+| 1 | Iron G1, melted | 5 hematite to 1 in 8 h | 12 hematite to 6 (+ 6 slag) |
+| 2 | Concrete Blocks G1 | 1 cement + 1 sand + 1 water to 1 | 2 cement + 4 sand + 2 water to 12 |
+| 3 | Piping G2, steel | 1 steel + 1 ceramics to 1 | 4 steel to 16 |
+| 4 | Wire G2 | 1 copper to 1 | 4 copper to 24 |
+| 5 | Copper Plates | 1 copper to 1 | 6 copper to 12 |
+| 6 | Sheet G2 at a Press | 1 steel to 1 | 2 steel to 6 (the Rolling Mill makes 24 from 6) |
+| 7 | Moving Parts G1 | 1 wood to 1 | 4 wood to 4; new: 1 steel + 2 fasteners to 6 |
+| 8 | Moving Parts G2 | needs Steel G3 | 2 Steel G2 + 2 fasteners to 6 |
+| 9 | Vessel G1, G2 | 1 iron or 1 steel to 1 | 4 iron to 4 G1; 4 steel to 4 G2 |
+| 10 | Insulator G1, G2 | 1 clay or 1 rubber + 1 fastener to 1 | 6 clay or 6 rubber + 6 fasteners to 6 |
+| 11 | Magnetic Core G1 | 1 Iron G2 + 1 sheet to 1 | 4 sheet to 2 |
+| 12 | Electrical Components G2 | 1 Wire G2 + 1 insulator to 1 | 4 Wire G2 + 4 insulators to 8 |
+| 13 | Drill G1 | 1 wood + 1 Iron G2 + 1 fastener to 1 | 1 wood + 1 steel + 2 fasteners to 2 |
+| 14 | Tool G2 | 1 steel + 1 wood + 1 drill to 1 | 2 steel + 2 wood + 1 drill to 4 |
+| 15 | Motor G2 | 1 Wire G2 + 1 core + 1 moving part + 1 fastener to 1 | 4 Wire G2 + 2 cores + 2 moving parts + 4 fasteners to 2 |
+| 16 | Roof Tiles G1 | 1 lumber to 1 | 4 lumber to 16 |
+| 17 | Tyre, steel belt | 1 rubber + 1 sulfur + 1 steel to 1 | 4 rubber + 1 sulfur + 1 steel to 4 |
+
+Large machines (engines, compressors, transformers, hydraulics, vehicles' parts) can stay at one an hour.
 
 **Built, 26 December 2026** (owner's quantities, an hour each):
 
 | Good | Batches |
 |---|---|
 | Fastener G1 | 2 iron to 15, or 2 steel to 24 |
-| Fastener G2 | 4 steel to 36, or 24 Fasteners G1 + 2 steel to 30 |
-| Frame G1 | 8 lumber + 12 fasteners to 2; 6 lumber + 2 iron + 12 fasteners to 4; 8 lumber + 2 steel + 12 fasteners to 6; 12 lumber + 4 leather to 2 |
+| Fastener G2 | 4 steel to 36; 2 Durable Alloy G1 to 36; or 24 Fasteners G1 + 2 steel to 30 |
+| Frame G1 | 8 lumber + 12 fasteners to 2; 6 lumber + 2 iron + 12 fasteners to 4; 8 lumber + 2 steel + 12 fasteners to 6; 8 lumber + 4 Metal Scrap + 12 fasteners to 3; 12 lumber + 4 leather to 2 |
+| Frame G2 | 6 steel + 12 Fasteners G2 to 4; 4 steel + 2 Durable Alloy G1 + 12 Fasteners G2 to 6; 6 Frames G1 + 2 steel + 12 Fasteners G2 to 4 |
 
-Still open: a fifth Frame G1 with another hard material, and Frame G2. Lead bends too easily for a frame; proposed instead: 8 lumber + 4 Waste Metal + 12 fasteners to 3, which any camp can make. Proposed for Frame G2: 6 steel + 12 Fasteners G2 to 4, or 4 steel + 2 Durable Alloy + 12 Fasteners G2 to 6. Iron G1 is now enough for Fasteners and Frames.
+Iron G1 is now enough for Fasteners and Frames.
 
 With every batch in the first table, one of each early building takes 111 h on its busiest module instead of 1,730 h.
 
