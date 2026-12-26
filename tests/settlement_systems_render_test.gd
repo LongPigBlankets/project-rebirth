@@ -14,7 +14,7 @@ func run() -> void:
 	w.research.cheat_unlock_all=true
 	var b:=w.place_building("workshop",Vector2i(54,42),0)
 	w.place_building("tent",Vector2i(54,49),0); w.place_building("campfire",Vector2i(48,54),0)
-	w.settlers[1].skill_practice.cooking={"solo":120.0,"mentor":30.0}
+	w.settlers[1].skill_practice.cooking={"solo":40.0,"mentor":10.0}
 	app.simulation.publish(); app._sync_snapshot(); app.view.refresh_buildings()
 	app._select("building",b.id)
 	expect(app.building_panel.visible and not app.founders_panel.visible,"Building has an independent inspector")

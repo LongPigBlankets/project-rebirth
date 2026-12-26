@@ -5,7 +5,7 @@ extends RefCounted
 const Inventory=preload("res://scripts/graded_inventory.gd")
 const Skills=preload("res://scripts/skill_progression.gd")
 enum Store { GLOBAL, WATER, MOLTEN, INSPECT, STEAM, HOT, EXTERNAL }
-enum Worker { ASSIGNED=1, PRESENT=2, SERVICE=4, EATING=8, COMBAT=16, ADA=32, METALLURGY=64, EXPERIENCED=128 }
+enum Worker { ASSIGNED=1, PRESENT=2, SERVICE=4, EATING=8, COMBAT=16, ADA=32, METALLURGY=64 }
 var _ids:Dictionary={}
 var _tokens:Array=[]
 var _layout:Array=[]
@@ -71,7 +71,7 @@ var _catalogue_generation:=0
 
 func _plan(w,b:BuildingData) -> Plan:
 	var plan:=Plan.new()
-	if w.support.handles(b.kind) or w.Industry.is_module(b) or b.kind=="digsite":
+	if b.current_recipe.begins_with("order_") or w.support.handles(b.kind) or w.Industry.is_module(b) or b.kind=="digsite":
 		plan.special=true
 		return plan
 	if preload("res://scripts/module_routes.gd").prototype(b.kind):
@@ -112,7 +112,7 @@ func visit_all(w:WorldState,ordered:Array) -> void:
 	finish(w)
 
 func visit(w:WorldState,b:BuildingData) -> void:
-	if b.under_construction:
+	if b.under_construction or b.stats.has("robot_grade"):
 		w._production_tick(b)
 		return
 	if not _plans.has(b.kind): _plans[b.kind]={}
@@ -272,10 +272,10 @@ func _worker_inputs(w,b:BuildingData,r:Dictionary,spec:Dictionary,crew:Array) ->
 		if facts&Worker.ASSIGNED and not (facts&(Worker.SERVICE|Worker.EATING|Worker.COMBAT)) and w.at_building(s,b):
 			facts|=Worker.PRESENT
 			if spec.metallurgy and DataSchema.number(s.skills.get("metallurgy"))>=1: facts|=Worker.METALLURGY
-			if not r.knowledge_domain.is_empty() and Skills.level(s,r.knowledge_domain)>=1: facts|=Worker.EXPERIENCED
 		row.append(facts)
 		row.append(s.tool_grade if s.basic_tool else 0)
-		row.append(s.working_speed)
+		# Pass the full rank-adjusted speed. Leave the legacy binary boost bit clear.
+		row.append(Skills.speed(s,r.knowledge_domain))
 		for domain in spec.domains: row.append(Skills.level(s,domain))
 	return row
 

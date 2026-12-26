@@ -54,6 +54,7 @@ class Pose:
 	var _fields:Dictionary
 	var _needs:Dictionary
 	var _gear:Dictionary
+	var _skills:Dictionary
 	var _capacity:int
 
 	# A dynamic _get returning null signals an unknown property in Godot.
@@ -75,6 +76,7 @@ class Pose:
 			&"pushing": return _motion[5]
 			&"fear": return _motion[6]
 			&"combat": return _gear
+			&"skills": return _skills
 		return _fields.get(name) if _fields.has(name) else _needs.get(name)
 
 	func _set(_name:StringName,_value:Variant) -> bool: return true
@@ -253,7 +255,7 @@ static func sample(s:SettlerData,old:Array,tick:TimerFrame=null,slot:int=0,chang
 	if same and (same_rare or rare[3]==old[Row.RARE][3]): capacity=old[Row.CAPACITY]
 	elif s.carried_amount>0: capacity=s.cargo_capacity()
 	var pose:Pose
-	if same and same_needs and same_motion and capacity==old[Row.CAPACITY] and (same_rare or rare[0]==old[Row.RARE][0]):
+	if same and same_needs and same_motion and capacity==old[Row.CAPACITY] and (same_rare or (rare[0]==old[Row.RARE][0] and rare[4]==old[Row.RARE][4])):
 		pose=old[Row.POSE]
 	# Only store a native offset if all projected values still agree.
 	# Commands, a teleport or arrival can override output before publication.
@@ -313,6 +315,7 @@ static func render(row:Array) -> Pose:
 		pose._needs=row[Row.NEEDS]
 		if row[Row.GEAR]==null: row[Row.GEAR]=_gear(row[Row.RARE][0])
 		pose._gear=row[Row.GEAR]
+		pose._skills=row[Row.RARE][4]
 		pose._capacity=row[Row.CAPACITY]
 		row[Row.POSE]=pose
 	return row[Row.POSE]

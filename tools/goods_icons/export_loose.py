@@ -33,13 +33,17 @@ ELECTRICAL = {'chips': .145, 'printed_circuit_board': .265, 'electrical_componen
               'transformer': 1.65}
 # Oversize salvage, keyed separately from the compact handheld exports.
 MACHINERY = {'compressor': 1.162, 'engine': 1.12, 'hydraulic_equipment': 1.20}
-TEXTILES = {'fabric': 1.04, 'thread': .54, 'wool': .245}
+TEXTILES = {'carbon_fibre': 1.04, 'fabric': 1.04, 'thread': .54, 'wool': .245}
 STAPLES = {'flour': .47, 'grains': .44, 'rice': .44, 'sugar': .47}
 CONSTRUCTION = {'wood': .49, 'insulation': .80, 'window_glazing': 1.04, 'copper_plates': .39,
-                'window_frame': 1.20, 'window_rack': 1.36, 'sawn_lumber': 1.90, 'lumber_plank': 1.90,
+                'window': 1.20, 'window_frame': 1.20, 'window_rack': 1.36, 'sawn_lumber': 1.90, 'lumber_plank': 1.90,
                 'concrete_block': .39, 'masonry_pallet': .84, 'roof_tiles': .39, 'roof_shingles': .39, 'roof_slate': .39,
                 'cement': .47, 'rebar': .47, 'rebar_pickup': 1.90, 'rebar_lorry': 9.50}
-WORLD_SIZES = {'personal_electronics': .29, 'home_appliances': 1.29, 'furniture': 1.69,
+WORLD_SIZES = {'sludge': .565, 'toxic_sludge': .565, 'wastewater': .565,'mining_equipment': 1.60, 'tinned_goods': .245, 'red_mud': .565,
+               'books': .30, 'packaging': .47, 'dry_carbs': .32,
+               'paper': .35, 'cardboard': .465,
+               'ceramics': .395, 'welding_equipment': .47, 'integrated_electronics': .24, 'paint': .32,
+               'tyre': .62, 'personal_electronics': .29, 'home_appliances': 1.29, 'furniture': 1.69,
                'wood_ash': .42, 'silicon_wafer': .30, 'wagon': 12.0,
                'hot_cast_steel': 1.05, 'semiconductor_gases': 0.878,
                'molten_hematite': 0.809, 'molten_steel': 0.809,
@@ -319,7 +323,8 @@ def export(good,objects):
         groups = {}
         for obj in objects:
             groups.setdefault(obj['cargo_piece'], []).append(obj)
-        parts = {key: join_piece(group, 3000//len(groups)) for key,group in groups.items()}
+        budgets = {'Frame':5100, 'Wheel':3100, 'LegL':320, 'LegR':320} if good=='wheelbarrow' else {}
+        parts = {key: join_piece(group, budgets.get(key,3000//len(groups))) for key,group in groups.items()}
     elif good == 'bottles':
         # Keep a pivot at each base so the game can lay the bottle down independently.
         tub = [o for o in objects if o.name.startswith('Tub ')]
@@ -327,8 +332,8 @@ def export(good,objects):
         parts = {'Bottle': join_piece(bottle), 'Tub': join_piece(tub)}
     else:
         # Parked vehicles appear once per pile. Retain their wheels, grilles and railings.
-        budget = {'personal_electronics':4800, 'home_appliances':4200, 'furniture':5200,
-                  'silicon_wafer':4600, 'construction_equipment':8500, 'wagon':12000, 'car':9000, 'locomotive':14000, 'wool':1250, 'legumes':14000, 'oilseed':14000, 'grains':14000, 'rice':14000, 'rebar_lorry':7200, 'rebar_pickup':4200}.get(good,3000)
+        budget = {'mining_equipment':5400, 'personal_electronics':4800, 'home_appliances':4200, 'furniture':5200,
+                  'silicon_wafer':4600, 'construction_equipment':8500, 'wagon':12000, 'flying_vehicles':9800, 'ship':18000, 'car':9000, 'locomotive':14000, 'wool':1250, 'legumes':14000, 'oilseed':14000, 'grains':14000, 'rice':14000, 'rebar_lorry':7200, 'rebar_pickup':4200}.get(good,3000)
         parts = {good: join_piece(objects, budget)}
     bounds = [(Vector(obj.bound_box[0]),Vector(obj.bound_box[6])) for obj in parts.values()]
     lo = Vector(min(a[i] for a,b in bounds) for i in range(3))
@@ -337,7 +342,11 @@ def export(good,objects):
     centre.z = lo.z
     dims = hi-lo
     factor = min(0.515/dims.x,0.48/dims.y,0.46/dims.z)
-    if good in WORLD_SIZES:
+    if good == 'wheelbarrow':
+        # The playable model is built in metres relative to the tray centre.
+        centre = Vector((0,0,0))
+        factor = 1.
+    elif good in WORLD_SIZES:
         factor = WORLD_SIZES[good]/max(dims.x,dims.y)
     elif good == 'bottles':
         factor *= 0.7
@@ -352,6 +361,10 @@ def export(good,objects):
     for (name,obj),(lower,upper) in zip(parts.items(),bounds):
         pivot = (lower+upper)/2
         pivot.z = lower.z
+        if good == 'wheelbarrow':
+            # Keep moving pieces local to the axle and the support bolts.
+            pivot = Vector({'Frame':(0,0,0), 'Wheel':(0,-.51,.26),
+                            'LegL':(-.28,.254,.568), 'LegR':(.28,.254,.568)}[name])
         for v in obj.data.vertices:
             v.co = (v.co-pivot)*factor
             if good == 'leather':

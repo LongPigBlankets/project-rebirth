@@ -1,10 +1,12 @@
 {
   "revision": "hides_v2",
-  "objects": 42,
+  "objects": 59,
   "structural_hosts": [
-    "hide"
+    "draped hide",
+    "draped hide.001",
+    "draped hide.002"
   ],
-  "topology": "Raw hides with uneven natural edges",
+  "topology": "Stack of three raw hides with curled edges, soft folds and pale markings",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -28,6 +30,8 @@
       {
         "name": "shadowed_faces",
         "labels": [
+          1,
+          2,
           3
         ],
         "thresholds": [
@@ -52,27 +56,39 @@
   "standard": "rebirth_goods_v11",
   "view": "hides",
   "camera_degrees": [
-    53.0000003364945,
+    37.999999919081475,
     0.0,
-    -18.000000500895634
+    28.99999966863366
   ],
   "validation": [
-    "bbox world 1.09 x 1.34 x 0.31"
+    "bbox world 1.51 x 1.61 x 0.43"
   ],
   "mesh_checks": {
-    "hide": {
-      "vertices": 30,
-      "faces": 17,
+    "draped hide": {
+      "vertices": 14112,
+      "faces": 13862,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "draped hide.001": {
+      "vertices": 14112,
+      "faces": 13862,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "draped hide.002": {
+      "vertices": 14112,
+      "faces": 13862,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.564,
+    "span": 1.881,
     "target": [
-      -0.045,
-      0.071,
-      0.166
+      -0.082,
+      0.104,
+      0.201
     ]
   }
 }

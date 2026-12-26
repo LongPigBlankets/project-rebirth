@@ -66,7 +66,7 @@ static func report(world) -> Dictionary:
 	for token in world.stock: add_quantity(result,world.Inventory.good(token),DataSchema.number(world.stock[token]),"Storage / supplies",world.Inventory.grade(token))
 	for pile in world.ground_goods: add_quantity(result,str(pile.good),DataSchema.number(pile.quantity),"Loose on ground",int(pile.get("grade",1)))
 	for s in world.settlers:
-		if not s.meal_good.is_empty(): add_quantity(result,s.meal_good,1,"Reserved meals")
+		if not s.meal_good.is_empty(): add_quantity(result,world.Inventory.good(s.meal_good),1,"Reserved meals",world.Inventory.grade(s.meal_good))
 		add_quantity(result,s.carried_good,s.carried_amount,"Carried",s.carried_grade)
 		if s.basic_tool: add_quantity(result,"tool",1,"Equipped",s.tool_grade)
 		if not s.bottle.is_empty(): add_quantity(result,s.bottle,1,"Equipped")

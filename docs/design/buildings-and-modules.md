@@ -124,6 +124,8 @@ Two kinds of slot, and mixing them is the point:
 *Permanent magnets appear at both ends of the generator ladder, which is historically correct: early magnetos used weak steel magnets and were terrible, dynamos beat them by self-exciting, and neodymium brought them back a century later. **Magnetless** as the final rung is the settlement that cannot get dysprosium and builds wound-rotor machines instead.*
 
 ### Forming & manufacturing
+
+All eight G4 lines require one Industrial Robot each. Reserve construction equipment for every module build. See [equipment requirements](goods-recipes-catalogue.md#construction-equipment) and [robot output and Compute](goods-recipes-catalogue.md#robots).
 | Module | Ladder |
 |---|---|
 | **Press / Forming** | Hand hammer → Drop hammer → Hydraulic press → Isostatic press |

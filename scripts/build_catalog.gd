@@ -130,6 +130,10 @@ func populate(ui) -> void:
 			var place:=compact_button(definition.name)
 			place.name=kind
 			place.tooltip_text="%s\n%d × %d tiles · %d workers · %.0f h to build"%[definition.name,definition.size.x,definition.size.y,definition.workers,preload("res://scripts/construction.gd").duration(kind)/3600.0]
+			var equipment:=preload("res://scripts/construction.gd").installation_text(kind)
+			if not equipment.is_empty(): place.tooltip_text+="\n"+equipment
+			var warning:String=preload("res://scripts/data/catalog.gd").document("production_warnings").get("site/"+kind,"")
+			if not warning.is_empty(): place.tooltip_text+="\n"+warning
 			place.goods_lines=[["Cost",preload("res://scripts/construction.gd").cost(kind)]]
 			place.pressed.connect(ui._begin_build.bind(kind))
 			content.add_child(place)

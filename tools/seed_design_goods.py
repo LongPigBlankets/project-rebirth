@@ -56,7 +56,7 @@ GOODS = [
     ('tantalum', 'Tantalum', 'solid', 'metal', None), ('platinum_group_metals', 'Platinum Group Metals', 'solid', 'metal', None), ('sodium_metal', 'Sodium Metal', 'hazard', 'metal', None),
     ('alloy_scrap', 'Alloy Scrap', 'bulk', 'metal', None),
     # 3 Chemicals
-    ('acid', 'Acid', 'liquid', 'chemical', G('Weak', 'Sulfuric', 'Strong mineral', 'Hydrofluoric')),
+    ('acid', 'Acid', 'liquid', 'chemical', G('Weak acid · acetic', 'Sulfuric', 'Strong mineral', 'Hydrofluoric')),
     ('alkali', 'Alkali', 'solid', 'chemical', G('Wood-ash lye and lime', 'Soda ash', 'Caustic soda', 'Anhydrous / high purity')),
     ('chlorine', 'Chlorine', 'gas', 'chemical', None), ('fluorine', 'Fluorine', 'gas', 'chemical', None), ('oxygen', 'Oxygen', 'gas', 'chemical', None), ('nitrogen', 'Nitrogen', 'gas', 'chemical', None),
     ('air_gas', 'Air Gas', 'gas', 'chemical', G('Compressed air', 'Argon', 'Neon, krypton, xenon', 'Helium')),
@@ -156,7 +156,7 @@ GOODS = [
     ('starch_roots', 'Starch Roots', 'bulk', 'crop', G('G1', 'G2', 'G3')), ('vegetables', 'Vegetables', 'solid', 'crop', G('G1', 'G2', 'G3')),
     ('fruit', 'Fruit', 'solid', 'crop', G('Wild / orchard', 'Cultivated', 'Intensive')), ('sugar_beets', 'Sugar Beets', 'bulk', 'crop', None), ('sugarcane', 'Sugarcane', 'bulk', 'crop', None),
     ('hops', 'Hops', 'solid', 'crop', None), ('grasses', 'Grasses', 'bulk', 'crop', G('Wild pasture', 'Sown ley', 'Silage')), ('legumes', 'Legumes', 'bulk', 'crop', G('G1', 'G2', 'G3')),
-    ('oilseed', 'Oilseed', 'bulk', 'crop', G('G1', 'G2', 'G3')), ('tea_and_coffee', 'Tea & Coffee', 'solid', 'crop', G('G1', 'G2', 'G3')),
+    ('oilseed', 'Oil Crops', 'bulk', 'crop', None), ('tea_and_coffee', 'Tea & Coffee', 'solid', 'crop', G('G1', 'G2', 'G3')),
     ('animal_feed', 'Animal Feed', 'bulk', 'livestock', G('Grass and waste', 'Compounded', 'Formulated')), ('meat', 'Meat', 'solid', 'livestock', G('G1', 'G2', 'G3')),
     ('eggs', 'Eggs', 'fragile', 'livestock', None), ('milk', 'Milk', 'liquid', 'livestock', None),
     ('cheese', 'Cheese', 'solid', 'livestock', None), ('butter', 'Butter', 'solid', 'livestock', None),
@@ -176,12 +176,11 @@ GOODS = [
     ('yeast', 'Yeast / Ferments', 'solid', 'fermentation', G('Wild', 'Cultured', 'Selected strains')), ('beer', 'Beer', 'liquid', 'fermentation', G('G1', 'G2', 'G3')), ('wine', 'Wine', 'liquid', 'fermentation', G('G1', 'Aged', 'Fine')),
     ('agricultural_waste', 'Agricultural Waste', 'bulk', 'residue', None), ('forestry_waste', 'Forestry Waste', 'bulk', 'residue', None), ('lignin', 'Lignin', 'bulk', 'residue', None),
     # 15 Textiles and clothing
-    ('fibre_crops', 'Fibre Crops', 'bulk', 'textile', G('G1', 'G2', 'G3')), ('wool', 'Wool', 'solid', 'textile', G('Coarse', 'Fine', 'Selected fleece')),
+    ('fibre_crops', 'Fibre Crops', 'bulk', 'textile', None), ('wool', 'Wool', 'solid', 'textile', None),
     ('silk', 'Silk', 'solid', 'textile', G('Wild / tussah', 'Cultivated', 'Fine reeled')), ('thread', 'Thread', 'solid', 'textile', None),
     ('leather_goods', 'Leather Goods', 'item', 'textile', G('Belts, straps, harness, footwear', 'Bags, boots, gloves, upholstery', 'Fine goods')),
     ('clothing', 'Clothing', 'item', 'textile', G('Rough', 'Serviceable', 'Good')),
     ('cold_weather_clothing', 'Cold Weather Clothing', 'item', 'textile', G('Layered wool', 'Lined and windproof', 'Insulated technical')),
-    ('luxury_clothing', 'Luxury Clothing', 'item', 'textile', G('Fine wool', 'Silk', 'Tailored')),
     ('industrial_protective_equipment', 'Industrial Protective Equipment', 'item', 'textile', G('Leather apron, gloves, goggles', 'Overalls, hard hat, boots, respirator', 'Flame-resistant, chemical suit, welding gear', 'Clean-room and full protective')),
     # 16 Medicine
     ('iodine', 'Iodine', 'solid', 'medical', None), ('antibacterials', 'Antibacterials', 'item', 'medical', G('Ethanol, vinegar, honey, boiled dressings', 'Iodine tincture, carbolic, hypochlorite', 'Modern antiseptics')),
@@ -201,7 +200,7 @@ GOODS = [
     ('large_munitions', 'Large Munitions', 'hazard', 'defence', G('Cannonball, mortar bomb, blasting charge', 'Artillery shell', 'Rocket', 'Precision guided')),
     ('military_vehicles', 'Military Vehicles', 'vehicle', 'defence', G('Technical', 'Armoured car', 'Tank', 'Modern AFV')), ('flying_vehicles', 'Flying Vehicles', 'vehicle', 'defence', G('Balloon and airship', 'Propeller aircraft', 'Jet')),
     ('drones', 'Drones', 'fragile', 'defence', G('Salvaged', 'Reconnaissance', 'Armed and autonomous')), ('optics', 'Optics', 'fragile', 'defence', G('Ground glass', 'Coated optics', 'Precision', 'Lithographic')),
-    ('communications_equipment', 'Communications Equipment', 'fragile', 'defence', G('Salvaged', 'Valve radio', 'Solid-state radio', 'Encrypted and networked')),
+    ('communications_equipment', 'Communications Equipment', 'fragile', 'defence', G('Field radio', 'Field computer', 'Rugged laptop', 'Long-distance terminal')),
     ('rations', 'Rations', 'item', 'defence', G('Basic', 'Comprehensive', 'Flexible / Surplus')), ('field_supplies', 'Field Supplies', 'item', 'defence', G('Basic', 'Comprehensive', 'Flexible / Surplus')),
 ]
 # Goods already in the game that the catalogue also describes: only the missing grade rows are added.
@@ -242,6 +241,10 @@ def main():
         gameplay = [tag for tag in current.get('tags', []) if tag in ('food', 'raw_food', 'haulable')]
         row = {'id': good_id, 'name': name, 'category': category, 'unit': unit, 'display_unit': display,
                'transport_class': transport, 'tags': list(dict.fromkeys(tags + ['catalogue', section] + gameplay))}
+        if good_id == 'phosgene':
+            row['tags'] = ['haulable', 'catalogue', section]
+            row['hazard'] = {'toxic': True}
+            row['allowed_transport'] = ['pickup', 'lorry', 'pipe']
         if 'weight' in current:
             row['weight'] = current['weight']
         new_goods.append(row)

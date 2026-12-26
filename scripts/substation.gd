@@ -24,7 +24,7 @@ const SALVAGE:=preload("res://scripts/neighbourhood.gd").SALVAGE.lorry
 const Factory=preload("res://scripts/factory_salvage.gd")
 
 static func fresh() -> Dictionary:
-	return {"x":HOME_X,"large":true,"delivered":{},"seconds":0.0,"repair_started":false,"modifiers":{},
+	return {"lieutenant":-1,"x":HOME_X,"large":true,"delivered":{},"seconds":0.0,"repair_started":false,"modifiers":{},
 		"lorry":{"stock":{"vehicle":SALVAGE.duplicate()},"surveyed":[]}}
 
 static func region_label(id:int) -> String:
@@ -35,6 +35,24 @@ static func claim_label(id:int=REGION_ID) -> String:
 
 static func claimed(st:Dictionary,id:int=REGION_ID) -> bool:
 	return id==0 or st.modifiers.has(claim_label(id))
+
+static func appoint(world,id:int) -> Dictionary:
+	var st:Dictionary=world.frontier.station
+	if not claimed(st): return result(false,"Claim the Southwest first.")
+	if id==-1:
+		st.lieutenant=-1
+		return result(true,"Lieutenant relieved.")
+	var candidate=world.get_settler(id)
+	if candidate==null or Skills.command_rate(candidate)<=1:
+		return result(false,"Choose a living settler with Leadership L1 or higher.")
+	st.lieutenant=id
+	return result(true,"%s appointed lieutenant of the Southwest."%candidate.display_name)
+
+static func regional_rate(world,tile:Vector2i) -> float:
+	if not REGION.has_point(tile): return 1.0
+	var st:Dictionary=world.frontier.station
+	if st.lieutenant<0 or not claimed(st): return 1.0
+	return Skills.command_rate(world.get_settler(st.lieutenant))
 
 static func held_count(st:Dictionary) -> int:
 	var held:=0
@@ -123,7 +141,9 @@ static func restore(data:Variant) -> Dictionary:
 		st.repair_started=saved.get("repair_started",DataSchema.number(saved.get("seconds"))>0)==true
 		if ready(st) and st.repair_started:
 			st.seconds=clampf(DataSchema.number(saved.get("seconds")),0,DURATION)
-			if st.seconds>=DURATION: st.modifiers[claim_label()]={}
+			if st.seconds>=DURATION:
+				st.modifiers[claim_label()]={}
+				st.lieutenant=int(DataSchema.number(saved.get("lieutenant"),-1))
 	return st
 
 ## Prefer the plot facing the approach road. Move idle trees to the belt

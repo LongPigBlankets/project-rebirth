@@ -81,6 +81,32 @@ func can_hit(world,a,b) -> bool:
 		for building in world.buildings:
 			if building.kind not in Definitions.TRAPS and world.usable_building(building) and Rect2i(building.tile,building.footprint()).has_point(Definitions.world_tile(p)): return false
 	return true
+const Skills=preload("res://scripts/skill_progression.gd")
+const TALK_RANGE:=25.0
+
+static func can_talk(person,enemy) -> bool:
+	if enemy==null or not enemy.combat.seen or enemy.combat.hp<=0: return false
+	if not Skills.can_negotiate(person,int(enemy.combat.bandit_rank)): return false
+	return person.inside_building<0 and not person.combat.in_latrine and person.position.distance_to(enemy.position)<=TALK_RANGE
+
+func negotiate(world,person,id:int) -> Dictionary:
+	var enemy:=get_enemy(id)
+	if not can_talk(person,enemy):
+		return {"ok":false,"id":-1,"message":"A spotted bandit and a qualified negotiator within 25 m are required."}
+	# Withdraw without a kill or a combat reward. Cancel only this pursuit.
+	var count:=preload("res://scripts/field_expeditions.gd").resolved(world,person,enemy.position)
+	enemies.erase(enemy)
+	for s in world.settlers:
+		if s.combat.target!=id: continue
+		s.changed_data()
+		s.combat.target=-1
+		if s.job=="Guard":
+			s.clear_path()
+			world.assign(s,"Idle")
+	_fighting=true
+	plan(world)
+	return {"ok":true,"id":id,"message":"%s persuaded the bandit to leave · %d participants"%[person.display_name,count]}
+
 func order_attack(world,s,id: int) -> bool:
 	var enemy:=get_enemy(id)
 	if enemy==null or not enemy.combat.seen or s.cart_id>=0: return false
@@ -227,6 +253,7 @@ func remove_dead(world) -> void:
 			var cart: Dictionary=world.Carts.get_cart(world,s.cart_id)
 			if not cart.is_empty(): world.Carts.release(world,cart)
 		DebugLog.write("WARN","settler_died",{"settler":s.id,"name":s.display_name},world.elapsed)
+		if world.frontier.station.lieutenant==s.id: world.frontier.station.lieutenant=-1
 		world.settlers.erase(s)
 	for s in enemies.duplicate():
 		if s.combat.hp<=0:
@@ -251,7 +278,8 @@ func spawn_enemies(world,count: int) -> bool:
 	if places.size()!=count: return false
 	for tile in places:
 		var s:=SettlerData.new(); s.id=world.next_id; world.next_id+=1
-		s.display_name="Attacker %d"%s.id; s.position=Definitions.tile_center(tile); s.job="Attack"
+		s.combat.bandit_rank=clampi(ceili(count/3.0),1,3)
+		s.display_name="Bandit %d"%s.id; s.position=Definitions.tile_center(tile); s.job="Attack"
 		enemies.append(s)
 	discover(world)
 	return true
@@ -276,8 +304,10 @@ func watch_tick(world,delta: float) -> void:
 	var places:=perimeter_positions(world,count)
 	if places.size()!=count: return
 	refuge_seconds-=259200; refugee_waves+=1
-	for tile in places:
+	for index in places.size():
+		var tile:=places[index]
 		var s:=SettlerData.new(); s.id=world.next_id; world.next_id+=1
+		s.skills=preload("res://scripts/skill_domains.gd").recruit(refugee_waves,index)
 		s.display_name="Refugee %d"%s.id; s.position=Definitions.tile_center(tile); s.home_cell=world.depot
 		s.needs_day=world.day_index(); s.last_eaten_day=world.day_index()
 		world.settlers.append(s); world.command_move(s,world.depot,false)

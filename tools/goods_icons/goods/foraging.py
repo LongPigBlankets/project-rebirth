@@ -3,20 +3,106 @@ from math import tau, sin, cos, pi
 
 
 def build_berries():
-    e=MarketGoods('berries',28)
-    for j in range(8):
-        a=j*tau/5
-        r=.388 if j<5 else .196
-        x,y=r*cos(a),r*sin(a)
-        z=.21 if j<5 else .481
-        e.oval((x,y,z),(.221,.214,.208),'scarlet' if j%3 else 'navy',j+1)
-        e.oval((x-.058,y-.154,z+.116),(.038,.024,.033),'paper',j+1)
-        for k in range(5):
-            a=tau*k/5
-            e.oval((x+.038*cos(a),y+.038*sin(a),z+.199),(.023,.023,.011),'umber' if j%3 else 'rolled',j+1)
-        e.pin('calyx',(x,y,z+.207),.046,.008,'char',j+1,n=5)
-    for s in (-1,1): leaf_blade(e,(.046,.126,.571),(.572*s,.248,.833),.137,s*.12,'leaf',10)
-    return e.done('Red and blue wild berries with leafy sprig',[1,4,5,6])
+    e=MarketGoods('berries',0)
+    supply_paint(e,'berry red','890822','db0c0c','f32411')
+    supply_paint(e,'pips','a83218','f4a829','ffe06a')
+    supply_paint(e,'sepal','2c4927','768c27','b6bb44')
+    supply_paint(e,'vein','788831','e6bb45','ffe88d')
+    supply_paint(e,'raspberry','4c0c2b','af0d30','d51237')
+    supply_paint(e,'rose','610629','c50b2e','ed2240')
+    supply_paint(e,'bloom','192849','35588e','6b8fc6')
+    supply_paint(e,'crown','10132c','121a37','1a2443')
+    supply_paint(e,'frost','405a89','8eabcf','c0d8e2')
+    supply_paint(e,'peach','ff956a')
+    supply_paint(e,'blush','fd8174')
+    supply_paint(e,'sky glint','bed2e2')
+    def gleam(centre,radii,paint,label,scale=1,start=1.56):
+        # Crescent of reflected sky, wrapped over the lit side of the skin.
+        loops=[]
+        for j in range(15):
+            t=j/14
+            a=start+.98*t
+            h=.01+.137*sin(pi*t)
+            row=[]
+            for u,depth in [(-h,1.023),(h,1.023),(h,.96),(-h,.96)]:
+                b=.799+u*scale
+                row.append(Vector(centre)+depth*Vector((radii[0]*cos(a)*sin(b),
+                    -radii[1]*cos(b),radii[2]*sin(a)*sin(b))))
+            loops.append(row)
+        e.loft('sky reflection',loops,paint,label)
+    # A tapered strawberry with a leaning tip and seeds following its skin.
+    def berry(t,a,offset=0):
+        radius=.328*sin(pi*t)**.57*(.60+.80*t)+offset
+        return (-.199-.129*t+radius*sin(a),-.071-.87*radius*cos(a),.035+.76*t)
+    fruit=e.loft('strawberry',[[berry(.001+.998*j/56,tau*i/64) for i in range(64)] for j in range(57)],'berry red',1)
+    e.hosts.append(fruit.name)
+    for f in fruit.data.polygons: f.use_smooth=True
+    for row,(height,n) in enumerate([(.125,2),(.235,3),(.37,4),(.514,5),(.66,5),(.776,4)]):
+        for j in range(n):
+            t=height+.018*sin(11*j+row)
+            a=(j-(n-1)/2)*.48+.14*cos(row*4)
+            if row==5 and j in (0,1): continue
+            seed=e.oval(berry(t,a,.005),(.015,.012,.027),'pips',1,name='achene')
+            centre=Vector(berry(t,a,.005))
+            axis=Vector(berry(t+.01,a))-Vector(berry(t-.01,a))
+            seed.data.transform(Matrix.Translation(centre) @ axis.to_track_quat('Z','Y').to_matrix().to_4x4() @ Matrix.Translation(-centre))
+    loops=[]
+    for i in range(20):
+        t=i/19
+        a=-1.235+.47*t
+        z=.61+.262*t
+        w=.003+.046*sin(t*pi)
+        loops.append([berry(z+u,a,d) for u,d in [(-w,.018),(w,.018),(w,-.025),(-w,-.025)]])
+    e.loft('strawberry glint',loops,'peach',1)
+    # Folded pointed leaves share a central crown. Keep the ribs broad at HUD scale.
+    origin=Vector((-.338,-.337,.751))
+    for i,(x,z,w,bend) in enumerate([(-.616,.807,.05,-.039),(-.64,.63,.046,.038),
+            (-.303,.536,.059,.019),(-.067,.675,.053,.043),(-.081,.861,.042,.045),(-.244,.994,.045,.035)]):
+        delta=Vector((x,-.405,z))-origin
+        side=Vector((-delta.z,0,delta.x)).normalized()
+        rings=[]
+        for j in range(19):
+            t=j/18
+            width=w*(.017+sin(pi*t)**.83)
+            c=origin+t*delta+side*bend*sin(pi*t)+Vector((0,-.056*sin(pi*t)-i*.002,0))
+            rings.append([c+side*u*width+Vector((0,dy*width,0)) for u,dy in
+                          [(-1,.39),(-.24,.08),(0,0),(1,.41),(0,.58)]])
+        leaf=e.loft('strawberry calyx',rings,'sepal',2)
+        leaf.data.materials.append(e.mat('vein'))
+        for f in leaf.data.polygons[2:]:
+            if (f.index-2)%5==1: f.material_index=1
+    # Offset successive rings to keep the individual raspberry lobes visible.
+    c=Vector((.238,.255,.768))
+    core=e.oval(c,(.297,.258,.306),'raspberry',3,name='raspberry core')
+    e.hosts.append(core.name)
+    for row,(radius,n,depth,size) in enumerate([(.252,10,.121,.109),(.267,10,-.025,.11),
+                                               (.218,8,-.176,.114),(.102,4,-.259,.108)]):
+        for j in range(n):
+            a=(j+.43*row)*tau/n
+            p=c+Vector((radius*cos(a),depth+.009*sin(j*3),radius*sin(a)*1.052))
+            r=size*(1+.07*sin(j*11+row))
+            tag=6+2*row+j%2
+            radii=(r,.945*r,1.08*r)
+            e.oval(p,radii,'rose' if (j+row)%4==2 else 'raspberry',tag,name='drupelet')
+            if row>0: gleam(p,radii,'blush',tag)
+    # The blueberry sits in front with a five-pointed calyx.
+    behind=set(e.k.col.objects)
+    blue=e.oval((0,0,0),(.309,.293,.297),'bloom',4,name='blueberry')
+    e.hosts.append(blue.name)
+    before=set(e.k.col.objects)
+    def star(r,z):
+        return [((r if j%2==0 else r*.51)*cos(tau*j/10+.03),
+                 (r if j%2==0 else r*.51)*sin(tau*j/10+.03),z-(.036 if j%2==0 else 0)) for j in range(10)]
+    e.loft('raised sepals',[star(.164,.247),star(.164,.301),star(.151,.308)],'frost',5)
+    e.loft('star hollow',[star(.14,.302),star(.144,.311)],'crown',5)
+    e.pin('centre',(0,0,.312),.044,.008,'bloom',5,n=32)
+    e.pin('scar',(0,0,.319),.023,.007,'crown',5,n=24)
+    e.layout(before,(0,0,0),.957,'X')
+    gleam((0,0,0),(.309,.293,.297),'sky glint',4,.81,2.17)
+    e.layout(behind,(.182,-.473,.316),0)
+    for ob in e.k.col.objects:
+        ob.data.transform(Matrix.Diagonal((1,1,1.095,1)))
+    return e.done('Strawberry, raspberry and blueberry with a star-shaped calyx',[1,3,4,*range(6,14)])
 
 
 def build_mushrooms():
@@ -119,27 +205,218 @@ def fish_pair(good,cooked):
     return e.finish('Two golden fish with lemon' if cooked else 'Pair of fresh silver fish with blue backs')
 
 
-def build_fish(): return fish_pair('fish',False)
+def build_fish():
+    e=MarketGoods('fish',0)
+    for name,tones in {
+        'trout back':'0d2734 205352 31675d','olive':'41452e 787133 9b9347',
+        'silver':'839398 c8c5a8 f9e6bf','belly':'718698 e9cfaa ffecc7',
+        'lateral stripe':'ab4136 ed7155 ff9871','ink':'112335',
+        'fin':'9a4527 e67729 fda340','ray':'603825 854227 b45021',
+        'iris':'aa5915 f5a228 ffc450','gleam':'fff3cd',
+    }.items():
+        supply_paint(e,name,*tones.split())
+    # The flank is swept along a bowed spine. Spots, jaw and gills use the
+    # same cross sections so that the markings follow the taper of the fish.
+    def spine(x):
+        return .15-.245*(x+.235)**2
+
+    stations=[(-.977,.01),(-.975,.034),(-.957,.064),(-.913,.104),(-.881,.128),(-.748,.193),(-.574,.235),
+              (-.347,.267),(-.127,.271),(.123,.245),(.322,.187),(.485,.096),(.587,.083)]
+    def flank(x,h,relief=0):
+        a,b=next((a,b) for a,b in zip(stations,stations[1:]) if a[0]<=x<=b[0])
+        r=a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])
+        jaw=max(0,(-.815-x)/.162)
+        return (x,-.61*r*math.sqrt(max(0,1-h*h))-relief,spine(x)+r*h+(.054-.033*h)*jaw)
+
+    rings=[]
+    for (x0,_),(x1,_) in zip(stations,stations[1:]):
+        for i in range(5):
+            x=x0+(x1-x0)*i/5
+            ring=[]
+            for j in range(64):
+                a=j*tau/64
+                _,y,z=flank(x,sin(a))
+                ring.append((x,y if cos(a)>=0 else -y,z))
+            rings.append(ring)
+    rings.append([(.587,-.05*cos(j*tau/64),spine(.587)+.083*sin(j*tau/64)) for j in range(64)])
+    body=e.loft('rainbow trout',rings,'belly',1)
+    e.hosts.append(body.name)
+    for tone in ['silver','lateral stripe','olive','trout back']:
+        body.data.materials.append(e.mat(tone))
+    for f in body.data.polygons[2:]:
+        h=sin(((f.index-2)%64+.5)*tau/64)
+        f.use_smooth=True
+        f.material_index=4 if h>.77 else 3 if h>.48 else 2 if -.075<h<.37 and f.center.x>-.83 else 1 if h>-.34 else 0
+
+    def fin(name,sections,depth,tone,tag):
+        # Sections run from the base to the curved trailing edge of the fin.
+        ob=e.loft(name,[[(x,y,z) for y,z in [(depth-.016,lo),(depth-.016,hi),
+                    (depth+.016,hi),(depth+.016,lo)]] for x,lo,hi in sections],tone,tag)
+        e.hosts.append(ob.name)
+
+    # Flex the tail and notch the centre of the trailing edge.
+    def fan(a,t):
+        x=.519+t*(.306+.11*abs(a)**1.42-.055*abs(a)**22)+.126*a*t
+        z=-.001+.074*a+t*(-.148+.148*a)+.064*sin(t*pi)
+        return Vector((x,0,z))
+    tail=e.loft('tail fan',[[fan(a,t)+Vector((0,y,0))
+             for y,ids in [(-.016,range(41)),(.016,range(40,-1,-1))]
+             for a in ((i-20)/20 for i in ids)] for t in [i/12 for i in range(13)]],'fin',2)
+    e.hosts.append(tail.name)
+    for j in range(10):
+        a=(j-4.5)/5
+        e.pipe('caudal ray',[fan(a,t)+Vector((0,-.019,0)) for t in (0,.25,.5,.75,.98)],.005,'ray',2)
+        for t in (.3,.57,.84):
+            e.oval(fan(a,t)+Vector((0,-.021,0)),(.012,.005,.009),'ink',2)
+    fin('dorsal', [(-.196,.367,.388),(-.114,.331,.471),(-.053,.314,.514),(.035,.307,.565),
+          (.078,.288,.571),(.124,.279,.523),(.211,.263,.345),(.245,.256,.286)],.021,'olive',3)
+    for j in range(8):
+        x=-.137+.044*j
+        tip=(.017+.025*j,.539-.008*j-.0033*j*j)
+        base=(x,.355-.255*(x+.137))
+        e.rod((base[0],0,base[1]),(tip[0],0,tip[1]),.005,'trout back',3,8)
+        for t in (.54,.82):
+            e.oval((base[0]+t*(tip[0]-base[0]),-.018,base[1]+t*(tip[1]-base[1])),(.009,.005,.008),'ink',3)
+
+    for x,w,z in [(-.615,.167,-.086),(-.024,.178,-.101),(.34,.137,-.09)]:
+        fin('ventral',[(x,z-.014,z+.076),(x+.2*w,z-.087,z+.061),(x+.68*w,z-.154,z+.038),
+                      (x+.88*w,z-.16,z+.024),(x+w,z-.022,z+.017)],.017,'fin',4)
+        for j in range(3):
+            e.rod((x+.024+.025*j,-.004,z),(x+.71*w+.012*j,-.004,z-.126+.028*j),.005,'ray',4,8)
+    # Irregular rows of dark spots above and below the pink lateral line.
+    for row,(h,n) in enumerate([(.846,22),(.647,24),(.434,21),(.167,17),(-.102,16)]):
+        for i in range(n):
+            x=-.826+1.347*(i+.23*sin(11*i+row))/(n-1)
+            if x<-.603 and h<.69: continue
+            r=(.008+.005*(1+sin(13*i+row))*.5)*(1.15-.37*x)
+            e.oval(flank(x,h+.047*sin(i*3.81+row),.003),(r,.006,r*.91),'ink',1)
+    for x,start in [(-.625,.583),(-.722,.345)]:
+        e.pipe('operculum',[flank(x+.092*sin(pi*t),start-(start+.84)*t,.009)
+                            for t in (j/20 for j in range(21))],.008,'ink',1)
+    jaw=e.soft_loft('lower jaw',[[(x,.064*f*cos(tau*j/16),z+.061*f*sin(tau*j/16)) for j in range(16)]
+                for x,z,f in [(-.96,-.047,.08),(-.95,-.067,.39),(-.891,-.068,.67),(-.824,-.052,1),(-.743,.007,.53)]],'belly',1)
+    e.hosts.append(jaw.name)
+    e.pipe('upper lip',[flank(x,h,.01) for x,h in [(-.961,-.38),(-.936,-.35),(-.903,-.31),(-.855,-.26),(-.827,-.335),(-.815,-.449)]],.008,'ink',1)
+    e.pipe('jaw line',[(-.945,-.03,-.057),(-.91,-.058,-.048),(-.846,-.07,-.043),(-.796,-.106,-.004)],.007,'iris',1)
+    x,y,z=flank(-.776,.319)
+    for r,d,tone in [(.058,.024,'ink'),(.043,.035,'iris'),(.029,.041,'ink')]:
+        e.pin('eye',(x,y-d,z),r,.019,tone,1,'Y',48)
+    e.oval((x-.008,y-.057,z+.014),(.009,.005,.009),'gleam',1)
+    fin('pectoral',[(-.547,.024,.029),(-.463,-.054,.054),(-.346,-.081,.048),
+                     (-.257,-.054,.012),(-.221,-.032,-.023)],-.174,'fin',5)
+    for j in range(5):
+        e.rod((-.519,-.196,.022),(-.321+.009*j,-.196,-.049+.018*j),.004,'ray',5,8)
+    e.layout(set(),(0,0,0),.75,'Y')
+    return e.done('One rainbow trout with a pink lateral stripe, speckled back and forked tail',[1,2,3])
+
+
 def build_cooked_fish(): return fish_pair('cooked_fish',True)
 
 
-def game_leg(good,cooked):
-    e=MarketGoods(good,28)
+def build_cooked_meat():
+    e=MarketGoods('cooked_meat',79)
+    for name,tones in {
+        'porcelain':'ad7958 e7c799 ffeac6','cobalt':'14244b 213869 284884',
+        'crust':'340d11 641407 951d06',
+        'bone':'a75323 e5a559 ffdb9a','salt':'fff2c6','pepper':'271617','shade':'65403b b07956 c19369',
+        'glaze':'ffe196','sprig':'163626 47702d 90a73b','twig':'603024 bf7734 dca256'
+    }.items():
+        supply_paint(e,name,*tones.split())
+    # A continuous browning pattern follows the curved skin across the scores.
+    colors='340f13 6f1a0a 912407 bd3906 de5505 f77c09 ffaa29 ffd990'
+    steps=[(t,rb_lin(bytes.fromhex(c))) for t,c in zip((.38,.53,.65,.746,.824,.892,.941,1),colors.split())]
+    roast=pw_toon_rgb('caramelised skin',steps)
+    e.materials['roast']=roast
+    nodes,links=roast.node_tree.nodes,roast.node_tree.links
+    ramp=next(n for n in nodes if n.type=='VALTORGB')
+    shading=ramp.inputs['Fac'].links[0].from_socket
+    noise=nodes.new('ShaderNodeTexNoise')
+    noise.inputs['Scale'].default_value=7
+    noise.inputs['Detail'].default_value=5
+    noise.inputs['Roughness'].default_value=.67
+    mix=nodes.new('ShaderNodeMixRGB')
+    mix.inputs[0].default_value=.43
+    links.new(shading,mix.inputs[1])
+    links.new(noise.outputs['Fac'],mix.inputs[2])
+    links.new(mix.outputs[0],ramp.inputs['Fac'])
+    plate=e.spin((0,0),[(0,0),(.71,0),(.746,.017),(.91,.066),(.983,.109),
+          (1,.136),(.987,.15),(.951,.151),(.853,.112),(.731,.078),(0,.078)],'porcelain',1)
+    e.hosts.append(plate.name)
+    e.ring('blue glaze',(0,0,.15),(0,0,1),.937,.959,.008,'cobalt',1)
+    for x,y in [(-.278,.24),(.216,-.207)]:
+        prev=set(e.k.col.objects)
+        e.oval((0,0,0),(.557,.348,.012),'shade',1,name='contact shadow')
+        e.layout(prev,(x,y,.084),.55)
+    # Roast two tapered joints with the bones pointing to opposite corners.
     for j in range(2):
-        prior=set(e.k.col.objects)
-        e.rod((-.549,0,0),(.316,0,0),.067,'paper',j+1)
-        for y in [-.053,.053]:
-            e.oval((-.549,y,0),(.064,.065,.093),'milkwhite',j+1)
-        e.oval((.098,0,0),(.32,.313,.476),'husk' if cooked else 'scarlet',3+j,pi/2,-.381)
-        for k in range(4):
-            x=-.083+.107*k
-            e.pipe('score',[(x+.037*sin(u),-.318*cos(u),.329*sin(u)) for u in [.34,.65,.92,1.26,1.5,1.83]],.012,'umber' if cooked else 'pearl',3+j)
-        e.layout(prior,(.062*j,.134-.435*j,.391-.021*j),.661 if j else pi+.32)
-    if cooked: e.pin('plate',(0,0,.057),.766,.112,'paper',6,n=64)
-    return e.done('Roast joints on a plate' if cooked else 'Fresh bone-in game',[3,4])
-
-
-def build_cooked_meat(): return game_leg('cooked_meat',True)
+        prev=set(e.k.col.objects)
+        tag=2+2*j
+        def bone_ring(x,r):
+            return [(x,r*cos(tau*i/24),.017+r*.83*sin(tau*i/24)) for i in range(24)]
+        e.loft('shank',[bone_ring(x,r) for x,r in [(-.946,.074),(-.905,.123),
+               (-.824,.098),(-.714,.069),(-.534,.068),(-.437,.049)]],'bone',tag+1)
+        for side in (-1,1):
+            e.oval((-.911,side*.062,.031),(.097,.092,.099),'bone',tag+1)
+        cuts=[-.092,.164,.399]
+        def cut_x(x,a):
+            return x+.142*sin(a-.14)-.089
+        def surface(x,a,offset=0):
+            t=min(1,max(0,(x+.576)/1.307))
+            r=.133+.268*(.5-.5*cos(min(1,t/.646)*pi))
+            r*=math.sqrt(max(.001,1-((max(0,t-.682)/.318)**2)))
+            r*=1+.024*sin(6*a+7*x+j)+.014*cos(11*a-6*x)+.019*sin(26*x+2*a)
+            r+=.021*math.exp(-((x+.49)/.034)**2)
+            if .26<a<2.89:
+                for xc in cuts:
+                    r-=.029*math.exp(-((x-cut_x(xc,a))/.025)**2)*sin(a)**2
+            return (x,.029*sin(6*x+j)+(r+offset)*cos(a),(.82*r+offset)*sin(a)-.042*x)
+        sections=[-.59,-.586]+[-.576+1.307*i/134 for i in range(135)]
+        ob=e.loft('scored roast',[[surface(x,i*tau/64) for i in range(64)] for x in sections],'roast',tag+1)
+        e.hosts.append(ob.name)
+        for f in ob.data.polygons[2:]:
+            f.use_smooth=True
+        # Wrap tapered scores, caramelised edges and reflections onto the skin.
+        def stripe(name,fn,tone):
+            loops=[]
+            for k in range(33):
+                t=k/32
+                x,a,w=fn(t)
+                loops.append([surface(x+u*w,a,h) for u,h in
+                              [(-1,.007),(1,.007),(1,-.014),(-1,-.014)]])
+            e.loft(name,loops,tone,tag+1)
+        for i,xc in enumerate(cuts):
+            def score(t):
+                a=.893+1.579*t+.044*i
+                return cut_x(xc,a),a,.002+.026*sin(t*pi)**1.6
+            stripe('caramelised score',score,'crust')
+            def highlight(t):
+                x,a,w=score(.17+.58*t)
+                return x-w-.017,a,.001+.007*sin(pi*t)**2
+            stripe('score glint',highlight,'glaze')
+        for i,(x,a) in enumerate([(-.346,1.942),(.04,1.786),(.305,1.662),(.488,1.825)]):
+            stripe('roast shine',lambda t:(x+.033*sin(t*pi),a-.17+.36*t,.001+.015*sin(pi*t)*(1+.45*cos(27*t))),'glaze')
+        for k in range(39):
+            x=.087+.387*cos(17.3*k+j)
+            a=1.62+.874*sin(4.37*k+.9*j)
+            if any(abs(x-cut_x(xc,a))<.067 for xc in cuts): continue
+            r=.01+.008*sin(1.4*k)**2
+            e.oval(surface(x,a,.008),(r,r*.874,r*.9),'pepper' if k%4 else 'salt',tag+1)
+        pos=(-.161,.33,.403) if j==0 else (.081,-.205,.419)
+        e.layout(prev,pos,pi+.538 if j==0 else .572)
+    # A single small rosemary sprig follows the rim.
+    def stem(t):
+        return (.132+.574*t,-.693+.073*t+.328*t*t,.13+.021*t)
+    e.pipe('stem',[stem(i/16) for i in range(17)],.012,'twig',6)
+    for k in range(6):
+        base=Vector(stem(.116+.146*k))
+        for s in (-1,1):
+            a=.25+.121*k+.554*s
+            d=Vector((cos(a),sin(a),.048))
+            v=Vector((-sin(a),cos(a),0))
+            length=.247-.015*k
+            e.loft('rosemary',[[base+d*length*t+v*u*w+Vector((0,0,z+.024*sin(pi*t))) for u,z in
+                    [(-1,0),(0,.012),(1,0),(0,-.008)]] for t,w in [(0,.003),(.41,.024),(.78,.016),(1,.002)]],'sprig',6)
+    return e.done('Two glazed roast drumsticks on blue-rimmed stoneware with rosemary',[3,5])
 
 
 def build_cheese():
@@ -219,16 +496,97 @@ def build_cooked_mushrooms():
 
 
 def build_hides():
-    e=MarketGoods('hides',37,-18)
-    contour=[(-.466,.582),(-.166,.455),(.171,.459),(.491,.578),(.362,.303),(.423,.038),(.344,-.295),(.482,-.539),(.161,-.416),(0,-.539),(-.167,-.431),(-.501,-.573),(-.354,-.294),(-.437,.022),(-.326,.324)]
-    for j in range(3):
-        e.loft('hide',[[(x-.042*j,y+.085*j,.081*j+z+.029*sin(6*x+7*y)) for x,y in contour] for z in [0,.087]],['umber','pearl','husk'][j],j+1)
+    e=MarketGoods('hides',52,29)
+    for name,tones in {
+        'russet':'501b15 94351d bc4e28','sand':'9f5628 db904a ffc87b',
+        'chestnut':'4b1f12 9c4215 bf601d','fur':'bd7033 ffd694 ffe4b6',
+        'crease':'461e16 743113 9e461c','tuft':'cf7429 ffbd69 ffe8b6'
+    }.items():
+        supply_paint(e,name,*tones.split())
+    # Rounded hocks, flared shoulders and uneven scallops on the two flanks.
+    contour=[(-.597,.581),(-.532,.67),(-.422,.674),(-.327,.606),(-.223,.568),
+        (-.08,.56),(.043,.58),(.148,.553),(.302,.571),(.446,.677),(.533,.69),
+        (.606,.616),(.609,.548),(.485,.417),(.45,.294),(.502,.148),(.509,.043),
+        (.464,-.112),(.488,-.259),(.592,-.432),(.614,-.529),(.582,-.601),
+        (.504,-.635),(.366,-.555),(.244,-.505),(.102,-.526),(-.004,-.482),
+        (-.13,-.505),(-.226,-.601),(-.324,-.609),(-.38,-.526),(-.476,-.501),
+        (-.567,-.565),(-.639,-.522),(-.646,-.434),(-.537,-.302),(-.449,-.13),
+        (-.46,.002),(-.514,.163),(-.473,.312),(-.478,.435),(-.568,.51)]
+    def outline(t):
+        i=int(t)
+        u=t-i
+        a,b,c,d=[Vector(contour[k%len(contour)]) for k in range(i-1,i+3)]
+        return b+.5*u*(c-a+u*(2*a-5*b+4*c-d+u*(3*(b-c)+d-a)))
+
+    # All layers follow the same broad folds, with a little independent curl
+    # at the tips. The flatter freight version stays within its bed slot.
+    def relief(x,y):
+        fold=x+.074*sin(6*y+.9)
+        return (.041*cos(17*fold+.36)+.012*sin(17*y+5*x)
+                +.023*sin(8*x-9*y)+.048*math.exp(-((fold-.202)/.065)**2))
+    shift=.045 if e.small else .115
+    rise=.056 if e.small else .091
+    wave=.53 if e.small else 1.04
+    def point(x,y,layer,dh=0):
+        X=x-(.024 if e.small else .105)*layer
+        Y=y+shift*layer
+        z=rise*(layer+1)+wave*relief(X,Y)
+        z+=wave*(x*x+y*y)**2*.048*sin(10*y+7*x+layer)
+        return Vector((X,Y,z+dh))
+
+    n=len(contour)*(2 if e.small else 6)
+    for layer,tone in enumerate(['russet','sand','chestnut']):
+        edge=[]
+        a=(layer-1)*.041+.085
+        for i in range(n):
+            x,y=outline(i*len(contour)/n)
+            edge.append((x*cos(a)-y*sin(a),x*sin(a)+y*cos(a)))
+        steps=([.012,.46,.81] if e.small else [.012]+[j/29 for j in range(1,26)])
+        # Turn the cut edge back under to avoid a square-sided extrusion.
+        levels=[(r,-rise) for r in steps]+[(.973,-rise*.82),(1,-rise*.48),(.985,-rise*.21),(.926,0)]
+        fringe=len(levels)-3
+        levels.extend((r,0) for r in reversed(steps))
+        loops=[]
+        for row,(r,h) in enumerate(levels):
+            ring=[]
+            for i,(x,y) in enumerate(edge):
+                k=r
+                if row==fringe+2:
+                    k+=.029*sin(2.73*i+layer)+.016*cos(i*.13)
+                ring.append(point(x*k,y*k,layer,h))
+            loops.append(ring)
+        hide=e.loft('draped hide',loops,tone,layer+1)
+        e.hosts.append(hide.name)
+        hide.data.materials.append(e.mat('fur'))
+        for f in hide.data.polygons[2:]:
+            f.use_smooth=True
+            row=(f.index-2)//n
+            if row in (fringe,fringe+1): f.material_index=1
+
+    # Pale markings follow the spine, not a regular grid.
+    for j in range(12):
+        x=.066+.092*(-1)**j+.037*sin(7*j)
+        y=-.39+.078*j
+        p=point(x,y,2)
+        r=.023+.005*cos(4*j)
+        if j==6:r=.038
+        tuft=e.oval(p,(r,r*1.34,.015 if e.small else .012),'fur',3,name='fawn spot')
+        normal=(point(x+.01,y,2)-p).cross(point(x,y+.01,2)-p)
+        rotation=Vector((0,0,1)).rotation_difference(normal.normalized())
+        tuft.data.transform(Matrix.Translation(p+Vector((0,0,.004))) @
+                            rotation.to_matrix().to_4x4() @ Matrix.Translation(-p))
     if not e.small:
-        for j in range(3):
-            edge=[(x-.042*j,y+.085*j,.081*j+.08+.029*sin(6*x+7*y)) for x,y in contour]
-            e.pipe('cut edge',edge+edge[:1],.011,'pearl',1+j)
-        for k in range(36):
-            x=.274*sin(9*k)-.07
-            y=.16+.342*cos(7*k)
-            e.oval((x,y,.256+.022*sin(6*x+7*y)),(.016,.029,.009),'pearl',3)
-    return e.done('Raw hides with uneven natural edges',[3])
+        for x,y,tone in [(-.344,.255,'crease'),(-.276,.103,'tuft'),(-.336,-.231,'crease'),
+                         (.298,.316,'tuft'),(.321,.063,'crease'),(.344,-.293,'tuft'),
+                         (.215,-.358,'crease'),(-.37,.428,'tuft'),
+                         (-.16,.288,'crease'),(.271,.237,'tuft'),(-.247,-.318,'tuft')]:
+            for j in range(4):
+                loops=[]
+                for i in range(13):
+                    t=i/12
+                    w=.001+.008*sin(pi*t)
+                    u=x+.022*j+.021*sin(2.7*t+j*.3)
+                    v=y+(.114+.027*sin(7*j))*(t-.46)+.017*sin(j*3)
+                    loops.append([point(u+s*w,v,2,h) for s,h in [(-1,.008),(1,.008),(1,-.012),(-1,-.012)]])
+                e.loft('fur accent',loops,tone,3)
+    return e.done('Stack of three raw hides with curled edges, soft folds and pale markings',[1,2,3])

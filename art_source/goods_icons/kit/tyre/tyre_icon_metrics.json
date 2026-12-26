@@ -1,0 +1,79 @@
+{
+  "revision": "tyre_v2",
+  "objects": 54,
+  "structural_hosts": [
+    "carcass"
+  ],
+  "topology": "Hollow automobile tyre with reinforced bead and paired chevron tread",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0024,
+    "spacing_fraction": 0.013,
+    "strength": 0.24,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "tyre",
+  "camera_degrees": [
+    83.00000117132056,
+    0.0,
+    36.00000100179127
+  ],
+  "validation": [
+    "bbox world 2.00 x 1.00 x 2.00"
+  ],
+  "mesh_checks": {
+    "carcass": {
+      "vertices": 1680,
+      "faces": 1680,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.278,
+    "target": [
+      0.095,
+      -0.132,
+      1.03
+    ]
+  }
+}

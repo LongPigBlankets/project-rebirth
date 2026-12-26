@@ -21,6 +21,309 @@ def rock(rnd, points, depth=.83, height=.78):
     return kit.lump_shape(rnd, spec, 0)[0]
 
 
+def mixed_ore(rnd):
+    # Weathering and barren matrix only. Cargo appearance cannot reveal assay.
+    base = rnd.choice(((86,93,101), (88,80,75), (109,107,99), (69,74,84)))
+    for face, normal in rock(rnd, 15, .79, .71):
+        tone = (181,111,54) if rnd.random() < .115 else base
+        yield face, tint(tone, .88+.28*normal.z)
+
+
+def bauxite(rnd):
+    # Orange fracture planes and pale chips on the four-rock Bauxite study.
+    base = rnd.choice(((187,62,17), (216,86,25), (157,48,14), (198,75,20)))
+    for face, normal in rock(rnd, 18, .93, .79):
+        colour = (255,195,115) if normal.z > .58 and rnd.random() < .15 else base
+        yield face, tint(colour, .82+.24*normal.z)
+
+
+def veined_ore(rnd, stone, mineral, glint, *, fracture=0):
+    """Cut a continuous coloured seam through each crag, including its top.
+    Shared edge points use the same signed distance on neighbouring faces.
+    """
+    def split(poly, offset):
+        low, high = [], []
+        for i, (point, h) in enumerate(poly):
+            prev, ph = poly[i-1]
+            if min(ph, h) < offset < max(ph, h):
+                edge = prev.lerp(point, (offset-ph)/(h-ph)), offset
+                low.append(edge)
+                high.append(edge)
+            if h <= offset:
+                low.append((point, h))
+            if h >= offset:
+                high.append((point, h))
+        return low, high
+
+    slope = rnd.uniform(-.7,.7)
+    centre = rnd.uniform(-.13,.13)
+    thickness = rnd.uniform(.055,.115)
+    value = rnd.uniform(.82,1.09)
+    for face, normal in rock(rnd, 14, .78, .62):
+        patch = [(v, v.y+slope*v.x+.2*v.z-centre+fracture*math.sin(13*v.x+6*v.z))
+                 for v in face]
+        for height, colour in ((-thickness, stone), (.56*thickness, mineral),
+                               (thickness, glint), (2, stone)):
+            region, patch = split(patch, height)
+            if len(region) >= 3:
+                shade = (.8+.24*normal.z+.09*normal.x)*value
+                yield [v for v,_ in region], tint(colour, shade)
+            if not patch:
+                break
+
+
+def chromium_ore(rnd):
+    yield from veined_ore(rnd, (68,75,93), (120,166,96), (204,215,174))
+
+
+def cobalt_ore(rnd):
+    yield from veined_ore(rnd, (55,84,133), (212,42,112), (255,153,181))
+
+
+def copper_ore(rnd):
+    yield from veined_ore(rnd, (168,63,22), (28,138,107), (164,215,161))
+
+
+def gold_ore(rnd):
+    # The recovered Pyrite illustration uses interlocked brass-coloured cubes.
+    # Keep the smaller crystal rooted in its parent as the whole cluster turns.
+    def crystal(centre, size, tilt):
+        turn = Euler(tilt).to_matrix()
+        h = size*.5
+        points = [Vector(centre)+turn @ Vector((x,y,z)) for z in (-h,h)
+                  for x,y in ((-h,-h),(h,-h),(h,h),(-h,h))]
+        for indices, colour in [((0,3,2,1),(81,55,24)), ((4,5,6,7),(246,186,55)),
+                                ((0,1,5,4),(172,112,32)), ((1,2,6,5),(95,69,37)),
+                                ((2,3,7,6),(138,91,27)), ((3,0,4,7),(204,149,57))]:
+            yield [points[i] for i in indices], tint(colour, rnd.uniform(.80,1.02))
+
+    yield from crystal((0,0,0), .74, (.07,-.14,0))
+    if rnd.random() < .79:
+        yield from crystal((.31,.21,.34), rnd.uniform(.26,.43),
+                           (rnd.uniform(-.5,.5),.22,rnd.uniform(-.6,.6)))
+    if rnd.random() < .43:
+        yield from crystal((-.28,-.31,.17), .32, (-.17,.26,.43))
+
+
+def cassiterite(rnd):
+    # The water in the icon marks the alluvial source. Only stones are hauled.
+    if rnd.random() < .15:
+        for face, normal in rock(rnd, 14, .78, .55):
+            yield face, tint((179,108,40), .79+.22*normal.z)
+        return
+    base = rnd.choice(((87,46,32), (110,55,29), (79,42,36), (128,66,33)))
+    for face, normal in rock(rnd, 13, .74, .95):
+        colour = base
+        if normal.z > .60:
+            colour = (237,184,111) if rnd.random()<.26 else (166,88,43)
+        elif normal.x > .42:
+            colour = (53,35,38)
+        yield face, tint(colour, rnd.uniform(.8,1.06))
+
+
+def cleaved_crystals(rnd, foot, top, dark, light, glint, bevel):
+    # Silver and galena share the clipped crystal shapes of ore_crystals.json.
+    width = rnd.uniform(.31,.46)
+    cuts = [rnd.uniform(.06,.24) for _ in range(4)]
+    outline = []
+    for i,(x,y) in enumerate(((.49,width),(-.49,width),(-.49,-width),(.49,-width))):
+        sx, sy = math.copysign(1,x), math.copysign(1,y)
+        ends = [(x,y-sy*cuts[i]),(x-sx*cuts[i],y)]
+        outline.extend(ends if i%2==0 else reversed(ends))
+    rise = rnd.uniform(.49,.79)
+    skew = rnd.uniform(-.2,.2)
+    base = [(x*.91,y*.91,0) for x,y in outline]
+    shoulder = [(x,y,rise-.13+x*skew) for x,y in outline]
+    cap = [(.85*x,.85*y,rise+x*skew) for x,y in outline]
+    yield base[::-1], tint(foot,1)
+    yield cap, tint(top,rnd.uniform(.75,1.04))
+    for i in range(8):
+        side = dark if i in (0,1,2,7) else light
+        edge = glint if i in (3,5) else bevel
+        yield [base[i-1],base[i],shoulder[i],shoulder[i-1]], tint(side,rnd.uniform(.75,1.08))
+        yield [shoulder[i-1],shoulder[i],cap[i],cap[i-1]], tint(edge,rnd.uniform(.72,1))
+
+
+def galena(rnd):
+    yield from cleaved_crystals(rnd, (38,43,62), (162,160,165), (48,53,77),
+                                (94,98,122), (237,218,180), (127,129,148))
+
+
+def silver_ore(rnd):
+    yield from cleaved_crystals(rnd, (62,78,103), (178,190,205), (90,106,139),
+                                (146,155,174), (220,214,193), (173,181,197))
+
+
+def ilmenite(rnd):
+    # A broken, truncated crystal. The red planes are part of the fracture,
+    # so turning the stone also turns its thin rust-coloured streaks.
+    sides = rnd.choice((5,6))
+    foot = []
+    neck = []
+    peak = []
+    dx, dy = rnd.uniform(-.17,.17), rnd.uniform(-.1,.1)
+    height = rnd.uniform(.5,.82)
+    for i in range(sides):
+        a = (i+rnd.uniform(-.14,.14))*math.tau/sides
+        x,y = .56*math.cos(a), .45*math.sin(a)
+        foot.append((x*.88,y*.88,0))
+        neck.append((x,y,rnd.uniform(.11,.24)))
+        peak.append((dx+x*.21,dy+y*.21,height+.1*x))
+    yield foot[::-1], tint((24,28,39),1)
+    yield peak, tint((187,184,172),.92)
+    streak = rnd.randrange(sides)
+    for i in range(sides):
+        ore = rnd.choice(((44,47,53),(32,34,42),(64,67,75),(79,84,94)))
+        a,b,c,d = neck[i-1],neck[i],peak[i],peak[i-1]
+        yield (foot[i-1],foot[i],b,a), tint((36,40,50),rnd.uniform(.55,1.15))
+        if i==streak or i==(streak+2)%sides:
+            tip = Vector(a).lerp(Vector(d),rnd.uniform(.16,.38))
+            yield (a,b,tip), tint((135,36,25),rnd.uniform(.72,1))
+            yield (tip,b,c,d), tint(ore,.96)
+        else:
+            yield (a,b,c,d), tint((144,146,151) if i==(streak+1)%sides else ore,.94)
+
+
+def lithium_ore(rnd):
+    # A pale lilac matrix with plum seams. Cobalt's matrix is blue.
+    base = rnd.choice(((181,113,163),(161,94,148),(197,134,177),(139,79,143)))
+    yield from veined_ore(rnd, base, (103,57,121), (250,220,201))
+
+
+def manganese_ore(rnd):
+    # Warm grey host rock and a broad ochre vein, darker than copper ore.
+    base = rnd.choice(((74,67,73),(87,78,82),(63,56,61),(97,86,88)))
+    yield from veined_ore(rnd, base, (197,123,65), (239,199,148))
+
+
+def embedded_shard(rnd, root, radius, height, lean, sides, tones, cap):
+    # A crystal with a slanted break, rooted in the host matrix.
+    theta = rnd.uniform(0,math.tau)
+    base, shoulder, tip = [], [], []
+    for i in range(sides):
+        angle = theta+i*math.tau/sides
+        dx = math.cos(angle)*radius
+        dy = math.sin(angle)*radius*.78
+        base.append(Vector(root)+Vector((dx,dy,0)))
+        shoulder.append(Vector(root)+Vector((dx+.68*lean,dy,.68*height)))
+        tip.append(Vector(root)+Vector((.57*dx+lean,.57*dy,height+.48*dx)))
+    yield base[::-1], tint(tones[0],.75)
+    for i in range(sides):
+        tone = tones[i%len(tones)]
+        yield (base[i-1],base[i],shoulder[i],shoulder[i-1]), tint(tone,rnd.uniform(.75,1))
+        yield (shoulder[i-1],shoulder[i],tip[i],tip[i-1]), tint(tone,1.15)
+    yield tip, tint(cap,rnd.uniform(.85,1.04))
+
+
+def nickel_ore(rnd):
+    # The Rebirth nickel study pairs green shards with a rust-red matrix.
+    base = rnd.choice(((182,72,26),(135,50,24),(165,59,19)))
+    for face, normal in rock(rnd, 16, .78, .50):
+        yield face, tint(base,.84+.30*normal.z)
+    green = ((22,77,45),(37,125,61),(72,159,62),(36,102,49),(27,98,55))
+    yield from embedded_shard(rnd, (.02,0,.105), .23, rnd.uniform(.46,.74),
+                              rnd.uniform(-.16,.19), 5, green, (172,216,90))
+    if rnd.random()<.47:
+        yield from embedded_shard(rnd, (-.19,-.1,.15), .11, .31, -.09,
+                                  4, green, (147,197,76))
+
+
+def rare_earth_ore(rnd):
+    # Alternate the two specimens in the original illustration. The pale
+    # columns are fluted along their length, the shorter ones break into
+    # irregular planes with blue, violet and brass-coloured tarnish.
+    if rnd.random()<.5:
+        for face, normal in rock(rnd, 18, .54, .54):
+            tone = rnd.choice(((73,86,108),(125,133,148),(106,115,132),
+                               (57,97,141),(89,60,108),(175,130,49)))
+            yield face, tint(tone,.83+.27*normal.z)
+        return
+    radius = rnd.uniform(.19,.32)
+    phase = rnd.uniform(0,math.tau)
+    left, right = [], []
+    for i in range(12):
+        a = phase+i*math.pi/6
+        y = math.cos(a)*radius
+        z = math.sin(a)*radius
+        left.append((-.48+.24*z,y,z))
+        right.append((.48-.3*y,y*.87,z*.87))
+    yield left[::-1],tint((83,96,118),.85)
+    yield right,tint((200,206,212),.96)
+    for i in range(12):
+        tone = ((98,109,126),(176,183,193),(127,144,164))[i%3]
+        yield (left[i-1],left[i],right[i],right[i-1]), tint(tone,rnd.uniform(.79,1.06))
+
+
+def tantalum_ore(rnd):
+    # Narrow oxide streaks follow the long axis of the slate-blue blades.
+    for face, normal in rock(rnd, 15, .88, .44):
+        yield face, tint((197,167,115),.79+.29*normal.z)
+    for centre, height, width, slope in [
+            ((-.105,0,.115),rnd.uniform(.54,.80),.175,-.11),
+            ((.165,.05,.107),rnd.uniform(.31,.52),.127,.14)]:
+        base, cap = [], []
+        for x,y in [(-1,-.71),(-.16,-.71),(.09,-.71),(.77,-.71),
+                    (1,-.52),(1,.71),(-.75,.71),(-1,.53)]:
+            base.append(Vector(centre)+Vector((width*x,width*y,0)))
+            cap.append(Vector(centre)+Vector((slope+width*.85*x,width*.85*y,height+width*.29*y)))
+        yield base[::-1], tint((21,28,49),1)
+        yield cap, tint((99,117,157),rnd.uniform(.74,1.11))
+        for i in range(len(cap)):
+            colour = ((32,42,68),(51,67,101),(168,54,30),(33,46,79),
+                      (86,100,134),(29,40,64),(49,67,100),(63,83,122))[i]
+            yield (base[i-1],base[i],cap[i],cap[i-1]), tint(colour,rnd.uniform(.81,1.08))
+
+
+def zinc_ore(rnd):
+    # The four-stone zinc cluster has blue-grey faces over an ochre rind.
+    # Colour adjacent facets together to keep the weathering in large patches.
+    base = rnd.choice(((124,139,156),(100,119,137),(139,152,164)))
+    ochre = rnd.choice(((146,86,44),(175,112,66),(128,76,42)))
+    side = rnd.choice((-1,1))
+    for face, normal in rock(rnd, 18, .86, .76):
+        if normal.x*side-.31*normal.z > .57:
+            colour = ochre
+        elif normal.z>.81 and rnd.random()<.32:
+            colour = (225,211,194)
+        else:
+            colour = base
+        yield face, tint(colour,.76+.28*normal.z)
+
+
+def molybdenum_ore(rnd):
+    # Pale quartz among hexagonal tablets, with narrow exposed cleavage bands.
+    if rnd.random() < .18:
+        for face, normal in rock(rnd, 11, .71, .49):
+            yield face, tint((212,167,109), .82+.24*normal.z)
+        return
+    width, rise = rnd.uniform(.32,.47), rnd.uniform(.23,.41)
+    slope = rnd.uniform(-.24,.24)
+    outline = [(.5*math.cos(i*math.pi/3),width*math.sin(i*math.pi/3)) for i in range(6)]
+    def ring(t):
+        return [(x,y,t*rise+slope*x) for x,y in outline]
+    yield ring(0)[::-1], tint((30,44,64),1)
+    low = ring(0)
+    for t, colour in ((.38,(28,42,60)),(.5,(113,159,192)),(1,(34,57,75))):
+        high = ring(t)
+        for i in range(6):
+            yield [low[i-1],low[i],high[i],high[i-1]], tint(colour,rnd.uniform(.82,1.05))
+        low = high
+    # A broad reflection on the flake, cut into the face so it cannot float.
+    a,b,c,d,e,f = map(Vector,low)
+    l,r = d.lerp(e,.76), a.lerp(b,.76)
+    yield [d,l,b,c], tint((52,94,122),rnd.uniform(.85,1.12))
+    yield [l,e,r,b], tint((152,197,217),rnd.uniform(.75,1.04))
+    yield [e,f,a,r], tint((63,112,146),rnd.uniform(.83,1.09))
+
+
+def platinum_group_ore(rnd):
+    # The seam bends at fracture edges. Varying the host stone keeps the
+    # platinum highlights visible even on small hopper fragments.
+    matrix = rnd.choice(((42,43,56),(55,54,65),(35,39,53),(63,65,77)))
+    edge = rnd.choice(((164,164,157),(188,178,164),(167,142,79),(136,143,121)))
+    yield from veined_ore(rnd, matrix, (240,232,214), edge, fracture=.094)
+
+
 def hematite(rnd):
     # Iron oxide rubble with occasional dark ore seams and weathered ochre faces.
     base = rnd.choice(((147,65,43), (183,87,52), (120,58,45), (155,78,52), (94,65,59)))
@@ -338,6 +641,20 @@ def spoil(rnd):
             yield f,tint(base,.87+.15*n.z)
 
 
+def tungsten_ore(rnd):
+    # Short silver-grey prisms with small metallic crystals on their ridges.
+    base = rnd.choice(((149,149,152),(116,123,137),(165,162,154),(98,106,123)))
+    width = rnd.uniform(.31,.49)
+    yield from stratified(rnd, base, width=width, height=.32, sides=6, ragged=.045)
+    for _ in range(rnd.randrange(1,4)):
+        x, y = rnd.uniform(-.36,.36), rnd.uniform(-.38,.38)*width
+        r = rnd.uniform(.042,.105)
+        ring = [(x-r,y,.273),(x,y-r,.273),(x+r,y,.273),(x,y+r,.273)]
+        mineral = rnd.choice(((91,95,114),(212,205,184),(80,103,141),(181,124,57)))
+        for i in range(4):
+            yield (ring[i-1],ring[i],(x,y,.327+r)), tint(mineral,.61+.22*i)
+
+
 def gypsum(rnd):
     # Pearly blades and split lamellae have a much longer profile than chalk.
     base = rnd.choice(((179,182,182),(179,169,163),(193,188,182),(166,164,164)))
@@ -378,7 +695,7 @@ def soil_surface(builder, rnd, tri, tones):
     granular_surface(builder, rnd, tri, tones, soil=True)
 
 
-FINE_SURFACES = {'sand': granular_surface, 'dirt': soil_surface, 'lignin': soil_surface}
+FINE_SURFACES = {'carbon': granular_surface, 'sand': granular_surface, 'dirt': soil_surface, 'lignin': soil_surface}
 
 
 def charcoal(rnd):
@@ -638,6 +955,54 @@ def agricultural_waste(rnd):
                 yield [(x,y+x*tilt+.124*(j-1),z+.071*j) for x,y,z in face],c
 
 
+def solid_rubbish(rnd, item):
+    # Illustrative litter only. Never key these meshes to a batch's hidden output ratios.
+    kind=item
+    if kind=='carton':
+        yield from plate([(-.5,-.26),(.37,-.38),(.5,.19),(.21,.13),(.17,.29),(-.46,.36)],
+                         .075,(191,140,78),(97,66,40))
+        yield from plate([(-.5,-.26),(-.483,-.38),(.302,-.493),(.37,-.38)],
+                         .166,(156,98,56),(124,76,52))
+        return
+    if kind=='peel':
+        yield from perished_food(rnd,'banana')
+        return
+    if kind=='sack':
+        profile=[(.32,0),(.52,.14),(.41,.51),(.062,.729),(.153,.845)]
+        color=rnd.choice(((38,54,67),(43,60,74),(53,64,72),(26,38,52)))
+    elif kind=='bottle':
+        profile=[(.186,0),(.19,.54),(.094,.67),(.084,.889),(.103,.94)]
+        color=(76,117,46)
+    else:
+        profile=[(.27,0),(.27,.036),(.284,.29),(.231,.38),(.269,.601),(.269,.637)]
+        color=(203,68,36)
+    last=None
+    for r,z in profile:
+        row=[]
+        for i in range(8):
+            a=i*math.tau/8
+            d=r*rnd.uniform(.78,1.14) if kind=='sack' else r
+            x,y=d*math.cos(a),d*math.sin(a)
+            row.append((x,y,z) if kind=='sack' else (z,y,-x))
+        if last is None:
+            yield row[::-1],kit.lin((161,170,170)) if kind=='can' else tint(color,.62)
+        else:
+            tone=(187,188,179) if kind=='can' and z in (.036,.637) else color
+            for j in range(8):
+                yield [last[j-1], last[j], row[j], row[j-1]], tint(tone,rnd.uniform(.8,1.24))
+        last=row
+    yield last,kit.lin((187,188,179) if kind=='can' else color)
+
+
+def woodchips(rnd):
+    # Split flakes from fresh sapwood, with a minority of bark edges.
+    w = rnd.uniform(.09,.19)
+    tint = rnd.choice(((239,182,102),(220,148,69),(255,211,139),(207,130,54),(190,107,42)))
+    edge = (119,59,22) if rnd.random()<.28 else (179,100,38)
+    yield from plate([(-.51,-w*.67),(.36,-w),(.54,-w*.48),(.462,w*.28),
+                      (.52,w*.77),(-.415,w),(-.37,w*.16)],rnd.uniform(.051,.113),tint,edge)
+
+
 def forestry_waste(rnd):
     pick = rnd.random()
     if pick<.27:
@@ -663,6 +1028,28 @@ def forestry_waste(rnd):
 
 
 LOOSE_GOODS = {
+    'solid_rubbish': (solid_rubbish, 1035, 1.84, .52, ((34,37,39),(51,59,67),(53,48,40),(72,65,51))),
+    'woodchips': (woodchips, 1014, .61, 1.54, ((130,70,29),(210,137,57),(184,101,35),(218,151,76))),
+    'bauxite': (bauxite, 841, 1.03, .93, ((94,35,23),(125,47,21),(170,64,25),(208,99,43))),
+    'chromium_ore': (chromium_ore, 842, 1.11, 1.02, ((36,44,58),(50,60,76),(66,77,93),(88,113,77))),
+    'cobalt_ore': (cobalt_ore, 843, 1.08, .94, ((24,39,61),(51,67,90),(92,93,116),(103,107,124))),
+    'copper_ore': (copper_ore, 844, 1.13, .96, ((88,34,16),(121,44,19),(160,68,29),(35,96,78))),
+    'gold_ore': (gold_ore, 845, 1.15, .90, ((72,53,29),(120,86,36),(136,91,30),(189,126,37))),
+    'cassiterite': (cassiterite, 861, 1.06, .95, ((54,33,25),(85,43,32),(110,64,39),(142,76,31))),
+    'galena': (galena, 862, 1.12, .95, ((36,43,61),(58,63,78),(83,85,99),(116,117,134))),
+    'ilmenite': (ilmenite, 863, 1.08, .93, ((27,29,38),(53,55,61),(65,60,64),(100,55,48))),
+    'lithium_ore': (lithium_ore, 864, 1.11, .94, ((80,47,92),(114,66,124),(147,88,145),(177,119,163))),
+    'manganese_ore': (manganese_ore, 865, 1.09, .97, ((42,34,41),(68,55,61),(83,70,73),(125,86,49))),
+    'molybdenum_ore': (molybdenum_ore, 871, 1.16, .99, ((24,41,62),(39,68,89),(54,88,112),(85,121,147))),
+    'platinum_group_ore': (platinum_group_ore, 872, 1.13, .94, ((27,31,44),(37,39,49),(57,57,71),(77,78,90))),
+    'nickel_ore': (nickel_ore, 866, 1.10, .95, ((77,40,22),(125,55,23),(40,81,39),(62,102,40))),
+    'rare_earth_ore': (rare_earth_ore, 867, 1.12, .98, ((46,54,76),(59,75,98),(86,89,100),(126,132,144))),
+    'silver_ore': (silver_ore, 868, 1.01, .99, ((78,89,110),(112,129,153),(147,157,170),(177,186,198))),
+    'tantalum_ore': (tantalum_ore, 869, 1.15, .94, ((45,46,54),(66,75,101),(104,94,73),(167,141,93))),
+    'zinc_ore': (zinc_ore, 870, 1.13, .94, ((48,63,77),(71,85,95),(113,124,137),(114,76,51))),
+    'carbon': (None, 820, 0., 1.22, ((20,21,23),(29,30,32),(57,58,61),(68,69,71))),
+    'tungsten_ore': (tungsten_ore, 819, 1.28, 1.03, ((71,74,86),(94,98,110),(126,129,135),(116,113,121))),
+    'mixed_ore': (mixed_ore, 817, 1.07, .94, ((66,63,61),(83,79,72),(94,96,99),(119,102,85))),
     'salvaged_plastic': (salvaged_plastic,2034,1.10,1.08,((64,90,100),(56,84,95),(89,115,112))),
     'sulfur': (sulfur,2036,.68,1.48,((167,115,20),(207,153,19),(195,142,17))),
     'perished_food': (perished_food, 1812, 1.21, .822, ((112,68,35),(95,75,35),(127,84,38),(129,61,32))),
@@ -702,9 +1089,14 @@ MATERIALS = {
 
 def scatter(make_piece):
     def fragment(builder, rnd, centre, size, lod):
+        if make_piece is solid_rubbish:
+            kind=rnd.choice(('sack','sack','sack','carton','bottle','can','carton','peel'))
+            size *= {'can':.48, 'bottle':.72, 'peel':.6, 'carton':.82}.get(kind,1.)
+            faces=list(solid_rubbish(rnd,kind))
+        else:
+            faces=list(make_piece(rnd))
         # Normalise each fragment after rotation, so even long cut-offs stay
         # within the measured clearance between this sample and the wall.
-        faces = list(make_piece(rnd))
         turn = Euler((rnd.uniform(-.38,.38), rnd.uniform(-.42,.42), rnd.uniform(-math.pi,math.pi))).to_matrix()
         faces = [([turn @ Vector(p) for p in face], c) for face, c in faces]
         axes = list(zip(*(p for face, _ in faces for p in face)))
@@ -746,10 +1138,20 @@ def ground_heap(good, seed, make_piece, tones):
         for i in range(count):
             surface(b,rnd,(last[i-1],last[i],(.026,0,.119)),tones)
         return b.finish('loose_'+good,1.)
+    if good=='solid_rubbish':
+        # Centre the spill and sack together in the half-metre handling slot.
+        for kind,pos,size in [('sack',(-.006,.05,0),.339),('bottle',(.119,-.073,.005),.159),
+                              ('can',(-.118,-.094,.003),.119),('carton',(-.028,-.117,.004),.14),
+                              ('peel',(.078,-.144,.001),.094)]:
+            scatter(lambda rng: solid_rubbish(rng,kind))(b,rnd,pos,size,0)
+        return b.finish('loose_'+good,1.)
     for a,c in zip(rim,rim[1:]+rim[:1]):
         b.face([a,c,(0,0,.115)],kit.lin(rnd.choice(tones)))
     piece = scatter(lambda rng: starch_roots(rng,close=True)) if good=="starch_roots" else scatter(make_piece)
     layers = ((.175,15,.079,0),(.103,9,.132,.014),(.04,4,.13,.062))
+    if good=='woodchips':
+        layers = ((.18,52,.047,0),(.146,45,.052,.018),(.113,39,.053,.043),
+                  (.079,29,.052,.068),(.043,23,.055,.094),(.016,11,.049,.109))
     if good=='agricultural_waste':
         # Thin stalks and leaves need a denser cover along the slope of the pile.
         layers = ((.17,22,.086,.004),(.128,18,.118,.026),
@@ -759,7 +1161,9 @@ def ground_heap(good, seed, make_piece, tones):
             angle = math.tau*(i+rnd.random()*.45)/number
             pos = (ring*math.cos(angle),.88*ring*math.sin(angle),z)
             piece(b,rnd,pos,size*rnd.uniform(.72,1.19),0)
-    return b.finish('loose_'+good,1.)
+    # This is the reference size for one ground or handheld unit only.
+    # The pickup bed and hopper use their own full-volume meshes.
+    return b.finish('loose_'+good, .68 if good=='woodchips' else 1.)
 
 
 def build(good, out):
@@ -768,7 +1172,7 @@ def build(good, out):
     else:
         make_piece, seed, size, density, tones = MATERIALS[good]
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    if good in ('sand','clay','dirt','sugar_beets','starch_roots','lignin','solid_biofuel','perished_food','forestry_waste','agricultural_waste'):
+    if good in ('carbon','sand','clay','dirt','sugar_beets','starch_roots','lignin','solid_biofuel','perished_food','woodchips','forestry_waste','agricultural_waste'):
         kit.game_material().node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .91
     if good in LOOSE_GOODS or good=='solid_biofuel':
         prop = biofuel_stack(random.Random(seed)) if good=='solid_biofuel' else ground_heap(good,seed,make_piece,tones)
@@ -780,9 +1184,11 @@ def build(good, out):
             if good=='solid_biofuel':
                 obj = biofuel_freight(vehicle,step,seed)
             else:
+                # Keep the largest sack under 33 cm in the shallow pickup bed.
+                piece_scale = 1.24 if good=='solid_rubbish' and vehicle=='pickup' else size
                 obj = carrier.load(vehicle, step, good=good, seed=seed,
                                    fragment=scatter(make_piece) if make_piece else None,
-                                   fine_surface=FINE_SURFACES.get(good), size_scale=size,
+                                   fine_surface=FINE_SURFACES.get(good), size_scale=piece_scale,
                                    density=density, tones=tones)
             carrier.export(obj, out)
             obj.hide_render = vehicle != 'lorry' or step != 3

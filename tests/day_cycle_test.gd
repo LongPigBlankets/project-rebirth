@@ -45,7 +45,7 @@ func clocks() -> void:
 	expect(s.health==-5,"Health waits for the hour")
 	w.advance(1800)
 	expect(is_equal_approx(s.health,-5+2.0/24),"Hourly health preserves the daily rate")
-	s.skill_practice.cooking={"solo":479.99}
+	s.skill_practice.cooking={"solo":159.99}
 	Skills.record(w,s,"cooking",60)
 	Skills.finish_tick(w)
 	expect(Skills.level(s,"cooking")==0 and Skills.progress(s,"cooking")==1,"Completed practice waits for midnight")

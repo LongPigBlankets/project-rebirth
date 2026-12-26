@@ -1,7 +1,7 @@
 extends RefCounted
 ## Inventory units per full package. Only the final package may be partly full.
-const BOLTS := ["fabric","silk","aramid"]
-const PACK := {"silk":10,"aramid":10,"clothing":6,"thread":6,"fabric":10,"wool":1}
+const BOLTS := ["carbon_fibre","fabric","silk","aramid"]
+const PACK := {"carbon_fibre":10,"silk":10,"aramid":10,"clothing":6,"thread":6,"fabric":10,"wool":1}
 # Stagger the rows, leaving room for both wheel arches.
 const WOOL_ROWS := [6,5,6,4,4,4,4,5,6]
 const WOOL_Z := [.457,.676,.895,1.145,1.394,1.643,1.892,2.111,2.330]

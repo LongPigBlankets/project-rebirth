@@ -114,7 +114,7 @@ Beyond control, Comms grade **unlocks expedition types by distance and terrain**
 
 | G | Unlocks |
 |---|---|
-| G1 | Local ruins, adjacent valleys — anywhere a runner can return from |
+| G1 | Neighbouring regions, adjacent valleys — anywhere a runner can return from |
 | G2 | Regional — multi-day travel, outlying mines, distant settlements |
 | G3 | **Offshore** (oil platforms, coastal industry) and **mountain** (high-altitude sites, hydro heads, radio relays) |
 | G4 | Continental — anywhere with a relay, coordinated remote operations |
@@ -148,3 +148,28 @@ This ties the Communications ladder to the vehicle ladders already in the catalo
 - How many expedition maps can be active at once? A hard cap forces prioritisation; no cap turns the game into logistics sprawl
 - Can a captured outpost be retaken by the player, or is loss permanent for that map?
 - Does patrol resolve automatically, or does an intercepted threat pull the player into the map?
+
+## 6. Leadership and Negotiation
+
+### Available in the settlement
+
+Leadership and Negotiation belong to individual settlers. Staffed watchtowers attract specialists. The first group includes a leader and a negotiator. Their ranks appear in the roster and the settler inspector. [Practical work skills](../settlement-systems.md#practical-skills) progress through L5. Recruits can bring Leadership and Negotiation. Settlers also learn through [field expeditions and successful negotiations](expedition-skills.md).
+
+After claiming the Southwest, use its substation to appoint, replace or relieve a lieutenant. One living appointee provides 5% faster construction per Leadership level, capped at 25%, within that region. The appointment survives a save. It does not consume a worker slot or change regional ownership.
+
+A spotted bandit can be persuaded to withdraw by an eligible negotiator within 25 m. The inspector chooses the nearest qualified settler and displays the required level. A group of 1–3 attackers requires L1, 4–6 requires L2, and larger groups require L3. Negotiation resolves one bandit at a time. A departure gives no kill credit or loot. The current attacker spawner is a debug command. The speaker, their expedition and living witnesses within 10 m of the bandit each earn one Negotiation success.
+
+Open Regions to send a party from the Valley to the Southwest. The first arrival gives each member one success and opens a refugee encounter. Strikes and breakaways arise inside the settlement. Use the affected settler’s inspector to negotiate. Individual ruins remain available for surveys, salvage and manual recovery.
+
+### Planned expedition and faction interactions
+
+| Assignment or encounter | Skill | Intended effect |
+|---|---|---|
+| Expedition commander | Leadership | Apply the command rate to field objectives such as restoring access to a site. Communications equipment still determines which orders can be changed. |
+| Regional lieutenant | Leadership | Direct work in the assigned region. Future autonomy decisions should account for the appointed leader. |
+| Temporary base manager | Leadership | Coordinate local restoration at an off-map military base or power plant. Use the manager assigned to that site while the expedition is away. |
+| Autonomy dispute | Negotiation | Discuss terms with the region before it breaks away. |
+| Breakaway faction or rebels | Negotiation | Offer a negotiated settlement or ceasefire. |
+| Bandits | Negotiation | Allow an envoy to de-escalate an encounter before or during a fight. |
+
+The planned systems can use the same command rate and negotiation skill checks as the settlement. Expedition maps, temporary base management, political factions and autonomy events remain future work.

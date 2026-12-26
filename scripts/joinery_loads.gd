@@ -2,7 +2,8 @@ extends RefCounted
 ## Full-sized materials on the open deck. Dimensions are in metres.
 const FRAME := preload("res://assets/goods/props/loose_window_frame.glb")
 const GLAZING := preload("res://assets/goods/props/loose_window_glazing.glb")
-const WINDOWS := {"window_frame": FRAME, "window_glazing": GLAZING}
+const WINDOW := preload("res://assets/goods/props/loose_window.glb")
+const WINDOWS := {"window": WINDOW, "window_frame": FRAME, "window_glazing": GLAZING}
 const RACK := preload("res://assets/goods/props/loose_window_rack.glb")
 const PER_RACK := 8
 const LORRY_ROWS := 8
@@ -13,7 +14,7 @@ const GROUND_BUNDLE_KG := 10
 const STACKS := {"pickup":Vector3i(6,7,1),"lorry":Vector3i(14,25,5)}
 const PLANK_PITCH := Vector3(.154,.0404,2.09)
 const BEARER_HEIGHT := .054
-const COMPACT := {"window_glazing":.5,"window_frame":.44,"sawn_lumber":.26}
+const COMPACT := {"window":.44,"window_glazing":.5,"window_frame":.44,"sawn_lumber":.26}
 
 static func frame_limit(kind:String) -> int:
 	return PER_RACK if kind=="pickup" else PER_RACK*2*LORRY_ROWS

@@ -1,0 +1,81 @@
+{
+  "revision": "wastewater_v2",
+  "objects": 36,
+  "structural_hosts": [
+    "turned"
+  ],
+  "topology": "Cloudy effluent from a flanged drainpipe",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "wastewater",
+  "camera_degrees": [
+    72.00000200358254,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 2.91 x 3.34 x 2.11"
+  ],
+  "mesh_checks": {
+    "turned": {
+      "vertices": 258,
+      "faces": 320,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 3.31,
+    "target": [
+      -0.103,
+      -0.476,
+      1.286
+    ]
+  }
+}

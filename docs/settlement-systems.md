@@ -43,34 +43,55 @@ priorities. Disabled or input-starved buildings cannot consume inputs or train.
 
 ## Practical skills
 
-Only actual productive minutes are counted, not elapsed calendar days, travel,
-waiting, sleeping or health-adjusted output. Beginner learning thresholds are:
+Only productive minutes earn practice. The hours below are additional hours
+for each promotion. Productivity applies to work in the corresponding domain.
+Health, tool, crew and workplace effects still apply independently.
 
-| Work context | Hours to level 1 |
-| --- | ---: |
-| Alone | 480 |
-| With a same-level active colleague | 360 |
-| With a higher-level active colleague | 180 |
+| Target | Productivity after promotion | Solo hours | Peer hours | Mentor one level ahead | Solo with manuals | Mentor with manuals |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| L1 | 110% | 160 | 120 | 60 | 96 | 36 |
+| L2 | 120% | 320 | 240 | 120 | 192 | 72 |
+| L3 | 130% | 480 | 360 | 180 | 288 | 108 |
+| L4 | 160% | 800 | 600 | 300 | 480 | 180 |
+| L5 | 200% | 1,200 | 900 | 450 | 720 | 270 |
 
-Colleagues must be doing productive work in the same skill domain within 10m.
-The fastest applicable context wins. Each mode keeps separate actual hours;
-fractional completion is `solo/480 + peer/360 + mentor/180`, so moving between
-contexts never loses or creates progress. All rates are resolved before awarding
-levels to avoid order-dependent mentoring. The inspector shows credited hours
-against the current context's target and explains these conversions.
+A colleague must practise the same skill within 10 m or at the same workplace.
+An equal-ranked peer gives 4/3 of solo credit. A mentor one level ahead gives
+8/3, two ahead gives 3× and three or more ahead gives 3.5×. Only the fastest
+rate applies. An L5 settler can still mentor others. Midnight awards at most
+one rank per subject and carries excess credit forward. The inspector converts
+the current progress into hours at the last work rate and current coverage.
 
-Practical learning caps at level 1. Level 1 adds **10% relevant work speed** on
-top of health/condition; an otherwise baseline 8h worker-cycle takes 8/1.1 =
-7.273h (rounded to the existing minute work tick). It does not speed up walking.
-Cooking, glassmaking, metallurgy, mechanical work, woodcutting, fishing, hunting,
-gathering, digging and mining have separate domains. Recipes declare domain and
-minimum level through existing labour data. Basic recipes accept level 0 so
-beginners can learn. Tool repair requires Mechanical 1; advanced hematite recipes
-require Metallurgy 1; inspecting the engine remains Ada-only.
+Logistics affects vehicle travel. Ordinary walking stays at its existing pace.
+Special rules for combat damage, patient healing, regional command, diplomacy
+and ruin access remain separate. [Survival, Leadership and Negotiation](design/expedition-skills.md)
+have no manuals. Survival and Leadership require a higher-ranked travelling
+companion on the same expedition. Negotiation advances immediately on
+successful expeditions and peaceful resolutions, with 1, 1, 2, 4 and 8 new
+successes needed for L1–L5.
 
-Existing Exploration cache discovery, Survival ruin access and Metallurgy recipe
-permissions remain. Weaponry remains a specialist flag with combat uses pending.
-Old furnace-only learning hours migrate into solo Metallurgy credit.
+### Workshop manuals
+
+Survey a ruin with a Survival specialist to recover its cache. Where a ruin
+has sections, the first successful survey reveals the entire cache. Finding
+a site from a watchtower alone gives no books. Each subject uses eight
+different sites selected by the map seed, with 15 volumes distributed across
+those sites. For example, search garages, industrial depots and factories for
+Mechanics. The workshop lists promising locations and missing volume numbers.
+
+Each target level has an independent set. Chemistry L3 requires volumes 1–3
+of the L3 edition. A complete set reduces the time for that promotion by 40%
+while practising within 20 m of the workshop centre. The bonus combines with
+mentoring and applies once even where coverage overlaps. Moving out of range
+preserves earned credit. Incomplete sets confer no benefit.
+
+The first operational workshop takes unfiled books. Move a subject's whole
+collection using **Host this subject here** at another workshop. New volumes
+join that subject automatically. Producing 100 Communications Equipment units
+across G3 (Rugged laptop) and G4 (Long-distance terminal) permanently shares
+the library. Each operational workshop then covers its own 20 m radius.
+Salvage, inventory transfers and lower grades do not advance this counter.
+Saves retain host assignments, volume progress and production credit.
 
 ## Night lighting
 

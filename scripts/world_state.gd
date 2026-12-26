@@ -10,6 +10,7 @@ const Needs = preload("res://scripts/settler_needs.gd")
 const Water = preload("res://scripts/water_access.gd")
 const Access = preload("res://scripts/site_access.gd")
 const Frontier=preload("res://scripts/frontier.gd")
+const Field=preload("res://scripts/field_expeditions.gd")
 const Carts=preload("res://scripts/cart_logistics.gd")
 const Inventory=preload("res://scripts/graded_inventory.gd")
 const Industry=preload("res://scripts/industrial_modules.gd")
@@ -46,6 +47,8 @@ func native_world() -> RefCounted:
 	_core.audit=_profile
 	return _core
 
+const Production=preload("res://scripts/production_orders.gd")
+var production_state:Dictionary={}
 var _schedule:=preload("res://scripts/production_schedule.gd").new()
 var _lookup:=preload("res://scripts/world_lookup.gd").new()
 var settlers: Array[SettlerData] = []
@@ -99,6 +102,7 @@ const TerrainNavigation=preload("res://scripts/terrain_navigation.gd")
 var terrain_heights: Dictionary={}
 const Skills=preload("res://scripts/skill_progression.gd")
 var practice_jobs: Dictionary={}
+var _driver_metres: Dictionary={}
 var navigation: TerrainNavigation = TerrainNavigation.new()
 var navigation_revision:=0
 const Enclosures=preload("res://scripts/enclosures.gd")
@@ -150,7 +154,7 @@ func create_map(seed_value: int=0, fresh: bool=true) -> void:
 		settler.position = Definitions.tile_center(Vector2i(47 + i % 5, 48 + i / 5))
 		settler.home_cell = depot
 		for recipe_id in Definitions.RECIPES:
-			if DataSchema.normalize("recipe", Definitions.RECIPES[recipe_id]).remembered:
+			if Definitions.RECIPES[recipe_id].remembered:
 				settler.remembered_recipes.append(recipe_id)
 		settlers.append(settler)
 	place_building("bridge_g2", Vector2i(19, 49), 0, true)
@@ -473,8 +477,8 @@ func place_building(kind: String, tile: Vector2i, rotation: int, scenario: bool=
 	if not error.is_empty():
 		DebugLog.write("WARN", "placement_rejected", {"kind": kind, "tile": str(tile), "reason": error}, elapsed)
 		return null
-	if not scenario and not Construction.pay(self,kind): return null
 	var b := BuildingData.new()
+	if not scenario and not Construction.pay(self,kind,b): return null
 	b.id = next_id
 	next_id += 1
 	b.kind = kind
@@ -488,6 +492,7 @@ func place_building(kind: String, tile: Vector2i, rotation: int, scenario: bool=
 	b.quarter_turns = rotation
 	if BridgeLayout.supports(kind): BridgeLayout.fit(self, b, b.id)
 	buildings.append(b)
+	if scenario and kind in Skills.Manuals.SHOPS: Skills.Manuals.file_pending(self)
 	_flatten_site(b)
 	rebuild_navigation()
 	_replan_paths()
@@ -837,8 +842,9 @@ func can_recover(good: String) -> bool:
 
 func food_total() -> float:
 	var total := 0.0
-	for good in Definitions.GOODS:
-		if "food" in Definitions.GOODS[good].tags: total += DataSchema.number(stock.get(good))
+	for token in stock:
+		if stock[token]>0 and "food" in Definitions.GOODS.get(Inventory.good(token),{}).get("tags",[]):
+			total+=stock[token]
 	return total
 
 func set_recipe(building: BuildingData, recipe_id: String) -> bool:
@@ -869,6 +875,12 @@ func recipe_unlocked(id: String) -> bool:
 	return true
 
 func _begin_tick() -> void:
+	if not frontier.expeditions.is_empty(): Field.begin(self)
+	# Both movement backends maintain the odometer. Capture before movement
+	# so arrivals also earn the fraction of the minute spent driving.
+	_driver_metres.clear()
+	for cart in frontier.carts:
+		if cart.driver>=0: _driver_metres[cart.id]=cart.get("distance_driven",0.0)
 	if _profile!=null: _profile.mark(&"deposit_retirement")
 	if retire_deposits(): rebuild_navigation()
 	if _profile!=null: _profile.mark(&"research")
@@ -1332,6 +1344,7 @@ func _tick() -> void:
 	_update_foot_traffic()
 	_lookup.begin_services()
 	practice_jobs.clear()
+	if not frontier.expeditions.is_empty(): Field.tick(self)
 	frontier.tick(self)
 	if _profile!=null: _profile.mark(&"arrivals_and_work")
 	if _core!=null: Decisions.arrivals(self)
@@ -1377,6 +1390,13 @@ func _tick() -> void:
 	combat.watch_tick(self,Definitions.TICK)
 	_lookup.crews_ready=false
 	if _profile!=null: _profile.mark(&"skills")
+	for cart in frontier.carts:
+		if cart.driver<0 or not _driver_metres.has(cart.id): continue
+		var distance:float=cart.get("distance_driven",0.0)-_driver_metres[cart.id]
+		if distance<=0: continue
+		var driver:=get_settler(int(cart.driver))
+		if driver!=null and driver.driving:
+			Skills.record(self,driver,"logistics",minf(Definitions.TICK,distance/driver.walking_speed()))
 	if _core!=null and not practice_jobs.is_empty(): _core.practice(self,Skills)
 	else: Skills.finish_tick(self)
 	if int(elapsed)%int(Definitions.DAY_SECONDS)==0: Skills.midnight(self)
@@ -1544,11 +1564,14 @@ func _work_recipe(s:SettlerData,b:BuildingData,recipe:Dictionary) -> void:
 	if b.kind=="furnace": s.furnace_seconds+=Definitions.TICK
 
 func _production_tick(b: BuildingData) -> void:
-	if _core!=null and (b.under_construction or b.kind=="digsite"): _core.factory.flush(self)
+	if _core!=null and (b.under_construction or b.kind=="digsite" or b.current_recipe.begins_with("order_") or b.stats.has("robot_grade")): _core.factory.flush(self)
 	if Construction.tick(self,b,Definitions.TICK): return
-	if support.building_tick(self,b): return
-	if Industry.is_module(b): return
-	if b.kind=="digsite": frontier.dig_tick(self,b); return
+	# Selected catalogue orders own their batch, including on buildings
+	# which normally run a dedicated port, support or extraction simulation.
+	if not b.current_recipe.begins_with("order_"):
+		if support.building_tick(self,b): return
+		if Industry.is_module(b): return
+		if b.kind=="digsite": frontier.dig_tick(self,b); return
 	var recipe := Definitions.cached_recipe(b.kind,b.current_recipe)
 	b.status="Idle"
 	if not usable_building(b): b.status="Unavailable"; return
@@ -1558,8 +1581,11 @@ func _production_tick(b: BuildingData) -> void:
 	if _core!=null and _core.factory.research_dirty and not recipe_unlocked(b.current_recipe):
 		_core.factory.flush(self)
 	if not recipe_unlocked(b.current_recipe): b.status="Research required"; return
-	if recipe.placeholder or recipe.duration<=0 or (recipe.produces.is_empty() and recipe.id!="inspect_engine"): b.status="Unconfigured recipe"; return
+	if recipe.placeholder or recipe.duration<=0 or (recipe.produces.is_empty() and recipe.id!="inspect_engine" and recipe.production.get("action")!="discharge"): b.status="Unconfigured recipe"; return
 	if b.mode!="production": b.status="Research mode pending"; return
+	if not recipe.production.is_empty() or b.stats.has("robot_grade"):
+		Production.tick(self,b,recipe)
+		return
 	if not recipe.capital.is_empty() or recipe.energy>0: b.status="Requires tooling, capital or utilities"; return
 	var capabilities: Dictionary=Definitions.BUILDING_TYPES[b.kind].capabilities
 	for requirement in recipe.requires:
@@ -1635,6 +1661,7 @@ func _add_product(entry:Dictionary,amount:float,committed:float) -> void:
 	else: Inventory.add(stock,entry.good,amount,entry.grade)
 
 func _deliver_product(b:BuildingData,entry:Dictionary,amount:float,committed:float=-1.0) -> void:
+	Skills.Manuals.manufactured(self,entry.good,entry.grade,amount)
 	record_product(entry.good,amount,entry.grade)
 	match entry.good:
 		"steam","hot_water","molten_hematite": Inventory.add(b.inventory_buffers,entry.good,amount,entry.grade)
@@ -1694,7 +1721,7 @@ func save_to(path: String) -> Error:
 	if file == null:
 		DebugLog.write("ERROR", "save_failed", {"path": path, "error": FileAccess.get_open_error()}, elapsed)
 		return FileAccess.get_open_error()
-	file.store_string(JSON.stringify({"version": DataSchema.VERSION,"cache_seed":cache_seed,"combat":combat.to_dict(),"outer_rivers":true,"terrain_heights":Elevation.encode(terrain_heights),"goods_history":goods_history,"cheats":{"unlock_all":research.cheat_unlock_all},"frontier":frontier.to_dict(), "research_extracted": research.extracted, "settlers": people, "buildings": structures, "resources": deposits, "ground_goods": dropped, "cells": cell_records, "caches": caches, "events": events, "stock": stock, "elapsed": elapsed, "tick_remainder": tick_remainder, "pending_seconds":pending_seconds, "next_id": next_id, "needs_enabled": needs_enabled, "foot_traffic": _encode_foot_traffic(), "enclosures": enclosures}, "\t"))
+	file.store_string(JSON.stringify({"version": DataSchema.VERSION,"cache_seed":cache_seed,"production_state":production_state,"combat":combat.to_dict(),"outer_rivers":true,"terrain_heights":Elevation.encode(terrain_heights),"goods_history":goods_history,"cheats":{"unlock_all":research.cheat_unlock_all},"frontier":frontier.to_dict(), "research_extracted": research.extracted, "settlers": people, "buildings": structures, "resources": deposits, "ground_goods": dropped, "cells": cell_records, "caches": caches, "events": events, "stock": stock, "elapsed": elapsed, "tick_remainder": tick_remainder, "pending_seconds":pending_seconds, "next_id": next_id, "needs_enabled": needs_enabled, "foot_traffic": _encode_foot_traffic(), "enclosures": enclosures}, "\t"))
 	file.flush()
 	var write_error:=file.get_error()
 	file.close()
@@ -1720,6 +1747,7 @@ static func load_from(path: String) -> WorldState:
 	state.combat.restore(d.get("combat"))
 	state.cache_seed=int(DataSchema.number(d.get("cache_seed")))
 	state.create_map(state.cache_seed,false)
+	state.production_state=DataSchema.dictionary(d.get("production_state"))
 	state.settlers.clear()
 	state.buildings.clear()
 	var new_woods := []
@@ -1927,6 +1955,7 @@ static func load_from(path: String) -> WorldState:
 			if shelter != null: state.command_move(s, shelter.entrance_tile(), false)
 	for enemy in state.combat.enemies: state.next_id=maxi(state.next_id,enemy.id+1)
 	state.combat.ensure_caches(state)
+	Skills.Manuals.restore(state)
 	Access.enforce_beds(state)
 	DebugLog.write("INFO", "load_completed", {"path": path}, state.elapsed)
 	return state

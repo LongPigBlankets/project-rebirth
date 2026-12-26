@@ -8,6 +8,8 @@ Consolidates everything defined so far. Grades run G1 upward; higher satisfies l
 
 ## 1. Carbon & Fuel
 
+See [Mining, recovery and metal states](mining-and-metal-states.md) for the proposed feed controls. Recipes set minimum grades and players select eligible stock. Ore is ungraded.
+
 ### What burns where (owner, 2026-09-18)
 - **The Burner is the generalist.** It burns any fuel — solid (Fuel Coal, Solid Biofuel, Petroleum Coke), liquid or gas — and turns it into heat. Every rung keeps the fuels of the rung below (a module ladder never removes a recipe): G1 fires solids on a grate, G2 adds gas and liquid fuels under forced draught.
 - **The turbines are the specialists.** The **Gas Turbine** (G1 Open Cycle, G2 Combined Cycle) burns gas and liquid fuels only and turns them into shaft power far more efficiently than Burner → Boiler → steam. The **Hydrogen Turbine**, later and not in the game yet, does the same for Hydrogen.
@@ -73,7 +75,15 @@ of two eight-hour recipes.
 
 The catalogue retains the ID `coke` for existing inventories. Charcoal is a
 separate wood product. The coking furnace upgrades Metallurgical Coal or
-Charcoal to Metallurgical Coal G2. Petroleum Coke has no production recipe yet.
+Charcoal to Metallurgical Coal G2. The following refinery routes are proposals. Batch quantities are provisional.
+
+- A delayed coker takes 10 L Vacuum Residue, 2 steam, low heat and power. One shared run gives 3 kg green coke, 4 L Heavy Oil Fraction, 2 L finished Naphtha G2, 1 kg Fuel Gas and 2 L Sour Water. Count Toxic Sludge once when stripping the water. [Coking reference](https://www.eia.gov/tools/glossary/index.php?id=delayed+coking)
+- Calcine 5 kg green coke with medium heat, power and controlled airflow for 4 kg G2 and polluted exhaust. Primary aluminium uses 0.4 calcined coke and 0.1 pitch per unit for anodes. Remelting scrap skips that cost. [Calcination](https://www.metso.com/metals-refining/pyro-processing-systems/calcining/petroleum-coke-calcining-systems/) and [anodes](https://alustory.international-aluminium.org/primary-production/anode-production/)
+- Co-fire G1 in coal boilers for steam turbines or gasify the blend for a fuel gas turbine. Grind G2 for Carbon G1. A stabilised pitch mixture with G1 filler is a proposed alternative for hard carbon. Graphitise G2 or selected G3 with pitch at superhigh heat for synthetic graphite.
+
+### Spoil recovery
+
+Sand, salt, flux, coal and water processing leave mixed mineral rejects. Keep contaminated material contained. Washing 10 kg of tested inert Spoil with 3 L water yields 6 kg Dirt, 2 kg coarse Sand, 3 L Wastewater and 2 kg retained rejects. Suitable screened aggregate can also enter Concrete Blocks G1. No guaranteed sulphur recovery.
 
 ### Tar — merged coal tar and petroleum bitumen
 G1 Crude tar — waterproofing, timber dipping, burns badly
@@ -98,7 +108,7 @@ G4 Synthetic graphite — arc electrodes, purity work
 - Activated carbon: Charcoal + Steam → Filter Media G2 · *Retort G2* (adjacent good, see §6)
 - **Hard carbon**: Biofuel G2/G3 or pitch + pyrolysis 1000–1500 °C under inert gas → Pure Carbon G2 · *Retort G3, Ventilation (inert purge).* Non-graphitising by design — disordered structure is the point. Feedstock decides yield: sugar/lignin/phenolic resin all work
 - **Graphitisation**: Petroleum Coke G3 + Tar G3 (pitch binder) → baked → Pure Carbon G4 · *Press (extrusion), Retort G3 (bake ~1000 °C), Furnace G3 (Acheson, 2800–3000 °C, weeks).* Enormous electricity. Produces the arc electrodes that the arc furnace itself needs — a genuine loop
-- Natural graphite: mined, flotation → Pure Carbon G3 · *Crusher, Separator G4*
+- Natural graphite from a clean seam goes directly to Carbon G3. Mixed Ore can also yield Carbon G3 through separation or flotation. Both share one stock.
 
 ### Coal gas — graded by cleaning train, not by source
 G1 Raw foul gas — burnable on site, corrosive
@@ -114,6 +124,8 @@ Fertiliser, nitriding gas, later nitric acid.
 ---
 
 ## 2. Metals — first recipes by capability tier
+
+The [mining design](mining-and-metal-states.md) supersedes individual graded ore deposits. Survey the vein, extract ungraded Mixed Ore, and identify products during sorting and beneficiation. Hematite becomes Iron Ore. Smelting yields molten metal, then hot cast metal and cooled stock. Both hot states use paired 120 × 60 icons.
 
 ### Tier 1 — open fire and crucible (under 700 °C)
 | Metal | Recipe | Modules |
@@ -184,14 +196,22 @@ G4 Oxygen-free / silver-bearing — high current, high temperature
 
 Eighteen graded goods replacing the earlier flat recipe list. Named compounds (nitric acid, caustic soda, cryolite) become **recipe names** rather than separate goods. Methanol, ethanol, ethylene, acetylene and ammonia moved to §7.
 
+### Ore recovery and catalysts
+
+- Separate Magnesium Ore from compatible Mixed Ore. The refinery takes the concentrate, metallurgical silicon, medium heat and power to yield magnesium, slag and carbon dioxide. [USGS magnesium production](https://pubs.usgs.gov/of/2001/of01-341/of01-341.pdf#page=24)
+- Separate Vanadium Ore from a qualifying parcel and refine solid Vanadium. Alternatively, each 10 kg Metal Scrap batch gives 10 kg Waste Metal, with a provisional 5% chance of replacing 1 kg with Vanadium. Use Vanadium, oxygen and low heat for Vanadium Catalyst. The oxide is internal to the workshop. The catalyst remains installed on the Acid G2 (Sulfuric) line. [Royal Society of Chemistry](https://periodic-table.rsc.org/element/23/vanadium)
+- Refine 4 Bauxite with 2 Alkali G3 (Caustic soda), 2 Water and medium heat for 2 Alumina and 4 Red Mud. Activate Alumina in the catalyst workshop or supply the primary aluminium cell. That cell uses 2 Alumina, 0.1 Flux G3 (Synthetic cryolite), 0.4 Petroleum Coke G2 (Calcined petroleum coke), 0.1 Tar G3 (Pitch), nitrogen and electricity per aluminium unit. Red Mud is charged only at refining. [Alumina refining](https://aluminium.org.au/about-aluminium/how-aluminium-is-made/alumina-refining/)
+
 ### Acid
-One good. G1 Weak — acetic, dilute sulfuric · G2 Sulfuric — the workhorse · G3 Strong mineral — nitric, hydrochloric · G4 Hydrofluoric
+Use exact grades for industrial acid inputs. G1 is vinegar-derived acetic acid, G2 is sulfuric acid including dilute electrolyte, G3 represents strong mineral acid (hydrochloric in the current draft) and G4 is hydrofluoric acid.
+
+G1 cleans oxidised copper contacts before remelting and supplies descaling cleaner. Copper electrorefining takes G2. Each industrial acid-consuming run produces one Toxic Sludge stream. Wet gold concentration and refining each have one such stream. Finished jewellery and culinary vinegar do not incur that cost. [Copper cleaning](https://www.exploratorium.edu/explore/science/activity/copper-caper) and [electrorefining](https://web.mit.edu/2.813/www/Class%20Slides%202012/Materials%20Production%202012.pdf#page=41)
 
 **Recipes**: lead chamber (roast pyrite/bog iron → SO2 + air + water + nitre; *Burner, Contactor, lead-lined chamber*) · contact process (vanadium catalyst; *Reactor, Compressor*) · salt + sulfuric → HCl · chlorine + hydrogen burned → clean HCl · ammonia + oxygen + platinum → nitric · fluorspar + sulfuric → HF (**requires Monel or nickel vessel**)
 
 **Consumed by**: copper electrorefining, batteries, phosphate fertiliser, wood hydrolysis, e-waste leaching, tanning, pickling, nitration, explosives, fluoropolymers.
 
-*Abstraction accepted: recipes cannot name a specific acid. G4 exists mainly because HF gates all fluorine chemistry and needs special vessels.*
+G4 gates fluorine chemistry and needs special vessels.
 
 ### Alkali
 G1 Wood-ash lye and lime · G2 Soda ash · G3 Caustic soda (NaOH/KOH) · G4 Anhydrous / high purity
@@ -221,7 +241,9 @@ Kept as its own good — used far too widely to be a grade of anything.
 
 ### Air Gas
 The rarities from the same plant, graded by separation difficulty.
-G1 Compressed air · G2 Argon · G3 Neon, krypton, xenon · G4 Helium
+G1 Compressed air · G2 Industrial inert supply (argon) · G3 Specialty supply (neon, krypton, xenon) · G4 Cryogenic supply (helium)
+
+Grades represent gas supply capabilities. G2+ consumers can use G2–G4. Player controls can reserve scarce grades.
 
 **Consumed by**: argon for welding shields and every superalloy melt; neon for lithography lasers; xenon for ion thrusters; helium for leak testing and cryogenics
 
@@ -248,8 +270,15 @@ G1 Brine concentrate · G2 Carbonate · G3 Hydroxide (what modern cathodes want)
 G1 Compost and manure · G2 Bone meal and potash · G3 Superphosphate · G4 NPK compound
 
 ### Explosive
-What stops mining being a man with a pick.
-G1 Black powder · G2 Dynamite · G3 TNT and ANFO · G4 Shaped and precision
+
+All four grades have two routes. The player can place a production order at an Armoury of at least the corresponding grade with matching research, or recover finished stock. Each site has one finite inventory. Production costs and times remain provisional.
+
+| Grade | Proposed salvage site |
+|---|---|
+| G1 (Black powder) | Abandoned mine stores |
+| G2 (Dynamite) | Quarry storehouse |
+| G3 (TNT and ANFO) | Industrial mining depot |
+| G4 (Shaped and precision) | Specialist demolition depot |
 
 ### Solvent
 G1 Turpentine and ethanol · G2 Acetone and naphtha · G3 Chlorinated · G4 Specialised (NMP, photoresist strippers)
@@ -311,11 +340,13 @@ Second ladder, **four grades**; the twelve polymers below are examples that guid
 | G2 | Polypropylene | Oil + Ziegler-Natta catalyst | 6 |
 | G2 | PET | Oil or rich coal tar | 8 |
 | G3 | Acetal | Wood or coal gas | 5 modules but high knowledge cost — unzipping, needs end-capping, anhydrous feed |
-| G3 | Polycarbonate | Coal + salt (phosgene) | 9 |
+| G3 | Polycarbonate | Integrated polymer plant | 9 |
 | G3 | Nylon | Coal + air + water | 9 |
 | G3 | ABS | Coal + carbide + ammonia | 12 — three monomer chains converge |
 | G4 | PTFE | Fluorspar + salt + methane | 8. Needs Monel vessels |
 | G4 | Polyimide | Oil or rich coal tar | 10 |
+
+**Phosgene** is a stockable hazardous gas. Pickup, lorry and pipe are its only transport modes. The G3 polycarbonate line can draw from a separate supplier.
 
 Progression axis: **chemistry** (chlorine → cracking → ammonia → fluorine).
 
@@ -393,7 +424,7 @@ Nineteen goods covering the whole gas, liquid and chemical-feedstock layer. Two 
 | **Naphtha** | G1 stale (salvaged, light ends lost) · G2 fresh | G2: crude column, plastic pyrolysis, delayed coking, Fischer-Tropsch; G1 → G2 by stale fuel recovery | Cracker feed, solvent |
 | **Kerosene** | — | Crude column middle cut | Lamps, jet fuel, heating, Gas Turbine fuel, solvent |
 | **Diesel** | G1 stale (salvaged: water, microbes, gums) · G2 fresh | G2: crude column, FT; G1 → G2 by stale fuel recovery | Engines, trucks, locomotives, Gas Turbine fuel |
-| **Medium oil fraction** | — | Not decided | Not decided |
+| **Medium oil fraction** | — | Crude column, increased by medium specialisation | Diesel and kerosene processing |
 | **Heavy oil fraction** | — | Crude column bottoms | Burner and boiler fuel, vacuum column feed, coker feed, bitumen |
 | **Methanol** | — | Wood distillation; syngas + Cu-Zn catalyst | Formaldehyde, acetic acid, MTO, fuel |
 | **Ethanol** | — | Grain/sugar fermentation; wood acid hydrolysis | Dehydration to Olefins, solvent, antiseptic, fuel |
@@ -410,10 +441,10 @@ Nineteen goods covering the whole gas, liquid and chemical-feedstock layer. Two 
 
 *Phenol is folded into Aromatics as an aromatic; Propylene is folded into Olefins. This resolves the "phenol or propylene" question by keeping both as members of larger families.*
 
-### Crude oil — input only, routed by recipe, never a satisfaction ladder
+### Crude oil — player-selected feeds and refinery specialisation
 G1 sour heavy · G2 sour medium · G3 medium sweet · G4 light sweet
 
-Nothing consumes crude except a Column, so the "higher satisfies lower" rule never fires. Progression comes from **deposit distribution**, not grade: light sweet exists in small shallow pockets and old tank farms — enough to learn on, not to industrialise. Heavy sour is the big field still there in year thirty, and it needs vacuum column + coker + hydrotreater + Claus before reaching the same endpoint.
+Columns accept all enabled grades above or at the recipe minimum. [Specialisation](mining-and-metal-states.md#grade-controls) biases output toward heavy, medium or light fractions. A balanced setting is available. Progression comes from **deposit distribution**, not grade: light sweet exists in small shallow pockets and old tank farms — enough to learn on, not to industrialise. Heavy sour is the big field still there in year thirty, and it needs vacuum column + coker + hydrotreater + Claus before reaching the same endpoint.
 
 *Crude grade does not change **what** you build at the end — it changes how much plant sits in front of it. The last four nodes (cracker, compressor, cryogenic condenser, polymerisation reactor) are identical on every route.*
 
@@ -421,7 +452,7 @@ Nothing consumes crude except a Column, so the "higher satisfies lower" rule nev
 Decades-old stored fuel fails two different ways: **diesel** grows water, microbes and dissolved gums but keeps its boiling range; **naphtha** loses its light ends to evaporation, so distillation cleans them but cannot restore volatility.
 
 - Diesel G1 (stale) → Separator (outside) → Column, 2 slots: Contactor above, **Burner below** → Diesel G2 + Oil waste
-- Naphtha G1 (stale) → same shape at higher tray grade → Naphtha G2 + Oil waste
+- 5 L Naphtha G1 + 1 L Light Oil + filter media + hydrogen + low heat → 5 L Naphtha G2 + 1 L Oil Waste. Install a CoMo catalyst in the finishing unit.
 - As **cracker feed** naphtha is finished at that point
 - **Oil waste** absorbs water bottoms, bio sludge, filter cake, spent media and gum residue. Sinks: burn dirty in a Burner, landfill, or coke it later
 - Antioxidant (phenol, via Aromatics) is an **optional input** raising shelf life or output grade
@@ -542,7 +573,7 @@ Used far more widely than its name suggests — it is a prerequisite for iron, n
 | G2 | DC brushed — commutator, brushes, wound field. *No magnets needed* | Wire G2, Magnetic Core G1, Moving Parts G2, Insulator G2 |
 | G3 | AC induction — robust, still no magnets | Wire G2, Magnetic Core G2, Moving Parts G2, Insulator G3 |
 | G4 | PM servo | Wire G3, Magnetic Core G3, Nd-Fe-B + dysprosium, Moving Parts G3, Chips |
-| G5 | SynRM / wound-rotor — **no rare earths** | Magnetic Core G3-4, Wire G3, Moving Parts G4, Chips G3, Electrical Components G4 |
+| G5 | SynRM / wound-rotor — **no rare earths** | Magnetic Core G3-4, Wire G3, Moving Parts G4, Chips G2 (Integrated circuit), Electrical Components G4 |
 
 *G5 needs less material and more control, so it is the rung where Chips become more valuable than Neodymium. A settlement that never found rare earths can still reach the top of the ladder if its electronics are good.*
 
@@ -563,10 +594,22 @@ Shares the Compressor ladder's shape; liquids rather than gas. Built from constr
 G1 Hand / salvaged · G2 Piston and gear · G3 Centrifugal, multistage · G4 Hermetic and high-pressure
 
 ### Drill
-G1 Hand auger and pick
-G2 Pneumatic rock drill — *needs the Compressor, the early reason to build one*
-G3 Rotary rig — diesel and hydraulic
-G4 Deep and directional — Chips, Moving Parts G4
+
+Use one drill for each new tool or refit above G1. Tool G2 needs Drill G1, Tool G3 needs Drill G2 and Tools G4–G6 need Drill G3. Players may use a higher drill up to G3. Reserve Drill G4 for Mining Equipment G5. Keep tungsten and diamond tooling routes for G3 and G4 drills.
+
+### Mining Equipment
+
+Install one kit on each specialised extraction face. Ordinary digging stays available from the start. Sorting, crushing and beneficiation operate independently of the kit. Each kit is a single 60-weight case that fills one pickup. Lorries use the standard container.
+
+| Grade | Extraction equipment | Minimum drill | Other inputs, one each |
+|---|---|---|---|
+| G1 | Hand extraction kit | None | Frame G1, Tool G1, Moving Parts G1, Fastener G1 |
+| G2 | Auger and winch | G1 | Frame G1, Moving Parts G1, Fastener G1, Wire G1 |
+| G3 | Pneumatic rig | G2 | Frame G2, Moving Parts G2, Compressor G2, Hydraulic Equipment G2, Piping G2 |
+| G4 | Hydraulic rotary rig | G3 | Frame G3, Moving Parts G3, Engine G3, Hydraulic Equipment G3, Durable Alloy G2 |
+| G5 | Deep directional rig | G4 | Frame G4, Moving Parts G4, Motor G4, Hydraulic Equipment G4, Durable Alloy G3, Integrated Electronics G2, Optics G2 |
+
+The kit drives the moving rig. Separately install fixed clamps or feeds at faces G3–G5 using Hydraulic Equipment G2–G4 respectively. Mechanical sorters use Hydraulic Equipment G2. Crushers and beneficiation presses use G3. Manufacturing uses independent hydraulic drives on presses, rolling mills, machine tools, assembly and drawing lines.
 
 ### Lighting
 Each rung uses a different chain already built, and lighting drives settler productivity and safety — so it is a consumer of industry, not only an input.
@@ -621,11 +664,8 @@ The proposed Lorry powertrain options can be built as ICE, hybrid, electric or h
 *This is the point of the tag: it is not cosmetic. Running four powertrains means running four fuel chains, so most settlements will standardise — and that standardisation is a real strategic commitment.*
 
 ### Agricultural Equipment
-Abstraction of all farm vehicles and implements.
-G1 Hand tools — plough, scythe, flail. *Frame G1, Tool G2*
-G2 Animal-drawn — seed drill, harrow, cart. *+ Moving Parts G1, Wire G1*
-G3 Tractor and implements — *Engine G3, Hydraulic G2, Moving Parts G2, Sheet G2*
-G4 Combine and precision — *Chips, Hydraulic G3, Motor G4, Electrical Components G3*
+
+Install one set of the exact garden grade. G1 uses hand tools, G2 uses a cart and implements, G3 uses a tractor in the service yard and G4 fits precision implements to the gantry. G3 and G4 require Hydraulic Equipment G2 and G3 respectively in their recipes. Only Garden G4 requires an Agri-Forestry Robot. Water, glass, light and existing crop recipes still apply. The robot changes the quantity harvested while the crop stays G1.
 
 ### Pickup Truck and Lorry
 
@@ -634,33 +674,34 @@ Existing pickup deployments use `pickup_truck` and lorries use `truck`. When an 
 save contains a Truck G2, it becomes a G1 pickup. All other old Truck grades count
 as G1 lorries. Neither change alters a deployed vehicle's load capacity.
 
-### Car
-G1 Salvaged car · G2 Steam car · G3 Diesel car · G4 Modern car · G5 Driverless car
+### Vehicle recovery
 
-*G3 to G4 is mainly **fuel consumption and powertrain tolerance**: G3 accepts one powertrain, G4 accepts any and burns significantly less. G5 adds autonomy.*
+A broken vehicle stays at its discovery site. It cannot carry people or goods. Send workers with Moving Parts and Tools G2+ to repair it in place, or dismantle it there for Metal Scrap. Both actions claim the same wreck. Repair restores the existing asset and scrapping removes it permanently. Workshops cannot repair vehicles. This restriction also covers damaged pickups, lorries and other passenger vehicles regardless of their grade. Drones cannot carry passengers and use the Workshop rules below.
 
-### Locomotive
-G1 Motorised cart on rails · G2 Steam locomotive · G3 Diesel · G4 Electric · G5 High-power electric
+| Asset | G1 source and condition | Result of on-site repair | Other manufactured grades |
+|---|---|---|---|
+| Car | Ruined garage, damaged | G2 (Regular) | G3 (Modernised hybrid), G4 (Electric) |
+| Locomotive | Abandoned railway depot, broken | G2 (Regular coal) | G3 (Regular diesel), G4 (Electric) |
+| Ship | Abandoned port, broken | G2 (Diesel) | G3 (Electric) |
 
-*Electric grades require Overhead Catenary or third rail, so the locomotive grade gates on grid build-out rather than on manufacturing alone.*
+A working freight locomotive needs at least one wagon. Electric rail service also requires a powered line. A repaired ship can enter service at its port.
 
-### Ship
-G1 Small · G2 Medium · G3 Large
-Powertrain tag applies: sail and steam at G1-2, diesel and electric above.
 
 ---
 
-### Construction Equipment — a *cost*, not a producer
-Consumed as capital on **advanced** construction recipes only. Early and mid-tier buildings (including the blast furnace, which gates too much downstream) require none.
+### Construction Equipment
 
-| G | What it is | Inputs |
+Reserve one reusable set for every construction job, including module builds and extensions. Release it on completion or cancellation. One starting G1 set allows the crew to erect the workshop and first furnace. Simultaneous jobs require separate sets. A higher set may do a lighter job.
+
+| Grade | Role | Typical job |
 |---|---|---|
-| G1 | Hand tools, winch, scaffold, jackhammer | Frame G1, Tool G2, Moving Parts G1, Fastener G1, Piping G2 + Compressor G1 |
-| G2 | Excavator, loader, mixer, dump truck | Frame G2, Sheet G2, Moving Parts G2, Hydraulic G2, Vessel G2, Wire G2, Engine G3 |
-| G3 | Tower crane, hoist, concrete pump | Frame G3, Moving Parts G3, Hydraulic G3, Electrical Components G3, Wire G3, control unit |
-| G4 | Heavy lift, automated plant | Frame G4, Moving Parts G4, Hydraulic G4, Chips, Lightweight Alloy |
+| G1 | Hand tools, winch and scaffold | Starter construction, utility networks, early metallurgy |
+| G2 | Excavator, loader and mixer | Earthmoving, industrial foundations and G2 bridges |
+| G3 | Tower crane, hoist and concrete pump | Tall housing, G4 manufacturing, data centres and G3 bridges |
+| G4 | Heavy lift and automated plant | G4 bridges and supercritical plants |
 
-*G4 is optional — three grades may be enough unless you want a gate on dams, launch pads and supercritical plant. Tall housing is the intended G3 gate.*
+The G1 replacement kit takes a Frame G1 and a Tool G1. Construction Equipment G2 through G4 takes matching hydraulic equipment. Provide a staffed assembly route to the first crane and the first servers before requiring automated G4 production.
+
 
 ---
 
@@ -669,21 +710,36 @@ Consumed as capital on **advanced** construction recipes only. Early and mid-tie
 Five alloy families have separate grade ladders. The current game uses graded Iron and Steel directly for metal inputs and **Moving Parts** for mechanisms. Parts inherit the alloy grade; the *manufacturing* module grade decides yield and precision.
 
 ### Iron
-G1 Bloomery / wrought iron — soft, fibrous, forge-welds well
-G2 Cast iron — brittle, excellent in compression
-G3 Ductile iron — magnesium-treated, tough
+G1 Pig Iron / Cast Iron · G2 Forgeable Iron · G3 Refined Iron · G4 High-Purity Iron
+
+Casting and cooling retain the grade. Hot Cast Iron describes the intermediate state across all grades.
 
 ### Steel
-G1 Puddled / crucible — variable carbon
-G2 Mild steel — structural, plate, rebar
-G3 Alloy steel — Cr-Mo, boiler tube, shafts, gears
-G4 Tool steel — hardened, cutting and forming
+G1 Basic Steel — early forgings and simple fittings
+G2 Structural Steel — beams, plate and rebar
+G3 Engineering Steel — pressure equipment, shafts and gears
+
+Molten Steel, Hot Cast Steel and cooled Steel share these three grades. Transfer liquid iron straight to the chamber, or cast and cool iron before storage and pay for a remelt later. Both routes cast and cool the steel once.
 
 ### Durable Alloy — hardness and wear
 G1 Case-hardened steel — carbon pack in a Retort
-G2 Tungsten carbide + cobalt
+G2 Tool steel or cemented carbide. For tungsten tool steel, remelt Engineering Steel with Tungsten and Carbon G3+ using Heat G3+. The carbide and alloy tool-steel routes remain available.
 G3 Silicon carbide / CBN
-G4 Synthetic diamond
+G4 Diamond-faced or multilayer carbide composite
+
+### Diamond — synthetic only
+
+Exclude diamonds from all deposits, Mixed Ore, sorting and site recovery. For coal-derived feed, distil coal tar to pitch and graphitise it to make Carbon G4. Natural graphite (Carbon G3) also qualifies. Players choose eligible grades as usual.
+
+| Grade | Production | Uses |
+|---|---|---|
+| G1 Industrial grit | Graphite G3+, Heat G3+ and electricity in a high-pressure, high-temperature (HPHT) press | Optional diamond wire for silicon wafer slicing |
+| G2 Selected crystals | The same feed with controlled, slower growth | Drill G3, diamond-faced Durable Alloy G4, fine-wire dies for Wire G4 and seeds for G3 |
+| G3 Precision diamond | Chemical vapour deposition (CVD) on G2 seed stock using methane, hydrogen and electricity, followed by polishing | Drill G4, precision finishing for Optics G4 and jewellery for Luxury Goods |
+
+Keep tungsten tooling for both advanced drills. Standard wafer and wire lines remain available. Charge abrasive and die wear across a production batch. The press can start without a pre-existing diamond supply. Treat the seed as part of the finished CVD crystal.
+
+The production choices draw on [GIA’s review of diamond growth](https://www.gia.edu/hpht-and-cvd-diamond-growth-processes). The industrial uses follow the [USGS industrial diamond review](https://pubs.usgs.gov/myb/vol1/2019/myb1-2019-diamond-industrial.pdf#page=3). Grades and heat bands are gameplay choices.
 
 ### Conductive Alloy — carries current
 Low resistivity is the whole point.
@@ -738,7 +794,7 @@ G1 Stainless steel · G2 Nichrome · G3 Inconel · G4 Single-crystal blade alloy
 | **Vessel** | Tanks, drums, housings, pump bodies, engine blocks, pressure shells | Iron, Steel, High-Temp | Casting mould, Press, Joining |
 | **Piping** | Pipe, tube, ducting, manifolds, heat exchanger tube | Clay or Lead · Steel *or* Thermoplastic G2+ · Copper G3+ · High-Temp G2+ | Drawing & Extrusion, Rolling mill |
 | **Wire** | Wire, cable core, rod, springs, mesh, filament | Conductive Alloy, Flexible | Drawing & Extrusion, Process chamber (anneal, varnish) |
-| **Tool** | Cutting tools, dies, moulds, jigs, hand tools, drill bits | Durable, Steel G4 | Machine Tool, Press, Burner (heat treat) |
+| **Tool** | Cutting tools, dies, moulds, jigs, hand tools, drill bits | Durable Alloy G2, Engineering Steel | Machine Tool, Press, Burner (heat treat) |
 | **Moving Parts** | Gears, bearings, shafts, valves, cams, blades, impellers, pistons, linkages | Steel, Durable, High-Temp, Flexible | Machine Tool, Casting mould, Press, Additive |
 
 **Grade rules**
@@ -757,7 +813,7 @@ G1 Stainless steel · G2 Nichrome · G3 Inconel · G4 Single-crystal blade alloy
 | G | Tool | Bill of materials |
 |---|---|---|
 | G1 | Hand tool | Iron G1, wood |
-| G2 | Steel hand tool | Steel G2–G4, wood or thermoset handle |
+| G2 | Steel hand tool | Steel G2–G3, wood or thermoset handle |
 | G3 | Powered hand tool | Thermoset G1 housing, Wire, Moving Parts G1, Fastener G1. *Bakelite housings are historically correct here* |
 | G4 | Bench tool | Thermoplastic G2–3, Sheet G2, Rubber, Moving Parts G2, Fastener G2–3 |
 | G5 | Machine tool | Electronic Components G2, Plastic G3–4, Hydraulic Equipment G1, Moving Parts G3, Fastener G4 |
@@ -807,10 +863,18 @@ G1 Stainless steel · G2 Nichrome · G3 Inconel · G4 Single-crystal blade alloy
 ## 13. Electronics
 
 ### Printed Circuit Board
-G1 Phenolic paper + copper foil — single sided, punched. Thermoset G1 + Copper foil
-G2 FR-4 — glass fibre + epoxy + flame retardant, double sided, plated through holes
-G3 Multilayer — laser vias, gold plating, impedance control
-G4 Flex / RF — polyimide or PTFE substrate
+
+The proposed ladder keeps bare boards separate from populated controllers. Each damaged device contributes one salvage outcome. Loose chips are manufactured only. Existing Electrical Components G1 (Salvaged) and Servers G1 (Recovered server) remain separate finds.
+
+| Grade | Supply |
+|---|---|
+| G1 (Salvaged board) | Recover from machinery or office equipment. Test before populating. |
+| G2 (Phenolic paper) | Laminate copper foil on phenolic resin and mill-made paper. |
+| G3 (FR-4) | Use glass fibre, epoxy, copper foil and conductive alloy. |
+| G4 (Multilayer) | Build up an FR-4 board with additional copper foil. |
+| G5 (Flex / RF) | Laminate copper foil on a specialist polymer substrate. |
+
+Sort 5 kg E-Waste from damaged devices into 2 kg Metal Scrap, 1 kg Salvaged Plastic, 1 kg Broken Glass and 1 kg Waste Metal. Working boards and controllers are separate finds.
 
 ### Electrical Components
 **Merged with Electrical Equipment** — one good standing in for breakers, resistors, capacitors, inductors, relays, switches, connectors and contactors. Keeps the energy network to five pillars: generation, storage, Wire, Transformer, and Components as the glue.
@@ -825,19 +889,23 @@ G4 Flex / RF — polyimide or PTFE substrate
 *The G2 to G3 step is where **Chips first appear as an input** — a good place for the player to feel the electronics chain arrive.*
 
 ### Chips
-G1 Salvaged die — recovered working ICs from e-waste
-G2 Discrete and mature node — diodes, transistors, simple logic. Contact or projection lithography, aluminium interconnect
-G3 Integrated circuit — DUV lithography, copper interconnect, hafnium oxide
-G4 Leading edge — EUV, cobalt/ruthenium interconnect
 
-**Hard requirements**: Cleanroom at grade, Ultrapure Water (Filter Media G4), Semiconductor gases, Vacuum Pump, high-purity quartz.
-*Lithography is the module whose grade decides whether you make diodes or CPUs. Everything else in a fab is incremental.*
+All grades need Silicon Wafer, Ultrapure Water, Semiconductor Gases and Air Gas G3+ (Specialty supply). G1 (Discrete and mature node) starts in a basic cleanroom. G2 (Integrated circuit) and G3 (Leading edge) share installed Optics G4 (Lithographic). The line keeps the optics between runs.
 
-### Computers
-G1 Salvaged / repaired — assembled from recovered boards and chips
-G2 Control unit — microcontroller class, industrial automation
-G3 General computer — CPU G3 + memory + storage
-G4 High-performance — HBM, SiC power, liquid cooling
+### Integrated Electronics
+
+| Grade | Controller inputs |
+|---|---|
+| G1 (Salvaged controller) | Recover an intact unit from a control room or office. |
+| G2 (Basic controller) | PCB G2 (Phenolic paper) or a tested PCB G1 (Salvaged board) with Chips G1 (Discrete and mature node) |
+| G3 (Embedded controller) | PCB G3 (FR-4) with Chips G2 (Integrated circuit) |
+| G4 (High-performance controller) | PCB G4 (Multilayer) or G5 (Flex / RF) with Chips G3 (Leading edge) |
+
+Manufactured controllers also use wire, electrical components and tin. Machines that needed a basic, embedded or high-performance controller retain that capability requirement.
+
+### Computers · Servers
+
+G1 (Recovered server) comes from offices. G2 (Local server), G3 (Rack server) and G4 (Compute cluster) use one basic, two embedded and four high-performance controllers respectively.
 
 ### Transformer
 G1 Salvaged / rewound — recovered core, new windings
@@ -875,7 +943,7 @@ A single ungraded good with two production routes.
 | **Grasses** | G1 wild pasture · G2 sown ley · G3 silage | Grazing, hay, silage. Feeds livestock and the Solid Biofuel G1 line |
 
 | **Legumes** | G1 · G2 · G3 | Beans, peas, lentils. Protein crop **and** nitrogen fixer — planting them raises soil grade, reducing Fertiliser demand on the following crop |
-| **Oilseed** | G1 · G2 · G3 | Rapeseed, sunflower, soy, olive. Pressed for Vegetable Oil; press cake is Animal Feed G2 |
+| **Oil Crops** | Single grade | Rapeseed, sunflower, soy and olives. Press for Vegetable Oil and Animal Feed G2 (Compounded). |
 | **Tea & Coffee** | G1 · G2 · G3 | Pure morale goods. Climate-restricted, so usually a trade good rather than home-grown |
 | **Mushrooms** | G1 foraged · G2 cultivated · G3 controlled substrate | Cultivated on Forestry Waste and Agricultural Waste — turns a residue into food |
 
@@ -935,7 +1003,7 @@ G3 Syrup and glucose — Grains or Starch Roots hydrolysed with Acid G2 or enzym
 | **Bread** | 1 Flour + 1 Water → 1 Bread | Any kitchen |
 | **Cooked Rice** | 1 Rice → 1 Cooked Rice | Any kitchen |
 | **Vinegar** | Ethanol + air, acetic fermentation | Process chamber. *Also Acid G1 for industry* |
-| **Vegetable Oil** | Oilseed pressed, optionally solvent-extracted | Press G2, Separator, Liquid filter. *Solvent extraction at G3 raises yield but consumes Solvent G2* |
+| **Vegetable Oil** | Oil Crops pressed, optionally solvent-extracted | Press G2, Separator, Liquid filter. *Solvent extraction at G3 raises yield but consumes Solvent G2* |
 
 ### Cooked Food
 The playable kitchen recipe converts 10 Vegetables, 5 Meat, 5 Flour and 5 Water into 5 Cooked Food. See [Kitchens and gardens](../recipe-def.md#kitchens-and-gardens) for ingredient sources.
@@ -1007,9 +1075,9 @@ Settler need goods with seasonal pressure, plus one industrial line. Clothing we
 
 | Good | Grades | Source | Notes |
 |---|---|---|---|
-| **Fibre Crops** | G1 · G2 · G3 | Flax, hemp, cotton, jute | Retting and scutching before spinning. Hemp and flax are temperate; cotton needs warmth |
-| **Wool** | G1 coarse · G2 fine · G3 selected fleece | Sheep, goats | Scoured with Alkali G1-2; the grease recovered is lanolin for Toiletries |
-| **Silk** | G1 wild/tussah · G2 cultivated · G3 fine reeled | Silkworms on mulberry | Slow, labour-heavy, climate-restricted. Feeds Luxury Clothing and, at G3, parachutes and insulation |
+| **Fibre Crops** | Single grade | Flax, hemp, cotton, jute | Retting and scutching before spinning. Hemp and flax are temperate; cotton needs warmth |
+| **Wool** | Single grade | Sheep, goats | Scoured with Alkali G1-2; the grease recovered is lanolin for Toiletries |
+| **Silk** | G1 wild/tussah · G2 cultivated · G3 fine reeled | Finite urban salvage | Textile mill G1, brick houses G2, concrete villas G3. Any recovered silk can line a luxury coat. G2+ also feeds fine fabric. Trade is planned. |
 
 *Synthetic fibre is not a separate good — Thermoplastic G2 (polyester, nylon) and Aramid feed the same spinning recipes at higher grades.*
 
@@ -1018,7 +1086,7 @@ Settler need goods with seasonal pressure, plus one industrial line. Clothing we
 
 | G | Made from | Modules |
 |---|---|---|
-| G1 | Fibre Crops G1 or Wool G1, hand-spun | Tool G2 (spindle, handloom) |
+| G1 | Fibre Crops or Wool, hand-spun | Tool G2 (spindle, handloom) |
 | G2 | Any fibre, spun and woven | Motor G2, Moving Parts G2 (spinning frame, power loom) |
 | G3 | + bleaching (Chlorine), dyeing (Pigment), fulling | + Contactor, Process chamber |
 | G4 | Thermoplastic G2-4 or Aramid, extruded and woven | Drawing & Extrusion G3, Motor G3 |
@@ -1038,7 +1106,7 @@ Hides + Alkali G1 (liming) + tannin or Mineral Salts (chromium sulfate) → *Ves
 |---|---|---|---|
 | **Clothing** | G1 rough · G2 serviceable · G3 good | Fabric + Thread + Fastener G1-2 | Baseline settler need. Wears out; shortage costs health and morale |
 | **Cold Weather Clothing** | G1 layered wool · G2 lined and windproof · G3 insulated technical | Wool, Leather, down or Insulator G2, Fabric G3-4 | **Seasonal requirement**, not a luxury. Without it, winter labour output falls and illness rises |
-| **Luxury Clothing** | G1 fine wool · G2 silk · G3 tailored | Silk, Fabric G3, Pigment, fine Fastener | Pure morale and status. Also a high-value trade good per unit mass |
+| **Luxury Goods** | G1 jewellery and fur coat, sold together | Leather G3, Silk G1+, Gold, Silver and Diamond G3 | One stock target of five complete sets from Settler Demand 9. Finished leather stands in for the fur-on hide. |
 
 ### Industrial Protective Equipment
 G1 Leather apron, gloves, goggles — *Leather Goods G1, Glass*
@@ -1064,7 +1132,10 @@ G4 Clean-room and full protective — *Fabric G4, Filter Media G4, sealed system
 Disease and injury are the main population risks in a settlement, so this is a health system rather than a product line. Most of it falls out of chains that already exist — coal tar, ethanol, chlorine and the fermenter.
 
 ### Iodine
-From Iodine brine or seaweed ash + Chlorine · *Contactor, Separator, Condenser*
+Concentrate seawater at the coast or pump a surveyed underground deposit to supply Brine. The iodine recovery line takes Brine, Chlorine and power and returns Iodine and Wastewater. Both sources use one Brine inventory for gameplay. Industrial Salt can also come from evaporation. Lithium recovery still needs a lithium-bearing field.
+
+An eligible nitrate-bearing deposit has a proposed 5% chance per 20-unit batch of yielding 19 Mineral Salts and 1 Iodine. Otherwise all 20 units are Mineral Salts. The outcome is fixed when extracted. [USGS iodine sources](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026_ver.1.2.pdf#page=105)
+
 **Uses**: antiseptic (tincture with Ethanol), goitre prevention as a food additive, contrast medium at G3 medicine, and polariser film for displays.
 
 ### Antibacterials
@@ -1113,13 +1184,17 @@ Ultrapure Water (Filter Media G3-4) + Industrial Salt or Sugar G2 → sterile Bo
 **The purity gate is the point**: IV fluid is unmakeable until water treatment is good, which ties trauma survival to the filtration chain.
 
 ### Vaccines
-Prevention rather than treatment — the difference between a bad winter and a collapse.
-G1 Variolation and cowpox — no industry needed, just knowledge and a source
-G2 Cultured — eggs or broth, inactivated. *Requires Compressor G2 cold chain and Cleaning Products G4*
-G3 Modern — cell culture, adjuvants, refrigerated distribution
-G4 mRNA and engineered — Chips-era biotech
 
-*Vaccines are the one medical good that acts on the **population** rather than the patient, and the cold chain means losing power costs you the whole stock.*
+Each grade unlocks a local medical production order through matching research. Packs support population Immunity. All grades require refrigerated storage and transport. Production costs remain provisional.
+
+| Grade | Settlers supported per pack | Additional source |
+|---|---:|---|
+| G1 (Starter immunisation) | 5 | Ruined hospital pharmacy |
+| G2 (Cultured) | 10 | Ruined hospital pharmacy |
+| G3 (Modern) | 15 | None |
+| G4 (mRNA and engineered) | 20 | None |
+
+Provisional salvage limit per surviving hospital cache is one or two sealed packs total across G1 and G2. A depleted cache or shelled foundation yields none.
 
 ### Medical Equipment
 Masks to ventilators. Imaging split out below.
@@ -1141,21 +1216,28 @@ Its own good — a different engineering problem from instruments, and the deepe
 *MRI at G4 sits behind two separate G4 ladders at once, which makes it a reasonable "you have arrived" marker for a settlement.*
 
 ### Robots
-Three goods, one shared grade structure. They differ in what they are built to do, not in how they are made.
 
-| G | Tier | Inputs |
+G1 robots and G1 drones require a Workshop with **either a fitted G2+ attachment or an assigned L3+ Mechanic**. A high Workshop grade alone does not qualify. Recover one matching damaged unit, deliver it and the parts to the Workshop, then replace that chassis with one working unit on completion.
+
+| G1 robot | Proposed salvage location | Repair parts |
 |---|---|---|
-| G1 | **Salvaged** — industrial arm or unit found and reconditioned, limited program | *recondition:* Moving Parts G2, Electrical Components G2, Chips G1 |
-| G2 | **Human-operated** — teleoperated or assisted. A person is still in the loop | Moving Parts G3, Motor G4, Hydraulic G3, Chips G2, Electrical Components G3, Lightweight Alloy G2 |
-| G3 | **Autonomous** — operates unsupervised within its domain | Moving Parts G4, Motor G5, Hydraulic G4, Chips G3, Computers G3, sensors, Lightweight Alloy G4 |
+| Agri-Forestry | Mechanised farm or forestry depot | Motor, Hydraulic Equipment, Integrated Electronics G2+ |
+| Industrial | Assembly works or bottling plant | Motor, Moving Parts, Integrated Electronics G2+ |
+| Medical | Hospital equipment room | Medical Equipment G2+, Optics G1+ |
 
-**Medical Robots** — surgical assistance, precision positioning, pharmacy and lab automation. G2 is the realistic ceiling for surgery; G3 handles dispensing, sample handling and diagnostics.
+The Workshop repairs medical units before clinic installation. The following Compute rules apply to all three robot families.
 
-**Industrial Robots** — welding, assembly, machining, materials handling, hazardous-environment work. The strongest labour multiplier in the game, and the only way to run high-hazard recipes with no injury rate at all.
+| Robot grade | Compute to make or commission | Compute per active robot | G4 garden harvest | G4 manufacturing output |
+|---|---|---|---|---|
+| G1 Salvaged | 4 | 1 | 100 kg | 100% |
+| G2 Human-operated | 6 | 1 | 125 kg | 125% |
+| G3 Autonomous | 10 | 1 | 150 kg | 150% |
 
-**Agri-Forestry Robots** — planting, weeding, harvesting, felling, yard work. Effective against the labour ceiling on agriculture, which is what otherwise caps population growth.
+A powered G1 Data Centre with 100 servers supplies 100 Compute per cycle. Unused capacity expires. MRI work shares this supply.
 
-*Robots replace **labour**, not modules. A recipe's `labour[]` requirement is met by settlers or by robots at a conversion rate set by grade — so the decision is whether to spend people or capital, and a settlement short of settlers but rich in industry can substitute. G3 also removes the IPE injury rate entirely, since nobody is in the room.*
+Install one Agri-Forestry Robot in each G4 garden and one Industrial Robot on each G4 manufacturing line. These lines are Machine Tool, Press, Rolling Mill, Drawing & Extrusion, Assembly, Joining, Surface Treatment and Additive Works. Keep installed tooling, server and utility requirements. Bonuses apply once to main product quantity. Carry fractional units between cycles. Medical robots retain their specific healthcare effects.
+
+Industrial and agricultural robots use Hydraulic Equipment G2 for G2 production and G3 for G3. Medical robots use G3 and G4 respectively.
 
 ### Design notes
 - Medicine acts on **rates**, not stock: illness incidence, injury severity, mortality, recovery time. A settlement with Antibiotics G2 and Bandage G2 survives things that would otherwise end it
@@ -1183,7 +1265,7 @@ Five rungs.
 G1 Air-pump weapons — pre-charged air rifles: quiet, no propellant chain · *Steel G2, Vessel G2 (air reservoir), Moving Parts G1; charged by hand pump or Compressor G1*
 G2 Black-powder firearms — musket, revolver · *Steel G3, Tool G4; fires Munitions G1 (Explosive G1)*
 G3 Simple bolt rifles · *Steel G3, Tool G4, Moving Parts G2; fires Munitions G2*
-G4 Advanced modern rifles · *Steel G4, Tool G5, Moving Parts G3, Lightweight Alloy G2, Thermoplastics G3; fires Munitions G3*
+G4 Advanced modern rifles · *Steel G3, Tool G5, Moving Parts G3, Lightweight Alloy G2, Thermoplastics G3; fires Munitions G3*
 G5 Night-capable weapons — **requires Optics G3** · *+ Chips G2, Electrical Components G3, Lightweight Alloy G3*
 
 **Darkness rule.** G1–G4 take a **75 % damage malus when the target is in the dark**: after dusk and before dawn (19:00–05:00; the sun sets 18–19 and rises 05–06) with no lighting within 10 m of the target. **G5 takes no malus** and fights at full damage at night. Lighting near the target (a campfire, a lit kiln, furnace or kitchen, later the Lighting good) lifts the malus for everyone, so lighting the perimeter is the cheap answer and G5 the expensive one. Implemented in `scripts/combat_system.gd` from `data/catalog/combat.json` ("darkness").
@@ -1195,7 +1277,7 @@ G5 Night-capable weapons — **requires Optics G3** · *+ Chips G2, Electrical C
 ### Munitions
 G1 Ball and shot — Lead + Explosive G1 · *Casting mould*
 G2 Cartridge — Conductive Alloy G2 (brass case) + Lead core + Explosive G2 + primer (Mineral Salts) · *Press, Drawing & Extrusion G2*
-G3 Jacketed and steel-core — + Steel G4, smokeless propellant (Explosive G3) · *Press G3*
+G3 Jacketed and steel-core — + Durable Alloy G2, smokeless propellant (Explosive G3) · *Press G3*
 G4 Specialised — tracer, armour-piercing, sabot · *+ Durable Alloy, Tungsten*
 
 ### Large Munitions
@@ -1225,29 +1307,40 @@ G3 Jet — *Lightweight Alloy G4, High-Temp Alloy G3-4, turbofan, Chips G3*
 *Not exclusively military: G1 is reconnaissance and mapping, G2 is transport and crop-dusting, G3 is long-range logistics.*
 
 ### Drones
-G1 Salvaged — hobby or industrial unit found and repaired · *recondition: Chips G1, Motor G4*
-G2 Reconnaissance — *Motor G4, Chips G2, Optics G2, battery, Lightweight Alloy G3*
-G3 Armed and autonomous — *Chips G3, Optics G3, Computers G3, Munitions*
+
+- **G1 (Salvaged)**. Recover a damaged survey drone from a ruined survey office or farm depot. Repair it with a battery and Integrated Electronics G1+ in a Workshop under the same attachment or Mechanic rule as robots.
+- **G2 (Reconnaissance)**. Assemble a new drone from a battery, Optics G2+, a frame, Lightweight Alloy G2+ and Integrated Electronics G2+.
+- **G3 (Armed and autonomous)**. The fleet depot refits one available G2 drone with a reusable licence and advanced control research. Reserve the donor during the job, replace it on completion and release it unchanged on cancellation.
 
 ### Optics
-**Not primarily military** — this good gates microscopes, cameras, lithography and imaging as much as it gates weapons.
+Install G1 optics in the workshop tools room and survey bench, G2 in the precision room, G3 for laser metrology and CNC alignment, and G4 on the shared Chips G2 (Integrated circuit) and G3 (Leading edge) lithography line. They remain fitted between batches. Each Ranged Weapon G3–G5 and Military Vehicle G2–G4 takes its own set of optics, starting at G1 and stepping up to G3. Integrated Electronics G2 (Basic controller) accepts Chips G1+ (Discrete and mature node).
 
 | G | What it is | Also used by |
 |---|---|---|
 | G1 | Ground glass — lens, telescope, magnifier · *Glass G2, grinding, Tool G4* | Medical Equipment G2 (microscope), surveying |
 | G2 | Coated optics — binoculars, scope, camera lens · *Glass G3, Vacuum Pump (coating)* | Photography, projection |
 | G3 | Precision — night vision, thermal, laser rangefinder · *Vacuum Pump, Chips G2, Germanium (IR), rare earths* | Astronomy, industrial inspection |
-| G4 | Lithographic — fused silica, EUV mirrors · *High-purity quartz, ULE glass, Molybdenum* | **Chips G3-G4 depend on this** |
+| G4 | Lithographic — fused silica, EUV mirrors · *High-purity quartz, ULE glass, Molybdenum* | **Chips G2 (Integrated circuit) and G3 (Leading edge) depend on this** |
 
 *Optics G4 is where the weapons branch and the semiconductor branch meet: the same lens-grinding capability that makes a rangefinder eventually makes a stepper.*
 
 ### Communications Equipment
-G1 Salvaged — field telephone, found set · *recondition: Conductive Alloy G2, Wire*
-G2 Valve radio — *Vacuum Pump, Conductive Alloy G2, Magnetic Core G2, Transformer G2, Glass G2*
-G3 Solid-state radio — *Chips G2, Electrical Components G3, PCB G2*
-G4 Encrypted and networked — *Chips G3, Computers G3, Optics G4 (fibre), satellite link*
 
-*Military in emphasis but civilian in effect: G2 alone changes how a settlement coordinates scouts, mines and outlying farms, and it is the first good that makes the map feel connected.*
+Capabilities are cumulative. Each equipped unit or fitted watchtower gets the sight multiplier once. One crew member carrying a kit provides the mission link for that crew. A watchtower installation affects only the tower. Kits remain reusable.
+
+| Best carried kit | Carrier sight range | Other main-map regions | Off-map expedition minimaps |
+|---|---|---|---|
+| None | 1× | Departure orders only | Locked |
+| G1 (Field radio) | 2× | Departure orders only | Locked |
+| G2 (Field computer) | 2× | Live view, reports and control | Locked |
+| G3 (Rugged laptop) | 2× | Live view, reports and control | Live observation, departure orders only |
+| G4 (Long-distance terminal) | 2× | Live view, reports and control | Live control, including new orders and recall |
+
+Before G2, a crew can leave for another region with orders but provides no live reports or view. The player waits for its return. A G3 expedition can be watched from departure but cannot be redirected or recalled. G4 adds both actions.
+
+Each kit uses an aluminium chassis, batteries, plastics and Integrated Electronics at the corresponding grade. G4 terminals share a server at the local network hub.
+
+[Electronic enclosures](https://www.covestro.com/en/applications/cases-for-consumer-electronics), [keycaps](https://www.razer.com/gb-en/gaming-keyboards-accessories/razer-pbt-keycap-upgrade-set) and [epoxy encapsulation](https://next.henkel-adhesives.com/us/en/products/compounds-for-electronics/central-pdp.html/loctite-stycast-eo-1058/68676IB.html) inform the materials. The part counts are game abstractions.
 
 ### Rations & Field Supplies
 Two catch-all goods that price **expedition duration**, so the player is not micromanaging five stockpiles per party. Consumed per person per day in the field, by civilians and military alike.
@@ -1303,7 +1396,7 @@ G3 **Military Base** — + Armoury G2, Manned Defences G3, Comms G2, Medical Equ
 Folded into **Large Munitions G1** rather than a separate good: blasting charges, mines, grenades and breaching charges are the same chemistry and the same manufacture. Uses: mining and quarrying, clearing rubble and landslides, felling structures, and — per the expedition design — **destroying infrastructure behind you** so it cannot be used against the valley.
 
 ### Design notes
-- **The propellant chain is the real gate on firearms**: Explosive G1 (black powder, from Mineral Salts + Sulfur + Pure Carbon G1) is reachable very early; Explosive G3 (smokeless) needs Acid G3 and nitration, which is mid-game chemistry
+- All Explosive grades have local Armoury orders and finite salvage routes.
 - **Brass cartridge cases were historically the hard part**, not the gun — deep-drawn Conductive Alloy G2 needs Press and Drawing & Extrusion G2. A settlement can forge rifles long before it can feed them
 - Weapons compete with industry for the same **Tool G4-G5** capacity, so arming the settlement has a direct opportunity cost in machinery
 - Optics and Communications both cross over into civilian use, so neither is wasted investment if the raiders never come

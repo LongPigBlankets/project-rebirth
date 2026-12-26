@@ -113,6 +113,7 @@ func run() -> void:
 	var model: Node3D=app.view.frontier_view.mill_model
 	expect(app.live_details.text.contains("4000"),"Inspector shows initial inventory")
 	expect(Factory.total(w.frontier.mill_stock)==4000,"Initial quantity")
+	expect(w.frontier.mill_stock.stores.silk==20,"Recovered silk in fabric stores")
 	expect(model.get_parent().name=="RuinedTextileMill","Scene installed")
 	for mesh in model.find_children("*","MeshInstance3D",true,false):
 		var bounds: AABB=mesh.get_aabb()

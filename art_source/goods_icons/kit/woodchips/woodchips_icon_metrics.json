@@ -1,0 +1,78 @@
+{
+  "revision": "woodchips_v3",
+  "objects": 699,
+  "structural_hosts": [
+    "chip bed"
+  ],
+  "topology": "A low mound of fine, freshly split woodchips",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "woodchips",
+  "camera_degrees": [
+    56.000000419977106,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 2.20 x 3.13 x 1.27"
+  ],
+  "mesh_checks": {
+    "chip bed": {
+      "vertices": 192,
+      "faces": 146,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.479,
+    "target": [
+      -0.007,
+      -0.244,
+      0.223
+    ]
+  }
+}

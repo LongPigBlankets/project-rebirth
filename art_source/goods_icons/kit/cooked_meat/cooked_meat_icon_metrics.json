@@ -1,10 +1,12 @@
 {
   "revision": "cooked_meat_v2",
-  "objects": 17,
+  "objects": 87,
   "structural_hosts": [
-    "rod"
+    "turned",
+    "scored roast",
+    "scored roast.001"
   ],
-  "topology": "Roast joints on a plate",
+  "topology": "Two glazed roast drumsticks on blue-rimmed stoneware with rosemary",
   "outline": {
     "host_ownership": true,
     "component_boundaries": true,
@@ -29,7 +31,7 @@
         "name": "shadowed_faces",
         "labels": [
           3,
-          4
+          5
         ],
         "thresholds": [
           0.65,
@@ -53,27 +55,39 @@
   "standard": "rebirth_goods_v11",
   "view": "cooked_meat",
   "camera_degrees": [
-    61.99999717184774,
+    11.000000021511672,
     0.0,
     0.0
   ],
   "validation": [
-    "bbox world 1.53 x 1.53 x 0.73"
+    "bbox world 2.00 x 2.00 x 0.74"
   ],
   "mesh_checks": {
-    "rod": {
-      "vertices": 48,
-      "faces": 26,
+    "turned": {
+      "vertices": 578,
+      "faces": 640,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "scored roast": {
+      "vertices": 8768,
+      "faces": 8706,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "scored roast.001": {
+      "vertices": 8768,
+      "faces": 8706,
       "non_manifold_edges": 0,
       "zero_area_faces": 0
     }
   },
   "frame": {
-    "span": 1.716,
+    "span": 2.24,
     "target": [
       0.0,
-      -0.169,
-      0.309
+      -0.07,
+      0.502
     ]
   }
 }

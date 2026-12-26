@@ -36,10 +36,13 @@ static func staffed(world,b) -> bool:
 static func input_pool(world,b) -> Dictionary:
 	var pool: Dictionary=world.stock.duplicate()
 	for token in pool.keys():
-		if Definitions.building_only(Inventory.good(token)): pool.erase(token)
+		var good_id:=Inventory.good(token)
+		if Definitions.building_only(good_id) or (good_id=="carbon" and b!=null and b.kind=="process_chamber"):
+			pool.erase(token)
 	# Never accept remote stock or unrelated buffers for these local utilities.
-	pool.heat=0.0; pool.carbon=0.0
+	pool.heat=0.0
 	if b==null or b.kind!="process_chamber": return pool
+	pool.carbon=0.0
 	var matches:=port_matches(world,b)
 	for good in ["heat","carbon"]:
 		if not matches.has(good): continue
@@ -48,6 +51,9 @@ static func input_pool(world,b) -> Dictionary:
 			for token in source.inventory_buffers:
 				if Inventory.good(token)==good: pool[token]=source.inventory_buffers[token]
 	return pool
+static func connected_input(recipe:Dictionary,good:String) -> bool:
+	return Definitions.building_only(good) or recipe.get("route_inputs",{}).get(good,"self")!="self"
+
 static func input_feedback(world,b) -> String:
 	var recipe:=Definitions.recipe_for(b.kind,b.current_recipe)
 	var lines:=PackedStringArray()
@@ -56,7 +62,7 @@ static func input_feedback(world,b) -> String:
 	for e in recipe.consumes:
 		var available:=Inventory.quantity(pool,e.good,int(e.get("min_grade",1)),int(e.get("max_grade",0)))
 		var reserved:=Inventory.quantity(DataSchema.dictionary(batch.get("inputs")),e.good,int(e.get("min_grade",1)),int(e.get("max_grade",0)))
-		lines.append("%s G%d+: %.0f / %.0f in %s · %.0f reserved"%[Definitions.GOODS[e.good].name,e.get("min_grade",1),available,e.qty,"connected module" if Definitions.building_only(e.good) else "storage",reserved])
+		lines.append("%s G%d+: %.0f / %.0f in %s · %.0f reserved"%[Definitions.GOODS[e.good].name,e.get("min_grade",1),available,e.qty,"connected module" if connected_input(recipe,e.good) else "storage",reserved])
 	return "\n".join(lines)
 static func missing_inputs(world,recipe: Dictionary,b=null) -> String:
 	var missing:=PackedStringArray()
@@ -213,6 +219,10 @@ func tick(world) -> void:
 			b.stats.ventilation_airflow=0.0
 			continue # Normal recipe production owns furnace status, progress and skills.
 		if not is_module(b) or b.under_construction: continue
+		if b.current_recipe.begins_with("order_"):
+			b.stats.connections=links.get(b.id,{}).duplicate()
+			b.stats.workers_present=workers(world,b).size()
+			continue
 		previous[b.id]=b.status
 		b.stats.connections=links.get(b.id,{}).duplicate()
 		b.status="Unavailable" if not world.usable_building(b) else "Waiting for connected production"
@@ -260,11 +270,11 @@ func tick(world) -> void:
 	for b in ordered:
 		if b.kind in ["heat_source","carbon_feeder"] and world.usable_building(b) and b.mode=="production": supply(world,b)
 	for b in ordered:
-		if b.kind=="process_chamber" and world.usable_building(b) and b.mode=="production": smelt(world,b)
+		if b.kind=="process_chamber" and not b.current_recipe.begins_with("order_") and world.usable_building(b) and b.mode=="production": smelt(world,b)
 	# Casting and cooling choose the incoming grade automatically, not the inspector selection.
 	for kind in ["casting_mould","cooling"]:
 		for b in ordered:
-			if b.kind==kind and world.usable_building(b) and b.mode=="production": finish_stage(world,b)
+			if b.kind==kind and not b.current_recipe.begins_with("order_") and world.usable_building(b) and b.mode=="production": finish_stage(world,b)
 	preload("res://scripts/power_network.gd").tick(world,self)
 	preload("res://scripts/exhaust_network.gd").tick(world,self)
 	for b in world.buildings:
@@ -395,6 +405,7 @@ func finish_stage(world,b) -> void:
 	if batch.is_empty():
 		var selected: Dictionary={}
 		for id in Definitions.BUILDING_TYPES[b.kind].allowed_recipes:
+			if id.begins_with("order_"): continue
 			var recipe: Dictionary=Definitions.RECIPES[id]
 			var upstream_entries:Array=recipe.consumes if casting else recipe.consumes.filter(func(e): return e.good!="water")
 			var plan:=Inventory.plan(source.inventory_buffers,upstream_entries)

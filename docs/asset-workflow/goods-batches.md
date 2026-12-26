@@ -2,15 +2,41 @@
 
 ## Current catalogue
 
-The catalogue now contains 270 goods. The [current audit](goods-icon-audit.md) reviews the icons, cargo and by-products. The earlier detail pass revised 103 Blender icons. The original batch numbers below remain as references to the first review. The following changes supersede the affected entries.
+The catalogue now contains 315 goods. The [current audit](goods-icon-audit.md) reviews the icons, cargo and by-products. The earlier detail pass revised 103 Blender icons. The original batch numbers below remain as references to the first review. The following changes supersede the affected entries.
 
+- [Molybdenum Ore](../../art_source/goods_icons/ai/molybdenum_ore.png) and [Platinum-group Ore](../../art_source/goods_icons/ai/platinum_group_ore.png) use new [Blender icon scenes](../../tools/goods_icons/goods/recovered.py). Thin blue-grey plates with pale quartz distinguish molybdenite from the dark rock with a pale vein. Both use [loose ground piles, pickup beds and lorry hoppers](../../tools/blender/hopper_loads.py). The Mixed Ore icon uses a common centreline for the handle and socket. The pick and question mark appear only in the icon.
+- Recovered ores use the [original Project Rebirth scenes](../../art_source/goods_icons/kit/ores/README.md). The first group contains Bauxite, Chromium Ore, Cobalt Ore, Copper Ore and Gold Ore. The second contains Cassiterite, Galena, Ilmenite, Lithium Ore and Manganese Ore. The third contains Nickel Ore, Rare Earth Ore, Silver Ore, Tantalum Ore and Zinc Ore. All fifteen are ungraded. Each travels loose in pickup beds and in lorry hoppers. Recovery from Mixed Ore remains a design proposal.
 - Batches 01–04 now show five frozen food types and Frozen Cooked Food with a larger snowflake, one cotton boll, a 4×4 aramid weave and folded black rubber with boots and an amber bale. The other crop icons use the same ink and highlight treatment as the pantry goods.
 - Batches 05–13 and 17–27 received material and modelling revisions. The existing imported artwork in 14–16 and the original Explosive and Car icons remain in use.
 - Wild game yields Meat and Hides. Milk, Cheese and Butter are separate goods. Honey is the hive product. Cooked Mushrooms shows one oversized slice in a skillet for readability at 60 px. These foods use labelled crates and containers. Neither cold-store grade has a freezing recipe yet.
 - Broken Glass sorts into Glass Cullet. The loose cullet uses an open pickup bed or a hopper on the lorry. Melt it to make Window Glazing or Small Containers. Construction uses Concrete Blocks and finished Window Glazing.
 - Recovered Cars can be dismantled for Engines. Diesel G1 is stale and requires a vehicle for collection. G2 cans from the garage can be carried and used for refuelling.
-- Iron and Steel each have four grades. Tool has six, with only G1–G3 usable as handheld equipment. Moving Parts has four. Consolidated construction costs and salvage inventories sum overlapping entries.
+- Iron has four grades and Steel has three. Tool has six, with only G1–G3 usable as handheld equipment. Moving Parts has four. Consolidated construction costs and salvage inventories sum overlapping entries.
 - Old saves map generic dairy to Cheese and generic frozen stock to Frozen Meat. Previously carried or dropped Car Engines transfer to storage because an Engine exceeds personal capacity. Stored fuel converts to Diesel G2.
+
+## Waste collection and treatment
+
+The four approved references are in `art_source/goods_icons/ai`. Use `tools/goods_icons/render.py` and `export.py` with the builders in `goods/sanitation_waste.py`. The editable scenes are under `art_source/goods_icons/kit/<id>`. Liquid samples are open in the icons and sealed in transit. Rebuild the three drum GLBs with `export_loose.py` using `wastewater sludge toxic_sludge`. Wastewater and Sludge use road tankers. Toxic Sludge uses a yellow drum with a curved hazard stencil and a framed tank.
+
+Build the bag, spill and eight pickup and lorry fills with `./tools/asset-build solid_rubbish_freight`. The litter is decorative and independent of recovered materials. The four goods have catalogue and freight support. Collection and treatment recipes remain design proposals.
+
+## Tyre and process icons
+
+The four references under `art_source/goods_icons/ai` and their matching Blender scenes in `art_source/goods_icons/kit` use the IDs `tyre`, `molten_glass`, `polluted_exhaust` and `supercritical_co2`. The builders live in `tools/goods_icons/goods/process_stock.py`. Use the regular kit render and export commands. The tyre also uses `export_loose.py`.
+
+The tyre has a hollow bead, raised sidewall rings and staggered tread blocks. The icon has a wider tread for readability. The 620 mm ground model lies flat and keeps its scale on both vehicle decks. Each tyre uses a single instance in the vehicle load. The pickup carries ten tyres clear of its arches and the lorry carries 216 below its side rails. The review shows ground stock and four load levels on each truck.
+
+The glass gather and suspended drop distinguish glass from a molten metal crucible. The striped chimney marks dirty exhaust, and the CO₂ gauge points into the high-pressure sector. These three goods stay inside the process. Recipes in the review remain proposals.
+
+All four icon margins measure between 1.52 and 1.76 px at 60 px. The freight test checks the tyre layout, changes to the unit count, unloading and the three building-only goods.
+
+## Recovery and fabrication
+
+The four new ImageGen references in `art_source/goods_icons/ai` cover Mixed Ore, Diamond, Carbon Fibre and Window. Tungsten Ore uses the existing Blender crystal pair. Keep the pickaxe and question mark on the Mixed Ore icon only. The rocks in a ground pile or vehicle must never identify the contents of an unsorted lot.
+
+The matching Blender scenes and metrics are in `art_source/goods_icons/kit/<id>`. Rebuild the icons with `tools/goods_icons/render.py` and `export.py`. The Carbon Fibre and Window builders in `goods/recovered.py` also provide physical models to `export_loose.py`. The three bulk goods use `tools/blender/hopper_loads.py`. Diamond uses the shared freight crate and container.
+
+Checked the five installed icons against the references and kit at 60 px. Each side has 1.52–1.99 px of clear margin. Godot captures cover the ground and four fill levels on both vehicles. Finished windows measure 1.20 × 1.10 m with the handle folded within the 80 mm rack spacing. The review keeps the mining, recovery and fabrication recipes as design proposals.
 
 ## Original review
 

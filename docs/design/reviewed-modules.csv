@@ -1,0 +1,190 @@
+id,name,placement,prototype,recipe_count,model,commit
+additive_works_g1,Additive Works G1 · Press and sinter,Production,yes,0,assets/buildings/additive_works/additive_works_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+additive_works_g2,Additive Works G2 · Wire-arc deposition,Production,yes,0,assets/buildings/additive_works/additive_works_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+additive_works_g3,Additive Works G3 · Laser powder-bed fusion,Production,yes,0,assets/buildings/additive_works/additive_works_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+additive_works_g4,Additive Works G4 · Electron beam and powder recovery,Production,yes,0,assets/buildings/additive_works/additive_works_g4.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+advanced_workshop,Workshop,Production,no,26,assets/buildings/reviewed/workshop.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+advanced_workshop_g4,Advanced Workshop,Production,no,26,assets/buildings/reviewed/advanced_workshop_g4.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+alloy_retort,Retort G3,Production,no,0,assets/buildings/reviewed/alloy_retort.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+assembly_g1,Assembly G1 · Bench,Production,yes,0,assets/buildings/reviewed/assembly_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+assembly_g2,Assembly G2 · Fitting shop,Production,yes,0,assets/buildings/reviewed/assembly_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+assembly_g3,Assembly G3 · Production line,Production,yes,0,assets/buildings/reviewed/assembly_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+assembly_g4,Assembly G4 · Clean / precision,Production,yes,0,assets/buildings/reviewed/assembly_g4.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+block_handling_g1,Block Handling G1,Extraction,no,0,assets/buildings/block_handling/block_handling_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+block_processing_station_g1,Block Processing Station G1,Extraction,no,0,assets/buildings/block_processing_station/block_processing_station_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+boiler_g2,Boiler G2 · Horizontal electric immersion boiler,Production,yes,0,assets/buildings/power/boiler_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+brick_retort,Retort G2,Production,no,0,assets/buildings/reviewed/brick_retort.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+burner_g1,Burner G1,Production,no,0,assets/buildings/reviewed/burner_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+burner_g2,Burner G2,Production,no,0,assets/buildings/reviewed/burner_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+burner_g3,Burner G3,Production,no,0,assets/buildings/reviewed/burner_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+burner_g4,Burner G4,Production,no,0,assets/buildings/reviewed/burner_g4.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+carbon_feeder,Carbon Source,Production,no,2,assets/buildings/reviewed/carbon_grinder.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+carbon_feeder_g2,Pure Carbon Source,Production,yes,0,assets/buildings/reviewed/carbon_feeder_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+casting_mould,Casting Mould,Production,no,2,assets/buildings/reviewed/casting_mould.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+casting_mould_g2,Precision Casting Mould,Production,yes,0,assets/buildings/reviewed/casting_mould_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+casting_mould_g3,Automated Precision Casting Cell,Production,yes,0,assets/buildings/reviewed/casting_mould_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+cleanroom_g1,Cleanroom G1 · Filtered room,Production,yes,0,assets/buildings/cleanroom/cleanroom_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+cleanroom_g2,Cleanroom G2 · HEPA and positive pressure,Production,yes,0,assets/buildings/cleanroom/cleanroom_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+cleanroom_g3,"Cleanroom G3 · ULPA, airlocks and gowning",Production,yes,0,assets/buildings/cleanroom/cleanroom_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+cleanroom_g4,Cleanroom G4 · Vibration-isolated fab,Production,yes,0,assets/buildings/cleanroom/cleanroom_g4.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+coking_furnace,Coking Furnace,Production,no,2,assets/buildings/power/coking_furnace.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+compressor_g1,Compressor G1,Production,yes,0,assets/buildings/reviewed/compressor_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+compressor_g2,Compressor G2,Production,yes,0,assets/buildings/reviewed/compressor_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+compressor_g3,Compressor G3,Production,yes,0,assets/buildings/reviewed/compressor_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+compressor_g4,Compressor G4,Production,yes,0,assets/buildings/reviewed/compressor_g4.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+concentrate_beneficiation_g1,Concentrate Beneficiation G1,Extraction,no,0,assets/buildings/concentrate_beneficiation/concentrate_beneficiation_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+concentrate_beneficiation_g2,Concentrate Beneficiation G2,Extraction,yes,0,assets/buildings/concentrate_beneficiation/concentrate_beneficiation_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+concentrate_beneficiation_g3,Concentrate Beneficiation G3,Extraction,yes,0,assets/buildings/concentrate_beneficiation/concentrate_beneficiation_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+condenser,Condenser,Production,no,0,assets/buildings/reviewed/condenser.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+condenser_g2,Condenser G2 · Electric condenser,Production,yes,0,assets/buildings/reviewed/condenser_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+condenser_g3,Condenser G3 · Cryogenic condenser,Production,yes,0,assets/buildings/reviewed/condenser_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+contactor_g1,Contactor G1 · Basic scrubber,Production,yes,0,assets/buildings/reviewed/contactor_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+contactor_g2,Contactor G2 · Packed contactor,Production,yes,0,assets/buildings/reviewed/contactor_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+contactor_g3,Contactor G3 · Tray tower with regeneration,Production,yes,0,assets/buildings/reviewed/contactor_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+contactor_g4,Contactor G4 · Catalytic reactor,Production,yes,0,assets/buildings/reviewed/contactor_g4.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+coolant_tank_g1,Coolant Tank G1 · Wooden tower,Production,yes,0,assets/buildings/reviewed/coolant_tank_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+coolant_tank_g3,Coolant Tank G3 · Nitrogen Dewar,Production,yes,0,assets/buildings/reviewed/coolant_tank_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+coolant_tank_g4,Coolant Tank G4 · Four-container helium bank,Production,yes,0,assets/buildings/reviewed/coolant_tank_g4.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+coolant_valve,Coolant Tank G2 · Metal tank,Production,no,0,assets/buildings/reviewed/coolant_valve.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+cooling,Cooling,Production,no,2,assets/buildings/reviewed/cooling_spray.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+cooling_g2,Controlled Quench Cooling Station,Production,yes,0,assets/buildings/reviewed/cooling_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+crusher_g1,Crusher G1 · Jaw crusher,Production,yes,0,assets/buildings/crusher/crusher_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+crusher_g2,Crusher G2 · Fine grinder,Production,yes,0,assets/buildings/crusher/crusher_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+dam_4x2,Mountain Dam G1 · Legacy arch,Production,yes,0,assets/buildings/reviewed/dam_4x2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+drawing_extrusion,Drawing & Extrusion G1 · Draw bench and screw press,Production,yes,0,assets/buildings/reviewed/drawing_extrusion.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+drawing_extrusion_g2,Drawing & Extrusion G2 · Hydraulic extrusion press,Production,yes,0,assets/buildings/reviewed/drawing_extrusion_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+drawing_extrusion_g3,Drawing & Extrusion G3 · Automated extrusion line,Production,yes,0,assets/buildings/reviewed/drawing_extrusion_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+electric_injection_lance,Electric Injection Lance,Production,no,0,assets/buildings/reviewed/electric_injection_lance.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+electric_turbine,Rudimentary Magnetic Generator,Production,no,1,assets/buildings/reviewed/electric_turbine.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+electrolyser_g1,Electrolyser G1 · Early cell bank,Production,yes,0,assets/buildings/electrolyser/electrolyser_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+electrolyser_g2,Electrolyser G2 · Industrial paired cell bank,Production,yes,0,assets/buildings/electrolyser/electrolyser_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+electrolyser_g3,Electrolyser G3 · Automated process-cell line,Production,yes,0,assets/buildings/electrolyser/electrolyser_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+flat_conveyor_g1_double,Flat conveyor G1 · Paired,Transport,yes,0,assets/conveyors/flat/flat_conveyor_g1_double.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+flat_conveyor_g1_single,Flat conveyor G1 · Single,Transport,yes,0,assets/conveyors/flat/flat_conveyor_g1_single.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+flat_conveyor_g2_double,Flat conveyor G2 · Paired,Transport,yes,0,assets/conveyors/flat/flat_conveyor_g2_double.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+flat_conveyor_g2_single,Flat conveyor G2 · Single,Transport,yes,0,assets/conveyors/flat/flat_conveyor_g2_single.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+flat_conveyor_g3_double,Flat conveyor G3 · Paired,Transport,yes,0,assets/conveyors/flat/flat_conveyor_g3_double.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+flat_conveyor_g3_single,Flat conveyor G3 · Single,Transport,yes,0,assets/conveyors/flat/flat_conveyor_g3_single.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+flat_conveyor_g4_double,Flat conveyor G4 · Paired,Transport,yes,0,assets/conveyors/flat/flat_conveyor_g4_double.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+flat_conveyor_g4_single,Flat conveyor G4 · Single,Transport,yes,0,assets/conveyors/flat/flat_conveyor_g4_single.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+fractionating_tray_g1,Fractionating Tray G1 · Bubble cap,Host-mounted,yes,0,assets/buildings/reviewed/fractionating_tray_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+fractionating_tray_g2,Fractionating Tray G2 · Sieve tray,Host-mounted,yes,0,assets/buildings/reviewed/fractionating_tray_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+fractionating_tray_g3,Fractionating Tray G3 · Valve tray,Host-mounted,yes,0,assets/buildings/reviewed/fractionating_tray_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+fractionating_tray_g4,Fractionating Tray G4 · Structured packing,Host-mounted,yes,0,assets/buildings/reviewed/fractionating_tray_g4.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+furnace,Blast Furnace G1,Production,no,5,assets/buildings/reviewed/furnace_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+gas_reactor_g1,Gas Reactor G1 · Fixed bed,Production,yes,0,assets/buildings/gas_reactor/gas_reactor_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+gas_reactor_g2,Gas Reactor G2 · Fluidised regenerating bed,Production,yes,0,assets/buildings/gas_reactor/gas_reactor_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+gas_reactor_g3,Gas Reactor G3 · High-pressure synthesis,Production,yes,0,assets/buildings/gas_reactor/gas_reactor_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+gas_turbine_g1,Gas Turbine G1 · Open-cycle industrial turbine,Production,yes,0,assets/buildings/gas_turbine/gas_turbine_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+gas_turbine_g2,Gas Turbine G2 · Modern heat-recovery turbine,Production,yes,0,assets/buildings/gas_turbine/gas_turbine_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+generator_g2,Generator G2,Production,yes,0,assets/buildings/reviewed/generator_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+generator_g3,Generator G3,Production,yes,0,assets/buildings/reviewed/generator_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+generator_g4,Generator G4,Production,yes,0,assets/buildings/reviewed/generator_g4.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+generator_g5,Generator G5 · Permanent-magnet package,Production,yes,0,assets/buildings/power/generator_g5.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+generator_g6,Generator G6 · Brushless wound-field package,Production,yes,0,assets/buildings/power/generator_g6.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+haulage_loadout_g1,Haulage and Loadout G1,Extraction,yes,0,assets/buildings/haulage_loadout/haulage_loadout_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+heat_battery_g1,Heat Battery G1 · Crushed-rock bin,Production,yes,0,assets/buildings/heat_battery/heat_battery_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+heat_battery_g2,Heat Battery G2 · Firebrick checker stack,Production,yes,0,assets/buildings/heat_battery/heat_battery_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+heat_battery_g3,Heat Battery G3 · Two-tank molten salt,Production,yes,0,assets/buildings/heat_battery/heat_battery_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+heat_battery_g4,Heat Battery G4 · Sealed graphite block,Production,yes,0,assets/buildings/heat_battery/heat_battery_g4.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+hydro_turbine,Water Turbine G2,Production,no,1,assets/buildings/reviewed/hydro_turbine.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+injection_lance,Injection Lance,Production,no,0,assets/buildings/reviewed/injection_lance.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+joining_g1,Joining G1 · Riveting,Production,yes,0,assets/buildings/joining/joining_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+joining_g2,Joining G2 · Forge welding,Production,yes,0,assets/buildings/joining/joining_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+joining_g3,Joining G3 · Arc welding,Production,yes,0,assets/buildings/joining/joining_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+joining_g4,Joining G4 · Vacuum brazing,Production,yes,0,assets/buildings/joining/joining_g4.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+kaplan_turbine,Water Turbine G3 · Kaplan,Production,no,1,assets/buildings/reviewed/kaplan_turbine.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+liquid_filter_g1,Liquid Filter G1 · Sand and cloth,Production,yes,0,assets/buildings/reviewed/liquid_filter_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+liquid_filter_g2,Liquid Filter G2 · Plate-and-frame press,Production,yes,0,assets/buildings/reviewed/liquid_filter_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+liquid_filter_g3,Liquid Filter G3 · Rotary vacuum drum,Production,yes,0,assets/buildings/reviewed/liquid_filter_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+liquid_filter_g4,Liquid Filter G4 · Membrane,Production,yes,0,assets/buildings/reviewed/liquid_filter_g4.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+liquid_reactor_g1,Liquid Reactor G1 · Four-stage hydroprocessing with recycle,Production,yes,0,assets/buildings/liquid_reactor/liquid_reactor_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+liquid_storage_g1,Liquid Storage G1 · Riveted tank,Production,yes,0,assets/buildings/liquid_storage/liquid_storage_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+liquid_storage_g2,Liquid Storage G2 · Industrial floating-roof tank,Production,yes,0,assets/buildings/liquid_storage/liquid_storage_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+liquid_storage_g3,Liquid Storage G3 · Automated twin-tank farm,Production,yes,0,assets/buildings/liquid_storage/liquid_storage_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+machine_tool_g1,Machine Tool G1 · Lathe and drill,Production,yes,0,assets/buildings/reviewed/machine_tool_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+machine_tool_g2,Machine Tool G2 · Milling machine,Production,yes,0,assets/buildings/reviewed/machine_tool_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+machine_tool_g3,Machine tools G3 · Precision grinder,Production,yes,0,assets/buildings/reviewed/machine_tool_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+machine_tool_g4,Machine Tool G4 · CNC and EDM cell,Production,yes,0,assets/buildings/reviewed/machine_tool_g4.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+machine_works,Machine Works,Production,yes,0,assets/buildings/reviewed/machine_works.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+mine_waste_handling_g1,Mine Waste Handling G1,Extraction,yes,0,assets/buildings/mine_waste_handling/mine_waste_handling_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+modern_workshop,Modern Workshop,Production,no,26,assets/buildings/reviewed/modern_workshop.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+ore_sorter_g1,Ore Sorter G1,Extraction,no,0,assets/buildings/ore_sorter/ore_sorter_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+ore_sorter_g2,Ore Sorter G2,Extraction,no,0,assets/buildings/ore_sorter/ore_sorter_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+ore_sorter_g3,Ore Sorter G3,Extraction,no,0,assets/buildings/ore_sorter/ore_sorter_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+particulate_filter_g1,Particulate filters G1 · Baffle and settling chamber,Production,yes,0,assets/buildings/particulate_filter/particulate_filter_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+particulate_filter_g2,Particulate filters G2 · Cyclone,Production,yes,0,assets/buildings/particulate_filter/particulate_filter_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+particulate_filter_g3,Particulate filters G3 · Bag house,Production,yes,0,assets/buildings/particulate_filter/particulate_filter_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+particulate_filter_g4,Particulate filters G4 · Electrostatic precipitator,Production,yes,0,assets/buildings/particulate_filter/particulate_filter_g4.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+piston_chamber,Shaft: Straight,Production,no,1,assets/buildings/reviewed/piston_chamber.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+pit_development_g1,Pit Development G1,Extraction,no,0,assets/buildings/pit_development/pit_development_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+press_g1,Press G1 · Hand hammer and helve,Production,yes,0,assets/buildings/press/press_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+press_g2,Press G2 · Board drop hammer,Production,yes,0,assets/buildings/press/press_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+press_g3,Press G3 · Hydraulic forging press,Production,yes,0,assets/buildings/press/press_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+press_g4,Press G4 · Hot isostatic press,Production,yes,0,assets/buildings/press/press_g4.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+process_chamber_g2,Process Chamber G2,Production,no,0,assets/buildings/reviewed/process_chamber_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+process_chamber_g3,Ultra High Temperature Process Chamber G3,Production,no,0,assets/buildings/reviewed/process_chamber_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+process_chamber_g4,Ultra High Temperature Process Chamber G4,Production,no,0,assets/buildings/reviewed/process_chamber_g4.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+process_column_g1,Process Column G1,Production,yes,0,assets/buildings/reviewed/process_column_g1_filled.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+process_column_g2,Process Column G2,Production,yes,0,assets/buildings/reviewed/process_column_g2_filled.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+process_column_g3,Process Column G3,Production,yes,0,assets/buildings/reviewed/process_column_g3_filled.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+process_heat_recovery,Process Heat Recovery G1 · Buried-header heat connector,Production,yes,0,assets/buildings/reviewed/process_heat_recovery.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+process_heat_recovery_g2,Process Heat Recovery G2 · Induced-draught heat main,Production,yes,0,assets/buildings/reviewed/process_heat_recovery_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+pump_g2,Water Pump G2 · Groundwater header tower,Production,yes,0,assets/buildings/water_pump/pump_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+pump_g3,Water Pump G3 · Atmospheric collection tower,Production,yes,0,assets/buildings/water_pump/pump_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+quarry_development_g1,Quarry Development G1,Extraction,no,0,assets/buildings/quarry_development/quarry_development_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+quarry_wall_support_g1,Quarry Wall Support G1,Extraction,no,0,assets/buildings/mine_support/quarry_wall_support_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+rehabilitation_yard_g1,Rehabilitation Yard G1,Extraction,no,0,assets/buildings/rehabilitation_yard/rehabilitation_yard_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+retort,Retort G1,Production,no,0,assets/buildings/reviewed/copper_retort.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+rolling_mill,Rolling Mill,Production,yes,0,assets/buildings/reviewed/rolling_mill.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+rolling_mill_g2,Rolling Mill (G2),Production,yes,0,assets/buildings/reviewed/rolling_mill_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+rolling_mill_g3,Rolling Mill (G3),Production,yes,0,assets/buildings/reviewed/rolling_mill_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+separator_g1,Separator G1 · Hand jig,Production,yes,0,assets/buildings/reviewed/separator_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+separator_g2,Separator G2 · Pulsating jig,Production,yes,0,assets/buildings/reviewed/separator_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+separator_g3,Separator G3 · Dense medium with magnetite,Production,yes,0,assets/buildings/reviewed/separator_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+separator_g4,Separator G4 · Froth flotation and pressure filtration,Production,yes,0,assets/buildings/reviewed/separator_g4.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+shaft_corner,Shaft: Corner,Production,no,1,assets/buildings/reviewed/shaft_corner.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+shaft_cross,Shaft: Cross,Production,no,1,assets/buildings/reviewed/shaft_cross.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+shaft_depth_works_g1,Shaft Depth Works G1,Extraction,yes,0,assets/buildings/shaft_depth_works/shaft_depth_works_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+shaft_development_g1,Shaft Development G1,Extraction,yes,0,assets/buildings/shaft_development/shaft_development_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+shaft_tee,Shaft: Tee,Production,no,1,assets/buildings/reviewed/shaft_tee.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+steam_engine,Steam Engine,Production,yes,0,assets/buildings/reviewed/steam_engine.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+steam_turbine,Steam Turbine,Production,yes,0,assets/buildings/reviewed/steam_turbine.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+storage_g2,Dry Storage G2 · Hoist granary,Production,yes,0,assets/buildings/storage/storage_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+storage_g4,Dry Storage G4 · Automated high-bay warehouse,Production,yes,0,assets/buildings/storage/storage_g4.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+supercritical_co2_turbine,Supercritical CO₂ Turbine (Radial),Production,yes,0,assets/buildings/reviewed/supercritical_co2_turbine.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+supercritical_turbine,Supercritical Turbine,Production,yes,0,assets/buildings/reviewed/supercritical_turbine.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+surface_treatment_g1,Surface Treatment G1 · Pickling,Production,yes,0,assets/buildings/surface_treatment/surface_treatment_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+surface_treatment_g2,Surface Treatment G2 · Plating,Production,yes,0,assets/buildings/surface_treatment/surface_treatment_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+surface_treatment_g3,Surface Treatment G3 · Anodising,Production,yes,0,assets/buildings/surface_treatment/surface_treatment_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+surface_treatment_g4,Surface Treatment G4 · Coating,Production,yes,0,assets/buildings/surface_treatment/surface_treatment_g4.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+survey_and_assay_g1,Survey and Assay G1,Extraction,no,0,assets/buildings/survey_and_assay/survey_and_assay_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+survey_and_assay_g2,Survey and Assay G2,Extraction,no,0,assets/buildings/survey_and_assay/survey_and_assay_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+survey_and_assay_g3,Survey and Assay G3,Extraction,no,0,assets/buildings/survey_and_assay/survey_and_assay_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+transformer_g1,Transformer G1 · 100–400 kV,Production,yes,0,assets/buildings/reviewed/transformer_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+transformer_g2,Transformer G2 · 400–800 kV,Production,yes,0,assets/buildings/reviewed/transformer_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+transmission_g2,Mechanical transmission G2 · Shaft drive,Production,yes,0,assets/buildings/transmission/transmission_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+transmission_g2_corner,Mechanical transmission corner G2 · Iron distribution corner,Production,yes,0,assets/buildings/transmission/transmission_g2_corner.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+transmission_g2_cross,Mechanical transmission cross G2 · Iron distribution cross,Production,yes,0,assets/buildings/transmission/transmission_g2_cross.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+transmission_g2_tee,Mechanical transmission tee G2 · Iron distribution tee,Production,yes,0,assets/buildings/transmission/transmission_g2_tee.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+transmission_g3,Mechanical transmission G3 · Direct drive,Production,yes,0,assets/buildings/transmission/transmission_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+transmission_g3_corner,Mechanical transmission corner G3 · Silver spindle corner,Production,yes,0,assets/buildings/transmission/transmission_g3_corner.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+transmission_g3_cross,Mechanical transmission cross G3 · Silver spindle cross,Production,yes,0,assets/buildings/transmission/transmission_g3_cross.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+transmission_g3_tee,Mechanical transmission tee G3 · Silver spindle tee,Production,yes,0,assets/buildings/transmission/transmission_g3_tee.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+tunnel_support_g1,Tunnel Support G1,Extraction,no,0,assets/buildings/mine_support/tunnel_support_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+underground_ventilation_g1,Underground Ventilation G1,Extraction,no,0,assets/buildings/underground_ventilation/underground_ventilation_g1.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+water_wheel,Water Wheel,Production,no,1,assets/buildings/reviewed/water_wheel.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+workshop,Rudimentary Workshop,Production,no,15,assets/buildings/reviewed/rudimentary_workshop.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+workshop_room_chemical,Chemical Room G1,Host-mounted,yes,0,assets/buildings/reviewed/workshop_room_chemical.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+workshop_room_chemical_g2,Chemical Room G2,Host-mounted,yes,0,assets/buildings/reviewed/workshop_room_chemical_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+workshop_room_computer,Computer Room G1,Host-mounted,yes,0,assets/buildings/reviewed/workshop_room_computer.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+workshop_room_electrical,Electrical Room G1,Host-mounted,yes,0,assets/buildings/reviewed/workshop_room_electrical.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+workshop_room_electrical_g2,Electrical Room G2,Host-mounted,yes,0,assets/buildings/reviewed/workshop_room_electrical_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+workshop_room_forge,Forge Room G1,Host-mounted,yes,0,assets/buildings/reviewed/workshop_room_forge.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+workshop_room_forge_g2,Forge Room G2,Host-mounted,yes,0,assets/buildings/reviewed/workshop_room_forge_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+workshop_room_forge_g3,Forge Room G3,Host-mounted,yes,0,assets/buildings/reviewed/workshop_room_forge_g3.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+workshop_room_hpc,HPC Room G2,Host-mounted,yes,0,assets/buildings/reviewed/workshop_room_hpc.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+workshop_room_mechanical,Mechanical Room G1,Host-mounted,yes,0,assets/buildings/reviewed/workshop_room_mechanical.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+workshop_room_mechanical_g2,Mechanical Room G2,Host-mounted,yes,0,assets/buildings/reviewed/workshop_room_mechanical_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+workshop_room_tools,Tools Room G1,Host-mounted,yes,0,assets/buildings/reviewed/workshop_room_tools.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c
+workshop_room_tools_g2,Tools Room G2,Host-mounted,yes,0,assets/buildings/reviewed/workshop_room_tools_g2.glb,7077474b022d1390b941ab3f3e4b227483cf5e7c

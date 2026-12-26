@@ -29,20 +29,9 @@ const WORLD_SINKS:={
 	"biowaste":"latrine pits collect it (settlement_support.gd)",
 }
 const KNOWN_GAPS:={
-	"never_runnable":{
-		"improved_tools_iron":"needs Iron G3; nothing makes Iron G3 yet",
-	},
+	"never_runnable":{},
 	"unobtainable":{},
-	"waste_without_sink":{
-		"waste_metal":"furnace recipes produce it; no sink recipe or dump yet",
-		# Waste goods from docs/design/goods-recipes-catalogue.md: in the goods table, no recipe makes or sinks them yet.
-		"spoil":"design catalogue good (coal washing); no recipes yet",
-		"black_water":"design catalogue good (coal washing); no recipes yet",
-		"slag":"design catalogue good (blast furnace); no recipes yet",
-		"sour_water":"design catalogue good (refinery condensate); no recipes yet",
-		"oil_waste":"design catalogue good (stale fuel recovery); no recipes yet",
-		"perished_food":"design catalogue good (food decay); compost, digestion, rendering and feed recipes not written yet",
-	},
+	"waste_without_sink":{},
 }
 var checks:=0
 var failures:=0
@@ -96,6 +85,12 @@ func references(recipes:Dictionary) -> void:
 	for kind in Definitions.BUILDING_TYPES:
 		for good in Definitions.BUILDING_TYPES[kind].construction_cost:
 			expect(Definitions.GOODS.has(good),"Construction good exists %s.%s"%[kind,good])
+func needs(recipe: Dictionary) -> Array:
+	var terms:Array=recipe.consumes.duplicate()
+	terms.append_array(recipe.production.get("installed",[]))
+	if recipe.production.has("catalyst"): terms.append(recipe.production.catalyst)
+	return terms
+
 func reachability(recipes:Dictionary) -> void:
 	var available:=world_sources()
 	var ran:={}
@@ -104,22 +99,24 @@ func reachability(recipes:Dictionary) -> void:
 		changed=false
 		for id in recipes:
 			var recipe:=DataSchema.normalize("recipe",Definitions.RECIPES[id])
-			if not ran.has(id) and recipe.consumes.all(func(e): return e.get("optional")==true or satisfied(available,e)):
+			if not ran.has(id) and needs(recipe).all(func(e): return e.get("optional")==true or satisfied(available,e)):
 				ran[id]=true; changed=true
 			if ran.has(id):
 				for entry in recipe.produces:
 					if add(available,entry.good,int(entry.get("grade",1))): changed=true
+	for row in Definitions.GOOD_GRADES:
+		expect(available.get(row.good_id,{}).has(int(row.level)),"No route to %s G%d"%[row.good_id,row.level])
 	var consumed:={}
 	var produced:={}
 	for id in Definitions.RECIPES:
 		var recipe:=DataSchema.normalize("recipe",Definitions.RECIPES[id])
-		for entry in recipe.consumes:
+		for entry in needs(recipe):
 			consumed[entry.good]=true
 			if not available.has(entry.good): found.unobtainable[entry.good]="consumed by "+id
 		for entry in recipe.produces: produced[entry.good]=true
 		if recipes.has(id) and not ran.has(id):
 			var missing:=PackedStringArray()
-			for entry in recipe.consumes:
+			for entry in needs(recipe):
 				if entry.get("optional")!=true and not satisfied(available,entry): missing.append("%s G%d+"%[entry.good,int(entry.get("min_grade",1))])
 			found.never_runnable[id]="missing "+", ".join(missing)
 	for good in Definitions.GOODS:
@@ -129,7 +126,7 @@ func reachability(recipes:Dictionary) -> void:
 	for good in produced:
 		if not consumed.has(good): end_products.append(good)
 	end_products.sort()
-	print("CATALOG_INFO: %d/%d selectable recipes can run; produced but not consumed by any recipe: %s"%[ran.size(),recipes.size(),", ".join(end_products)])
+	print("CATALOG_INFO: %d/%d recipes have input sources before building requirements (see production-dependencies.md); produced but not consumed by any recipe: %s"%[ran.size(),recipes.size(),", ".join(end_products)])
 func _init() -> void:
 	for retired in ["blunt_weapons","weapons","plastic"]:
 		expect(not Definitions.GOODS.has(retired),"Retired goods stay out of the catalogue "+retired)

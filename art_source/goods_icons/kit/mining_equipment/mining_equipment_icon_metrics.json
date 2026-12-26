@@ -1,0 +1,158 @@
+{
+  "revision": "mining_equipment_v3",
+  "objects": 174,
+  "structural_hosts": [
+    "turned",
+    "shoulder web",
+    "shoulder web.001",
+    "shoulder web.002",
+    "forged leg",
+    "turned.002",
+    "forged leg.001",
+    "turned.003",
+    "forged leg.002",
+    "turned.004",
+    "hex drive coupling",
+    "turned.005"
+  ],
+  "topology": "Pneumatic rock drill with three toothed rollers, shaft, motor and free air coupling",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ],
+    "id_step": 8
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.013,
+    "strength": 0.44,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          16,
+          20,
+          26
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "mining_equipment",
+  "camera_degrees": [
+    90.00000250447816,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    "bbox world 1.86 x 1.63 x 1.83"
+  ],
+  "mesh_checks": {
+    "turned": {
+      "vertices": 386,
+      "faces": 448,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "shoulder web": {
+      "vertices": 20,
+      "faces": 12,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "shoulder web.001": {
+      "vertices": 20,
+      "faces": 12,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "shoulder web.002": {
+      "vertices": 20,
+      "faces": 12,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "forged leg": {
+      "vertices": 48,
+      "faces": 42,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "turned.002": {
+      "vertices": 386,
+      "faces": 448,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "forged leg.001": {
+      "vertices": 48,
+      "faces": 42,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "turned.003": {
+      "vertices": 386,
+      "faces": 448,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "forged leg.002": {
+      "vertices": 48,
+      "faces": 42,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "turned.004": {
+      "vertices": 386,
+      "faces": 448,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "hex drive coupling": {
+      "vertices": 24,
+      "faces": 20,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "turned.005": {
+      "vertices": 450,
+      "faces": 512,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.081,
+    "target": [
+      0.604,
+      0.573,
+      0.916
+    ]
+  }
+}

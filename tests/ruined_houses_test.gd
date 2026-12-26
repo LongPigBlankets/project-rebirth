@@ -167,7 +167,9 @@ func run() -> void:
 		for good in site.goods:
 			var quantity := 0.0
 			for pile in w.ground_goods:
-				if pile.cell==tile and pile.good==good: quantity += pile.quantity
+				if pile.cell==tile and pile.good==good:
+					quantity += pile.quantity
+					if good=="silk": expect(pile.grade==(2 if id==2 else 3),"Recovered silk keeps its grade")
 			expect(quantity==site.goods[good], "Drop "+good+" at %s"%tile)
 		app.simulation.publish()
 		app._sync_snapshot()

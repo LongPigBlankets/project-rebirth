@@ -122,13 +122,15 @@ func _init() -> void:
 	w._production_tick(a)
 	expect(w.stock.iron==2 and is_zero_approx(a.inventory_buffers.molten_hematite),"Cast consumes three local molten to make one iron")
 	s.skills.erase("metallurgy")
-	s.furnace_seconds=20*86400-60
-	s.skill_practice.metallurgy={"solo":480.0-1.0/60.0}
+	s.furnace_seconds=160*3600-60
+	s.skill_practice.metallurgy={"solo":160.0-1.0/60.0}
 	w.practice_jobs.clear()
 	w.set_recipe(a,"melt_hematite")
 	w._production_tick(a)
 	w.Skills.finish_tick(w)
-	expect(s.skills.get("metallurgy")==1,"Twenty cumulative working days teaches Metallurgy")
+	expect(not s.skills.has("metallurgy"),"Metallurgy award waits for midnight")
+	w.Skills.midnight(w)
+	expect(s.skills.get("metallurgy")==1,"160 productive hours teach Metallurgy")
 	w.elapsed=11*86400-60
 	w.frontier.tick(w)
 	expect(not w.frontier.refugees_arrived,"No refugees before day twelve")
@@ -183,8 +185,7 @@ func _test_cart() -> void:
 	s.position=w.Carts.position(cart)
 	s.path.clear()
 	w.Carts.tick(w)
-	cart.mode="site"
-	cart.site=[Definitions.world_tile(s.position).x,Definitions.world_tile(s.position).y]
+	expect(w.Carts.order(w,cart,Definitions.world_tile(s.position),true),"Assign return site instead of auto-hauling")
 	var hauler:=person(w,101,Definitions.world_tile(s.position)+Vector2i(1,0))
 	hauler.carried_good="wood"
 	hauler.carried_amount=2
@@ -271,6 +272,7 @@ func test_wheelbarrow() -> void:
 	var helper:=person(w,101,tile+Vector2i.RIGHT)
 	expect(w.Carts.assign_driver(w,barrow,pusher),"Assign wheelbarrow")
 	w.Carts.tick(w)
+	expect(w.Carts.order(w,barrow,tile,true),"Assign wheelbarrow return site")
 	expect(pusher.pushing and pusher.walking_speed()==SettlerData.CARRY_SPEED,"Walking pace")
 	helper.carried_good="diesel"; helper.carried_grade=2
 	helper.carried_amount=2

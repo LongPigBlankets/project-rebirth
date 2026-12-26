@@ -21,6 +21,9 @@ func _init() -> void:
 	var chamber:=building("process_chamber",2,Vector2i(40,40))
 	w.stock.iron=100; w.stock["iron@2"]=0; w.stock.charcoal=1; w.stock.coal=2
 	expect(not Row.availability(w,chamber,steel).ready,"Iron G1 cannot satisfy Iron G2")
+	for item in Row.availability(w,chamber,steel).inputs:
+		var location: String="Storage" if item.entry.good=="iron" else "Connected module buffer"
+		expect(item.source==location,"Steel input location for "+item.entry.good)
 	chamber.stats.industrial_batch={"recipe":"steel_g1","inputs":{"iron@2":2,"carbon":1,"heat":2}}
 	w.stock.charcoal=0; w.stock.coal=0
 	model=Row.availability(w,chamber,steel)

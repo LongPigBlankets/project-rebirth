@@ -36,14 +36,15 @@ func _init() -> void:
 			expect(b.construction_progress==0,"One builder cannot construct")
 	w.Construction.tick(w,b,48*3600)
 	expect(not b.under_construction,"Two builders complete 48h construction")
-	expect(people.all(func(s): return s.job=="Idle"),"Builders released; no phantom production jobs")
+	expect(people.all(func(s): return s.workplace_id==b.id),"Builders remain as operators")
+	for person in people: w.assign(person,"Idle")
 	var inventory:Dictionary=w.stock.duplicate(true)
-	w.industry.tick(w)
-	expect(b.status.contains("Processing not configured"),"Honest prototype status")
+	w.advance(Definitions.TICK)
+	expect(b.status.contains("Waiting for workers"),"Unstaffed retort")
 	expect(w.stock==inventory and b.batches==0 and b.progress==0,"No invented conversions")
-	b.stats={}; b.inventory_buffers={}; w.industry.tick(w)
-	expect(b.status.contains("Processing not configured"),"Empty stats/buffers safe")
-	b.enabled=false; w.industry.tick(w)
+	b.stats={}; b.inventory_buffers={}; w.advance(Definitions.TICK)
+	expect(b.status.contains("Waiting for workers"),"Empty stats/buffers safe")
+	b.enabled=false; w.advance(Definitions.TICK)
 	expect(b.status=="Unavailable","Disabled retort remains unavailable")
 	b.enabled=true
 	var path:="/private/tmp/rebirth-retort-integration.json"
@@ -51,8 +52,8 @@ func _init() -> void:
 	var loaded:=WorldState.load_from(path)
 	expect(loaded!=null and loaded.get_building(b.id).kind=="retort","Retort loads")
 	if loaded!=null:
-		loaded.industry.tick(loaded)
-		expect(loaded.get_building(b.id).status.contains("Processing not configured"),"Loaded retort status")
+		loaded.advance(Definitions.TICK)
+		expect(loaded.get_building(b.id).status.contains("Waiting for workers"),"Loaded retort status")
 	for kind in ["brick_retort","alloy_retort"]:
 		expect(kind in Menu.grouped_buildings().production,kind+" in Production menu")
 		var locked:=WorldState.new(); locked.needs_enabled=false
@@ -74,9 +75,9 @@ func _init() -> void:
 		expect(rung!=null and condenser!=null,kind+" and condenser placed")
 		if rung==null or condenser==null: continue
 		var stock:Dictionary=world.stock.duplicate(true)
-		world.industry.tick(world)
+		world.advance(Definitions.TICK)
 		expect(world.industry.connected(world,rung,"gas_out")==condenser,kind+" gas joins condenser")
-		expect(rung.status.contains("Processing not configured"),kind+" honest prototype status")
+		expect(rung.status.contains("Waiting for workers"),kind+" waits for staff")
 		expect(world.stock==stock and rung.batches==0,kind+" invents no conversions")
 		var save:="/private/tmp/rebirth-%s-integration.json"%kind
 		expect(world.save_to(save)==OK,kind+" saves")

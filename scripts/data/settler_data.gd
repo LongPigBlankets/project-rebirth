@@ -330,6 +330,7 @@ var work_history: Array = []:
 	set(value):
 		work_history=value
 		changed_history()
+const Fields=preload("res://scripts/skill_domains.gd")
 var skills: Dictionary = {}:
 	set(value):
 		changed_data()
@@ -418,7 +419,7 @@ func motor_vehicle() -> bool:
 	return driving and not pushing
 
 func walking_speed() -> float:
-	if driving and need_task.is_empty(): return (CARRY_SPEED if pushing else EMPTY_SPEED*5.0)*(0.5 if starving else 1.0)
+	if driving and need_task.is_empty(): return (CARRY_SPEED if pushing else EMPTY_SPEED*5.0)*(0.5 if starving else 1.0)*Fields.PRODUCTIVITY[clampi(int(DataSchema.number(skills.get("logistics"))),0,5)]
 	return (CARRY_SPEED if carried_amount > 0 else EMPTY_SPEED) * (0.5 if starving else 1.0)
 
 func carry_capacity(good: String, grade: int = 1) -> int:
@@ -492,7 +493,7 @@ func to_dict() -> Dictionary:
 		"manual_wait": manual_wait, "loose_target": loose_target, "auto_task": auto_task,
 		"food": food_access, "water": hot_water_access, "entertainment": entertainment_access,
 		"workplace": workplace_id, "job": job, "preferred_resource_id": preferred_resource_id, "work_history": work_history,
-		"skills": skills, "skill_practice":skill_practice,"practice_mode":practice_mode,"remembered_recipes": remembered_recipes, "loyalty": loyalty, "stability": stability, "home_cell": [home_cell.x, home_cell.y],
+		"skills": skills, "training_version":2,"skill_practice":skill_practice,"practice_mode":practice_mode,"remembered_recipes": remembered_recipes, "loyalty": loyalty, "stability": stability, "home_cell": [home_cell.x, home_cell.y],
 		"health_components": health_components, "starving": starving, "last_eaten_day": last_eaten_day,
 		"needs_day": needs_day, "warmth_seconds": warmth_seconds, "eating_until": eating_until, "resting_building_id": resting_building_id}
 
@@ -564,11 +565,17 @@ static func from_dict(source: Variant) -> SettlerData:
 	var record := DataSchema.normalize("settler", d)
 	s.skills = record.skills
 	for domain in DataSchema.dictionary(d.get("skill_practice")):
+		# Old saves kept the whole L0 log even after awarding L1.
+		if not d.has("training_version") and DataSchema.number(s.skills.get(domain))>=1: continue
 		var log:=DataSchema.dictionary(d.skill_practice[domain])
+		if domain=="negotiation":
+			s.skill_practice.negotiation={"successes":maxi(0,int(DataSchema.number(log.get("successes"))))}
+			continue
 		s.skill_practice[str(domain)]={}
-		for mode in ["solo","peer","mentor"]: s.skill_practice[str(domain)][mode]=maxf(0,DataSchema.number(log.get(mode)))
+		for mode in log:
+			if mode in Fields.PRACTICE or mode=="credit": s.skill_practice[str(domain)][mode]=maxf(0,DataSchema.number(log[mode]))
 	for domain in DataSchema.dictionary(d.get("practice_mode")):
-		if d.practice_mode[domain] in ["solo","peer","mentor"]: s.practice_mode[str(domain)]=d.practice_mode[domain]
+		if d.practice_mode[domain] in Fields.PRACTICE: s.practice_mode[str(domain)]=d.practice_mode[domain]
 	if not DataSchema.dictionary(source).has("skill_practice") and s.furnace_seconds>0: s.skill_practice.metallurgy={"solo":s.furnace_seconds/3600.0}
 	s.remembered_recipes = record.remembered_recipes
 	s.loyalty = record.loyalty

@@ -67,8 +67,7 @@ func clear_graph() -> void:
 	nodes.clear()
 	edges.clear()
 	recipes.clear()
-	for id in Definitions.RECIPES:
-		recipes[id] = DataSchema.normalize("recipe", Definitions.RECIPES[id])
+	recipes=Definitions.RECIPES.duplicate()
 
 func card(id: String, title: String, body: String, position: Vector2, good: String = "", goods: Control = null) -> void:
 	var node := GraphNode.new()
@@ -170,21 +169,32 @@ func show_all(world = null) -> void:
 	clear_graph()
 	heading.text = "GOODS GRAPH  /  ALL GOODS"
 	_heading_good("")
-	var tiers := {}
-	for good in Definitions.GOODS: tiers[good] = 0
-	# Bound relaxation to keep malformed or cyclic recipe data finite.
-	for iteration in range(Definitions.GOODS.size()):
-		var changed := false
-		for recipe in recipes.values():
+	# First attainable tier, including alternative routes. Raising tiers
+	# through every edge collapses a recycling economy into a single column.
+	var tiers:Dictionary={}
+	var pending:=recipes.values()
+	while not pending.is_empty():
+		var changed:=false
+		var remaining:Array=[]
+		for recipe in pending:
+			var depth:=0
+			for input in recipe.consumes:
+				if input.optional: continue
+				if not tiers.has(input.good):
+					depth=-1
+					break
+				depth=maxi(depth,tiers[input.good]+1)
+			if depth<0:
+				remaining.append(recipe)
+				continue
 			for output in recipe.produces:
-				if not tiers.has(output.good): continue
-				for input in recipe.consumes:
-					if not tiers.has(input.good) or input.good == output.good: continue
-					var tier: int = mini(int(tiers[input.good]) + 1, Definitions.GOODS.size() - 1)
-					if tiers[output.good] < tier:
-						tiers[output.good] = tier
-						changed = true
+				if not tiers.has(output.good):
+					tiers[output.good]=depth
+					changed=true
 		if not changed: break
+		pending=remaining
+	for good in Definitions.GOODS:
+		if not tiers.has(good): tiers[good]=0
 	var rows := {}
 	var connected := {}
 	for recipe in recipes.values():

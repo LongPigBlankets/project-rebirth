@@ -42,6 +42,9 @@ static func reserve_meal(world,s:SettlerData) -> bool:
 			for good in Definitions.GOODS:
 				if (good in Definitions.PREPARED_FOODS)==prepared and "food" in Definitions.GOODS[good].tags:
 					meal_options.append(good)
+					if good in ["tinned_goods","cooked_food"]:
+						for row in Definitions.GOOD_GRADES:
+							if row.good_id==good and row.level>1: meal_options.append(world.Inventory.key(good,row.level))
 	for good in meal_options:
 		if world.stock.get(good,0)>=1:
 			world.stock[good]-=1
@@ -55,7 +58,7 @@ static func return_meal(world,s:SettlerData) -> void:
 		s.meal_good=""
 
 static func start_meal(world,s:SettlerData) -> void:
-	world.GoodsAccounting.record(world,s.meal_good,0,1)
+	world.GoodsAccounting.record(world,world.Inventory.good(s.meal_good),0,1,world.Inventory.grade(s.meal_good))
 	s.meal_good=""
 	s.eating=true
 	s.activity="Eating"
