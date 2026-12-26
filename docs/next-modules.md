@@ -1,14 +1,14 @@
 # The next modules: mockups of 25 and 26 December 2026
 
-Five designs drawn at true scale first and then as images. Only the splitter is in the game. The others wait for the owner's yes.
+Five designs drawn at true scale first and then as images. The splitter, Compressor G1 and Furnaces G3 and G4 are in the game (26 December). Heat Source G2 waits for the owner's yes.
 The full-size images are in `.asset-image/concepts/steelworks-g1/`, which is not in git; smaller copies are linked here.
 
 | Module | Plot | Tallest | Image |
 |---|---|---|---|
-| Compressor G1 | 12 x 18 m | 12 m | [image](plans/compressor-g1.jpg) |
+| Compressor G1 | 12 x 18 m | 9.6 m | [image](plans/compressor-g1.jpg), built |
 | Heat Source G2, TL3 | 20 x 14 m, as G1 | 13 m | [image](plans/heat-source-g2.jpg), without bricks; the two older images are superseded |
-| Furnace G3, TL4 | 20 x 24 m | 18 m | [image](plans/furnace-g3.jpg), one shell |
-| Furnace G4, TL5 | 20 x 24 m | 20 m | [second image](plans/furnace-g4.jpg) |
+| Furnace G3, TL4 | 20 x 24 m | 18 m | [image](plans/furnace-g3.jpg), one shell, built |
+| Furnace G4, TL5 | 20 x 24 m | 19 m | [second image](plans/furnace-g4.jpg), built |
 | Conveyor Splitter G1 | 2 x 2 m | 1.2 m | [image](plans/conveyor-splitter-g1.jpg), built (docs/goods-lines.md) |
 
 ## Owner's rulings
@@ -17,14 +17,16 @@ The full-size images are in `.asset-image/concepts/steelworks-g1/`, which is not
 - "furnace g3 should be tl4 so should use a singular EAF shell but more advanced materials like composites and alloys".
 - "G4 furnace ... should use twin shell EAF where each shell is smaller than the single EAF in g3 but together they cover more surface".
 
-`furnace_g3_twin_shell-v1.png` came before these and is superseded. TL5 for grade 4 is the owner's (26 December: "twin shell but at tl5 so more advanced than g3"). The furnace the game now calls
-G3 is still the old 12 x 10 m "Twin electric arc furnace"; its name changes when the new model replaces it.
+`furnace_g3_twin_shell-v1.png` came before these and is superseded. TL5 for grade 4 is the owner's (26 December: "twin shell but at tl5 so more advanced than g3").
+- 26 December, on the built G4: "Make those angled lifts vertical and powered" and "Also need the twin shell to have both shells'" (cut off there; read as: each shell has its own electrodes).
 
 ## Compressor G1
 
 Two leather and iron bellows, 3.6 m across, under a 12 m yellow rocking beam. A belt from a motor or a shaft drives the beam. A booster
 made from a ship's diesel lifts the pressure, a radiator with a fan cools the gas, and a 9 m white tank holds it. Gas enters in the west
-and leaves in the east. In the image the intake pipe pokes slightly past the west edge; the model must end at it.
+and leaves in the east. In the image the intake pipe pokes slightly past the west edge; in the model it is blanked off, because the game has no gas inlet for it yet.
+
+Built by `tools/blender/beam_compressor_builder.py`, moved by `scripts/beam_compressor_model.gd`. It is a prototype: no recipe runs in it.
 
 ## Heat Source G2: one boiler for solid, liquid and gas fuel
 
@@ -45,13 +47,33 @@ Still to decide: how much water, steam and heat an hour, and what each fuel is w
 |---|---|---|
 | Shells | one, 10.5 m | two, 8.2 m each |
 | Melting surface (outside width) | 87 m² | 106 m², 22% more |
-| Scrap | an enclosed belt climbs into the side | a tower behind each shell, where the smoke warms the scrap |
-| Electrodes | three, on arms from columns behind | three, on one mast that swings between the shells |
+| Scrap | an enclosed belt climbs into the side | a flat belt and a vertical lift with an electric winder to a tower behind each shell, where the smoke warms the scrap |
+| Electrodes | three, on arms from columns behind | three for each shell, on one mast; the current switches between them |
 | Materials | carbon composite walls, ceramic composite roof, nickel alloy ribs, copper alloy arms | the reverse colours, stainless steel, glass control room, sampling robot |
 
-Neither uses brick outside. In G4 one shell melts while the other is loaded, so it never waits. Both tap into one trough that ends at the
-east edge, as the lower grades do. The model must differ from the images in these points:
+Neither uses brick outside. In G4 one shell melts while the other pours and is loaded, so it never waits. Both tap into one trough that
+ends at the east edge, as the lower grades do.
 
-- G4: the left roof shows four openings and the mast two arms. There are three electrodes, so it needs three of each.
-- G3: the scrap bin does not reach the foot of the enclosed belt, and the two blue oxygen lances have no hose.
-- Heat Source G2: only two of the four burners show.
+Built by `tools/blender/arc_furnace_builder.py` (`--grade 3` or `4`; `twin_furnace.py`, `advanced_kit.py`, `advanced_textures.py`) and moved
+by `scripts/arc_furnace_model.gd`: electrodes trim and lift before the metal is poured, fans turn, skips climb, the robot turns to the spout.
+`tests/arc_furnace_asset_test.gd` checks all three machines.
+
+Like Furnace G2 they are prototypes: they melt what their recipes allow and join a Ventilation, but have no worker and no molten iron
+outlet. G3 takes its air from the north, G4 from the east. The G4 has the G3's recipes; its cost and materials are provisional.
+
+### Review of materials, finishes and engineering, 26 December 2026
+
+| Machine | Found | Now |
+|---|---|---|
+| G3, G4 | molten metal burnt out to pale yellow | deep orange |
+| G3, G4 | stainless ducts looked frosted | finer, darker grain |
+| G3, G4 | rusty flange on the air inlet | clean alloy flange |
+| G3 | rockers did not touch their rollers | they rest on them |
+| G3 | back of the transformer house blank, scrap bin nearly empty, water pipes entered the wall bare | doors and louvres, heaped bin, collars |
+| G4 | one set of electrodes for two shells, sloping lifts | a set each, vertical powered lifts |
+| G4 | rockers looked like the concrete, robot grey | dark rockers, orange robot |
+| Compressor | leather too orange | darker and browner |
+
+Left as it is: near by, G4 has 86,000 triangles in 49 surfaces, a quarter more than the compressor.
+
+When Heat Source G2 is modelled: only two of the four burners show.

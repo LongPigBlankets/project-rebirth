@@ -607,15 +607,15 @@
     "grade": 3,
     "tech_level": 4,
     "industry": "metallurgy",
-    "name": "Furnace G3 · Twin electric arc furnace",
+    "name": "Furnace G3 · Electric arc furnace",
     "footprint": [
-      6,
-      5
+      10,
+      12
     ],
-    "asset": "res://assets/buildings/furnace/furnace_g3.glb",
+    "asset": "res://assets/buildings/furnace/furnace_arc_g3.glb",
     "factory": "power",
     "prototype": true,
-    "hit_height": 8.1,
+    "hit_height": 18.0,
     "color": "855447",
     "module": false,
     "worker_slots": 0,
@@ -645,36 +645,84 @@
       "research",
       "unlock"
     ],
-    "description": "Furnace G3 · Twin electric arc furnace. Placeable prototype: processing is not configured yet. Provisional cost: 10 Electrical Components, 5 Concrete Blocks, 10 Steel, 5 Piping, 5 Moving Parts.",
+    "description": "One great electric arc shell, 10.5 m across, on a 20 by 24 m plot. A closed belt feeds it scrap, three graphite electrodes melt it and a dust chamber cleans its smoke. Composite walls and stainless ducts, no brickwork outside. Placeable prototype: no worker yet and no molten iron outlet. Provisional cost: 10 Electrical Components, 5 Concrete Blocks, 10 Steel, 5 Piping, 5 Moving Parts.",
     "kind": "building",
-    "motion": "articulated",
-    "moving_groups": [
-      "A_FurnaceTilt",
-      "A_LidLiftSwing",
-      "A_ElectrodeArm0",
-      "A_Electrode0",
-      "A_ElectrodeArm1",
-      "A_Electrode1",
-      "A_ElectrodeArm2",
-      "A_Electrode2",
-      "A_ChargeSkip",
-      "B_FurnaceTilt",
-      "B_LidLiftSwing",
-      "B_ElectrodeArm0",
-      "B_Electrode0",
-      "B_ElectrodeArm1",
-      "B_Electrode1",
-      "B_ElectrodeArm2",
-      "B_Electrode2",
-      "B_ChargeSkip"
-    ],
     "placeable": true,
-    "metrics": "res://art_source/furnace/furnace_g3_metrics.json",
-    "installed_review_sha256": "af5ec8334ae747291080992a289da643664d98bb168f03b01c2538168d20b7e7",
-    "review_source": "docs/asset-workflow/installations/2026-12-13-ventilation-furnaces.json",
-    "upgrade_connection_warning": "Allow one extra tile to the west for the second shell. Keep the east air inlet aligned.",
+    "upgrade_connection_warning": "It stands on the same plot as Furnace G2, less than half as tall. The air inlet stays where it was.",
     "ports": [
-      {"id": "air", "offset": [5, 2], "direction": "east", "kind": "in", "transport_class": "air", "height": 1.05}
+      {
+        "id": "air",
+        "offset": [
+          3,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "air",
+        "height": 1.05
+      }
+    ]
+  },
+  {
+    "id": "furnace_g4",
+    "ladder": "furnace",
+    "grade": 4,
+    "tech_level": 5,
+    "industry": "metallurgy",
+    "name": "Furnace G4 · Twin-shell arc furnace",
+    "footprint": [
+      10,
+      12
+    ],
+    "asset": "res://assets/buildings/furnace/furnace_arc_g4.glb",
+    "factory": "power",
+    "prototype": true,
+    "hit_height": 19.3,
+    "color": "855447",
+    "module": false,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {
+      "electrical_components": 20,
+      "concrete_block": 15,
+      "steel": 20,
+      "piping": 10,
+      "moving_parts": 10
+    },
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "unlock": {
+      "room": "metallurgy_room",
+      "room_grade": 4,
+      "knowledge": {
+        "metallurgy": 200
+      },
+      "practice": {
+        "industry": "metallurgy",
+        "prefer_ladder": "furnace"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "Two electric arc shells of 8.2 m on a 20 by 24 m plot, each with three electrodes of its own: one melts while the other pours and is loaded. Powered lifts raise the scrap to the towers behind, where the smoke warms it. Placeable prototype: no worker yet and no molten iron outlet. Provisional cost: 20 Electrical Components, 15 Concrete Blocks, 20 Steel, 10 Piping, 10 Moving Parts.",
+    "kind": "building",
+    "placeable": true,
+    "upgrade_connection_warning": "It stands on the same plot as Furnace G3. The air inlet moves from the north side to the east.",
+    "ports": [
+      {
+        "id": "air",
+        "offset": [
+          9,
+          6
+        ],
+        "direction": "east",
+        "kind": "in",
+        "transport_class": "air",
+        "height": 1.05
+      }
     ]
   },
   {
@@ -11636,13 +11684,13 @@
     "industry": "chemistry",
     "name": "Compressor G1",
     "footprint": [
-      4,
-      3
+      6,
+      9
     ],
-    "asset": "res://assets/buildings/reviewed/compressor_g1.glb",
-    "factory": "workshop",
+    "asset": "res://assets/buildings/steelworks/salvage/compressor_beam.glb",
+    "factory": "power",
     "prototype": true,
-    "hit_height": 5.1,
+    "hit_height": 9.7,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
@@ -11670,13 +11718,13 @@
       "research",
       "unlock"
     ],
-    "description": "Compressor G1.",
+    "description": "A salvaged beam compressor on a 12 by 18 m plot: a line shaft rocks a girder, whose ends squeeze two leather bellows in turn. A tank smooths the air before it leaves on the east side. Placeable prototype: it does not press gas yet.",
     "ports": [
       {
         "id": "mechanical_in",
         "offset": [
           0,
-          1
+          5
         ],
         "direction": "west",
         "kind": "in",
@@ -11686,8 +11734,8 @@
       {
         "id": "air_out",
         "offset": [
-          3,
-          1
+          5,
+          7
         ],
         "direction": "east",
         "kind": "out",

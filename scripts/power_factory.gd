@@ -26,7 +26,11 @@ static func create_from(kind:String,path:String) -> Node3D:
 	if not ResourceLoader.exists(path): return null
 	var model:Node3D=load(path).instantiate()
 	model.name="DetailedPower_"+kind
-	model.set_script(preload("res://scripts/lance_model.gd") if model.find_child("BellowsBeam",true,false)!=null else preload("res://scripts/power_model.gd"))
+	var works:Script=preload("res://scripts/power_model.gd")
+	if model.find_child("BellowsBeam",true,false)!=null: works=preload("res://scripts/lance_model.gd")
+	elif model.find_child("CompressorBeam",true,false)!=null: works=preload("res://scripts/beam_compressor_model.gd")
+	elif model.find_child("ArcElectrode0",true,false)!=null: works=preload("res://scripts/arc_furnace_model.gd")
+	model.set_script(works)
 	var level=preload("res://scripts/coolant.gd").view(kind)
 	if preload("res://scripts/coolant.gd").vessel(kind) and level==null:
 		preload("res://scripts/tank_finish.gd").dress(model,kind)

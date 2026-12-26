@@ -164,7 +164,7 @@ Fasteners, insulators and magnetic cores are asked by no building, but go into t
 | Fastener G2 | 4 steel to 36, or 24 Fasteners G1 + 2 steel to 30 |
 | Frame G1 | 8 lumber + 12 fasteners to 2; 6 lumber + 2 iron + 12 fasteners to 4; 8 lumber + 2 steel + 12 fasteners to 6; 12 lumber + 4 leather to 2 |
 
-Still open: a fifth Frame G1 with another hard material, and Frame G2. Iron G1 is now enough for Fasteners and Frames.
+Still open: a fifth Frame G1 with another hard material, and Frame G2. Lead bends too easily for a frame; proposed instead: 8 lumber + 4 Waste Metal + 12 fasteners to 3, which any camp can make. Proposed for Frame G2: 6 steel + 12 Fasteners G2 to 4, or 4 steel + 2 Durable Alloy + 12 Fasteners G2 to 6. Iron G1 is now enough for Fasteners and Frames.
 
 With every batch in the first table, one of each early building takes 111 h on its busiest module instead of 1,730 h.
 

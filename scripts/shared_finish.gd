@@ -10,10 +10,10 @@ const STEELWORKS:="res://assets/buildings/steelworks/"
 const PAINT_WEAR:="res://assets/materials/industrial/surface_wear_paint.png"
 const CONCRETE_WEAR:="res://assets/materials/industrial/surface_wear_concrete.png"
 ## Colour maps with real detail of their own. Everything else opaque takes a wear layer.
-const DETAILED:=["salvage_","Kiln_Brick","FiredBrick","Steelworks_Iron","Timber","weathering","baked albedo","_albedo","Canvas","timber_grain","timber_boards","slate_courses"]
+const DETAILED:=["salvage_","advanced_","Kiln_Brick","FiredBrick","Steelworks_Iron","Timber","weathering","baked albedo","_albedo","Canvas","timber_grain","timber_boards","slate_courses"]
 ## The brick picture holds 11 courses. Most models lay it once per 4.2 m, which makes a course 38 cm high.
 const BRICK_REPEAT:=3.7
-const BRICK_KINDS:=["boiler","burner_g2","process_chamber_g2","coking_furnace","water_wheel","piston_chamber","shaft_corner","shaft_tee","shaft_cross","compressor_g1","rolling_mill","rolling_mill_g2","steam_engine","steam_turbine","drawing_extrusion","process_heat_recovery_g2","transmission_g2","transmission_g2_corner","transmission_g2_tee","transmission_g2_cross","heat_battery_g1","joining_g1","crusher_g1","gas_storage_g1","gas_storage_g2","retort","brick_retort","particulate_filter_g1","contactor_g1","workshop_room_electrical","workshop_room_forge","workshop_room_forge_g2","workshop_room_mechanical","workshop_room_tools","liquid_filter_g1","process_column_g1","separator_g1","machine_tool_g1","machine_works","assembly_g1"]
+const BRICK_KINDS:=["boiler","burner_g2","process_chamber_g2","coking_furnace","water_wheel","piston_chamber","shaft_corner","shaft_tee","shaft_cross","rolling_mill","rolling_mill_g2","steam_engine","steam_turbine","drawing_extrusion","process_heat_recovery_g2","transmission_g2","transmission_g2_corner","transmission_g2_tee","transmission_g2_cross","heat_battery_g1","joining_g1","crusher_g1","gas_storage_g1","gas_storage_g2","retort","brick_retort","particulate_filter_g1","contactor_g1","workshop_room_electrical","workshop_room_forge","workshop_room_forge_g2","workshop_room_mechanical","workshop_room_tools","liquid_filter_g1","process_column_g1","separator_g1","machine_tool_g1","machine_works","assembly_g1"]
 ## Laid at a course of about 18 cm.
 const BRICK_HALF_KINDS:=["workshop","advanced_workshop"]
 ## Large and right-sized brick in one mesh: projected in metres instead of by UV.
@@ -26,7 +26,6 @@ const OILED_IRON:=Color(.30,.325,.335)
 ## Machines that carried no industry paint, nearly all Tech Level 4 and 5: the material that takes it. Which
 ## colour that is comes from the tokens: chemistry has one of the new plants' accents per family (owner, 2026-12-23).
 const PAINTED:={
-	"furnace_g3":["CleanEnamel"],
 	"ventilation_g2":["SheetGrey","CleanEnamel"],
 	"ventilation_g3":["ForgedIron"],
 	"kaplan_turbine":["CleanEnamel"],

@@ -543,6 +543,16 @@ func refresh_buildings() -> void:
 		elif not b.under_construction and b.kind=="exhaust_tower":
 			_collider(node,Vector3(footprint.x*2,.6,footprint.y*2),Vector3.UP*.3,"building",b.id)
 			_collider(node,Vector3(2.8,hit_height,2.8),Vector3.UP*hit_height*.5,"building",b.id)
+		elif not b.under_construction and b.kind=="furnace_g3":
+			# The yard, and the shell with its columns, transformer house and dust chamber behind.
+			_collider(node,Vector3(footprint.x*2,5,footprint.y*2),Vector3.UP*2.5,"building",b.id)
+			_collider(visual,Vector3(11,6.5,11),Vector3(2.4,8.2,3),"building",b.id)
+			_collider(visual,Vector3(16,8,9),Vector3(-2,9,-6.5),"building",b.id)
+		elif not b.under_construction and b.kind=="furnace_g4":
+			# The yard with both shells, a scrap tower behind each, and the mast between them.
+			_collider(node,Vector3(footprint.x*2,9.5,footprint.y*2),Vector3.UP*4.75,"building",b.id)
+			for x in [-7,7]: _collider(visual,Vector3(4,hit_height-9.5,6),Vector3(x,(hit_height+9.5)*.5,-3.5),"building",b.id)
+			_collider(visual,Vector3(3,6.5,3),Vector3(0,12.7,-1),"building",b.id)
 		elif not b.under_construction and b.kind in BuildingData.TALL_FURNACES:
 			# The yard with its bins and sheds, and the furnace with the lift round it.
 			var tall:bool=b.kind=="furnace"
@@ -846,6 +856,9 @@ func update_people(playback_delta:float=0.0,speed:float=1.0) -> void:
 			if carbon!=null and carbon.has_method("sync_work"):
 				var recipe:=Definitions.recipe_for(b.kind,b.current_recipe)
 				carbon.sync_work(state.recipe_progress(b)*recipe.duration,b.batches,recipe.duration,int(DataSchema.number(b.stats.get("workers_present"))),state.usable_building(b) and b.mode=="production" and b.status.begins_with("Producing"))
+		if b.kind in ["compressor_g1","furnace_g3","furnace_g4"] and building_nodes.has(b.id):
+			var machine=building_nodes[b.id].find_child("DetailedPower_"+b.kind,true,false)
+			if machine!=null and machine.has_method("run"): machine.run(playback_delta,state.usable_building(b) and b.mode=="production" and b.status.begins_with("Producing"))
 		if b.kind=="heat_source" and building_nodes.has(b.id):
 			var tunnel=building_nodes[b.id].find_child("DetailedSteel_heat_source",true,false)
 			if tunnel!=null and tunnel.has_method("burn"): tunnel.burn(playback_delta,state.usable_building(b) and b.mode=="production" and b.status.begins_with("Producing"),int(DataSchema.number(b.stats.get("workers_present"))))

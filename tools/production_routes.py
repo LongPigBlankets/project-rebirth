@@ -14,7 +14,7 @@ RETORTS=('retort','brick_retort','alloy_retort')
 COLUMNS=ladder('process_column',3)
 CONDENSERS=ladder('condenser',3,True)
 ELECTROLYSERS=ladder('electrolyser',3)
-FURNACES=ladder('furnace',3,True)
+FURNACES=ladder('furnace',4,True)
 ROLLING=ladder('rolling_mill',3,True)
 DRAWING=ladder('drawing_extrusion',3,True)
 GAS=ladder('gas_reactor',3)
@@ -47,7 +47,7 @@ STATIONS = {
     'Mine and washery': (SEPARATE,), 'Hand sorting / screening': (SORTERS, SEPARATE),
     'Blast furnace': (FURNACES,), 'Shaft furnace': (FURNACES,), 'Smelter': (FURNACES,),
     'Furnace': (FURNACES,), 'Furnace / refinery': (FURNACES,),
-    'Electric furnace': (('furnace_g3',),), 'Furnace recovery': (CONTACT,),
+    'Electric furnace': (('furnace_g3','furnace_g4'),), 'Furnace recovery': (CONTACT,),
     'Steel casting mould': (MOULDS,), 'Cooling': (('cooling','cooling_g2'),),
     'Process chamber': (ladder('process_chamber',4,True),),
     'Alloy works': (ladder('process_chamber',4,True), FURNACES),
@@ -320,7 +320,7 @@ def base_hosts(r):
     if k=='air_gas' and 'Compress' in label: return COMPRESS
     if k=='carbon' and 'Grind' in label: return CRUSH+('carbon_feeder_g2',)
     if k=='heat':
-        if 'electricity' in materials: return ('furnace_g3',)
+        if 'electricity' in materials: return ('furnace_g3','furnace_g4')
         return tier(ladder('burner'), level=g)+(('kiln',) if g==1 else ())
     if k=='mechanical_power':
         if 'supercritical_co2' in materials: return ('supercritical_co2_turbine',)
@@ -328,7 +328,7 @@ def base_hosts(r):
         if 'Supercritical' in label: return ('supercritical_turbine',)
         return ('steam_engine','steam_turbine','supercritical_turbine')
     if 'mixed_ore' in materials and k=='carbon': return BENEFICIATION
-    if k=='carbon' and g==4: return ('furnace_g3',)
+    if k=='carbon' and g==4: return ('furnace_g3','furnace_g4')
     if k=='iron' and 'molten_hematite' in materials: return MOULDS
     if k=='waste_metal' or spec.get('pool'): return SORTERS
     if k=='copper' and ('acid' in materials or 'electrorefine' in label.lower()): return tier(ELECTROLYSERS)

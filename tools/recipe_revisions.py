@@ -141,6 +141,14 @@ def owner_batches(orders):
         orders.insert(last+1, order)
 
 
+def arc_furnaces(orders):
+    """Furnace G4 (owner, 26 December 2026) melts whatever Furnace G3 melts."""
+    for order in orders:
+        hosts = order['hosts']
+        if 'furnace_g3' in hosts and 'furnace_g4' not in hosts:
+            hosts.insert(hosts.index('furnace_g3')+1, 'furnace_g4')
+
+
 # Recipes the review never had. A label makes the ID stable.
 def manufacture(good, name, level, label, group, domain, hosts, consumes, detail):
     code = hashlib.sha1(f'{good} {level} {label}'.encode()).hexdigest()[:12]
@@ -401,6 +409,7 @@ def revise(export):
     assert not approved, f'Missing petrochemical recipes {approved}'
     freshen_diesel(orders)
     owner_batches(orders)
+    arc_furnaces(orders)
     # Both core grades run the same orders.
     metal_refining(orders)
     factory='manufacturing_core_g1'

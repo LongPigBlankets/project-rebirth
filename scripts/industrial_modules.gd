@@ -28,7 +28,7 @@ const FLUE_AIR := .5
 static func starter(b,part: String) -> bool: return b!=null and part in b.stats.get("starter",[])
 ## These burn or melt, so they give off Toxic Exhaust of their own.
 const FUME_SOURCES := ["furnace", "heat_source"]
-const VENTILATION_HOSTS := ["furnace", "furnace_g2", "furnace_g3", "exhaust_tower", "exhaust_chimneys"]
+const VENTILATION_HOSTS := ["furnace", "furnace_g2", "furnace_g3", "furnace_g4", "exhaust_tower", "exhaust_chimneys"]
 var dirty:=true
 var links: Dictionary={}
 var channels: Dictionary={"ends":{},"pieces":{}} # Molten outlets and inlets joined at a distance (molten_channel.gd).
