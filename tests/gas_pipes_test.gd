@@ -175,7 +175,7 @@ func lines() -> void:
 	var got:Array=[lead.progress+3600.*lead.batches-before[0],rest.progress+3600.*rest.batches-before[1]].map(func(x): return x/Definitions.TICK)
 	expect(is_equal_approx(got[0],2.5) and is_equal_approx(got[1],.5) and "Gas Pipe full, 20%" in rest.status,"Together still 6 an hour, the first served first: %s, %s / %s"%[got,lead.status,rest.status])
 	# Another gas on the same trunk waits.
-	expect(u.set_recipe(rest,"order_acid_3_b4b40ef60dfa"),"Order acid"); for good in ["hydrogen","water"]: u.stock[good]=500.
+	expect(u.set_recipe(rest,"order_acid_2_b4b40ef60dfa"),"Order acid"); for good in ["hydrogen","water"]: u.stock[good]=500.
 	supplies(u); u.advance(Definitions.TICK); expect(rest.status==Gas.MIXED and lead.status.begins_with("Producing"),"One gas to a pipe: %s / %s"%[rest.status,lead.status])
 
 func panel() -> void:

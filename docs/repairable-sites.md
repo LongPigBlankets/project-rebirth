@@ -6,7 +6,7 @@ An old Process Chamber, a mine, a factory and a block of flats near the camp can
 | --- | ---: | --- | ---: | --- |
 | Old steelworks, on the open ground east of camp | 210 m | Process Chamber G1 | 24 | See below |
 | Hillside mine, on the plateau west of camp | 1.3 km | Shaft Development G1, Ore Sorter G2, Concentrate Beneficiation G1, Quarry Development G1 | 24 | Mining L1 |
-| Manufacturing works, in the valley to the south | 2.0 km | Furnace G3, Casting Mould G2, Rolling Mill G3, Press G3, Drawing & Extrusion G3, Machine Tool G3, Assembly G3 | 48 | Metallurgy L3 |
+| Manufacturing works, in the valley to the south | 2.0 km | Furnace G3, Casting Mould G2, Rolling Mill G3, Press G3, Drawing & Extrusion G3, Machine Tool G4, Assembly G3 | 48 | Metallurgy L3 |
 | Mine apartments, 125 m south of the mine | 1.4 km | Apartment block G1 with 24 beds | None | See below |
 
 Select the region button to find them. Walkers, pickups and lorries can reach each delivery bay from the start.

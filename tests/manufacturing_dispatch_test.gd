@@ -85,7 +85,7 @@ func load_vehicle(kind:String) -> void:
 	driver.path.clear()
 	driver.position=Definitions.tile_center(pile.cell)
 	Trucks.collect(w,cart,driver)
-	check(Trucks.count(cart)==1 and pile.quantity==0 and cart.cargo.get(w.Inventory.key(pile.good,pile.grade))==1,"Load "+kind)
+	check(Trucks.count(cart)==Definitions.RECIPES[JOB].produces[0].qty and pile.quantity==0 and cart.cargo.get(w.Inventory.key(pile.good,pile.grade))==Definitions.RECIPES[JOB].produces[0].qty,"Load "+kind)
 
 func check_belts() -> void:
 	var columns:=[7,5,3,1]

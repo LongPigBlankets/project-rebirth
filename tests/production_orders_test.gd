@@ -57,7 +57,7 @@ func _init() -> void:
 			if t.good=="steam":
 				Orders.Thermal.add(b,Inventory.key("steam",t.min_grade),t.qty,100)
 			else:
-				Inventory.add(w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
+				Inventory.add(b.inventory_buffers if t.good=="heat" else w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
 		if spec.get("retort","") in ["burn","condense"]:
 			var gas_port:="gas_in" if spec.retort=="condense" else "fuel_in"
 			var fixture=preload("res://tests/process_fixture.gd")
@@ -69,18 +69,18 @@ func _init() -> void:
 		if r.product_family=="phosgene":
 			for good in ["carbon_monoxide","chlorine","electricity"]:
 				var pool:Dictionary=w.production_state if good=="electricity" else w.stock
-				expect(pool.get(good)==1,"Missing catalogue input "+good)
+				var full:float=pool.get(good,0.); expect(full==r.consumes.filter(func(c): return c.good==good)[0].qty,"Missing catalogue input "+good)
 				pool[good]=0
 				var stock:=w.stock.duplicate()
 				var flows:=w.production_state.duplicate()
 				w._production_tick(b)
 				expect(b.batches==before and b.progress==r.duration-1 and w.stock==stock and w.production_state==flows,"Incomplete bill spent inputs without "+good)
-				pool[good]=1
+				pool[good]=full
 		var expected:=Orders.outputs(w,r)
 		w._production_tick(b)
 		expect(b.batches==before+1,id+" batch failed · "+b.status)
 		if r.product_family=="phosgene":
-			expect(w.stock.carbon_monoxide==0 and w.stock.chlorine==0 and w.production_state.electricity==0 and w.stock.phosgene==1,"Charge the full bill once")
+			expect(w.stock.carbon_monoxide==0 and w.stock.chlorine==0 and is_zero_approx(w.production_state.electricity) and w.stock.phosgene==1,"Charge the full bill once")
 		if spec.has("catalyst"):
 			expect(Inventory.quantity(w.stock,spec.catalyst.good,spec.catalyst.min_grade)>=spec.catalyst.qty,id+" lost catalyst")
 		if spec.has("randomMix"):

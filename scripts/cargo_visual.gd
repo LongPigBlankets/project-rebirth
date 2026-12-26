@@ -160,6 +160,7 @@ const MODELS := {
 	"concrete_block": preload("res://assets/goods/props/loose_concrete_block.glb"),
 	"rebar": preload("res://assets/goods/props/loose_rebar.glb"),
 	"cement": preload("res://assets/goods/props/loose_cement.glb"),
+	"concrete": preload("res://assets/goods/props/loose_cement.glb"),
 	"starch_roots": preload("res://assets/goods/props/loose_starch_roots.glb"),
 	"waste_metal": preload("res://assets/goods/props/loose_waste_metal.glb"),
 	"coke": preload("res://assets/goods/props/loose_coke.glb"),

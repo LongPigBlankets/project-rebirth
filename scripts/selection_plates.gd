@@ -502,7 +502,7 @@ func _job_entry(list: VBoxContainer,b,id: String,slow: bool) -> void:
 	entry.custom_minimum_size.y=Icons.size()+10
 	entry.focus_mode=Control.FOCUS_NONE
 	entry.disabled=not open
-	entry.tooltip_text=str(recipe.name)+("\nHalf speed here. Full speed one building grade up." if slow else "")+("" if open else "\nResearch required")
+	entry.tooltip_text=str(recipe.name)+("\nHalf speed here. Full speed at "+Definitions.BUILDINGS[recipe.building_type].name+"." if slow else "")+("" if open else "\nResearch required")
 	Oxide.dress(entry)
 	if id==Definitions.cached_recipe(b.kind,b.current_recipe).id: entry.add_theme_stylebox_override("normal",_outlined())
 	list.add_child(entry)

@@ -69,7 +69,8 @@ func exercise(kinds:Array,counts:Array,moving:Array,size:Vector2i) -> void:
 			expect(w.set_recipe(b,id),"Select "+id)
 			for shop in ["workshop","advanced_workshop","modern_workshop","advanced_workshop_g4"]:
 				var early_cart:bool=kind in Definitions.GARAGES and r.product_family in ["motorised_cart","wheelbarrow"]
-				expect((id in Definitions.BUILDING_TYPES[shop].allowed_recipes)==early_cart,"Workshop access "+id)
+				var type:Dictionary=Definitions.BUILDING_TYPES[shop]
+				expect((id in type.allowed_recipes and id not in type.half_speed)==early_cart,"Full speed at a Workshop "+id)
 			w.stock.clear()
 			for line in r.consumes: Inventory.add(w.stock,line.good,line.qty,line.min_grade)
 			var fleet_size:=w.frontier.carts.size()
@@ -171,8 +172,8 @@ func _init() -> void:
 	exercise(Definitions.RAIL_WORKS,[2,6],[3,3],Vector2i(15,10))
 	exercise(Definitions.GARAGES,[8,13,17],[3,21,10],Vector2i(9,7))
 	exercise(Definitions.TEXTILE_WORKS,[3,9,16],[3,7,4],Vector2i(8,6))
-	exercise(Definitions.LEATHER_WORKS,[2,5],[1,2],Vector2i(6,5))
-	exercise(Definitions.PAPER_WORKS,[5,11],[3,9],Vector2i(9,7))
+	exercise(Definitions.LEATHER_WORKS,[4,7],[1,2],Vector2i(6,5))
+	exercise(Definitions.PAPER_WORKS,[2,8],[3,9],Vector2i(9,7))
 	exercise(Definitions.INSULATION_WORKS,[1,4],[3,4],Vector2i(7,5))
 	print("Craft works ",checks," checks, ",failures," failures")
 	quit(int(failures>0))

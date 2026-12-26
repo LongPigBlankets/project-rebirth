@@ -991,7 +991,6 @@ func recipe_unlocked(id: String) -> bool:
 	if not gate.is_empty() and not research.unlocked(gate): return false
 	if id=="inspect_engine": return frontier.ruin_recovered and research.progress("engines_inspected")==0
 	if id=="build_cart": return research.unlocked("motorised_cart")
-	if id in ["sort_glass","melt_glass"]: return research.unlocked("glass_melting")
 	if id == "smelt_scrap": return research.unlocked("scrap_smelting")
 	return true
 
@@ -1677,6 +1676,7 @@ func _gather_tick(s: SettlerData) -> void:
 func record_product(good: String, amount: float, grade: int=1) -> void:
 	GoodsAccounting.record(self,good,amount,0,grade)
 	if good=="tool": research.record("tools_produced",int(amount))
+	if good=="glass" and grade==1: research.record("glass_g1_produced",int(amount))
 	if good=="iron" and grade==1: research.record("iron_g1_produced",int(amount))
 	if good=="steel": research.record("steel_produced",int(amount))
 
@@ -1751,7 +1751,7 @@ func _production_tick(b: BuildingData) -> void:
 	if b.kind=="furnace" and Industry.furnace_full(b,recipe):
 		b.status="Molten iron is full · "+("waiting for the Process Chamber" if not industry.reached(self,b,"molten_iron").is_empty() else "place it against a Process Chamber, or run a Molten Metal Channel to one")
 		return
-	if b.kind=="furnace":
+	if b.kind in ["furnace","kiln"]:
 		var cold:=Industry.Heat.stoke(self,b,recipe)
 		if not cold.is_empty(): b.status=cold; return
 		recipe=Industry.Heat.without(recipe)
@@ -1882,7 +1882,7 @@ func _deliver_product(b:BuildingData,entry:Dictionary,amount:float,committed:flo
 func _finish_batch(b:BuildingData,recipe:Dictionary,completed:int,inputs:Dictionary) -> void:
 	var run_counts:=DataSchema.dictionary(b.stats.get("recipe_runs"))
 	b.batches+=1; run_counts[recipe.id]=completed+1; b.stats.recipe_runs=run_counts
-	if b.kind=="furnace": Industry.Heat.spend(self,b,recipe.id)
+	if b.kind in ["furnace","kiln"] and recipe.production.is_empty(): Industry.Heat.spend(self,b,recipe.id)
 	if not recipe.emits.is_empty():
 		var cell:=get_cell(b.pollution_cell())
 		for emission in recipe.emits:

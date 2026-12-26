@@ -124,27 +124,34 @@ def racks():
 
 
 # ------------------------------------------------------------------ roof
+PANE, SQUARES = 'Machine_Pane', ((0, 0), (1, 0), (1, 1), (0, 1))
+WINDOW, LIGHTS = (.35, .72, 1.18), ((-1.95, 1.), (1.95, .92))      # the roof windows: their middle, half their width and length; where they lie
 def roof():
     y0, y1, x = Y0-.42, Y1+.14, 4.96; lift = .06; foot = V((-x, y0, roof_z(y0)+lift)); way = V((0, y1-y0, roof_z(y1)-roof_z(y0))); r = random.Random(5)
     n = 12 if not far() else 4; w = 2*x/n; up = V((1, 0, 0)).cross(way).normalized()
     for i in range(n): # Each sheet runs from front to back; some are rusty, all are streaked.
-        old = i in (3, 10) and not far(); hue = '7d6a5c' if old else 'a9aaa6'; cuts = (0, .10, .45, .92, 1.) if near() else (0, 1.); waves = (4 if near() else 3)*(1 if not far() else 0); m = COAT if old else GALV
+        old = i in (3, 10) and not far(); hue = '7d6a5c' if old else 'a9aaa6'; cuts = (0, .10, .45, .92, 1.) if near() else (0, 1.); cuts = cuts if far() or not (near() or any(-x+w*i-.1 < c_+WINDOW[1] and -x+w*(i+1)+.1 > c_-WINDOW[1] for c_, _ in LIGHTS)) else sorted({*cuts, *((WINDOW[0]+s_*WINDOW[2]-y0)/(y1-y0) for s_ in (-1, 1))}); glass = lambda j, a: not far() and any(abs(-x+w*i+(w+over)*(j+.5)/k-c_) < WINDOW[1] for c_, _ in LIGHTS) and abs(y0+(y1-y0)*(cuts[a]+cuts[a+1])/2-WINDOW[0]) < WINDOW[2]; waves = (4 if near() else 3)*(1 if not far() else 0); m = COAT if old else GALV
         k = waves*4 if near() else waves*2 if waves else 1; hs = [[0, 1, 0, -1][j % 4] if near() else [1, -1][j % 2] if waves else 0 for j in range(k+1)]; over = .03 if i < n-1 else 0; out = .012*(i % 2); base = r.uniform(.42, .60) if not old else r.uniform(.9, 1.2)
         for s in (1, -1):
             pts, cols = [], []
             for t in cuts:
                 for j in range(k+1): pts.append(foot+way*t+V((w*i+(w+over)*j/k, 0, 0))+up*(out+hs[j]*.026+s*.004)); c = lin(hue, base*(1 if hs[j] >= 0 else .66)*(1 if s > 0 else .6)); cols.append(blend(c, [q*1.4 for q in STAIN], min(.8, (.34 if t in (0, .92, 1.) else .16)*r.uniform(.1, 1.7)*(1 if near() else .5))))
-            f = [(a*(k+1)+j, a*(k+1)+j+1, (a+1)*(k+1)+j+1, (a+1)*(k+1)+j) for a in range(len(cuts)-1) for j in range(k)]; faces(m, pts, f if s > 0 else [q[::-1] for q in f], True, cols, [((p.x+x)*.4, (p.y-y0)*.4) for p in pts])
+            f = [(a*(k+1)+j, a*(k+1)+j+1, (a+1)*(k+1)+j+1, (a+1)*(k+1)+j) for a in range(len(cuts)-1) for j in range(k) if not glass(j, a)]; faces(m, pts, f if s > 0 else [q[::-1] for q in f], True, cols, [((p.x+x)*.4, (p.y-y0)*.4) for p in pts])
     at = lambda px, py, h=0.: V((px, py, roof_z(py)+lift))+up*h
     # A rusty strap holds the sheets down over the front beam; bolts through the ribs further back.
     tint(.95); bar(RUST, at(-x+.02, -1.86, .045), at(x-.02, -1.86, .045), .15, .02)
     if near(): tint(.42); [box(IRON, at(-x+.2+.414*i, q, .060 if q < 0 else .032), (.04, .04, .024)) for i in range(24) for q in (-1.86, .95, 2.5)]
     if not far(): tint(.5); [bar(RUST, at(-x+.25, q, -.085), at(x-.25, q, -.085), .08, .10) for q in (-.55, .95, 2.45)]
-    for cx, v in ((-1.95, 1.), (1.95, .92)): # Old factory windows laid in the roof.
-        cy, a, b = .35, .72, 1.18; tint(.09, '9fc0c8'); faces(COAT, [at(cx+s*a, cy+q*b, .10) for s, q in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(0, 1, 2, 3)])
-        if near():
-            for i in range(3):
-                for j in range(2): tint(r.uniform(.12, .24), '8fb6c2'); g_ = [at(cx-a+2*a*(j+u), cy-b+2*b*(i+q)/3, .103) for u, q in ((.0, .06), (.5, .06), (.5, .94), (.0, .94))]; faces(COAT, [g_[0].lerp(g_[1], 0)+V((a*j*0, 0, 0)), g_[1], g_[2], g_[3]], [(0, 1, 2, 3)]) if j == 0 else faces(COAT, [p-V((a, 0, 0)) for p in g_], [(0, 1, 2, 3)])
+    for cx, v in LIGHTS: # Old factory windows laid in the roof, over holes in the sheets; panes that broke were mended with what there was.
+        cy, a, b = WINDOW
+        if far(): tint(.09, '9fc0c8'); faces(COAT, [at(cx+s*a, cy+q*b, .10) for s, q in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(0, 1, 2, 3)])
+        for i in range(3 if not far() else 0):
+            for j in range(2):
+                q = [(cx-a+a*(j+u), cy-b+2*b*(i+t)/3) for u, t in SQUARES]; kind = {(-1, 0, 1): 'board', (1, 2, 0): 'sheet', (1, 1, 1): 'broken'}.get((-1 if cx < 0 else 1, i, j)); pts = [at(*c, h) for h in (.094, .104) for c in q]
+                if kind == 'board': tint(.62); g.hexa(BOARDS, pts)
+                elif kind == 'sheet': tint(.8); g.hexa(RUST, pts)
+                elif kind == 'broken': tint(1.); low = at(*q[0], .10); [faces(PANE, [at(*q[c], .10), at(*q[(c+1) % 4], .10), at(*q[c], .10).lerp(at(*q[(c+2) % 4], .10), t)], [(0, 1, 2)]) for c, t in ((0, .34), (1, .46), (3, .22))]
+                else: tint(1.); g.hexa(PANE, pts) if near() else faces(PANE, pts[4:], [(0, 1, 2, 3)])
         for s in (-1, 1): tint(v, CREAM); bar(COAT, at(cx+s*a, cy-b-.06, .075), at(cx+s*a, cy+b+.06, .075), .12, .17); tint(v*.92, CREAM); bar(COAT, at(cx-a+.06, cy+s*b, .075), at(cx+a-.06, cy+s*b, .075), .12, .17)
         if not far(): tint(v*.9, CREAM); bar(COAT, at(cx, cy-b, .125), at(cx, cy+b, .125), .05, .05); [bar(COAT, at(cx-a, cy+q*b/3, .125), at(cx+a, cy+q*b/3, .125), .05, .05) for q in (-1, 1)]
 
@@ -283,4 +290,4 @@ MARKS = {'Port_goods_in': (-5, 0, .8), 'Port_goods_out': (5, 0, .8)}
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('--output', required=True); q = p.parse_args(sys.argv[sys.argv.index('--')+1:]); pictures = g.ROOT/'assets/materials/salvage'
-    materials(pictures); [drum.material(n, (1., 1., 1.)) for n in (COAT, GALV, BOARDS)]; export(PARTS, MARKS, (Path(q.output)/'pallet_store_g1.glb').resolve(), pictures, (5., 3.), 8.75)
+    materials(pictures); [drum.material(n, (1., 1., 1.)) for n in (COAT, GALV, BOARDS)]; pane(); export(PARTS, MARKS, (Path(q.output)/'pallet_store_g1.glb').resolve(), pictures, (5., 3.), 8.75)

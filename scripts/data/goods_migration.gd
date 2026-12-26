@@ -5,7 +5,7 @@ const Inventory=preload("res://scripts/graded_inventory.gd")
 const GOODS := {
 	"blunt_weapons":"melee_weapons", "weapons":"melee_weapons", "plastic":"salvaged_plastic",
 	"frozen_raw_food":"frozen_meat", "wild_game":"meat", "dairy_products":"cheese",
-	"beeswax":"honey", "car_engine":"engine", "fuels":"diesel", "concrete":"concrete_block",
+	"beeswax":"honey", "car_engine":"engine", "fuels":"diesel",
 	"pig_iron":"iron", "iron_parts":"iron", "steel_parts":"steel", "basic_tools":"tool", "parts":"moving_parts",
 }
 const RENAMED_RECIPES := {

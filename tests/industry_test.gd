@@ -46,19 +46,19 @@ func _init() -> void:
 	expect(not s.can_carry("coal"),"Coal remains research gated")
 	expect(s.can_carry("steel") and s.can_carry("broken_weapons"),"New physical goods are haulable")
 	var g: Dictionary={"iron":2.0,"iron@2":4.0,"iron@3":2.0,"wood":10.0}
-	expect(Inventory.plan(g,Definitions.RECIPES.make_tools.consumes).items.get("iron@2",0)==1,"G2 tools use Forgeable Iron and prefer its lowest acceptable grade")
+	expect(Inventory.plan(g,Definitions.RECIPES.order_tool_1_053d592c6b00.consumes).items.get("iron",0)==2,"G1 tools prefer the lowest grade of iron")
 	expect(not Inventory.plan(g,Definitions.RECIPES.refine_iron.consumes).ok,"Refining also needs fuel")
 	expect(Inventory.plan(g,Definitions.RECIPES.improved_tools_iron.consumes).items.get("iron@3",0)==1,"Refined Iron permits Tools G3")
 	g["iron@2"]=0; g["iron@3"]=0; g.iron=20
 	expect(not Inventory.plan(g,Definitions.RECIPES.improved_tools_iron.consumes).ok,"Iron G1 cannot produce Tools G3")
 	var w:=world(); var b:=w.place_building("workshop",Vector2i(20,20),0,true); s=worker(w,b,1); s.skills.mechanical=1
-	for r in ["repair_tools","scrap_tools","make_tools","steel_tools","improved_tools_iron","improved_tools_steel"]:
+	for r in ["repair_tools","scrap_tools","improved_tools_iron","improved_tools_steel"]:
 		for token in w.stock: w.stock[token]=0
 		var recipe: Dictionary=Definitions.RECIPES[r]
 		for e in recipe.consumes: Inventory.add(w.stock,e.good,e.qty,e.min_grade)
 		w.set_recipe(b,r); b.progress=recipe.duration-1; w._production_tick(b)
-		expect(Inventory.quantity(w.stock,"tool",recipe.produces[0].grade,recipe.produces[0].grade)==1,"Produce grade-correct tools: "+r)
-		expect(Inventory.quantity(w.stock,"tool")==1,"No duplicated G1 outputs: "+r)
+		expect(Inventory.quantity(w.stock,"tool",recipe.produces[0].grade,recipe.produces[0].grade)==recipe.produces[0].qty,"Produce grade-correct tools: "+r)
+		expect(Inventory.quantity(w.stock,"tool")==recipe.produces[0].qty,"No duplicated G1 outputs: "+r)
 	var normal: float=s.working_speed; s.basic_tool=true; s.tool_grade=3
 	expect(s.working_speed==normal,"Tool grades do not add unrequested speed bonuses")
 	w=world(); w.research.cheat_unlock_all=false
@@ -68,7 +68,7 @@ func _init() -> void:
 	w.record_product("iron",1); expect(w.research.unlocked("workshop_upgrade") and w.research.unlocked("steelmaking"),"Ten Iron G1 unlocks Workshop and modular steelmaking")
 	b=w.place_building("advanced_workshop",Vector2i(20,20),0,true); s=worker(w,b,1)
 	for id in Definitions.BUILDING_TYPES.workshop.allowed_recipes: expect(id in Definitions.BUILDING_TYPES.advanced_workshop.allowed_recipes,"Workshop inherits "+id)
-	for id in ["workshop","make_tools","steel_tools"]:
+	for id in ["workshop","scrap_tools"]:
 		var r: Dictionary=Definitions.RECIPES[id]
 		for token in w.stock: w.stock[token]=0
 		for e in r.consumes: Inventory.add(w.stock,e.good,e.qty,e.min_grade)

@@ -128,20 +128,24 @@ func _test_work() -> void:
 	var b := world.place_building("kiln", Vector2i(10, 10), 0, true)
 	var s := person(world, Definitions.tile_center(b.work_tiles()[0]))
 	world.assign(s, "Work", b.id)
+	world.stock.clay = 24
+	b.inventory_buffers.heat = 2.
 	s.starving = true
 	expect(s.working_speed == 0.5, "Starvation halves baseline work speed")
-	world.advance(Definitions.WORK_CYCLE_SECONDS)
-	expect(world.stock.brick == 0 and is_equal_approx(b.progress, Definitions.WORK_CYCLE_SECONDS * 0.5), "A starving worker produces at half rate")
+	world.advance(Definitions.RECIPES.kiln.duration)
+	expect(world.stock.brick == 0 and is_equal_approx(b.progress, Definitions.RECIPES.kiln.duration * 0.5), "A starving worker produces at half rate")
 	expect(s.working and s.work_animation_time > 0, "Actual production drives the working animation state")
-	world.advance(Definitions.WORK_CYCLE_SECONDS)
-	expect(world.stock.brick == 2, "A starving worker takes twice as long for a batch")
+	world.advance(Definitions.RECIPES.kiln.duration)
+	expect(world.stock.brick == 12, "A starving worker takes twice as long for a batch")
 	world = WorldState.new()
 	world.needs_enabled = false
 	b = world.place_building("kiln", Vector2i(10, 10), 0, true)
 	s = person(world, Definitions.tile_center(b.work_tiles()[0]))
 	world.assign(s, "Work", b.id)
-	world.advance_real_seconds(48, 1)
-	expect(world.stock.brick == 2 and b.batches == 1, "Eight game-hours of baseline work completes exactly one recipe cycle")
+	world.stock.clay = 24
+	b.inventory_buffers.heat = 2.
+	world.advance_real_seconds(6, 1)
+	expect(world.stock.brick == 12 and b.batches == 1, "A game hour of baseline work completes exactly one recipe cycle")
 	s.health = -10
 	var poor_health_speed := s.working_speed
 	s.health = 10

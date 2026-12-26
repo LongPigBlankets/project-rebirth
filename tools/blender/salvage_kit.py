@@ -114,20 +114,29 @@ def pipe_end(r, length, m=ZINC, big=None):
     deep = max(.02, length-.45); tint(.35); rev(BLACK, [(length, r*.84), (deep, r*.84), (deep, 0)], 16); tint(.6); bolts(flat-.012, big*.82, 8, .03); TINT[:] = keep
 
 
-def corrugated(p, along, across, m=ZINC, pitch=.15, deep=.024):
-    """One sheet with its ribs running along `along`; seen from both sides."""
+def rusting(seed, much=1.):
+    """Where a sheet has rusted: spots at the laps and bolts, each running down the sheet, and its lower edge. Asks for (across, down), both 0..1."""
+    r = random.Random(seed); spots = [(r.random(), r.choice((0., 0., r.random()*.6, .5)), r.uniform(.05, .16), r.uniform(.12, .5), r.uniform(.45, 1.)) for _ in range(round(5*much))]
+    return lambda u, t: min(1., sum(k*math.exp(-((u-a)/w)**2)*(math.exp(-(t-b)/L) if t >= b else math.exp(-((b-t)/.05)**2)) for a, b, w, L, k in spots)+.55*much*max(0, t-.86)/.14)
+def corrugated(p, along, across, m=ZINC, pitch=.15, deep=.024, shift=(0., 0.), rust=None, hue='7a4a30'):
+    """One sheet with its ribs running along `along`; seen from both sides. `shift` moves its picture, `rust` is where it has rusted."""
     p, along, across = V(p), V(along), V(across); W = across.length; n = along.cross(across).normalized(); n = -n if n.z < -1e-6 else n
     steps, wave = (1, [0.]) if far() else (max(2, round(W/pitch))*4, [0, 1, 0, -1]) if near() else (max(2, round(W/pitch/2))*2, [1, -1])
     height = [deep*wave[i % len(wave)] for i in range(steps+1)]; L = along.length; dark = [[x*(.72 if h < 0 else 1.) for x in TINT] for h in height]
+    rows = [k/8 for k in range(9)] if rust and near() else [0, .5, 1] if rust and not far() else [0, 1]; brown = lin(hue)
     for side in (1, -1):
-        pts = [p+along*t+across*(i/steps)+n*(height[i]+side*.004) for t in (0, 1) for i in range(steps+1)]; f = [(i, i+1, steps+2+i, steps+1+i) for i in range(steps)]; q = (pts[1]-pts[0]).cross(pts[steps+1]-pts[0]).dot(n)*side
-        faces(m, pts, f if q > 0 else [tuple(reversed(x)) for x in f], True, dark+dark, [(i/steps*W*.4, t*L*.4) for t in (1, 0) for i in range(steps+1)])
+        pts = [p+along*t+across*(i/steps)+n*(height[i]+side*.004) for t in rows for i in range(steps+1)]; k = steps+1; f = [(a*k+i, a*k+i+1, (a+1)*k+i+1, (a+1)*k+i) for a in range(len(rows)-1) for i in range(steps)]; q = (pts[1]-pts[0]).cross(pts[k]-pts[0]).dot(n)*side
+        cols = [blend(dark[i], [x*(.75 if height[i] < 0 else 1.) for x in brown], .92*rust(i/steps, t if along.z <= 0 else 1-t)) if rust else dark[i] for t in rows for i in range(k)]
+        faces(m, pts, f if q > 0 else [tuple(reversed(x)) for x in f], True, cols, [(i/steps*W*.4+shift[0], (1-t)*L*.4+shift[1]) for t in rows for i in range(k)])
 def cladding(p, along, across, wide=.78, rusty=.35, v=1., seed=1):
-    """A row of overlapping sheets, no two alike."""
-    r = random.Random(seed); along, across = V(along), V(across); k = max(1, round(across.length/wide)); n = along.cross(across).normalized()
+    """A row of overlapping sheets, no two alike; a long run is laid from two lengths, the upper over the lower."""
+    r = random.Random(seed); p, along, across = V(p), V(along), V(across); k = max(1, round(across.length/wide)); n = along.cross(across).normalized(); n = -n if n.z < 0 else n; falls = along.z < -1e-6
     for i in range(k):
-        old = r.random() < rusty; tint(v*r.uniform(.66, .95)); s = r.uniform(-.05, 0)/along.length
-        corrugated(V(p)+across*(i/k)+n*(.012*(i % 2)), along*(1+s), across*(1.06 if i < k-1 else 1)/k, RUST if old else ZINC)
+        cut = r.choice((.47, .53, .58)) if along.length > 2.4 and not far() else 1.; s = r.uniform(-.05, 0)/along.length
+        for a, b in ((0., cut), (cut, 1.)) if cut < 1 else ((0., 1.),):
+            upper = (a == 0) == falls; lap = .10/along.length if cut < 1 and upper else 0.; a_, b_ = (a, min(1, b+lap)) if falls else (max(0, a-lap), b); b_ += s if b_ == 1 else 0
+            old = r.random() < rusty; tone = v*r.uniform(.62, 1.04) if old else v*r.uniform(.70, .98); TINT[:] = [tone, tone*r.uniform(.90, 1.), tone*r.uniform(.82, 1.)] if old else [tone]*3
+            corrugated(p+along*a_+across*(i/k)+n*(.012*(i % 2)+(.012 if cut < 1 and upper else 0)), along*(b_-a_), across*(1.06 if i < k-1 else 1)/k, RUST if old else ZINC, shift=(r.random()*3, r.random()*3), rust=None if old else rusting(r.random(), r.choice((.4, .7, 1.2))))
 
 
 def wheel(R, w, rim=IVORY, lug=False):
@@ -224,6 +233,10 @@ def materials(folder):
             kind = next(k for k in ('color', 'normal', 'roughness') if k in n.image.name); space = n.image.colorspace_settings.name
             n.image = bpy.data.images.load(str(folder/f'salvage_{stem}_{kind}.png'), check_existing=True); n.image.name = f'salvage_{stem}_{kind}'; n.image.colorspace_settings.name = space
     drum.material(BLACK, (.075, .073, .072)); drum.material(WOOD, (.30, .22, .15))
+
+def pane(name='Machine_Pane'):
+    """Clear glass, tinted a little, that one can see through."""
+    m = drum.material(name, (.09, .17, .19)); b = m.node_tree.nodes['Principled BSDF']; b.inputs['Alpha'].default_value = .26; b.inputs['Roughness'].default_value = .10; m.surface_render_method = 'BLENDED'
 
 
 def mesh_of(name, world, draw, lod):

@@ -120,19 +120,20 @@ func _test_economy() -> void:
 	worker.position = Definitions.tile_center(b.work_tiles()[0])
 	w.settlers.append(worker)
 	expect(w.assign(worker, "Work", b.id), "Worker assigned to kiln")
-	w.advance(Definitions.WORK_CYCLE_SECONDS)
-	expect(int(w.stock.brick) == 2 and int(w.stock.clay) == 6 and int(w.stock.wood) == 11, "Production consumes correct inputs and yields output")
+	w.stock.clay = 48; b.inventory_buffers.heat = 4.
+	w.advance(Definitions.RECIPES.kiln.duration)
+	expect(int(w.stock.brick) == 12 and int(w.stock.clay) == 36 and b.inventory_buffers.heat == 3, "Production consumes correct inputs and yields output")
 	b.enabled = false
-	w.advance(Definitions.WORK_CYCLE_SECONDS * 2)
-	expect(int(w.stock.brick) == 2, "Disabled building stops producing")
+	w.advance(Definitions.RECIPES.kiln.duration * 2)
+	expect(int(w.stock.brick) == 12, "Disabled building stops producing")
 	b.enabled = true
 	b.condition = 0
-	w.advance(Definitions.WORK_CYCLE_SECONDS * 2)
-	expect(int(w.stock.brick) == 2, "Zero-condition building stops producing")
+	w.advance(Definitions.RECIPES.kiln.duration * 2)
+	expect(int(w.stock.brick) == 12, "Zero-condition building stops producing")
 	b.condition = 1
 	w.stock.clay = 0
-	w.advance(Definitions.WORK_CYCLE_SECONDS * 2)
-	expect(int(w.stock.brick) == 2 and b.status == "Needs clay G1", "Missing inputs halt output without negative stock")
+	w.advance(Definitions.RECIPES.kiln.duration * 2)
+	expect(int(w.stock.brick) == 12 and b.status == "Needs clay G1", "Missing inputs halt output without negative stock")
 	var second := SettlerData.new()
 	second.position = worker.position
 	w.settlers.append(second)
@@ -258,6 +259,7 @@ func _test_logging() -> void:
 	s.position = Definitions.tile_center(b.work_tiles()[0])
 	w.settlers.append(s)
 	w.assign(s, "Work", b.id)
+	w.stock.clay = 12; b.inventory_buffers.heat = 1.
 	w.advance(Definitions.WORK_CYCLE_SECONDS)
 	DebugLog.sink._log_error("fixture", "fixture.gd", 42, "diagnostic fixture", "test capture", false, 0, [])
 	DebugLog.flush_engine_errors()
@@ -271,4 +273,4 @@ func _test_logging() -> void:
 	expect(DebugLog.recent.size() == DebugLog.MAX_RECENT, "In-game log history remains bounded")
 	DebugLog.close()
 	expect(FileAccess.get_file_as_string(log_path).contains("session_closed"), "Session close is flushed")
-	expect(int(w.stock.brick) == 2, "Logging leaves production quantities unchanged")
+	expect(int(w.stock.brick) == 12, "Logging leaves production quantities unchanged")

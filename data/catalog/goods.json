@@ -35,7 +35,7 @@
     "category": "mass",
     "display_unit": "kg",
     "id": "glass",
-    "name": "Glass Cullet",
+    "name": "Glass",
     "unit": "kg",
     "tags": [
       "haulable"
@@ -517,6 +517,7 @@
   {"id": "oil_waste", "name": "Oil Waste", "category": "volume", "unit": "L", "display_unit": "L", "transport_class": "liquid", "tags": ["waste", "catalogue", "petrochemical"]},
   {"id": "sand", "name": "Sand", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "bulk", "tags": ["haulable", "catalogue", "construction"]},
   {"id": "cement", "name": "Cement", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "bulk", "tags": ["haulable", "catalogue", "construction"]},
+  {"id": "concrete", "name": "Concrete", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "bulk", "tags": ["haulable", "catalogue", "construction"]},
   {"id": "rebar", "name": "Rebar", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "construction"]},
   {"id": "concrete_block", "name": "Concrete Blocks", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "construction"]},
   {"id": "roof_tiles", "name": "Roof Tiles", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "palletized", "tags": ["haulable", "catalogue", "construction"]},

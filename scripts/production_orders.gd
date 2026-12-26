@@ -10,6 +10,7 @@ const Thermal=preload("res://scripts/thermal_pipes.gd")
 const Inventory = preload("res://scripts/graded_inventory.gd")
 const Carts = preload("res://scripts/cart_logistics.gd")
 const Skills = preload("res://scripts/skill_progression.gd")
+const Heat = preload("res://scripts/furnace_heat.gd")
 const Coolant = preload("res://scripts/coolant.gd")
 const Rest = preload("res://scripts/accommodation.gd")
 const Catalog = preload("res://scripts/data/catalog.gd")
@@ -73,13 +74,14 @@ static func pool_for(world,b,recipe:Dictionary={}) -> Dictionary:
 		for token in pool.keys():
 			if token.begins_with("molten_"): pool.erase(token)
 	for token in world.production_state:
-		if Inventory.good(token) in FLOWS:
+		if Inventory.good(token) in FLOWS and Inventory.good(token)!="heat":
 			if token=="compute" and world.elapsed>=world.production_state.get("compute_expires",INF): continue
 			pool[token]=world.production_state[token]
 	if core!=null:
 		for token in core.inventory_buffers:
 			if token.begins_with("molten_"):
 				pool[token]=pool.get(token,0.)+core.inventory_buffers[token]
+	if recipe.get("consumes",[]).any(func(t): return t.good=="heat"): pool.merge(Heat.pool(world,b),true)
 	if recipe.get("consumes",[]).any(func(t): return t.good=="steam"):
 		for token in pool.keys():
 			if Inventory.good(token)=="steam": pool.erase(token)
@@ -172,6 +174,8 @@ static func plan(world,b,recipe:Dictionary) -> Dictionary:
 	if b.kind in Thermal.BOILERS and recipe.product_family in ["steam","hot_water"]:
 		if Inventory.quantity(b.inventory_buffers,recipe.product_family)+recipe.produces[0].qty>8.:
 			return {"ok":false,"items":{},"missing":"output space","site_issue":"Output full · check the pipe"}
+	if recipe.product_family=="heat" and Inventory.quantity(b.inventory_buffers,"heat")>=Heat.FULL*recipe.produces[0].qty:
+		return {"ok":false,"items":{},"missing":"output space","site_issue":"Hot enough · waiting for a module against it to take the heat"}
 	if recipe.product_family=="steam" or inputs.any(func(t): return t.good=="steam"):
 		inputs=Thermal.adjust_inputs(b,inputs)
 	var cut:Dictionary={}
@@ -231,6 +235,9 @@ static func spend(world,b,items:Dictionary) -> void:
 			world.GoodsAccounting.record(world,good,0,amount,grade)
 		elif good=="steam":
 			Thermal.take(b,token,amount)
+			world.GoodsAccounting.record(world,good,0,amount,grade)
+		elif good=="heat":
+			Heat.draw(world,b,token,amount)
 			world.GoodsAccounting.record(world,good,0,amount,grade)
 		elif good=="retort_gas":
 			var source=RetortGas.source(world,b)
@@ -356,8 +363,8 @@ static func run_order(world,b,recipe:Dictionary,workers:Array,speed:float=-1.,se
 			var heat:=Thermal.heat_used(chosen.items) if product.good=="steam" else 0
 			Thermal.add(b,Inventory.key(product.good,product.grade),product.qty,heat*Thermal.STEP)
 			world.record_product(product.good,product.qty,product.grade)
-		elif product.good=="retort_gas":
-			Inventory.add(b.inventory_buffers,product.good,product.qty)
+		elif product.good in ["retort_gas","heat"]:
+			Inventory.add(b.inventory_buffers,product.good,product.qty,product.grade)
 			world.record_product(product.good,product.qty,product.grade)
 		elif product.good in FLOWS:
 			if product.good=="compute":

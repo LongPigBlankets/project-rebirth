@@ -295,11 +295,18 @@ def stream():
 
 # ------------------------------------------------------------------ grade 4: closed bins
 BINS, BW, BD, EDGE = (-1.52, 2.74), 4.14, 5.30, .48; B0, B1 = 5.70, 11.75; GLAZE = (.52, 6.45, 11.0)   # the window: width, foot, top
+def hatch(x, y, z):
+    with spot((x, y, z)): tint(.8, TEAL); rev(COAT, [(0, .46), (.10, .46), (.10, .40)], 26); tint(.92, PALE); rev(COAT, [(.09, .47), (.14, .45), (.20, .28), (.22, 0)], 26); tint(.6, STEEL); box(COAT, (0, .48, .11), (.34, .10, .10))
 def bins():
     low_slab(lambda x, y: max([.45*near_to((b, .1), 1.5)(x, y) for b in BINS]+[.5*near_to((0, -2.6), 1.0)(x, y), .30*max(max(0, 1-abs(y-k*1.0)/.35) for k in (-1, 1)), .05+.07*math.sin(x*1.4)*math.sin(y*1.7)]))
     for i, x in enumerate(BINS):
         plates(COAT, PALE, x, 0, B0, B1, BW, BD, EDGE, 1.55, 1.12, .84, 20+i); a, b, c = BW/2, BD/2, EDGE; q = lambda s: [(x+p*s, k*s) for p, k in ((a, -b+c), (a, b-c), (a-c, b), (-a+c, b), (-a, b-c), (-a, -b+c), (-a+c, -b), (a-c, -b))]
-        tint(.84, PALE); lo, hi = [(p, k, B1) for p, k in q(1.)], [(x+(p-x)*.80, k*.84, B1+.42) for p, k in q(1.)]; faces(COAT, lo+hi, [(j, (j+1) % 8, 8+(j+1) % 8, 8+j) for j in range(8)]); tint(.80, PALE); faces(COAT, hi, [tuple(range(8))])
+        tint(.84, PALE); lo, hi = [(p, k, B1) for p, k in q(1.)], [(x+(p-x)*.80, k*.84, B1+.42) for p, k in q(1.)]; faces(COAT, lo+hi, [(j, (j+1) % 8, 8+(j+1) % 8, 8+j) for j in range(8)]); tint(.80, PALE); faces(COAT, hi, [tuple(range(8))]); top_ = B1+.42; r_ = random.Random(40+i)
+        if not far(): # The lid: fitted panels, a round hatch, a breather and a rough strip to walk on along the rail.
+            for u in range(2):
+                for v_ in range(4): tint(r_.uniform(.70, .84), PALE); box(COAT, (x+(u-.5)*1.42, -1.62+1.0*v_, top_+.008), (1.39, .97, .024))
+            tint(.42, STEEL); box(COAT, (x, -1.86, top_+.024), (2.86, .44, .02)); hatch(x-.62, -.42, top_+.02)
+            tint(.85, STEEL); rod_at = V((x+.85, .55, top_)); tube(COAT, [rod_at, rod_at+UP*.42, rod_at+V((.0, -.12, .52)), rod_at+V((0, -.24, .40))], .075, 12, .05)
         for z, h, o, hue in ((B0-.05, .34, .05, TEAL), (B1-.06, .10, .025, PALE)): tint(.84, hue); r = [(x+(p-x)*(1+o/a), k*(1+o/b)) for p, k in q(1.)]; faces(COAT, [(*p, e) for e in (z, z+h) for p in r]+[(*p, e) for e in (z, z+h) for p in q(.98)], [(j, (j+1) % 8, 8+(j+1) % 8, 8+j) for j in range(8)]+[(8+j, 8+(j+1) % 8, 24+(j+1) % 8, 24+j) for j in range(8)]+[(16+j, 16+(j+1) % 8, (j+1) % 8, j) for j in range(8)])
         w, z0, z1 = GLAZE; f = -b; tint(.9, STEEL); [box(COAT, (x+s*(w/2+.05), f-.05, (z0+z1)/2), (.10, .16, z1-z0+.2)) for s in (-1, 1)]; [box(COAT, (x, f-.05, z), (w+.2, .16, .10)) for z in (z0-.05, z1+.05)]; tint(.06); box(BLACK, (x, f+.0, (z0+z1)/2), (w, .06, z1-z0)); tint(.8, STEEL); far() or [box(COAT, (x, f-.10, z0+(z1-z0)*j/4), (w, .04, .05)) for j in (1, 2, 3)]
         tint(.70); g.hexa(GALV, [(x+u*s, v*k, z) for z, s, k in ((GATE+.18, .34, .34), (B0-.04, 1.72, 1.9)) for u, v in SQUARE]); tint(.85, STEEL); box(COAT, (x, 0, GATE+.10), (.90, .90, .17))

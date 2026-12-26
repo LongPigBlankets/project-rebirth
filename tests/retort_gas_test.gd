@@ -63,13 +63,14 @@ func exercise(producer:String,kind:String) -> void:
 	staff(w,b)
 	staff(w,receiver)
 	w.stock={"coal@2":12,"water":0,"retort_gas":500}
-	w.production_state={"heat":6,"retort_gas":500}
+	w.production_state={"retort_gas":500}
+	b.inventory_buffers.heat=6.; receiver.inventory_buffers.erase("heat")
 	finish(w,receiver)
 	expect(receiver.batches==0 and not Row.availability(w,receiver,r).ready,"Remote stock cannot substitute")
 	for i in 4: finish(w,b)
-	expect(Gas.amount(b)==8 and w.stock["coal@2"]==4 and w.production_state.heat==2,"Retort runs alone until full")
+	expect(Gas.amount(b)==8 and w.stock["coal@2"]==4 and b.inventory_buffers.heat==2,"Retort runs alone until full")
 	finish(w,b)
-	expect(b.batches==4 and w.stock["coal@2"]==4 and w.production_state.heat==2 and b.status.contains("full"),"Full outlet pauses without spending")
+	expect(b.batches==4 and w.stock["coal@2"]==4 and b.inventory_buffers.heat==2 and b.status.contains("full"),"Full outlet pauses without spending")
 	if not burn:
 		finish(w,receiver)
 		expect(receiver.batches==0 and Gas.amount(b)==8,"Condenser needs water")
@@ -93,7 +94,7 @@ func exercise(producer:String,kind:String) -> void:
 	finish(w,receiver)
 	expect(receiver.batches==1 and Gas.amount(b)==6,"Draw only one batch "+kind+" "+receiver.status)
 	expect(w.stock.retort_gas==500 and w.production_state.retort_gas==500,"No global exchange")
-	expect(w.stock.water==(2 if burn else 1) and w.production_state.heat==(4 if burn else 2),"Exclusive inputs and heat")
+	expect(w.stock.water==(2 if burn else 1) and b.inventory_buffers.heat==2 and Inventory.quantity(receiver.inventory_buffers,"heat")==(2 if burn else 0),"Exclusive inputs and heat")
 	for product in ["tar","ammonia_liquor","fuel_gas"]:
 		expect(Inventory.quantity(w.stock,product)==(0 if burn else 1),"Exclusive product "+product)
 	finish(w,b)
@@ -142,13 +143,13 @@ func live_preview() -> void:
 	staff(w,b)
 	staff(w,burner)
 	w.stock={"coal@2":2}
-	w.production_state={"heat":1}
+	b.inventory_buffers.heat=1.
 	b.progress=3599
 	w.advance(Definitions.TICK)
 	expect(b.batches==1 and Gas.amount(b)==2 and burner.batches==0,"Separate scheduler clocks")
 	burner.progress=3599
 	w.advance(Definitions.TICK)
-	expect(burner.batches==1 and Gas.amount(b)==0 and w.production_state.heat==2,"Scheduled transfer and combustion")
+	expect(burner.batches==1 and Gas.amount(b)==0 and burner.inventory_buffers.heat==2,"Scheduled transfer and combustion")
 
 func _init() -> void:
 	call_deferred("run")

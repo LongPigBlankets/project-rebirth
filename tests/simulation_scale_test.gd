@@ -110,15 +110,15 @@ func events() -> void:
 	w.Needs.dispatch(w,s,false)
 	check(s.bottle=="bottled_water" and w.stock.bottled_water==0,"New supply wakes healthy settler")
 	var recipe:=Definitions.cached_recipe("kiln")
-	w.stock.clay=2.0
-	w.stock.wood=1.0
+	w.stock.clay=12.0
+	w.stock.heat=1.0
 	w._schedule.begin(w.stock)
 	var first:=w._schedule.inputs(w.stock,recipe,0,0)
 	check(first.ok and is_same(first,w._schedule.inputs(w.stock,recipe,0,0)),"Unchanged recipe shares input decision")
 	w.Inventory.take(w.stock,first.items)
 	check(not w._schedule.inputs(w.stock,recipe,0,0).ok,"Earlier batch exhausts inputs in same minute")
-	w.stock["clay@2"]=2.0
-	w.stock.wood=1.0
+	w.stock["clay@2"]=12.0
+	w.stock.heat=1.0
 	check(w._schedule.inputs(w.stock,recipe,0,0).items.has("clay@2"),"New grade wakes blocked batch")
 	var local:={"id":"local","consumes":[{"good":"water","qty":1,"optional":false},{"good":"molten_hematite","qty":2,"optional":true,"optional_penalty":0.5}]}
 	w.stock.water=0.0

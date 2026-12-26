@@ -41,7 +41,7 @@ static func separate(world,b,recipe:Dictionary) -> Dictionary:
 		if parcel.get(target,0)<1: continue
 		var recovered:={}
 		if profile.is_empty():
-			recovered[target]=mini(level,int(parcel[target]))
+			recovered[target]=mini(level*int(recipe.consumes[0].qty),int(parcel[target]))
 		else:
 			for i in BASE.size():
 				var amount:=mini(int(parcel.get(BASE[i],0)),profile[i])

@@ -13,7 +13,7 @@ func _init() -> void:
 	w.create_map()
 	w.needs_enabled=false
 	var start_stock:=w.stock.duplicate()
-	expect(Cheats.execute(w,"add hematite").begins_with("Added 1 Hematite"),"Omitted quantity defaults to one")
+	expect(Cheats.execute(w,"add hematite").begins_with("Added 1 Iron Ore"),"Omitted quantity defaults to one")
 	var bridge_pile: Dictionary=w.ground_goods[-1]
 	expect(bridge_pile.good=="hematite" and bridge_pile.quantity==1 and bridge_pile.cheat_spawned,"Hematite spawns as an explicitly marked pickup pile")
 	expect(w.walkable(bridge_pile.cell) and not w.water_tiles.has(bridge_pile.cell) and bridge_pile.cell.distance_to(Vector2i(24,50))<5,"No tent: spawn on accessible dry ground beside bridge")

@@ -19,9 +19,8 @@ func _init() -> void:
 		expect(rows.size()==names[good].size(),"Grade count for "+good)
 		for i in range(names[good].size()): expect(Definitions.grade_name(good,i+1)==names[good][i],"Named grade "+good+str(i+1))
 	expect(not Definitions.GOODS.has("pig_iron") and not Definitions.GOODS.has("cast_iron") and not Definitions.GOODS.has("direct_reduced_iron"),"No proliferation of Iron goods")
-	var tools:Dictionary=Definitions.RECIPES.make_tools
-	expect(not I.plan({"iron":5,"wood":5},tools.consumes).ok,"Cast Iron cannot become forged tools directly")
-	expect(I.plan({"iron@2":1,"wood":1},tools.consumes).ok,"Forgeable Iron makes regular iron tools")
+	expect(I.plan({"iron":2,"wood":4},Definitions.RECIPES.order_tool_1_053d592c6b00.consumes).ok,"Any iron makes plain tools")
+	for id in Definitions.RECIPES: expect(not Definitions.RECIPES[id].produces.any(func(p): return p.good=="tool" and p.grade==2) or not Definitions.RECIPES[id].consumes.any(func(c): return c.good=="iron"),"Tools G2 take steel, not iron: "+id)
 	expect(not I.plan({"iron@2":1,"wood":1},Definitions.RECIPES.improved_tools_iron.consumes).ok,"Improved tools need Refined Iron")
 	expect(I.plan({"iron@3":1,"wood":1},Definitions.RECIPES.improved_tools_iron.consumes).ok,"Refined Iron makes improved tools")
 	expect(not Definitions.RECIPES.has("iron_parts_g1"),"Parts cannot bypass the Cast Iron restriction")

@@ -21,7 +21,7 @@ func run() -> void:
 	app._toggle_terminal()
 	app.debug_terminal.command.text_submitted.emit("add iron 5")
 	app.debug_terminal.command.text_submitted.emit("add hematite")
-	expect(app.debug_terminal.output.text.contains("Added 5 Iron") and app.debug_terminal.output.text.contains("Added 1 Hematite"),"Terminal reports spawned goods")
+	expect(app.debug_terminal.output.text.contains("Added 5 Iron") and app.debug_terminal.output.text.contains("Added 1 Iron Ore"),"Terminal reports spawned goods")
 	app._close_terminal()
 	app.speed=0
 	app.view.update_people()

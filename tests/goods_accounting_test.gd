@@ -46,13 +46,13 @@ func _init() -> void:
 	var workshop:=w.place_building("workshop",Vector2i(40,40),0,true)
 	var mechanic:=worker(w,workshop)
 	mechanic.skills.mechanical=1
-	w.stock.broken_tools=3
+	w.stock.broken_tools=6
 	w.set_recipe(workshop,"repair_tools")
-	workshop.progress=28800-60
+	workshop.progress=Definitions.RECIPES.repair_tools.duration-60
 	w._production_tick(workshop)
 	report=Ledger.report(w)
-	expect(report.broken_tools.consumed==3 and report.tool.produced==1,"Repair counts three inputs and one output")
-	w.stock.tool-=1
+	expect(report.broken_tools.consumed==6 and report.tool.produced==3,"Repair counts six inputs and three outputs")
+	w.stock.tool-=3
 	mechanic.basic_tool=true
 	expect(Ledger.report(w).tool.quantity==2 and Ledger.report(w).tool.consumed==0,"Equipped tools include miner and mechanic; uptake is not consumption")
 	w.stock.glass=3

@@ -112,7 +112,7 @@ func run() -> void:
 	expect(Shared.finished(steel.duplicate(),"no_such_kind","Other")==worn,"equal surfaces share one material")
 	expect(Shared.finished(plain("Power_Oiled"),"pump_g2","Static").albedo_color.get_luminance()>.25,"oiled iron is not black")
 	expect(Shared.finished(plain("Workshop_Monitor_Glass"),"modern_workshop","Static").transparency!=BaseMaterial3D.TRANSPARENCY_DISABLED,"windows can be seen through")
-	var brick:=Shared.finished(plain("Workshop_Brick"),"assembly_g1","Static")
+	var brick:=Shared.finished(plain("Workshop_Brick"),"machine_works","Static")
 	expect(brick.albedo_texture!=null and brick.uv1_scale.x>3.,"untextured brick gets the brick picture at the right size")
 	expect(Tokens.kind_color("gas_reactor_g2","chemistry").is_equal_approx(Color.html("983124")),"a family takes its accent at every grade")
 	expect(Tokens.kind_color("boiler_g2","power").is_equal_approx(Tokens.paint_color("power")),"other industries keep one paint")

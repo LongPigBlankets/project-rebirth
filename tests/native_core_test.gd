@@ -498,7 +498,7 @@ func stalled_production() -> void:
 	site.tile=Vector2i(14,14)
 	site.id=10
 	w.buildings.append(site)
-	w.stock.wood=100
+	site.inventory_buffers.heat=1.
 	w.stock.clay=100
 	var worker:=w.settlers[0]
 	worker.position=Definitions.tile_center(site.work_tiles()[0])

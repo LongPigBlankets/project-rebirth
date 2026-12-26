@@ -35,10 +35,11 @@ func run() -> void:
 	root.add_child(visual)
 	visual.position = b.world_position()
 	visual.rotation.y = -PI/2
+	b.inventory_buffers.heat = 3. # Fired by an oven against it.
 	w.stock.clay = 0
 	w._tick()
 	check(b.operation_starts == 0 and not b.operation_working, "Missing clay leaves the kiln idle")
-	w.stock.clay = 8
+	w.stock.clay = 36
 	w._tick()
 	check(b.operation_starts == 1 and b.operation_working, "First productive tick starts the kiln")
 	var record = WorldSnapshot.new(w).get_building(b.id)

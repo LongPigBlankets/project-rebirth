@@ -7,7 +7,7 @@ const Inventory=preload("res://scripts/graded_inventory.gd")
 const Loose=preload("res://scripts/loose_store.gd")
 const KINDS:=["pallet_store_g1"]
 ## Stacked goods whose transport class doesn't say so, and packed ones that need something else.
-const ALSO:=["iron","brick","broken_tools","bottles","bottled_water","hides"]
+const ALSO:=["iron","brick","broken_tools","bottles","bottled_water","hides","motor"]
 const REFUSED:=["wood_ash"]
 const STATES:=["molten_","hot_cast_","frozen_"]
 ## What a pallet of each good looks like. Anything not named here comes in cartons.

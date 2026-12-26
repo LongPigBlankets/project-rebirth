@@ -56,7 +56,7 @@ GOODS = [
     ('tantalum', 'Tantalum', 'solid', 'metal', None), ('platinum_group_metals', 'Platinum Group Metals', 'solid', 'metal', None), ('sodium_metal', 'Sodium Metal', 'hazard', 'metal', None),
     ('alloy_scrap', 'Alloy Scrap', 'bulk', 'metal', None),
     # 3 Chemicals
-    ('acid', 'Acid', 'liquid', 'chemical', G('Weak acid · acetic', 'Sulfuric', 'Strong mineral', 'Hydrofluoric')),
+    ('acid', 'Acid', 'liquid', 'chemical', G('Sulfuric', 'Hydrochloric', 'Hydrofluoric')),
     ('alkali', 'Alkali', 'solid', 'chemical', G('Wood-ash lye and lime', 'Soda ash', 'Caustic soda', 'Anhydrous / high purity')),
     ('chlorine', 'Chlorine', 'gas', 'chemical', None), ('fluorine', 'Fluorine', 'gas', 'chemical', None), ('oxygen', 'Oxygen', 'gas', 'chemical', None), ('nitrogen', 'Nitrogen', 'gas', 'chemical', None),
     ('air_gas', 'Air Gas', 'gas', 'chemical', G('Compressed air', 'Argon', 'Neon, krypton, xenon', 'Helium')),
@@ -104,6 +104,7 @@ GOODS = [
     # 10 Minerals, glass, construction
     ('sand', 'Sand', 'bulk', 'construction', G('Pit / river sand', 'Washed or manufactured sand', 'Silica sand, low iron', 'High-purity quartz')),
     ('cement', 'Cement', 'bulk', 'construction', G('Lime mortar', 'Pozzolanic', 'Portland', 'Blended low-carbon')),
+    ('concrete', 'Concrete', 'bulk', 'construction', G('Lime concrete', 'Slag concrete', 'Portland concrete')),
     ('rebar', 'Rebar', 'solid', 'construction', G('Mild steel', 'Galvanised or epoxy-coated', 'Stainless or glass-fibre bar')),
     ('concrete_block', 'Concrete Blocks', 'solid', 'construction', G('CMU', 'Precast panel', 'Prestressed')),
     ('roof_tiles', 'Roof Tiles', 'solid', 'construction', G('Thatch or timber shingle', 'Clay tile or slate', 'Concrete tile', 'Metal sheet or membrane')),

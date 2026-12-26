@@ -25,7 +25,7 @@ const STOWED:=.08
 ## The heaps' colours. Loose goods not named here are earth brown.
 const COLOURS:={"coal":"2b2b2e","fuel_coal":"2d2c2c","coke":"3a3a3d","charcoal":"262322","carbon":"242426","slag":"6f6a66","scrap":"8a6a55","alloy_scrap":"9a9c9e","waste_metal":"85674f",
 	"broken_glass":"8fb0a4","glass":"a9c4bc","clay":"a06a4a","hematite":"8c4a38","mixed_ore":"8a6a5a","dirt":"6d5440","spoil":"77654f","limestone":"cfc9b8","lime":"e2dfd4","flux":"d3ccba","gypsum":"dcd6c8",
-	"industrial_salt":"e6e4de","mineral_salts":"dcd8cc","fertiliser":"d8d2bf","sulfur":"d8c24a","sand":"d2b98a","cement":"a3a29d","silicon":"6c7076","ferromanganese":"77747a","ferrochrome":"8b8d92","bog_iron_oxide":"9a5a34",
+	"industrial_salt":"e6e4de","mineral_salts":"dcd8cc","fertiliser":"d8d2bf","sulfur":"d8c24a","sand":"d2b98a","cement":"a3a29d","concrete":"8a8a86","silicon":"6c7076","ferromanganese":"77747a","ferrochrome":"8b8d92","bog_iron_oxide":"9a5a34",
 	"bauxite":"a85c3e","chromium_ore":"4b4844","cobalt_ore":"6a6470","copper_ore":"5f8a74","gold_ore":"a08a58","cassiterite":"54483f","galena":"70757c","ilmenite":"45423f","lithium_ore":"cbbfc4","manganese_ore":"4d4650",
 	"nickel_ore":"74805f","rare_earth_ore":"9c7a62","silver_ore":"8d8f92","tantalum_ore":"4f4a48","zinc_ore":"8c7250","molybdenum_ore":"6e747c","platinum_group_ore":"82807c","tungsten_ore":"6b6052",
 	"grains":"d2ae62","rice":"e2d8be","starch_roots":"b98f62","sugar_beets":"c2ab8e","sugarcane":"a4a456","grasses":"8f9a50","legumes":"9aa05a","oilseed":"6a5a3a","animal_feed":"b59660","flour":"e8e0cc","perished_food":"5f5638",

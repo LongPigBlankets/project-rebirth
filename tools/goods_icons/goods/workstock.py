@@ -33,7 +33,6 @@ def block_load(good,t):
 
 
 def build_brick(): return block_load('brick','brick_red')
-def build_concrete(): return block_load('concrete','aggregate')
 
 
 def build_glass():

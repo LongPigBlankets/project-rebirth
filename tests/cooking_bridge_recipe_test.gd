@@ -39,7 +39,7 @@ func _test_recipe_source() -> void:
 	expect(blank.primary_output() == null and blank.total_energy() == 0 and not blank.validate({}).is_empty(), "Null recipe values are safe and validate as incomplete")
 	blank.produces.append(null)
 	expect(blank.primary_output() == null and not blank.validate({}).is_empty(), "Null typed resource entries are safe")
-	expect(Definitions.RECIPE_DEFS.kiln.duration_ticks == 480, "Legacy eight-hour recipes retain duration in the typed adapter")
+	expect(Definitions.RECIPE_DEFS.make_charcoal.duration_ticks == 480, "Legacy eight-hour recipes retain duration in the typed adapter")
 	for id in ["cook_mushrooms", "cook_meat", "cook_fish"]:
 		expect(Definitions.RECIPE_DEFS[id].validate(Definitions.GOODS).is_empty(), "Cooking recipe validates: " + id)
 
