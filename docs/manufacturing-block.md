@@ -88,7 +88,7 @@ Stage 1 needs 25 moving parts, and Assembly needs 5 wire: salvage or the Worksho
 
 ## Questions
 
-1. Do you accept the batch sizes in the recipe review below? The block depends on them.
+1. Bigger batches: **yes** (owner, 26 December). The owner sets the output quantities; nothing is changed yet.
 2. Is the south side right, or should it mirror to another edge?
 3. Should the shops need power from the start?
 4. Block Yard inside this block, or as its own early module?
@@ -174,8 +174,8 @@ One of each early building then takes 111 h on its busiest module instead of 1,7
 **11. Steel G2 is a trickle.** `steel_g2` makes 2 in 16 h from 3 Iron G2. The orders give 1 an hour, for example `order_molten_steel_2_84304d518512`, and need oxygen at 1 MWh.
 *Proposal:* on the G2 chamber, 12 molten iron + 2 carbon + 1 limestone + 1 oxygen to 6 molten Steel G2 in 1 h.
 
-**12. Vehicles wait for diesel and tyres.** Diesel G2 starts at TL4 (`petroleum_refinery_g1`, `gas_reactor_g2`). Tyres (`order_tyre_1_c126b25d2003`) need sulfur, which comes only from cleaning gas or water.
-*Proposal:* stale diesel + filter to diesel at a TL2-3 module (the petrochemical plan covers this), and tyres of 2 rubber + 1 wire without sulfur.
+**12. Vehicles wait for diesel and tyres.** Diesel G2 from crude starts at TL4 (`petroleum_refinery_g1`, `gas_reactor_g2`); freshening stale diesel moved to TL2 on 26 December. Tyres (`order_tyre_1_c126b25d2003`) need sulfur, which comes only from cleaning gas or water.
+*Proposal:* tyres of 2 rubber + 1 wire without sulfur.
 
 **13. Orders that repeat a steelworks step.** `order_molten_hematite_1_96e7948b5706`, `order_molten_steel_1_2dccd52aa5da`, `order_hot_cast_steel_1_c81f80197cf7` and `order_steel_1_2bb4033f561c` do the job of the older recipes but take their input from the pool, which the older ones do not fill. A player who picks one gets a module that waits.
 *Proposal:* hide them on modules that have the older recipe.

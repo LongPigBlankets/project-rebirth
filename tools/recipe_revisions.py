@@ -82,6 +82,20 @@ VEHICLES = {
     ('military_vehicles', 4, 'Vehicle overhaul'): [DIESEL],
 }
 GRADES = {('piping', 2): 'Steel or lead'}
+# Owner, 26 December 2026: stale diesel can be freshened from Tech Level 2.
+# Water settles out in the tank and clay filters take out the gums.
+FRESHEN = 'order_diesel_2_80027911464e'
+FRESHEN_HOSTS = ['settling_tank_g1', 'settling_tank_g2']
+
+
+def freshen_diesel(orders):
+    order = next(r for r in orders if r['id'] == FRESHEN)
+    order['consumes'] = [dict(need('diesel', 1, 1), qty=20), dict(need('filter_media'), qty=2)]
+    order['produces'] = [dict(good='diesel', grade=2, qty=16), dict(good='oil_waste', grade=1, qty=4)]
+    order['production']['station'] = 'Settling tank / refinery'
+    order['production']['detail'] = 'Let the water settle out, then filter the gums through clay.'
+    order['hosts'] = FRESHEN_HOSTS + [h for h in order['hosts'] if h not in FRESHEN_HOSTS]
+    order['building_type'] = FRESHEN_HOSTS[0]
 
 
 # Recipes the review never had. A label makes the ID stable.
@@ -342,6 +356,7 @@ def revise(export):
         orders.append(dict(original,id=f'order_{prefix}_'+original['id'].removeprefix('order_'),
                            hosts=[host],building_type=host,production=production))
     assert not approved, f'Missing petrochemical recipes {approved}'
+    freshen_diesel(orders)
     # Both core grades run the same orders.
     metal_refining(orders)
     factory='manufacturing_core_g1'

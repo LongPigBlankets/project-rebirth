@@ -1,6 +1,6 @@
 # A petrochemical plant for grades 1 and 2
 
-*Plan of 25 December 2026, waiting for the owner. Nothing here is in the game. All rates, crews, heights and power figures marked as proposals are provisional.*
+*Plan of 25 December 2026, waiting for the owner. Only the stale diesel order is in the game (owner's yes, 26 December). All rates, crews, heights and power figures marked as proposals are provisional.*
 
 ![Three footprints at one scale](plans/petrochem-options.png)
 
@@ -33,6 +33,8 @@ Reused: three Heat Sources (20 × 14 m, one worker each; drawn at grade 1 height
 No Compressor is needed: a grade 1 Gas Pipe carries 6 an hour, and the plant makes 6 in two pipes.
 
 ## Stale diesel
+
+**In the game since 26 December:** a Settling Tank (TL2) turns 20 stale diesel and 2 clay filters into 16 diesel and 4 oil waste in an hour, without heat. It is the stand-in until the Diesel Works is built.
 
 The **Diesel Works** freshens it. Water settles out in the cone and clay takes out the gums. The ruins hold 14,200 L, about 710 hours of work for 11,360 L of diesel. A grade 2 Heat Source could then burn its oil waste.
 
@@ -71,7 +73,7 @@ Pipes step over each other in 11 places in option B; I did not find a rule that 
 
 ## Questions for you
 
-1. Is freshening diesel at TL2 right, before any oil well?
+1. Freshening diesel at TL2, before any oil well: **yes** (owner, 26 December).
 2. May boilers burn heavy oil directly?
 3. Should wells give 10 L an hour, or should crude mainly come by lorry?
 4. Do you want coal gas here, or beside the steelworks' coal?
@@ -82,7 +84,7 @@ Pipes step over each other in 11 places in option B; I did not find a rule that 
 
 Checked against `production.json` and `recipes.json`. One batch takes one game hour. "Half speed": the game lets a building one grade lower make goods of grade 2 and up.
 
-**Finding:** most goods can be made, but diesel only from Tech Level (TL) 4, methane never from crude, and no boiler burns the plant's fuels.
+**Finding:** most goods can be made, but diesel from crude only from Tech Level (TL) 4, methane never from crude, and no boiler burns the plant's fuels.
 
 ### The chain today
 
@@ -95,14 +97,14 @@ Checked against `production.json` and `recipes.json`. One batch takes one game h
 | Fuel gas G1 | `order_fuel_gas_1_0e0e7d85650f` | 1 heavy + 1 heat → 1 gas + 1 olefins + 1 light | `gas_reactor_g1`, TL3 |
 | Fuel gas G2 | `order_fuel_gas_2_a6af2b673920` | 1 fuel gas G1 + 1 steam → 1 | `flow_heater_g1`, TL4 |
 | Diesel G2 | `order_diesel_2_890c4fe6ca89` | 1 medium + 1 hydrogen → 1 + 1 sour water | `petroleum_refinery_g1`, TL4 |
-| Fresh from stale | `order_diesel_2_80027911464e` | 1 stale + 1 filter media G2 → 1 + 1 oil waste | `petroleum_refinery_g1`, TL4 |
+| Fresh from stale | `order_diesel_2_80027911464e` | 20 stale + 2 filter media G1 → 16 + 4 oil waste | `settling_tank_g1`, TL2 |
 | Sulfur | `order_water_1_5ef912b72df5` | 1 sour water + steam, power, filter G2 → 1 each of water, sulfur, ammonia, sludge | `contactor_g2`, TL3 |
 
 Plastics feedstock: olefins and aromatics exist at G1. Early supplies are reachable: filter media G1 from clay and G2 from charcoal and steam at a Workshop, hydrogen from `electrolyser_g1` (TL2).
 
 ### What is missing or broken
 
-1. **Stale diesel waits for TL4.** It also needs one filter per litre: 14,200 for the 14,200 L in the ruined refinery, tank farm and solvent plant.
+1. **Fixed 26 December: stale diesel waited for TL4** and needed one filter per litre.
 2. **Crude never gives methane.** Only `oil_g2` on a gas field does (TL4). No crude cut gives any gas.
 3. **Boiler fuels cannot be burned.** `boiler` and `heat_source` take solids only. Nothing burns coal gas or oil waste. Heavy oil needs oxygen and `burner_g3` (TL4). Methane, fuel gas and diesel burn in `burner_g2`.
 4. **Wells cannot feed a plant.** One litre costs 1 MWh: 125 hours of an 8 kW generator. All six surveyed oil fields hold 5,600 L, less than the stale diesel.
@@ -116,7 +118,7 @@ Plastics feedstock: olefins and aromatics exist at G1. Early supplies are reacha
 
 | | Module | Order |
 |---|---|---|
-| P1 | Diesel Works, TL2 | 20 stale diesel + 2 filter media G1 + 1 heat → 16 diesel G2 + 4 oil waste |
+| P1 (done, at the Settling Tank) | Diesel Works, TL2 | 20 stale diesel + 2 filter media G1 → 16 diesel G2 + 4 oil waste |
 | P2 | Diesel Works | 10 medium + 1 filter media G1 → 9 diesel G2 + 1 oil waste |
 | P3 | Crude Column | 30 crude + 1 heat → 9 light + 9 medium + 10 heavy + 2 fuel gas G1 |
 | P4 | Cracker | 10 heavy + 1 medium heat → 2 methane + 2 fuel gas G1 + 1 olefins + 1 light + 3 tar G1 |

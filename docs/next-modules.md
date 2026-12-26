@@ -1,4 +1,4 @@
-# The next modules: mockups of 25 December 2026
+# The next modules: mockups of 25 and 26 December 2026
 
 Five designs drawn at true scale first and then as images. Only the splitter is in the game. The others wait for the owner's yes.
 The full-size images are in `.asset-image/concepts/steelworks-g1/`, which is not in git; smaller copies are linked here.
@@ -6,9 +6,9 @@ The full-size images are in `.asset-image/concepts/steelworks-g1/`, which is not
 | Module | Plot | Tallest | Image |
 |---|---|---|---|
 | Compressor G1 | 12 x 18 m | 12 m | [image](plans/compressor-g1.jpg) |
-| Heat Source G2, TL3 | 20 x 14 m, as G1 | 13 m | [draft without bricks](plans/heat-source-g2-draft.png); the two images have bricks and are superseded |
-| Furnace G3, TL4 | 20 x 24 m | 18 m | [draft of one shell](plans/furnace-g3-draft.png) |
-| Furnace G4, TL5 | 20 x 24 m | 20 m | [image](plans/furnace-g4.jpg) |
+| Heat Source G2, TL3 | 20 x 14 m, as G1 | 13 m | [image](plans/heat-source-g2.jpg), without bricks; the two older images are superseded |
+| Furnace G3, TL4 | 20 x 24 m | 18 m | [image](plans/furnace-g3.jpg), one shell |
+| Furnace G4, TL5 | 20 x 24 m | 20 m | [second image](plans/furnace-g4.jpg) |
 | Conveyor Splitter G1 | 2 x 2 m | 1.2 m | [image](plans/conveyor-splitter-g1.jpg), built (docs/goods-lines.md) |
 
 ## Owner's rulings
@@ -17,7 +17,7 @@ The full-size images are in `.asset-image/concepts/steelworks-g1/`, which is not
 - "furnace g3 should be tl4 so should use a singular EAF shell but more advanced materials like composites and alloys".
 - "G4 furnace ... should use twin shell EAF where each shell is smaller than the single EAF in g3 but together they cover more surface".
 
-`furnace_g3_twin_shell-v1.png` came before these and is superseded. TL5 for grade 4 is my assumption. The furnace the game now calls
+`furnace_g3_twin_shell-v1.png` came before these and is superseded. TL5 for grade 4 is the owner's (26 December: "twin shell but at tl5 so more advanced than g3"). The furnace the game now calls
 G3 is still the old 12 x 10 m "Twin electric arc furnace"; its name changes when the new model replaces it.
 
 ## Compressor G1
@@ -50,4 +50,8 @@ Still to decide: how much water, steam and heat an hour, and what each fuel is w
 | Materials | carbon composite walls, ceramic composite roof, nickel alloy ribs, copper alloy arms | the reverse colours, stainless steel, glass control room, sampling robot |
 
 Neither uses brick outside. In G4 one shell melts while the other is loaded, so it never waits. Both tap into one trough that ends at the
-east edge, as the lower grades do. In the G4 image the left roof shows four openings; there are three electrodes, so the model needs three.
+east edge, as the lower grades do. The model must differ from the images in these points:
+
+- G4: the left roof shows four openings and the mast two arms. There are three electrodes, so it needs three of each.
+- G3: the scrap bin does not reach the foot of the enclosed belt, and the two blue oxygen lances have no hose.
+- Heat Source G2: only two of the four burners show.
