@@ -57,6 +57,17 @@ This replaces the first draft of these two grades; grade 2's stands. Not in the 
 
 The moving parts were run through 15 moments of their cycles: grade 4 touches nothing, and in grade 3 the only new contact is the table passing the rubber strips at the extension's mouth. The robot that changes grade 4's heads does not move yet.
 
+### Third draft of grades 3 and 4, 26 December
+
+![Third draft of grades 3 and 4, from both sides](plans/machine-tools-enclosed-drafts-3.jpg)
+
+The owner's changes to the second draft; the rest of it stands. Not in the game.
+
+- **G3**: the extension and the drive's cover have the portal's own blue, finish and bolted covers. There is no window. Open gears take its place: two stages in the extension, and a second set in the front of the drive's cover instead of the tool store.
+- **G4**: the strip where the conveyor ran is filled by a body in Assembly's stainless steel: straight up to 1.9 m, a slope, then a flat roof at 2.7 m. Five orange braces follow its outline. Blocks enter its west end and cross the wall inside it; under the overhang it goes on, lower, to the exit.
+
+The moving parts were run through 15 moments again, with the same result as before. The open gears do not turn yet.
+
 ## Materials, finish and engineering
 
 - G1 and G2 are salvage: a tractor, rusted steel, old machine paint, bare timber. G3 is blue and grey painted steel. G4 and G5 are pale composite over dark steel, with orange on moving and gripping parts. No brick from grade 3 up.
