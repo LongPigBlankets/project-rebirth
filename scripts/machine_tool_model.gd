@@ -3,7 +3,7 @@ extends Node3D
 ## bridge_grinder and cutting_cell.
 ## Grade 1: a carriage takes a log past a round saw, and one board at a time slides on to the goods line. Grade 2: an engine turns a line shaft that drives
 ## a lathe, a shaping machine and a drill. Grade 3: a table carries engine blocks under a portal with three milling heads, and open gears turn behind it. Grade 4: a bridge with a
-## five-axis arm grinds a gear on a turning table. Grade 5: a log is scanned and sawn, and a laser cuts plate.
+## five-axis arm grinds a gear on a turning table, and a robot brings its heads. Grade 5: a log is scanned and sawn, and a laser cuts plate.
 const SAW:=12. # Radians a second as shown; faster only flickers.
 const SHAFT:=4.
 ## Wheels on one belt turn at speeds that fit their sizes. Each entry: the axis, then radians a second.
@@ -12,8 +12,10 @@ const SPINS:={
 	"Shaft":["x",SHAFT],"Head":["x",SHAFT*.45/.42],"Counter":["x",SHAFT*.32/.42],"Top":["x",SHAFT*.28/.24],"Crank":["x",SHAFT*.50/.62],"Chuck":["x",1.1],"Fan2":["x",SHAFT*.50/.62],"Drill":["y",-7.],
 	"Mill":["y",-6.],"End":["y",-9.],"Side":["z",-6.],"Stone":["z",-SAW],"Turn":["y",.22],
 	# Grade 3's open gears; the speeds follow from their teeth: 34 with 10 and 14 with 19 behind the portal, 26 with 11 and 10 at the drive.
-	"Gear0":["z",.9],"Gear1":["z",-.9*34./10.],"Gear2":["z",-.9*14./19.],"Gear3":["z",1.2],"Gear4":["z",-1.2*26./11.],"Gear5":["z",-1.2*26./10.]}
-const IDS:=["Blade","Engine","Fan","WheelA","WheelB","Carriage","Board","Shaft","Head","Counter","Top","Crank","Chuck","Saddle","Ram","Drill","Rod0","Rod1","Rod2","Rod3","Table","Mill","End","Side","Bridge","Slide","Turret","Wrist","Jack","Plunger","Stone","Turn","Log","Scan","Arm","Grip","Gantry","Torch","Spark","Gear0","Gear1","Gear2","Gear3","Gear4","Gear5"]
+	"Gear0":["z",.9],"Gear1":["z",-.9*34./10.],"Gear2":["z",-.9*14./19.],"Gear3":["z",1.2],"Gear4":["z",-1.2*26./11.],"Gear5":["z",-1.2*26./10.],
+	# Grade 4's pump, in the opening at the back: 24 teeth with 11.
+	"Pump0":["x",1.6],"Pump1":["x",-1.6*24./11.]}
+const IDS:=["Blade","Engine","Fan","WheelA","WheelB","Carriage","Board","Shaft","Head","Counter","Top","Crank","Chuck","Saddle","Ram","Drill","Rod0","Rod1","Rod2","Rod3","Table","Mill","End","Side","Bridge","Slide","Turret","Wrist","Jack","Plunger","Stone","Turn","Log","Scan","Arm","Grip","Gantry","Torch","Spark","Gear0","Gear1","Gear2","Gear3","Gear4","Gear5","Tend","Pump0","Pump1"]
 const THROW:=.36  # The crank's arm and its rods, grade 2.
 const ROD:=1.2
 const PULL:=Vector2(-.50,.30)  # Grade 4: the wrist's cylinders, seen from its hinge as (north, up): on the turret and on the wrist's levers.
@@ -68,6 +70,7 @@ func engine(at:float) -> void:
 	var cut:=fposmod(at,30.); slide("Saddle",Vector3(2.85*(cut/26. if cut<26. else (30.-cut)/4.),0,0))
 	slide("Ram",Vector3(.26*sin(at*1.6),0,0)); slide("Drill",Vector3(0,-.24*smoothstep(0.,1.,.5-.5*cos(at*.5)),0))
 ## Grade 4: the arm grinds, rises, turns and tilts to look for its next place, and comes down again; the cylinders follow the wrist.
+## While the arm is up, the robot beside it turns to the closed body for another head and comes back.
 func arm(at:float) -> void:
 	slide("Bridge",Vector3(.30*sin(at*.35),0,0))
 	var t:=fposmod(at,26.); var side:=1. if fposmod(at,52.)<26. else -1.
@@ -76,6 +79,7 @@ func arm(at:float) -> void:
 	var tilt:=side*.34*(smoothstep(14.5,17.5,t)-smoothstep(19.5,22.,t)); node("Wrist").rotation.x=tilt
 	var pin:=HOLD.rotated(tilt); var lean:=atan2(pin.x-PULL.x,PULL.y-pin.y)
 	slide("Plunger",Vector3(0,pin.y-HOLD.y,HOLD.x-pin.x)); node("Jack").rotation.x=lean; node("Plunger").rotation.x=lean
+	if has("Tend"): node("Tend").rotation.y=-1.75*(smoothstep(11.,13.8,t)-smoothstep(22.6,25.4,t))
 ## Grade 5: the log goes through in a straight line; the torch draws one row of tiles after another; the arm swings from the line to the stack.
 func cell(at:float) -> void:
 	var t:=fposmod(at,12.); slide("Log",Vector3(11.4*smoothstep(.4,11.,t),0,0)); node("Log").visible=t<11.05

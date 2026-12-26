@@ -25,9 +25,9 @@ def finishes():
         if n.type != 'TEX_IMAGE': continue
         kind = next(k for k in ('color', 'normal', 'roughness') if k in n.image.name); space = n.image.colorspace_settings.name
         n.image = bpy.data.images.load(str(folder/f'advanced_stainless_{kind}.png'), check_existing=True); n.image.name = f'advanced_stainless_{kind}'; n.image.colorspace_settings.name = space
-def build(parts, name, top):
+def build(parts, name, top, marks=None):
     p = argparse.ArgumentParser(); p.add_argument('--output', required=True); q = p.parse_args(sys.argv[sys.argv.index('--')+1:])
-    finishes(); kit_pane(CLEAR); glass = bpy.data.materials[CLEAR].node_tree.nodes['Principled BSDF']; glass.inputs['Alpha'].default_value = .13; glass.inputs['Base Color'].default_value = (.20, .34, .36, 1.); export(parts, MARKS, (Path(q.output)/f'{name}.glb').resolve(), Pictures(), HALF, top)
+    finishes(); kit_pane(CLEAR); glass = bpy.data.materials[CLEAR].node_tree.nodes['Principled BSDF']; glass.inputs['Alpha'].default_value = .13; glass.inputs['Base Color'].default_value = (.20, .34, .36, 1.); export(parts, marks or MARKS, (Path(q.output)/f'{name}.glb').resolve(), Pictures(), HALF, top)
 
 
 # ------------------------------------------------------------------ plated bodies

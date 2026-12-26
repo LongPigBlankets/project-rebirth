@@ -549,9 +549,9 @@ func refresh_buildings() -> void:
 			# The yard, then what stands high on it, so that things behind can still be picked: each entry is a size and a place.
 			_collider(node,Vector3(footprint.x*2,2.4,footprint.y*2),Vector3.UP*1.2,"building",b.id)
 			for tall in {"machine_tool_g1":[[Vector3(5.4,5.3,4.6),Vector2(-3.4,-2.2)],[Vector3(1.6,5.2,1.6),Vector2(5.3,0)]],
-				"machine_tool_g2":[[Vector3(15,5.3,.6),Vector2(0,-.5)],[Vector3(5.4,4.,2.),Vector2(4.9,-1.75)]],
+				"machine_tool_g2":[[Vector3(15,5.3,.6),Vector2(0,-.5)],[Vector3(5.4,4.,2.),Vector2(4.9,-1.75)],[Vector3(1.3,4.7,3.2),Vector2(7.25,.9)]],
 				"machine_tool_g3":[[Vector3(3.4,7.6,7.4),Vector2(-1.1,.4)],[Vector3(6.3,4.9,7.1),Vector2(4.4,-1.)],[Vector3(2.2,6.7,1.3),Vector2(3.,-.05)],[Vector3(1.3,5.5,1.2),Vector2(2.95,3.2)]],
-				"machine_tool_g4":[[Vector3(2.9,7.3,9.5),Vector2(.95,.15)],[Vector3(1.9,4.6,1.9),Vector2(6.6,-1.6)]],
+				"machine_tool_g4":[[Vector3(2.9,7.3,9.5),Vector2(0,.15)],[Vector3(5.2,6.5,8.7),Vector2(5.2,-.27)]],
 				"machine_tool_g5":[[Vector3(3.6,3.3,2.5),Vector2(-.4,-3.7)],[Vector3(2.8,5.5,1.7),Vector2(4.8,0)]]}[b.kind]:
 				_collider(visual,tall[0],Vector3(tall[1].x,tall[0].y*.5,tall[1].y),"building",b.id)
 		elif not b.under_construction and b.kind in Definitions.ASSEMBLIES:
