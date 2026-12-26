@@ -19017,7 +19017,7 @@
       "research",
       "unlock"
     ],
-    "description": "Carries goods from an outlet to a store, or to a module that uses them, up to 60 an hour. Loose goods such as Carbon run in it as a trough. Belts from a Manufacturing Core that end in the open set the goods down past the last section.",
+    "description": "Carries goods from an outlet to a store, or to a module that uses them, up to 150 an hour. Loose goods such as Carbon run in it as a trough. Belts from a Manufacturing Core that end in the open set the goods down past the last section.",
     "ports": [{"id": "in1", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "palletized", "height": 0.8}, {"id": "out1", "offset": [0, 1], "direction": "south", "kind": "out", "transport_class": "palletized", "height": 0.8}],
     "kind": "module",
     "placeable": true,
@@ -19174,7 +19174,7 @@
       "research",
       "unlock"
     ],
-    "description": "Carries goods from an outlet to a store, or to a module that uses them, up to 120 an hour. Loose goods such as Carbon run in it as a trough. Belts from a Manufacturing Core that end in the open set the goods down past the last section.",
+    "description": "Carries goods from an outlet to a store, or to a module that uses them, up to 360 an hour. Loose goods such as Carbon run in it as a trough. Belts from a Manufacturing Core that end in the open set the goods down past the last section.",
     "ports": [{"id": "in1", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "palletized", "height": 0.8}, {"id": "out1", "offset": [0, 1], "direction": "south", "kind": "out", "transport_class": "palletized", "height": 0.8}],
     "kind": "module",
     "placeable": true,
@@ -19331,7 +19331,7 @@
       "research",
       "unlock"
     ],
-    "description": "Carries goods from an outlet to a store, or to a module that uses them, up to 240 an hour. Loose goods such as Carbon run in it as a trough. Belts from a Manufacturing Core that end in the open set the goods down past the last section.",
+    "description": "Carries goods from an outlet to a store, or to a module that uses them, up to 750 an hour. Loose goods such as Carbon run in it as a trough. Belts from a Manufacturing Core that end in the open set the goods down past the last section.",
     "ports": [{"id": "in1", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "palletized", "height": 0.8}, {"id": "out1", "offset": [0, 1], "direction": "south", "kind": "out", "transport_class": "palletized", "height": 0.8}],
     "kind": "module",
     "placeable": true,
