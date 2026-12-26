@@ -19451,15 +19451,14 @@
     "grade": 1,
     "tech_level": 2,
     "industry": "manufacturing",
-    "name": "Assembly G1 · Bench",
+    "name": "Assembly G1 · Motor gantry",
     "footprint": [
-      6,
-      4
+      8,
+      5
     ],
-    "asset": "res://assets/buildings/reviewed/assembly_g1.glb",
-    "factory": "workshop",
-    "prototype": true,
-    "hit_height": 3.7,
+    "asset": "res://assets/buildings/assembly/assembly_g1.glb",
+    "factory": "power",
+    "hit_height": 8.4,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
@@ -19486,13 +19485,13 @@
       "research",
       "unlock"
     ],
-    "description": "Assembly G1 · Bench.",
+    "description": "Builds motors, frames, windows and machines from parts. A timber gantry carries a rotor into the housing on a turntable, and a small winder makes the copper coils.",
     "ports": [
       {
         "id": "parts_in",
         "offset": [
           0,
-          1
+          0
         ],
         "direction": "west",
         "kind": "in",
@@ -19500,21 +19499,10 @@
         "height": 0.8
       },
       {
-        "id": "frame_in",
-        "offset": [
-          2,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8
-      },
-      {
         "id": "assembly_out",
         "offset": [
-          5,
-          1
+          7,
+          0
         ],
         "direction": "east",
         "kind": "out",
@@ -19524,8 +19512,7 @@
     ],
     "kind": "module",
     "moving_groups": [],
-    "placeable": true,
-    "visual_approval": "owner-approved-2026-11-03"
+    "placeable": true
   },
   {
     "id": "assembly_g2",
@@ -19533,15 +19520,14 @@
     "grade": 2,
     "tech_level": 3,
     "industry": "manufacturing",
-    "name": "Assembly G2 · Fitting shop",
+    "name": "Assembly G2 · Assembly press",
     "footprint": [
-      6,
-      4
+      8,
+      5
     ],
-    "asset": "res://assets/buildings/reviewed/assembly_g2.glb",
-    "factory": "workshop",
-    "prototype": true,
-    "hit_height": 5.0,
+    "asset": "res://assets/buildings/assembly/assembly_g2.glb",
+    "factory": "power",
+    "hit_height": 7.7,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
@@ -19568,13 +19554,13 @@
       "research",
       "unlock"
     ],
-    "description": "Assembly G2 · Fitting shop.",
+    "description": "A great press pushes the rotor into its housing between two steel plates. A winder in the closed western third makes the coils, and an electric hoist brings the next rotor.",
     "ports": [
       {
         "id": "parts_in",
         "offset": [
           0,
-          1
+          0
         ],
         "direction": "west",
         "kind": "in",
@@ -19582,21 +19568,10 @@
         "height": 0.8
       },
       {
-        "id": "frame_in",
-        "offset": [
-          2,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8
-      },
-      {
         "id": "assembly_out",
         "offset": [
-          5,
-          1
+          7,
+          0
         ],
         "direction": "east",
         "kind": "out",
@@ -19606,8 +19581,7 @@
     ],
     "kind": "module",
     "moving_groups": [],
-    "placeable": true,
-    "visual_approval": "owner-approved-2026-11-03"
+    "placeable": true
   },
   {
     "id": "assembly_g3",
@@ -19615,15 +19589,14 @@
     "grade": 3,
     "tech_level": 4,
     "industry": "manufacturing",
-    "name": "Assembly G3 · Production line",
+    "name": "Assembly G3 · Closed line",
     "footprint": [
-      6,
-      4
+      8,
+      5
     ],
-    "asset": "res://assets/buildings/reviewed/assembly_g3.glb",
-    "factory": "workshop",
-    "prototype": true,
-    "hit_height": 5.5,
+    "asset": "res://assets/buildings/assembly/assembly_g3.glb",
+    "factory": "power",
+    "hit_height": 8.2,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
@@ -19651,13 +19624,13 @@
       "research",
       "unlock"
     ],
-    "description": "Assembly G3 · Production line.",
+    "description": "Closed bodies on one axis, the western one in stainless steel. A yoke with three jaws slides the rotor home, driven by oil from the vessel on the roof.",
     "ports": [
       {
         "id": "parts_in",
         "offset": [
           0,
-          1
+          0
         ],
         "direction": "west",
         "kind": "in",
@@ -19665,21 +19638,10 @@
         "height": 0.8
       },
       {
-        "id": "frame_in",
-        "offset": [
-          2,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8
-      },
-      {
         "id": "assembly_out",
         "offset": [
-          5,
-          1
+          7,
+          0
         ],
         "direction": "east",
         "kind": "out",
@@ -19689,8 +19651,7 @@
     ],
     "kind": "module",
     "moving_groups": [],
-    "placeable": true,
-    "visual_approval": "owner-approved-2026-11-03"
+    "placeable": true
   },
   {
     "id": "assembly_g4",
@@ -19698,15 +19659,14 @@
     "grade": 4,
     "tech_level": 5,
     "industry": "manufacturing",
-    "name": "Assembly G4 · Clean / precision",
+    "name": "Assembly G4 · Robot works",
     "footprint": [
-      6,
-      4
+      8,
+      5
     ],
-    "asset": "res://assets/buildings/reviewed/assembly_g4.glb",
-    "factory": "workshop",
-    "prototype": true,
-    "hit_height": 6.8,
+    "asset": "res://assets/buildings/assembly/assembly_g4.glb",
+    "factory": "power",
+    "hit_height": 12.2,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
@@ -19732,13 +19692,13 @@
       "research",
       "unlock"
     ],
-    "description": "Assembly G4 · Clean / precision.",
+    "description": "Runs without people at the work. Robots bring the rotor, fit it and bolt up the housing; copper is wound and finished motors wait behind glass.",
     "ports": [
       {
         "id": "parts_in",
         "offset": [
           0,
-          1
+          0
         ],
         "direction": "west",
         "kind": "in",
@@ -19746,21 +19706,10 @@
         "height": 0.8
       },
       {
-        "id": "frame_in",
-        "offset": [
-          2,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8
-      },
-      {
         "id": "assembly_out",
         "offset": [
-          5,
-          1
+          7,
+          0
         ],
         "direction": "east",
         "kind": "out",
@@ -19770,8 +19719,7 @@
     ],
     "kind": "module",
     "moving_groups": [],
-    "placeable": true,
-    "visual_approval": "owner-approved-2026-11-03"
+    "placeable": true
   },
   {
     "id": "drawing_extrusion",

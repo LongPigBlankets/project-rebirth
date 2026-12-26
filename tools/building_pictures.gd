@@ -49,6 +49,9 @@ func build_stage() -> void:
 	sky.environment.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
 	sky.environment.ambient_light_color=Color("c9d4dc"); sky.environment.ambient_light_energy=.75
 	sky.environment.tonemap_mode=Environment.TONE_MAPPER_FILMIC
+	# Polished metal needs a sky to mirror, or it turns black.
+	var mirrored:=ProceduralSkyMaterial.new(); mirrored.sky_top_color=Color("789caf"); mirrored.sky_horizon_color=Color("ced7d7"); mirrored.ground_horizon_color=Color("b3b9b4"); mirrored.ground_bottom_color=Color("3b403a"); mirrored.sky_energy_multiplier=1.45; mirrored.ground_energy_multiplier=1.4
+	sky.environment.sky=Sky.new(); sky.environment.sky.sky_material=mirrored; sky.environment.reflected_light_source=Environment.REFLECTION_SOURCE_SKY
 	stage.add_child(sky)
 	for lamp in [[Vector3(-48,-38,0),1.5,true],[Vector3(-25,120,0),.45,false]]:
 		var sun:=DirectionalLight3D.new(); sun.rotation_degrees=lamp[0]; sun.light_energy=lamp[1]

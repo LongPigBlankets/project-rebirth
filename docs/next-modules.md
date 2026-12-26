@@ -82,7 +82,7 @@ When Heat Source G2 is modelled: only two of the four burners show.
 
 ## The four shops the basic recipes still need, 26 December 2026
 
-*Free drafts at true scale. The owner accepted these four as grade 1 on 26 December ("for g1 these are fine"). Not in the game.*
+*Free drafts at true scale. The owner accepted these four as grade 1 on 26 December ("for g1 these are fine"). Assembly has since been built; Press, Drawing and Joining are not in the game.*
 
 ![Drafts of the four shops](plans/shops-g1-drafts.jpg)
 
@@ -104,27 +104,28 @@ The Machine Tool and the Mixer are done. Of the recipes in `recipe-rulings.md` a
 
 Owner's rule: at higher grades the shop increasingly fills its whole footprint with large, hulking machinery that connects to each other, and shows only one mechanism that tells what the module does, such as pressing.
 
-![Mockups of Assembly, grades 1 to 4](plans/assembly-mockups.jpg)
+![Assembly, grades 1 to 4, as built](plans/assembly-in-game.jpg)
 
-Assembly is drawn first, in four grades. The one mechanism is the same at every grade and in the same place: a motor's rotor going into its housing on a turntable. The drafts at true scale behind the mockups are in `plans/assembly-grades-drafts.jpg`.
+Assembly is built first, in four grades. The one mechanism is the same at every grade and in the same place: a motor's rotor going into its housing on a turntable. It was built on 26 December from the approved mockups (`plans/assembly-mockups.jpg`) and is in the game. The first drafts are in `plans/assembly-grades-drafts.jpg`.
 
 | Grade | Machine | Tallest |
 |---|---|---|
 | G1 | an open yard; a gantry crane holds the rotor in slings | 8.2 m |
 | G2 | the winder in the west third is cased in; press, motor, gears, pumps and an electric hoist stand open on a steel frame | 7.6 m |
-| G3 | fitted composite shells on one axis; a yoke with three jaws slides the rotor home | 8.1 m |
+| G3 | fitted shells on one axis, the west section in polished stainless steel; a yoke with three jaws slides the rotor home, fed from an oil pressure vessel on the roof | 8.1 m |
 | G4 | a driverless works of about 2030 in one tall shell; robots hang from a bridge over the open bay; a switch cabinet with a high voltage sign stands out of the west end | 12.1 m |
 
 - Owner, 26 December: G2 more exposed than the first draft, with its left third cased in; the first G4 was too futuristic, aim at a 2030 concept, fully autonomous with some parts visible. G2 and G3 approved. The draft that was called G5 became G4; there is no G5.
 - All four stand on 16 x 10 m with the conveyor along the back edge. In G2 finished motors roll out under the deck; in G3 and G4 goods pass through two openings in the back.
-- Mockups made on 26 December, one image per grade. Not in the game.
+- Owner, after the mockups: G3's west section in shiny stainless steel, and something else in place of the two fans at the far right. The oil pressure vessel is that something: it lies on saddles, with a valve block and two pipes down to the press.
+- Goods come in at the west end of the back edge and leave at its east end, 0.8 m up, like the Machine Tool. The separate inlet for frames is gone.
+- While an order runs, the rotor goes into the housing and comes out again, in 13 to 24 seconds. Gears, drums, fans and copper spools turn. The floor robot in G4 swings in only while the rotor is home.
+- Building costs, hours and recipes are the old ones. The old models stay in `assets/buildings/reviewed`.
+- The derelict works to the south has an Assembly G3. It now stands directly against the Machine Tool, so the short belt between them is gone.
 
-Where the mockups are wrong and the drafts hold:
+Where the mockups were wrong, the models differ: G1's housing is open on the side where the rotor goes in; both of G2's tie rods run from the housing to the plate, its slab has no cut corner and its motor has the small gear; G3's ring has its three jaws; in G4 the robot under the bridge holds the rotor and the one on the floor bolts up the housing.
 
-- G1: the right end of the housing looks closed. It must be open, since the rotor goes in there.
-- G2: the front tie rod stops in mid air. Both rods run from the housing to the plate and hold the press together. The slab has no cut corner. The small gear on the motor is missing.
-- G3: the orange ring needs its three jaws.
-- G4: the robot under the bridge holds the rotor; the one on the floor bolts up the housing.
+Built by `tools/blender/assembly_{bench,press,shell,robot}_builder.py` with the shared parts in `assembly_kit.py`, moved by `scripts/assembly_model.gd`, checked by `tests/assembly_test.gd`.
 
 ## Roofs, 26 December 2026
 

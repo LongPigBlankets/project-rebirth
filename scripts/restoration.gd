@@ -71,7 +71,7 @@ static func _layout() -> Dictionary:
 					"bill":{"concrete_block":15,"moving_parts@2":10,"motor@2":2,"hydraulic_equipment@2":1}},
 				{"kind":"machine_tool_g4","tile":Vector2i(15,25),
 					"bill":{"concrete_block":10,"tool@2":4,"motor@2":2,"electrical_components@2":10}},
-				{"kind":"assembly_g3","tile":Vector2i(25,24),
+				{"kind":"assembly_g3","tile":Vector2i(23,25),
 					"bill":{"concrete_block":15,"moving_parts@2":10,"motor":4,"compressor":1,"wire":20}},
 			],
 			"belts":[
@@ -82,7 +82,6 @@ static func _layout() -> Dictionary:
 				{"from":2,"start":Vector2i(13,18),"along":east,"sections":9,"model":"flat_conveyor_g3_single"},
 				{"from":3,"start":Vector2i(13,25),"along":east,"sections":1,"model":"flat_conveyor_g3_single"},
 				{"from":4,"start":Vector2i(13,32),"along":east,"sections":9,"model":"flat_conveyor_g3_single"},
-				{"from":5,"start":Vector2i(23,25),"along":east,"sections":1,"model":"flat_conveyor_g3_single"},
 				{"from":6,"start":Vector2i(31,25),"along":east,"sections":1,"model":"flat_conveyor_g3_single"},
 			]},
 		# Builders finish this one as soon as they and the parts are on site.

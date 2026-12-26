@@ -228,22 +228,21 @@
       "industry": "manufacturing",
       "archetype": "frame",
       "contract": {
-        "footprint": [6, 4],
+        "footprint": [8, 5],
         "ports": [
-          {"id": "parts_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8},
-          {"id": "frame_in", "offset": [2, 0], "direction": "north", "kind": "in", "transport_class": "palletized", "height": 0.8},
-          {"id": "assembly_out", "offset": [5, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8}
+          {"id": "parts_in", "offset": [0, 0], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8},
+          {"id": "assembly_out", "offset": [7, 0], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8}
         ]
       },
-      "anchor": "parts in on the west edge, assemblies out on the east, conveyors at 0.8 m",
+      "anchor": "parts in at the west end of the back edge, assemblies out at its east end, conveyors at 0.8 m",
       "tall_element": "crane or roof line",
       "capability": {"assembly": [1, 2, 3, 4]},
       "multipliers": "doubling",
       "rungs": [
-        {"grade": 1, "building": "assembly_g1", "tech_level": 2, "type_name": "Bench"},
-        {"grade": 2, "building": "assembly_g2", "tech_level": 3, "type_name": "Fitting shop"},
-        {"grade": 3, "building": "assembly_g3", "tech_level": 4, "type_name": "Production line"},
-        {"grade": 4, "building": "assembly_g4", "tech_level": 5, "type_name": "Clean / precision"}
+        {"grade": 1, "building": "assembly_g1", "tech_level": 2, "type_name": "Motor gantry"},
+        {"grade": 2, "building": "assembly_g2", "tech_level": 3, "type_name": "Assembly press"},
+        {"grade": 3, "building": "assembly_g3", "tech_level": 4, "type_name": "Closed line"},
+        {"grade": 4, "building": "assembly_g4", "tech_level": 5, "type_name": "Robot works"}
       ]
     },
     {

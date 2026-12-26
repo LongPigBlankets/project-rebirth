@@ -47,9 +47,14 @@ def turned():
     brush = cloud(140, 500, .1, .02, 1.); wide = cloud(6, 60, .8, .04, 1.); c = flat((.80, .81, .825))*(1+.022*brush+.030*wide)[..., None]
     c = mix(c, (.70, .68, .64), .16*step(cloud(1, 6, 1.), .8, 2.2)); return c, .02*brush, .36+.03*brush+.04*wide, .8
 
+def stainless():
+    """Brushed stainless sheet: pale, clean, with fine even lines one way."""
+    brush = cloud(160, 500, .1, .02, 1.); wide = cloud(2, 9, 1.); c = flat((.885, .893, .902))*(1+.011*brush+.012*wide)[..., None]
+    return c, .012*brush, .46+.03*brush+.035*wide, .7
+
 
 if __name__ == '__main__':
     out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True); s.rng = np.random.default_rng(2031)
-    for make in (carbon, ceramic, alloy, coat, enamel, turned):
+    for make in (carbon, ceramic, alloy, coat, enamel, turned, stainless):
         if len(sys.argv) < 3 or make.__name__ in sys.argv[2:]: s.save(out, make.__name__, *make())
     for f in out.glob('salvage_*'): f.rename(out/f.name.replace('salvage_', 'advanced_', 1))
