@@ -46,6 +46,17 @@ Owner, 26 December, after Assembly: more encased at higher grades here too, "kee
 - **G3**: a grey hall behind the portal, 5 x 4.5 m and 4.85 m high; the table runs into it through rubber strips. A blue shell covers the gearbox and half of the motor. The filter and the finished blocks stay outside.
 - **G4**: a hall over the whole depth of the plot, 5 x 8 m and 5.5 m high, lower than the bridge. Spare heads, gears and coolant drums stand behind glass; the filter and switchgear are inside. A robot in the hall's mouth changes the arm's heads, because the bridge no longer reaches them. For this the bridge and the round table stand 95 cm further west and the flat bed is 80 cm shorter.
 
+### Second draft of grades 3 and 4, 26 December
+
+![Second draft of grades 3 and 4, from both sides](plans/machine-tools-enclosed-drafts-2.jpg)
+
+This replaces the first draft of these two grades; grade 2's stands. Not in the game. In both, the extension stands back from the goods line up to 2 m and reaches out over it above that. The conveyor along the edge now stops where the blocks go in and starts again at an exit under the overhang, so goods take the longer way through the machine.
+
+- **G3**: one grey for the whole extension, the drive's cover included. Signs of cutting: two milling drives on the roof, a glazed bay where a disc cutter shapes a gear among shavings, and a half-open tool store with cutter discs. A white coolant tank with a snowflake stands on the drive's cover, with a pipe into the extension and one back. The big motor stays in view, blue and white.
+- **G4**: the extension repeats the arch's outline, with the same nose, hump, shoulder and tail, in three sections with dark ribs. A glazed bay carries on the driver's cabin and shows the spare heads. Blocks pass through the wall and run along its inside, past the round table and into the extension.
+
+The moving parts were run through 15 moments of their cycles: grade 4 touches nothing, and in grade 3 the only new contact is the table passing the rubber strips at the extension's mouth. The robot that changes grade 4's heads does not move yet.
+
 ## Materials, finish and engineering
 
 - G1 and G2 are salvage: a tractor, rusted steel, old machine paint, bare timber. G3 is blue and grey painted steel. G4 and G5 are pale composite over dark steel, with orange on moving and gripping parts. No brick from grade 3 up.
