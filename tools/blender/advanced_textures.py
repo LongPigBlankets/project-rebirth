@@ -24,8 +24,8 @@ def carbon():
 def ceramic():
     """Pressed white panels: a fine speckle, heat clouds, soft washed-down soot and a few hairline crazes."""
     speck = cloud(150, 500, .2); craze = step(1-np.abs(cloud(3, 40, 1.)), .985, 1.)*step(cloud(2, 8), .9, 1.8); soot = step(cloud(3, 120, 1.4), 1.5, 3.4)
-    c = flat((.93, .92, .90))*(1+.018*speck+.022*cloud(1, 6))[..., None]; c = mix(c, (.74, .69, .61), .30*step(cloud(2, 12, 1.2), .3, 2.1)); c = mix(c, (.42, .38, .35), np.clip(runs(soot, 60)*.35, 0, .13))
-    c = mix(c, (.40, .36, .33), craze*.40); c = mix(c, (.70, .66, .60), step(speck, 2.3, 3.)*.4); return c, .035*speck-.20*craze, .66+.05*speck+.04*cloud(2, 12), 1.1
+    c = flat((.93, .92, .90))*(1+.018*speck+.022*cloud(1, 6))[..., None]; c = mix(c, (.80, .78, .73), .16*step(cloud(2, 7, 1.2), .3, 2.1)); c = mix(c, (.42, .38, .35), np.clip(runs(soot, 60)*.30, 0, .09))
+    c = mix(c, (.40, .36, .33), craze*.40); c = mix(c, (.70, .66, .60), step(speck, 2.3, 3.)*.4); return c, .035*speck-.20*craze, .58+.03*speck+.012*cloud(2, 8), 1.1
 def alloy():
     """Rolled and brushed plate, satin, with water marks and a touch of heat colour."""
     brush = cloud(30, 260, .4, .05, 1.); wide = cloud(3, 40, .9, .12, 1.); c = flat((.80, .81, .82))*(1+.020*brush+.030*wide+.02*cloud(1, 5))[..., None]

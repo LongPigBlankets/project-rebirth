@@ -13,9 +13,6 @@ import mixer_builder as mixer
 from mixer_builder import funnel, PEARL, SEA
 import advanced_kit
 
-COAT, ALLOY = 'Advanced_Enamel', 'Advanced_Turned'
-PANE = 'Machine_Pane'                    # glass one can see through     # a smooth coat and turned steel of their own; the older ones look like bark at this size
-
 T = .15; HALF = (8., 5.); PLOT_AT = Matrix.Translation(V((-8., -5., 0)))
 LINE, OUT, TOP_Z = 9., 5., .8          # the goods line, the waste trough, and the height of both
 MARKS = {'Port_stock_in': (-8, 4, .8), 'Port_product_out': (8, 4, .8), 'Port_waste_out': (8, 0, .8)}
@@ -28,36 +25,6 @@ def lying(p, axis='Y'): return placed(Matrix.Translation(V(p)) @ AXIS[axis])
 def block(x0, x1, y0, y1, z0, z1, m=CON):
     if m == COAT and min(x1-x0, y1-y0, z1-z0) > .16: return plated([(x, y, z) for z in (z0, z1) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))])
     box(m, ((x0+x1)/2, (y0+y1)/2, (z0+z1)/2), (x1-x0, y1-y0, z1-z0))
-def machine_materials():
-    """The advanced ones, and the two that belong to the Machine Tools."""
-    advanced_materials(); folder = g.ROOT/'assets/materials/advanced'
-    for name, stem, metal in ((COAT, 'enamel', .04), (ALLOY, 'turned', .60)):
-        m = bpy.data.materials['Furnace_Iron'].copy(); m.name = name; m.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = metal
-        for n in m.node_tree.nodes:
-            if n.type != 'TEX_IMAGE': continue
-            kind = next(k for k in ('color', 'normal', 'roughness') if k in n.image.name); space = n.image.colorspace_settings.name
-            n.image = bpy.data.images.load(str(folder/f'advanced_{stem}_{kind}.png'), check_existing=True); n.image.name = f'advanced_{stem}_{kind}'; n.image.colorspace_settings.name = space
-    m = drum.material(PANE, (.09, .17, .19)); b = m.node_tree.nodes['Principled BSDF']; b.inputs['Alpha'].default_value = .26; b.inputs['Roughness'].default_value = .10; m.surface_render_method = 'BLENDED'
-def plated(p, c=.03, m=None, low=.80, high=.93):
-    """A welded body from eight corners, the lower four first and each four in order round. Its edges are rounded and catch the light,
-    its sides darken toward the foot and its top is the lightest, so that large plain faces do not look like cut card."""
-    m = m or COAT; p = [V(q) for q in p]; mid = sum(p, V((0, 0, 0)))/8; hue = TINT[:]; z0, z1 = min(q.z for q in p), max(q.z for q in p); tone = lambda z: low+(high-low)*(z-z0)/max(.01, z1-z0)
-    sides = [(3, 2, 1, 0), (4, 5, 6, 7)]+[(i, (i+1) % 4, (i+1) % 4+4, i+4) for i in range(4)]; c = min(c, .22*min((p[a]-p[b]).length for a, b in ((0, 1), (1, 2), (0, 4)))); inner = {}
-    def put(q, shade):
-        a, b, d = q[0], q[1], q[2]
-        if (b-a).cross(d-a).dot(sum(q, V((0, 0, 0)))/len(q)-mid) < 0: q, shade = q[::-1], shade[::-1]
-        faces(m, q, [tuple(range(len(q)))], False, [[min(1., x*k) for x in hue] for k in shade])
-    for i, f in enumerate(sides):
-        q = []
-        for j, v in enumerate(f):
-            a, b = p[f[j-1]]-p[v], p[f[(j+1) % 4]]-p[v]; u = p[v] if not near() else p[v]+a.normalized()*c+b.normalized()*c; inner[i, v] = u; q.append(u)
-        put(q, [high*1.06]*4 if i == 1 else [low*.8]*4 if i == 0 else [tone(u.z) for u in q])
-    if not near(): return
-    for i in range(6):
-        for k in range(i+1, 6):
-            e = [v for v in sides[i] if v in sides[k]]
-            if len(e) == 2: put([inner[i, e[0]], inner[i, e[1]], inner[k, e[1]], inner[k, e[0]]], [min(1.12, tone(inner[i, v].z)*1.22) for v in (e[0], e[1], e[1], e[0])])
-    for v in range(8): put([inner[i, v] for i in range(6) if (i, v) in inner], [min(1.12, tone(p[v].z)*1.22)]*3)
 def turned_out(q, mid, v, hue, m=None):
     """One flat plate that faces away from `mid`, whichever way round its corners were given."""
     q = [V(p) for p in q]

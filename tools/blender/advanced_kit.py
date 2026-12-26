@@ -6,7 +6,8 @@ The pictures come from advanced_textures.py; glowing parts have materials of the
 from salvage_kit import *
 import salvage_kit as kit
 
-CARBON, CERAMIC, ALLOY, COAT, GLASS, MELT, EMBER, TEAL = ('Advanced_'+x for x in ('Carbon', 'Ceramic', 'Alloy', 'Coat', 'Glass', 'Melt', 'Ember', 'Teal'))
+CARBON, CERAMIC, ALLOY, COAT, GLASS, MELT, EMBER, TEAL = ('Advanced_'+x for x in ('Carbon', 'Ceramic', 'Turned', 'Enamel', 'Glass', 'Melt', 'Ember', 'Teal'))
+PANE = 'Machine_Pane'                    # glass one can see through
 SLATE, WHITE, BRONZE, STEEL, COPPER, ORANGE, SAFETY, BLUEP, REDP, DARK = '5b5e60', 'e2ded5', 'c2ab80', 'bfc4c7', 'c4764c', 'd0621f', 'e0a020', '2f74a8', 'b0392c', '4a5056'
 
 
@@ -17,13 +18,14 @@ class Pictures:
 
 def advanced_materials():
     materials(g.ROOT/'assets/materials/salvage'); folder = g.ROOT/'assets/materials/advanced'
-    for name, stem, metal in ((CARBON, 'carbon', .10), (CERAMIC, 'ceramic', 0.), (ALLOY, 'alloy', .42), (COAT, 'coat', .05)):
+    for name, stem, metal in ((CARBON, 'carbon', .10), (CERAMIC, 'ceramic', 0.), (ALLOY, 'turned', .60), (COAT, 'enamel', .04)):
         m = bpy.data.materials['Furnace_Iron'].copy(); m.name = name; m.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = metal
         for n in m.node_tree.nodes:
             if n.type != 'TEX_IMAGE': continue
             kind = next(k for k in ('color', 'normal', 'roughness') if k in n.image.name); space = n.image.colorspace_settings.name
             n.image = bpy.data.images.load(str(folder/f'advanced_{stem}_{kind}.png'), check_existing=True); n.image.name = f'advanced_{stem}_{kind}'; n.image.colorspace_settings.name = space
     m = drum.material(GLASS, (.045, .075, .09)); m.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .16
+    m = drum.material(PANE, (.09, .17, .19)); b = m.node_tree.nodes['Principled BSDF']; b.inputs['Alpha'].default_value = .26; b.inputs['Roughness'].default_value = .10; m.surface_render_method = 'BLENDED'
     drum.material(MELT, (.12, .03, .005), (.90, .19, .015)); drum.material(EMBER, (.10, .02, .005), (.42, .05, .005)); drum.material(TEAL, (.02, .16, .15), (.05, .75, .68))
 
 
@@ -37,10 +39,10 @@ def wall(R, z0, z1, k, rows, m, hue, rib=None, rib_hue=STEEL, v=1., spread=.07, 
     for j in range(rows):
         for i in range(k):
             if (i, j) in gap: continue
-            a, b = turn+math.tau*i/k, turn+math.tau*(i+1)/k; c = lin(hue, v*rnd.uniform(1-spread, 1+spread*.4)); lo, hi = z0+H*j, z0+H*(j+1); ts = [0, .10, 1] if not far() else [0, 1]; SHIFT[:] = [rnd.random(), rnd.random()]
+            a, b = turn+math.tau*i/k, turn+math.tau*(i+1)/k; c = lin(hue, v*rnd.uniform(1-spread, 1+spread*.4)); lo, hi = z0+H*j, z0+H*(j+1); ts = [0, .06, .5, 1] if near() else [0, .10, 1] if not far() else [0, 1]; SHIFT[:] = [rnd.random(), rnd.random()]
             for t0, t1 in zip(ts, ts[1:]):
-                pts = [(R*math.cos(a+(b-a)*q/n), R*math.sin(a+(b-a)*q/n), lo+(hi-lo)*t) for t in (t0, t1) for q in range(n+1)]; d = [blend(c, STAIN, .16 if t == 0 else .03) for t in (t0, t1)]
-                faces(m, pts, [(q, q+1, n+2+q, n+1+q) for q in range(n)], True, [d[0]]*(n+1)+[d[1]]*(n+1), [((a+(b-a)*q/n)*R*.4+SHIFT[0], (lo+(hi-lo)*t)*.4+SHIFT[1]) for t in (t0, t1) for q in range(n+1)])
+                pts = [(R*math.cos(a+(b-a)*q/n), R*math.sin(a+(b-a)*q/n), lo+(hi-lo)*t) for t in (t0, t1) for q in range(n+1)]; d = [[min(1., x*(.80+.24*t)) for x in blend(c, STAIN, .16 if t == 0 else .02)] for t in (t0, t1)]; e = lambda q: .90 if near() and q in (0, n) else 1.
+                faces(m, pts, [(q, q+1, n+2+q, n+1+q) for q in range(n)], True, [[x*e(q) for x in d[0]] for q in range(n+1)]+[[x*e(q) for x in d[1]] for q in range(n+1)], [((a+(b-a)*q/n)*R*.4+SHIFT[0], (lo+(hi-lo)*t)*.4+SHIFT[1]) for t in (t0, t1) for q in range(n+1)])
     SHIFT[:] = [0., 0.]
     for i in range(k if rib and not far() else 0):
         t = turn+math.tau*i/k; c, s = math.cos(t), math.sin(t); tint(rnd.uniform(.88, 1.), rib_hue); q = R+out/2-.02; p = [(c*q-s*x*w/2+c*y*out/2, s*q+c*x*w/2+s*y*out/2, z) for z in (z0, z1) for x, y in SQUARE]; g.hexa(rib, p)
@@ -52,7 +54,7 @@ def dome(R, r, z0, rise, k, m, hue, rib=ALLOY, rib_hue=STEEL, v=1., bulge=.18, w
         a, b = math.tau*i/k, math.tau*(i+1)/k; c = lin(hue, v*rnd.uniform(.92, 1.03)); mid = (a+b)/2; SHIFT[:] = [rnd.random(), rnd.random()]; pts, cols, uv = [], [], []
         for j in range(steps+1):
             q, z = prof(j/steps); soot = .05+.42*max(0, j/steps-.45)/.55
-            for h in range(n+1): t = a+(b-a)*h/n; pts.append((q*math.cos(t), q*math.sin(t), z)); cols.append([x*(1-soot*.75) for x in c]); uv.append((q*math.sin(t-mid)*.4+SHIFT[0], q*math.cos(t-mid)*.4+SHIFT[1]))
+            for h in range(n+1): t = a+(b-a)*h/n; pts.append((q*math.cos(t), q*math.sin(t), z)); cols.append([min(1., x*(1-soot*.75)*(.86+.20*math.sin(math.pi*min(1., .12+j/steps)))*(.92 if near() and h in (0, n) else 1.)) for x in c]); uv.append((q*math.sin(t-mid)*.4+SHIFT[0], q*math.cos(t-mid)*.4+SHIFT[1]))
         faces(m, pts, [(j*(n+1)+h, j*(n+1)+h+1, (j+1)*(n+1)+h+1, (j+1)*(n+1)+h) for j in range(steps) for h in range(n)], True, cols, uv)
     SHIFT[:] = [0., 0.]
     for i in range(k if not far() else 0):
@@ -70,9 +72,29 @@ def duct_end(p, axis, r, length, hue=STEEL, m=ALLOY):
     """The last length of a duct, open, with its flange exactly at `length`."""
     with spot(p, axis):
         big = r*1.13; tint(1., hue); rev(m, [(0, r), (length, r)], 28); tint(.8, BRONZE); rev(m, [(length-.10, r), (length-.10, big), (length, big), (length, r*.93)], 28); tint(.16); rev(BLACK, [(length, r*.93), (length-.7, r*.93), (length-.7, 0)], 24); tint(.5); bolts(length-.11, r*1.06, 16, .06)
+def plated(p, c=.03, m=None, low=.80, high=.93):
+    """A welded body from eight corners, the lower four first and each four in order round. Its edges are rounded and catch the light,
+    its sides darken toward the foot and its top is the lightest, so that large plain faces do not look like cut card."""
+    m = m or COAT; p = [V(q) for q in p]; mid = sum(p, V((0, 0, 0)))/8; hue = TINT[:]; z0, z1 = min(q.z for q in p), max(q.z for q in p); tone = lambda z: low+(high-low)*(z-z0)/max(.01, z1-z0)
+    sides = [(3, 2, 1, 0), (4, 5, 6, 7)]+[(i, (i+1) % 4, (i+1) % 4+4, i+4) for i in range(4)]; c = min(c, .22*min((p[a]-p[b]).length for a, b in ((0, 1), (1, 2), (0, 4)))); inner = {}
+    def put(q, shade):
+        a, b, d = q[0], q[1], q[2]
+        if (b-a).cross(d-a).dot(sum(q, V((0, 0, 0)))/len(q)-mid) < 0: q, shade = q[::-1], shade[::-1]
+        faces(m, q, [tuple(range(len(q)))], False, [[min(1., x*k) for x in hue] for k in shade])
+    for i, f in enumerate(sides):
+        q = []
+        for j, v in enumerate(f):
+            a, b = p[f[j-1]]-p[v], p[f[(j+1) % 4]]-p[v]; u = p[v] if not near() else p[v]+a.normalized()*c+b.normalized()*c; inner[i, v] = u; q.append(u)
+        put(q, [high*1.06]*4 if i == 1 else [low*.8]*4 if i == 0 else [tone(u.z) for u in q])
+    if not near(): return
+    for i in range(6):
+        for k in range(i+1, 6):
+            e = [v for v in sides[i] if v in sides[k]]
+            if len(e) == 2: put([inner[i, e[0]], inner[i, e[1]], inner[k, e[1]], inner[k, e[0]]], [min(1.12, tone(inner[i, v].z)*1.22) for v in (e[0], e[1], e[1], e[0])])
+    for v in range(8): put([inner[i, v] for i in range(6) if (i, v) in inner], [min(1.12, tone(p[v].z)*1.22)]*3)
 def panel_box(c, s, m, hue, v=1., along=3, rows=1, frame_hue=STEEL, frame=ALLOY, bev=.0):
     """A box whose sides are fitted panels with fine joints between them."""
-    x, y, z = c; sx, sy, sz = s; tint(v*.93, hue); box(m, c, s)
+    x, y, z = c; sx, sy, sz = s; tint(min(1.08, v*1.06), hue); plated([(x+a*sx/2, y+b*sy/2, z+q*sz/2) for q in (-1, 1) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], .035, m, .78, .94)
     if far(): return
     for i in range(1, along):
         p = -sx/2+sx*i/along; tint(.42, hue); [box(m, (x+p, y+k*(sy/2+.002), z), (.022, .012, sz*.985)) for k in (-1, 1)]
