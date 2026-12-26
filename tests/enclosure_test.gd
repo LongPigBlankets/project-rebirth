@@ -1,11 +1,12 @@
 extends SceneTree
 ## Halls (enclosures.gd): a steel hall round the documented steelworks
 ## (docs/graded-tools-and-steelworks.md, chamber at 40,30) with the ventilation and the
-## exhaust chimneys left outside. Checks placement rules, doors, the openings ports pass
+## rudimentary exhaust left outside. Checks placement rules, doors, the openings ports pass
 ## through, walls in navigation and in each step, work stands cut off by walls, cost and
 ## refund, commands, the snapshot, save and load, the "steel mill" cheat, the hall's
 ## meshes (enclosure_builder.gd) and its view (enclosure_view.gd), and posters: where they
 ## may hang, what they show (STEEL for the mill), and their boards and lettering.
+const BuildingHeight=preload("res://scripts/building_height.gd")
 const Enclosures=preload("res://scripts/enclosures.gd")
 var checks:=0
 var failures:=0
@@ -14,8 +15,14 @@ func check(ok:bool,label:String) -> void:
 	checks+=1
 	if not ok: failures+=1; push_error(label)
 
-const MILL:={"process_chamber":Vector2i(40,30),"heat_source":Vector2i(37,31),"carbon_feeder":Vector2i(41,27),
-	"rudimentary_ventilation":Vector2i(45,31),"casting_mould":Vector2i(41,35),"cooling":Vector2i(41,38),"exhaust_chimneys":Vector2i(45,28)}
+## No Process Chamber fits under a hall roof any more, so a low stand-in with the grade 2 plot and ports takes its place.
+const LOW:="low_test_chamber"
+const LOW_HEAT:="low_test_heat" # And so does the Heat Source, 9 m tall.
+const LOW_FAN:="low_test_fan" # And the Ventilation, 11 m tall.
+const LOW_CAST:="low_test_cast" # And the Casting Mould, 10 m tall.
+const LOW_COOL:="low_test_cooling" # And Cooling, 9 m tall.
+const MILL:={LOW:Vector2i(40,30),LOW_HEAT:Vector2i(37,31),
+	LOW_FAN:Vector2i(45,31),LOW_CAST:Vector2i(41,35),LOW_COOL:Vector2i(41,38),"exhaust_tower":Vector2i(45,28)}
 const HALL:=Rect2i(36,26,9,15)
 
 # The open-ground fixture predates the hypermarket, whose south edge now
@@ -29,6 +36,7 @@ func steelworks() -> WorldState:
 	var w:=open_ground()
 	w.research.cheat_unlock_all=true
 	for kind in MILL: check(w.place_building(kind,MILL[kind],0,true)!=null,"%s placed"%kind)
+	building(w,LOW_COOL).current_recipe="cool_steel_g1"
 	w.industry.rebuild(w)
 	return w
 
@@ -38,6 +46,18 @@ func building(w:WorldState,kind:String) -> BuildingData:
 	return null
 
 func run() -> void:
+	var low:Dictionary=Definitions.BUILDING_TYPES.process_chamber_g2.duplicate(true); low.id=LOW
+	Definitions.BUILDING_TYPES[LOW]=low; Definitions.BUILDINGS[LOW]=Definitions.BUILDINGS.process_chamber_g2.duplicate(true)
+	var fire:Dictionary=Definitions.BUILDING_TYPES.heat_source.duplicate(true); fire.id=LOW_HEAT; fire.footprint=[3,3]; fire.ports=[{"id":"heat_e","offset":[2,1],"direction":"east","kind":"out","transport_class":"heat","height":1.05}]
+	Definitions.BUILDING_TYPES[LOW_HEAT]=fire; Definitions.BUILDINGS[LOW_HEAT]=Definitions.BUILDINGS.heat_source.duplicate(true); Definitions.BUILDINGS[LOW_HEAT].size=Vector2i(3,3)
+	var fan:Dictionary=Definitions.BUILDING_TYPES.rudimentary_ventilation.duplicate(true); fan.id=LOW_FAN; fan.footprint=[3,3]; fan.worker_slots=2
+	fan.ports[0].merge({"offset":[0,1],"direction":"west"},true); fan.ports[1].merge({"offset":[1,0]},true)
+	Definitions.BUILDING_TYPES[LOW_FAN]=fan; Definitions.BUILDINGS[LOW_FAN]=Definitions.BUILDINGS.rudimentary_ventilation.duplicate(true); Definitions.BUILDINGS[LOW_FAN].size=Vector2i(3,3)
+	var cast:Dictionary=Definitions.BUILDING_TYPES.casting_mould.duplicate(true); cast.id=LOW_CAST; cast.footprint=[3,3]; cast.ports[0].merge({"offset":[1,0],"direction":"north"},true); cast.ports[1].merge({"offset":[1,2]},true)
+	Definitions.BUILDING_TYPES[LOW_CAST]=cast; Definitions.BUILDINGS[LOW_CAST]=Definitions.BUILDINGS.casting_mould.duplicate(true); Definitions.BUILDINGS[LOW_CAST].size=Vector2i(3,3)
+	var cool:Dictionary=Definitions.BUILDING_TYPES.cooling.duplicate(true); cool.id=LOW_COOL; cool.inherits="cooling"; cool.footprint=[3,3]; cool.ports[0].merge({"offset":[1,0]},true); cool.ports[1].merge({"offset":[1,2]},true); cool.ports[2].merge({"offset":[2,1]},true); cool.ports[3].merge({"offset":[0,1]},true)
+	Definitions.BUILDING_TYPES[LOW_COOL]=cool; Definitions.BUILDINGS[LOW_COOL]=Definitions.BUILDINGS.cooling.duplicate(true); Definitions.BUILDINGS[LOW_COOL].size=Vector2i(3,3)
+	for kind in ["process_chamber","casting_mould","cooling","process_chamber_g2","carbon_feeder","injection_lance","heat_source","rudimentary_ventilation"]: check(BuildingHeight.of(kind)>5.2,kind+" is too tall for the steel hall")
 	placement_checks()
 	hall_checks()
 	command_checks()
@@ -50,9 +70,9 @@ func run() -> void:
 
 func placement_checks() -> void:
 	var w:=steelworks()
-	check(w.enclosure_error("steel_hall",HALL,true).is_empty(),"The hall fits round the five process modules: %s"%w.enclosure_error("steel_hall",HALL,true))
+	check(w.enclosure_error("steel_hall",HALL,true).is_empty(),"The hall fits round the process modules: %s"%w.enclosure_error("steel_hall",HALL,true))
 	check("across the wall" in w.enclosure_error("steel_hall",Rect2i(36,26,7,15),true),"A wall may not cut through the chamber")
-	check("too tall" in w.enclosure_error("steel_hall",Rect2i(36,26,12,15),true),"The exhaust chimneys are too tall to roof over")
+	check("too tall" in w.enclosure_error("steel_hall",Rect2i(36,26,12,15),true),"The rudimentary exhaust are too tall to roof over")
 	check("at least" in w.enclosure_error("steel_hall",Rect2i(36,26,2,5),true),"A hall is at least 3 tiles a side")
 	check("at most" in w.enclosure_error("steel_hall",Rect2i(0,0,25,10),true),"A hall is at most 24 tiles a side")
 	check("Unknown" in w.enclosure_error("no_such_hall",HALL,true),"Only catalogued halls can be built")
@@ -100,15 +120,15 @@ func hall_checks() -> void:
 	hall.doors=kept
 	w.rebuild_navigation()
 	# Work stands across a wall belong to the other side.
-	var chamber:=building(w,"process_chamber")
-	var ventilation:=building(w,"rudimentary_ventilation")
+	var chamber:=building(w,LOW)
+	var ventilation:=building(w,LOW_FAN)
 	check(Vector2i(45,30) in chamber.stands() and not Vector2i(45,30) in chamber.work_tiles(),"The chamber's operators cannot stand outside its east wall")
 	var inside_only:=true
 	for t in chamber.work_tiles(): inside_only=inside_only and HALL.has_point(t)
 	check(inside_only and chamber.work_tiles().size()>=2,"The chamber keeps its stands inside (%d)"%chamber.work_tiles().size())
 	var outside_only:=true
 	for t in ventilation.work_tiles(): outside_only=outside_only and not HALL.has_point(t)
-	check(outside_only and ventilation.work_tiles().size()>=2,"The ventilation's crank operators stand outside (%d)"%ventilation.work_tiles().size())
+	check(outside_only and ventilation.work_tiles().size()>=2,"Workers of a module outside stand outside (%d)"%ventilation.work_tiles().size())
 	# Buildings and the walls.
 	check("across" in w.placement_error("storage",Vector2i(43,23),0,-1,true) or "across" in w.placement_error("tent",Vector2i(35,36),0,-1,true),"A building may not stand across a wall")
 	check("too tall" in Enclosures.building_error(w,"exhaust_tower",Rect2i(37,36,3,3)).to_lower(),"A tall building may not stand under the roof")
@@ -168,19 +188,13 @@ func cheat_checks() -> void:
 	w.apply_research()
 	var reply: String=cheats.execute(w,"steel mill")
 	check(reply.begins_with("Built a steel mill"),"The cheat builds the mill: "+reply)
-	check(w.enclosures.size()==1 and w.buildings.size()==7,"One hall round seven modules (%d, %d)"%[w.enclosures.size(),w.buildings.size()])
-	if w.enclosures.size()!=1: return
-	var r:=Enclosures.rect(w.enclosures[0])
-	check(r==HALL,"On open ground it stands where the steelworks are documented (%s)"%r)
-	for b in w.buildings:
-		var inside:=Enclosures.holder(w,b)==int(w.enclosures[0].id)
-		if b.kind in ["rudimentary_ventilation","exhaust_chimneys"]: check(not inside,"%s stands outside the hall"%b.display_name)
-		else: check(inside,"%s stands inside the hall"%b.display_name)
-	check(not w.enclosures[0].paid,"A cheat's hall is free, so taking it down refunds nothing")
+	check(w.enclosures.is_empty() and w.buildings.size()==19,"In the open: the nineteen modules of the 80 by 80 m plan (%d, %d)"%[w.enclosures.size(),w.buildings.size()])
+	var cooler:=building(w,"cooling"); check(w.Industry.Coolant.source(w,cooler)==building(w,"coolant_tank_g1") and w.industry.connected(w,building(w,"casting_mould"),"casting")==cooler,"The wheel and the tank join Cooling without a pipe between"); check(w.industry.connected(w,building(w,"coolant_tank_g1"),"liquid_in")==building(w,"liquid_storage_g1"),"And the Liquid Storage joins the tank")
 	var again: String=cheats.execute(w,"steel mill")
-	check(again.begins_with("Built") and w.enclosures.size()==2 and not Enclosures.rect(w.enclosures[1]).grow(1).intersects(r),"A second mill finds its own ground: "+again)
-	var session:=SimulationSession.new(w)
-	check(session.submit("cheat",{"command":"steel mill"}).ok,"The terminal runs it")
+	check(again.begins_with("Built") and w.buildings.size()==38,"A second mill finds its own ground: "+again)
+	var fresh:=open_ground(); fresh.research.cheat_unlock_all=true; fresh.apply_research() # Three works do not fit near one camp.
+	var session:=SimulationSession.new(fresh)
+	var ran:=session.submit("cheat",{"command":"steel mill"}); check(ran.ok,"The terminal runs it: %s"%[ran])
 
 func builder_checks() -> void:
 	var w:=steelworks()
@@ -235,7 +249,7 @@ func poster_checks() -> void:
 	check("doorway" in w.poster_error(id,wall.call(Vector2i.RIGHT,8)),"Not over a door")
 	check("duct" in w.poster_error(id,wall.call(Vector2i.RIGHT,6)),"Not over a duct passing through")
 	check("stands against" in w.poster_error(id,wall.call(Vector2i.RIGHT,4)),"Not behind the ventilation")
-	check("stands against" in w.poster_error(id,wall.call(Vector2i.RIGHT,2)),"Not behind the exhaust chimneys")
+	check("stands against" in w.poster_error(id,wall.call(Vector2i.RIGHT,2)),"Not behind the rudimentary exhaust")
 	check(w.poster_error(id,wall.call(Vector2i.RIGHT,0)).is_empty() and w.poster_error(id,wall.call(Vector2i.DOWN,1)).is_empty(),"Clear wall takes a poster")
 	check("two tiles" in w.poster_error(id,wall.call(Vector2i.DOWN,8)),"Two tiles of wall are needed")
 	# The roof's ridge runs north to south: its slopes face east and west.

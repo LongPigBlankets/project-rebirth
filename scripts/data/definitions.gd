@@ -218,6 +218,15 @@ static func process_base(kind:String) -> String:
 static func worker_slots(type_id: String, _recipe_id: String = "") -> int:
 	return int(Catalog.index("buildings").get(type_id,{}).get("worker_slots",0))
 
+## Stores work without anyone, but this many people may look after one (scripts/store_keepers.gd). Provisional.
+const KEPT_STORES:=["storage","mixed_store_g1","mixed_store_g2","loose_store_g1","loose_store_g2","loose_store_g3","loose_store_g4","pallet_store_g1",
+	"liquid_storage_g1","liquid_storage_g2","liquid_storage_g3","liquid_storage_g4","coolant_tank_g1","coolant_tank_g2","coolant_tank_g3","coolant_tank_g4"]
+static func keeper_slots(kind: String) -> int: return 2 if kind in KEPT_STORES else 0
+
+## Storage and the Mixed Storages: whatever a settler or a vehicle brings may be set down there, and drinking water fetched.
+const GENERAL_STORES:=["storage","mixed_store_g1","mixed_store_g2"]
+static func general_store(kind: String) -> bool: return kind in GENERAL_STORES
+
 static func building_only(good: String) -> bool:
 	return "building_only" in DataSchema.array(GOODS.get(good,{}).get("tags"))
 
@@ -238,6 +247,7 @@ static func units_that_fit(good: String, free_weight: float) -> int:
 
 static func can_transport(good: String,method: String) -> bool:
 	if not GOODS.has(good): return false
+	if method=="molten_channel": return good.begins_with("molten_")
 	if "pipe_only" in GOODS[good].get("tags",[]) and method!="pipe" and not (good=="steam" and method=="building_connection"): return false
 	if building_only(good) and method in ["settler","cart","lorry","pickup","car","wheelbarrow"]: return false
 	var allowed:Array=GOODS[good].get("allowed_transport",[])

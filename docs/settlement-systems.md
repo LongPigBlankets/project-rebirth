@@ -35,11 +35,11 @@ prerequisites. Kiln milestones display worked hours instead of raw seconds.
 ## Building selection and priority
 
 Buildings have their own inspector, separate from the settler roster/meters.
-The priority button cycles **1 (highest) through 5 (lowest)**, default **3**.
+Priority runs from **1 (highest) to 10 (lowest)**, default **5** (owner, 2026-12-25).
 Production is evaluated in that order when competing for shared stock; ties use
 stable building IDs. Idle cooking chooses higher-priority viable ovens first.
-This does not steal manually assigned workers or replace the existing needs/haul
-priorities. Disabled or input-starved buildings cannot consume inputs or train.
+Idle haulers and drivers fetch the piles beside higher-priority buildings first,
+then the nearest. This does not steal manually assigned workers or replace needs. Disabled or input-starved buildings cannot consume inputs or train.
 
 ## Practical skills
 

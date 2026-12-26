@@ -75,7 +75,7 @@ func _init() -> void:
 	arrive(s); w.support.service(w,s,3600); expect(s.combat.hp==20 and s.health==6,"Unskilled worker heals ten HP/hour, wellbeing unchanged")
 	medic.skills.medical=1; w.support.service(w,s,3600); expect(s.combat.hp==50,"Medical background heals thirty HP/hour")
 	var assistant:=staff(w,clinic); assistant.skills.medical=1
-	w.support.service(w,s,3600); expect(s.combat.hp==87.5,"Second medic contributes 25%")
+	w.support.service(w,s,3600); expect(s.combat.hp==80,"A second medic heals no faster")
 	w.support.service(w,s,3600); expect(w.Combat.equipment_grades("melee_weapons")==[1,2,3] and w.Combat.equipment_grades("ranged_weapons")==[1,2,3,4,5],"Armoury offers all weapon grades")
 	expect(s.combat.hp==100 and s.need_task=="","Healing caps and returns to prior job")
 	var extra:=person(w,Vector2i(36,35)); expect(not w.assign(extra,"Work",clinic.id),"Clinic caps at two workers")

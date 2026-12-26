@@ -105,7 +105,7 @@
     "dependencies": [
       "workshop_upgrade"
     ],
-    "effect": "Separate heat, carbon, process chamber, ventilation, casting and cooling modules. Rudimentary Exhaust and clean-metal Exhaust Chimneys for smoke, steam and other exhausts. Also unlocks Rudimentary Magnetic Generator: Piston Chamber mechanical power becomes electricity."
+    "effect": "Separate heat, carbon, process chamber, ventilation, casting and cooling modules. The Exhaust Chimney and the 40 m Large Exhaust Chimney for smoke, steam and other exhausts. Also unlocks Rudimentary Magnetic Generator: Piston Chamber mechanical power becomes electricity."
   },
   {
     "id": "weapons_repair",

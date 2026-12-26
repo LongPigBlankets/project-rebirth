@@ -23,11 +23,11 @@ func _init() -> void:
 	miner.basic_tool=true
 	w.frontier.depths[0]=2
 	w.set_recipe(dig,"mine_hematite")
-	miner.task_progress=28800-60
+	miner.task_progress=3600-60
 	w._production_tick(dig)
 	var report:=Ledger.report(w)
-	expect(report.hematite.quantity==1 and report.hematite.produced==1 and report.hematite.locations["Loose on ground"]==1,"Mined hematite is immediately visible outside storage")
-	expect(report.hematite.grades["1"].quantity==1,"Hematite has its own grade row")
+	expect(report.hematite.quantity==6 and report.hematite.produced==6 and report.hematite.locations["Loose on ground"]==6,"Mined hematite is immediately visible outside storage")
+	expect(report.hematite.grades["1"].quantity==6,"Hematite has its own grade row")
 	var store:=w.place_building("storage",Vector2i(20,20),0,true)
 	var hauler:=worker(w,store)
 	expect(w.assign_pickup(hauler,0),"Settlers can pick up mined hematite")
@@ -35,13 +35,14 @@ func _init() -> void:
 	hauler.position=Definitions.tile_center(w.ground_goods[0].cell)
 	w._loose_tick(hauler)
 	report=Ledger.report(w)
-	expect(hauler.carried_good=="hematite" and report.hematite.quantity==1 and report.hematite.produced==1,"Pickup conserves ore and never double counts extraction")
+	expect(hauler.carried_good=="hematite" and report.hematite.quantity==6 and report.hematite.produced==6,"Pickup conserves ore and never double counts extraction")
+	var load:=hauler.carried_amount
 	hauler.job="Haul"
 	hauler.workplace_id=store.id
 	hauler.position=Definitions.tile_center(store.entrance_tile())
 	w._loose_tick(hauler)
 	report=Ledger.report(w)
-	expect(w.stock.hematite==1 and report.hematite.quantity==1 and report.hematite.produced==1,"Delivery conserves quantity and daily production")
+	expect(load>0 and w.stock.hematite==load and report.hematite.quantity==6 and report.hematite.produced==6,"Delivery conserves quantity and daily production")
 	var workshop:=w.place_building("workshop",Vector2i(40,40),0,true)
 	var mechanic:=worker(w,workshop)
 	mechanic.skills.mechanical=1
@@ -98,17 +99,18 @@ func _init() -> void:
 	expect(Ledger.report(w).brick.consumed==30,"Furnace construction records brick use")
 	furnace.under_construction=false
 	second.under_construction=false
+	for site in [furnace,second]: preload("res://tests/steel_line.gd").stoke(site)
 	var metallurgist:=worker(w,furnace)
 	metallurgist.skills.metallurgy=1
-	w.stock.hematite=3
+	w.stock.hematite=12
 	w.set_recipe(furnace,"preheat_hematite")
-	furnace.progress=28800-60
+	furnace.progress=3600-60
 	w._production_tick(furnace)
 	report=Ledger.report(w)
-	expect(report.hematite.consumed==3 and report.molten_hematite.quantity==3 and report.molten_hematite.produced==3,"Furnace-local molten outputs are included")
+	expect(report.hematite.consumed==12 and report.molten_hematite.quantity==12 and report.molten_hematite.produced==12,"Furnace-local molten outputs are included")
 	for i in range(60): w.frontier.tick(w)
 	report=Ledger.report(w)
-	expect(is_equal_approx(report.molten_hematite.quantity,3) and report.molten_hematite.produced==3 and report.molten_hematite.consumed==0,"Stored molten material does not add production or consumption")
+	expect(is_equal_approx(report.molten_hematite.quantity,12) and report.molten_hematite.produced==12 and report.molten_hematite.consumed==0,"Stored molten material does not add production or consumption")
 	var cart: Dictionary=w.Carts.create(w,w.depot)
 	metallurgist.position=Definitions.tile_center(w.depot)
 	metallurgist.cart_id=cart.id

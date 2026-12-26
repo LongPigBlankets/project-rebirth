@@ -15,8 +15,8 @@ The prior build is captured in PR #3. This next feature set lives on
 
 The east patch is 10×10m, from world (138,100), represented by 100 separate 1m
 plots. Place a Digsite within 5m of its edge and assign workers. One worker
-removes one 1m-deep cube after eight effective work-hours; each additional
-worker adds 25% of their health/skill-adjusted speed to the shared shift.
+removes one 1m-deep cube after eight effective work-hours, and each of up to
+eight workers digs a full share of the shared shift.
 Existing per-worker saved progress is pooled once. Dirt disappears.
 Workers strip the shallowest plots first; hematite starts uniformly at 2m.
 Use the 10×10 plot selector in the Digsite or excavation inspector to toggle
@@ -24,11 +24,10 @@ multiple squares. Both digging and mining stay inside that selection, working
 shallowest-first. Dig workers descend selected squares to 2m and stop. No
 selection restores whole-patch work. Selected squares are highlighted in one
 batched world mesh. Hover each exposed square to see its remaining hematite.
-Choose **Mine Hematite** at the Digsite to extract one unit per eight work-hours;
+Choose **Mine Hematite** at the Digsite to extract 6 Iron Ore an hour per worker;
 workers first collect a Basic Tool if needed. Ore is dropped at the Digsite for
-hauling. Each 1m ore block at 2m and below holds 10 hematite: the first nine
-cycles leave its depth unchanged, and the tenth removes the block and exposes
-the next metre. Mining continues into the underlying seam (no finite bottom
+hauling. Each 1m ore block at 2m and below holds 1,920 Iron Ore; digging the last of
+it exposes the next metre. Mining continues into the underlying seam (no finite bottom
 yet). Multi-selection and partial block depletion survive saves. Legacy saves
 retain their excavated depths and existing cargo, migrate the old single
 selection, and start their current exposed blocks at 10 units; no retroactive

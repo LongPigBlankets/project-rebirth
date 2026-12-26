@@ -224,7 +224,7 @@ func _building(b) -> void:
 	var facts_plate:=facts
 	var control:=_plate("PriorityPlate",6,func(c,s): return Vector2(c.get_center().x-s.x*0.5,c.end.y+GAP+facts_plate.size.y+9),"",[],10)
 	var keys:=Oxide.row(control,14)
-	live.steps=Gauge.make(keys,"steps",b.priority,Vector2(98,30))
+	live.steps=Gauge.make(keys,"steps",b.priority,Vector2(247,30))
 	live.steps.name="PrioritySteps"
 	live.steps.picked.connect(func(value): app._edit_building(b.id,"priority",value); app.building_panel.priority=value; app.building_panel.refresh_priority(); live.steps.value=value)
 	var bar:=ColorRect.new(); bar.color=Color(Oxide.CHALK,0.5); bar.custom_minimum_size=Vector2(1.5,28); keys.add_child(bar)
@@ -239,6 +239,12 @@ func _workers(b) -> void:
 	var top:=Oxide.row(stack,8)
 	Oxide.symbol(top,"person",26,"Workers here now, of the places it has")
 	live.staff=Oxide.text(top,"",18)
+	if not b.under_construction and Definitions.keeper_slots(b.kind)>0:
+		Oxide.stretch(top)
+		var Keepers:=preload("res://scripts/store_keepers.gd")
+		for duty in [[Keepers.FILL,"store_in","Keep it full"],[Keepers.GIVE,"store_out","Give out what it holds"]]:
+			var key:=Oxide.key(top,duty[1],duty[2],func(): app._command("store_duty",{"building":subject,"duty":duty[0],"good":Keepers.gives(b) if not Keepers.Loose.is_store(b.kind) else ""}); _rebind(),Vector2(40,34),Keepers.duty(b)==duty[0])
+			key.name="Duty_"+duty[0]
 	var grid:=GridContainer.new()
 	grid.columns=4
 	grid.add_theme_constant_override("h_separation",9); grid.add_theme_constant_override("v_separation",7)
@@ -371,7 +377,7 @@ static func _outlined() -> StyleBoxFlat:
 func assign_candidate() -> void:
 	var b=app.state.get_building(subject)
 	if b==null or candidate<0: return
-	var result: Dictionary=app._command("assign",{"settler":candidate,"job":"Work","building":b.id})
+	var result: Dictionary=app._command("assign",{"settler":candidate,"job":"Keep" if Definitions.keeper_slots(b.kind)>0 and not b.under_construction else "Work","building":b.id})
 	if not result.ok:
 		app.message(result.message if not str(result.message).is_empty() else "Workplace is full or unreachable.")
 		return
@@ -419,10 +425,10 @@ func _job(b) -> void:
 	if assigning and candidate>=0 and not b.stats.has("process_owner"):
 		var people:=_crew(b).map(func(s): return app.state.get_settler(s.id))
 		var domain:=_domain(b)
-		Oxide.text(foot,"%d%%"%roundi(100*Skills.crew_speed(people,domain)),20).tooltip_text="Work speed now"
+		Oxide.text(foot,"%d%%"%roundi(100*Skills.site_speed(b,people,domain)),20).tooltip_text="Work speed now"
 		Oxide.symbol(foot,"arrow",32)
 		people.append(app.state.get_settler(candidate))
-		var after:=Oxide.text(foot,"%d%%"%roundi(100*Skills.crew_speed(people,domain)),24,Oxide.MINT)
+		var after:=Oxide.text(foot,"%d%%"%roundi(100*Skills.site_speed(b,people,domain)),24,Oxide.MINT)
 		after.name="SpeedPreview"; after.tooltip_text="Work speed with this settler as well"
 	else:
 		if b.under_construction: Oxide.symbol(foot,"hammer",24,"Under construction")
@@ -541,7 +547,7 @@ func _update_building(b) -> void:
 			live[id].text=app.building_facts[id].text
 			live[id].get_parent().tooltip_text=app.building_facts[id].tooltip_text
 	live.steps.value=b.priority
-	live.steps.tooltip_text="Priority %d of 5 · %s\nWho gets shared goods first: the first step is served first."%[b.priority,["highest","high","normal","low","lowest"][clampi(b.priority-1,0,4)]]
+	live.steps.tooltip_text=app.building_panel.priority_text(b.priority)+"\n"+app.building_panel.PRIORITY_HINT
 	live.switch.value=1 if b.enabled else 0
 	live.switch.tooltip_text="Working" if b.enabled else "Stopped"
 	if live.has("progress"):
@@ -832,7 +838,7 @@ func _measure() -> Rect2:
 			var b=app.state.get_building(subject)
 			if b==null: return Rect2()
 			var f: Vector2i=b.footprint()
-			var tall: float=clampf(preload("res://scripts/building_height.gd").of(b.kind,b.furnace_layout),2.0,16.0)
+			var tall: float=clampf(preload("res://scripts/building_height.gd").of(b.kind),2.0,16.0)
 			var node: Node3D=app.view.building_nodes.get(b.id)
 			middle=(node.global_position if node!=null else b.world_position())+Vector3.UP*tall*0.5
 			half=Vector3(f.x,tall*0.5,f.y)
