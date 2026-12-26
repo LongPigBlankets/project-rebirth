@@ -2,6 +2,21 @@
 
 Owner, 2026-12-25: "make the furnace require medium heat or high heat as appropriate for that kind of steel and iron but also give off toxic exhaust and ash". The levels follow `docs/design/goods-recipes-catalogue.md`. All quantities are provisional.
 
+## How heat travels
+
+Owner, 2026-12-26: "make heat transferable without steam only module to adjacent module and with a pipe along with steam transferable via pipe too".
+
+- **By touch.** A machine that makes heat keeps it. A machine whose wall touches it takes what a batch needs. Corner to corner does not count, and there is no longer a pool of heat for the whole settlement.
+- **By pipe.** A Steam Pipe laid up to any machine that needs heat brings it with the steam. Steam starts 1,000 m of range for each heat grade and cools on the way, so Medium work needs steam with more than 1,000 m left on arrival. The steam is used up.
+- **In a line** of process machines, a heat maker against any one of them serves the line.
+- A heat maker nobody draws on stops burning after four batches.
+- **Basic Oven**, 4 x 4 m: 2 wood, 1 charcoal, 1 coal or 1 Solid Biofuel an hour to 1 Low heat. It does the job the kiln's own firebox did, and costs clay and wood so that the first bricks are not locked behind bricks. Put it against a kiln for bricks, or against a kitchen.
+- Medium and High heat come from a Heat Source or a Burner, now against any machine, not only a furnace.
+
+Test: `tests/heat_rule_test.gd`.
+
+## Furnace work
+
 | Job | Heat | Ash a batch |
 |---|---|---|
 | Iron from ore: Melt, Preheat and Cast Hematite | 1 Medium | 0.2 / 0.5 / 0.1 kg |
@@ -18,7 +33,7 @@ Owner, 2026-12-25: "make the furnace require medium heat or high heat as appropr
 
 - High heat also does Medium work. One Heat Source keeps one furnace going.
 - The furnace takes the heat of one batch when it starts. Without it the status says what is missing: a Heat Source against the furnace, a hotter fuel, or only time.
-- Heat passes only between modules that touch. The port slides to the shared wall (`goods-lines.md`).
+- The port slides to the shared wall (`goods-lines.md`).
 - The Heat Source is unlocked with the Basic Furnace and costs 20 Brick and 5 Iron, so that the first furnace is not stuck behind Steelmaking.
 - Wood Ash is now called Ash; its ID is still `wood_ash`.
 

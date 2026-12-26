@@ -69,7 +69,7 @@ func exercise(r:Dictionary,kind:String,choices:Array,turn:int) -> void:
 	w.stock={}
 	for term in Orders.required(r,b)+([r.production.catalyst] if r.production.has("catalyst") else []):
 		if term.good=="steam": Orders.Thermal.add(b,Inventory.key("steam",term.min_grade),term.qty,Orders.Thermal.STEP)
-		else: Inventory.add(w.production_state if term.good in Orders.FLOWS else w.stock,term.good,term.qty,term.min_grade)
+		else: Inventory.add(b.inventory_buffers if term.good=="heat" else w.production_state if term.good in Orders.FLOWS else w.stock,term.good,term.qty,term.min_grade)
 	var before:=w.stock.duplicate()
 	var flows:=w.production_state.duplicate()
 	b.progress=r.duration-1
@@ -155,7 +155,7 @@ func live_line() -> void:
 	worker.path.clear()
 	for term in Orders.required(r,b):
 		if term.good=="steam": Orders.Thermal.add(b,Inventory.key("steam",term.min_grade),term.qty,Orders.Thermal.STEP)
-		else: Inventory.add(w.production_state if term.good in Orders.FLOWS else w.stock,term.good,term.qty,term.min_grade)
+		else: Inventory.add(b.inventory_buffers if term.good=="heat" else w.production_state if term.good in Orders.FLOWS else w.stock,term.good,term.qty,term.min_grade)
 	w.advance(Definitions.TICK)
 	expect(b.progress>0 and b.batches==0,"Line starts "+b.status)
 	var done:float=b.progress

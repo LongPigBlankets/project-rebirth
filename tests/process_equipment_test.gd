@@ -98,7 +98,7 @@ func check_order(kind:String,id:String,turn:int,mixed:=false) -> void:
 	w.settlers.append(s)
 	w.stock={}
 	for t in Orders.required(r,b)+([r.production.catalyst] if r.production.has("catalyst") else []):
-		Inventory.add(w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
+		Inventory.add(b.inventory_buffers if t.good=="heat" else w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
 	var partner:BuildingData
 	b.progress=r.duration-1
 	if r.production.has("line"):
@@ -183,7 +183,7 @@ func check_line(primary:String,helper:String) -> void:
 		s.path.clear()
 		w.stock={}
 		for t in Orders.required(r,b):
-			Inventory.add(w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
+			Inventory.add(b.inventory_buffers if t.good=="heat" else w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
 		var speed:=2 if primary in Definitions.PROCESS_G2 else 1
 		var minutes:=ceili(r.duration/(Definitions.TICK*speed))
 		for tick in minutes-1:w.advance(Definitions.TICK)

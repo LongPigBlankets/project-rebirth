@@ -35,7 +35,7 @@
     "category": "mass",
     "display_unit": "kg",
     "id": "glass",
-    "name": "Glass Cullet",
+    "name": "Glass",
     "unit": "kg",
     "tags": [
       "haulable"

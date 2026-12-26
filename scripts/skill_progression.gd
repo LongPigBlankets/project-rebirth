@@ -5,7 +5,7 @@ const Fields=preload("res://scripts/skill_domains.gd")
 const HOURS:=[160.0,320.0,480.0,800.0,1200.0]
 const MODES:=["solo","peer","mentor","senior","expert"]
 const DOMAINS=Fields.ALL
-const RECIPE_DOMAINS={"kiln":"digging","workshop":"metallurgy","pump":"mechanical","boiler":"mechanical","repair_tools":"mechanical","make_tools":"metallurgy","make_bottles":"glassmaking","bottle_water":"gathering","sort_glass":"glassmaking","melt_glass":"glassmaking","smelt_scrap":"metallurgy","melt_scrap":"metallurgy","melt_hematite":"metallurgy","preheat_hematite":"metallurgy","cast_hematite":"metallurgy","dismantle_car":"mechanical","inspect_engine":"mechanical","build_cart":"mechanical","dig":"digging","mine_hematite":"mining"}
+const RECIPE_DOMAINS={"kiln":"digging","workshop":"metallurgy","pump":"mechanical","boiler":"mechanical","repair_tools":"mechanical","make_bottles":"glassmaking","bottle_water":"gathering","smelt_scrap":"metallurgy","melt_scrap":"metallurgy","melt_hematite":"metallurgy","preheat_hematite":"metallurgy","cast_hematite":"metallurgy","dismantle_car":"mechanical","inspect_engine":"mechanical","build_cart":"mechanical","dig":"digging","mine_hematite":"mining"}
 static func level(s,domain: String) -> int:
 	return maxi(0,int(DataSchema.number(s.skills.get(domain,s.skills.get(domain.capitalize())))))
 # Shared by a lieutenant, an expedition leader or the manager of a temporary site.

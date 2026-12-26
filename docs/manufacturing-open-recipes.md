@@ -1,6 +1,6 @@
 # Manufacturing: what is still open
 
-*26 December 2026, read from the game's catalogues that day. Everything in the last column is a proposal. Nothing on this page has been changed in the game.*
+*26 December 2026, as it stood that morning. The owner answered the same day and all 28 points are now in the game: see [the rulings](recipe-rulings.md), which win over this page. It is kept to show what changed.*
 
 The shops now make their main goods in the owner's batches. What is left falls into three groups. **A** comes first: without it the shops wait for materials.
 

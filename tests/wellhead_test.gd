@@ -113,7 +113,7 @@ func _init() -> void:
 		expect(w.set_recipe(well,order),"Select "+order)
 		var recipe:Dictionary=Definitions.RECIPES[order]
 		var helium:bool=recipe.produces.size()==4
-		var power:=2.0 if helium else 1.0
+		var power:float=recipe.consumes.filter(func(c): return c.good=="electricity")[0].qty
 		for supply in [0.,power,0.]:
 			w.production_state={"electricity":supply}
 			var before:=well.batches

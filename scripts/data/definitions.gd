@@ -28,6 +28,7 @@ const WASTE_TREATMENT := ["waste_g1","waste_g2"]
 const MAINTENANCE_CENTRES := ["maintenance_g1","maintenance_g2","maintenance_g3"]
 const PROCESS_G2 := ["heat_exchanger_g2","settling_tank_g2","flow_heater_g2","granulator_g2"]
 ## The wheel pan mixes concrete only. The other two work in lines with the process equipment (docs/mixer.md).
+const CUTTERS := ["cutter_g1","cutter_g2","cutter_g3","cutter_g4"]
 const MIXERS := ["mixer_g1","mixer_g2","mixer_g3"]
 const PROCESS_G1 := ["heat_exchanger_g1","settling_tank_g1","flow_heater_g1","granulator_g1"]
 const PROCESS_EQUIPMENT := PROCESS_G1 + PROCESS_G2

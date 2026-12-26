@@ -19,8 +19,8 @@ func _init() -> void:
 	check_site("petroleum_refinery_g1",27,13)
 	check_site(CRACKER,16,15)
 	check_site(CHEMICAL,8,37)
-	check_site(METAL,0,47)
-	check_site(FACTORY,0,156)
+	check_site(METAL,0,46)
+	check_site(FACTORY,0,160)
 	quit(int(failures>0))
 
 func check_site(base:String,fans:int,orders:int) -> void:
@@ -167,7 +167,7 @@ func check_grade(base:String,kind:String,fans:int,orders:int) -> void:
 		w.production_state.clear()
 		for t in Orders.required(r,b)+([r.production.catalyst] if r.production.has("catalyst") else []):
 			if t.good=="steam": Orders.Thermal.add(b,Inventory.key("steam",t.min_grade),t.qty,Orders.Thermal.STEP)
-			else: Inventory.add(w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
+			else: Inventory.add(b.inventory_buffers if t.good=="heat" else w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
 		b.progress=0
 		w._production_tick(b)
 		if base==kind: baseline[id]=b.progress

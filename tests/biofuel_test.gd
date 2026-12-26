@@ -134,7 +134,7 @@ func soap_chain() -> void:
 		w._production_tick(b)
 		if recipe=="leach_wood_ash": check(w.stock.alkali==1 and w.stock.wood_ash==0 and w.stock.water==0,"Recover G1 alkali")
 	check(w.stock.toiletries==1 and w.stock.vegetable_oil==0 and w.stock.alkali==0,"G1 soap consumes oil and alkali")
-	for id in ["heat_wood","boiler_wood","boiler_steam_wood","kiln","cook_fish","cook_meat","cook_mushrooms"]:
+	for id in ["heat_wood","boiler_wood","boiler_steam_wood","order_heat_1_d5c861d0566f","cook_fish","cook_meat","cook_mushrooms"]:
 		var outputs:Array=Definitions.RECIPES[id].produces
 		check(outputs.size()==2 and outputs[1].good=="wood_ash","Firewood ash from "+id)
 	check(Definitions.RECIPES.make_charcoal.produces.size()==1,"Carbonising wood is separate from burning it")

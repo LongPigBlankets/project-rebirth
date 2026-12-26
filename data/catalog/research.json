@@ -67,13 +67,13 @@
     "dependencies": [
       "digging_mining"
     ],
-    "effect": "Workshop sorts 3 Broken Glass into 1 Glass Cullet. The kiln melts and shapes cullet into Window Glazing.",
+    "effect": "Melt 12 Broken Glass and one Medium heat into 2 Molten Glass in a kiln or a furnace, then pour Glass or Window Glazing.",
     "good": "broken_glass",
     "id": "glass_melting",
     "name": "Basic Glass melting",
     "required": 20,
     "task": "Gather 20 broken glass",
-    "unlocks": "melt_glass"
+    "unlocks": "order_molten_glass_1_0a7a2563fb97"
   },
   {
     "dependencies": [],
@@ -118,5 +118,6 @@
       "steelmaking"
     ],
     "effect": "Workshop: Broken Weapon + Steel G1 \u2192 Weapon G1. Controlled Steel G2 processing."
-  }
+  },
+  {"id": "glass_from_sand", "name": "Glass from Sand", "good": "glass_g1_produced", "required": 10, "task": "Make 10 Glass G1 from broken glass", "unlocks": "order_molten_glass_1_ab070c896ea6", "dependencies": ["glass_melting"], "effect": "Melt 12 Sand, 2 Alkali, 1 Lime and one High heat into 12 Molten Glass."}
 ]

@@ -68,34 +68,43 @@ func _init() -> void:
 	s.id=1
 	s.position=Definitions.tile_center(b.work_tiles()[0])
 	w.settlers.append(s)
-	w.stock.broken_tools=15
+	w.stock.broken_tools=12
 	expect(w.set_recipe(b,"repair_tools"),"Workshop exposes repairs")
 	w.assign(s,"Work",b.id)
 	s.path.clear()
 	w._production_tick(b)
 	expect(b.progress==0,"Unskilled settlers cannot repair tools")
 	s.skills.mechanical=1
-	for run in range(5):
+	for run in range(2):
 		b.progress=Definitions.WORK_CYCLE_SECONDS-Definitions.TICK
 		w._production_tick(b)
-	expect(w.stock.tool==5 and w.stock.broken_tools==0,"Five repairs consume 15 broken tools and make 5 tools")
+	expect(w.stock.tool==6 and w.stock.broken_tools==0,"Two repairs turn 12 broken tools into 6 tools")
 	expect(w.research.unlocked("digging_mining") and w.can_recover("broken_glass"),"Producing five tools unlocks both recovery jobs")
 	var kiln:=w.place_building("kiln",Vector2i(20,20),0,true)
-	expect(not w.set_recipe(kiln,"melt_glass"),"Glass recipe locked before milestone")
-	expect(not w.set_recipe(b,"sort_glass"),"Sorting locked before glass research")
+	const MELT:="order_molten_glass_1_0a7a2563fb97"
+	const POUR:="order_glass_1_bc28ee1eceed"
+	expect(not w.set_recipe(kiln,MELT),"Glass recipe locked before milestone")
 	w.research.record("broken_glass",20)
-	expect(w.set_recipe(b,"sort_glass"),"Glass research unlocks sorting at the workshop")
-	w.stock.broken_glass=3
-	b.progress=Definitions.WORK_CYCLE_SECONDS-Definitions.TICK
-	w._production_tick(b)
-	expect(w.stock.glass==1 and w.stock.broken_glass==0,"Workshop sorts three broken glass into one cullet")
-	expect(w.set_recipe(kiln,"melt_glass"),"Gathering twenty shards unlocks glass")
+	expect(w.set_recipe(kiln,MELT),"Gathering twenty shards unlocks glass")
+	expect(not w.recipe_unlocked("order_molten_glass_1_ab070c896ea6"),"Sand makes no glass at the start")
 	w.assign(s,"Work",kiln.id)
 	s.position=Definitions.tile_center(kiln.work_tiles()[0])
 	s.path.clear()
-	kiln.progress=Definitions.WORK_CYCLE_SECONDS-Definitions.TICK
+	w.stock.broken_glass=12
+	kiln.progress=3600-Definitions.TICK
 	w._production_tick(kiln)
-	expect(w.stock.glass==0 and w.stock.window_glazing==1,"Kiln melts cullet and shapes one glazing unit")
+	expect(w.stock.broken_glass==12 and kiln.batches==0,"A cold kiln melts nothing: "+kiln.status)
+	kiln.inventory_buffers["heat@2"]=1.
+	kiln.progress=3600-Definitions.TICK
+	w._production_tick(kiln)
+	expect(w.stock.broken_glass==0 and w.production_state.get("molten_glass",0)==2,"Twelve shards and Medium heat melt into two: "+kiln.status)
+	expect(w.set_recipe(kiln,POUR),"The kiln pours it")
+	kiln.progress=3600-Definitions.TICK
+	w._production_tick(kiln)
+	expect(w.stock.glass==2 and w.production_state.molten_glass==0,"Two molten make two Glass: "+kiln.status)
+	w.record_product("glass",7); expect(not w.recipe_unlocked("order_molten_glass_1_ab070c896ea6"),"Nine Glass are not enough")
+	w.record_product("glass",1); expect(w.recipe_unlocked("order_molten_glass_1_ab070c896ea6"),"Ten Glass open the way to sand")
+	w.stock.glass=0
 	var elapsed_kiln:=w.research.progress("kiln_seconds")
 	w._production_tick(kiln)
 	expect(w.research.progress("kiln_seconds")==elapsed_kiln,"Input-starved kiln adds no research time")
@@ -109,13 +118,13 @@ func _init() -> void:
 	w.assign(s,"Work",b.id)
 	s.position=Definitions.tile_center(b.work_tiles()[0])
 	s.path.clear()
-	w.stock["iron@2"]=1
-	for id in ["make_tools","make_bottles","bottle_water"]:
+	w.stock.scrap=8; w.stock.wood=2
+	for id in ["scrap_tools","make_bottles","bottle_water"]:
 		w.stock.glass=3
 		w.set_recipe(b,id)
-		b.progress=Definitions.WORK_CYCLE_SECONDS-Definitions.TICK
+		b.progress=Definitions.RECIPES[id].duration-Definitions.TICK
 		w._production_tick(b)
-	expect(w.stock.tool==5 and w.stock["tool@2"]==1 and w.stock["iron@2"]==0 and w.stock.iron==1,"Forgeable iron and wood create Tools G2 and leave G1 iron intact")
+	expect(w.stock.tool==10 and w.stock.scrap==0 and w.stock.iron==1,"Eight scrap and two wood make four Tools")
 	expect(w.stock.bottled_water==1 and w.stock.bottles==0,"Workshop produces bottle then bottled water")
 	w.needs_enabled=true
 	s.sleep_seconds=0

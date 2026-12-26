@@ -22,14 +22,14 @@ const RUNS:=[
 	["order_piping_1_0fe9200e8932","drawing_extrusion",{"brick":5},"piping",1,{"brick":1}],
 	["order_piping_2_74152a7803b1","drawing_extrusion_g2",{"steel":5},"piping@2",2,{"steel":1}],
 	["order_piping_2_d21f7962c2f8","drawing_extrusion_g2",{"steel@2":5},"piping@2",4,{"steel@2":1}],
-	["order_piping_2_6a2c9b8f2c2c","drawing_extrusion_g2",{"copper@2":7},"piping@2",2,{"copper@2":1}],
-	["order_piping_2_2e106d40170c","drawing_extrusion_g2",{"copper@2":3,"piping":3},"piping@2",2,{"copper@2":1,"piping":1}],
-	["order_wire_2_e47445a95529","drawing_extrusion_g2",{"copper@2":3},"wire@2",24,{"copper@2":1}],
-	["order_wire_2_b70495531fcc","drawing_extrusion_g2",{"wire":13,"copper@2":3},"wire@2",30,{"wire":1,"copper@2":1}],
-	["order_wire_2_61cecf4c5f59","drawing_extrusion_g2",{"wire":37,"copper@2":5},"wire@2",60,{"wire":1,"copper@2":1}],
+	["order_piping_2_6a2c9b8f2c2c","drawing_extrusion_g2",{"copper@3":7},"piping@2",2,{"copper@3":1}],
+	["order_piping_2_2e106d40170c","drawing_extrusion_g2",{"copper@3":3,"piping":3},"piping@2",2,{"copper@3":1,"piping":1}],
+	["order_wire_2_e47445a95529","drawing_extrusion_g2",{"copper@3":3},"wire@2",24,{"copper@3":1}],
+	["order_wire_2_b70495531fcc","drawing_extrusion_g2",{"wire":13,"copper@3":3},"wire@2",30,{"wire":1,"copper@3":1}],
+	["order_wire_2_61cecf4c5f59","drawing_extrusion_g2",{"wire":37,"copper@3":5},"wire@2",60,{"wire":1,"copper@3":1}],
 	["order_wire_1_bbf22085e3f1","drawing_extrusion",{"iron":3},"wire",12,{"iron":1}],
 	["order_wire_1_bbf22085e3f1","workshop",{"iron":3},"wire",12,{"iron":1}],
-	["order_copper_plates_1_bd2e36c05265","press_g1",{"copper":7},"copper_plates",12,{"copper":1}],
+	["order_copper_plates_1_bd2e36c05265","press_g1",{"copper@2":7},"copper_plates",12,{"copper@2":1}],
 	["order_sheet_1_3ae84e40b259","press_g1",{"lead":5},"sheet",8,{"lead":1}],
 	["order_sheet_1_04be13b6122f","press_g1",{"iron":5},"sheet",8,{"iron":1}],
 	["order_sheet_2_fbbcb13324b3","press_g2",{"steel":5},"sheet@2",12,{"steel":1}],
@@ -85,14 +85,15 @@ func _init() -> void:
 		var recipe:Dictionary=Definitions.RECIPES[run[0]]
 		for slot in maxi(1,b.work_tiles().size()):
 			var s:=SettlerData.new(); s.id=w.next_id; w.next_id+=1; w.settlers.append(s); s.job="Work"; s.workplace_id=b.id; s.inside_building=b.id; s.position=Definitions.tile_center(b.work_tiles()[mini(slot,b.work_tiles().size()-1)])
-		w.stock=run[2].duplicate(); b.progress=0; w._production_tick(b)
+		# Heat waits in the machine itself, as if the one against it had just handed it over.
+		w.stock=run[2].duplicate(); b.inventory_buffers={"heat":float(w.stock.get("heat",0))}; w.stock.erase("heat"); b.progress=0; w._production_tick(b)
 		b.progress=recipe.duration-1
 		for i in 4:
 			w._production_tick(b)
 			if b.batches>0: break
 		expect(b.batches==1,"%s runs: %s"%[recipe.name,b.status])
 		expect(w.stock.get(run[3],0)==run[4]+(run[5].get(run[3],0)),"%s makes %d, stock %s"%[recipe.name,run[4],w.stock])
-		for good in run[5]: expect(is_equal_approx(w.stock.get(good,0),run[5][good]),"%s leaves %s %s, stock %s"%[recipe.name,run[5][good],good,w.stock])
+		for good in run[5]: expect(is_equal_approx(b.inventory_buffers.get(good,0.) if good=="heat" else w.stock.get(good,0),run[5][good]),"%s leaves %s %s, stock %s"%[recipe.name,run[5][good],good,w.stock])
 	# Grade 2 Fasteners never take iron.
 	for id in Definitions.RECIPES:
 		var recipe:Dictionary=Definitions.RECIPES[id]

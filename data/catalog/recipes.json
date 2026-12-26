@@ -1,40 +1,5 @@
 [
-  {
-    "building_type": "kiln",
-    "consumes": [
-      {
-        "good": "clay",
-        "min_grade": 1,
-        "optional": false,
-        "optional_penalty": 0.5,
-        "qty": 2
-      },
-      {
-        "good": "wood",
-        "min_grade": 1,
-        "optional": false,
-        "optional_penalty": 0.5,
-        "qty": 1
-      }
-    ],
-    "duration": 28800,
-    "id": "kiln",
-    "knowledge_domain": "digging",
-    "labour": [
-      {
-        "count": 1,
-        "domain": "digging",
-        "min_skill": 0,
-        "role": "labourer"
-      }
-    ],
-    "labour_profile": {
-      "general": 2
-    },
-    "name": "kiln",
-    "produces": [{"good": "brick", "grade": 1, "qty": 2}, {"good": "wood_ash", "qty": 0.05, "grade": 1}],
-    "remembered": true
-  },
+  {"building_type": "kiln", "consumes": [{"good": "clay", "min_grade": 1, "qty": 12}, {"good": "heat", "min_grade": 1, "qty": 1}], "duration": 3600, "id": "kiln", "knowledge_domain": "digging", "labour": [{"count": 1, "domain": "digging", "min_skill": 0, "role": "labourer"}], "labour_profile": {"general": 2}, "name": "Fire bricks", "produces": [{"good": "brick", "grade": 1, "qty": 12}], "remembered": true},
   {
     "building_type": "workshop",
     "consumes": [
@@ -745,108 +710,7 @@
     ],
     "tooling_min_grade": 0
   },
-  {
-    "building_type": "workshop",
-    "consumes": [
-      {
-        "good": "broken_tools",
-        "min_grade": 1,
-        "optional": false,
-        "optional_penalty": 0.5,
-        "qty": 3
-      }
-    ],
-    "duration": 28800,
-    "id": "repair_tools",
-    "knowledge_domain": "mechanical",
-    "labour": [
-      {
-        "count": 1,
-        "domain": "mechanical",
-        "min_skill": 1,
-        "role": "labourer"
-      }
-    ],
-    "labour_profile": {
-      "general": 1
-    },
-    "name": "Repair Tools G1",
-    "produces": [
-      {
-        "good": "tool",
-        "grade": 1,
-        "qty": 1
-      }
-    ]
-  },
-  {
-    "building_type": "workshop",
-    "consumes": [
-      {
-        "good": "broken_glass",
-        "min_grade": 1,
-        "optional": false,
-        "optional_penalty": 0.5,
-        "qty": 3
-      }
-    ],
-    "duration": 28800,
-    "id": "sort_glass",
-    "knowledge_domain": "glassmaking",
-    "labour": [
-      {
-        "count": 1,
-        "domain": "glassmaking",
-        "min_skill": 0,
-        "role": "labourer"
-      }
-    ],
-    "labour_profile": {
-      "general": 1
-    },
-    "name": "Sort and Crush Glass Cullet",
-    "produces": [
-      {
-        "good": "glass",
-        "grade": 1,
-        "qty": 1
-      }
-    ]
-  },
-  {
-    "building_type": "kiln",
-    "consumes": [
-      {
-        "good": "glass",
-        "min_grade": 1,
-        "optional": false,
-        "optional_penalty": 0.5,
-        "qty": 1
-      }
-    ],
-    "duration": 28800,
-    "id": "melt_glass",
-    "knowledge_domain": "glassmaking",
-    "labour": [
-      {
-        "count": 1,
-        "domain": "glassmaking",
-        "min_skill": 0,
-        "role": "labourer"
-      }
-    ],
-    "labour_profile": {
-      "general": 1
-    },
-    "name": "Melt Cullet and Shape Window Glazing",
-    "produces": [
-      {
-        "good": "window_glazing",
-        "grade": 1,
-        "qty": 1
-      }
-    ]
-  },
+  {"building_type": "workshop", "consumes": [{"good": "broken_tools", "min_grade": 1, "qty": 6}], "duration": 3600, "id": "repair_tools", "knowledge_domain": "mechanical", "labour": [{"count": 1, "domain": "mechanical", "min_skill": 1, "role": "labourer"}], "labour_profile": {"general": 1}, "name": "Repair Tools G1", "produces": [{"good": "tool", "grade": 1, "qty": 3}]},
   {
     "building_type": "kiln",
     "consumes": [
@@ -883,43 +747,6 @@
         "good": "waste_metal",
         "grade": 1,
         "qty": 1
-      }
-    ]
-  },
-  {
-    "building_type": "workshop",
-    "consumes": [
-      {
-        "good": "iron",
-        "qty": 1,
-        "min_grade": 2
-      },
-      {
-        "good": "wood",
-        "qty": 1,
-        "min_grade": 1
-      }
-    ],
-    "duration": 28800,
-    "id": "make_tools",
-    "knowledge_domain": "metallurgy",
-    "labour": [
-      {
-        "count": 1,
-        "domain": "metallurgy",
-        "min_skill": 0,
-        "role": "labourer"
-      }
-    ],
-    "labour_profile": {
-      "general": 1
-    },
-    "name": "Tools G2 from Forgeable Iron",
-    "produces": [
-      {
-        "good": "tool",
-        "qty": 1,
-        "grade": 2
       }
     ]
   },
@@ -1384,81 +1211,7 @@
       }
     ]
   },
-  {
-    "id": "scrap_tools",
-    "name": "Tools G1 from Metal Scrap",
-    "building_type": "workshop",
-    "consumes": [
-      {
-        "good": "scrap",
-        "qty": 2,
-        "min_grade": 1
-      },
-      {
-        "good": "wood",
-        "qty": 1,
-        "min_grade": 1
-      }
-    ],
-    "produces": [
-      {
-        "good": "tool",
-        "qty": 1,
-        "grade": 1
-      }
-    ],
-    "duration": 28800,
-    "knowledge_domain": "mechanical",
-    "labour": [
-      {
-        "role": "labourer",
-        "count": 1,
-        "domain": "mechanical",
-        "min_skill": 0
-      }
-    ],
-    "labour_profile": {
-      "general": 1
-    }
-  },
-  {
-    "id": "steel_tools",
-    "name": "Tools G2 from Steel G1",
-    "building_type": "workshop",
-    "consumes": [
-      {
-        "good": "steel",
-        "qty": 1,
-        "min_grade": 1,
-        "max_grade": 1
-      },
-      {
-        "good": "wood",
-        "qty": 1,
-        "min_grade": 1
-      }
-    ],
-    "produces": [
-      {
-        "good": "tool",
-        "qty": 1,
-        "grade": 2
-      }
-    ],
-    "duration": 28800,
-    "knowledge_domain": "metallurgy",
-    "labour": [
-      {
-        "role": "labourer",
-        "count": 1,
-        "domain": "metallurgy",
-        "min_skill": 0
-      }
-    ],
-    "labour_profile": {
-      "general": 1
-    }
-  },
+  {"id": "scrap_tools", "name": "Tools G1 from Metal Scrap", "building_type": "workshop", "consumes": [{"good": "scrap", "min_grade": 1, "qty": 8}, {"good": "wood", "min_grade": 1, "qty": 2}], "produces": [{"good": "tool", "grade": 1, "qty": 4}], "duration": 7200, "knowledge_domain": "mechanical", "labour": [{"role": "labourer", "count": 1, "domain": "mechanical", "min_skill": 0}], "labour_profile": {"general": 1}},
   {
     "id": "improved_tools_iron",
     "name": "Tools G3 from Refined Iron",
@@ -1966,35 +1719,7 @@
     ],
     "research": "workshop_upgrade"
   },
-  {
-    "id": "tan_leather",
-    "name": "Prepare Leather",
-    "building_type": "workshop",
-    "consumes": [
-      {
-        "good": "hides",
-        "qty": 2,
-        "min_grade": 1
-      }
-    ],
-    "produces": [
-      {
-        "good": "leather",
-        "qty": 1,
-        "grade": 1
-      }
-    ],
-    "duration": 28800,
-    "knowledge_domain": "gathering",
-    "labour": [
-      {
-        "role": "labourer",
-        "count": 1,
-        "domain": "gathering",
-        "min_skill": 0
-      }
-    ]
-  },
+  {"id": "tan_leather", "name": "Prepare Leather", "building_type": "workshop", "consumes": [{"good": "hides", "min_grade": 1, "qty": 8}, {"good": "vinegar", "min_grade": 1, "qty": 2}, {"good": "water", "min_grade": 1, "qty": 4}], "produces": [{"good": "leather", "grade": 1, "qty": 4}, {"good": "wastewater", "grade": 1, "qty": 4}], "duration": 7200, "knowledge_domain": "gathering", "labour": [{"role": "labourer", "count": 1, "domain": "gathering", "min_skill": 0}]},
   {
     "id": "armour_scrap",
     "name": "Armour G1",

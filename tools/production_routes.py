@@ -24,6 +24,7 @@ TOOLS=ladder('machine_tool')
 ASSEMBLY=ladder('assembly')
 CLEAN=ladder('cleanroom')
 PRESS=ladder('press')
+CUT=ladder('cutter')
 FILTER=ladder('liquid_filter')
 SEPARATE=ladder('separator')
 CONTACT=ladder('contactor')
@@ -53,7 +54,7 @@ STATIONS = {
     'Alloy works': (ladder('process_chamber',4,True), FURNACES),
     'Materials works': (ladder('process_chamber',4,True), FURNACES),
     'Glass furnace': (FURNACES,), 'Glass forming': (MOULDS, PRESS),
-    'Glassworks': (CRUSH,), 'Alumina refinery': (LIQUID,),
+    'Cutter': (CUT,), 'Glassworks': (CRUSH,), 'Alumina refinery': (LIQUID,),
     'Precious metals works': (LIQUID, ELECTROLYSERS), 'Specialist refinery': (LIQUID,),
     'Mineral works': (CRUSH, SEPARATE), 'Carbon works': (RETORTS,),
     'Retort and condenser': (RETORTS, CONDENSERS), 'Retort condensate': (CONDENSERS,),

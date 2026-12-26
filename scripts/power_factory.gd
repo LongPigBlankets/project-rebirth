@@ -30,6 +30,7 @@ static func create_from(kind:String,path:String) -> Node3D:
 	if model.find_child("BellowsBeam",true,false)!=null: works=preload("res://scripts/lance_model.gd")
 	elif model.find_child("CompressorBeam",true,false)!=null: works=preload("res://scripts/beam_compressor_model.gd")
 	elif model.find_child("ArcElectrode0",true,false)!=null: works=preload("res://scripts/arc_furnace_model.gd")
+	elif model.find_child("CutLog",true,false)!=null or model.find_child("CutCarriage",true,false)!=null: works=preload("res://scripts/cutter_model.gd")
 	elif model.find_child("MixerRotor",true,false)!=null or model.find_child("MixerPot",true,false)!=null or model.find_child("MixerShaft",true,false)!=null: works=preload("res://scripts/mixer_model.gd")
 	model.set_script(works)
 	var level=preload("res://scripts/coolant.gd").view(kind)

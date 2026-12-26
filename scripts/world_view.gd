@@ -461,7 +461,7 @@ func refresh_buildings() -> void:
 		if b.under_construction and not b.stats.has("yard"):
 			preload("res://scripts/construction_view.gd").build(self,visual,width,depth)
 		else:
-			if b.kind not in ["tent", "apartment_g1", "storage", "workshop", "advanced_workshop", "kiln", "digsite", "pump", "campfire", "boiler"] and b.kind not in Definitions.KITCHENS and b.kind not in Definitions.CRAFT_WORKS and b.kind not in Definitions.IRRIGATED_SITES and b.kind not in Definitions.WATER_PIPES and b.kind not in preload("res://scripts/retort_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/steel_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/power_factory.gd").SUPPORTED and preload("res://scripts/module_routes.gd").factory(b.kind).is_empty() and not Definitions.FORTIFICATION_HEIGHTS.has(b.kind) and not Definitions.ARMOURY_HEIGHTS.has(b.kind) and Definitions.visitor_slots(b.kind)==0 and b.kind not in Definitions.MEDICAL_STATIONS and b.kind not in Definitions.WATCHTOWERS and b.kind not in Definitions.TRAPS and not BridgeLayout.supports(b.kind):
+			if b.kind not in ["tent", "apartment_g1", "storage", "workshop", "advanced_workshop", "kiln", "basic_oven", "digsite", "pump", "campfire", "boiler"] and b.kind not in Definitions.KITCHENS and b.kind not in Definitions.CRAFT_WORKS and b.kind not in Definitions.IRRIGATED_SITES and b.kind not in Definitions.WATER_PIPES and b.kind not in preload("res://scripts/retort_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/steel_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/power_factory.gd").SUPPORTED and preload("res://scripts/module_routes.gd").factory(b.kind).is_empty() and not Definitions.FORTIFICATION_HEIGHTS.has(b.kind) and not Definitions.ARMOURY_HEIGHTS.has(b.kind) and Definitions.visitor_slots(b.kind)==0 and b.kind not in Definitions.MEDICAL_STATIONS and b.kind not in Definitions.WATCHTOWERS and b.kind not in Definitions.TRAPS and not BridgeLayout.supports(b.kind):
 				box(visual, Vector3(width, 0.18, depth), Vector3(0, 0.09, 0), color.darkened(0.25))
 			if Definitions.BUILDING_TYPES[b.kind].get("module",false) or not preload("res://scripts/module_routes.gd").factory(b.kind).is_empty(): IndustrialView.build(self,visual,b)
 			if b.kind=="water_wheel": _set_wheel_river(node,visual,b)
@@ -498,6 +498,8 @@ func refresh_buildings() -> void:
 					visual.add_child(RestorationView.apartment(state.Restoration.broken(b)))
 				"tent":
 					visual.add_child(TentFactory.create())
+				"basic_oven":
+					visual.add_child(preload("res://scripts/oven_factory.gd").create())
 				"kiln":
 					visual.add_child(preload("res://scripts/kiln_factory.gd").create())
 				"furnace":
@@ -543,6 +545,11 @@ func refresh_buildings() -> void:
 		elif not b.under_construction and b.kind=="exhaust_tower":
 			_collider(node,Vector3(footprint.x*2,.6,footprint.y*2),Vector3.UP*.3,"building",b.id)
 			_collider(node,Vector3(2.8,hit_height,2.8),Vector3.UP*hit_height*.5,"building",b.id)
+		elif not b.under_construction and b.kind in Definitions.CUTTERS:
+			# The yard with the line, then the filter in its corner and, from grade 3, the frame or cell over the log.
+			_collider(node,Vector3(footprint.x*2,2.4,footprint.y*2),Vector3.UP*1.2,"building",b.id)
+			_collider(visual,Vector3(3.6,hit_height,2.),Vector3(5,hit_height*.5,-4),"building",b.id)
+			if b.kind!="cutter_g1": _collider(visual,Vector3(2.4,hit_height,4.6),Vector3(-1.4,hit_height*.5,0),"building",b.id)
 		elif not b.under_construction and b.kind=="mixer_g1":
 			# The yard with the pan, and the shed and water tank behind it.
 			_collider(node,Vector3(footprint.x*2,2.4,footprint.y*2),Vector3.UP*1.2,"building",b.id)
@@ -880,7 +887,7 @@ func update_people(playback_delta:float=0.0,speed:float=1.0) -> void:
 				var owner=state.get_building(int(b.stats.process_owner)) if b.stats.has("process_owner") else b
 				var order:Dictionary=Definitions.RECIPES.get(owner.current_recipe,{}) if owner!=null else {}
 				mixer.run(playback_delta,state.usable_building(b) and b.mode=="production" and (b.status.begins_with("Producing") or b.stats.has("process_owner") and b.operation_working),owner==b and not order.is_empty() and Definitions.GOODS[order.produces[0].good].transport_class=="bulk")
-		if b.kind in ["compressor_g1","furnace_g3","furnace_g4"] and building_nodes.has(b.id):
+		if (b.kind in ["compressor_g1","furnace_g3","furnace_g4"] or b.kind in Definitions.CUTTERS) and building_nodes.has(b.id):
 			var machine=building_nodes[b.id].find_child("DetailedPower_"+b.kind,true,false)
 			if machine!=null and machine.has_method("run"): machine.run(playback_delta,state.usable_building(b) and b.mode=="production" and b.status.begins_with("Producing"))
 		if b.kind=="heat_source" and building_nodes.has(b.id):

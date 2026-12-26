@@ -24,7 +24,7 @@ REFIT = 'Refit previous grade'
 RECIPES = {
     # Metal pipe needs no plastic. Ceramic lines the grade for corrosive or hot service.
     ('piping', 3, 'Copper pipe'): (
-        [need('copper', 3)], 'Draw seamless tube from electrolytic copper.'),
+        [need('copper', 4)], 'Draw seamless tube from electrolytic copper.'),
     ('piping', 4, 'Specialist pipe'): (
         [need('high_temperature_alloy', 2), need('ceramics', 2)],
         'Line the alloy tube with porcelain for hot or corrosive service.'),
@@ -109,9 +109,9 @@ BATCHES = {
     'order_frame_2_5131ed599f77': ('Rebuild frame', [line('frame', 6, 1, 1), line('steel', 2), line('fastener', 12, 2)], 4),
     'order_piping_1_8099125b5a7a': ('From ceramics', [line('ceramics', 3)], 2),
     'order_piping_2_74152a7803b1': ('From steel', [line('steel', 4)], 2),
-    'order_piping_2_6a2c9b8f2c2c': ('From copper', [line('copper', 6, 2)], 2),
-    'order_wire_2_e47445a95529': ('From copper', [line('copper', 2, 2)], 24),
-    'order_copper_plates_1_bd2e36c05265': ('Press', [line('copper', 6)], 12),
+    'order_piping_2_6a2c9b8f2c2c': ('From copper', [line('copper', 6, 3)], 2),
+    'order_wire_2_e47445a95529': ('From copper', [line('copper', 2, 3)], 24),
+    'order_copper_plates_1_bd2e36c05265': ('Press', [line('copper', 6, 2)], 12),
     'order_sheet_1_04be13b6122f': ('From iron', [line('iron', 4)], 8),
     'order_sheet_2_fbbcb13324b3': ('From steel', [line('steel', 4)], 12),
     'order_sheet_2_cc033a3113ea': ('Re-roll grade 1', [line('sheet', 8, 1, 1), line('steel', 2)], 8),
@@ -149,9 +149,9 @@ VARIANTS = {
     ('order_piping_1_8099125b5a7a', 'From iron'): ([line('iron', 6)], 3, ''),
     ('order_piping_1_8099125b5a7a', 'From bricks'): ([line('brick', 4)], 1, ''),
     ('order_piping_2_74152a7803b1', 'From grade 2 steel'): ([line('steel', 4, 2)], 4, ''),
-    ('order_piping_2_74152a7803b1', 'Copper sleeve on grade 1 pipe'): ([line('copper', 2, 2), line('piping', 2, 1, 1)], 2, ''),
-    ('order_wire_2_e47445a95529', 'Copper over grade 1 wire'): ([line('wire', 12, 1, 1), line('copper', 2, 2)], 30, ''),
-    ('order_wire_2_e47445a95529', 'Strand and coat grade 1 wire'): ([line('wire', 36, 1, 1), line('copper', 4, 2)], 60, ''),
+    ('order_piping_2_74152a7803b1', 'Copper sleeve on grade 1 pipe'): ([line('copper', 2, 3), line('piping', 2, 1, 1)], 2, ''),
+    ('order_wire_2_e47445a95529', 'Copper over grade 1 wire'): ([line('wire', 12, 1, 1), line('copper', 2, 3)], 30, ''),
+    ('order_wire_2_e47445a95529', 'Strand and coat grade 1 wire'): ([line('wire', 36, 1, 1), line('copper', 4, 3)], 60, ''),
     ('order_sheet_1_04be13b6122f', 'From lead'): ([line('lead', 4)], 8, ''),
     ('order_moving_parts_1_a667cf9006bf', 'From iron and wood'): ([line('iron', 2), line('wood', 2)], 4, ''),
     ('order_moving_parts_1_a667cf9006bf', 'From iron'): ([line('iron', 4)], 8, ''),
@@ -250,6 +250,210 @@ def arc_furnaces(orders):
         hosts = order['hosts']
         if 'furnace_g3' in hosts and 'furnace_g4' not in hosts:
             hosts.insert(hosts.index('furnace_g3')+1, 'furnace_g4')
+
+# Owner, 26 December 2026 (evening): the materials the shops wait for, docs/recipe-rulings.md.
+SHOPS = ['workshop', 'advanced_workshop', 'modern_workshop', 'advanced_workshop_g4']
+CUTTERS = ['cutter_g1', 'cutter_g2', 'cutter_g3', 'cutter_g4']
+FURNACES = ['furnace', 'furnace_g2', 'furnace_g3', 'furnace_g4']
+MOULDS = ['casting_mould', 'casting_mould_g2', 'casting_mould_g3']
+COPPER = {1: ('Recovered', 1), 2: ('Fire-refined', 1.5), 3: ('Electrolytic', 2.3), 4: ('High-conductivity electrolytic', 3.5),
+          5: ('Oxygen-free / silver-bearing', 5)}
+GLASS = {1: 'Bottle glass', 2: 'Flat glass', 3: 'Low-iron / borosilicate glass', 4: 'Alkali-free / fused silica glass'}
+
+
+def shift_copper(orders):
+    """Every copper good moves up one grade, because recovered copper is now grade 1. Runs once."""
+    if any(t['good'] == 'copper' and t['grade'] == 5 for r in orders for t in r['produces']):
+        return
+    metals = {'copper', 'molten_copper', 'hot_cast_copper'}
+    for order in orders:
+        for entry in order['consumes']+order['produces']:
+            if entry['good'] in metals:
+                for key in ('min_grade', 'max_grade', 'grade'):
+                    if key in entry:
+                        entry[key] += 1
+        parts = order['id'].split('_')
+        if order['product_family'] in metals and 'copper' in parts:
+            at = parts.index('copper')+1
+            old, parts[at] = parts[at], str(int(parts[at])+1)
+            order['id'] = '_'.join(parts)
+            order['name'] = order['name'].replace(f'Copper G{old}', f'Copper G{parts[at]}')
+
+
+def out(good, qty, grade=1):
+    return dict(good=good, grade=grade, qty=qty)
+
+
+def materials(orders):
+    known = {r['id']: r for r in orders}
+
+    def change(key, consumes=None, produces=None, label=None, hosts=None, detail=None, station=None):
+        order = known[key]
+        if consumes is not None: order['consumes'] = consumes
+        if isinstance(produces, (int, float)): order['produces'][0]['qty'] = produces
+        elif produces is not None: order['produces'] = produces
+        if label is not None:
+            order['name'] = order['name'].split(' · ')[0]+' · '+label
+            order['production']['label'] = label
+        if hosts is not None: order['hosts'], order['building_type'] = list(hosts), hosts[0]
+        if detail is not None: order['production']['detail'] = detail
+        if station is not None: order['production']['station'] = station
+        return order
+
+    def drop(*keys):
+        orders[:] = [r for r in orders if r['id'] not in keys]
+
+    def add(near, good, name, level, label, hosts, consumes, produces, detail='', station=None, domain=None, group=None, **spec):
+        """A recipe the review never had, listed after `near`."""
+        at = known[near]
+        order = manufacture(good, name, level, label, group or at['production']['group'], domain or at['knowledge_domain'], list(hosts), consumes, detail)
+        order['produces'] = produces if isinstance(produces, list) else [out(good, produces, level)]
+        order['production']['station'] = station or at['production']['station']
+        order['production'].update(spec)
+        drop(order['id'])
+        orders.insert(orders.index(known[near])+1, order)
+        known[order['id']] = order
+        return order
+
+    # Copper. G1 is recovered, G2 comes from ore, from vinegar or from the furnace, G3 from basic electrolysis.
+    ore, remelt, wire = 'order_copper_2_19cd0602ba42', 'order_copper_2_07dd787dcd5a', 'order_copper_2_836a4861447f'
+    if remelt not in known: remelt, wire = 'order_copper_3_07dd787dcd5a', 'order_copper_3_836a4861447f'
+    for key, consumes, produces, label, hosts in [
+            (ore, [line('copper_ore', 12), line('heat', 1, 2)], [out('molten_copper', 6, 2), out('slag', 6)], 'Smelt ore', FURNACES),
+            (remelt, [line('copper', 12, 1, 1), line('heat', 1, 2)], [out('molten_copper', 8, 2), out('scrap', 4)], 'Melt recovered copper', FURNACES),
+            (wire, [line('wire', 24, 2, 2), line('heat', 1, 2)], [out('molten_copper', 2, 2)], 'Melt old copper wire', FURNACES)]:
+        order = change(key, consumes, produces, hosts=hosts)
+        order['name'] = 'Molten Copper G2 · '+label
+        order['production']['label'] = label
+        order['id'] = key.replace('copper_3', 'copper_2')
+        known[order['id']] = order
+    for order in orders:  # Sorting waste metal in a furnace gives melted copper, not cathodes.
+        for entry in order['produces']:
+            if entry['good'] == 'copper' and order['product_family'] == 'iron': entry['grade'] = 2
+    contacts = next(k for k in known if k.endswith('copper_2_59225272d3ab') or k.endswith('copper_1_59225272d3ab'))
+    order = change(contacts, [line('electrical_components', 4, 1, 1)], [out('copper', 2), out('waste_metal', 1)], hosts=SHOPS,
+                   detail='Break up salvaged contacts by hand.', station='Workshop')
+    order['id'], order['name'], order['production']['label'] = 'order_copper_1_59225272d3ab', 'Copper G1 · Recover from old contacts', 'Recover from old contacts'
+    known[order['id']] = order
+    add(order['id'], 'copper', 'Copper', 1, 'Recover from E-Waste', SHOPS, [line('e_waste', 6)],
+        [out('copper', 1), out('scrap', 3), out('salvaged_plastic', 1)], 'Strip cables and boards by hand.')
+    add(order['id'], 'copper', 'Copper', 2, 'Strip with vinegar', SHOPS, [line('copper', 6, 1, 1), line('vinegar', 2)],
+        [out('copper', 4, 2), out('scrap', 2)], 'Vinegar lifts the tarnish and loosens plating and solder. Slower than a furnace, but it needs no heat.')
+    add(order['id'], 'copper', 'Copper', 3, 'Basic electrolysis', ['electrolyser_g1', 'electrolyser_g2', 'electrolyser_g3'],
+        [line('copper', 8, 2, 2), line('acid', 1), line('electricity', .02)], [out('copper', 8, 3), out('toxic_sludge', 1)],
+        'Copper leaves the raw plate and settles clean on the other. It comes out solid, so it needs no casting.', station='Refinery and electrolyser')
+    drop('order_cast_copper_3', 'order_cool_copper_3', 'order_refinery_cast_copper_3')
+    # Lead and zinc.
+    change('order_lead_1_784ae0d88bbb', [line('galena', 12), line('heat', 1)], 6)
+    change('order_zinc_1_048a561d7cd5', [line('zinc_ore', 12), line('heat', 1)], 6)
+    for key in ('copper_ore_1_e8e3ab73d034', 'galena_1_4b4df655cb47', 'zinc_ore_1_187de49a1c89'):
+        change('order_'+key, [line('mixed_ore', 12)], 12)
+    for metal, grade, qty in (('copper', 2, 8), ('lead', 1, 6), ('zinc', 1, 6)):
+        for step in ('cast', 'cool'):
+            order = known[f'order_{step}_{metal}_{grade}']
+            order['consumes'][0]['qty'] = order['produces'][0]['qty'] = qty
+    # Lumber comes from a Cutter. Its waste is Forestry Waste or Woodchips.
+    lumber = 'order_sawn_lumber_1_24b04843bd00'
+    change(lumber, [line('wood', 16)], [out('sawn_lumber', 12), out('forestry_waste', 4)], hosts=CUTTERS, station='Cutter')
+    add(lumber, 'sawn_lumber', 'Sawn Lumber', 1, 'Saw logs and chip the waste', CUTTERS, [line('wood', 16)],
+        [out('sawn_lumber', 12), out('woodchips', 4)])['name'] = 'Sawn Lumber · Saw logs and chip the waste'
+    for key in ('order_woodchips_1_d4bb524b270e', 'order_woodchips_1_963bc84dd464'): change(key, hosts=CUTTERS, station='Cutter')
+    for key, first in (('order_window_frame_1_f06f087eaafd', 1), ('order_roof_tiles_1_544c6d137fad', 1), ('order_roof_tiles_2_976f424d05da', 2),
+                       ('order_window_frame_2_18761b875727', 2), ('order_magnetic_core_1_ae0c203be139', 2), ('order_magnetic_core_2_11e07fd59a0c', 3),
+                       ('order_window_frame_3_7ed59c5db1bc', 3), ('order_magnetic_core_3_45904cbd0941', 3), ('order_magnetic_core_4_c168a04d1b22', 4),
+                       ('order_frame_4_843f7e3d137d', 4)):
+        known[key]['hosts'] = [h for h in known[key]['hosts'] if h not in CUTTERS]+CUTTERS[first-1:]
+    # Leather. The older recipe in recipes.json is the Workshop's own.
+    for label, acid in (('Pickle in vinegar', 'vinegar'), ('Pickle in acid', 'acid')):
+        order = add('order_leather_2_8883c4de883b', 'leather', 'Leather', 1, label, ['leather_g1', 'leather_g2'],
+                    [line('hides', 8), line(acid, 2), line('water', 4)], [out('leather', 4), out('wastewater', 4)], 'The bath leaves dirty water.')
+        if acid == 'vinegar': order['production']['bench'] = False
+        orders.remove(order); orders.insert(orders.index(known['order_leather_2_8883c4de883b']), order)
+    # Wood burns to Low heat in a Basic Oven, which the kiln and the kitchens then draw on.
+    for order in orders:
+        if order['product_family'] == 'heat' and 'kiln' in order['hosts']:
+            order['hosts'] = [h for h in order['hosts'] if h != 'kiln']+(['basic_oven'] if 'Firebox' in order['name'] else [])
+    # Cement, lime and glass.
+    change('order_cement_1_e13a057819b9', [line('lime', 4), line('sand', 2)], 4)
+    change('order_lime_1_167252b4ac01', [line('limestone', 6), line('heat', 1, 2)], [out('lime', 4), out('carbon_dioxide', 2)])
+    sand = 'order_molten_glass_1_ab070c896ea6'
+    change(sand, [line('sand', 12), line('alkali', 2), line('lime', 1), line('heat', 1, 3)], 12, 'From sand')['research'] = 'glass_from_sand'
+    broken = add(sand, 'molten_glass', 'Molten Glass', 1, 'From broken glass', FURNACES+['kiln'], [line('broken_glass', 12), line('heat', 1, 2)], 2,
+                 'Sort, wash and melt what the ruins give.')
+    broken['research'] = 'glass_melting'
+    orders.remove(broken); orders.insert(orders.index(known[sand]), broken)
+    glass = add(sand, 'glass', 'Glass', 1, 'Pour and cool', MOULDS+['kiln'], [line('molten_glass', 2, 1, 1)], 2, station='Glass forming')
+    glass['research'] = 'glass_melting'
+    pane = change('order_window_glazing_1_9195b38a76ab', [line('molten_glass', 2)], 4)
+    if 'kiln' not in pane['hosts']: pane['hosts'].append('kiln')
+    for order in orders:
+        order['name'] = order['name'].replace('Glass Cullet', 'Glass')
+    # Tools G1. Mending broken tools stays the Workshop's own older recipe, and so does its version of Metal Scrap.
+    tool = 'order_tool_2_0c288d0e7686'
+    for label, consumes, qty in reversed([
+            ('From wood and a little iron', [line('wood', 4), line('iron', 2)], 4), ('From wood and iron', [line('wood', 4), line('iron', 4)], 8),
+            ('From iron and fasteners', [line('iron', 6), line('fastener', 12)], 12), ('From metal scrap', [line('scrap', 8), line('wood', 2)], 4)]):
+        order = add(tool, 'tool', 'Tool', 1, label, ['machine_tool_g1', 'machine_tool_g2', 'machine_tool_g3', 'machine_tool_g4'], consumes, qty)
+        if label == 'From metal scrap': order['production']['bench'] = False
+        orders.remove(order); orders.insert(min(i for i, r in enumerate(orders) if r['product_family'] == 'tool'), order)
+    change('order_tool_2_ba21e0ed0ebe', [line('tool', 4, 1, 1), line('steel', 1), line('drill', 1, 1, 3)], 4, detail='Recover usable parts from the previous grade.')
+    drop('order_tool_2_f6240072cf4f')
+    # Shop goods in batches.
+    for key, consumes, qty, *label in [
+            ('order_magnetic_core_2_11e07fd59a0c', [line('steel', 4, 2), line('silicon', 1)], 4),
+            ('order_electrical_components_2_e6c78ce462e2', [line('copper_plates', 4), line('insulator', 4), line('wire', 8, 2), line('fastener', 24, 2)], 8),
+            ('order_drill_2_e1c794f9db6e', [line('steel', 2), line('moving_parts', 1), line('fastener', 2)], 2),
+            ('order_tyre_1_b0ecb0c78fc7', [line('rubber', 4), line('sulfur', 1)], 3),
+            ('order_tyre_1_953b3913db47', [line('rubber', 4), line('sulfur', 1), line('fabric', 2, 2)], 4),
+            ('order_rubber_2_066f33d361e7', [line('olefins', 4), line('aromatics', 4)], 8),
+            ('order_copper_foil_1_6891834a661d', [line('copper_plates', 2)], 8),
+            ('order_roof_tiles_2_976f424d05da', [line('sheet', 4, 2), line('fastener', 4)], 12),
+            ('order_window_frame_1_f06f087eaafd', [line('sawn_lumber', 4)], 4),
+            ('order_window_hardware_1_3838ae5dc526', [line('moving_parts', 1), line('fastener', 4), line('flexible_alloy', 1)], 4),
+            ('order_window_1_5510e96bf2ab', [line('window_glazing', 4), line('window_frame', 4), line('window_hardware', 4), line('fastener', 12)], 4, 'Assemble'),
+            ('order_window_2_b47a163d4dca', [line('window_glazing', 6, 2), line('window_frame', 6, 2), line('window_hardware', 12, 2), line('fastener', 18, 2)], 6, 'Assemble'),
+            ('order_moving_parts_1_91b20375c075', [line('ceramics', 4)], 4),
+            ('order_moving_parts_2_01cca660fef0', [line('scrap', 6), line('solvent', 1, 3), line('electricity', .02)], 4),
+            ('order_insulator_2_a1fc497e4ff4', [line('insulator', 6, 1, 1), line('rubber', 2), line('fastener', 6)], 6),
+            ('order_motor_2_50c7bfdef302', [line('motor', 2, 1, 1), line('wire', 4, 2), line('lubricant', 1)], 2),
+            ('order_vessel_2_8cdcd9d833d5', [line('vessel', 2, 1, 1), line('steel', 2)], 2),
+            ('order_wire_3_bbe6ac1fd09e', [line('wire', 8, 2, 2), line('rubber', 1)], 8, 'Insulate grade 2 wire')]:
+        change(key, consumes, qty, *label)
+    add('order_wire_3_bbe6ac1fd09e', 'wire', 'Wire', 3, 'From grade 4 copper', known['order_wire_3_bbe6ac1fd09e']['hosts'],
+        [line('copper', 8, 4), line('rubber', 2)], 24)
+    # Carbide in Furnace G2, so that Welding Equipment comes at Tech Level 3.
+    carbide = known['order_calcium_carbide_1_acca94a64c6e']
+    if 'furnace_g2' not in carbide['hosts']: carbide['hosts'].insert(0, 'furnace_g2'); carbide['building_type'] = 'furnace_g2'
+    # The grade 1 steel modules have their own older recipes for these steps.
+    for key, site in (('order_molten_steel_1_2dccd52aa5da', 'process_chamber'), ('order_hot_cast_steel_1_c81f80197cf7', 'casting_mould'),
+                      ('order_steel_1_2bb4033f561c', 'cooling')):
+        known[key]['hosts'] = [h for h in known[key]['hosts'] if h != site]
+        known[key]['building_type'] = known[key]['hosts'][0]
+    # A megawatt-hour for one small item is more than a village makes in days.
+    for order in orders:
+        good = order['produces'][0] if order['produces'] else None
+        if good and good['grade'] <= 2 and good['good'] not in ('heat', 'steam', 'compute', 'maintenance'):
+            for entry in order['consumes']:
+                if entry['good'] == 'electricity' and entry['qty'] in (1, 2): entry['qty'] = .01*good['grade']
+
+
+def material_grades(export):
+    copper = {'copper', 'molten_copper', 'hot_cast_copper'}
+    out_rows, done = [], set()
+    for row in export['grades']:
+        if row['good_id'] in copper:
+            if row['good_id'] in done: continue
+            done.add(row['good_id'])
+            for level, (name, value) in COPPER.items():
+                # Basic electrolysis gives solid cathodes, so grade 3 is never molten. (Grade 1 is not either, but every good needs that row.)
+                if row['good_id'] != 'copper' and level == 3: continue
+                out_rows.append(dict(row, level=level, name=name, value_mult=value if row['good_id'] == 'copper' else 1))
+        else:
+            if row['good_id'] == 'glass': row['name'] = GLASS[row['level']]
+            out_rows.append(row)
+    export['grades'] = out_rows
+    for bill in export['rules']['module_bills'].get('concentrate_beneficiation_g1', []):
+        if bill['good'] == 'hydraulic_equipment': bill['min_grade'] = 1
 
 
 # Recipes the review never had. A label makes the ID stable.
@@ -450,6 +654,7 @@ def metal_refining(orders):
 
 
 def revise(export):
+    shift_copper(export['recipes'])
     retort_orders(export)
     pending = dict(RECIPES)
     vehicles = dict(VEHICLES)
@@ -523,6 +728,8 @@ def revise(export):
     owner_batches(orders)
     grade_one_wire(orders)
     concrete(orders)
+    materials(orders)
+    material_grades(export)
     arc_furnaces(orders)
     # Both core grades run the same orders.
     metal_refining(orders)

@@ -27,8 +27,8 @@ func run() -> void:
 	w.research.cheat_unlock_all=true
 	for s in w.settlers: w.assign(s,"Idle",-1)
 	var shop=w.place_building("workshop",Vector2i(54,42),0,true)
-	w.set_recipe(shop,"make_tools")
-	var domain:String=Definitions.cached_recipe("workshop","make_tools").knowledge_domain
+	w.set_recipe(shop,"scrap_tools")
+	var domain:String=Definitions.cached_recipe("workshop","scrap_tools").knowledge_domain
 	w.settlers[3].skills[domain]=3; print("DOMAIN ",domain)
 	expect(w.assign(w.settlers[0],"Work",shop.id),"Fixture worker assigned")
 	publish(); app.view.refresh_buildings()
@@ -65,7 +65,7 @@ func run() -> void:
 	expect(part("Jobs")==null and not app.game_menu.visible,"Escape closes the list, not the game")
 	var other:=""
 	for id in Definitions.BUILDING_TYPES.workshop.allowed_recipes:
-		if id!="make_tools" and app.state.recipe_unlocked(id): other=id; break
+		if id!="scrap_tools" and app.state.recipe_unlocked(id): other=id; break
 	app.plates.choose_job(other); await settle()
 	expect(app.state.get_building(shop.id).current_recipe==other,"Choosing a job sets it")
 

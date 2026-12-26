@@ -43,7 +43,7 @@ func check_order(entry:Dictionary,kind:String) -> void:
 	var power:float=r.consumes[0].qty
 	w.production_state.electricity=power
 	for t in r.consumes:
-		if t.good!="electricity": Inventory.add(w.production_state,t.good,2*t.qty,t.min_grade)
+		if t.good!="electricity": Inventory.add(b.inventory_buffers if t.good=="heat" else w.production_state,t.good,2*t.qty,t.min_grade)
 	for place in catalog:
 		if place.type==field.type: continue
 		b.tile=DataSchema.vector2i_value(place.center)-b.footprint()/2
@@ -94,18 +94,18 @@ func check_intakes() -> void:
 			var error:=w.placement_error(kind,tile,0,-1,true)
 			check(error.is_empty(),"Build intake "+kind+" "+error)
 		var b:=machine(w,kind,sea_order,Vector2i(23,30))
-		w.production_state.heat=1
-		w.production_state.electricity=1
+		b.inventory_buffers.heat=1.
+		w.production_state.electricity=sea_order.consumes[0].qty
 		for tile in [Vector2i(23,30),Vector2i(74,57),hills,coast+Vector2i(0,20)]:
 			b.tile=tile
 			w._production_tick(b)
-			check(not Row.availability(w,b,sea_order).ready and b.batches==0 and w.production_state.heat==1 and w.production_state.electricity==1,"Reject non-sea intake "+kind)
+			check(not Row.availability(w,b,sea_order).ready and b.batches==0 and b.inventory_buffers.heat==1 and w.production_state.electricity==sea_order.consumes[0].qty,"Reject non-sea intake "+kind)
 		b.tile=hills
 		check(Definitions.RECIPES[Fields.default_order(b)].production.get("deposit")=="brine","Mountain brine default")
 		b.tile=coast
 		check(Fields.default_order(b)==sea_order.id and Row.availability(w,b,sea_order).ready,"Coastal default")
 		w._production_tick(b)
-		check(b.batches==1 and Inventory.quantity(w.stock,"brine",1)==1 and w.production_state.heat==0 and w.production_state.electricity==0,"Concentrate seawater "+kind)
+		check(b.batches==1 and Inventory.quantity(w.stock,"brine",1)==1 and b.inventory_buffers.heat==0 and w.production_state.electricity==0,"Concentrate seawater "+kind)
 		if kind=="pump":
 			check(w.set_recipe(b,"pump"),"Select fresh water")
 			for tile in [hills,coast]:
@@ -165,9 +165,10 @@ func shared_reserve() -> void:
 		worker(w,b)
 		b.progress=r.duration-1
 	w.production_state["draw/"+field.id]=int(field.batches)-1
-	w.production_state.electricity=2
+	var draw:float=Definitions.RECIPES[first.current_recipe].consumes[0].qty
+	w.production_state.electricity=2*draw
 	w.advance(Definitions.TICK)
-	check(first.batches+second.batches==1 and Fields.left(w,field)==0 and w.production_state.electricity==1,"Last batch shared "+first.status+" "+second.status)
+	check(first.batches+second.batches==1 and Fields.left(w,field)==0 and is_equal_approx(w.production_state.electricity,draw),"Last batch shared "+first.status+" "+second.status)
 	var file:="user://field_extraction_test.json"
 	check(w.save_to(file)==OK,"Save field depletion")
 	var loaded:=WorldState.load_from(file)

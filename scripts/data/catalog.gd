@@ -94,6 +94,8 @@ static func _lend_recipes(buildings:Dictionary,recipes:Array) -> void:
 			var id:String=lower[host]
 			if id.is_empty() or id in recipe.hosts: continue
 			# The first Mixer is an open pan: no acid, paint or other liquid goods.
+			# The first Cutter saws wood, and no more than a few plain goods.
+			if id=="cutter_g1": continue
 			if id=="mixer_g1" and recipe.production.get("station")!="Concrete mixer": continue
 			var building:Dictionary=buildings[id]
 			# Buildings without production orders of their own stay as they are.
@@ -105,7 +107,7 @@ static func _lend_recipes(buildings:Dictionary,recipes:Array) -> void:
 ## Machines whose work a Workshop can also do by hand. Melting, firing, chemistry, cooking, medicine and
 ## weapons keep their own buildings.
 const BENCH_WORK := ["press","machine_tool","joining","assembly","drawing_extrusion","rolling_mill","additive_works","mixer",
-	"surface_treatment","textiles","leather","insulation","paper","crusher","garage"]
+	"surface_treatment","textiles","leather","insulation","paper","crusher","garage","cutter"]
 ## Owner, 26 December 2026: a Workshop does any recipe at half speed. It makes goods up to its own grade.
 static func _bench_recipes(buildings:Dictionary,recipes:Array) -> void:
 	for i in LINES.workshop.size():
@@ -114,6 +116,7 @@ static func _bench_recipes(buildings:Dictionary,recipes:Array) -> void:
 		for recipe in recipes:
 			if recipe.consumes.is_empty() or recipe.produces.is_empty() or int(recipe.produces[0].grade)>i+1: continue
 			# Orders that run through a second, joined machine stay there.
+			if recipe.production.get("bench",true)==false: continue # The Workshop has an older recipe of its own.
 			if recipe.production.get("field",false) or recipe.production.has("line") or recipe.id in shop.allowed_recipes: continue
 			if not recipe.hosts.any(func(host:String):return host.get_slice("_g",0) in BENCH_WORK): continue
 			shop.half_speed.append(recipe.id)

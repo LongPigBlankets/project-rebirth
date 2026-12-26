@@ -154,6 +154,7 @@ func _init() -> void:
 	var kiln_b:=w.place_building("kiln",Vector2i(10,20),0,true)
 	worker(w,kiln_a,1)
 	worker(w,kiln_b,2)
+	w.stock.clay=24; kiln_a.inventory_buffers.heat=1.; kiln_b.inventory_buffers.heat=1.
 	w.research.record("kiln_seconds",432000-120)
 	w._production_tick(kiln_a)
 	expect(not w.research.unlocked("basic_furnace"),"One remaining kiln-minute is not rounded up")

@@ -52,7 +52,7 @@ func model() -> void:
 	var a:=Factory.create(KIND); var b:=Factory.create(KIND); Pallets.stack(a,[]); expect(batches(a,"near")==0 and batches(b,"near")>60,"Two stores are drawn apart"); a.free(); b.free()
 func takes() -> void:
 	for id in ["steel","sheet","iron","brick","piping","moving_parts","fastener","tool","rebar","copper_plates","medicine","tinned_goods","eggs","concrete_block","sawn_lumber","clothing"]: expect(Definitions.GOODS.has(id) and Pallets.takes(id),"It takes "+id)
-	for id in ["coal","slag","sand","cement","hematite","scrap","water","diesel","oxygen","molten_steel","hot_cast_steel","molten_copper","hot_cast_iron","molten_hematite","wood_ash","motor","truck","frozen_meat","wood","electricity","nothing"]: expect(not Pallets.takes(id),"It refuses "+id)
+	for id in ["coal","slag","sand","cement","hematite","scrap","water","diesel","oxygen","molten_steel","hot_cast_steel","molten_copper","hot_cast_iron","molten_hematite","wood_ash","truck","frozen_meat","wood","electricity","nothing"]: expect(not Pallets.takes(id),"It refuses "+id)
 	for id in Definitions.GOODS: expect(not (Pallets.takes(id) and Loose.loose(id)),"%s belongs in one kind of store"%id)
 	for port in Definitions.BUILDING_TYPES[KIND].ports:
 		expect(port.carries==Definitions.BUILDING_TYPES[KIND].ports[0].carries,"Both ports carry the same")
