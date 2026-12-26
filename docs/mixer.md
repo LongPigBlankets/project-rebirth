@@ -6,7 +6,14 @@
 |---|---|---|
 | ![The wheel pan](plans/mixer-g1.jpg) | ![The tipping pot](plans/mixer-g2.jpg) | ![The mixing tower](plans/mixer-g3.jpg) |
 
-The [true-scale drafts](plans/mixer-drafts.jpg) behind them set the sizes.
+The [first true-scale drafts](plans/mixer-drafts.jpg) are behind these pictures. For grades 2 and 3 the sizes have changed since. Owner, 26 December: "Make the mixer g2 s drum larger and less storage on the footprint. G3 should have larger white drums."
+
+![Grades 2 and 3 before and now](plans/mixer-drafts-2.jpg)
+
+- **Grade 2:** the drum is 6 m across instead of 3.9 m, about 2.8 times the volume. The two heaps and both tanks are gone: goods come straight in by belt and pipe.
+- **Grade 3:** the white silos are 3.8 m across instead of 2.9 m and a little taller, about 1.9 times the volume each. The deck is wider to carry them.
+
+The mockups still set the materials and finish. The new drafts set the shapes.
 
 Owner, 26 December 2026: concrete is made from cement in a mixer, blocks are made from concrete in a shaping module. Grade 1 is for Tech Level 1, grade 2 for 3, grade 3 for 5 to 6. "Mixer should be suitable not just for concrete but at G2 and G3 for acids, petrochem and anything else that needs mixing 2 or more substances."
 
@@ -18,12 +25,12 @@ Owner, 26 December 2026: concrete is made from cement in a mixer, blocks are mad
 | Mixes | Concrete and other wet, loose goods | Loose goods and liquids, acids included | The same, with fumes and strong acids |
 | Machine | Two tractor wheels roll round a brick pan, two ploughs turn the mix back under them | One closed, rubber-lined pot with a stirrer in its lid | One sealed alloy drum under a weighing deck |
 | Driven by | Two people walking the push pole | Motor, about 5 kW | Motor, about 15 kW |
-| Loose goods come in | By barrow over the side | Skip hoist from two bays | Bucket lift to two silos |
-| Liquids come in | Hose from a water tank | Two lined measuring tanks, water and one other | Two alloy tanks, piped up the back legs |
-| Thick mixes leave | A gate at the front, then a trough | The pot tips forward over a hopper and belt | A flap under the drum, then a covered belt |
+| Loose goods come in | By barrow over the side | A belt to a skip hoist | Bucket lift to two silos |
+| Liquids come in | Hose from a water tank | Two pipes and hoses, measured by valves | Two alloy tanks, piped up the back legs |
+| Thick mixes leave | A gate at the front, then a trough | The pot tips 65 degrees and pours from a low mouth into the hopper under it | A flap under the drum, then a covered belt |
 | Liquids leave | Never | A valve under the pot, then a pipe | A second valve, then a pump and pipe |
 | Concrete an hour | 12 | 24 | 48 |
-| Height | 4 m | 9.5 m | 17 m |
+| Height | 4 m | 11 m | 18.4 m |
 
 All three stand on 12 x 10 m. Loose goods come in at the west edge, liquids at the north, and everything leaves at the east. The ports slide to a shared edge like those of the other modules.
 
@@ -36,7 +43,9 @@ All three stand on 12 x 10 m. Loose goods come in at the west edge, liquids at t
 - Grade 1: the push pole passes 0.4 m above the tyres and the pushers walk outside the pan. A plank bridge carries them over the gate.
 - Grade 2: the pot swings on two bearings. The drain comes apart under the valve before it tips; the lid hoses have slack. The skip chute reaches over the lid, so it has to hinge up before the pot tips.
 - Grade 3: the drum stands on its own feet, so the deck carries only the silos and tanks. The fume pipe goes to a washer at the back right corner.
-- Not checked: the swing of the pot and the skip in motion, and how the pipes meet a neighbour in the game.
+- Grade 2: the pot was turned from upright to 66 degrees in 3 degree steps. It clears the hopper, belt, lift and drain; only the chute and the slack hoses are in its way.
+- Grade 2: the mouth moved from high on the wall to its foot. From the high mouth, nearly a metre of mix would have stayed in the pot.
+- Not checked: the skip in motion, and how the pipes meet a neighbour in the game.
 
 ## The chemical Mixer becomes grades 2 and 3
 
@@ -81,10 +90,10 @@ Grade 1 asks for no concrete, so the first mixer never waits for the thing it ma
 
 ## What to put right when building from the mockups
 
-- Grade 2: the liquid pipe and the belt stop short of the slab edge; both must reach it. The skip has a spout under it as well as the chute; it needs only the chute.
-- Grade 3: the picture runs the liquid pump into the covered belt, and the belt into the cabin. They are two separate ways out, as in the draft: the belt from the flap under the drum, the pipe from its own valve.
+- Grade 2: follow the new draft for the drum, the low mouth and the bare plot. In the picture the liquid pipe and the belt stop short of the slab edge, and the skip has a spout it does not need.
+- Grade 3: follow the new draft for the silos and deck. The picture runs the liquid pump into the covered belt, and the belt into the cabin. They are two separate ways out, as in the draft: the belt from the flap under the drum, the pipe from its own valve.
 - Grade 1 is right as drawn.
 
 ## Next
 
-The owner's yes to the three looks, then the models. The drafts are drawn by `mixer_g1_part.py` to `mixer_g3_part.py`, and the briefs are `brief_mixer_g1.md` to `brief_mixer_g3.md`, all in the notes folder `mockups-dec26`.
+The owner's yes to the three looks, then the models. The drafts are drawn by `mixer_g1_part.py`, `mixer_g2b_part.py` and `mixer_g3b_part.py`, and the briefs are `brief_mixer_g1.md` to `brief_mixer_g3.md`, all in the notes folder `mockups-dec26`.
