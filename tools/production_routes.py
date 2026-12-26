@@ -20,11 +20,11 @@ DRAWING=ladder('drawing_extrusion',3,True)
 GAS=ladder('gas_reactor',3)
 SORTERS=ladder('ore_sorter',3)
 BENEFICIATION=ladder('concentrate_beneficiation',3)
-TOOLS=ladder('machine_tool')
+TOOLS=ladder('machine_tool',5)[1:] # Metal, from the lathe of grade 2 on.
 ASSEMBLY=ladder('assembly')
 CLEAN=ladder('cleanroom')
 PRESS=ladder('press')
-CUT=ladder('cutter')
+CUT=ladder('machine_tool',5) # Grade 1 only saws.
 FILTER=ladder('liquid_filter')
 SEPARATE=ladder('separator')
 CONTACT=ladder('contactor')
@@ -54,7 +54,7 @@ STATIONS = {
     'Alloy works': (ladder('process_chamber',4,True), FURNACES),
     'Materials works': (ladder('process_chamber',4,True), FURNACES),
     'Glass furnace': (FURNACES,), 'Glass forming': (MOULDS, PRESS),
-    'Cutter': (CUT,), 'Glassworks': (CRUSH,), 'Alumina refinery': (LIQUID,),
+    'Sawing': (CUT,), 'Glassworks': (CRUSH,), 'Alumina refinery': (LIQUID,),
     'Precious metals works': (LIQUID, ELECTROLYSERS), 'Specialist refinery': (LIQUID,),
     'Mineral works': (CRUSH, SEPARATE), 'Carbon works': (RETORTS,),
     'Retort and condenser': (RETORTS, CONDENSERS), 'Retort condensate': (CONDENSERS,),
@@ -370,7 +370,7 @@ MATCHES = {
     'Water Treatment Facility G1': ('water_g1',),
     'Water Treatment Facility G2': ('water_g2',),
     'Workshop · tools room': ('workshop_room_tools', 'workshop_room_tools_g2'),
-    'Machine Tool G4 · CNC / EDM': ('machine_tool_g4',),
+    'Machine Tool G5 · CNC / EDM': ('machine_tool_g5',),
     'Hydraulic Press G3': ('press_g3',),
     'Isostatic Press G4': ('press_g4',),
     'Rolling Mill G3': ('rolling_mill_g3',),
@@ -447,7 +447,7 @@ def compile_bills(rules, buildings):
             if site!=base: qty=(3*qty+1)//2
             precision=b['tech_level']>=4 and good in ('brick','piping','vessel','motor')
             add(site,dict(good=good,qty=qty,min_grade=2 if precision else 1))
-        if b.get('industry')=='manufacturing' and b.get('grade')==4 and b.get('ladder') and b['ladder'] in ('assembly','machine_tool','press','joining','surface_treatment','additive_works','cleanroom'):
+        if b.get('industry')=='manufacturing' and b.get('grade')==(5 if b.get('ladder')=='machine_tool' else 4) and b.get('ladder') and b['ladder'] in ('assembly','machine_tool','press','joining','surface_treatment','additive_works','cleanroom'):
             add(site,dict(good='industrial_robots',qty=1,min_grade=1))
             add(site,dict(good='computers',qty=2,min_grade=3))
         if not bills.get(site,{}).get('construction_equipment'):

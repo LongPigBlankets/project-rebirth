@@ -130,7 +130,7 @@ All eight G4 lines require one Industrial Robot each. Reserve construction equip
 |---|---|
 | **Press / Forming** | Hand hammer → Drop hammer → Hydraulic press → Isostatic press |
 | **Rolling Mill** | Hand rolls → Two-high → Four-high with tension → Cold mill, controlled atmosphere |
-| **Machine Tool** | Lathe/drill → Milling machine → Precision grinder → CNC/EDM |
+| **Machine Tool** | Saw bench → Lathe/drill → Milling machine → Precision grinder → CNC/EDM |
 | **Drawing & Extrusion Works** | G1-G4. **No capability split** — simply holds both drawing recipes and extrusion recipes. Wire is a drawing recipe; pipe and profile are extrusion recipes. Nothing lets one produce the other |
 | **Additive Works** | G1-G4. Parallel module, *not* a forming upgrade. ~1/10 throughput, high energy per kilo, unfused powder loss. Justified only where geometry is otherwise impossible |
 | **Joining** | Rivet → Forge weld → Arc weld → Vacuum brazing |

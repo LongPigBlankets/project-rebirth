@@ -114,7 +114,8 @@ def deck():
         tint(.62); ibeam(RUST, (x, 4.55, TABLE-.08), (x, 7.05, TABLE+.10), .16, .12); [bar(RUST, (x, y, T), (x, y, TABLE-.10), .10) for y in (4.7, 6.9)]; far() or bar(RUST, (x, 4.75, T+.1), (x, 6.85, TABLE-.15), .06)
         tint(.7); bar(RUST, (x, 7.05, TABLE), (x, 7.05, 1.55), .10)
     for i, y in enumerate((5.05, 5.78, 6.50)): log((.35+.06*i, y, TABLE+.02+.07*(y-4.6)/2.5+.34), (.35+.06*i+LONG-.1*i, y, TABLE+.02+.07*(y-4.6)/2.5+.34), .335-.01*i, 20+i)
-def engine():
+def engine_block():
+    """An old tractor engine on two beams, with its radiator; the pulley at its south end is a part of its own."""
     x, y0, y1 = 5.6, 6.72, 8.05; tint(.68); [bar(RUST, (x+s*.30, 6.15, T+.10), (x+s*.30, 8.60, T+.10), .14, .20) for s in (-1, 1)]; [bar(RUST, (x-.42, y, T+.03), (x+.42, y, T+.03), .16, .06) for y in (6.3, 7.4, 8.5)]
     tint(.82, GREEN); box(PAINT, (x, (y0+y1)/2, .78), (.46, y1-y0, .52)); tint(.70, GREEN); box(PAINT, (x, (y0+y1)/2+.05, 1.14), (.34, y1-y0-.14, .22)); tint(.6); box(IRON, (x, (y0+y1)/2, .46), (.36, y1-y0-.1, .16)); tint(.9, GREEN); box(PAINT, (x, (y0+y1)/2+.05, 1.29), (.24, y1-y0-.24, .09))
     if not far():
@@ -122,6 +123,8 @@ def engine():
     tint(.6); tube(RUST, [(x-.36, y0+.2, 1.12), (x-.36, y1-.15, 1.12)], .055, 10); tube(RUST, [(x-.36, y0+.25, 1.12), (x-.36, y0+.25, 1.9)], .05, 10)   # the exhaust ends under the open front of the roof
     tint(.62); box(BLACK, (x, 8.36, .88), (.62, .10, .80)); tint(.75, GREEN); [box(PAINT, (x+s*.34, 8.36, .88), (.07, .16, .90)) for s in (-1, 1)]; box(PAINT, (x, 8.36, 1.36), (.75, .18, .12)); tint(.5); tube(BLACK, [(x, y1-.02, 1.2), (x, 8.32, 1.2)], .05, 8)
     with placed(Matrix.Translation(V((x, 8.17, .88))) @ AXIS['Y']): tint(.7, RED); [bar(PAINT, (0, 0, 0), (.30*math.cos(t), .30*math.sin(t), .02), .09, .015) for t in (.4+math.tau*i/6 for i in range(6))]
+def engine():
+    engine_block()
     # Wood gas: offcuts smoulder in the first drum, the second cools and cleans the gas.
     for px, h, r, hue in ((2.95, 1.75, .40, '4d4a47'), (4.05, 1.35, .32, BLUE)):
         with here(px, 8.75, T): tint(.7); rev(BRICKS, [(0, r+.12), (.16, r+.12), (.16, 0)], 24); shell([(.16, r), (.16+h*.5, r)], hue, 26, .9, stain=.5); shell([(.16+h*.5, r), (.16+h, r)], hue, 26, .95, stain=.4); tint(.62); [hoop(.16+h*q, r, .05, .025, RUST, 26) for q in (.02, .5, .98)]; rev(RUST, [(.16+h, r+.02), (.20+h, r+.02), (.27+h, r*.35), (.27+h, 0)], 26)
@@ -159,6 +162,69 @@ def yard():
     e = random.Random(9)
     for i in range(26 if near() else 10 if not far() else 0): tint(e.uniform(.65, 1.), BARK if i % 3 else SAPWOOD); a = e.uniform(-.12, .12); box(CON, (14.1+e.uniform(-.3, .3), 2.4+e.uniform(-.35, .35), T+.04+.045*(i//4)), (e.uniform(1.6, 2.6), .14, .05), a)
     for x, y, hue in ((1.0, 9.35, RED), (.42, 8.95, GREEN)): barrel(x, y, hue, T)
+# ------------------------------------------------------------------ grade 2: a lathe and a drill on one line shaft
+SHOP_Y, OVER, HIGH = 1.30, 2.15, 3.05       # the lathe's middle, and where the line shaft runs
+LATHE_X, DRILL_X, DRIVE_X = 5.72, 10.6, 12.85   # the pulleys on the shaft
+def across(x, w, r, hue=RED):
+    """A plain pulley that turns about X."""
+    with placed(AXIS['X']): tint(.72, hue); rev(PAINT, [(x-w/2, 0), (x-w/2, r-.03), (x-w/2+.01, r), (x+w/2-.01, r), (x+w/2, r-.03), (x+w/2, 0)], 28)
+def loop(x, a, b, r0, r1, w=.12):
+    """A flat belt round two shafts along X; a and b are (y, z)."""
+    a, b = V((x, *a)), V((x, *b)); d = (b-a).normalized(); n = V((0, -d.z, d.y)); tint(.55); [bar(HIDE, a+n*q*(r0+.01), b+n*q*(r1+.01), w, .014) for q in (-1, 1)]; k = 10 if near() else 5
+    for c, r, q in ((a, r0+.01, -1), (b, r1+.01, 1)): p = [c+(n*math.cos(t)+d*q*math.sin(t))*r for t in (math.pi*i/k for i in range(k+1))]; [bar(HIDE, u, v, w, .014) for u, v in zip(p, p[1:])]
+def line_shaft():
+    """Drawn round its own middle line, x as in the plot."""
+    with placed(AXIS['X']): tint(.65); rev(IRON, [(4.55, 0), (4.55, .045), (13.10, .045), (13.10, 0)], 12)
+    for x, r in ((LATHE_X, .26), (DRILL_X, .22), (DRIVE_X, .44)):
+        with placed(AXIS['X']): pulley(x, r, .18)
+def chuck():
+    """The spindle with its stepped pulley, the chuck and the shaft that is being turned."""
+    with placed(AXIS['X']):
+        tint(.72, RED); rev(PAINT, [(5.42, .05), (5.42, .17), (5.58, .17), (5.58, .21), (5.86, .21), (5.86, .14), (6.00, .14), (6.00, .05)], 28); tint(.6); rev(IRON, [(6.20, 0), (6.20, .20), (6.36, .20), (6.36, .06)], 28)
+        tint(.95, 'c9cdce'); rev(ZINC, [(6.36, .085), (6.95, .085), (6.95, .115), (7.35, .115), (7.35, .075), (8.42, .075), (8.42, 0)], 20)
+    for i in range(3 if not far() else 0): t = math.tau*i/3; tint(.5); box(IRON, (6.38, .12*math.cos(t), .12*math.sin(t)), (.10, .06, .06), 0)
+def saddle():
+    tint(.72, GREEN); box(PAINT, (0, SHOP_Y, .965), (.52, .74, .09)); box(PAINT, (0, SHOP_Y-.40, .80), (.46, .08, .34)); tint(.6); box(IRON, (0, SHOP_Y-.22, 1.07), (.22, .26, .12)); tint(.8); box(ZINC, (0, SHOP_Y-.17, 1.19), (.05, .15, .05)); far() or tube(IRON, [(.0, SHOP_Y-.44, .80), (.0, SHOP_Y-.52, .80)], .10, 14)
+def drill_bit():
+    """Drawn from the middle of the chuck."""
+    tint(.6); rev(IRON, [(.0, .03), (.0, .07), (.16, .07), (.16, .045), (.62, .045), (.62, 0)], 16); tint(.95, 'c9cdce'); rev(ZINC, [(-.26, 0), (-.23, .022), (0., .022)], 10)
+def drive():
+    """The second engine's pulley."""
+    across(0., .20, .30); tint(.6)
+    with placed(AXIS['X']): rev(IRON, [(.10, .06), (.44, .06), (.44, 0)], 12)
+def metal_shop():
+    # The line shaft hangs from three posts.
+    for x in (4.85, 8.55, 12.25): tint(.8); bar(WOOD, (x, OVER, T), (x, OVER, HIGH+.30), .17); tint(.7); box(CON, (x, OVER, T+.04), (.36, .36, .09)); tint(.55); box(IRON, (x+.13, OVER, HIGH), (.10, .24, .20)); far() or [bar(WOOD, (x, OVER+.0, 2.2), (x+q*.55, OVER, HIGH+.24), .09) for q in ((1,) if x < 5 else (-1,) if x > 12 else ())]
+    tint(.78); bar(WOOD, (4.55, OVER, HIGH+.36), (12.55, OVER, HIGH+.36), .14, .13)
+    # The lathe.
+    y = SHOP_Y; tint(.72, GREEN); [box(PAINT, (x, y, .44), (.55, .52, .62)) for x in (5.65, 8.75)]; box(PAINT, (7.2, y, .83), (4.1, .46, .18)); tint(.9); [box(ZINC, (7.2, y+q*.15, .925), (4.0, .07, .03)) for q in (-1, 1)]; tint(.6); box(RUST, (7.2, y, .50), (2.4, .66, .03)); tint(1., 'b9bcbd'); far() or box(CON, (7.0, y-.02, .53), (1.1, .34, .05))
+    for x in (5.32, 6.10): tint(.72, GREEN); box(PAINT, (x, y, 1.12), (.16, .44, .40)); tint(.6); box(IRON, (x, y, 1.33), (.18, .22, .06))
+    tint(.72, GREEN); box(PAINT, (8.72, y, 1.08), (.40, .34, .30)); tint(.7); tube(ZINC, [(8.40, y, 1.21), (8.95, y, 1.21)], .05, 12); far() or tube(IRON, [(9.0, y, 1.21), (9.05, y, 1.21)], .13, 16)
+    tint(.8); far() or tube(ZINC, [(5.9, y-.30, .80), (9.05, y-.30, .80)], .022, 8); loop(LATHE_X, (OVER, HIGH), (y, 1.21), .26, .21)
+    # The drill: its pulley sits on the column, bevel wheels in the head turn the spindle.
+    x, y = DRILL_X, 1.60; tint(.7, BLUE); box(PAINT, (x, 1.36, T+.08), (.70, 1.0, .16)); tube(PAINT, [(x, y, T+.1), (x, y, 2.40)], .10, 16); box(PAINT, (x, 1.42, 2.02), (.26, .56, .34)); box(PAINT, (x, 1.42, 1.62), (.22, .52, .12)); tint(.66); tube(IRON, [(x, y, 1.0), (x, 1.2, 1.0)], .07, 10)
+    with here(x, 1.2): tint(.75); rev(IRON, [(.98, 0), (.98, .28), (1.05, .28), (1.05, 0)], 24); tint(.9, 'c9cdce'); box(ZINC, (0, 0, 1.10), (.30, .22, .10))
+    with placed(Matrix.Translation(V((0, y, 2.52)))): across(x, .14, .17); tint(.6); tube(IRON, [(x-.2, 0, 0), (x+.2, 0, 0)], .035, 8)
+    tint(.6); [box(IRON, (x+q*.17, y, 2.46), (.05, .16, .22)) for q in (-1, 1)]; loop(x, (OVER, HIGH), (y, 2.52), .22, .17, .10); far() or [bar(RUST, (x+.13, 1.36, 1.75), (x+.13+.34*math.cos(t), 1.36, 1.75+.34*math.sin(t)), .025) for t in (.4, 2.5, 4.6)]
+    # The engine that drives the shaft, and the drum that makes its gas.
+    with placed(Matrix.Translation(V((DRIVE_X, SHOP_Y, 0))) @ Matrix.Rotation(-math.pi/2, 4, 'Z') @ Matrix.Translation(V((-5.6, -6.30, 0)))): engine_block()
+    loop(DRIVE_X, (OVER, HIGH), (SHOP_Y, .98), .44, .30, .14); h, r = 1.55, .36
+    with here(15.35, 2.62, T): tint(.7); rev(BRICKS, [(0, r+.12), (.16, r+.12), (.16, 0)], 24); shell([(.16, r), (.16+h, r)], '4d4a47', 26, .9, stain=.5); tint(.62); [hoop(.16+h*q, r, .05, .025, RUST, 26) for q in (.02, .5, .98)]; rev(RUST, [(.16+h, r+.02), (.20+h, r+.02), (.27+h, r*.35), (.27+h, 0)], 26)
+    tint(.66); tube(ZINC, [(15.0, 2.62, 1.40), (13.90, 2.62, 1.40), (13.90, 1.50, 1.40), (13.90, 1.50, 1.18)], .05, 10, .12)
+    # Bars that wait, and a bench with what is done.
+    tint(.6); [box(WOOD, (q, .42, T+.05), (.12, .56, .10)) for q in (5.5, 8.1)]; [tint(.75+.04*(i % 3), '9aa0a2') or tube(ZINC, [(5.1, .22+.10*(i % 5), T+.15+.09*(i//5)), (8.5, .22+.10*(i % 5), T+.15+.09*(i//5))], .045, 8) for i in range(9 if not far() else 3)]
+    planks(9.2, 10.1, .35, 1.75, .86, 'y', .22, .06, WOOD, 6); tint(.68); [bar(WOOD, (q, u, T), (q, u, .84), .09) for q in (9.28, 10.02) for u in (.45, 1.65)]
+    for i, (u, r) in enumerate(((.60, .16), (.98, .13), (1.35, .18))):
+        with here(9.62, u, .89): tint(.85, 'a9aeb0'); rev(ZINC, [(0, 0), (0, r), (.07, r), (.07, .05), (.11, .05), (.11, 0)], 20); near() and [box(ZINC, ((r+.012)*math.cos(t), (r+.012)*math.sin(t), .035), (.035, .035, .07), t) for t in (math.tau*k/16 for k in range(16))]
+def yard2():
+    for i, (y, z) in enumerate(((.62, 0), (1.30, 0), (1.98, 0), (.96, 1), (1.64, 1), (1.30, 2))): log((.35+.05*i, y, T+.34+z*.58), (4.05+.05*i, y, T+.34+z*.58), .335, 40+i)
+    tint(.6); [bar(WOOD, (x, .22+q, T), (x, .30+q*.9, .95), .10) for x in (.9, 3.4) for q in (0, 2.2)]
+    pile(9.2, 12.1, 6.25, 7.35, 9, 2); pile(12.7, 15.7, 6.25, 7.35, 6, 3)
+    for x, y, hue in ((1.0, 9.35, RED), (.42, 8.95, GREEN)): barrel(x, y, hue, T)
+def fixed2():
+    spots = [near_to((SAW-8, FACE-5), 2.6), near_to((5.6-8, 7.4-5), 1.9), near_to((13.3-8, 4.), 2.), near_to((7.2-8, 1.2-5), 2.4), near_to((13.9-8, 1.3-5), 1.9)]
+    slab(T, lambda x, y: .55*max(f(x, y) for f in spots), 6)
+    with placed(PLOT_AT): track(); saw_frame(); deck(); engine(); dust(); belts(); yard2(); metal_shop()
 def fixed():
     spots = [near_to((SAW-8, FACE-5), 2.6), near_to((5.6-8, 7.4-5), 1.9), near_to((13.3-8, 4.), 2.), near_to((2.9-8, 3.7), 1.5)]
     slab(T, lambda x, y: .55*max(f(x, y) for f in spots), 6)
@@ -166,8 +232,9 @@ def fixed():
 
 
 PARTS = [('Steel', None, Matrix.Identity(4), fixed), ('CutBlade', None, at(SAW, FACE, SHAFT), turning), ('CutEngine', None, at(5.6, 6.30, .98), engine_wheel), ('CutCarriage', None, at(START, 0.), carriage), ('CutBoard', None, at(START, FACE+.035, MID), slice_)]
-MARKS = {'Port_logs_in': (-8, 0, .8), 'Port_product_out': (8, 0, .8), 'Port_waste_out': (8, 4, .8)}
+PARTS2 = [('Steel', None, Matrix.Identity(4), fixed2)]+PARTS[1:]+[('CutShaft', None, at(0., OVER, HIGH), line_shaft), ('CutChuck', None, at(0., SHOP_Y, 1.21), chuck), ('CutSaddle', None, at(6.75, 0.), saddle), ('CutDrill', None, at(DRILL_X, 1.2, 1.50), drill_bit), ('CutDrive', None, at(DRIVE_X, SHOP_Y, .98), drive)]
+MARKS = {'Port_stock_in': (-8, 0, .8), 'Port_product_out': (8, 0, .8), 'Port_waste_out': (8, 4, .8)}
 
 if __name__ == '__main__':
-    p = argparse.ArgumentParser(); p.add_argument('--output', required=True); q = p.parse_args(sys.argv[sys.argv.index('--')+1:]); pictures = g.ROOT/'assets/materials/salvage'
-    materials(pictures); export(PARTS, MARKS, (Path(q.output)/'cutter_g1.glb').resolve(), pictures, HALF, 5.9)
+    p = argparse.ArgumentParser(); p.add_argument('--output', required=True); p.add_argument('--grade', type=int, default=1); q = p.parse_args(sys.argv[sys.argv.index('--')+1:]); pictures = g.ROOT/'assets/materials/salvage'
+    materials(pictures); export({1: PARTS, 2: PARTS2}[q.grade], MARKS, (Path(q.output)/f'machine_tool_g{q.grade}.glb').resolve(), pictures, HALF, 5.9)

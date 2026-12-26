@@ -28,7 +28,7 @@ class PrefixTests(unittest.TestCase):
     def test_contiguous_prefix_retains_future_rung_in_deferred_evidence(self):
         scope = asset_ladder.prefix_scope(self.project, 'machine_tool_g3', self.routes)
         self.assertEqual(scope['included'], self.routes)
-        self.assertEqual(scope['deferred'], ['machine_tool_g4'])
+        self.assertEqual(scope['deferred'], ['machine_tool_g4', 'machine_tool_g5'])
 
     def test_missing_predecessor_endpoint_foreign_or_future_route_rejected(self):
         for routes in [self.routes[1:], self.routes[:2], self.routes+['machine_tool_g4'], self.routes+['gas_storage_g1']]:

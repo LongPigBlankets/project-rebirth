@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cc8sopqwvraa6"
-path="res://.godot/imported/cutter_g1.glb-79e1685ab87f09168cf5c9b60948bd2d.scn"
+uid="uid://dw48nr7nip0mr"
+path="res://.godot/imported/machine_tool_g5.glb-298bc95f6b8e7325852fe9478d7bc467.scn"
 
 [deps]
 
-source_file="res://assets/buildings/cutter/cutter_g1.glb"
-dest_files=["res://.godot/imported/cutter_g1.glb-79e1685ab87f09168cf5c9b60948bd2d.scn"]
+source_file="res://assets/buildings/cutter/machine_tool_g5.glb"
+dest_files=["res://.godot/imported/machine_tool_g5.glb-298bc95f6b8e7325852fe9478d7bc467.scn"]
 
 [params]
 

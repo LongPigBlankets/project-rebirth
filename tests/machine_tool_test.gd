@@ -1,6 +1,6 @@
 extends SceneTree
-## The four Cutters as installed: they fill their plots, their ports are where goods leave, nothing moves off the plot, and they saw
-## 12, 24, 36 and 48 Sawn Lumber an hour. The first one makes plain wooden goods only.
+## The five Machine Tools as installed: they fill their plots, their ports are where goods leave, nothing moves off the plot, and they saw
+## 12, 18, 24, 36 and 48 Sawn Lumber an hour. The first one makes plain wooden goods only; the others also cut metal.
 const Factory:=preload("res://scripts/power_factory.gd")
 const Routes:=preload("res://scripts/module_routes.gd")
 const Contract:=preload("res://scripts/asset_contract.gd")
@@ -25,7 +25,7 @@ func visible_in(node:Node,root_node:Node) -> bool:
 		node=node.get_parent()
 	return true
 func models() -> void:
-	for kind in Definitions.CUTTERS:
+	for kind in Definitions.MACHINE_TOOLS:
 		var row:=Routes.row(kind); var model:=Factory.create(kind); expect(model!=null and model.has_method("run"),kind+" moves")
 		if model==null: continue
 		for level in ["_near","_medium","_far"]:
@@ -43,18 +43,24 @@ func models() -> void:
 		var stopped:float=model.clock; model.run(1.,false)
 		expect(stopped<held+2.5 and model.clock==stopped and model.speed==0.,kind+" comes to rest")
 func pace() -> void:
-	for i in 4:
-		var kind:String=Definitions.CUTTERS[i]; var types:Dictionary=Definitions.BUILDING_TYPES[kind]; var w:=WorldState.new(false); w.research.cheat_unlock_all=true
+	for i in 5:
+		var kind:String=Definitions.MACHINE_TOOLS[i]; var types:Dictionary=Definitions.BUILDING_TYPES[kind]; var w:=WorldState.new(false); w.research.cheat_unlock_all=true
 		var b:=BuildingData.new(); b.kind=kind; b.id=1; w.buildings.append(b)
 		expect(SAW in types.allowed_recipes and w.set_recipe(b,SAW),kind+" saws logs")
 		var recipe:Dictionary=Definitions.RECIPES[SAW]; var hourly:float=Lines.rate(w,b,recipe.production)*3600./recipe.duration*recipe.produces[0].qty
-		expect(hourly==12.*(i+1),"%s saws %s an hour"%[kind,hourly]); expect(types.tech_level==[1,3,4,5][i],kind+" Tech Level")
-	for id in Definitions.BUILDING_TYPES.cutter_g1.allowed_recipes:
+		expect(is_equal_approx(hourly,[12.,18.,24.,36.,48.][i]),"%s saws %s an hour"%[kind,hourly]); expect(types.tech_level==i+1 and types.grade==i+1,kind+" Tech Level")
+	for id in Definitions.BUILDING_TYPES.machine_tool_g1.allowed_recipes:
 		var recipe:Dictionary=Definitions.RECIPES[id]
-		expect(recipe.produces[0].grade==1 and recipe.consumes.all(func(c): return c.good in ["wood","sawn_lumber","forestry_waste"]),"The first Cutter takes wood only: "+id)
+		expect(recipe.produces[0].grade==1 and recipe.consumes.all(func(c): return c.good in ["wood","sawn_lumber","forestry_waste"]),"The first Machine Tool takes wood only: "+id)
+	const TURN:="order_moving_parts_1_c2be39f89f2f"
+	for kind in Definitions.MACHINE_TOOLS:
+		var allowed:Array=Definitions.BUILDING_TYPES[kind].allowed_recipes; expect((TURN in allowed)==(kind!="machine_tool_g1"),kind+" turns metal only from grade 2")
+		var at:int=Definitions.MACHINE_TOOLS.find(kind); if at>0: expect(Definitions.BUILDING_TYPES[Definitions.MACHINE_TOOLS[at-1]].allowed_recipes.filter(func(id): return id not in Definitions.BUILDING_TYPES[Definitions.MACHINE_TOOLS[at-1]].get("half_speed",[])).all(func(id): return id in allowed),kind+" does all its predecessor does")
+	expect(not Definitions.BUILDING_TYPES.keys().any(func(k): return k.begins_with("cutter")),"No separate Cutter is left")
+	expect(SAW not in Definitions.BUILDING_TYPES.machining_fabrication.allowed_recipes,"Machining and Fabrication saws no logs")
 	for kind in Definitions.BUILDING_TYPES:
 		if kind.begins_with("paper_"): expect(SAW not in Definitions.BUILDING_TYPES[kind].allowed_recipes,kind+" no longer saws logs")
 	expect(SAW in Definitions.BUILDING_TYPES.workshop.allowed_recipes and SAW in Definitions.BUILDING_TYPES.workshop.half_speed,"A Workshop saws at half speed")
 func _init() -> void:
 	models(); pace()
-	print("CUTTER_TEST: %d checks, %d failures"%[checks,failures]); quit(1 if failures else 0)
+	print("MACHINE_TOOL_TEST: %d checks, %d failures"%[checks,failures]); quit(1 if failures else 0)

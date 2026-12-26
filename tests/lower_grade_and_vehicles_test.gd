@@ -64,8 +64,8 @@ func hosts() -> void:
 			check(Definitions.cached_recipe(kind,id).id==id,"Borrowed order resolves · "+r.name)
 	check(lent>300,"The rule reaches the whole catalogue · %d"%lent)
 	var tool6:String=order("tool",6,"Workshop / machine tool").id
-	check(tool6 in Definitions.BUILDING_TYPES.machine_tool_g3.half_speed,"G3 machine tools make G6 tools")
-	check(tool6 not in Definitions.BUILDING_TYPES.machine_tool_g2.allowed_recipes,"The rule reaches one grade down, no further")
+	check(tool6 in Definitions.BUILDING_TYPES.machine_tool_g4.half_speed,"G4 machine tools make G6 tools")
+	check(tool6 not in Definitions.BUILDING_TYPES.machine_tool_g3.allowed_recipes,"The rule reaches one grade down, no further")
 	check(tool6 in Definitions.BUILDING_TYPES.modern_workshop.half_speed,"Workshops follow their own line")
 	for good in ["concrete","concrete_block","fastener","frame","piping","vessel","moving_parts"]:
 		check(Definitions.BUILDING_TYPES.workshop.half_speed.any(func(id):return orders[id].produces[0].good==good),"The first Workshop makes %s slowly"%good)
@@ -84,15 +84,15 @@ func minutes(w:WorldState,b) -> int:
 
 func pace() -> void:
 	var w:=world()
-	var own:=w.place_building("machine_tool_g3",Vector2i(20,30),0,true)
-	var lower:=w.place_building("machine_tool_g2",Vector2i(34,30),0,true)
+	var own:=w.place_building("machine_tool_g4",Vector2i(20,30),0,true)
+	var lower:=w.place_building("machine_tool_g3",Vector2i(34,30),0,true)
 	check(own!=null and lower!=null,"Place both machine tools")
 	if own==null or lower==null: return
 	var r:Dictionary={}
-	for id in Definitions.BUILDING_TYPES.machine_tool_g2.half_speed:
+	for id in Definitions.BUILDING_TYPES.machine_tool_g3.half_speed:
 		var o:Dictionary=Definitions.RECIPES[id]
-		if id in Definitions.BUILDING_TYPES.machine_tool_g3.allowed_recipes and not o.production.has("finite"): r=o; break
-	check(Orders.pace("machine_tool_g3",r.id)==1.0 and Orders.pace("machine_tool_g2",r.id)==0.5,"Half pace one grade down")
+		if id in Definitions.BUILDING_TYPES.machine_tool_g4.allowed_recipes and not o.production.has("finite"): r=o; break
+	check(Orders.pace("machine_tool_g4",r.id)==1.0 and Orders.pace("machine_tool_g3",r.id)==0.5,"Half pace one grade down")
 	for t in r.consumes:
 		Inventory.add(w.production_state if t.good in Orders.FLOWS else w.stock,t.good,2*t.qty,int(t.min_grade))
 	var made:=Inventory.key(r.produces[0].good,int(r.produces[0].grade))

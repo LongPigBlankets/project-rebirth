@@ -105,8 +105,8 @@ static func rate(world,b,spec:Dictionary) -> float:
 		return 2.0 if Definitions.BUILDING_TYPES[b.kind].grade==2 else 1.0
 	# Concrete an hour: 12, 24 and 48 in the three Mixers.
 	if b.kind in Definitions.MIXERS and spec.get("station")=="Concrete mixer": return pow(2.,Definitions.MIXERS.find(b.kind))
-	# Lumber an hour: 12, 24, 36 and 48 in the four Cutters.
-	if b.kind in Definitions.CUTTERS and spec.get("station")=="Cutter": return 1.+Definitions.CUTTERS.find(b.kind)
+	# Lumber an hour: 12, 18, 24, 36 and 48 in the five Machine Tools.
+	if b.kind in Definitions.MACHINE_TOOLS and spec.get("station")=="Sawing": return [1.,1.5,2.,3.,4.][Definitions.MACHINE_TOOLS.find(b.kind)]
 	var speed:=maxf(1.,Definitions.process_pace(b.kind))
 	if not spec.has("line"): return speed
 	# Only the five scalable equipment families throttle the process.

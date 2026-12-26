@@ -1,12 +1,13 @@
-"""The Cutters of grades 2 to 4, each on 16 x 10 m like grade 1 (round_saw_builder.py). First drafts, 26 December 2026.
+"""The Machine Tools of grades 3 to 5, each on 16 x 10 m like grades 1 and 2 (round_saw_builder.py). First drafts, 26 December 2026.
 
-blender -b art_source/furnace/furnace_g2.blend --python-exit-code 1 --python tools/blender/cutter_builder.py -- --grade 2 --output assets/buildings/cutter
+blender -b art_source/furnace/furnace_g2.blend --python-exit-code 1 --python tools/blender/cutter_builder.py -- --grade 3 --output assets/buildings/cutter
 
 All three pass logs straight through the middle, from the west edge to the east edge (0.8 m), and suck their waste into a filter whose belt ends at the
-east edge (0.8 m), four metres further north. In front of the line stands a second machine for sheet and plate.
-Grade 2 (Tech Level 3): a band runs between two wheels, one on each side of the log, and takes the top board; a guillotine cuts sheet.
-Grade 3 (Tech Level 4): blades in a frame go up and down and open the whole log at once; a plasma torch cuts plate on a water table.
-Grade 4 (Tech Level 5): a ring scans each log, saws and laser heads work in a glazed cell, and an arm stacks what comes out; a laser cuts plate under glass.
+east edge (0.8 m), four metres further north. In front of the line stands a second machine for sheet and plate, and
+behind it one that cuts metal parts: a milling machine, a surface grinder and a computer-controlled machining centre.
+Grade 3 (Tech Level 3): a band runs between two wheels, one on each side of the log, and takes the top board; a guillotine cuts sheet.
+Grade 4 (Tech Level 4): blades in a frame go up and down and open the whole log at once; a plasma torch cuts plate on a water table.
+Grade 5 (Tech Level 5): a ring scans each log, saws and laser heads work in a glazed cell, and an arm stacks what comes out; a laser cuts plate under glass.
 Blender's axes: X east, Y north, Z up, metres. Lengths count from the plot's south-west corner.
 """
 import argparse, math, random, sys
@@ -61,13 +62,13 @@ def rev_y(p, r):
 
 class Cutter:
     top = 7.9
-    def marks(s): return {'Port_logs_in': (-8, 0, .8), 'Port_product_out': (8, 0, .8), 'Port_waste_out': (8, 4, .8)}
+    def marks(s): return {'Port_stock_in': (-8, 0, .8), 'Port_product_out': (8, 0, .8), 'Port_waste_out': (8, 4, .8)}
     def fixed(s):
         slab(T, lambda x, y: .30*max(near_to((-1.6, 0), 3.)(x, y), near_to((5, 4), 2.2)(x, y)), 11)
         with placed(PLOT_AT): s.machine()
 
 
-# ================================================================== grade 2
+# ================================================================== grade 3
 class G2(Cutter):
     """The band's lower run cuts at z 1.30, so a log on the bed loses its top board."""
     HEAD, CUT, R, WIDE = 6.4, 1.30, .80, 1.78
@@ -100,20 +101,38 @@ class G2(Cutter):
         # Sawdust and trimmings.
         to = waste(); tint(.95, '5b6b72'); box(COAT, (X+.34, LINE+1.02, s.CUT+.16), (.46, .34, .46)); duct([(X+.40, LINE+1.02, s.CUT+.36), (X+.40, LINE+1.02, to[2]), (X+.40, 8.6, to[2]), (to[0]+.02, 8.6, to[2])], .16); filter_fan(11.4, 5.5)
         tint(.85, DARK); bar(COAT, (9.4, 8.6, T), (9.4, 8.6, to[2]-.16), .13); bar(COAT, (9.4, 8.32, to[2]-.18), (9.4, 8.88, to[2]-.18), .10)
-        cabin(.5, 3.2, .35, 2.15, 2.9); s.guillotine(); stack(4.0, 7.7, .45, 1.45, 9); stack(4.0, 7.7, 1.62, 2.4, 6); cabinet(8.45, 1.2)
+        cabin(.5, 3.2, .35, 2.15, 2.9); s.mill(); s.guillotine(); stack(4.0, 7.7, .45, 1.45, 9); stack(4.0, 7.7, 1.62, 2.4, 6); cabinet(8.45, 1.2)
     def guillotine(s):
         x0, x1, y = 9.4, 12.6, 1.55
         for x in (x0, x1): tint(.95, SEA); g.hexa(COAT, [(x+u*.10, yy, z) for z, a, b in ((T, -.75, .85), (2.05, -.30, .45)) for u, yy in ((-1, y+a), (1, y+a), (1, y+b), (-1, y+b))])
         tint(.88, SEA); box(COAT, ((x0+x1)/2, y+.25, 1.88), (x1-x0, .34, .42)); box(COAT, ((x0+x1)/2, y+.1, .62), (x1-x0, .9, .34)); tint(.85, STEEL); box(ALLOY, ((x0+x1)/2, y-.55, .80), (x1-x0+.1, 1.35, .05)); tint(.9, DARK); [bar(COAT, (x, y-1.1, T), (x, y-1.1, .78), .10) for x in (x0+.15, x1-.15)]
         tint(.95, SHEETS); box(ALLOY, ((x0+x1)/2, y-.35, .835), (2.4, 1.3, .012)); tint(1., SAFETY); far() or box(COAT, ((x0+x1)/2, y+.075, 1.80), (x1-x0-.2, .012, .08))
         stack(13.3, 15.6, .45, 1.55, 12, SHEETS, .018, T, .006); stack(13.3, 14.4, 1.95, 2.75, 14, '7d868c', .012, T, .006); stack(14.6, 15.7, 1.95, 2.75, 9, '7d868c', .012, T, .006)
+    def mill(s):
+        """A knee mill north of the line: the table carries the part along under the cutter."""
+        x, y = 9.25, 7.0; block(x, 7.35, 1.9, 1.85, T+.16); tint(.95, SEA); g.hexa(COAT, [(x+u*w, 7.85+v*.40, z) for z, w in ((T+.16, .52), (2.40, .40)) for u, v in SQUARE]); box(COAT, (x, 7.35, 2.56), (.58, 1.80, .34)); tint(.90, SEA); box(COAT, (x, y-.12, 2.02), (.46, .50, .78)); tint(.92, DARK); box(COAT, (x, 7.42, 2.76), (.40, 1.4, .06))
+        with placed(Matrix.Translation(V((x, y-.12, 2.73)))): motor(.19, .55)
+        tint(.90, SEA); box(COAT, (x, 7.10, .72), (.74, .72, .40)); box(COAT, (x, y, .955), (.90, .60, .07)); tint(.8, STEEL); tube(ALLOY, [(x, 7.10, T+.16), (x, 7.10, .55)], .07, 12); [box(ALLOY, (x+q*.30, 7.44, 1.30), (.10, .04, 1.7)) for q in (-1, 1)]; far() or [tube(ALLOY, [(x+.38, 6.95, .72), (x+.55, 6.95, .72)], .13, 16)]; tint(1., SAFETY); far() or box(COAT, (x, y-.376, 2.12), (.30, .008, .12))
+        s.done(10.75, 7.85)
+    def done(s, x, y):
+        """Finished parts on a pallet: wheels, and shafts beside them."""
+        tint(.62); [box(WOOD, (x, y+q, T+.06), (.80, .10, .12)) for q in (-.28, 0, .28)]; tint(.75); box(WOOD, (x, y, T+.14), (.82, .74, .04))
+        for i, (a, b, r) in enumerate(((-.22, .16, .15), (.14, .17, .13), (-.20, -.19, .14))): tint(.92, STEEL); rev_at(x+a, y+b, [(T+.16, 0), (T+.16, r), (T+.26, r), (T+.26, .05), (T+.32, .05), (T+.32, 0)], ALLOY, 20)
+        tint(.85, STEEL); [tube(ALLOY, [(x+.10+.09*i, y-.33, T+.20), (x+.10+.09*i, y+.02, T+.20)], .035, 10) for i in range(3)]
+    def cutter(s):
+        """Drawn from the cutter's foot."""
+        tint(.95, 'd5d9db'); rev(ALLOY, [(0, 0), (0, .15), (.07, .15), (.07, .05), (.24, .05), (.24, 0)], 24); tint(.9, ORANGE); near() and [box(COAT, (.15*math.cos(t), .15*math.sin(t), .02), (.05, .04, .05), t) for t in (math.tau*i/8 for i in range(8))]
+    def table(s):
+        """Drawn from the middle of its top."""
+        tint(.88, STEEL); box(ALLOY, (0, 0, -.05), (2.3, .50, .10)); tint(.4); far() or [box(BLACK, (0, q, .001), (2.2, .025, .004)) for q in (-.13, .13)]; tint(.92, DARK); [box(COAT, (q, 0, .08), (.10, .36, .16)) for q in (-.30, .30)]; tint(.95, SHEETS); box(ALLOY, (0, 0, .11), (.50, .26, .20)); tint(.8, STEEL); far() or tube(ALLOY, [(1.15, 0, -.05), (1.28, 0, -.05)], .11, 14)
     def knife(s): tint(.95, STEEL); box(ALLOY, (0, 0, 0), (2.95, .05, .34)); tint(.85, DARK); box(COAT, (0, .02, .21), (2.95, .10, .12))
     def parts(s):
         Z = s.CUT+s.R; return [('Steel', None, Matrix.Identity(4), s.fixed), ('CutWheelA', None, at(s.HEAD, LINE-s.WIDE, Z), s.wheel), ('CutWheelB', None, at(s.HEAD, LINE+s.WIDE, Z), s.wheel),
-            ('CutLog', None, at(START, LINE), s.log), ('CutBoard', None, at(START, LINE, s.CUT+.035), s.slice_), ('CutShear', None, at(11.0, 1.575, 1.42), s.knife)]
+            ('CutLog', None, at(START, LINE), s.log), ('CutBoard', None, at(START, LINE, s.CUT+.035), s.slice_), ('CutShear', None, at(11.0, 1.575, 1.42), s.knife),
+            ('CutMill', None, at(9.25, 6.88, 1.40), s.cutter), ('CutTable', None, at(9.25, 7.0, 1.10), s.table)]
 
 
-# ================================================================== grade 3
+# ================================================================== grade 4
 class G3(Cutter):
     HEAD = 6.6; SPAN = 1.15; SHAFT_Z = 4.55; THROW = .24
     def log(s):
@@ -147,8 +166,20 @@ class G3(Cutter):
             tint(.85, STEEL); tube(ALLOY, [(x, LINE-.46, BED+.98), (x, LINE+.46, BED+.98)], .14, 16); tint(.93, DARK); [box(COAT, (x, LINE+q*.62, BED+.45), (.26, .16, 1.45)) for q in (-1, 1)]; box(COAT, (x, LINE, BED+1.30), (.26, 1.40, .20)); tint(.8, STEEL); tube(ALLOY, [(x, LINE, BED+1.38), (x, LINE, BED+1.75)], .07, 10)
         to = waste(11.4, DARK, 'c9c6bc'); tint(.93, DARK); box(COAT, (X+.52, LINE+.98, .72), (.36, .34, .60)); duct([(X+.52, LINE+1.1, .72), (X+.52, 8.6, .72), (X+.52, 8.6, to[2]), (to[0]+.02, 8.6, to[2])], .18); filter_fan(11.4, 5.6)
         tint(.85, DARK); bar(COAT, (9.5, 8.6, T), (9.5, 8.6, to[2]-.18), .13); bar(COAT, (9.5, 8.30, to[2]-.20), (9.5, 8.90, to[2]-.20), .10)
-        cabin(.5, 3.3, .35, 2.25, 3.0); stack(3.9, 7.6, .45, 1.55, 13); cabinet(8.15, 1.0, .6, 1.2); s.plasma()
+        cabin(.5, 3.3, .35, 2.25, 3.0); stack(3.9, 7.6, .45, 1.55, 13); cabinet(8.15, 1.0, .6, 1.2); s.plasma(); s.grinder()
     X0, X1, Y0, Y1 = 9.0, 14.4, .55, 2.95
+    done = G2.done
+    def grinder(s):
+        """A surface grinder: the table runs to and fro under a wide stone."""
+        x, y = 9.4, 6.75; block(x, 7.2, 3.0, 1.95, T+.12); tint(.96, PEARL); box(COAT, (x, y, .56), (2.5, .74, .72)); tint(.92, DARK); box(COAT, (x, y, T+.18), (2.56, .80, .14)); tint(.8, STEEL); [box(ALLOY, (x, y+q*.24, .935), (2.4, .08, .03)) for q in (-1, 1)]
+        tint(.96, PEARL); g.hexa(COAT, [(x+u*w, 7.80+v*.38, z) for z, w in ((T+.12, .56), (2.45, .44)) for u, v in SQUARE]); tint(.92, DARK); box(COAT, (x, 7.80, 2.48), (.94, .80, .10)); tint(.96, PEARL); box(COAT, (x, 7.22, 1.55), (.50, .52, .44)); tint(.8, STEEL); [box(ALLOY, (x+q*.30, 7.40, 1.6), (.10, .05, 1.5)) for q in (-1, 1)]
+        with placed(Matrix.Translation(V((x, 6.97, 1.42))) @ AXIS['-Y']): tint(.96, ORANGE); [rev(COAT, [(z, 0), (z, .34)] if q else [(z, .34), (z, 0)], 28) for z, q in ((.02, 1),)] # the guard's back plate
+        k = 12 if not far() else 5; tint(.96, ORANGE); p = [V((x+.33*math.cos(t), y, 1.42+.33*math.sin(t))) for t in (math.radians(-15+210*i/k) for i in range(k+1))]; [bar(COAT, a, b, .30, .03) for a, b in zip(p, p[1:])]
+        # Coolant: a tank with its pump, and the pipe to the stone.
+        tint(.92, SEA); box(COAT, (7.95, 8.05, .42), (.62, .60, .50)); tint(.9, DARK); box(COAT, (7.95, 8.05, .69), (.66, .64, .05)); duct([(7.95, 7.9, .7), (7.95, 7.9, 1.95), (x-.52, 7.9, 1.95)], .035, None, ALLOY, STEEL); s.done(10.75, 7.85)
+    def stone(s):
+        with placed(AXIS['Y']): tint(1., 'b9a58f'); rev(CON, [(-.10, 0), (-.10, .27), (.10, .27), (.10, 0)], 36); tint(.7, STEEL); rev(ALLOY, [(-.13, 0), (-.13, .08), (.16, .08), (.16, 0)], 16)
+    def table(s): tint(.88, STEEL); box(ALLOY, (0, 0, -.05), (2.1, .56, .08)); tint(.55, DARK); box(COAT, (0, 0, .02), (1.5, .44, .06)); tint(1., 'c3c9cc'); [box(ALLOY, (q, 0, .075), (.42, .34, .05)) for q in (-.48, 0, .48)]
     def plasma(s):
         """A steel tank of water under slats; the plate lies on the slats."""
         x0, x1, y0, y1 = s.X0, s.X1, s.Y0, s.Y1; tint(.93, DARK); box(COAT, ((x0+x1)/2, (y0+y1)/2, .46), (x1-x0, y1-y0, .60)); tint(.6, SEA); box(COAT, ((x0+x1)/2, (y0+y1)/2, .765), (x1-x0-.16, y1-y0-.16, .02)); tint(.62, STEEL); far() or [box(ALLOY, (x0+.15+(x1-x0-.3)*i/22, (y0+y1)/2, .79), (.02, y1-y0-.2, .08)) for i in range(23)]
@@ -163,10 +194,11 @@ class G3(Cutter):
     def spark(s): lit(MELT, lambda m: rev(m, [(.865, .055), (.90, .012)], 8)); lit(MELT, lambda m: [bar(m, (0, 0, .88), (.17*math.cos(t), .17*math.sin(t), .88+.09*math.sin(3*t)**2), .012) for t in (math.tau*i/7 for i in range(7))])
     def parts(s):
         mid = (s.Y0+s.Y1)/2; return [('Steel', None, Matrix.Identity(4), s.fixed), ('CutSash', None, at(s.HEAD, LINE, s.THROW+.02), s.sash), ('CutCrank', None, at(s.HEAD, LINE, s.SHAFT_Z), s.crank), ('CutLog', None, at(START, LINE), s.log),
-            ('CutGantry', None, at(s.X0+.62, 0.), s.gantry), ('CutTorch', 'CutGantry', Matrix.Translation(V((-.27, mid, 0))), s.torch), ('CutSpark', 'CutTorch', Matrix.Identity(4), s.spark)]
+            ('CutGantry', None, at(s.X0+.62, 0.), s.gantry), ('CutTorch', 'CutGantry', Matrix.Translation(V((-.27, mid, 0))), s.torch), ('CutSpark', 'CutTorch', Matrix.Identity(4), s.spark),
+            ('CutStone', None, at(9.4, 6.75, 1.42), s.stone), ('CutTable', None, at(9.4, 6.75, 1.05), s.table)]
 
 
-# ================================================================== grade 4
+# ================================================================== grade 5
 class G4(G3):
     X0, X1, Y0, Y1 = 8.6, 14.0, .55, 2.85
     def sash(s): pass
@@ -204,8 +236,19 @@ class G4(G3):
         for q in (-.35, .35): tint(.96, ORANGE); box(COAT, (X+1.15, LINE+q, 1.95), (.24, .24, .40)); tint(.8, STEEL); tube(ALLOY, [(X+1.15, LINE+q, 1.76), (X+1.15, LINE+q, 1.62)], .05, 10); tint(.94, DARK); bar(COAT, (X+1.15, LINE+q, 2.1), (X+1.15, LINE+q, h-.1), .09)
         to = waste(11.4, DARK, WHITE, 4.6); duct([(8.7, y1+.05, 2.95), (8.7, 8.6, 2.95), (8.7, 8.6, to[2]), (to[0]+.02, 8.6, to[2])], .17); filter_fan(11.4, 5.5); tint(.85, DARK); bar(COAT, (8.7, 8.6, T), (8.7, 8.6, 2.78), .13)
         # The arm's plinth and its stack; coolers, cabinets and the cabin.
-        block(12.3, 6.75, .95, .95, T+.45); stack(13.2, 15.7, 6.35, 7.45, 9); cabin(.5, 3.4, .35, 2.25, 3.0, WHITE, '7d8a92'); [cabinet(x, 1.05, .6, 1.2, 2.0, WHITE) for x in (4.6, 5.35)]; s.laser()
+        block(12.3, 6.75, .95, .95, T+.45); stack(13.2, 15.7, 6.35, 7.45, 9); cabin(.5, 3.4, .35, 2.25, 3.0, WHITE, '7d8a92'); [cabinet(x, 1.05, .6, 1.2, 2.0, WHITE) for x in (4.6, 5.35)]; s.laser(); s.centre()
         for x in (6.55, 7.55): block(x, 1.3, .86, 1.5, T+.12); tint(.96, WHITE); box(COAT, (x, 1.3, .95), (.78, 1.4, 1.35)); tint(.9, DARK); rev_at(x, 1.3, [(1.625, .33), (1.72, .33), (1.72, .29), (1.64, .05), (1.64, 0)], COAT, 24)
+    def centre(s):
+        """A computer-controlled machining centre: glazed in front and above, its mist goes to the filter."""
+        x0, x1, y0, y1, h = 9.55, 11.15, 6.05, 8.15, 2.45; c, d = (x0+x1)/2, (y0+y1)/2; block(c, d, x1-x0+.10, y1-y0+.10, T+.10); tint(.97, WHITE); box(COAT, (c, y0+.05, .60), (x1-x0, .10, .84)); box(COAT, (c, y1-.30, 1.30), (x1-x0, .60, 2.24)); tint(.93, DARK); box(COAT, (c, y0-.004, T+.14), (x1-x0, .10, .10))
+        for x in (x0+.03, x1-.03): tint(.97, WHITE); box(COAT, (x, d, .60), (.06, y1-y0, .84)); tint(1.); box(GLASS, (x, d-.28, 1.70), (.03, y1-y0-.66, 1.34)); tint(.94, DARK); bar(COAT, (x, y0+.05, .2), (x, y0+.05, h), .09)
+        tint(1.); box(GLASS, (c, y0+.05, 1.70), (x1-x0-.12, .03, 1.34)); tint(.94, DARK); [bar(COAT, (x0, y, h-.02), (x1, y, h-.02), .10) for y in (y0+.05, y1-.55)]; [bar(COAT, (x, y0, h-.02), (x, y1-.5, h-.02), .10) for x in (x0+.05, x1-.05)]
+        tint(.94, DARK); box(COAT, (c, y1-.66, 1.55), (.62, .14, 1.4)); tint(.96, ORANGE); box(COAT, (c, y1-.98, 1.92), (.34, .56, .54)); tint(.6, DARK); box(COAT, (c, d-.25, .72), (x1-x0-.16, 1.3, .08))
+        tint(.93, DARK); box(COAT, (x0+.26, y0-.08, 1.38), (.36, .06, .30)); lit(TEAL, lambda m: box(m, (x0+.26, y0-.115, 1.40), (.28, .008, .20))); duct([(10.75, 7.9, h-.05), (10.75, 7.9, 3.1), (10.75, 8.8, 3.1), (11.42, 8.8, 3.1)], .09)
+    def bit(s): tint(.85, STEEL); rev(ALLOY, [(.18, .035), (.18, .08), (.44, .10), (.44, 0)], 18); tint(.95, 'd5d9db'); rev(ALLOY, [(0, 0), (0, .035), (.18, .035)], 12)
+    def table(s):
+        """A tilting table with a part on it."""
+        tint(.85, STEEL); rev(ALLOY, [(-.10, 0), (-.10, .34), (0, .34), (0, 0)], 30); tint(1., 'c3c9cc'); rev(ALLOY, [(0, .20), (.10, .20), (.10, .11), (.20, .11), (.20, 0)], 24); [box(ALLOY, (.21*math.cos(t), .21*math.sin(t), .05), (.07, .07, .10), t) for t in (math.tau*i/6 for i in range(6))]
     def laser(s):
         """A plate cutter under a hood of glass."""
         x0, x1, y0, y1 = s.X0, s.X1, s.Y0, s.Y1; s.plasma_bed(); c = (x0+x1)/2; tint(.97, WHITE)
@@ -221,10 +264,10 @@ class G4(G3):
     def torch(s): tint(.97, ORANGE); box(COAT, (0, 0, 1.36), (.20, .24, .50)); tint(.8, STEEL); rev(ALLOY, [(.88, .02), (.96, .05), (1.14, .05)], 12)
     def spark(s): lit(TEAL, lambda m: rev(m, [(.82, .012), (.90, .012)], 6)); lit(MELT, lambda m: rev(m, [(.822, .05), (.835, 0)], 8))
     def parts(s):
-        mid = (s.Y0+s.Y1)/2; X = s.HEAD+.9; return [('Steel', None, Matrix.Identity(4), s.fixed), ('CutLog', None, at(START, LINE), s.log), ('CutScan', None, at(4.75, LINE), s.scan), ('CutBlade', None, at(X, LINE, 1.80), s.blades), ('CutArm', None, at(12.3, 6.75, T+.45), s.arm), ('CutGrip', 'CutArm', Matrix.Translation(V((0, -1.75, 0))), s.grip),
+        mid = (s.Y0+s.Y1)/2; X = s.HEAD+.9; return [('Steel', None, Matrix.Identity(4), s.fixed), ('CutLog', None, at(START, LINE), s.log), ('CutScan', None, at(4.75, LINE), s.scan), ('CutBlade', None, at(X, LINE, 1.80), s.blades), ('CutMill', None, at(10.35, 7.02, 1.26), s.bit), ('CutTable', None, at(10.35, 7.02, 1.05), s.table), ('CutArm', None, at(12.3, 6.75, T+.45), s.arm), ('CutGrip', 'CutArm', Matrix.Translation(V((0, -1.75, 0))), s.grip),
             ('CutGantry', None, at(s.X0+.62, 0.), s.gantry), ('CutTorch', 'CutGantry', Matrix.Translation(V((-.22, mid, 0))), s.torch), ('CutSpark', 'CutTorch', Matrix.Identity(4), s.spark)]
 
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('--output', required=True); p.add_argument('--grade', type=int, required=True); q = p.parse_args(sys.argv[sys.argv.index('--')+1:])
-    s = {2: G2, 3: G3, 4: G4}[q.grade](); advanced_materials(); export(s.parts(), s.marks(), (Path(q.output)/f'cutter_g{q.grade}.glb').resolve(), Pictures(), HALF, s.top)
+    s = {3: G2, 4: G3, 5: G4}[q.grade](); advanced_materials(); export(s.parts(), s.marks(), (Path(q.output)/f'machine_tool_g{q.grade}.glb').resolve(), Pictures(), HALF, s.top)

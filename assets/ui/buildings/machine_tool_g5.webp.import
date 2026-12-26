@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b8bwk5p3ywh4b"
-path="res://.godot/imported/cutter_g1.webp-9e5902d8e88dc7e676d414d20900f795.ctex"
+uid="uid://b2gdyvpy0mhjp"
+path="res://.godot/imported/machine_tool_g5.webp-3af7017d18f77528b246b49f0e09ca29.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/buildings/cutter_g1.webp"
-dest_files=["res://.godot/imported/cutter_g1.webp-9e5902d8e88dc7e676d414d20900f795.ctex"]
+source_file="res://assets/ui/buildings/machine_tool_g5.webp"
+dest_files=["res://.godot/imported/machine_tool_g5.webp-3af7017d18f77528b246b49f0e09ca29.ctex"]
 
 [params]
 

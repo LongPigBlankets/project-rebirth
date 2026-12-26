@@ -2276,36 +2276,299 @@
     ]
   },
   {
-    "id": "machine_tool_g3",
-    "ladder": "machine_tool",
-    "grade": 3,
-    "tech_level": 4,
+    "id": "machine_tool_g1",
+    "name": "Machine Tool G1 · Saw bench",
+    "grade": 1,
+    "tech_level": 1,
     "industry": "manufacturing",
-    "name": "Machine tools G3 · Precision grinder",
     "footprint": [
-      5,
-      3
+      8,
+      5
     ],
-    "asset": "res://assets/buildings/machine_tool/machine_tool_g3.glb",
-    "factory": "workshop",
-    "prototype": true,
-    "hit_height": 5.1,
-    "color": "7f8b8d",
+    "color": "7a6a4a",
     "module": true,
-    "worker_slots": 0,
+    "kind": "module",
+    "factory": "power",
+    "asset": "res://assets/buildings/cutter/machine_tool_g1.glb",
+    "hit_height": 5.1,
+    "worker_slots": 2,
     "allowed_recipes": [],
+    "capabilities": {},
     "construction_cost": {
-      "electrical_components": 5,
-      "steel": 15,
-      "concrete_block": 5,
-      "window_glazing": 5,
-      "brick": 5,
-      "durable_alloy": 5,
-      "piping": 5,
-      "moving_parts": 5
+      "wood": 30,
+      "iron": 8,
+      "moving_parts": 4,
+      "fastener": 12
+    },
+    "construction_hours": 36,
+    "provisional": [
+      "construction_cost"
+    ],
+    "description": "A log rides a carriage past a large round saw: 12 Sawn Lumber an hour from 16 wood, with Forestry Waste or Woodchips. Also cuts window frames and shingles.",
+    "ports": [
+      {
+        "id": "stock_in",
+        "offset": [
+          0,
+          2
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "palletized",
+        "height": 0.8
+      },
+      {
+        "id": "product_out",
+        "offset": [
+          7,
+          2
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "palletized",
+        "height": 0.8
+      },
+      {
+        "id": "waste_out",
+        "offset": [
+          7,
+          0
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "bulk",
+        "height": 0.8
+      }
+    ],
+    "ladder": "machine_tool"
+  },
+  {
+    "id": "machine_tool_g2",
+    "name": "Machine Tool G2 · Lathe and drill",
+    "grade": 2,
+    "tech_level": 2,
+    "industry": "manufacturing",
+    "footprint": [
+      8,
+      5
+    ],
+    "color": "7a6a4a",
+    "module": true,
+    "kind": "module",
+    "factory": "power",
+    "asset": "res://assets/buildings/cutter/machine_tool_g2.glb",
+    "hit_height": 5.1,
+    "worker_slots": 3,
+    "allowed_recipes": [],
+    "capabilities": {},
+    "construction_cost": {
+      "wood": 20,
+      "iron": 20,
+      "moving_parts": 12,
+      "fastener": 20,
+      "piping": 4
     },
     "construction_hours": 48,
-    "research": "steelmaking",
+    "provisional": [
+      "construction_cost"
+    ],
+    "description": "Keeps the saw, half as fast again, and adds a lathe and a drill on one line shaft: the first machine that cuts metal. Makes moving parts, fasteners, drills and tools.",
+    "ports": [
+      {
+        "id": "stock_in",
+        "offset": [
+          0,
+          2
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "palletized",
+        "height": 0.8
+      },
+      {
+        "id": "product_out",
+        "offset": [
+          7,
+          2
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "palletized",
+        "height": 0.8
+      },
+      {
+        "id": "waste_out",
+        "offset": [
+          7,
+          0
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "bulk",
+        "height": 0.8
+      }
+    ],
+    "ladder": "machine_tool",
+    "unlock": {
+      "room": "manufacturing_room",
+      "room_grade": 1,
+      "knowledge": {
+        "manufacturing": 20
+      },
+      "practice": {
+        "industry": "manufacturing",
+        "prefer_ladder": "machine_tool"
+      }
+    },
+    "research": "steelmaking"
+  },
+  {
+    "id": "machine_tool_g3",
+    "name": "Machine Tool G3 · Milling machine",
+    "grade": 3,
+    "tech_level": 3,
+    "industry": "manufacturing",
+    "footprint": [
+      8,
+      5
+    ],
+    "color": "7a6a4a",
+    "module": true,
+    "kind": "module",
+    "factory": "power",
+    "asset": "res://assets/buildings/cutter/machine_tool_g3.glb",
+    "hit_height": 5.6,
+    "worker_slots": 3,
+    "allowed_recipes": [],
+    "capabilities": {},
+    "construction_cost": {
+      "steel": 25,
+      "concrete_block": 12,
+      "moving_parts": 10,
+      "motor": 3,
+      "wire": 10
+    },
+    "construction_hours": 72,
+    "provisional": [
+      "construction_cost"
+    ],
+    "description": "A band saw takes logs at twice the speed. A milling machine cuts steel parts, and a guillotine cuts sheet for roof tiles and magnetic cores.",
+    "ports": [
+      {
+        "id": "stock_in",
+        "offset": [
+          0,
+          2
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "palletized",
+        "height": 0.8
+      },
+      {
+        "id": "product_out",
+        "offset": [
+          7,
+          2
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "palletized",
+        "height": 0.8
+      },
+      {
+        "id": "waste_out",
+        "offset": [
+          7,
+          0
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "bulk",
+        "height": 0.8
+      }
+    ],
+    "unlock": {
+      "room": "manufacturing_room",
+      "room_grade": 2,
+      "knowledge": {
+        "manufacturing": 60
+      },
+      "practice": {
+        "industry": "manufacturing",
+        "prefer_ladder": "machine_tool"
+      }
+    },
+    "ladder": "machine_tool",
+    "research": "steelmaking"
+  },
+  {
+    "id": "machine_tool_g4",
+    "name": "Machine Tool G4 · Precision grinder",
+    "grade": 4,
+    "tech_level": 4,
+    "industry": "manufacturing",
+    "footprint": [
+      8,
+      5
+    ],
+    "color": "7a6a4a",
+    "module": true,
+    "kind": "module",
+    "factory": "power",
+    "asset": "res://assets/buildings/cutter/machine_tool_g4.glb",
+    "hit_height": 5.7,
+    "worker_slots": 3,
+    "allowed_recipes": [],
+    "capabilities": {},
+    "construction_cost": {
+      "steel": 45,
+      "concrete_block": 16,
+      "durable_alloy": 8,
+      "motor": 4,
+      "electrical_components": 8,
+      "piping": 5
+    },
+    "construction_hours": 96,
+    "provisional": [
+      "construction_cost"
+    ],
+    "description": "A gang saw opens a whole log at once, three times the speed. A grinder finishes parts to a fine size, and a plasma torch cuts plate.",
+    "ports": [
+      {
+        "id": "stock_in",
+        "offset": [
+          0,
+          2
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "palletized",
+        "height": 0.8
+      },
+      {
+        "id": "product_out",
+        "offset": [
+          7,
+          2
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "palletized",
+        "height": 0.8
+      },
+      {
+        "id": "waste_out",
+        "offset": [
+          7,
+          0
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "bulk",
+        "height": 0.8
+      }
+    ],
     "unlock": {
       "room": "manufacturing_room",
       "room_grade": 3,
@@ -2317,28 +2580,89 @@
         "prefer_ladder": "machine_tool"
       }
     },
-    "provisional": [
-      "construction_cost",
-      "research",
-      "unlock"
+    "ladder": "machine_tool",
+    "research": "steelmaking"
+  },
+  {
+    "id": "machine_tool_g5",
+    "name": "Machine Tool G5 · CNC cell",
+    "grade": 5,
+    "tech_level": 5,
+    "industry": "manufacturing",
+    "footprint": [
+      8,
+      5
     ],
-    "description": "Machine Tool G3 · Precision grinder. Placeable prototype: processing is not configured yet. Provisional cost: 5 Electrical Components, 15 Steel, 5 Concrete Blocks, 5 Window Glazing, 5 Brick, 5 Durable Alloy, 5 Piping, 5 Moving Parts.",
+    "color": "7a6a4a",
+    "module": true,
     "kind": "module",
-    "motion": "articulated",
-    "moving_groups": [
-      "GrinderWheel",
-      "GrinderTable",
-      "SurfaceTable",
-      "SeparatorDrum"
+    "factory": "power",
+    "asset": "res://assets/buildings/cutter/machine_tool_g5.glb",
+    "hit_height": 5.6,
+    "worker_slots": 3,
+    "allowed_recipes": [],
+    "capabilities": {},
+    "construction_cost": {
+      "steel": 50,
+      "durable_alloy": 14,
+      "concrete_block": 20,
+      "motor": 5,
+      "integrated_electronics": 3,
+      "optics": 1
+    },
+    "construction_hours": 108,
+    "provisional": [
+      "construction_cost"
     ],
-    "metrics": "res://art_source/machine_tool/machine_tool_g3_metrics.json",
-    "placeable": true,
+    "description": "A scanner reads each log, and saws and lasers cut it, four times the speed. A computer-controlled machine cuts the finest parts, and a laser cuts plate under glass.",
     "ports": [
-      {"id": "stock_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["steel", "iron", "frame"]},
-      {"id": "coolant_in", "offset": [1, 2], "direction": "south", "kind": "in", "transport_class": "liquid", "height": 0.65, "carries": ["water", "lubricant", "solvent"]},
-      {"id": "product_out", "offset": [4, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["moving_parts", "tool", "fastener", "steel", "iron"]},
-      {"id": "swarf_out", "offset": [3, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["waste_metal", "scrap"]}
-    ]
+      {
+        "id": "stock_in",
+        "offset": [
+          0,
+          2
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "palletized",
+        "height": 0.8
+      },
+      {
+        "id": "product_out",
+        "offset": [
+          7,
+          2
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "palletized",
+        "height": 0.8
+      },
+      {
+        "id": "waste_out",
+        "offset": [
+          7,
+          0
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "bulk",
+        "height": 0.8
+      }
+    ],
+    "unlock": {
+      "room": "manufacturing_room",
+      "room_grade": 4,
+      "knowledge": {
+        "manufacturing": 200
+      },
+      "practice": {
+        "industry": "manufacturing",
+        "prefer_ladder": "machine_tool"
+      }
+    },
+    "ladder": "machine_tool",
+    "research": "steelmaking"
   },
   {
     "id": "storage_g2",
@@ -17954,401 +18278,6 @@
     "placeable": true
   },
   {
-    "id": "machine_tool_g1",
-    "ladder": "machine_tool",
-    "grade": 1,
-    "tech_level": 2,
-    "industry": "manufacturing",
-    "name": "Machine Tool G1 · Lathe and drill",
-    "footprint": [
-      5,
-      3
-    ],
-    "asset": "res://assets/buildings/reviewed/machine_tool_g1.glb",
-    "factory": "workshop",
-    "prototype": true,
-    "hit_height": 4.1,
-    "color": "7f8b8d",
-    "module": true,
-    "worker_slots": 0,
-    "allowed_recipes": [],
-    "construction_cost": {
-      "piping": 10,
-      "moving_parts": 10
-    },
-    "construction_hours": 48,
-    "research": "steelmaking",
-    "unlock": {
-      "room": "manufacturing_room",
-      "room_grade": 1,
-      "knowledge": {
-        "manufacturing": 20
-      },
-      "practice": {
-        "industry": "manufacturing",
-        "prefer_ladder": "machine_tool"
-      }
-    },
-    "provisional": [
-      "construction_cost",
-      "research",
-      "unlock"
-    ],
-    "description": "Machine Tool G1 · Lathe and drill.",
-    "ports": [
-      {
-        "id": "stock_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "steel",
-          "iron",
-          "iron_parts",
-          "steel_parts",
-          "frame"
-        ]
-      },
-      {
-        "id": "mechanical_in",
-        "offset": [
-          2,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "coolant_in",
-        "offset": [
-          1,
-          2
-        ],
-        "direction": "south",
-        "kind": "in",
-        "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "water",
-          "lubricant",
-          "solvent"
-        ]
-      },
-      {
-        "id": "product_out",
-        "offset": [
-          4,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "moving_parts",
-          "tool",
-          "fastener",
-          "steel_parts",
-          "iron_parts"
-        ]
-      },
-      {
-        "id": "swarf_out",
-        "offset": [
-          3,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "waste_metal",
-          "scrap"
-        ]
-      }
-    ],
-    "kind": "module",
-    "motion": "articulated",
-    "moving_groups": [
-      "LineShaft",
-      "LatheSpindle",
-      "LatheSaddle",
-      "DrillSpindle"
-    ],
-    "placeable": true
-  },
-  {
-    "id": "machine_tool_g2",
-    "ladder": "machine_tool",
-    "grade": 2,
-    "tech_level": 3,
-    "industry": "manufacturing",
-    "name": "Machine Tool G2 · Milling machine",
-    "footprint": [
-      5,
-      3
-    ],
-    "asset": "res://assets/buildings/reviewed/machine_tool_g2.glb",
-    "factory": "workshop",
-    "prototype": true,
-    "hit_height": 4.6,
-    "color": "7f8b8d",
-    "module": true,
-    "worker_slots": 0,
-    "allowed_recipes": [],
-    "construction_cost": {
-      "piping": 10,
-      "moving_parts": 5,
-      "iron": 5
-    },
-    "construction_hours": 48,
-    "research": "steelmaking",
-    "unlock": {
-      "room": "manufacturing_room",
-      "room_grade": 2,
-      "knowledge": {
-        "manufacturing": 60
-      },
-      "practice": {
-        "industry": "manufacturing",
-        "prefer_ladder": "machine_tool"
-      }
-    },
-    "provisional": [
-      "construction_cost",
-      "research",
-      "unlock"
-    ],
-    "description": "Machine Tool G2 · Milling machine.",
-    "ports": [
-      {
-        "id": "stock_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "steel",
-          "iron",
-          "iron_parts",
-          "steel_parts",
-          "frame"
-        ]
-      },
-      {
-        "id": "mechanical_in",
-        "offset": [
-          2,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "coolant_in",
-        "offset": [
-          1,
-          2
-        ],
-        "direction": "south",
-        "kind": "in",
-        "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "water",
-          "lubricant",
-          "solvent"
-        ]
-      },
-      {
-        "id": "product_out",
-        "offset": [
-          4,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "moving_parts",
-          "tool",
-          "fastener",
-          "steel_parts",
-          "iron_parts"
-        ]
-      },
-      {
-        "id": "swarf_out",
-        "offset": [
-          3,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "waste_metal",
-          "scrap"
-        ]
-      }
-    ],
-    "kind": "module",
-    "motion": "articulated",
-    "moving_groups": [
-      "LineShaft",
-      "MillArbor",
-      "MillTable",
-      "ShaperRam",
-      "JibArm"
-    ],
-    "placeable": true
-  },
-  {
-    "id": "machine_tool_g4",
-    "ladder": "machine_tool",
-    "grade": 4,
-    "tech_level": 5,
-    "industry": "manufacturing",
-    "name": "Machine Tool G4 · CNC and EDM cell",
-    "footprint": [
-      5,
-      3
-    ],
-    "asset": "res://assets/buildings/reviewed/machine_tool_g4.glb",
-    "factory": "workshop",
-    "prototype": true,
-    "hit_height": 6.1,
-    "color": "7f8b8d",
-    "module": true,
-    "worker_slots": 0,
-    "allowed_recipes": [],
-    "construction_cost": {
-      "piping": 10,
-      "moving_parts": 5,
-      "steel": 5
-    },
-    "construction_hours": 48,
-    "research": "steelmaking",
-    "unlock": {
-      "room": "manufacturing_room",
-      "room_grade": 4,
-      "knowledge": {
-        "manufacturing": 200
-      },
-      "practice": {
-        "industry": "manufacturing",
-        "prefer_ladder": "machine_tool"
-      }
-    },
-    "provisional": [
-      "construction_cost",
-      "research",
-      "unlock"
-    ],
-    "description": "Machine Tool G4 · CNC and EDM cell.",
-    "ports": [
-      {
-        "id": "stock_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "steel",
-          "iron",
-          "iron_parts",
-          "steel_parts",
-          "frame"
-        ]
-      },
-      {
-        "id": "coolant_in",
-        "offset": [
-          1,
-          2
-        ],
-        "direction": "south",
-        "kind": "in",
-        "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "water",
-          "lubricant",
-          "solvent"
-        ]
-      },
-      {
-        "id": "product_out",
-        "offset": [
-          4,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "moving_parts",
-          "tool",
-          "fastener",
-          "steel_parts",
-          "iron_parts"
-        ]
-      },
-      {
-        "id": "swarf_out",
-        "offset": [
-          3,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "waste_metal",
-          "scrap"
-        ]
-      }
-    ],
-    "kind": "module",
-    "motion": "articulated",
-    "moving_groups": [
-      "Trunnion",
-      "ToolChanger",
-      "RobotArm",
-      "WireHead",
-      "ChipConveyor"
-    ],
-    "placeable": true
-  },
-  {
     "id": "steam_engine",
     "ladder": "steam",
     "grade": 1,
@@ -30431,10 +30360,6 @@
   {"id":"polymer_works_g1","name":"Polymer Works G1","grade":1,"tech_level":4,"footprint":[20,60],"footprint_m":[40,120],"color":"427468","worker_slots":4,"allowed_recipes":[],"asset":"res://assets/buildings/polymer_works/polymer_works_g1.glb","capabilities":{},"construction_hours":120,"construction_cost":{"concrete_block":48,"steel":24,"vessel":16,"piping":40,"motor":8,"moving_parts":6},"hit_height":51.649,"ports":[{"id":"belt_out","offset":[9,0],"direction":"north","kind":"out","transport_class":"bulk","height":0.8},{"id":"pipe_out","offset":[12,0],"direction":"north","kind":"out","transport_class":"liquid","height":0.65}],"description":"Integrated polymer lines for thermoplastics and thermosets. Collect finished goods at the rear loading bays. Keep the approach clear for vehicles."},
   {"id":"polymer_works_g2","name":"Polymer Works G2","grade":2,"tech_level":6,"footprint":[20,60],"footprint_m":[40,120],"color":"427468","worker_slots":4,"allowed_recipes":[],"asset":"res://assets/buildings/polymer_works/polymer_works_g2.glb","capabilities":{},"construction_hours":180,"construction_cost":{"concrete_block":72,"steel":36,"vessel":24,"piping":60,"motor":12,"moving_parts":9},"hit_height":58.649,"ports":[{"id":"belt_out","offset":[9,0],"direction":"north","kind":"out","transport_class":"bulk","height":0.8},{"id":"pipe_out","offset":[12,0],"direction":"north","kind":"out","transport_class":"liquid","height":0.65}],"description":"TL6 · 2× processing speed. Integrated polymer lines for thermoplastics and thermosets. Collect finished goods at the rear loading bays. Keep the approach clear for vehicles."},
   {"id":"basic_oven","name":"Basic Oven","footprint":[2,2],"color":"765247","worker_slots":1,"allowed_recipes":[],"capabilities":{"heat":1},"construction_cost":{"brick":10},"construction_hours":24,"provisional":["construction_cost"],"description":"Burns 2 wood an hour, or charcoal or coal, into Low heat for whatever touches it: a kiln, a kitchen, a press. Heat goes no further without steam."},
-  {"id":"cutter_g1","name":"Cutter G1 · Saw bench","grade":1,"tech_level":1,"industry":"manufacturing","footprint":[8,5],"color":"7a6a4a","module":true,"kind":"module","factory":"power","asset":"res://assets/buildings/cutter/cutter_g1.glb","hit_height":5.1,"worker_slots":2,"allowed_recipes":[],"capabilities":{},"construction_cost":{"wood":30,"iron":8,"moving_parts":4,"fastener":12},"construction_hours":36,"provisional":["construction_cost"],"description":"A log rides a carriage past a large round saw: 12 Sawn Lumber an hour from 16 wood, with Forestry Waste or Woodchips. Also cuts window frames and shingles.","ports":[{"id":"logs_in","offset":[0,2],"direction":"west","kind":"in","transport_class":"palletized","height":0.8},{"id":"product_out","offset":[7,2],"direction":"east","kind":"out","transport_class":"palletized","height":0.8},{"id":"waste_out","offset":[7,0],"direction":"east","kind":"out","transport_class":"bulk","height":0.8}]},
-  {"id":"cutter_g2","name":"Cutter G2 · Band mill","grade":2,"tech_level":3,"industry":"manufacturing","footprint":[8,5],"color":"7a6a4a","module":true,"kind":"module","factory":"power","asset":"res://assets/buildings/cutter/cutter_g2.glb","hit_height":5.6,"worker_slots":2,"allowed_recipes":[],"capabilities":{},"construction_cost":{"steel":20,"concrete_block":12,"moving_parts":6,"motor":2,"wire":8},"construction_hours":60,"provisional":["construction_cost"],"description":"A band saw between two tall wheels: twice the speed. Also cuts sheet for roof tiles and for magnetic cores.","ports":[{"id":"logs_in","offset":[0,2],"direction":"west","kind":"in","transport_class":"palletized","height":0.8},{"id":"product_out","offset":[7,2],"direction":"east","kind":"out","transport_class":"palletized","height":0.8},{"id":"waste_out","offset":[7,0],"direction":"east","kind":"out","transport_class":"bulk","height":0.8}],"unlock":{"room":"manufacturing_room","room_grade":2,"knowledge":{"manufacturing":60},"practice":{"industry":"manufacturing"}}},
-  {"id":"cutter_g3","name":"Cutter G3 · Gang saw and plasma table","grade":3,"tech_level":4,"industry":"manufacturing","footprint":[8,5],"color":"7a6a4a","module":true,"kind":"module","factory":"power","asset":"res://assets/buildings/cutter/cutter_g3.glb","hit_height":5.7,"worker_slots":2,"allowed_recipes":[],"capabilities":{},"construction_cost":{"steel":35,"concrete_block":16,"durable_alloy":4,"motor":3,"electrical_components":6,"piping":4},"construction_hours":84,"provisional":["construction_cost"],"description":"Three times the speed. A gang saw opens a whole log at once, and a plasma torch cuts plate.","ports":[{"id":"logs_in","offset":[0,2],"direction":"west","kind":"in","transport_class":"palletized","height":0.8},{"id":"product_out","offset":[7,2],"direction":"east","kind":"out","transport_class":"palletized","height":0.8},{"id":"waste_out","offset":[7,0],"direction":"east","kind":"out","transport_class":"bulk","height":0.8}],"unlock":{"room":"manufacturing_room","room_grade":3,"knowledge":{"manufacturing":120},"practice":{"industry":"manufacturing"}}},
-  {"id":"cutter_g4","name":"Cutter G4 · Laser cell","grade":4,"tech_level":5,"industry":"manufacturing","footprint":[8,5],"color":"7a6a4a","module":true,"kind":"module","factory":"power","asset":"res://assets/buildings/cutter/cutter_g4.glb","hit_height":5.6,"worker_slots":2,"allowed_recipes":[],"capabilities":{},"construction_cost":{"steel":45,"durable_alloy":10,"concrete_block":20,"motor":4,"integrated_electronics":2,"optics":1},"construction_hours":96,"provisional":["construction_cost"],"description":"Four times the speed. A scanner reads each log, and a laser under glass cuts plate, alloy and composite.","ports":[{"id":"logs_in","offset":[0,2],"direction":"west","kind":"in","transport_class":"palletized","height":0.8},{"id":"product_out","offset":[7,2],"direction":"east","kind":"out","transport_class":"palletized","height":0.8},{"id":"waste_out","offset":[7,0],"direction":"east","kind":"out","transport_class":"bulk","height":0.8}],"unlock":{"room":"manufacturing_room","room_grade":4,"knowledge":{"manufacturing":200},"practice":{"industry":"manufacturing"}}},
   {"id":"mixer_g1","name":"Mixer G1 · Wheel pan","grade":1,"tech_level":1,"industry":"chemistry","footprint":[8,10],"color":"797c51","module":true,"kind":"module","factory":"power","asset":"res://assets/buildings/mixer/mixer_wheel_pan.glb","hit_height":5.7,"worker_slots":2,"allowed_recipes":[],"capabilities":{},"construction_cost":{"brick":40,"wood":30,"iron":6,"tyre":2},"construction_hours":36,"provisional":["construction_cost"],"description":"Two people push two tractor wheels round a brick pan to knead 12 concrete an hour. It takes no acid, fuel or other liquid goods.","ports":[{"id":"loose_in","offset":[0,8],"direction":"west","kind":"in","transport_class":"bulk","height":0.8},{"id":"water_in","offset":[6,0],"direction":"north","kind":"in","transport_class":"liquid","height":0.65},{"id":"batch_out","offset":[7,9],"direction":"east","kind":"out","transport_class":"bulk","height":0.8}],"unlock":{"room":"chemistry_room","room_grade":1,"knowledge":{"chemistry":10},"practice":{"industry":"chemistry"}}},
   {"id":"mixer_g2","name":"Mixer G2 · Tipping pot","grade":2,"tech_level":3,"industry":"chemistry","footprint":[8,10],"color":"797c51","module":true,"kind":"module","factory":"power","asset":"res://assets/buildings/mixer/mixer_tipping_pot.glb","hit_height":16.9,"worker_slots":2,"allowed_recipes":[],"capabilities":{},"construction_cost":{"steel":30,"concrete_block":20,"frame":4,"vessel":3,"piping":8,"rubber":6,"motor":2},"construction_hours":72,"provisional":["construction_cost"],"description":"Four arms stir an open pot of 10 m: 24 concrete an hour, or paint, cleaners, lubricants and feeds for connected lines. Concrete runs from its mouth to a belt, and thin mixes drain from below.","ports":[{"id":"loose_in","offset":[0,2],"direction":"west","kind":"in","transport_class":"bulk","height":0.8},{"id":"feed_in","offset":[6,0],"direction":"north","kind":"in","transport_class":"liquid","height":0.65},{"id":"additive_in","offset":[7,0],"direction":"north","kind":"in","transport_class":"liquid","height":0.65},{"id":"mix_out","offset":[7,9],"direction":"east","kind":"out","transport_class":"liquid","height":0.65},{"id":"batch_out","offset":[7,6],"direction":"east","kind":"out","transport_class":"bulk","height":0.8}],"unlock":{"room":"chemistry_room","room_grade":2,"knowledge":{"chemistry":60},"practice":{"industry":"chemistry"}}},
   {"id":"mixer_g3","name":"Mixer G3 · Vat and tower","grade":3,"tech_level":5,"industry":"chemistry","footprint":[8,10],"color":"797c51","module":true,"kind":"module","factory":"power","asset":"res://assets/buildings/mixer/mixer_tower.glb","hit_height":18.5,"worker_slots":2,"allowed_recipes":[],"capabilities":{},"construction_cost":{"steel":60,"durable_alloy":15,"concrete_block":40,"vessel":6,"piping":12,"motor":4,"integrated_electronics":1},"construction_hours":96,"provisional":["construction_cost"],"description":"2× processing speed. Linked machines run at the slower grade. An open vat stirs paint, cleaners, lubricants and feeds. A sealed drum under two silos mixes 48 concrete an hour.","ports":[{"id":"loose_in","offset":[0,3],"direction":"west","kind":"in","transport_class":"bulk","height":0.8},{"id":"feed_in","offset":[6,0],"direction":"north","kind":"in","transport_class":"liquid","height":0.65},{"id":"additive_in","offset":[7,0],"direction":"north","kind":"in","transport_class":"liquid","height":0.65},{"id":"mix_out","offset":[7,9],"direction":"east","kind":"out","transport_class":"liquid","height":0.65},{"id":"batch_out","offset":[7,2],"direction":"east","kind":"out","transport_class":"bulk","height":0.8}],"unlock":{"room":"chemistry_room","room_grade":4,"knowledge":{"chemistry":200},"practice":{"industry":"chemistry"}}},

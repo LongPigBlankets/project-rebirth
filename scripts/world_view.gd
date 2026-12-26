@@ -545,11 +545,11 @@ func refresh_buildings() -> void:
 		elif not b.under_construction and b.kind=="exhaust_tower":
 			_collider(node,Vector3(footprint.x*2,.6,footprint.y*2),Vector3.UP*.3,"building",b.id)
 			_collider(node,Vector3(2.8,hit_height,2.8),Vector3.UP*hit_height*.5,"building",b.id)
-		elif not b.under_construction and b.kind in Definitions.CUTTERS:
+		elif not b.under_construction and b.kind in Definitions.MACHINE_TOOLS:
 			# The yard with the line, then the filter in its corner and, from grade 3, the frame or cell over the log.
 			_collider(node,Vector3(footprint.x*2,2.4,footprint.y*2),Vector3.UP*1.2,"building",b.id)
 			_collider(visual,Vector3(3.6,hit_height,2.),Vector3(5,hit_height*.5,-4),"building",b.id)
-			if b.kind!="cutter_g1": _collider(visual,Vector3(2.4,hit_height,4.6),Vector3(-1.4,hit_height*.5,0),"building",b.id)
+			if b.kind not in ["machine_tool_g1","machine_tool_g2"]: _collider(visual,Vector3(2.4,hit_height,4.6),Vector3(-1.4,hit_height*.5,0),"building",b.id)
 		elif not b.under_construction and b.kind=="mixer_g1":
 			# The yard with the pan, and the shed and water tank behind it.
 			_collider(node,Vector3(footprint.x*2,2.4,footprint.y*2),Vector3.UP*1.2,"building",b.id)
@@ -899,7 +899,7 @@ func update_people(playback_delta:float=0.0,speed:float=1.0) -> void:
 				var owner=state.get_building(int(b.stats.process_owner)) if b.stats.has("process_owner") else b
 				var order:Dictionary=Definitions.RECIPES.get(owner.current_recipe,{}) if owner!=null else {}
 				mixer.run(playback_delta,state.usable_building(b) and b.mode=="production" and (b.status.begins_with("Producing") or b.stats.has("process_owner") and b.operation_working),owner==b and not order.is_empty() and Definitions.GOODS[order.produces[0].good].transport_class=="bulk")
-		if (b.kind in ["compressor_g1","furnace_g3","furnace_g4"] or b.kind in Definitions.CUTTERS) and building_nodes.has(b.id):
+		if (b.kind in ["compressor_g1","furnace_g3","furnace_g4"] or b.kind in Definitions.MACHINE_TOOLS) and building_nodes.has(b.id):
 			var machine=building_nodes[b.id].find_child("DetailedPower_"+b.kind,true,false)
 			if machine!=null and machine.has_method("run"): machine.run(playback_delta,state.usable_building(b) and b.mode=="production" and b.status.begins_with("Producing"))
 		if b.kind=="heat_source" and building_nodes.has(b.id):

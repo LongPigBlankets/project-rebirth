@@ -41,7 +41,7 @@ static func matches(recipe:Dictionary,kind:String) -> bool:
 	if kind in Definitions.METAL_ATTACHMENTS or kind in Definitions.METAL_REFINERIES:
 		return recipe.id in Definitions.BUILDING_TYPES[kind].allowed_recipes
 	if kind==Definitions.FORMING_DRAWING: return machine in ["press","drawing_extrusion"]
-	if kind==Definitions.MACHINING: return machine in ["machine_tool","joining"]
+	if kind==Definitions.MACHINING: return machine in ["machine_tool","joining"] and recipe.building_type!="machine_tool_g1" # That one saws logs.
 	if machine!="assembly": return false
 	if recipe.product_family in ["lighting","battery","electrical_components","transformer"]:
 		return kind==Definitions.POWER_ELECTRICS

@@ -1,14 +1,15 @@
 extends Node3D
-## The Cutters at work. The view calls run(); lengths come from tools/blender/round_saw_builder.py and cutter_builder.py.
-## Grade 1: a carriage takes a log past a round saw, and one board at a time comes off. Grade 2: a log passes under a band that runs between two
-## wheels. Grade 3: a frame full of blades moves up and down and opens the whole log at once. Grade 4: a log is scanned, then sawn and cut by laser.
-## In grades 2 to 4 a second machine beside the line cuts sheet or plate.
+## The Machine Tools at work. The view calls run(); lengths come from tools/blender/round_saw_builder.py and cutter_builder.py.
+## Grade 1: a carriage takes a log past a round saw, and one board at a time comes off. Grade 2 is the same with a lathe
+## and a drill on a line shaft. Grade 3: a log passes under a band that runs between two wheels. Grade 4: a frame full of blades moves up and down and
+## opens the whole log at once. Grade 5: a log is scanned, then sawn and cut by laser. In grades 3 to 5 one machine cuts sheet or plate, and another cuts
+## metal parts: a milling machine, a grinder, a machining centre.
 const SAW:=12. # Radians a second as shown; faster only flickers.
 var parts:={}
 var clock:=0.
 var speed:=0.
 func fit() -> void:
-	for id in ["Blade","Engine","Carriage","Board","WheelA","WheelB","Sash","Crank","Log","Gantry","Torch","Spark","Shear","Scan","Arm","Grip"]:
+	for id in ["Blade","Engine","Carriage","Board","WheelA","WheelB","Sash","Crank","Log","Gantry","Torch","Spark","Shear","Scan","Arm","Grip","Shaft","Chuck","Saddle","Drill","Drive","Mill","Stone","Table"]:
 		var node:=find_child("Cut"+id,true,false)
 		if node!=null: parts[id]=[node,node.position]
 	rest()
@@ -25,6 +26,12 @@ func run(delta:float,working:bool) -> void:
 	if parts.has("Engine"): node("Engine").rotation.z-=turn*SAW*.7
 	for id in ["WheelA","WheelB"]:
 		if parts.has(id): node(id).rotation.x+=turn*SAW*.8
+	# The line shaft, and what its belts turn.
+	for spin in [["Shaft",4.],["Chuck",5.5],["Drive",6.]]:
+		if parts.has(spin[0]): node(spin[0]).rotation.x+=turn*spin[1]
+	if parts.has("Drill"): node("Drill").rotation.y+=turn*7.
+	if parts.has("Mill"): node("Mill").rotation.y+=turn*9.
+	if parts.has("Stone"): node("Stone").rotation.z-=turn*SAW
 	if parts.has("Crank"): node("Crank").rotation.z-=turn*7.
 	if parts.has("Spark"): node("Spark").visible=speed>.3 and fposmod(clock,.17)>.05
 	pose(clock)
@@ -35,6 +42,13 @@ func pose(at:float) -> void:
 	if parts.has("Gantry"):
 		# The torch draws one row of tiles after another.
 		var row:=fposmod(at/18.,1.); slide("Gantry",Vector3(3.9*row,0,0)); slide("Torch",Vector3(0,0,.75*sin(at*1.4)))
+	# The lathe's tool creeps along the shaft and runs back; the drill goes down and comes up.
+	if parts.has("Saddle"): var cut:=fposmod(at,16.); slide("Saddle",Vector3(1.15*(cut/13. if cut<13. else (16.-cut)/3.),0,0))
+	if parts.has("Drill"): slide("Drill",Vector3(0,-.09*smoothstep(0.,1.,.5-.5*cos(at*.7)),0))
+	if parts.has("Table"):
+		if parts.has("Stone"): slide("Table",Vector3(.52*sin(at*1.3),0,0))
+		elif parts.has("Mill") and parts.has("WheelA"): slide("Table",Vector3(.38*sin(at*.45),0,0))
+		else: node("Table").rotation=Vector3(.35*sin(at*.5),at*.4 if at>0. else 0.,0) if parts.has("Mill") else Vector3.ZERO
 	if parts.has("Shear"): slide("Shear",Vector3(0,-.30*pow(maxf(0.,sin(at*1.1)),6.),0))
 ## Grade 1: past the saw in 8 s, then the board falls flat and rolls away while the carriage goes back.
 func carriage(at:float) -> void:

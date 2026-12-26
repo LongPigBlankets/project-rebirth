@@ -40,7 +40,7 @@ func run() -> void:
 	var tools=null
 	for radius in range(8,40):
 		for x in range(-radius,radius+1):
-			if tools==null: tools=w.place_building("machine_tool_g3",w.depot+Vector2i(x,-radius),0,true)
+			if tools==null: tools=w.place_building("machine_tool_g4",w.depot+Vector2i(x,-radius),0,true)
 	if works==null or tools==null:
 		push_error("No room"); quit(1); return
 	for token in ["car@2","pickup_truck@2","truck","motorised_cart","wheelbarrow","car@4"]: w.Carts.build(w,works,token,1)

@@ -13,7 +13,7 @@ const CONCRETE_WEAR:="res://assets/materials/industrial/surface_wear_concrete.pn
 const DETAILED:=["salvage_","advanced_","Kiln_Brick","FiredBrick","Steelworks_Iron","Timber","weathering","baked albedo","_albedo","Canvas","timber_grain","timber_boards","slate_courses"]
 ## The brick picture holds 11 courses. Most models lay it once per 4.2 m, which makes a course 38 cm high.
 const BRICK_REPEAT:=3.7
-const BRICK_KINDS:=["boiler","burner_g2","process_chamber_g2","coking_furnace","water_wheel","piston_chamber","shaft_corner","shaft_tee","shaft_cross","rolling_mill","rolling_mill_g2","steam_engine","steam_turbine","drawing_extrusion","process_heat_recovery_g2","transmission_g2","transmission_g2_corner","transmission_g2_tee","transmission_g2_cross","heat_battery_g1","joining_g1","crusher_g1","gas_storage_g1","gas_storage_g2","retort","brick_retort","particulate_filter_g1","contactor_g1","workshop_room_electrical","workshop_room_forge","workshop_room_forge_g2","workshop_room_mechanical","workshop_room_tools","liquid_filter_g1","process_column_g1","separator_g1","machine_tool_g1","machine_works","assembly_g1"]
+const BRICK_KINDS:=["boiler","burner_g2","process_chamber_g2","coking_furnace","water_wheel","piston_chamber","shaft_corner","shaft_tee","shaft_cross","rolling_mill","rolling_mill_g2","steam_engine","steam_turbine","drawing_extrusion","process_heat_recovery_g2","transmission_g2","transmission_g2_corner","transmission_g2_tee","transmission_g2_cross","heat_battery_g1","joining_g1","crusher_g1","gas_storage_g1","gas_storage_g2","retort","brick_retort","particulate_filter_g1","contactor_g1","workshop_room_electrical","workshop_room_forge","workshop_room_forge_g2","workshop_room_mechanical","workshop_room_tools","liquid_filter_g1","process_column_g1","separator_g1","machine_works","assembly_g1"]
 ## Laid at a course of about 18 cm.
 const BRICK_HALF_KINDS:=["workshop","advanced_workshop"]
 ## Large and right-sized brick in one mesh: projected in metres instead of by UV.
@@ -43,7 +43,6 @@ const PAINTED:={
 	"generator_g5":["CleanEnamel"],
 	"generator_g6":["CleanEnamel"],
 	"rolling_mill_g3":["CleanEnamel"],
-	"machine_tool_g4":["CleanEnamel"],
 	"assembly_g3":["CabinetGrey"],
 	"assembly_g4":["CabinetGrey","Iron"],
 	"supercritical_turbine":["DarkAlloy"],
@@ -86,7 +85,6 @@ const DARKENED:={
 	"modern_workshop":{"SheetGrey":"grey","SatinSteel":"steel"},
 	"workshop_room_tools_g2":{"SheetGrey":"grey","NeutralEnamel":"steel","SatinSteel":"steel"},
 	"workshop_room_computer":{"SheetGrey":"grey","NeutralEnamel":"grey","CleanEnamel":"steel","SatinSteel":"steel"},
-	"machine_tool_g2":{"CleanEnamel":"steel","DarkAlloy":"gunmetal"},
 	"rolling_mill_g2":{"CleanEnamel":"steel","SheetGrey":"steel","DarkAlloy":"gunmetal"},
 	"particulate_filter_g2":{"SheetGrey":"steel","CleanEnamel":"steel"},
 	"heat_battery_g1":{"HeatBatteryPaleCladding":"steel"},
@@ -107,7 +105,6 @@ const RECOATED:={
 	"boiler":{"Shell":"cast","Iron":"cast"},
 	"drawing_extrusion":{"Static/Iron":"cast","Iron":"gunmetal","Blue":"brass"},
 	"joining_g1":{"ForgedIron":"cast","JoiningG1CastIron":"gunmetal","JoiningG1Concrete":"paving"},
-	"machine_tool_g1":{"ForgedIron":"cast","MachinePaint":"gunmetal"},
 	"press_g1":{"ForgedIron":"cast"},
 	"particulate_filter_g1":{"ForgedIron":"cast"},
 	"gas_storage_g1":{"ForgedIron":"cast"},

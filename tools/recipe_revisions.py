@@ -253,7 +253,10 @@ def arc_furnaces(orders):
 
 # Owner, 26 December 2026 (evening): the materials the shops wait for, docs/recipe-rulings.md.
 SHOPS = ['workshop', 'advanced_workshop', 'modern_workshop', 'advanced_workshop_g4']
-CUTTERS = ['cutter_g1', 'cutter_g2', 'cutter_g3', 'cutter_g4']
+# Owner, 26 December 2026 (night): the Cutter is the Machine Tool. The saw bench is its grade 1, and the older machine tools are grades 2 to 5.
+MACHINE_TOOLS = ['machine_tool_g1', 'machine_tool_g2', 'machine_tool_g3', 'machine_tool_g4', 'machine_tool_g5']
+SLID = {'machine_tool_g1': 'machine_tool_g2', 'machine_tool_g2': 'machine_tool_g3', 'machine_tool_g3': 'machine_tool_g4', 'machine_tool_g4': 'machine_tool_g5',
+        'cutter_g1': 'machine_tool_g1', 'cutter_g2': 'machine_tool_g3', 'cutter_g3': 'machine_tool_g4', 'cutter_g4': 'machine_tool_g5'}
 FURNACES = ['furnace', 'furnace_g2', 'furnace_g3', 'furnace_g4']
 MOULDS = ['casting_mould', 'casting_mould_g2', 'casting_mould_g3']
 COPPER = {1: ('Recovered', 1), 2: ('Fire-refined', 1.5), 3: ('Electrolytic', 2.3), 4: ('High-conductivity electrolytic', 3.5),
@@ -278,6 +281,28 @@ def shift_copper(orders):
             old, parts[at] = parts[at], str(int(parts[at])+1)
             order['id'] = '_'.join(parts)
             order['name'] = order['name'].replace(f'Copper G{old}', f'Copper G{parts[at]}')
+
+
+def slide_machine_tools(export):
+    """Puts the Cutters and the machine tools in one line of five grades. Runs once."""
+    if not any('cutter_g1' in order['hosts'] for order in export['recipes']):
+        return
+    for order in export['recipes']:
+        # Whatever a Cutter of grade 1 did, the lathe shop of grade 2 does too, because it keeps the saw.
+        first = min((MACHINE_TOOLS.index(SLID[h]) for h in order['hosts'] if h in SLID), default=None)
+        if first is None:
+            continue
+        at = min(order['hosts'].index(h) for h in order['hosts'] if h in SLID)
+        others = [h for h in order['hosts'] if h not in SLID]
+        order['hosts'] = others[:at]+MACHINE_TOOLS[first:]+others[at:]
+        order['building_type'] = SLID.get(order['building_type'], order['building_type'])
+        if order['production'].get('station') == 'Cutter':
+            order['production']['station'] = 'Sawing'
+    rules = export['rules']
+    for key in ('buildCosts', 'module_bills'):
+        rules[key] = {SLID.get(site, site): value for site, value in rules[key].items()}
+    for entry in rules['installations']:
+        entry['site'] = SLID.get(entry['site'], entry['site'])
 
 
 ACID = {1: ('Sulfuric', 1), 2: ('Hydrochloric', 1.5), 3: ('Hydrofluoric', 2.3)}
@@ -378,17 +403,17 @@ def materials(orders):
         for step in ('cast', 'cool'):
             order = known[f'order_{step}_{metal}_{grade}']
             order['consumes'][0]['qty'] = order['produces'][0]['qty'] = qty
-    # Lumber comes from a Cutter. Its waste is Forestry Waste or Woodchips.
+    # Lumber comes from a Machine Tool, which saws from grade 1. Its waste is Forestry Waste or Woodchips.
     lumber = 'order_sawn_lumber_1_24b04843bd00'
-    change(lumber, [line('wood', 16)], [out('sawn_lumber', 12), out('forestry_waste', 4)], hosts=CUTTERS, station='Cutter')
-    add(lumber, 'sawn_lumber', 'Sawn Lumber', 1, 'Saw logs and chip the waste', CUTTERS, [line('wood', 16)],
+    change(lumber, [line('wood', 16)], [out('sawn_lumber', 12), out('forestry_waste', 4)], hosts=MACHINE_TOOLS, station='Sawing')
+    add(lumber, 'sawn_lumber', 'Sawn Lumber', 1, 'Saw logs and chip the waste', MACHINE_TOOLS, [line('wood', 16)],
         [out('sawn_lumber', 12), out('woodchips', 4)])['name'] = 'Sawn Lumber · Saw logs and chip the waste'
-    for key in ('order_woodchips_1_d4bb524b270e', 'order_woodchips_1_963bc84dd464'): change(key, hosts=CUTTERS, station='Cutter')
-    for key, first in (('order_window_frame_1_f06f087eaafd', 1), ('order_roof_tiles_1_544c6d137fad', 1), ('order_roof_tiles_2_976f424d05da', 2),
-                       ('order_window_frame_2_18761b875727', 2), ('order_magnetic_core_1_ae0c203be139', 2), ('order_magnetic_core_2_11e07fd59a0c', 3),
-                       ('order_window_frame_3_7ed59c5db1bc', 3), ('order_magnetic_core_3_45904cbd0941', 3), ('order_magnetic_core_4_c168a04d1b22', 4),
-                       ('order_frame_4_843f7e3d137d', 4)):
-        known[key]['hosts'] = [h for h in known[key]['hosts'] if h not in CUTTERS]+CUTTERS[first-1:]
+    for key in ('order_woodchips_1_d4bb524b270e', 'order_woodchips_1_963bc84dd464'): change(key, hosts=MACHINE_TOOLS, station='Sawing')
+    for key, first in (('order_window_frame_1_f06f087eaafd', 1), ('order_roof_tiles_1_544c6d137fad', 1), ('order_roof_tiles_2_976f424d05da', 3),
+                       ('order_window_frame_2_18761b875727', 3), ('order_magnetic_core_1_ae0c203be139', 3), ('order_magnetic_core_2_11e07fd59a0c', 4),
+                       ('order_window_frame_3_7ed59c5db1bc', 4), ('order_magnetic_core_3_45904cbd0941', 4), ('order_magnetic_core_4_c168a04d1b22', 5),
+                       ('order_frame_4_843f7e3d137d', 5)):
+        known[key]['hosts'] = [h for h in known[key]['hosts'] if h not in MACHINE_TOOLS]+MACHINE_TOOLS[first-1:]
     # Leather. The older recipe in recipes.json is the Workshop's own.
     # Acid. Sulfur comes late, gypsum can be dug at Tech Level 2: roasted with carbon it gives off the gas and leaves lime.
     add('order_acid_1_c71fc5ae44d0', 'acid', 'Acid', 1, 'Roast gypsum', ['process_column_g1', 'process_column_g2', 'process_column_g3'],
@@ -425,7 +450,7 @@ def materials(orders):
     for label, consumes, qty in reversed([
             ('From wood and a little iron', [line('wood', 4), line('iron', 2)], 4), ('From wood and iron', [line('wood', 4), line('iron', 4)], 8),
             ('From iron and fasteners', [line('iron', 6), line('fastener', 12)], 12), ('From metal scrap', [line('scrap', 8), line('wood', 2)], 4)]):
-        order = add(tool, 'tool', 'Tool', 1, label, ['machine_tool_g1', 'machine_tool_g2', 'machine_tool_g3', 'machine_tool_g4'], consumes, qty)
+        order = add(tool, 'tool', 'Tool', 1, label, MACHINE_TOOLS[1:], consumes, qty)
         if label == 'From metal scrap': order['production']['bench'] = False
         orders.remove(order); orders.insert(min(i for i, r in enumerate(orders) if r['product_family'] == 'tool'), order)
     change('order_tool_2_ba21e0ed0ebe', [line('tool', 4, 1, 1), line('steel', 1), line('drill', 1, 1, 3)], 4, detail='Recover usable parts from the previous grade.')
@@ -691,6 +716,7 @@ def metal_refining(orders):
 def revise(export):
     shift_copper(export['recipes'])
     shift_acid(export['recipes'])
+    slide_machine_tools(export)
     retort_orders(export)
     pending = dict(RECIPES)
     vehicles = dict(VEHICLES)

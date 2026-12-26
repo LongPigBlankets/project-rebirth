@@ -20,7 +20,7 @@ The owner's answers to the 28 points in `manufacturing-open-recipes.md`, now in 
 
 | Good | Batch | Where |
 |---|---|---|
-| Sawn Lumber | 16 wood to 12 + 4 Forestry Waste, or + 4 Woodchips | Cutter G1 to G4 (`cutter.md`), at half speed in a Workshop |
+| Sawn Lumber | 16 wood to 12 + 4 Forestry Waste, or + 4 Woodchips | Machine Tool G1 to G5 (`machine-tool.md`), at half speed in a Workshop |
 | Leather G1 | 8 hides + 2 Vinegar (or 2 Acid G1) + 4 water to 4 + 4 Wastewater (*mine*) | Leather works; a Workshop takes 2 hours |
 | Lime | 6 limestone + 1 Medium heat to 4 lime + 2 CO2 (*mine*) | Kiln |
 | Cement G1 | 4 lime + 2 sand to 4 | Kiln, Crusher |
