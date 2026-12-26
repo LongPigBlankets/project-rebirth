@@ -104,22 +104,27 @@ The Machine Tool and the Mixer are done. Of the recipes in `recipe-rulings.md` a
 
 Owner's rule: at higher grades the shop increasingly fills its whole footprint with large, hulking machinery that connects to each other, and shows only one mechanism that tells what the module does, such as pressing.
 
-![Drafts of Assembly, grades 1 to 5](plans/assembly-grades-drafts.jpg)
+![Mockups of Assembly, grades 1 to 4](plans/assembly-mockups.jpg)
 
-Assembly is drafted first. The one mechanism is the same at every grade and in the same place: a motor's rotor going into its housing on a turntable.
+Assembly is drawn first, in four grades. The one mechanism is the same at every grade and in the same place: a motor's rotor going into its housing on a turntable. The drafts at true scale behind the mockups are in `plans/assembly-grades-drafts.jpg`.
 
 | Grade | Machine | Tallest |
 |---|---|---|
-| G1 | an open yard; a gantry crane lowers the rotor by hand | 8.2 m |
+| G1 | an open yard; a gantry crane holds the rotor in slings | 8.2 m |
 | G2 | the winder in the west third is cased in; press, motor, gears, pumps and an electric hoist stand open on a steel frame | 7.6 m |
 | G3 | fitted composite shells on one axis; a yoke with three jaws slides the rotor home | 8.1 m |
-| G4 | a driverless shop of about 2030: two glass-fronted cells, a store tower and robots on a beam between them | 10.1 m |
-| G5 | the same parts grown into one tall shell; a bridge carries two robots on lifting masts, a third stands on the floor | 12.1 m |
+| G4 | a driverless works of about 2030 in one tall shell; robots hang from a bridge over the open bay; a switch cabinet with a high voltage sign stands out of the west end | 12.1 m |
 
-- Owner on the first round, 26 December: G2 more exposed, so that the step from G1 is less steep, but with its left third cased in; G4 was too futuristic and should aim at a 2030 concept, fully autonomous with some parts still visible; G4 25% taller than G3 and G5 50% taller.
-- All five stand on 16 x 10 m with the conveyor along the back edge. In G2 finished motors roll out under the deck; from G3 on goods pass through two openings in the back.
-- The catalogue has Assembly at grades 1 to 4 only. G5 would be a new building.
-- These are free drafts, not in the game. Mockups wait for the owner's yes.
+- Owner, 26 December: G2 more exposed than the first draft, with its left third cased in; the first G4 was too futuristic, aim at a 2030 concept, fully autonomous with some parts visible. G2 and G3 approved. The draft that was called G5 became G4; there is no G5.
+- All four stand on 16 x 10 m with the conveyor along the back edge. In G2 finished motors roll out under the deck; in G3 and G4 goods pass through two openings in the back.
+- Mockups made on 26 December, one image per grade. Not in the game.
+
+Where the mockups are wrong and the drafts hold:
+
+- G1: the right end of the housing looks closed. It must be open, since the rotor goes in there.
+- G2: the front tie rod stops in mid air. Both rods run from the housing to the plate and hold the press together. The slab has no cut corner. The small gear on the motor is missing.
+- G3: the orange ring needs its three jaws.
+- G4: the robot under the bridge holds the rotor; the one on the floor bolts up the housing.
 
 ## Roofs, 26 December 2026
 
