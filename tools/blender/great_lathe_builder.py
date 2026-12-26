@@ -6,12 +6,13 @@ How it works. An open four-cylinder engine turns the overhead shaft by a flat be
 shaping machine and the drill. Steel comes and goes on the rollers along the back edge, and every machine reaches them. A hand crane lifts a finished roll
 off the lathe on to a broad conveyor of slats that runs north to the rollers. The drill's work slides over a short link on to rollers that fall west to the same
 slats. The shaping machine has a short table of rollers of its own. A scraper pulls the shavings out from under the lathe and up into the trough,
-which leaves in the middle of the east edge.
+which leaves in the middle of the east edge. Only the drill's corner is closed in: a case round its belt and its column's foot, a glazed booth round the gear on its
+table, and lids over the scraper's channel.
 """
-import argparse, sys
+import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from machine_tool_kit import *
+from assembly_kit import *
 
 GREEN = '65736a'                            # greyer than the other machines' green
 LY, LZ = 2.35, 1.95                         # the lathe's axis
@@ -175,10 +176,51 @@ def yard():
     barrel(.55, 4.35, GREEN, T); barrel(1.25, 4.55, RED, T)
 def belts():
     belt((HEAD_X, SY, SZ), .45, (HEAD_X, LY, 3.6), .42, 'X', .15); belt((COUNTER[0], SY, SZ), .32, COUNTER, .42, 'X', .13); belt((ENGINE_X, SY, SZ), .50, (ENGINE_X, EY, EZ), .62, 'X', .18); belt((TOP[0], SY, SZ), .28, TOP, .24, 'X', .12)
+
+
+# ------------------------------------------------------------------ what closes in the drill's corner
+DK = '46524c'; TX, TY, TZ = TOP
+def belt_guard():
+    """A flat riveted case round the drill's belt, with a mesh window; it hangs from the last post and stands on the column."""
+    x0,x1=15.09,15.47; (ya,za),(yb,zb)=(SY,SZ),(TY,TZ); L=math.hypot(ya-yb,za-zb); d=((ya-yb)/L,(za-zb)/L); n=(-d[1],d[0]); ra,rb=.40,.36; pts=[]
+    for (cy,cz),r,t0 in (((ya,za),ra,-1),((yb,zb),rb,1)):
+        base=math.atan2(n[1],n[0]); k=5
+        for i in range(k+1): t=base+(-math.pi*i/k if t0<0 else math.pi-math.pi*i/k) ; pts.append((cy+r*math.cos(t),cz+r*math.sin(t)))
+    hulk(pts,x0,x1,'X',GREEN,.98,.05,PAINT,.82,(9.,9.,.22,.6),seed=4)
+    # slots through which one sees the belt, front face (west)
+    for s in (-1,1):
+        for i in range(7 if not far() else 0):
+            t=.42+.36*i; c=(yb+d[0]*t+n[0]*.13*s,zb+d[1]*t+n[1]*.13*s); q=[(c[0]+d[0]*u*.13+n[0]*w*.035,c[1]+d[1]*u*.13+n[1]*w*.035) for u,w in ((-1,-1),(1,-1),(1,1),(-1,1))]
+            for x,o in ((x0-.004,-1),(x1+.004,1)): tint(.15); f=[V((x,y,z)) for y,z in q]; faces(BLACK,f,[(0,1,2,3),(3,2,1,0)])
+    tint(.6); bar(IRON,(14.98,SY,4.35),(15.2,SY-.25,4.42),.07); [bar(IRON,(x,TY+.02,3.86),(x,TY+.02,4.0),.08) for x in (15.12,15.42)]
+def column_case():
+    """Gears and the lift of the drill's arm, cased in round the column's foot."""
+    x0,x1,y0,y1=14.62,15.86,1.96,3.44; hulk([(x0,.41),(x1,.41),(x1,1.95),(x1-.22,2.30),(x0+.22,2.30),(x0,1.95)],y0,y1,'Y',GREEN,1.,.10,PAINT,.82,(1.2,.9,.24,.8),seed=8); hulk([(x0-.05,.41),(x1+.03,.41),(x1+.03,.62),(x0-.05,.62)],y0-.05,y1+.05,'Y',DK,.95,.03,PAINT)
+    tint(.62,DK); [block(x0-.03,x1+.03,y0-.03,y1+.03,z,z+.07,PAINT) for z in (1.90,)]
+    cover('-y',y0,14.78,15.32,.72,1.62,GREEN,.92,PAINT); louvres('-y',y0,15.40,15.76,.80,1.55,DK,.5); cover('x',x1,2.15,3.25,.72,1.7,GREEN,.92,PAINT)
+    with here(TX,TY): tint(.6); rev(IRON,[(2.28,.37),(2.28,.50),(2.38,.50),(2.42,.36)],26); bolts(2.385,.45,8,.045)
+    gauge((14.95,y0-.02,1.76),'-Y',.08); tint(.7,RED)
+    with lying((15.60,y0-.06,1.74),'-Y'): handwheel(.13,4,PAINT,.018)
+    for x in (14.75,): tint(.5); far() or tube(BLACK,[(x,y1-.1,2.25),(x,y1-.1,2.62),(14.45,2.96,2.72)],.035,8,.1)
+def booth():
+    """A guard round the drill's table: glass in a steel frame to the south, louvred sheet to the west, the side to the rollers hung with strips."""
+    x0,x1,y0,y1,z0,z1=13.30,14.60,2.02,3.34,1.06,2.14; tint(.98,GREEN); hulk([(x0,.41),(x1,.41),(x1,1.06),(x0,1.06)],y0,y1,'Y',GREEN,.96,.05,PAINT,.84,(9.,9.,.22,.6),seed=2)
+    tint(.80,DK); [bar(PAINT,(x,y,1.0),(x,y,z1),.08) for x in (x0+.04,x1-.04) for y in (y0+.04,y1-.04)]; [bar(PAINT,(x0,y,z),(x1,y,z),.08) for y in (y0+.04,y1-.04) for z in (z1,)]; [bar(PAINT,(x,y0,z1),(x,y1,z1),.08) for x in (x0+.04,x1-.04)]; bar(PAINT,(x0,y0+.04,1.10),(x1,y0+.04,1.10),.08); bar(PAINT,((x0+x1)/2,y0+.04,1.06),((x0+x1)/2,y0+.04,z1),.05)
+    pane([(x0+.05,y0+.03,1.12),(x1-.05,y0+.03,1.12),(x1-.05,y0+.03,z1),(x0+.05,y0+.03,z1)])
+    pane([(x0+.03,y1-.05,1.52),(x0+.03,y0+.05,1.52),(x0+.03,y0+.05,z1),(x0+.03,y1-.05,z1)]); tint(.92,GREEN); block(x0+.01,x0+.05,y0+.06,y1-.06,1.06,1.52,PAINT); louvres('-x',x0+.01,y0+.14,y1-.14,1.12,1.46,DK,.5)
+    tint(.28); far() or [block(x0+.10+.155*i,x0+.24+.155*i,y1-.03,y1-.015,1.30,z1-.04,BLACK) for i in range(8)]
+    tint(.55); far() or [box(IRON,(x,y0-.005,z),(.05,.05,.16)) for x in (x0+.04,) for z in (1.35,1.9)]; tint(.72,RED); far() or bar(PAINT,(x1-.12,y0-.03,1.5),(x1-.12,y0-.03,1.78),.035)
+def chip_lids():
+    """Sheet lids over the scraper's channel, the last one thrown open."""
+    x0,x1,a,c=12.16,13.04,1.45,3.62; f=lambda y:.26+(.68-.26)*(y-1.45)/3.29; n=3
+    for i in range(n):
+        p,q=a+(c-a)*i/n,a+(c-a)*(i+1)/n; z=lambda y:f(y)+.19
+        if i==0: tint(.80,GREEN); continue
+        tint(1.,GREEN); plated([(x,y,z(y)+h) for h,e in ((0,0),(.20,.16)) for x,y in ((x0+e,p+.01),(x1-e,p+.01),(x1-e,q-.01),(x0+e,q-.01))],.02,PAINT); tint(.6); far() or [block(x0+.36,x0+.52,(p+q)/2-.02,(p+q)/2+.02,z(q)+.18,z(q)+.26,IRON)]
 def fixed():
     spots = [near_to((-1.2, 2.3-5), 3.4), near_to((3., 2.35-5), 3.), near_to((4.9, 1.7), 2.8), near_to((-5.4, 1.7), 2.2), near_to((6.2, 2.7-5), 2.)]
     slab(T, lambda x, y: .58*max(f(x, y) for f in spots), 9)
-    with placed(PLOT_AT): lathe(); overhead(); crane(); shaper(); drill(); engine(); waste_(); yard(); belts(); shavings(5.6, 8.4, .75, 1.15, T, 40, 4, .07); shavings(1.4, 2.6, 5.7, 5.95, T, 10, 5, .05)
+    with placed(PLOT_AT): lathe(); overhead(); crane(); shaper(); drill(); engine(); waste_(); yard(); belts(); belt_guard(); column_case(); booth(); chip_lids(); shavings(5.6, 8.4, .75, 1.15, T, 40, 4, .07); shavings(1.4, 2.6, 5.7, 5.95, T, 10, 5, .05)
 def rev_at_(x, y, rings, m, n=28):
     with here(x, y): rev(m, rings, n)
 
@@ -187,6 +229,4 @@ PARTS = [('Steel', None, Matrix.Identity(4), fixed), ('CutShaft', None, at(0., S
     ('CutChuck', None, at(0., LY, LZ), chuck), ('CutSaddle', None, at(5.35, 0.), saddle), ('CutRam', None, at(0., 0.), ram), ('CutDrill', None, at(*BIT), bit), ('CutCrank', None, at(0., EY, EZ), crank), ('CutFan', None, at(15.36, EY, EZ), fan), ('CutCrane', None, at((POSTS[1]+POSTS[2])/2, 4.45, 3.98), crane_beam)] + \
     [(f'CutRod{i}', None, at(x, EY, EZ+s*THROW), con_rod) for i, (x, s) in enumerate(zip(CYL, (1, -1, -1, 1)))]
 
-if __name__ == '__main__':
-    p = argparse.ArgumentParser(); p.add_argument('--output', required=True); q = p.parse_args(sys.argv[sys.argv.index('--')+1:])
-    advanced_materials(); export(PARTS, MARKS, (Path(q.output)/'machine_tool_g2.glb').resolve(), Pictures(), HALF, 5.4)
+if __name__ == '__main__': build(PARTS, 'machine_tool_g2', 5.4, shop.MARKS)

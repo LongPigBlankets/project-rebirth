@@ -25,9 +25,9 @@ def finishes():
         if n.type != 'TEX_IMAGE': continue
         kind = next(k for k in ('color', 'normal', 'roughness') if k in n.image.name); space = n.image.colorspace_settings.name
         n.image = bpy.data.images.load(str(folder/f'advanced_stainless_{kind}.png'), check_existing=True); n.image.name = f'advanced_stainless_{kind}'; n.image.colorspace_settings.name = space
-def build(parts, name, top):
+def build(parts, name, top, marks=None):
     p = argparse.ArgumentParser(); p.add_argument('--output', required=True); q = p.parse_args(sys.argv[sys.argv.index('--')+1:])
-    finishes(); kit_pane(CLEAR); glass = bpy.data.materials[CLEAR].node_tree.nodes['Principled BSDF']; glass.inputs['Alpha'].default_value = .13; glass.inputs['Base Color'].default_value = (.20, .34, .36, 1.); export(parts, MARKS, (Path(q.output)/f'{name}.glb').resolve(), Pictures(), HALF, top)
+    finishes(); kit_pane(CLEAR); glass = bpy.data.materials[CLEAR].node_tree.nodes['Principled BSDF']; glass.inputs['Alpha'].default_value = .13; glass.inputs['Base Color'].default_value = (.20, .34, .36, 1.); export(parts, marks or MARKS, (Path(q.output)/f'{name}.glb').resolve(), Pictures(), HALF, top)
 
 
 # ------------------------------------------------------------------ plated bodies
@@ -209,3 +209,25 @@ def pane(q): tint(1.); faces(CLEAR, [V(p) for p in q], [(0, 1, 2, 3)])
 def screen(x0, x1, y, k, h=1.42, hue=DARK):
     """A low glass guard."""
     tint(.9, hue); [block(q, q+.07, y-.035, y+.035, T, h, COAT) for q in (x0+(x1-x0-.07)*i/k for i in range(k+1))]; block(x0, x1, y-.04, y+.04, h-.02, h+.05, COAT); far() or block(x0, x1, y-.02, y+.02, .24, .29, COAT); pane([(x0+.07, y, .29), (x1-.07, y, .29), (x1-.07, y, h-.02), (x0+.07, y, h-.02)])
+
+
+# ------------------------------------------------------------------ mouths and gears
+def curtain(face, at_, u0, u1, z0, z1, hue=CHAR, k=9):
+    """A dark mouth with rubber strips and a frame round it, on a wall that looks along `face`."""
+    s=-1 if face[0]=='-' else 1; X=face[-1]=='x'
+    def lay(d0,d1,a,b,c,d,m): lo,hi=sorted((at_+s*d0,at_+s*d1)); box(m,((lo+hi)/2,(a+b)/2,(c+d)/2),(hi-lo,b-a,d-c)) if X else box(m,((a+b)/2,(lo+hi)/2,(c+d)/2),(b-a,hi-lo,d-c))
+    tint(.10); lay(0,.012,u0,u1,z0,z1,BLACK); w=(u1-u0)/k
+    for i in range(k if not far() else 0): tint(.34 if i%2 else .26); lay(.012,.03,u0+w*i+.012,u0+w*(i+1)-.012,z0+.03,z1,BLACK)
+    tint(.95,hue); [lay(-.02,.11,a,b,z0,z1+.12,COAT) for a,b in ((u0-.12,u0),(u1,u1+.12))]; lay(-.02,.11,u0,u1,z1,z1+.12,COAT)
+def mesh(wheels):
+    """Spur wheels whose axes look south, each in mesh with the one before it: (x, z, radius, teeth). Gives the angle each must stand at; the teeth are of one size."""
+    inv = AXIS['-Y'].to_3x3().inverted(); ang = lambda a, b: math.atan2(*reversed((inv @ V((b[0]-a[0], 0, b[1]-a[1])))[:2])); turns = [0.]
+    for o, w in zip(wheels, wheels[1:]):
+        assert abs(math.hypot(w[0]-o[0], w[1]-o[1])-.955*(w[2]+o[2])) < .03; f = ((ang(o, w)-turns[-1])*o[3]/math.tau) % 1.; turns.append(ang(w, o)+(f+.5)*math.tau/w[3])
+    return turns
+def beside(o, r, deg):
+    """Where a wheel of radius r meshes with the wheel o, in the direction `deg`."""
+    d = .955*(o[2]+r); return o[0]+d*math.cos(math.radians(deg)), o[1]+d*math.sin(math.radians(deg))
+def spur(r, k, w, turn, y=0., hue=BRIGHT):
+    """One wheel drawn on its own axis, which looks south; y is its back."""
+    with placed(Matrix.Translation(V((0, y, 0))) @ AXIS['-Y'] @ Matrix.Rotation(turn, 4, 'Z')): gearwheel(r, w, 0., ALLOY, k, hue); tint(.6, STEEL); q = .10*min(1., r/.4); rev(ALLOY, [(w, q), (w*1.45, q), (w*1.45, 0)], 16)
