@@ -8,7 +8,7 @@ const Bridges=preload("res://scripts/bridge_layout.gd")
 const Solver=Reach.Solver
 const N:=Reach.N
 const CADENCE:=Solver.STEP*Definitions.GAME_SECONDS_PER_REAL_SECOND
-const WATER_SITES:=["pump","water_wheel","hydro_turbine","kaplan_turbine","dam","tent","storage"]
+const WATER_SITES:=["pump","water_wheel","hydro_turbine","kaplan_turbine","dam","tent","storage","mixed_store_g1","mixed_store_g2"]
 var pages:Dictionary[Vector2i,Reach]={}
 var live:Dictionary[Vector2i,Reach]={}
 class Group:

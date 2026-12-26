@@ -1,0 +1,78 @@
+{
+  "id": "polymer",
+  "assemblies": 101,
+  "triangles": 1692788,
+  "bounds": [
+    [
+      -20.0,
+      20.0
+    ],
+    [
+      -60.0,
+      60.0
+    ],
+    [
+      0.0,
+      51.649
+    ]
+  ],
+  "ports": {
+    "west_south": [
+      -20,
+      -30,
+      1.52
+    ],
+    "west_north": [
+      -20,
+      30,
+      1.52
+    ],
+    "east_south": [
+      20,
+      -30,
+      1.52
+    ],
+    "east_north": [
+      20,
+      30,
+      1.52
+    ]
+  },
+  "panes": 672,
+  "dispatch": {
+    "pickup": {
+      "point": [
+        -11.785,
+        57.838,
+        0.944
+      ],
+      "mode": "pickup",
+      "bed_m": 0.835
+    },
+    "lorry": {
+      "point": [
+        -4.965,
+        57.838,
+        1.601
+      ],
+      "mode": "lorry",
+      "bed_m": 1.492
+    },
+    "belt_out": {
+      "point": [
+        -1.0,
+        60,
+        0.8
+      ],
+      "mode": "bulk"
+    },
+    "pipe_out": {
+      "point": [
+        5.0,
+        60,
+        0.65
+      ],
+      "mode": "liquid"
+    }
+  }
+}

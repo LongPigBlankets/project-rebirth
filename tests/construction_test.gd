@@ -32,6 +32,7 @@ func _init() -> void:
 		if Definitions.BUILDING_TYPES[id].module:
 			var bill: Dictionary = Definitions.BUILDING_TYPES[id].construction_cost
 			if id in basic_modules: bill = {"brick": 10, "iron": 10, "concrete_block": 10}
+			if id == "heat_source": bill = {"brick": 20, "iron": 5} # Within reach before there is much iron: the furnace needs its heat.
 			if id in ["ventilation_g2", "ventilation_g3"]: bill = fan_cost
 			bill=bill.duplicate()
 			for t in C.bill(id):

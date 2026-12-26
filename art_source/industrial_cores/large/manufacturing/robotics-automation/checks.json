@@ -1,0 +1,73 @@
+{
+  "transparent_panes_checked": 97,
+  "west_south": {
+    "roller_gap_m": 1.9073486328125e-06,
+    "utility_gap_m": 1.9110702922202824e-06,
+    "location": [
+      -20.0,
+      -30.0,
+      1.5199999809265137
+    ],
+    "yaw": 0,
+    "reflect_depth": true
+  },
+  "west_north": {
+    "roller_gap_m": 1.9073486328125e-06,
+    "utility_gap_m": 2.7000311977639496e-06,
+    "location": [
+      -20.0,
+      30.0,
+      1.5199999809265137
+    ],
+    "yaw": 0,
+    "reflect_depth": false
+  },
+  "east_south": {
+    "roller_gap_m": 1.9073486328125e-06,
+    "utility_gap_m": 1.9110702922202824e-06,
+    "location": [
+      20.0,
+      -30.0,
+      1.5199999809265137
+    ],
+    "yaw": 180,
+    "reflect_depth": false
+  },
+  "east_north": {
+    "roller_gap_m": 1.9073486328125e-06,
+    "utility_gap_m": 2.7000311977639496e-06,
+    "location": [
+      20.0,
+      30.0,
+      1.5199999809265137
+    ],
+    "yaw": 180,
+    "reflect_depth": true
+  },
+  "bounds": [
+    [
+      -20.0,
+      20.002
+    ],
+    [
+      -30.0,
+      30.0
+    ],
+    [
+      0.0,
+      32.148
+    ]
+  ],
+  "triangles": 425028,
+  "articulated_arms": 18,
+  "wrist_checks": 2592,
+  "minimum_carrier_centres": 6.2398527933143315,
+  "frames": 144,
+  "exit_dimensions_m": [
+    2.6775,
+    1.981,
+    1.8888
+  ],
+  "exit_deck_height_m": 1.52,
+  "exit_height_m": 3.4088
+}

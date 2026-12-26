@@ -273,7 +273,10 @@ static func choose_load(world,s:SettlerData) -> void:
 	var candidates:Array=[]
 	for pile in world.ground_goods:
 		if pile.quantity>=1 and room_for(cart,pile.good)>0: candidates.append(pile)
-	candidates.sort_custom(func(a,b): return s.position.distance_squared_to(Definitions.tile_center(a.cell))<s.position.distance_squared_to(Definitions.tile_center(b.cell)))
+	var ranks:Array=world.Priorities.urgent(world)
+	candidates.sort_custom(func(a,b):
+		var one:int=world.Priorities.pile_rank(ranks,a); var two:int=world.Priorities.pile_rank(ranks,b)
+		return one<two if one!=two else s.position.distance_squared_to(Definitions.tile_center(a.cell))<s.position.distance_squared_to(Definitions.tile_center(b.cell)))
 	for pile in candidates:
 		if assign_load(world,s,pile.id,false): return
 
@@ -360,6 +363,13 @@ static func delivery_target(world,s: SettlerData,prospective:String="") -> Dicti
 		world.Orders.reserve(world,s,world.get_cart(nearest.cart),s.carried_good,s.carried_amount)
 	return nearest
 
+## A driver sets down whatever they carry as they board: with full hands they would never fetch a load, and a vehicle takes
+## one good at a time, so a handful of something else in it would keep it from any other.
+static func set_down(world,s: SettlerData) -> void:
+	if s.carried_amount<=0: return
+	world.drop_goods(s.carried_good,s.carried_amount,Definitions.world_tile(s.position),s.cheat_cargo,s.carried_grade)
+	world._empty_hands(s)
+
 static func deposit(world,s: SettlerData,target: Dictionary) -> void:
 	var cart:=get_cart(world,int(target.cart))
 	if cart.is_empty() or cart.get("broken",false): return
@@ -393,7 +403,7 @@ static func assign_delivery(world,cart: Dictionary,s: SettlerData) -> bool:
 static func near_supply(world,at: Vector3) -> bool:
 	if at.distance_to(Definitions.tile_center(world.depot))<=5: return true
 	for b in world.buildings:
-		if b.kind in ["storage","workshop","advanced_workshop"] and world.usable_building(b) and at.distance_to(Definitions.tile_center(b.entrance_tile()))<=5: return true
+		if (Definitions.general_store(b.kind) or b.kind in ["workshop","advanced_workshop"]) and world.usable_building(b) and at.distance_to(Definitions.tile_center(b.entrance_tile()))<=5: return true
 	return false
 
 ## MWh this vehicle would draw now. Only electric cars standing near Storage
@@ -483,6 +493,7 @@ static func tick(world:WorldState) -> void:
 				if s.path.is_empty(): world.command_move(s,Definitions.world_tile(position(cart)),false)
 				continue
 			s.driving=true
+			set_down(world,s)
 		s.pushing=hand_pushed(cart)
 		var p: Vector3=s.position
 		cart.position=[p.x,0,p.z]
@@ -509,7 +520,12 @@ static func tick(world:WorldState) -> void:
 				cart.mode="manual"
 			elif s.path.is_empty(): world.command_move(s,gate,false)
 			continue
-		if full(cart): cart.mode="unload"
+		if cart.mode=="loading":
+			world.Industry.Loose.tick(world,cart,s)
+			continue
+		if cart.get("keep",false) and count(cart)==0: cart.erase("keep")
+		# A load taken on at a Loose Store is going somewhere: it does not turn back to Storage by itself.
+		if full(cart) and not cart.get("keep",false): cart.mode="unload"
 		if cart.mode=="unload":
 			var target: Dictionary=world._delivery_target(s)
 			if target.get("mode")!="storage":
@@ -522,6 +538,7 @@ static func tick(world:WorldState) -> void:
 						var store: BuildingData=world.get_building(int(target.building))
 						store.inventory_buffers.water=world.Water.stored(store)+cart.cargo[good]
 				cart.cargo.clear()
+				cart.erase("keep")
 				cart.mode="manual" if cart.get("auto_haul",false) else "site"
 				if cart.mode=="manual":
 					cart.site=[target.tile.x,target.tile.y]

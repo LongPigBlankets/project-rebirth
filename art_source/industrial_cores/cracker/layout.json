@@ -1,0 +1,70 @@
+[
+  {
+    "host": "flow_heater_g1",
+    "port": "hot_out",
+    "side": "heater",
+    "origin_m": [
+      -15,
+      8,
+      0
+    ],
+    "yaw": 0,
+    "centre": [
+      -7,
+      9,
+      0.45
+    ],
+    "glb_marker": true
+  },
+  {
+    "host": "process_column_g1",
+    "port": "gas_in",
+    "side": "column",
+    "origin_m": [
+      -13,
+      -8,
+      0
+    ],
+    "yaw": 180,
+    "centre": [
+      -7,
+      -7,
+      0.45
+    ],
+    "glb_marker": false
+  },
+  {
+    "host": "heat_exchanger_g1",
+    "port": "gas_in",
+    "side": "exchanger",
+    "origin_m": [
+      15,
+      8,
+      0
+    ],
+    "yaw": 0,
+    "centre": [
+      7,
+      9,
+      0.45
+    ],
+    "glb_marker": true
+  },
+  {
+    "host": "condenser_g3",
+    "port": "gas_in",
+    "side": "condenser",
+    "origin_m": [
+      10,
+      -7,
+      0
+    ],
+    "yaw": 0,
+    "centre": [
+      7,
+      -7,
+      0.45
+    ],
+    "glb_marker": true
+  }
+]

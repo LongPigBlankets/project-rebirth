@@ -1,0 +1,111 @@
+{
+  "id": "power_g2",
+  "assemblies": 84,
+  "triangles": 1115278,
+  "bounds": [
+    [
+      -20.0,
+      20.0
+    ],
+    [
+      -60.0,
+      60.0
+    ],
+    [
+      0.0,
+      66.0
+    ]
+  ],
+  "ports": {
+    "west_south": [
+      -20,
+      -30,
+      1.52
+    ],
+    "west_north": [
+      -20,
+      30,
+      1.52
+    ],
+    "east_south": [
+      20,
+      -30,
+      1.52
+    ],
+    "east_north": [
+      20,
+      30,
+      1.52
+    ]
+  },
+  "panes": 438,
+  "tech_level": 5,
+  "terminals": {
+    "gas_in": {
+      "id": "gas_in",
+      "offset": [
+        15,
+        59
+      ],
+      "height": 0.45,
+      "direction": "south",
+      "transport_class": "gas",
+      "kind": "in"
+    },
+    "water_in": {
+      "id": "water_in",
+      "offset": [
+        2,
+        59
+      ],
+      "height": 0.65,
+      "direction": "south",
+      "transport_class": "liquid",
+      "kind": "in"
+    },
+    "electricity_out": {
+      "id": "electricity_out",
+      "offset": [
+        8,
+        0
+      ],
+      "height": 20.5,
+      "direction": "north",
+      "transport_class": "electricity",
+      "kind": "out"
+    },
+    "exhaust_out": {
+      "id": "exhaust_out",
+      "offset": [
+        16,
+        0
+      ],
+      "height": 3.2,
+      "direction": "north",
+      "transport_class": "exhaust",
+      "kind": "out"
+    },
+    "hot_water_out": {
+      "id": "hot_water_out",
+      "offset": [
+        17,
+        0
+      ],
+      "height": 1.05,
+      "direction": "north",
+      "transport_class": "hot_water",
+      "kind": "out"
+    },
+    "coolant_in": {
+      "id": "coolant_in",
+      "offset": [
+        18,
+        0
+      ],
+      "height": 0.65,
+      "direction": "north",
+      "transport_class": "liquid",
+      "kind": "in"
+    }
+  }
+}

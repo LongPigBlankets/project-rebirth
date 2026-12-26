@@ -1,0 +1,70 @@
+[
+  {
+    "host": "electrolyser_g2",
+    "port": "liquor_out",
+    "side": "electrolyser",
+    "origin_m": [
+      -11,
+      9,
+      0
+    ],
+    "yaw": 0,
+    "centre": [
+      -7,
+      9,
+      0.65
+    ],
+    "glb_marker": true
+  },
+  {
+    "host": "liquid_filter_g2",
+    "port": "filtrate_out",
+    "side": "filter",
+    "origin_m": [
+      -10,
+      -7,
+      0
+    ],
+    "yaw": 0,
+    "centre": [
+      -7,
+      -7,
+      0.65
+    ],
+    "glb_marker": true
+  },
+  {
+    "host": "settling_tank_g1",
+    "port": "feed_in",
+    "side": "settler",
+    "origin_m": [
+      15,
+      8,
+      0
+    ],
+    "yaw": 0,
+    "centre": [
+      7,
+      9,
+      0.65
+    ],
+    "glb_marker": true
+  },
+  {
+    "host": "mixer_g1",
+    "port": "feed_in",
+    "side": "mixer",
+    "origin_m": [
+      15,
+      -8,
+      0
+    ],
+    "yaw": 0,
+    "centre": [
+      7,
+      -7,
+      0.65
+    ],
+    "glb_marker": true
+  }
+]

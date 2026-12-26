@@ -1,6 +1,7 @@
 extends SceneTree
 const Inventory=preload("res://scripts/graded_inventory.gd")
 const Orders=preload("res://scripts/production_orders.gd")
+const Fixture=preload("res://tests/process_fixture.gd")
 var failures:=0
 var tested:=0
 func expect(ok:bool,msg:String) -> void:
@@ -36,37 +37,50 @@ func _init() -> void:
 			var field=Orders.Catalog.rows("underground_fields").filter(func(f):return f.type==spec.deposit)[0]
 			b.tile=DataSchema.vector2i_value(field.center)-b.footprint()/2
 		w.buildings.resize(1)
-		preload("res://tests/process_fixture.gd").assemble(w,b,spec)
+		Fixture.assemble(w,b,spec)
 		w.water_tiles.clear()
 		if b.kind in Definitions.LIQUID_VALVES:
 			var size:Vector2i=Definitions.BUILDINGS[b.kind].size
 			for y in range(b.valve_bank().size.y,size.y):
 				for x in size.x: w.water_tiles[b.valve_tile(x,y)]=true
+		if b.kind in Orders.Coolant.STATIONS: # A Coolant Tank on its inlet, full.
+			Fixture.assemble(w,b,{"line":[{"source":0,"port":"coolant_in","peer":"coolant_out","kinds":["coolant_tank_g1"]}]})
+			w.buildings[-1].inventory_buffers.water=500.
 		b.stats={}
+		b.inventory_buffers={}
 		w.production_state={}
 		w.stock={"water":0.0}
 		expect(w.set_recipe(b,id),"Could not select "+id)
 		for t in r.consumes+r.produces:
 			expect(t.qty>0,"Missing quantity in "+id)
 		for t in Orders.required(r,b)+([spec.catalyst] if spec.has("catalyst") else []):
-			Inventory.add(w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
+			if t.good=="steam":
+				Orders.Thermal.add(b,Inventory.key("steam",t.min_grade),t.qty,100)
+			else:
+				Inventory.add(b.inventory_buffers if t.good=="heat" else w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
+		if spec.get("retort","") in ["burn","condense"]:
+			var gas_port:="gas_in" if spec.retort=="condense" else "fuel_in"
+			var fixture=preload("res://tests/process_fixture.gd")
+			var nodes:=fixture.assemble(w,b,{"line":[{"source":0,"port":gas_port,"peer":"gas_out","kinds":["retort"]}]})
+			nodes[1].inventory_buffers.retort_gas=w.stock.retort_gas
+			w.stock.erase("retort_gas")
 		var before:=b.batches
 		b.progress=r.duration-1
 		if r.product_family=="phosgene":
 			for good in ["carbon_monoxide","chlorine","electricity"]:
 				var pool:Dictionary=w.production_state if good=="electricity" else w.stock
-				expect(pool.get(good)==1,"Missing catalogue input "+good)
+				var full:float=pool.get(good,0.); expect(full==r.consumes.filter(func(c): return c.good==good)[0].qty,"Missing catalogue input "+good)
 				pool[good]=0
 				var stock:=w.stock.duplicate()
 				var flows:=w.production_state.duplicate()
 				w._production_tick(b)
 				expect(b.batches==before and b.progress==r.duration-1 and w.stock==stock and w.production_state==flows,"Incomplete bill spent inputs without "+good)
-				pool[good]=1
+				pool[good]=full
 		var expected:=Orders.outputs(w,r)
 		w._production_tick(b)
 		expect(b.batches==before+1,id+" batch failed · "+b.status)
 		if r.product_family=="phosgene":
-			expect(w.stock.carbon_monoxide==0 and w.stock.chlorine==0 and w.production_state.electricity==0 and w.stock.phosgene==1,"Charge the full bill once")
+			expect(w.stock.carbon_monoxide==0 and w.stock.chlorine==0 and is_zero_approx(w.production_state.electricity) and w.stock.phosgene==1,"Charge the full bill once")
 		if spec.has("catalyst"):
 			expect(Inventory.quantity(w.stock,spec.catalyst.good,spec.catalyst.min_grade)>=spec.catalyst.qty,id+" lost catalyst")
 		if spec.has("randomMix"):

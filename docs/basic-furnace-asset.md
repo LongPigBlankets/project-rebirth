@@ -1,16 +1,41 @@
-# Basic Furnace: long blast-furnace asset and ventilation interface
+# Basic Furnace: tall winding-lift furnace
 
-New `furnace` buildings occupy 6×3 tiles (12×6 metres), with the long axis
-rotatable. Preserves the 15-brick cost, staffing, recipe list, output rates and
-local molten storage. This is a blast-furnace-inspired game-scale design, not an
+**Replaced on 25 December 2026** by the 30 m furnace on a 20 x 24 m plot (`furnace_tall_g1.glb`, see [steelworks-80.md](steelworks-80.md)). What follows describes the 19 m model it was enlarged from, which `tools/blender/grade_one_furnace_builder.py` still builds.
+
+Since 24 December 2026 `furnace` stands on 5×5 tiles (10×10 metres) and is 18.8 m tall. It is the
+furnace the owner approved in the dense steelworks mock-ups (the shaft tapering to two thirds of the
+base, a ribbed base 10% proud, a lift that turns at each corner, no platforms, no studs), in grade 1
+brick and iron, and without the process tanks that stood beside it: no hot-blast stoves and no dust
+catcher. Blast goes straight from the ventilation's dock into the ring round the hearth, and the gas
+pipe comes down from the top into the same dock.
+
+- Model: `assets/buildings/furnace/furnace_g1.glb`, 21,516 / 13,340 / 5,705 triangles, built by
+  `tools/blender/grade_one_furnace_builder.py` from the materials in `art_source/furnace/furnace_g2.blend`.
+- Ports: air on the east side at tile (4,2), 1.05 m; the iron tap on the south side at tile (3,4),
+  0.80 m, where a Molten Metal Channel starts. The spout and the Process Chamber's matching inlet are
+  built by `tools/blender/iron_runner_builder.py` into `assets/buildings/steelworks/runners/`.
+- It smelts 12 Iron Ore into 12 Molten Iron an hour and holds 24. Cost, staffing and recipes are unchanged.
+- Furnaces G2 and G3 keep their earlier, lower models (about 9 m).
+- Checks: `furnace_lift_asset_test.gd`, `steel_asset_test.gd`, `blast_furnace_test.gd`, `steel_chain_test.gd`.
+
+The rest of this note describes the 6×3 model it replaced, `basic_blast_furnace.glb`, which is kept
+in the repository but no longer used.
+
+## The replaced 6×3 furnace
+
+`furnace` buildings occupied 6×3 tiles (12×6 metres), with the long axis
+rotatable. Preserves the 15-brick cost, staffing and recipe list. It smelts
+12 Iron Ore into 12 Molten Iron an hour and holds 24. This is a blast-furnace-inspired game-scale design, not an
 engineering simulation. The earlier three-route production rebalance remains
 separate work.
 
 Integrated brick hearth, tapering riveted shaft, bell charging hopper,
 enclosed hand-cranked inclined lift, capped charging throat, charging platform,
-rear access ladder, tap runner and lower blast ring. Exactly one snapping
-connector: east ventilation dock at (6,1.05,0),
-aligned to existing Ventilation's west outlet. Other visible features are
+rear access ladder, tap runner and lower blast ring. Two snapping
+connectors: the east ventilation dock at (6,1.05,0), aligned to existing Ventilation's west outlet,
+and since 24 December 2026 the iron tap on the south side at (3,0.80,3), where a Molten Metal
+Channel starts. Its spout, and the Process Chamber's matching inlet at (-20,0.80,-11), are built by
+`tools/blender/iron_runner_builder.py` into `assets/buildings/steelworks/runners/`. Other visible features are
 integrated furnace parts, not additional docking ports.
 
 The lift rises at 55° from the ground, pivoted around the existing receiving
@@ -18,7 +43,7 @@ point, with an open direct discharge at about 7.95m inside the upper furnace.
 There is no separate bent transfer chute. The main black shaft extends to
 7.00m and the cap reaches 8.24m. The side-exit exhaust stays below the crown.
 A 9m selection collider covers the intermediate-height
-layout; the compact legacy layout retains its 8m collider. Sheet-metal access panels, a loading
+layout. Sheet-metal access panels, a loading
 door and a reachable reduction-drive handwheel enclose the lifting mechanism.
 The Blender generator asserts that lift parts clear platform
 decks, posts, rails and supports in every LOD. `LiftAxisBase`, `LiftAxisMid`
@@ -50,11 +75,7 @@ No extra snapping port is introduced. The model includes `ExhaustTakeoff`,
 `ExhaustSideOutlet` and `ExhaustReturn` anchors. Crown textures use planar
 UVs to avoid a pinched radial pattern.
 
-Save compatibility: new instances serialize `furnace_layout: 2`. Missing/null
-layout on an old furnace loads as layout 1: original 3×3 footprint, position,
-east [2,1] port and `basic_blast_furnace_compact.glb`. This avoids expanding a
-saved furnace into its neighbours. New layout uses [5,1]; both rotate correctly.
-The compact GLB is the preserved previous model, not a scaled long model.
+The old compact 3×3 furnace and its saved `furnace_layout` were removed on 25 December 2026: every furnace is the 5×5 one.
 
 `is_connectable` separates physical connections from module-owned production:
 the furnace continues to use normal recipe workers and skills. The

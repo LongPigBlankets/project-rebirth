@@ -14,6 +14,14 @@ The catalogue now contains 315 goods. The [current audit](goods-icon-audit.md) r
 - Iron has four grades and Steel has three. Tool has six, with only G1–G3 usable as handheld equipment. Moving Parts has four. Consolidated construction costs and salvage inventories sum overlapping entries.
 - Old saves map generic dairy to Cheese and generic frozen stock to Frozen Meat. Previously carried or dropped Car Engines transfer to storage because an Engine exceeds personal capacity. Stored fuel converts to Diesel G2.
 
+## Retort Gas
+
+Owner approved the [third Blender revision](../../art_source/goods_icons/kit/retort_gas/retort_gas.blend) and its production routes. The [installed icon](../../assets/goods/retort_gas.png) uses the G1 copper retort, the cloud from the [concept](../../art_source/goods_icons/ai/retort_gas.png) and a flange perpendicular to the redesigned outlet. The approved proportions leave 1.52 px at either side and 4.69 px above and below at 60 px. The physical G1 building keeps its original port.
+
+Retorts G1–G3 heat 2 Raw Coal G2+ with 1 Low Heat to produce 2 kg of Retort Gas. The 8 kg local buffer feeds one adjacent receiver through Gas Out. Burners G1–G4 take 2 kg for 2 Low Heat. Condensers G1–G3 take 2 kg and 1 Water to return 1 Tar, 1 Ammonia Liquor and 1 Fuel Gas together. There is no ground or vehicle load.
+
+Rebuild with the [goods icon builder](../../tools/goods_icons/goods/retort_gas.py) through the shared render and export scripts, using 5 px outer and 2.6 px inner ink at 512 px. Run `godot --headless --script tests/retort_gas_test.gd` to verify the icon and connected recipes.
+
 ## Waste collection and treatment
 
 The four approved references are in `art_source/goods_icons/ai`. Use `tools/goods_icons/render.py` and `export.py` with the builders in `goods/sanitation_waste.py`. The editable scenes are under `art_source/goods_icons/kit/<id>`. Liquid samples are open in the icons and sealed in transit. Rebuild the three drum GLBs with `export_loose.py` using `wastewater sludge toxic_sludge`. Wastewater and Sludge use road tankers. Toxic Sludge uses a yellow drum with a curved hazard stencil and a framed tank.

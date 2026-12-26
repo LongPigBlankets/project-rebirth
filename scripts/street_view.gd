@@ -44,6 +44,9 @@ func build(runs:=Plan.RUNS, model=null) -> void:
 		_strip(area.size[part.axis]*2.,area.size[1-part.axis]*2.,part.lanes,terminal)
 	if model!=null:
 		_furnish(model)
+	_finish_street()
+
+func _finish_street() -> void:
 	var shader:=ShaderMaterial.new()
 	shader.shader=preload("res://shaders/old_road.gdshader")
 	shader.set_shader_parameter("tarmac",ASPHALT)

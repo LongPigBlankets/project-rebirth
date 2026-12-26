@@ -1,6 +1,6 @@
 extends RefCounted
-## Derelict facilities the settlement can bring back: a mine, a factory and
-## a block of flats beside the mine where its workers can sleep.
+## Recoverable yards: the mine, the apartments, the works, the valley gas station,
+## and near the camp the Process Chamber of the first steelworks.
 ## Their modules are ordinary catalogue buildings that start damaged. Parts
 ## and equipment gather in the site's yard, then a crew of mechanics repairs
 ## one module at a time. Belts carry the work from one module to the next.
@@ -8,6 +8,7 @@ extends RefCounted
 const Inventory:=preload("res://scripts/graded_inventory.gd")
 const Skills:=preload("res://scripts/skill_progression.gd")
 const Extent:=preload("res://scripts/world_extent.gd")
+const Valley:=preload("res://scripts/valley_station.gd")
 const Rest:=preload("res://scripts/accommodation.gd")
 const DELIVERY:="SupplyYard"
 const SEARCH:="SearchYard"
@@ -22,7 +23,8 @@ const TRADES:={"mechanical":["Mechanics","mechanics"],"construction":["Construct
 const KIT:={"welding_equipment":2,"construction_equipment":1}
 
 ## Belts list the module that feeds them, the first tile, the direction and
-## the number of 4 m sections. Tiles are relative to the area's corner.
+## the number of 4 m sections. "merges" names the sections that open onto a
+## belt at their side. Tiles are relative to the area's corner.
 static var SITES:Dictionary=_layout()
 
 static func _tile(survey:Vector2,offset:Vector2i) -> Vector2i:
@@ -52,36 +54,35 @@ static func _layout() -> Dictionary:
 				{"from":1,"start":Vector2i(13,2),"along":east,"sections":2,"model":"flat_conveyor_g1_single"},
 			]},
 		"works":{
-			"title":"Manufacturing works","area":Rect2i(_tile(Vector2(-2880,9800),Vector2i(-19,-14)),Vector2i(40,28)),
-			"skill":"metallurgy","level":3,"hours":48,"dock":Vector2i(35,11),
+			"title":"Manufacturing works","area":Rect2i(_tile(Vector2(-2880,9800),Vector2i(-19,-21)),Vector2i(40,35)),
+			"skill":"metallurgy","level":3,"hours":48,"dock":Vector2i(35,18),
 			# The last belt runs into the west side of the collapsed storehouse.
-			"storehouse":Vector2i(32,15),
+			"storehouse":Vector2i(33,22),
 			"modules":[
 				{"kind":"furnace_g3","tile":Vector2i(0,0),
 					"bill":{"concrete_block":20,"brick":20,"wire":40,"electrical_components":20,"vessel@2":4}},
-				{"kind":"casting_mould_g2","tile":Vector2i(2,5),
+				{"kind":"casting_mould_g2","tile":Vector2i(2,12),
 					"bill":{"concrete_block":10,"steel":20,"moving_parts":10}},
-				{"kind":"rolling_mill_g3","tile":Vector2i(7,10),
+				{"kind":"rolling_mill_g3","tile":Vector2i(7,17),
 					"bill":{"concrete_block":15,"moving_parts@2":20,"motor@2":4,"hydraulic_equipment@2":1}},
-				{"kind":"press_g3","tile":Vector2i(7,17),
+				{"kind":"press_g3","tile":Vector2i(7,24),
 					"bill":{"concrete_block":15,"steel":20,"motor@2":2,"hydraulic_equipment@2":2}},
-				{"kind":"drawing_extrusion_g3","tile":Vector2i(7,24),
+				{"kind":"drawing_extrusion_g3","tile":Vector2i(7,31),
 					"bill":{"concrete_block":15,"moving_parts@2":10,"motor@2":2,"hydraulic_equipment@2":1}},
-				{"kind":"machine_tool_g3","tile":Vector2i(15,17),
+				{"kind":"machine_tool_g4","tile":Vector2i(15,25),
 					"bill":{"concrete_block":10,"tool@2":4,"motor@2":2,"electrical_components@2":10}},
-				{"kind":"assembly_g3","tile":Vector2i(22,17),
+				{"kind":"assembly_g3","tile":Vector2i(23,25),
 					"bill":{"concrete_block":15,"moving_parts@2":10,"motor":4,"compressor":1,"wire":20}},
 			],
 			"belts":[
-				{"from":1,"start":Vector2i(3,8),"along":south,"sections":9,"model":"flat_conveyor_g2_double"},
-				{"from":1,"start":Vector2i(5,11),"along":east,"sections":1,"model":"flat_conveyor_g2_single"},
+				{"from":1,"start":Vector2i(3,15),"along":south,"sections":9,"merges":[1,5,8],"model":"flat_conveyor_g2_double"},
 				{"from":1,"start":Vector2i(5,18),"along":east,"sections":1,"model":"flat_conveyor_g2_single"},
 				{"from":1,"start":Vector2i(5,25),"along":east,"sections":1,"model":"flat_conveyor_g2_single"},
-				{"from":2,"start":Vector2i(13,11),"along":east,"sections":9,"model":"flat_conveyor_g3_single"},
-				{"from":3,"start":Vector2i(13,18),"along":east,"sections":1,"model":"flat_conveyor_g3_single"},
-				{"from":4,"start":Vector2i(13,25),"along":east,"sections":9,"model":"flat_conveyor_g3_single"},
-				{"from":5,"start":Vector2i(20,18),"along":east,"sections":1,"model":"flat_conveyor_g3_single"},
-				{"from":6,"start":Vector2i(28,18),"along":east,"sections":2,"model":"flat_conveyor_g3_single"},
+				{"from":1,"start":Vector2i(5,32),"along":east,"sections":1,"model":"flat_conveyor_g2_single"},
+				{"from":2,"start":Vector2i(13,18),"along":east,"sections":9,"model":"flat_conveyor_g3_single"},
+				{"from":3,"start":Vector2i(13,25),"along":east,"sections":1,"model":"flat_conveyor_g3_single"},
+				{"from":4,"start":Vector2i(13,32),"along":east,"sections":9,"model":"flat_conveyor_g3_single"},
+				{"from":6,"start":Vector2i(31,25),"along":east,"sections":1,"model":"flat_conveyor_g3_single"},
 			]},
 		# Builders finish this one as soon as they and the parts are on site.
 		"apartments":{
@@ -90,6 +91,30 @@ static func _layout() -> Dictionary:
 			"modules":[
 				{"kind":"apartment_g1","tile":Vector2i(1,1),"kit":{"construction_equipment":1},
 					"bill":{"concrete_block":60,"brick":80,"wire":40,"electrical_components":20,"window":24}},
+			],
+			"belts":[]},
+		# Survey metres. Reserve access at the front, outside all four bay footprints.
+		"valley_power":{
+			"title":"Central Valley Gas Power Plant",
+			"area":Rect2i(Valley.CENTRE-Vector2i(30,34),Vector2i(60,68)),
+			"skill":"electrical_engineering","level":3,"hours":48,"height":55.0,
+			"dock":Vector2i(30,66),"belts":[],
+			"modules":[
+				{"kind":"gas_power_plant_g1","tile":Vector2i(20,4),
+					"bill":{"concrete_block":60,"steel":40,"wire":80,"electrical_components@2":20,"moving_parts@2":10,"piping@2":20}},
+				{"kind":"exhaust_treatment","bay":"EN",
+					"bill":{"concrete_block":20,"steel":15,"piping@2":16,"vessel@2":4,"motor@2":2}},
+			]},
+		# The first steelworks (owner, 2026-12-24). Its chamber comes with a small lance and a small flue, which serve until
+		# the real modules stand (industrial_modules.gd). "near" the camp, so whoever works here later goes home at night.
+		"steelworks":{
+			"title":"Old steelworks","area":Rect2i(Vector2i(145,44),Vector2i(24,28)),"near":true,
+			"crew":5,"rank":0,"skill":"mechanical","level":1,"hours":24,"dock":Vector2i(21,24),"height":26.0,
+			"shed":{"tile":Vector2i(14,22),"door":Vector2i(15,25),"goods":{"welding_equipment":1,"construction_equipment":1}},
+			"modules":[
+				{"kind":"process_chamber","tile":Vector2i(0,0),"starter":["lance","flue"],
+					"kit":{"welding_equipment":1,"construction_equipment":1},
+					"bill":{"brick":10,"iron":5,"concrete_block":5}},
 			],
 			"belts":[]},
 	}
@@ -117,6 +142,7 @@ static func restore(value:Variant) -> Dictionary:
 static func populate(world) -> void:
 	for key in SITES:
 		var site:Dictionary=SITES[key]
+		var core:BuildingData
 		for index in site.modules.size():
 			var spec:Dictionary=site.modules[index]
 			var b:=BuildingData.new()
@@ -126,11 +152,21 @@ static func populate(world) -> void:
 			b.current_recipe=Definitions.recipe_for(b.kind).id
 			b.hp=DataSchema.normalize("building_type",Definitions.BUILDING_TYPES[b.kind]).max_hp
 			b.display_name=Definitions.BUILDINGS[b.kind].name
-			b.tile=site.area.position+spec.tile
 			b.condition=0.0
 			b.stats={"yard":key,"module":index,"derelict":true}
+			if spec.has("starter"): b.stats.starter=spec.starter.duplicate()
+			if spec.has("bay"):
+				var mount:Dictionary=world.TurbineBays.layout(core,spec.bay)
+				b.tile=mount.tile
+				b.quarter_turns=mount.rotation
+				b.stats.merge({"power_core":core.id,"bay":spec.bay})
+			else:
+				b.tile=site.area.position+spec.tile
+				if b.kind in Definitions.GAS_POWER_PLANTS: core=b
 			b.status="Derelict"
 			world.buildings.append(b)
+			if core!=null: world._flatten_site(b)
+		if core!=null: world.TurbineBays.reset(world,core)
 	world.rebuild_navigation()
 
 static func derelict(b) -> bool:
@@ -171,11 +207,24 @@ static func blocks(key:String) -> Array[Rect2i]:
 	if site.has("shed"): result.append(Rect2i(site.area.position+site.shed.tile,Vector2i(3,3)))
 	return result
 
-static func reserve(nav) -> void:
+static func fallen_stack(buildings:Array) -> bool:
+	for b in buildings:
+		if b.kind in Definitions.GAS_POWER_PLANTS and b.stats.get("yard","")=="valley_power": return broken(b)
+	return false
+
+static func reserve(nav,buildings:Array) -> void:
+	if fallen_stack(buildings):
+		for r in Valley.debris: nav.fill_solid_region(r,true)
 	for key in SITES:
 		for r in blocks(key): nav.fill_solid_region(r,true)
 
-static func placement_error(rect:Rect2i) -> String:
+static func placement_error(rect:Rect2i,buildings:Array) -> String:
+	if SITES.valley_power.area.grow(8).intersects(rect):
+		for r in Valley.ring():
+			if rect.intersects(r): return "Keep the power station road clear."
+		if fallen_stack(buildings):
+			for r in Valley.debris:
+				if rect.intersects(r): return "Repair the power plant to clear the fallen chimney."
 	for key in SITES:
 		if not SITES[key].area.intersects(rect): continue
 		for r in blocks(key):
@@ -269,7 +318,7 @@ static func dispatch(world,key:String,cart:Dictionary) -> Dictionary:
 	if not useful:
 		if world.Carts.single_good(cart) and world.Carts.count(cart)>0: return result(false,world.Carts.UNLOAD_FIRST)
 		var place:Vector3=world.Carts.position(cart)
-		if world.buildings.any(func(b): return b.kind=="storage" and world.usable_building(b) and place.distance_to(Definitions.tile_center(b.entrance_tile()))<3.0):
+		if world.buildings.any(func(b): return Definitions.general_store(b.kind) and world.usable_building(b) and place.distance_to(Definitions.tile_center(b.entrance_tile()))<3.0):
 			pickup=_pick(world,cart,missing)
 		if pickup.is_empty(): return result(false,"Load required parts, or park at Storage that has some.")
 	if not world.Carts.order(world,cart,dock(key),true): return result(false,"No route to the site.")
@@ -365,7 +414,10 @@ static func start(world,b) -> Dictionary:
 	if site.hours==0:
 		send_crew(world,b)
 		return result(true,"%d of %d builders on their way."%[world.settlers.filter(func(s): return world.assigned_to(s,b.id)).size(),crew_size(site)])
-	return result(true,"Repairs ordered. Send %d %s."%[crew_size(site),trade(site)[1]])
+	return result(true,"Repairs ordered. Send %d %s."%[crew_size(site),hands(site)])
+## What a crew of this site is called.
+static func hands(site:Dictionary) -> String:
+	return trade(site)[1] if rank(site)>0 else "settlers"
 
 static func crew_size(site:Dictionary) -> int:
 	return site.get("crew",CREW)
@@ -404,19 +456,22 @@ static func send_crew(world,b) -> Dictionary:
 	for s in free:
 		if here.size()+sent>=crew_size(site): break
 		if world.assign(s,"Work",b.id): sent+=1
-	if sent==0: return result(false,"No idle settler with %s L%d."%[trade(site)[0],rank(site)])
-	return result(true,"%d %s sent. Crew %d/%d."%[sent,trade(site)[1],here.size()+sent,crew_size(site)])
+	if sent==0: return result(false,"No idle settler with %s L%d."%[trade(site)[0],rank(site)] if rank(site)>0 else "No idle settler.")
+	return result(true,"%d %s sent. Crew %d/%d."%[sent,hands(site),here.size()+sent,crew_size(site)])
 
 static func requirement(site:Dictionary) -> String:
-	var text:="%d settlers with %s L%d"%[crew_size(site),trade(site)[0],rank(site)]
-	return text+", one of them with %s L%d"%[site.skill.capitalize(),site.level] if site.has("skill") else text
+	var text:="%d settlers"%crew_size(site)
+	if rank(site)>0: text+=" with %s L%d"%[trade(site)[0],rank(site)]
+	return text+", one of them with %s L%d"%[skill_name(site),site.level] if site.has("skill") else text
+static func skill_name(site:Dictionary) -> String:
+	return TRADES[site.skill][0] if TRADES.has(site.skill) else site.skill.capitalize()
 
 ## Repair crews and later operators carry rations and bed down on site, since
 ## the walk from camp takes most of a day. Meals still come out of Storage.
 static func encamped(world,s) -> bool:
 	if s.job!="Work" or not s.need_task.is_empty() or s.workplace_id<0: return false
 	var b=world.get_building(s.workplace_id)
-	return b!=null and b.stats.has("yard") and not derelict(b)
+	return b!=null and b.stats.has("yard") and not derelict(b) and (b.under_construction or not SITES[b.stats.yard].has("near"))
 
 static func night(world) -> bool:
 	return world.needs_enabled and (world.hour_of_day()>=22.0 or world.hour_of_day()<6.0)
@@ -511,10 +566,10 @@ static func work(world,b,delta:float) -> bool:
 		and s.work_tile in stands and s.position.distance_to(Definitions.tile_center(s.work_tile))<1.2 and qualified(site,s))
 	var needed:=crew_size(site)
 	if crew.size()<needed:
-		b.status="Repairs need %d %s present · %d/%d"%[needed,trade(site)[1],crew.size(),needed]
+		b.status="Repairs need %d %s present · %d/%d"%[needed,hands(site),crew.size(),needed]
 		return true
 	if not crew.any(func(s): return specialist(site,s)):
-		b.status="The crew needs %s L%d"%[site.skill.capitalize(),site.level]
+		b.status="The crew needs %s L%d"%[skill_name(site),site.level]
 		return true
 	for s in crew:
 		s.working=true

@@ -1,0 +1,88 @@
+{
+  "transparent_panes_checked": 36,
+  "west_south": {
+    "roller_gap_m": 1.9073486328125e-06,
+    "utility_gap_m": 1.9110702922202824e-06,
+    "location": [
+      -20.0,
+      -30.0,
+      1.5199999809265137
+    ],
+    "yaw": 0,
+    "reflect_depth": true
+  },
+  "west_north": {
+    "roller_gap_m": 1.9073486328125e-06,
+    "utility_gap_m": 2.7000311977639496e-06,
+    "location": [
+      -20.0,
+      30.0,
+      1.5199999809265137
+    ],
+    "yaw": 0,
+    "reflect_depth": false
+  },
+  "east_south": {
+    "roller_gap_m": 1.9073486328125e-06,
+    "utility_gap_m": 1.9110702922202824e-06,
+    "location": [
+      20.0,
+      -30.0,
+      1.5199999809265137
+    ],
+    "yaw": 180,
+    "reflect_depth": false
+  },
+  "east_north": {
+    "roller_gap_m": 1.9073486328125e-06,
+    "utility_gap_m": 2.7000311977639496e-06,
+    "location": [
+      20.0,
+      30.0,
+      1.5199999809265137
+    ],
+    "yaw": 180,
+    "reflect_depth": true
+  },
+  "bounds": [
+    [
+      -20.0,
+      20.002
+    ],
+    [
+      -30.0,
+      30.0
+    ],
+    [
+      0.0,
+      21.298
+    ]
+  ],
+  "triangles": 263560,
+  "goods": {
+    "integrated_electronics": 11,
+    "personal_electronics": 5,
+    "printed_circuit_board": 2
+  },
+  "checked_frames": 240,
+  "clear_paths": 5,
+  "arrivals": [
+    [
+      "Rear 1",
+      16
+    ],
+    [
+      "Front 1",
+      76
+    ],
+    [
+      "Rear 2",
+      136
+    ],
+    [
+      "Front 2",
+      196
+    ]
+  ],
+  "minimum_carrier_gap_m": 2.7915
+}

@@ -26,18 +26,51 @@ const WELLHEADS := ["oil_g1","oil_g2"]
 const WATER_TREATMENT := ["water_g1","water_g2"]
 const WASTE_TREATMENT := ["waste_g1","waste_g2"]
 const MAINTENANCE_CENTRES := ["maintenance_g1","maintenance_g2","maintenance_g3"]
-const PROCESS_G2 := ["mixer_g2","heat_exchanger_g2","settling_tank_g2","flow_heater_g2","granulator_g2"]
-const PROCESS_G1 := ["mixer_g1","heat_exchanger_g1","settling_tank_g1","flow_heater_g1","granulator_g1"]
+const PROCESS_G2 := ["heat_exchanger_g2","settling_tank_g2","flow_heater_g2","granulator_g2"]
+## The wheel pan mixes concrete only. The other two work in lines with the process equipment (docs/mixer.md).
+const MACHINE_TOOLS := ["machine_tool_g1","machine_tool_g2","machine_tool_g3","machine_tool_g4","machine_tool_g5"]
+const ASSEMBLIES := ["assembly_g1","assembly_g2","assembly_g3","assembly_g4"]
+const MIXERS := ["mixer_g1","mixer_g2","mixer_g3"]
+const PROCESS_G1 := ["heat_exchanger_g1","settling_tank_g1","flow_heater_g1","granulator_g1"]
 const PROCESS_EQUIPMENT := PROCESS_G1 + PROCESS_G2
 const DATA_CENTRES := ["data_centre_g1"]
-const CRAFT_WORKS := DATA_CENTRES + PROCESS_EQUIPMENT + WASTE_TREATMENT + MAINTENANCE_CENTRES + WATER_TREATMENT + WELLHEADS + HANGARS + SHIPWORKS + RAIL_WORKS + GARAGES + LIQUID_VALVES + TEXTILE_WORKS + LEATHER_WORKS + PAPER_WORKS + INSULATION_WORKS
+const METAL_REFINERIES := ["metal_refinery_g1","metal_refinery_g2"]
+const POLYMER_WORKS := ["polymer_works_g1","polymer_works_g2"]
+const PETROLEUM_REFINERIES := ["petroleum_refinery_g1","petroleum_refinery_g2"]
+const PETROCHEMICAL_PLANTS := ["petrochemical_plant_g1","petrochemical_plant_g2"]
+const CHEMICAL_PLANTS := ["chemical_plant_g1","chemical_plant_g2"]
+const MANUFACTURING_CORES := ["manufacturing_core_g1","manufacturing_core_g2"]
+const MACHINING := "machining_fabrication"
+const MECHANICAL_ASSEMBLY := "mechanical_assembly"
+const FORMING_DRAWING := "forming_drawing"
+const POWER_ELECTRICS := "power_electrics"
+const ELECTRONICS_ASSEMBLY := "electronics_assembly"
+const ROBOTICS_AUTOMATION := "robotics_automation"
+const FACTORY_ATTACHMENTS := [MACHINING,MECHANICAL_ASSEMBLY,FORMING_DRAWING,POWER_ELECTRICS,ELECTRONICS_ASSEMBLY,ROBOTICS_AUTOMATION]
+const MANUFACTURING_SITES := MANUFACTURING_CORES + FACTORY_ATTACHMENTS
+const TURBINE_BLOCK := "gas_turbine_block"
+const GAS_POWER_PLANTS := ["gas_power_plant_g1","gas_power_plant_g2"]
+const METAL_ATTACHMENTS := ["smelting","steelmaking","wet_refining","electrolysis"]
+const JOB_ATTACHMENTS := FACTORY_ATTACHMENTS + METAL_ATTACHMENTS
+const DUAL_JOB_SITES := MANUFACTURING_SITES + METAL_REFINERIES + METAL_ATTACHMENTS
+const INDUSTRIAL_CORES := GAS_POWER_PLANTS + MANUFACTURING_CORES + METAL_REFINERIES + PETROLEUM_REFINERIES + PETROCHEMICAL_PLANTS + CHEMICAL_PLANTS + POLYMER_WORKS
+const CONDITIONER := "fuel_conditioner"
+const HEAT_RECOVERY := "heat_recovery"
+const STEAM_BLOCK := "steam_turbine_block"
+const SCRUBBER := "exhaust_scrubber"
+const EXHAUST_TREATMENT := "exhaust_treatment"
+const POWER_ATTACHMENTS := [TURBINE_BLOCK, CONDITIONER, HEAT_RECOVERY, STEAM_BLOCK, EXHAUST_TREATMENT]
+const STANDALONE_SCRUBBERS := [SCRUBBER]
+const CRAFT_WORKS := JOB_ATTACHMENTS + STANDALONE_SCRUBBERS + POWER_ATTACHMENTS + INDUSTRIAL_CORES + DATA_CENTRES + PROCESS_EQUIPMENT + WASTE_TREATMENT + MAINTENANCE_CENTRES + WATER_TREATMENT + WELLHEADS + HANGARS + SHIPWORKS + RAIL_WORKS + GARAGES + LIQUID_VALVES + TEXTILE_WORKS + LEATHER_WORKS + PAPER_WORKS + INSULATION_WORKS
 const INDUSTRIAL_FARMS := ["industrial_farm_g1","industrial_farm_g2"]
 const GARDENS := ["garden_g1","garden_g2","garden_g3","garden_g4"]
 const IRRIGATED_SITES := GARDENS + INDUSTRIAL_FARMS
 
 const HOT_WATER_PIPES := ["hot_water_pipe","hot_water_pipe_elbow"]
 const COLD_WATER_PIPES := ["water_pipe","water_pipe_elbow"]
-const WATER_PIPES := COLD_WATER_PIPES + HOT_WATER_PIPES
+const STEAM_PIPES := ["steam_pipe","steam_pipe_elbow"]
+const THERMAL_PIPES := STEAM_PIPES + HOT_WATER_PIPES
+const WATER_PIPES := COLD_WATER_PIPES + THERMAL_PIPES
 const KITCHENS := ["improvised_kitchen", "kitchen", "food_hall"]
 const PREPARED_FOODS := ["preserved_meat","preserved_fish","preserved_vegetables","preserved_fruit","tinned_goods","cooked_mushrooms", "cooked_meat", "cooked_fish", "bread", "cooked_food", "cooked_rice"]
 const WATCHTOWERS := ["watchtower", "watchtower_g2", "watchtower_g3", "watchtower_g4"]
@@ -183,11 +216,23 @@ static func cached_recipe(type_id: String, recipe_id: String = "") -> Dictionary
 	return recipe if recipe.building_type in [type_id,type.get("inherits","")] or not recipe.production.is_empty() else _missing_recipe
 
 # Both grades use the same order IDs and process port roles.
+## How fast a machine that works in process lines runs: 2 for the upper grade, 1 for the lower, 0 for machines that set no pace.
+static func process_pace(kind:String) -> float:
+	return 2. if kind in PROCESS_G2 or kind=="mixer_g3" else 1. if kind in PROCESS_G1 or kind=="mixer_g2" else 0.
 static func process_base(kind:String) -> String:
 	return kind.trim_suffix("_g2")+"_g1" if kind in PROCESS_G2 else kind
 
 static func worker_slots(type_id: String, _recipe_id: String = "") -> int:
 	return int(Catalog.index("buildings").get(type_id,{}).get("worker_slots",0))
+
+## Stores work without anyone, but this many people may look after one (scripts/store_keepers.gd). Provisional.
+const KEPT_STORES:=["storage","mixed_store_g1","mixed_store_g2","loose_store_g1","loose_store_g2","loose_store_g3","loose_store_g4","pallet_store_g1",
+	"liquid_storage_g1","liquid_storage_g2","liquid_storage_g3","liquid_storage_g4","coolant_tank_g1","coolant_tank_g2","coolant_tank_g3","coolant_tank_g4"]
+static func keeper_slots(kind: String) -> int: return 2 if kind in KEPT_STORES else 0
+
+## Storage and the Mixed Storages: whatever a settler or a vehicle brings may be set down there, and drinking water fetched.
+const GENERAL_STORES:=["storage","mixed_store_g1","mixed_store_g2"]
+static func general_store(kind: String) -> bool: return kind in GENERAL_STORES
 
 static func building_only(good: String) -> bool:
 	return "building_only" in DataSchema.array(GOODS.get(good,{}).get("tags"))
@@ -209,6 +254,7 @@ static func units_that_fit(good: String, free_weight: float) -> int:
 
 static func can_transport(good: String,method: String) -> bool:
 	if not GOODS.has(good): return false
+	if method=="molten_channel": return good.begins_with("molten_")
 	if "pipe_only" in GOODS[good].get("tags",[]) and method!="pipe" and not (good=="steam" and method=="building_connection"): return false
 	if building_only(good) and method in ["settler","cart","lorry","pickup","car","wheelbarrow"]: return false
 	var allowed:Array=GOODS[good].get("allowed_transport",[])

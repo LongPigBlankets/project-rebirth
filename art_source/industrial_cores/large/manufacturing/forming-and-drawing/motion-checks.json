@@ -1,0 +1,10 @@
+{
+  "frames_checked": 204,
+  "minimum_tray_separation_m": 0.92,
+  "final_tray_offsets_from_port_m": [
+    -6.594,
+    0.65
+  ],
+  "shelf_contacts": 36,
+  "loaded_shaft_collisions": 0
+}

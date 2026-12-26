@@ -2,7 +2,7 @@
 
 Use the recipe search in a building inspector to find a good, ingredient, site or station. The [order index](production-orders.csv) lists the current hosts, inputs, products and reusable equipment for each added order. Goods of G2 and above can also be made one building grade lower, at half speed. Those buildings are not listed.
 
-1049 orders run across 171 building types. 95 use temporary hosts. The [site list](production-sites.csv) includes the graded construction bills. See the [dependency review](production-dependencies.md) for circular paths and potential salvage.
+1051 orders run across 171 building types. 95 use temporary hosts. The [site list](production-sites.csv) includes the graded construction bills. See the [dependency review](production-dependencies.md) for circular paths and potential salvage.
 
 ## Where to run orders now
 
@@ -20,7 +20,7 @@ Use the recipe search in a building inspector to find a good, ingredient, site o
 | Medical Centre G3 | 17 |
 | Assembly G3 · Production line, Assembly G4 · Clean / precision | 15 |
 | Assembly G4 · Clean / precision | 14 |
-| Mixer G1, Mixer G2 | 13 |
+| Mixer G2, Mixer G3 | 13 |
 | Gas Reactor G1 · Fixed bed, Gas Reactor G2 · Fluidised regenerating bed, Gas Reactor G3 · High-pressure synthesis | 12 |
 | Ultra High Temperature Process Chamber G3, Ultra High Temperature Process Chamber G4, Furnace G3 · Twin electric arc furnace | 12 |
 | Improvised Medical Station, Community Clinic G2, Medical Centre G3 | 12 |
@@ -32,13 +32,13 @@ Use the recipe search in a building inspector to find a good, ingredient, site o
 | Kitchen, Food Hall | 10 |
 | Community Clinic G2, Medical Centre G3 | 10 |
 | Liquid Reactor G1 · Four-stage hydroprocessing with recycle, Gas Reactor G1 · Fixed bed, Gas Reactor G2 · Fluidised regenerating bed, Gas Reactor G3 · High-pressure synthesis | 8 |
+| Press G1 · Hand hammer and helve, Press G2 · Board drop hammer, Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press | 8 |
 | Assembly G1 · Bench, Assembly G2 · Fitting shop, Assembly G3 · Production line, Assembly G4 · Clean / precision | 8 |
 | Machine Tool G4 · CNC and EDM cell, Advanced Workshop | 8 |
 | Electrolyser G1 · Early cell bank, Electrolyser G2 · Industrial paired cell bank, Electrolyser G3 · Automated process-cell line | 7 |
 | Rudimentary kiln | 7 |
 | Process Column G1, Process Column G2, Process Column G3, Condenser, Condenser G2 · Electric condenser, Condenser G3 · Cryogenic condenser | 7 |
 | Armoury G2, Armoury G3, Armoury G4 | 7 |
-| Press G1 · Hand hammer and helve, Press G2 · Board drop hammer, Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press | 7 |
 | Machine Tool G2 · Milling machine, Machine tools G3 · Precision grinder, Machine Tool G4 · CNC and EDM cell, Workshop, Modern Workshop, Advanced Workshop | 7 |
 | Textile and Garment Works G3 | 7 |
 | Waste Treatment Plant G1, Waste Treatment Plant G2 | 6 |
@@ -61,6 +61,7 @@ Use the recipe search in a building inspector to find a good, ingredient, site o
 | Burner G2, Burner G3, Burner G4 | 5 |
 | Continuous Flow Heating Container G1, Continuous Flow Heating Container G2 | 5 |
 | Armoury G4 | 5 |
+| Press G2 · Board drop hammer, Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press | 5 |
 | Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press | 5 |
 | Press G4 · Hot isostatic press | 5 |
 | Timber, Pulp and Packaging Works G1, Timber, Pulp and Packaging Works G2 | 5 |
@@ -75,7 +76,6 @@ Use the recipe search in a building inspector to find a good, ingredient, site o
 | Burner G3, Burner G4 | 4 |
 | Boiler, Boiler G2 · Horizontal electric immersion boiler | 4 |
 | Granulator G1, Granulator G2 | 4 |
-| Press G2 · Board drop hammer, Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press | 4 |
 | Joining G4 · Vacuum brazing, Automated Precision Casting Cell | 4 |
 | Advanced Workshop, Assembly G4 · Clean / precision | 4 |
 | Surface Treatment G4 · Coating, Cleanroom G4 · Vibration-isolated fab | 4 |
@@ -91,10 +91,12 @@ Use the recipe search in a building inspector to find a good, ingredient, site o
 | Water Treatment Facility G1, Water Treatment Facility G2, Settling Tank G1, Settling Tank G2 | 3 |
 | Process Chamber, Process Chamber G2, Ultra High Temperature Process Chamber G3, Ultra High Temperature Process Chamber G4 | 3 |
 | Liquid Reactor G1 · Four-stage hydroprocessing with recycle, Electrolyser G1 · Early cell bank, Electrolyser G2 · Industrial paired cell bank, Electrolyser G3 · Automated process-cell line | 3 |
+| Retort G1, Retort G2, Retort G3 | 3 |
 | Contactor G1 · Basic scrubber, Contactor G2 · Packed contactor, Contactor G3 · Tray tower with regeneration, Contactor G4 · Catalytic reactor, Separator G1 · Hand jig, Separator G2 · Pulsating jig, Separator G3 · Dense medium with magnetite, Separator G4 · Froth flotation and pressure filtration | 3 |
 | Liquid Reactor G1 · Four-stage hydroprocessing with recycle, Gas Reactor G2 · Fluidised regenerating bed, Gas Reactor G3 · High-pressure synthesis | 3 |
 | Crusher G2 · Fine grinder | 3 |
 | Rudimentary kiln, Crusher G2 · Fine grinder | 3 |
+| Rolling Mill, Rolling Mill (G2), Rolling Mill (G3) | 3 |
 | Press G2 · Board drop hammer, Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press, Rolling Mill (G2), Rolling Mill (G3) | 3 |
 | Insulation Works G2 | 3 |
 | Drawing & Extrusion G2 · Hydraulic extrusion press, Drawing & Extrusion G3 · Automated extrusion line | 3 |
@@ -117,7 +119,6 @@ Use the recipe search in a building inspector to find a good, ingredient, site o
 | Crusher G2 · Fine grinder, Separator G3 · Dense medium with magnetite, Separator G4 · Froth flotation and pressure filtration | 2 |
 | Water pump, Water Pump G2 · Groundwater header tower, Water Pump G3 · Atmospheric collection tower | 2 |
 | Controlled Quench Cooling Station | 2 |
-| Retort G1, Retort G2, Retort G3 | 2 |
 | Retort G2, Retort G3 | 2 |
 | Retort G3, Process Column G3 | 2 |
 | Oil and Gas Wellhead G2 | 2 |
@@ -127,12 +128,11 @@ Use the recipe search in a building inspector to find a good, ingredient, site o
 | Workshop, Modern Workshop, Advanced Workshop | 2 |
 | Modern Workshop, Advanced Workshop | 2 |
 | Advanced Workshop | 2 |
-| Rolling Mill, Rolling Mill (G2), Rolling Mill (G3) | 2 |
+| Rolling Mill (G2), Rolling Mill (G3) | 2 |
 | Press G1 · Hand hammer and helve, Press G2 · Board drop hammer, Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press, Rolling Mill, Rolling Mill (G2), Rolling Mill (G3) | 2 |
 | Joining G2 · Forge welding, Joining G3 · Arc welding, Joining G4 · Vacuum brazing, Assembly G2 · Fitting shop, Assembly G3 · Production line, Assembly G4 · Clean / precision | 2 |
 | Joining G3 · Arc welding, Joining G4 · Vacuum brazing, Assembly G3 · Production line, Assembly G4 · Clean / precision | 2 |
 | Joining G4 · Vacuum brazing, Assembly G4 · Clean / precision | 2 |
-| Rolling Mill (G2), Rolling Mill (G3), Press G2 · Board drop hammer, Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press | 2 |
 | Rolling Mill (G3), Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press | 2 |
 | Rolling Mill (G3), Press G4 · Hot isostatic press | 2 |
 | Drawing & Extrusion G1 · Draw bench and screw press, Drawing & Extrusion G2 · Hydraulic extrusion press, Drawing & Extrusion G3 · Automated extrusion line | 2 |
@@ -174,7 +174,6 @@ Use the recipe search in a building inspector to find a good, ingredient, site o
 | Ore Sorter G2, Ore Sorter G3, Separator G2 · Pulsating jig, Separator G3 · Dense medium with magnetite, Separator G4 · Froth flotation and pressure filtration | 1 |
 | Crusher G1 · Jaw crusher, Crusher G2 · Fine grinder, Pure Carbon Source | 1 |
 | Retort G3 | 1 |
-| Retort G1, Retort G2, Retort G3, Process Column G1, Process Column G2, Process Column G3 | 1 |
 | Retort G2, Retort G3, Process Column G2, Process Column G3 | 1 |
 | Coking Furnace, Rudimentary kiln | 1 |
 | Retort G1, Retort G2, Retort G3, Contactor G1 · Basic scrubber, Contactor G2 · Packed contactor, Contactor G3 · Tray tower with regeneration, Contactor G4 · Catalytic reactor | 1 |
@@ -200,7 +199,6 @@ Use the recipe search in a building inspector to find a good, ingredient, site o
 | Liquid Reactor G1 · Four-stage hydroprocessing with recycle, Advanced Workshop | 1 |
 | Gas Reactor G2 · Fluidised regenerating bed | 1 |
 | Rudimentary kiln, Crusher G1 · Jaw crusher, Crusher G2 · Fine grinder | 1 |
-| Rolling Mill (G2), Rolling Mill (G3) | 1 |
 | Rolling Mill (G3) | 1 |
 | Rudimentary kiln, Press G2 · Board drop hammer, Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press | 1 |
 | Insulation Works G1, Insulation Works G2 | 1 |
@@ -211,7 +209,7 @@ Use the recipe search in a building inspector to find a good, ingredient, site o
 | Precision Casting Mould, Automated Precision Casting Cell, Press G2 · Board drop hammer, Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press | 1 |
 | Automated Precision Casting Cell, Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press | 1 |
 | Joining G1 · Riveting, Joining G2 · Forge welding, Joining G3 · Arc welding, Joining G4 · Vacuum brazing, Assembly G1 · Bench, Assembly G2 · Fitting shop, Assembly G3 · Production line, Assembly G4 · Clean / precision | 1 |
-| Rolling Mill, Rolling Mill (G2), Rolling Mill (G3), Press G1 · Hand hammer and helve, Press G2 · Board drop hammer, Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press | 1 |
+| Rolling Mill (G2), Rolling Mill (G3), Press G2 · Board drop hammer, Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press | 1 |
 | Press G1 · Hand hammer and helve, Press G2 · Board drop hammer, Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press, Machine Tool G1 · Lathe and drill, Machine Tool G2 · Milling machine, Machine tools G3 · Precision grinder, Machine Tool G4 · CNC and EDM cell | 1 |
 | Joining G1 · Riveting, Joining G2 · Forge welding, Joining G3 · Arc welding, Joining G4 · Vacuum brazing, Casting Mould, Precision Casting Mould, Automated Precision Casting Cell | 1 |
 | Assembly G1 · Bench, Assembly G2 · Fitting shop, Assembly G3 · Production line, Assembly G4 · Clean / precision, Rudimentary Workshop, Workshop, Modern Workshop, Advanced Workshop | 1 |
@@ -232,12 +230,13 @@ Use the recipe search in a building inspector to find a good, ingredient, site o
 | O&M Centre G3 | 1 |
 | Data Centre G1 | 1 |
 | Generator G2, Generator G3, Generator G4, Generator G5 · Permanent-magnet package, Generator G6 · Brushless wound-field package | 1 |
+| Burner G1, Burner G2, Burner G3, Burner G4 | 1 |
 
 An order available in multiple buildings counts once. The site list also counts the 55 Industrial Farm schedules from the main recipe catalogue. A field order represents a crew working away from its host. Railway depots and ports are currently represented by finite recovery orders. They have no dedicated ruins on the map.
 
 ## Module integration
 
-The active catalogue has 295 entries. All 189 IDs in the [review branch inventory](reviewed-modules.csv) are present. Its prototype and recipe columns describe the source commit `7077474b02`. Use the tables on this page for current availability.
+The active catalogue has 332 entries. All 189 IDs in the [review branch inventory](reviewed-modules.csv) are present. Its prototype and recipe columns describe the source commit `7077474b02`. Use the tables on this page for current availability.
 
 | Family | Current gameplay |
 |---|---|
@@ -348,9 +347,6 @@ These buildings can be placed. They have no reviewed production order. The site 
 - Mine Control G4
 - Water Turbine G2
 - Water Turbine G3 · Kaplan
-- Coolant Tank G1 · Wooden tower
-- Coolant Tank G3 · Nitrogen Dewar
-- Coolant Tank G4 · Four-container helium bank
 - Transformer G1 · 100–400 kV
 - Transformer G2 · 400–800 kV
 - Flat conveyor G1 · Single
@@ -380,9 +376,30 @@ These buildings can be placed. They have no reviewed production order. The site 
 - Heat Battery G2 · Firebrick checker stack
 - Heat Battery G3 · Two-tank molten salt
 - Heat Battery G4 · Sealed graphite block
-- Liquid Storage G1 · Riveted tank
-- Liquid Storage G2 · Industrial floating-roof tank
-- Liquid Storage G3 · Automated twin-tank farm
+- Flat conveyor G1 · Single short section
+- Flat conveyor G1 · Single corner
+- Flat conveyor G1 · Single merge
+- Flat conveyor G1 · Paired short section
+- Flat conveyor G1 · Paired corner
+- Flat conveyor G1 · Paired merge
+- Flat conveyor G2 · Single short section
+- Flat conveyor G2 · Single corner
+- Flat conveyor G2 · Single merge
+- Flat conveyor G2 · Paired short section
+- Flat conveyor G2 · Paired corner
+- Flat conveyor G2 · Paired merge
+- Flat conveyor G3 · Single short section
+- Flat conveyor G3 · Single corner
+- Flat conveyor G3 · Single merge
+- Flat conveyor G3 · Paired short section
+- Flat conveyor G3 · Paired corner
+- Flat conveyor G3 · Paired merge
+- Flat conveyor G4 · Single short section
+- Flat conveyor G4 · Single corner
+- Flat conveyor G4 · Single merge
+- Flat conveyor G4 · Paired short section
+- Flat conveyor G4 · Paired corner
+- Flat conveyor G4 · Paired merge
 
 ## Station lookup
 
@@ -407,6 +424,7 @@ The review also names processes, building types and production families. This ta
 | Bottling | Improvised Kitchen, Kitchen, Food Hall | 1 |
 | Brewery | Improvised Kitchen, Kitchen, Food Hall | 3 |
 | Brine works or chemical plant | Liquid Reactor G1 · Four-stage hydroprocessing with recycle, Granulator G1, Granulator G2 / Liquid Reactor G1 · Four-stage hydroprocessing with recycle | 4 |
+| Burner | Burner G1, Burner G2, Burner G3, Burner G4 | 1 |
 | Burner or electric furnace | Burner G1, Burner G2, Burner G3, Burner G4, Rudimentary kiln / Burner G2, Burner G3, Burner G4 / Furnace G3 · Twin electric arc furnace / Burner G3, Burner G4 | 19 |
 | CO₂ power plant | Compressor G3, Compressor G4 | 1 |
 | Cannery | Improvised Kitchen, Kitchen, Food Hall | 7 |
@@ -415,7 +433,7 @@ The review also names processes, building types and production families. This ta
 | Casting mould | Casting Mould, Precision Casting Mould, Automated Precision Casting Cell | 43 |
 | Catalyst works | Liquid Reactor G1 · Four-stage hydroprocessing with recycle, Gas Reactor G1 · Fixed bed, Gas Reactor G2 · Fluidised regenerating bed, Gas Reactor G3 · High-pressure synthesis / Liquid Reactor G1 · Four-stage hydroprocessing with recycle, Gas Reactor G2 · Fluidised regenerating bed, Gas Reactor G3 · High-pressure synthesis | 9 |
 | Cell assembly | Assembly G1 · Bench, Assembly G2 · Fitting shop, Assembly G3 · Production line, Assembly G4 · Clean / precision | 2 |
-| Chemical plant | Gas Reactor G1 · Fixed bed, Gas Reactor G2 · Fluidised regenerating bed, Gas Reactor G3 · High-pressure synthesis / Process Column G1, Process Column G2, Process Column G3 / Gas Reactor G1 · Fixed bed / Continuous Flow Heating Container G1, Continuous Flow Heating Container G2 / Mixer G1, Mixer G2 / Electrolyser G1 · Early cell bank, Electrolyser G2 · Industrial paired cell bank, Electrolyser G3 · Automated process-cell line / Liquid Filter G2 · Plate-and-frame press / Liquid Reactor G1 · Four-stage hydroprocessing with recycle | 11 |
+| Chemical plant | Gas Reactor G1 · Fixed bed, Gas Reactor G2 · Fluidised regenerating bed, Gas Reactor G3 · High-pressure synthesis / Process Column G1, Process Column G2, Process Column G3 / Gas Reactor G1 · Fixed bed / Continuous Flow Heating Container G1, Continuous Flow Heating Container G2 / Mixer G2, Mixer G3 / Electrolyser G1 · Early cell bank, Electrolyser G2 · Industrial paired cell bank, Electrolyser G3 · Automated process-cell line / Liquid Filter G2 · Plate-and-frame press / Liquid Reactor G1 · Four-stage hydroprocessing with recycle | 11 |
 | Chemicals | Liquid Reactor G1 · Four-stage hydroprocessing with recycle | 2 |
 | Chipper | Timber, Pulp and Packaging Works G1, Timber, Pulp and Packaging Works G2 | 2 |
 | Cleanroom | Cleanroom G1 · Filtered room, Cleanroom G2 · HEPA and positive pressure, Cleanroom G3 · ULPA, airlocks and gowning, Cleanroom G4 · Vibration-isolated fab | 2 |
@@ -427,6 +445,7 @@ The review also names processes, building types and production families. This ta
 | Cold store | Frozen Storage G1 · Cold store, Frozen Storage G2 · Automated high-bay cold store / Frozen Storage G2 · Automated high-bay cold store | 10 |
 | Column | Process Column G1, Process Column G2, Process Column G3 | 2 |
 | Compressor and air separation plant | Compressor G1, Compressor G2, Compressor G3, Compressor G4 / Compressor G1, Compressor G2, Compressor G3, Compressor G4, Separator G1 · Hand jig, Separator G2 · Pulsating jig, Separator G3 · Dense medium with magnetite, Separator G4 · Froth flotation and pressure filtration | 2 |
+| Condenser | Condenser, Condenser G2 · Electric condenser, Condenser G3 · Cryogenic condenser | 1 |
 | Continuous Flow Heating Container | Continuous Flow Heating Container G1, Continuous Flow Heating Container G2 | 4 |
 | Cooling | Cooling, Controlled Quench Cooling Station / Controlled Quench Cooling Station | 47 |
 | Cracker / separator | Gas Reactor G2 · Fluidised regenerating bed, Gas Reactor G3 · High-pressure synthesis, Separator G1 · Hand jig, Separator G2 · Pulsating jig, Separator G3 · Dense medium with magnetite, Separator G4 · Froth flotation and pressure filtration / Gas Reactor G3 · High-pressure synthesis, Separator G2 · Pulsating jig, Separator G3 · Dense medium with magnetite, Separator G4 · Froth flotation and pressure filtration / Gas Reactor G3 · High-pressure synthesis, Separator G3 · Dense medium with magnetite, Separator G4 · Froth flotation and pressure filtration | 3 |
@@ -504,7 +523,7 @@ The review also names processes, building types and production families. This ta
 | Mine and washery | Separator G4 · Froth flotation and pressure filtration | 1 |
 | Mine sorter | Ore Sorter G1, Ore Sorter G2, Ore Sorter G3 | 1 |
 | Mineral works | Rudimentary Workshop, Workshop, Modern Workshop, Advanced Workshop / Crusher G1 · Jaw crusher, Crusher G2 · Fine grinder, Separator G1 · Hand jig, Separator G2 · Pulsating jig, Separator G3 · Dense medium with magnetite, Separator G4 · Froth flotation and pressure filtration / Crusher G2 · Fine grinder, Separator G2 · Pulsating jig, Separator G3 · Dense medium with magnetite, Separator G4 · Froth flotation and pressure filtration / Crusher G2 · Fine grinder, Separator G3 · Dense medium with magnetite, Separator G4 · Froth flotation and pressure filtration / Crusher G2 · Fine grinder, Separator G4 · Froth flotation and pressure filtration | 8 |
-| Mixer | Mixer G1, Mixer G2 | 8 |
+| Mixer | Mixer G2, Mixer G3 | 8 |
 | O&M Centre G1 | O&M Centre G1, O&M Centre G2, O&M Centre G3 | 1 |
 | O&M Centre G2 | O&M Centre G2, O&M Centre G3 | 1 |
 | O&M Centre G3 | O&M Centre G3 | 1 |
@@ -519,7 +538,7 @@ The review also names processes, building types and production families. This ta
 | Pigment mill | Crusher G1 · Jaw crusher, Crusher G2 · Fine grinder | 2 |
 | Pit / separator | Rudimentary Workshop, Workshop, Modern Workshop, Advanced Workshop / Separator G2 · Pulsating jig, Separator G3 · Dense medium with magnetite, Separator G4 · Froth flotation and pressure filtration, Settling Tank G1, Settling Tank G2 / Separator G3 · Dense medium with magnetite, Separator G4 · Froth flotation and pressure filtration / Separator G4 · Froth flotation and pressure filtration | 7 |
 | Plantation | Garden G1, Garden G2, Garden G3, Garden G4 | 4 |
-| Polymer plant | Mixer G1, Mixer G2 / Process Column G1, Process Column G2, Process Column G3 / Waste Treatment Plant G1, Waste Treatment Plant G2 / Liquid Reactor G1 · Four-stage hydroprocessing with recycle / Gas Reactor G2 · Fluidised regenerating bed | 11 |
+| Polymer plant | Mixer G2, Mixer G3 / Process Column G1, Process Column G2, Process Column G3 / Waste Treatment Plant G1, Waste Treatment Plant G2 / Liquid Reactor G1 · Four-stage hydroprocessing with recycle / Gas Reactor G2 · Fluidised regenerating bed | 11 |
 | Poultry yard | Rudimentary Workshop, Workshop, Modern Workshop, Advanced Workshop | 2 |
 | Precious metals works | Liquid Reactor G1 · Four-stage hydroprocessing with recycle, Electrolyser G1 · Early cell bank, Electrolyser G2 · Industrial paired cell bank, Electrolyser G3 · Automated process-cell line | 2 |
 | Precision distillation | Process Column G3 | 1 |
@@ -527,7 +546,7 @@ The review also names processes, building types and production families. This ta
 | Preserving | Improvised Kitchen, Kitchen, Food Hall | 4 |
 | Press | Press G1 · Hand hammer and helve, Press G2 · Board drop hammer, Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press | 1 |
 | Press / machine tool | Press G1 · Hand hammer and helve, Press G2 · Board drop hammer, Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press, Machine Tool G1 · Lathe and drill, Machine Tool G2 · Milling machine, Machine tools G3 · Precision grinder, Machine Tool G4 · CNC and EDM cell / Press G2 · Board drop hammer, Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press, Machine Tool G2 · Milling machine, Machine tools G3 · Precision grinder, Machine Tool G4 · CNC and EDM cell / Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press, Machine tools G3 · Precision grinder, Machine Tool G4 · CNC and EDM cell / Press G4 · Hot isostatic press, Machine Tool G4 · CNC and EDM cell | 7 |
-| Press / rolling mill | Rolling Mill, Rolling Mill (G2), Rolling Mill (G3), Press G1 · Hand hammer and helve, Press G2 · Board drop hammer, Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press / Rudimentary Workshop, Workshop, Modern Workshop, Advanced Workshop / Rolling Mill (G2), Rolling Mill (G3), Press G2 · Board drop hammer, Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press / Rolling Mill (G3), Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press / Rolling Mill (G3), Press G4 · Hot isostatic press | 8 |
+| Press / rolling mill | Press G1 · Hand hammer and helve, Press G2 · Board drop hammer, Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press / Rudimentary Workshop, Workshop, Modern Workshop, Advanced Workshop / Press G2 · Board drop hammer, Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press / Rolling Mill (G2), Rolling Mill (G3), Press G2 · Board drop hammer, Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press / Rolling Mill (G3), Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press / Rolling Mill (G3), Press G4 · Hot isostatic press | 8 |
 | Print and binding workshop | Timber, Pulp and Packaging Works G1, Timber, Pulp and Packaging Works G2 / Timber, Pulp and Packaging Works G2 | 2 |
 | Process chamber | Process Chamber, Process Chamber G2, Ultra High Temperature Process Chamber G3, Ultra High Temperature Process Chamber G4 / Process Chamber G2, Ultra High Temperature Process Chamber G3, Ultra High Temperature Process Chamber G4 / Ultra High Temperature Process Chamber G3, Ultra High Temperature Process Chamber G4 | 12 |
 | Production wellhead | Oil and Gas Wellhead G2 / Oil and Gas Wellhead G1, Oil and Gas Wellhead G2 | 6 |
@@ -536,11 +555,11 @@ The review also names processes, building types and production families. This ta
 | Refinery | Retort G2, Retort G3, Condenser G2 · Electric condenser, Condenser G3 · Cryogenic condenser / Liquid Reactor G1 · Four-stage hydroprocessing with recycle, Furnace G2 · Hot-blast furnace, Furnace G3 · Twin electric arc furnace / Process Column G1, Process Column G2, Process Column G3 / Process Column G2, Process Column G3 | 13 |
 | Refinery / synthesis | Liquid Reactor G1 · Four-stage hydroprocessing with recycle, Gas Reactor G1 · Fixed bed, Gas Reactor G2 · Fluidised regenerating bed, Gas Reactor G3 · High-pressure synthesis / Liquid Reactor G1 · Four-stage hydroprocessing with recycle, Gas Reactor G2 · Fluidised regenerating bed, Gas Reactor G3 · High-pressure synthesis | 2 |
 | Refinery and electrolyser | Electrolyser G1 · Early cell bank, Electrolyser G2 · Industrial paired cell bank, Electrolyser G3 · Automated process-cell line | 1 |
-| Retort / column | Retort G1, Retort G2, Retort G3, Process Column G1, Process Column G2, Process Column G3 / Retort G2, Retort G3, Process Column G2, Process Column G3 / Retort G3, Process Column G3 | 4 |
+| Retort | Retort G1, Retort G2, Retort G3 | 1 |
+| Retort / column | Retort G2, Retort G3, Process Column G2, Process Column G3 / Retort G3, Process Column G3 | 3 |
 | Retort / scrubber | Retort G1, Retort G2, Retort G3, Contactor G1 · Basic scrubber, Contactor G2 · Packed contactor, Contactor G3 · Tray tower with regeneration, Contactor G4 · Catalytic reactor / Retort G2, Retort G3, Contactor G2 · Packed contactor, Contactor G3 · Tray tower with regeneration, Contactor G4 · Catalytic reactor / Retort G3, Contactor G3 · Tray tower with regeneration, Contactor G4 · Catalytic reactor | 3 |
 | Retort and condenser | Retort G1, Retort G2, Retort G3, Condenser, Condenser G2 · Electric condenser, Condenser G3 · Cryogenic condenser | 1 |
-| Retort condensate | Condenser, Condenser G2 · Electric condenser, Condenser G3 · Cryogenic condenser | 1 |
-| Rolling mill | Rolling Mill, Rolling Mill (G2), Rolling Mill (G3) / Rolling Mill (G2), Rolling Mill (G3) / Rolling Mill (G3) | 4 |
+| Rolling mill | Rolling Mill, Rolling Mill (G2), Rolling Mill (G3) / Rolling Mill (G2), Rolling Mill (G3) / Rolling Mill (G3) | 6 |
 | Rubber works | Press G2 · Board drop hammer, Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press / Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press / Press G4 · Hot isostatic press / Press G1 · Hand hammer and helve, Press G2 · Board drop hammer, Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press | 6 |
 | Salvage / column | Process Column G2, Process Column G3 | 2 |
 | Salvage / refinery | Gas Reactor G3 · High-pressure synthesis / Liquid Reactor G1 · Four-stage hydroprocessing with recycle | 4 |

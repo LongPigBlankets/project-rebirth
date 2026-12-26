@@ -1,0 +1,70 @@
+[
+  {
+    "host": "mixer_g1",
+    "port": "mix_out",
+    "side": "mixer",
+    "origin_m": [
+      -15,
+      8,
+      0
+    ],
+    "yaw": 0,
+    "centre": [
+      -7,
+      9,
+      0.65
+    ],
+    "glb_marker": true
+  },
+  {
+    "host": "granulator_g1",
+    "port": "slurry_in",
+    "side": "granulator",
+    "origin_m": [
+      -15,
+      -8,
+      0
+    ],
+    "yaw": 180,
+    "centre": [
+      -7,
+      -9,
+      0.65
+    ],
+    "glb_marker": true
+  },
+  {
+    "host": "process_column_g1",
+    "port": "fraction_out",
+    "side": "column",
+    "origin_m": [
+      13,
+      8,
+      0
+    ],
+    "yaw": 180,
+    "centre": [
+      7,
+      7,
+      0.65
+    ],
+    "glb_marker": false
+  },
+  {
+    "host": "condenser_g2",
+    "port": "gas_in",
+    "side": "condenser",
+    "origin_m": [
+      10,
+      -7,
+      0
+    ],
+    "yaw": 0,
+    "centre": [
+      7,
+      -7,
+      0.45
+    ],
+    "glb_marker": true
+  }
+]

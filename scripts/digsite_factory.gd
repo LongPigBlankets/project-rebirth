@@ -3,7 +3,9 @@ extends RefCounted
 const MODEL=preload("res://assets/buildings/digsite/rudimentary_digsite.glb")
 const RANGES={"Digsite_near":Vector2(0,35),"Digsite_medium":Vector2(35,85),"Digsite_far":Vector2(85,0)}
 static func create() -> Node3D:
-	var station:Node3D=MODEL.instantiate(); station.name="DetailedDigsite"; configure(station); return station
+	var station:Node3D=MODEL.instantiate(); station.name="DetailedDigsite"; configure(station)
+	var ore:=Marker3D.new(); ore.name="Port_ore"; station.add_child(ore); ore.position=preload("res://scripts/asset_contract.gd").position(Definitions.BUILDING_TYPES.digsite.ports[0],Definitions.BUILDING_TYPES.digsite.footprint)
+	return station
 static func configure(node:Node) -> void:
 	if node is MeshInstance3D:
 		for i in range(node.mesh.get_surface_count()):

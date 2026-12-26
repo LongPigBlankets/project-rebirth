@@ -12,9 +12,9 @@ func run() -> void:
 	app=load("res://scenes/main.tscn").instantiate(); root.add_child(app); app.speed=0
 	var w: WorldState=app.simulation._world
 	w.research.cheat_unlock_all=true; w.needs_enabled=false
-	var offsets={"process_chamber":Vector2i(0,0),"heat_source":Vector2i(-3,1),"carbon_feeder":Vector2i(1,-3),"rudimentary_ventilation":Vector2i(5,1),"casting_mould":Vector2i(1,5),"cooling":Vector2i(1,8)}
+	var offsets={"process_chamber":Vector2i(0,0),"heat_source":Vector2i(3,-10),"carbon_feeder":Vector2i(10,-6),"rudimentary_ventilation":Vector2i(20,0),"casting_mould":Vector2i(-10,20),"cooling":Vector2i(-21,20)}
 	# Stage an unobstructed industrial test area without changing shipped map content.
-	var region:=Rect2i(34,25,24,22)
+	var region:=Rect2i(46,98,32,38)
 	for r in w.resources:
 		if region.has_point(r.cell): r.quantity=0; r.exhausted=true
 	for y in range(region.position.y,region.end.y):
@@ -22,10 +22,10 @@ func run() -> void:
 	w.rebuild_navigation()
 	var n: Dictionary={}
 	for kind in offsets:
-		var tile: Vector2i=Vector2i(40,30)+offsets[kind]
+		var tile: Vector2i=Vector2i(60,114)+offsets[kind]
 		var error:=w.placement_error(kind,tile,0)
 		expect(error.is_empty(),"Render placement "+kind+": "+error)
-		n[kind]=w.place_building(kind,tile,0)
+		n[kind]=w.place_building(kind,tile,3 if kind in ["heat_source","carbon_feeder"] else 2 if kind=="rudimentary_ventilation" else 1 if kind in ["casting_mould","cooling"] else 0)
 	w.stock.engine=1; w.Industry.install_engine(w,n.rudimentary_ventilation,true)
 	w.stock["iron@2"]=12; w.stock.charcoal=6; w.stock.coal=12
 	for i in range(80): w.industry.tick(w)
@@ -33,7 +33,7 @@ func run() -> void:
 	w.stock.steel=4; w.stock["steel@2"]=2
 	w.advance(60)
 	app.simulation.publish(); app._sync_snapshot(); app.view.refresh_buildings()
-	app.camera_target=Vector3(85,0,73); app.distance=53; app.tilt=0.85; app._update_camera()
+	app.camera_target=Vector3(140,0,256); app.distance=95; app.tilt=0.85; app._update_camera()
 	app._select("building",n.process_chamber.id)
 	await capture("modules")
 	expect(app.live_details.text.contains("Connected"),"Inspector shows actual module connections")

@@ -1,0 +1,7 @@
+# Machining and Fabrication installation
+
+Owner-approved B2 model, installed for both Manufacturing Core grades. Author review. Build using a free bay in the core inspector. The provisional construction allowance is 72 hours and four operator positions. The site has two selectable jobs sharing workers and settlement stock. Only machining and joining jobs in these two positions receive the 1.5× speed factor.
+
+The [Godot assembly](../../../../../../../art_source/industrial_cores/large/manufacturing/machining-and-fabrication/game-attached.png) and [yard close-up](../../../../../../../art_source/industrial_cores/large/manufacturing/machining-and-fabrication/game-yard.png) show the front-left installation. Glass reveals the rear lathes. The imported metalwork uses the core shader and vertex colours, with less fine surface detail than the Blender materials. The 20.4 MB GLB contains 365,092 triangles across 65 primitives and no embedded textures. Godot mesh LOD generation is enabled. No frame-time benchmark.
+
+The manufacturing bays test exercises 16 transfer marker alignments, both host grades, paid placement, shared stock, independent progress, disabled host, glass opacity, rotation of machinery, and the second recipe controls. The full 136 orders on each core grade are exercised by the industrial core regression suite. The transfer cassette is a geometric interface. Jobs use existing settlement inventory, with no separate conveyor inventory.

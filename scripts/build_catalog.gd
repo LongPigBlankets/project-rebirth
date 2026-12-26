@@ -1,5 +1,5 @@
 extends VBoxContainer
-## Presentation-only build catalogue. Section order and membership live in JSON: each
+## Presentation-only build catalogue. "routed" pieces are laid by a tool, never picked (conveyor_route.gd). Section order and membership live in JSON: each
 ## section lists its buildings, and may list hall kits (data/catalog/enclosures.json) as
 ## "enclosures", drawn by dragging a rectangle (main.gd).
 const Catalog=preload("res://scripts/data/catalog.gd")
@@ -24,12 +24,12 @@ static func grouped_buildings() -> Dictionary:
 		result[section.id]=[]
 		if section.get("include_remaining",false): fallback=section.id
 		for kind in section.get("buildings",[]):
-			if Definitions.BUILDINGS.has(kind) and Definitions.BUILDING_TYPES[kind].get("placeable",true) and not assigned.has(kind):
+			if Definitions.BUILDINGS.has(kind) and Definitions.BUILDING_TYPES[kind].get("placeable",true) and not Definitions.BUILDING_TYPES[kind].get("routed",false) and not assigned.has(kind):
 				result[section.id].append(kind)
 				assigned[kind]=true
 	if not fallback.is_empty():
 		for kind in Definitions.BUILDINGS:
-			if not assigned.has(kind) and Definitions.BUILDING_TYPES[kind].get("placeable",true): result[fallback].append(kind)
+			if not assigned.has(kind) and Definitions.BUILDING_TYPES[kind].get("placeable",true) and not Definitions.BUILDING_TYPES[kind].get("routed",false): result[fallback].append(kind)
 	return result
 ## Goods are named only on hover: costs show in the hover panel as icons (scripts/good_icons.gd).
 static func known(amounts: Dictionary) -> Dictionary:

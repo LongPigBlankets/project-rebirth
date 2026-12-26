@@ -61,10 +61,10 @@ Attackers appear once spotted (25m by an outdoor settler, or 200m by a manned
 Watchtower); spotting selects 1× speed, the slowest level. If paused, the game stays
 paused and resumes at 1×. The terminal still pauses the simulation until closed.
 
-`steel mill` builds a complete, roofed steel mill (`enclosures.md`): the
-documented steelworks under a 9 × 15 steel hall, with the ventilation and the
-exhaust chimneys outside its east wall. It needs Steelmaking (`unlock all`
+`steel mill` builds the complete documented steelworks in the open
+(`enclosures.md`), with a Heat Source and a Exhaust Chimney against the furnace, a full Coolant Tank against Cooling, and a Water Wheel, a Magnetic
+Generator and Power Poles for its Ventilation (`power-lines.md`) if a river bank lies within 240 m. It needs Steelmaking (`unlock all`
 grants it) and costs nothing. It builds at the documented site when that is
-clear, otherwise on the nearest clear, dry, level ground within 40 tiles, and
+clear, otherwise on the nearest clear, dry, level ground within 100 tiles, and
 reports an error, building nothing, if there is none. The mill needs workers
 like any other.

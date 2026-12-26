@@ -1393,13 +1393,28 @@ const GRASS_CLEARANCE:=0.25
 ## Field stones' footprints (x, z, radius; meadow_details.gd), kept clear of tufts.
 var stone_footprints:Array[Vector3]=[]
 
-# A pit spans at most four tiles. Store the portion cut from each tile in
+# The recessed rail car occupies x=2..14 and z=-10..10 in local metres.
+# Its depth mirror is symmetric about the transfer channel.
+static func receiving_well(b) -> Rect2i:
+	var modules=preload("res://scripts/industrial_modules.gd")
+	var first:Vector2i=modules.rotate(Vector2i(11,10),b.quarter_turns,Vector2i(20,30))
+	var last:Vector2i=modules.rotate(Vector2i(16,19),b.quarter_turns,Vector2i(20,30))
+	return Rect2i(b.tile+first.min(last),(last-first).abs()+Vector2i.ONE)
+
+# Store the portion cut from each tile in
 # local coordinates so adjoining pits stay distinct, even on the outer map.
 func _pit_openings(buildings) -> void:
 	pit_layer.fill(Color(1,1,0,0))
 	var any_open := false
 	for b in buildings:
-		if b.kind!="trap" or b.under_construction or b.hp<=0: continue
+		if b.under_construction or b.hp<=0: continue
+		if b.kind=="steelmaking":
+			var well:=receiving_well(b)
+			well.position+=Vector2i(130,75)
+			pit_layer.fill_rect(well,Color(0,0,1,1))
+			any_open=true
+			continue
+		if b.kind!="trap": continue
 		any_open=true
 		var area := Rect2i(b.tile,b.footprint())
 		var mid := Vector2(area.position)+Vector2(area.size)*0.5

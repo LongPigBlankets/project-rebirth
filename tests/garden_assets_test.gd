@@ -31,9 +31,8 @@ func irrigation(b:BuildingData,model:Node3D) -> void:
 	check(ring>=8 and radius_error<.001,b.kind+" physical inlet face, radius and centre")
 	var pipe:=BuildingData.new()
 	pipe.kind="water_pipe"
-	var view:=WorldView.new()
 	var connection:=Node3D.new()
-	Garden.pipe(view,connection,pipe.kind)
+	Garden.pipe(connection,pipe.kind)
 	for turn in 4:
 		b.quarter_turns=turn
 		var port:Dictionary=Industry.ports(b)[0]
@@ -48,8 +47,6 @@ func irrigation(b:BuildingData,model:Node3D) -> void:
 		check(a.distance_to(port.position)<.001 and a.distance_to(end)<.001,b.kind+" aligned %d"%turn)
 	b.quarter_turns=0
 	connection.free()
-	view.operations.free()
-	view.free()
 
 func automation(b:BuildingData,model:Node3D) -> void:
 	var rail:Node3D=model.get_node("Gantry")

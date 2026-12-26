@@ -125,9 +125,9 @@ PLATEAUS = [
     (-3190,10490,455,335,96), (40,10290,155,140,92),
 ]
 
-# Level yards for the two repairable facilities: centre and half extents.
+# Level yards for repairable facilities: centre and half extents.
 # restoration.gd lays its modules out around the same centres.
-YARDS = {"mine": (-3820,8384,44,36), "works": (-2880,9800,46,42)}
+YARDS = {"mine": (-3820,8384,44,36), "works": (-2880,9800,46,42), "valley_power": (320,1020,64,70)}
 
 
 # Each entry has source and terminal half width, then points in flow order.

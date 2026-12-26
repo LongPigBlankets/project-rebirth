@@ -1,0 +1,10 @@
+# Metal refinery · large concept review
+
+**Build one shared hall with interchangeable internal equipment bays.** The [concept](concept.png) combines a copper tankhouse and an open smelting bay. It works as a showcase of possible specialisations. Keep the two yellow bridges, three green-glazed brick gables and back row of feed silos as the shared identity.
+
+- Give the front 43–46 m to two banks approximately 11 m wide **each**, separated by a 3 m walk. Put the bridge rails near X ±14 m on continuous girders with braced legs and end stops. Align the suspended copper pack over a cell, with its lifting comb hanging directly below the trolley. [Metso's electrorefinery photograph](https://www.metso.com/globalassets/industry-pages/metals-refining/hydrometallurgy/electrorefining/electrorefining-4834-12-22-en-mng.pdf#page=5) shows the scale of the crane and cell banks.
+- Treat cells, bars and plate lifter as the electrorefining set. Wet recovery could use covered vats and filter presses. Thermal work could use lined furnaces, ladles and local capture hoods in the separate dry bay. Show hot metal only with active thermal equipment. Keep wet mist ducts separate from the dry dust collector. The rear service structure can carry both systems.
+- Keep the arched glazing set back inside the brick piers, with visible mullions, roof valley gutters and downpipes. Connect the silver feed cones to the hall with covered material handling. Carry the hoods through the roof to supported ductwork and give the olive scrubbers an access gallery.
+- Follow the [brief](brief.txt) for the 40 × 120 m slab, 60 m ceiling and four 4 × 6 m manifold stations. Recess two per side within the outer service strips. Omit the extra projecting pads shown in the image. Keep all specialisation changes inside the core.
+
+Check the moving bridge clearance above both banks and the stair landings at the build stage. These are visual options for the shared model. Recipe switching would require separate runtime support.

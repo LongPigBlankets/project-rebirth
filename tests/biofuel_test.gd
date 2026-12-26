@@ -93,7 +93,7 @@ func fuel_use(kind:String,recipe:String,output:String,amount:int,water:int=0) ->
 	if b==null: return
 	var s:=SettlerData.new()
 	s.id=w.next_id
-	s.position=Definitions.tile_center(Vector2i(36,36))
+	s.position=Definitions.tile_center(Vector2i(45,36))
 	w.settlers.append(s)
 	check(w.assign(s,"Work",b.id),"Staff "+kind)
 	s.path.clear()
@@ -106,7 +106,7 @@ func fuel_use(kind:String,recipe:String,output:String,amount:int,water:int=0) ->
 	if kind=="heat_source": w.industry.tick(w)
 	else: w._production_tick(b)
 	var stock:Dictionary=b.inventory_buffers if output in ["heat","steam","hot_water"] else w.stock
-	check(b.batches==1 and stock.get(output)==amount,recipe+" output · "+b.status)
+	check(b.batches==1 and stock.get("heat@2" if output=="heat" else output)==amount,recipe+" output · "+b.status)
 	var slabs:=0 if recipe=="heat_wood" else 4 if kind=="advanced_workshop" else 1
 	check(w.stock["solid_biofuel@2"]==4-slabs and w.stock.wood==(0 if slabs==0 else 2) and w.stock.water==2-water,recipe+" input balance")
 
@@ -134,7 +134,7 @@ func soap_chain() -> void:
 		w._production_tick(b)
 		if recipe=="leach_wood_ash": check(w.stock.alkali==1 and w.stock.wood_ash==0 and w.stock.water==0,"Recover G1 alkali")
 	check(w.stock.toiletries==1 and w.stock.vegetable_oil==0 and w.stock.alkali==0,"G1 soap consumes oil and alkali")
-	for id in ["heat_wood","boiler_wood","boiler_steam_wood","kiln","cook_fish","cook_meat","cook_mushrooms"]:
+	for id in ["heat_wood","boiler_wood","boiler_steam_wood","order_heat_1_d5c861d0566f","cook_fish","cook_meat","cook_mushrooms"]:
 		var outputs:Array=Definitions.RECIPES[id].produces
 		check(outputs.size()==2 and outputs[1].good=="wood_ash","Firewood ash from "+id)
 	check(Definitions.RECIPES.make_charcoal.produces.size()==1,"Carbonising wood is separate from burning it")

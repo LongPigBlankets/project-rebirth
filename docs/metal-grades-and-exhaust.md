@@ -60,7 +60,7 @@ and Other media delivered through Ventilation; tests exercise those profiles. Th
 does not add steam-producing recipes or an upstream exhaust duct network to every
 other building yet.
 
-Capacity is 12 nominal units/hour multiplied by condition. The inspector shows
+Capacity is 100 (12 before 25 December 2026) nominal units/hour multiplied by condition. The inspector shows
 current per-medium flow and cumulative totals. Flow advances on simulation ticks,
 stops with unavailable/idle sources and survives save/load. Missing/null profiles
 default safely to no flow. No per-frame scene-tree simulation was added.

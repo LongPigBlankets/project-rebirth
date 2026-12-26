@@ -104,6 +104,7 @@ func metal_chain() -> void:
 	var cooler:=w.place_building("cooling_g2",Vector2i(34,30),0,true)
 	expect(mould!=null and cooler!=null,"Place casting and cooling equipment")
 	if mould==null or cooler==null: return
+	w.place_building("coolant_tank_g2",cooler.tile+Vector2i(-3,-2),1,true).inventory_buffers.water=500.
 	staff(w,mould)
 	staff(w,cooler)
 	expect(w.set_recipe(mould,"order_cast_iron_3"),"Select G3 casting")

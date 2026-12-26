@@ -21,7 +21,7 @@ func run() -> void:
 	app.toggle_details()
 	expect(app.building_panel.visible and not app.founders_panel.visible,"Its details open the building inspector")
 	app.building_panel.priority_button.pressed.emit()
-	expect(app.state.get_building(b.id).priority==4,"Priority button commits via command")
+	expect(app.state.get_building(b.id).priority==6,"Priority button commits via command")
 	await capture("building")
 	app._select("settler",w.settlers[1].id)
 	expect(app.plates.mode=="settler" and not app.building_panel.visible and app.founders_panel.visible,"Details stay open and follow the settler")

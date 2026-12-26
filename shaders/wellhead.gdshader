@@ -7,6 +7,11 @@ shader_type spatial;
 uniform bool yard = false;
 uniform bool sheet = false;
 uniform bool aged = false;
+// Set by scripts/shared_finish.gd. bare_iron turns safety yellow and olive paint to iron, for modules older than
+// either; faded washes bright paint out towards grey.
+uniform bool bare_iron = false;
+uniform float faded = 0.0;
+uniform bool polished = false;
 varying vec3 local;
 varying vec3 axis;
 
@@ -37,8 +42,16 @@ void fragment() {
 	float patches = mottling(grain_uv*1.8) + 0.6*mottling(grain_uv*4.2 + 8.0);
 	float grit = mottling(face*17.0);
 	vec3 paint = COLOR.rgb;
+	if (bare_iron) {
+		bool yellow = paint.r > .3 && paint.g > .3 * paint.r && paint.b < .03 * paint.r + .01;
+		bool olive = paint.g > .1 && paint.g < .2 && paint.g > .95 * paint.r && paint.b < .55 * paint.g;
+		if (yellow || olive) paint = vec3(.105, .11, .108);
+	}
+	paint = mix(paint, vec3(dot(paint, vec3(.3, .59, .11))) * vec3(.95, .93, .88) * .8, faded);
 	float rough = .72;
-	if (yard) {
+	if (polished) {
+		paint *= 1.0 + .035 * patches;
+	} else if (yard) {
 		paint = mix(paint,vec3(.28,.268,.244),.45);
 		paint *= .85 + .185*patches + .155*grit;
 		// Staining around the casing, pump and receiver feet.
@@ -60,7 +73,8 @@ void fragment() {
 		}
 	}
 	ALBEDO = paint;
-	ROUGHNESS = clamp(rough+.09*grit-rain_wetness*.24,.28,1.);
-	sun_specular = .32;
+	METALLIC = polished ? .55 : 0.0;
+	ROUGHNESS = polished ? .21 : clamp(rough+.09*grit-rain_wetness*.24,.28,1.);
+	sun_specular = polished ? .58 : .32;
 	SPECULAR = sun_specular;
 }

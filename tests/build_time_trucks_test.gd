@@ -78,6 +78,11 @@ func _init() -> void:
 	check_cargo_rules()
 	var hours := {"tent": 2, "latrine": 6, "bridge_g2": 120, "bridge_g3": 360, "bridge_g4": 720,
 		"garden_g1": 4, "garden_g2": 12, "garden_g4": 96, "water_pipe": 1, "water_pipe_elbow": 1, "hot_water_pipe": 1, "hot_water_pipe_elbow": 1}
+	# A one-tile belt is half a normal section.
+	for grade in [1,2,3,4]:
+		for wide in ["single","double"]: hours["flat_conveyor_g%d_%s_half"%[grade,wide]]=24
+	hours["molten_channel_g1_half"]=24
+	hours.merge({"gas_pipe":2,"gas_pipe_half":1,"gas_pipe_corner":1,"gas_pipe_splitter":1,"power_pole_g1":6,"mixer_g1":36,"mixer_g2":72,"mixer_g3":96,"basic_oven":24,"machine_tool_g1":36,"machine_tool_g3":72,"machine_tool_g4":96,"machine_tool_g5":108})
 	for kind in Definitions.BUILDING_TYPES:
 		var expected: int = hours.get(kind, 48)
 		expect(preload("res://scripts/construction.gd").duration(kind)==expected*3600,"Duration: "+kind)

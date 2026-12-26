@@ -1,69 +1,100 @@
 extends SceneTree
+## The grade 1 Cooling Station: its size and triangle counts, its ports, and that every ingot rides on something the whole way
+## (tools/blender/cooling_ubend_builder.py, scripts/cooling_ubend_model.gd, shaders/cooling_ingots.gdshader).
 const Factory=preload("res://scripts/steel_factory.gd")
-const Model=preload("res://scripts/cooling_model.gd")
+const Model=preload("res://scripts/cooling_ubend_model.gd")
+const Contract=preload("res://scripts/asset_contract.gd")
+const LIMIT:={"near":62000,"medium":24500,"far":11000}
+const LONG:=.365
 var checks:=0
 var failures:=0
 func expect(ok:bool,label:String) -> void:
 	checks+=1
 	if not ok: failures+=1; push_error(label)
-func relative(node:Node3D,top:Node3D) -> Transform3D:
-	var result:=node.transform; var parent:=node.get_parent()
-	while parent!=null and parent!=top:
-		if parent is Node3D: result=parent.transform*result
-		parent=parent.get_parent()
-	return result
 func _init() -> void:
-	var model:=Factory.create("cooling"); var other:=Factory.create("cooling")
-	expect(model!=null and model.has_method("sync_cooling"),"New cooler is default")
-	if not model.has_method("sync_cooling"): quit(1); return
-	expect(model.parts.size()==7,"Rig groups intact")
-	var previous:=16000
-	for lod in ["near","medium","far"]:
-		var tris:=0; var surfaces:=0
-		for mesh in model.find_children("*","MeshInstance3D",true,false):
-			if not str(mesh.name).ends_with("_"+lod): continue
-			tris+=mesh.mesh.get_faces().size()/3; surfaces+=mesh.mesh.get_surface_count()
-			expect(mesh.mesh==other.find_child(str(mesh.name),true,false).mesh,"Shared mesh "+str(mesh.name))
-			if str(mesh.name).begins_with("CoolingSpray"):
-				expect(mesh.visibility_range_end==32 and mesh.cast_shadow==0,"Spray culled at 32m without shadows")
-			else:
-				expect(mesh.visibility_range_begin==Factory.RANGES["Steel_"+lod].x and mesh.visibility_range_end==Factory.RANGES["Steel_"+lod].y,"Renderer LOD")
-				for index in range(mesh.mesh.get_surface_count()):
-					var material:StandardMaterial3D=mesh.get_active_material(index)
-					for texture in [material.albedo_texture,material.normal_texture,material.roughness_texture]:
-						if texture!=null: expect(texture.get_image().has_mipmaps(),"Shared texture retains mipmaps")
-		expect(tris<previous and tris<{"near":16000,"medium":8000,"far":4000}[lod],"Total assembly LOD budget"); previous=tris
-		expect(surfaces<=11,"Bounded surfaces")
-		print("COOLING ",lod,": ",tris," triangles, ",surfaces," surfaces")
-	for sample in range(33):
-		var p:=float(sample)/32
-		model.sync_cooling(p,0,true,true,true,true)
-		expect(model.spraying==(p>=.18 and p<.78),"Spray only over active middle zone")
-		var position:Vector3=model.parts.CoolingBar.position
-		var pump:Vector3=model.parts.PumpPiston.position
-		model.sync_cooling(p,0,false,true,true,true)
-		expect(not model.spraying and model.parts.CoolingBar.position==position and model.parts.PumpPiston.position==pump,"Stopped batch freezes machinery and shuts water")
-		other.sync_cooling(p,0,false,true,true,true)
-		expect(other.parts.PumpPiston.position==pump,"Reloaded presentation restores pump pose")
-		var fits:=true
-		for mesh in model.find_children("*","MeshInstance3D",true,false):
-			if not str(mesh.name).ends_with("_near"): continue
-			for vertex in mesh.mesh.get_faces():
-				var v:Vector3=relative(mesh,model)*vertex
-				if absf(v.x)>3.001 or absf(v.z)>3.001 or v.y<-.001 or v.y>=4:
-					fits=false
-		expect(fits,"All moving parts remain within footprint at "+str(p))
-	model.sync_cooling(.5,0,true,true,false)
-	expect(not model.spraying,"No reserved Water means no spray")
-	model.sync_cooling(0,0,true,true,true)
-	expect(model.parts.CoolingBar.position==Model.INLET,"Exact Casting handoff")
-	model.sync_cooling(1,0,true,true,true)
-	expect(model.parts.CoolingBar.position==Model.OUTLET and model.bar_material.emission_energy_multiplier==0,"Cooled bar reaches output")
-	for p in [null,NAN,INF,-1,99,"bad"]:
-		model.sync_cooling(p,null,false,false,false,false)
-		expect(not model.spraying and not model.parts.CoolingBar.visible,"Null-safe inactive model")
-	expect(not model.is_processing() and model.find_children("*","Light3D",true,false).is_empty(),"No frame loop or extra lights")
-	expect(model.find_children("*","GPUParticles3D",true,false).is_empty(),"No fluid or particle simulation")
-	for id in ["casting","steel"]: expect(is_equal_approx(model.find_child("Port_"+id,true,false).position.y,.8),"Preserved port height")
+	var model:=Factory.create("cooling"); var other:=Factory.create("cooling"); var row:Dictionary=Definitions.BUILDING_TYPES.cooling
+	expect(model!=null and model.get_script()==Model,"The U-bend station is the model")
+	if model==null or model.get_script()!=Model: quit(1); return
+	expect(DataSchema.vector2i_value(row.footprint)==Vector2i(7,11),"On 14 by 22 m"); expect(row.worker_slots==2,"Two may work there")
+	figures(model,other); ports(model,row); path(); shader(); motion(model,other)
 	model.free(); other.free()
 	print("COOLING_ASSET_TEST: %d checks, %d failures"%[checks,failures]); quit(1 if failures else 0)
+
+func figures(model:Node3D,other:Node3D) -> void:
+	for level in LIMIT:
+		var total:int=model.ingots.multimesh.instance_count*model.ingots.multimesh.mesh.get_faces().size()/3
+		for mesh in model.find_children("*_"+level,"MeshInstance3D",true,false):
+			if mesh.get_parent().visible: total+=mesh.mesh.get_faces().size()/3
+			expect(mesh.visibility_range_begin==Factory.RANGES["Steel_"+level].x and mesh.visibility_range_end==Factory.RANGES["Steel_"+level].y,"Shown at the right distance: "+mesh.name)
+		print("COOLING ",level," ",total); expect(total<LIMIT[level],"%s has %d triangles, ingots and all"%[level,total])
+		var part:MeshInstance3D=model.find_child("Steel_"+level,true,false); expect(part.mesh==other.find_child("Steel_"+level,true,false).mesh,"Shared mesh")
+		var b:AABB=part.get_aabb(); expect(b.position.x>=-7.001 and b.end.x<=7.001 and b.position.z>=-11.001 and b.end.z<=11.001 and b.position.y>=-.001 and b.size.x>13.9 and b.size.z>21.9,"It fills its plot and stays on it: %s"%b)
+		expect(b.end.y<9. and preload("res://scripts/building_height.gd").of("cooling")==9.,"Under 9 m: %.2f"%b.end.y)
+	expect(model.ingots.multimesh==other.ingots.multimesh,"Stations share their ingots")
+	expect(model.find_children("*","Light3D",true,false).is_empty() and not model.is_processing(),"No lights and no clock of its own")
+	var one:AABB=model.ingots.multimesh.mesh.get_aabb(); expect(absf(one.size.x-.73)<.001 and absf(one.size.z-.285)<.001 and absf(one.size.y-.145)<.001,"An ingot is 0.73 x 0.28 x 0.15 m: %s"%one.size)
+func ports(model:Node3D,row:Dictionary) -> void:
+	expect(row.ports.size()==4,"Ingots in, steel out, coolant in and on")
+	for port in row.ports:
+		var mark:Node3D=model.find_child("Port_"+port.id,true,false); expect(mark!=null and mark.position.distance_to(Contract.position(port,row.footprint))<.01,"Port %s: %s, wanted %s"%[port.id,mark.position,Contract.position(port,row.footprint)])
+	expect(absf(Model.place(0,1.,1.).x+Model.place(0,-1.,1.).x-4.)<.001 and is_equal_approx(Model.place(0,1.,1.).z,.8),"Ingots come in at the casting port, 0.8 m up")
+	expect(absf(Model.bed(-11.)-.8)<.001,"And leave 0.8 m up")
+
+## Followed over two rows' worth of time, every ingot stays in its lane, never passes through another, and never jumps.
+func path() -> void:
+	var last:={}; var lowest:=9.; var steps:=200
+	for i in steps+1:
+		var turn:=2.*i/steps
+		if i==steps: turn=1.99999
+		var rows:=[]; var there:={}
+		for j in Model.ROWS:
+			if turn+j-1.<0: continue
+			for k in [-1.,1.]:
+				var at:Vector3=Model.place(j,k,turn)
+				if at.y<-11.2: continue
+				rows.append([at,j,k]); lowest=minf(lowest,at.z)
+				if last.has([j,k]): expect(at.distance_to(last[[j,k]])<.30,"No jump: row %d at %.2f, %s from %s"%[j,turn,at,last[[j,k]]])
+				there[[j,k]]=at
+				if at.x<-2.6 and (at.z<.421 or at.y<8.3): expect(absf(at.x-Model.BX)+LONG<1.65,"Between the bath's walls: %s"%at)
+				if at.x<-2.6: expect(at.y<-1.7 or at.z>=.419,"On the bath's rollers")
+				if at.x<-2.6 and absf(at.y+5.87)<.27: expect(at.z>1.17,"Over the bath's south wall: %s"%at)
+				if at.x>-.05: expect(at.z>=.8 and absf(Vector2(at.x,at.y).distance_to(Vector2(Model.EAST,at.y) if at.y>Model.BEND else Vector2(.55,Model.BEND))-(.47 if at.y>Model.BEND else 1.45))<.5,"On the rollers")
+		last=there
+		if i%10==0:
+			for a in rows.size():
+				for b in range(a+1,mini(rows.size(),a+12)): # Boxes lying across x, except on the bend.
+					var p:Vector3=rows[a][0]; var q:Vector3=rows[b][0]
+					if minf(p.y,q.y)<Model.BEND+.3 and maxf(p.x,q.x)>-2.6: continue
+					expect(absf(p.x-q.x)>.725 or absf(p.y-q.y)>.24 or absf(p.z-q.z)>.14,"Two ingots apart at %.2f: %s %s, rows %d %d"%[turn,p,q,rows[a][1],rows[b][1]])
+	expect(absf(lowest-.42)<.001,"The bath's rollers are the lowest place")
+	# After two rows everything stands where the row two before it stood.
+	for j in range(2,Model.ROWS-2):
+		for k in [-1.,1.]: expect(Model.place(j,k,1.9999999).distance_to(Model.place(j+2,k,0.))<.01,"The picture repeats, row %d: %s %s"%[j,Model.place(j,k,1.9999999),Model.place(j+2,k,0.)])
+	expect(Model.place(Model.ROWS-1,1.,0.).y<-11.2,"There are enough rows to reach the edge: %.2f"%Model.place(Model.ROWS-1,1.,0.).y)
+
+## The shader lays them with the same numbers.
+func shader() -> void:
+	var code:String=Model.Ingots.code
+	for want in [["PITCH",Model.PITCH],["EAST",Model.EAST],["WEST",Model.WEST],["BEND",Model.BEND],["IN_Z",Model.IN_Z],["END_Z",Model.END_Z],["END_Y",Model.END_Y],["BX",Model.BX],["L1",Model.L1],["L2",Model.L2],["L3",Model.L3]]:
+		var found:=RegEx.create_from_string("\\b%s = (-?[0-9.]+)"%want[0]).search(code); expect(found!=null and absf(float(found.get_string(1))-want[1])<.0001,"%s is the same in the shader"%want[0])
+
+func motion(model:Node3D,other:Node3D) -> void:
+	var before:=-1.
+	for i in 49:
+		model.sync_cooling(i/48.,20,true,true,true,true); expect(model.pose.rows>before,"The rollers only run forward"); before=model.pose.rows
+		expect(model.parts.Spray.visible and model.parts.Spouts.visible,"Water runs while it works")
+		var push:float=model.pose.push; expect(push<=.2401 and push>-1.2,"The pusher stays on its table")
+		# Never pushes a pair before it stands on the table, and is gone before the next arrives.
+		var t:=fposmod(model.pose.rows-Model.LAST,1.); expect(push>.2 or t>.05 and t<.65,"It is drawn back in time: %.2f at %.2f"%[push,t])
+		expect(absf(model.parts.PumpRodSouth.position.y+model.parts.PumpRodNorth.position.y-2.*Model.PIVOT.y)<.001,"One pump rod rises as the other sinks")
+		for id in ["PumpRodSouth","PumpRodNorth"]: expect(model.parts[id].position.y-.62>1.17 and model.parts[id].position.y-.62<1.69,"The rod's end stays in its cylinder")
+	# The end of one batch is the beginning of the next.
+	model.sync_cooling(1.,20,true,true,true,true); var a:Dictionary=model.pose.duplicate(); model.sync_cooling(0.,21,true,true,true,true); expect(a==model.pose,"No jump between batches"); model.sync_cooling(0.,21,false,false,true,true); expect(a==model.pose,"Nor while it waits")
+	for p in [.1,.5,.9]:
+		model.sync_cooling(p,7,true,true,true,true); var kept:Dictionary=model.pose.duplicate(); model.sync_cooling(p,7,false,true,true,true)
+		expect(model.pose==kept and not model.parts.Spray.visible and not model.parts.Spouts.visible,"Stopped work keeps its place and its water off"); other.sync_cooling(p,7,false,true,true,true); expect(other.pose==kept,"A saved game reopens as it was")
+	model.sync_cooling(.5,7,true,true,false,true); expect(not model.parts.Spray.visible,"No coolant, no spray")
+	model.sync_cooling(0,0,false,false,true,true); expect(not model.ingots.visible,"A new station is empty")
+	model.sync_cooling(.5,0,true,true,true,true); expect(is_equal_approx(model.pose.filled,6.),"Half a batch has brought six rows")
+	model.sync_cooling(.5,5,true,true,true,false); expect(not model.ingots.visible and not model.parts.Spray.visible,"An unusable building shows none")
+	model.sync_cooling(.5,1000001,true,true,true,true); expect(is_equal_approx(model.pose.turn,0.) and model.pose.filled==400.,"A very old station still counts right: %s"%model.pose)

@@ -2,7 +2,9 @@ extends RefCounted
 ## The durable claim lives with its owner. No second copy to restore or leave
 ## behind on death. Order acceptance is serial, with no movement until it ends.
 static func vehicle_only(good:String) -> bool:
-	if Definitions.can_transport(good,"settler"): return false
+	# Oversized machinery can wait at a dispatch point even when a worker
+	# cannot lift it. The same check validates ground goods on save restore.
+	if Definitions.can_transport(good,"settler") and Definitions.GOODS[good].transport_class!="oversize": return false
 	for method in ["cart","pickup","lorry","wheelbarrow"]:
 		if Definitions.can_transport(good,method): return true
 	return false

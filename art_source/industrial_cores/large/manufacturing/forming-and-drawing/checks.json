@@ -1,0 +1,55 @@
+{
+  "transparent_panes_checked": 27,
+  "west_south": {
+    "roller_gap_m": 1.9073486328125e-06,
+    "utility_gap_m": 1.9110702922202824e-06,
+    "location": [
+      -20.0,
+      -30.0,
+      1.5199999809265137
+    ],
+    "yaw": 0,
+    "reflect_depth": true
+  },
+  "west_north": {
+    "roller_gap_m": 1.9073486328125e-06,
+    "utility_gap_m": 2.7000311977639496e-06,
+    "location": [
+      -20.0,
+      30.0,
+      1.5199999809265137
+    ],
+    "yaw": 0,
+    "reflect_depth": false
+  },
+  "east_south": {
+    "roller_gap_m": 1.9073486328125e-06,
+    "utility_gap_m": 1.9110702922202824e-06,
+    "location": [
+      20.0,
+      -30.0,
+      1.5199999809265137
+    ],
+    "yaw": 180,
+    "reflect_depth": false
+  },
+  "east_north": {
+    "roller_gap_m": 1.9073486328125e-06,
+    "utility_gap_m": 2.7000311977639496e-06,
+    "location": [
+      20.0,
+      30.0,
+      1.5199999809265137
+    ],
+    "yaw": 180,
+    "reflect_depth": true
+  },
+  "roof_samples": 18,
+  "triangles": 336724,
+  "display_goods": {
+    "wire": 18,
+    "flexible_alloy": 18
+  },
+  "clear_path_test_depth_m": 29.84,
+  "shared_stock_meshes": 2
+}

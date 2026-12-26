@@ -5,7 +5,7 @@ const Inventory=preload("res://scripts/graded_inventory.gd")
 const GOODS := {
 	"blunt_weapons":"melee_weapons", "weapons":"melee_weapons", "plastic":"salvaged_plastic",
 	"frozen_raw_food":"frozen_meat", "wild_game":"meat", "dairy_products":"cheese",
-	"beeswax":"honey", "car_engine":"engine", "fuels":"diesel", "concrete":"concrete_block",
+	"beeswax":"honey", "car_engine":"engine", "fuels":"diesel",
 	"pig_iron":"iron", "iron_parts":"iron", "steel_parts":"steel", "basic_tools":"tool", "parts":"moving_parts",
 }
 const RENAMED_RECIPES := {
@@ -86,7 +86,7 @@ static func apply(data: Dictionary) -> void:
 		var buffers:=DataSchema.dictionary(building.get("inventory_buffers"))
 		_inventory(buffers)
 		var kind:=DataSchema.string_value(building.get("building_type"),DataSchema.string_value(building.get("kind")))
-		if kind!="boiler" and kind not in Definitions.HOT_WATER_PIPES: _cool_water(buffers)
+		if kind not in ["boiler","boiler_g2",Definitions.HEAT_RECOVERY,Definitions.STEAM_BLOCK] and kind not in Definitions.THERMAL_PIPES: _cool_water(buffers)
 		if building.get("current_recipe") in RENAMED_RECIPES:
 			building.current_recipe=RENAMED_RECIPES[building.current_recipe]
 		elif building.get("current_recipe") in REMOVED_RECIPES:
