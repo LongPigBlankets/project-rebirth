@@ -8,6 +8,7 @@ extends RefCounted
 const Inventory:=preload("res://scripts/graded_inventory.gd")
 const Skills:=preload("res://scripts/skill_progression.gd")
 const Extent:=preload("res://scripts/world_extent.gd")
+const Rest:=preload("res://scripts/accommodation.gd")
 const DELIVERY:="SupplyYard"
 const SEARCH:="SearchYard"
 const JOBS:=[DELIVERY,SEARCH]
@@ -439,10 +440,15 @@ static func provision(world,s) -> void:
 	if home(world,s)!=null:
 		if s.need_task.is_empty() and s.eating: s.eating=false
 		return
-	# Stop for the night wherever they are. Eight hours of sleep restore a full day.
+	# Stop for the night wherever they are, with the little rest the open ground gives.
 	# As in a tent, the stationary flag keeps a sleeper in place.
 	var asleep:=night(world)
-	if asleep: s.sleep_seconds=minf(Definitions.DAY_SECONDS,s.sleep_seconds+4*Definitions.TICK)
+	if asleep:
+		# The waking drain goes on outdoors, so cancel it first.
+		s.sleep_seconds+=Definitions.TICK
+		s.sleep_seconds=Rest.refill(world,s,null,Definitions.TICK)
+		Rest.adjust(world,s,null)
+		s.slept_at=world.elapsed
 	if asleep==s.eating: return
 	s.eating=asleep
 	s.activity="Camping for the night" if asleep else ("Resting at workplace" if s.path.is_empty() else "Walking")
@@ -531,6 +537,7 @@ static func work(world,b,delta:float) -> bool:
 	return true
 
 static func tick(world) -> void:
+	Rest.tick(world)
 	for key in world.frontier.yards:
 		var living:Array=world.frontier.yards[key].residents
 		for i in range(living.size()-1,-1,-1):

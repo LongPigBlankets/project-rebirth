@@ -17,7 +17,7 @@ static func _stable(w,s:SettlerData) -> int:
 	var bits:int=TASK.get(s.need_task,7)
 	if s.inside_building>=0: bits|=1<<5
 	if s.eating: bits|=1<<29
-	if s.sleep_seconds<Needs.REST_THRESHOLD: bits|=1<<8
+	if Needs.tired(w,s): bits|=1<<8
 	if s.water_seconds<=0: bits|=1<<9
 	if s.food_seconds<=0: bits|=1<<10
 	if s.inside_building>=0 or s.need_task=="sleep":
@@ -93,7 +93,7 @@ static func reference_actions(w,phase:int,bedtime:bool) -> PackedInt32Array:
 		if s.eating: bits|=1<<29
 		if phase==Phase.DISPATCH:
 			if s._needs_due: bits|=1<<7
-			if s.sleep_seconds<Needs.REST_THRESHOLD: bits|=1<<8
+			if Needs.tired(w,s): bits|=1<<8
 			if s.food_seconds<=0: bits|=1<<10
 		if phase!=Phase.PRIORITY and (phase==Phase.DISPATCH or not s.need_task.is_empty()):
 			if s.water_seconds<=0: bits|=1<<9

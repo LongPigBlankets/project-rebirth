@@ -83,10 +83,10 @@ mipmaps are unchanged by this lighting pass.
   support six gatherers at distinct surrounding stands.
 - Sleeping settlers disappear inside tents, do not block movement, and return
   through an available entrance before resuming work or idle priorities. Normal
-  sleep runs from 22:00 to 06:00; rest below 20% triggers an eight-hour recovery
-  sleep at any time. Waking settlers leave the entry apron clear.
+  sleep runs from 22:00 to 06:00; below 20% rest, a whole day without sleep
+  triggers an eight-hour recovery sleep at any time. [Rest depends on the bed](docs/rest-and-housing.md). Waking settlers leave the entry apron clear.
 - Ground move orders hold for six game-hours **after arrival**, even if an
-  individual food or water need empties. Rest below 20% breaks the hold;
+  individual food or water need empties. A missed day's sleep breaks the hold;
   new explicit orders replace it. The timer survives saving and loading.
 - Rowan starts with Exploration. Search the far northwest (tile 2,2): coming
   within 10 metres reveals a hidden cache of 20 broken tools with a light flash.
@@ -255,8 +255,8 @@ the entity. Position changes are debug operations, not walking or construction.
 This is a construction and simulation **sandbox**, not a balanced survival game.
 Construction is instant; most buildings are free, with research gates where
 specified. Basic Furnaces cost 25 bricks each. No independence system is present.
-Normal sleep runs from 22:00 to 06:00, with an eight-hour recovery break when
-rest falls below 20%; individual bed allocation
+Normal sleep runs from 22:00 to 06:00, with an eight-hour recovery break for
+anyone below 20% rest who has missed a whole day's sleep; individual bed allocation
 is not yet simulated. Resting/working at a reached building entrance is the
 prototype's logical indoor occupancy; paths do not enter blocked building cells.
 Campfires currently need no fuel. Workers stay on duty until unassigned, with

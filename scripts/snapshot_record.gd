@@ -97,7 +97,7 @@ static var _person_slots:=_slots([
 const NEED_NAMES:=[
 	&"food_seconds",&"water_seconds",&"water_capacity",&"sleep_seconds",&"food_access",
 	&"hot_water_access",&"entertainment_access",&"water_credit",&"health",&"happiness",
-	&"starving",&"last_eaten_day",&"needs_day",&"eating_until"]
+	&"starving",&"last_eaten_day",&"needs_day",&"eating_until",&"slept_at",&"right_side_until",&"heated_seconds",&"tent_novelty",&"housing_novelty"]
 static var _cold_names:Array=[]
 var _needs:Dictionary
 var _standalone_row:Array

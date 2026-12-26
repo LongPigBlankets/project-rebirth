@@ -5,6 +5,14 @@ const DRINK:=21600.0
 const SLEEP_DURATION:=28800.0
 const REST_THRESHOLD:=DAY*0.20
 const Water=preload("res://scripts/water_access.gd")
+const Rest=preload("res://scripts/accommodation.gd")
+
+## Below 20% someone who has gone a whole day without sleep drops everything
+## to find a bed. A poor bed also leaves people below 20%, but another hour in
+## it is no better, so they keep to the usual night. Changes on the half hour
+## only, when the needs are recounted.
+static func tired(world,s:SettlerData) -> bool:
+	return s.sleep_seconds<REST_THRESHOLD and floorf(world.elapsed/Definitions.NEED_INTERVAL)*Definitions.NEED_INTERVAL-s.slept_at>=DAY
 
 static func supply_tile(world, s: SettlerData) -> Vector2i:
 	var destination: Dictionary=world._delivery_target(s)
@@ -248,7 +256,7 @@ static func begin(world,s: SettlerData) -> void:
 		return
 	# A missed night triggers recovery before ordinary move-order holds.
 	# Crews at a remote site camp there at nightfall instead.
-	if world.needs_enabled and s.sleep_seconds<REST_THRESHOLD and not world.Restoration.encamped(world,s):
+	if world.needs_enabled and tired(world,s) and not world.Restoration.encamped(world,s):
 		s.hold_seconds=0
 		if s.need_task not in ["sleep","water"]:
 			interrupt(world,s,"sleep")
@@ -295,10 +303,16 @@ static func finish_meal(world,s:SettlerData) -> void:
 	resume(world,s)
 
 static func wake(world,s:SettlerData) -> void:
+	var bed:BuildingData=world.get_building(s.inside_building)
 	if not world.Access.exit_tent(world,s): return
-	s.sleep_seconds=minf(DAY,s.sleep_seconds+s.sleep_progress*DAY/SLEEP_DURATION)
-	s.health_components.sleep=s.sleep_seconds/DAY
+	s.sleep_seconds=Rest.refill(world,s,bed,s.sleep_progress,s.heated_seconds)
+	if s.sleep_progress>0:
+		Rest.rise(world,s)
+		Rest.adjust(world,s,bed)
+		s.slept_at=world.elapsed
+	s.health_components.sleep=minf(1,s.sleep_seconds/DAY)
 	s.sleep_progress=0
+	s.heated_seconds=0
 	s.scheduled_wake_at=-1
 	if s.suspended_task.get("job")=="Rest": s.suspended_task={"job":"Idle"}
 	resume(world,s)
@@ -403,6 +417,8 @@ static func finish_drain(world,s:SettlerData) -> void:
 	s.health_components.food=s.food_seconds/DAY
 	s.health_components.water=s.water_seconds/s.water_capacity
 	s.changed_data()
-	s.health_components.sleep=s.sleep_seconds/DAY
+	s.health_components.sleep=minf(1,s.sleep_seconds/DAY)
+	# Time alone can make a low reserve urgent.
+	if s.sleep_seconds<REST_THRESHOLD: s._crew_facts_dirty=true
 	s.starving=s.food_seconds<=0
 	s.food_access=s.health_components.food

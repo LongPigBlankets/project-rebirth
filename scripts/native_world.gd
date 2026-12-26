@@ -186,7 +186,7 @@ func prepare_water(w,start:int) -> void:
 		var s:SettlerData=w.settlers[(start+i)%n]
 		if not s.need_task.is_empty() or s.inside_building>=0: return
 		if s.water_seconds>0 or s.combat.engaged or s.eating_until>w.elapsed: continue
-		if not s._needs_due or s.hold_seconds>0 or s.sleep_seconds<w.Needs.REST_THRESHOLD: return
+		if not s._needs_due or s.hold_seconds>0 or w.Needs.tired(w,s): return
 		if s.water_retry_at>w.elapsed: continue
 		if DataSchema.number(w.stock.get("bottled_water"))>=1 and w.Needs.at_supply(w,s): return
 		var tile:=Definitions.world_tile(s.position)

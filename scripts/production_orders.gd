@@ -5,6 +5,7 @@ extends RefCounted
 const Ore=preload("res://scripts/ore_parcels.gd")
 const Inventory = preload("res://scripts/graded_inventory.gd")
 const Skills = preload("res://scripts/skill_progression.gd")
+const Rest = preload("res://scripts/accommodation.gd")
 const Catalog = preload("res://scripts/data/catalog.gd")
 static var FLOWS: Array = ["electricity","mechanical_power","steam","hot_water","heat","compute",
 	"supercritical_co2","polluted_exhaust","molten_hematite","molten_glass","molten_steel","hot_cast_steel"] + Catalog.document("production").rules.phases.keys()
@@ -14,7 +15,8 @@ static func supply_power(world, amount:float) -> float:
 	# outstanding cycle demand, including simultaneous consumers.
 	var demand:=0.0
 	for building in world.buildings:
-		if not building.enabled or building.under_construction: continue
+		demand+=Rest.power_demand(building)
+		if not building.enabled or building.under_construction or building.stats.get("derelict",false): continue
 		var r:Dictionary=Definitions.RECIPES.get(building.current_recipe,{})
 		if r.get("production",{}).is_empty(): continue
 		for t in r.consumes:

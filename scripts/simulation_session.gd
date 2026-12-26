@@ -245,6 +245,8 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 		"restore_crew": return _world.Restoration.send_crew(_world,b)
 		"house": return _world.Restoration.house(_world,b,[s] if s!=null else [])
 		"house_miners": return _world.Restoration.house(_world,b,_world.Restoration.miners(_world,b) if _world.Restoration.housing(b) else [])
+		"insulate": return _world.Needs.Rest.insulate(_world,b)
+		"heating": return _world.Needs.Rest.set_heating(_world,b,str(a.get("source","")))
 		"evict": return _world.Restoration.evict(_world,b,int(a.get("settler",-1)))
 		"station_vehicle": return _world.Frontier.Station.dispatch(_world,cart)
 		"station_delivery": return _world.Frontier.Station.send(_world,s,-1)
