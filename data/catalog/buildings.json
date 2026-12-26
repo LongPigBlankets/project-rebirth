@@ -17,6 +17,21 @@
     "construction_hours": 2
   },
   {
+    "color": "8d7a68",
+    "description": "Five storeys of brick and concrete flats with 24 beds for the mine's workers. Stands beside the Hillside mine and can only be repaired, not built.",
+    "footprint": [
+      11,
+      6
+    ],
+    "id": "apartment_g1",
+    "name": "Apartment block",
+    "worker_slots": 0,
+    "placeable": false,
+    "construction_cost": {},
+    "sleep_capacity": 24,
+    "construction_hours": 48
+  },
+  {
     "allowed_recipes": [
       "kiln",
       "melt_glass",

@@ -1,14 +1,15 @@
+#include "res://shaders/survey_frame.gdshaderinc"
 // One 10 m sample per point plus a header row for the north shore.
 // Use linear filtering without colour conversion for packed data.
 uniform sampler2D region_map : filter_linear, repeat_disable;
 vec4 regional_field(vec2 p) {
 	vec2 size=vec2(textureSize(region_map,0));
-	vec2 cell=clamp((p+vec2(5000.,10000.))*.1,vec2(0.),size-vec2(1.,2.));
+	vec2 cell=clamp((p-FIELD)*.1,vec2(0.),size-vec2(1.,2.));
 	return textureLod(region_map,(cell+vec2(.5,1.5))/size,0.)*255.;
 }
 float shoreline(float x) {
-	vec2 uv=vec2((x+5000.)*.1+.5,.5)/vec2(textureSize(region_map,0));
-	return dot(textureLod(region_map,uv,0.).rg,vec2(255.,65280.))/32.-10000.;
+	vec2 uv=vec2((x-FIELD.x)*.1+.5,.5)/vec2(textureSize(region_map,0));
+	return dot(textureLod(region_map,uv,0.).rg,vec2(255.,65280.))/32.+FIELD.y;
 }
 
 float grid_span(float q) {

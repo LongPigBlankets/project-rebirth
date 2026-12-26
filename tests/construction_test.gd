@@ -27,6 +27,7 @@ func _init() -> void:
 	var fan_cost := {"electrical_components": 10, "concrete_block": 5, "steel": 10, "piping": 5,
 		"moving_parts": 5, "motor": 1}
 	for id in Definitions.BUILDING_TYPES:
+		if id=="apartment_g1": continue # Repaired on its site, never built.
 		expect(not C.cost(id).is_empty(),"All constructed buildings have materials: "+id)
 		if Definitions.BUILDING_TYPES[id].module:
 			var bill: Dictionary = Definitions.BUILDING_TYPES[id].construction_cost
@@ -72,7 +73,7 @@ func _init() -> void:
 		found[pile.good]=found.get(pile.good,0)+pile.quantity
 	expect(found.size()==manifest.size() and manifest.keys().all(func(good): return found.get(good,0)==int(manifest[good])) and cargo==40 and capacity==40,"Exact 90 starting items across carriers and piles: "+str(found))
 	expect(w.stock.values().all(func(q): return q==0),"No extra communal starting stock")
-	expect(w.buildings.size()==1 and w.buildings[0].kind=="bridge_g2","Scenario bridge remains; not charged to founders")
+	expect(w.buildings.filter(func(b): return not b.stats.has("yard")).size()==1 and w.buildings[0].kind=="bridge_g2","Scenario bridge remains; not charged to founders")
 	expect(w.placement_error("tent",Vector2i(40,40),0)=="","Founders can afford first tent without Storage")
 	expect(w.placement_error("storage",Vector2i(40,40),0).contains("Roof Tiles"),"Founders still need a G1 roof set")
 	var carried:=C.available(w)

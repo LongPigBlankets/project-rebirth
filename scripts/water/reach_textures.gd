@@ -3,7 +3,7 @@ extends RefCounted
 ## Surface data is two RGBA texels per active cell, not per world cell.
 const N:=16
 const COLUMNS:=16
-const OFFSET:=Vector2i(157,313)
+const OFFSET:=Vector2i(72,553)
 const SIZE:=Vector2i(314,708)
 var previous:Dictionary={}
 var lookup:ImageTexture

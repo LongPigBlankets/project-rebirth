@@ -1,5 +1,25 @@
 extends SceneTree
 ## Pack the world, ridge detail and mountain tracks into Godot resources for export.
+## The bake uses survey metres. Every position packed here is relative to camp.
+const Land=preload("res://scripts/world_extent.gd")
+const SHIFT:=Land.ORIGIN
+
+func _tiles(rows:PackedInt32Array) -> PackedInt32Array:
+	for i in range(0,rows.size(),5):
+		rows[i]-=SHIFT.x/2
+		rows[i+1]-=SHIFT.y/2
+	return rows
+
+func _spots(data:PackedFloat32Array,stride:int,x:int,z:int) -> PackedFloat32Array:
+	for i in range(0,data.size(),stride):
+		data[i+x]-=SHIFT.x
+		data[i+z]-=SHIFT.y
+	return data
+
+func _point(p) -> Vector2i: return Vector2i(int(p[0]),int(p[1]))-SHIFT
+func _place(p) -> Vector2: return Vector2(p[0]-SHIFT.x,p[1]-SHIFT.y)
+func _tile(p) -> Vector2i: return Vector2i(int(p[0]),int(p[1]))-SHIFT/2
+
 func _init() -> void:
 	var source:=OS.get_cmdline_user_args()[0]
 	var bytes:=FileAccess.get_file_as_bytes(source.path_join("world.bin"))
@@ -9,6 +29,7 @@ func _init() -> void:
 		return
 	var districts:=FileAccess.get_file_as_bytes(source.path_join("regions.bin"))
 	var south:=FileAccess.get_file_as_bytes(source.path_join("south.bin")).to_int32_array()
+	for i in south.size(): south[i]-=SHIFT.y
 	if districts.size()!=1001*2261 or south.size()!=1001:
 		quit(1)
 		return
@@ -22,14 +43,17 @@ func _init() -> void:
 		quit(1)
 		return
 	var buffers:={}
-	var start:=0
-	for i in range(0,sectors.size(),3):
-		var end:=start+sectors[i+2]*12
-		buffers[Vector2i(sectors[i],sectors[i+1])]=spurs.slice(start,end)
-		start=end
-	if start!=spurs.size():
+	var total:=0
+	for i in range(0,sectors.size(),3): total+=sectors[i+2]*12
+	if total!=spurs.size():
 		quit(1)
 		return
+	# Camp does not sit on a corner of the baked sectors, so regroup the faces.
+	_spots(spurs,12,3,11)
+	for i in range(0,spurs.size(),12):
+		var key:=Vector2i(floori(spurs[i+3]/320.),floori(spurs[i+11]/320.))
+		if not buffers.has(key): buffers[key]=PackedFloat32Array()
+		buffers[key].append_array(spurs.slice(i,i+12))
 	var image:=Image.create_from_data(2001,4521,false,Image.FORMAT_RG8,ridge)
 	image.set_meta("spurs",buffers)
 	if ResourceSaver.save(image,"res://data/ridge_relief.res",ResourceSaver.FLAG_COMPRESS)!=OK:
@@ -45,16 +69,16 @@ func _init() -> void:
 	var heads:Array[Vector2i]=[]
 	for site in sites:
 		for key in ["origin","start","goal"]:
-			site[key]=Vector2i(int(site[key][0]),int(site[key][1]))
+			site[key]=_point(site[key])
 		if not site.fork.is_empty():
-			site.fork.goal=Vector2i(int(site.fork.goal[0]),int(site.fork.goal[1]))
-			site.fork.junction=Vector2(site.fork.junction[0],site.fork.junction[1])
+			site.fork.goal=_point(site.fork.goal)
+			site.fork.junction=_place(site.fork.junction)
 		heads.append((site.start-Vector2i.ONE)/2)
 		var segments:=PackedFloat32Array()
-		for segment in site.walls: segments.append_array(PackedFloat32Array(segment))
+		for segment in site.walls: segments.append_array(_spots(_spots(PackedFloat32Array(segment),8,0,1),8,2,3))
 		site.walls=segments
 		var props:=PackedVector4Array()
-		for item in site.props: props.append(Vector4(item[0],item[1],item[2],item[3]))
+		for item in site.props: props.append(Vector4(item[0]-SHIFT.x,item[1],item[2]-SHIFT.y,item[3]))
 		site.props=props
 	atlas.set_meta("sites",sites)
 	if ResourceSaver.save(atlas,"res://data/mountain_trails.res",ResourceSaver.FLAG_COMPRESS)!=OK:
@@ -75,6 +99,8 @@ func _init() -> void:
 	var surface:=Image.create_from_data(side,side,false,Image.FORMAT_RGBA8,road_map)
 	var shoulders:={}
 	for item in roads.props:
+		item[0]-=SHIFT.x
+		item[2]-=SHIFT.y
 		var key:=Vector2i(floori(item[0]/160.),floori(item[2]/160.))
 		if not shoulders.has(key): shoulders[key]=PackedVector4Array()
 		shoulders[key].append(Vector4(item[0],item[1],item[2],item[3]))
@@ -83,16 +109,17 @@ func _init() -> void:
 	# its middle patch, so the cap has no seams at patch boundaries.
 	var wall_runs:Array=JSON.parse_string(FileAccess.get_file_as_string(source.path_join("pass_walls.json")))
 	var trees:=FileAccess.get_file_as_bytes(source.path_join("woodland.bin")).to_float32_array()
+	_spots(trees,4,0,2)
 	if wall_runs.is_empty() or trees.is_empty() or trees.size()%4:
 		quit(1)
 		return
 	var walls:={}
 	for wall in wall_runs:
-		var rows:=PackedFloat32Array(wall.rows)
+		var rows:=_spots(PackedFloat32Array(wall.rows),7,0,2)
 		var mid:=(rows.size()/7/2)*7
 		var key:=Vector2i(floori(rows[mid]/160.),floori(rows[mid+2]/160.))
 		var fallen:=PackedVector4Array()
-		for p in wall.rocks: fallen.append(Vector4(p[0],p[1],p[2],p[3]))
+		for p in wall.rocks: fallen.append(Vector4(p[0]-SHIFT.x,p[1],p[2]-SHIFT.y,p[3]))
 		if not walls.has(key): walls[key]=[]
 		walls[key].append({"road":int(wall.road),"rows":rows,"rocks":fallen})
 	surface.set_meta("walls",walls)
@@ -107,15 +134,16 @@ func _init() -> void:
 		quit(1)
 		return
 	tiles.append_array(road_tiles)
+	_tiles(tiles)
 	for road in roads.routes:
 		for key in ["start","goal","crest"]:
-			road[key]=Vector2i(int(road[key][0]),int(road[key][1]))
+			road[key]=_point(road[key])
 		road.bearing=Vector2(road.bearing[0],road.bearing[1])
-		road.bend=Vector2(road.bend[0],road.bend[1])
+		road.bend=_place(road.bend)
 		road.facing=Vector2(road.facing[0],road.facing[1])
 		road.erase("line")
 		var bays:=PackedVector2Array()
-		for point in road.bays: bays.append(Vector2(point[0],point[1]))
+		for point in road.bays: bays.append(_place(point))
 		road.bays=bays
 		road.lanes=int(road.lanes)
 		road.gate=int(road.gate)
@@ -134,18 +162,18 @@ func _init() -> void:
 	for site in roads.sites:
 		for field in ["tiles","doors","docks"]:
 			var points:Array[Vector2i]=[]
-			for p in site[field]: points.append(Vector2i(int(p[0]),int(p[1])))
+			for p in site[field]: points.append(_tile(p))
 			site[field]=points
-		for field in ["centre","direction"]:
-			site[field]=Vector2(site[field][0],site[field][1])
+		site.centre=_place(site.centre)
+		site.direction=Vector2(site.direction[0],site.direction[1])
 		var spine:=PackedVector2Array()
-		for point in site.spine: spine.append(Vector2(point[0],point[1]))
+		for point in site.spine: spine.append(_place(point))
 		site.spine=spine
 		var debris:=PackedVector4Array()
-		for d in site.debris: debris.append(Vector4(d[0],d[1],d[2],d[3]))
+		for d in site.debris: debris.append(Vector4(d[0]-SHIFT.x,d[1]-SHIFT.y,d[2],d[3]))
 		site.debris=debris
 		for vehicle in site.vehicles:
-			vehicle.point=Vector2(vehicle.point[0],vehicle.point[1])
+			vehicle.point=_place(vehicle.point)
 		site.id=int(site.id)
 		site.road=int(site.road)
 		gates[site.id]=site
@@ -164,6 +192,7 @@ func _pack_rivers(source:String) -> bool:
 	var lookup:=FileAccess.get_file_as_bytes(source.path_join("river_lookup.bin"))
 	var wakes:=FileAccess.get_file_as_bytes(source.path_join("river_wakes.bin"))
 	var rocks:=FileAccess.get_file_as_bytes(source.path_join("river_stones.bin")).to_float32_array()
+	_spots(rocks,4,0,2)
 	var side:=roundi(sqrt(wakes.size()/2.))
 	if current.size()!=1001*2261*2 or lookup.size()!=313*707*2 or rocks.is_empty() or rocks.size()%4:
 		return false

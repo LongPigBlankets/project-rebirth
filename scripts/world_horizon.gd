@@ -29,7 +29,7 @@ func _surface(label:String,material:ShaderMaterial,steps:int) -> MeshInstance3D:
 	surface.material_override=material
 	surface.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	# Vertex shaders work directly in world coordinates.
-	surface.custom_aabb=AABB(Vector3(-10000,-32,-15000),Vector3(20000,600,30000))
+	surface.custom_aabb=AABB(Vector3(Extent.CORNER.x-5000,-32,Extent.CORNER.y-5000),Vector3(20000,600,32600))
 	add_child(surface)
 	return surface
 

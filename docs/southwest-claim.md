@@ -21,7 +21,7 @@ Choose **Back to substation**, then **Repair substation** to open crew assignmen
 | Printed circuit boards | 8 |
 | Transformers | 2 |
 
-The assembly works has enough in its electrical stores and conveyor hall. Survey both with a settler trained in Survival. Send a staffed, fuelled vehicle to the loading bay. **Load parts and deliver to substation** takes just the missing parts available in surveyed sections. The vehicle waits at the substation after unloading. Send it back to the works for each new trip. A pickup needs eight trips, including three for wire. A lorry needs six trips, one per good. Plan for refuelling.
+The assembly works has enough in its electrical stores and conveyor hall, even with an L1 mechanic to dismantle them. Survey both with a settler trained in Survival and dismantle both. Send a staffed, fuelled vehicle to the loading bay. **Load parts and deliver to substation** takes just the missing parts available in surveyed and dismantled sections. The vehicle waits at the substation after unloading. Send it back to the works for each new trip. A pickup needs eight trips, including three for wire. A lorry needs six trips, one per good. Plan for refuelling.
 
 A vehicle parked at an operating Storage entrance can also collect missing parts from communal stock. Use **Deliver by vehicle** in the substation panel. For parts a worker can carry, select **Deliver carried materials**, or select the carrier and secondary-click the substation. Goods count only on arrival. Remaining cargo stays with the carrier.
 

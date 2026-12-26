@@ -41,6 +41,8 @@ const StorageFactory = preload("res://scripts/storage_factory.gd")
 var map_layer: Node3D
 var seen_caches: Dictionary={}
 var frontier_view: Node3D
+const RestorationView=preload("res://scripts/restoration_view.gd")
+var yard_views:Array[Node3D]=[]
 var defence_view: Node3D
 ## The halls (enclosure_view.gd), rebuilt when one is built or taken down.
 var enclosure_view: Node3D
@@ -167,6 +169,11 @@ func build(model:WorldSnapshot) -> void:
 	frontier_view=preload("res://scripts/frontier_view.gd").new()
 	add_child(frontier_view)
 	frontier_view.build(self)
+	for key in state.Restoration.SITES:
+		var yard:=RestorationView.new()
+		add_child(yard)
+		yard.build(self,key)
+		yard_views.append(yard)
 	defence_view=preload("res://scripts/defence_view.gd").new(); defence_view.view=self; add_child(defence_view)
 	var stockpile = Node3D.new()
 	stockpile.position = Definitions.tile_center(state.depot)
@@ -440,10 +447,10 @@ func refresh_buildings() -> void:
 		var color: Color = Definitions.BUILDINGS[b.kind].color
 		node.set_meta("construction",b.under_construction)
 		if b.kind=="trap": node.set_meta("pit_open",b.hp>0)
-		if b.under_construction:
+		if b.under_construction and not b.stats.has("yard"):
 			preload("res://scripts/construction_view.gd").build(self,visual,width,depth)
 		else:
-			if b.kind not in ["tent", "storage", "workshop", "advanced_workshop", "kiln", "digsite", "pump", "campfire", "boiler"] and b.kind not in Definitions.KITCHENS and b.kind not in Definitions.GARDENS and b.kind not in Definitions.WATER_PIPES and b.kind not in preload("res://scripts/retort_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/steel_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/power_factory.gd").SUPPORTED and preload("res://scripts/module_routes.gd").factory(b.kind).is_empty() and not Definitions.FORTIFICATION_HEIGHTS.has(b.kind) and not Definitions.ARMOURY_HEIGHTS.has(b.kind) and Definitions.visitor_slots(b.kind)==0 and b.kind not in Definitions.MEDICAL_STATIONS and b.kind not in Definitions.WATCHTOWERS and b.kind not in Definitions.TRAPS and not BridgeLayout.supports(b.kind):
+			if b.kind not in ["tent", "apartment_g1", "storage", "workshop", "advanced_workshop", "kiln", "digsite", "pump", "campfire", "boiler"] and b.kind not in Definitions.KITCHENS and b.kind not in Definitions.GARDENS and b.kind not in Definitions.WATER_PIPES and b.kind not in preload("res://scripts/retort_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/steel_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/power_factory.gd").SUPPORTED and preload("res://scripts/module_routes.gd").factory(b.kind).is_empty() and not Definitions.FORTIFICATION_HEIGHTS.has(b.kind) and not Definitions.ARMOURY_HEIGHTS.has(b.kind) and Definitions.visitor_slots(b.kind)==0 and b.kind not in Definitions.MEDICAL_STATIONS and b.kind not in Definitions.WATCHTOWERS and b.kind not in Definitions.TRAPS and not BridgeLayout.supports(b.kind):
 				box(visual, Vector3(width, 0.18, depth), Vector3(0, 0.09, 0), color.darkened(0.25))
 			if Definitions.BUILDING_TYPES[b.kind].get("module",false) or not preload("res://scripts/module_routes.gd").factory(b.kind).is_empty(): IndustrialView.build(self,visual,b)
 			if b.kind=="water_wheel": _set_wheel_river(node,visual,b)
@@ -467,6 +474,8 @@ func refresh_buildings() -> void:
 					campfire.set_burning(state.usable_building(b))
 					visual.add_child(campfire)
 					node.set_meta("campfire_model",campfire)
+				"apartment_g1":
+					visual.add_child(RestorationView.apartment(state.Restoration.broken(b)))
 				"tent":
 					visual.add_child(TentFactory.create())
 				"kiln":
@@ -488,6 +497,9 @@ func refresh_buildings() -> void:
 					visual.add_child(preload("res://scripts/boiler_factory.gd").create())
 				"storage":
 					visual.add_child(StorageFactory.create())
+		if b.stats.has("yard") and state.Restoration.broken(b):
+			if b.kind!="apartment_g1": RestorationView.weather(visual)
+			if b.under_construction: preload("res://scripts/construction_view.gd").build(self,visual,width,depth)
 		var footprint = b.footprint()
 		var hit_height: float = preload("res://scripts/building_height.gd").of(b.kind,b.furnace_layout)
 		if not b.under_construction and b.kind=="garden_g1":
@@ -531,7 +543,7 @@ func refresh_buildings() -> void:
 			label.font_size=28
 			label.pixel_size=0.012
 			node.add_child(label)
-		if b.under_construction or not Definitions.BUILDING_TYPES[b.kind].allowed_recipes.is_empty():
+		if b.under_construction or (not Definitions.BUILDING_TYPES[b.kind].allowed_recipes.is_empty() and not state.Restoration.derelict(b)):
 			var meter=preload("res://scripts/recipe_progress_view.gd").new()
 			meter.name="RecipeProgressBar"
 			meter.position.y=4.1
@@ -595,6 +607,7 @@ func update_people(playback_delta:float=0.0,speed:float=1.0) -> void:
 		if not state.has_settler(id):
 			remove_child(people_nodes[id]); people_nodes[id].queue_free(); people_nodes.erase(id)
 	if frontier_view!=null: frontier_view.update_live()
+	for yard in yard_views: yard.update(playback_delta if speed>0 else 0.0)
 	for cache in state.caches:
 		if not cache.discovered or seen_caches.has(cache.id): continue
 		seen_caches[cache.id]=true

@@ -115,6 +115,9 @@ func run():
 	assert(wreck.fill.visible and not wreck.fill.disabled)
 	assert(not yard.damaged.get_node("FloorRubble").visible and crash.is_visible_in_tree())
 	await capture("yard-salvage")
+	worker.skills.mechanical=5
+	wreck.dismantle.pressed.emit()
+	assert(st.lorry.dismantled==["vehicle"])
 	var recovered:={}
 	for trip in Station.SALVAGE.size():
 		pickup.cargo.clear()

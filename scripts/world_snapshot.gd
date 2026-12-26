@@ -8,6 +8,7 @@ const Water=preload("res://scripts/water_access.gd")
 const Carts=preload("res://scripts/cart_logistics.gd")
 const Inventory=preload("res://scripts/graded_inventory.gd")
 const Industry=preload("res://scripts/industrial_modules.gd")
+const Restoration=preload("res://scripts/restoration.gd")
 var _query:WorldState
 var river_frame:Dictionary={}
 var _report:Dictionary={}

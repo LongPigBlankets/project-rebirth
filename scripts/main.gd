@@ -400,20 +400,20 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_SPACE: _toggle_pause()
 			KEY_F: _focus_selected()
 			KEY_HOME: camera_controller.survey(Vector2(100,99),0.3,0.85,90)
-			KEY_C: camera_controller.survey(Vector2(-400,Definitions.Extent.shore(-400)+2),0.88,0.16,86)
-			KEY_V: camera_controller.survey(Vector2(1450,-8450),0.04,0.56,815)
+			KEY_C: camera_controller.survey(Vector2(2320,Definitions.Extent.shore(2320)+2),0.88,0.16,86)
+			KEY_V: camera_controller.survey(Definitions.Extent.placed(Vector2(1450,-8450)),0.04,0.56,815)
 			KEY_P: _survey_blockade()
-			KEY_J: _survey_plateau(Vector2(-3190,10490),2.78,.53,810)
-			KEY_U: _survey_plateau(Vector2(40,10290),-.67,.84,735)
-			KEY_K: _survey_plateau(Vector2(2320,-3860),.43,.35,815)
-			KEY_L: camera_controller.survey(Vector2(2300,9990),3.34,0.32,820)
+			KEY_J: _survey_plateau(Definitions.Extent.placed(Vector2(-3190,10490)),2.78,.53,810)
+			KEY_U: _survey_plateau(Definitions.Extent.placed(Vector2(40,10290)),-.67,.84,735)
+			KEY_K: _survey_plateau(Definitions.Extent.placed(Vector2(2320,-3860)),.43,.35,815)
+			KEY_L: camera_controller.survey(Definitions.Extent.placed(Vector2(2300,9990)),3.34,0.32,820)
 			KEY_N: _survey_climb()
 			KEY_I: _survey_fork()
 			KEY_O: _survey_pass(event.shift_pressed)
 			KEY_Y:
 				if event.shift_pressed: _survey_wall()
 				else: _survey_bay()
-			KEY_M: camera_controller.survey(Vector2(4860,120),-1.08,0.15,540)
+			KEY_M: camera_controller.survey(Definitions.Extent.placed(Vector2(4860,120)),-1.08,0.15,540)
 			KEY_H: _set_roofs(not roofs_shown)
 			KEY_F5: _save()
 			KEY_F9: _load()
@@ -516,7 +516,7 @@ func _context_order(screen: Vector2, force_move: bool = false) -> void:
 	if not force_move and not hit.is_empty():
 		var collider: Object = hit.collider
 		var category: String = str(collider.get_meta("category", ""))
-		if category in ["building", "resource", "ground_good", "cart", "ruin", "excavation", "substation"]:
+		if category in ["building", "resource", "ground_good", "cart", "ruin", "excavation", "substation", "yard"]:
 			target = {"kind": category, "id": int(collider.get_meta("entity_id", -1))}
 	var point: Variant = _ground_point(screen)
 	if not hit.is_empty() and hit.collider.has_meta("bridge_deck"):
@@ -530,6 +530,10 @@ func _context_order(screen: Vector2, force_move: bool = false) -> void:
 		if target.get("kind")=="ground_good":
 			var accepted:bool=_command("pickup",{"settler":int(cart.driver),"pile":int(target.id)}).ok
 			message("Driver dispatched to load goods." if accepted else "Needs a boarded driver, compatible cargo, free capacity and a reachable load.")
+			return
+		var yard:=_yard_of(target)
+		if not yard.is_empty():
+			message(_command("yard_vehicle",{"cart":selected_id,"yard":yard}).message)
 			return
 		if target.get("kind")=="substation":
 			message(_command("station_vehicle",{"cart":selected_id}).message)
@@ -566,6 +570,11 @@ func _context_order(screen: Vector2, force_move: bool = false) -> void:
 	if not target.is_empty():
 		if target.kind=="enemy":
 			if s!=null: message("Attacking." if _command("attack",{"settler":s.id,"enemy":int(target.id)}).ok else "Cannot attack this target.")
+			return
+		var yard:=_yard_of(target)
+		if not yard.is_empty() and (target.kind=="yard" or (s!=null and s.carried_amount>0)):
+			if s!=null and s.carried_amount>0: message(_command("yard_delivery",{"settler":s.id,"yard":yard}).message)
+			else: _select("yard",target.id)
 			return
 		if target.kind=="substation":
 			if s!=null and s.carried_amount>0: message(_command("station_delivery",{"settler":s.id}).message)
@@ -623,6 +632,26 @@ func _context_order(screen: Vector2, force_move: bool = false) -> void:
 			_show_settler(s)
 		else: message("That destination is blocked or unreachable.")
 
+## The repairable site a click landed on, unless that module already works.
+func _yard_of(target:Dictionary) -> String:
+	if target.get("kind")=="yard": return state.Restoration.SITES.keys()[int(target.id)]
+	if target.get("kind")!="building": return ""
+	var b=state.get_building(int(target.id))
+	return b.stats.yard if state.Restoration.broken(b) else ""
+
+func _visit_yard(key:String) -> void:
+	camera_target=state.Restoration.centre(key)
+	distance=70
+	_update_camera()
+	_select("yard",state.Restoration.SITES.keys().find(key))
+
+func _show_yard(key:String,building:int=-1) -> void:
+	_clear_inspector()
+	var panel:=preload("res://scripts/restoration_panel.gd").new()
+	inspector.add_child(panel)
+	building_panel.priority_button.hide()
+	panel.build(self,key,building)
+
 func _pick(screen: Vector2) -> void:
 	var origin = camera.project_ray_origin(screen)
 	var query = PhysicsRayQueryParameters3D.create(origin, origin + camera.project_ray_normal(screen) * camera.far)
@@ -649,9 +678,19 @@ func _select(kind: String, id: int) -> void:
 			preload("res://scripts/defence_panel.gd").show_enemy(self,id)
 			for enemy in state.enemies:
 				if enemy.id==id: view.select_at(enemy.position,Vector2(1.3,1.3))
+		"yard":
+			var key:String=state.Restoration.SITES.keys()[id]
+			view.select_at(state.Restoration.centre(key),Vector2(state.Restoration.SITES[key].area.size)*Definitions.TILE_SIZE)
+			var parts:Array=state.Restoration.modules(state,key)
+			if parts.size()==1: _select("building",parts[0].id)
+			else: _show_yard(key)
 		"substation":
 			view.select_at(Station.centre(state.frontier.station),Vector2(Station.area(state.frontier.station).size)*Definitions.TILE_SIZE)
 			_clear_inspector()
+			_label(inspector,"REPAIRABLE SITES",14,GOLD)
+			for key in state.Restoration.SITES:
+				var away:float=state.Restoration.centre(key).distance_to(Definitions.tile_center(state.depot))
+				_button(inspector,"%s · %.1f km"%[state.Restoration.SITES[key].title,away/1000.],_visit_yard.bind(key)).name=key.to_pascal_case()
 			var panel:=preload("res://scripts/substation_panel.gd").new()
 			panel.name="Substation"
 			inspector.add_child(panel)
@@ -773,6 +812,8 @@ func _focus_selected() -> void:
 		camera_target = _hall_centre(Enclosures.rect(Enclosures.get_hall(state, selected_id)))
 	elif selected_kind == "building":
 		camera_target = state.get_building(selected_id).world_position()
+	elif selected_kind == "yard":
+		camera_target = state.Restoration.centre(state.Restoration.SITES.keys()[selected_id])
 	elif selected_kind == "resource":
 		camera_target = Definitions.tile_center(state.resources[selected_id].cell)
 	elif selected_kind == "ground_good":
@@ -1312,7 +1353,7 @@ func _layout_build_menu() -> void:
 	build_panel.offset_right=width/2
 
 func _uses_building_panel() -> bool:
-	return selected_kind in ["building","substation"] or (selected_kind=="ruin" and selected_id==Station.LORRY_ID)
+	return selected_kind in ["building","substation","yard"] or (selected_kind=="ruin" and selected_id==Station.LORRY_ID)
 
 func _set_build_panel(open: bool) -> void:
 	build_panel.visible = open
@@ -1546,6 +1587,10 @@ func _show_settler(s) -> void:
 
 func _show_building(b) -> void:
 	b=state.get_building(b.id)
+	if state.Restoration.broken(b):
+		building_panel.bind(b)
+		_show_yard(b.stats.yard,b.id)
+		return
 	_clear_inspector()
 	building_panel.bind(b)
 	inspector.set_meta("construction",b.under_construction)
@@ -1560,7 +1605,7 @@ func _show_building(b) -> void:
 	inspector.add_child(facts)
 	if b.under_construction: building_facts.build = _fact(facts, "build")
 	if b.worker_capacity() > 0: building_facts.staff = _fact(facts, "people")
-	if b.kind == "tent": building_facts.beds = _fact(facts, "bed")
+	if state.Access.sleep_capacity(b)>0: building_facts.beds = _fact(facts, "bed")
 	if b.kind in Power.KINDS: building_facts.power = _fact(facts, "power")
 	building_facts.size = _fact(facts, "footprint")
 	building_facts.size.text = "%d×%d" % [b.footprint().x, b.footprint().y]
@@ -1569,7 +1614,8 @@ func _show_building(b) -> void:
 	if not b.under_construction and b.kind in preload("res://scripts/workshop_manuals.gd").SHOPS:
 		preload("res://scripts/manuals_panel.gd").new().build(self,b)
 	_hint(inspector, d.description)
-	_goods_line("Construction", preload("res://scripts/construction.gd").cost(b.kind))
+	var price:Dictionary=preload("res://scripts/construction.gd").cost(b.kind)
+	if not price.is_empty(): _goods_line("Construction", price)
 	var equipment:=preload("res://scripts/construction.gd").installation_text(b.kind)
 	if not equipment.is_empty(): _hint(inspector,equipment)
 	if b.stats.has("robot_grade"):
@@ -1611,6 +1657,8 @@ func _show_building(b) -> void:
 					message(person.display_name + " assigned to rest at " + b.display_name)
 					return
 			message("No idle settler or building is unavailable."))
+	if state.Restoration.housing(b):
+		preload("res://scripts/residents_panel.gd").new().build(self,b)
 	if b.worker_capacity()==0:
 		_paragraph(inspector,"This building doesn't need workers")
 	if b.worker_capacity() > 0:
@@ -1770,6 +1818,13 @@ func _refresh_live_details() -> void:
 		return
 	if live_details == null: return
 	preload("res://scripts/frontier_panel.gd").update_dig_grid(self)
+	var residents:=inspector.get_node_or_null("Residents")
+	if residents!=null: residents.refresh()
+	var repairs:=inspector.get_node_or_null("Restoration")
+	if repairs!=null:
+		if repairs.building>=0 and not state.Restoration.broken(state.get_building(repairs.building)): _show_building(state.get_building(repairs.building))
+		else: repairs.refresh()
+		return
 	if selected_kind=="substation":
 		inspector.get_node("Substation").refresh()
 		inspector.get_node("Expedition").refresh()

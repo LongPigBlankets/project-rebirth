@@ -62,6 +62,7 @@ func test_round_trips(kind: String) -> void:
 	w.Carts.tick(w)
 	var args:={"cart":int(cart.id),"section":"tools","all":true}
 	w.frontier.shop_surveyed.assign(Shop.STOCK.keys())
+	w.frontier.dismantled[str(Shop.ID)]=Shop.STOCK.keys()
 	expect(not Shop.collect(w,args,null,cart).ok,"No remote loading")
 	expect(w.Carts.order(w,cart,Shop.dock(cart),true),"Route to shop")
 	var manifest:=preload("res://tests/salvage_manifest.gd").new(Shop.STOCK,kind)
@@ -126,6 +127,7 @@ func run() -> void:
 	for kind in ["pickup","cart","lorry"]:
 		var dock:=Shop.dock({"vehicle_kind":kind})
 		expect(w.walkable(dock) and not w.frontier.placement_error(w,"tent",dock,0,-1).is_empty(),"Keep bay clear")
+	survivor.skills.mechanical=5
 	await capture("intact")
 	for i in Shop.STOCK.size():
 		var section: String=Shop.STOCK.keys()[i]
@@ -141,6 +143,8 @@ func run() -> void:
 		expect(section in w.frontier.shop_surveyed,"Survey "+section)
 		publish()
 		panel.refresh()
+		if section in ["beds","bench"]:
+			expect(app._command("factory_dismantle",{"ruin":Shop.ID,"settler":survivor.id,"section":section}).ok,"Dismantle "+section)
 		if section=="beds":
 			var heavy: Dictionary=app._command("shop_collect",{"settler":survivor.id,"section":section,"good":"motor"})
 			expect(not heavy.ok and w.frontier.shop_stock.beds.motor==6,"Vehicle required for motor")

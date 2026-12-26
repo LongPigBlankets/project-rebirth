@@ -1,7 +1,9 @@
 extends SceneTree
 ## Export the reconciled runtime catalogue for the dependency audit.
 const Frontier=preload("res://scripts/frontier.gd")
+const Factory=preload("res://scripts/factory_salvage.gd")
 const Construction=preload("res://scripts/construction.gd")
+const Restoration=preload("res://scripts/restoration.gd")
 const Catalog=preload("res://scripts/data/catalog.gd")
 
 func _init() -> void:
@@ -14,6 +16,15 @@ func _init() -> void:
 		var grade:=Construction.equipment_grade(kind)
 		if grade>1: requirements.append({"good":"construction_equipment","min_grade":grade,"qty":1})
 		sites[kind]={"name":b.name,"inputs":requirements,"orders":b.allowed_recipes}
+	# A derelict module can be repaired without the parts to build a new one.
+	var repairs:={}
+	for site in Restoration.SITES.values():
+		for spec in site.modules:
+			repairs[spec.kind]={"site":site.title,"inputs":Restoration.lines(spec.bill)+Restoration.lines(Restoration.equipment(spec))}
+		for good in site.get("shed",{}).get("goods",{}):
+			var key:="%s@%d"%[Restoration.Inventory.good(good),Restoration.Inventory.grade(good)]
+			if not salvage.has(key): salvage[key]={}
+			salvage[key][site.title+" shed"]=site.shed.goods[good]
 	for id in Frontier.RUINS:
 		var site:Dictionary=Frontier.RUINS[id]
 		for good in site.get("goods",{}):
@@ -26,7 +37,7 @@ func _init() -> void:
 		var name:=str(site.title," #",site.id)
 		for section in site.stock.values():
 			for good in section:
-				var key:String=good+"@1"
+				var key:String="%s@%d"%[Factory.Inventory.good(good),Factory.Inventory.grade(good)]
 				if not salvage.has(key): salvage[key]={}
 				salvage[key][name]=salvage[key].get(name,0)+section[good]
 	var start:Array=Catalog.document("starting_supplies").keys()
@@ -39,7 +50,7 @@ func _init() -> void:
 			if not salvage.has(key): salvage[key]={}
 			salvage[key]["Map cache"]=entry.qty
 	var file:=FileAccess.open(OS.get_cmdline_user_args()[0],FileAccess.WRITE)
-	file.store_string(JSON.stringify({"sites":sites,"salvage":salvage,"start":start,
+	file.store_string(JSON.stringify({"sites":sites,"repairs":repairs,"salvage":salvage,"start":start,
 		"orders":Definitions.RECIPES,"grades":Definitions.GOOD_GRADES,"goods":Definitions.GOODS}))
 	file.close()
 	quit()

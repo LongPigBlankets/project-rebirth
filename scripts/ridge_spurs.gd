@@ -28,7 +28,7 @@ static func surface(point:Vector3,base:float) -> float:
 	if base<22.: return base
 	if Land.mountain(p.x,p.y)<=.004: return base
 	var level:=Land.ground(p.x,p.y)+offset(p)
-	var outside:=maxf(absf(p.x)-5000.,p.y-12600.)
+	var outside:=maxf(absf(p.x-Land.CORNER.x-5000.)-5000.,p.y-Land.CORNER.y-22600.)
 	return level-maxf(0.,level-28.)*smoothstep(0.,235.,outside)
 
 static func cut_height(p:Vector2,cut:Color) -> float:
@@ -37,8 +37,8 @@ static func cut_height(p:Vector2,cut:Color) -> float:
 static func offset(p:Vector2) -> float:
 	# Keep the arithmetic in scalar floats. Vector2 rounds the southern
 	# coordinates before interpolation, visible on near-vertical slopes.
-	var u:=clampf((p.x+5000.)*.2,0.,2000.)
-	var v:=clampf((p.y+10000.)*.2,0.,4520.)
+	var u:=clampf((p.x-Land.CORNER.x)*.2,0.,2000.)
+	var v:=clampf((p.y-Land.CORNER.y)*.2,0.,4520.)
 	var x:=mini(1999,floori(u))
 	var z:=mini(4519,floori(v))
 	var a:=lerpf(RELIEF.get_pixel(x,z).r,RELIEF.get_pixel(x+1,z).r,u-x)
@@ -77,7 +77,7 @@ func _grow(key:Vector2i) -> MultiMeshInstance3D:
 	for site in Trails.sites:
 		if area.intersects(Rect2i(site.origin,Vector2i.ONE*Trails.SPAN)): cuts=true
 	var blocks:=Rect2i(Vector2i.ZERO,Trails.lookup.get_size())
-	var origin:=Vector2i(5000,10000)
+	var origin:=-Land.CORNER
 	for z in range((area.position.y+origin.y)/64,(area.end.y+origin.y)/64+1):
 		for x in range((area.position.x+origin.x)/64,(area.end.x+origin.x)/64+1):
 			if blocks.has_point(Vector2i(x,z)) and Trails.lookup.get_pixel(x,z).a>0.: cuts=true

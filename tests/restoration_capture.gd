@@ -1,0 +1,93 @@
+extends SceneTree
+## Pictures of the repairable sites, their panels and a repaired works.
+## AGENT_GODOT_WINDOW=1 godot --script tests/restoration_capture.gd -- <folder>
+const Restoration=preload("res://scripts/restoration.gd")
+var app
+var folder:=""
+
+func _init() -> void: run.call_deferred()
+
+func shot(label:String) -> void:
+	for i in 16: await process_frame
+	RenderingServer.force_draw(false)
+	if root.get_texture().get_image().save_png(folder.path_join(label+".png"))!=OK: quit(1)
+
+func interface(on:bool) -> void:
+	for c in app.get_children():
+		if c is CanvasLayer: c.visible=on
+
+func publish() -> void:
+	app.simulation.publish()
+	app._sync_snapshot()
+	app.view.update_people(1.,1.)
+
+func run() -> void:
+	folder=OS.get_cmdline_user_args()[0]
+	root.mode=Window.MODE_WINDOWED
+	root.size=Vector2i(1600,900)
+	app=load("res://scenes/main.tscn").instantiate()
+	root.add_child(app)
+	app.speed=0
+	app.set_process(false)
+	var w:WorldState=app.simulation._world
+	w.elapsed=11.*3600.
+	publish()
+	app.view.lighting.rain_override=0.
+	app.view.update_lighting(1)
+	interface(false)
+	for key in Restoration.SITES:
+		var c:=Restoration.centre(key)
+		for v in [["",.35,.62,62.],["_wide",-.6,.42,260.]]:
+			app.camera_controller.survey(Vector2(c.x,c.z),v[1],v[2],v[3])
+			await shot(key+v[0])
+	# The mine with its shed searched, one repair under way and the panel open.
+	w.frontier.yards.mine.found=true
+	w.frontier.yards.mine.stores={"welding_equipment":2,"construction_equipment":1,"mining_equipment":2,"concrete_block":40,"steel":25,"wire":20}
+	var mine:=Restoration.modules(w,"mine")
+	Restoration.start(w,mine[0])
+	mine[0].construction_progress=30000.
+	mine[0].status="Repairing · 8.3 / 24 h"
+	publish()
+	interface(true)
+	app._visit_yard("mine")
+	await shot("panel_site")
+	app._select("building",mine[0].id)
+	await shot("panel_repairing")
+	app._select("building",mine[1].id)
+	await shot("panel_module")
+	app._select("substation",0)
+	await shot("panel_region")
+	# The flats: derelict, then repaired with residents. Then the storehouse.
+	app._visit_yard("apartments")
+	var flats=Restoration.modules(w,"apartments")[0]
+	app._select("building",flats.id)
+	await shot("panel_flats")
+	flats.stats.erase("derelict")
+	flats.condition=1.
+	flats.status="Repaired"
+	for s in w.settlers.slice(3,9): Restoration.house(w,flats,[s])
+	publish()
+	app.view.refresh_buildings()
+	app._select("building",flats.id)
+	await shot("panel_residents")
+	var store:=preload("res://scripts/outskirt_sites.gd").STOREHOUSE
+	w.frontier.store_83_surveyed.append_array(["dispatch","rubble"])
+	publish()
+	app._select("ruin",store)
+	app.camera_target=w.Frontier.ruin_center(store)
+	app.distance=34
+	app._update_camera()
+	await shot("panel_store")
+	# The works restored and producing.
+	interface(false)
+	for b in Restoration.modules(w,"works"):
+		b.stats.erase("derelict")
+		b.condition=1.
+		b.status="Producing"
+	publish()
+	app.view.refresh_buildings()
+	app.view.update_people(1.,1.)
+	var c:=Restoration.centre("works")
+	app.camera_controller.survey(Vector2(c.x,c.z),.35,.62,62.)
+	await shot("works_repaired")
+	quit()

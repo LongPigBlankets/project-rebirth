@@ -1,7 +1,8 @@
+#include "res://shaders/survey_frame.gdshaderinc"
 // Five metre residual and sky occlusion, registered to the 10 m region map.
 uniform sampler2D ridge_map : filter_linear, repeat_disable;
 vec2 ridge(vec2 p) {
-	vec2 uv=((p+vec2(5000.,10000.))*.2+.5)/vec2(textureSize(ridge_map,0));
+	vec2 uv=((p-FIELD)*.2+.5)/vec2(textureSize(ridge_map,0));
 	return textureLod(ridge_map,uv,0.).rg;
 }
 
@@ -15,7 +16,7 @@ float surface_level(vec2 p) {
 #endif
 	// Beyond the field let the far side fall away. Clamped border
 	// samples alone would extrude each summit all the way to the horizon.
-	float outside=max(abs(p.x)-5000.,p.y-12600.);
+	float outside=max(abs(p.x-FIELD.x-5000.)-5000.,p.y-FIELD.y-22600.);
 	return height-max(0.,height-28.)*smoothstep(0.,235.,outside);
 }
 

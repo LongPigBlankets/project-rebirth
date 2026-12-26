@@ -4,7 +4,11 @@ The world is 10 km across. The original 20 km north–south span now extends int
 
 ## Geography and saves
 
-World X runs from −5,000 to +5,000 m and the terrain field spans Z −10,000 to +12,600 m. The southernmost rows are scenery. One tile spans two metres. Geography version 12 uses seed 24062026 independently of supplies and weather.
+World X runs from −5,000 to +5,000 m and the terrain field spans Z −10,000 to +12,600 m. The southernmost rows are scenery. One tile spans two metres. These are survey metres, the frame used in this document and in the terrain tools. Geography version 13 uses seed 24062026 independently of supplies and weather.
+
+The camp stands in the southwest highlands, the southwesternmost region, with its depot at survey (−2,622, 7,786). It used to stand at the centre of the map. The settlement, its ruins, deposits and bridges keep their old world coordinates near the origin, and the regional survey is shifted around them: world = survey − (−2,720, 7,680). Use `placed()` in [world_extent.gd](../scripts/world_extent.gd) to convert a survey point and `survey_frame.gdshaderinc` in shaders. The western river now passes the camp, and the old site is open valley. Older saves do not match this layout.
+
+Two level yards hold the [repairable mine and manufacturing works](repairable-sites.md), 1.3 km and 2.0 km from the depot. [The mine bake](../tools/terrain/minescape.py) raises a quarried hill around the first yard, then lays its ring road, two access roads and dirt paths in the 1 m road map and replants the woods. It changes nothing more than 300 m from the yard.
 
 The northern sea extends 198–1,446 m into the map. The western inlet and eastern estuary each have one river. The largest river reaches a delta in the north with six mouths spread over 2.80 km. The delta has two channels connecting the branches. The west and east mountain belts have independently phased sine waves with a 125 m mean width and 50–200 m bounds, sampled every 10 m. The mountains taper at the beach.
 
@@ -12,7 +16,7 @@ The southern range curves behind the lake, dips about 1.6 km beyond the southwes
 
 Rolling hills rise around the mountains. Sixteen plateaus have level centres with room for construction. Four have exposed rock on one side and a long approach on the other. The terrain tests check access from camp, a storage footprint and a settler walking from the lower foothills to each summit. A step can rise or fall by up to 0.5 m. A diagonal also checks both cardinal alternatives. Unedited outer slopes count towards uphill speed and effort even when the sparse dictionary has no entries. Terrain edits outside the core retain heights above 32 m when saved.
 
-The coastal plain and settlement valley cover about 48 and 37 km². Southern spurs extend into connecting ridges that divide the remaining land into the northwest foothills, western basin, southwest highlands, eastern basin and southeast uplands. These five regions measure 13–19 km² apiece before the passes and gorges are cut. The ranges turn and taper into the perimeter. The river gorges remain open. Thirteen low saddles narrow to 20 m where the ridges meet.
+The coastal plain and central valley cover about 48 and 37 km². Southern spurs extend into connecting ridges that divide the remaining land into the northwest foothills, western basin, southwest highlands, eastern basin and southeast uplands. These five regions measure 13–19 km² apiece before the passes and gorges are cut. The ranges turn and taper into the perimeter. The river gorges remain open. Thirteen low saddles narrow to 20 m where the ridges meet.
 
 The main river winds about 25 km from a 4.15 km² lake in the southern mountains to the delta. Its half-width grows from about 64 m at the gorge to 110 m at the delta fork, with wider pools and narrower bends. Each reach has a seeded pattern of bends between fixed junctions. The lake and far shore are scenery. Both banks at the future dam site (X 2,260 m, Z 9,800 m) are reachable inside the map. The dam and its repair mechanic are deferred.
 
@@ -40,7 +44,7 @@ The fixed simulation clock supplies one 0.2 s water step per two game minutes. N
 
 Shallow fords are open to walkers and vehicles. Deep water and steep ridge faces block navigation. Construction checks keep building footprints off the crossings.
 
-The starting settlement, stockpile, deposits, bridges and drinking sites retain their coordinates. The regional channels have surveyed bed profiles, local hydraulic activity and predetermined crossings. Terrain edits remain sparse. Old saves keep their coordinates, including sites and travellers that may now lie on water or a ridge. Use a new map for the revised geography when testing distant settlements.
+The starting settlement, stockpile, deposits, bridges and drinking sites retain their world coordinates. The regional channels have surveyed bed profiles, local hydraulic activity and predetermined crossings. Terrain edits remain sparse. Old saves keep their coordinates, including sites and travellers that may now lie on water or a ridge. Use a new map for the revised geography when testing distant settlements.
 
 ## Mountain switchbacks
 
@@ -78,12 +82,12 @@ Press **O** to cycle through each border in order of increasing height fraction.
 
 | Shared border | Paved lanes | Dirt routes |
 | --- | ---: | ---: |
-| Coastal plain to Settlement valley | 4 | 2 |
+| Coastal plain to Central valley | 4 | 2 |
 | Coastal plain to Northwest foothills | 2 | 2 |
-| Settlement valley to Northwest foothills | 2 | 2 |
-| Settlement valley to Western basin | 2 | 1 |
-| Settlement valley to Southwest highlands | 2 | 1 |
-| Settlement valley to Eastern basin | 4 | 2 |
+| Central valley to Northwest foothills | 2 | 2 |
+| Central valley to Western basin | 2 | 1 |
+| Central valley to Southwest highlands | 2 | 1 |
+| Central valley to Eastern basin | 4 | 2 |
 | Northwest foothills to Western basin | 2 | 1 |
 | Western basin to Southwest highlands | 4 | 2 |
 | Southwest highlands to Eastern basin | 2 | 1 |
@@ -94,10 +98,10 @@ Press **O** to cycle through each border in order of increasing height fraction.
 
 At the start, wrecks block the four-lane roads through 13 low saddles and all 11 paved mountain passes at 25% elevation. The 18 higher dirt passes remain open to walkers, wheelbarrows, pickups and motorised carts. Lorries need a cleared saddle or paved road to cross the ridges.
 
-Each road closure contains 30–50 vehicles, including angled cars on both verges. Seed 24062026 places 1,096 vehicles across the 24 sites. The game reuses the car, pickup and flatbed models. The main crash blocks the centre, and the queues follow the road grade and bends. Broken concrete barriers, exposed rebar and boulders fill gaps along the edges. Cars can straddle the asphalt and verge. Each boulder stays off the pavement, with clearance for its rotation and the maximum displacement applied by the rock shader. The vehicles are scenery with a shared inventory per site. Damaged vehicles contribute ordinary salvage for their type, while burned shells yield scrap only.
+Each road closure contains 30–50 vehicles, including angled cars on both verges. Seed 24062026 places 1,096 vehicles across the 24 sites. The game reuses the car, pickup and flatbed models. The main crash blocks the centre, and the queues follow the road grade and bends. Broken concrete barriers, exposed rebar and boulders fill gaps along the edges. Cars can straddle the asphalt and verge. Each boulder stays off the pavement, with clearance for its rotation and the maximum displacement applied by the rock shader. The vehicles are scenery with a shared inventory per site. Damaged vehicles contribute ordinary salvage for their type and [sometimes an engine, motor, battery or tyres](neighbourhood.md#wreck-salvage), while burned shells yield scrap only.
 
 1. Press **P** to find a crossing. Select the pileup and send a settler with at least one point in Survival to **Survey wreck**.
-2. Collect the salvage by hand or send a staffed vehicle. Stale diesel needs a vehicle. Each side has a work position and a separate loading point, and both sides draw from the same stock.
+2. [Dismantle](frontier-progression.md#dismantling-equipment) the vehicles with your best mechanic, then collect the salvage by hand or send a staffed vehicle. Stale diesel, engines and motors need a vehicle. Each side has a work position and a separate loading point, and both sides draw from the same stock.
 3. Take the final load to clear the road. The game saves the survey, remaining goods and cleared state separately for each crossing. Clearing one route leaves the others unchanged.
 
 #### Traffic and terrain

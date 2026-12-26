@@ -1,16 +1,17 @@
+#include "res://shaders/survey_frame.gdshaderinc"
 // Height of deposited sand, sediment plume, signed distance to dry land,
 // and the transition to beach. The extra 400 m covers the offshore plume.
 uniform sampler2D estuary_map : filter_linear, repeat_disable;
 vec4 estuary_at(vec2 p) {
-	if(p.y>=-8000. || p.y< -10400.) return vec4(0.);
-	vec2 pixel=(p+vec2(5000.,10400.))*.2+.5;
+	if(p.y>=FIELD.y+2000. || p.y<FIELD.y-400.) return vec4(0.);
+	vec2 pixel=(p-FIELD+vec2(0.,400.))*.2+.5;
 	return textureLod(estuary_map,pixel/vec2(textureSize(estuary_map,0)),0.);
 }
 
 // Inland of the coastal strip every shore blend has already faded out.
 // Avoid a coastline texture read for every inland water vertex and pixel.
 float coastal_reach(vec2 p) {
-	if(p.y>=-8000.) return -500.;
+	if(p.y>=FIELD.y+2000.) return -500.;
 	return shoreline(p.x)-p.y;
 }
 
@@ -37,7 +38,7 @@ float channel_depth(vec4 field,float bank,float fill) {
 
 float scalloped_bank(vec2 p,vec4 field,float shore,float macro,float patch) {
 	float bank=field.b-128.;
-	if(abs(bank)<5. && field.a>126. && shore>25. && p.y<9560.) {
+	if(abs(bank)<5. && field.a>126. && shore>25. && p.y<FIELD.y+19560.) {
 		float wave=.37*sin(.78*p.x+.61*p.y+4.8*macro)
 			+.18*sin(1.53*p.x-2.13*p.y+5.*patch)+.2*(noise(p*3.2)-.5);
 		bank+=wave*(1.-smoothstep(.2,5.,abs(bank)));

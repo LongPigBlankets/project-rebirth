@@ -34,7 +34,7 @@ static func _survey(image:Image,sample:Vector2) -> Color:
 	return a.lerp(b,f.y)
 
 static func surveyed_flow(p:Vector2) -> Vector2:
-	var q:=_survey(Survey.MAP,(p+Vector2(5000.,10000.))*.1)
+	var q:=_survey(Survey.MAP,(p-Vector2(Land.CORNER))*.1)
 	return (Vector2(q.r,q.g)*255.-Vector2(128.,128.))*(1.18/127.)
 
 func _init(world,k:Vector2i,saved:Solver=null) -> void:
@@ -63,8 +63,8 @@ func _init(world,k:Vector2i,saved:Solver=null) -> void:
 			var distance:=-Land.bank(p.x,p.y)
 			var depth:=.12+minf(3.8,.17*distance)+.54*smoothstep(0.,3.,distance)
 			# Same 5 m sandbar profile as channel_bed.gdshaderinc.
-			if p.y< -8000.:
-				var fill:=_survey(Land.estuary,(p+Vector2(5000.,10400.))*.2).r
+			if p.y<Land.CORNER.y+2000.:
+				var fill:=_survey(Land.estuary,(p-Vector2(Land.CORNER)+Vector2(0.,400.))*.2).r
 				depth=lerpf(depth,minf(depth,.16),fill)
 			profile[i]=lerpf(minf(depth,.2),depth,smoothstep(32.,126.,Land._attribute(p.x,p.y,3)))
 			current[i]=surveyed_flow(p)

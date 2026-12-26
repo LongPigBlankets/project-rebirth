@@ -369,6 +369,13 @@ static func tick(world:WorldState) -> void:
 				cart.mode="manual"
 			elif s.path.is_empty(): world.command_move(s,bay,false)
 			continue
+		if cart.mode=="yard":
+			var gate:Vector2i=world.Restoration.dock(cart.yard)
+			if p.distance_to(Definitions.tile_center(gate))<1.5:
+				world.Restoration.unload(world,cart.yard,cart)
+				cart.mode="manual"
+			elif s.path.is_empty(): world.command_move(s,gate,false)
+			continue
 		if full(cart): cart.mode="unload"
 		if cart.mode=="unload":
 			var target: Dictionary=world._delivery_target(s)

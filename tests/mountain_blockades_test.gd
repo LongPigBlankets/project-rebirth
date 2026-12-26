@@ -45,19 +45,25 @@ func inspect_network(w:WorldState) -> void:
 			if item.w>0: boulders+=1
 			check(not w.walkable(Vector2i(floori(item.x/2.),floori(item.y/2.))),label+"debris")
 		check(boulders>0 and boulders<gate.debris.size(),label+"rock and concrete")
+		var index:=0
+		var heavy:={"engine":0,"motor":0,"battery":0,"tyre":0}
 		for vehicle in gate.vehicles:
 			if vehicle.verge:
 				check(vehicle.kind=="car",label+"angled shoulder car")
 				var delta:Vector2=vehicle.point-gate.centre
 				flanks[signf(delta.cross(gate.direction))]=true
 			types[vehicle.kind]=true
-			var parts:Dictionary=w.Frontier.District.SALVAGE[vehicle.kind]
+			var parts:Dictionary=w.Frontier.District.vehicle_parts(vehicle.kind,site.id,index)
+			index+=1
 			metal+=parts.scrap
-			if not vehicle.destroyed: diesel+=parts.diesel
+			if not vehicle.destroyed:
+				diesel+=parts.get("diesel",0)
+				for good in heavy: heavy[good]+=parts.get(good,0)
 			var cell:=Vector2i((vehicle.point/2.).floor())
 			check(not w.walkable(cell),label+"vehicle footprint "+str(cell))
 		check(flanks.size()==2,label+"both verges")
 		check(types.size()==3 and site.stock.vehicle.scrap==metal and site.stock.vehicle.diesel==diesel,label+"salvage content")
+		for good in heavy: check(site.stock.vehicle.get(good,0)==heavy[good],label+"recoverable "+good)
 		for p in gate.tiles: check(not w.walkable(p),label+"leak "+str(p))
 		if gate.road<0:
 			saddles+=1
@@ -105,7 +111,9 @@ func salvage(session:SimulationSession,id:int,side:int) -> void:
 	w.Movement.advance(w,5.)
 	w.frontier.tick(w)
 	check(Factory.surveys(site,w.frontier)==["vehicle"],label+"survey")
-	var stock:=Factory.total(site.stock)
+	worker.skills.mechanical=2
+	check(session.submit("factory_dismantle",{"settler":worker.id,"ruin":id,"section":"vehicle"}).ok,label+"dismantle")
+	var stock:=Factory.total(Factory.available(site,w.frontier))
 	for i in 64:
 		cart.cargo.clear()
 		var result:=session.submit("factory_collect",args)

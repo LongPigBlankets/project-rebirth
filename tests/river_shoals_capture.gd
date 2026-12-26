@@ -76,7 +76,7 @@ func run() -> void:
 	var w:WorldState=app.simulation._world
 	w.elapsed=12.*3600.
 	# Exercise the same temporary activation as an intake on the sampled bar.
-	for tile in [Vector2i(2023,178),Vector2i(869,-2904)]:
+	for tile in [Vector2i(2023,178)-Definitions.Extent.ORIGIN/2,Vector2i(869,-2904)-Definitions.Extent.ORIGIN/2]:
 		w._rivers.withdraw(w,tile,.002)
 	for i in 20: w.advance(120.)
 	app.view.lighting.rain_override=0.
@@ -92,6 +92,7 @@ func run() -> void:
 	for view in VIEWS:
 		if args.size()>1 and not args.has(view[0]): continue
 		var point:=Vector2(view[1],view[2])
+		if not view[0] in ["bridge","mill"]: point=Definitions.Extent.placed(point)
 		# Repeat the woodland survey viewpoints for direct bank comparisons.
 		var tilt:=.93 if view[4]>75. else .69
 		if view[0] in ["bank","river","bend"]: tilt=.86

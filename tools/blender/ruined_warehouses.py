@@ -1,4 +1,4 @@
-"""Four salvage landmarks. ./tools/asset-build ruined_warehouse_1 through _4.
+"""Salvage landmarks. ./tools/asset-build ruined_warehouse_1 through _5.
 Dimensions in metres. Front is -Y. Runtime axes are +X east and +Z south.
 """
 from math import cos, sin, pi
@@ -518,6 +518,71 @@ def wrapped(m,x,y,z,kind):
 
 BUILDERS[4]=((16,11,10.6),distribution,supplies)
 
+def collapsed(m):
+    """The brick depot after its roof came down. The west wall is open for a conveyor."""
+    from factory_ruins import broken, heap, pit
+    pad(m,0,0,11.54,11.52)
+    for i,(a,b,h) in enumerate([
+        ((-5.7,5.56),(-1.6,5.56),3.9),((-1.6,5.56),(2.1,5.56),2.1),((2.1,5.56),(5.7,5.56),1.1),
+        ((-5.56,.7),(-5.56,5.4),3.1),((-5.56,-5.4),(-5.56,-2.7),1.4),
+        ((-5.7,-5.46),(-3.1,-5.46),1.2),((1.9,-5.46),(5.7,-5.46),.7),
+        ((5.56,-5.3),(5.56,-1.2),.8),((5.56,.6),(5.56,5.4),1.7)]):
+        broken(m,a,b,h,BRICK,i*5+3)
+    # One corner pier and its lintel still stand.
+    m.box(-5.39,5.4,F,.52,.52,5.3,BRICK)
+    m.box(-5.39,5.4,F+5.3,.6,.6,.18,EDGE)
+    m.box(2.84,-5.46,F,.58,.5,2.3,BRICK)
+    heap(m,1.35,2.35,2.9,1.45,41,'9F563C')
+    heap(m,3.55,-2.75,1.75,.95,12,'B46443')
+    heap(m,-2.5,3.95,1.5,.85,27,'9F563C')
+    # Rafters, half buried in the brick, still carry a few torn slopes of tile.
+    for a,b in [((-4.9,4.9,4.6),(-.4,1.3,.5)),((-1.2,5.2,3.1),(1.4,-.9,.45)),((4.9,4.6,1.7),(-.6,2.9,2.0)),
+                ((5.1,-.4,1.1),(1.2,-3.4,.4)),((-4.4,.9,.4),(-1.1,4.7,1.8)),((3.1,5.0,.9),(4.6,-.2,1.5))]:
+        beam(m,a,b,.17,OAK)
+        if not m.far: beam(m,(a[0]+.5,a[1]-.1,a[2]*.7),(b[0]+.65,b[1]+.4,b[2]),.1,PLANK)
+    for x,y,z,w,d,tilt in [(-3.1,3.2,2.55,2.5,1.9,.55),(.9,.9,1.05,2.6,1.7,-.2),(3.7,2.6,1.3,2.1,1.9,.3)]:
+        n=6 if m.near else 2
+        for i in range(n):
+            u=x+w*((i+.5)/n-.5)
+            for j in range(4 if m.near else 1):
+                k=4 if m.near else 1
+                if m.near and (i*5+j*3)%7==2: continue
+                v=y+d*((j+.5)/k-.5)
+                m.box(u,v,z+tilt*(u-x)*.6+.24*(v-y),w/n*.93,d/k*.98,.07,['994F37','B46443','8C573F'][(i+2*j)%3])
+    pit(m,-1.6,-3.6,1.15,1)
+    if not m.far:
+        rubble(m,-3.6,-3.9,1.2,.8,n=34,colours=('9F563C','B46443','8C573F',STONE))
+        rubble(m,4.7,.3,.7,1.3,n=26,colours=('9F563C','B46443',STONE))
+        rubble(m,-.2,-5.1,1.6,.4,n=22,colours=('9F563C','8C573F',STONE))
+
+
+def finished(m,i):
+    """Crated machines that survived under the fallen roof."""
+    x,y,z=[(-3.75,.95,F),(-2.2,1.55,F),(-3.65,.95,F+1.0),(-4.35,-1.95,F),(-.35,-1.55,F)][i]
+    if i<3: crate(m,x,y,z,1.3,1.08)
+    else:
+        pallet(m,x,y,z)
+        m.box(x,y,z+.16,1.12,.86,.72,['57765F','808183'][i-3],.04)
+        if not m.far:
+            m.post((x-.2,y-.2,z+.88),(x-.2,y-.2,z+1.22),.16,IRON)
+            m.box(x+.3,y+.1,z+.88,.34,.4,.2,RUST)
+
+
+def scrap(m,i):
+    """Twisted metal and broken electronics."""
+    from random import Random
+    rng=Random(90+i)
+    x,y=[(-3.4,-4.1),(1.1,-3.2),(-1.0,-.2),(2.5,-.35),(4.2,-4.35)][i]
+    for j in range(20 if m.near else 9 if not m.far else 4):
+        a,r=rng.uniform(0,2*pi),rng.uniform(0,.75)
+        u,v=x+r*cos(a),y+r*.7*sin(a)
+        w=rng.uniform(.18,.52)
+        if j%3==0: beam(m,(u-w,v,F+.05),(u+w*.6,v+w*.5,F+rng.uniform(.25,.8)),.07,RUST)
+        else: m.box(u,v,F+.1*(j%4),w,w*.7,rng.uniform(.06,.3),rng.choice([RUST,IRON,BLACK,'787470','57765F' if i>2 else RUST]))
+
+
+BUILDERS[5]=((6,6,8.1),collapsed,None)
+
 if __name__ == '__main__':
     name=sys.argv[sys.argv.index('--kind')+1]
     number=int(name.split('_')[-1])
@@ -527,4 +592,6 @@ if __name__ == '__main__':
     from warehouse_growth import PLANTING
     export(root,out,name,'Warehouse','Shell',shell,bounds,wood=True,lamps=False,
            surfaces=WarehouseFinish(number,shell),growth=PLANTING[number](),
-           tint_all=True,parts=[('Salvage',(0,0,0),loot)])
+           tint_all=True,parts=[('Salvage',(0,0,0),loot)] if loot else
+           [('Bay%d%s%d'%(i,'A' if j<3 else 'B',j%3+1),(0,0,0),lambda m,f=f,j=j:f(m,j))
+            for i,f in enumerate((finished,scrap)) for j in range(5)])

@@ -1,11 +1,15 @@
 extends RefCounted
 ## Horizontal coordinates are metres. Simulation tiles are 2 m squares.
 # Bounding box of the sampled terrain. The ridge mask closes the far side.
-const REGION:=Rect2i(-2500,-5000,5000,11300)
+# The survey uses its own metre grid (tools/terrain/geography.py). ORIGIN is the
+# camp's place on it and CORNER is the field's northwest corner seen from camp.
+const ORIGIN:=Vector2i(-2720,7680)
+const CORNER:=Vector2i(-5000,-10000)-ORIGIN
+const REGION:=Rect2i(CORNER/2,Vector2i(5000,11300))
 const CORE:=Rect2i(-130,-75,255,335)
 const SEA_LEVEL:=-0.15
 const SEED:=24062026
-const VERSION:=12
+const VERSION:=14
 const FIELD:Image=preload("res://data/terrain.res")
 static var estuary:Image=FIELD.get_meta("estuary")
 const ROW:=1001*4
@@ -63,8 +67,12 @@ static func approach(tile:Vector2i,toward:Vector2i=Vector2i.MAX) -> Vector2i:
 	if toward==Vector2i.MAX: toward=tile
 	return a if a.distance_squared_to(toward)<=b.distance_squared_to(toward) else b
 
-const REGIONS:=["","Coastal plain","Settlement valley","Northwest foothills",
+const REGIONS:=["","Coastal plain","Central valley","Northwest foothills",
 	"Western basin","Southwest highlands","Eastern basin","Southeast uplands"]
+
+## World position of a point given in survey metres.
+static func placed(point:Vector2) -> Vector2:
+	return point-Vector2(ORIGIN)
 
 static func region_name(tile:Vector2i) -> String:
 	return REGIONS[region_id(tile)]
@@ -72,30 +80,30 @@ static func region_name(tile:Vector2i) -> String:
 static func region_id(tile:Vector2i) -> int:
 	if not REGION.has_point(tile): return 0
 	tile=approach(tile)
-	var col:=(tile.x*2+5006)/10
-	var row:=(tile.y*2+10006)/10
+	var col:=(tile.x*2+6-CORNER.x)/10
+	var row:=(tile.y*2+6-CORNER.y)/10
 	return districts[row*1001+col]
 
 static func camera_limit(x:float) -> float:
-	var u:=clampf((x+5000.0)*0.1,0.0,1000.0)
+	var u:=clampf((x-CORNER.x)*0.1,0.0,1000.0)
 	var i:=mini(floori(u),999)
 	return lerpf(southern_limit[i],southern_limit[i+1],u-i)
 
 ## First row is the northern shoreline, quantized in 1/32 m from the boundary.
 static func shore(x:float) -> float:
-	var px:=clampf((x+5000.0)*0.1,0.0,1000.0)
+	var px:=clampf((x-CORNER.x)*0.1,0.0,1000.0)
 	var i:=mini(floori(px),999)
-	return lerpf(samples.decode_u16(i*4),samples.decode_u16(i*4+4),px-i)/32.0-10000.0
+	return lerpf(samples.decode_u16(i*4),samples.decode_u16(i*4+4),px-i)/32.0+CORNER.y
 
 static func sea(tile:Vector2i) -> bool:
-	return tile.y < -4200 and tile.y*2.0 < shore(tile.x*2.0+1.0)
+	return tile.y < CORNER.y/2+800 and tile.y*2.0 < shore(tile.x*2.0+1.0)
 
 ## Bilinear interpolation of the same four samples as the terrain material.
 ## RG is the surface level in cm. B measures distance to a channel bank.
 ## A above 128 is a ridge, below 64 is a ford.
 static func _attribute(x:float,z:float,channel:int) -> float:
-	var u:=clampf((x+5000.0)*0.1,0.0,1000.0)
-	var v:=clampf((z+10000.0)*0.1,0.0,2260.0)
+	var u:=clampf((x-CORNER.x)*0.1,0.0,1000.0)
+	var v:=clampf((z-CORNER.y)*0.1,0.0,2260.0)
 	var i:=mini(floori(u),999)
 	var j:=mini(floori(v),2259)
 	var a:=(j+1)*ROW+i*4+channel
@@ -116,8 +124,8 @@ static func usable(tile:Vector2i) -> bool:
 	if CORE.has_point(tile) or trails.has(tile): return true
 	# Exact integer weights at tile centres keep shoreline and ford decisions
 	# identical in GDScript and native pathfinding, even on threshold samples.
-	var x:=tile.x*2+5001
-	var z:=tile.y*2+10001
+	var x:=tile.x*2+1-CORNER.x
+	var z:=tile.y*2+1-CORNER.y
 	var a:=(z/10+1)*ROW+(x/10)*4
 	var b:=a+ROW
 	var u:=x%10

@@ -2,7 +2,7 @@ extends SceneTree
 ## Run headless for gameplay or with a renderer for the live salvage sequence.
 const Factory := preload("res://scripts/factory_salvage.gd")
 const Frontier := preload("res://scripts/frontier.gd")
-const TOTALS := [2000,4000,5000,8000,16000,20000,2000,4000,8000,200,400,320,110,320,830]
+const TOTALS := [2000,4000,5000,8000,16000,20118,2000,4000,8000,200,400,320,110,320,830]
 const TOWERS := [Frontier.Apartment.TOWER_ID,Frontier.Apartment.GARDEN_ID]
 const SAVE := "res://test-results/factories-test.json"
 var checks := 0
@@ -387,7 +387,7 @@ func inspect(w: WorldState, id: int) -> void:
 				expect(w.walkable(centre+Vector2i.RIGHT*dx),"Clear truck approach")
 		for contents in site.stock.values():
 			for good in contents:
-				if Definitions.GOODS[good].unit=="L": expect(not w.settlers[2].can_carry(good),"Vehicle required for "+good)
+				if Definitions.GOODS[Factory.Inventory.good(good)].unit=="L": expect(not w.settlers[2].can_carry(good),"Vehicle required for "+good)
 	if Frontier.RUINS[id].has("wing"):
 		expect(app.view.selection.get_child_count()==(8 if Frontier.RUINS[id].get("east",false) else 6),"Outline")
 	for kind in ["lorry","pickup"]:
@@ -396,7 +396,7 @@ func inspect(w: WorldState, id: int) -> void:
 	for key in site.stock:
 		expect(w.walkable(Factory.door(site,key)),"Approach "+key)
 		for good in site.stock[key]:
-			expect(Definitions.can_transport(good,"cart"),"Haul "+good)
+			expect(Definitions.can_transport(Factory.Inventory.good(good),"cart"),"Haul "+good)
 	for kind in ["lorry","cart","pickup"]:
 		var tile:=Factory.dock(site,{"vehicle_kind":kind})
 		expect(w.walkable(tile) and not w.frontier.placement_error(w,"tent",tile,0,-1).is_empty(),"Dock "+kind)
@@ -672,11 +672,12 @@ func test_round_trips(id: int, kind: String) -> void:
 	w.stock["diesel@2"]=25
 	var expected:=w.stock.duplicate()
 	for group in site.stock.values():
-		for good in group: expected[good]+=group[good]
+		for good in group: expected[good]=expected.get(good,0)+group[good]
 	expect(w.Carts.assign_driver(w,cart,driver),"Assign driver")
 	w.Carts.tick(w)
 	var args:={"cart":int(cart.id),"section":site.stock.keys()[0],"all":true}
 	w.frontier[site.surveys].assign(site.stock.keys())
+	w.frontier.dismantled[str(id)]=site.stock.keys()
 	expect(not Factory.collect(site,w,args,null,cart).ok,"No remote loading")
 	expect(w.Carts.order(w,cart,Factory.dock(site,cart),true),"Route to factory")
 	var manifest:=preload("res://tests/salvage_manifest.gd").new(site.stock,kind)

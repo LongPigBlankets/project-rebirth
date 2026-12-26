@@ -5,6 +5,7 @@ import sys
 import numpy as np
 from scipy.spatial import cKDTree
 
+import geography as geo
 from forest import climate, FIR, PINE, TREE_LIMIT
 
 
@@ -17,11 +18,11 @@ def check(folder):
     bank = field[..., 2].astype(float)-128
     x = np.arange(-5000, 5001, 10)
     z = np.arange(-10000, 12601, 10)[:, None]
-    land = (bank > 8) & (coast > 38) & ((abs(x+36) > 509) | (abs(z-204) > 509))
+    land = (bank > 8) & (coast > 38) & ((abs(x-geo.CENTRE[0]) > 509) | (abs(z-geo.CENTRE[1]) > 509))
     trees = np.fromfile(folder/'woodland.bin', '<f4').reshape(-1, 4)
     points = trees[:, [0, 2]]
     assert np.isfinite(trees).all() and trees[:, 1].max() < TREE_LIMIT
-    assert not np.any((abs(points[:, 0]+36) <= 509) & (abs(points[:, 1]-204) <= 509))
+    assert not np.any((abs(points[:, 0]-geo.CENTRE[0]) <= 509) & (abs(points[:, 1]-geo.CENTRE[1]) <= 509))
     assert not cKDTree(points).query_pairs(3.89), 'Crowded tree trunks'
     assert set(trees[trees[:, 1] >= 100, 3].astype(int)) == {FIR, PINE}
     # Use the same area and elevation mask to bin tree sites and dry land.

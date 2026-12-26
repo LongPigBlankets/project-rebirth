@@ -48,6 +48,13 @@ def main(data):
         kinds[key]='Building'
         needs(key,b['inputs'])
         for order in b['orders']: hosts[order].add(key)
+        if site in data['repairs']:
+            # Building one or repairing the derelict one: either satisfies every requirement.
+            repair='repair/'+site
+            names[repair]=f"{b['name']} repair ({data['repairs'][site]['site']})"
+            kinds[repair]='Repair'
+            needs(repair,data['repairs'][site]['inputs'])
+            for choices in requirements[key]: choices.add(repair)
     for key,r in data['orders'].items():
         names[key]=r['name']
         kinds[key]='Recipe'

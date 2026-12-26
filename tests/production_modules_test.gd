@@ -125,8 +125,10 @@ func review_gates() -> void:
 	Inventory.add(w.stock,"hydraulic_equipment",1,2)
 	expect(Construction.plan(w,"ore_sorter_g1").ok,"Correct hydraulics allow construction")
 	var warnings:Dictionary=preload("res://scripts/data/catalog.gd").document("production_warnings")
-	expect("Circular dependency" in warnings.get("site/assembly_g3",""),"G3 assembly loop is flagged")
-	expect(Construction.equipment_grade("assembly_g3")==2 and "accepts G2" in warnings.get("site/assembly_g3",""),"Show the G2 minimum when the example uses G3")
+	expect(not warnings.has("site/assembly_g3") and Construction.equipment_grade("assembly_g3")==2,"The repairable works opens the G3 assembly loop")
+	expect("Circular dependency" in warnings.get("site/machine_tool_g4",""),"G4 machine tool loop is flagged")
+	expect("Downstream" in warnings.get("site/assembly_g4","") and not "Computers" in warnings["site/assembly_g4"],"Salvaged servers leave G4 assembly waiting only for its tools")
+	expect(warnings.values().any(func(text): return "[accepts G4–G5]" in text),"Show the accepted grades when the example uses one of them")
 
 func routes() -> void:
 	var menu:=preload("res://scripts/build_catalog.gd").grouped_buildings()

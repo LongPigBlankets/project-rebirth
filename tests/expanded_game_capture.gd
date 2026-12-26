@@ -23,7 +23,7 @@ func run() -> void:
 		RenderingServer.force_draw(false)
 		var hit=app._ground_point(root.get_visible_rect().get_center())
 		print("Survey ",OS.get_keycode_string(key)," ",app.camera_target," picked ",hit)
-		var expected:Vector2={KEY_C:Vector2(-400,Definitions.Extent.shore(-400)+2),KEY_M:Vector2(4860,120),KEY_V:Vector2(1450,-8450),KEY_L:Vector2(2300,9990),KEY_J:Vector2(-3190,10490),KEY_U:Vector2(40,10290),KEY_K:Vector2(2320,-3860),KEY_P:Definitions.Extent.blockades.values()[0].centre,KEY_N:Vector2(-3660,-4942),KEY_I:Vector2(-3683.425,-5030.46),KEY_O:Vector2(Definitions.Extent.passes[0].crest),KEY_Y:Definitions.Extent.passes[1].bays[Definitions.Extent.passes[1].bays.size()/2],KEY_HOME:Vector2(100,99)}[key]
+		var expected:Vector2={KEY_C:Vector2(2320,Definitions.Extent.shore(2320)+2),KEY_M:Definitions.Extent.placed(Vector2(4860,120)),KEY_V:Definitions.Extent.placed(Vector2(1450,-8450)),KEY_L:Definitions.Extent.placed(Vector2(2300,9990)),KEY_J:Definitions.Extent.placed(Vector2(-3190,10490)),KEY_U:Definitions.Extent.placed(Vector2(40,10290)),KEY_K:Definitions.Extent.placed(Vector2(2320,-3860)),KEY_P:Definitions.Extent.blockades.values()[0].centre,KEY_N:Definitions.Extent.placed(Vector2(-3660,-4942)),KEY_I:Vector2(-3683.425,-5030.46),KEY_O:Vector2(Definitions.Extent.passes[0].crest),KEY_Y:Definitions.Extent.passes[1].bays[Definitions.Extent.passes[1].bays.size()/2],KEY_HOME:Vector2(100,99)}[key]
 		if hit==null or Vector2(hit.x,hit.z).distance_to(expected)>1.0:
 			push_error("Survey shortcut or terrain pick failed")
 			quit(1)

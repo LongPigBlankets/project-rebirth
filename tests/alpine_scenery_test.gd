@@ -164,7 +164,7 @@ func check_stones() -> void:
 				"Rock faces must have area and outward winding")
 	check(shapes.size()==3*Scenery.Rocks.VARIANTS,"Distinct boulder, ledge and slab variants")
 	# Close-up by the eastern plateau. Check placements independently of the bins.
-	var patch:=scenery.placements(Vector2i(15,-23))
+	var patch:=scenery.placements(Vector2i(15,-23)-Land.ORIGIN/160)
 	check(not patch[Scenery.FIR].is_empty() and not patch[Scenery.FRACTURE].is_empty(),"Mixed rock and tree sites")
 	for kind in Scenery.Trees.COUNT:
 		for tree:Transform3D in patch[kind]:
@@ -187,7 +187,7 @@ func check_ridges() -> void:
 			check(Land.bank(p.x,p.y)>35. and p.y>Land.shore(p.x),"No cliff group in water")
 			count+=1
 	check(count>0,"The mountain bake includes rock groups")
-	for flat in [Vector2(2320.,-3860.),Vector2(2260.,9800.),Vector2(40.,10290.),Vector2(100.,99.)]:
+	for flat in [Land.placed(Vector2(2320.,-3860.)),Land.placed(Vector2(2260.,9800.)),Land.placed(Vector2(40.,10290.)),Vector2(100.,99.)]:
 		check(absf(Spurs.offset(flat))<.001,"Keep shelves, the dam site and the core unchanged")
 	var focus:=Vector3(2920.,500.,-4000.)
 	var hit=Elevation.raycast({},focus,Vector3.DOWN,Spurs.surface)
@@ -216,7 +216,8 @@ func run() -> void:
 	root.add_child(scenery)
 	scenery.cover.material=ShaderMaterial.new()
 	scenery.cover.material.shader=preload("res://shaders/outer_land.gdshader")
-	var focus:=Vector3(2320.,79.,-3860.)
+	var shelf:=Land.placed(Vector2(2320.,-3860.))
+	var focus:=Vector3(shelf.x,79.,shelf.y)
 	scenery.follow(focus)
 	check_stones()
 	check_ridges()

@@ -18,6 +18,8 @@ var supply: Button
 var worker_status: Label
 var vehicle_status: Label
 var contents: Label
+var dismantle: Button
+var expected: Label
 var key := ""
 
 func picker(node: OptionButton, title: String) -> void:
@@ -53,6 +55,9 @@ func build(owner_ui, factory: Dictionary) -> void:
 	worker_status = ui._paragraph(self,"")
 	survey = ui._button(self,"Survey section",send_worker)
 	contents = ui._paragraph(self,"",ui.CREAM)
+	expected = ui._paragraph(self,"")
+	expected.name = "ExpectedRecovery"
+	dismantle = ui._button(self,"Dismantle equipment",take_apart)
 	picker(goods,"Goods")
 	hand = ui._button(self,"Collect by hand",func(): collect(false,false))
 	ui._label(self,"VEHICLE LOADING",14,ui.GOLD)
@@ -133,6 +138,17 @@ func send_worker() -> void:
 		ui.message("Heading to "+site.titles[key]+"." if result.ok else "Choose a free Survival settler and a reachable section.")
 	refresh()
 
+func take_apart() -> void:
+	var result: Dictionary = ui._command("factory_dismantle",{"ruin":site.id,"section":key,"settler":worker_id()})
+	ui.message(result.message)
+	ui.view.frontier_view.update_live()
+	refresh()
+
+func forecast(stock: Dictionary, expert) -> String:
+	var rank := Factory.Dismantling.level(expert)
+	var before := Factory.Dismantling.equipment(stock)
+	return "%d of %d intact with %s (Mechanics L%d)"%[Factory.Dismantling.equipment(Factory.Dismantling.strip(stock,rank)),before,expert.display_name,rank]
+
 func vehicle_order(deliver: bool) -> void:
 	var cart: Dictionary = ui.state.Carts.get_cart(ui.state,vehicle_id())
 	if cart.is_empty(): return
@@ -163,7 +179,9 @@ func collect(vehicle: bool, all_sections: bool) -> void:
 	refresh()
 
 func good_name(good: String) -> String:
-	return Definitions.grade_name(good,1) if good=="diesel" else Definitions.GOODS[good].name
+	if good=="diesel": return Definitions.grade_name(good,1)
+	var grade: int = Factory.Inventory.grade(good)
+	return Definitions.GOODS[Factory.Inventory.good(good)].name+(" G%d"%grade if grade>1 else "")
 
 func refresh() -> void:
 	var f = ui.state.frontier
@@ -187,6 +205,18 @@ func refresh() -> void:
 	var item: String = goods.get_item_metadata(goods.selected)
 	var person = ui.state.get_settler(worker_id())
 	var here := Factory.can_collect(site,person,key)
+	var item_good: String = Factory.Inventory.good(item)
+	var shelled: bool = f.factory_damage.get(str(site.id),0)==2 and not site.has("wreck")
+	var fixed: bool = surveyed and not shelled and Factory.Dismantling.equipment(stock)>0 and key not in Factory.dismantled(site,f)
+	dismantle.visible = fixed
+	expected.visible = fixed
+	if fixed:
+		var champion = Factory.Dismantling.best(ui.state.settlers)
+		expected.text = "Best in the settlement: "+forecast(stock,champion)
+		if here: expected.text += "\nBest here now: "+forecast(stock,Factory.Dismantling.best(Factory.Dismantling.crew(ui.state,person.position)))
+		dismantle.disabled = not here
+		dismantle.tooltip_text = "Take installed equipment apart so it can be collected. The best mechanic within 10 m decides how much stays intact. The rest becomes scrap. Each section can be dismantled once."
+		if not here: dismantle.tooltip_text = "Send a settler to this section first. "+dismantle.tooltip_text
 	survey.text = "Send to section" if surveyed else "Survey section"
 	survey.disabled = person==null or person.cart_id>=0 or (here if surveyed else person.skills.get("survival",0)<1 or person.job=="ExploreRuin")
 	worker_status.text = "Survey with a Survival settler." if not surveyed else "Send a settler here to collect by hand."
@@ -198,14 +228,14 @@ func refresh() -> void:
 	if surveyed:
 		for good in stock:
 			if stock[good]>0:
-				var unit: String = Definitions.GOODS[good].unit
-				lines.append("%s  ×  %d%s"%[good_name(good),stock[good]," "+unit if unit in ["kg","L"] else ""])
+				var unit: String = Definitions.GOODS[Factory.Inventory.good(good)].unit
+				lines.append("%s  ×  %d%s"%[good_name(good),stock[good]," "+unit if unit in ["kg","L"] else ""]+(" · Installed" if fixed and Factory.Dismantling.fitted(good) else ""))
 	contents.text = "\n".join(lines) if not lines.is_empty() else "Section cleared" if surveyed else "Survey to identify the goods here."
 	goods.visible = surveyed and not lines.is_empty()
 	hand.visible = goods.visible
-	var can_carry: bool = person!=null and person.can_carry(item)
+	var can_carry: bool = person!=null and person.can_carry(item_good,Factory.Inventory.grade(item))
 	hand.text = "Collect by hand" if can_carry else "Vehicle required"
-	hand.disabled = not here or not can_carry or stock[item]==0 or (person.carried_amount>0 and (person.carried_good!=item or person.carried_amount>=person.cargo_capacity()))
+	hand.disabled = Factory.locked(site,f,key,item) or not here or not can_carry or stock[item]==0 or (person.carried_amount>0 and (person.carried_good!=item_good or person.carried_grade!=Factory.Inventory.grade(item) or person.carried_amount>=person.cargo_capacity()))
 	var cart: Dictionary = ui.state.Carts.get_cart(ui.state,vehicle_id())
 	var parked := Factory.parked(site,ui.state,cart)
 	var staffed := not cart.is_empty() and int(cart.driver)>=0
@@ -233,20 +263,21 @@ func refresh() -> void:
 	supply.visible=false
 	for section in Factory.surveys(site,f):
 		for good in inventory[section]:
-			if inventory[section][good]<=0: continue
-			var compatible:bool=ui.state.Carts.room_for(cart,good)>0
+			if inventory[section][good]<=0 or Factory.locked(site,f,section,good): continue
+			var base:String=Factory.Inventory.good(good)
+			var compatible:bool=ui.state.Carts.room_for(cart,base)>0
 			if compatible: can_fill=true
-			var needed:int=ui.state.Frontier.Station.missing(f.station,good)
+			var needed:int=ui.state.Frontier.Station.missing(f.station,base)
 			if needed>0:
 				supply.visible=true
-				if parked and compatible and needed>ui.state.Inventory.quantity(cart.cargo,good): can_supply=true
+				if parked and compatible and needed>ui.state.Inventory.quantity(cart.cargo,base): can_supply=true
 	supply.disabled=not parked or not can_supply
 	load_one.visible = goods.visible
-	var matches:bool=ui.state.Carts.compatible(cart,item)
-	var room:int=ui.state.Carts.room_for(cart,item)
-	if surveyed and Definitions.unit_weight(item)!=1.0:
-		vehicle_status.text+="\n%s · %s weight each · %d more fit"%[good_name(item),Definitions.format_weight(Definitions.unit_weight(item)),room]
-	load_one.disabled = not parked or room==0 or stock[item]==0
+	var matches:bool=ui.state.Carts.compatible(cart,item_good)
+	var room:int=ui.state.Carts.room_for(cart,item_good)
+	if surveyed and Definitions.unit_weight(item_good)!=1.0:
+		vehicle_status.text+="\n%s · %s weight each · %d more fit"%[good_name(item),Definitions.format_weight(Definitions.unit_weight(item_good)),room]
+	load_one.disabled = Factory.locked(site,f,key,item) or not parked or room==0 or stock[item]==0
 	load_one.tooltip_text="" if matches else ui.state.Carts.UNLOAD_FIRST
 	if matches and room==0:
 		load_one.tooltip_text="No space left on the cargo bed." if ui.state.Carts.deck_full(cart) else "Not enough carrying capacity for this item."

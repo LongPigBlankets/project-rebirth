@@ -30,7 +30,11 @@ func _init() -> void:
 	w.advance(60.)
 	print("Starter reaches ",rivers.live.keys())
 	check(rivers.live.size()>=1 and rivers.live.size()<10,"Starter banks activate locally")
-	var target:=Vector2i(2023,178)
+	var boulder:=Vector4.ZERO
+	for patch in Reach.Survey.bars.values():
+		for stone:Vector4 in patch:
+			if stone.w>boulder.w: boulder=stone
+	var target:=Vector2i((Vector2(boulder.x,boulder.z)/2.).floor())
 	check(Reach.wet(w,target),"Regional bar")
 	var r:=rivers.disturb(w,target)
 	if r==null: quit(1); return
@@ -40,10 +44,10 @@ func _init() -> void:
 	check(obstacle,"Large boulder obstructs the flow")
 	# A submerged sandbar in the flared mouth used to be dry ground.
 	# Only the disturbed cells need hydraulic pages. The sea stays visual.
-	var bar:=Vector2i(880,-4855)
-	var channel:=Vector2i(840,-4855)
+	var bar:=Vector2i(880,-4855)-Definitions.Extent.ORIGIN/2
+	var channel:=Vector2i(840,-4855)-Definitions.Extent.ORIGIN/2
 	check(not rivers.pages.has(Reach.address(bar)),"Unvisited mouth has no solver")
-	check(rivers.disturb(w,Vector2i(840,-4920))==null,"No hydraulic pages offshore")
+	check(rivers.disturb(w,Vector2i(840,-4920)-Definitions.Extent.ORIGIN/2)==null,"No hydraulic pages offshore")
 	for point in [bar,channel]:
 		var page:=rivers.disturb(w,point)
 		check(page!=null,"Estuary water at "+str(point))
@@ -59,7 +63,7 @@ func _init() -> void:
 		check(page.current[index].y<0.,"Current moves seaward")
 	# Two adjacent pages in the deep main channel: material crosses the
 	# shared face, instead of being deleted and reintroduced as clean water.
-	var tile:=Vector2i(915,2232)
+	var tile:=Vector2i(915,2232)-Definitions.Extent.ORIGIN/2
 	var a:=rivers.disturb(w,tile)
 	var b:=rivers.disturb(w,tile+Vector2i.UP)
 	check(a!=null and b!=null and a!=b,"Northward through-flow across two pages")
@@ -125,7 +129,7 @@ func stability() -> void:
 	w._lookup.refresh_sites(w)
 	var rivers:=w._rivers
 	var monitored:Array[Reach]=[]
-	for tile in [Vector2i(915,2232),Vector2i(915,2231),Vector2i(880,-4855)]:
+	for tile in [Vector2i(915,2232)-Definitions.Extent.ORIGIN/2,Vector2i(915,2231)-Definitions.Extent.ORIGIN/2,Vector2i(880,-4855)-Definitions.Extent.ORIGIN/2]:
 		var r:=rivers.disturb(w,tile)
 		r.until=Definitions.DAY_SECONDS+1.
 		monitored.append(r)

@@ -11,6 +11,7 @@ from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import dijkstra
 
 import geography as geo
+import minescape
 from access import survey
 from estuaries import estuaries
 from relief import bake_relief
@@ -46,7 +47,7 @@ def rim_axis(point):
     return None
 
 
-def trace(points, spacing, amplitude, bends=None):
+def trace(points, spacing, amplitude, bends=None, rerouted=0):
     """Bend segments without moving any authored junction, pass or river mouth."""
     knots = np.cumsum([0.] + np.linalg.norm(np.diff(points, axis=0), axis=1).tolist())
     # Clamp the derivative parallel to the rim at each contact. Fade the
@@ -66,7 +67,18 @@ def trace(points, spacing, amplitude, bends=None):
         # Sample the spline at the exact junctions too, including the lake outlet.
         s = np.union1d(s, knots)
         controls, offsets = [0.], [0.]
-        for start, end in zip(knots, knots[1:]):
+        survey = bends
+        for index, (start, end) in enumerate(zip(knots, knots[1:])):
+            if index == 0 and rerouted:
+                # Draw the replaced bends as before, then use a separate sequence.
+                for span in np.linalg.norm(np.diff(geo.FORMER_HEAD, axis=0), axis=1):
+                    count = max(1, round(span/survey.uniform(315, 850)))
+                    survey.uniform(), survey.choice([-1, 1])
+                    for _ in range(count):
+                        survey.uniform(), survey.uniform(), survey.random()
+                bends = np.random.default_rng([geo.SEED, 1312])
+            elif index == rerouted:
+                bends = survey
             span = end-start
             count = max(1, round(span/bends.uniform(315, 850)))
             scale = min(amplitude, .19*span/count)*bends.uniform(.26, 1.)
@@ -179,7 +191,7 @@ def streams():
             main = system == 2 and n == 0
             bends = np.random.default_rng([geo.SEED, system, n])
             swing = 47 if system == 3 else (182 if n == 0 else 122)
-            line, s, knots = trace(points, 3, swing, bends)
+            line, s, knots = trace(points, 3, swing, bends, 4 if system == 0 and n == 0 else 0)
             if system == 3:
                 # Mean tide through the outer marshes. The side channels meet at
                 # the same elevation because stage depends on latitude here.
@@ -189,7 +201,12 @@ def streams():
                     heads[points[-1]] = -.15
                 # Leave the outer 350 m of each estuary at mean sea level.
                 run = np.maximum(0, knots[-1]-s-(350 if n == 0 and system < 2 else 0))
-                stage = heads[points[-1]] + run*(.00053 if not n else .0011)
+                # The western river passes the settlement a few metres above
+                # its floor, so it falls more gently below the first gap.
+                fall = .0011 if n else (.00023 if system == 0 else .00053)
+                stage = heads[points[-1]] + run*fall
+                if system == 0 and n == 0:
+                    stage += 4.5*(1-ramp(0, knots[2], s))
                 if main:
                     # A steeper reach below the lake leads into the valley.
                     stage += 24*(1-ramp(knots[1],knots[3],s))
@@ -434,7 +451,7 @@ def foothills(height, water, rock):
     # river floodplains, beach and original pass approaches at their old heights.
     extent = np.clip(1050+400*broad+180*lobes,540,1580)
     apron = (1-ramp(0,extent,distance))*ramp(85,320,water)
-    apron *= ramp(740,1220,np.hypot(x+36,z-204))*ramp(-8300,-7400,z)
+    apron *= ramp(740,1220,np.hypot(x-geo.CENTRE[0],z-geo.CENTRE[1]))*ramp(-8300,-7400,z)
     apron *= (1-ramp(.01,.24,rock))*(1-ramp(9200,9900,z))
     for cx,cz,radius in geo.PASSES:
         i,j = (cz+10000)//STEP, (cx+5000)//STEP
@@ -442,7 +459,7 @@ def foothills(height, water, rock):
         apron[box] *= ramp(radius*.35,radius*1.3,np.hypot(x[box]-cx,z[box]-cz))
     hills = gaussian_filter(apron*(21+10*broad+10*lobes+4*field(135)),3)
     # Do not let smoothing lift the seam of the detailed settlement mesh.
-    hills[(abs(x+36)<=506)&(abs(z-204)<=506)] = 0.
+    hills[(abs(x-geo.CENTRE[0])<=506)&(abs(z-geo.CENTRE[1])<=506)] = 0.
     height += hills
     # Low ground at the old map seam used to climb to the backdrop over 245 m.
     # Round it into a walkable basin without eroding the peaks or outlet.
@@ -470,6 +487,9 @@ def foothills(height, water, rock):
             weight = face*steep + (1-ramp(.28,1.1,radius))*(1-steep)
         shoulder = ramp(.14,.235,rock[box]) if cz>10000 else ramp(.015,.085,rock[box])
         weight *= ramp(45,195,water[box])*(1-shoulder)
+        # A skirt that reaches the settlement inset fades out at its edge.
+        inset = np.maximum(abs(x[box]-geo.CENTRE[0]),abs(z[box]-geo.CENTRE[1]))-514
+        weight *= ramp(0,150,inset)
         height[box] += weight*(top-height[box])
 
 
@@ -523,7 +543,8 @@ def build(folder):
     assert len(coastal)==3, (coastal, outlets)
     for k in coastal:
         assert len(np.unique(system[wet==k]))==1, "Different rivers meet before reaching the coast"
-    apron = np.maximum.reduce([-540-X,X-468,-300-Z,Z-708])
+    cx,cz = geo.CENTRE
+    apron = np.maximum(abs(X-cx),abs(Z-cz))-504
     assert np.min(bank[apron<120])>0
     # Keep catchments and divides tied to the broad valley. Changing a
     # scallop along the wet edge must not reroute runoff across a mountain.
@@ -558,9 +579,13 @@ def build(folder):
     height = base_height.copy()
     # The existing 1 km settlement has its own relief. Blend that inset into
     # an irregular round valley instead of tracing the rectangle at its edge.
-    radius = np.hypot(X+36,Z-204)
+    radius = np.hypot(X-cx,Z-cz)
     collar = np.minimum(apron, radius-600+65*noise(420))
-    height *= ramp(0,435,collar)
+    # A river that skirts the inset keeps its own stage and banks.
+    # The low bank slopes down to the settlement floor instead of ending in a dyke.
+    outside, near = ramp(0,435,collar), 1-ramp(12,118,bank)
+    height = height*outside + (1-outside)*near*np.minimum(height,stage+1.6)
+    inset = np.maximum(outside,near)
     flow, catchments = drainage(height, d, bank, system)
     incision = np.maximum(0., flow-1.0)*(.8+crest*3.5)
     height -= np.minimum(incision,np.maximum(0.,height)*.21)*ramp(30,175,bank)*ramp(140,350,d)
@@ -571,7 +596,7 @@ def build(folder):
     # above neutral and fords below it. The first row is the coast at 1/32 m.
     surface, rock = lake_relief(height, crest, basin_edge, levels, south)
     foothills(surface,basin_edge,rock)
-    bank_cut = (floodplain(water[BASIN])-base_height)*ramp(0,435,collar)
+    bank_cut = (floodplain(water[BASIN])-base_height)*inset
     assert np.max(surface)<500 and np.min(surface)>-16
     assert np.all(surface[BASIN][apron<=0]==0)
     # Check the actual relief, including the return to the west wall. Require
@@ -593,14 +618,27 @@ def build(folder):
     # Refit only roots affected by erosion at the new edge.
     original = np.rint((surface+16)*100).astype('<u2')
     surface[BASIN] += bank_cut
+    # Level the two repairable sites after the survey, so the passes keep their lines.
+    for cx,cz,rx,rz in geo.YARDS.values():
+        i,j = (cz+10000)//STEP, (cx+5000)//STEP
+        box = np.s_[i-12:i+13,j-12:j+13]
+        edge = np.maximum(abs(WATER_X[box]-cx)-rx,abs(WATER_Z[box]-cz)-rz)
+        yard = np.median(surface[box][edge<=0])
+        surface[box] += (1-ramp(0,45,edge))*(yard-surface[box])
+    level = surface.copy()
+    np.save(folder/'mine_base.npy', minescape.interpolate(surface))
+    cliffs = rock.copy()
+    minescape.shape(surface, rock)
+    quarried = rock != cliffs
     # A hill is usable only where there is a route up from the valley. Discard
     # isolated shelves along the new perimeter before generating either guide.
     gradient = np.maximum.reduce([maximum_filter(surface,k)-minimum_filter(surface,k)
                                   for k in [(1,3),(3,1)]])
     land = (WATER_Z>shore+16)&(rock<.004)&((water>16)|(shallows>.72))
     component, _ = label(land & (gradient<4.5))
-    linked = component==component[1000,500]
-    assert component[1000,500] != 0
+    camp = component[(geo.CENTRE[1]+10000)//STEP,(geo.CENTRE[0]+5000)//STEP]
+    linked = component==camp
+    assert camp != 0
     isolated = (WATER_Z>9300) & ~maximum_filter(linked,7) & (water>20)
     rock[isolated] = np.maximum(rock[isolated],.025)
     regional_ids[isolated] = 0
@@ -631,7 +669,11 @@ def build(folder):
     survey_field = packed.copy()
     survey_field[1:,:,:2] = original.view('u1').reshape(*surface.shape,2)
     survey_field[1:,:,2] = np.rint(128+basin_edge).clip(0,255)
+    # Crags draw from one random sequence. Leave the mine's new faces out of it,
+    # or every crag in the world would move.
+    survey_field[1:,:,3][quarried] = np.rint(128+127*cliffs[quarried])
     bake_relief(survey_field,folder)
+    minescape.settle_spurs(folder, level, surface)
     bake_trails(folder)
     # A coarse route guide uses 20 m cell centres. Close cells that straddle
     # banks and ridges. The final 2 m navigation still checks each step.

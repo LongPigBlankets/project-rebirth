@@ -31,8 +31,8 @@ func _process(delta: float) -> void:
 
 func pan(amount: Vector2) -> void:
 	target += Vector3(cos(yaw), 0, -sin(yaw)) * amount.x + Vector3(sin(yaw), 0, cos(yaw)) * amount.y
-	target.x = clampf(target.x, -4999, 4999)
-	target.z = clampf(target.z, -9999, Definitions.Extent.camera_limit(target.x))
+	target.x = clampf(target.x, Definitions.Extent.CORNER.x+1, Definitions.Extent.CORNER.x+9999)
+	target.z = clampf(target.z, Definitions.Extent.CORNER.y+1, Definitions.Extent.camera_limit(target.x))
 
 func survey(at:Vector2,bearing:float,angle:float,range_m:float) -> void:
 	target=Vector3(at.x,0.0,at.y)

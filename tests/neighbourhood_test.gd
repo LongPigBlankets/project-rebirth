@@ -47,6 +47,10 @@ func _init():
 		for other in sites:
 			check(not area.intersects(other),"Overlapping ruins %s %s"%[area,other])
 		sites.append(area)
+		if Frontier.RUINS[id].has("roadside"):
+			# On the mine's roads. restoration_test checks how to reach them.
+			check(not Plan.overlaps(area),"Mine wreck overlaps streets")
+			continue
 		if Frontier.RUINS[id].has("blockade"):
 			# Regional wrecks use mountain_blockades_test for both sets of
 			# doors and docks. Keep the street-footprint check local.
