@@ -7,7 +7,7 @@ const RECIPES = [
 	["inspect_engine", "workshop", {"engine":1}, {}],
 	["build_cart", "workshop", {"engine":1}, {"motorised_cart":1}],
 	["melt_scrap", "furnace", {"scrap":3}, {"iron":1,"waste_metal":1}],
-	["melt_hematite", "furnace", {"hematite":5}, {"iron":1,"waste_metal":2}],
+	["melt_hematite", "furnace", {"hematite":12}, {"iron":6,"slag":6}, 3600],
 	["preheat_hematite", "furnace", {"hematite":12}, {"molten_hematite":12,"slag":6}, 3600],
 	["cast_hematite", "furnace", {"molten_hematite":3}, {"iron":1}]
 ]

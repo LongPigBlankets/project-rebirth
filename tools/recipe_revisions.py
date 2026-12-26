@@ -22,12 +22,7 @@ def need(good, low=1, high=None):
 REFIT = 'Refit previous grade'
 # (good, output grade, review label): (inputs, detail)
 RECIPES = {
-    # Metal pipe needs no plastic. Ceramic lines the grades for corrosive or hot service.
-    ('piping', 2, 'Steel pipe'): (
-        [need('steel'), need('ceramics')],
-        'Line the pipe with fired clay to resist corrosion.'),
-    ('piping', 2, 'Lead pipe · industrial use'): (
-        [need('lead')], 'Never use lead for drinking water.'),
+    # Metal pipe needs no plastic. Ceramic lines the grade for corrosive or hot service.
     ('piping', 3, 'Copper pipe'): (
         [need('copper', 3)], 'Draw seamless tube from electrolytic copper.'),
     ('piping', 4, 'Specialist pipe'): (
@@ -81,7 +76,7 @@ VEHICLES = {
     ('military_vehicles', 3, 'Vehicle overhaul'): [DIESEL],
     ('military_vehicles', 4, 'Vehicle overhaul'): [DIESEL],
 }
-GRADES = {('piping', 2): 'Steel or lead'}
+GRADES = {('piping', 1): 'Clay, lead or iron', ('piping', 2): 'Steel or copper'}
 # Owner, 26 December 2026: stale diesel can be freshened from Tech Level 2.
 # Water settles out in the tank and clay filters take out the gums.
 FRESHEN = 'order_diesel_2_80027911464e'
@@ -98,7 +93,7 @@ def freshen_diesel(orders):
     order['building_type'] = FRESHEN_HOSTS[0]
 
 
-# Owner, 26 December 2026: Fasteners and Frames come in batches, and grade 1 can be made from what the player has.
+# Owner, 26 December 2026: workshop goods come in batches, and grade 1 can be made from what the player has.
 # (existing order): (name after the dot, inputs, output)
 def line(good, qty, low=1, high=None):
     return dict(need(good, low, high), qty=qty)
@@ -111,8 +106,33 @@ BATCHES = {
     'order_frame_1_77db5ca890b5': ('Lumber and iron', [line('sawn_lumber', 6), line('iron', 2), line('fastener', 12)], 4),
     'order_frame_2_f3e775c7073d': ('From steel', [line('steel', 6), line('fastener', 12, 2)], 4),
     'order_frame_2_5131ed599f77': ('Rebuild frame', [line('frame', 6, 1, 1), line('steel', 2), line('fastener', 12, 2)], 4),
+    'order_piping_1_8099125b5a7a': ('From ceramics', [line('ceramics', 3)], 2),
+    'order_piping_2_74152a7803b1': ('From steel', [line('steel', 4)], 2),
+    'order_piping_2_6a2c9b8f2c2c': ('From copper', [line('copper', 6, 2)], 2),
+    'order_wire_2_e47445a95529': ('From copper', [line('copper', 2, 2)], 18),
+    'order_copper_plates_1_bd2e36c05265': ('Press', [line('copper', 6)], 12),
+    'order_sheet_1_04be13b6122f': ('From iron', [line('iron', 4)], 8),
+    'order_sheet_2_fbbcb13324b3': ('From steel', [line('steel', 4)], 12),
+    'order_sheet_2_cc033a3113ea': ('Re-roll grade 1', [line('sheet', 8, 1, 1), line('steel', 2)], 8),
+    'order_moving_parts_1_a667cf9006bf': ('From wood and leather', [line('wood', 4), line('leather', 4)], 2),
+    'order_moving_parts_2_0ba34ace76fe': ('From steel', [line('steel', 4), line('fastener', 12, 2)], 6),
+    'order_moving_parts_2_dabea47ab6dc': ('Rework grade 1', [line('moving_parts', 8, 1, 1), line('fastener', 12, 2)], 4),
+    'order_vessel_1_849e4bbfee66': ('From iron', [line('iron', 4)], 1),
+    'order_vessel_2_4a8e923b9cc8': ('From steel', [line('steel', 4)], 1),
+    'order_insulator_1_9289a7a310d9': ('Fit terminals and mounting hardware', [line('clay', 6), line('fastener', 6)], 6),
+    'order_insulator_2_a24f860d4a40': ('Fit terminals and mounting hardware', [line('rubber', 6), line('fastener', 6)], 6),
+    'order_magnetic_core_1_ae0c203be139': ('Lamination', [line('sheet', 4)], 2),
+    'order_electrical_components_2_a1f10ea7492e': ('Electronics', [line('wire', 4, 2), line('insulator', 4)], 8),
+    'order_drill_1_fc29bceea425': ('Workshop', [line('wood', 1), line('steel', 1), line('fastener', 2)], 2),
+    'order_tool_2_0c288d0e7686': ('Forge with Steel', [line('steel', 2, 1, 1), line('wood', 2), line('drill', 1, 1, 3)], 4),
+    'order_motor_2_77ddbd632552': (
+        'Assembly', [line('wire', 4, 2), line('magnetic_core', 2), line('moving_parts', 2), line('fastener', 4)], 2),
+    'order_roof_tiles_1_544c6d137fad': ('Forming', [line('sawn_lumber', 4)], 16),
+    'order_tyre_1_c126b25d2003': ('Steel belt tyre', [line('rubber', 4), line('sulfur', 1), line('steel', 1)], 4),
 }
-# (order it stands next to, label): (inputs, output, detail)
+DETAILS = {'order_piping_1_8099125b5a7a': '', 'order_piping_2_74152a7803b1': '', 'order_piping_2_6a2c9b8f2c2c': ''}
+JOINING = ['joining_g1', 'joining_g2', 'joining_g3', 'joining_g4']
+# (order it stands next to, label): (inputs, output, detail[, hosts])
 VARIANTS = {
     ('order_fastener_1_7e748f6760d6', 'From steel'): ([line('steel', 2)], 24, ''),
     ('order_fastener_2_a4528222fd32', 'From durable alloy'): ([line('durable_alloy', 2)], 36, ''),
@@ -124,6 +144,29 @@ VARIANTS = {
         [line('sawn_lumber', 12), line('leather', 4)], 2, 'Pegged joints lashed with leather. Needs no Fasteners.'),
     ('order_frame_2_f3e775c7073d', 'From steel and durable alloy'): (
         [line('steel', 4), line('durable_alloy', 2), line('fastener', 12, 2)], 6, ''),
+    ('order_piping_1_8099125b5a7a', 'From lead'): ([line('lead', 4)], 2, 'Never use lead for drinking water.'),
+    ('order_piping_1_8099125b5a7a', 'From iron'): ([line('iron', 6)], 3, ''),
+    ('order_piping_1_8099125b5a7a', 'From bricks'): ([line('brick', 4)], 1, ''),
+    ('order_piping_2_74152a7803b1', 'From grade 2 steel'): ([line('steel', 4, 2)], 4, ''),
+    ('order_piping_2_74152a7803b1', 'Copper sleeve on grade 1 pipe'): ([line('copper', 2, 2), line('piping', 2, 1, 1)], 2, ''),
+    ('order_wire_2_e47445a95529', 'Copper over grade 1 wire'): ([line('wire', 12, 1, 1), line('copper', 2, 2)], 12, ''),
+    ('order_wire_2_e47445a95529', 'Strand grade 1 wire'): ([line('wire', 36, 1, 1)], 18, ''),
+    ('order_sheet_1_04be13b6122f', 'From lead'): ([line('lead', 4)], 8, ''),
+    ('order_moving_parts_1_a667cf9006bf', 'From iron and wood'): ([line('iron', 2), line('wood', 2)], 4, ''),
+    ('order_moving_parts_1_a667cf9006bf', 'From iron'): ([line('iron', 4)], 8, ''),
+    # The owner named no output here; it matches four iron.
+    ('order_moving_parts_1_a667cf9006bf', 'From iron and fasteners'): ([line('iron', 2), line('fastener', 12)], 8, ''),
+    ('order_moving_parts_2_0ba34ace76fe', 'From iron'): ([line('iron', 6), line('fastener', 12, 2)], 3, ''),
+    # The owner set six pieces from "zinc or durable alloy"; the metal needed is provisional.
+    ('order_moving_parts_2_0ba34ace76fe', 'From zinc'): ([line('zinc', 4), line('fastener', 12, 2)], 6, ''),
+    ('order_moving_parts_2_0ba34ace76fe', 'From durable alloy'): ([line('durable_alloy', 2), line('fastener', 12, 2)], 6, ''),
+    # The owner chose the materials of Vessel G1; the amounts are provisional.
+    ('order_vessel_1_849e4bbfee66', 'From lead'): ([line('lead', 4)], 1, ''),
+    ('order_vessel_1_849e4bbfee66', 'From lead, iron and fasteners'): (
+        [line('lead', 2), line('iron', 2), line('fastener', 12)], 2, ''),
+    ('order_vessel_1_849e4bbfee66', 'From wood'): ([line('wood', 6)], 1, 'Staves held by hoops, like a barrel.', JOINING),
+    ('order_vessel_1_849e4bbfee66', 'From clay'): ([line('clay', 6), line('heat', 1)], 1, 'Fire a thick clay jar.', ['kiln']),
+    ('order_vessel_2_4a8e923b9cc8', 'From steel and fasteners'): ([line('steel', 2), line('fastener', 12, 2)], 1, ''),
 }
 
 
@@ -135,18 +178,49 @@ def owner_batches(orders):
         order['production']['label'] = label
         order['consumes'] = [dict(x) for x in consumes]
         order['produces'][0]['qty'] = qty
-        order['production']['detail'] = order['production'].get('detail', '').replace(' Final saving is open.', '')
-    for (key, label), (consumes, qty, detail) in VARIANTS.items():
+        order['production']['detail'] = DETAILS.get(key, order['production'].get('detail', '')).replace(' Final saving is open.', '')
+    for (key, label), (consumes, qty, detail, *hosts) in VARIANTS.items():
         near = known[key]
         good, level = near['produces'][0]['good'], near['produces'][0]['grade']
         spec = near['production']
         order = manufacture(good, near['name'].split(' G')[0], level, label, spec['group'], near['knowledge_domain'],
-                            list(near['hosts']), [dict(x) for x in consumes], detail)
-        order['production']['station'] = spec['station']
+                            list(hosts[0] if hosts else near['hosts']), [dict(x) for x in consumes], detail)
+        order['production']['station'] = 'Kiln' if hosts and hosts[0] == ['kiln'] else spec['station']
         order['produces'][0]['qty'] = qty
         orders[:] = [r for r in orders if r['id'] != order['id']]
         last = max(i for i, r in enumerate(orders) if r['product_family'] == good and r['produces'][0]['grade'] == level)
         orders.insert(last+1, order)
+
+
+# Owner, 26 December 2026: a mixer turns cement into concrete, and a shaping machine turns concrete into blocks.
+# Until the Concrete Mixer is built (docs/mixer.md) the Press that mixed it before, or a Mixer, does the first step.
+# Grade 1 amounts are the owner's; grades 2 and 3 are provisional.
+BLOCKS = {1: 'order_concrete_block_1_94ec3309ed03', 2: 'order_concrete_block_2_d138444cfce8', 3: 'order_concrete_block_3_ef1b269ca1e7'}
+SCREENED = 'order_concrete_block_1_51db432eb380'
+
+
+def concrete(orders):
+    known = {r['id']: r for r in orders}
+    orders[:] = [r for r in orders if r['product_family'] != 'concrete' and r['id'] != SCREENED]
+    mixes = [(1, 'Mix', [line('cement', 4), line('sand', 8), line('water', 2)], ''),
+             (1, 'Mix with screened spoil', [line('cement', 4), line('sand', 4), line('spoil', 8), line('water', 2)],
+              'Use only the spoil that passes the aggregate check.'),
+             (2, 'Mix', [line('cement', 4, 2), line('sand', 8, 2), line('water', 2)], ''),
+             (3, 'Mix', [line('cement', 4, 3), line('sand', 8, 2), line('water', 2)], '')]
+    made = []
+    for level, label, consumes, detail in mixes:
+        near = known[BLOCKS[level]]
+        hosts = [h for h in near['hosts'] if h.startswith('press_')]+['mixer_g1', 'mixer_g2'][level//3:] # The two chemical Mixers stand at Tech Levels 3 and 5.
+        order = manufacture('concrete', 'Concrete', level, label, near['production']['group'], near['knowledge_domain'], hosts, consumes, detail)
+        order['production']['station'] = 'Concrete mixer'
+        order['produces'][0]['qty'] = 12
+        made.append(order)
+    for level, key in BLOCKS.items():
+        block = known[key]
+        block['consumes'] = [line('concrete', 8, level)]+([line('rebar', 4, level-1)] if level > 1 else [])+[line('heat', 1)]
+        block['produces'][0]['qty'] = 8
+    at = orders.index(known[BLOCKS[1]])
+    orders[at:at] = made
 
 
 def arc_furnaces(orders):
@@ -290,6 +364,10 @@ def manufacturing_order(order):
             and order['product_family']!='diamond' and not spec.get('line'))
 
 
+# Water to cool one cast of steel in the refinery, by grade.
+STEEL_WATER = {1: 5, 2: 1, 3: 1}
+
+
 def metal_refining(orders):
     """Route each melt to one bay and combine each mould/cooler pair on the core."""
     core = 'metal_refinery_g1'
@@ -343,7 +421,8 @@ def metal_refining(orders):
         name = cooler['name'].removeprefix('Cool ').split(' · ')[0]
         orders.append(dict(cooler, id=f"order_refinery_cast_{metal['good']}_{metal['grade']}",
                            name=name+' · Cast and cool', building_type=core, hosts=[core],
-                           consumes=mould['consumes'] + cooler['consumes'][1:],
+                           consumes=mould['consumes'] + cooler['consumes'][1:] + (
+                               [line('water', STEEL_WATER[metal['grade']])] if metal['good'] == 'steel' else []),
                            duration=mould['duration'] + cooler['duration'],
                            production=dict(group='Metals', station='Metal Refinery', label='Cast and cool',
                                            casting=[mould['id'], cooler['id']])))
@@ -372,6 +451,10 @@ def revise(export):
         export['recipes'].insert(family[-1]+1, recipe)
     for station in export['rules']['healthcare']['stations']:
         station['daily'] = CLINIC_DAILY[station['grade']]
+    export['grades'] = [g for g in export['grades'] if g['good_id'] != 'concrete']
+    at = next(i for i, g in enumerate(export['grades']) if g['good_id'] == 'concrete_block')
+    export['grades'][at:at] = [dict(good_id='concrete', level=i+1, name=n, value_mult=v, icon_modifier='')
+                               for i, (n, v) in enumerate([('Lime concrete', 1), ('Slag concrete', 1.5), ('Portland concrete', 2.3)])]
     for grade in export['grades']:
         grade['name'] = GRADES.get((grade['good_id'], grade['level']), grade['name'])
     # A self-contained facility can run the same processes internally.
@@ -417,6 +500,7 @@ def revise(export):
     assert not approved, f'Missing petrochemical recipes {approved}'
     freshen_diesel(orders)
     owner_batches(orders)
+    concrete(orders)
     arc_furnaces(orders)
     # Both core grades run the same orders.
     metal_refining(orders)

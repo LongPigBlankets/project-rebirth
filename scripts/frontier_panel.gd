@@ -65,7 +65,7 @@ static func show_panel(ui,kind: String,id: int) -> void:
 		if id == 0: ui._hint(ui.inspector,"Recovery registers one salvaged Car at the Workshop. Dismantle it for an Engine and have Ada inspect it. Haul the diesel cans from the entrance.")
 	else:
 		dig_controls(ui)
-		ui._hint(ui.inspector,"100 plots, each 1×1m. Build a Digsite within 5m of the edge. Each worker digs 1m per eight effective work-hours, and up to eight work side by side. Hematite starts at 2m. Select Mine Hematite at the Digsite to dig 6 Iron Ore an hour with each worker, 48 with eight. A Tool, which mining needs, adds 5%; Mining Equipment set up at the Digsite adds 10% per grade.")
+		ui._hint(ui.inspector,"100 plots, each 1×1m. Build a Digsite within 5m of the edge. Each worker digs 1m per eight effective work-hours, and up to eight work side by side. Iron Ore starts at 2m. Select Mine Iron Ore at the Digsite to dig 6 Iron Ore an hour with each worker, 48 with eight. A Tool, which mining needs, adds 5%; Mining Equipment set up at the Digsite adds 10% per grade.")
 	refresh(ui,kind,id)
 
 static func fuel_text(carts,cart:Dictionary) -> String:
@@ -115,9 +115,9 @@ static func refresh(ui,kind: String,id: int) -> void:
 		for depth in ui.state.frontier.depths:
 			volume+=depth
 			if depth>=2: exposed+=1
-		ui.live_details.text="10×10m patch\nExcavated %dm³\nHematite exposed in %d / 100 plots"%[volume,exposed]
+		ui.live_details.text="10×10m patch\nExcavated %dm³\nIron Ore exposed in %d / 100 plots"%[volume,exposed]
 		ui.live_details.text+="\nSelected plots: %d / 100 (none = whole patch)"%ui.state.frontier.focused_plots.size()
-		ui.live_details.text+="\nEach 1m ore block: 10 hematite\n1 hematite per work cycle"
+		ui.live_details.text+="\nEach 1m ore block: %d Iron Ore\n6 Iron Ore an hour for each worker"%ui.state.Frontier.HEMATITE_PER_BLOCK
 		update_dig_grid(ui)
 
 static func dig_controls(ui) -> void:
@@ -149,7 +149,7 @@ static func dig_controls(ui) -> void:
 	ui._button(ui.inspector,"Clear focus · dig whole patch",func() -> void:
 		ui._command("focus_dig",{"plot":-1})
 		refresh(ui,"excavation",0))
-	ui._hint(ui.inspector,"North ↑ · numbers show depth in metres. Click to toggle squares; gold marks your selection. Both Dig and Mine Hematite use selected plots, shallowest first. No selection = whole patch. Hover an exposed plot for hematite remaining in its current block.")
+	ui._hint(ui.inspector,"North ↑ · numbers show depth in metres. Click to toggle squares; gold marks your selection. Both Dig and Mine Iron Ore use selected plots, shallowest first. No selection = whole patch. Hover an exposed plot for the Iron Ore left in its current block.")
 	update_dig_grid(ui)
 
 static func update_dig_grid(ui) -> void:
@@ -162,7 +162,7 @@ static func update_dig_grid(ui) -> void:
 		button.tooltip_text="1m plot · current depth %dm"%ui.state.frontier.depths[i]
 		if ui.state.frontier.depths[i]>=2:
 			button.tooltip_text+="\nIron Ore remaining: %d / %d in this 1m block."%[ui.state.frontier.ore_remaining(i),ui.state.Frontier.HEMATITE_PER_BLOCK]
-		else: button.tooltip_text+="\nDig to 2m to expose hematite."
+		else: button.tooltip_text+="\nDig to 2m to expose Iron Ore."
 
 static func furnace_controls(ui,b) -> void:
 	if b.kind=="digsite":
@@ -177,4 +177,4 @@ static func furnace_controls(ui,b) -> void:
 			ui.distance=minf(ui.distance,40)
 			ui._update_camera())
 	if b.kind=="furnace":
-		ui._hint(ui.inspector,"Preheat and Cast Hematite require Metallurgy. Cast molten material in the same furnace that preheated it. Workers learn Metallurgy after 20 cumulative days of furnace work.")
+		ui._hint(ui.inspector,"Preheat Iron Ore and Cast Iron require Metallurgy. Cast molten material in the same furnace that preheated it. Workers learn Metallurgy after 20 cumulative days of furnace work.")

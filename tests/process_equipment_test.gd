@@ -128,7 +128,8 @@ func check_order(kind:String,id:String,turn:int,mixed:=false) -> void:
 		expect(Orders.line_owner(w,partner)==b,"Linked owner "+id)
 		if turn%2==0:w._production_tick(partner)
 	b.progress=0
-	var speed:=2 if large and not mixed else 1
+	var speed:=2. if large and not mixed else 1.
+	if id in Definitions.BUILDING_TYPES[kind].get("half_speed",[]): speed/=2. # A product one grade above the machine.
 	var stock:=w.stock.duplicate()
 	w._production_tick(b)
 	var step:=Definitions.TICK*preload("res://scripts/skill_progression.gd").crew_speed([s],r.knowledge_domain)

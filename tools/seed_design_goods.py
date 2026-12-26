@@ -104,6 +104,7 @@ GOODS = [
     # 10 Minerals, glass, construction
     ('sand', 'Sand', 'bulk', 'construction', G('Pit / river sand', 'Washed or manufactured sand', 'Silica sand, low iron', 'High-purity quartz')),
     ('cement', 'Cement', 'bulk', 'construction', G('Lime mortar', 'Pozzolanic', 'Portland', 'Blended low-carbon')),
+    ('concrete', 'Concrete', 'bulk', 'construction', G('Lime concrete', 'Slag concrete', 'Portland concrete')),
     ('rebar', 'Rebar', 'solid', 'construction', G('Mild steel', 'Galvanised or epoxy-coated', 'Stainless or glass-fibre bar')),
     ('concrete_block', 'Concrete Blocks', 'solid', 'construction', G('CMU', 'Precast panel', 'Prestressed')),
     ('roof_tiles', 'Roof Tiles', 'solid', 'construction', G('Thatch or timber shingle', 'Clay tile or slate', 'Concrete tile', 'Metal sheet or membrane')),

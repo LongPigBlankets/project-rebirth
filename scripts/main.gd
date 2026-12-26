@@ -2295,7 +2295,7 @@ func _refresh_inspector() -> void:
 			if b.stats.has("pipe_metres"): live_details.text+="\nPipe run · %d m · %s"%[b.stats.pipe_metres,state.Industry.Thermal.describe(b.stats.pipe_range)]
 			var thermal:=state.Industry.Thermal.summary(b)
 			if not thermal.is_empty(): live_details.text+="\n"+thermal
-		if Definitions.general_store(b.kind): live_details.text+="\nWater delivered here: %d\nUsable for drinking and refilling small containers\nSettlement stock: Hematite %d\nCars %d · Engines %d · Diesel %d L" % [state.Water.stored(b),state.stock.hematite,state.stock.car,state.Inventory.quantity(state.stock,"engine"),state.stock.get("diesel@2",0)]
+		if Definitions.general_store(b.kind): live_details.text+="\nWater delivered here: %d\nUsable for drinking and refilling small containers\nSettlement stock: Iron Ore %d\nCars %d · Engines %d · Diesel %d L" % [state.Water.stored(b),state.stock.hematite,state.stock.car,state.Inventory.quantity(state.stock,"engine"),state.stock.get("diesel@2",0)]
 		if b.kind=="pump": live_details.text+="\nA connected garden or industrial farm fills first. Haul surplus water to storage."
 		if b.kind in Definitions.IRRIGATED_SITES and b.kind!="garden_g1":
 			live_details.text+="\nWater inlet · %.0f / %.0f L   Storage · %.0f L"%[DataSchema.number(b.inventory_buffers.get("water")),Definitions.BUILDING_TYPES[b.kind].ports[0].storage_capacity,state.stock.water]

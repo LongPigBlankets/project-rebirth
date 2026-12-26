@@ -1250,7 +1250,7 @@
         "min_grade": 1,
         "optional": false,
         "optional_penalty": 0.5,
-        "qty": 5
+        "qty": 12
       },
       {
         "good": "heat",
@@ -1258,7 +1258,7 @@
         "min_grade": 2
       }
     ],
-    "duration": 28800,
+    "duration": 3600,
     "id": "melt_hematite",
     "knowledge_domain": "metallurgy",
     "labour": [
@@ -1272,17 +1272,17 @@
     "labour_profile": {
       "general": 1
     },
-    "name": "Smelt Hematite into Cast Iron",
+    "name": "Smelt Iron Ore into Cast Iron",
     "produces": [
       {
         "good": "iron",
         "grade": 1,
-        "qty": 1
+        "qty": 6
       },
       {
-        "good": "waste_metal",
+        "good": "slag",
         "grade": 1,
-        "qty": 2
+        "qty": 6
       },
       {
         "good": "wood_ash",

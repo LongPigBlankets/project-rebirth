@@ -107,9 +107,10 @@ func _init() -> void:
 	s=worker(w,a,1)
 	w.stock.hematite=20
 	w.set_recipe(a,"melt_hematite")
-	a.progress=28800-60
+	a.progress=3600-60
 	w._production_tick(a)
-	expect(w.stock.hematite==15 and w.stock.iron==1 and w.stock.waste_metal==2,"Hematite melt uses 5:1 plus two waste")
+	expect(w.stock.hematite==8 and w.stock.iron==6 and w.stock.slag==6,"Twelve ore melt to six iron and six slag")
+	w.stock.hematite=15
 	w.set_recipe(a,"preheat_hematite")
 	a.progress=3600-60
 	w._production_tick(a)
@@ -123,7 +124,7 @@ func _init() -> void:
 	w.set_recipe(a,"cast_hematite")
 	a.progress=28800-60
 	w._production_tick(a)
-	expect(w.stock.iron==2 and is_equal_approx(a.inventory_buffers.molten_hematite,9),"Cast consumes three local molten to make one iron")
+	expect(w.stock.iron==7 and is_equal_approx(a.inventory_buffers.molten_hematite,9),"Cast consumes three local molten to make one iron")
 	s.skills.erase("metallurgy")
 	w.stock.hematite=20
 	s.furnace_seconds=160*3600-60
