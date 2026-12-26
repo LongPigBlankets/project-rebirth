@@ -36,6 +36,16 @@ Owner, 26 December: "Any machines that process objects that are not next to the 
 - **G4**: two closed tunnels pass through the back wall, one in and one out. Pieces too large for a tunnel are lifted by the gripper on the bridge's end, which hangs over the conveyor.
 - **G5**: the cell stands on the conveyor. The plate laser and the machining centre send their work through covered conveyors.
 
+## More enclosed at higher grades: drafts, not in the game
+
+![Today and draft, grades 2 to 4](plans/machine-tools-enclosed-drafts.jpg)
+
+Owner, 26 December, after Assembly: more encased at higher grades here too, "keeping the current shapes and just enclosing part of it for G2, more on G3 and the most on G4 but not quite enclosing as much as on assembly", with "only the section behind the bar/central mechanism". Grade 1 stays as it is.
+
+- **G2**: the drill's corner only. A riveted guard over its belt, a glazed booth round the flat gear, a cabinet round the column's foot, and lids on the channel for shavings.
+- **G3**: a grey hall behind the portal, 5 x 4.5 m and 4.85 m high; the table runs into it through rubber strips. A blue shell covers the gearbox and half of the motor. The filter and the finished blocks stay outside.
+- **G4**: a hall over the whole depth of the plot, 5 x 8 m and 5.5 m high, lower than the bridge. Spare heads, gears and coolant drums stand behind glass; the filter and switchgear are inside. A robot in the hall's mouth changes the arm's heads, because the bridge no longer reaches them. For this the bridge and the round table stand 95 cm further west and the flat bed is 80 cm shorter.
+
 ## Materials, finish and engineering
 
 - G1 and G2 are salvage: a tractor, rusted steel, old machine paint, bare timber. G3 is blue and grey painted steel. G4 and G5 are pale composite over dark steel, with orange on moving and gripping parts. No brick from grade 3 up.
