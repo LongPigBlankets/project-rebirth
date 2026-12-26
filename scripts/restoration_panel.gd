@@ -73,6 +73,9 @@ func build(owner_ui,site:String,id:int=-1) -> void:
 	ui.live_details=summary
 	if spec.hours==0:
 		ui._hint(self,"Bring the parts and 1 set of construction equipment here, then press Repair. The repair needs %s and is finished as soon as they arrive. The equipment stays in the yard."%Restoration.requirement(spec))
+	elif spec.has("near"):
+		ui._hint(self,"The repair needs %s, with 1 welding kit and 1 set of construction equipment on site. Search the equipment shed for both. The equipment returns to the yard afterwards. The crew camps here until the repair is done, with meals from Storage."%Restoration.requirement(spec))
+		ui._hint(self,"This chamber comes with a small lance and a small flue: enough for 3 Molten Steel an hour. Ventilation with an Exhaust raises that to 6, and an Injection Lance with a Carbon Source lets it reach 12, given the iron of two furnaces.")
 	else:
 		ui._hint(self,"Each repair needs %s, with 2 welding kits and 1 set of construction equipment on site. Mine shafts and quarries also need mining equipment. Equipment returns to the yard afterwards. Crews and later operators take meals from Storage and camp on site overnight."%Restoration.requirement(spec))
 	if building>=0:
@@ -83,7 +86,7 @@ func build(owner_ui,site:String,id:int=-1) -> void:
 		box.add_child(progress)
 		repair=ui._button(box,"Repair",func(): order("restore_module",{"building":building}))
 		repair.name="Repair"
-		crew=ui._button(box,"Send nearest "+Restoration.trade(spec)[1],func(): order("restore_crew",{"building":building}))
+		crew=ui._button(box,"Send nearest "+Restoration.hands(spec),func(): order("restore_crew",{"building":building}))
 		crew.name="Crew"
 	if spec.has("shed"):
 		search_box=section("Shed","EQUIPMENT SHED")

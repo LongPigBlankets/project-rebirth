@@ -411,7 +411,7 @@ static func from_dict(source: Variant) -> BuildingData:
 	# Preserve the old type ID and custom names in existing saves.
 	if b.kind=="latrine" and b.display_name=="Latrine": b.display_name=Definitions.BUILDINGS[b.kind].name
 	if b.kind == "armoury" and b.display_name == "Armoury": b.display_name = Definitions.BUILDINGS[b.kind].name
-	if b.kind=="exhaust_tower" and b.display_name=="Exhaust Tower": b.display_name="Rudimentary Exhaust"
+	if b.kind=="exhaust_tower" and b.display_name in ["Exhaust Tower","Rudimentary Exhaust"]: b.display_name="Exhaust Chimney"
 	if b.kind=="piston_chamber" and b.display_name=="Piston Chamber": b.display_name="Shaft: Straight"
 	b.tile = DataSchema.vector2i_value(d.get("position", d.get("tile")))
 	b.quarter_turns = posmod(record.rotation, 4)

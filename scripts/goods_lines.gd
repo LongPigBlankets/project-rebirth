@@ -5,6 +5,7 @@ extends RefCounted
 ## Goods belong to the settlement's one stock, so what reaches a store or a module is in stock. A belt from a store to a
 ## module shows the goods the module draws; it would draw them without the belt too.
 const Channel=preload("res://scripts/molten_channel.gd")
+const Splitter=preload("res://scripts/conveyor_splitter.gd")
 const Loose=preload("res://scripts/loose_store.gd")
 const Pallets=preload("res://scripts/pallet_store.gd")
 const Mixed=preload("res://scripts/mixed_store.gd")
@@ -105,7 +106,7 @@ static func survey(buildings:Array,ports:Array,links:Dictionary) -> Dictionary:
 	return result
 
 static func works(world,line:Dictionary) -> bool:
-	return world.usable_building(world.get_building(line.to)) and (line.via+line.get("through",[])).all(func(id): return world.usable_building(world.get_building(id)))
+	return world.usable_building(world.get_building(line.to)) and (line.via+line.get("through",[])).all(func(id): return world.usable_building(world.get_building(id))) and Splitter.passes(world,line)
 ## The belts that can take this good away from an outlet now.
 static func leaving(world,network,b,port:String,good:String) -> Array:
 	if network.dirty: network.rebuild(world)
@@ -131,7 +132,7 @@ static func tick(world,network) -> void:
 		if line.via.is_empty(): _earn(credit,[line.from,line.out],rate(world.get_building(line.from).kind))
 	var turns:=lines.duplicate() # Of the lines that share a belt, the one that has waited longest goes first.
 	turns.sort_custom(func(a,z): return a.get("at",-1.)<z.get("at",-1.))
-	for line in turns:
+	for line in Splitter.order(world,turns):
 		if not works(world,line): continue
 		var from=world.get_building(line.from); var to=world.get_building(line.to)
 		if from==null: continue
@@ -151,7 +152,7 @@ static func tick(world,network) -> void:
 			for key in keys: credit[key]-=moved
 			Inventory.take(from.inventory_buffers,{token:moved}); Inventory.add(world.stock,good,moved,Inventory.grade(token))
 			if Loose.is_store(to.kind) and not to.stats.has("loose_good"): Loose.set_good(to,good)
-			line.at=world.elapsed; _show(world,network,line,good)
+			line.at=world.elapsed; Splitter.sent(world,line,moved); _show(world,network,line,good)
 	_set_down(world,network)
 	_report(world,network)
 static func _earn(credit:Dictionary,key,hourly:float) -> void:
@@ -173,6 +174,7 @@ static func _report(world,network) -> void:
 	for id in network.goods.pieces:
 		var b=world.get_building(id)
 		if b==null or b.under_construction: continue
+		if Splitter.is_splitter(b.kind): Splitter.report(world,network,b)
 		var piece:Dictionary=network.goods.pieces[id]; var last:Dictionary=network.moved.get(id,{})
 		var on:bool=not last.is_empty() and world.elapsed-last.at<SHOWN and world.elapsed>=last.at and world.usable_building(b)
 		if on: b.stats.line={"good":last.good,"way":last.way}
@@ -192,6 +194,7 @@ static func _report(world,network) -> void:
 		else: b.status="Connected · empty"
 ## The way in carbon_trough.gd's terms: along the belt, and along a merge's branch.
 static func _trough_way(kind:String,way:Array) -> Array:
+	if Splitter.is_splitter(kind): return way
 	if Channel.is_trough(kind) and kind.ends_with("_merge"):
 		return [1 if way[1]==0 or way[0]==1 else -1,1 if way[1]==2 else -1 if way[0]==2 else 0]
 	return [1 if (way[1]==0)==(not kind.ends_with("_corner")) else -1,0]

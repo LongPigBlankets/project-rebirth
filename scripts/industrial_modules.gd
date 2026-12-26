@@ -348,7 +348,7 @@ func reached(world,b,id: String,kind: String="") -> Array:
 		return world.usable_building(other) and other.mode=="production" and (kind.is_empty() or other.kind==kind))
 # A channel carries metal only while every piece on the way stands.
 static func open(world,end: Dictionary) -> bool:
-	return end.via.all(func(id): return world.usable_building(world.get_building(id)))
+	return end.via.all(func(id): return world.usable_building(world.get_building(id))) and Lines.Splitter.lets_through(world,end.via,world.industry.channels.pieces)
 func connections(b) -> Dictionary:
 	var result: Dictionary=links.get(b.id,{}).duplicate()
 	for port in channels.ends.get(b.id,{}):

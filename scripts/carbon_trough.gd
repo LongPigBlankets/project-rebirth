@@ -11,13 +11,14 @@ const LEGS:=.5
 const SPEED:=.16
 const FALL:=.8
 ## The unturned ways out of each shape, in the order of Channel.openings.
-const OUT:={"":[Vector3.BACK,Vector3.FORWARD],"corner":[Vector3.FORWARD,Vector3.RIGHT],"merge":[Vector3.BACK,Vector3.FORWARD,Vector3.RIGHT]}
+const OUT:={"":[Vector3.BACK,Vector3.FORWARD],"corner":[Vector3.FORWARD,Vector3.RIGHT],"merge":[Vector3.BACK,Vector3.FORWARD,Vector3.RIGHT],
+	"splitter":[Vector3.BACK,Vector3.FORWARD,Vector3.RIGHT,Vector3.LEFT]}
 const PIECE:={"inlet":"lip","source":"spout","":"end"}
 static var beds:={}
 static var raised:={}
 
 static func shape(kind:String) -> String:
-	return "corner" if kind.ends_with("_corner") else "merge" if kind.ends_with("_merge") else ""
+	return "corner" if kind.ends_with("_corner") else "merge" if kind.ends_with("_merge") else "splitter" if kind.ends_with("_splitter") else ""
 static func reach(kind:String) -> float: return 2. if Channel.Runs.straight(kind) else 1.
 ## Carbon on the move: metres a second along the belt, and along a side branch.
 static func powder(main:float,side:float=0.,good:="carbon") -> ShaderMaterial:
@@ -32,6 +33,7 @@ static func powder(main:float,side:float=0.,good:="carbon") -> ShaderMaterial:
 
 ## `b.stats.trough` says what each way out meets: "belt", "source", "inlet" or nothing.
 static func sync(visual:Node3D,b) -> void:
+	if shape(b.kind)=="splitter": return # Its table is a trough already, and goods_belt_view.gd turns it.
 	var ends:Array=b.stats.get("trough",[])
 	if str(visual.get_meta("trough",[]))!=str(ends):
 		visual.set_meta("trough",ends.duplicate()); visual.remove_meta("carbon"); _build(visual,b.kind,ends)
