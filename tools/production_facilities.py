@@ -169,11 +169,11 @@ def main():
         w.writerow(['Building','ID','Role','Added orders','Temporary orders','Base materials','Graded requirements (included where overlapping)','Construction kit on loan','Model'])
         for k,b in sorted(buildings.items(),key=lambda entry:entry[1]['name']):
             role='Line support' if helpers[k] and not counts[k] else 'Production' if counts[k] or farm_counts[k] else ('Host-mounted' if not b.get('placeable',True) else 'Prototype' if b.get('prototype') else 'Existing gameplay')
-            lines=p['rules']['module_bills'][k]
+            lines=p['rules']['module_bills'].get(k,[])
             base=' + '.join(f"{qty} × {goods[good]}" for good,qty in b['construction_cost'].items())
             w.writerow([b['name'],k,role,counts[k]+farm_counts[k],temp[k],base,terms([t for t in lines if not t.get('assignment')]),terms([t for t in lines if t.get('assignment')]),b.get('asset','')])
     text=['# Production facilities and module coverage','',
-          'Use the recipe search in a building inspector to find a good, ingredient, site or station. The [order index](production-orders.csv) lists the current hosts, inputs, products and reusable equipment for each added order.','',
+          'Use the recipe search in a building inspector to find a good, ingredient, site or station. The [order index](production-orders.csv) lists the current hosts, inputs, products and reusable equipment for each added order. Goods of G2 and above can also be made one building grade lower, at half speed. Those buildings are not listed.','',
           f"{len(rows)} orders run across {len(counts)} building types. {sum(bool(r['production'].get('temporary_host')) for r in rows)} use temporary hosts. The [site list](production-sites.csv) includes the graded construction bills. See the [dependency review](production-dependencies.md) for circular paths and potential salvage.",'',
           '## Where to run orders now','',
           '| Select at | Added orders |','|---|---:|']

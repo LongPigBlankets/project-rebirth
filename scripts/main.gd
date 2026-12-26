@@ -1708,7 +1708,7 @@ func _show_building(b) -> void:
 			message("No available worker slot or reachable idle settler."))
 	_refresh_live_details()
 
-func _fill_recipe_picker(picker:OptionButton, allowed:Array, selected:String, query:String, host:String) -> void:
+func _fill_recipe_picker(picker:OptionButton, allowed:Array, selected:String, query:String, host:String, half_speed:Array=[]) -> void:
 	picker.clear()
 	var terms:=query.to_lower().split(" ",false)
 	var current:=-1
@@ -1726,13 +1726,15 @@ func _fill_recipe_picker(picker:OptionButton, allowed:Array, selected:String, qu
 			for term in terms:
 				if not text.contains(term): matches=false; break
 			if not matches: continue
-		picker.add_item(r.name)
+		var slow:bool=id in half_speed
+		picker.add_item("Half speed · "+str(r.name) if slow else r.name)
 		var idx:=picker.item_count-1
 		picker.set_item_disabled(idx,not state.recipe_unlocked(id))
 		picker.set_item_metadata(idx,id)
 		var tip:=str(r.name," · ",meta.get("station",Definitions.BUILDINGS[r.building_type].name))
 		if meta.has("line"):
 			tip+="\n"+preload("res://scripts/process_lines.gd").guide(host,meta.line)
+		if slow: tip+="\nHalf speed here. Full speed one building grade up."
 		var warning:String=preload("res://scripts/data/catalog.gd").document("production_warnings").get(id,"")
 		if not warning.is_empty(): tip+="\n"+warning
 		picker.get_popup().set_item_tooltip(idx,tip)
@@ -1752,6 +1754,7 @@ func _recipe_controls(b) -> void:
 		_hint(inspector,"Join the gas inlet to a Heating Container or Gas Reactor. Select the order at the start of the line.")
 		return
 	var allowed: Array=Definitions.BUILDING_TYPES[b.kind].allowed_recipes
+	var half_speed: Array=Definitions.BUILDING_TYPES[b.kind].half_speed
 	if allowed.is_empty(): return
 	_label(inspector,"RECIPE",13,GOLD)
 	var current:=Definitions.cached_recipe(b.kind,b.current_recipe)
@@ -1764,9 +1767,9 @@ func _recipe_controls(b) -> void:
 			search.name="RecipeSearch"
 			search.placeholder_text="Search goods, ingredients or facilities"
 			search.clear_button_enabled=true
-			search.text_changed.connect(func(query:String): _fill_recipe_picker(picker,allowed,current.id,query,b.kind))
+			search.text_changed.connect(func(query:String): _fill_recipe_picker(picker,allowed,current.id,query,b.kind,half_speed))
 			inspector.add_child(search)
-		_fill_recipe_picker(picker,allowed,current.id,"",b.kind)
+		_fill_recipe_picker(picker,allowed,current.id,"",b.kind,half_speed)
 		picker.item_selected.connect(func(index: int):
 			var result:=_command("recipe",{"building":b.id,"recipe":picker.get_item_metadata(index)})
 			message("Recipe changed; work progress restarted." if result.ok else "Recipe unavailable or a batch is already in progress.")
@@ -1775,6 +1778,14 @@ func _recipe_controls(b) -> void:
 		inspector.add_child(picker)
 	var warning:String=preload("res://scripts/data/catalog.gd").document("production_warnings").get(current.id,"")
 	if not warning.is_empty(): _hint(inspector,warning)
+	if current.id in half_speed:
+		_paragraph(inspector,"Half speed · each batch takes twice as long here. A building one grade higher works at full speed.",GOLD)
+	if not current.produces.is_empty():
+		var made:Dictionary=current.produces[0]
+		var kind:String=state.Carts.BUILT.get(state.Inventory.key(made.good,int(made.grade)),"")
+		if not kind.is_empty():
+			var electric:bool=state.Carts.electric({"vehicle_kind":kind,"grade":int(made.grade)})
+			_hint(inspector,"Leaves as a vehicle beside the building"+("." if kind=="wheelbarrow" else ", charged and ready to drive." if electric else ", with a full tank."))
 	var spec:Dictionary=current.production
 	if not spec.is_empty():
 		var station:String=spec.station

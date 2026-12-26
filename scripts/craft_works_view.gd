@@ -220,7 +220,8 @@ static func sync(parent:Node3D,b,delta:float) -> void:
 			"Circularsaw":
 				if product=="sawn_lumber": part.rotation.x=phase*5
 			"Chipperdrive","Feeddrum":
-				if product in ["woodchips","sawn_lumber"]: part.rotation.x=-phase*3
+				# The G1 mill has no paper reel. Its chipper shows the pulping.
+				if product in ["woodchips","sawn_lumber"] or (key=="Chipperdrive" and product in ["paper","cardboard"]): part.rotation.x=-phase*3
 			"Finishedreel":
 				if product in ["paper","cardboard"]: part.rotation.x=phase
 			"Vatpaddle": part.rotation.y=phase

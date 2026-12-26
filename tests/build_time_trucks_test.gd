@@ -36,9 +36,10 @@ func check_cargo_rules() -> void:
 		worker.carried_good="wire"
 		expect(w.Carts.delivery_target(w,worker).get("cart")==truck.id,"Accept matching automatic deliveries")
 		worker.carried_good="diesel"; worker.carried_grade=2
+		truck.fuel_metres=w.Carts.tank_metres(truck)-w.Carts.unit_metres(truck)
 		expect(w.Carts.assign_delivery(w,truck,worker),"Refuel a loaded "+kind)
 		w.Carts.tick(w)
-		expect(truck.fuel_metres==1000 and worker.carried_amount==1 and w.Carts.count(truck)==9,"Only the tank receives fuel")
+		expect(is_equal_approx(truck.fuel_metres,w.Carts.tank_metres(truck)) and worker.carried_amount==1 and w.Carts.count(truck)==9,"Only the tank receives fuel")
 		truck.cargo={"wire":1,"wood":1}
 		expect(w.Carts.load_cargo(truck,"wood",2)==0 and w.Carts.count(truck)==2,"Preserve legacy mixed loads for unloading")
 		truck.cargo={"wire":0}
@@ -137,10 +138,10 @@ func _init() -> void:
 	var fueler: SettlerData=w.settlers[-2]; fueler.carried_good="diesel"; fueler.carried_grade=2; fueler.carried_amount=1
 	expect(w.Carts.assign_delivery(w,truck,fueler),"Fuel delivery order accepted")
 	fueler.position=w.Carts.position(truck)+Vector3(0,0,1.1); fueler.path.clear(); w.Carts.tick(w)
-	expect(truck.fuel_metres==1000 and fueler.carried_amount==0,"One delivered fuel gives exactly one kilometre")
+	expect(truck.fuel_metres==3000 and fueler.carried_amount==0,"One delivered fuel gives a pickup three kilometres")
 	fueler.position+=Vector3(5,0,0); w.advance(60)
-	expect(s.position.distance_to(start)>1 and truck.fuel_metres<1000,"Fuelled pickup actually drives")
-	expect(is_equal_approx(truck.distance_driven,1000-truck.fuel_metres),"Fuel consumed by metres driven")
+	expect(s.position.distance_to(start)>1 and truck.fuel_metres<3000,"Fuelled pickup actually drives")
+	expect(is_equal_approx(truck.distance_driven,3000-truck.fuel_metres),"Fuel consumed by metres driven")
 	truck.cargo={"wood":60}; w.Carts.tick(w); expect(truck.mode=="unload","Full pickup automatically seeks storage")
 	w.Carts.release(w,truck); expect(s.cart_id<0 and truck.driver<0,"Release settler unlinks pickup driver")
 	w.save_to("/private/tmp/rebirth-pickup-save.json"); loaded=WorldState.load_from("/private/tmp/rebirth-pickup-save.json")

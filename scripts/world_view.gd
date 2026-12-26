@@ -646,7 +646,7 @@ func update_people(playback_delta:float=0.0,speed:float=1.0) -> void:
 		var in_cab := false
 		if s.driving:
 			var vehicle: Dictionary = state.Carts.get_cart(state, s.cart_id)
-			in_cab = vehicle.get("vehicle_kind") in ["pickup", "lorry"]
+			in_cab = vehicle.get("vehicle_kind") in ["pickup", "lorry", "car"]
 		node.visible=s.inside_building<0 and not s.combat.in_latrine and not in_cab
 		for child in node.get_children():
 			if child is StaticBody3D: child.collision_layer=1 if node.visible else 0

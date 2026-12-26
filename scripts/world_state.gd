@@ -1638,6 +1638,7 @@ func _production_tick(b: BuildingData) -> void:
 		if support.building_tick(self,b): return
 		if Industry.is_module(b): return
 		if b.kind=="digsite": frontier.dig_tick(self,b); return
+	elif b.kind in Definitions.MEDICAL_STATIONS and usable_building(b): support.care(self,b)
 	var recipe := Definitions.cached_recipe(b.kind,b.current_recipe)
 	b.status="Idle"
 	if not usable_building(b): b.status="Unavailable"; return
@@ -1750,10 +1751,12 @@ func _deliver_product(b:BuildingData,entry:Dictionary,amount:float,committed:flo
 			if pile.cell==bays[0]: bay=bays[1]
 		drop_goods(entry.good,roundi(amount),bay,false,entry.grade)
 		return
+	var token:=Inventory.key(entry.good,entry.grade)
+	if Carts.BUILT.has(token):
+		Carts.build(self,b,token,amount)
+		return
 	match entry.good:
 		"steam","hot_water","molten_hematite": Inventory.add(b.inventory_buffers,entry.good,amount,entry.grade)
-		"motorised_cart": Carts.create(self,b.entrance_tile())
-		"wheelbarrow": Carts.create(self,b.entrance_tile(),"wheelbarrow")
 		"water":
 			if b.kind=="pump":
 				var overflow:=industry.irrigate(self,b,amount)
@@ -2004,7 +2007,7 @@ static func load_from(path: String) -> WorldState:
 			s.activity="Eating"
 			s.clear_path()
 			continue
-		if s.need_task=="latrine" and s.combat.in_latrine:
+		if s.need_task in ["latrine","medical"] and s.combat.in_latrine:
 			# Existing saves kept the visitor at the door. Restore the interior slot.
 			s.inside_building=int(s.combat.service_building)
 			s.eating=true

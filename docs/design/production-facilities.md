@@ -1,8 +1,8 @@
 # Production facilities and module coverage
 
-Use the recipe search in a building inspector to find a good, ingredient, site or station. The [order index](production-orders.csv) lists the current hosts, inputs, products and reusable equipment for each added order.
+Use the recipe search in a building inspector to find a good, ingredient, site or station. The [order index](production-orders.csv) lists the current hosts, inputs, products and reusable equipment for each added order. Goods of G2 and above can also be made one building grade lower, at half speed. Those buildings are not listed.
 
-1048 orders run across 171 building types. 95 use temporary hosts. The [site list](production-sites.csv) includes the graded construction bills. See the [dependency review](production-dependencies.md) for circular paths and potential salvage.
+1049 orders run across 171 building types. 95 use temporary hosts. The [site list](production-sites.csv) includes the graded construction bills. See the [dependency review](production-dependencies.md) for circular paths and potential salvage.
 
 ## Where to run orders now
 
@@ -37,6 +37,7 @@ Use the recipe search in a building inspector to find a good, ingredient, site o
 | Electrolyser G1 · Early cell bank, Electrolyser G2 · Industrial paired cell bank, Electrolyser G3 · Automated process-cell line | 7 |
 | Rudimentary kiln | 7 |
 | Process Column G1, Process Column G2, Process Column G3, Condenser, Condenser G2 · Electric condenser, Condenser G3 · Cryogenic condenser | 7 |
+| Armoury G2, Armoury G3, Armoury G4 | 7 |
 | Press G1 · Hand hammer and helve, Press G2 · Board drop hammer, Press G3 · Hydraulic forging press, Press G4 · Hot isostatic press | 7 |
 | Machine Tool G2 · Milling machine, Machine tools G3 · Precision grinder, Machine Tool G4 · CNC and EDM cell, Workshop, Modern Workshop, Advanced Workshop | 7 |
 | Textile and Garment Works G3 | 7 |
@@ -45,7 +46,6 @@ Use the recipe search in a building inspector to find a good, ingredient, site o
 | Liquid Reactor G1 · Four-stage hydroprocessing with recycle, Furnace G2 · Hot-blast furnace, Furnace G3 · Twin electric arc furnace | 6 |
 | Process Column G2, Process Column G3 | 6 |
 | Armoury G1, Armoury G2, Armoury G3, Armoury G4 | 6 |
-| Armoury G2, Armoury G3, Armoury G4 | 6 |
 | Armoury G3, Armoury G4 | 6 |
 | Machine tools G3 · Precision grinder, Machine Tool G4 · CNC and EDM cell, Modern Workshop, Advanced Workshop | 6 |
 | Assembly G2 · Fitting shop, Assembly G3 · Production line, Assembly G4 · Clean / precision, Cleanroom G2 · HEPA and positive pressure, Cleanroom G3 · ULPA, airlocks and gowning, Cleanroom G4 · Vibration-isolated fab | 6 |
@@ -395,7 +395,7 @@ The review also names processes, building types and production families. This ta
 | Alloys and parts | Drawing & Extrusion G1 · Draw bench and screw press, Drawing & Extrusion G2 · Hydraulic extrusion press, Drawing & Extrusion G3 · Automated extrusion line / Rudimentary Workshop, Workshop, Modern Workshop, Advanced Workshop / Drawing & Extrusion G2 · Hydraulic extrusion press, Drawing & Extrusion G3 · Automated extrusion line / Drawing & Extrusion G3 · Automated extrusion line | 6 |
 | Alumina refinery | Liquid Reactor G1 · Four-stage hydroprocessing with recycle | 1 |
 | Armoury | Armoury G3, Armoury G4 | 2 |
-| Armoury production | Armoury G1, Armoury G2, Armoury G3, Armoury G4 / Rudimentary Workshop, Workshop, Modern Workshop, Advanced Workshop / Armoury G2, Armoury G3, Armoury G4 / Armoury G3, Armoury G4 / Armoury G4 | 8 |
+| Armoury production | Armoury G1, Armoury G2, Armoury G3, Armoury G4 / Rudimentary Workshop, Workshop, Modern Workshop, Advanced Workshop / Armoury G2, Armoury G3, Armoury G4 / Armoury G3, Armoury G4 / Armoury G4 | 9 |
 | Armoury refit | Armoury G1, Armoury G2, Armoury G3, Armoury G4 / Armoury G2, Armoury G3, Armoury G4 / Armoury G3, Armoury G4 / Armoury G4 | 5 |
 | Armoury supply order | Armoury G1, Armoury G2, Armoury G3, Armoury G4 / Armoury G2, Armoury G3, Armoury G4 / Armoury G3, Armoury G4 / Armoury G4 | 12 |
 | Assembly | Assembly G1 · Bench, Assembly G2 · Fitting shop, Assembly G3 · Production line, Assembly G4 · Clean / precision / Assembly G2 · Fitting shop, Assembly G3 · Production line, Assembly G4 · Clean / precision / Assembly G3 · Production line, Assembly G4 · Clean / precision / Assembly G4 · Clean / precision / Rudimentary Workshop, Workshop, Modern Workshop, Advanced Workshop / Assembly G1 · Bench, Assembly G2 · Fitting shop, Assembly G3 · Production line, Assembly G4 · Clean / precision, Rudimentary Workshop, Workshop, Modern Workshop, Advanced Workshop / Assembly G2 · Fitting shop, Assembly G3 · Production line, Assembly G4 · Clean / precision, Additive Works G2 · Wire-arc deposition, Additive Works G3 · Laser powder-bed fusion, Additive Works G4 · Electron beam and powder recovery / Assembly G3 · Production line, Assembly G4 · Clean / precision, Additive Works G3 · Laser powder-bed fusion, Additive Works G4 · Electron beam and powder recovery / Modern Workshop, Advanced Workshop, Assembly G3 · Production line, Assembly G4 · Clean / precision / Advanced Workshop, Assembly G4 · Clean / precision / Vehicle Assembly Garage G2, Vehicle Assembly Garage G3 | 60 |
