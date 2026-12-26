@@ -10,8 +10,6 @@ static func create(kind: String = "latrine") -> Node3D:
 		var limits: Vector2 = RANGES[str(mesh.name).get_slice("_", 1)]
 		mesh.visibility_range_begin = limits.x
 		mesh.visibility_range_end = limits.y
-		mesh.visibility_range_begin_margin = 2 if limits.x > 0 else 0
-		mesh.visibility_range_end_margin = 2 if limits.y > 0 else 0
 		if kind != "latrine": continue
 		for surface in mesh.mesh.get_surface_count():
 			var mat := mesh.mesh.surface_get_material(surface) as StandardMaterial3D

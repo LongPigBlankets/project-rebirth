@@ -87,7 +87,7 @@ static func refresh(ui,kind: String,id: int) -> void:
 		for token in cart.cargo:
 			if cart.cargo[token]<=0: continue
 			var good:String=ui.state.Inventory.good(token)
-			contents.append("%s G%d × %d"%[Definitions.GOODS[good].name,ui.state.Inventory.grade(token),cart.cargo[token]])
+			contents.append("%s %s × %d"%[Definitions.GOODS[good].name,ui.Oxide.roman(ui.state.Inventory.grade(token)),cart.cargo[token]])
 		ui.live_details.text="%s\nCargo %s / %d weight\n%s\nMode: %s"%[driver,Definitions.format_weight(ui.state.Carts.weight(cart)),ui.state.Carts.capacity(cart),"\n".join(contents),cart.mode]
 		if ui.state.Carts.deck_full(cart): ui.live_details.text+="\nCargo bed full"
 		var operator=ui.state.get_settler(int(cart.driver))
@@ -105,7 +105,7 @@ static func refresh(ui,kind: String,id: int) -> void:
 		for good in goods:
 			var unit := " kg" if Definitions.GOODS[good].unit == "kg" else ""
 			var grade: int = ui.state.Frontier.ruin_grade(id,good)
-			var suffix := " G%d" % grade if grade>1 else ""
+			var suffix: String = " "+ui.Oxide.roman(grade) if grade>1 else ""
 			items.append("%s%s  ×  %d%s" % [Definitions.GOODS[good].name, suffix, goods[good], unit])
 		ui.live_details.text = "Salvaged — haul the goods to Storage" if recovered else "\n".join(items) + "\nRequires Survival"
 	elif kind=="excavation":

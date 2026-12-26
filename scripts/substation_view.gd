@@ -33,6 +33,7 @@ func build(layer) -> void:
 	var nose:Node3D=damaged.get_node("CrashNose")
 	truck=layer.FLATBED.instantiate()
 	truck.name="CrashedLorry"
+	preload("res://scripts/detail_levels.gd").join(truck)
 	hitch.add_child(truck)
 	var heading:=nose.position-hitch.position
 	truck.rotation.y=atan2(heading.x,heading.z)

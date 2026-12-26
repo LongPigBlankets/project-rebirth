@@ -11,7 +11,7 @@ static func person(ui,s) -> void:
 		for grade in Combat.equipment_grades(good):
 			var count: float=ui.state.Inventory.quantity(ui.state.stock,good,grade,grade)
 			if count<1: continue
-			gear.add_item("%s G%d · %.0f in Storage"%[Definitions.GOODS[good].name,grade,count]); gear.set_item_metadata(gear.item_count-1,{"good":good,"grade":grade})
+			gear.add_item(preload("res://scripts/oxide.gd").grades("%s G%d · %.0f in Storage"%[Definitions.GOODS[good].name,grade,count])); gear.set_item_metadata(gear.item_count-1,{"good":good,"grade":grade})
 	ui.inspector.add_child(gear)
 	ui._button(ui.inspector,"Collect equipment at Armoury",func():
 		var request: Dictionary=gear.get_item_metadata(gear.selected).duplicate(); request.settler=s.id
@@ -52,7 +52,7 @@ static func refresh(ui) -> void:
 		if s==null or label==null: return
 		var stats:=Combat.weapon(s)
 		label.text="%.1f / 100"%s.combat.hp
-		label.tooltip_text="Combat HP %.1f / 100 · %s · damage %.0f · %.0f attacks/min · reach %.1fm · armour G%d, %.0f%% reduction · daily latrine visit %s"%[s.combat.hp,"Unarmed" if s.combat.weapon.is_empty() else Definitions.GOODS[s.combat.weapon].name+" G"+str(s.combat.weapon_grade),float(stats.damage)*(2 if preload("res://scripts/skill_progression.gd").level(s,"weaponry")>=1 else 1),stats.attacks_per_minute,stats.range,s.combat.armour_grade,Combat.armour(s)*100,"done" if int(s.combat.last_latrine_day)>=ui.state.day_index() else "pending"]
+		label.tooltip_text=preload("res://scripts/oxide.gd").grades("Combat HP %.1f / 100 · %s · damage %.0f · %.0f attacks/min · reach %.1fm · armour G%d, %.0f%% reduction · daily latrine visit %s"%[s.combat.hp,"Unarmed" if s.combat.weapon.is_empty() else Definitions.GOODS[s.combat.weapon].name+" G"+str(s.combat.weapon_grade),float(stats.damage)*(2 if preload("res://scripts/skill_progression.gd").level(s,"weaponry")>=1 else 1),stats.attacks_per_minute,stats.range,s.combat.armour_grade,Combat.armour(s)*100,"done" if int(s.combat.last_latrine_day)>=ui.state.day_index() else "pending"])
 	elif ui.selected_kind=="building":
 		var b=ui.state.get_building(ui.selected_id)
 		var label=ui.inspector.get_node_or_null("ServiceDetails")

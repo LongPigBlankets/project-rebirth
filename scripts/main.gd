@@ -9,6 +9,7 @@ const GoodsGraph = preload("res://scripts/goods_graph.gd")
 const ResearchPanel = preload("res://scripts/research_panel.gd")
 const GameMenu=preload("res://scripts/game_menu.gd")
 const ShadowSettings=preload("res://scripts/shadow_settings.gd")
+const Oxide:=preload("res://scripts/oxide.gd")
 var shadow_settings=ShadowSettings.new()
 var game_menu: GameMenu
 var menu_button: Button
@@ -18,14 +19,24 @@ var terminal_previous_speed: float=Definitions.DEFAULT_SPEED
 var skills_label: Label
 var building_progress_bar: ProgressBar
 var building_panel: PanelContainer
+## The plates around the selection (scripts/selection_plates.gd). The full panels are their details,
+## open only while details_open; without a selection the settlement panel shows while settlers_open.
+var plates: Control
+var details_open := false
+var settlers_open := false
+var speed_keys: Dictionary = {}
+var shown_speed := -1.0
+## Where a building being placed was set down; null while it follows the pointer.
+var site_tile: Variant = null
+var site_error := ""
 var settler_inspector: VBoxContainer
 var save_manager=preload("res://scripts/save_manager.gd").new()
 var save_panel: PanelContainer
 
 const SAVE_PATH: String = "user://settlement.json"
-const CREAM = Color("e9e6d9")
-const MUTED = Color("9eafa6")
-const GOLD = Color("dcc18a")
+const CREAM = Color("f1ebe0")
+const MUTED = Color("c3b2a7")
+const GOLD = Color("a9cdb8")
 var simulation=preload("res://scripts/simulation_session.gd").new()
 var state:WorldSnapshot:
 	get: return simulation.snapshot
@@ -232,6 +243,7 @@ func _physics_process(delta: float) -> void:
 func _process(delta: float) -> void:
 	_update_preview()
 	_update_halls()
+	build_hint.get_parent().visible = not build_hint.text.is_empty() and build_kind.is_empty()
 	ui_timer += delta
 	if ui_timer >= 0.2:
 		ui_timer = 0
@@ -276,6 +288,7 @@ func _input(event: InputEvent) -> void:
 			else: save_panel.hide(); game_menu.menu_panel.show()
 		elif goods_graph.visible or research_panel.visible: _close_overlays()
 		elif game_menu.visible: game_menu.escape()
+		elif plates.close_lists(): plates.refresh()
 		else: _open_menu()
 		get_viewport().set_input_as_handled()
 		return
@@ -380,7 +393,7 @@ func _unhandled_input(event: InputEvent) -> void:
 						enclosure_anchor = Definitions.world_tile(corner)
 						last_preview = ""
 				elif not build_kind.is_empty():
-					_place_at(event.position)
+					_click_site(event)
 				else:
 					_pick(event.position)
 			MOUSE_BUTTON_RIGHT:
@@ -398,7 +411,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				else: _set_build_panel(false)
 			KEY_B: _set_build_panel(not build_panel.visible)
 			KEY_R:
-				if not build_kind.is_empty(): build_rotation = (build_rotation + 1) % 4
+				rotate_site()
+			KEY_ENTER, KEY_KP_ENTER: confirm_site()
 			KEY_SPACE: _toggle_pause()
 			KEY_F: _focus_selected()
 			KEY_HOME: camera_controller.survey(Vector2(100,99),0.3,0.85,90)
@@ -664,6 +678,7 @@ func _pick(screen: Vector2) -> void:
 		view.selection.visible = false
 		view.show_access_markers()
 		roster.deselect_all()
+		details_open = false
 		_show_overview()
 		return
 	var collider: Object = hit.collider
@@ -762,22 +777,55 @@ func _update_preview() -> void:
 	if build_kind.is_empty():
 		view.preview.visible = false
 		return
-	var point: Variant = _ground_point(get_viewport().get_mouse_position())
-	if point == null: return
-	var tile = Definitions.world_tile(point)
-	var error = state.placement_error(build_kind, tile, build_rotation)
+	var tile: Vector2i
+	if site_tile != null: tile = site_tile
+	else:
+		# Over the interface the building waits where it was, rather than jumping under a plate.
+		if get_viewport().gui_get_hovered_control() != null and not last_preview.is_empty(): return
+		var point: Variant = _ground_point(get_viewport().get_mouse_position())
+		if point == null: return
+		tile = Definitions.world_tile(point)
+	var error: String = state.placement_error(build_kind, tile, build_rotation)
 	var survey:=Fields.placement_hint(state,build_kind,tile) if Fields.supports(build_kind) else ""
 	var key: String = "%s:%s:%d:%s:%s" % [build_kind, tile, build_rotation, error, survey]
 	if key != last_preview:
 		last_preview = key
 		view.show_preview(build_kind, tile, build_rotation, error.is_empty())
-		build_hint.text = "%s · tile %d, %d · R rotate · right-click cancel" % [Definitions.BUILDINGS[build_kind].name, tile.x, tile.y] if error.is_empty() else error
-		if not survey.is_empty(): build_hint.text+=" · "+survey
+		site_error = error if survey.is_empty() else (error + " · " + survey).trim_prefix(" · ")
+		site_error = Oxide.grades(site_error)
+		build_hint.text = site_error
+
+## A click sets the building down to look at and turn; ✓, Enter or a second click on it builds.
+## A double click builds at once.
+func _click_site(event: InputEventMouseButton) -> void:
+	var point: Variant = _ground_point(event.position)
+	if point == null: return
+	var tile: Vector2i = Definitions.world_tile(point)
+	if site_tile != null:
+		var size: Vector2i = Definitions.BUILDINGS[build_kind].size
+		if build_rotation % 2 == 1: size = Vector2i(size.y, size.x)
+		if event.double_click or Rect2i(site_tile, size).has_point(tile):
+			confirm_site()
+			return
+	site_tile = tile
+	last_preview = ""
+	_update_preview()
+
+func confirm_site() -> void:
+	if site_tile != null and not build_kind.is_empty(): _place_tile(site_tile)
+
+func unpin_site() -> void:
+	site_tile = null
+	last_preview = ""
+
+func rotate_site() -> void:
+	if not build_kind.is_empty(): build_rotation = (build_rotation + 1) % 4
 
 func _place_at(screen: Vector2) -> void:
 	var point: Variant = _ground_point(screen)
-	if point == null: return
-	var tile = Definitions.world_tile(point)
+	if point != null: _place_tile(Definitions.world_tile(point))
+
+func _place_tile(tile: Vector2i) -> void:
 	var error = state.placement_error(build_kind, tile, build_rotation)
 	if not error.is_empty():
 		DebugLog.write("WARN", "placement_rejected", {"kind": build_kind, "tile": str(tile), "reason": error}, state.elapsed)
@@ -786,7 +834,7 @@ func _place_at(screen: Vector2) -> void:
 	var placed=_command("place_building",{"kind":build_kind,"tile":tile,"rotation":build_rotation})
 	var b=state.get_building(placed.id)
 	view.refresh_buildings()
-	message("%s placed. Select it to inspect or edit." % b.display_name)
+	message("%s placed." % b.display_name)
 	_select("building", b.id)
 
 func _cancel_build() -> void:
@@ -794,10 +842,13 @@ func _cancel_build() -> void:
 	enclosure_kind = ""
 	enclosure_anchor = null
 	poster_tool = false
+	site_tile = null
+	site_error = ""
 	last_preview = ""
 	view.preview.visible = false
-	if build_hint != null:
-		build_hint.text = ""
+	if build_hint != null: build_hint.text = ""
+	if plates != null and plates.mode == "build": plates.clear()
+	if build_panel != null: build_panel.get_node("BuildCatalogue").choose("")
 
 func _begin_build(kind: String) -> void:
 	view.show_access_markers()
@@ -806,7 +857,11 @@ func _begin_build(kind: String) -> void:
 	poster_tool = false
 	build_kind = kind
 	build_rotation = 0
+	site_tile = null
+	site_error = ""
 	last_preview = ""
+	build_panel.get_node("BuildCatalogue").choose(kind)
+	plates.show_site(kind)
 
 func _focus_selected() -> void:
 	var s = _selected_settler()
@@ -832,6 +887,8 @@ func _begin_enclosure(kind: String) -> void:
 	enclosure_kind = kind
 	enclosure_anchor = null
 	last_preview = ""
+	if plates.mode == "build": plates.clear()
+	build_panel.get_node("BuildCatalogue").choose(kind)
 	message("Drag a rectangle round what the %s should shelter. Tall chimneys and towers stay outside its walls." % str(Enclosures.kit(kind).get("name", "hall")).to_lower())
 
 static func _drag_rect(a: Vector2i, b: Vector2i) -> Rect2i:
@@ -936,6 +993,8 @@ func _begin_poster() -> void:
 	enclosure_anchor = null
 	poster_tool = true
 	last_preview = ""
+	if plates.mode == "build": plates.clear()
+	build_panel.get_node("BuildCatalogue").choose("poster")
 	message("Point at a hall's roof or one of its walls and click to hang a poster there. It shows what the hall makes.")
 
 ## The poster slot under the pointer: the nearest hall face it meets, as {hall, face, side,
@@ -1035,11 +1094,17 @@ func _style(color: Color, radius: int = 10) -> StyleBoxFlat:
 
 func _label(parent: Node, text: String, size: int = 15, color: Color = CREAM) -> Label:
 	var label = Label.new()
-	label.text = text
+	label.text = Oxide.grades(text)
 	label.add_theme_font_size_override("font_size", size)
 	label.add_theme_color_override("font_color", color)
 	parent.add_child(label)
 	return label
+
+static func _bare(margin: Vector2) -> StyleBoxEmpty:
+	var style := StyleBoxEmpty.new()
+	style.content_margin_left = margin.x; style.content_margin_right = margin.x
+	style.content_margin_top = margin.y; style.content_margin_bottom = margin.y
+	return style
 
 func _paragraph(parent: Node, text: String, color: Color = MUTED) -> Label:
 	var label = _label(parent, text, 14, color)
@@ -1048,7 +1113,7 @@ func _paragraph(parent: Node, text: String, color: Color = MUTED) -> Label:
 
 func _button(parent: Node, text: String, callback: Callable) -> Button:
 	var button = Button.new()
-	button.text = text
+	button.text = Oxide.grades(text)
 	button.custom_minimum_size.y = 34
 	button.pressed.connect(func() -> void:
 		DebugLog.write("DEBUG", "ui_action", {"button": text, "selected_kind": selected_kind, "selected_id": selected_id}, state.elapsed)
@@ -1082,15 +1147,13 @@ func _good_item(picker: OptionButton, good: String) -> void:
 func _corner(right: bool) -> PanelContainer:
 	var panel := PanelContainer.new()
 	panel.name = "TopRight" if right else "TopLeft"
-	var style := _style(Color("1c2b29"))
-	style.set_content_margin_all(6)
-	panel.add_theme_stylebox_override("panel", style)
+	panel.add_theme_stylebox_override("panel", Oxide.plate(5 if right else 4, 5, [Vector4(0, 1, 34, 16)] if right else [Vector4(1, 0.5, 64, 40)]))
 	if right:
 		panel.anchor_left = 1.0; panel.anchor_right = 1.0
 		panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-		panel.offset_right = -18; panel.offset_left = -18
+		panel.offset_right = -14; panel.offset_left = -14
 	else:
-		panel.offset_left = 18
+		panel.offset_left = 14
 	panel.offset_top = 12
 	ui.add_child(panel)
 	var row := HBoxContainer.new()
@@ -1106,7 +1169,11 @@ func _stat(parent: Node, icon: String, callback: Callable) -> Button:
 	button.add_theme_constant_override("icon_max_width", HudIcons.SIZE)
 	button.add_theme_constant_override("h_separation", 8)
 	button.add_theme_font_size_override("font_size", 18)
-	button.custom_minimum_size = Vector2(52, 52)
+	button.custom_minimum_size = Vector2(46, 40)
+	Oxide.dress(button, Vector2(8, 3))
+	for face in ["normal", "pressed", "hover_pressed"]: button.add_theme_stylebox_override(face, _bare(Vector2(8, 3)))
+	for face in ["font_pressed_color", "font_hover_pressed_color"]: button.add_theme_color_override(face, CREAM)
+	for face in ["icon_pressed_color", "icon_hover_pressed_color"]: button.add_theme_color_override(face, Color.WHITE)
 	button.focus_mode = Control.FOCUS_NONE
 	if callback.is_valid(): button.pressed.connect(callback)
 	else: button.mouse_default_cursor_shape = Control.CURSOR_ARROW
@@ -1118,15 +1185,17 @@ func _tool(parent: Node, icon: String, tooltip: String, callback: Callable) -> B
 	var button := _button(parent, "", callback)
 	button.name = icon.capitalize() + "Tool"
 	button.icon = HudIcons.icon(icon)
-	button.add_theme_constant_override("icon_max_width", 24)
+	button.add_theme_constant_override("icon_max_width", 28)
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	button.custom_minimum_size = Vector2(44, 34)
+	button.custom_minimum_size = Vector2(45, 41)
 	button.tooltip_text = tooltip
+	Oxide.dress(button, Vector2(5, 4))
 	return button
 
 ## Explanations and how-tos go behind one ⓘ under the panel's title, shown on hover (owner, 11 December
 ## 2026: less text, less tutorial). Status and warnings stay as visible lines.
 func _hint(parent: Node, text: String) -> Button:
+	text = Oxide.grades(text)
 	var hint: Button = parent.find_child("Hints", true, false)
 	if hint == null:
 		hint = preload("res://scripts/hint_button.gd").new()
@@ -1161,7 +1230,7 @@ func _panel(rect: Rect2) -> VBoxContainer:
 	var panel = PanelContainer.new()
 	panel.position = rect.position
 	panel.size = rect.size
-	panel.add_theme_stylebox_override("panel", _style(Color("1c2b29")))
+	panel.add_theme_stylebox_override("panel", Oxide.plate(2, 13, [Vector4(1, 1, 60, 34), Vector4(0, 0, 34, 16)]))
 	ui.add_child(panel)
 	var content = VBoxContainer.new()
 	content.add_theme_constant_override("separation", 10)
@@ -1175,20 +1244,7 @@ func _create_ui() -> void:
 	ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(ui)
-	var theme = Theme.new()
-	theme.default_font_size = 14
-	theme.set_color("font_color", "Label", CREAM)
-	theme.set_color("font_color", "Button", CREAM)
-	theme.set_stylebox("normal", "Button", _style(Color("30433e"), 6))
-	theme.set_stylebox("hover", "Button", _style(Color("476053"), 6))
-	theme.set_stylebox("pressed", "Button", _style(Color("65755b"), 6))
-	theme.set_stylebox("normal", "LineEdit", _style(Color("14221f"), 5))
-	theme.set_stylebox("focus", "LineEdit", _style(Color("314d40"), 5))
-	theme.set_color("font_color", "LineEdit", CREAM)
-	theme.set_stylebox("panel", "ItemList", _style(Color("172622"), 6))
-	theme.set_stylebox("selected", "ItemList", _style(Color("435a48"), 4))
-	theme.set_color("font_color", "ItemList", CREAM)
-	ui.theme = theme
+	ui.theme = Oxide.theme()
 	# No full-width bar (owner, 11 December 2026): two corner clusters of icon buttons, each with one
 	# figure; the details are on hover.
 	top_bar = _corner(false)
@@ -1214,13 +1270,13 @@ func _create_ui() -> void:
 	menu_button.name = "MenuButton"
 	menu_button.tooltip_text = "Menu · Esc"
 	food_popup=preload("res://scripts/resources_panel.gd").new()
-	food_popup.add_theme_stylebox_override("panel",_style(Color("1c2b29")))
+	food_popup.add_theme_stylebox_override("panel",Oxide.plate(3,13,[Vector4(1,1,60,34)]))
 	ui.add_child(food_popup)
 	food_popup.hide()
-	var left = _panel(Rect2(18, 96, 330, 812))
+	var left = _panel(Rect2(14, 76, 340, 812))
 	founders_panel = left.get_parent()
 	founders_panel.anchor_bottom = 1.0
-	founders_panel.offset_bottom = -172.0
+	founders_panel.offset_bottom = -80.0
 	var left_heading=_row(left)
 	var left_title=_label(left_heading,"SETTLEMENT",14,GOLD)
 	left_title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
@@ -1245,75 +1301,92 @@ func _create_ui() -> void:
 	settler_inspector=inspector
 	settler_inspector.name="SettlerInspector"
 	building_panel=preload("res://scripts/building_inspector.gd").new()
-	building_panel.add_theme_stylebox_override("panel",_style(Color("1c2b29")))
+	building_panel.add_theme_stylebox_override("panel",Oxide.plate(2,13,[Vector4(1,1,60,34),Vector4(0,0,34,16)]))
 	ui.add_child(building_panel)
 	building_panel.closed.connect(_close_left_panel)
 	building_panel.priority_changed.connect(func(id,value): _edit_building(id,"priority",value))
 	notice = _label(ui, "", 15, GOLD)
+	# Between the two corners, clear of the plates and the construction strip.
 	notice.anchor_left = 0.5
-	notice.anchor_top = 1.0
 	notice.anchor_right = 0.5
-	notice.anchor_bottom = 1.0
-	notice.offset_left = -600.0
-	notice.offset_top = -202.0
-	notice.offset_right = 600.0
-	notice.offset_bottom = -150.0
+	notice.offset_left = -480.0
+	notice.offset_top = 14.0
+	notice.offset_right = 480.0
+	notice.offset_bottom = 58.0
+	notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	notice.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	notice.add_theme_constant_override("outline_size", 6)
+	notice.add_theme_color_override("font_outline_color", Oxide.INK)
 	notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var bottom_panel:=PanelContainer.new()
 	bottom_panel.name="BottomBar"
-	bottom_panel.anchor_right=1.0
+	bottom_panel.anchor_left=0.5
+	bottom_panel.anchor_right=0.5
 	bottom_panel.anchor_top=1.0
 	bottom_panel.anchor_bottom=1.0
-	bottom_panel.offset_left=18
-	bottom_panel.offset_right=-18
-	bottom_panel.offset_top=-60
-	bottom_panel.offset_bottom=-8
-	var bottom_style:=_style(Color("1c2b29"))
-	bottom_style.content_margin_top=6
-	bottom_style.content_margin_bottom=6
-	bottom_panel.add_theme_stylebox_override("panel",bottom_style)
+	bottom_panel.grow_horizontal=Control.GROW_DIRECTION_BOTH
+	bottom_panel.grow_vertical=Control.GROW_DIRECTION_BEGIN
+	bottom_panel.offset_top=-13
+	bottom_panel.offset_bottom=-13
+	bottom_panel.add_theme_stylebox_override("panel",Oxide.plate(6,6,[Vector4(0.2,0.5,58,44),Vector4(1,1,22,14)]))
 	bottom_panel.tooltip_text="C coast · M mountains · Home settlement · Shift + WASD fast pan · pinch zoom · Shift + two fingers orbit/tilt · right-click or Command-click assign/move · WASD pan · F focus · Space pause · F11 fullscreen"
 	ui.add_child(bottom_panel)
 	var actions:=HBoxContainer.new()
-	actions.add_theme_constant_override("separation",6)
+	actions.add_theme_constant_override("separation",13)
 	bottom_panel.add_child(actions)
-	build_toggle = _tool(actions, "build", "Build · B", func() -> void: _set_build_panel(not build_panel.visible))
+	build_toggle = _tool(actions, "hammer", "Build · B", func() -> void: _set_build_panel(not build_panel.visible))
 	build_toggle.toggle_mode = true
 	build_toggle.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
-	food_button = _tool(actions, "resources", "Resources · all goods, grades and 24 h activity", _toggle_resources)
+	food_button = _tool(actions, "box", "Resources · all goods, grades and 24 h activity", _toggle_resources)
 	food_button.name = "FoodBreakdownButton"
-	_tool(actions, "graph", "Goods graph · G", func() -> void: _toggle_overlay("goods"))
-	_tool(actions, "research", "Research · T", func() -> void: _toggle_overlay("research"))
-	_tool(actions, "log", "Debug log", func() -> void: log_panel.visible = not log_panel.visible)
-	_tool(actions, "terminal", "Terminal · F12", _toggle_terminal)
+	_tool(actions, "links", "Goods graph · G", func() -> void: _toggle_overlay("goods"))
+	_tool(actions, "flask", "Research · T", func() -> void: _toggle_overlay("research"))
+	_tool(actions, "notes", "Debug log", func() -> void: log_panel.visible = not log_panel.visible)
+	_tool(actions, "prompt", "Terminal · F12", _toggle_terminal)
 	view_menu = preload("res://scripts/view_menu.gd").new()
 	ui.add_child(view_menu)
 	view_menu.populate(self, actions)
 	view_menu.roofs_toggled.connect(_set_roofs)
 	view_menu.trees_toggled.connect(_set_trees)
-	# Placement status only while placing; empty otherwise.
-	build_hint=_label(actions,"",12,GOLD)
-	build_hint.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	build_hint.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
-	build_hint.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
-	build_hint.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+	# What a hall or poster needs, while drawing one; a building says it on its own plate.
+	var hint_plate:=PanelContainer.new()
+	hint_plate.name="HintPlate"
+	hint_plate.add_theme_stylebox_override("panel",Oxide.plate(1,9))
+	hint_plate.anchor_left=0.5; hint_plate.anchor_right=0.5
+	hint_plate.grow_horizontal=Control.GROW_DIRECTION_BOTH
+	hint_plate.offset_top=66
+	hint_plate.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	ui.add_child(hint_plate)
+	build_hint=_label(hint_plate,"",15,GOLD)
+	build_hint.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	hint_plate.hide()
 	# Time, bottom right: day and hour, pause and the three speeds.
-	clock_label = _label(actions, "", 13, GOLD)
+	var clock:=PanelContainer.new()
+	clock.name="ClockBar"
+	clock.anchor_left=1.0; clock.anchor_right=1.0; clock.anchor_top=1.0; clock.anchor_bottom=1.0
+	clock.grow_horizontal=Control.GROW_DIRECTION_BEGIN; clock.grow_vertical=Control.GROW_DIRECTION_BEGIN
+	clock.offset_left=-14; clock.offset_right=-14; clock.offset_top=-13; clock.offset_bottom=-13
+	clock.add_theme_stylebox_override("panel",Oxide.plate(8,6,[Vector4(0.42,0.5,44,40)]))
+	ui.add_child(clock)
+	var times:=HBoxContainer.new()
+	times.add_theme_constant_override("separation",7)
+	clock.add_child(times)
+	clock_label = _label(times, "", 15, CREAM)
 	clock_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	pause_button = _tool(actions, "pause", "Pause / play · Space", _toggle_pause)
+	clock_label.custom_minimum_size.x = 124
+	clock_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	pause_button = _tool(times, "pause", "Pause / play · Space", _toggle_pause)
 	for rate in Definitions.SPEED_LEVELS:
-		var speed_button := _button(actions, "%d×"%int(rate), func() -> void: speed = rate; previous_speed = rate)
-		speed_button.custom_minimum_size = Vector2(44, 34)
+		var speed_button := _button(times, "%d×"%int(rate), func() -> void: speed = rate; previous_speed = rate; _refresh_clock())
+		speed_button.custom_minimum_size = Vector2(45, 41)
 		speed_button.tooltip_text = "%d× speed" % int(rate)
-	# Apply the compact margins once all controls, including time and speed, exist.
-	for button in actions.get_children():
-		if not button is Button: continue
-		for state_name in ["normal","hover","pressed"]:
-			var compact_style: StyleBoxFlat=button.get_theme_stylebox(state_name).duplicate()
-			compact_style.content_margin_top=4
-			compact_style.content_margin_bottom=4
-			button.add_theme_stylebox_override(state_name,compact_style)
+		speed_button.add_theme_font_size_override("font_size", 16)
+		speed_keys[rate] = speed_button
+	plates = preload("res://scripts/selection_plates.gd").new()
+	ui.add_child(plates)
+	ui.move_child(plates, 0)
+	plates.setup(self)
 	_create_build_panel()
 	_create_log_panel()
 	goods_graph = GoodsGraph.new()
@@ -1336,12 +1409,11 @@ func _create_build_panel() -> void:
 	build_panel.anchor_right=0.5
 	build_panel.anchor_top=1.0
 	build_panel.anchor_bottom=1.0
-	build_panel.offset_top=-144
-	build_panel.offset_bottom=-64
+	build_panel.offset_top=-82
+	build_panel.offset_bottom=-82
+	build_panel.grow_vertical=Control.GROW_DIRECTION_BEGIN
 	build_panel.mouse_filter=Control.MOUSE_FILTER_STOP
-	var style:=_style(Color("1c2b29"))
-	style.set_content_margin_all(4)
-	build_panel.add_theme_stylebox_override("panel",style)
+	build_panel.add_theme_stylebox_override("panel",Oxide.plate(12,12,[Vector4(0,0,34,15),Vector4(1,1,20,60)]))
 	ui.add_child(build_panel)
 	var catalog=preload("res://scripts/build_catalog.gd").new()
 	build_panel.add_child(catalog)
@@ -1352,37 +1424,69 @@ func _create_build_panel() -> void:
 	build_panel.hide()
 
 func _layout_build_menu() -> void:
-	var width:=minf(1400,maxf(0,ui.size.x-36))
+	var width:=minf(1080,maxf(0,ui.size.x-36))
 	build_panel.offset_left=-width/2
 	build_panel.offset_right=width/2
 
 func _uses_building_panel() -> bool:
 	return selected_kind in ["building","substation","yard"] or (selected_kind=="ruin" and selected_id==Station.LORRY_ID)
 
+## Which side panel shows: the details of a plated selection only when asked for with ⓘ, any other
+## selection's panel always, and the settlement's when the people button opened it.
+func _sync_panels() -> void:
+	if plates == null or not is_instance_valid(building_panel): return
+	var plated: bool = plates.mode in ["building", "settler"]
+	var wanted: bool = not build_panel.visible and (details_open if plated else (not selected_kind.is_empty() or settlers_open))
+	building_panel.visible = wanted and _uses_building_panel()
+	founders_panel.visible = wanted and not _uses_building_panel()
+
+func toggle_details() -> void:
+	details_open = not details_open
+	_sync_panels()
+	plates.refresh()
+
+## The explanations kept behind the panel's own ⓘ, for hovering the plate's.
+func hint_text() -> String:
+	var hints := inspector.find_child("Hints", true, false)
+	return ("" if hints == null else hints.tooltip_text + "\n\n") + "Click for all details"
+
+func deselect() -> void:
+	selected_kind = ""
+	selected_id = -1
+	details_open = false
+	view.selection.visible = false
+	view.show_access_markers()
+	roster.deselect_all()
+	_show_overview()
+
 func _set_build_panel(open: bool) -> void:
 	build_panel.visible = open
-	founders_panel.visible = not open
-	if is_instance_valid(building_panel):
-		building_panel.visible=not open and _uses_building_panel()
-		if building_panel.visible: founders_panel.hide()
 	build_toggle.tooltip_text = "Close build · B" if open else "Build · B"
 	build_toggle.button_pressed = open
-	if not open: _cancel_build()
+	if open:
+		plates.clear()
+		build_panel.get_node("BuildCatalogue").refresh_locks()
+	else:
+		_cancel_build()
+		# A selection made before building gets its plates back.
+		if selected_kind == "building" and state.get_building(selected_id) != null:
+			if not state.Restoration.broken(state.get_building(selected_id)): plates.show_building(state.get_building(selected_id))
+		elif selected_kind == "settler" and _selected_settler() != null: plates.show_settler(_selected_settler())
+	_sync_panels()
 	DebugLog.write("DEBUG", "build_panel", {"open": open}, state.elapsed)
 
 func _close_left_panel() -> void:
-	_set_build_panel(false)
-	founders_panel.hide()
-	building_panel.hide()
+	details_open = false
+	settlers_open = false
+	if build_panel.visible: _set_build_panel(false)
+	if plates.mode not in ["building", "settler"] and not selected_kind.is_empty(): deselect()
+	_sync_panels()
+	plates.refresh()
 
 func _show_settlers_panel() -> void:
-	selected_kind=""
-	selected_id=-1
-	view.selection.hide()
-	view.show_access_markers()
-	roster.deselect_all()
+	settlers_open = true
 	_set_build_panel(false)
-	_show_overview()
+	deselect()
 	roster.entries.get_parent().show()
 	roster.toggle.text="▾ Settlers"
 
@@ -1402,7 +1506,7 @@ func _create_log_panel() -> void:
 	log_panel.position = Vector2(-375, -280)
 	log_panel.size = Vector2(750, 560)
 	log_panel.mouse_filter = Control.MOUSE_FILTER_STOP
-	log_panel.add_theme_stylebox_override("panel", _style(Color("172622")))
+	log_panel.add_theme_stylebox_override("panel", Oxide.plate(9, 14))
 	ui.add_child(log_panel)
 	var column = VBoxContainer.new()
 	log_panel.add_child(column)
@@ -1427,8 +1531,8 @@ func _clear_inspector() -> void:
 		var operations:=_uses_building_panel()
 		inspector=building_panel.content if operations else settler_inspector
 		building_panel.priority_button.visible=selected_kind=="building"
-		building_panel.visible=operations
-		founders_panel.visible=not operations
+		if selected_kind not in ["building","settler"]: plates.clear()
+		_sync_panels()
 	skills_label=null
 	building_facts={}
 	settler_facts={}
@@ -1589,11 +1693,14 @@ func _show_settler(s) -> void:
 			_show_settler.call_deferred(s)
 		else: message("Position is outside the map or blocked."))
 	_refresh_live_details()
+	plates.show_settler(s)
+	_sync_panels()
 
 func _show_building(b) -> void:
 	b=state.get_building(b.id)
 	if state.Restoration.broken(b):
 		building_panel.bind(b)
+		plates.clear()
 		_show_yard(b.stats.yard,b.id)
 		return
 	_clear_inspector()
@@ -1707,6 +1814,20 @@ func _show_building(b) -> void:
 						return
 			message("No available worker slot or reachable idle settler."))
 	_refresh_live_details()
+	plates.show_building(b)
+	_sync_panels()
+
+## Whether every search word appears in the recipe's name, place, buildings or goods.
+func recipe_matches(id:String,terms:Array) -> bool:
+	if terms.is_empty(): return true
+	var r:Dictionary=Definitions.RECIPES[id]
+	var meta:Dictionary=r.production
+	var text:=str(r.name," ",meta.get("group","")," ",meta.get("station","")," ",meta.get("source",""))
+	for edge in meta.get("line",[]):
+		for kind in edge.kinds: text+=" "+Definitions.BUILDINGS[kind].name
+	for ingredient in r.consumes+r.produces: text+=" "+Definitions.GOODS[ingredient.good].name
+	text=text.to_lower()
+	return terms.all(func(term): return text.contains(term))
 
 func _fill_recipe_picker(picker:OptionButton, allowed:Array, selected:String, query:String, host:String, half_speed:Array=[]) -> void:
 	picker.clear()
@@ -1715,17 +1836,7 @@ func _fill_recipe_picker(picker:OptionButton, allowed:Array, selected:String, qu
 	for id in allowed:
 		var r:Dictionary=Definitions.RECIPES[id]
 		var meta:Dictionary=r.production
-		if not terms.is_empty():
-			var text:=str(r.name," ",meta.get("group","")," ",meta.get("station","")," ",meta.get("source",""))
-			for edge in meta.get("line",[]):
-				for kind in edge.kinds: text+=" "+Definitions.BUILDINGS[kind].name
-			for ingredient in r.consumes+r.produces:
-				text+=" "+Definitions.GOODS[ingredient.good].name
-			text=text.to_lower()
-			var matches:=true
-			for term in terms:
-				if not text.contains(term): matches=false; break
-			if not matches: continue
+		if not recipe_matches(id,terms): continue
 		var slow:bool=id in half_speed
 		picker.add_item("Half speed · "+str(r.name) if slow else r.name)
 		var idx:=picker.item_count-1
@@ -1858,6 +1969,11 @@ func _show_resource(r: Dictionary) -> void:
 	_refresh_live_details()
 
 func _refresh_live_details() -> void:
+	_refresh_inspector()
+	if is_instance_valid(live_details): live_details.text = Oxide.grades(live_details.text)
+	if plates.mode in ["building", "settler"]: plates.refresh()
+
+func _refresh_inspector() -> void:
 	preload("res://scripts/defence_panel.gd").refresh(self)
 	if selected_kind=="enemy":
 		var found:=false
@@ -2031,10 +2147,20 @@ func _refresh_summary() -> void:
 	region_stat.tooltip_text = Station.region_summary(st)+"\nShow southwest substation"
 	loyalty_stat.text = "%d%%" % int(round(100.0 * loyalty / maxi(1, people)))
 	loyalty_stat.tooltip_text = "Loyalty · settlers' average"
-	pause_button.icon = HudIcons.icon("play" if speed == 0 else "pause")
+	_refresh_clock()
 	var minutes = floori(state.hour_of_day() * 60.0 + 0.000001) % 1440
-	clock_label.text = "DAY %02d · %02d:%02d\n%s" % [1 + state.day_index(), minutes / 60, minutes % 60, "PAUSED" if speed == 0 else "%d× speed"%int(speed)]
+	clock_label.text = "DAY %02d · %02d:%02d" % [1 + state.day_index(), minutes / 60, minutes % 60]
 	if food_popup.visible: food_popup.refresh(state.goods_report)
+
+## The speed in force is the mint key; while paused, that is the pause key.
+func _refresh_clock() -> void:
+	if is_equal_approx(shown_speed, speed): return
+	shown_speed = speed
+	clock_label.tooltip_text = "PAUSED" if speed == 0 else "%d× speed" % int(speed)
+	clock_label.mouse_filter = Control.MOUSE_FILTER_PASS
+	pause_button.icon = HudIcons.icon("play" if speed == 0 else "pause")
+	Oxide.dress(pause_button, Vector2(5, 4), speed == 0)
+	for rate in speed_keys: Oxide.dress(speed_keys[rate], Vector2(5, 4), is_equal_approx(rate, speed))
 
 ## One fact chip: an icon and a short figure; its meaning is on hover.
 func _fact(parent: Node, icon: String) -> Button:
@@ -2116,8 +2242,8 @@ func _refresh_settler_facts(s) -> void:
 	f.carry.text = "%d/%d" % [s.carried_amount, s.cargo_capacity()]
 	var loaded:bool=s.carried_amount>0 and not s.carried_good.is_empty()
 	f.carry.icon=Icons.icon(s.carried_good) if loaded else HudIcons.icon("resources")
-	var cargo:=Icons.name_of(s.carried_good)+" G%d"%s.carried_grade if loaded else "Empty"
-	f.carry.tooltip_text = "%s · Carrying %d / %d · tool %s" % [cargo, s.carried_amount, s.cargo_capacity(), "G%d" % s.tool_grade if s.basic_tool else "none"]
+	var cargo:=Icons.name_of(s.carried_good)+" "+Oxide.roman(s.carried_grade) if loaded else "Empty"
+	f.carry.tooltip_text = "%s · Carrying %d / %d · tool %s" % [cargo, s.carried_amount, s.cargo_capacity(), Oxide.roman(s.tool_grade) if s.basic_tool else "none"]
 	f.work.text = "%.0f%%" % (s.working_speed * 100)
 	f.work.tooltip_text = "Work speed %.0f%% · worked %.1f h in the preceding week" % [s.working_speed * 100, s.work_hours(state.elapsed)]
 	var skill_system = preload("res://scripts/skill_progression.gd")
@@ -2140,7 +2266,7 @@ func _warn(button: Button, on: bool) -> void:
 
 func message(text: String) -> void:
 	DebugLog.write("INFO", "ui_notice", {"message": text}, state.elapsed)
-	notice.text = text
+	notice.text = Oxide.grades(text)
 	notice_time = 7
 
 func _save() -> void:

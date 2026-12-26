@@ -9,6 +9,9 @@ var operations := preload("res://scripts/operation_view.gd").new()
 var resource_nodes: Dictionary = {}
 var ground_good_nodes: Dictionary = {}
 var selection: Node3D
+var plated_building:=-1
+## What is selected, in the mint of the plates around it.
+const CHOSEN:=Color("a9cdb8")
 var preview: Node3D
 var path_display: MeshInstance3D
 var buildings_root: Node3D
@@ -259,13 +262,13 @@ func _add_ground_goods(pile: Dictionary) -> void:
 		_collider(node,Vector3(1.4,0.9,1.4),Vector3(0,0.45,0),"ground_good",pile.id)
 	var label = Label3D.new()
 	var title:String = Definitions.grade_name("diesel",1) if pile.good=="diesel" and grade==1 else Definitions.GOODS[pile.good].name
-	label.text = "%s G%d × %d" % [title,grade,int(pile.quantity)]
+	label.text = "%s %s × %d" % [title,preload("res://scripts/oxide.gd").roman(grade),int(pile.quantity)]
 	label.position = Vector3(0,2.4,2.6) if crane else Vector3(0,1.2,0)
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.font_size = 24
 	label.pixel_size = 0.022
 	if CargoVisual.supports(pile.good):
-		label.text="%s\nG%d × %d"%[title,grade,int(pile.quantity)]
+		label.text="%s\n%s × %d"%[title,preload("res://scripts/oxide.gd").roman(grade),int(pile.quantity)]
 		label.pixel_size=0.008
 		label.position.y=0.42
 		if pile.good in CargoVisual.BOXED and pile.good not in CargoVisual.MODELS and pile.quantity>2*CargoVisual.Textiles.PACK.get(pile.good,CargoVisual.PILE_UNITS):
@@ -550,6 +553,7 @@ func refresh_buildings() -> void:
 			glow.shadow_enabled=false
 			visual.add_child(glow)
 			node.set_meta("hearth",glow)
+		preload("res://scripts/detail_levels.gd").join(node)
 		building_nodes[b.id] = node
 		if b.worker_capacity()>0:
 			var label=Label3D.new()
@@ -766,6 +770,10 @@ func update_people(playback_delta:float=0.0,speed:float=1.0) -> void:
 			building_nodes[b.id].get_node("RecipeProgressBar").update_progress(state.recipe_progress(b),get_viewport().get_camera_3d())
 		if building_nodes.has(b.id) and building_nodes[b.id].has_node("StaffLabel"):
 			var staff=state.staff_counts(b)
+			# The plates around a selected building already say this.
+			var plated: bool=b.id==plated_building
+			building_nodes[b.id].get_node("StaffLabel").visible=not plated
+			if building_nodes[b.id].has_node("RecipeProgressBar"): building_nodes[b.id].get_node("RecipeProgressBar").visible=not plated
 			building_nodes[b.id].get_node("StaffLabel").text=("%d builders (%d working) · %.0f%%"%[staff.x,staff.y,state.recipe_progress(b)*100]) if b.under_construction else "%d assigned (%d working)"%[staff.x,staff.y]
 		# A campfire still under construction has no model yet; get_meta() logs an error for a missing key even with a null default.
 		if b.kind == "campfire" and building_nodes.has(b.id) and building_nodes[b.id].has_meta("campfire_model"):
@@ -826,10 +834,23 @@ func select_at(pos: Vector3, size: Vector2, building = null) -> void:
 	selection.position = pos
 	if building != null and not building.under_construction and BridgeLayout.supports(building.kind):
 		selection.position.y = 0
-		BridgeView.outline(self,selection,building,Color("f4d99a"),false)
+		BridgeView.outline(self,selection,building,CHOSEN,false)
 		return
 	selection.position.y=state.walking_surface_height(pos)
-	outline(selection, size, Color("f4d99a"))
+	if size.x<1.35: _ring(selection,size.x*0.62)
+	else: outline(selection, size, CHOSEN)
+
+## A person stands in a ring, not a square.
+func _ring(root: Node3D,radius: float) -> void:
+	for child in root.get_children():
+		root.remove_child(child); child.queue_free()
+	var node:=MeshInstance3D.new()
+	var mesh:=TorusMesh.new()
+	mesh.inner_radius=radius-0.07; mesh.outer_radius=radius+0.03; mesh.rings=40; mesh.ring_segments=6
+	node.mesh=mesh; node.position.y=0.08; node.scale.y=0.5
+	node.material_override=material(CHOSEN,true)
+	node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(node)
 
 func show_access_markers(building_id:int=-1) -> void:
 	selected_access_building=building_id

@@ -16,8 +16,6 @@ static func configure(node: Node) -> void:
 		node.visibility_range_begin = limits.x
 		node.visibility_range_end = limits.y
 		# Hysteresis prevents threshold flicker without transparent cross-fade overdraw.
-		node.visibility_range_begin_margin = 2.0 if limits.x > 0 else 0.0
-		node.visibility_range_end_margin = 2.0 if limits.y > 0 else 0.0
 		node.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
 	for child in node.get_children(): configure(child)

@@ -7,11 +7,10 @@ extends RefCounted
 ## come from the lighter mesh (a child casting shadows only): leaf cards drawn into every
 ## shadow cascade are most of a wood's cost, and the lighter crown's shadow looks the same.
 const Library=preload("res://scripts/tree_library.gd")
-## Metres from the camera where the far mesh takes over, and the margin that keeps a tree
-## from flickering between the two. The switch is not dithered: a dithered crossfade
+## Metres from the camera where the far mesh takes over, at exactly the same distance for both
+## (detail_levels.gd says why there is no margin). The switch is not dithered: a dithered crossfade
 ## shaded every leaf layer and cost a wood five times as much.
 const FAR_RANGE:=45.0
-const FAR_MARGIN:=8.0
 static var collision_cache: Dictionary = {}
 static var _woods: Dictionary = {}
 static var _woods_source: int = 0
@@ -26,16 +25,16 @@ static func create(seed_id: int, species: int = -1, form: int = Library.OPEN) ->
 	var size:=0.88+float(posmod(seed_id*7,13))*0.022
 	tree.scale=Vector3(size,size,size)
 	tree.visibility_range_end=FAR_RANGE
-	tree.visibility_range_end_margin=FAR_MARGIN
 	tree.visibility_range_fade_mode=GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
 	tree.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var far:=MeshInstance3D.new()
 	far.name="Far"
 	far.mesh=Library.tree(species,variant,form,1)
 	far.visibility_range_begin=FAR_RANGE
-	far.visibility_range_begin_margin=FAR_MARGIN
 	far.visibility_range_fade_mode=GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
 	far.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	tree.custom_aabb=tree.mesh.get_aabb().merge(far.mesh.get_aabb())
+	far.custom_aabb=tree.custom_aabb
 	tree.add_child(far)
 	var shade:=MeshInstance3D.new()
 	shade.name="Shade"

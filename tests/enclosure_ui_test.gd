@@ -111,7 +111,7 @@ func view_menu_checks(app,id:int) -> void:
 	var eye:Button=menu.button
 	var screen:Rect2=app.ui.get_global_rect()
 	var corner:Rect2=eye.get_global_rect()
-	expect(corner.position.x<screen.size.x*0.1 and corner.end.y>screen.size.y*0.9 and eye.icon!=null,"The eye sits in the bottom left corner (%s of %s)"%[corner,screen.size])
+	expect(corner.position.x>screen.size.x*0.3 and corner.end.x<screen.size.x*0.5 and corner.end.y>screen.size.y*0.9 and eye.icon!=null,"The eye starts the tool row at the bottom (%s of %s)"%[corner,screen.size])
 	eye.button_pressed=true
 	await settle()
 	expect(menu.visible and menu.roofs.text=="Show roofs" and menu.trees.text=="Show trees" and menu.roofs.button_pressed and menu.trees.button_pressed,"The eye opens Show roofs and Show trees, both ticked")

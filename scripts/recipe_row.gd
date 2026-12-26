@@ -5,6 +5,7 @@ const Icons=preload("res://scripts/good_icons.gd")
 const Inventory=preload("res://scripts/graded_inventory.gd")
 const Modules=preload("res://scripts/industrial_modules.gd")
 const Power=preload("res://scripts/power_network.gd")
+const Oxide:=preload("res://scripts/oxide.gd")
 const GREEN=Color("8cdb91")
 const AMBER=Color("e5b66a")
 var recipe_id: String=""
@@ -20,7 +21,7 @@ static func amount(value: float) -> String:
 static func grade_text(entry: Dictionary,input: bool) -> String:
 	var minimum:=int(DataSchema.number(entry.get("min_grade" if input else "grade"),1))
 	var maximum:=int(DataSchema.number(entry.get("max_grade")))
-	var label: String="G%d"%minimum if not input or maximum==minimum else ("G%d–%d"%[minimum,maximum] if maximum>0 else "G%d+"%minimum)
+	var label: String=Oxide.roman(minimum) if not input or maximum==minimum else ("%s–%s"%[Oxide.roman(minimum),Oxide.roman(maximum)] if maximum>0 else Oxide.roman(minimum)+"+")
 	var grade_name:=Definitions.grade_name(entry.get("good",""),minimum)
 	if grade_name not in ["","Standard","G%d"%minimum,Definitions.GOODS.get(entry.get("good",""),{}).get("name","")]:
 		label+=" ("+grade_name+")"
@@ -122,7 +123,9 @@ func term(entry: Dictionary,input: bool) -> void:
 	qty.add_theme_font_size_override("font_size",18)
 	qty.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	box.add_child(qty)
-	box.add_child(Icons.process_picture(entry.good,int(entry.get("min_grade" if input else "grade",1))))
+	var grade:=int(DataSchema.number(entry.get("min_grade" if input else "grade"),1))
+	box.add_child(Icons.process_picture(entry.good,grade))
+	if grade>1: Oxide.badge(box,grade,24).mouse_filter=Control.MOUSE_FILTER_IGNORE
 	box.tooltip_text="%s %s · %s per cycle (base recipe)"%[Definitions.GOODS.get(entry.good,{}).get("name",str(entry.good)),grade_text(entry,input),amount(entry.qty)]
 	if entry.good in ["mechanical_power","electricity"]: box.tooltip_text+="\nMWh per game-hour at full flow; continuous power, not stored stock."
 	if input: terms.append(box); quantities.append(qty)

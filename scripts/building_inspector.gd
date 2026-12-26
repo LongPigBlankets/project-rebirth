@@ -8,7 +8,7 @@ var building_id: int=-1
 var priority: int=3
 func _ready() -> void:
 	name="BuildingInspector"
-	anchor_bottom=1; offset_left=18; offset_top=96; offset_right=410; offset_bottom=-172
+	anchor_bottom=1; offset_left=14; offset_top=76; offset_right=410; offset_bottom=-80
 	var column:=VBoxContainer.new(); column.add_theme_constant_override("separation",12); add_child(column)
 	var header:=HBoxContainer.new(); column.add_child(header)
 	var title:=Label.new(); title.text="BUILDING OPERATIONS"; title.size_flags_horizontal=Control.SIZE_EXPAND_FILL; header.add_child(title)

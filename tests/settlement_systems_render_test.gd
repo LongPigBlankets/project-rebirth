@@ -12,17 +12,19 @@ func run() -> void:
 	app=load("res://scenes/main.tscn").instantiate(); root.add_child(app); app.speed=0
 	var w: WorldState=app.simulation._world
 	w.research.cheat_unlock_all=true
-	var b:=w.place_building("workshop",Vector2i(54,42),0)
-	w.place_building("tent",Vector2i(54,49),0); w.place_building("campfire",Vector2i(48,54),0)
+	var b:=w.place_building("workshop",Vector2i(54,42),0,true)
+	w.place_building("tent",Vector2i(54,49),0,true); w.place_building("campfire",Vector2i(48,54),0,true)
 	w.settlers[1].skill_practice.cooking={"solo":40.0,"mentor":10.0}
 	app.simulation.publish(); app._sync_snapshot(); app.view.refresh_buildings()
 	app._select("building",b.id)
-	expect(app.building_panel.visible and not app.founders_panel.visible,"Building has an independent inspector")
+	expect(app.plates.visible and not app.building_panel.visible,"A building shows its plates, not the panel")
+	app.toggle_details()
+	expect(app.building_panel.visible and not app.founders_panel.visible,"Its details open the building inspector")
 	app.building_panel.priority_button.pressed.emit()
 	expect(app.state.get_building(b.id).priority==4,"Priority button commits via command")
 	await capture("building")
 	app._select("settler",w.settlers[1].id)
-	expect(not app.building_panel.visible and app.founders_panel.visible,"Settler selection restores its own panel")
+	expect(app.plates.mode=="settler" and not app.building_panel.visible and app.founders_panel.visible,"Details stay open and follow the settler")
 	expect(app.skills_label.text.contains("credited h"),"Skill panel shows hours towards level 1")
 	await capture("settler")
 	w.research.cheat_unlock_all=false; w.research.record("wood",20); w.research.record("coal",4); app.simulation.publish(); app._sync_snapshot()
