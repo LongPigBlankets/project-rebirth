@@ -1,6 +1,6 @@
 extends SceneTree
 ## The five Machine Tools as installed: they fill their plots, their ports are where goods leave, nothing moves off the plot, and they saw
-## 12, 18, 24, 36 and 48 Sawn Lumber an hour. The first one makes plain wooden goods only; the others also cut metal.
+## 12, 24, 48, 96 and 192 Sawn Lumber an hour. The first one makes plain wooden goods only; the others also cut metal.
 const Factory:=preload("res://scripts/power_factory.gd")
 const Routes:=preload("res://scripts/module_routes.gd")
 const Contract:=preload("res://scripts/asset_contract.gd")
@@ -48,7 +48,7 @@ func pace() -> void:
 		var b:=BuildingData.new(); b.kind=kind; b.id=1; w.buildings.append(b)
 		expect(SAW in types.allowed_recipes and w.set_recipe(b,SAW),kind+" saws logs")
 		var recipe:Dictionary=Definitions.RECIPES[SAW]; var hourly:float=Lines.rate(w,b,recipe.production)*3600./recipe.duration*recipe.produces[0].qty
-		expect(is_equal_approx(hourly,[12.,18.,24.,36.,48.][i]),"%s saws %s an hour"%[kind,hourly]); expect(types.tech_level==i+1 and types.grade==i+1,kind+" Tech Level")
+		expect(is_equal_approx(hourly,[12.,24.,48.,96.,192.][i]),"%s saws %s an hour"%[kind,hourly]); expect(types.tech_level==i+1 and types.grade==i+1,kind+" Tech Level")
 	for id in Definitions.BUILDING_TYPES.machine_tool_g1.allowed_recipes:
 		var recipe:Dictionary=Definitions.RECIPES[id]
 		expect(recipe.produces[0].grade==1 and recipe.consumes.all(func(c): return c.good in ["wood","sawn_lumber","forestry_waste"]),"The first Machine Tool takes wood only: "+id)

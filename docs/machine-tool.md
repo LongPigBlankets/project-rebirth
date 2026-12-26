@@ -1,6 +1,6 @@
 # The Machine Tool, grades 1 to 5
 
-*26 December 2026. First drafts, built and in the game. The looks wait for the owner. Costs, build times and the pace of grade 2 are provisional.*
+*26 December 2026. First drafts, built and in the game. The looks wait for the owner. Costs and build times are provisional; each grade saws twice as fast as the one before (owner).*
 
 ![The five Machine Tools](plans/machine-tools.jpg)
 
@@ -10,7 +10,7 @@ Owner, 26 December: "Sawn lumber should be made in a cutter module rather than a
 |---|---|---|---|---|---|
 | Was | Cutter G1 | Machine Tool G1 | Machine Tool G2 and Cutter G2 | Machine Tool G3 and Cutter G3 | Machine Tool G4 and Cutter G4 |
 | Tech Level | 1 | 2 | 3 | 4 | 5 |
-| Sawn Lumber an hour | 12 | 18 | 24 | 36 | 48 |
+| Sawn Lumber an hour | 12 | 24 | 48 | 96 | 192 |
 | Saws with | A round saw past which a carriage takes the log | The same | A band between two wheels | Eight blades in a frame | Saws and lasers in a cell |
 | Cuts metal with | Nothing | A lathe and a drill on a line shaft, turned by a second engine | A milling machine, and a guillotine for sheet | A surface grinder, and a plasma torch for plate | A machining centre, and a laser for plate |
 
