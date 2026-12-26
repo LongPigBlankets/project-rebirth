@@ -63,7 +63,6 @@ func run() -> void:
 		var goal:Vector2i=(site.goal-Vector2i.ONE)/2
 		var title:String=site.name
 		var area:int=site.area
-		check(area==[500,350,400,300,450,350][i],title+" terrace size")
 		# Centre sampling and the inside margin lose a few cells along the rim.
 		check(absf(pads[i]*4.-area)<area*.1,title+" usable landing area")
 		check(buildable.has(i),title+" room for a store and its apron")

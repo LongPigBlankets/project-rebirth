@@ -30,8 +30,36 @@ The game gains too: a new game or a load no longer goes over the whole map in sc
 | detail_levels | 60 s | 33 s |
 | grass_latrine | 54 s | 51 s |
 
+## Tests that fit any map
+
+The map will change, and parts of it may one day be made by rule. A test must not break because a river, a hill or a tree moved. So the suites that broke on two trial maps (other seed, moved rivers, hills, swamp and deposits) now ask the map for a place, or make their own ground.
+
+| Question | Suite |
+|---|---|
+| Can the player pan north, south, east and west to the edge of the world and see land, rivers, hills and sea? | `tests/explore_map_test.gd` |
+| Does the map offer a dry camp, food, wood, water to drink, room to build and rivers that lead somewhere, and is it drawn where people walk? | `tests/map_rules_test.gd` |
+| Can people and lorries travel, climb, build and save anywhere in the wide world? | `tests/expanded_world_test.gd` |
+
+`tests/any_map.gd` finds places for a test:
+
+- `site(w, kind, near)`: the nearest spot where a building can stand.
+- `row(w, parts, near)`: the nearest spot where several buildings can stand together.
+- `meadows(w, size, want)`: level, dry, empty blocks of grass.
+- `places(want, rule)`: random tiles anywhere in the world that pass a rule. The same map gives the same tiles.
+- `clear(w, area)`: levels and empties an area, for a test that does not care about the map.
+
+`western_river` and `north_strip` are gone: they described the exact shape of two stretches of river. What holds for every river is in `map_rules`.
+
+To look at the walk in pictures, one for each stop:
+
+```bash
+AGENT_GODOT_WINDOW=1 EXPLORE_OUT="$PWD/test-results/explore" godot --path . -s tests/explore_map_test.gd
+```
+
 ## Writing a test
 
+- Never write a map position, a count of trees or rocks, or a height into a test. Find the place with `any_map.gd`, and check a rule ("a hill is higher than the plain"), not a number ("4 m at 159, 37").
+- After changing the map, run `map_rules`, `explore_map` and `expanded_world` first. They say in plain words what the new map lacks.
 - Needs a settlement: `WorldState.new()` and `create_map()`. It is cheap now.
 - Needs the whole game: `preload("res://tests/ready_town.gd").open()` instead of `main.tscn`. It leaves the grass out when there is no window.
 - Needs only the ground: call `preload("res://tests/ready_town.gd").bare()` before `terrain.build`.
@@ -39,7 +67,6 @@ The game gains too: a new game or a load no longer goes over the whole map in sc
 
 ## Still open
 
-- `landscape` now reaches its end, and two of its 9,680 checks fail: it expects hills north of the camp and more than 20 rock outcrops, and the present map has low ground and 17 there. The checks were never reached before.
 - Starting the game takes most of the time that is left in the suites that do so.
 
 The walking map was compared with the old one on the same ground: 3,500 random trips, with the compiled core and without it, gave the same routes, detours and connections. Every other suite gave the same result as before.

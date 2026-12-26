@@ -1,5 +1,6 @@
 extends SceneTree
 const Elevation=preload("res://scripts/terrain_elevation.gd")
+const Anywhere=preload("res://tests/any_map.gd")
 const Navigation=preload("res://scripts/terrain_navigation.gd")
 const Movement=preload("res://scripts/settler_movement.gd")
 var failures:=0
@@ -94,24 +95,25 @@ func _init() -> void:
 	expect(not Movement.clear_move(w,s,Vector3(21,0,21),[]),"Cart collision movement cannot descend across an abrupt edge")
 	var world:=WorldState.new()
 	world.create_map()
-	for hill in Elevation.HILLS:
-		expect(is_equal_approx(Elevation.level(world.terrain_heights,Vector2i(hill.center)),hill.height),"Hill has its configured summit: "+hill.name)
 	for tile in world.terrain_heights: expect(fmod(world.terrain_heights[tile],0.5)==0,"Every elevation is on the half-step lattice")
 	expect(Elevation.level(world.terrain_heights,world.depot)==0,"Camp stays flat")
-	# The floodplain river and pond stay level with the camp; the western river runs in
-	# a gorge cut into the annex's upland (western_river_test.gd).
-	for tile in world.water_tiles:
-		if tile.x>=0 and world.water_level(tile)<=-0.11: expect(Elevation.level(world.terrain_heights,tile)==0,"Water remains at its original level")
-	var ridge:=Vector3(159,0,37)
+	# The highest level top on the map: picking the ground there lands on the hill, not on the plain below it.
+	var top:=Vector2i.ZERO
+	for tile:Vector2i in world.terrain_heights:
+		var height:float=world.terrain_heights[tile]
+		if height<=Elevation.level(world.terrain_heights,top) or not world.navigation.region.has_point(tile) or world.water_tiles.has(tile): continue
+		if [Vector2i(1,0),Vector2i(0,1),Vector2i(1,1),Vector2i(-1,0),Vector2i(0,-1),Vector2i(-1,-1),Vector2i(1,-1),Vector2i(-1,1)].all(func(side): return world.terrain_heights.get(tile+side,0.0)==height): top=tile
+	var summit:=Elevation.level(world.terrain_heights,top); var ridge:=Definitions.tile_center(top)
+	expect(summit>0.0,"The valley has a hill in it")
 	var hit: Variant=Elevation.raycast(world.terrain_heights,ridge+Vector3.UP*40,Vector3.DOWN)
-	expect(hit!=null and absf(hit.y-4)<0.001,"Ground picking lands on hill, not old y=0 plane")
+	expect(hit!=null and absf(hit.y-summit)<0.001,"Ground picking lands on the hill, not on the plain")
 	var save_path: String="/private/tmp/rebirth-hills-test.json"
 	expect(world.save_to(save_path)==OK,"Elevation saves")
 	var loaded:=WorldState.load_from(save_path)
 	expect(loaded.terrain_heights==world.terrain_heights,"Elevations survive save/load exactly")
 	var session:=SimulationSession.new(world)
 	session.publish()
-	expect(session.snapshot.terrain_heights.is_read_only() and session.snapshot.walking_surface_height(ridge)==4,"Detached snapshot exposes matching immutable heights")
+	expect(session.snapshot.terrain_heights.is_read_only() and is_equal_approx(session.snapshot.walking_surface_height(ridge),summit),"Detached snapshot exposes matching immutable heights")
 	expect(session.snapshot._query.navigation.heights==world.terrain_heights,"Snapshot path queries use the same elevation rules")
 	expect(Elevation.decode(null,nav.region).is_empty(),"Null elevation data is safe")
 	# Snapshot creation and path queries must not rebuild the terrain graph per tick.
@@ -119,7 +121,7 @@ func _init() -> void:
 	for i in range(50): session.publish()
 	print("HILLS_PROFILE snapshot_mean_ms=",(Time.get_ticks_usec()-started)/50000.0)
 	started=Time.get_ticks_usec()
-	for i in range(100): world.navigation.get_id_path(Vector2i(48,54),Vector2i(78,18))
+	for i in range(100): world.navigation.get_id_path(world.depot,world.depot+Vector2i(30,-36))
 	print("HILLS_PROFILE cross_map_path_mean_ms=",(Time.get_ticks_usec()-started)/100000.0)
 	print("HILLS_TESTS: %d checks, %d failures"%[checks,failures])
 	quit(1 if failures else 0)

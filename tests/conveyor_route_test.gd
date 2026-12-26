@@ -73,15 +73,20 @@ func finder() -> void:
 	expect(Route.pieces(G2D,[Vector2i(0,0),Vector2i(5,0),Vector2i(5,1),Vector2i(9,1)]).is_empty(),"A double belt has no room to bend twice in one tile")
 	expect(Route.pieces(G1,[Vector2i(0,0),Vector2i(5,0),Vector2i(2,0)]).is_empty(),"A belt does not double back")
 
+## Level empty ground, the nearest to the camp there is.
 func open_ground(w:WorldState,size:Vector2i) -> Vector2i:
-	for y in range(20,70,3):
-		for x in range(20,100,3):
-			var area:=Rect2i(x,y,size.x,size.y)
-			if clear(w,area): return Vector2i(x,y)
+	for ring in range(0,120,3):
+		for y in range(-ring,ring+1,3):
+			for x in range(-ring,ring+1,3):
+				var area:=Rect2i(w.depot+Vector2i(x,y),size)
+				if maxi(absi(x),absi(y))==ring and w.navigation.region.grow(-3).encloses(area) and clear(w,area): return area.position
 	return Vector2i(-1,-1)
 func clear(w:WorldState,area:Rect2i) -> bool:
 	for r in w.resources: if int(r.quantity)>0 and area.has_point(r.cell): return false
 	for b in w.buildings: if area.intersects(Rect2i(b.tile,b.footprint()).grow(2)): return false
+	for x in range(area.position.x,area.end.x):
+		for y in range(area.position.y,area.end.y):
+			if not w.walkable(Vector2i(x,y)) or w.terrain_heights.has(Vector2i(x,y)): return false
 	for x in range(area.position.x,area.end.x,2):
 		for y in range(area.position.y,area.end.y,2):
 			if not w.placement_error(G1,Vector2i(x,y),0,-1,true).is_empty(): return false
@@ -91,7 +96,7 @@ func world_rules() -> void:
 	var w:=WorldState.new(); w.create_map(); w.research.cheat_unlock_all=true
 	for s in w.settlers: s.position=Definitions.tile_center(w.depot)
 	# Felled, so that there is somewhere to lay a belt.
-	for r in w.resources: if Rect2i(20,20,80,50).has_point(r.cell): r.quantity=0
+	for r in w.resources: r.quantity=0
 	var at:=open_ground(w,Vector2i(22,18)); expect(at.x>=0,"Open ground for the test"); print("GROUND ",at," ",Time.get_ticks_msec()); at+=Vector2i(3,3)
 	var count:=w.buildings.size()
 	var plan:=w.conveyor_plan(G1,[at],at+Vector2i(7,4))
@@ -139,7 +144,7 @@ func clicks() -> void:
 	var app=preload("res://tests/ready_town.gd").open(); root.add_child(app); app.speed=0
 	var w:WorldState=app.simulation._world; w.research.cheat_unlock_all=true
 	for s in w.settlers: s.position=Definitions.tile_center(w.depot)
-	for r in w.resources: if Rect2i(20,20,80,50).has_point(r.cell): r.quantity=0
+	for r in w.resources: r.quantity=0
 	for good in ["iron","wood","moving_parts"]: w.stock[good]=5000.
 	app.simulation.publish(); app._sync_snapshot()
 	for i in 4: await process_frame

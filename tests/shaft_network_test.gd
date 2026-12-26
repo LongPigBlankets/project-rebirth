@@ -7,7 +7,7 @@ func expect(ok:bool,label:String) -> void:
 	checks+=1
 	if not ok: failures+=1; push_error(label)
 func fixture(rivers:Array=[30]) -> WorldState:
-	var w:=WorldState.new(); w.needs_enabled=false; w.research.cheat_unlock_all=true
+	var w:=WorldState.new(); w.needs_enabled=false; w.research.cheat_unlock_all=true; w.frontier.omitted_houses.assign(w.Frontier.RUINS.keys())
 	for x in rivers:
 		for y in range(-25,100): w.water_tiles[Vector2i(x,y)]=true
 	w.rebuild_navigation()
@@ -39,8 +39,8 @@ func port_layouts() -> void:
 			orientations[str(directions)]=true
 		expect(orientations.size()==distinct[kind],"Rotation reaches every layout "+kind)
 func polarity() -> void:
-	var left:={"cell":Vector2i(0,0),"direction":Vector2i.RIGHT,"transport":"mechanical"}
-	var right:={"cell":Vector2i(1,0),"direction":Vector2i.LEFT,"transport":"mechanical"}
+	var left:={"id":"left","cell":Vector2i(0,0),"direction":Vector2i.RIGHT,"transport":"mechanical"}
+	var right:={"id":"right","cell":Vector2i(1,0),"direction":Vector2i.LEFT,"transport":"mechanical"}
 	for pair in [["two_way","two_way",true],["two_way","in",true],["two_way","out",true],["out","in",true],["in","in",false],["out","out",false],["two_way","utility",false]]:
 		var p:=left.duplicate(); p.kind=pair[0]
 		var q:=right.duplicate(); q.kind=pair[1]
@@ -92,8 +92,8 @@ func tee_splits() -> void:
 	var restored:=WorldState.load_from(path)
 	expect(restored!=null,"Load shaft network")
 	if restored==null: return
-	# The fixture's hand-placed river is not map data, so the loaded world gets the same river.
-	for y in range(-25,100): restored.water_tiles[Vector2i(30,y)]=true
+	# The fixture's made-up field is not map data, so the loaded world gets the same river and the same level ground.
+	restored.water_tiles=w.water_tiles.duplicate(); restored.terrain_heights=w.terrain_heights.duplicate()
 	restored.rebuild_navigation(); restored.industry.tick(restored)
 	var loaded_tee=restored.get_building(tee.id)
 	expect(loaded_tee!=null and loaded_tee.kind=="shaft_tee" and loaded_tee.display_name=="Mill junction" and restored.get_building(south.id).quarter_turns==1,"Variant, custom name and rotation survive")

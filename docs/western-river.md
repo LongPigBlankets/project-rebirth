@@ -158,9 +158,9 @@ with the build before it.
 
 ## Tests and captures
 
-`tests/western_river_test.gd` covers the course, levels, rapids, banks, drinking,
-bridges (the concrete bridge too), coves, wheels, reachability, terrain agreement,
-the water field, the drops and dam sites. `tests/rapid_detail_test.gd` covers the
+`tests/map_rules_test.gd` checks what holds for any river: levels, drinking, standing
+bridges, wheels, reachability, terrain agreement and the water field. No test pins this
+river's exact course. `tests/rapid_detail_test.gd` covers the
 detailed rapid: its fall, glassy lip and tongue, white band, standing waves, the
 boulders' pillows, gameplay levels left alone, and the seam with the main surface.
 `tests/bridge_span_test.gd` covers bridge spans and `tests/building_flatten_test.gd`

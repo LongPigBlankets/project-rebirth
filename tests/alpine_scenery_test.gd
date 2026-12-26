@@ -1,6 +1,7 @@
 extends SceneTree
 ## Headless checks for the outer scenery. The two tree LODs count as one site.
 const Scenery=preload("res://scripts/outer_scenery.gd")
+const Anywhere=preload("res://tests/any_map.gd")
 const Spurs=preload("res://scripts/ridge_spurs.gd")
 const Elevation=preload("res://scripts/terrain_elevation.gd")
 const Land=preload("res://scripts/world_extent.gd")
@@ -146,6 +147,15 @@ func check_woodland() -> void:
 	check(not mix.has(0),"Missing woodland species")
 	print("WOODLAND ",total," sites, ",upper," above 300 m, species ",mix)
 
+## The most wooded patch that has fallen rock among its firs.
+func thickest() -> Vector2i:
+	var keys:Array=scenery.woodland.keys()
+	keys.sort_custom(func(a,b): return scenery.woodland[a].size()>scenery.woodland[b].size())
+	for key in keys:
+		var patch:=scenery.placements(key)
+		if not patch[Scenery.FIR].is_empty() and not patch[Scenery.FRACTURE].is_empty(): return key
+	return keys[0]
+
 func check_stones() -> void:
 	var shapes:={}
 	for mesh in scenery.stone_meshes:
@@ -163,8 +173,8 @@ func check_stones() -> void:
 			check(face.length_squared()>1e-12 and face.dot(normals[a]+normals[b]+normals[c])>0.,
 				"Rock faces must have area and outward winding")
 	check(shapes.size()==3*Scenery.Rocks.VARIANTS,"Distinct boulder, ledge and slab variants")
-	# Close-up by the eastern plateau. Check placements independently of the bins.
-	var patch:=scenery.placements(Vector2i(15,-23)-Land.ORIGIN/160)
+	# Close up, on the most wooded slope. Check placements independently of the bins.
+	var patch:=scenery.placements(thickest())
 	check(not patch[Scenery.FIR].is_empty() and not patch[Scenery.FRACTURE].is_empty(),"Mixed rock and tree sites")
 	for kind in Scenery.Trees.COUNT:
 		for tree:Transform3D in patch[kind]:
@@ -187,9 +197,16 @@ func check_ridges() -> void:
 			check(Land.bank(p.x,p.y)>35. and p.y>Land.shore(p.x),"No cliff group in water")
 			count+=1
 	check(count>0,"The mountain bake includes rock groups")
-	for flat in [Land.placed(Vector2(2320.,-3860.)),Land.placed(Vector2(2260.,9800.)),Land.placed(Vector2(40.,10290.)),Vector2(100.,99.)]:
-		check(absf(Spurs.offset(flat))<.001,"Keep shelves, the dam site and the core unchanged")
-	var focus:=Vector3(2920.,500.,-4000.)
+	for tile in Anywhere.places(200,func(at): return Land.region_id(at)>0 and Land.usable(at) and Land.level(at)<12.): check(absf(Spurs.offset(Vector2(tile)*2.+Vector2.ONE))<.001,"Keep low open country unchanged at %s"%tile)
+	check(absf(Spurs.offset(Vector2(Land.CORE.get_center())*2.))<.001,"Keep the core unchanged")
+	# The steepest carving there is: the rock group that stands highest above its survey.
+	var focus:=Vector3.ZERO
+	for key:Vector2i in ridges.sites:
+		var buffer:PackedFloat32Array=ridges.sites[key]
+		for i in range(0,buffer.size(),12):
+			var p:=Vector2(buffer[i+3],buffer[i+11])
+			if Spurs.offset(p)>focus.y: focus=Vector3(p.x,Spurs.offset(p),p.y)
+	focus.y=Land.ground(focus.x,focus.z)+400.
 	var hit=Elevation.raycast({},focus,Vector3.DOWN,Spurs.surface)
 	var ground:=Land.ground(focus.x,focus.z)
 	check(hit!=null and absf(hit.y-Spurs.surface(focus,ground))<.01 and absf(hit.y-ground)>1.,
@@ -197,7 +214,7 @@ func check_ridges() -> void:
 	ridges.follow(focus)
 	var original:=ridges.get_child_count()
 	check(original>0 and ridges.patches.size()==(2*Spurs.RADIUS+1)**2,"Local cliff batches")
-	ridges.follow(Vector3(-3190.,96.,10490.))
+	ridges.follow(focus+Vector3(5000.,0.,5000.))
 	ridges.follow(focus)
 	var active:=0
 	for patch in ridges.patches.values():
@@ -216,8 +233,8 @@ func run() -> void:
 	root.add_child(scenery)
 	scenery.cover.material=ShaderMaterial.new()
 	scenery.cover.material.shader=preload("res://shaders/outer_land.gdshader")
-	var shelf:=Land.placed(Vector2(2320.,-3860.))
-	var focus:=Vector3(shelf.x,79.,shelf.y)
+	var middle:=(Vector2(thickest())+Vector2(.5,.5))*Scenery.SIZE
+	var focus:=Vector3(middle.x,Land.ground(middle.x,middle.y),middle.y)
 	scenery.follow(focus)
 	check_stones()
 	check_ridges()
@@ -230,7 +247,6 @@ func run() -> void:
 		var kind:int=initial[p]
 		counts[kind]+=1
 		check(Land.bank(p.x,p.z)>=0. and p.z>=Land.shore(p.x),"Decorations stay out of water")
-		check(Vector2(p.x-focus.x,p.z-focus.z).length()>40.,"Shelf centre stays clear")
 		if kind<Scenery.FRACTURE:
 			tree=p
 			var grade:=scenery._gradient(Vector2(p.x,p.z)).length()
@@ -258,7 +274,7 @@ func run() -> void:
 		var inside:=Rect2i(b.tile,b.footprint()).grow(3).has_point(Definitions.world_tile(p))
 		check(cleared.has(p)!=inside,"Clear only sites near a building")
 	scenery.clear_sites([])
-	scenery.follow(Vector3(-3190.,96.,10490.))
+	scenery.follow(focus+Vector3(5000.,0.,5000.))
 	scenery.follow(focus)
 	check(scenery.patches.size()==(2*Scenery.RADIUS+1)**2,"Bound the loaded area")
 	check(initial==sites(),"Reloading a patch gives the original sites")

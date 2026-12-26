@@ -39,7 +39,7 @@ point bar, and east of it a backswamp. Course and shapes are pure functions in
 
 ## Tests and captures
 
-`tests/north_strip_test.gd` covers the course, the cut bank, reachability of the
-strip, the terrain's agreement with walking heights, the depth under the bend, and
-the swamp's pools, boggy floor, rim and building rule. `tests/river_look_capture.gd`
+`tests/map_rules_test.gd` checks what holds for any map: the ground can be reached,
+it is drawn at walking height, the bed lies under the water, and nothing is built on
+boggy ground. No test pins this strip's exact shape. `tests/river_look_capture.gd`
 has the views `north`, `north-bend` and `north-swamp`.
