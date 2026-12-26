@@ -642,7 +642,15 @@ func refresh_buildings() -> void:
 	# Pipes that formed by themselves between modules standing side by side.
 	var Snap:=state.Industry.SnapPipes
 	for sides in Snap.neighbours(state.buildings.filter(func(b): return not b.under_construction)):
-		for route in Snap.routes(sides[0],sides[1],site_height): buildings_root.add_child(Snap.draw(route))
+		for route in Snap.routes(sides[0],sides[1],site_height):
+			if route.transport!="heat": buildings_root.add_child(Snap.draw(route))
+	# Heat goes through a covered brick channel, whichever way the two modules face.
+	heat_channels.clear()
+	for b in state.buildings:
+		if not b.under_construction and building_nodes.has(b.id) and building_nodes[b.id].get_child_count()>0: HeatChannel.learn(b.kind,building_nodes[b.id].get_child(0))
+	for route in HeatChannel.routes(state.buildings):
+		var ends:=[site_height(state.get_building(route.from)),site_height(state.get_building(route.to))]
+		var channel:=HeatChannel.draw(route,ends.max(),ends.min()); buildings_root.add_child(channel); heat_channels.append([route.from,channel])
 	var joints:Array=state.Industry.Slide.joints(state.buildings.filter(func(b): return not b.under_construction))
 	for b in state.buildings: # The runners for liquid metal follow their ports.
 		if b.kind not in ["furnace","process_chamber","casting_mould"] or b.under_construction or not building_nodes.has(b.id): continue
@@ -658,6 +666,7 @@ func refresh_buildings() -> void:
 		var climb:Dictionary=state.Industry.Gas.fitting(dock,site_height(state.get_building(dock.site_id)))
 		if not climb.is_empty(): buildings_root.add_child(Snap.draw(climb))
 	for joint in joints+state.Industry.Slide.flues(state.buildings.filter(func(b): return not b.under_construction),joints):
+		if joint.transport=="heat": continue
 		buildings_root.add_child(state.Industry.Slide.draw(joint,minf(site_height(state.get_building(joint.from)),site_height(state.get_building(joint.to)))))
 	buildings_root.add_child(preload("res://scripts/power_line_view.gd").build(state.buildings,state.terrain_heights,building_nodes,state.frontier.omitted_houses))
 	operations.prune(building_nodes)
@@ -669,6 +678,8 @@ func refresh_buildings() -> void:
 ## The ground a building stands on.
 func site_height(b) -> float: return state.walking_surface_height(b.world_position())
 
+const HeatChannel:=preload("res://scripts/heat_channel.gd")
+var heat_channels:=[] # [giver, its channel]
 var _frame_seconds:=0.0
 var _step_seconds:=0.0
 
@@ -797,6 +808,7 @@ func update_people(playback_delta:float=0.0,speed:float=1.0) -> void:
 		for child in ground_good_nodes[pile.id].get_children():
 			if child is StaticBody3D: child.collision_layer=1 if pile.quantity>0 else 0
 	if piles_changed: map_layer.get_node("Terrain").update_pile_clearings(state.ground_goods)
+	for pair in heat_channels: HeatChannel.warm(pair[1],state.get_building(pair[0]))
 	for b in state.buildings:
 		if building_nodes.has(b.id):
 			var visual: Node3D = building_nodes[b.id].get_child(0)
@@ -1060,6 +1072,11 @@ func show_preview(kind: String, tile: Vector2i, rotation: int, valid: bool) -> v
 	if preload("res://scripts/underground_fields.gd").supports(kind):
 		preload("res://scripts/field_survey_view.gd").draw(state,preview,kind)
 	if state.Industry.is_connectable(b): IndustrialView.port_markers(self,preview,b,preview.position,valid)
+	if valid and (HeatChannel.gives(kind) or HeatChannel.takes(kind)):
+		# The brick channels it would form.
+		var pulse:=ShaderMaterial.new(); pulse.shader=IndustrialView.PortPulse; b.id=1<<40
+		for route in HeatChannel.routes(state.buildings+[b],b.id):
+			var channel:=HeatChannel.draw(route,preview.position.y,preview.position.y,pulse); channel.position-=preview.position; preview.add_child(channel)
 	if preload("res://scripts/power_lines.gd").part_of(kind):
 		# The cables it would string, before it is built.
 		var ghost:=BuildingData.new(); ghost.id=1<<40; ghost.kind=kind; ghost.tile=b.tile; ghost.quarter_turns=b.quarter_turns

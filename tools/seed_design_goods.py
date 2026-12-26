@@ -56,7 +56,7 @@ GOODS = [
     ('tantalum', 'Tantalum', 'solid', 'metal', None), ('platinum_group_metals', 'Platinum Group Metals', 'solid', 'metal', None), ('sodium_metal', 'Sodium Metal', 'hazard', 'metal', None),
     ('alloy_scrap', 'Alloy Scrap', 'bulk', 'metal', None),
     # 3 Chemicals
-    ('acid', 'Acid', 'liquid', 'chemical', G('Weak acid · acetic', 'Sulfuric', 'Strong mineral', 'Hydrofluoric')),
+    ('acid', 'Acid', 'liquid', 'chemical', G('Sulfuric', 'Hydrochloric', 'Hydrofluoric')),
     ('alkali', 'Alkali', 'solid', 'chemical', G('Wood-ash lye and lime', 'Soda ash', 'Caustic soda', 'Anhydrous / high purity')),
     ('chlorine', 'Chlorine', 'gas', 'chemical', None), ('fluorine', 'Fluorine', 'gas', 'chemical', None), ('oxygen', 'Oxygen', 'gas', 'chemical', None), ('nitrogen', 'Nitrogen', 'gas', 'chemical', None),
     ('air_gas', 'Air Gas', 'gas', 'chemical', G('Compressed air', 'Argon', 'Neon, krypton, xenon', 'Helium')),

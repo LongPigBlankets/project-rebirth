@@ -62,8 +62,8 @@ The game had a Mixer G1 at Tech Level 3 and a Mixer G2 at Tech Level 5, for pain
 |---|---|---|
 | In the game now | Concrete G1 to G3, paint, cleaning products G1 to G4, lubricant G2 and G3, feeds for the Granulator and polymer lines | Stirring only |
 | Proposed for G2 | Soap (Toiletries G2 to G4), resins from formaldehyde (Thermoset Plastics G1 and G2), ammonium sulfate fertiliser liquor | Stirred together in one pot, at most warm |
-| Proposed for G3 | Acid G3 from mineral salts, Acid G4 from flux | A salt stirred into acid gives off fumes: needs the sealed drum and the washer |
-| Stays in the chemical plants | Acid G2, alkali, chlorine, formaldehyde, amine, olefins, thermoplastics | Needs gas, pressure, great heat, a catalyst or electric current |
+| Proposed for G3 | Acid G2 from mineral salts, Acid G3 from flux | A salt stirred into acid gives off fumes: needs the sealed drum and the washer |
+| Stays in the chemical plants | Acid G1, alkali, chlorine, formaldehyde, amine, olefins, thermoplastics | Needs gas, pressure, great heat, a catalyst or electric current |
 
 The rule behind it: **if it only has to be stirred, it belongs in the Mixer.**
 
@@ -117,5 +117,5 @@ Owner, 26 December, on the first three models: "they don't indicate their functi
 
 ## Next
 
-- The recipes proposed above for grades 2 and 3 (soap, resins, fertiliser liquor, Acid G3 and G4) are not moved yet.
+- The recipes proposed above for grades 2 and 3 (soap, resins, fertiliser liquor, Acid G2 and G3) are not moved yet.
 - The Block Yard in [the manufacturing block](manufacturing-block.md) was drawn for a 12 x 10 m Mixer and needs a new place.

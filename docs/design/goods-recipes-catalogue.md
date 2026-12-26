@@ -205,19 +205,19 @@ Eighteen graded goods replacing the earlier flat recipe list. Named compounds (n
 ### Ore recovery and catalysts
 
 - Separate Magnesium Ore from compatible Mixed Ore. The refinery takes the concentrate, metallurgical silicon, medium heat and power to yield magnesium, slag and carbon dioxide. [USGS magnesium production](https://pubs.usgs.gov/of/2001/of01-341/of01-341.pdf#page=24)
-- Separate Vanadium Ore from a qualifying parcel and refine solid Vanadium. Alternatively, each 10 kg Metal Scrap batch gives 10 kg Waste Metal, with a provisional 5% chance of replacing 1 kg with Vanadium. Use Vanadium, oxygen and low heat for Vanadium Catalyst. The oxide is internal to the workshop. The catalyst remains installed on the Acid G2 (Sulfuric) line. [Royal Society of Chemistry](https://periodic-table.rsc.org/element/23/vanadium)
+- Separate Vanadium Ore from a qualifying parcel and refine solid Vanadium. Alternatively, each 10 kg Metal Scrap batch gives 10 kg Waste Metal, with a provisional 5% chance of replacing 1 kg with Vanadium. Use Vanadium, oxygen and low heat for Vanadium Catalyst. The oxide is internal to the workshop. The catalyst remains installed on the Acid G1 (Sulfuric) line. [Royal Society of Chemistry](https://periodic-table.rsc.org/element/23/vanadium)
 - Refine 4 Bauxite with 2 Alkali G3 (Caustic soda), 2 Water and medium heat for 2 Alumina and 4 Red Mud. Activate Alumina in the catalyst workshop or supply the primary aluminium cell. That cell uses 2 Alumina, 0.1 Flux G3 (Synthetic cryolite), 0.4 Petroleum Coke G2 (Calcined petroleum coke), 0.1 Tar G3 (Pitch), nitrogen and electricity per aluminium unit. Red Mud is charged only at refining. [Alumina refining](https://aluminium.org.au/about-aluminium/how-aluminium-is-made/alumina-refining/)
 
 ### Acid
-Use exact grades for industrial acid inputs. G1 is vinegar-derived acetic acid, G2 is sulfuric acid including dilute electrolyte, G3 represents strong mineral acid (hydrochloric in the current draft) and G4 is hydrofluoric acid.
+Use exact grades for industrial acid inputs. G1 is sulfuric acid including dilute electrolyte, G2 is hydrochloric acid and G3 is hydrofluoric acid. Vinegar is its own good and no grade of acid (owner, 26 December 2026).
 
-G1 cleans oxidised copper contacts before remelting and supplies descaling cleaner. Copper electrorefining takes G2. Each industrial acid-consuming run produces one Toxic Sludge stream. Wet gold concentration and refining each have one such stream. Finished jewellery and culinary vinegar do not incur that cost. [Copper cleaning](https://www.exploratorium.edu/explore/science/activity/copper-caper) and [electrorefining](https://web.mit.edu/2.813/www/Class%20Slides%202012/Materials%20Production%202012.pdf#page=41)
+Vinegar cleans oxidised copper contacts before remelting and supplies descaling cleaner. Copper electrolysis and electrorefining take G1. Each industrial acid-consuming run produces one Toxic Sludge stream. Wet gold concentration and refining each have one such stream. Finished jewellery and culinary vinegar do not incur that cost. [Copper cleaning](https://www.exploratorium.edu/explore/science/activity/copper-caper) and [electrorefining](https://web.mit.edu/2.813/www/Class%20Slides%202012/Materials%20Production%202012.pdf#page=41)
 
 **Recipes**: lead chamber (roast pyrite/bog iron → SO2 + air + water + nitre; *Burner, Contactor, lead-lined chamber*) · contact process (vanadium catalyst; *Reactor, Compressor*) · salt + sulfuric → HCl · chlorine + hydrogen burned → clean HCl · ammonia + oxygen + platinum → nitric · fluorspar + sulfuric → HF (**requires Monel or nickel vessel**)
 
 **Consumed by**: copper electrorefining, batteries, phosphate fertiliser, wood hydrolysis, e-waste leaching, tanning, pickling, nitration, explosives, fluoropolymers.
 
-G4 gates fluorine chemistry and needs special vessels.
+G3 gates fluorine chemistry and needs special vessels.
 
 ### Alkali
 G1 Wood-ash lye and lime · G2 Soda ash · G3 Caustic soda (NaOH/KOH) · G4 Anhydrous / high purity
@@ -299,7 +299,7 @@ G3 Shampoo, toothpaste, deodorant — + synthetic surfactants, Pigment, fragranc
 G4 Cosmetics and personal care — + emulsifiers, preservatives, packaging
 
 ### Cleaning Products
-G1 Lye, sand scour, vinegar — Alkali G1, Acid G1
+G1 Lye, sand scour, vinegar — Alkali G1, Vinegar
 G2 Washing soda, bleach, scouring powder — Alkali G2, Chlorine
 G3 Synthetic detergent — surfactants from Olefins or Aromatics, builders, Mineral Salts
 G4 Enzymatic and specialised — biological detergent, degreasers, CIP chemicals for food and pharma plant
@@ -1018,7 +1018,7 @@ Three goods, three recipe families. Each preserved good accepts any grade of its
 |---|---|---|---|
 | **Smoking** | Raw food + Solid Biofuel G2-3 | Retort G1 | Earliest. Meat and fish only. Adds flavour, partial preservation |
 | **Salting / curing** | Raw food + Industrial Salt | Process chamber | Meat and vegetables. Cheap, needs a salt source |
-| **Pickling** | Raw food + Vinegar or Acid G1 + Industrial Salt | Vessel G1, Process chamber | Vegetables and fruit. Uses the vinegar line |
+| **Pickling** | Raw food + Vinegar + Industrial Salt | Vessel G1, Process chamber | Vegetables and fruit. Uses the vinegar line |
 | **Drying** | Raw food + heat | Burner G1, Ventilation | All three. Lowest quality, lowest cost |
 | **Tinning / canning** | Raw food + Sheet G2 (tin-plated) or Bottle | Press, Burner G2 (retort sterilise), Joining | Best quality and shelf life. Needs the tinplate or glass chain |
 | **Sugaring** | Fruit + Sugar | Burner G1, Vessel G1 | Jam and preserves |
@@ -1028,7 +1028,7 @@ Three goods, three recipe families. Each preserved good accepts any grade of its
 ### Sugar
 G1 Raw sugar — Sugar Beets or Sugarcane + Limestone + CO2 (carbonatation) · *Crusher, Process chamber, Contactor*
 G2 Refined sugar — + Filter Media G2 (activated carbon decolourising)
-G3 Syrup and glucose — Grains or Starch Roots hydrolysed with Acid G2 or enzymes
+G3 Syrup and glucose — Grains or Starch Roots hydrolysed with Acid G1 or enzymes
 
 **Consumed by**: Cooked Food, Preserved Fruit (sugaring), Ethanol, carbonated beverages, Yeast culture, and as a settler morale good in its own right.
 
@@ -1039,7 +1039,7 @@ G3 Syrup and glucose — Grains or Starch Roots hydrolysed with Acid G2 or enzym
 | **Flour** | Grains milled | Crusher / millstone, water wheel or Motor |
 | **Bread** | 1 Flour + 1 Water → 1 Bread | Any kitchen |
 | **Cooked Rice** | 1 Rice → 1 Cooked Rice | Any kitchen |
-| **Vinegar** | Ethanol + air, acetic fermentation | Process chamber. *Also Acid G1 for industry* |
+| **Vinegar** | Ethanol + air, acetic fermentation | Process chamber. *Also cleans metal and limescale* |
 | **Vegetable Oil** | Oil Crops pressed, optionally solvent-extracted | Press G2, Separator, Liquid filter. *Solvent extraction at G3 raises yield but consumes Solvent G2* |
 
 ### Cooked Food
@@ -1092,7 +1092,7 @@ What everything becomes when decay finishes. Not a dead end — it is the input 
 | **Forestry Waste** | Bark, sawdust, prunings, offcuts | Solid Biofuel G2, particleboard, hydrolysis feed |
 | **Lignin** | Byproduct of pressing biomass, wood hydrolysis and pulping | **Solid Biofuel G4** (dense lignin matter), Pure Carbon G2 (hard carbon) feedstock, binder |
 
-*This is the loop that makes agriculture worth the investment beyond calories: waste streams feed fuel, carbon and chemistry. The wood ethanol route consumes Acid G2 and returns Lignin — so the food chain and the plastics chain share a plant.*
+*This is the loop that makes agriculture worth the investment beyond calories: waste streams feed fuel, carbon and chemistry. The wood ethanol route consumes Acid G1 and returns Lignin — so the food chain and the plastics chain share a plant.*
 
 ### Design notes
 - **Perishability** is a per-good decay rate, not a grade. Milk, Meat, Vegetables and Fruit spoil fast; Grains, Rice and Flour keep; Dairy, Beer and Wine improve or hold
@@ -1201,7 +1201,7 @@ G4 Modern analgesics
 
 ### Anaesthetics
 All three early routes come from chains already built.
-G1 Ether — Ethanol + Acid G2 · *Column, Condenser*
+G1 Ether — Ethanol + Acid G1 · *Column, Condenser*
 G2 Chloroform — Methane + Chlorine · *Reactor G2*. Nitrous oxide — ammonium nitrate heated · *Retort*
 G3 Modern inhaled and injectable — fluorinated agents, so gated on Fluorine
 G4 Precision anaesthesia with monitoring — needs Medical Equipment G3+

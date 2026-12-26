@@ -7,13 +7,14 @@ Owner, 2026-12-25: "make the furnace require medium heat or high heat as appropr
 Owner, 2026-12-26: "make heat transferable without steam only module to adjacent module and with a pipe along with steam transferable via pipe too".
 
 - **By touch.** A machine that makes heat keeps it. A machine whose wall touches it takes what a batch needs. Corner to corner does not count, and there is no longer a pool of heat for the whole settlement.
+- **The brick channel.** Owner, 2026-12-26: heat passing to a neighbouring module makes "a brick channel, covered, which directs heat to the adjacent module's heat inport". It forms by itself where two such modules touch, one for each pair, and shows while you are still placing either of them. It runs straight across the shared edge to the heat inlet if that lies on it, and otherwise to the nearest wall. If the machine stands more than 3 m back, or its inlet is on another side, the channel ends in a brick shaft with an iron lid and goes underground from there. The slots in its iron cleaning doors glow while there is heat to give. It costs nothing and takes no ground (`scripts/heat_channel.gd`, pictures in `docs/plans/heat-channels.jpg`).
 - **By pipe.** A Steam Pipe laid up to any machine that needs heat brings it with the steam. Steam starts 1,000 m of range for each heat grade and cools on the way, so Medium work needs steam with more than 1,000 m left on arrival. The steam is used up.
 - **In a line** of process machines, a heat maker against any one of them serves the line.
 - A heat maker nobody draws on stops burning after four batches.
 - **Basic Oven**, 4 x 4 m: 2 wood, 1 charcoal, 1 coal or 1 Solid Biofuel an hour to 1 Low heat. It does the job the kiln's own firebox did, and costs clay and wood so that the first bricks are not locked behind bricks. Put it against a kiln for bricks, or against a kitchen.
 - Medium and High heat come from a Heat Source or a Burner, now against any machine, not only a furnace.
 
-Test: `tests/heat_rule_test.gd`.
+Tests: `tests/heat_rule_test.gd`, `tests/heat_channel_test.gd`.
 
 ## Furnace work
 

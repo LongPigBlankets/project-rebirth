@@ -175,23 +175,24 @@ func live_line() -> void:
 		expect(published.stats.get("process_owner")==b.id and published.operation_working,"Published state "+node.kind)
 
 func contention() -> void:
-	# The same mixer can be the end of an acid line or start a resin line.
+	# The same mixer can be the middle of a coal-tar resin line or start a resin line of its own.
 	var w:=WorldState.new(false)
 	w.research.cheat_unlock_all=true
 	var column:=BuildingData.new()
 	column.kind="process_column_g1"
 	column.id=1
 	w.buildings.append(column)
-	expect(w.set_recipe(column,"order_acid_1_bcdc1f766cb3"),"Select acid")
-	var mixer=Fixture.assemble(w,column,Definitions.RECIPES[column.current_recipe].production)[1]
+	expect(w.set_recipe(column,"order_thermoset_plastic_1_3b686a9f6e30"),"Select coal-tar resin")
+	var line=Fixture.assemble(w,column,Definitions.RECIPES[column.current_recipe].production)
+	var mixer=line[1]
 	expect(w.set_recipe(mixer,"order_thermoset_plastic_1_4f2cbe9ed8cb"),"Select resin")
-	var reactor=Fixture.assemble(w,mixer,Definitions.RECIPES[mixer.current_recipe].production)[1]
+	var reactor=line[2]
 	for node in [column,mixer]:
 		var s:=SettlerData.new()
 		s.id=node.id+10
 		s.workplace_id=node.id
 		w.settlers.append(s)
-	expect(Orders.line_owner(w,mixer)==column and Orders.line_owner(w,reactor)==null,"Primary has first claim")
+	expect(Orders.line_owner(w,mixer)==column and Orders.line_owner(w,reactor)==column,"Primary has first claim")
 	mixer.priority=column.priority-1
 	expect(Orders.line_owner(w,mixer)==null and Orders.line_owner(w,reactor)==mixer,"Higher priority wins")
 	expect(Orders.Lines.reservation(w,column).get("reason","").begins_with("Already in use"),"Report contention")
@@ -210,7 +211,7 @@ func _init() -> void:
 		for edge in r.production.line:
 			for kind in edge.kinds: expect(available.has(kind),"Build menu "+kind)
 		for host in entry.hosts: variants(r,host,[])
-	expect(exercised.size()==30,"24 new lines and six existing orders")
+	expect(exercised.size()==29,"23 new lines and six existing orders")
 	expect(slid>0 and slid<layouts/4,"A few turned machines still join by a moved port: %d"%slid)
 	print("PROCESS_LINES_TEST: %d orders, %d layouts, %d checks, %d failures"%[exercised.size(),layouts,checks,failures])
 	quit(1 if failures else 0)

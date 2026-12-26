@@ -8,7 +8,7 @@ The owner's answers to the 28 points in `manufacturing-open-recipes.md`, now in 
 |---|---|---|
 | 1 | Recovered | 6 E-Waste to 1 Copper G1 + 3 Metal Scrap + 1 Salvaged Plastic; 4 old contacts to 2 (*mine*) |
 | 2 | Fire-refined | 12 ore + 1 Medium heat to 6 molten + 6 slag; **12 Copper G1 + 1 Medium heat to 8 molten + 4 Metal Scrap**; 6 Copper G1 + 2 Vinegar to 4 + 2 Metal Scrap (*mine*) |
-| 3 | Electrolytic, from Tech Level 2 | 8 Copper G2 + 1 Acid + 0.02 MWh to 8 + 1 Toxic Sludge in Electrolyser G1 (*mine*) |
+| 3 | Electrolytic, from Tech Level 2 | 8 Copper G2 + 1 Acid G1 + 0.02 MWh to 8 + 1 Toxic Sludge in Electrolyser G1 (*mine*) |
 | 4 | High-conductivity | the old grade 3 |
 | 5 | Oxygen-free or silver-bearing | the old grade 4 |
 
@@ -21,12 +21,26 @@ The owner's answers to the 28 points in `manufacturing-open-recipes.md`, now in 
 | Good | Batch | Where |
 |---|---|---|
 | Sawn Lumber | 16 wood to 12 + 4 Forestry Waste, or + 4 Woodchips | Cutter G1 to G4 (`cutter.md`), at half speed in a Workshop |
-| Leather G1 | 8 hides + 2 Vinegar (or 2 Acid) + 4 water to 4 + 4 Wastewater (*mine*) | Leather works; a Workshop takes 2 hours |
+| Leather G1 | 8 hides + 2 Vinegar (or 2 Acid G1) + 4 water to 4 + 4 Wastewater (*mine*) | Leather works; a Workshop takes 2 hours |
 | Lime | 6 limestone + 1 Medium heat to 4 lime + 2 CO2 (*mine*) | Kiln |
 | Cement G1 | 4 lime + 2 sand to 4 | Kiln, Crusher |
 | Bricks | 12 clay + 1 Low heat to 12 (*mine*) | Kiln |
 
 Limestone and lime are two goods in the game. The other input to lime is heat and the other output is CO2, as in a real lime kiln.
+
+## Vinegar and acid
+
+Owner, later the same day: "separate vinegar from acid and make acid have only 3 grades not 4". Vinegar no longer turns into acid.
+
+| Grade | Name | From |
+|---|---|---|
+| 1 | Sulfuric | 6 gypsum + 1 carbon + 1 water + 1 High heat to 3 + 2 lime, in a Process Column G1 from Tech Level 2 (*mine*); or the contact process from sulfur, as before, from Tech Level 3 |
+| 2 | Hydrochloric | the old grade 3 |
+| 3 | Hydrofluoric | the old grade 4 |
+
+- Every use moved down one grade with it: electrorefining, batteries, fertiliser and sand washing take Sulfuric, gold refining takes Hydrochloric, optics, fluorine and synthetic cryolite take Hydrofluoric.
+- The gypsum recipe is an addition. Copper G3 opens at Tech Level 2, and sulfur for the contact process comes only from oil and gas, later. Gypsum can be dug at Tech Level 2.
+- Limescale cleaner was made with the old acetic acid. It now takes 1 Vinegar + 2 water + 1 bottle to 2, and no longer leaves Toxic Sludge (*mine*).
 
 ## Glass
 

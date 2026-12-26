@@ -280,6 +280,32 @@ def shift_copper(orders):
             order['name'] = order['name'].replace(f'Copper G{old}', f'Copper G{parts[at]}')
 
 
+ACID = {1: ('Sulfuric', 1), 2: ('Hydrochloric', 1.5), 3: ('Hydrofluoric', 2.3)}
+
+
+def shift_acid(orders):
+    """Vinegar is no acid grade (owner, 26 December 2026): sulfuric, hydrochloric and hydrofluoric acid are grades 1 to 3. Runs once."""
+    if not any(t['good'] == 'acid' and t['grade'] == 4 for r in orders for t in r['produces']):
+        return
+    orders[:] = [r for r in orders if not (r['product_family'] == 'acid' and r['produces'][0]['grade'] == 1)]
+    for order in orders:
+        if order['id'] == 'order_cleaning_products_1_22cf361b307e':
+            continue  # Rewritten in materials(): it always meant vinegar.
+        for entry in order['consumes']+order['produces']:
+            if entry['good'] == 'acid':
+                for key in ('min_grade', 'max_grade', 'grade'):
+                    if key in entry:
+                        entry[key] = max(1, entry[key]-1)
+        if order['product_family'] == 'acid':
+            for level in (2, 3, 4):
+                if f'acid_{level}_' in order['id']:
+                    order['id'] = order['id'].replace(f'acid_{level}_', f'acid_{level-1}_')
+                    order['name'] = order['name'].replace(f'Acid G{level}', f'Acid G{level-1}')
+                    if 'derived_from' in order['production']:
+                        order['production']['derived_from'] = order['production']['derived_from'].replace(f'acid_{level}_', f'acid_{level-1}_')
+                    break
+
+
 def out(good, qty, grade=1):
     return dict(good=good, grade=grade, qty=qty)
 
@@ -340,7 +366,7 @@ def materials(orders):
     add(order['id'], 'copper', 'Copper', 2, 'Strip with vinegar', SHOPS, [line('copper', 6, 1, 1), line('vinegar', 2)],
         [out('copper', 4, 2), out('scrap', 2)], 'Vinegar lifts the tarnish and loosens plating and solder. Slower than a furnace, but it needs no heat.')
     add(order['id'], 'copper', 'Copper', 3, 'Basic electrolysis', ['electrolyser_g1', 'electrolyser_g2', 'electrolyser_g3'],
-        [line('copper', 8, 2, 2), line('acid', 1), line('electricity', .02)], [out('copper', 8, 3), out('toxic_sludge', 1)],
+        [line('copper', 8, 2, 2), line('acid', 1, 1, 1), line('electricity', .02)], [out('copper', 8, 3), out('toxic_sludge', 1)],
         'Copper leaves the raw plate and settles clean on the other. It comes out solid, so it needs no casting.', station='Refinery and electrolyser')
     drop('order_cast_copper_3', 'order_cool_copper_3', 'order_refinery_cast_copper_3')
     # Lead and zinc.
@@ -364,9 +390,15 @@ def materials(orders):
                        ('order_frame_4_843f7e3d137d', 4)):
         known[key]['hosts'] = [h for h in known[key]['hosts'] if h not in CUTTERS]+CUTTERS[first-1:]
     # Leather. The older recipe in recipes.json is the Workshop's own.
+    # Acid. Sulfur comes late, gypsum can be dug at Tech Level 2: roasted with carbon it gives off the gas and leaves lime.
+    add('order_acid_1_c71fc5ae44d0', 'acid', 'Acid', 1, 'Roast gypsum', ['process_column_g1', 'process_column_g2', 'process_column_g3'],
+        [line('gypsum', 6), line('carbon', 1), line('water', 1), line('heat', 1, 3)], [out('acid', 3), out('lime', 2)],
+        'Gypsum and carbon give off sulfur gas at High heat. Water takes it up in the tower as sulfuric acid.')
+    change('order_cleaning_products_1_22cf361b307e', [line('vinegar', 1), line('water', 2), line('bottles', 1)], [out('cleaning_products', 2)],
+           detail='Vinegar lifts limescale from taps, pipes and wash equipment.')
     for label, acid in (('Pickle in vinegar', 'vinegar'), ('Pickle in acid', 'acid')):
         order = add('order_leather_2_8883c4de883b', 'leather', 'Leather', 1, label, ['leather_g1', 'leather_g2'],
-                    [line('hides', 8), line(acid, 2), line('water', 4)], [out('leather', 4), out('wastewater', 4)], 'The bath leaves dirty water.')
+                    [line('hides', 8), line(acid, 2, 1, 1), line('water', 4)], [out('leather', 4), out('wastewater', 4)], 'The bath leaves dirty water.')
         if acid == 'vinegar': order['production']['bench'] = False
         orders.remove(order); orders.insert(orders.index(known['order_leather_2_8883c4de883b']), order)
     # Wood burns to Low heat in a Basic Oven, which the kiln and the kitchens then draw on.
@@ -450,6 +482,9 @@ def material_grades(export):
                 out_rows.append(dict(row, level=level, name=name, value_mult=value if row['good_id'] == 'copper' else 1))
         else:
             if row['good_id'] == 'glass': row['name'] = GLASS[row['level']]
+            if row['good_id'] == 'acid':
+                if row['level'] not in ACID: continue
+                row['name'], row['value_mult'] = ACID[row['level']]
             out_rows.append(row)
     export['grades'] = out_rows
     for bill in export['rules']['module_bills'].get('concentrate_beneficiation_g1', []):
@@ -655,6 +690,7 @@ def metal_refining(orders):
 
 def revise(export):
     shift_copper(export['recipes'])
+    shift_acid(export['recipes'])
     retort_orders(export)
     pending = dict(RECIPES)
     vehicles = dict(VEHICLES)

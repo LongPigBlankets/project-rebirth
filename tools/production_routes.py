@@ -153,10 +153,9 @@ PROCESS_LINES = {
     ('thermoplastic', 4, 'Specialist polymer line'): (LIQUID, CLOSED),
     ('phosgene', 1, 'Chemical plant'): (GAS, ABSORB),
     ('formaldehyde', 1, 'Chemical plant'): (GAS, *COOLED),
-    ('acid', 1, 'Chemical plant'): (COLUMNS, link('fraction_out', MIXERS, 'feed_in')),
-    ('acid', 2, 'Contact process'): (GAS[:1], *COOLED),
-    ('acid', 3, 'Acid works'): (GAS, ABSORB),
-    ('acid', 3, 'Recover hydrochloric acid from mineral chlorides'): (
+    ('acid', 1, 'Contact process'): (GAS[:1], *COOLED),
+    ('acid', 2, 'Acid works'): (GAS, ABSORB),
+    ('acid', 2, 'Recover hydrochloric acid from mineral chlorides'): (
         HEATERS, link('hot_out', CONTACT, 'gas_in')),
     ('alkali', 2, 'Chemical plant'): (
         MIXERS, link('mix_out', SETTLERS, 'feed_in'), link('clear_out', DRYERS, 'slurry_in', 1)),
