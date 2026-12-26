@@ -98,6 +98,49 @@ def freshen_diesel(orders):
     order['building_type'] = FRESHEN_HOSTS[0]
 
 
+# Owner, 26 December 2026: Fasteners and Frames come in batches, and grade 1 can be made from what the player has.
+# (existing order): (name after the dot, inputs, output)
+def line(good, qty, low=1, high=None):
+    return dict(need(good, low, high), qty=qty)
+
+
+BATCHES = {
+    'order_fastener_1_7e748f6760d6': ('From iron', [line('iron', 2)], 15),
+    'order_fastener_2_a4528222fd32': ('From steel', [line('steel', 4)], 36),
+    'order_fastener_2_9416fc22bc7d': ('Reforge grade 1', [line('fastener', 24, 1, 1), line('steel', 2)], 30),
+    'order_frame_1_77db5ca890b5': ('Lumber and iron', [line('sawn_lumber', 6), line('iron', 2), line('fastener', 12)], 4),
+}
+# (order it stands next to, label): (inputs, output, detail)
+VARIANTS = {
+    ('order_fastener_1_7e748f6760d6', 'From steel'): ([line('steel', 2)], 24, ''),
+    ('order_frame_1_77db5ca890b5', 'Lumber only'): ([line('sawn_lumber', 8), line('fastener', 12)], 2, ''),
+    ('order_frame_1_77db5ca890b5', 'Lumber and steel'): ([line('sawn_lumber', 8), line('steel', 2), line('fastener', 12)], 6, ''),
+    ('order_frame_1_77db5ca890b5', 'Lumber and leather'): (
+        [line('sawn_lumber', 12), line('leather', 4)], 2, 'Pegged joints lashed with leather. Needs no Fasteners.'),
+}
+
+
+def owner_batches(orders):
+    known = {r['id']: r for r in orders}
+    for key, (label, consumes, qty) in BATCHES.items():
+        order = known[key]
+        order['name'] = order['name'].split(' · ')[0]+' · '+label
+        order['production']['label'] = label
+        order['consumes'] = [dict(x) for x in consumes]
+        order['produces'][0]['qty'] = qty
+    for (key, label), (consumes, qty, detail) in VARIANTS.items():
+        near = known[key]
+        good, level = near['produces'][0]['good'], near['produces'][0]['grade']
+        spec = near['production']
+        order = manufacture(good, near['name'].split(' G')[0], level, label, spec['group'], near['knowledge_domain'],
+                            list(near['hosts']), [dict(x) for x in consumes], detail)
+        order['production']['station'] = spec['station']
+        order['produces'][0]['qty'] = qty
+        orders[:] = [r for r in orders if r['id'] != order['id']]
+        last = max(i for i, r in enumerate(orders) if r['product_family'] == good and r['produces'][0]['grade'] == level)
+        orders.insert(last+1, order)
+
+
 # Recipes the review never had. A label makes the ID stable.
 def manufacture(good, name, level, label, group, domain, hosts, consumes, detail):
     code = hashlib.sha1(f'{good} {level} {label}'.encode()).hexdigest()[:12]
@@ -357,6 +400,7 @@ def revise(export):
                            hosts=[host],building_type=host,production=production))
     assert not approved, f'Missing petrochemical recipes {approved}'
     freshen_diesel(orders)
+    owner_batches(orders)
     # Both core grades run the same orders.
     metal_refining(orders)
     factory='manufacturing_core_g1'

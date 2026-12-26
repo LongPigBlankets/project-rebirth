@@ -148,7 +148,6 @@ Fasteners, insulators and magnetic cores are asked by no building, but go into t
 
 | Good | Batch |
 |---|---|
-| Fastener G2, `order_fastener_2_a4528222fd32` | 2 steel to 24 |
 | Frame G2, `order_frame_2_f3e775c7073d` | 4 steel + 8 fasteners to 4 |
 | Vessel G2, `order_vessel_2_4a8e923b9cc8` | 4 steel to 4 |
 | Wire G2, `order_wire_2_e47445a95529` | 4 copper to 24 |
@@ -157,9 +156,19 @@ Fasteners, insulators and magnetic cores are asked by no building, but go into t
 | Insulator G1, `order_insulator_1_9289a7a310d9` | 6 clay + 6 fasteners to 6 |
 | Copper plates, `order_copper_plates_1_bd2e36c05265` | 6 copper to 6 |
 
-One of each early building then takes 111 h on its busiest module instead of 1,730 h.
+**Built, 26 December 2026** (owner's quantities, an hour each):
 
-**7. Iron G2 is asked where steel would do.** `refine_iron` gives 1 in 8 h. `order_fastener_1_7e748f6760d6`, `order_frame_1_77db5ca890b5`, `order_magnetic_core_1_ae0c203be139`, `order_drill_1_fc29bceea425` and `order_agricultural_equipment_1_368b26421d18` all need it. This is most of a motor's 20 hours.
+| Good | Batches |
+|---|---|
+| Fastener G1 | 2 iron to 15, or 2 steel to 24 |
+| Fastener G2 | 4 steel to 36, or 24 Fasteners G1 + 2 steel to 30 |
+| Frame G1 | 8 lumber + 12 fasteners to 2; 6 lumber + 2 iron + 12 fasteners to 4; 8 lumber + 2 steel + 12 fasteners to 6; 12 lumber + 4 leather to 2 |
+
+Still open: a fifth Frame G1 with another hard material, and Frame G2. Iron G1 is now enough for Fasteners and Frames.
+
+With every batch in the first table, one of each early building takes 111 h on its busiest module instead of 1,730 h.
+
+**7. Iron G2 is asked where steel would do.** `refine_iron` gives 1 in 8 h. `order_magnetic_core_1_ae0c203be139`, `order_drill_1_fc29bceea425` and `order_agricultural_equipment_1_368b26421d18` all need it. This is most of a motor's 20 hours.
 *Proposal:* accept Steel G1 instead. Core: 4 sheet to 2 cores. Drill: 1 wood + 1 steel + 2 fasteners to 2.
 
 **8. Copper needs parts the player cannot make.** Copper ore goes through `concentrate_beneficiation_g1`, which costs a Hydraulic Equipment G3. The other way, `order_iron_1_01f2481c7182`, needs 1 MWh. The wire G1 recipe wants an alloy that comes from old wire or sorted alloy scrap.
