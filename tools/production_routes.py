@@ -431,9 +431,9 @@ def compile_bills(rules, buildings):
         'granulator_g1':dict(concrete_block=3,vessel=2,piping=4,motor=2,moving_parts=2),
     }
     # The three Mixers are different machines, each with a bill of its own (docs/mixer.md).
-    mixers={'mixer_g1':dict(brick=20,wood=15,iron=4,tyre=2),
-            'mixer_g2':dict(steel=15,concrete_block=10,frame=2,vessel=2,piping=4,rubber=4,motor=1),
-            'mixer_g3':dict(steel=30,durable_alloy=10,concrete_block=20,vessel=4,piping=8,motor=2,integrated_electronics=1)}
+    mixers={'mixer_g1':dict(brick=40,wood=30,iron=6,tyre=2),
+            'mixer_g2':dict(steel=30,concrete_block=20,frame=4,vessel=3,piping=8,rubber=6,motor=2),
+            'mixer_g3':dict(steel=60,durable_alloy=15,concrete_block=40,vessel=6,piping=12,motor=4,integrated_electronics=1)}
     for b in buildings:
         site=b['id']
         for good,qty in mixers.get(site,{}).items():

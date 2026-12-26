@@ -97,6 +97,8 @@ Stage 1 needs 25 moving parts, and Assembly needs 5 wire: salvage or the Worksho
 
 ## Recipe review: G1-G2 goods up to Tech Level 3
 
+**What is still open is listed in [manufacturing-open-recipes.md](manufacturing-open-recipes.md) (26 December).**
+
 From the game's catalogues on 25 December, 23:15,. Nothing was run in the game. Catalogue files were being edited that evening: "Steel G1 - Cast and cool" (`order_refinery_cast_steel_1`) went from 1 steel in 2 h to 6 in 1 h by 23:15, so I no longer list it.
 
 **The short version.** The steelworks makes 12 steel an hour, but almost everything around it still makes one piece an hour or less. Iron is the worst: 1 every 8 hours. Fix problems 1 to 4 first. Without them the manufacturing block has too little to do and the player cannot pay for the steelworks itself.

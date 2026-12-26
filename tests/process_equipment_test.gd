@@ -160,9 +160,13 @@ func check_line(primary:String,helper:String) -> void:
 	w.research.cheat_unlock_all=true
 	var left:=primary.begins_with("flow_heater")
 	var offset:=13 if primary in Definitions.PROCESS_G2 else 8
-	var b:=w.place_building(primary,Vector2i(4 if left else 4+offset,4),0,true)
-	var mixer:=helper in Definitions.MIXERS # Its liquid leaves on the fifth row, where the Granulator's inlet has to stand.
-	var partner:=w.place_building(helper,Vector2i(4+offset if left else (4+offset-6 if mixer else 4),4+Definitions.BUILDING_TYPES[primary].ports.filter(func(p): return p.id=="slurry_in")[0].offset[1]-4 if mixer else 4),0,true)
+	var mixer:=helper in Definitions.MIXERS # Its liquid leaves on the row of its outlet, where the Granulator's inlet has to stand.
+	var row:=func(kind:String,port:String) -> int: return int(Definitions.BUILDING_TYPES[kind].ports.filter(func(p): return p.id==port)[0].offset[1])
+	var top:=12 if mixer else 4
+	var b:=w.place_building(primary,Vector2i(4 if left else 4+offset,top),0,true)
+	var beside:=Vector2i(4+offset if left else 4,top)
+	if mixer: beside=Vector2i(4+offset-int(Definitions.BUILDING_TYPES[helper].footprint[0]),top+row.call(primary,"slurry_in")-row.call(helper,"mix_out"))
+	var partner:=w.place_building(helper,beside,0,true)
 	expect(b!=null and partner!=null,"Build line "+primary)
 	if b==null or partner==null:return
 	for id in Definitions.BUILDING_TYPES[primary].allowed_recipes:

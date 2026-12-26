@@ -543,17 +543,23 @@ func refresh_buildings() -> void:
 		elif not b.under_construction and b.kind=="exhaust_tower":
 			_collider(node,Vector3(footprint.x*2,.6,footprint.y*2),Vector3.UP*.3,"building",b.id)
 			_collider(node,Vector3(2.8,hit_height,2.8),Vector3.UP*hit_height*.5,"building",b.id)
+		elif not b.under_construction and b.kind=="mixer_g1":
+			# The yard with the pan, and the shed and water tank behind it.
+			_collider(node,Vector3(footprint.x*2,2.4,footprint.y*2),Vector3.UP*1.2,"building",b.id)
+			_collider(visual,Vector3(9.4,4.2,5.2),Vector3(-3.3,2.1,-7.3),"building",b.id)
+			_collider(visual,Vector3(2.8,hit_height,2.8),Vector3(5,hit_height*.5,-6.6),"building",b.id)
 		elif not b.under_construction and b.kind=="mixer_g2":
-			# The yard, the pot on its frames and the lift behind it.
-			_collider(node,Vector3(footprint.x*2,2.6,footprint.y*2),Vector3.UP*1.3,"building",b.id)
-			_collider(visual,Vector3(10.4,7.2,7.4),Vector3(0,6.2,.6),"building",b.id)
-			_collider(visual,Vector3(2.,hit_height-2.6,1.6),Vector3(0,(hit_height+2.6)*.5,-3.9),"building",b.id)
+			# The yard with its houses, the pot on its frames and the lift behind it.
+			_collider(node,Vector3(footprint.x*2,3.4,footprint.y*2),Vector3.UP*1.7,"building",b.id)
+			_collider(visual,Vector3(14.2,9.6,10.4),Vector3(0,8.2,1.4),"building",b.id)
+			_collider(visual,Vector3(2.8,hit_height-3.4,2.2),Vector3(0,(hit_height+3.4)*.5,-4.6),"building",b.id)
 		elif not b.under_construction and b.kind=="mixer_g3":
-			# The yard with the drum, the deck with its silos and tanks, and the bucket lift.
-			_collider(node,Vector3(footprint.x*2,6.2,footprint.y*2),Vector3.UP*3.1,"building",b.id)
-			_collider(visual,Vector3(8,6.4,6.4),Vector3(.55,9.4,-.1),"building",b.id)
-			_collider(visual,Vector3(8,hit_height-12.6,3.8),Vector3(.55,(hit_height+12.6)*.5,-1.25),"building",b.id)
-			_collider(visual,Vector3(1.5,hit_height-6.2,1.6),Vector3(-4.3,(hit_height+6.2)*.5,-1.25),"building",b.id)
+			# The yard with the vat and halls, then the drum, the deck with its silos and tanks, and the bucket lift.
+			_collider(node,Vector3(footprint.x*2,4.2,footprint.y*2),Vector3.UP*2.1,"building",b.id)
+			_collider(visual,Vector3(8.4,8.4,6.6),Vector3(2.55,8.4,-5.1),"building",b.id)
+			_collider(visual,Vector3(8,hit_height-12.6,3.8),Vector3(2.55,(hit_height+12.6)*.5,-6.25),"building",b.id)
+			_collider(visual,Vector3(1.5,hit_height-4.2,1.6),Vector3(-2.3,(hit_height+4.2)*.5,-6.25),"building",b.id)
+			_collider(visual,Vector3(3.4,8.8,3.4),Vector3(-5.85,4.4,-7.75),"building",b.id)
 		elif not b.under_construction and b.kind=="furnace_g3":
 			# The yard, and the shell with its columns, transformer house and dust chamber behind.
 			_collider(node,Vector3(footprint.x*2,5,footprint.y*2),Vector3.UP*2.5,"building",b.id)

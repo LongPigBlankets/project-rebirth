@@ -82,7 +82,7 @@ func _init() -> void:
 	for grade in [1,2,3,4]:
 		for wide in ["single","double"]: hours["flat_conveyor_g%d_%s_half"%[grade,wide]]=24
 	hours["molten_channel_g1_half"]=24
-	hours.merge({"gas_pipe":2,"gas_pipe_half":1,"gas_pipe_corner":1,"gas_pipe_splitter":1,"power_pole_g1":6,"mixer_g1":24,"mixer_g3":72})
+	hours.merge({"gas_pipe":2,"gas_pipe_half":1,"gas_pipe_corner":1,"gas_pipe_splitter":1,"power_pole_g1":6,"mixer_g1":36,"mixer_g2":72,"mixer_g3":96})
 	for kind in Definitions.BUILDING_TYPES:
 		var expected: int = hours.get(kind, 48)
 		expect(preload("res://scripts/construction.gd").duration(kind)==expected*3600,"Duration: "+kind)
