@@ -69,7 +69,7 @@ static func _layout() -> Dictionary:
 					"bill":{"concrete_block":15,"steel":20,"motor@2":2,"hydraulic_equipment@2":2}},
 				{"kind":"drawing_extrusion_g3","tile":Vector2i(7,31),
 					"bill":{"concrete_block":15,"moving_parts@2":10,"motor@2":2,"hydraulic_equipment@2":1}},
-				{"kind":"machine_tool_g4","tile":Vector2i(15,23),
+				{"kind":"machine_tool_g4","tile":Vector2i(15,25),
 					"bill":{"concrete_block":10,"tool@2":4,"motor@2":2,"electrical_components@2":10}},
 				{"kind":"assembly_g3","tile":Vector2i(25,24),
 					"bill":{"concrete_block":15,"moving_parts@2":10,"motor":4,"compressor":1,"wire":20}},

@@ -1,6 +1,6 @@
 # The Machine Tool, grades 1 to 5
 
-*26 December 2026. First drafts, built and in the game. The looks wait for the owner. Costs and build times are provisional; each grade saws twice as fast as the one before (owner).*
+*26 December 2026. Built and in the game: grades 1 to 4 from the second mockups, grade 5 moved to the same layout with its first look. Costs and build times are provisional; each grade saws twice as fast as the one before (owner).*
 
 ![The five Machine Tools](plans/machine-tools.jpg)
 
@@ -11,20 +11,34 @@ Owner, 26 December: "Sawn lumber should be made in a cutter module rather than a
 | Was | Cutter G1 | Machine Tool G1 | Machine Tool G2 and Cutter G2 | Machine Tool G3 and Cutter G3 | Machine Tool G4 and Cutter G4 |
 | Tech Level | 1 | 2 | 3 | 4 | 5 |
 | Sawn Lumber an hour | 12 | 24 | 48 | 96 | 192 |
-| Saws with | A round saw past which a carriage takes the log | The same | A band between two wheels | Eight blades in a frame | Saws and lasers in a cell |
-| Cuts metal with | Nothing | A lathe and a drill on a line shaft, turned by a second engine | A milling machine, and a guillotine for sheet | A surface grinder, and a plasma torch for plate | A machining centre, and a laser for plate |
+| Main machine | A round saw 2.8 m across, past which a carriage takes the log | A lathe that turns rolls 4 m long | A portal over a table that carries steel blocks | A bridge on two walls that grinds a gear on a turning table | A glazed cell with a scanner, saws and lasers |
+| Also | A band saw that trims boards | A shaping machine and a drill | Three heads that cut at once, and a rack of cutters | A flat bed, and a rack of saw, mill, grinding and drill heads | A machining centre, and a laser for plate |
+| Driven by | A tractor, by belt | An open four-cylinder engine, by one line shaft | One enclosed motor, 2 m across, with a gearbox | Motors in the heads | Motors in the heads |
+| Highest point | 5.2 m | 5.3 m | 7.6 m | 7.3 m | 5.6 m |
 
 - Each grade does all that the one before it does. Grade 1 takes wood and nothing else, and is not lent any grade 2 goods: metal starts at grade 2.
 - One machine runs one recipe at a time, so it makes lumber or metal parts, not both at once.
-- All five stand on 16 x 10 m. The older machine tools stood on 10 x 6 m. Wood and metal come in at the west edge and goods leave opposite. Sawdust, offcuts and swarf leave at the east edge, 4 m further north, by trough or belt.
+- All five stand on 16 x 10 m. The older machine tools stood on 10 x 6 m. One conveyor runs straight along the back edge: wood and metal come in at its west end and goods leave at its east end. Sawdust, offcuts and shavings leave in the middle of the east edge, by trough or belt. All of these are 0.8 m high.
+- Only grade 1 shows wood being cut (owner). Grades 2 to 4 still saw logs as a recipe, but their machines are made for metal.
 - The older machine tools had an inlet for coolant and one for a drive shaft that no recipe used. Both are gone: grade 2 has its own engine, and the grinder keeps its coolant in a tank.
-- The derelict works to the south hold a Machine Tool G4 now, the same precision grinder as before. Its yard was widened by 6 m for it.
+- The derelict works to the south hold a Machine Tool G4 now, the bridge grinder. It stands 4 m further south in its yard than before, so that its conveyor still meets the belts.
 - A Workshop saws logs at half speed. The hall for Machining and Fabrication cuts metal as before and saws nothing.
+
+## How each machine reaches the conveyor
+
+Owner, 26 December: "Any machines that process objects that are not next to the conveyor should also feed a conveyor to the main conveyor or have an enclosure that obscures how they feed those pieces to the conveyor." Nothing stands behind the conveyor.
+
+- **G1**: the sawn board falls on skids and slides on to the conveyor. The band saw's boards roll down their own table to it.
+- **G2**: a crane lifts rolls off the lathe on to a broad slat conveyor that runs to the main one. The drill's gears roll down to those slats, and the shaping machine has its own short roller table.
+- **G3**: a roller conveyor at each end of the table joins it to the main one: rough blocks come in at the west, finished ones leave at the east. The belt for shavings passes under the east one.
+- **G4**: two closed tunnels pass through the back wall, one in and one out. Pieces too large for a tunnel are lifted by the gripper on the bridge's end, which hangs over the conveyor.
+- **G5**: the cell stands on the conveyor. The plate laser and the machining centre send their work through covered conveyors.
 
 ## Materials, finish and engineering
 
-- G1 and G2 are salvage: rusted corrugated roof, tractor engines, wood gas drums, bare timber. G3 is grey and blue painted steel. G4 and G5 are pale composite over dark steel, with orange only on moving parts. No brick from grade 3 up.
-- Drives join up: belts and shafts run from each motor to its blade, chuck or drill, and every saw has a dust pipe to a cyclone or filter that drops on to the waste belt.
-- A check of 24 moments of each machine's cycle found moving parts touching fixed ones only at rollers, slides, rails and bearings.
+- G1 and G2 are salvage: a tractor, rusted steel, old machine paint, bare timber. G3 is blue and grey painted steel. G4 and G5 are pale composite over dark steel, with orange on moving and gripping parts. No brick from grade 3 up.
+- Drives join up. Wheels on one belt turn at speeds that fit their sizes, and in G2 the rods follow the crank.
+- Dust and shavings: G1 has a fan and a cyclone, G2 a channel with a scraper, G3 a belt under the table and a filter, G4 and G5 a filter. All end at the waste outlet.
+- Moving parts were checked against fixed ones at 12 moments and against each other at 16. They touch only where they should: bearings, slides, rollers, rails, and a cutter on its work.
 
-Code: `tools/blender/round_saw_builder.py` (G1 and G2), `tools/blender/cutter_builder.py` (G3 to G5), `scripts/machine_tool_model.gd` (motion), `scripts/process_lines.gd` (pace). Test: `tests/machine_tool_test.gd`.
+Code: `tools/blender/machine_tool_kit.py` (shared parts), `great_saw_builder.py`, `great_lathe_builder.py`, `portal_mill_builder.py`, `bridge_grinder_builder.py` and `cutting_cell_builder.py` in the same folder (G1 to G5), `scripts/machine_tool_model.gd` (motion), `scripts/process_lines.gd` (pace). Test: `tests/machine_tool_test.gd`.

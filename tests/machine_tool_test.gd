@@ -6,6 +6,9 @@ const Routes:=preload("res://scripts/module_routes.gd")
 const Contract:=preload("res://scripts/asset_contract.gd")
 const Lines:=preload("res://scripts/process_lines.gd")
 const SAW:="order_sawn_lumber_1_24b04843bd00"
+## The part that shows each one at work, and how far it must move or turn.
+const WORKS:={"machine_tool_g1":["Carriage",7.],"machine_tool_g2":["Saddle",2.5],"machine_tool_g3":["Table",5.],"machine_tool_g4":["Turn",6.],"machine_tool_g5":["Log",7.]}
+var outlines:={}
 var checks:=0
 var failures:=0
 func expect(ok:bool,label:String) -> void:
@@ -17,7 +20,11 @@ func bounds(node:Node3D,root_node:Node3D,level:="_near") -> AABB:
 		if not visible_in(m,root_node): continue
 		var to:=Transform3D.IDENTITY; var n:Node=m
 		while n!=root_node: to=n.transform*to; n=n.get_parent()
-		var box:AABB=to*m.get_aabb(); out=box if first else out.merge(box); first=false
+		# The outline itself, not its box: the box of a wheel grows as it turns.
+		if not outlines.has(m.mesh): outlines[m.mesh]=m.mesh.create_convex_shape(true,false).points
+		for p in to*outlines[m.mesh]:
+			if first: out=AABB(p,Vector3.ZERO); first=false
+			else: out=out.expand(p)
 	return out
 func visible_in(node:Node,root_node:Node) -> bool:
 	while node!=root_node:
@@ -33,11 +40,11 @@ func models() -> void:
 		for port in row.ports:
 			var mark:=model.find_child("Port_"+port.id,true,false) as Node3D
 			expect(mark!=null and mark.position.distance_to(Contract.position(port,row.footprint))<.01,kind+" "+port.id)
-		var start:Vector3=model.node("Log" if model.parts.has("Log") else "Carriage").position; var far:=0.
+		var main:Array=WORKS[kind]; var part:Node3D=model.node(main[0]); var start:=part.position; var turned:=part.rotation; var far:=0.
 		for i in 160:
-			model.run(.25,true); var box:=bounds(model,model); far=maxf(far,model.node("Log" if model.parts.has("Log") else "Carriage").position.x-start.x)
+			model.run(.25,true); var box:=bounds(model,model); far=maxf(far,maxf(absf(part.position.x-start.x),(part.rotation-turned).length()))
 			expect(box.position.x>=-8.02 and box.end.x<=8.02 and box.position.z>=-5.02 and box.end.z<=5.02 and box.end.y<=row.hit_height+.01,"%s stays on its plot at %.2f: %s"%[kind,i*.25,box])
-		expect(far>7.,"%s: the log goes through, %.1f m"%[kind,far])
+		expect(far>main[1],"%s: %s moves by %.1f"%[kind,main[0],far])
 		var held:float=model.clock
 		for i in 20: model.run(.25,false)
 		var stopped:float=model.clock; model.run(1.,false)

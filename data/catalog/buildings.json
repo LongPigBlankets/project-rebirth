@@ -2290,7 +2290,7 @@
     "kind": "module",
     "factory": "power",
     "asset": "res://assets/buildings/cutter/machine_tool_g1.glb",
-    "hit_height": 5.1,
+    "hit_height": 5.3,
     "worker_slots": 2,
     "allowed_recipes": [],
     "capabilities": {},
@@ -2304,13 +2304,13 @@
     "provisional": [
       "construction_cost"
     ],
-    "description": "A log rides a carriage past a large round saw: 12 Sawn Lumber an hour from 16 wood, with Forestry Waste or Woodchips. Also cuts window frames and shingles.",
+    "description": "A tractor turns a great round saw, and a carriage takes the log past it: 12 Sawn Lumber an hour from 16 wood, with Forestry Waste or Woodchips. A band saw trims boards for window frames and shingles.",
     "ports": [
       {
         "id": "stock_in",
         "offset": [
           0,
-          2
+          0
         ],
         "direction": "west",
         "kind": "in",
@@ -2321,7 +2321,7 @@
         "id": "product_out",
         "offset": [
           7,
-          2
+          0
         ],
         "direction": "east",
         "kind": "out",
@@ -2332,7 +2332,7 @@
         "id": "waste_out",
         "offset": [
           7,
-          0
+          2
         ],
         "direction": "east",
         "kind": "out",
@@ -2357,7 +2357,7 @@
     "kind": "module",
     "factory": "power",
     "asset": "res://assets/buildings/cutter/machine_tool_g2.glb",
-    "hit_height": 5.1,
+    "hit_height": 5.4,
     "worker_slots": 3,
     "allowed_recipes": [],
     "capabilities": {},
@@ -2372,13 +2372,13 @@
     "provisional": [
       "construction_cost"
     ],
-    "description": "Keeps the saw, half as fast again, and adds a lathe and a drill on one line shaft: the first machine that cuts metal. Makes moving parts, fasteners, drills and tools.",
+    "description": "A great lathe, a shaping machine and a drill turn on one line shaft, driven by an open engine: the first machine that cuts metal. Makes moving parts, fasteners, drills and tools, and still saws 24 Sawn Lumber an hour.",
     "ports": [
       {
         "id": "stock_in",
         "offset": [
           0,
-          2
+          0
         ],
         "direction": "west",
         "kind": "in",
@@ -2389,7 +2389,7 @@
         "id": "product_out",
         "offset": [
           7,
-          2
+          0
         ],
         "direction": "east",
         "kind": "out",
@@ -2400,7 +2400,7 @@
         "id": "waste_out",
         "offset": [
           7,
-          0
+          2
         ],
         "direction": "east",
         "kind": "out",
@@ -2437,7 +2437,7 @@
     "kind": "module",
     "factory": "power",
     "asset": "res://assets/buildings/cutter/machine_tool_g3.glb",
-    "hit_height": 5.6,
+    "hit_height": 7.8,
     "worker_slots": 3,
     "allowed_recipes": [],
     "capabilities": {},
@@ -2452,13 +2452,13 @@
     "provisional": [
       "construction_cost"
     ],
-    "description": "A band saw takes logs at twice the speed. A milling machine cuts steel parts, and a guillotine cuts sheet for roof tiles and magnetic cores.",
+    "description": "One large motor drives a portal mill whose table carries steel blocks under three cutting heads. Makes finer parts, and cuts sheet for roof tiles and magnetic cores. Saws 48 Sawn Lumber an hour.",
     "ports": [
       {
         "id": "stock_in",
         "offset": [
           0,
-          2
+          0
         ],
         "direction": "west",
         "kind": "in",
@@ -2469,7 +2469,7 @@
         "id": "product_out",
         "offset": [
           7,
-          2
+          0
         ],
         "direction": "east",
         "kind": "out",
@@ -2480,7 +2480,7 @@
         "id": "waste_out",
         "offset": [
           7,
-          0
+          2
         ],
         "direction": "east",
         "kind": "out",
@@ -2517,7 +2517,7 @@
     "kind": "module",
     "factory": "power",
     "asset": "res://assets/buildings/cutter/machine_tool_g4.glb",
-    "hit_height": 5.7,
+    "hit_height": 7.4,
     "worker_slots": 3,
     "allowed_recipes": [],
     "capabilities": {},
@@ -2533,13 +2533,13 @@
     "provisional": [
       "construction_cost"
     ],
-    "description": "A gang saw opens a whole log at once, three times the speed. A grinder finishes parts to a fine size, and a plasma torch cuts plate.",
+    "description": "A bridge that rides on two walls grinds gears and rails to a fine size, and changes its heads for sawing, milling and drilling. Saws 96 Sawn Lumber an hour.",
     "ports": [
       {
         "id": "stock_in",
         "offset": [
           0,
-          2
+          0
         ],
         "direction": "west",
         "kind": "in",
@@ -2550,7 +2550,7 @@
         "id": "product_out",
         "offset": [
           7,
-          2
+          0
         ],
         "direction": "east",
         "kind": "out",
@@ -2561,7 +2561,7 @@
         "id": "waste_out",
         "offset": [
           7,
-          0
+          2
         ],
         "direction": "east",
         "kind": "out",
@@ -2598,7 +2598,7 @@
     "kind": "module",
     "factory": "power",
     "asset": "res://assets/buildings/cutter/machine_tool_g5.glb",
-    "hit_height": 5.6,
+    "hit_height": 5.7,
     "worker_slots": 3,
     "allowed_recipes": [],
     "capabilities": {},
@@ -2614,13 +2614,13 @@
     "provisional": [
       "construction_cost"
     ],
-    "description": "A scanner reads each log, and saws and lasers cut it, four times the speed. A computer-controlled machine cuts the finest parts, and a laser cuts plate under glass.",
+    "description": "A scanner reads each piece, and saws and lasers cut it in a glazed cell. A computer-controlled machine cuts the finest parts, and a laser cuts plate under glass. Saws 192 Sawn Lumber an hour.",
     "ports": [
       {
         "id": "stock_in",
         "offset": [
           0,
-          2
+          0
         ],
         "direction": "west",
         "kind": "in",
@@ -2631,7 +2631,7 @@
         "id": "product_out",
         "offset": [
           7,
-          2
+          0
         ],
         "direction": "east",
         "kind": "out",
@@ -2642,7 +2642,7 @@
         "id": "waste_out",
         "offset": [
           7,
-          0
+          2
         ],
         "direction": "east",
         "kind": "out",
