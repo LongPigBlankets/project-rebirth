@@ -1,12 +1,11 @@
 extends RefCounted
 ## Deliberately allowlisted game cheats, never shell commands or evaluated code.
-const COMMANDS={"unlock all":"Unlock every research topic. Does not grant goods or settler skills.","steel mill":"Build a roofed steel mill on the nearest clear, level ground: the steelworks in a steel hall, with the ventilation and exhaust chimneys outside. Free. Needs Steelmaking."}
+const COMMANDS={"unlock all":"Unlock every research topic. Does not grant goods or settler skills.","steel mill":"Build a steel mill on the nearest clear, level ground: the whole steelworks, with a full Coolant Tank beside Cooling. Free. Needs Steelmaking."}
 const Enclosures=preload("res://scripts/enclosures.gd")
-## The documented steelworks (docs/graded-tools-and-steelworks.md, chamber at 40,30) and
-## the hall round it (docs/enclosures.md), each module's tile from the hall's corner: the
-## ventilation and the exhaust chimneys stand outside the east wall.
-const MILL:=[["process_chamber",Vector2i(4,4)],["heat_source",Vector2i(1,5)],["carbon_feeder",Vector2i(5,1)],["rudimentary_ventilation",Vector2i(9,5)],["casting_mould",Vector2i(5,9)],["cooling",Vector2i(5,12)],["exhaust_chimneys",Vector2i(9,2)]]
-const MILL_HALL:=Vector2i(9,15)
+## The dense steelworks on 80 by 80 m (docs/steelworks-80.md): each module's tile from the corner of the 40 m chamber. They all touch, so nothing needs laying between them.
+const MILL:=[["process_chamber",Vector2i(0,0)],["furnace",Vector2i(-10,-10)],["furnace",Vector2i(-10,18)],["exhaust_chimneys",Vector2i(-5,3)],["rudimentary_ventilation",Vector2i(-10,8)],["heat_source",Vector2i(0,-7)],["heat_source",Vector2i(11,-10),3],["injection_lance",Vector2i(18,-10)],["carbon_feeder",Vector2i(24,-10)],["casting_mould",Vector2i(20,0)],["cooling",Vector2i(20,18)],["coolant_tank_g1",Vector2i(27,18),1],["liquid_storage_g1",Vector2i(27,24),1],["heat_source",Vector2i(0,20)],["loose_store_g1",Vector2i(0,-10)],["loose_store_g1",Vector2i(5,-10)],["loose_store_g1",Vector2i(5,27)],["loose_store_g1",Vector2i(12,27)],["exhaust_tower",Vector2i(0,27),2]]
+const POWER_REACH:=120 # Tiles.
+const NO_POWER:=" No river bank near enough for a Water Wheel: its Ventilation needs an Engine."
 const MILL_HOME:=Vector2i(36,26)
 const NO_SITE:=Vector2i(-9999,-9999)
 const MAX_QUANTITY:=1000000
@@ -194,26 +193,57 @@ static func spawn_location(world) -> Dictionary:
 							if reachable: return {"tile":tile,"description":"in front of the tent" if kind=="tent" else "beside the bridge"}
 	return {}
 
+## Quarter turns of a mill part: the coolant tank faces its station.
+static func mill_turn(part: Array) -> int: return part[2] if part.size()>2 else 0
+
 static func _steel_mill(world) -> String:
-	if not world.research.unlocked("steelmaking"): return "Error: the steel hall needs Steelmaking. Research it first, or enter unlock all."
+	if not world.research.unlocked("steelmaking"): return "Error: the steel mill needs Steelmaking. Research it first, or enter unlock all."
 	var origin:=mill_site(world)
-	if origin==NO_SITE: return "Error: no clear, dry, level ground near the camp for a steel mill (15 × 19 tiles with its margin). Clear some land and try again."
+	if origin==NO_SITE: return "Error: no clear, dry, level ground near the camp for a steel mill (44 × 44 tiles with its margin). Clear some land and try again."
 	for part in MILL:
-		var error: String=world.placement_error(part[0],origin+part[1],0,-1,true)
+		var error: String=world.placement_error(part[0],origin+part[1],mill_turn(part),-1,true)
 		if not error.is_empty(): return "Error: %s cannot stand at %d, %d: %s"%[Definitions.BUILDINGS[part[0]].name,origin.x+part[1].x,origin.y+part[1].y,error]
-	for part in MILL: world.place_building(part[0],origin+part[1],0,true)
+	for part in MILL:
+		var b=world.place_building(part[0],origin+part[1],mill_turn(part),true)
+		if world.Industry.Coolant.vessel(b.kind): world.Industry.Coolant.fill(b,INF)
+	var power:=_mill_power(world,world.buildings.filter(func(b): return b.kind=="rudimentary_ventilation")[-1])
 	world.industry.rebuild(world)
-	var hall: int=world.build_enclosure("steel_hall",Rect2i(origin,MILL_HALL),true)
-	DebugLog.write("CHEAT","steel_mill_built",{"origin":[origin.x,origin.y],"hall":hall},world.elapsed)
-	if hall<0: return "Error: the steelworks stand at %d, %d, but its hall could not: %s"%[origin.x,origin.y,world.enclosure_error("steel_hall",Rect2i(origin,MILL_HALL),true)]
-	return "Built a steel mill at tiles %d, %d: heat source, process chamber, carbon feeder, casting mould and cooling under a 9 × 15 steel hall, the ventilation and exhaust chimneys outside. It needs workers; nothing was charged."%[origin.x,origin.y]
+	DebugLog.write("CHEAT","steel_mill_built",{"origin":[origin.x,origin.y]},world.elapsed)
+	return "Built a steel mill at tiles %d, %d, on 80 by 80 m: the 40 m process chamber, two 30 m furnaces, three Heat Sources with coal stores, a Carbon Source with its Injection Lance, the Ventilation, a large and a small exhaust, the casting wheel, and Cooling with a full coolant tank and liquid storage. Everything touches, so nothing needs laying between.%s It needs workers; nothing was charged."%[origin.x,origin.y,power]
+
+## The mill's electricity: a Water Wheel in the nearest river, a Magnetic Generator on its shaft, and Power Poles to the
+## Ventilation. Says what it built.
+static func _mill_power(world,vent) -> String:
+	const Power=preload("res://scripts/power_network.gd"); const Cables=preload("res://scripts/power_lines.gd")
+	var flowing:Dictionary=Power.flowing_cells(world); var middle:=Definitions.world_tile(vent.world_position())
+	var banks:=flowing.keys().filter(func(t): return (t-middle).length_squared()<POWER_REACH*POWER_REACH); var tried:=0
+	banks.sort_custom(func(a: Vector2i,b: Vector2i) -> bool: return (a-middle).length_squared()<(b-middle).length_squared())
+	for tile in banks:
+		for turns in 4:
+			var ghost:=BuildingData.new(); ghost.kind="water_wheel"; ghost.quarter_turns=turns
+			ghost.tile=tile-world.Industry.rotate(Vector2i(0,1),turns,Vector2i(3,3))
+			if not Power.shore_error(world,ghost,flowing).is_empty(): continue
+			var beside:Vector2i=ghost.tile+[Vector2i.RIGHT,Vector2i.DOWN,Vector2i.LEFT,Vector2i.UP][turns]*3
+			if not world.placement_error("electric_turbine",beside,turns,-1,true).is_empty() or not world.placement_error("water_wheel",ghost.tile,turns,-1,true).is_empty(): continue
+			tried+=1
+			if tried>6: return NO_POWER
+			var wheel=world.place_building("water_wheel",ghost.tile,turns,true); var generator=world.place_building("electric_turbine",beside,turns,true)
+			var poles=Cables.route(world,generator,vent) if wheel!=null and generator!=null else null
+			if poles!=null:
+				for at in poles: world.place_building(Cables.POLE,at,0,true)
+				return " A Water Wheel %.0f m away turns a Magnetic Generator, and %d Power Poles carry its current to the Ventilation."%[wheel.world_position().distance_to(vent.world_position()),poles.size()]
+			for b in [wheel,generator]: if b!=null: world.buildings.erase(b)
+			world.rebuild_navigation()
+	return NO_POWER
 
 ## The corner of the nearest site for the mill, from the documented one outward, where it
 ## and a two-tile margin round it lie on clear, dry, level ground inside the map; NO_SITE if
-## there is none within 40 tiles.
+## there is none within 100 tiles.
 static func mill_site(world) -> Vector2i:
-	var zone:=Rect2i(Vector2i.ZERO,MILL_HALL)
-	for part in MILL: zone=zone.merge(Rect2i(part[1],Definitions.BUILDINGS[part[0]].size))
+	var zone:=Rect2i()
+	for part in MILL:
+		var size:Vector2i=Definitions.BUILDINGS[part[0]].size
+		zone=zone.merge(Rect2i(part[1],Vector2i(size.y,size.x) if mill_turn(part)%2==1 else size))
 	zone=zone.grow(2)
 	var blocked:={}
 	for b in world.buildings:
@@ -223,8 +253,8 @@ static func mill_site(world) -> Vector2i:
 	for r in world.resources:
 		if int(r.quantity)>0: blocked[r.cell]=true
 	var offsets:=[]
-	for dy in range(-40,41,2):
-		for dx in range(-40,41,2): offsets.append(Vector2i(dx,dy))
+	for dy in range(-100,101,2):
+		for dx in range(-100,101,2): offsets.append(Vector2i(dx,dy))
 	offsets.sort_custom(func(a: Vector2i,b: Vector2i) -> bool: return a.length_squared()<b.length_squared())
 	for offset in offsets:
 		var origin: Vector2i=MILL_HOME+offset

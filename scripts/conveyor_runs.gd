@@ -44,6 +44,7 @@ static func _key(b,end:int) -> Array:
 
 ## The bare model of one section, with only the meshes of its part.
 static func model(kind:String,which:String) -> Node3D:
+	if which.is_empty() and not kind.begins_with("flat_conveyor_"): return load(preload("res://scripts/module_routes.gd").asset(kind)).instantiate()
 	if which.is_empty() or which=="merge": return load(FOLDER+kind+("_merge.glb" if which=="merge" else ".glb")).instantiate()
 	var node:Node3D=load(FOLDER+kind+"_run.glb").instantiate()
 	for mesh in node.find_children("*","MeshInstance3D",true,false):

@@ -144,7 +144,7 @@ func check_grade(base:String,kind:String,fans:int,orders:int) -> void:
 			var mould:Dictionary=Definitions.RECIPES[stages[0]]
 			var cooler:Dictionary=Definitions.RECIPES[stages[1]]
 			check(mould.building_type.begins_with("casting_mould") and cooler.building_type.begins_with("cooling"),"Standalone sources "+id)
-			check(r.duration==mould.duration+cooler.duration and r.consumes==mould.consumes+cooler.consumes.slice(1) and r.produces==cooler.produces,"Combined casting bill "+id)
+			check(r.duration==mould.duration+cooler.duration and r.consumes==mould.consumes+r.consumes.slice(1) and r.consumes.slice(1).all(func(e): return e.good=="water") and (r.consumes.size()==2)==(cooler.building_type.begins_with("cooling") and r.consumes[0].good=="molten_steel" or cooler.consumes.size()==2) and r.produces==cooler.produces,"Combined casting bill "+id)
 		else:
 			check(original.building_type!=kind and original.id in Definitions.BUILDING_TYPES[original.building_type].allowed_recipes,"Original order "+id)
 		check(not r.production.has("line"),"Self-contained "+id)

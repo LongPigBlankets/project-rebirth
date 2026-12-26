@@ -22,7 +22,7 @@ func rung(kind:String) -> void:
 	expect(kind in Menu.grouped_buildings().production,kind+" in Production menu")
 	expect(Finish.industry(kind)=="metallurgy",kind+" painted as metallurgy")
 	var passive:bool=kind in Factory.LANCES
-	var idle:="Processing not configured" if passive else "Waiting for workers"
+	var idle:="Connect the lance to a Process Chamber" if passive else "Waiting for workers"
 	expect((int(definition.worker_slots)==0)==passive,kind+" worker capacity")
 	expect(definition.allowed_recipes.is_empty()==passive,kind+" production availability")
 	var locked:=WorldState.new(); locked.needs_enabled=false
@@ -31,7 +31,7 @@ func rung(kind:String) -> void:
 	var w:=WorldState.new(); w.needs_enabled=false; w.research.cheat_unlock_all=true
 	var size:=DataSchema.vector2i_value(definition.footprint)
 	for rotation in range(4):
-		var b:=w.place_building(kind,Vector2i(40+rotation*8,30),rotation,true)
+		var b:=w.place_building(kind,Vector2i(12+rotation*12,40),rotation,true)
 		expect(b!=null,"Place rotated %s %d"%[kind,rotation]); if b==null: continue
 		expect(b.footprint()==(size if rotation%2==0 else Vector2i(size.y,size.x)),kind+" footprint rotates")
 		var model:Node3D=Factory.create(kind)
@@ -44,7 +44,7 @@ func rung(kind:String) -> void:
 			var expected:Vector3=Definitions.tile_center(port.cell)-b.world_position()+Vector3(port.direction.x,float(port.height),port.direction.y)
 			expect(actual.distance_to(expected)<.005,"%s Port_%s on its edge tile at %.2f m, rotation %d"%[kind,port.id,float(port.height),rotation])
 		model.free()
-	var site:=w.place_building(kind,Vector2i(40,38),0,true)
+	var site:=w.place_building(kind,Vector2i(12,56),0,true)
 	expect(site!=null,kind+" placed for status"); if site==null: return
 	var stock: Dictionary=w.stock.duplicate(true)
 	w.advance(Definitions.TICK)
@@ -63,8 +63,8 @@ func rung(kind:String) -> void:
 		loaded.advance(Definitions.TICK)
 		expect(loaded.get_building(site.id).status.contains(idle),kind+" status after load")
 func line_up() -> void:
-	# Every burner's east heat outlet meets every chamber's west heat inlet at 1.05 m, and the lance
-	# blows west into the chamber's east air inlet, so the whole line docks on any rung.
+	# Every burner's east heat outlet meets every chamber's west heat inlet at 1.05 m. The lance blows south
+	# into the chamber's carbon inlet with a Carbon Source beside it, and Ventilation keeps the air inlet.
 	for burner in Factory.BURNERS:
 		for chamber in Factory.CHAMBERS:
 			var w:=WorldState.new(); w.needs_enabled=false; w.research.cheat_unlock_all=true
@@ -78,12 +78,25 @@ func line_up() -> void:
 	for lance in Factory.LANCES:
 		var w:=WorldState.new(); w.needs_enabled=false; w.research.cheat_unlock_all=true
 		var c:=w.place_building("process_chamber_g2",Vector2i(20,30),0,true)
-		var l:=w.place_building(lance,Vector2i(25,31),0,true)
-		expect(c!=null and l!=null,lance+" placed east of the chamber")
-		if c==null or l==null: continue
+		var small:bool=lance=="electric_injection_lance" # Still on its 6 m plot, where a Carbon Source reaches it by conveyor.
+		var l:=w.place_building(lance,Vector2i(21,27) if small else Vector2i(22,20),3 if small else 0,true)
+		var source:=w.place_building("carbon_feeder",Vector2i(16,20) if small else Vector2i(28,20),3 if small else 0,true)
+		if small:
+			w.place_building("flat_conveyor_g1_single",Vector2i(20,26),0,true); var bend:=w.place_building("flat_conveyor_g1_single_corner",Vector2i(20,28),0,true)
+			for turn in 4:
+				bend.quarter_turns=turn; var ways:=preload("res://scripts/molten_channel.gd").openings(bend)
+				if ways.has(Vector2i(0,-1)) and ways.has(Vector2i(1,0)): break
+			w.industry.dirty=true
+		expect(c!=null and l!=null and source!=null,lance+" and Carbon Source touch the chamber's line")
+		if c==null or l==null or source==null: continue
 		w.advance(Definitions.TICK)
-		expect(w.industry.connected(w,l,"lance_out")==c,lance+" outlet joins the chamber air inlet")
-		expect(w.industry.connected(w,c,"air")==l,"Chamber air inlet joins "+lance)
+		expect(w.industry.connected(w,l,"lance_out")==c,lance+" outlet joins the chamber carbon inlet")
+		expect(w.industry.connected(w,c,"carbon")==l,"Carbon has its own inlet: "+lance)
+		expect((source in w.industry.reached(w,l,"carbon_in","carbon_feeder")) and w.industry.carbon_source(w,c)==source,"The chamber's carbon comes through "+lance)
+	# Ventilation, on its 20 m plot, needs the ground where the lance would stand beside a chamber of only 10 m.
+	var yard:=WorldState.new(); yard.needs_enabled=false; yard.research.cheat_unlock_all=true
+	var melt:=yard.place_building("process_chamber_g2",Vector2i(20,30),0,true); var fan:=yard.place_building("rudimentary_ventilation",Vector2i(25,28),2,true)
+	yard.industry.rebuild(yard); expect(melt!=null and fan!=null and yard.industry.connected(yard,melt,"air")==fan,"Ventilation joins the air inlet")
 func _init() -> void:
 	for kind in Factory.PROTOTYPES: rung(kind)
 	line_up()

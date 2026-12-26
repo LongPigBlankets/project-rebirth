@@ -53,10 +53,10 @@ func _init() -> void:
 	expect(old.skill_practice.metallurgy.solo==2,"Legacy furnace practice migrated")
 	var b:=BuildingData.new(); b.id=20; b.kind="workshop"; b.tile=Vector2i(10,10); b.current_recipe="make_bottles"; w.buildings.append(b)
 	var high:=BuildingData.new(); high.id=21; high.priority=1; w.buildings.append(high)
-	expect(b.priority==3 and w.prioritized_buildings()[0]==high,"Default priority 3; highest runs first")
+	expect(b.priority==5 and w.prioritized_buildings()[0]==high,"Default priority 5; highest runs first")
 	var session:=SimulationSession.new(w); session.publish()
 	expect(session.submit("edit_building",{"building":20,"field":"priority","value":5}).ok and session.snapshot.get_building(20).priority==5,"Priority command publishes safely")
-	expect(BuildingData.from_dict({"priority":null}).priority==3,"Missing priority falls back to 3")
+	expect(BuildingData.from_dict({"priority":null}).priority==5,"Missing priority falls back to 5")
 	var manager:=Saves.new(); manager.directory="/private/tmp/rebirth-system-slots-%d"%Time.get_ticks_usec(); manager.legacy_path=manager.directory+"/quick.json"
 	var path:=manager.directory+"/test.json"
 	s.position=Vector3(81,0,81); s.path=PackedVector3Array([Vector3(85,0,81)]); s.resource_id=-1

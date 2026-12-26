@@ -99,9 +99,9 @@ class ValidateSpecsTests(unittest.TestCase):
     def test_catalog_must_agree_with_an_installed_spec(self):
         def move(rows):
             row = next(r for r in rows if r['id'] == 'injection_lance')
-            row['ports'][0]['height'] = 1.2
+            row['ports'][0]['height'] = 1.4
         self.edit('data/catalog/buildings.json', move)
-        self.assertError('catalog port lance_out height is 1.2')
+        self.assertError('catalog port lance_out height is 1.4')
 
     def test_enclosure_fields(self):
         self.candidate('generators.json', 0, lambda c: c.update(tall_elements=[{'name': 'Exciter', 'x': 2.9, 'z': 0, 'radius': 0.4, 'height': 3.0}]))

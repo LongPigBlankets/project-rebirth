@@ -12,15 +12,8 @@ it is not the implemented result.
 4. Compared A and B in the same paused Godot game scene: same camera, lighting look, time, grass, settler and viewport. Front, back, forced-medium close view, real medium/far and night comparisons. ABBA uncapped frame-time benchmark.
 5. Kept the material recipe reusable, but **did not propagate it to the other steel modules**. Broader adoption remains gated on visual approval; this pilot does not fully match the target's localized wear.
 
-## Try or revert
-Normal launches use A. To opt into B for one session:
-
-```sh
-"/Users/crisu/Desktop/Godot.app/Contents/MacOS/Godot" --path "/Users/crisu/Project Rebirth" -- --heat-source-pilot
-```
-
-Restart without the argument to return to A. No settings or save migration.
-The switch affects only Heat Source; construction scaffolds, rotations, recipes and port matching are unchanged.
+## Status
+The game no longer offers this older model: since 25 December 2026 each module has one model (`MODELS` in `scripts/steel_factory.gd`).
 
 ## Assets and reproduction
 - Default: `assets/buildings/steelworks/heat_source.glb` (untouched).

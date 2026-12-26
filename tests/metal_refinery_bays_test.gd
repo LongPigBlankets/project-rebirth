@@ -265,18 +265,18 @@ func chain(w,core,smelter,chamber) -> void:
 	chamber.hp=0
 	check(Casting.links(w,core)=={"WS":smelter.id},"Smelting alone")
 	chamber.hp=100
-	w.stock={"hematite":5,"charcoal":1,"oxygen":1,"limestone":0.05}
+	w.stock={"hematite":12,"charcoal":1,"oxygen":1,"limestone":0.05}
 	w.production_state={"heat@2":2,"heat@3":1}
 	smelter.tile+=Vector2i.LEFT
 	check(w.set_recipe(smelter,iron),"Choose smelting")
 	smelter.progress=Definitions.RECIPES[iron].duration-1
 	w._production_tick(smelter)
-	check(smelter.status.contains("disconnected") and w.stock.hematite==5 and core.inventory_buffers.is_empty(),"Detached outlet cannot supply or spend")
+	check(smelter.status.contains("disconnected") and w.stock.hematite==12 and core.inventory_buffers.is_empty(),"Detached outlet cannot supply or spend")
 	smelter.tile-=Vector2i.LEFT
 	finish(w,smelter,iron)
-	check(core.inventory_buffers.molten_hematite==2 and not w.production_state.has("molten_hematite"),"Keep iron local")
+	check(core.inventory_buffers.molten_hematite==12 and not w.production_state.has("molten_hematite"),"Keep iron local")
 	finish(w,chamber,steel)
-	check(core.inventory_buffers.molten_hematite==1 and core.inventory_buffers["molten_steel@2"]==1,"Use liquid iron directly")
+	check(core.inventory_buffers.molten_hematite==11 and core.inventory_buffers["molten_steel@2"]==1,"Use liquid iron directly")
 	check(Bays.melt_summary(w,chamber)==Bays.melt_summary(w,core),"Shared readout")
 	var other:=BuildingData.new()
 	other.kind=core.kind

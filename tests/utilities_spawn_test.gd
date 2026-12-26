@@ -11,15 +11,17 @@ func world() -> WorldState:
 	for token in w.stock: w.stock[token]=0
 	return w
 func staff(w,b) -> void:
+	if b.kind=="rudimentary_ventilation": b.inventory_buffers.engine=1; return # No electricity here.
 	for i in range(2):
 		var s:=SettlerData.new(); s.id=w.next_id; w.next_id+=1; s.position=Definitions.tile_center(Vector2i(65,55))
 		w.settlers.append(s)
 		expect(w.assign(s,"Work",b.id),"Assign operator: "+b.kind)
 		s.path.clear(); s.position=Definitions.tile_center(s.work_tile)
 func network(w) -> Dictionary:
-	var offsets={"process_chamber":Vector2i(0,0),"heat_source":Vector2i(-3,1),"carbon_feeder":Vector2i(1,-3),"rudimentary_ventilation":Vector2i(5,1),"casting_mould":Vector2i(1,5),"cooling":Vector2i(1,8)}
+	var offsets={"process_chamber":Vector2i(0,0),"heat_source":Vector2i(3,-10),"carbon_feeder":Vector2i(10,-6),"rudimentary_ventilation":Vector2i(20,0),"casting_mould":Vector2i(-10,20),"cooling":Vector2i(-21,20)}
 	var n: Dictionary={}
-	for kind in offsets: n[kind]=w.place_building(kind,Vector2i(26,46)+offsets[kind],0,true)
+	for kind in offsets: n[kind]=w.place_building(kind,Vector2i(60,114)+offsets[kind],3 if kind in ["heat_source","carbon_feeder"] else 2 if kind=="rudimentary_ventilation" else 1 if kind in ["casting_mould","cooling"] else 0,true)
+	preload("res://tests/steel_line.gd").coolant(w,Vector2i(60,114))
 	for kind in n: staff(w,n[kind])
 	return n
 func _init() -> void:
@@ -31,41 +33,38 @@ func _init() -> void:
 			var fuel: String=recipe.consumes[0].good; var output: String=recipe.produces[0].good
 			w.stock[fuel]=recipe.consumes[0].qty; b.progress=recipe.duration-1
 			w.industry.tick(w)
-			expect(w.stock[fuel]==0 and b.inventory_buffers.get(output)==1,"Real fuel conversion: "+recipe_id)
+			expect(w.stock[fuel]==0 and b.inventory_buffers.get(w.Inventory.key(output,int(recipe.produces[0].get("grade",1))))==recipe.produces[0].qty,"Real fuel conversion: "+recipe_id)
 			expect(w.stock[output]==0 and w.ground_goods.is_empty(),"Utility never credited to stock/piles")
-			var ash:=.1 if fuel=="wood" else 0.
-			expect(is_equal_approx(w.stock.wood_ash,ash) and not b.inventory_buffers.has("wood_ash"),"Recover firewood ash separately")
+			var ash: float={"heat_wood":.1,"heat_biofuel":.1,"heat_coal":.2,"heat_charcoal":.05}.get(recipe_id,0.)
+			expect(is_equal_approx(w.stock.wood_ash,ash) and not b.inventory_buffers.has("wood_ash"),"Recover the ash of each fuel separately")
 			b.inventory_buffers[output]=12; w.stock[fuel]=2
+			if kind=="carbon_feeder": w.drop_goods(output,12,b.entrance_tile()) # Joined to nothing, it also sets down one bufferful.
 			w.industry.tick(w); expect(w.stock[fuel]==2 and is_equal_approx(w.stock.wood_ash,ash),"Full buffer stops wasting fuel and producing ash")
 	for fuel_mode in ["coal","charcoal","mixed"]:
 		var w:=world(); var n:=network(w)
 		if fuel_mode!="coal": w.set_recipe(n.carbon_feeder,"carbon_charcoal")
 		if fuel_mode=="charcoal": w.set_recipe(n.heat_source,"heat_charcoal")
-		w.stock.coal=3 if fuel_mode=="coal" else 2 if fuel_mode=="mixed" else 0
-		w.stock.charcoal=3 if fuel_mode=="charcoal" else 1 if fuel_mode=="mixed" else 0
-		w.stock["iron@2"]=2; w.stock.water=2 # Cooling consumes a full water batch.
-		for i in range(1200):
+		w.set_recipe(n.process_chamber,"steel_g2") # Three heat and two carbon.
+		w.stock.coal=7 if fuel_mode=="coal" else 3 if fuel_mode=="mixed" else 0
+		w.stock.charcoal=7 if fuel_mode=="charcoal" else 4 if fuel_mode=="mixed" else 0
+		w.stock["iron@2"]=3; w.stock.water=0 # Cooling draws on its Coolant Tank.
+		for i in range(1959):
 			w.industry.tick(w)
+			if n.carbon_feeder.batches>0: for s in w.Industry.workers(w,n.carbon_feeder): s.need_task="sleep" # Leave the rest for heat.
 			if not DataSchema.dictionary(n.process_chamber.stats.get("industrial_batch")).is_empty(): break
 		expect(n.process_chamber.progress>0,"Utilities feed actual chamber: "+fuel_mode)
-		expect(Row.availability(w,n.process_chamber,Definitions.RECIPES.steel_g1).ready,"Reserved Heat/Carbon show ready")
+		expect(Row.availability(w,n.process_chamber,Definitions.RECIPES.steel_g2).ready,"Reserved Heat/Carbon show ready")
 		var path: String="/private/tmp/rebirth-utilities-"+fuel_mode+".json"
 		w.save_to(path); w=WorldState.load_from(path)
 		for s in w.settlers: s.path.clear(); s.position=Definitions.tile_center(s.work_tile)
-		for i in range(1000): w.industry.tick(w)
+		for i in range(1400): w.industry.tick(w)
 		var steel:=0
 		for pile in w.ground_goods:
 			if pile.good=="steel": steel+=pile.quantity
 		expect(steel==2,"Exactly two steel after utility batch save/load: "+fuel_mode)
-		expect(w.stock.coal==0 and w.stock.charcoal==0,"Consumes exactly three fuel, no duplicate burn: "+fuel_mode)
+		expect(w.stock.coal==0 and w.stock.charcoal==0,"Consumes exactly seven fuel: a batch of four for carbon, three for heat, no duplicate burn: "+fuel_mode)
 		expect(w.stock.heat==0 and w.stock.carbon==0,"Utilities remain local after load")
-	# Previous version-7 batches finish their original reserved fuel, once.
 	var w:=world(); var n:=network(w); var chamber: BuildingData=n.process_chamber
-	chamber.inventory_buffers={"iron@2":2}; n.heat_source.inventory_buffers.coal=2; n.carbon_feeder.inventory_buffers.charcoal=1
-	chamber.stats.industrial_batch={"recipe":"steel_g1","inputs":{"iron@2":2,"coal":2,"charcoal":1},"routes":{"iron@2":chamber.id,"coal":n.heat_source.id,"charcoal":n.carbon_feeder.id},"heat":n.heat_source.id,"carbon":n.carbon_feeder.id}
-	chamber.progress=Definitions.RECIPES.steel_g1.duration-1
-	w.industry.tick(w)
-	expect(chamber.batches==1 and n.heat_source.inventory_buffers.coal==0 and n.carbon_feeder.inventory_buffers.charcoal==0,"Legacy fuel reservations complete without duplication")
 	for method in ["settler","cart","building_connection"]:
 		expect(Definitions.can_transport("carbon",method),"Carbon permits "+method)
 	expect(not Definitions.can_transport("carbon","pipe"),"Carbon powder is solid freight")

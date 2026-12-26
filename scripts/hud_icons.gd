@@ -73,6 +73,8 @@ const SHAPES:={
 	"unfold":'<path fill="none" stroke="#f1ebe0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m5 15.500 7-7 7 7"/>',
 	"prev":'<path fill="none" stroke="#f1ebe0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m15 5-7 7 7 7"/>',
 	"next":'<path fill="none" stroke="#f1ebe0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m9 5 7 7-7 7"/>',
+	"store_in":'<path fill="none" stroke="#f1ebe0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 2.500V13M7.500 9 12 13.500 16.500 9M3 13.500V21h18v-7.500"/>',
+	"store_out":'<path fill="none" stroke="#f1ebe0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 13.500V3M7.500 7 12 2.500 16.500 7M3 13.500V21h18v-7.500"/>',
 	"arrow":'<path fill="#f1ebe0" d="M2 9.600h11V4.300L22.500 12 13 19.700v-5.300H2Z"/>',
 	"drop_out":'<path fill="#f1ebe0" d="M12 2.500C15.500 7.500 19 11 19 15a7 7 0 0 1-14 0c0-4 3.500-7.500 7-12.500Z"/>',
 	"club":'<path fill="#f1ebe0" d="M15.500 3a4 4 0 0 1 5.500 5.500L6.500 21.300a2.100 2.100 0 0 1-3.800-3.800Z"/>',

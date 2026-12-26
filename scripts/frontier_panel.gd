@@ -46,6 +46,7 @@ static func show_panel(ui,kind: String,id: int) -> void:
 			ui._hint(ui.inspector,"Secondary-click to push the wheelbarrow or wait at a worksite. Nearby workers can load it. When full it returns to Storage and comes back. No fuel needed.")
 			refresh(ui,kind,id)
 			return
+		if ui.state.Carts.single_good(cart): ui._hint(ui.inspector,"Secondary-click a grade 3 or 4 Loose Store to fill up with what it holds. The load stays aboard until you unload it.")
 		ui._hint(ui.inspector,"Secondary-click ground to drive, or a deposit / workplace to wait there. Nearby workers deliver to the cart. When full it unloads at the nearest reachable Storage and returns. The driver remains linked during food, water and sleep breaks.")
 		if ui.state.Carts.electric(cart):
 			ui._paragraph(ui.inspector,"Charges from the settlement's electricity while it stands near Storage or a Workshop. Run flat elsewhere? Select a settler carrying a Battery and secondary-click the car. One Battery recharges it fully.")
@@ -64,7 +65,7 @@ static func show_panel(ui,kind: String,id: int) -> void:
 		if id == 0: ui._hint(ui.inspector,"Recovery registers one salvaged Car at the Workshop. Dismantle it for an Engine and have Ada inspect it. Haul the diesel cans from the entrance.")
 	else:
 		dig_controls(ui)
-		ui._hint(ui.inspector,"100 plots, each 1×1m. Build a Digsite within 5m of the edge. One worker digs 1m per eight effective work-hours; each assistant adds 25% speed to the shared shift. Hematite starts at 2m. Select Mine Hematite at the Digsite to extract one unit per shift with a Tool.")
+		ui._hint(ui.inspector,"100 plots, each 1×1m. Build a Digsite within 5m of the edge. Each worker digs 1m per eight effective work-hours, and up to eight work side by side. Hematite starts at 2m. Select Mine Hematite at the Digsite to dig 6 Iron Ore an hour with each worker, 48 with eight. A Tool, which mining needs, adds 5%; Mining Equipment set up at the Digsite adds 10% per grade.")
 	refresh(ui,kind,id)
 
 static func fuel_text(carts,cart:Dictionary) -> String:
@@ -160,11 +161,16 @@ static func update_dig_grid(ui) -> void:
 		button.set_pressed_no_signal(i in ui.state.frontier.focused_plots)
 		button.tooltip_text="1m plot · current depth %dm"%ui.state.frontier.depths[i]
 		if ui.state.frontier.depths[i]>=2:
-			button.tooltip_text+="\nHematite remaining: %d / 10 in this 1m block\n1 per work cycle; after 10, dig down 1m to the next block."%ui.state.frontier.ore_remaining(i)
+			button.tooltip_text+="\nIron Ore remaining: %d / %d in this 1m block."%[ui.state.frontier.ore_remaining(i),ui.state.Frontier.HEMATITE_PER_BLOCK]
 		else: button.tooltip_text+="\nDig to 2m to expose hematite."
 
 static func furnace_controls(ui,b) -> void:
 	if b.kind=="digsite":
+		var kit: int=preload("res://scripts/skill_progression.gd").equipment_grade(b)
+		ui._button(ui.inspector,"Pack up Mining Equipment %s"%preload("res://scripts/oxide.gd").roman(kit) if kit>0 else "Set up Mining Equipment · +10% per grade",func() -> void:
+			var result: Dictionary=ui._command("mining_equipment",{"building":b.id,"install":kit==0})
+			ui.message(("Mining Equipment packed back into Storage." if kit>0 else "Mining Equipment set up.") if result.ok else "Bring Mining Equipment to Storage first.")
+			ui._show_building.call_deferred(ui.state.get_building(b.id)))
 		ui._button(ui.inspector,"Choose digging / mining plots",func() -> void:
 			ui._select("excavation",0)
 			ui.camera_target=Vector3(143,0,105)

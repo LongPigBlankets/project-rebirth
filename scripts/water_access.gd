@@ -35,7 +35,7 @@ static func stored(building) -> float:
 static func total_stored(world) -> float:
 	var total:=0.0
 	for b in world.buildings:
-		if b.kind=="storage": total+=stored(b)
+		if Definitions.general_store(b.kind): total+=stored(b)
 	return minf(total,world.stock.water)
 
 static func access_tiles(building) -> Array[Vector2i]:
@@ -90,7 +90,7 @@ static func _index_sources(world,stores:Array) -> void:
 	# first store, entrance and bank on ties, even for overlapping tiles.
 	for i in stores.size()+1:
 		var b=stores[i] if i<stores.size() else null
-		if b!=null and b.kind!="storage": continue
+		if b!=null and not Definitions.general_store(b.kind): continue
 		for tile in access_tiles(b) if b!=null else world.river_banks:
 			if not world.walkable(tile): continue
 			var cell:int=nav._id(tile)
@@ -120,7 +120,7 @@ static func _native_choice(world,s:SettlerData) -> Dictionary:
 	var balances:=PackedInt64Array()
 	if world.stock.water>=1:
 		for b in stores:
-			if b.kind!="storage" or not world.usable_building(b): continue
+			if not Definitions.general_store(b.kind) or not world.usable_building(b): continue
 			var units:=int(stored(b))
 			if units>0:
 				balances.append(b.id)
@@ -150,7 +150,7 @@ static func _native_choice(world,s:SettlerData) -> Dictionary:
 static func _script_choice(world,s:SettlerData) -> Dictionary:
 	var options: Array[Dictionary]=[]
 	for b in (world._lookup.stores if world._lookup.sites_ready else world.buildings):
-		if b.kind!="storage" or not world.usable_building(b) or world.stock.water<1 or not unclaimed(world,b,s): continue
+		if not Definitions.general_store(b.kind) or not world.usable_building(b) or world.stock.water<1 or not unclaimed(world,b,s): continue
 		for tile in access_tiles(b): options.append({"kind":"storage","building":b.id,"tile":tile})
 	# Scan for the closest free point first. Only retry when a bank is
 	# unreachable. Equal distances retain source order.
@@ -202,12 +202,12 @@ static func valid(world,s: SettlerData) -> bool:
 	if s.water_source.get("kind")=="river": return s.need_target in world.river_banks
 	if s.water_source.get("kind")=="storage":
 		var b=world.get_building(int(DataSchema.number(s.water_source.get("building"),-1)))
-		return world.usable_building(b) and b.kind=="storage" and stored(b)>=1 and world.stock.water>=1 and s.need_target in access_tiles(b)
+		return world.usable_building(b) and Definitions.general_store(b.kind) and stored(b)>=1 and world.stock.water>=1 and s.need_target in access_tiles(b)
 	return false
 
 static func consume_nearby(world,s: SettlerData) -> bool:
 	for b in world.buildings:
-		if b.kind!="storage" or not world.usable_building(b): continue
+		if not Definitions.general_store(b.kind) or not world.usable_building(b): continue
 		for tile in access_tiles(b):
 			if s.position.distance_to(Definitions.tile_center(tile))<1.5 and unclaimed(world,b,s) and consume_at(world,b): return true
 	return false
@@ -224,10 +224,10 @@ static func consume_stock(world,amount: float,committed:float=-1.0) -> void:
 	# Factories can use initial reserves; account for physically stored water too.
 	var physically_stored:=0.0
 	for b in world.buildings:
-		if b.kind=="storage": physically_stored+=stored(b)
+		if Definitions.general_store(b.kind): physically_stored+=stored(b)
 	var from_stores:=maxf(0,amount-maxf(0,world.stock.water-physically_stored))
 	for b in world.buildings:
-		if b.kind!="storage": continue
+		if not Definitions.general_store(b.kind): continue
 		var taken:=minf(stored(b),from_stores)
 		b.inventory_buffers.water=stored(b)-taken
 		from_stores-=taken

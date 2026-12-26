@@ -70,17 +70,29 @@ static func qualified(s,recipe: Dictionary) -> bool:
 	return true
 static func multiplier(s,domain: String) -> float:
 	return Fields.PRODUCTIVITY[mini(5,level(s,domain))] if not domain.is_empty() else 1.0
-static func speed(s,domain: String) -> float: return s.working_speed*multiplier(s,domain)
+## A Tool in hand adds 5% to whatever its owner makes (owner, 2026-12-24). Mining Equipment is frontier.gd's.
+const TOOL_BONUS:=0.05
+static func speed(s,domain: String) -> float: return s.working_speed*multiplier(s,domain)*(1.0+TOOL_BONUS if s.basic_tool else 1.0)
+## The strongest present operator sets a building's pace. Others give no bonus (owner, 2026-12-24): they keep it
+## running while the first eats or sleeps.
 static func crew_speed(people: Array,domain: String) -> float:
-	# The strongest present operator leads; assistants contribute 25% each.
-	# Order-independent, and adding a less healthy worker never slows the crew.
-	var total:=0.0
 	var lead:=0.0
-	for s in people:
-		var rate:=speed(s,domain)
-		total+=rate
-		lead=maxf(lead,rate)
-	return lead+0.25*(total-lead)
+	for s in people: lead=maxf(lead,speed(s,domain))
+	return lead
+## In a pit everyone digs their own share.
+static func shared_speed(people: Array,domain: String) -> float:
+	var total:=0.0
+	for s in people: total+=speed(s,domain)
+	return total
+## A kit of Mining Equipment set up at a Digsite adds 10% per grade (owner, 2026-12-24).
+const EQUIPMENT_BONUS:=0.1
+static func equipment_grade(b) -> int:
+	for token in b.inventory_buffers:
+		if str(token).get_slice("@",0)=="mining_equipment" and float(b.inventory_buffers[token])>=1.: return maxi(1,int(str(token).get_slice("@",1)))
+	return 0
+static func outfit(b) -> float: return 1.0+EQUIPMENT_BONUS*equipment_grade(b)
+static func site_speed(b,people: Array,domain: String) -> float:
+	return shared_speed(people,domain)*outfit(b) if b.kind=="digsite" else crew_speed(people,domain)
 static func active_domain(world,s) -> String:
 	if s.driving: return "logistics"
 	if s.workplace_id>=0:

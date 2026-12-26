@@ -361,6 +361,8 @@ static func arrive(world,s:SettlerData) -> void:
 	if s.position.distance_to(Definitions.tile_center(s.need_target))>=1.5:
 		world.command_move(s,s.need_target,false)
 		return
+	# Anyone with work picks up a spare Tool while at Storage anyway. Only jobs that need one make the trip for it.
+	if world.needs_enabled and not s.basic_tool and s.need_task!="tool" and int(DataSchema.number(s.suspended_task.get("workplace"),-1))>=0 and at_supply(world,s): world.Inventory.equip(world,s)
 	if world.needs_enabled and s.need_task!="food" and s.food_seconds<=0 and at_supply(world,s) and reserve_meal(world,s):
 		s.need_task="food"
 		start_meal(world,s)

@@ -28,7 +28,6 @@ func layouts() -> void:
 			b.kind=kind
 			b.tile=Vector2i(-10+i,50)
 			b.quarter_turns=i
-			b.furnace_layout=i%2+1
 			b.under_construction=i%2==0
 			b.stats={"span":i+4,"approach":i,"compact_pit":i%2==0}
 			var fresh:=BuildingData.from_dict(b.to_dict())

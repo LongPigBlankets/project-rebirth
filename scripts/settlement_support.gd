@@ -134,11 +134,11 @@ func service(world,s,delta: float) -> void:
 			s.activity="Receiving medical care"
 			s.inside_building=b.id
 			s.combat.in_latrine=true
-			var total:=0.0; var lead:=0.0
+			var lead:=0.0
 			for medic in people:
 				var rate: float=(30.0 if world.Skills.level(medic,"medical")>=1 else 10.0)*medic.working_speed
-				total+=rate; lead=maxf(lead,rate)
-			s.combat.hp=minf(100,float(s.combat.hp)+(lead+(total-lead)*0.25)*delta/3600.0*b.condition)
+				lead=maxf(lead,rate)
+			s.combat.hp=minf(100,float(s.combat.hp)+lead*delta/3600.0*b.condition)
 			if s.combat.hp<100 and s.food_seconds>0 and s.water_seconds>0: return
 			if not world.Access.exit_tent(world,s,true):
 				s.activity="Waiting for a clear exit"

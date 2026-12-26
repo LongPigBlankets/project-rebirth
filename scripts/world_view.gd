@@ -24,6 +24,10 @@ var emissive_materials: Dictionary = {} # material instance id -> [material, aut
 var applied_emissive_boost: float = -1.0
 var lighting=preload("res://scripts/lighting_controller.gd").new()
 const WaterLook=preload("res://scripts/water_look.gd")
+const Loose=preload("res://scripts/loose_store.gd")
+const Pallets=preload("res://scripts/pallet_store.gd")
+const Mixed=preload("res://scripts/mixed_store.gd")
+const Coolant=preload("res://scripts/coolant.gd")
 var water_lighting_revision:int=-1
 var selected_access_building:int=-1
 const MapLayer = preload("res://scenes/map_layer.tscn")
@@ -447,7 +451,6 @@ func refresh_buildings() -> void:
 		visual.rotation.y = -b.quarter_turns * PI * 0.5
 		node.add_child(visual)
 		var size: Vector2i = Definitions.BUILDINGS[b.kind].size
-		if b.kind=="furnace" and b.furnace_layout==1: size=Vector2i(3,3)
 		if BridgeLayout.supports(b.kind): size.x = BridgeLayout.deck_tiles(b) + 2
 		if b.kind=="trap": size=b.footprint()
 		var width: float = size.x * 2.0 - 0.3
@@ -498,7 +501,7 @@ func refresh_buildings() -> void:
 				"kiln":
 					visual.add_child(preload("res://scripts/kiln_factory.gd").create())
 				"furnace":
-					visual.add_child(preload("res://scripts/steel_factory.gd").create("furnace",b.furnace_layout==1))
+					visual.add_child(preload("res://scripts/steel_factory.gd").create("furnace"))
 				"workshop", "advanced_workshop":
 					visual.add_child(preload("res://scripts/workshop_factory.gd").create(b.kind))
 				"digsite":
@@ -525,7 +528,7 @@ func refresh_buildings() -> void:
 				fallen.rotation.y=atan2(valley.FALL.x,valley.FALL.y)
 			if b.under_construction: preload("res://scripts/construction_view.gd").build(self,visual,width,depth)
 		var footprint = b.footprint()
-		var hit_height: float = preload("res://scripts/building_height.gd").of(b.kind,b.furnace_layout)
+		var hit_height: float = preload("res://scripts/building_height.gd").of(b.kind)
 		if not b.under_construction and b.kind=="garden_g1":
 			_collider(node,Vector3(3,hit_height,3),Vector3.UP*hit_height*.5,"building",b.id)
 		elif not b.under_construction and b.kind in Definitions.INDUSTRIAL_FARMS:
@@ -533,6 +536,27 @@ func refresh_buildings() -> void:
 			# clear so the building never intercepts orders for a harvest or truck.
 			_collider(visual,Vector3(80,3,50),Vector3(10,1.5,0),"building",b.id)
 			_collider(visual,Vector3(20,hit_height,44),Vector3(-40,hit_height*.5,-3),"building",b.id)
+		elif not b.under_construction and b.kind=="exhaust_chimneys":
+			# The wide base, and the chimney on its own, so that what stands behind it can still be picked.
+			_collider(node,Vector3(footprint.x*2,8,footprint.y*2),Vector3.UP*4,"building",b.id)
+			_collider(node,Vector3(5.4,hit_height-8,5.4),Vector3.UP*(hit_height+8)*.5,"building",b.id)
+		elif not b.under_construction and b.kind=="exhaust_tower":
+			_collider(node,Vector3(footprint.x*2,.6,footprint.y*2),Vector3.UP*.3,"building",b.id)
+			_collider(node,Vector3(2.8,hit_height,2.8),Vector3.UP*hit_height*.5,"building",b.id)
+		elif not b.under_construction and b.kind in BuildingData.TALL_FURNACES:
+			# The yard with its bins and sheds, and the furnace with the lift round it.
+			var tall:bool=b.kind=="furnace"
+			_collider(node,Vector3(footprint.x*2,5,footprint.y*2),Vector3.UP*2.5,"building",b.id)
+			_collider(visual,Vector3(10,hit_height-5,11) if tall else Vector3(14.5,hit_height-5,15),Vector3(4.4 if tall else 2.2,(hit_height+5)*.5,0),"building",b.id)
+		elif not b.under_construction and b.kind=="casting_mould":
+			# The yard with its wheel, the frame that lifts the pan, and the hoist's beam.
+			_collider(node,Vector3(footprint.x*2,3,footprint.y*2),Vector3.UP*1.5,"building",b.id)
+			_collider(node,Vector3(5.5,hit_height-3,7),Vector3(-1,(hit_height+3)*.5,-11.5),"building",b.id)
+			_collider(node,Vector3(4.6,hit_height-3,15),Vector3(-1,(hit_height+3)*.5,10.5),"building",b.id)
+		elif not b.under_construction and b.kind=="cooling":
+			# The yard with its arches, and the steam hood over the far end of the bath.
+			_collider(node,Vector3(footprint.x*2,3.5,footprint.y*2),Vector3.UP*1.75,"building",b.id)
+			_collider(node,Vector3(4.6,hit_height-3.5,4.6),Vector3(-4.4,(hit_height+3.5)*.5,-7.8),"building",b.id)
 		elif not b.under_construction and b.kind in Definitions.TRAPS:
 			var side := Definitions.trap_width(b)
 			var h: float = Definitions.BUILDING_TYPES[b.kind].hit_height
@@ -556,19 +580,21 @@ func refresh_buildings() -> void:
 			glow.position=Vector3(0,1.35,1.45)
 			if b.kind in Definitions.KITCHENS: glow.position.x=Definitions.kitchen_hearths(b.kind)[0]
 			if b.kind=="kiln": glow.position=Vector3(0,.58,2.15)
-			if b.kind=="furnace": glow.position=Vector3(0 if b.furnace_layout==1 else 2,.58,1.85)
+			if b.kind=="furnace": glow.position=Vector3(8.0,1.2,3.75)
 			glow.light_color=Color("ffac65")
 			glow.light_energy=0
-			glow.omni_range=3.5
+			glow.omni_range=5.5 if b.kind=="furnace" else 3.5
 			glow.shadow_enabled=false
 			visual.add_child(glow)
 			node.set_meta("hearth",glow)
 		preload("res://scripts/detail_levels.gd").join(node)
 		building_nodes[b.id] = node
+		# The label and progress bar stand clear of the machines that are taller than the usual 4 m.
+		var signs: float=4.1 if b.kind in Definitions.INDUSTRIAL_FARMS else clampf(hit_height+.4,4.1,19.4)
 		if b.worker_capacity()>0:
 			var label=Label3D.new()
 			label.name="StaffLabel"
-			label.position.y=4.6
+			label.position.y=signs+.5
 			label.billboard=BaseMaterial3D.BILLBOARD_ENABLED
 			label.font_size=28
 			label.pixel_size=0.012
@@ -576,19 +602,45 @@ func refresh_buildings() -> void:
 		if b.under_construction or (not Definitions.BUILDING_TYPES[b.kind].allowed_recipes.is_empty() and not state.Restoration.derelict(b)):
 			var meter=preload("res://scripts/recipe_progress_view.gd").new()
 			meter.name="RecipeProgressBar"
-			meter.position.y=4.1
+			meter.position.y=signs
+			meter.widest=minf(footprint.x,footprint.y)*2.*.8
 			node.add_child(meter)
+	# Pipes that formed by themselves between modules standing side by side.
+	var Snap:=state.Industry.SnapPipes
+	for sides in Snap.neighbours(state.buildings.filter(func(b): return not b.under_construction)):
+		for route in Snap.routes(sides[0],sides[1],site_height): buildings_root.add_child(Snap.draw(route))
+	var joints:Array=state.Industry.Slide.joints(state.buildings.filter(func(b): return not b.under_construction))
+	for b in state.buildings: # The runners for liquid metal follow their ports.
+		if b.kind not in ["furnace","process_chamber","casting_mould"] or b.under_construction or not building_nodes.has(b.id): continue
+		var steel=building_nodes[b.id].find_child("DetailedSteel_"+b.kind,true,false)
+		if steel==null: continue
+		state.Industry.Slide.Runners.dress(steel,b,joints,state.Industry.port_matches(state,b))
+		if b.kind=="furnace" and building_nodes[b.id].has_meta("hearth"): building_nodes[b.id].get_meta("hearth").position.z=3.75*steel.get_meta("tap",1.)
+	for b in state.buildings: # And the troughs for carbon.
+		if not state.Industry.Slide.Carbon.KINDS.has(b.kind) or b.under_construction or not building_nodes.has(b.id): continue
+		var plant=building_nodes[b.id].find_child(("DetailedPower_" if b.kind=="injection_lance" else "DetailedSteel_")+b.kind,true,false)
+		if plant!=null: state.Industry.Slide.Carbon.dress(plant,b,joints)
+	for dock in state.Industry.Gas.survey(state.buildings.filter(func(b): return not b.under_construction)).docks: # Where a Gas Pipe climbs to a port.
+		var climb:Dictionary=state.Industry.Gas.fitting(dock,site_height(state.get_building(dock.site_id)))
+		if not climb.is_empty(): buildings_root.add_child(Snap.draw(climb))
+	for joint in joints+state.Industry.Slide.flues(state.buildings.filter(func(b): return not b.under_construction),joints):
+		buildings_root.add_child(state.Industry.Slide.draw(joint,minf(site_height(state.get_building(joint.from)),site_height(state.get_building(joint.to)))))
+	buildings_root.add_child(preload("res://scripts/power_line_view.gd").build(state.buildings,state.terrain_heights,building_nodes,state.frontier.omitted_houses))
 	operations.prune(building_nodes)
 	_collect_emissives(buildings_root)
 	# The halls: their openings follow the ports of the buildings inside.
 	applied_enclosure_revision=state.enclosure_revision
 	enclosure_view.refresh(state)
 
+## The ground a building stands on.
+func site_height(b) -> float: return state.walking_surface_height(b.world_position())
+
 var _frame_seconds:=0.0
 var _step_seconds:=0.0
 
 # Axles and animated feet can sit between the 2 m pathfinding samples.
 # At the edge of a cut the next cell can be metres above the road.
+
 func travel_height(point:Vector3) -> float:
 	if not Definitions.Extent.CORE.has_point(Definitions.world_tile(point)):
 		var p:=Vector2(point.x,point.z)
@@ -682,6 +734,7 @@ func update_people(playback_delta:float=0.0,speed:float=1.0) -> void:
 			node.position=barrow.position+barrow.basis.z*1.105
 			node.position.y=travel_height(node.position)
 		_animate_settler(node, s)
+		if (s.working and s.workplace_id>=0) or node.has_meta("post"): _at_the_lever(node,s)
 	if defence_view!=null: defence_view.update_live()
 	for r in state.resources:
 		var deposit_node: Node3D=resource_nodes[r.id]
@@ -738,13 +791,25 @@ func update_people(playback_delta:float=0.0,speed:float=1.0) -> void:
 		if b.kind in preload("res://scripts/power_network.gd").KINDS and building_nodes.has(b.id):
 			var powered=building_nodes[b.id].find_child("DetailedPower_"+b.kind,true,false)
 			if powered!=null: powered.sync_power(DataSchema.number(b.stats.get("power_phase")),b.stats.get("power_running")==true)
+		if Loose.is_store(b.kind) and building_nodes.has(b.id):
+			var bay=building_nodes[b.id].find_child("DetailedPower_"+b.kind,true,false)
+			if bay!=null:
+				Loose.sync(bay,b.kind,Loose.good(b),Loose.level(state,b))
+				if Loose.has_lane(b.kind): Loose.pour(bay,Loose.good(b),Loose.reaches(state,b),playback_delta)
+		if Pallets.is_store(b.kind) and building_nodes.has(b.id):
+			var racks=building_nodes[b.id].find_child("DetailedPower_"+b.kind,true,false)
+			if racks!=null: Pallets.sync(racks,state,b)
+		if Mixed.is_store(b.kind) and building_nodes.has(b.id):
+			var bays=building_nodes[b.id].find_child("DetailedPower_"+b.kind,true,false)
+			if bays!=null: Mixed.sync(bays,state,b)
+		if Coolant.vessel(b.kind) and building_nodes.has(b.id) and Coolant.view(b.kind)!=null:
+			var tank=building_nodes[b.id].find_child("DetailedPower_"+b.kind,true,false)
+			if tank!=null: Coolant.view(b.kind).sync(tank,Coolant.stored(b)/Coolant.capacity(b.kind))
 		if b.kind=="cooling" and building_nodes.has(b.id):
 			var cooler=building_nodes[b.id].find_child("DetailedSteel_cooling",true,false)
 			if cooler!=null and cooler.has_method("sync_cooling"):
 				var batch:Dictionary=DataSchema.dictionary(b.stats.get("industrial_batch"))
-				var recipe:Dictionary=Definitions.recipe_for(b.kind,str(batch.get("recipe",b.current_recipe)))
-				var water_plan:Dictionary=preload("res://scripts/graded_inventory.gd").plan(DataSchema.dictionary(batch.get("inputs")),preload("res://scripts/industrial_modules.gd").cooling_water_entries(recipe))
-				cooler.sync_cooling(state.recipe_progress(b),b.batches,b.mode=="production" and b.status=="Cooling steel",not batch.is_empty(),water_plan.ok,state.usable_building(b))
+				cooler.sync_cooling(state.recipe_progress(b),b.batches,b.mode=="production" and b.status=="Cooling steel",not batch.is_empty(),preload("res://scripts/coolant.gd").issue(state,b).is_empty(),state.usable_building(b))
 		if b.kind=="casting_mould" and building_nodes.has(b.id):
 			var casting=building_nodes[b.id].find_child("DetailedSteel_casting_mould",true,false)
 			if casting!=null and casting.has_method("sync_cycle"):
@@ -758,36 +823,100 @@ func update_people(playback_delta:float=0.0,speed:float=1.0) -> void:
 			var chamber=building_nodes[b.id].find_child("DetailedSteel_process_chamber",true,false)
 			if chamber!=null and chamber.has_method("sync_state"):
 				var molten:bool=preload("res://scripts/graded_inventory.gd").quantity(b.inventory_buffers,"molten_steel")>0
-				chamber.sync_state(state.usable_building(b),b.mode=="production" and b.status.begins_with("Processing"),molten)
+				var busy:bool=b.mode=="production" and b.status.begins_with("Processing")
+				chamber.sync_state(state.usable_building(b),busy,molten)
+				if chamber.has_method("play"): chamber.play(playback_delta)
+				if chamber.has_method("dress"): chamber.dress(b.stats.get("starter",[]),state.Restoration.broken(b))
+				preload("res://scripts/carbon_trough.gd").show_inlet(chamber,DataSchema.dictionary(b.stats.get("feeds")).get("touching",false)==true,busy)
+				state.Industry.Slide.Carbon.run(chamber,busy)
+		if preload("res://scripts/molten_channel.gd").is_trough(b.kind) and building_nodes.has(b.id):
+			var belt=building_nodes[b.id].find_child("DetailedWorkshop",true,false)
+			if belt!=null: preload("res://scripts/carbon_trough.gd").sync(belt,b)
+		if b.kind.begins_with("flat_conveyor_") and building_nodes.has(b.id):
+			var deck=building_nodes[b.id].find_child("DetailedWorkshop",true,false)
+			if deck!=null: preload("res://scripts/goods_belt_view.gd").sync(deck,b,playback_delta)
+		if building_nodes.has(b.id) and b.stats.has("flow"): preload("res://scripts/molten_channel.gd").fill(building_nodes[b.id],not str(b.stats.flow).is_empty())
+		if b.kind=="injection_lance" and building_nodes.has(b.id):
+			var lance=building_nodes[b.id].find_child("DetailedPower_injection_lance",true,false)
+			if lance!=null and lance.has_method("sync_blow"): lance.sync_blow(playback_delta,state.usable_building(b) and b.status.begins_with("Blowing"))
+			if lance!=null: state.Industry.Slide.Carbon.run(lance,b.status.begins_with("Blowing"))
 		if b.kind=="carbon_feeder" and building_nodes.has(b.id):
 			var carbon=building_nodes[b.id].find_child("DetailedSteel_carbon_feeder",true,false)
+			if carbon!=null: state.Industry.Slide.Carbon.run(carbon,b.status.begins_with("Producing"))
 			if carbon!=null and carbon.has_method("sync_work"):
 				var recipe:=Definitions.recipe_for(b.kind,b.current_recipe)
 				carbon.sync_work(state.recipe_progress(b)*recipe.duration,b.batches,recipe.duration,int(DataSchema.number(b.stats.get("workers_present"))),state.usable_building(b) and b.mode=="production" and b.status.begins_with("Producing"))
+		if b.kind=="heat_source" and building_nodes.has(b.id):
+			var tunnel=building_nodes[b.id].find_child("DetailedSteel_heat_source",true,false)
+			if tunnel!=null and tunnel.has_method("burn"): tunnel.burn(playback_delta,state.usable_building(b) and b.mode=="production" and b.status.begins_with("Producing"),int(DataSchema.number(b.stats.get("workers_present"))))
 		if b.kind=="rudimentary_ventilation" and building_nodes.has(b.id):
 			var crank=building_nodes[b.id].find_child("VentilationCrank",true,false)
 			if crank!=null and DataSchema.number(b.stats.get("airflow"))>0: crank.rotation.x=fposmod(state.elapsed*0.03,TAU)
 			var engine=building_nodes[b.id].find_child("MountedEngine",true,false)
 			if engine!=null: engine.visible=state.Industry.engine_installed(b)
 			var ventilation=building_nodes[b.id].find_child("DetailedSteel_rudimentary_ventilation",true,false)
-			if ventilation!=null and ventilation.has_method("sync_drive") and crank!=null:
-				ventilation.sync_drive(crank.rotation.x)
+			if ventilation!=null and ventilation.has_method("blow"): ventilation.blow(playback_delta,DataSchema.number(b.stats.get("airflow")) if state.usable_building(b) and b.mode=="production" else 0.,state.Industry.engine_installed(b))
 		if building_nodes.has(b.id) and building_nodes[b.id].has_meta("hearth"):
 			var hearth:OmniLight3D=building_nodes[b.id].get_meta("hearth")
 			hearth.light_energy=0.85*lighting.hearth_boost if state.usable_building(b) and b.status.begins_with("Producing") else 0.0
 			hearth.omni_range=3.5*lighting.hearth_range
 		if building_nodes.has(b.id) and building_nodes[b.id].has_node("RecipeProgressBar"):
-			building_nodes[b.id].get_node("RecipeProgressBar").update_progress(state.recipe_progress(b),get_viewport().get_camera_3d())
+			building_nodes[b.id].get_node("RecipeProgressBar").update_progress(state.recipe_progress(b),get_viewport().get_camera_3d(),b.operation_working or b.under_construction,_product(b))
 		if building_nodes.has(b.id) and building_nodes[b.id].has_node("StaffLabel"):
 			var staff=state.staff_counts(b)
 			# The plates around a selected building already say this.
 			var plated: bool=b.id==plated_building
-			building_nodes[b.id].get_node("StaffLabel").visible=not plated
-			if building_nodes[b.id].has_node("RecipeProgressBar"): building_nodes[b.id].get_node("RecipeProgressBar").visible=not plated
+			# Stores work without anyone, so they say nothing until they have a keeper.
+			building_nodes[b.id].get_node("StaffLabel").visible=not plated and (staff.x>0 or b.under_construction or Definitions.keeper_slots(b.kind)==0)
+			if building_nodes[b.id].has_node("RecipeProgressBar"):
+				var meter:Node3D=building_nodes[b.id].get_node("RecipeProgressBar"); meter.visible=not plated
+				# Above the bar on the screen, however steeply the camera looks down.
+				var words:Label3D=building_nodes[b.id].get_node_or_null("StaffLabel")
+				if words!=null: words.position.y=meter.position.y; words.offset.y=.45*meter.scale.y/words.pixel_size
 			building_nodes[b.id].get_node("StaffLabel").text=("%d builders (%d working) · %.0f%%"%[staff.x,staff.y,state.recipe_progress(b)*100]) if b.under_construction else "%d assigned (%d working)"%[staff.x,staff.y]
 		# A campfire still under construction has no model yet; get_meta() logs an error for a missing key even with a null default.
 		if b.kind == "campfire" and building_nodes.has(b.id) and building_nodes[b.id].has_meta("campfire_model"):
 			building_nodes[b.id].get_meta("campfire_model").set_burning(state.usable_building(b))
+
+## What the bar over a building shows a picture of: the first thing its recipe makes.
+static func _product(b) -> String:
+	if b.under_construction: return ""
+	var made:Array=Definitions.cached_recipe(b.kind,b.current_recipe).produces
+	return "" if made.is_empty() else str(made[0].good)
+
+## The crew of a burning Heat Source step from their stands on to its plot and pump the lever of the coal lift. This is only
+## drawn: the simulation keeps them on their stands.
+func _at_the_lever(node:Node3D,s) -> void:
+	var post:={}; var place:Transform3D
+	if s.working and not s.eating and s.workplace_id>=0 and building_nodes.has(s.workplace_id):
+		var tunnel=building_nodes[s.workplace_id].find_child("DetailedSteel_heat_source",true,false)
+		if tunnel!=null and tunnel.has_method("post") and tunnel.parts.HeatFire.visible:
+			place=tunnel.global_transform
+			var from:Vector3=place.affine_inverse()*s.position
+			for i in 2:
+				var stand:Vector3=tunnel.PIVOT+Vector3(1.7 if i==0 else -2.3,0,1.8)
+				if Vector2(from.x-stand.x,from.z-stand.z).length()<.6: post=tunnel.post(i)
+	var near:=move_toward(float(node.get_meta("post",0.)),0. if post.is_empty() else 1.,_frame_seconds/1.2)
+	if post.is_empty():
+		if near<=0. or s.moving: node.remove_meta("post"); return
+		node.position=node.position.lerp(node.get_meta("post_at",node.position),near); node.set_meta("post",near); return
+	node.set_meta("post",near)
+	var at:Vector3=place*post.at; at.y=maxf(at.y,node.position.y); var facing:Vector3=place.basis*post.face
+	node.set_meta("post_at",at); node.position=node.position.lerp(at,near); node.rotation.y=atan2(-facing.x,-facing.z)
+	var waist:Node3D=node.get_node("Waist"); var arms:=[waist.get_node("LeftArm"),waist.get_node("RightArm")]
+	if post.walk>0.:
+		waist.rotation.x=0.
+		var stride:=sin(post.walk*TAU/.8)*.55
+		node.get_node("LeftLeg").rotation.x=stride; node.get_node("RightLeg").rotation.x=-stride; arms[0].rotation.x=-stride; arms[1].rotation.x=stride
+	elif post.dig>=0.:
+		var lift:=smoothstep(.2,.55,post.dig)*(1.-smoothstep(.8,1.,post.dig))
+		waist.rotation.x=lerpf(-.62,-.08,lift)
+		for arm in arms: arm.rotation.x=lerpf(.95,1.45,lift)
+	else:
+		# Both hands on the bar: bend with it as it goes down, reach as it comes up.
+		var low:=clampf((1.25-post.hands)/.6,-1.,1.)
+		waist.rotation.x=-.12-.42*maxf(0.,low)
+		for arm in arms: arm.rotation.x=1.28-.38*low
 
 func _animate_settler(node: Node3D, s) -> void:
 	var waist: Node3D = node.get_node("Waist")
@@ -887,6 +1016,11 @@ func show_preview(kind: String, tile: Vector2i, rotation: int, valid: bool) -> v
 	if preload("res://scripts/underground_fields.gd").supports(kind):
 		preload("res://scripts/field_survey_view.gd").draw(state,preview,kind)
 	if state.Industry.is_connectable(b): IndustrialView.port_markers(self,preview,b,preview.position,valid)
+	if preload("res://scripts/power_lines.gd").part_of(kind):
+		# The cables it would string, before it is built.
+		var ghost:=BuildingData.new(); ghost.id=1<<40; ghost.kind=kind; ghost.tile=b.tile; ghost.quarter_turns=b.quarter_turns
+		var strung:=preload("res://scripts/power_line_view.gd").build(state.buildings+[ghost],state.terrain_heights,{},state.frontier.omitted_houses,ghost.id)
+		strung.position=-preview.position; preview.add_child(strung)
 	for entry in b.entry_tiles():
 		var marker=box(preview,Vector3(1.8,0.035,1.8),Definitions.tile_center(entry)-preview.position+Vector3(0,state.walking_surface_height(Definitions.tile_center(entry))+0.035,0),color)
 		marker.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -921,10 +1055,24 @@ func show_route(pieces: Array, valid: bool) -> void:
 		for mesh in model.find_children("*","MeshInstance3D",true,false):
 			if not str(mesh.name).ends_with("_medium"): mesh.hide(); continue
 			mesh.material_overlay=tint; mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if preload("res://scripts/molten_channel.gd").is_channel(b.kind):
+			for mesh in model.find_children("metal_*","MeshInstance3D",true,false): mesh.hide()
+			continue # Level, so it runs whichever way the metal comes.
+		if state.Industry.Gas.is_pipe(b.kind): continue
 		if b.kind.ends_with("_corner"): continue
 		var arrow:=MeshInstance3D.new(); var shape:=PrismMesh.new(); shape.size=Vector3(.5,.45,.02); arrow.mesh=shape
 		arrow.material_override=material(Color("f4d99a")); arrow.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		arrow.position.y=.9; arrow.rotation=Vector3(PI/2,-b.quarter_turns*PI/2,0); spot.add_child(arrow)
+
+	if not belts.is_empty() and state.Industry.Gas.is_pipe(belts[0].kind):
+		var mine:=belts.map(func(b): return Rect2i(b.tile,b.footprint()))
+		for b in belts: b.id=-b.id
+		for dock in state.Industry.Gas.survey(state.buildings+belts).docks:
+			if not mine.any(func(r): return r.has_point(dock.cell+dock.direction)): continue
+			var climb:Dictionary=state.Industry.Gas.fitting(dock,site_height(state.get_building(dock.site_id)))
+			if climb.is_empty(): continue
+			var pipe:MeshInstance3D=state.Industry.SnapPipes.draw(climb); preview.add_child(pipe)
+			pipe.material_overlay=tint; pipe.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 ## Shows or hides every tree, with its shade on the ground and its picking.
 func set_trees_shown(shown: bool) -> void:

@@ -571,7 +571,10 @@ func _context_order(screen: Vector2, force_move: bool = false) -> void:
 		if target.get("kind")=="building":
 			var building=state.get_building(int(target.id))
 			if not BridgeLayout.supports(building.kind): tile=building.entrance_tile()
-			if building.kind=="storage":
+			if state.Industry.Loose.is_store(building.kind) and state.Carts.single_good(cart):
+				message(_command("load_vehicle",{"cart":selected_id,"building":building.id}).message)
+				return
+			if Definitions.general_store(building.kind):
 				_command("cart_unload",{"cart":selected_id})
 				return
 		elif target.get("kind")=="resource":
@@ -713,7 +716,8 @@ func _select(kind: String, id: int) -> void:
 			var key:String=state.Restoration.SITES.keys()[id]
 			view.select_at(state.Restoration.centre(key),Vector2(state.Restoration.SITES[key].area.size)*Definitions.TILE_SIZE)
 			var parts:Array=state.Restoration.modules(state,key)
-			if parts.size()==1: _select("building",parts[0].id)
+			# Once a lone module is repaired, its yard matters only while equipment lies there.
+			if parts.size()==1 and (state.Restoration.broken(parts[0]) or state.frontier.yards[key].stores.is_empty()): _select("building",parts[0].id)
 			else: _show_yard(key)
 		"substation":
 			view.select_at(Station.centre(state.frontier.station),Vector2(Station.area(state.frontier.station).size)*Definitions.TILE_SIZE)
@@ -839,7 +843,7 @@ func confirm_site() -> void:
 	if retort_preview!=null:
 		_place_tile(retort_preview.tile)
 		return
-	if route_plan.get("points", []).size() > 1:
+	if route_plan.get("points", []).size() > 1 or not state.conveyor_pieces(build_kind, route_plan.get("points", [])).is_empty():
 		_place_route()
 		return
 	if site_tile != null and not build_kind.is_empty(): _place_tile(site_tile)
@@ -911,7 +915,7 @@ func _update_route_preview(to: Vector2i) -> void:
 		return
 	var plan: Dictionary = state.conveyor_plan(build_kind, route[-1], to, route_other)
 	var pieces: Array = state.conveyor_pieces(build_kind, plan.points)
-	if plan.points.size() < 2:
+	if plan.points.size() < 2 and pieces.is_empty():
 		plan.error = state.placement_error(build_kind, to, build_rotation)
 		pieces = [{"kind": build_kind, "tile": to, "turn": build_rotation}]
 	elif plan.error.is_empty():
@@ -954,7 +958,7 @@ func _place_route() -> void:
 		message(laid.message)
 		return
 	view.refresh_buildings()
-	message("Conveyor laid: %d sections." % route_plan.pieces.size())
+	message("%s laid: %d sections." % [{"channel": "Channel", "pipe": "Pipe"}.get(ConveyorRoute.noun(build_kind), "Conveyor"), route_plan.pieces.size()])
 	_select("building", laid.id)
 
 ## The materials of what is being placed: a whole route's while one is drawn.
@@ -1012,9 +1016,9 @@ func _begin_build(kind: String) -> void:
 	site_error = ""
 	last_preview = ""
 	_drop_route()
-	build_panel.get_node("BuildCatalogue").choose(kind)
-	plates.show_site(kind)
-	if routing(): message("Click where the belt starts, then where it should go. It finds its way and bends by itself.")
+	if build_panel!=null: build_panel.get_node("BuildCatalogue").choose(kind)
+	if plates!=null: plates.show_site(kind)
+	if routing(): message("Click where the %s starts, then where it should go. It finds its way and bends by itself." % ConveyorRoute.noun(build_kind))
 
 func _drop_route() -> void:
 	route_checks = {}
@@ -1918,8 +1922,8 @@ func _show_building(b) -> void:
 		_hint(inspector,"Robot G%d · +%d%% output · 1 Compute per cycle"%[b.stats.robot_grade,(int(b.stats.robot_grade)-1)*25])
 	if b.under_construction: _hint(inspector,"Requires 2 builders present. Pauses with fewer than two; materials already paid.")
 	preload("res://scripts/defence_panel.gd").building(self,b)
-	if not b.under_construction and b.worker_capacity()>0 and not state.Industry.is_module(b) and b.kind not in Definitions.WATCHTOWERS:
-		_hint(inspector,"1 worker operates at full speed; each extra present worker adds 25%. Health and skill modifiers apply.")
+	if not b.under_construction and b.worker_capacity()>0 and not state.Industry.is_module(b) and b.kind not in Definitions.WATCHTOWERS and Definitions.keeper_slots(b.kind)==0:
+		_hint(inspector,"1 worker operates at full speed. Others add none: they keep it running while the first is away. Health, skill and a Tool (+5%) count.")
 	var skill_recipe:=Definitions.recipe_for(b.kind,b.current_recipe)
 	if not skill_recipe.knowledge_domain.is_empty() and not state.Industry.is_module(b):
 		var skill := _fact(facts, "skill")
@@ -1962,6 +1966,7 @@ func _show_building(b) -> void:
 			if state.assigned_to(s,b.id):
 				_button(inspector,s.display_name+" · unassign",func() -> void: _command("assign",{"settler":s.id,"job":"Idle"}); _show_building.call_deferred(b))
 	elif b.worker_capacity() > 0:
+		var task:="Keep" if Definitions.keeper_slots(b.kind)>0 and not b.under_construction else "Work"
 		_label(inspector, "WORKERS", 13, GOLD)
 		var worker_picker:=OptionButton.new()
 		worker_picker.name="WorkerPicker"
@@ -1972,7 +1977,7 @@ func _show_building(b) -> void:
 		inspector.add_child(worker_picker)
 		var assign_button=_button(inspector,"Assign / reassign selected worker",func():
 			if worker_picker.selected<0: return
-			var result:=_command("assign",{"settler":int(worker_picker.get_item_metadata(worker_picker.selected)),"job":"Work","building":b.id})
+			var result:=_command("assign",{"settler":int(worker_picker.get_item_metadata(worker_picker.selected)),"job":task,"building":b.id})
 			message("Worker assigned." if result.ok else result.message)
 			_show_building.call_deferred(state.get_building(b.id)))
 		assign_button.disabled=worker_picker.item_count==0
@@ -1982,7 +1987,7 @@ func _show_building(b) -> void:
 		_button(inspector, "Assign next idle settler", func() -> void:
 			for s in state.settlers:
 				if s.job == "Idle" and s.path.is_empty():
-					if _command("assign",{"settler":s.id,"job":"Work","building":b.id}).ok:
+					if _command("assign",{"settler":s.id,"job":task,"building":b.id}).ok:
 						message(s.display_name + " assigned.")
 						_show_building.call_deferred(b)
 						return
@@ -2265,20 +2270,22 @@ func _refresh_inspector() -> void:
 		if b.kind==Definitions.HEAT_RECOVERY:
 			live_details.text+="\nSelected · "+("Steam + Low Heat" if b.stats.get("recovery_mode","steam")=="steam" else "Hot water")
 		_refresh_facts(b, count)
+		if Definitions.keeper_slots(b.kind)>0 and not b.under_construction: live_details.text+="\n"+preload("res://scripts/store_keepers.gd").report(state,b)
 		if state.Industry.is_module(b):
-			live_details.text+="\nThis building doesn't need workers" if b.worker_capacity()==0 else "\nPresent operators: %d / %d slots · minimum 1"%[int(b.stats.get("workers_present",0)),b.worker_capacity()]
+			live_details.text+="" if Definitions.keeper_slots(b.kind)>0 else "\nThis building doesn't need workers" if b.worker_capacity()==0 else "\nPresent operators: %d / %d slots · minimum 1"%[int(b.stats.get("workers_present",0)),b.worker_capacity()]
 			if b.kind in ["exhaust_tower","exhaust_chimneys"]:
 				for medium in DataSchema.dictionary(b.stats.get("exhaust_flow")):
 					live_details.text+="\n%s: %.1f units/h · %.2f total vented"%[str(medium).capitalize(),b.stats.exhaust_flow[medium],DataSchema.number(DataSchema.dictionary(b.stats.get("exhaust_totals")).get(medium))]
+			elif b.kind=="heat_source": live_details.text+=state.Industry.Exhaust.report(state,b)
 			elif b.stats.has("exhaust_destination"):
 				var tower=state.get_building(int(b.stats.exhaust_destination))
 				live_details.text+="\nExhaust: "+(tower.display_name if tower!=null else "Local vent · optional exhaust module")
-			if b.kind=="process_chamber" and not b.current_recipe.begins_with("order_"): live_details.text+="\n"+state.Industry.input_feedback(state,b)
+			if b.kind=="process_chamber" and not b.current_recipe.begins_with("order_"): live_details.text+="\n"+state.Industry.input_feedback(state,b)+state.Industry.starter_text(b)
 			var connected:=PackedStringArray()
 			for port in b.stats.get("connections",{}):
 				var other=state.get_building(int(b.stats.connections[port]))
 				if other!=null: connected.append(port.capitalize()+" → "+other.display_name)
-			live_details.text+="\nConnected:\n"+("\n".join(connected) if not connected.is_empty() else "None — align matching ports")
+			if not b.kind.begins_with("flat_conveyor_"): live_details.text+="\nConnected:\n"+("\n".join(connected) if not connected.is_empty() else "None — align matching ports")
 			var stored:=PackedStringArray()
 			for token in b.inventory_buffers:
 				if DataSchema.number(b.inventory_buffers[token])<=0: continue
@@ -2288,14 +2295,16 @@ func _refresh_inspector() -> void:
 			if b.stats.has("pipe_metres"): live_details.text+="\nPipe run · %d m · %s"%[b.stats.pipe_metres,state.Industry.Thermal.describe(b.stats.pipe_range)]
 			var thermal:=state.Industry.Thermal.summary(b)
 			if not thermal.is_empty(): live_details.text+="\n"+thermal
-		if b.kind=="storage": live_details.text+="\nWater delivered here: %d\nUsable for drinking and refilling small containers\nSettlement stock: Hematite %d\nCars %d · Engines %d · Diesel %d L" % [state.Water.stored(b),state.stock.hematite,state.stock.car,state.Inventory.quantity(state.stock,"engine"),state.stock.get("diesel@2",0)]
+		if Definitions.general_store(b.kind): live_details.text+="\nWater delivered here: %d\nUsable for drinking and refilling small containers\nSettlement stock: Hematite %d\nCars %d · Engines %d · Diesel %d L" % [state.Water.stored(b),state.stock.hematite,state.stock.car,state.Inventory.quantity(state.stock,"engine"),state.stock.get("diesel@2",0)]
 		if b.kind=="pump": live_details.text+="\nA connected garden or industrial farm fills first. Haul surplus water to storage."
 		if b.kind in Definitions.IRRIGATED_SITES and b.kind!="garden_g1":
 			live_details.text+="\nWater inlet · %.0f / %.0f L   Storage · %.0f L"%[DataSchema.number(b.inventory_buffers.get("water")),Definitions.BUILDING_TYPES[b.kind].ports[0].storage_capacity,state.stock.water]
 		if b.kind=="furnace":
-			live_details.text+="\nMolten Hematite in furnace: %.2f"%DataSchema.number(b.inventory_buffers.get("molten_hematite"))
+			live_details.text+="\nMolten Iron in the furnace: %.0f / %.0f"%[DataSchema.number(b.inventory_buffers.get("molten_hematite")),Definitions.BUILDING_TYPES.furnace.storage_capacity]
 			var vent=state.get_building(int(DataSchema.dictionary(b.stats.get("connections")).get("air",-1)))
 			live_details.text+="\nVentilation: "+(vent.display_name if vent!=null else "Not connected · east air port")
+			var hearth=state.get_building(int(DataSchema.dictionary(b.stats.get("connections")).get("heat",-1)))
+			live_details.text+="\nHeat: "+("from the "+hearth.display_name if hearth!=null else "none · place a Heat Source against the furnace")+state.Industry.Exhaust.report(state,b)
 			live_details.text+="\nAirflow: %.1f · current recipe rate unchanged"%DataSchema.number(b.stats.get("ventilation_airflow"))
 		if b.current_recipe=="make_bottles":
 			var carried=state.carried_bottles()

@@ -18,8 +18,8 @@ func run() -> void:
 	app.set_process(false) # Keep the explicitly staged preview visible during capture.
 	var w: WorldState=app.simulation._world
 	w.research.cheat_unlock_all=true; w.needs_enabled=false
-	var offsets={"process_chamber":Vector2i(0,0),"heat_source":Vector2i(-3,1),"carbon_feeder":Vector2i(1,-3),"rudimentary_ventilation":Vector2i(5,1),"casting_mould":Vector2i(1,5)}
-	var region:=Rect2i(34,25,24,22)
+	var offsets={"process_chamber":Vector2i(0,0),"heat_source":Vector2i(3,-10),"carbon_feeder":Vector2i(10,-6),"rudimentary_ventilation":Vector2i(20,0),"casting_mould":Vector2i(-10,20)}
+	var region:=Rect2i(46,98,32,38)
 	for r in w.resources:
 		if region.has_point(r.cell): r.quantity=0; r.exhausted=true
 	for y in range(region.position.y,region.end.y):
@@ -27,25 +27,25 @@ func run() -> void:
 	w.rebuild_navigation()
 	var n: Dictionary={}
 	for kind in offsets:
-		n[kind]=w.place_building(kind,Vector2i(40,30)+offsets[kind],0)
+		n[kind]=w.place_building(kind,Vector2i(60,114)+offsets[kind],3 if kind in ["heat_source","carbon_feeder"] else 2 if kind=="rudimentary_ventilation" else 1 if kind in ["casting_mould","cooling"] else 0)
 		expect(n[kind]!=null,"Place "+kind)
 	w.industry.tick(w)
 	app.simulation.publish(); app._sync_snapshot(); app.view.refresh_buildings()
-	app.camera_target=Vector3(85,0,73); app.distance=48; app.tilt=0.85; app._update_camera()
+	app.camera_target=Vector3(140,0,256); app.distance=95; app.tilt=0.85; app._update_camera()
 	app._select("building",n.process_chamber.id)
 	expect(app.inspector.find_child("WorkerPicker",true,false)!=null,"Staff picker on Process Chamber")
 	expect(app.live_details.text.contains("Present operators: 0 / 2 slots · minimum 1"),"Single-worker minimum distinguished from capacity")
-	app.view.show_preview("cooling",Vector2i(41,38),0,true)
+	app.view.show_preview("cooling",Vector2i(39,134),0,true)
 	var first_count: int=app.view.preview.get_child_count()
 	expect(app.view.preview.has_node("MatchedPort_casting") and app.view.preview.has_node("MatchedPeer_casting"),"Both matched endpoints flash green in preview")
 	await capture("matched-ports")
-	app.view.show_preview("cooling",Vector2i(41,38),1,true)
+	app.view.show_preview("cooling",Vector2i(39,134),1,true)
 	expect(not app.view.preview.has_node("MatchedPort_casting"),"Rotated wrong direction does not flash")
-	app.view.show_preview("cooling",Vector2i(41,38),0,true)
+	app.view.show_preview("cooling",Vector2i(39,134),0,true)
 	expect(app.view.preview.get_child_count()==first_count,"Preview redraws do not accumulate nodes")
-	app.view.show_preview("cooling",Vector2i(41,38),0,false)
+	app.view.show_preview("cooling",Vector2i(39,134),0,false)
 	expect(not app.view.preview.has_node("MatchedPort_casting"),"Invalid placement does not flash")
-	var cooling=w.place_building("cooling",Vector2i(41,38),0)
+	var cooling=w.place_building("cooling",Vector2i(39,134),0)
 	expect(cooling!=null,"Place connected Cooling")
 	w.industry.tick(w)
 	app.simulation.publish(); app._sync_snapshot(); app.view.refresh_buildings()
