@@ -28,7 +28,7 @@ const FLUE_AIR := .5
 static func starter(b,part: String) -> bool: return b!=null and part in b.stats.get("starter",[])
 ## These burn or melt, so they give off Toxic Exhaust of their own.
 const FUME_SOURCES := ["furnace", "heat_source"]
-const VENTILATION_HOSTS := ["furnace", "furnace_g2", "furnace_g3", "exhaust_tower", "exhaust_chimneys"]
+const VENTILATION_HOSTS := ["furnace", "furnace_g2", "furnace_g3", "furnace_g4", "exhaust_tower", "exhaust_chimneys"]
 var dirty:=true
 var links: Dictionary={}
 var channels: Dictionary={"ends":{},"pieces":{}} # Molten outlets and inlets joined at a distance (molten_channel.gd).
@@ -210,7 +210,9 @@ static func placement_error(world,b,ignore_id: int) -> String:
 			if not blocked: free+=1
 		if module.worker_capacity()>0 and Definitions.keeper_slots(module.kind)==0 and free<2: return "Keep two worker stands accessible at %s."%("this module" if module==b else module.display_name)
 	return ""
+var heat_near:={} # Which heat makers stand against each building (scripts/furnace_heat.gd).
 func rebuild(world) -> void:
+	heat_near.clear()
 	links.clear()
 	direct.clear()
 	flowing_water=preload("res://scripts/power_network.gd").flowing_cells(world) if world.buildings.any(func(b): return b.kind=="water_wheel") else {}

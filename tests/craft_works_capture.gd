@@ -223,7 +223,7 @@ func go():
 			var half=Definitions.BUILDINGS[kind].size.x
 			n.position.x=half if left else -half
 			var other=BuildingData.new()
-			other.kind=("mixer_g" if left else "heat_exchanger_g")+kind.right(1)
+			other.kind="mixer_g"+str(int(kind.right(1))+1) if left else "heat_exchanger_g"+kind.right(1)
 			other.operation_working=true
 			var linked=Node3D.new()
 			root.add_child(linked)

@@ -20,7 +20,7 @@ Use the recipe search in a building inspector to find a good, ingredient, site o
 | Medical Centre G3 | 17 |
 | Assembly G3 · Production line, Assembly G4 · Clean / precision | 15 |
 | Assembly G4 · Clean / precision | 14 |
-| Mixer G1, Mixer G2 | 13 |
+| Mixer G2, Mixer G3 | 13 |
 | Gas Reactor G1 · Fixed bed, Gas Reactor G2 · Fluidised regenerating bed, Gas Reactor G3 · High-pressure synthesis | 12 |
 | Ultra High Temperature Process Chamber G3, Ultra High Temperature Process Chamber G4, Furnace G3 · Twin electric arc furnace | 12 |
 | Improvised Medical Station, Community Clinic G2, Medical Centre G3 | 12 |
@@ -433,7 +433,7 @@ The review also names processes, building types and production families. This ta
 | Casting mould | Casting Mould, Precision Casting Mould, Automated Precision Casting Cell | 43 |
 | Catalyst works | Liquid Reactor G1 · Four-stage hydroprocessing with recycle, Gas Reactor G1 · Fixed bed, Gas Reactor G2 · Fluidised regenerating bed, Gas Reactor G3 · High-pressure synthesis / Liquid Reactor G1 · Four-stage hydroprocessing with recycle, Gas Reactor G2 · Fluidised regenerating bed, Gas Reactor G3 · High-pressure synthesis | 9 |
 | Cell assembly | Assembly G1 · Bench, Assembly G2 · Fitting shop, Assembly G3 · Production line, Assembly G4 · Clean / precision | 2 |
-| Chemical plant | Gas Reactor G1 · Fixed bed, Gas Reactor G2 · Fluidised regenerating bed, Gas Reactor G3 · High-pressure synthesis / Process Column G1, Process Column G2, Process Column G3 / Gas Reactor G1 · Fixed bed / Continuous Flow Heating Container G1, Continuous Flow Heating Container G2 / Mixer G1, Mixer G2 / Electrolyser G1 · Early cell bank, Electrolyser G2 · Industrial paired cell bank, Electrolyser G3 · Automated process-cell line / Liquid Filter G2 · Plate-and-frame press / Liquid Reactor G1 · Four-stage hydroprocessing with recycle | 11 |
+| Chemical plant | Gas Reactor G1 · Fixed bed, Gas Reactor G2 · Fluidised regenerating bed, Gas Reactor G3 · High-pressure synthesis / Process Column G1, Process Column G2, Process Column G3 / Gas Reactor G1 · Fixed bed / Continuous Flow Heating Container G1, Continuous Flow Heating Container G2 / Mixer G2, Mixer G3 / Electrolyser G1 · Early cell bank, Electrolyser G2 · Industrial paired cell bank, Electrolyser G3 · Automated process-cell line / Liquid Filter G2 · Plate-and-frame press / Liquid Reactor G1 · Four-stage hydroprocessing with recycle | 11 |
 | Chemicals | Liquid Reactor G1 · Four-stage hydroprocessing with recycle | 2 |
 | Chipper | Timber, Pulp and Packaging Works G1, Timber, Pulp and Packaging Works G2 | 2 |
 | Cleanroom | Cleanroom G1 · Filtered room, Cleanroom G2 · HEPA and positive pressure, Cleanroom G3 · ULPA, airlocks and gowning, Cleanroom G4 · Vibration-isolated fab | 2 |
@@ -523,7 +523,7 @@ The review also names processes, building types and production families. This ta
 | Mine and washery | Separator G4 · Froth flotation and pressure filtration | 1 |
 | Mine sorter | Ore Sorter G1, Ore Sorter G2, Ore Sorter G3 | 1 |
 | Mineral works | Rudimentary Workshop, Workshop, Modern Workshop, Advanced Workshop / Crusher G1 · Jaw crusher, Crusher G2 · Fine grinder, Separator G1 · Hand jig, Separator G2 · Pulsating jig, Separator G3 · Dense medium with magnetite, Separator G4 · Froth flotation and pressure filtration / Crusher G2 · Fine grinder, Separator G2 · Pulsating jig, Separator G3 · Dense medium with magnetite, Separator G4 · Froth flotation and pressure filtration / Crusher G2 · Fine grinder, Separator G3 · Dense medium with magnetite, Separator G4 · Froth flotation and pressure filtration / Crusher G2 · Fine grinder, Separator G4 · Froth flotation and pressure filtration | 8 |
-| Mixer | Mixer G1, Mixer G2 | 8 |
+| Mixer | Mixer G2, Mixer G3 | 8 |
 | O&M Centre G1 | O&M Centre G1, O&M Centre G2, O&M Centre G3 | 1 |
 | O&M Centre G2 | O&M Centre G2, O&M Centre G3 | 1 |
 | O&M Centre G3 | O&M Centre G3 | 1 |
@@ -538,7 +538,7 @@ The review also names processes, building types and production families. This ta
 | Pigment mill | Crusher G1 · Jaw crusher, Crusher G2 · Fine grinder | 2 |
 | Pit / separator | Rudimentary Workshop, Workshop, Modern Workshop, Advanced Workshop / Separator G2 · Pulsating jig, Separator G3 · Dense medium with magnetite, Separator G4 · Froth flotation and pressure filtration, Settling Tank G1, Settling Tank G2 / Separator G3 · Dense medium with magnetite, Separator G4 · Froth flotation and pressure filtration / Separator G4 · Froth flotation and pressure filtration | 7 |
 | Plantation | Garden G1, Garden G2, Garden G3, Garden G4 | 4 |
-| Polymer plant | Mixer G1, Mixer G2 / Process Column G1, Process Column G2, Process Column G3 / Waste Treatment Plant G1, Waste Treatment Plant G2 / Liquid Reactor G1 · Four-stage hydroprocessing with recycle / Gas Reactor G2 · Fluidised regenerating bed | 11 |
+| Polymer plant | Mixer G2, Mixer G3 / Process Column G1, Process Column G2, Process Column G3 / Waste Treatment Plant G1, Waste Treatment Plant G2 / Liquid Reactor G1 · Four-stage hydroprocessing with recycle / Gas Reactor G2 · Fluidised regenerating bed | 11 |
 | Poultry yard | Rudimentary Workshop, Workshop, Modern Workshop, Advanced Workshop | 2 |
 | Precious metals works | Liquid Reactor G1 · Four-stage hydroprocessing with recycle, Electrolyser G1 · Early cell bank, Electrolyser G2 · Industrial paired cell bank, Electrolyser G3 · Automated process-cell line | 2 |
 | Precision distillation | Process Column G3 | 1 |

@@ -5,7 +5,7 @@
 | Grade | One belt, trough or pipe carries |
 |---|---|
 | 1 | 30 an hour (owner, 2026-12-25) |
-| 2, 3, 4 | 60, 120, 240 an hour (provisional doubling) |
+| 2, 3, 4 | 150, 360, 750 an hour (owner, 26 December) |
 
 Gas is slower: 6 an hour in a grade 1 [Gas Pipe](gas-pipes.md) (owner, 2026-12-25).
 

@@ -106,6 +106,7 @@ func reachability(recipes:Dictionary) -> void:
 				for entry in recipe.produces:
 					if add(available,entry.good,int(entry.get("grade",1))): changed=true
 	for row in Definitions.GOOD_GRADES:
+		if row.good_id in ["molten_copper","hot_cast_copper"] and int(row.level)==1: continue # Recovered copper is never cast; the row is there because every good has a grade 1.
 		expect(available.get(row.good_id,{}).has(int(row.level)),"No route to %s G%d"%[row.good_id,row.level])
 	var consumed:={}
 	var produced:={}

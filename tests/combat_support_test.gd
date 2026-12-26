@@ -49,7 +49,7 @@ func _init() -> void:
 		var recipe:Dictionary=Definitions.RECIPES[id]
 		for output in recipe.produces:
 			if output.good in ["salvaged_plastic","fabric","ranged_weapons"]:
-				expect(not recipe.consumes.is_empty() and recipe.production.get("station","") in ["Salvage and waste","Loom","Armoury refit","Armoury production"],"Cache goods require a supplied production route")
+				expect(not recipe.consumes.is_empty() and recipe.production.get("station","") in ["Workshop","Salvage and waste","Waste Treatment Plant","Loom","Armoury refit","Armoury production"],"Cache goods require a supplied production route")
 	# Two latrine visitors, 30 minutes, one waste, once/day, local bounded storage.
 	w=world(); var latrine:=w.place_building("latrine",Vector2i(20,20),0, true); s=person(w); var other:=person(w,Vector2i(31,30))
 	expect(w.support.visit(w,s,latrine,"latrine"),"Reserve latrine")

@@ -39,7 +39,7 @@ func catalogue() -> void:
 		"order_hot_cast_steel_1_c81f80197cf7":[{"molten_steel":6},{"hot_cast_steel":6}],"order_steel_1_2bb4033f561c":[{"hot_cast_steel":6},{"steel":6}],
 		"order_rebar_1_a4b10d80c04d":[{"steel":6},{"rebar":30}],"order_sheet_1_rolled_steel":[{"steel":6},{"sheet":24}]}
 	for id in wanted:
-		var r:Dictionary=Definitions.RECIPES[id]; near(r.duration,1800. if r.building_type in ["casting_mould","cooling"] else 3600.,"An hour each, casting and cooling half: "+id)
+		var r:Dictionary=Definitions.RECIPES[id]; near(r.duration,1800. if (r.building_type.begins_with("casting_mould") or r.building_type.begins_with("cooling")) else 3600.,"An hour each, casting and cooling half: "+id)
 		for side in [["consumes",0],["produces",1]]:
 			var found:={}
 			for e in r[side[0]]: found[e.good]=float(e.qty)

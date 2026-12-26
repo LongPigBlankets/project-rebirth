@@ -61,7 +61,7 @@ static func availability(world,b,recipe: Dictionary) -> Dictionary:
 	elif not Modules.is_module(b):
 		# This intermediate is local to furnaces, never drawn from global stock.
 		pool.molten_hematite=DataSchema.number(b.inventory_buffers.get("molten_hematite"))
-		if b.kind=="furnace": pool.merge(Modules.Heat.at_hand(world,b),true)
+		if b.kind in ["furnace","kiln"]: pool.merge(Modules.Heat.pool(world,b),true)
 	if b.kind in Definitions.GAS_POWER_PLANTS:
 		var bays=preload("res://scripts/gas_turbine_bays.gd")
 		var batch_plan:=bays.plan(world,b,b,recipe.consumes[0].qty)
@@ -85,6 +85,7 @@ static func availability(world,b,recipe: Dictionary) -> Dictionary:
 		if not optional: required.append(e)
 		var have:=Inventory.quantity(pool,e.good,int(e.get("min_grade",1)),int(e.get("max_grade",0)))
 		var location: String="Connected retort buffer" if e.good=="retort_gas" else source
+		if e.good=="heat" and not Modules.is_module(b): location="A module against it, or hot steam"
 		if e.good=="steam": location="Local steam inlet · "+Modules.Thermal.summary(b)
 		if e.good.begins_with("molten_") and (b.kind in Definitions.METAL_REFINERIES or b.kind in Definitions.METAL_ATTACHMENTS):
 			location="Refinery ladle + standalone production"

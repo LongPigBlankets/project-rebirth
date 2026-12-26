@@ -92,6 +92,8 @@ func _test_production() -> void:
 	worker.position = Definitions.tile_center(building.work_tiles()[0])
 	world.settlers.append(worker)
 	world.assign(worker, "Work", building.id)
+	world.stock.clay = 60
+	building.inventory_buffers.heat = 4.
 	var original: Dictionary = Definitions.RECIPES.kiln.duplicate(true)
 	Definitions.RECIPES.kiln = {"id": "kiln", "building_type": "kiln", "duration": null, "produces": null}
 	world.advance(Definitions.TICK)
@@ -106,14 +108,14 @@ func _test_production() -> void:
 	expect(world.stock.brick == 0 and building.condition == 1, "HP damage stops production independently of condition")
 	building.hp = 100
 	building.condition = 0.5
-	world.advance(Definitions.WORK_CYCLE_SECONDS)
+	world.advance(original.duration)
 	expect(world.stock.brick == 0, "Half condition halves throughput")
-	world.advance(Definitions.WORK_CYCLE_SECONDS)
-	expect(world.stock.brick == 2, "Half-condition building completes after twice the time")
+	world.advance(original.duration)
+	expect(world.stock.brick == 12, "Half-condition building completes after twice the time")
 	building.condition = 1
 	Definitions.RECIPES.kiln.efficiency_curve = [{"runs": 0, "multiplier": 1.25}]
-	world.advance(Definitions.WORK_CYCLE_SECONDS)
-	expect(world.stock.brick == 4.5, "Learning preserves fractional canonical quantities")
+	world.advance(original.duration)
+	expect(world.stock.brick == 27, "Learning preserves fractional canonical quantities")
 	Definitions.RECIPES.kiln = original
 
 func write_save(data: Dictionary) -> WorldState:

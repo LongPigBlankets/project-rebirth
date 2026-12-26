@@ -32,7 +32,7 @@ const Restoration = preload("res://scripts/restoration.gd")
 	set(value):
 		if enabled!=value: _snapshot_revision+=1
 		enabled=value
-const TALL_FURNACES:=["furnace","furnace_g2"] ## On 20 by 24 m plots, reached from any side as the modules are.
+const TALL_FURNACES:=["furnace","furnace_g2","furnace_g3","furnace_g4"] ## On 20 by 24 m plots, reached from any side as the modules are.
 const NORMAL:=5
 var priority: int = NORMAL: # 1 comes first, 10 last.
 	set(value):

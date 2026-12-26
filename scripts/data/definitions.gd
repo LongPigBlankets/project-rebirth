@@ -26,8 +26,11 @@ const WELLHEADS := ["oil_g1","oil_g2"]
 const WATER_TREATMENT := ["water_g1","water_g2"]
 const WASTE_TREATMENT := ["waste_g1","waste_g2"]
 const MAINTENANCE_CENTRES := ["maintenance_g1","maintenance_g2","maintenance_g3"]
-const PROCESS_G2 := ["mixer_g2","heat_exchanger_g2","settling_tank_g2","flow_heater_g2","granulator_g2"]
-const PROCESS_G1 := ["mixer_g1","heat_exchanger_g1","settling_tank_g1","flow_heater_g1","granulator_g1"]
+const PROCESS_G2 := ["heat_exchanger_g2","settling_tank_g2","flow_heater_g2","granulator_g2"]
+## The wheel pan mixes concrete only. The other two work in lines with the process equipment (docs/mixer.md).
+const MACHINE_TOOLS := ["machine_tool_g1","machine_tool_g2","machine_tool_g3","machine_tool_g4","machine_tool_g5"]
+const MIXERS := ["mixer_g1","mixer_g2","mixer_g3"]
+const PROCESS_G1 := ["heat_exchanger_g1","settling_tank_g1","flow_heater_g1","granulator_g1"]
 const PROCESS_EQUIPMENT := PROCESS_G1 + PROCESS_G2
 const DATA_CENTRES := ["data_centre_g1"]
 const METAL_REFINERIES := ["metal_refinery_g1","metal_refinery_g2"]
@@ -212,6 +215,9 @@ static func cached_recipe(type_id: String, recipe_id: String = "") -> Dictionary
 	return recipe if recipe.building_type in [type_id,type.get("inherits","")] or not recipe.production.is_empty() else _missing_recipe
 
 # Both grades use the same order IDs and process port roles.
+## How fast a machine that works in process lines runs: 2 for the upper grade, 1 for the lower, 0 for machines that set no pace.
+static func process_pace(kind:String) -> float:
+	return 2. if kind in PROCESS_G2 or kind=="mixer_g3" else 1. if kind in PROCESS_G1 or kind=="mixer_g2" else 0.
 static func process_base(kind:String) -> String:
 	return kind.trim_suffix("_g2")+"_g1" if kind in PROCESS_G2 else kind
 

@@ -83,12 +83,14 @@ static func port_markers(view,parent,b,origin: Vector3,valid: bool=true) -> void
 		for other in view.state.buildings:
 			if not Modules.is_connectable(other) or other.id==b.id: continue
 			for route in Modules.SnapPipes.routes(b,other,view.site_height):
+				if route.transport=="heat": continue
 				var pipe:=Modules.SnapPipes.draw(route,pulse); pipe.position=-origin
 				pipe.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; parent.add_child(pipe)
 		if Modules.moves_any(b): # And the ports that will move to a shared edge.
 			var id:int=b.id; b.id=-2
 			for joint in Modules.Slide.joints_at(view.state.buildings.filter(func(q): return q.id!=id),b):
 				Modules._match_moved(matches,b,joint)
+				if joint.transport=="heat": continue
 				var fitting:=Modules.Slide.draw(joint,view.site_height(b),pulse); fitting.position-=origin; parent.add_child(fitting)
 			if b.kind in Modules.FUME_SOURCES+Modules.VENTILATION_GRADES+Modules.Exhaust.STACKS: # And fumes handed on to a stack further off.
 				for flue in Modules.Slide.flues(view.state.buildings.filter(func(q): return q.id!=id and not q.under_construction)+[b]):

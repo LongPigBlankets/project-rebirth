@@ -80,6 +80,40 @@ def build_concrete_block():
     return info
 
 
+def build_concrete():
+    """Wet concrete pouring from a rolled steel funnel onto a heap."""
+    e = Preserve('concrete',-34,22)
+    x = y = 0
+    funnel = e.lathe('funnel',x,y,[(.48,.11),(.485,.126),(.58,.126),(.61,.13),
+            (.639,.148),(.93,.395),(.957,.406),(1.017,.406),(1.025,.39),
+            (1.022,.366),(.96,.367),(.765,.2),(.759,.18)],'pan_steel',4)
+    e.hosts.append(funnel.name)
+    e.ring('rolled_lip',(x,y,1.01),(0,0,1),.362,.427,.042,'steel',5)
+    e.lathe('collar',x,y,[(.477,.117),(.477,.144),(.489,.147),(.519,.147),
+            (.528,.133),(.528,.112)],'cream',6)
+    e.lathe('funnel_band',x,y,[(.79,.25),(.797,.297),(.867,.356),(.872,.317)],'cream',6)
+    e.lathe('mix_inlet',x,y,[(.925,.2),(.939,.327),(.958,.358),(.967,.33),
+            (.968,.27),(.953,.173),(.917,.068)],'cement_powder',7)
+    rnd = random.Random(211)
+    rings = []
+    # The heap is a third larger than in the block picture, and sits close under the funnel.
+    for z,w in [(.001,.742),(.054,.602),(.134,.445),(.196,.27),(.235,.155),
+                (.30,.095),(.38,.094),(.45,.099),(.51,.107)]:
+        rough = .2 if w>.2 else .1
+        rings.append([(x+cos(a)*w*rnd.uniform(1-rough,1+rough),y+sin(a)*w*rnd.uniform(1-rough,1+rough),z)
+                      for a in [tau*i/32 for i in range(32)]])
+    pour = e.soft_loft('wet_mix',rings,'glass_clear',8,1)
+    e.hosts.append(pour.name)
+    for f in list(pour.data.polygons)[::6]:
+        # Stones stay off the outline: on the stream only its front, on the heap away from the rim.
+        if f.normal.y<-.8 if f.center.z>.2 else f.center.xy.length<.6:
+            r = rnd.uniform(.004,.013)
+            e.oval('gravel',f.center,(r*1.3,r,r),'cement_shade',8)
+    info = e.finish('Concrete pouring from a steel funnel')
+    info['stipple']['groups'][0]['labels'] = [4]
+    return info
+
+
 def build_masonry_pallet():
     """Open four-way timber pallet, 840 mm square, with a 112 mm deck."""
     e = Machine('masonry_pallet',-34,22)

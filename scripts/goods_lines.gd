@@ -10,8 +10,8 @@ const Loose=preload("res://scripts/loose_store.gd")
 const Pallets=preload("res://scripts/pallet_store.gd")
 const Mixed=preload("res://scripts/mixed_store.gd")
 const Inventory=preload("res://scripts/graded_inventory.gd")
-## Units an hour by grade (grade 1: owner, 2026-12-25; the others are provisional). A paired conveyor carries twice that.
-const RATE:=[30.,60.,120.,240.]
+## Units an hour by grade (owner, 2026-12-25 and 26). A paired conveyor carries twice that.
+const RATE:=[30.,150.,360.,750.]
 const LEVEL:=.8
 const PACKED:=["palletized"]
 const LOOSE:=["bulk","carbon"]

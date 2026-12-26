@@ -18,9 +18,9 @@ func check(ok:bool,label:String) -> void:
 func _init() -> void:
 	check_site("petroleum_refinery_g1",27,13)
 	check_site(CRACKER,16,15)
-	check_site(CHEMICAL,8,37)
-	check_site(METAL,0,47)
-	check_site(FACTORY,0,142)
+	check_site(CHEMICAL,8,36)
+	check_site(METAL,0,46)
+	check_site(FACTORY,0,160)
 	quit(int(failures>0))
 
 func check_site(base:String,fans:int,orders:int) -> void:
@@ -167,7 +167,7 @@ func check_grade(base:String,kind:String,fans:int,orders:int) -> void:
 		w.production_state.clear()
 		for t in Orders.required(r,b)+([r.production.catalyst] if r.production.has("catalyst") else []):
 			if t.good=="steam": Orders.Thermal.add(b,Inventory.key("steam",t.min_grade),t.qty,Orders.Thermal.STEP)
-			else: Inventory.add(w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
+			else: Inventory.add(b.inventory_buffers if t.good=="heat" else w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
 		b.progress=0
 		w._production_tick(b)
 		if base==kind: baseline[id]=b.progress
@@ -189,8 +189,8 @@ func check_grade(base:String,kind:String,fans:int,orders:int) -> void:
 		check(integrated==4,"Four integrated processes")
 		check(products=={"fuel_gas":5,"olefins":4,"hydrogen":2,"aromatics":1,"methanol":1,"solvent":1,"lubricant":1},"Approved recipe families")
 	elif base==CHEMICAL:
-		check(integrated==11,"Integrated reactor and filter lines")
-		check(products=={"acid":5,"alkali":4,"amine":1,"phosgene":1,"formaldehyde":1,"fluorine":1,"catalyst":11,"lithium_salt":4,"solvent":2,"cleaning_products":6,"paint":1},"Chemical plant scope")
+		check(integrated==10,"Integrated reactor and filter lines")
+		check(products=={"acid":4,"alkali":4,"amine":1,"phosgene":1,"formaldehyde":1,"fluorine":1,"catalyst":11,"lithium_salt":4,"solvent":2,"cleaning_products":6,"paint":1},"Chemical plant scope")
 	elif base==METAL:
 		check(integrated==0,"Core casting orders")
 		check(ids.all(func(id):return Definitions.RECIPES[id].production.group=="Metals"),"Only metals")

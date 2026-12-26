@@ -308,7 +308,7 @@ func dig_tick(world,b: BuildingData) -> void:
 			plot=i
 			lowest=depths[i]
 	if plot<0:
-		b.status="Expose hematite at 2m in the selected plots first" if mining else ("Selected plots reached 2m — choose more plots or Mine Hematite" if not focused_plots.is_empty() else "Hematite exposed — select Mine Hematite")
+		b.status="Expose Iron Ore at 2m in the selected plots first" if mining else ("Selected plots reached 2m — choose more plots or Mine Iron Ore" if not focused_plots.is_empty() else "Iron Ore exposed — select Mine Iron Ore")
 		return
 	var people: Array=[]
 	for s in world.settlers:
@@ -322,7 +322,7 @@ func dig_tick(world,b: BuildingData) -> void:
 	var domain: String="mining" if mining else "digging"
 	for s in people:
 		s.working=true
-		s.activity="Mining hematite" if mining else "Digging a 1m plot"
+		s.activity="Mining Iron Ore" if mining else "Digging a 1m plot"
 		world.Skills.record(world,s,domain,Definitions.TICK)
 		b.status=s.activity
 	b.operation_plot = plot

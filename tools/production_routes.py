@@ -14,16 +14,17 @@ RETORTS=('retort','brick_retort','alloy_retort')
 COLUMNS=ladder('process_column',3)
 CONDENSERS=ladder('condenser',3,True)
 ELECTROLYSERS=ladder('electrolyser',3)
-FURNACES=ladder('furnace',3,True)
+FURNACES=ladder('furnace',4,True)
 ROLLING=ladder('rolling_mill',3,True)
 DRAWING=ladder('drawing_extrusion',3,True)
 GAS=ladder('gas_reactor',3)
 SORTERS=ladder('ore_sorter',3)
 BENEFICIATION=ladder('concentrate_beneficiation',3)
-TOOLS=ladder('machine_tool')
+TOOLS=ladder('machine_tool',5)[1:] # Metal, from the lathe of grade 2 on.
 ASSEMBLY=ladder('assembly')
 CLEAN=ladder('cleanroom')
 PRESS=ladder('press')
+CUT=ladder('machine_tool',5) # Grade 1 only saws.
 FILTER=ladder('liquid_filter')
 SEPARATE=ladder('separator')
 CONTACT=ladder('contactor')
@@ -47,13 +48,13 @@ STATIONS = {
     'Mine and washery': (SEPARATE,), 'Hand sorting / screening': (SORTERS, SEPARATE),
     'Blast furnace': (FURNACES,), 'Shaft furnace': (FURNACES,), 'Smelter': (FURNACES,),
     'Furnace': (FURNACES,), 'Furnace / refinery': (FURNACES,),
-    'Electric furnace': (('furnace_g3',),), 'Furnace recovery': (CONTACT,),
+    'Electric furnace': (('furnace_g3','furnace_g4'),), 'Furnace recovery': (CONTACT,),
     'Steel casting mould': (MOULDS,), 'Cooling': (('cooling','cooling_g2'),),
     'Process chamber': (ladder('process_chamber',4,True),),
     'Alloy works': (ladder('process_chamber',4,True), FURNACES),
     'Materials works': (ladder('process_chamber',4,True), FURNACES),
     'Glass furnace': (FURNACES,), 'Glass forming': (MOULDS, PRESS),
-    'Glassworks': (CRUSH,), 'Alumina refinery': (LIQUID,),
+    'Sawing': (CUT,), 'Glassworks': (CRUSH,), 'Alumina refinery': (LIQUID,),
     'Precious metals works': (LIQUID, ELECTROLYSERS), 'Specialist refinery': (LIQUID,),
     'Mineral works': (CRUSH, SEPARATE), 'Carbon works': (RETORTS,),
     'Retort and condenser': (RETORTS, CONDENSERS), 'Retort condensate': (CONDENSERS,),
@@ -112,7 +113,7 @@ def link(port, kinds, peer, source=0):
 
 
 HEATERS = ladder('flow_heater', 2)
-MIXERS = ladder('mixer', 2)
+MIXERS = ('mixer_g2', 'mixer_g3')   # Grade 1 is an open pan for concrete only.
 DRYERS = ladder('granulator', 2)
 SETTLERS = ladder('settling_tank', 2)
 COOL = link('hot_out', ladder('heat_exchanger', 2), 'gas_in')
@@ -152,10 +153,9 @@ PROCESS_LINES = {
     ('thermoplastic', 4, 'Specialist polymer line'): (LIQUID, CLOSED),
     ('phosgene', 1, 'Chemical plant'): (GAS, ABSORB),
     ('formaldehyde', 1, 'Chemical plant'): (GAS, *COOLED),
-    ('acid', 1, 'Chemical plant'): (COLUMNS, link('fraction_out', MIXERS, 'feed_in')),
-    ('acid', 2, 'Contact process'): (GAS[:1], *COOLED),
-    ('acid', 3, 'Acid works'): (GAS, ABSORB),
-    ('acid', 3, 'Recover hydrochloric acid from mineral chlorides'): (
+    ('acid', 1, 'Contact process'): (GAS[:1], *COOLED),
+    ('acid', 2, 'Acid works'): (GAS, ABSORB),
+    ('acid', 2, 'Recover hydrochloric acid from mineral chlorides'): (
         HEATERS, link('hot_out', CONTACT, 'gas_in')),
     ('alkali', 2, 'Chemical plant'): (
         MIXERS, link('mix_out', SETTLERS, 'feed_in'), link('clear_out', DRYERS, 'slurry_in', 1)),
@@ -203,7 +203,7 @@ def resolve(r):
     if (k=='paint' or k=='cleaning_products' and label!='Specialist cleaning line'
             or k=='lubricant' and label in ('Lithium soap grease','Fluid blending plant')):
         spec['station']='Mixer'
-        return ('mixer_g1','mixer_g2',)
+        return MIXERS
     hosts=base_hosts(r)
     if (k=='water' and label in ('Settle and filter','Clarify and polish','Recover coal fines')
             or k=='dirt' and label=='Screen and wash spoil' or k=='sand' and label=='Wash and screen'):
@@ -320,7 +320,7 @@ def base_hosts(r):
     if k=='air_gas' and 'Compress' in label: return COMPRESS
     if k=='carbon' and 'Grind' in label: return CRUSH+('carbon_feeder_g2',)
     if k=='heat':
-        if 'electricity' in materials: return ('furnace_g3',)
+        if 'electricity' in materials: return ('furnace_g3','furnace_g4')
         return tier(ladder('burner'), level=g)+(('kiln',) if g==1 else ())
     if k=='mechanical_power':
         if 'supercritical_co2' in materials: return ('supercritical_co2_turbine',)
@@ -328,7 +328,7 @@ def base_hosts(r):
         if 'Supercritical' in label: return ('supercritical_turbine',)
         return ('steam_engine','steam_turbine','supercritical_turbine')
     if 'mixed_ore' in materials and k=='carbon': return BENEFICIATION
-    if k=='carbon' and g==4: return ('furnace_g3',)
+    if k=='carbon' and g==4: return ('furnace_g3','furnace_g4')
     if k=='iron' and 'molten_hematite' in materials: return MOULDS
     if k=='waste_metal' or spec.get('pool'): return SORTERS
     if k=='copper' and ('acid' in materials or 'electrorefine' in label.lower()): return tier(ELECTROLYSERS)
@@ -370,7 +370,7 @@ MATCHES = {
     'Water Treatment Facility G1': ('water_g1',),
     'Water Treatment Facility G2': ('water_g2',),
     'Workshop · tools room': ('workshop_room_tools', 'workshop_room_tools_g2'),
-    'Machine Tool G4 · CNC / EDM': ('machine_tool_g4',),
+    'Machine Tool G5 · CNC / EDM': ('machine_tool_g5',),
     'Hydraulic Press G3': ('press_g3',),
     'Isostatic Press G4': ('press_g4',),
     'Rolling Mill G3': ('rolling_mill_g3',),
@@ -425,14 +425,19 @@ def compile_bills(rules, buildings):
             for line in row['inputs']:
                 add(site,line)
     equipment={
-        'mixer_g1':dict(concrete_block=3,vessel=1,piping=2,motor=1,moving_parts=1),
         'heat_exchanger_g1':dict(concrete_block=2,vessel=1,piping=6),
         'settling_tank_g1':dict(concrete_block=6,piping=3,motor=1,moving_parts=1),
         'flow_heater_g1':dict(concrete_block=3,brick=6,piping=6,vessel=1),
         'granulator_g1':dict(concrete_block=3,vessel=2,piping=4,motor=2,moving_parts=2),
     }
+    # The three Mixers are different machines, each with a bill of its own (docs/mixer.md).
+    mixers={'mixer_g1':dict(brick=40,wood=30,iron=6,tyre=2),
+            'mixer_g2':dict(steel=30,concrete_block=20,frame=4,vessel=3,piping=8,rubber=6,motor=2),
+            'mixer_g3':dict(steel=60,durable_alloy=15,concrete_block=40,vessel=6,piping=12,motor=4,integrated_electronics=1)}
     for b in buildings:
         site=b['id']
+        for good,qty in mixers.get(site,{}).items():
+            add(site,dict(good=good,qty=qty,min_grade=2 if site=='mixer_g3' and good in ('vessel','piping','motor') else 1))
         # The apartment is a restoration site with its own repair bill.
         if site=='apartment_g1' and not b.get('placeable',True):
             bills[site]={}
@@ -442,7 +447,7 @@ def compile_bills(rules, buildings):
             if site!=base: qty=(3*qty+1)//2
             precision=b['tech_level']>=4 and good in ('brick','piping','vessel','motor')
             add(site,dict(good=good,qty=qty,min_grade=2 if precision else 1))
-        if b.get('industry')=='manufacturing' and b.get('grade')==4 and b.get('ladder') and b['ladder'] in ('assembly','machine_tool','press','joining','surface_treatment','additive_works','cleanroom'):
+        if b.get('industry')=='manufacturing' and b.get('grade')==(5 if b.get('ladder')=='machine_tool' else 4) and b.get('ladder') and b['ladder'] in ('assembly','machine_tool','press','joining','surface_treatment','additive_works','cleanroom'):
             add(site,dict(good='industrial_robots',qty=1,min_grade=1))
             add(site,dict(good='computers',qty=2,min_grade=3))
         if not bills.get(site,{}).get('construction_equipment'):

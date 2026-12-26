@@ -78,7 +78,7 @@ func check_grade(kind:String,base:Vector2i,tl:int,bill:int,count:int) -> void:
 			b.stats.erase("repair_attachment")
 			worker.skills.mechanical=3
 		for t in r.consumes:
-			Inventory.add(w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
+			Inventory.add(b.inventory_buffers if t.good=="heat" else w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
 		var before:=b.batches
 		b.progress=r.duration-1
 		w._production_tick(b)

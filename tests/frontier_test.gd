@@ -107,9 +107,10 @@ func _init() -> void:
 	s=worker(w,a,1)
 	w.stock.hematite=20
 	w.set_recipe(a,"melt_hematite")
-	a.progress=28800-60
+	a.progress=3600-60
 	w._production_tick(a)
-	expect(w.stock.hematite==15 and w.stock.iron==1 and w.stock.waste_metal==2,"Hematite melt uses 5:1 plus two waste")
+	expect(w.stock.hematite==8 and w.stock.iron==6 and w.stock.slag==6,"Twelve ore melt to six iron and six slag")
+	w.stock.hematite=15
 	w.set_recipe(a,"preheat_hematite")
 	a.progress=3600-60
 	w._production_tick(a)
@@ -123,7 +124,7 @@ func _init() -> void:
 	w.set_recipe(a,"cast_hematite")
 	a.progress=28800-60
 	w._production_tick(a)
-	expect(w.stock.iron==2 and is_equal_approx(a.inventory_buffers.molten_hematite,9),"Cast consumes three local molten to make one iron")
+	expect(w.stock.iron==7 and is_equal_approx(a.inventory_buffers.molten_hematite,9),"Cast consumes three local molten to make one iron")
 	s.skills.erase("metallurgy")
 	w.stock.hematite=20
 	s.furnace_seconds=160*3600-60
@@ -153,6 +154,7 @@ func _init() -> void:
 	var kiln_b:=w.place_building("kiln",Vector2i(10,20),0,true)
 	worker(w,kiln_a,1)
 	worker(w,kiln_b,2)
+	w.stock.clay=24; kiln_a.inventory_buffers.heat=1.; kiln_b.inventory_buffers.heat=1.
 	w.research.record("kiln_seconds",432000-120)
 	w._production_tick(kiln_a)
 	expect(not w.research.unlocked("basic_furnace"),"One remaining kiln-minute is not rounded up")

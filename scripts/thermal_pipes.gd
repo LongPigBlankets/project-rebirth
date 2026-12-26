@@ -76,7 +76,34 @@ static func steam_demand(b) -> Dictionary:
 	if b.kind==Definitions.STEAM_BLOCK: return {"good":"steam","min_grade":1}
 	for item in Definitions.RECIPES.get(b.current_recipe,{}).get("consumes",[]):
 		if item.good=="steam": return item
+	# Steam also brings plain heat to a machine that asks for heat alone.
+	for item in Definitions.RECIPES.get(b.current_recipe,{}).get("consumes",[]):
+		if item.good=="heat" and b.kind not in SOURCES: return {"good":"steam","min_grade":1,"heat":int(item.get("min_grade",1))}
 	return {}
+## Steam at hand by the grade of heat it still carries.
+static func hot_steam(b) -> Dictionary:
+	var out:={}
+	for token in b.inventory_buffers:
+		if Inventory.good(token)!="steam": continue
+		for batch in batches(b,token):
+			var grade:=ceili(batch.range/float(STEP))
+			if grade>0: out[grade]=float(out.get(grade,0.))+float(batch.qty)
+	return out
+static func take_hot(world,b,grade:int,amount:float) -> void:
+	for token in b.inventory_buffers.keys():
+		if Inventory.good(token)!="steam": continue
+		var lots:=batches(b,token); var used:=0.
+		for lot in lots:
+			if ceili(lot.range/float(STEP))!=grade: continue
+			var share:=minf(amount-used,float(lot.qty))
+			lot.qty-=share; used+=share
+		if used<=0.: continue
+		if not b.stats.has("thermal"): b.stats.thermal={}
+		b.stats.thermal[token]=lots.filter(func(lot): return lot.qty>.000001)
+		Inventory.take(b.inventory_buffers,{token:used})
+		world.GoodsAccounting.record(world,"steam",0,used,Inventory.grade(token))
+		amount-=used
+		if amount<=.000001: return
 
 static func accepts(item:Dictionary,grade:int) -> bool:
 	return not item.is_empty() and grade>=item.get("min_grade",1) and (item.get("max_grade",0)==0 or grade<=item.max_grade)
@@ -111,7 +138,7 @@ static func send(world,source,line:Array,start:int,steam:bool,sink,last_open:int
 		for parcel in batches(source,token):
 			var qty:float=parcel.qty
 			var distance:=(line.size()-start)*int(Definitions.TILE_SIZE)
-			if sink!=null and parcel.range>distance and accepts(demand,Inventory.grade(token)):
+			if sink!=null and parcel.range>distance+(int(demand.get("heat",1))-1)*STEP and accepts(demand,Inventory.grade(token)):
 				var room:=maxf(0,8.-Inventory.quantity(sink.inventory_buffers,"steam"))
 				var sent:=minf(room,qty)
 				if sent>0:
@@ -141,7 +168,7 @@ static func outlet_range(world,boiler,steam:bool) -> int:
 	for entry in recipe.get("consumes",[]):
 		if entry.good!="heat" or recipe.product_family!="steam": continue
 		if boiler.stats.has("steam_heat"): return int(boiler.stats.steam_heat)*STEP
-		var supply:=Inventory.plan(world.production_state,[entry])
+		var supply:=Inventory.plan(load("res://scripts/furnace_heat.gd").pool(world,boiler),[entry])
 		if supply.ok: return heat_used(supply.items)*STEP
 	return STEP
 

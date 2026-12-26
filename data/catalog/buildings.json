@@ -34,7 +34,6 @@
   {
     "allowed_recipes": [
       "kiln",
-      "melt_glass",
       "smelt_scrap",
       "make_charcoal",
       "cook_mushrooms",
@@ -42,7 +41,7 @@
       "cook_fish"
     ],
     "color": "765247",
-    "description": "Fire 2 bricks from 2 clay and 1 wood. Also serves as an early oven for mushrooms, meat and fish.",
+    "description": "Fires 12 bricks from 12 clay and one Low heat, which a Basic Oven against it gives. Also makes charcoal, lime, cement and glass, and cooks mushrooms, meat and fish.",
     "footprint": [
       3,
       3
@@ -63,8 +62,6 @@
     "allowed_recipes": [
       "workshop",
       "repair_tools",
-      "make_tools",
-      "sort_glass",
       "make_bottles",
       "bottle_water",
       "dismantle_car",
@@ -76,7 +73,6 @@
       "leach_wood_ash",
       "make_soap",
       "scrap_tools",
-      "steel_tools",
       "improved_tools_iron",
       "improved_tools_steel",
       "melee_from_tools",
@@ -85,7 +81,7 @@
       "armour_scrap"
     ],
     "color": "64685d",
-    "description": "Rudimentary Workshop: repair Broken Tools or craft Tools G1 from Metal Scrap; use Iron G2 or Steel G1 for Tools G2, or Iron G3 or Steel G2 for Tools G3. Also presses agricultural or forestry waste into biofuel slabs and lignin, leaches Wood Ash into Alkali, makes Soap with Vegetable Oil, sorts broken glass into cullet, shapes small containers, makes Moving Parts and dismantles salvaged Cars for engine inspection.",
+    "description": "Rudimentary Workshop: repair Broken Tools or craft Tools G1 from Metal Scrap; use Iron G3 or Steel G2 for Tools G3. Also presses agricultural or forestry waste into biofuel slabs and lignin, leaches Wood Ash into Alkali, makes Soap with Vegetable Oil, shapes small containers, makes Moving Parts and dismantles salvaged Cars for engine inspection. Also does the work of a press, lathe, loom, mixer or assembly shop by hand, at half speed.",
     "footprint": [
       4,
       4
@@ -607,15 +603,15 @@
     "grade": 3,
     "tech_level": 4,
     "industry": "metallurgy",
-    "name": "Furnace G3 · Twin electric arc furnace",
+    "name": "Furnace G3 · Electric arc furnace",
     "footprint": [
-      6,
-      5
+      10,
+      12
     ],
-    "asset": "res://assets/buildings/furnace/furnace_g3.glb",
+    "asset": "res://assets/buildings/furnace/furnace_arc_g3.glb",
     "factory": "power",
     "prototype": true,
-    "hit_height": 8.1,
+    "hit_height": 18.0,
     "color": "855447",
     "module": false,
     "worker_slots": 0,
@@ -645,36 +641,84 @@
       "research",
       "unlock"
     ],
-    "description": "Furnace G3 · Twin electric arc furnace. Placeable prototype: processing is not configured yet. Provisional cost: 10 Electrical Components, 5 Concrete Blocks, 10 Steel, 5 Piping, 5 Moving Parts.",
+    "description": "One great electric arc shell, 10.5 m across, on a 20 by 24 m plot. A closed belt feeds it scrap, three graphite electrodes melt it and a dust chamber cleans its smoke. Composite walls and stainless ducts, no brickwork outside. Placeable prototype: no worker yet and no molten iron outlet. Provisional cost: 10 Electrical Components, 5 Concrete Blocks, 10 Steel, 5 Piping, 5 Moving Parts.",
     "kind": "building",
-    "motion": "articulated",
-    "moving_groups": [
-      "A_FurnaceTilt",
-      "A_LidLiftSwing",
-      "A_ElectrodeArm0",
-      "A_Electrode0",
-      "A_ElectrodeArm1",
-      "A_Electrode1",
-      "A_ElectrodeArm2",
-      "A_Electrode2",
-      "A_ChargeSkip",
-      "B_FurnaceTilt",
-      "B_LidLiftSwing",
-      "B_ElectrodeArm0",
-      "B_Electrode0",
-      "B_ElectrodeArm1",
-      "B_Electrode1",
-      "B_ElectrodeArm2",
-      "B_Electrode2",
-      "B_ChargeSkip"
-    ],
     "placeable": true,
-    "metrics": "res://art_source/furnace/furnace_g3_metrics.json",
-    "installed_review_sha256": "af5ec8334ae747291080992a289da643664d98bb168f03b01c2538168d20b7e7",
-    "review_source": "docs/asset-workflow/installations/2026-12-13-ventilation-furnaces.json",
-    "upgrade_connection_warning": "Allow one extra tile to the west for the second shell. Keep the east air inlet aligned.",
+    "upgrade_connection_warning": "It stands on the same plot as Furnace G2, less than half as tall. The air inlet stays where it was.",
     "ports": [
-      {"id": "air", "offset": [5, 2], "direction": "east", "kind": "in", "transport_class": "air", "height": 1.05}
+      {
+        "id": "air",
+        "offset": [
+          3,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "air",
+        "height": 1.05
+      }
+    ]
+  },
+  {
+    "id": "furnace_g4",
+    "ladder": "furnace",
+    "grade": 4,
+    "tech_level": 5,
+    "industry": "metallurgy",
+    "name": "Furnace G4 · Twin-shell arc furnace",
+    "footprint": [
+      10,
+      12
+    ],
+    "asset": "res://assets/buildings/furnace/furnace_arc_g4.glb",
+    "factory": "power",
+    "prototype": true,
+    "hit_height": 19.3,
+    "color": "855447",
+    "module": false,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {
+      "electrical_components": 20,
+      "concrete_block": 15,
+      "steel": 20,
+      "piping": 10,
+      "moving_parts": 10
+    },
+    "construction_hours": 48,
+    "research": "steelmaking",
+    "unlock": {
+      "room": "metallurgy_room",
+      "room_grade": 4,
+      "knowledge": {
+        "metallurgy": 200
+      },
+      "practice": {
+        "industry": "metallurgy",
+        "prefer_ladder": "furnace"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "Two electric arc shells of 8.2 m on a 20 by 24 m plot, each with three electrodes of its own: one melts while the other pours and is loaded. Powered lifts raise the scrap to the towers behind, where the smoke warms it. Placeable prototype: no worker yet and no molten iron outlet. Provisional cost: 20 Electrical Components, 15 Concrete Blocks, 20 Steel, 10 Piping, 10 Moving Parts.",
+    "kind": "building",
+    "placeable": true,
+    "upgrade_connection_warning": "It stands on the same plot as Furnace G3. The air inlet moves from the north side to the east.",
+    "ports": [
+      {
+        "id": "air",
+        "offset": [
+          9,
+          6
+        ],
+        "direction": "east",
+        "kind": "in",
+        "transport_class": "air",
+        "height": 1.05
+      }
     ]
   },
   {
@@ -687,12 +731,10 @@
     ],
     "worker_slots": 4,
     "color": "687567",
-    "description": "Unlock: produce 10 Iron G1. Inherits all Rudimentary Workshop recipes; makes Moving Parts and tools from graded metal. Converts Solid Biofuel into Ethanol or Methanol. Weapon repair unlocks after 10 Steel.",
+    "description": "Unlock: produce 10 Iron G1. Inherits all Rudimentary Workshop recipes; makes Moving Parts and tools from graded metal. Converts Solid Biofuel into Ethanol or Methanol. Weapon repair unlocks after 10 Steel. Also does the work of a press, lathe, loom, mixer or assembly shop by hand, at half speed.",
     "allowed_recipes": [
       "workshop",
       "repair_tools",
-      "make_tools",
-      "sort_glass",
       "make_bottles",
       "bottle_water",
       "dismantle_car",
@@ -704,7 +746,6 @@
       "leach_wood_ash",
       "make_soap",
       "scrap_tools",
-      "steel_tools",
       "improved_tools_iron",
       "improved_tools_steel",
       "biofuel_ethanol",
@@ -2235,36 +2276,299 @@
     ]
   },
   {
-    "id": "machine_tool_g3",
-    "ladder": "machine_tool",
-    "grade": 3,
-    "tech_level": 4,
+    "id": "machine_tool_g1",
+    "name": "Machine Tool G1 · Saw bench",
+    "grade": 1,
+    "tech_level": 1,
     "industry": "manufacturing",
-    "name": "Machine tools G3 · Precision grinder",
     "footprint": [
-      5,
-      3
+      8,
+      5
     ],
-    "asset": "res://assets/buildings/machine_tool/machine_tool_g3.glb",
-    "factory": "workshop",
-    "prototype": true,
-    "hit_height": 5.1,
-    "color": "7f8b8d",
+    "color": "7a6a4a",
     "module": true,
-    "worker_slots": 0,
+    "kind": "module",
+    "factory": "power",
+    "asset": "res://assets/buildings/cutter/machine_tool_g1.glb",
+    "hit_height": 5.3,
+    "worker_slots": 2,
     "allowed_recipes": [],
+    "capabilities": {},
     "construction_cost": {
-      "electrical_components": 5,
-      "steel": 15,
-      "concrete_block": 5,
-      "window_glazing": 5,
-      "brick": 5,
-      "durable_alloy": 5,
-      "piping": 5,
-      "moving_parts": 5
+      "wood": 30,
+      "iron": 8,
+      "moving_parts": 4,
+      "fastener": 12
+    },
+    "construction_hours": 36,
+    "provisional": [
+      "construction_cost"
+    ],
+    "description": "A tractor turns a great round saw, and a carriage takes the log past it: 12 Sawn Lumber an hour from 16 wood, with Forestry Waste or Woodchips. A band saw trims boards for window frames and shingles.",
+    "ports": [
+      {
+        "id": "stock_in",
+        "offset": [
+          0,
+          0
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "palletized",
+        "height": 0.8
+      },
+      {
+        "id": "product_out",
+        "offset": [
+          7,
+          0
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "palletized",
+        "height": 0.8
+      },
+      {
+        "id": "waste_out",
+        "offset": [
+          7,
+          2
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "bulk",
+        "height": 0.8
+      }
+    ],
+    "ladder": "machine_tool"
+  },
+  {
+    "id": "machine_tool_g2",
+    "name": "Machine Tool G2 · Lathe and drill",
+    "grade": 2,
+    "tech_level": 2,
+    "industry": "manufacturing",
+    "footprint": [
+      8,
+      5
+    ],
+    "color": "7a6a4a",
+    "module": true,
+    "kind": "module",
+    "factory": "power",
+    "asset": "res://assets/buildings/cutter/machine_tool_g2.glb",
+    "hit_height": 5.4,
+    "worker_slots": 3,
+    "allowed_recipes": [],
+    "capabilities": {},
+    "construction_cost": {
+      "wood": 20,
+      "iron": 20,
+      "moving_parts": 12,
+      "fastener": 20,
+      "piping": 4
     },
     "construction_hours": 48,
-    "research": "steelmaking",
+    "provisional": [
+      "construction_cost"
+    ],
+    "description": "A great lathe, a shaping machine and a drill turn on one line shaft, driven by an open engine: the first machine that cuts metal. Makes moving parts, fasteners, drills and tools, and still saws 24 Sawn Lumber an hour.",
+    "ports": [
+      {
+        "id": "stock_in",
+        "offset": [
+          0,
+          0
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "palletized",
+        "height": 0.8
+      },
+      {
+        "id": "product_out",
+        "offset": [
+          7,
+          0
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "palletized",
+        "height": 0.8
+      },
+      {
+        "id": "waste_out",
+        "offset": [
+          7,
+          2
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "bulk",
+        "height": 0.8
+      }
+    ],
+    "ladder": "machine_tool",
+    "unlock": {
+      "room": "manufacturing_room",
+      "room_grade": 1,
+      "knowledge": {
+        "manufacturing": 20
+      },
+      "practice": {
+        "industry": "manufacturing",
+        "prefer_ladder": "machine_tool"
+      }
+    },
+    "research": "steelmaking"
+  },
+  {
+    "id": "machine_tool_g3",
+    "name": "Machine Tool G3 · Milling machine",
+    "grade": 3,
+    "tech_level": 3,
+    "industry": "manufacturing",
+    "footprint": [
+      8,
+      5
+    ],
+    "color": "7a6a4a",
+    "module": true,
+    "kind": "module",
+    "factory": "power",
+    "asset": "res://assets/buildings/cutter/machine_tool_g3.glb",
+    "hit_height": 7.8,
+    "worker_slots": 3,
+    "allowed_recipes": [],
+    "capabilities": {},
+    "construction_cost": {
+      "steel": 25,
+      "concrete_block": 12,
+      "moving_parts": 10,
+      "motor": 3,
+      "wire": 10
+    },
+    "construction_hours": 72,
+    "provisional": [
+      "construction_cost"
+    ],
+    "description": "One large motor drives a portal mill whose table carries steel blocks under three cutting heads. Makes finer parts, and cuts sheet for roof tiles and magnetic cores. Saws 48 Sawn Lumber an hour.",
+    "ports": [
+      {
+        "id": "stock_in",
+        "offset": [
+          0,
+          0
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "palletized",
+        "height": 0.8
+      },
+      {
+        "id": "product_out",
+        "offset": [
+          7,
+          0
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "palletized",
+        "height": 0.8
+      },
+      {
+        "id": "waste_out",
+        "offset": [
+          7,
+          2
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "bulk",
+        "height": 0.8
+      }
+    ],
+    "unlock": {
+      "room": "manufacturing_room",
+      "room_grade": 2,
+      "knowledge": {
+        "manufacturing": 60
+      },
+      "practice": {
+        "industry": "manufacturing",
+        "prefer_ladder": "machine_tool"
+      }
+    },
+    "ladder": "machine_tool",
+    "research": "steelmaking"
+  },
+  {
+    "id": "machine_tool_g4",
+    "name": "Machine Tool G4 · Precision grinder",
+    "grade": 4,
+    "tech_level": 4,
+    "industry": "manufacturing",
+    "footprint": [
+      8,
+      5
+    ],
+    "color": "7a6a4a",
+    "module": true,
+    "kind": "module",
+    "factory": "power",
+    "asset": "res://assets/buildings/cutter/machine_tool_g4.glb",
+    "hit_height": 7.4,
+    "worker_slots": 3,
+    "allowed_recipes": [],
+    "capabilities": {},
+    "construction_cost": {
+      "steel": 45,
+      "concrete_block": 16,
+      "durable_alloy": 8,
+      "motor": 4,
+      "electrical_components": 8,
+      "piping": 5
+    },
+    "construction_hours": 96,
+    "provisional": [
+      "construction_cost"
+    ],
+    "description": "A bridge that rides on two walls grinds gears and rails to a fine size, and changes its heads for sawing, milling and drilling. Saws 96 Sawn Lumber an hour.",
+    "ports": [
+      {
+        "id": "stock_in",
+        "offset": [
+          0,
+          0
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "palletized",
+        "height": 0.8
+      },
+      {
+        "id": "product_out",
+        "offset": [
+          7,
+          0
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "palletized",
+        "height": 0.8
+      },
+      {
+        "id": "waste_out",
+        "offset": [
+          7,
+          2
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "bulk",
+        "height": 0.8
+      }
+    ],
     "unlock": {
       "room": "manufacturing_room",
       "room_grade": 3,
@@ -2276,28 +2580,89 @@
         "prefer_ladder": "machine_tool"
       }
     },
-    "provisional": [
-      "construction_cost",
-      "research",
-      "unlock"
+    "ladder": "machine_tool",
+    "research": "steelmaking"
+  },
+  {
+    "id": "machine_tool_g5",
+    "name": "Machine Tool G5 · CNC cell",
+    "grade": 5,
+    "tech_level": 5,
+    "industry": "manufacturing",
+    "footprint": [
+      8,
+      5
     ],
-    "description": "Machine Tool G3 · Precision grinder. Placeable prototype: processing is not configured yet. Provisional cost: 5 Electrical Components, 15 Steel, 5 Concrete Blocks, 5 Window Glazing, 5 Brick, 5 Durable Alloy, 5 Piping, 5 Moving Parts.",
+    "color": "7a6a4a",
+    "module": true,
     "kind": "module",
-    "motion": "articulated",
-    "moving_groups": [
-      "GrinderWheel",
-      "GrinderTable",
-      "SurfaceTable",
-      "SeparatorDrum"
+    "factory": "power",
+    "asset": "res://assets/buildings/cutter/machine_tool_g5.glb",
+    "hit_height": 5.7,
+    "worker_slots": 3,
+    "allowed_recipes": [],
+    "capabilities": {},
+    "construction_cost": {
+      "steel": 50,
+      "durable_alloy": 14,
+      "concrete_block": 20,
+      "motor": 5,
+      "integrated_electronics": 3,
+      "optics": 1
+    },
+    "construction_hours": 108,
+    "provisional": [
+      "construction_cost"
     ],
-    "metrics": "res://art_source/machine_tool/machine_tool_g3_metrics.json",
-    "placeable": true,
+    "description": "A scanner reads each piece, and saws and lasers cut it in a glazed cell. A computer-controlled machine cuts the finest parts, and a laser cuts plate under glass. Saws 192 Sawn Lumber an hour.",
     "ports": [
-      {"id": "stock_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["steel", "iron", "frame"]},
-      {"id": "coolant_in", "offset": [1, 2], "direction": "south", "kind": "in", "transport_class": "liquid", "height": 0.65, "carries": ["water", "lubricant", "solvent"]},
-      {"id": "product_out", "offset": [4, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["moving_parts", "tool", "fastener", "steel", "iron"]},
-      {"id": "swarf_out", "offset": [3, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["waste_metal", "scrap"]}
-    ]
+      {
+        "id": "stock_in",
+        "offset": [
+          0,
+          0
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "palletized",
+        "height": 0.8
+      },
+      {
+        "id": "product_out",
+        "offset": [
+          7,
+          0
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "palletized",
+        "height": 0.8
+      },
+      {
+        "id": "waste_out",
+        "offset": [
+          7,
+          2
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "bulk",
+        "height": 0.8
+      }
+    ],
+    "unlock": {
+      "room": "manufacturing_room",
+      "room_grade": 4,
+      "knowledge": {
+        "manufacturing": 200
+      },
+      "practice": {
+        "industry": "manufacturing",
+        "prefer_ladder": "machine_tool"
+      }
+    },
+    "ladder": "machine_tool",
+    "research": "steelmaking"
   },
   {
     "id": "storage_g2",
@@ -2483,13 +2848,13 @@
       {"id": "goods_out", "offset": [5, 5], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["moving_parts", "steel", "tool", "fertiliser", "preserved_vegetables"]}
     ]
   },
-  {"id": "loose_store_g1", "ladder": "loose_storage", "grade": 1, "tech_level": 2, "industry": "civic", "name": "Loose Store G1 \u00b7 Sleeper crib", "footprint": [5, 3], "asset": "res://assets/buildings/storage/loose/loose_store_g1.glb", "factory": "power", "hit_height": 5.7, "color": "7f8b8d", "module": true, "worker_slots": 0, "allowed_recipes": [], "construction_cost": {"wood": 20}, "construction_hours": 48, "research": "basic_furnace", "unlock": {"room": "civic_room", "room_grade": 1, "knowledge": {"civic": 20}, "practice": {"industry": "civic", "prefer_ladder": "loose_storage"}}, "provisional": ["construction_cost", "research", "unlock", "storage_capacity"], "description": "An open bay of railway sleepers, filled by barrow from a ramp. Holds one loose good, such as coal, slag, ore or sand.", "kind": "module", "slot_form": "", "motion": "static", "moving_groups": [], "placeable": true, "ports": [{"id": "loose_in", "offset": [0, 0], "direction": "west", "kind": "in", "transport_class": "bulk", "height": 0.8, "carries": ["coal", "scrap", "broken_glass", "glass", "waste_metal", "clay", "hematite", "dirt", "charcoal", "carbon", "fuel_coal", "solid_biofuel", "coke", "spoil", "slag", "ferromanganese", "silicon", "ferrochrome", "alloy_scrap", "limestone", "lime", "flux", "industrial_salt", "mineral_salts", "fertiliser", "salvaged_plastic", "bog_iron_oxide", "sulfur", "sand", "cement", "gypsum", "grains", "rice", "starch_roots", "sugar_beets", "sugarcane", "grasses", "legumes", "oilseed", "animal_feed", "flour", "perished_food", "agricultural_waste", "forestry_waste", "lignin", "fibre_crops", "mixed_ore", "tungsten_ore", "bauxite", "chromium_ore", "cobalt_ore", "copper_ore", "gold_ore", "cassiterite", "galena", "ilmenite", "lithium_ore", "manganese_ore", "nickel_ore", "rare_earth_ore", "silver_ore", "tantalum_ore", "zinc_ore", "molybdenum_ore", "platinum_group_ore", "woodchips", "solid_rubbish"]}, {"id": "loose_out", "offset": [2, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["coal", "scrap", "broken_glass", "glass", "waste_metal", "clay", "hematite", "dirt", "charcoal", "carbon", "fuel_coal", "solid_biofuel", "coke", "spoil", "slag", "ferromanganese", "silicon", "ferrochrome", "alloy_scrap", "limestone", "lime", "flux", "industrial_salt", "mineral_salts", "fertiliser", "salvaged_plastic", "bog_iron_oxide", "sulfur", "sand", "cement", "gypsum", "grains", "rice", "starch_roots", "sugar_beets", "sugarcane", "grasses", "legumes", "oilseed", "animal_feed", "flour", "perished_food", "agricultural_waste", "forestry_waste", "lignin", "fibre_crops", "mixed_ore", "tungsten_ore", "bauxite", "chromium_ore", "cobalt_ore", "copper_ore", "gold_ore", "cassiterite", "galena", "ilmenite", "lithium_ore", "manganese_ore", "nickel_ore", "rare_earth_ore", "silver_ore", "tantalum_ore", "zinc_ore", "molybdenum_ore", "platinum_group_ore", "woodchips", "solid_rubbish"]}], "storage_capacity": 500},
-  {"id": "loose_store_g2", "ladder": "loose_storage", "grade": 2, "tech_level": 2, "industry": "civic", "name": "Loose Store G2 \u00b7 Brick bunker", "footprint": [5, 3], "asset": "res://assets/buildings/storage/loose/loose_store_g2.glb", "factory": "power", "hit_height": 7.7, "color": "7f8b8d", "module": true, "worker_slots": 0, "allowed_recipes": [], "construction_cost": {"brick": 25, "iron": 5, "wood": 5, "moving_parts": 5}, "construction_hours": 48, "research": "basic_furnace", "unlock": {"room": "civic_room", "room_grade": 1, "knowledge": {"civic": 40}, "practice": {"industry": "civic", "prefer_ladder": "loose_storage"}}, "provisional": ["construction_cost", "research", "unlock", "storage_capacity"], "description": "A brick bunker with three gates, filled by a tub wound up an incline. Holds one loose good, such as coal, slag, ore or sand.", "kind": "module", "slot_form": "", "motion": "static", "moving_groups": [], "placeable": true, "ports": [{"id": "loose_in", "offset": [0, 0], "direction": "west", "kind": "in", "transport_class": "bulk", "height": 0.8, "carries": ["coal", "scrap", "broken_glass", "glass", "waste_metal", "clay", "hematite", "dirt", "charcoal", "carbon", "fuel_coal", "solid_biofuel", "coke", "spoil", "slag", "ferromanganese", "silicon", "ferrochrome", "alloy_scrap", "limestone", "lime", "flux", "industrial_salt", "mineral_salts", "fertiliser", "salvaged_plastic", "bog_iron_oxide", "sulfur", "sand", "cement", "gypsum", "grains", "rice", "starch_roots", "sugar_beets", "sugarcane", "grasses", "legumes", "oilseed", "animal_feed", "flour", "perished_food", "agricultural_waste", "forestry_waste", "lignin", "fibre_crops", "mixed_ore", "tungsten_ore", "bauxite", "chromium_ore", "cobalt_ore", "copper_ore", "gold_ore", "cassiterite", "galena", "ilmenite", "lithium_ore", "manganese_ore", "nickel_ore", "rare_earth_ore", "silver_ore", "tantalum_ore", "zinc_ore", "molybdenum_ore", "platinum_group_ore", "woodchips", "solid_rubbish"]}, {"id": "loose_out", "offset": [2, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["coal", "scrap", "broken_glass", "glass", "waste_metal", "clay", "hematite", "dirt", "charcoal", "carbon", "fuel_coal", "solid_biofuel", "coke", "spoil", "slag", "ferromanganese", "silicon", "ferrochrome", "alloy_scrap", "limestone", "lime", "flux", "industrial_salt", "mineral_salts", "fertiliser", "salvaged_plastic", "bog_iron_oxide", "sulfur", "sand", "cement", "gypsum", "grains", "rice", "starch_roots", "sugar_beets", "sugarcane", "grasses", "legumes", "oilseed", "animal_feed", "flour", "perished_food", "agricultural_waste", "forestry_waste", "lignin", "fibre_crops", "mixed_ore", "tungsten_ore", "bauxite", "chromium_ore", "cobalt_ore", "copper_ore", "gold_ore", "cassiterite", "galena", "ilmenite", "lithium_ore", "manganese_ore", "nickel_ore", "rare_earth_ore", "silver_ore", "tantalum_ore", "zinc_ore", "molybdenum_ore", "platinum_group_ore", "woodchips", "solid_rubbish"]}], "storage_capacity": 1000},
-  {"id": "loose_store_g3", "ladder": "loose_storage", "grade": 3, "tech_level": 4, "industry": "civic", "name": "Loose Store G3 \u00b7 Elevated bunker", "footprint": [5, 3], "asset": "res://assets/buildings/storage/loose/loose_store_g3.glb", "factory": "power", "hit_height": 13.2, "color": "7f8b8d", "module": true, "worker_slots": 0, "allowed_recipes": [], "construction_cost": {"concrete_block": 25, "steel": 15, "moving_parts": 5, "motor": 1, "electrical_components": 5}, "construction_hours": 48, "research": "basic_furnace", "unlock": {"room": "civic_room", "room_grade": 3, "knowledge": {"civic": 120}, "practice": {"industry": "civic", "prefer_ladder": "loose_storage"}}, "provisional": ["construction_cost", "research", "unlock", "storage_capacity"], "description": "A concrete bunker over a loading lane, filled by a bucket elevator. Holds one loose good, such as coal, slag, ore or sand.", "kind": "module", "slot_form": "", "motion": "static", "moving_groups": [], "placeable": true, "ports": [{"id": "loose_in", "offset": [0, 0], "direction": "west", "kind": "in", "transport_class": "bulk", "height": 0.8, "carries": ["coal", "scrap", "broken_glass", "glass", "waste_metal", "clay", "hematite", "dirt", "charcoal", "carbon", "fuel_coal", "solid_biofuel", "coke", "spoil", "slag", "ferromanganese", "silicon", "ferrochrome", "alloy_scrap", "limestone", "lime", "flux", "industrial_salt", "mineral_salts", "fertiliser", "salvaged_plastic", "bog_iron_oxide", "sulfur", "sand", "cement", "gypsum", "grains", "rice", "starch_roots", "sugar_beets", "sugarcane", "grasses", "legumes", "oilseed", "animal_feed", "flour", "perished_food", "agricultural_waste", "forestry_waste", "lignin", "fibre_crops", "mixed_ore", "tungsten_ore", "bauxite", "chromium_ore", "cobalt_ore", "copper_ore", "gold_ore", "cassiterite", "galena", "ilmenite", "lithium_ore", "manganese_ore", "nickel_ore", "rare_earth_ore", "silver_ore", "tantalum_ore", "zinc_ore", "molybdenum_ore", "platinum_group_ore", "woodchips", "solid_rubbish"]}, {"id": "loose_out", "offset": [2, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["coal", "scrap", "broken_glass", "glass", "waste_metal", "clay", "hematite", "dirt", "charcoal", "carbon", "fuel_coal", "solid_biofuel", "coke", "spoil", "slag", "ferromanganese", "silicon", "ferrochrome", "alloy_scrap", "limestone", "lime", "flux", "industrial_salt", "mineral_salts", "fertiliser", "salvaged_plastic", "bog_iron_oxide", "sulfur", "sand", "cement", "gypsum", "grains", "rice", "starch_roots", "sugar_beets", "sugarcane", "grasses", "legumes", "oilseed", "animal_feed", "flour", "perished_food", "agricultural_waste", "forestry_waste", "lignin", "fibre_crops", "mixed_ore", "tungsten_ore", "bauxite", "chromium_ore", "cobalt_ore", "copper_ore", "gold_ore", "cassiterite", "galena", "ilmenite", "lithium_ore", "manganese_ore", "nickel_ore", "rare_earth_ore", "silver_ore", "tantalum_ore", "zinc_ore", "molybdenum_ore", "platinum_group_ore", "woodchips", "solid_rubbish"]}], "storage_capacity": 1600},
-  {"id": "loose_store_g4", "ladder": "loose_storage", "grade": 4, "tech_level": 5, "industry": "civic", "name": "Loose Store G4 \u00b7 Twin silo bins", "footprint": [5, 3], "asset": "res://assets/buildings/storage/loose/loose_store_g4.glb", "factory": "power", "hit_height": 14.0, "color": "7f8b8d", "module": true, "worker_slots": 0, "allowed_recipes": [], "construction_cost": {"steel": 30, "window_glazing": 5, "moving_parts": 5, "motor": 2, "electrical_components": 5, "frame": 5}, "construction_hours": 48, "research": "basic_furnace", "unlock": {"room": "civic_room", "room_grade": 4, "knowledge": {"civic": 200}, "practice": {"industry": "civic", "prefer_ladder": "loose_storage"}}, "provisional": ["construction_cost", "research", "unlock", "storage_capacity"], "description": "Two closed bins over a loading lane, filled by an elevator and a covered conveyor. Holds one loose good, such as coal, slag, ore or sand.", "kind": "module", "slot_form": "", "motion": "static", "moving_groups": [], "placeable": true, "ports": [{"id": "loose_in", "offset": [0, 0], "direction": "west", "kind": "in", "transport_class": "bulk", "height": 0.8, "carries": ["coal", "scrap", "broken_glass", "glass", "waste_metal", "clay", "hematite", "dirt", "charcoal", "carbon", "fuel_coal", "solid_biofuel", "coke", "spoil", "slag", "ferromanganese", "silicon", "ferrochrome", "alloy_scrap", "limestone", "lime", "flux", "industrial_salt", "mineral_salts", "fertiliser", "salvaged_plastic", "bog_iron_oxide", "sulfur", "sand", "cement", "gypsum", "grains", "rice", "starch_roots", "sugar_beets", "sugarcane", "grasses", "legumes", "oilseed", "animal_feed", "flour", "perished_food", "agricultural_waste", "forestry_waste", "lignin", "fibre_crops", "mixed_ore", "tungsten_ore", "bauxite", "chromium_ore", "cobalt_ore", "copper_ore", "gold_ore", "cassiterite", "galena", "ilmenite", "lithium_ore", "manganese_ore", "nickel_ore", "rare_earth_ore", "silver_ore", "tantalum_ore", "zinc_ore", "molybdenum_ore", "platinum_group_ore", "woodchips", "solid_rubbish"]}, {"id": "loose_out", "offset": [2, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["coal", "scrap", "broken_glass", "glass", "waste_metal", "clay", "hematite", "dirt", "charcoal", "carbon", "fuel_coal", "solid_biofuel", "coke", "spoil", "slag", "ferromanganese", "silicon", "ferrochrome", "alloy_scrap", "limestone", "lime", "flux", "industrial_salt", "mineral_salts", "fertiliser", "salvaged_plastic", "bog_iron_oxide", "sulfur", "sand", "cement", "gypsum", "grains", "rice", "starch_roots", "sugar_beets", "sugarcane", "grasses", "legumes", "oilseed", "animal_feed", "flour", "perished_food", "agricultural_waste", "forestry_waste", "lignin", "fibre_crops", "mixed_ore", "tungsten_ore", "bauxite", "chromium_ore", "cobalt_ore", "copper_ore", "gold_ore", "cassiterite", "galena", "ilmenite", "lithium_ore", "manganese_ore", "nickel_ore", "rare_earth_ore", "silver_ore", "tantalum_ore", "zinc_ore", "molybdenum_ore", "platinum_group_ore", "woodchips", "solid_rubbish"]}], "storage_capacity": 2400},
-  {"id": "pallet_store_g1", "ladder": "pallet_storage", "grade": 1, "tech_level": 2, "industry": "civic", "name": "Palletised Storage G1 \u00b7 Rack house", "footprint": [5, 3], "asset": "res://assets/buildings/storage/pallet_store_g1.glb", "factory": "power", "hit_height": 8.4, "color": "7f8b8d", "module": true, "worker_slots": 0, "allowed_recipes": [], "construction_cost": {"brick": 20, "steel": 10, "wood": 10, "sheet": 5, "moving_parts": 5}, "construction_hours": 48, "research": "basic_furnace", "unlock": {"room": "civic_room", "room_grade": 1, "knowledge": {"civic": 20}, "practice": {"industry": "civic", "prefer_ladder": "pallet_storage"}}, "provisional": ["construction_cost", "research", "unlock", "storage_capacity"], "description": "Three open floors of pallet racks behind brick piers, with a hand-wound goods lift. Holds boxed goods, plates, bars and parts, in any mix. No loose solids, liquids or molten goods.", "kind": "module", "slot_form": "", "motion": "static", "moving_groups": [], "placeable": true, "ports": [{"id": "goods_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["iron", "broken_tools", "bottles", "bottled_water", "hides", "brick", "steel", "broken_weapons", "ranged_weapons", "armour", "leather", "fabric", "biowaste", "medicine", "copper_plates", "sponge_iron", "copper", "tin", "lead", "zinc", "aluminium", "silver", "gold", "nickel", "magnesium", "molybdenum", "tungsten", "cobalt", "titanium", "lithium", "rare_earths", "tantalum", "platinum_group_metals", "vanadium", "alkali", "lithium_salt", "pigment", "toiletries", "cleaning_products", "thermoset_plastic", "thermoplastic", "rubber", "aramid", "filter_media", "catalyst_iron", "catalyst_fischer_tropsch", "catalyst_cu_zn", "catalyst_vanadium", "catalyst_platinum", "catalyst_zeolite", "catalyst_co_mo", "catalyst_alumina", "catalyst_ziegler_natta", "rebar", "concrete_block", "roof_tiles", "insulation", "window_frame", "window_glazing", "window_hardware", "sawn_lumber", "drill", "lighting", "battery", "mining_equipment", "durable_alloy", "conductive_alloy", "magnetic_core", "flexible_alloy", "lightweight_alloy", "high_temperature_alloy", "fastener", "insulator", "frame", "sheet", "vessel", "piping", "wire", "tool", "moving_parts", "printed_circuit_board", "electrical_components", "chips", "computers", "copper_foil", "vegetables", "fruit", "hops", "tea_and_coffee", "meat", "eggs", "cheese", "butter", "honey", "tallow", "preserved_meat", "preserved_vegetables", "preserved_fruit", "preserved_fish", "sugar", "bread", "cooked_rice", "cooked_food", "yeast", "wool", "silk", "thread", "leather_goods", "clothing", "cold_weather_clothing", "luxury_goods", "industrial_protective_equipment", "iodine", "antibacterials", "antibiotics", "painkillers", "anaesthetics", "bandage", "iv_fluid", "vaccines", "medical_equipment", "broken_ranged_weapons", "melee_weapons", "drones", "optics", "communications_equipment", "rations", "field_supplies", "personal_electronics", "silicon_wafer", "diamond", "carbon_fibre", "window", "tyre", "ceramics", "welding_equipment", "integrated_electronics", "paint", "paper", "cardboard", "books", "packaging", "dry_carbs", "tinned_goods"]}, {"id": "goods_out", "offset": [4, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["iron", "broken_tools", "bottles", "bottled_water", "hides", "brick", "steel", "broken_weapons", "ranged_weapons", "armour", "leather", "fabric", "biowaste", "medicine", "copper_plates", "sponge_iron", "copper", "tin", "lead", "zinc", "aluminium", "silver", "gold", "nickel", "magnesium", "molybdenum", "tungsten", "cobalt", "titanium", "lithium", "rare_earths", "tantalum", "platinum_group_metals", "vanadium", "alkali", "lithium_salt", "pigment", "toiletries", "cleaning_products", "thermoset_plastic", "thermoplastic", "rubber", "aramid", "filter_media", "catalyst_iron", "catalyst_fischer_tropsch", "catalyst_cu_zn", "catalyst_vanadium", "catalyst_platinum", "catalyst_zeolite", "catalyst_co_mo", "catalyst_alumina", "catalyst_ziegler_natta", "rebar", "concrete_block", "roof_tiles", "insulation", "window_frame", "window_glazing", "window_hardware", "sawn_lumber", "drill", "lighting", "battery", "mining_equipment", "durable_alloy", "conductive_alloy", "magnetic_core", "flexible_alloy", "lightweight_alloy", "high_temperature_alloy", "fastener", "insulator", "frame", "sheet", "vessel", "piping", "wire", "tool", "moving_parts", "printed_circuit_board", "electrical_components", "chips", "computers", "copper_foil", "vegetables", "fruit", "hops", "tea_and_coffee", "meat", "eggs", "cheese", "butter", "honey", "tallow", "preserved_meat", "preserved_vegetables", "preserved_fruit", "preserved_fish", "sugar", "bread", "cooked_rice", "cooked_food", "yeast", "wool", "silk", "thread", "leather_goods", "clothing", "cold_weather_clothing", "luxury_goods", "industrial_protective_equipment", "iodine", "antibacterials", "antibiotics", "painkillers", "anaesthetics", "bandage", "iv_fluid", "vaccines", "medical_equipment", "broken_ranged_weapons", "melee_weapons", "drones", "optics", "communications_equipment", "rations", "field_supplies", "personal_electronics", "silicon_wafer", "diamond", "carbon_fibre", "window", "tyre", "ceramics", "welding_equipment", "integrated_electronics", "paint", "paper", "cardboard", "books", "packaging", "dry_carbs", "tinned_goods"]}], "storage_capacity": 500},
+  {"id": "loose_store_g1", "ladder": "loose_storage", "grade": 1, "tech_level": 2, "industry": "civic", "name": "Loose Store G1 \u00b7 Sleeper crib", "footprint": [5, 3], "asset": "res://assets/buildings/storage/loose/loose_store_g1.glb", "factory": "power", "hit_height": 5.7, "color": "7f8b8d", "module": true, "worker_slots": 0, "allowed_recipes": [], "construction_cost": {"wood": 20}, "construction_hours": 48, "research": "basic_furnace", "unlock": {"room": "civic_room", "room_grade": 1, "knowledge": {"civic": 20}, "practice": {"industry": "civic", "prefer_ladder": "loose_storage"}}, "provisional": ["construction_cost", "research", "unlock", "storage_capacity"], "description": "An open bay of railway sleepers, filled by barrow from a ramp. Holds one loose good, such as coal, slag, ore or sand.", "kind": "module", "slot_form": "", "motion": "static", "moving_groups": [], "placeable": true, "ports": [{"id": "loose_in", "offset": [0, 0], "direction": "west", "kind": "in", "transport_class": "bulk", "height": 0.8, "carries": ["coal", "scrap", "broken_glass", "glass", "waste_metal", "clay", "hematite", "dirt", "charcoal", "carbon", "fuel_coal", "solid_biofuel", "coke", "spoil", "slag", "ferromanganese", "silicon", "ferrochrome", "alloy_scrap", "limestone", "lime", "flux", "industrial_salt", "mineral_salts", "fertiliser", "salvaged_plastic", "bog_iron_oxide", "sulfur", "sand", "cement", "concrete", "gypsum", "grains", "rice", "starch_roots", "sugar_beets", "sugarcane", "grasses", "legumes", "oilseed", "animal_feed", "flour", "perished_food", "agricultural_waste", "forestry_waste", "lignin", "fibre_crops", "mixed_ore", "tungsten_ore", "bauxite", "chromium_ore", "cobalt_ore", "copper_ore", "gold_ore", "cassiterite", "galena", "ilmenite", "lithium_ore", "manganese_ore", "nickel_ore", "rare_earth_ore", "silver_ore", "tantalum_ore", "zinc_ore", "molybdenum_ore", "platinum_group_ore", "woodchips", "solid_rubbish"]}, {"id": "loose_out", "offset": [2, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["coal", "scrap", "broken_glass", "glass", "waste_metal", "clay", "hematite", "dirt", "charcoal", "carbon", "fuel_coal", "solid_biofuel", "coke", "spoil", "slag", "ferromanganese", "silicon", "ferrochrome", "alloy_scrap", "limestone", "lime", "flux", "industrial_salt", "mineral_salts", "fertiliser", "salvaged_plastic", "bog_iron_oxide", "sulfur", "sand", "cement", "concrete", "gypsum", "grains", "rice", "starch_roots", "sugar_beets", "sugarcane", "grasses", "legumes", "oilseed", "animal_feed", "flour", "perished_food", "agricultural_waste", "forestry_waste", "lignin", "fibre_crops", "mixed_ore", "tungsten_ore", "bauxite", "chromium_ore", "cobalt_ore", "copper_ore", "gold_ore", "cassiterite", "galena", "ilmenite", "lithium_ore", "manganese_ore", "nickel_ore", "rare_earth_ore", "silver_ore", "tantalum_ore", "zinc_ore", "molybdenum_ore", "platinum_group_ore", "woodchips", "solid_rubbish"]}], "storage_capacity": 500},
+  {"id": "loose_store_g2", "ladder": "loose_storage", "grade": 2, "tech_level": 2, "industry": "civic", "name": "Loose Store G2 \u00b7 Brick bunker", "footprint": [5, 3], "asset": "res://assets/buildings/storage/loose/loose_store_g2.glb", "factory": "power", "hit_height": 7.7, "color": "7f8b8d", "module": true, "worker_slots": 0, "allowed_recipes": [], "construction_cost": {"brick": 25, "iron": 5, "wood": 5, "moving_parts": 5}, "construction_hours": 48, "research": "basic_furnace", "unlock": {"room": "civic_room", "room_grade": 1, "knowledge": {"civic": 40}, "practice": {"industry": "civic", "prefer_ladder": "loose_storage"}}, "provisional": ["construction_cost", "research", "unlock", "storage_capacity"], "description": "A brick bunker with three gates, filled by a tub wound up an incline. Holds one loose good, such as coal, slag, ore or sand.", "kind": "module", "slot_form": "", "motion": "static", "moving_groups": [], "placeable": true, "ports": [{"id": "loose_in", "offset": [0, 0], "direction": "west", "kind": "in", "transport_class": "bulk", "height": 0.8, "carries": ["coal", "scrap", "broken_glass", "glass", "waste_metal", "clay", "hematite", "dirt", "charcoal", "carbon", "fuel_coal", "solid_biofuel", "coke", "spoil", "slag", "ferromanganese", "silicon", "ferrochrome", "alloy_scrap", "limestone", "lime", "flux", "industrial_salt", "mineral_salts", "fertiliser", "salvaged_plastic", "bog_iron_oxide", "sulfur", "sand", "cement", "concrete", "gypsum", "grains", "rice", "starch_roots", "sugar_beets", "sugarcane", "grasses", "legumes", "oilseed", "animal_feed", "flour", "perished_food", "agricultural_waste", "forestry_waste", "lignin", "fibre_crops", "mixed_ore", "tungsten_ore", "bauxite", "chromium_ore", "cobalt_ore", "copper_ore", "gold_ore", "cassiterite", "galena", "ilmenite", "lithium_ore", "manganese_ore", "nickel_ore", "rare_earth_ore", "silver_ore", "tantalum_ore", "zinc_ore", "molybdenum_ore", "platinum_group_ore", "woodchips", "solid_rubbish"]}, {"id": "loose_out", "offset": [2, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["coal", "scrap", "broken_glass", "glass", "waste_metal", "clay", "hematite", "dirt", "charcoal", "carbon", "fuel_coal", "solid_biofuel", "coke", "spoil", "slag", "ferromanganese", "silicon", "ferrochrome", "alloy_scrap", "limestone", "lime", "flux", "industrial_salt", "mineral_salts", "fertiliser", "salvaged_plastic", "bog_iron_oxide", "sulfur", "sand", "cement", "concrete", "gypsum", "grains", "rice", "starch_roots", "sugar_beets", "sugarcane", "grasses", "legumes", "oilseed", "animal_feed", "flour", "perished_food", "agricultural_waste", "forestry_waste", "lignin", "fibre_crops", "mixed_ore", "tungsten_ore", "bauxite", "chromium_ore", "cobalt_ore", "copper_ore", "gold_ore", "cassiterite", "galena", "ilmenite", "lithium_ore", "manganese_ore", "nickel_ore", "rare_earth_ore", "silver_ore", "tantalum_ore", "zinc_ore", "molybdenum_ore", "platinum_group_ore", "woodchips", "solid_rubbish"]}], "storage_capacity": 1000},
+  {"id": "loose_store_g3", "ladder": "loose_storage", "grade": 3, "tech_level": 4, "industry": "civic", "name": "Loose Store G3 \u00b7 Elevated bunker", "footprint": [5, 3], "asset": "res://assets/buildings/storage/loose/loose_store_g3.glb", "factory": "power", "hit_height": 13.2, "color": "7f8b8d", "module": true, "worker_slots": 0, "allowed_recipes": [], "construction_cost": {"concrete_block": 25, "steel": 15, "moving_parts": 5, "motor": 1, "electrical_components": 5}, "construction_hours": 48, "research": "basic_furnace", "unlock": {"room": "civic_room", "room_grade": 3, "knowledge": {"civic": 120}, "practice": {"industry": "civic", "prefer_ladder": "loose_storage"}}, "provisional": ["construction_cost", "research", "unlock", "storage_capacity"], "description": "A concrete bunker over a loading lane, filled by a bucket elevator. Holds one loose good, such as coal, slag, ore or sand.", "kind": "module", "slot_form": "", "motion": "static", "moving_groups": [], "placeable": true, "ports": [{"id": "loose_in", "offset": [0, 0], "direction": "west", "kind": "in", "transport_class": "bulk", "height": 0.8, "carries": ["coal", "scrap", "broken_glass", "glass", "waste_metal", "clay", "hematite", "dirt", "charcoal", "carbon", "fuel_coal", "solid_biofuel", "coke", "spoil", "slag", "ferromanganese", "silicon", "ferrochrome", "alloy_scrap", "limestone", "lime", "flux", "industrial_salt", "mineral_salts", "fertiliser", "salvaged_plastic", "bog_iron_oxide", "sulfur", "sand", "cement", "concrete", "gypsum", "grains", "rice", "starch_roots", "sugar_beets", "sugarcane", "grasses", "legumes", "oilseed", "animal_feed", "flour", "perished_food", "agricultural_waste", "forestry_waste", "lignin", "fibre_crops", "mixed_ore", "tungsten_ore", "bauxite", "chromium_ore", "cobalt_ore", "copper_ore", "gold_ore", "cassiterite", "galena", "ilmenite", "lithium_ore", "manganese_ore", "nickel_ore", "rare_earth_ore", "silver_ore", "tantalum_ore", "zinc_ore", "molybdenum_ore", "platinum_group_ore", "woodchips", "solid_rubbish"]}, {"id": "loose_out", "offset": [2, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["coal", "scrap", "broken_glass", "glass", "waste_metal", "clay", "hematite", "dirt", "charcoal", "carbon", "fuel_coal", "solid_biofuel", "coke", "spoil", "slag", "ferromanganese", "silicon", "ferrochrome", "alloy_scrap", "limestone", "lime", "flux", "industrial_salt", "mineral_salts", "fertiliser", "salvaged_plastic", "bog_iron_oxide", "sulfur", "sand", "cement", "concrete", "gypsum", "grains", "rice", "starch_roots", "sugar_beets", "sugarcane", "grasses", "legumes", "oilseed", "animal_feed", "flour", "perished_food", "agricultural_waste", "forestry_waste", "lignin", "fibre_crops", "mixed_ore", "tungsten_ore", "bauxite", "chromium_ore", "cobalt_ore", "copper_ore", "gold_ore", "cassiterite", "galena", "ilmenite", "lithium_ore", "manganese_ore", "nickel_ore", "rare_earth_ore", "silver_ore", "tantalum_ore", "zinc_ore", "molybdenum_ore", "platinum_group_ore", "woodchips", "solid_rubbish"]}], "storage_capacity": 1600},
+  {"id": "loose_store_g4", "ladder": "loose_storage", "grade": 4, "tech_level": 5, "industry": "civic", "name": "Loose Store G4 \u00b7 Twin silo bins", "footprint": [5, 3], "asset": "res://assets/buildings/storage/loose/loose_store_g4.glb", "factory": "power", "hit_height": 14.0, "color": "7f8b8d", "module": true, "worker_slots": 0, "allowed_recipes": [], "construction_cost": {"steel": 30, "window_glazing": 5, "moving_parts": 5, "motor": 2, "electrical_components": 5, "frame": 5}, "construction_hours": 48, "research": "basic_furnace", "unlock": {"room": "civic_room", "room_grade": 4, "knowledge": {"civic": 200}, "practice": {"industry": "civic", "prefer_ladder": "loose_storage"}}, "provisional": ["construction_cost", "research", "unlock", "storage_capacity"], "description": "Two closed bins over a loading lane, filled by an elevator and a covered conveyor. Holds one loose good, such as coal, slag, ore or sand.", "kind": "module", "slot_form": "", "motion": "static", "moving_groups": [], "placeable": true, "ports": [{"id": "loose_in", "offset": [0, 0], "direction": "west", "kind": "in", "transport_class": "bulk", "height": 0.8, "carries": ["coal", "scrap", "broken_glass", "glass", "waste_metal", "clay", "hematite", "dirt", "charcoal", "carbon", "fuel_coal", "solid_biofuel", "coke", "spoil", "slag", "ferromanganese", "silicon", "ferrochrome", "alloy_scrap", "limestone", "lime", "flux", "industrial_salt", "mineral_salts", "fertiliser", "salvaged_plastic", "bog_iron_oxide", "sulfur", "sand", "cement", "concrete", "gypsum", "grains", "rice", "starch_roots", "sugar_beets", "sugarcane", "grasses", "legumes", "oilseed", "animal_feed", "flour", "perished_food", "agricultural_waste", "forestry_waste", "lignin", "fibre_crops", "mixed_ore", "tungsten_ore", "bauxite", "chromium_ore", "cobalt_ore", "copper_ore", "gold_ore", "cassiterite", "galena", "ilmenite", "lithium_ore", "manganese_ore", "nickel_ore", "rare_earth_ore", "silver_ore", "tantalum_ore", "zinc_ore", "molybdenum_ore", "platinum_group_ore", "woodchips", "solid_rubbish"]}, {"id": "loose_out", "offset": [2, 2], "direction": "south", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["coal", "scrap", "broken_glass", "glass", "waste_metal", "clay", "hematite", "dirt", "charcoal", "carbon", "fuel_coal", "solid_biofuel", "coke", "spoil", "slag", "ferromanganese", "silicon", "ferrochrome", "alloy_scrap", "limestone", "lime", "flux", "industrial_salt", "mineral_salts", "fertiliser", "salvaged_plastic", "bog_iron_oxide", "sulfur", "sand", "cement", "concrete", "gypsum", "grains", "rice", "starch_roots", "sugar_beets", "sugarcane", "grasses", "legumes", "oilseed", "animal_feed", "flour", "perished_food", "agricultural_waste", "forestry_waste", "lignin", "fibre_crops", "mixed_ore", "tungsten_ore", "bauxite", "chromium_ore", "cobalt_ore", "copper_ore", "gold_ore", "cassiterite", "galena", "ilmenite", "lithium_ore", "manganese_ore", "nickel_ore", "rare_earth_ore", "silver_ore", "tantalum_ore", "zinc_ore", "molybdenum_ore", "platinum_group_ore", "woodchips", "solid_rubbish"]}], "storage_capacity": 2400},
+  {"id": "pallet_store_g1", "ladder": "pallet_storage", "grade": 1, "tech_level": 2, "industry": "civic", "name": "Palletised Storage G1 \u00b7 Rack house", "footprint": [5, 3], "asset": "res://assets/buildings/storage/pallet_store_g1.glb", "factory": "power", "hit_height": 8.4, "color": "7f8b8d", "module": true, "worker_slots": 0, "allowed_recipes": [], "construction_cost": {"brick": 20, "steel": 10, "wood": 10, "sheet": 5, "moving_parts": 5}, "construction_hours": 48, "research": "basic_furnace", "unlock": {"room": "civic_room", "room_grade": 1, "knowledge": {"civic": 20}, "practice": {"industry": "civic", "prefer_ladder": "pallet_storage"}}, "provisional": ["construction_cost", "research", "unlock", "storage_capacity"], "description": "Three open floors of pallet racks behind brick piers, with a hand-wound goods lift. Holds boxed goods, plates, bars and parts, in any mix. No loose solids, liquids or molten goods.", "kind": "module", "slot_form": "", "motion": "static", "moving_groups": [], "placeable": true, "ports": [{"id": "goods_in", "offset": [0, 1], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["iron", "broken_tools", "bottles", "bottled_water", "hides", "brick", "steel", "broken_weapons", "ranged_weapons", "armour", "leather", "fabric", "biowaste", "medicine", "copper_plates", "sponge_iron", "copper", "tin", "lead", "zinc", "aluminium", "silver", "gold", "nickel", "magnesium", "molybdenum", "tungsten", "cobalt", "titanium", "lithium", "rare_earths", "tantalum", "platinum_group_metals", "vanadium", "alkali", "lithium_salt", "pigment", "toiletries", "cleaning_products", "thermoset_plastic", "thermoplastic", "rubber", "aramid", "filter_media", "catalyst_iron", "catalyst_fischer_tropsch", "catalyst_cu_zn", "catalyst_vanadium", "catalyst_platinum", "catalyst_zeolite", "catalyst_co_mo", "catalyst_alumina", "catalyst_ziegler_natta", "rebar", "concrete_block", "roof_tiles", "insulation", "window_frame", "window_glazing", "window_hardware", "sawn_lumber", "drill", "lighting", "battery", "mining_equipment", "durable_alloy", "conductive_alloy", "magnetic_core", "flexible_alloy", "lightweight_alloy", "high_temperature_alloy", "fastener", "insulator", "frame", "sheet", "vessel", "piping", "wire", "tool", "moving_parts", "printed_circuit_board", "electrical_components", "chips", "computers", "copper_foil", "vegetables", "fruit", "hops", "tea_and_coffee", "meat", "eggs", "cheese", "butter", "honey", "tallow", "preserved_meat", "preserved_vegetables", "preserved_fruit", "preserved_fish", "sugar", "bread", "cooked_rice", "cooked_food", "yeast", "wool", "silk", "thread", "leather_goods", "clothing", "cold_weather_clothing", "luxury_goods", "industrial_protective_equipment", "iodine", "antibacterials", "antibiotics", "painkillers", "anaesthetics", "bandage", "iv_fluid", "vaccines", "medical_equipment", "broken_ranged_weapons", "melee_weapons", "drones", "optics", "communications_equipment", "rations", "field_supplies", "personal_electronics", "silicon_wafer", "diamond", "carbon_fibre", "window", "tyre", "motor", "ceramics", "welding_equipment", "integrated_electronics", "paint", "paper", "cardboard", "books", "packaging", "dry_carbs", "tinned_goods"]}, {"id": "goods_out", "offset": [4, 1], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["iron", "broken_tools", "bottles", "bottled_water", "hides", "brick", "steel", "broken_weapons", "ranged_weapons", "armour", "leather", "fabric", "biowaste", "medicine", "copper_plates", "sponge_iron", "copper", "tin", "lead", "zinc", "aluminium", "silver", "gold", "nickel", "magnesium", "molybdenum", "tungsten", "cobalt", "titanium", "lithium", "rare_earths", "tantalum", "platinum_group_metals", "vanadium", "alkali", "lithium_salt", "pigment", "toiletries", "cleaning_products", "thermoset_plastic", "thermoplastic", "rubber", "aramid", "filter_media", "catalyst_iron", "catalyst_fischer_tropsch", "catalyst_cu_zn", "catalyst_vanadium", "catalyst_platinum", "catalyst_zeolite", "catalyst_co_mo", "catalyst_alumina", "catalyst_ziegler_natta", "rebar", "concrete_block", "roof_tiles", "insulation", "window_frame", "window_glazing", "window_hardware", "sawn_lumber", "drill", "lighting", "battery", "mining_equipment", "durable_alloy", "conductive_alloy", "magnetic_core", "flexible_alloy", "lightweight_alloy", "high_temperature_alloy", "fastener", "insulator", "frame", "sheet", "vessel", "piping", "wire", "tool", "moving_parts", "printed_circuit_board", "electrical_components", "chips", "computers", "copper_foil", "vegetables", "fruit", "hops", "tea_and_coffee", "meat", "eggs", "cheese", "butter", "honey", "tallow", "preserved_meat", "preserved_vegetables", "preserved_fruit", "preserved_fish", "sugar", "bread", "cooked_rice", "cooked_food", "yeast", "wool", "silk", "thread", "leather_goods", "clothing", "cold_weather_clothing", "luxury_goods", "industrial_protective_equipment", "iodine", "antibacterials", "antibiotics", "painkillers", "anaesthetics", "bandage", "iv_fluid", "vaccines", "medical_equipment", "broken_ranged_weapons", "melee_weapons", "drones", "optics", "communications_equipment", "rations", "field_supplies", "personal_electronics", "silicon_wafer", "diamond", "carbon_fibre", "window", "tyre", "motor", "ceramics", "welding_equipment", "integrated_electronics", "paint", "paper", "cardboard", "books", "packaging", "dry_carbs", "tinned_goods"]}], "storage_capacity": 500},
   {"id": "mixed_store_g1", "ladder": "mixed_storage", "grade": 1, "tech_level": 1, "industry": "civic", "name": "Mixed Storage G1 · Canvas yard", "footprint": [5, 3], "asset": "res://assets/buildings/storage/mixed_store_g1.glb", "hit_height": 4.6, "construction_cost": {"wood": 30}, "unlock": {"room": "civic_room", "room_grade": 1, "knowledge": {"civic": 10}, "practice": {"industry": "civic", "prefer_ladder": "mixed_storage"}}, "provisional": ["construction_cost", "unlock", "storage_capacity"], "storage_capacity": 400, "description": "Six bays between board walls under three canvases. Takes any goods, and each bay changes over between pallets, a heap and drums as the stock does. All by hand.", "ports": [], "factory": "power", "color": "7f8b8d", "module": true, "worker_slots": 0, "allowed_recipes": [], "construction_hours": 48, "kind": "module", "slot_form": "", "motion": "static", "moving_groups": [], "placeable": true},
-  {"id": "mixed_store_g2", "ladder": "mixed_storage", "grade": 2, "tech_level": 2, "industry": "civic", "name": "Mixed Storage G2 · Goods hall", "footprint": [5, 3], "asset": "res://assets/buildings/storage/mixed_store_g2.glb", "hit_height": 7.0, "construction_cost": {"steel": 15, "sheet": 10, "wood": 15, "moving_parts": 5, "vessel": 1}, "research": "basic_furnace", "unlock": {"room": "civic_room", "room_grade": 1, "knowledge": {"civic": 20}, "practice": {"industry": "civic", "prefer_ladder": "mixed_storage"}}, "provisional": ["construction_cost", "research", "unlock", "storage_capacity"], "storage_capacity": 800, "description": "A steel hall of six bays, the middle two tall. Takes any goods, and each bay changes over between racks, a pen and tanks as the stock does. Conveyors, troughs and a Water Pipe join at the back.", "ports": [{"id": "goods_in", "offset": [0, 0], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["iron", "broken_tools", "bottles", "bottled_water", "hides", "brick", "steel", "broken_weapons", "ranged_weapons", "armour", "leather", "fabric", "biowaste", "medicine", "copper_plates", "sponge_iron", "copper", "tin", "lead", "zinc", "aluminium", "silver", "gold", "nickel", "magnesium", "molybdenum", "tungsten", "cobalt", "titanium", "lithium", "rare_earths", "tantalum", "platinum_group_metals", "vanadium", "alkali", "lithium_salt", "pigment", "toiletries", "cleaning_products", "thermoset_plastic", "thermoplastic", "rubber", "aramid", "filter_media", "catalyst_iron", "catalyst_fischer_tropsch", "catalyst_cu_zn", "catalyst_vanadium", "catalyst_platinum", "catalyst_zeolite", "catalyst_co_mo", "catalyst_alumina", "catalyst_ziegler_natta", "rebar", "concrete_block", "roof_tiles", "insulation", "window_frame", "window_glazing", "window_hardware", "sawn_lumber", "drill", "lighting", "battery", "mining_equipment", "durable_alloy", "conductive_alloy", "magnetic_core", "flexible_alloy", "lightweight_alloy", "high_temperature_alloy", "fastener", "insulator", "frame", "sheet", "vessel", "piping", "wire", "tool", "moving_parts", "printed_circuit_board", "electrical_components", "chips", "computers", "copper_foil", "vegetables", "fruit", "hops", "tea_and_coffee", "meat", "eggs", "cheese", "butter", "honey", "tallow", "preserved_meat", "preserved_vegetables", "preserved_fruit", "preserved_fish", "sugar", "bread", "cooked_rice", "cooked_food", "yeast", "wool", "silk", "thread", "leather_goods", "clothing", "cold_weather_clothing", "luxury_goods", "industrial_protective_equipment", "iodine", "antibacterials", "antibiotics", "painkillers", "anaesthetics", "bandage", "iv_fluid", "vaccines", "medical_equipment", "broken_ranged_weapons", "melee_weapons", "drones", "optics", "communications_equipment", "rations", "field_supplies", "personal_electronics", "silicon_wafer", "diamond", "carbon_fibre", "window", "tyre", "ceramics", "welding_equipment", "integrated_electronics", "paint", "paper", "cardboard", "books", "packaging", "dry_carbs", "tinned_goods"]}, {"id": "goods_out", "offset": [4, 0], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["iron", "broken_tools", "bottles", "bottled_water", "hides", "brick", "steel", "broken_weapons", "ranged_weapons", "armour", "leather", "fabric", "biowaste", "medicine", "copper_plates", "sponge_iron", "copper", "tin", "lead", "zinc", "aluminium", "silver", "gold", "nickel", "magnesium", "molybdenum", "tungsten", "cobalt", "titanium", "lithium", "rare_earths", "tantalum", "platinum_group_metals", "vanadium", "alkali", "lithium_salt", "pigment", "toiletries", "cleaning_products", "thermoset_plastic", "thermoplastic", "rubber", "aramid", "filter_media", "catalyst_iron", "catalyst_fischer_tropsch", "catalyst_cu_zn", "catalyst_vanadium", "catalyst_platinum", "catalyst_zeolite", "catalyst_co_mo", "catalyst_alumina", "catalyst_ziegler_natta", "rebar", "concrete_block", "roof_tiles", "insulation", "window_frame", "window_glazing", "window_hardware", "sawn_lumber", "drill", "lighting", "battery", "mining_equipment", "durable_alloy", "conductive_alloy", "magnetic_core", "flexible_alloy", "lightweight_alloy", "high_temperature_alloy", "fastener", "insulator", "frame", "sheet", "vessel", "piping", "wire", "tool", "moving_parts", "printed_circuit_board", "electrical_components", "chips", "computers", "copper_foil", "vegetables", "fruit", "hops", "tea_and_coffee", "meat", "eggs", "cheese", "butter", "honey", "tallow", "preserved_meat", "preserved_vegetables", "preserved_fruit", "preserved_fish", "sugar", "bread", "cooked_rice", "cooked_food", "yeast", "wool", "silk", "thread", "leather_goods", "clothing", "cold_weather_clothing", "luxury_goods", "industrial_protective_equipment", "iodine", "antibacterials", "antibiotics", "painkillers", "anaesthetics", "bandage", "iv_fluid", "vaccines", "medical_equipment", "broken_ranged_weapons", "melee_weapons", "drones", "optics", "communications_equipment", "rations", "field_supplies", "personal_electronics", "silicon_wafer", "diamond", "carbon_fibre", "window", "tyre", "ceramics", "welding_equipment", "integrated_electronics", "paint", "paper", "cardboard", "books", "packaging", "dry_carbs", "tinned_goods"]}, {"id": "loose_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "bulk", "height": 0.8, "carries": ["coal", "scrap", "broken_glass", "glass", "waste_metal", "clay", "hematite", "dirt", "charcoal", "carbon", "fuel_coal", "solid_biofuel", "coke", "spoil", "slag", "ferromanganese", "silicon", "ferrochrome", "alloy_scrap", "limestone", "lime", "flux", "industrial_salt", "mineral_salts", "fertiliser", "salvaged_plastic", "bog_iron_oxide", "sulfur", "sand", "cement", "gypsum", "grains", "rice", "starch_roots", "sugar_beets", "sugarcane", "grasses", "legumes", "oilseed", "animal_feed", "flour", "perished_food", "agricultural_waste", "forestry_waste", "lignin", "fibre_crops", "mixed_ore", "tungsten_ore", "bauxite", "chromium_ore", "cobalt_ore", "copper_ore", "gold_ore", "cassiterite", "galena", "ilmenite", "lithium_ore", "manganese_ore", "nickel_ore", "rare_earth_ore", "silver_ore", "tantalum_ore", "zinc_ore", "molybdenum_ore", "platinum_group_ore", "woodchips", "solid_rubbish"]}, {"id": "loose_out", "offset": [3, 0], "direction": "north", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["coal", "scrap", "broken_glass", "glass", "waste_metal", "clay", "hematite", "dirt", "charcoal", "carbon", "fuel_coal", "solid_biofuel", "coke", "spoil", "slag", "ferromanganese", "silicon", "ferrochrome", "alloy_scrap", "limestone", "lime", "flux", "industrial_salt", "mineral_salts", "fertiliser", "salvaged_plastic", "bog_iron_oxide", "sulfur", "sand", "cement", "gypsum", "grains", "rice", "starch_roots", "sugar_beets", "sugarcane", "grasses", "legumes", "oilseed", "animal_feed", "flour", "perished_food", "agricultural_waste", "forestry_waste", "lignin", "fibre_crops", "mixed_ore", "tungsten_ore", "bauxite", "chromium_ore", "cobalt_ore", "copper_ore", "gold_ore", "cassiterite", "galena", "ilmenite", "lithium_ore", "manganese_ore", "nickel_ore", "rare_earth_ore", "silver_ore", "tantalum_ore", "zinc_ore", "molybdenum_ore", "platinum_group_ore", "woodchips", "solid_rubbish"]}, {"id": "liquid_in", "offset": [2, 0], "direction": "north", "kind": "in", "transport_class": "liquid", "height": 0.65, "low_height": 0.35, "carries": ["water"]}], "factory": "power", "color": "7f8b8d", "module": true, "worker_slots": 0, "allowed_recipes": [], "construction_hours": 48, "kind": "module", "slot_form": "", "motion": "static", "moving_groups": [], "placeable": true},
+  {"id": "mixed_store_g2", "ladder": "mixed_storage", "grade": 2, "tech_level": 2, "industry": "civic", "name": "Mixed Storage G2 · Goods hall", "footprint": [5, 3], "asset": "res://assets/buildings/storage/mixed_store_g2.glb", "hit_height": 7.0, "construction_cost": {"steel": 15, "sheet": 10, "wood": 15, "moving_parts": 5, "vessel": 1}, "research": "basic_furnace", "unlock": {"room": "civic_room", "room_grade": 1, "knowledge": {"civic": 20}, "practice": {"industry": "civic", "prefer_ladder": "mixed_storage"}}, "provisional": ["construction_cost", "research", "unlock", "storage_capacity"], "storage_capacity": 800, "description": "A steel hall of six bays, the middle two tall. Takes any goods, and each bay changes over between racks, a pen and tanks as the stock does. Conveyors, troughs and a Water Pipe join at the back.", "ports": [{"id": "goods_in", "offset": [0, 0], "direction": "west", "kind": "in", "transport_class": "palletized", "height": 0.8, "carries": ["iron", "broken_tools", "bottles", "bottled_water", "hides", "brick", "steel", "broken_weapons", "ranged_weapons", "armour", "leather", "fabric", "biowaste", "medicine", "copper_plates", "sponge_iron", "copper", "tin", "lead", "zinc", "aluminium", "silver", "gold", "nickel", "magnesium", "molybdenum", "tungsten", "cobalt", "titanium", "lithium", "rare_earths", "tantalum", "platinum_group_metals", "vanadium", "alkali", "lithium_salt", "pigment", "toiletries", "cleaning_products", "thermoset_plastic", "thermoplastic", "rubber", "aramid", "filter_media", "catalyst_iron", "catalyst_fischer_tropsch", "catalyst_cu_zn", "catalyst_vanadium", "catalyst_platinum", "catalyst_zeolite", "catalyst_co_mo", "catalyst_alumina", "catalyst_ziegler_natta", "rebar", "concrete_block", "roof_tiles", "insulation", "window_frame", "window_glazing", "window_hardware", "sawn_lumber", "drill", "lighting", "battery", "mining_equipment", "durable_alloy", "conductive_alloy", "magnetic_core", "flexible_alloy", "lightweight_alloy", "high_temperature_alloy", "fastener", "insulator", "frame", "sheet", "vessel", "piping", "wire", "tool", "moving_parts", "printed_circuit_board", "electrical_components", "chips", "computers", "copper_foil", "vegetables", "fruit", "hops", "tea_and_coffee", "meat", "eggs", "cheese", "butter", "honey", "tallow", "preserved_meat", "preserved_vegetables", "preserved_fruit", "preserved_fish", "sugar", "bread", "cooked_rice", "cooked_food", "yeast", "wool", "silk", "thread", "leather_goods", "clothing", "cold_weather_clothing", "luxury_goods", "industrial_protective_equipment", "iodine", "antibacterials", "antibiotics", "painkillers", "anaesthetics", "bandage", "iv_fluid", "vaccines", "medical_equipment", "broken_ranged_weapons", "melee_weapons", "drones", "optics", "communications_equipment", "rations", "field_supplies", "personal_electronics", "silicon_wafer", "diamond", "carbon_fibre", "window", "tyre", "motor", "ceramics", "welding_equipment", "integrated_electronics", "paint", "paper", "cardboard", "books", "packaging", "dry_carbs", "tinned_goods"]}, {"id": "goods_out", "offset": [4, 0], "direction": "east", "kind": "out", "transport_class": "palletized", "height": 0.8, "carries": ["iron", "broken_tools", "bottles", "bottled_water", "hides", "brick", "steel", "broken_weapons", "ranged_weapons", "armour", "leather", "fabric", "biowaste", "medicine", "copper_plates", "sponge_iron", "copper", "tin", "lead", "zinc", "aluminium", "silver", "gold", "nickel", "magnesium", "molybdenum", "tungsten", "cobalt", "titanium", "lithium", "rare_earths", "tantalum", "platinum_group_metals", "vanadium", "alkali", "lithium_salt", "pigment", "toiletries", "cleaning_products", "thermoset_plastic", "thermoplastic", "rubber", "aramid", "filter_media", "catalyst_iron", "catalyst_fischer_tropsch", "catalyst_cu_zn", "catalyst_vanadium", "catalyst_platinum", "catalyst_zeolite", "catalyst_co_mo", "catalyst_alumina", "catalyst_ziegler_natta", "rebar", "concrete_block", "roof_tiles", "insulation", "window_frame", "window_glazing", "window_hardware", "sawn_lumber", "drill", "lighting", "battery", "mining_equipment", "durable_alloy", "conductive_alloy", "magnetic_core", "flexible_alloy", "lightweight_alloy", "high_temperature_alloy", "fastener", "insulator", "frame", "sheet", "vessel", "piping", "wire", "tool", "moving_parts", "printed_circuit_board", "electrical_components", "chips", "computers", "copper_foil", "vegetables", "fruit", "hops", "tea_and_coffee", "meat", "eggs", "cheese", "butter", "honey", "tallow", "preserved_meat", "preserved_vegetables", "preserved_fruit", "preserved_fish", "sugar", "bread", "cooked_rice", "cooked_food", "yeast", "wool", "silk", "thread", "leather_goods", "clothing", "cold_weather_clothing", "luxury_goods", "industrial_protective_equipment", "iodine", "antibacterials", "antibiotics", "painkillers", "anaesthetics", "bandage", "iv_fluid", "vaccines", "medical_equipment", "broken_ranged_weapons", "melee_weapons", "drones", "optics", "communications_equipment", "rations", "field_supplies", "personal_electronics", "silicon_wafer", "diamond", "carbon_fibre", "window", "tyre", "motor", "ceramics", "welding_equipment", "integrated_electronics", "paint", "paper", "cardboard", "books", "packaging", "dry_carbs", "tinned_goods"]}, {"id": "loose_in", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "bulk", "height": 0.8, "carries": ["coal", "scrap", "broken_glass", "glass", "waste_metal", "clay", "hematite", "dirt", "charcoal", "carbon", "fuel_coal", "solid_biofuel", "coke", "spoil", "slag", "ferromanganese", "silicon", "ferrochrome", "alloy_scrap", "limestone", "lime", "flux", "industrial_salt", "mineral_salts", "fertiliser", "salvaged_plastic", "bog_iron_oxide", "sulfur", "sand", "cement", "concrete", "gypsum", "grains", "rice", "starch_roots", "sugar_beets", "sugarcane", "grasses", "legumes", "oilseed", "animal_feed", "flour", "perished_food", "agricultural_waste", "forestry_waste", "lignin", "fibre_crops", "mixed_ore", "tungsten_ore", "bauxite", "chromium_ore", "cobalt_ore", "copper_ore", "gold_ore", "cassiterite", "galena", "ilmenite", "lithium_ore", "manganese_ore", "nickel_ore", "rare_earth_ore", "silver_ore", "tantalum_ore", "zinc_ore", "molybdenum_ore", "platinum_group_ore", "woodchips", "solid_rubbish"]}, {"id": "loose_out", "offset": [3, 0], "direction": "north", "kind": "out", "transport_class": "bulk", "height": 0.8, "carries": ["coal", "scrap", "broken_glass", "glass", "waste_metal", "clay", "hematite", "dirt", "charcoal", "carbon", "fuel_coal", "solid_biofuel", "coke", "spoil", "slag", "ferromanganese", "silicon", "ferrochrome", "alloy_scrap", "limestone", "lime", "flux", "industrial_salt", "mineral_salts", "fertiliser", "salvaged_plastic", "bog_iron_oxide", "sulfur", "sand", "cement", "concrete", "gypsum", "grains", "rice", "starch_roots", "sugar_beets", "sugarcane", "grasses", "legumes", "oilseed", "animal_feed", "flour", "perished_food", "agricultural_waste", "forestry_waste", "lignin", "fibre_crops", "mixed_ore", "tungsten_ore", "bauxite", "chromium_ore", "cobalt_ore", "copper_ore", "gold_ore", "cassiterite", "galena", "ilmenite", "lithium_ore", "manganese_ore", "nickel_ore", "rare_earth_ore", "silver_ore", "tantalum_ore", "zinc_ore", "molybdenum_ore", "platinum_group_ore", "woodchips", "solid_rubbish"]}, {"id": "liquid_in", "offset": [2, 0], "direction": "north", "kind": "in", "transport_class": "liquid", "height": 0.65, "low_height": 0.35, "carries": ["water"]}], "factory": "power", "color": "7f8b8d", "module": true, "worker_slots": 0, "allowed_recipes": [], "construction_hours": 48, "kind": "module", "slot_form": "", "motion": "static", "moving_groups": [], "placeable": true},
   {
     "id": "gas_storage_g1",
     "ladder": "gas_storage",
@@ -11636,13 +12001,13 @@
     "industry": "chemistry",
     "name": "Compressor G1",
     "footprint": [
-      4,
-      3
+      6,
+      9
     ],
-    "asset": "res://assets/buildings/reviewed/compressor_g1.glb",
-    "factory": "workshop",
+    "asset": "res://assets/buildings/steelworks/salvage/compressor_beam.glb",
+    "factory": "power",
     "prototype": true,
-    "hit_height": 5.1,
+    "hit_height": 9.7,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
@@ -11670,13 +12035,13 @@
       "research",
       "unlock"
     ],
-    "description": "Compressor G1.",
+    "description": "A salvaged beam compressor on a 12 by 18 m plot: a line shaft rocks a girder, whose ends squeeze two leather bellows in turn. A tank smooths the air before it leaves on the east side. Placeable prototype: it does not press gas yet.",
     "ports": [
       {
         "id": "mechanical_in",
         "offset": [
           0,
-          1
+          5
         ],
         "direction": "west",
         "kind": "in",
@@ -11686,8 +12051,8 @@
       {
         "id": "air_out",
         "offset": [
-          3,
-          1
+          5,
+          7
         ],
         "direction": "east",
         "kind": "out",
@@ -17669,7 +18034,7 @@
         ],
         "direction": "west",
         "kind": "in",
-        "transport_class": "hot_cast_steel",
+        "transport_class": "palletized",
         "height": 0.8
       },
       {
@@ -17909,401 +18274,6 @@
       "EntryReel",
       "ExitReel",
       "Downcoiler"
-    ],
-    "placeable": true
-  },
-  {
-    "id": "machine_tool_g1",
-    "ladder": "machine_tool",
-    "grade": 1,
-    "tech_level": 2,
-    "industry": "manufacturing",
-    "name": "Machine Tool G1 · Lathe and drill",
-    "footprint": [
-      5,
-      3
-    ],
-    "asset": "res://assets/buildings/reviewed/machine_tool_g1.glb",
-    "factory": "workshop",
-    "prototype": true,
-    "hit_height": 4.1,
-    "color": "7f8b8d",
-    "module": true,
-    "worker_slots": 0,
-    "allowed_recipes": [],
-    "construction_cost": {
-      "piping": 10,
-      "moving_parts": 10
-    },
-    "construction_hours": 48,
-    "research": "steelmaking",
-    "unlock": {
-      "room": "manufacturing_room",
-      "room_grade": 1,
-      "knowledge": {
-        "manufacturing": 20
-      },
-      "practice": {
-        "industry": "manufacturing",
-        "prefer_ladder": "machine_tool"
-      }
-    },
-    "provisional": [
-      "construction_cost",
-      "research",
-      "unlock"
-    ],
-    "description": "Machine Tool G1 · Lathe and drill.",
-    "ports": [
-      {
-        "id": "stock_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "steel",
-          "iron",
-          "iron_parts",
-          "steel_parts",
-          "frame"
-        ]
-      },
-      {
-        "id": "mechanical_in",
-        "offset": [
-          2,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "coolant_in",
-        "offset": [
-          1,
-          2
-        ],
-        "direction": "south",
-        "kind": "in",
-        "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "water",
-          "lubricant",
-          "solvent"
-        ]
-      },
-      {
-        "id": "product_out",
-        "offset": [
-          4,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "moving_parts",
-          "tool",
-          "fastener",
-          "steel_parts",
-          "iron_parts"
-        ]
-      },
-      {
-        "id": "swarf_out",
-        "offset": [
-          3,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "waste_metal",
-          "scrap"
-        ]
-      }
-    ],
-    "kind": "module",
-    "motion": "articulated",
-    "moving_groups": [
-      "LineShaft",
-      "LatheSpindle",
-      "LatheSaddle",
-      "DrillSpindle"
-    ],
-    "placeable": true
-  },
-  {
-    "id": "machine_tool_g2",
-    "ladder": "machine_tool",
-    "grade": 2,
-    "tech_level": 3,
-    "industry": "manufacturing",
-    "name": "Machine Tool G2 · Milling machine",
-    "footprint": [
-      5,
-      3
-    ],
-    "asset": "res://assets/buildings/reviewed/machine_tool_g2.glb",
-    "factory": "workshop",
-    "prototype": true,
-    "hit_height": 4.6,
-    "color": "7f8b8d",
-    "module": true,
-    "worker_slots": 0,
-    "allowed_recipes": [],
-    "construction_cost": {
-      "piping": 10,
-      "moving_parts": 5,
-      "iron": 5
-    },
-    "construction_hours": 48,
-    "research": "steelmaking",
-    "unlock": {
-      "room": "manufacturing_room",
-      "room_grade": 2,
-      "knowledge": {
-        "manufacturing": 60
-      },
-      "practice": {
-        "industry": "manufacturing",
-        "prefer_ladder": "machine_tool"
-      }
-    },
-    "provisional": [
-      "construction_cost",
-      "research",
-      "unlock"
-    ],
-    "description": "Machine Tool G2 · Milling machine.",
-    "ports": [
-      {
-        "id": "stock_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "steel",
-          "iron",
-          "iron_parts",
-          "steel_parts",
-          "frame"
-        ]
-      },
-      {
-        "id": "mechanical_in",
-        "offset": [
-          2,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "coolant_in",
-        "offset": [
-          1,
-          2
-        ],
-        "direction": "south",
-        "kind": "in",
-        "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "water",
-          "lubricant",
-          "solvent"
-        ]
-      },
-      {
-        "id": "product_out",
-        "offset": [
-          4,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "moving_parts",
-          "tool",
-          "fastener",
-          "steel_parts",
-          "iron_parts"
-        ]
-      },
-      {
-        "id": "swarf_out",
-        "offset": [
-          3,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "waste_metal",
-          "scrap"
-        ]
-      }
-    ],
-    "kind": "module",
-    "motion": "articulated",
-    "moving_groups": [
-      "LineShaft",
-      "MillArbor",
-      "MillTable",
-      "ShaperRam",
-      "JibArm"
-    ],
-    "placeable": true
-  },
-  {
-    "id": "machine_tool_g4",
-    "ladder": "machine_tool",
-    "grade": 4,
-    "tech_level": 5,
-    "industry": "manufacturing",
-    "name": "Machine Tool G4 · CNC and EDM cell",
-    "footprint": [
-      5,
-      3
-    ],
-    "asset": "res://assets/buildings/reviewed/machine_tool_g4.glb",
-    "factory": "workshop",
-    "prototype": true,
-    "hit_height": 6.1,
-    "color": "7f8b8d",
-    "module": true,
-    "worker_slots": 0,
-    "allowed_recipes": [],
-    "construction_cost": {
-      "piping": 10,
-      "moving_parts": 5,
-      "steel": 5
-    },
-    "construction_hours": 48,
-    "research": "steelmaking",
-    "unlock": {
-      "room": "manufacturing_room",
-      "room_grade": 4,
-      "knowledge": {
-        "manufacturing": 200
-      },
-      "practice": {
-        "industry": "manufacturing",
-        "prefer_ladder": "machine_tool"
-      }
-    },
-    "provisional": [
-      "construction_cost",
-      "research",
-      "unlock"
-    ],
-    "description": "Machine Tool G4 · CNC and EDM cell.",
-    "ports": [
-      {
-        "id": "stock_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "steel",
-          "iron",
-          "iron_parts",
-          "steel_parts",
-          "frame"
-        ]
-      },
-      {
-        "id": "coolant_in",
-        "offset": [
-          1,
-          2
-        ],
-        "direction": "south",
-        "kind": "in",
-        "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "water",
-          "lubricant",
-          "solvent"
-        ]
-      },
-      {
-        "id": "product_out",
-        "offset": [
-          4,
-          1
-        ],
-        "direction": "east",
-        "kind": "out",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "moving_parts",
-          "tool",
-          "fastener",
-          "steel_parts",
-          "iron_parts"
-        ]
-      },
-      {
-        "id": "swarf_out",
-        "offset": [
-          3,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "waste_metal",
-          "scrap"
-        ]
-      }
-    ],
-    "kind": "module",
-    "motion": "articulated",
-    "moving_groups": [
-      "Trunnion",
-      "ToolChanger",
-      "RobotArm",
-      "WireHead",
-      "ChipConveyor"
     ],
     "placeable": true
   },
@@ -19047,7 +19017,7 @@
       "research",
       "unlock"
     ],
-    "description": "Carries goods from an outlet to a store, or to a module that uses them, up to 60 an hour. Loose goods such as Carbon run in it as a trough. Belts from a Manufacturing Core that end in the open set the goods down past the last section.",
+    "description": "Carries goods from an outlet to a store, or to a module that uses them, up to 150 an hour. Loose goods such as Carbon run in it as a trough. Belts from a Manufacturing Core that end in the open set the goods down past the last section.",
     "ports": [{"id": "in1", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "palletized", "height": 0.8}, {"id": "out1", "offset": [0, 1], "direction": "south", "kind": "out", "transport_class": "palletized", "height": 0.8}],
     "kind": "module",
     "placeable": true,
@@ -19204,7 +19174,7 @@
       "research",
       "unlock"
     ],
-    "description": "Carries goods from an outlet to a store, or to a module that uses them, up to 120 an hour. Loose goods such as Carbon run in it as a trough. Belts from a Manufacturing Core that end in the open set the goods down past the last section.",
+    "description": "Carries goods from an outlet to a store, or to a module that uses them, up to 360 an hour. Loose goods such as Carbon run in it as a trough. Belts from a Manufacturing Core that end in the open set the goods down past the last section.",
     "ports": [{"id": "in1", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "palletized", "height": 0.8}, {"id": "out1", "offset": [0, 1], "direction": "south", "kind": "out", "transport_class": "palletized", "height": 0.8}],
     "kind": "module",
     "placeable": true,
@@ -19361,7 +19331,7 @@
       "research",
       "unlock"
     ],
-    "description": "Carries goods from an outlet to a store, or to a module that uses them, up to 240 an hour. Loose goods such as Carbon run in it as a trough. Belts from a Manufacturing Core that end in the open set the goods down past the last section.",
+    "description": "Carries goods from an outlet to a store, or to a module that uses them, up to 750 an hour. Loose goods such as Carbon run in it as a trough. Belts from a Manufacturing Core that end in the open set the goods down past the last section.",
     "ports": [{"id": "in1", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "palletized", "height": 0.8}, {"id": "out1", "offset": [0, 1], "direction": "south", "kind": "out", "transport_class": "palletized", "height": 0.8}],
     "kind": "module",
     "placeable": true,
@@ -30369,8 +30339,8 @@
   {"id":"textiles_g3","name":"Textile and Garment Works G3","grade":3,"tech_level":5,"footprint":[8,6],"color":"979e99","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/textiles/textiles_g3.glb","capabilities":{},"construction_hours":144,"construction_cost":{"steel":36,"window_glazing":12,"moving_parts":8,"motor":4,"wire":12,"integrated_electronics":4},"hit_height":9,"description":"TL5 · 16 × 12 m. A Jacquard loom, automated cutter and finishing room add technical fabrics and luxury goods."},
   {"id":"leather_g1","name":"Tannery and Leatherworks G1","grade":1,"tech_level":2,"footprint":[6,5],"color":"9d744a","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/leather/leather_g1.glb","capabilities":{},"construction_hours":48,"construction_cost":{"brick":18,"sawn_lumber":20,"iron":4,"piping":3,"window_glazing":2},"hit_height":7,"description":"TL2 · 12 × 10 m. Salt-cure hides in oak vats and stitch basic leather goods."},
   {"id":"leather_g2","name":"Tannery and Leatherworks G2","grade":2,"tech_level":4,"footprint":[6,5],"color":"a26246","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/leather/leather_g2.glb","capabilities":{},"construction_hours":96,"construction_cost":{"brick":32,"steel":12,"window_glazing":9,"moving_parts":5,"piping":6,"motor":2,"wire":6},"hit_height":6,"description":"TL4 · 12 × 10 m. The powered drum adds dyed leather. The sewing room produces fitted and stitched goods."},
-  {"id":"paper_g1","name":"Timber, Pulp and Packaging Works G1","grade":1,"tech_level":2,"footprint":[9,7],"color":"967454","worker_slots":3,"allowed_recipes":[],"asset":"res://assets/buildings/paper/paper_g1.glb","capabilities":{},"construction_hours":72,"construction_cost":{"wood":36,"brick":22,"iron":8,"piping":3,"window_glazing":5},"hit_height":10,"description":"TL2 · 18 × 14 m. Saw logs, chip timber and offcuts, bind books and fold cartons."},
-  {"id":"paper_g2","name":"Timber, Pulp and Packaging Works G2","grade":2,"tech_level":4,"footprint":[9,7],"color":"839799","worker_slots":3,"allowed_recipes":[],"asset":"res://assets/buildings/paper/paper_g2.glb","capabilities":{},"construction_hours":144,"construction_cost":{"sawn_lumber":18,"brick":26,"steel":21,"window_glazing":12,"moving_parts":8,"piping":12,"motor":3,"wire":8},"hit_height":10,"description":"TL4 · 18 × 14 m. Also pulp new or recovered stock, corrugate board, print books and die-cut cartons."},
+  {"id":"paper_g1","name":"Pulp and Packaging Works G1","grade":1,"tech_level":2,"footprint":[9,7],"color":"967454","worker_slots":3,"allowed_recipes":[],"asset":"res://assets/buildings/paper/paper_g1.glb","capabilities":{},"construction_hours":72,"construction_cost":{"wood":36,"brick":22,"iron":8,"piping":3,"window_glazing":5},"hit_height":10,"description":"TL2 · 18 × 14 m. Bind books and fold cartons. Logs are sawn and chipped in a Cutter."},
+  {"id":"paper_g2","name":"Pulp and Packaging Works G2","grade":2,"tech_level":4,"footprint":[9,7],"color":"839799","worker_slots":3,"allowed_recipes":[],"asset":"res://assets/buildings/paper/paper_g2.glb","capabilities":{},"construction_hours":144,"construction_cost":{"sawn_lumber":18,"brick":26,"steel":21,"window_glazing":12,"moving_parts":8,"piping":12,"motor":3,"wire":8},"hit_height":10,"description":"TL4 · 18 × 14 m. Also pulp new or recovered stock, corrugate board, print books and die-cut cartons."},
   {"id":"valve_g1","name":"Liquid Valve G1","grade":1,"tech_level":2,"footprint":[5,4],"color":"876B57","worker_slots":1,"allowed_recipes":[],"asset":"res://assets/buildings/valve/valve_g1.glb","capabilities":{},"construction_hours":24,"construction_cost":{"concrete_block":8,"piping":3,"moving_parts":2},"hit_height":3,"description":"TL2 · 10 × 8 m. Handwheel outfall. One unit per hour. Place the final row over water."},
   {"id":"valve_g2","name":"Liquid Valve G2","grade":2,"tech_level":5,"footprint":[5,10],"color":"809397","worker_slots":1,"allowed_recipes":[],"asset":"res://assets/buildings/valve/valve_g2.glb","capabilities":{},"construction_hours":90,"construction_cost":{"concrete_block":30,"piping":12,"moving_parts":8,"motor":2,"steel":10,"wire":6},"hit_height":6,"description":"TL5 · 10 × 20 m. Shore pumping station. Four units per hour. Face the 12 m pier over open water."},
   {"id":"waste_g1","name":"Waste Treatment Plant G1","grade":1,"tech_level":3,"footprint":[8,5],"color":"647a55","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/waste/waste_g1.glb","capabilities":{},"construction_hours":72,"construction_cost":{"concrete_block":5,"sheet":2,"moving_parts":1,"motor":1},"hit_height":7.301,"ports":[],"description":"TL3 · 15 × 10 m. Sort mixed rubbish and discarded devices or compost organic waste."},
@@ -30389,8 +30359,10 @@
   {"id":"chemical_plant_g2","name":"Chemical Plant G2","grade":2,"tech_level":6,"footprint":[20,60],"footprint_m":[40,120],"color":"276e74","worker_slots":4,"allowed_recipes":[],"asset":"res://assets/buildings/chemical_plant/chemical_plant_g2.glb","capabilities":{},"construction_hours":216,"construction_cost":{"concrete_block":72,"steel":48,"vessel":36,"piping":84,"motor":27,"moving_parts":12,"window_glazing":18},"hit_height":23.6418,"description":"TL6 · 2× processing speed. Batch reactors, scrubbers and presses for acids, alkalis, specialty chemicals, catalysts, lithium salts, solvent treatment, cleaners and paint. Staff enter through the rear doors."},
   {"id":"polymer_works_g1","name":"Polymer Works G1","grade":1,"tech_level":4,"footprint":[20,60],"footprint_m":[40,120],"color":"427468","worker_slots":4,"allowed_recipes":[],"asset":"res://assets/buildings/polymer_works/polymer_works_g1.glb","capabilities":{},"construction_hours":120,"construction_cost":{"concrete_block":48,"steel":24,"vessel":16,"piping":40,"motor":8,"moving_parts":6},"hit_height":51.649,"ports":[{"id":"belt_out","offset":[9,0],"direction":"north","kind":"out","transport_class":"bulk","height":0.8},{"id":"pipe_out","offset":[12,0],"direction":"north","kind":"out","transport_class":"liquid","height":0.65}],"description":"Integrated polymer lines for thermoplastics and thermosets. Collect finished goods at the rear loading bays. Keep the approach clear for vehicles."},
   {"id":"polymer_works_g2","name":"Polymer Works G2","grade":2,"tech_level":6,"footprint":[20,60],"footprint_m":[40,120],"color":"427468","worker_slots":4,"allowed_recipes":[],"asset":"res://assets/buildings/polymer_works/polymer_works_g2.glb","capabilities":{},"construction_hours":180,"construction_cost":{"concrete_block":72,"steel":36,"vessel":24,"piping":60,"motor":12,"moving_parts":9},"hit_height":58.649,"ports":[{"id":"belt_out","offset":[9,0],"direction":"north","kind":"out","transport_class":"bulk","height":0.8},{"id":"pipe_out","offset":[12,0],"direction":"north","kind":"out","transport_class":"liquid","height":0.65}],"description":"TL6 · 2× processing speed. Integrated polymer lines for thermoplastics and thermosets. Collect finished goods at the rear loading bays. Keep the approach clear for vehicles."},
-  {"id":"mixer_g1","name":"Mixer G1","grade":1,"tech_level":3,"footprint":[8,8],"color":"797c51","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/mixer/mixer_g1.glb","capabilities":{},"construction_hours":48,"construction_cost":{"concrete_block":3,"vessel":1,"piping":2,"motor":1,"moving_parts":1},"hit_height":4.948,"ports":[{"id":"feed_in","offset":[0,3],"direction":"west","kind":"in","transport_class":"liquid","height":0.65},{"id":"mix_out","offset":[7,3],"direction":"east","kind":"out","transport_class":"liquid","height":0.65}],"description":"Blend paint, cleaners and lubricants, feed a Granulator for fertiliser or mix resin and chemical feeds for connected lines.","footprint_m":[15,15]},
-  {"id":"mixer_g2","name":"Mixer G2","grade":2,"tech_level":5,"footprint":[13,10],"color":"797c51","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/mixer/mixer_g2.glb","capabilities":{},"construction_hours":72,"construction_cost":{"concrete_block":5,"vessel":2,"piping":3,"motor":2,"moving_parts":2},"hit_height":5.105,"ports":[{"id":"feed_in","offset":[0,4],"direction":"west","kind":"in","transport_class":"liquid","height":0.65},{"id":"mix_out","offset":[12,4],"direction":"east","kind":"out","transport_class":"liquid","height":0.65}],"description":"2× processing speed. Linked machines run at the slower grade. Blend paint, cleaners and lubricants, feed a Granulator for fertiliser or mix resin and chemical feeds for connected lines.","footprint_m":[25,20]},
+  {"id":"basic_oven","name":"Basic Oven","footprint":[2,2],"color":"765247","worker_slots":1,"allowed_recipes":[],"capabilities":{"heat":1},"construction_cost":{"brick":10},"construction_hours":24,"provisional":["construction_cost"],"description":"Burns 2 wood an hour, or charcoal or coal, into Low heat for whatever touches it: a kiln, a kitchen, a press. Heat goes no further without steam."},
+  {"id":"mixer_g1","name":"Mixer G1 · Wheel pan","grade":1,"tech_level":1,"industry":"chemistry","footprint":[8,10],"color":"797c51","module":true,"kind":"module","factory":"power","asset":"res://assets/buildings/mixer/mixer_wheel_pan.glb","hit_height":5.7,"worker_slots":2,"allowed_recipes":[],"capabilities":{},"construction_cost":{"brick":40,"wood":30,"iron":6,"tyre":2},"construction_hours":36,"provisional":["construction_cost"],"description":"Two people push two tractor wheels round a brick pan to knead 12 concrete an hour. It takes no acid, fuel or other liquid goods.","ports":[{"id":"loose_in","offset":[0,8],"direction":"west","kind":"in","transport_class":"bulk","height":0.8},{"id":"water_in","offset":[6,0],"direction":"north","kind":"in","transport_class":"liquid","height":0.65},{"id":"batch_out","offset":[7,9],"direction":"east","kind":"out","transport_class":"bulk","height":0.8}],"unlock":{"room":"chemistry_room","room_grade":1,"knowledge":{"chemistry":10},"practice":{"industry":"chemistry"}}},
+  {"id":"mixer_g2","name":"Mixer G2 · Tipping pot","grade":2,"tech_level":3,"industry":"chemistry","footprint":[8,10],"color":"797c51","module":true,"kind":"module","factory":"power","asset":"res://assets/buildings/mixer/mixer_tipping_pot.glb","hit_height":16.9,"worker_slots":2,"allowed_recipes":[],"capabilities":{},"construction_cost":{"steel":30,"concrete_block":20,"frame":4,"vessel":3,"piping":8,"rubber":6,"motor":2},"construction_hours":72,"provisional":["construction_cost"],"description":"Four arms stir an open pot of 10 m: 24 concrete an hour, or paint, cleaners, lubricants and feeds for connected lines. Concrete runs from its mouth to a belt, and thin mixes drain from below.","ports":[{"id":"loose_in","offset":[0,2],"direction":"west","kind":"in","transport_class":"bulk","height":0.8},{"id":"feed_in","offset":[6,0],"direction":"north","kind":"in","transport_class":"liquid","height":0.65},{"id":"additive_in","offset":[7,0],"direction":"north","kind":"in","transport_class":"liquid","height":0.65},{"id":"mix_out","offset":[7,9],"direction":"east","kind":"out","transport_class":"liquid","height":0.65},{"id":"batch_out","offset":[7,6],"direction":"east","kind":"out","transport_class":"bulk","height":0.8}],"unlock":{"room":"chemistry_room","room_grade":2,"knowledge":{"chemistry":60},"practice":{"industry":"chemistry"}}},
+  {"id":"mixer_g3","name":"Mixer G3 · Vat and tower","grade":3,"tech_level":5,"industry":"chemistry","footprint":[8,10],"color":"797c51","module":true,"kind":"module","factory":"power","asset":"res://assets/buildings/mixer/mixer_tower.glb","hit_height":18.5,"worker_slots":2,"allowed_recipes":[],"capabilities":{},"construction_cost":{"steel":60,"durable_alloy":15,"concrete_block":40,"vessel":6,"piping":12,"motor":4,"integrated_electronics":1},"construction_hours":96,"provisional":["construction_cost"],"description":"2× processing speed. Linked machines run at the slower grade. An open vat stirs paint, cleaners, lubricants and feeds. A sealed drum under two silos mixes 48 concrete an hour.","ports":[{"id":"loose_in","offset":[0,3],"direction":"west","kind":"in","transport_class":"bulk","height":0.8},{"id":"feed_in","offset":[6,0],"direction":"north","kind":"in","transport_class":"liquid","height":0.65},{"id":"additive_in","offset":[7,0],"direction":"north","kind":"in","transport_class":"liquid","height":0.65},{"id":"mix_out","offset":[7,9],"direction":"east","kind":"out","transport_class":"liquid","height":0.65},{"id":"batch_out","offset":[7,2],"direction":"east","kind":"out","transport_class":"bulk","height":0.8}],"unlock":{"room":"chemistry_room","room_grade":4,"knowledge":{"chemistry":200},"practice":{"industry":"chemistry"}}},
   {"id":"heat_exchanger_g1","name":"Heat Exchanger G1","grade":1,"tech_level":4,"footprint":[8,8],"color":"89a5ac","worker_slots":0,"allowed_recipes":[],"asset":"res://assets/buildings/heat_exchanger/heat_exchanger_g1.glb","capabilities":{},"construction_hours":72,"construction_cost":{"concrete_block":2,"vessel":1,"piping":6},"hit_height":4.497,"ports":[{"id":"gas_in","offset":[0,3],"direction":"west","kind":"in","transport_class":"gas","height":0.45},{"id":"gas_out","offset":[7,3],"direction":"east","kind":"out","transport_class":"gas","height":0.45},{"id":"water_in","offset":[7,4],"direction":"east","kind":"in","transport_class":"liquid","height":0.65},{"id":"water_out","offset":[0,4],"direction":"west","kind":"out","transport_class":"liquid","height":0.65}],"description":"Connect the gas inlet to a Heating Container or Gas Reactor. Use the gas outlet for downstream separation or absorption.","footprint_m":[15,15]},
   {"id":"heat_exchanger_g2","name":"Heat Exchanger G2","grade":2,"tech_level":6,"footprint":[13,10],"color":"89a5ac","worker_slots":0,"allowed_recipes":[],"asset":"res://assets/buildings/heat_exchanger/heat_exchanger_g2.glb","capabilities":{},"construction_hours":108,"construction_cost":{"concrete_block":3,"vessel":2,"piping":9},"hit_height":5.105,"ports":[{"id":"gas_in","offset":[0,4],"direction":"west","kind":"in","transport_class":"gas","height":0.45},{"id":"gas_out","offset":[12,4],"direction":"east","kind":"out","transport_class":"gas","height":0.45},{"id":"water_in","offset":[12,5],"direction":"east","kind":"in","transport_class":"liquid","height":0.65},{"id":"water_out","offset":[0,5],"direction":"west","kind":"out","transport_class":"liquid","height":0.65}],"description":"2× processing speed. Linked machines run at the slower grade. Connect the gas inlet to a Heating Container or Gas Reactor. Use the gas outlet for downstream separation or absorption.","footprint_m":[25,20]},
   {"id":"settling_tank_g1","name":"Settling Tank G1","grade":1,"tech_level":2,"footprint":[8,8],"color":"74847a","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/settling_tank/settling_tank_g1.glb","capabilities":{},"construction_hours":36,"construction_cost":{"concrete_block":6,"piping":3,"motor":1,"moving_parts":1},"hit_height":3.596,"ports":[{"id":"feed_in","offset":[0,3],"direction":"west","kind":"in","transport_class":"liquid","height":0.65},{"id":"clear_out","offset":[7,3],"direction":"east","kind":"out","transport_class":"liquid","height":0.65},{"id":"sludge_out","offset":[4,7],"direction":"south","kind":"out","transport_class":"liquid","height":0.65}],"description":"Settle suspended solids, wash sand or recover fines. The separate sludge drain faces the operator aisle.","footprint_m":[15,15]},

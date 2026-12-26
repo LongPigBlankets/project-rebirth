@@ -53,6 +53,7 @@ static func document(section: String) -> Variant:
 							else:
 								building.allowed_recipes.append(recipe.id)
 					_lend_recipes(buildings,production.recipes)
+					_bench_recipes(buildings,production.recipes)
 					# Only manufacturing shares the entire catalogue. Metal orders name their bay explicitly.
 					for id in ["machining_fabrication","mechanical_assembly","forming_drawing","power_electrics","electronics_assembly","robotics_automation"]:
 						buildings[id].allowed_recipes=buildings.manufacturing_core_g1.allowed_recipes.duplicate()
@@ -92,6 +93,10 @@ static func _lend_recipes(buildings:Dictionary,recipes:Array) -> void:
 		for host in recipe.hosts:
 			var id:String=lower[host]
 			if id.is_empty() or id in recipe.hosts: continue
+			# The first Mixer is an open pan: no acid, paint or other liquid goods.
+			# The first Machine Tool saws wood, and no more than a few plain goods.
+			if id=="machine_tool_g1": continue
+			if id=="mixer_g1" and recipe.production.get("station")!="Concrete mixer": continue
 			var building:Dictionary=buildings[id]
 			# Buildings without production orders of their own stay as they are.
 			if not building.get("capabilities",{}).has("production_orders"): continue
@@ -99,6 +104,23 @@ static func _lend_recipes(buildings:Dictionary,recipes:Array) -> void:
 			if recipe.id in building.half_speed: continue
 			building.half_speed.append(recipe.id)
 			building.allowed_recipes.append(recipe.id)
+## Machines whose work a Workshop can also do by hand. Melting, firing, chemistry, cooking, medicine and
+## weapons keep their own buildings.
+const BENCH_WORK := ["press","machine_tool","joining","assembly","drawing_extrusion","rolling_mill","additive_works","mixer",
+	"surface_treatment","textiles","leather","insulation","paper","crusher","garage"]
+## Owner, 26 December 2026: a Workshop does any recipe at half speed. It makes goods up to its own grade.
+static func _bench_recipes(buildings:Dictionary,recipes:Array) -> void:
+	for i in LINES.workshop.size():
+		var shop:Dictionary=buildings[LINES.workshop[i]]
+		if not shop.has("half_speed"): shop.half_speed=[]
+		for recipe in recipes:
+			if recipe.consumes.is_empty() or recipe.produces.is_empty() or int(recipe.produces[0].grade)>i+1: continue
+			# Orders that run through a second, joined machine stay there.
+			if recipe.production.get("bench",true)==false: continue # The Workshop has an older recipe of its own.
+			if recipe.production.get("field",false) or recipe.production.has("line") or recipe.id in shop.allowed_recipes: continue
+			if not recipe.hosts.any(func(host:String):return host.get_slice("_g",0) in BENCH_WORK): continue
+			shop.half_speed.append(recipe.id)
+			shop.allowed_recipes.append(recipe.id)
 static func rows(section: String) -> Array:
 	var value: Variant = document(section)
 	return value if value is Array else []

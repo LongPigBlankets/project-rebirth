@@ -461,7 +461,7 @@ func refresh_buildings() -> void:
 		if b.under_construction and not b.stats.has("yard"):
 			preload("res://scripts/construction_view.gd").build(self,visual,width,depth)
 		else:
-			if b.kind not in ["tent", "apartment_g1", "storage", "workshop", "advanced_workshop", "kiln", "digsite", "pump", "campfire", "boiler"] and b.kind not in Definitions.KITCHENS and b.kind not in Definitions.CRAFT_WORKS and b.kind not in Definitions.IRRIGATED_SITES and b.kind not in Definitions.WATER_PIPES and b.kind not in preload("res://scripts/retort_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/steel_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/power_factory.gd").SUPPORTED and preload("res://scripts/module_routes.gd").factory(b.kind).is_empty() and not Definitions.FORTIFICATION_HEIGHTS.has(b.kind) and not Definitions.ARMOURY_HEIGHTS.has(b.kind) and Definitions.visitor_slots(b.kind)==0 and b.kind not in Definitions.MEDICAL_STATIONS and b.kind not in Definitions.WATCHTOWERS and b.kind not in Definitions.TRAPS and not BridgeLayout.supports(b.kind):
+			if b.kind not in ["tent", "apartment_g1", "storage", "workshop", "advanced_workshop", "kiln", "basic_oven", "digsite", "pump", "campfire", "boiler"] and b.kind not in Definitions.KITCHENS and b.kind not in Definitions.CRAFT_WORKS and b.kind not in Definitions.IRRIGATED_SITES and b.kind not in Definitions.WATER_PIPES and b.kind not in preload("res://scripts/retort_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/steel_factory.gd").SUPPORTED and b.kind not in preload("res://scripts/power_factory.gd").SUPPORTED and preload("res://scripts/module_routes.gd").factory(b.kind).is_empty() and not Definitions.FORTIFICATION_HEIGHTS.has(b.kind) and not Definitions.ARMOURY_HEIGHTS.has(b.kind) and Definitions.visitor_slots(b.kind)==0 and b.kind not in Definitions.MEDICAL_STATIONS and b.kind not in Definitions.WATCHTOWERS and b.kind not in Definitions.TRAPS and not BridgeLayout.supports(b.kind):
 				box(visual, Vector3(width, 0.18, depth), Vector3(0, 0.09, 0), color.darkened(0.25))
 			if Definitions.BUILDING_TYPES[b.kind].get("module",false) or not preload("res://scripts/module_routes.gd").factory(b.kind).is_empty(): IndustrialView.build(self,visual,b)
 			if b.kind=="water_wheel": _set_wheel_river(node,visual,b)
@@ -498,6 +498,8 @@ func refresh_buildings() -> void:
 					visual.add_child(RestorationView.apartment(state.Restoration.broken(b)))
 				"tent":
 					visual.add_child(TentFactory.create())
+				"basic_oven":
+					visual.add_child(preload("res://scripts/oven_factory.gd").create())
 				"kiln":
 					visual.add_child(preload("res://scripts/kiln_factory.gd").create())
 				"furnace":
@@ -543,6 +545,42 @@ func refresh_buildings() -> void:
 		elif not b.under_construction and b.kind=="exhaust_tower":
 			_collider(node,Vector3(footprint.x*2,.6,footprint.y*2),Vector3.UP*.3,"building",b.id)
 			_collider(node,Vector3(2.8,hit_height,2.8),Vector3.UP*hit_height*.5,"building",b.id)
+		elif not b.under_construction and b.kind in Definitions.MACHINE_TOOLS:
+			# The yard, then what stands high on it, so that things behind can still be picked: each entry is a size and a place.
+			_collider(node,Vector3(footprint.x*2,2.4,footprint.y*2),Vector3.UP*1.2,"building",b.id)
+			for tall in {"machine_tool_g1":[[Vector3(5.4,5.3,4.6),Vector2(-3.4,-2.2)],[Vector3(1.6,5.2,1.6),Vector2(5.3,0)]],
+				"machine_tool_g2":[[Vector3(15,5.3,.6),Vector2(0,-.5)],[Vector3(5.4,4.,2.),Vector2(4.9,-1.75)]],
+				"machine_tool_g3":[[Vector3(3.4,7.6,7.4),Vector2(-1.1,.4)],[Vector3(2.3,5.4,1.3),Vector2(5.2,-2.6)]],
+				"machine_tool_g4":[[Vector3(2.9,7.3,9.5),Vector2(.95,.15)],[Vector3(1.9,4.6,1.9),Vector2(6.6,-1.6)]],
+				"machine_tool_g5":[[Vector3(3.6,3.3,2.5),Vector2(-.4,-3.7)],[Vector3(2.8,5.5,1.7),Vector2(4.8,0)]]}[b.kind]:
+				_collider(visual,tall[0],Vector3(tall[1].x,tall[0].y*.5,tall[1].y),"building",b.id)
+		elif not b.under_construction and b.kind=="mixer_g1":
+			# The yard with the pan, and the shed and water tank behind it.
+			_collider(node,Vector3(footprint.x*2,2.4,footprint.y*2),Vector3.UP*1.2,"building",b.id)
+			_collider(visual,Vector3(9.4,4.2,5.2),Vector3(-3.3,2.1,-7.3),"building",b.id)
+			_collider(visual,Vector3(2.8,hit_height,2.8),Vector3(5,hit_height*.5,-6.6),"building",b.id)
+		elif not b.under_construction and b.kind=="mixer_g2":
+			# The yard with its houses, the pot on its frames and the lift behind it.
+			_collider(node,Vector3(footprint.x*2,3.4,footprint.y*2),Vector3.UP*1.7,"building",b.id)
+			_collider(visual,Vector3(14.2,9.6,10.4),Vector3(0,8.2,1.4),"building",b.id)
+			_collider(visual,Vector3(2.8,hit_height-3.4,2.2),Vector3(0,(hit_height+3.4)*.5,-4.6),"building",b.id)
+		elif not b.under_construction and b.kind=="mixer_g3":
+			# The yard with the vat and halls, then the drum, the deck with its silos and tanks, and the bucket lift.
+			_collider(node,Vector3(footprint.x*2,4.2,footprint.y*2),Vector3.UP*2.1,"building",b.id)
+			_collider(visual,Vector3(8.4,8.4,6.6),Vector3(2.55,8.4,-5.1),"building",b.id)
+			_collider(visual,Vector3(8,hit_height-12.6,3.8),Vector3(2.55,(hit_height+12.6)*.5,-6.25),"building",b.id)
+			_collider(visual,Vector3(1.5,hit_height-4.2,1.6),Vector3(-2.3,(hit_height+4.2)*.5,-6.25),"building",b.id)
+			_collider(visual,Vector3(3.4,8.8,3.4),Vector3(-5.85,4.4,-7.75),"building",b.id)
+		elif not b.under_construction and b.kind=="furnace_g3":
+			# The yard, and the shell with its columns, transformer house and dust chamber behind.
+			_collider(node,Vector3(footprint.x*2,5,footprint.y*2),Vector3.UP*2.5,"building",b.id)
+			_collider(visual,Vector3(11,6.5,11),Vector3(2.4,8.2,3),"building",b.id)
+			_collider(visual,Vector3(16,8,9),Vector3(-2,9,-6.5),"building",b.id)
+		elif not b.under_construction and b.kind=="furnace_g4":
+			# The yard with both shells, a scrap tower behind each, and the mast between them.
+			_collider(node,Vector3(footprint.x*2,9.5,footprint.y*2),Vector3.UP*4.75,"building",b.id)
+			for x in [-7,7]: _collider(visual,Vector3(4,hit_height-9.5,6),Vector3(x,(hit_height+9.5)*.5,-3.5),"building",b.id)
+			_collider(visual,Vector3(3,6.5,3),Vector3(0,12.7,-1),"building",b.id)
 		elif not b.under_construction and b.kind in BuildingData.TALL_FURNACES:
 			# The yard with its bins and sheds, and the furnace with the lift round it.
 			var tall:bool=b.kind=="furnace"
@@ -608,7 +646,15 @@ func refresh_buildings() -> void:
 	# Pipes that formed by themselves between modules standing side by side.
 	var Snap:=state.Industry.SnapPipes
 	for sides in Snap.neighbours(state.buildings.filter(func(b): return not b.under_construction)):
-		for route in Snap.routes(sides[0],sides[1],site_height): buildings_root.add_child(Snap.draw(route))
+		for route in Snap.routes(sides[0],sides[1],site_height):
+			if route.transport!="heat": buildings_root.add_child(Snap.draw(route))
+	# Heat goes through a covered brick channel, whichever way the two modules face.
+	heat_channels.clear()
+	for b in state.buildings:
+		if not b.under_construction and building_nodes.has(b.id) and building_nodes[b.id].get_child_count()>0: HeatChannel.learn(b.kind,building_nodes[b.id].get_child(0))
+	for route in HeatChannel.routes(state.buildings):
+		var ends:=[site_height(state.get_building(route.from)),site_height(state.get_building(route.to))]
+		var channel:=HeatChannel.draw(route,ends.max(),ends.min()); buildings_root.add_child(channel); heat_channels.append([route.from,channel])
 	var joints:Array=state.Industry.Slide.joints(state.buildings.filter(func(b): return not b.under_construction))
 	for b in state.buildings: # The runners for liquid metal follow their ports.
 		if b.kind not in ["furnace","process_chamber","casting_mould"] or b.under_construction or not building_nodes.has(b.id): continue
@@ -624,6 +670,7 @@ func refresh_buildings() -> void:
 		var climb:Dictionary=state.Industry.Gas.fitting(dock,site_height(state.get_building(dock.site_id)))
 		if not climb.is_empty(): buildings_root.add_child(Snap.draw(climb))
 	for joint in joints+state.Industry.Slide.flues(state.buildings.filter(func(b): return not b.under_construction),joints):
+		if joint.transport=="heat": continue
 		buildings_root.add_child(state.Industry.Slide.draw(joint,minf(site_height(state.get_building(joint.from)),site_height(state.get_building(joint.to)))))
 	buildings_root.add_child(preload("res://scripts/power_line_view.gd").build(state.buildings,state.terrain_heights,building_nodes,state.frontier.omitted_houses))
 	operations.prune(building_nodes)
@@ -635,6 +682,8 @@ func refresh_buildings() -> void:
 ## The ground a building stands on.
 func site_height(b) -> float: return state.walking_surface_height(b.world_position())
 
+const HeatChannel:=preload("res://scripts/heat_channel.gd")
+var heat_channels:=[] # [giver, its channel]
 var _frame_seconds:=0.0
 var _step_seconds:=0.0
 
@@ -763,6 +812,7 @@ func update_people(playback_delta:float=0.0,speed:float=1.0) -> void:
 		for child in ground_good_nodes[pile.id].get_children():
 			if child is StaticBody3D: child.collision_layer=1 if pile.quantity>0 else 0
 	if piles_changed: map_layer.get_node("Terrain").update_pile_clearings(state.ground_goods)
+	for pair in heat_channels: HeatChannel.warm(pair[1],state.get_building(pair[0]))
 	for b in state.buildings:
 		if building_nodes.has(b.id):
 			var visual: Node3D = building_nodes[b.id].get_child(0)
@@ -846,6 +896,16 @@ func update_people(playback_delta:float=0.0,speed:float=1.0) -> void:
 			if carbon!=null and carbon.has_method("sync_work"):
 				var recipe:=Definitions.recipe_for(b.kind,b.current_recipe)
 				carbon.sync_work(state.recipe_progress(b)*recipe.duration,b.batches,recipe.duration,int(DataSchema.number(b.stats.get("workers_present"))),state.usable_building(b) and b.mode=="production" and b.status.begins_with("Producing"))
+		if b.kind in Definitions.MIXERS and building_nodes.has(b.id):
+			var mixer=building_nodes[b.id].find_child("DetailedPower_"+b.kind,true,false)
+			if mixer!=null and mixer.has_method("run"):
+				# In a line the order stands at its first machine, and only loose goods such as concrete are tipped out. Paint and cleaners drain to be filled below.
+				var owner=state.get_building(int(b.stats.process_owner)) if b.stats.has("process_owner") else b
+				var order:Dictionary=Definitions.RECIPES.get(owner.current_recipe,{}) if owner!=null else {}
+				mixer.run(playback_delta,state.usable_building(b) and b.mode=="production" and (b.status.begins_with("Producing") or b.stats.has("process_owner") and b.operation_working),owner==b and not order.is_empty() and Definitions.GOODS[order.produces[0].good].transport_class=="bulk")
+		if (b.kind in ["compressor_g1","furnace_g3","furnace_g4"] or b.kind in Definitions.MACHINE_TOOLS) and building_nodes.has(b.id):
+			var machine=building_nodes[b.id].find_child("DetailedPower_"+b.kind,true,false)
+			if machine!=null and machine.has_method("run"): machine.run(playback_delta,state.usable_building(b) and b.mode=="production" and b.status.begins_with("Producing"))
 		if b.kind=="heat_source" and building_nodes.has(b.id):
 			var tunnel=building_nodes[b.id].find_child("DetailedSteel_heat_source",true,false)
 			if tunnel!=null and tunnel.has_method("burn"): tunnel.burn(playback_delta,state.usable_building(b) and b.mode=="production" and b.status.begins_with("Producing"),int(DataSchema.number(b.stats.get("workers_present"))))
@@ -1016,6 +1076,11 @@ func show_preview(kind: String, tile: Vector2i, rotation: int, valid: bool) -> v
 	if preload("res://scripts/underground_fields.gd").supports(kind):
 		preload("res://scripts/field_survey_view.gd").draw(state,preview,kind)
 	if state.Industry.is_connectable(b): IndustrialView.port_markers(self,preview,b,preview.position,valid)
+	if valid and (HeatChannel.gives(kind) or HeatChannel.takes(kind)):
+		# The brick channels it would form.
+		var pulse:=ShaderMaterial.new(); pulse.shader=IndustrialView.PortPulse; b.id=1<<40
+		for route in HeatChannel.routes(state.buildings+[b],b.id):
+			var channel:=HeatChannel.draw(route,preview.position.y,preview.position.y,pulse); channel.position-=preview.position; preview.add_child(channel)
 	if preload("res://scripts/power_lines.gd").part_of(kind):
 		# The cables it would string, before it is built.
 		var ghost:=BuildingData.new(); ghost.id=1<<40; ghost.kind=kind; ghost.tile=b.tile; ghost.quarter_turns=b.quarter_turns

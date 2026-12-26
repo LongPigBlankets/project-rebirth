@@ -6,7 +6,7 @@
 
 **Recommendation: one 80 x 80 m block on the south edge of the steelworks** (the picture above). Steel leaves Cooling through its south side into a store that touches it, and a belt takes it down the middle. Six shops turn it into parts, one Block Yard makes concrete. Most shops touch, so ports join by themselves; three belts do the rest.
 
-Rates below use my proposed batches (the recipe review below). At today's one-piece batches the same shops make 0.5 to 1 an hour and use only about 1.5 of the 6 steel the mill leaves.
+Rates below use the batches I first proposed; the owner's final ones (below) differ for pipe, wire, moving parts and vessels. At the old one-piece batches the same shops make 0.5 to 1 an hour and use only about 1.5 of the 6 steel the mill leaves.
 
 ## Modules
 
@@ -20,7 +20,7 @@ Every module needs 1 worker and has room for 2. Heights and machines are proposa
 | Wire and Tube Works | 14 x 26, 8 m | 22 m chain draw bench | 2 steel or 2 copper | 8 pipes or 12 wire |
 | Frame and Vessel Shop | 24 x 16, 12 m | riveting tower, plate rolls | 2 steel, 4 fasteners | 2 frames or 2 vessels |
 | Assembly Shop | 32 x 22, 14 m | travelling crane over a turntable | parts | 1 motor or 4 electrical components |
-| Block Yard | 20 x 14, 10 m | mixer over a block press | 2 cement, 4 sand, 2 water | 12 concrete blocks |
+| Block Yard | 20 x 14, 10 m | block press beside a [Mixer](mixer.md) | 4 cement, 8 sand, 2 water, heat | 12 concrete, or 8 blocks from 8 of it |
 
 **Steel:** 6 + 2 + 2 + 1 + 1 = 12, all the steelworks makes. If it runs short, stop the mill first.
 
@@ -88,7 +88,7 @@ Stage 1 needs 25 moving parts, and Assembly needs 5 wire: salvage or the Worksho
 
 ## Questions
 
-1. Bigger batches: **yes** (owner, 26 December). The owner sets the output quantities; nothing is changed yet.
+1. Bigger batches: **yes** (owner, 26 December), and built the same day with the owner's quantities.
 2. Is the south side right, or should it mirror to another edge?
 3. Should the shops need power from the start?
 4. Block Yard inside this block, or as its own early module?
@@ -96,6 +96,8 @@ Stage 1 needs 25 moving parts, and Assembly needs 5 wire: salvage or the Worksho
 ---
 
 ## Recipe review: G1-G2 goods up to Tech Level 3
+
+**What is still open is listed in [manufacturing-open-recipes.md](manufacturing-open-recipes.md) (26 December).**
 
 From the game's catalogues on 25 December, 23:15,. Nothing was run in the game. Catalogue files were being edited that evening: "Steel G1 - Cast and cool" (`order_refinery_cast_steel_1`) went from 1 steel in 2 h to 6 in 1 h by 23:15, so I no longer list it.
 
@@ -128,44 +130,72 @@ Fasteners, insulators and magnetic cores are asked by no building, but go into t
 
 ### Problems, worst first
 
-**1. Iron takes eight hours a piece.** `melt_hematite`, `melt_scrap`, `smelt_scrap` and `cast_hematite` all give 1 iron in 8 h. The same furnace makes 12 molten iron an hour (`preheat_hematite`). The 80 x 80 m steelworks costs 120 iron, which is 960 furnace hours.
+**1. Iron takes eight hours a piece.** *Partly built 26 December: `melt_hematite` now makes 6 an hour. The others are unchanged.* `melt_hematite`, `melt_scrap`, `smelt_scrap` and `cast_hematite` all give 1 iron in 8 h. The same furnace makes 12 molten iron an hour (`preheat_hematite`). The 80 x 80 m steelworks costs 120 iron, which is 960 furnace hours.
 *Proposal:* `cast_hematite`: 12 molten iron to 12 Iron G1 in 1 h, in a sand bed at the furnace. `melt_hematite`: 12 hematite + 1 heat to 6 iron + 6 slag in 1 h, for camps without a steelworks.
 
 **2. A Heat Source does not feed production orders.** It heats a touching furnace for the older recipes only. 148 orders take heat from the settlement's pool, 97 of them Medium or more, and only burners and the G2 furnace put Medium heat there. So `order_ceramics_1_93ec04caf95d`, `order_lime_1_167252b4ac01`, clay pipe (`order_piping_1_8099125b5a7a`) and copper smelting can stall beside a hot Heat Source. The first recipe for Medium heat takes 1 MWh of shaft power (`order_heat_2_87d02d7961c5`), at half speed on Burner G1.
 *Proposal:* let orders take heat from a touching Heat Source, as `furnace_heat.gd` does for the older recipes. Until then drop the shaft power from `order_heat_2_87d02d7961c5` and `order_heat_2_74434fc8c8cf`.
 
-**3. Concrete comes only from a press, which needs steel, which needs concrete.** The steelworks costs 70 concrete blocks. The seeded stashes hold 60, and a comment in `starting_supplies.gd` still counts six modules. Cement also needs lime, which needs Medium heat.
+**3. Concrete comes only from a press, which needs steel, which needs concrete.** *Solved 26 December: concrete and blocks are separate goods, and the Workshop makes both at half speed.* The steelworks costs 70 concrete blocks. The seeded stashes hold 60, and a comment in `starting_supplies.gd` still counts six modules. Cement also needs lime, which needs Medium heat.
 *Proposal:* at the Workshop, 4 slag + 4 sand + 1 wood ash + 1 water to 6 Concrete Blocks G1 in 1 h. Slag and ash get a use. Seed 80 blocks. At the press: 2 cement + 4 sand + 2 water to 12 blocks.
 
-**4. Pipe needs ceramics, ceramics need Medium heat, and the good heat sources need pipe.** With concrete but no pipe from salvage, a player can pay for 86 of the early kinds of building; with one pipe, 182.
+**4. Pipe needs ceramics, ceramics need Medium heat, and the good heat sources need pipe.** *Solved 26 December: pipe can be made of brick, lead, iron, steel or copper.* With concrete but no pipe from salvage, a player can pay for 86 of the early kinds of building; with one pipe, 182.
 *Proposal:* `order_piping_2_74152a7803b1`: 4 steel to 16 Piping G2 in 1 h, no ceramics.
 
 **5. Electricity is priced for a power station.** 132 orders take 1 MWh or more; 91 of them make G1-G2 goods. One Water Wheel with its generator gives 0.008 MWh an hour, so 1 MWh takes 125 h.
 *Proposal:* 0.01 MWh for G1 goods and 0.02 for G2.
 
 **6. One steel in, one piece out.** 95 of the 107 G1-G2 orders on press, machine tool, joining, assembly, drawing and rolling modules make 1 piece an hour. Such a machine uses 0.5 to 1 steel an hour of the 12.
-*Proposal* (per 1 h of recipe):
+The owner set the amounts on 26 December 2026; they are listed under "Built" below.
 
-| Good | Batch |
+Large machines (engines, compressors, transformers, hydraulics, vehicles' parts) can stay at one an hour.
+
+**Built, 26 December 2026** (owner's quantities, an hour each):
+
+| Good | Batches |
 |---|---|
-| Fastener G2, `order_fastener_2_a4528222fd32` | 2 steel to 24 |
-| Frame G2, `order_frame_2_f3e775c7073d` | 4 steel + 8 fasteners to 4 |
-| Vessel G2, `order_vessel_2_4a8e923b9cc8` | 4 steel to 4 |
-| Wire G2, `order_wire_2_e47445a95529` | 4 copper to 24 |
-| Motor G2, `order_motor_2_77ddbd632552` | 4 wire + 2 cores + 2 moving parts + 4 fasteners to 2 |
-| Electrical components G2, `order_electrical_components_2_a1f10ea7492e` | 4 wire + 4 insulators to 8 |
-| Insulator G1, `order_insulator_1_9289a7a310d9` | 6 clay + 6 fasteners to 6 |
-| Copper plates, `order_copper_plates_1_bd2e36c05265` | 6 copper to 6 |
+| Fastener G1 | 2 iron to 15, or 2 steel to 24 |
+| Fastener G2 | 4 steel to 36; 2 Durable Alloy G1 to 36; or 24 Fasteners G1 + 2 steel to 30 |
+| Frame G1 | 8 lumber + 12 fasteners to 2; 6 lumber + 2 iron + 12 fasteners to 4; 8 lumber + 2 steel + 12 fasteners to 6; 8 lumber + 4 Metal Scrap + 12 fasteners to 3; 12 lumber + 4 leather to 2 |
+| Frame G2 | 6 steel + 12 Fasteners G2 to 4; 4 steel + 2 Durable Alloy G1 + 12 Fasteners G2 to 6; 6 Frames G1 + 2 steel + 12 Fasteners G2 to 4 |
 
-One of each early building then takes 111 h on its busiest module instead of 1,730 h.
+Iron G1 is now enough for Fasteners and Frames.
 
-**7. Iron G2 is asked where steel would do.** `refine_iron` gives 1 in 8 h. `order_fastener_1_7e748f6760d6`, `order_frame_1_77db5ca890b5`, `order_magnetic_core_1_ae0c203be139`, `order_drill_1_fc29bceea425` and `order_agricultural_equipment_1_368b26421d18` all need it. This is most of a motor's 20 hours.
+The rest, built the same day. Amounts marked * are mine, because the owner gave none; the others are the owner's or were approved from my list.
+
+| Good | Batches, an hour each |
+|---|---|
+| Iron G1, melted | 12 iron ore to 6 (+ 6 slag) |
+| Concrete, Concrete Blocks | see [mixer.md](mixer.md) |
+| Piping G1 | 4 bricks to 1; 4 lead to 2; 3 ceramics to 2; 6 iron to 3 |
+| Piping G2 | 6 Copper G2 to 2; 4 steel to 2; 4 Steel G2 to 4; 2 Copper G2 + 2 Piping G1 to 2 |
+| Wire G1 | 2 Iron to 12 (provisional), or salvage |
+| Wire G2 | 2 Copper G2 to 24; 12 Wire G1 + 2 Copper G2 to 30; 36 Wire G1 + 4 Copper G2 to 60 |
+| Copper Plates | 6 copper to 12 |
+| Sheet G1 | 4 lead to 8; 4 iron to 8 |
+| Sheet G2 | 8 Sheet G1 + 2 steel to 8; 4 steel to 12 (the Rolling Mill makes 24 from 6) |
+| Moving Parts G1 | 4 wood + 4 leather to 2; 2 iron + 2 wood to 4; 4 iron to 8; 2 iron + 12 fasteners to 8* |
+| Moving Parts G2 | 6 iron + 12 Fasteners G2 to 3; 4 steel + 12 Fasteners G2 to 6; 8 Moving Parts G1 + 12 Fasteners G2 to 4; 4* zinc or 2* Durable Alloy + 12 Fasteners G2 to 6 |
+| Vessel G1 | 4 iron, 4 lead or 6 wood to 1*; 6 clay + 1 Low heat to 1*; 2 lead + 2 iron + 12 fasteners to 2* |
+| Vessel G2 | 4 steel to 1; 2 steel + 12 Fasteners G2 to 1 |
+| Insulator G1, G2 | 6 clay or 6 rubber + 6 fasteners to 6 |
+| Magnetic Core G1 | 4 sheet to 2 |
+| Electrical Components G2 | 4 Wire G2 + 4 insulators to 8 |
+| Drill G1 | 1 wood + 1 steel + 2 fasteners to 2 |
+| Tool G2 | 2 steel + 2 wood + 1 drill to 4 |
+| Motor G2 | 4 Wire G2 + 2 cores + 2 moving parts + 4 fasteners to 2 |
+| Roof Tiles G1 | 4 lumber to 16 |
+| Tyre, steel belt | 4 rubber + 1 sulfur + 1 steel to 4 |
+
+**The Workshop** does the work of the shops above at half speed (owner, 26 December). Each of its four grades makes goods up to that grade. Melting, firing, chemistry, cooking, medicine and weapons keep their own buildings. The list of machines is `BENCH_WORK` in `scripts/data/catalog.gd`.
+
+**7. Iron G2 is asked where steel would do.** `refine_iron` gives 1 in 8 h. `order_magnetic_core_1_ae0c203be139`, `order_drill_1_fc29bceea425` and `order_agricultural_equipment_1_368b26421d18` all need it. This is most of a motor's 20 hours.
 *Proposal:* accept Steel G1 instead. Core: 4 sheet to 2 cores. Drill: 1 wood + 1 steel + 2 fasteners to 2.
 
-**8. Copper needs parts the player cannot make.** Copper ore goes through `concentrate_beneficiation_g1`, which costs a Hydraulic Equipment G3. The other way, `order_iron_1_01f2481c7182`, needs 1 MWh. The wire G1 recipe wants an alloy that comes from old wire or sorted alloy scrap.
+**8. Copper needs parts the player cannot make.** Copper ore goes through `concentrate_beneficiation_g1`, which costs a Hydraulic Equipment G3. The other way, `order_iron_1_01f2481c7182`, needs 1 MWh. Wire G1 is drawn from iron or salvaged.
 *Proposal:* lower that bill to G1 hydraulics, and give the furnace 10 waste metal + 1 heat to 5 iron + 2 copper in 1 h, no electricity. That also gives waste metal a use.
 
-**9. Moving Parts: no steel route at G1, and G2 needs Steel G3.** G1 parts are made of wood or ceramics. G2 (`order_moving_parts_2_0ba34ace76fe`, `_dabea47ab6dc`) needs Steel G3, or solvent G3. That stops compressor G2, hydraulics G2 and engine G3.
+**9. Moving Parts: no steel route at G1, and G2 needs Steel G3.** *Solved 26 December: iron at G1; iron, steel, zinc or Durable Alloy at G2.* G1 parts are made of wood or ceramics. G2 (`order_moving_parts_2_0ba34ace76fe`, `_dabea47ab6dc`) needs Steel G3, or solvent G3. That stops compressor G2, hydraulics G2 and engine G3.
 *Proposal:* G1: 1 steel + 2 fasteners to 6. G2: 2 Steel G2 + 2 fasteners to 6.
 
 **10. Welding Equipment G1 needs a TL4 furnace.** Its acetylene comes from calcium carbide, made only at `furnace_g3` (`order_calcium_carbide_1_acca94a64c6e`). It blocks `maintenance_g1`.
