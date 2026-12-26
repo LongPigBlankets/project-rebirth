@@ -2,7 +2,7 @@ extends Node3D
 ## The Machine Tools at work. The view calls run(); lengths come from the builders in tools/blender: great_saw, great_lathe, portal_mill,
 ## bridge_grinder and cutting_cell.
 ## Grade 1: a carriage takes a log past a round saw, and one board at a time slides on to the goods line. Grade 2: an engine turns a line shaft that drives
-## a lathe, a shaping machine and a drill. Grade 3: a table carries engine blocks under a portal with three milling heads. Grade 4: a bridge with a
+## a lathe, a shaping machine and a drill. Grade 3: a table carries engine blocks under a portal with three milling heads, and open gears turn behind it. Grade 4: a bridge with a
 ## five-axis arm grinds a gear on a turning table. Grade 5: a log is scanned and sawn, and a laser cuts plate.
 const SAW:=12. # Radians a second as shown; faster only flickers.
 const SHAFT:=4.
@@ -10,8 +10,10 @@ const SHAFT:=4.
 const SPINS:={
 	"Blade":["z",-SAW],"Engine":["z",-SAW*.42/.34],"Fan1":["z",-SAW*.22/.16],"WheelA":["z",-SAW*.30/.28],"WheelB":["z",-SAW*.30/.28],
 	"Shaft":["x",SHAFT],"Head":["x",SHAFT*.45/.42],"Counter":["x",SHAFT*.32/.42],"Top":["x",SHAFT*.28/.24],"Crank":["x",SHAFT*.50/.62],"Chuck":["x",1.1],"Fan2":["x",SHAFT*.50/.62],"Drill":["y",-7.],
-	"Mill":["y",-6.],"End":["y",-9.],"Side":["z",-6.],"Stone":["z",-SAW],"Turn":["y",.22]}
-const IDS:=["Blade","Engine","Fan","WheelA","WheelB","Carriage","Board","Shaft","Head","Counter","Top","Crank","Chuck","Saddle","Ram","Drill","Rod0","Rod1","Rod2","Rod3","Table","Mill","End","Side","Bridge","Slide","Turret","Wrist","Jack","Plunger","Stone","Turn","Log","Scan","Arm","Grip","Gantry","Torch","Spark"]
+	"Mill":["y",-6.],"End":["y",-9.],"Side":["z",-6.],"Stone":["z",-SAW],"Turn":["y",.22],
+	# Grade 3's open gears; the speeds follow from their teeth: 34 with 10 and 14 with 19 behind the portal, 26 with 11 and 10 at the drive.
+	"Gear0":["z",.9],"Gear1":["z",-.9*34./10.],"Gear2":["z",-.9*14./19.],"Gear3":["z",1.2],"Gear4":["z",-1.2*26./11.],"Gear5":["z",-1.2*26./10.]}
+const IDS:=["Blade","Engine","Fan","WheelA","WheelB","Carriage","Board","Shaft","Head","Counter","Top","Crank","Chuck","Saddle","Ram","Drill","Rod0","Rod1","Rod2","Rod3","Table","Mill","End","Side","Bridge","Slide","Turret","Wrist","Jack","Plunger","Stone","Turn","Log","Scan","Arm","Grip","Gantry","Torch","Spark","Gear0","Gear1","Gear2","Gear3","Gear4","Gear5"]
 const THROW:=.36  # The crank's arm and its rods, grade 2.
 const ROD:=1.2
 const PULL:=Vector2(-.50,.30)  # Grade 4: the wrist's cylinders, seen from its hinge as (north, up): on the turret and on the wrist's levers.

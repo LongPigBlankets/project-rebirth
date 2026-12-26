@@ -45,6 +45,11 @@ func models() -> void:
 			model.run(.25,true); var box:=bounds(model,model); far=maxf(far,maxf(absf(part.position.x-start.x),(part.rotation-turned).length()))
 			expect(box.position.x>=-8.02 and box.end.x<=8.02 and box.position.z>=-5.02 and box.end.z<=5.02 and box.end.y<=row.hit_height+.01,"%s stays on its plot at %.2f: %s"%[kind,i*.25,box])
 		expect(far>main[1],"%s: %s moves by %.1f"%[kind,main[0],far])
+		if kind=="machine_tool_g3":
+			# Wheels in mesh turn against each other, as fast as their teeth allow: the wheel that drives, the one it drives, and the teeth of both.
+			for pair in [["Gear0","Gear1",34,10],["Gear0","Gear2",14,19],["Gear3","Gear4",26,11],["Gear3","Gear5",26,10]]:
+				var was:=[model.node(pair[0]).rotation.z,model.node(pair[1]).rotation.z]; model.run(.1,true); var drives:float=angle_difference(was[0],model.node(pair[0]).rotation.z); var driven:float=angle_difference(was[1],model.node(pair[1]).rotation.z)
+				expect(absf(drives)>.01 and absf(drives*pair[2]+driven*pair[3])<.01,"%s and %s turn in mesh"%[pair[0],pair[1]])
 		var held:float=model.clock
 		for i in 20: model.run(.25,false)
 		var stopped:float=model.clock; model.run(1.,false)
