@@ -151,7 +151,7 @@ petroleum_refinery,Naphtha G2 · Salvage / column,order_naphtha_2_1d252230ba1d,p
 petroleum_refinery,Naphtha G2 · Recover stale naphtha,order_naphtha_2_66f9d8544c1e,process_column_g2,Fuel recovery
 petroleum_refinery,Kerosene · Refinery,order_kerosene_1_75bb21ee5323,process_column_g1,Fuel conversion
 petroleum_refinery,Diesel G2 · Hydrotreat sour distillate,order_diesel_2_890c4fe6ca89,liquid_reactor_g1,Fuel conversion
-petroleum_refinery,Diesel G2 · Recover stale fuel,order_diesel_2_80027911464e,liquid_reactor_g1,Fuel recovery
+petroleum_refinery,Diesel G2 · Recover stale fuel,order_diesel_2_80027911464e,settling_tank_g1,Fuel recovery
 petroleum_refinery,Lubricant G1 · Refinery / synthesis,order_lubricant_1_37065c111875,liquid_reactor_g1,Fuel conversion
 petrochemical_plant,Fuel Gas G2 · Blend synthesis gas,order_fuel_gas_2_3d74df7029a8,gas_reactor_g2,Gas treatment
 petrochemical_plant,Fuel Gas G3 · Gas plant,order_fuel_gas_3_c9b2428cc27a,contactor_g1,Gas treatment
