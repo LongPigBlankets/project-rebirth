@@ -44,20 +44,23 @@ const TANK_COLOURS := {
 }
 static var _paints:Dictionary={}
 
-static func _paint_tank(tank:Node3D, art:String) -> void:
+static func tank_paint(art:String,frame:bool=false) -> StandardMaterial3D:
 	var palette:Array=TANK_COLOURS.get(art,["ede7d7","455d70"])
+	var colour:String=palette[1 if frame else 0]
+	if not _paints.has(colour):
+		var paint:=StandardMaterial3D.new()
+		paint.albedo_color=Color(colour)
+		paint.roughness=.46
+		paint.metallic=.14
+		_paints[colour]=paint
+	return _paints[colour]
+
+static func _paint_tank(tank:Node3D, art:String) -> void:
 	var body:MeshInstance3D=tank.find_children("*","MeshInstance3D",true,false)[0]
 	for i in body.mesh.get_surface_count():
 		var surface:=body.mesh.surface_get_material(i).resource_name
 		if surface not in ["tank_shell","tank_frame"]: continue
-		var colour:String=palette[0 if surface=="tank_shell" else 1]
-		if not _paints.has(colour):
-			var paint:=StandardMaterial3D.new()
-			paint.albedo_color=Color(colour)
-			paint.roughness=.46
-			paint.metallic=.14
-			_paints[colour]=paint
-		body.set_surface_override_material(i,_paints[colour])
+		body.set_surface_override_material(i,tank_paint(art,surface=="tank_frame"))
 
 const SHAPES := {
 	"vanadium_ore":"ore","magnesium_ore":"ore","alumina":"ore","e_waste":"ore","vanadium":"pallet","brine":"drum",

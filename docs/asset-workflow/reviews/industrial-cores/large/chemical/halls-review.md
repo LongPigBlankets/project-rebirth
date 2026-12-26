@@ -1,0 +1,25 @@
+# Chemical works · terraced process building
+
+Builder’s section review for owner inspection. I compared the [concept](concept.png) with the first Blender study from the [front](../../../../../../art_source/industrial_cores/large/chemical/first/front.png), [rear](../../../../../../art_source/industrial_cores/large/chemical/first/rear.png), [side](../../../../../../art_source/industrial_cores/large/chemical/first/terraces.png) and [above](../../../../../../art_source/industrial_cores/large/chemical/first/roof.png).
+
+| Section | First study against the concept | Revised construction |
+| --- | --- | --- |
+| Building profile | The four separate gables, ridge lights and gaps split the outline. The concept has long, low teal edges rising in stages. | The requested flat terraces run the full 31.63 m width. Each successive 12.7125 m section adds a 5.2 m storey. Roof slab tops sit at 5.365, 10.565, 15.765 and 20.965 m. |
+| Facades | The dark high windows were convincing at the front. Solid rear gables and uninterrupted cream panels below the side windows made the height hard to judge. | Each level has glazed openings, dark metal sashes, concrete sills, projecting head flashing and vertical folds in ivory cladding. Steel columns meet the piers between bays. Teal strips mark each slab. |
+| First terrace | Small turbine vents and boxes repeated across all four gables without distinguishing the process rooms. | Four twin-fan coolers sit over steel sleepers and concrete pads. Side louvers, guarded fan rotors and a central service opening distinguish the equipment from office ventilation. |
+| Second terrace | The earlier roof had the same fixtures as the first. | Two transformers have cooling fins, insulating sheds and covered leads. Two rows of six cabinets flank the access path. A low enclosed cable trough links each group. |
+| Third and fourth terraces | The concept shows tall vent stacks. The revised brief asks for ordinary office roof equipment on these floors. | Each roof carries two smaller air handlers with screened fans, intake louvers, insulated return ducts and flashed curbs, plus four small ventilators. |
+| Roof access and drainage | Narrow gaps and pitched sheets left no clear route around the fixtures. | Interior return stairs connect floor plates through a shared stairwell. The first three terraces have doors and central paving. The top has a fixed ladder and closed hatch. Guardrails sit above teal parapets. Side collectors and strapped rainwater downpipes follow solid piers. |
+| Ground connections | The existing front rack terminated short of the building. The concept’s crowded services could conceal upper glazing. | Only the front and rear ground-floor walls have process connection panels, centred at X ±11 m. Each reserves a flush 2.75 × 2.8 m area from Z 0.65 to 3.45 m. The other storeys have no process penetrations. |
+
+## Isolated Blender checks
+
+The first ray test caught 12 obstructed panes at the end columns. I adjusted the piers and column positions and reran the checks with the roof hatch installed. All 1,617 pane centres passed the shared transparent recess check. A 23 × 23 grid across each of the four feed panels returned the specified face plane at every point before pipe hardware was added. Nine upward rays through the ladder opening reached the underside of the hatch cover. The final building alone measured 285,244 triangles before bevel modifiers.
+
+This section check covers the authored Blender geometry. The full plant review covers the adjoining racks, stations and overall appearance. The roof drains and equipment connections represent exterior details. Internal utilities, electrical operation, runtime export and in-game performance were outside this check.
+
+## Revised render inspection
+
+The [front](../../../../../../art_source/industrial_cores/large/chemical/front.png) and [terrace](../../../../../../art_source/industrial_cores/large/chemical/terraces.png) views show four legible steps, with ground-floor windows partly hidden by the existing side rack. The [rear](../../../../../../art_source/industrial_cores/large/chemical/rear.png) shows four complete window rows and two low pipe groups either side of the central door. Interior framing is visible through the outermost panes. The rooms remain unfurnished.
+
+The [roof view](../../../../../../art_source/industrial_cores/large/chemical/roof.png) shows clear central paths and a distinct equipment profile on each of the first two levels. In the [cooling](../../../../../../art_source/industrial_cores/large/chemical/cooling.png), [electrical](../../../../../../art_source/industrial_cores/large/chemical/electrical.png) and [office](../../../../../../art_source/industrial_cores/large/chemical/offices.png) details, the fan guards, transformer fins, cabinet faces, return ducts, folded cladding and strapped rainwater leaders are visible. The broad, evenly spaced terraces give the upper floors a more regular silhouette than the concept’s staggered workshops. No serious visible clashes found in these views.

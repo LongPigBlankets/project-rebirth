@@ -22,10 +22,10 @@ Block Handling G1,block_handling_g1,Prototype,0,0,20 × Wood + 10 × Iron + 10 �
 Block Processing Station G1,block_processing_station_g1,Prototype,0,0,10 × Wood + 15 × Brick + 25 × Iron + 5 × Concrete Blocks,,1 × Construction Equipment G1+,res://assets/buildings/block_processing_station/block_processing_station_g1.glb
 Boiler,boiler,Production,4,0,10 × Brick + 5 × Wood,,1 × Construction Equipment G1+,
 Boiler G2 · Horizontal electric immersion boiler,boiler_g2,Production,5,0,10 × Electrical Components + 5 × Brick + 5 × Piping + 5 × Moving Parts + 5 × Steel,,1 × Construction Equipment G1+,res://assets/buildings/power/boiler_g2.glb
-Burner G1,burner_g1,Production,5,0,20 × Brick + 5 × Iron,,1 × Construction Equipment G1+,res://assets/buildings/power/burner_g1.glb
-Burner G2,burner_g2,Production,10,0,15 × Brick + 15 × Iron + 5 × Moving Parts,,1 × Construction Equipment G1+,res://assets/buildings/power/burner_g2.glb
-Burner G3,burner_g3,Production,14,0,15 × Brick + 20 × Iron + 10 × Moving Parts,,1 × Construction Equipment G2+,res://assets/buildings/power/burner_g3.glb
-Burner G4,burner_g4,Production,14,0,25 × Steel + 15 × Moving Parts + 10 × Brick,2 × High-Temperature Alloy G2+ + 3 × Piping G2+ + 10 × Brick G2+,1 × Construction Equipment G3+,res://assets/buildings/power/burner_g4.glb
+Burner G1,burner_g1,Production,6,0,20 × Brick + 5 × Iron,,1 × Construction Equipment G1+,res://assets/buildings/power/burner_g1.glb
+Burner G2,burner_g2,Production,11,0,15 × Brick + 15 × Iron + 5 × Moving Parts,,1 × Construction Equipment G1+,res://assets/buildings/power/burner_g2.glb
+Burner G3,burner_g3,Production,15,0,15 × Brick + 20 × Iron + 10 × Moving Parts,,1 × Construction Equipment G2+,res://assets/buildings/power/burner_g3.glb
+Burner G4,burner_g4,Production,15,0,25 × Steel + 15 × Moving Parts + 10 × Brick,2 × High-Temperature Alloy G2+ + 3 × Piping G2+ + 10 × Brick G2+,1 × Construction Equipment G3+,res://assets/buildings/power/burner_g4.glb
 Cable-stayed bridge G4,bridge_g4,Existing gameplay,0,0,150 × Steel + 200 × Concrete Blocks + 60 × Wire,,1 × Construction Equipment G4+,res://assets/buildings/bridges/bridge_g4.glb
 Campfire,campfire,Existing gameplay,0,0,5 × Wood,,1 × Construction Equipment G1+,
 Carbon Source,carbon_feeder,Existing gameplay,0,0,10 × Brick + 10 × Iron + 10 × Concrete Blocks,,1 × Construction Equipment G1+,
@@ -207,9 +207,9 @@ Press G3 · Hydraulic forging press,press_g3,Production,47,0,5 × Electrical Com
 Press G4 · Hot isostatic press,press_g4,Production,58,0,5 × Electrical Components + 15 × Steel + 5 × Glass Cullet + 5 × Brick + 5 × Moving Parts + 1 × Motor + 1 × Compressor + 1 × Vessel + 5 × Piping + 5 × Frame + 5 × High-Temperature Alloy,4 × Tool G6+ + 2 × Computers · Servers G3+ + 1 × Industrial Robots G1+ + 1 × Hydraulic Equipment G4+,1 × Construction Equipment G3+,res://assets/buildings/press/press_g4.glb
 Process Chamber,process_chamber,Production,13,0,10 × Brick + 10 × Iron + 10 × Concrete Blocks,,1 × Construction Equipment G1+,
 Process Chamber G2,process_chamber_g2,Production,29,0,30 × Brick + 20 × Iron + 20 × Concrete Blocks,2 × Vessel G2+ + 10 × Brick G2+,1 × Construction Equipment G1+,res://assets/buildings/steelworks/process_chamber_g2.glb
-Process Column G1,process_column_g1,Production,19,0,10 × Moving Parts,4 × Piping G2+,1 × Construction Equipment G1+,res://assets/buildings/reviewed/process_column_g1_filled.glb
-Process Column G2,process_column_g2,Production,29,0,10 × Steel,3 × Vessel G2+ + 14 × Piping G2+,1 × Construction Equipment G1+,res://assets/buildings/reviewed/process_column_g2_filled.glb
-Process Column G3,process_column_g3,Production,32,0,10 × Steel,1 × Tool G5+ + 3 × Vessel G2+ + 16 × Piping G2+,1 × Construction Equipment G1+,res://assets/buildings/reviewed/process_column_g3_filled.glb
+Process Column G1,process_column_g1,Production,18,0,10 × Moving Parts,4 × Piping G2+,1 × Construction Equipment G1+,res://assets/buildings/reviewed/process_column_g1_filled.glb
+Process Column G2,process_column_g2,Production,28,0,10 × Steel,3 × Vessel G2+ + 14 × Piping G2+,1 × Construction Equipment G1+,res://assets/buildings/reviewed/process_column_g2_filled.glb
+Process Column G3,process_column_g3,Production,31,0,10 × Steel,1 × Tool G5+ + 3 × Vessel G2+ + 16 × Piping G2+,1 × Construction Equipment G1+,res://assets/buildings/reviewed/process_column_g3_filled.glb
 Process Heat Recovery G1 · Buried-header heat connector,process_heat_recovery,Prototype,0,0,10 × Steel + 5 × Brick + 5 × Concrete Blocks + 5 × Iron + 10 × Moving Parts,6 × Piping G4+ + 3 × High-Temperature Alloy G2+,1 × Construction Equipment G1+,res://assets/buildings/reviewed/process_heat_recovery.glb
 Process Heat Recovery G2 · Induced-draught heat main,process_heat_recovery_g2,Prototype,0,0,5 × Wire + 10 × Steel + 5 × Brick + 5 × Concrete Blocks + 10 × Iron + 5 × Moving Parts,6 × Piping G4+ + 3 × High-Temperature Alloy G2+,1 × Construction Equipment G1+,res://assets/buildings/reviewed/process_heat_recovery_g2.glb
 Public Toilets G2,public_toilets,Existing gameplay,0,0,15 × Brick + 5 × Concrete Blocks + 5 × Piping,5 × Piping G2+,1 × Construction Equipment G1+,res://assets/buildings/sanitation/toilets_g2.glb

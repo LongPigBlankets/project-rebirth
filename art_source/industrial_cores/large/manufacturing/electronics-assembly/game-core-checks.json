@@ -1,0 +1,26 @@
+{
+  "west_north": {
+    "marker": true,
+    "roller_edges": 2,
+    "services": 4,
+    "clear_depth_m": 3
+  },
+  "east_north": {
+    "marker": true,
+    "roller_edges": 2,
+    "services": 4,
+    "clear_depth_m": 3
+  },
+  "west_south": {
+    "marker": true,
+    "roller_edges": 2,
+    "services": 4,
+    "clear_depth_m": 3
+  },
+  "east_south": {
+    "marker": true,
+    "roller_edges": 2,
+    "services": 4,
+    "clear_depth_m": 3
+  }
+}

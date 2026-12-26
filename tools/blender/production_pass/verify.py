@@ -25,6 +25,8 @@ def check_windows(scene,g):
                 if scene['model']=='data_g1' and nz==2:
                     h=z+height*(.395 if j==0 else .895)
                 ref=Vector((axis,u,h)) if side else Vector((u,axis,h))
+                if side==2:  # Rear gable, exterior faces +Y
+                    normal,ref=Vector((0,1,0)),Vector((u,axis,h))
                 if scene['model'].startswith(('rail_','marine_')):
                     normal=Vector((0,side,0)) if side else Vector((1,0,0))
                     ref=Vector((-u,axis,h)) if side else Vector((-axis,u,h))

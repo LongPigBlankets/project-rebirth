@@ -4,7 +4,7 @@
 
 The current game has 295 building records, including 269 direct GLB references. The other records include assembled models such as pipe and workshop components. This pass uses the production catalogue’s temporary hosts as the gap list and adds dedicated kitchens in place of repeated hearths.
 
-The Industrial Farm adds 55 grade-specific schedules outside the original audit. Of 1,048 production orders, 95 currently use temporary hosts. The 20 proposed families cover 89 of these. The remaining 6 fit existing equipment. The briefs also include 136 existing routes to show how equipment can be shared. Each production order counts once. The six base kitchen actions in recipes.json are additional.
+The Industrial Farm adds 55 grade-specific schedules outside the original audit. Of 1,049 production orders, 95 currently use temporary hosts. The 20 proposed families cover 89 of these. The remaining 6 fit existing equipment. The briefs also include 136 existing routes to show how equipment can be shared. Each production order counts once. The six base kitchen actions in recipes.json are additional.
 
 ## Building footprints
 

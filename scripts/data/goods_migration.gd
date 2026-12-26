@@ -86,7 +86,7 @@ static func apply(data: Dictionary) -> void:
 		var buffers:=DataSchema.dictionary(building.get("inventory_buffers"))
 		_inventory(buffers)
 		var kind:=DataSchema.string_value(building.get("building_type"),DataSchema.string_value(building.get("kind")))
-		if kind!="boiler" and kind not in Definitions.HOT_WATER_PIPES: _cool_water(buffers)
+		if kind not in ["boiler","boiler_g2",Definitions.HEAT_RECOVERY,Definitions.STEAM_BLOCK] and kind not in Definitions.THERMAL_PIPES: _cool_water(buffers)
 		if building.get("current_recipe") in RENAMED_RECIPES:
 			building.current_recipe=RENAMED_RECIPES[building.current_recipe]
 		elif building.get("current_recipe") in REMOVED_RECIPES:

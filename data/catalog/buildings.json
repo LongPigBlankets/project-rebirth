@@ -452,6 +452,32 @@
     "ports": [{"id": "a", "offset": [0, 0], "direction": "west", "kind": "two_way", "transport_class": "liquid", "height": 0.35}, {"id": "b", "offset": [0, 0], "direction": "north", "kind": "two_way", "transport_class": "liquid", "height": 0.35}]
   },
   {
+    "id": "steam_pipe",
+    "name": "Steam Pipe",
+    "footprint": [1, 1],
+    "color": "789ba7",
+    "module": true,
+    "worker_slots": 0,
+    "construction_cost": {"piping": 1},
+    "construction_hours": 1,
+    "hit_height": 3.31,
+    "description": "Raised 2 m run carrying steam and its heat. Steam loses one heat grade per kilometre. Low heat steam condenses into hot water.",
+    "ports": [{"id": "a", "offset": [0, 0], "direction": "west", "kind": "two_way", "transport_class": "steam", "height": 3.08, "storage_capacity": 2}, {"id": "b", "offset": [0, 0], "direction": "east", "kind": "two_way", "transport_class": "steam", "height": 3.08, "storage_capacity": 2}]
+  },
+  {
+    "id": "steam_pipe_elbow",
+    "name": "Steam Pipe Elbow",
+    "footprint": [1, 1],
+    "color": "789ba7",
+    "module": true,
+    "worker_slots": 0,
+    "construction_cost": {"piping": 1},
+    "construction_hours": 1,
+    "hit_height": 3.31,
+    "description": "Raised 2 m run carrying steam and its heat. Steam loses one heat grade per kilometre. Low heat steam condenses into hot water.",
+    "ports": [{"id": "a", "offset": [0, 0], "direction": "west", "kind": "two_way", "transport_class": "steam", "height": 3.08, "storage_capacity": 2}, {"id": "b", "offset": [0, 0], "direction": "north", "kind": "two_way", "transport_class": "steam", "height": 3.08, "storage_capacity": 2}]
+  },
+  {
     "id": "hot_water_pipe",
     "name": "Hot Water Pipe",
     "footprint": [1, 1],
@@ -12329,6 +12355,7 @@
         "transport_class": "gas",
         "height": 0.45,
         "carries": [
+          "retort_gas",
           "coal_gas",
           "air_gas"
         ]
@@ -12457,6 +12484,7 @@
         "transport_class": "gas",
         "height": 0.45,
         "carries": [
+          "retort_gas",
           "coal_gas",
           "air_gas"
         ]
@@ -19156,7 +19184,7 @@
     ],
     "asset": "res://assets/conveyors/flat/flat_conveyor_g1_single.glb",
     "factory": "workshop",
-    "prototype": true,
+    "prototype": false,
     "hit_height": 1.4,
     "color": "7f8b8d",
     "module": true,
@@ -19185,8 +19213,8 @@
       "research",
       "unlock"
     ],
-    "description": "Flat conveyor G1 · Single.",
-    "ports": [],
+    "description": "Carries Manufacturing Core G2 output along aligned flat conveyors. Leave the last tile clear for collection.",
+    "ports": [{"id": "in1", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "palletized", "height": 0.8}, {"id": "out1", "offset": [0, 1], "direction": "south", "kind": "out", "transport_class": "palletized", "height": 0.8}],
     "kind": "module",
     "placeable": true,
     "conveyor_visual": {
@@ -19216,7 +19244,7 @@
         1
       ],
       "throughput_multiplier": 1,
-      "network_implemented": false,
+      "network_implemented": true,
       "inventory": "one route"
     }
   },
@@ -19233,7 +19261,7 @@
     ],
     "asset": "res://assets/conveyors/flat/flat_conveyor_g1_double.glb",
     "factory": "workshop",
-    "prototype": true,
+    "prototype": false,
     "hit_height": 1.4,
     "color": "7f8b8d",
     "module": true,
@@ -19262,8 +19290,8 @@
       "research",
       "unlock"
     ],
-    "description": "Flat conveyor G1 · Paired.",
-    "ports": [],
+    "description": "Carries Manufacturing Core G2 output along aligned flat conveyors. Leave the last tile clear for collection.",
+    "ports": [{"id": "in1", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "palletized", "height": 0.8}, {"id": "out1", "offset": [0, 1], "direction": "south", "kind": "out", "transport_class": "palletized", "height": 0.8}, {"id": "in2", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "palletized", "height": 0.8}, {"id": "out2", "offset": [1, 1], "direction": "south", "kind": "out", "transport_class": "palletized", "height": 0.8}],
     "kind": "module",
     "placeable": true,
     "conveyor_visual": {
@@ -19294,8 +19322,8 @@
         1
       ],
       "throughput_multiplier": 1,
-      "network_implemented": false,
-      "inventory": "one shared route"
+      "network_implemented": true,
+      "inventory": "two independent lanes"
     }
   },
   {
@@ -19311,7 +19339,7 @@
     ],
     "asset": "res://assets/conveyors/flat/flat_conveyor_g2_single.glb",
     "factory": "workshop",
-    "prototype": true,
+    "prototype": false,
     "hit_height": 1.4,
     "color": "7f8b8d",
     "module": true,
@@ -19341,8 +19369,8 @@
       "research",
       "unlock"
     ],
-    "description": "Flat conveyor G2 · Single.",
-    "ports": [],
+    "description": "Carries Manufacturing Core G2 output along aligned flat conveyors. Leave the last tile clear for collection.",
+    "ports": [{"id": "in1", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "palletized", "height": 0.8}, {"id": "out1", "offset": [0, 1], "direction": "south", "kind": "out", "transport_class": "palletized", "height": 0.8}],
     "kind": "module",
     "placeable": true,
     "conveyor_visual": {
@@ -19372,7 +19400,7 @@
         1
       ],
       "throughput_multiplier": 3,
-      "network_implemented": false,
+      "network_implemented": true,
       "inventory": "one route"
     }
   },
@@ -19389,7 +19417,7 @@
     ],
     "asset": "res://assets/conveyors/flat/flat_conveyor_g2_double.glb",
     "factory": "workshop",
-    "prototype": true,
+    "prototype": false,
     "hit_height": 1.4,
     "color": "7f8b8d",
     "module": true,
@@ -19419,8 +19447,8 @@
       "research",
       "unlock"
     ],
-    "description": "Flat conveyor G2 · Paired.",
-    "ports": [],
+    "description": "Carries Manufacturing Core G2 output along aligned flat conveyors. Leave the last tile clear for collection.",
+    "ports": [{"id": "in1", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "palletized", "height": 0.8}, {"id": "out1", "offset": [0, 1], "direction": "south", "kind": "out", "transport_class": "palletized", "height": 0.8}, {"id": "in2", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "palletized", "height": 0.8}, {"id": "out2", "offset": [1, 1], "direction": "south", "kind": "out", "transport_class": "palletized", "height": 0.8}],
     "kind": "module",
     "placeable": true,
     "conveyor_visual": {
@@ -19451,8 +19479,8 @@
         1
       ],
       "throughput_multiplier": 3,
-      "network_implemented": false,
-      "inventory": "one shared route"
+      "network_implemented": true,
+      "inventory": "two independent lanes"
     }
   },
   {
@@ -19468,7 +19496,7 @@
     ],
     "asset": "res://assets/conveyors/flat/flat_conveyor_g3_single.glb",
     "factory": "workshop",
-    "prototype": true,
+    "prototype": false,
     "hit_height": 1.4,
     "color": "7f8b8d",
     "module": true,
@@ -19498,8 +19526,8 @@
       "research",
       "unlock"
     ],
-    "description": "Flat conveyor G3 · Single.",
-    "ports": [],
+    "description": "Carries Manufacturing Core G2 output along aligned flat conveyors. Leave the last tile clear for collection.",
+    "ports": [{"id": "in1", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "palletized", "height": 0.8}, {"id": "out1", "offset": [0, 1], "direction": "south", "kind": "out", "transport_class": "palletized", "height": 0.8}],
     "kind": "module",
     "placeable": true,
     "conveyor_visual": {
@@ -19529,7 +19557,7 @@
         1
       ],
       "throughput_multiplier": 6,
-      "network_implemented": false,
+      "network_implemented": true,
       "inventory": "one route"
     }
   },
@@ -19546,7 +19574,7 @@
     ],
     "asset": "res://assets/conveyors/flat/flat_conveyor_g3_double.glb",
     "factory": "workshop",
-    "prototype": true,
+    "prototype": false,
     "hit_height": 1.4,
     "color": "7f8b8d",
     "module": true,
@@ -19576,8 +19604,8 @@
       "research",
       "unlock"
     ],
-    "description": "Flat conveyor G3 · Paired.",
-    "ports": [],
+    "description": "Carries Manufacturing Core G2 output along aligned flat conveyors. Leave the last tile clear for collection.",
+    "ports": [{"id": "in1", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "palletized", "height": 0.8}, {"id": "out1", "offset": [0, 1], "direction": "south", "kind": "out", "transport_class": "palletized", "height": 0.8}, {"id": "in2", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "palletized", "height": 0.8}, {"id": "out2", "offset": [1, 1], "direction": "south", "kind": "out", "transport_class": "palletized", "height": 0.8}],
     "kind": "module",
     "placeable": true,
     "conveyor_visual": {
@@ -19608,8 +19636,8 @@
         1
       ],
       "throughput_multiplier": 6,
-      "network_implemented": false,
-      "inventory": "one shared route"
+      "network_implemented": true,
+      "inventory": "two independent lanes"
     }
   },
   {
@@ -19625,7 +19653,7 @@
     ],
     "asset": "res://assets/conveyors/flat/flat_conveyor_g4_single.glb",
     "factory": "workshop",
-    "prototype": true,
+    "prototype": false,
     "hit_height": 1.4,
     "color": "7f8b8d",
     "module": true,
@@ -19655,8 +19683,8 @@
       "research",
       "unlock"
     ],
-    "description": "Flat conveyor G4 · Single.",
-    "ports": [],
+    "description": "Carries Manufacturing Core G2 output along aligned flat conveyors. Leave the last tile clear for collection.",
+    "ports": [{"id": "in1", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "palletized", "height": 0.8}, {"id": "out1", "offset": [0, 1], "direction": "south", "kind": "out", "transport_class": "palletized", "height": 0.8}],
     "kind": "module",
     "placeable": true,
     "conveyor_visual": {
@@ -19686,7 +19714,7 @@
         1
       ],
       "throughput_multiplier": 12,
-      "network_implemented": false,
+      "network_implemented": true,
       "inventory": "one route"
     }
   },
@@ -19703,7 +19731,7 @@
     ],
     "asset": "res://assets/conveyors/flat/flat_conveyor_g4_double.glb",
     "factory": "workshop",
-    "prototype": true,
+    "prototype": false,
     "hit_height": 1.4,
     "color": "7f8b8d",
     "module": true,
@@ -19733,8 +19761,8 @@
       "research",
       "unlock"
     ],
-    "description": "Flat conveyor G4 · Paired.",
-    "ports": [],
+    "description": "Carries Manufacturing Core G2 output along aligned flat conveyors. Leave the last tile clear for collection.",
+    "ports": [{"id": "in1", "offset": [0, 0], "direction": "north", "kind": "in", "transport_class": "palletized", "height": 0.8}, {"id": "out1", "offset": [0, 1], "direction": "south", "kind": "out", "transport_class": "palletized", "height": 0.8}, {"id": "in2", "offset": [1, 0], "direction": "north", "kind": "in", "transport_class": "palletized", "height": 0.8}, {"id": "out2", "offset": [1, 1], "direction": "south", "kind": "out", "transport_class": "palletized", "height": 0.8}],
     "kind": "module",
     "placeable": true,
     "conveyor_visual": {
@@ -19765,8 +19793,8 @@
         1
       ],
       "throughput_multiplier": 12,
-      "network_implemented": false,
-      "inventory": "one shared route"
+      "network_implemented": true,
+      "inventory": "two independent lanes"
     }
   },
   {
@@ -30815,6 +30843,16 @@
   {"id":"maintenance_g1","name":"O&M Centre G1","grade":1,"tech_level":3,"footprint":[10,6],"color":"55768f","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/maintenance/maintenance_g1.glb","capabilities":{},"construction_hours":72,"construction_cost":{"tool":1,"welding_equipment":1,"frame":1},"hit_height":6.736,"ports":[],"description":"TL3 · 20 × 12 m. Maintenance coverage up to 20 m. Single garage."},
   {"id":"maintenance_g2","name":"O&M Centre G2","grade":2,"tech_level":4,"footprint":[10,6],"color":"55768f","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/maintenance/maintenance_g2.glb","capabilities":{},"construction_hours":120,"construction_cost":{"tool":1,"welding_equipment":1,"frame":2,"wire":2,"computers":1},"hit_height":6.92,"ports":[],"description":"TL4 · 20 × 12 m. Maintenance coverage up to 40 m. Single garage and farm or industrial robot repairs."},
   {"id":"maintenance_g3","name":"O&M Centre G3","grade":3,"tech_level":5,"footprint":[12,9],"color":"55768f","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/maintenance/maintenance_g3.glb","capabilities":{},"construction_hours":168,"construction_cost":{"tool":1,"welding_equipment":1,"frame":3,"wire":4,"integrated_electronics":1,"computers":2},"hit_height":13.491,"ports":[],"description":"TL5 · 24 × 18 m. Maintenance coverage up to 80 m. Double garage, rooftop workshop and specialist medical robot repairs."},
+  {"id":"metal_refinery_g1","name":"Metal Refinery G1","grade":1,"tech_level":3,"footprint":[20,60],"footprint_m":[40,120],"color":"9b583c","worker_slots":4,"allowed_recipes":[],"asset":"res://assets/buildings/metal_refinery/metal_refinery_g1.glb","capabilities":{},"construction_hours":144,"construction_cost":{"concrete_block":48,"steel":32,"brick":40,"vessel":12,"piping":24,"motor":8,"moving_parts":8,"window_glazing":16},"hit_height":21.0756,"description":"Cast and cool liquid metals and alloys in two jobs at 1.5× speed. Select a metal and grade. Steel also needs water."},
+  {"id":"metal_refinery_g2","name":"Metal Refinery G2","grade":2,"tech_level":5,"footprint":[20,60],"footprint_m":[40,120],"color":"9b583c","worker_slots":4,"allowed_recipes":[],"asset":"res://assets/buildings/metal_refinery/metal_refinery_g2.glb","capabilities":{},"construction_hours":216,"construction_cost":{"concrete_block":72,"steel":48,"brick":60,"vessel":18,"piping":36,"motor":12,"moving_parts":12,"window_glazing":24},"hit_height":39.7598,"description":"TL5+ · 2× processing speed. Cast and cool liquid metals and alloys in two jobs at 1.5× speed. Select a metal and grade. Steel also needs water."},
+  {"id":"petroleum_refinery_g1","name":"Petroleum Refinery G1","grade":1,"tech_level":4,"footprint":[20,60],"footprint_m":[40,120],"color":"7c6251","worker_slots":4,"allowed_recipes":[],"asset":"res://assets/buildings/petroleum_refinery/petroleum_refinery_g1.glb","capabilities":{},"construction_hours":144,"construction_cost":{"concrete_block":48,"steel":32,"vessel":20,"piping":56,"motor":8,"moving_parts":6},"hit_height":59.229,"description":"Distil crude oil into light, medium and heavy fractions. Refine fuels, recover stale stock or separate vacuum residue. Access via the front control house."},
+  {"id":"petroleum_refinery_g2","name":"Petroleum Refinery G2","grade":2,"tech_level":6,"footprint":[20,60],"footprint_m":[40,120],"color":"7c6251","worker_slots":4,"allowed_recipes":[],"asset":"res://assets/buildings/petroleum_refinery/petroleum_refinery_g2.glb","capabilities":{},"construction_hours":216,"construction_cost":{"concrete_block":72,"steel":48,"vessel":30,"piping":84,"motor":12,"moving_parts":9},"hit_height":72,"description":"TL6 · 2× processing speed. Distil crude oil into light, medium and heavy fractions. Refine fuels, recover stale stock or separate vacuum residue. Access via the front control house."},
+  {"id":"petrochemical_plant_g1","name":"Petrochemical Plant G1","grade":1,"tech_level":4,"footprint":[20,60],"footprint_m":[40,120],"color":"9f4639","worker_slots":4,"allowed_recipes":[],"asset":"res://assets/buildings/petrochemical_plant/petrochemical_plant_g1.glb","capabilities":{},"construction_hours":144,"construction_cost":{"concrete_block":48,"steel":32,"vessel":18,"piping":56,"motor":10,"moving_parts":6,"brick":16},"hit_height":45.368,"description":"Crack naphtha or ethane into olefins, treat gas and make hydrogen, aromatics, methanol, solvent or synthetic lubricant. Use Polymer Works for plastics."},
+  {"id":"petrochemical_plant_g2","name":"Petrochemical Plant G2","grade":2,"tech_level":6,"footprint":[20,60],"footprint_m":[40,120],"color":"9f4639","worker_slots":4,"allowed_recipes":[],"asset":"res://assets/buildings/petrochemical_plant/petrochemical_plant_g2.glb","capabilities":{},"construction_hours":216,"construction_cost":{"concrete_block":72,"steel":48,"vessel":27,"piping":84,"motor":15,"moving_parts":9,"brick":24},"hit_height":59.8,"description":"TL6 · 2× processing speed. Crack naphtha or ethane into olefins, treat gas and make hydrogen, aromatics, methanol, solvent or synthetic lubricant. Use Polymer Works for plastics.","ports":[{"id":"pipe_out_1","offset":[2,0],"direction":"north","kind":"out","transport_class":"gas","height":0.65,"carries":["fuel_gas","carbon_dioxide","olefins","hydrogen","carbon_monoxide"]},{"id":"pipe_out_2","offset":[4,0],"direction":"north","kind":"out","transport_class":"gas","height":0.65,"carries":["fuel_gas","carbon_dioxide","olefins","hydrogen","carbon_monoxide"]},{"id":"pipe_out_3","offset":[6,0],"direction":"north","kind":"out","transport_class":"liquid","height":0.65,"carries":["aromatics","methanol","lubricant","solvent"]},{"id":"pipe_out_4","offset":[8,0],"direction":"north","kind":"out","transport_class":"liquid","height":0.65,"carries":["aromatics","methanol","lubricant","solvent"]},{"id":"pipe_out_bulk","offset":[9,0],"direction":"north","kind":"out","transport_class":"bulk","height":0.65,"carries":["sulfur"]}]},
+  {"id":"chemical_plant_g1","name":"Chemical Plant G1","grade":1,"tech_level":4,"footprint":[20,60],"footprint_m":[40,120],"color":"276e74","worker_slots":4,"allowed_recipes":[],"asset":"res://assets/buildings/chemical_plant/chemical_plant_g1.glb","capabilities":{},"construction_hours":144,"construction_cost":{"concrete_block":48,"steel":32,"vessel":24,"piping":56,"motor":18,"moving_parts":8,"window_glazing":12},"hit_height":23.1097,"description":"Batch reactors, scrubbers and presses for acids, alkalis, specialty chemicals, catalysts, lithium salts, solvent treatment, cleaners and paint. Staff enter through the rear doors."},
+  {"id":"chemical_plant_g2","name":"Chemical Plant G2","grade":2,"tech_level":6,"footprint":[20,60],"footprint_m":[40,120],"color":"276e74","worker_slots":4,"allowed_recipes":[],"asset":"res://assets/buildings/chemical_plant/chemical_plant_g2.glb","capabilities":{},"construction_hours":216,"construction_cost":{"concrete_block":72,"steel":48,"vessel":36,"piping":84,"motor":27,"moving_parts":12,"window_glazing":18},"hit_height":23.6418,"description":"TL6 · 2× processing speed. Batch reactors, scrubbers and presses for acids, alkalis, specialty chemicals, catalysts, lithium salts, solvent treatment, cleaners and paint. Staff enter through the rear doors."},
+  {"id":"polymer_works_g1","name":"Polymer Works G1","grade":1,"tech_level":4,"footprint":[20,60],"footprint_m":[40,120],"color":"427468","worker_slots":4,"allowed_recipes":[],"asset":"res://assets/buildings/polymer_works/polymer_works_g1.glb","capabilities":{},"construction_hours":120,"construction_cost":{"concrete_block":48,"steel":24,"vessel":16,"piping":40,"motor":8,"moving_parts":6},"hit_height":51.649,"ports":[{"id":"belt_out","offset":[9,0],"direction":"north","kind":"out","transport_class":"bulk","height":0.8},{"id":"pipe_out","offset":[12,0],"direction":"north","kind":"out","transport_class":"liquid","height":0.65}],"description":"Integrated polymer lines for thermoplastics and thermosets. Collect finished goods at the rear loading bays. Keep the approach clear for vehicles."},
+  {"id":"polymer_works_g2","name":"Polymer Works G2","grade":2,"tech_level":6,"footprint":[20,60],"footprint_m":[40,120],"color":"427468","worker_slots":4,"allowed_recipes":[],"asset":"res://assets/buildings/polymer_works/polymer_works_g2.glb","capabilities":{},"construction_hours":180,"construction_cost":{"concrete_block":72,"steel":36,"vessel":24,"piping":60,"motor":12,"moving_parts":9},"hit_height":58.649,"ports":[{"id":"belt_out","offset":[9,0],"direction":"north","kind":"out","transport_class":"bulk","height":0.8},{"id":"pipe_out","offset":[12,0],"direction":"north","kind":"out","transport_class":"liquid","height":0.65}],"description":"TL6 · 2× processing speed. Integrated polymer lines for thermoplastics and thermosets. Collect finished goods at the rear loading bays. Keep the approach clear for vehicles."},
   {"id":"mixer_g1","name":"Mixer G1","grade":1,"tech_level":3,"footprint":[8,8],"color":"797c51","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/mixer/mixer_g1.glb","capabilities":{},"construction_hours":48,"construction_cost":{"concrete_block":3,"vessel":1,"piping":2,"motor":1,"moving_parts":1},"hit_height":4.948,"ports":[{"id":"feed_in","offset":[0,3],"direction":"west","kind":"in","transport_class":"liquid","height":0.65},{"id":"mix_out","offset":[7,3],"direction":"east","kind":"out","transport_class":"liquid","height":0.65}],"description":"Blend paint, cleaners and lubricants, feed a Granulator for fertiliser or mix resin and chemical feeds for connected lines.","footprint_m":[15,15]},
   {"id":"mixer_g2","name":"Mixer G2","grade":2,"tech_level":5,"footprint":[13,10],"color":"797c51","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/mixer/mixer_g2.glb","capabilities":{},"construction_hours":72,"construction_cost":{"concrete_block":5,"vessel":2,"piping":3,"motor":2,"moving_parts":2},"hit_height":5.105,"ports":[{"id":"feed_in","offset":[0,4],"direction":"west","kind":"in","transport_class":"liquid","height":0.65},{"id":"mix_out","offset":[12,4],"direction":"east","kind":"out","transport_class":"liquid","height":0.65}],"description":"2× processing speed. Linked machines run at the slower grade. Blend paint, cleaners and lubricants, feed a Granulator for fertiliser or mix resin and chemical feeds for connected lines.","footprint_m":[25,20]},
   {"id":"heat_exchanger_g1","name":"Heat Exchanger G1","grade":1,"tech_level":4,"footprint":[8,8],"color":"89a5ac","worker_slots":0,"allowed_recipes":[],"asset":"res://assets/buildings/heat_exchanger/heat_exchanger_g1.glb","capabilities":{},"construction_hours":72,"construction_cost":{"concrete_block":2,"vessel":1,"piping":6},"hit_height":4.497,"ports":[{"id":"gas_in","offset":[0,3],"direction":"west","kind":"in","transport_class":"gas","height":0.45},{"id":"gas_out","offset":[7,3],"direction":"east","kind":"out","transport_class":"gas","height":0.45},{"id":"water_in","offset":[7,4],"direction":"east","kind":"in","transport_class":"liquid","height":0.65},{"id":"water_out","offset":[0,4],"direction":"west","kind":"out","transport_class":"liquid","height":0.65}],"description":"Connect the gas inlet to a Heating Container or Gas Reactor. Use the gas outlet for downstream separation or absorption.","footprint_m":[15,15]},
@@ -30840,5 +30878,1085 @@
   {"id":"insulation_g1","name":"Insulation Works G1","grade":1,"tech_level":2,"footprint":[7,5],"color":"97633f","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/insulation/insulation_g1.glb","capabilities":{},"construction_hours":60,"construction_cost":{"sawn_lumber":24,"brick":15,"iron":6,"moving_parts":2,"window_glazing":3},"hit_height":8,"description":"TL2 · 14 × 10 m. Press grasses and forestry residues into fibre mats."},
   {"id":"insulation_g2","name":"Insulation Works G2","grade":2,"tech_level":5,"footprint":[7,5],"color":"818990","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/insulation/insulation_g2.glb","capabilities":{},"construction_hours":120,"construction_cost":{"steel":20,"brick":16,"window_glazing":4,"motor":3,"moving_parts":6,"wire":8,"piping":6},"hit_height":8,"description":"TL5 · 14 × 10 m. Also form glass fibre rolls, thermoset panels and advanced silica insulation."},
   {"id":"industrial_farm_g1","name":"Industrial Farm G1","grade":1,"tech_level":4,"footprint":[50,25],"color":"88973f","worker_slots":1,"allowed_recipes":["industrial_farm_g1_grains_base","industrial_farm_g1_grains_organic","industrial_farm_g1_grains_chemical","industrial_farm_g1_corn_base","industrial_farm_g1_corn_organic","industrial_farm_g1_corn_chemical","industrial_farm_g1_rice_base","industrial_farm_g1_rice_organic","industrial_farm_g1_rice_chemical","industrial_farm_g1_cotton_base","industrial_farm_g1_cotton_organic","industrial_farm_g1_cotton_chemical","industrial_farm_g1_sugarcane_base","industrial_farm_g1_sugarcane_organic","industrial_farm_g1_sugarcane_chemical","industrial_farm_g1_vegetables_base","industrial_farm_g1_fruit_base","industrial_farm_g1_legumes_base","industrial_farm_g1_legumes_organic","industrial_farm_g1_legumes_chemical","industrial_farm_g1_starches_base","industrial_farm_g1_sugar_beets_base","industrial_farm_g1_sugar_beets_organic","industrial_farm_g1_sugar_beets_chemical"],"asset":"res://assets/buildings/industrial_farm/industrial_farm_g1.glb","capabilities":{"horticulture":3},"construction_hours":144,"construction_cost":{"steel":85,"concrete_block":90,"piping":35,"wire":24,"motor":4,"agricultural_equipment":1,"electrical_components":10},"hit_height":17,"description":"TL4 · 100 × 50 m. 72 × 40 m planted. One operator. 25% more crop per planted m². Water inlet first, then storage. Pick up harvests in the 20 × 6 m loading yard.","ports":[{"id":"water_in","offset":[0,10],"direction":"west","kind":"in","transport_class":"liquid","height":0.35,"storage_capacity":320}]},
-  {"id":"industrial_farm_g2","name":"Industrial Farm G2","grade":2,"tech_level":5,"footprint":[50,25],"color":"88973f","worker_slots":0,"allowed_recipes":["industrial_farm_g2_grains_base","industrial_farm_g2_grains_organic","industrial_farm_g2_grains_chemical","industrial_farm_g2_grains_advanced","industrial_farm_g2_corn_base","industrial_farm_g2_corn_organic","industrial_farm_g2_corn_chemical","industrial_farm_g2_corn_advanced","industrial_farm_g2_rice_base","industrial_farm_g2_rice_organic","industrial_farm_g2_rice_chemical","industrial_farm_g2_rice_advanced","industrial_farm_g2_cotton_base","industrial_farm_g2_cotton_organic","industrial_farm_g2_cotton_chemical","industrial_farm_g2_cotton_advanced","industrial_farm_g2_sugarcane_base","industrial_farm_g2_sugarcane_organic","industrial_farm_g2_sugarcane_chemical","industrial_farm_g2_sugarcane_advanced","industrial_farm_g2_vegetables_base","industrial_farm_g2_fruit_base","industrial_farm_g2_legumes_base","industrial_farm_g2_legumes_organic","industrial_farm_g2_legumes_chemical","industrial_farm_g2_legumes_advanced","industrial_farm_g2_starches_base","industrial_farm_g2_sugar_beets_base","industrial_farm_g2_sugar_beets_organic","industrial_farm_g2_sugar_beets_chemical","industrial_farm_g2_sugar_beets_advanced"],"asset":"res://assets/buildings/industrial_farm/industrial_farm_g2.glb","capabilities":{"horticulture":4},"construction_hours":288,"construction_cost":{"steel":120,"concrete_block":90,"piping":35,"wire":24,"motor":8,"agricultural_equipment":1,"electrical_components":10,"computers":3,"hydraulic_equipment":4},"hit_height":17,"description":"TL5+ · 100 × 50 m. 78 × 48 m planted. Automated. 25% more crop per planted m². Water inlet first, then storage. Pick up harvests in the 20 × 6 m loading yard.","ports":[{"id":"water_in","offset":[0,10],"direction":"west","kind":"in","transport_class":"liquid","height":0.35,"storage_capacity":416}]}
+  {"id":"industrial_farm_g2","name":"Industrial Farm G2","grade":2,"tech_level":5,"footprint":[50,25],"color":"88973f","worker_slots":0,"allowed_recipes":["industrial_farm_g2_grains_base","industrial_farm_g2_grains_organic","industrial_farm_g2_grains_chemical","industrial_farm_g2_grains_advanced","industrial_farm_g2_corn_base","industrial_farm_g2_corn_organic","industrial_farm_g2_corn_chemical","industrial_farm_g2_corn_advanced","industrial_farm_g2_rice_base","industrial_farm_g2_rice_organic","industrial_farm_g2_rice_chemical","industrial_farm_g2_rice_advanced","industrial_farm_g2_cotton_base","industrial_farm_g2_cotton_organic","industrial_farm_g2_cotton_chemical","industrial_farm_g2_cotton_advanced","industrial_farm_g2_sugarcane_base","industrial_farm_g2_sugarcane_organic","industrial_farm_g2_sugarcane_chemical","industrial_farm_g2_sugarcane_advanced","industrial_farm_g2_vegetables_base","industrial_farm_g2_fruit_base","industrial_farm_g2_legumes_base","industrial_farm_g2_legumes_organic","industrial_farm_g2_legumes_chemical","industrial_farm_g2_legumes_advanced","industrial_farm_g2_starches_base","industrial_farm_g2_sugar_beets_base","industrial_farm_g2_sugar_beets_organic","industrial_farm_g2_sugar_beets_chemical","industrial_farm_g2_sugar_beets_advanced"],"asset":"res://assets/buildings/industrial_farm/industrial_farm_g2.glb","capabilities":{"horticulture":4},"construction_hours":288,"construction_cost":{"steel":120,"concrete_block":90,"piping":35,"wire":24,"motor":8,"agricultural_equipment":1,"electrical_components":10,"computers":3,"hydraulic_equipment":4},"hit_height":17,"description":"TL5+ · 100 × 50 m. 78 × 48 m planted. Automated. 25% more crop per planted m². Water inlet first, then storage. Pick up harvests in the 20 × 6 m loading yard.","ports":[{"id":"water_in","offset":[0,10],"direction":"west","kind":"in","transport_class":"liquid","height":0.35,"storage_capacity":416}]},
+  {
+    "id": "smelting",
+    "name": "Smelting",
+    "grade": 1,
+    "tech_level": 4,
+    "footprint": [
+      20,
+      30
+    ],
+    "footprint_m": [
+      40,
+      60
+    ],
+    "placeable": false,
+    "color": "955937",
+    "worker_slots": 4,
+    "allowed_recipes": [],
+    "asset": "res://assets/buildings/smelting/smelting_g1.glb",
+    "capabilities": {
+      "production_orders": 1
+    },
+    "construction_hours": 72,
+    "construction_cost": {
+      "concrete_block": 24,
+      "steel": 16,
+      "wire": 12,
+      "motor": 4,
+      "moving_parts": 6,
+      "brick": 24,
+      "piping": 10,
+      "vessel": 4
+    },
+    "hit_height": 27.525,
+    "description": "Two single-metal furnace and retort jobs at 1.5× speed. Liquid metal feeds the refinery and Alloying Chamber. Access from the outside edge."
+  },
+  {
+    "id": "steelmaking",
+    "name": "Alloying Chamber",
+    "grade": 1,
+    "tech_level": 4,
+    "footprint": [
+      20,
+      30
+    ],
+    "footprint_m": [
+      40,
+      60
+    ],
+    "placeable": false,
+    "color": "9d6744",
+    "worker_slots": 4,
+    "allowed_recipes": [],
+    "asset": "res://assets/buildings/steelmaking/steelmaking_g1.glb",
+    "capabilities": {
+      "production_orders": 1
+    },
+    "construction_hours": 72,
+    "construction_cost": {
+      "concrete_block": 24,
+      "steel": 16,
+      "wire": 12,
+      "motor": 4,
+      "moving_parts": 10,
+      "brick": 24,
+      "vessel": 6
+    },
+    "hit_height": 27.03,
+    "description": "Two steel and alloy jobs at 1.5× speed. Use molten iron directly or remelt ingots. Return liquid alloys to the core for casting. Access from the outside edge."
+  },
+  {
+    "id": "wet_refining",
+    "name": "Wet Refining",
+    "grade": 1,
+    "tech_level": 4,
+    "footprint": [
+      20,
+      30
+    ],
+    "footprint_m": [
+      40,
+      60
+    ],
+    "placeable": false,
+    "color": "447e7a",
+    "worker_slots": 4,
+    "allowed_recipes": [],
+    "asset": "res://assets/buildings/wet_refining/wet_refining_g1.glb",
+    "capabilities": {
+      "production_orders": 1
+    },
+    "construction_hours": 72,
+    "construction_cost": {
+      "concrete_block": 24,
+      "steel": 16,
+      "wire": 12,
+      "motor": 4,
+      "moving_parts": 6,
+      "vessel": 10,
+      "piping": 16
+    },
+    "hit_height": 19.1315,
+    "description": "Two wet refining jobs at 1.5× speed. Liquid metals go to the refinery for casting. Access from the outside edge."
+  },
+  {
+    "id": "electrolysis",
+    "name": "Electrolysis",
+    "grade": 1,
+    "tech_level": 4,
+    "footprint": [
+      20,
+      30
+    ],
+    "footprint_m": [
+      40,
+      60
+    ],
+    "placeable": false,
+    "color": "b66839",
+    "worker_slots": 4,
+    "allowed_recipes": [],
+    "asset": "res://assets/buildings/electrolysis/electrolysis_g1.glb",
+    "capabilities": {
+      "production_orders": 1
+    },
+    "construction_hours": 72,
+    "construction_cost": {
+      "concrete_block": 24,
+      "steel": 16,
+      "wire": 24,
+      "motor": 4,
+      "moving_parts": 6,
+      "electrical_components": 8,
+      "piping": 8
+    },
+    "hit_height": 15.761,
+    "description": "Two electrolysis jobs at 1.5× speed. Liquid metals go to the refinery for casting. Access from the outside edge."
+  },
+  {
+    "id": "machining_fabrication",
+    "name": "Machining and Fabrication",
+    "grade": 1,
+    "tech_level": 3,
+    "footprint": [
+      20,
+      30
+    ],
+    "footprint_m": [
+      40,
+      60
+    ],
+    "placeable": false,
+    "color": "bc853e",
+    "worker_slots": 4,
+    "allowed_recipes": [],
+    "asset": "res://assets/buildings/machining_fabrication/machining_fabrication_g1.glb",
+    "capabilities": {
+      "production_orders": 1
+    },
+    "construction_hours": 72,
+    "construction_cost": {
+      "concrete_block": 24,
+      "steel": 16,
+      "brick": 20,
+      "wire": 12,
+      "motor": 4,
+      "moving_parts": 6,
+      "window_glazing": 8
+    },
+    "hit_height": 15.129,
+    "description": "Two production jobs. Machine tools and joining orders run 50% faster. Staff enter through the outside workshop."
+  },
+  {
+    "id": "mechanical_assembly",
+    "name": "Mechanical Assembly",
+    "grade": 1,
+    "tech_level": 3,
+    "footprint": [
+      20,
+      30
+    ],
+    "footprint_m": [
+      40,
+      60
+    ],
+    "placeable": false,
+    "color": "386694",
+    "worker_slots": 4,
+    "allowed_recipes": [],
+    "asset": "res://assets/buildings/mechanical_assembly/mechanical_assembly_g1.glb",
+    "capabilities": {
+      "production_orders": 1
+    },
+    "construction_hours": 72,
+    "construction_cost": {
+      "concrete_block": 24,
+      "steel": 16,
+      "brick": 20,
+      "wire": 12,
+      "motor": 4,
+      "moving_parts": 6,
+      "window_glazing": 8
+    },
+    "hit_height": 19.55,
+    "description": "Two production jobs. Mechanical assembly orders including motors, engines, compressors and hydraulics run 50% faster. Workers enter through the outside parts store."
+  },
+  {
+    "id": "forming_drawing",
+    "name": "Forming & Drawing",
+    "grade": 1,
+    "tech_level": 3,
+    "footprint": [
+      20,
+      30
+    ],
+    "footprint_m": [
+      40,
+      60
+    ],
+    "placeable": false,
+    "color": "879975",
+    "worker_slots": 4,
+    "allowed_recipes": [],
+    "asset": "res://assets/buildings/forming_drawing/forming_drawing_g1.glb",
+    "capabilities": {
+      "production_orders": 1
+    },
+    "construction_hours": 72,
+    "construction_cost": {
+      "concrete_block": 24,
+      "steel": 16,
+      "brick": 20,
+      "wire": 12,
+      "motor": 4,
+      "moving_parts": 6,
+      "window_glazing": 8
+    },
+    "hit_height": 27.43,
+    "description": "Two production jobs. Form magnetic cores, fasteners and insulators or draw wire 50% faster. Finished shafts travel to the core on a shared roller conveyor."
+  },
+  {
+    "id": "power_electrics",
+    "name": "Power Electrics",
+    "grade": 1,
+    "tech_level": 3,
+    "footprint": [
+      20,
+      30
+    ],
+    "footprint_m": [
+      40,
+      60
+    ],
+    "placeable": false,
+    "color": "729884",
+    "worker_slots": 4,
+    "allowed_recipes": [],
+    "asset": "res://assets/buildings/power_electrics/power_electrics_g1.glb",
+    "capabilities": {
+      "production_orders": 1
+    },
+    "construction_hours": 72,
+    "construction_cost": {
+      "concrete_block": 24,
+      "steel": 16,
+      "brick": 20,
+      "wire": 12,
+      "motor": 4,
+      "moving_parts": 6,
+      "window_glazing": 8
+    },
+    "hit_height": 23.22,
+    "description": "Two production jobs. Lighting, batteries, electrical components and transformers run 50% faster. A double-width conveyor transfers finished transformers into the core."
+  },
+  {
+    "id": "electronics_assembly",
+    "name": "Electronics Assembly",
+    "grade": 1,
+    "tech_level": 4,
+    "footprint": [
+      20,
+      30
+    ],
+    "footprint_m": [
+      40,
+      60
+    ],
+    "placeable": false,
+    "color": "237B80",
+    "worker_slots": 4,
+    "allowed_recipes": [],
+    "asset": "res://assets/buildings/electronics_assembly/electronics_assembly_g1.glb",
+    "capabilities": {
+      "production_orders": 1
+    },
+    "construction_hours": 72,
+    "construction_cost": {
+      "concrete_block": 24,
+      "steel": 16,
+      "brick": 20,
+      "wire": 12,
+      "motor": 4,
+      "moving_parts": 6,
+      "window_glazing": 8
+    },
+    "hit_height": 21.3,
+    "description": "Two production jobs. Integrated electronics, servers and personal electronics run 50% faster. Both lines feed a shared conveyor into the manufacturing core."
+  },
+  {
+    "id": "robotics_automation",
+    "name": "Robotics & Automation",
+    "grade": 1,
+    "tech_level": 6,
+    "footprint": [
+      20,
+      30
+    ],
+    "footprint_m": [
+      40,
+      60
+    ],
+    "placeable": false,
+    "color": "DC7732",
+    "worker_slots": 4,
+    "allowed_recipes": [],
+    "asset": "res://assets/buildings/robotics_automation/robotics_automation_g1.glb",
+    "capabilities": {
+      "production_orders": 1
+    },
+    "construction_hours": 72,
+    "construction_cost": {
+      "concrete_block": 24,
+      "steel": 16,
+      "brick": 20,
+      "wire": 12,
+      "motor": 4,
+      "moving_parts": 6,
+      "window_glazing": 8
+    },
+    "hit_height": 32.15,
+    "description": "Two production jobs. Industrial, agri-forestry and medical robot assembly and medical imaging equipment run 50% faster. Recovered robots still need workshop repairs."
+  },
+  {
+    "id": "manufacturing_core_g1",
+    "name": "Manufacturing Core G1",
+    "grade": 1,
+    "tech_level": 3,
+    "footprint": [
+      20,
+      60
+    ],
+    "footprint_m": [
+      40,
+      120
+    ],
+    "color": "ad793e",
+    "worker_slots": 4,
+    "allowed_recipes": [],
+    "asset": "res://assets/buildings/manufacturing_core/manufacturing_core_g1.glb",
+    "capabilities": {},
+    "construction_hours": 144,
+    "construction_cost": {
+      "concrete_block": 48,
+      "steel": 32,
+      "brick": 40,
+      "frame": 12,
+      "wire": 24,
+      "motor": 8,
+      "moving_parts": 12,
+      "window_glazing": 16
+    },
+    "hit_height": 22.026,
+    "description": "Draw wire, press fasteners, machine parts and assemble motors or electronics. Staff enter beside the front gantry.",
+    "ports": [
+      {
+        "id": "infeed_1",
+        "offset": [
+          12,
+          59
+        ],
+        "direction": "south",
+        "kind": "in",
+        "transport_class": "palletized",
+        "height": 1.03,
+        "lateral_m": 0.29
+      },
+      {
+        "id": "infeed_2",
+        "offset": [
+          14,
+          59
+        ],
+        "direction": "south",
+        "kind": "in",
+        "transport_class": "palletized",
+        "height": 1.03,
+        "lateral_m": -0.08
+      }
+    ]
+  },
+  {
+    "id": "manufacturing_core_g2",
+    "name": "Manufacturing Core G2",
+    "grade": 2,
+    "tech_level": 6,
+    "footprint": [
+      20,
+      60
+    ],
+    "footprint_m": [
+      40,
+      120
+    ],
+    "color": "ad793e",
+    "worker_slots": 4,
+    "allowed_recipes": [],
+    "asset": "res://assets/buildings/manufacturing_core/manufacturing_core_g2.glb",
+    "capabilities": {},
+    "construction_hours": 216,
+    "construction_cost": {
+      "concrete_block": 72,
+      "steel": 48,
+      "brick": 60,
+      "frame": 18,
+      "wire": 36,
+      "motor": 12,
+      "moving_parts": 18,
+      "window_glazing": 24
+    },
+    "hit_height": 43.29,
+    "description": "TL6 · 2× processing speed. Two lifts feed the automated assembly tower. Dispatch finished goods to four rear belts, the pickup or lorry dock, or storage.",
+    "ports": [
+      {
+        "id": "infeed_1",
+        "offset": [
+          12,
+          59
+        ],
+        "direction": "south",
+        "kind": "in",
+        "transport_class": "palletized",
+        "height": 1.03,
+        "lateral_m": 0.29
+      },
+      {
+        "id": "infeed_2",
+        "offset": [
+          14,
+          59
+        ],
+        "direction": "south",
+        "kind": "in",
+        "transport_class": "palletized",
+        "height": 1.03,
+        "lateral_m": -0.08
+      },
+      {
+        "id": "belt_out_1",
+        "offset": [
+          7,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "palletized",
+        "height": 0.8
+      },
+      {
+        "id": "belt_out_2",
+        "offset": [
+          5,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "palletized",
+        "height": 0.8
+      },
+      {
+        "id": "belt_out_3",
+        "offset": [
+          3,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "palletized",
+        "height": 0.8
+      },
+      {
+        "id": "belt_out_4",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "palletized",
+        "height": 0.8
+      }
+    ]
+  },
+  {
+    "id": "fuel_conditioner",
+    "name": "Multi-Fuel Conditioning Block",
+    "grade": 1,
+    "tech_level": 3,
+    "footprint": [
+      20,
+      30
+    ],
+    "footprint_m": [
+      40,
+      60
+    ],
+    "placeable": false,
+    "color": "377b84",
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "asset": "res://assets/buildings/fuel_conditioner/fuel_conditioner_g1.glb",
+    "capabilities": {},
+    "construction_hours": 72,
+    "construction_cost": {
+      "concrete_block": 24,
+      "steel": 16,
+      "vessel": 8,
+      "piping": 20,
+      "wire": 12,
+      "electrical_components": 8,
+      "moving_parts": 6
+    },
+    "hit_height": 18.585,
+    "description": "Blends gases and liquids for the entire plant. One fitted filter included. Replace with Filter Media G2.",
+    "industry": "power",
+    "ports": [
+      {
+        "id": "gas_in",
+        "offset": [
+          4,
+          29
+        ],
+        "height": 0.8,
+        "direction": "south",
+        "transport_class": "gas",
+        "kind": "in"
+      },
+      {
+        "id": "liquid_in",
+        "offset": [
+          10,
+          29
+        ],
+        "height": 0.8,
+        "direction": "south",
+        "transport_class": "liquid",
+        "kind": "in"
+      }
+    ]
+  },
+  {
+    "id": "heat_recovery",
+    "name": "Heat Recovery Block",
+    "grade": 1,
+    "tech_level": 3,
+    "footprint": [
+      20,
+      30
+    ],
+    "footprint_m": [
+      40,
+      60
+    ],
+    "placeable": false,
+    "color": "317b82",
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "asset": "res://assets/buildings/heat_recovery/heat_recovery_g1.glb",
+    "capabilities": {},
+    "construction_hours": 72,
+    "construction_cost": {
+      "concrete_block": 24,
+      "steel": 16,
+      "vessel": 12,
+      "piping": 24,
+      "wire": 12,
+      "electrical_components": 8,
+      "moving_parts": 6
+    },
+    "hit_height": 33.989,
+    "description": "Recover turbine exhaust as steam with Low Heat or hot water. Supplies steam turbines on this plant first. Surplus goes to pipes.",
+    "industry": "power",
+    "ports": [
+      {
+        "id": "water_in",
+        "offset": [
+          1,
+          29
+        ],
+        "direction": "south",
+        "transport_class": "liquid",
+        "height": 0.35,
+        "kind": "in",
+        "storage_capacity": 32
+      },
+      {
+        "id": "steam_out",
+        "offset": [
+          7,
+          29
+        ],
+        "direction": "south",
+        "transport_class": "steam",
+        "height": 3.08,
+        "kind": "out",
+        "storage_capacity": 8
+      },
+      {
+        "id": "hot_water_out",
+        "offset": [
+          9,
+          29
+        ],
+        "direction": "south",
+        "transport_class": "hot_water",
+        "height": 1.05,
+        "kind": "out",
+        "storage_capacity": 8
+      },
+      {
+        "id": "co2_out",
+        "offset": [
+          11,
+          29
+        ],
+        "direction": "south",
+        "transport_class": "gas",
+        "height": 0.8,
+        "kind": "out",
+        "storage_capacity": 8
+      },
+      {
+        "id": "exhaust_out",
+        "offset": [
+          13,
+          29
+        ],
+        "direction": "south",
+        "transport_class": "exhaust",
+        "height": 1.05,
+        "kind": "out",
+        "storage_capacity": 8
+      }
+    ]
+  },
+  {
+    "id": "steam_turbine_block",
+    "name": "Steam Turbine Block",
+    "grade": 1,
+    "tech_level": 3,
+    "footprint": [
+      20,
+      30
+    ],
+    "footprint_m": [
+      40,
+      60
+    ],
+    "placeable": false,
+    "color": "295986",
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "asset": "res://assets/buildings/steam_turbine_block/steam_turbine_block_g1.glb",
+    "capabilities": {},
+    "construction_hours": 72,
+    "construction_cost": {
+      "concrete_block": 24,
+      "steel": 16,
+      "vessel": 8,
+      "piping": 16,
+      "wire": 12,
+      "electrical_components": 8,
+      "moving_parts": 6
+    },
+    "hit_height": 9.675,
+    "description": "Use up to 4 steam per hour for 1,250 kW at G1. G2 doubles both. Piped steam and heat recovery share the load. Condensate leaves as hot water.",
+    "industry": "power",
+    "ports": [
+      {
+        "id": "steam_in",
+        "offset": [
+          7,
+          29
+        ],
+        "direction": "south",
+        "transport_class": "steam",
+        "height": 3.08,
+        "kind": "in",
+        "storage_capacity": 8
+      },
+      {
+        "id": "hot_water_out",
+        "offset": [
+          12,
+          29
+        ],
+        "direction": "south",
+        "transport_class": "hot_water",
+        "height": 1.05,
+        "kind": "out",
+        "storage_capacity": 8
+      }
+    ]
+  },
+  {
+    "id": "exhaust_scrubber",
+    "name": "Exhaust Scrubber",
+    "grade": 1,
+    "tech_level": 3,
+    "footprint": [
+      20,
+      30
+    ],
+    "footprint_m": [
+      40,
+      60
+    ],
+    "placeable": true,
+    "color": "40796b",
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "asset": "res://assets/buildings/exhaust_scrubber/exhaust_scrubber_g1.glb",
+    "capabilities": {},
+    "construction_hours": 72,
+    "construction_cost": {
+      "concrete_block": 24,
+      "steel": 16,
+      "vessel": 12,
+      "piping": 24,
+      "wire": 12,
+      "electrical_components": 8,
+      "moving_parts": 6
+    },
+    "hit_height": 37.241,
+    "description": "Uses 15 kW during treatment. Connect the exhaust inlet to a power plant, or treat up to 100 units/h of Polluted Exhaust. One G2 filter treats 1,000 units. The attached version powers itself.",
+    "industry": "power",
+    "ports": [
+      {
+        "id": "exhaust_in",
+        "offset": [
+          1,
+          29
+        ],
+        "direction": "south",
+        "transport_class": "exhaust",
+        "height": 3.2,
+        "kind": "in"
+      },
+      {
+        "id": "co2_out",
+        "offset": [
+          5,
+          29
+        ],
+        "direction": "south",
+        "transport_class": "gas",
+        "height": 0.8,
+        "kind": "out",
+        "storage_capacity": 8
+      },
+      {
+        "id": "exhaust_out",
+        "offset": [
+          11,
+          29
+        ],
+        "direction": "south",
+        "transport_class": "exhaust",
+        "height": 1.05,
+        "kind": "out",
+        "storage_capacity": 8
+      }
+    ]
+  },
+  {
+    "id": "exhaust_treatment",
+    "name": "Exhaust Treatment Block",
+    "grade": 1,
+    "tech_level": 3,
+    "footprint": [
+      20,
+      30
+    ],
+    "footprint_m": [
+      40,
+      60
+    ],
+    "placeable": false,
+    "color": "40796b",
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "asset": "res://assets/buildings/exhaust_treatment/exhaust_treatment_g1.glb",
+    "capabilities": {},
+    "construction_hours": 72,
+    "construction_cost": {
+      "concrete_block": 24,
+      "steel": 16,
+      "vessel": 12,
+      "piping": 24,
+      "wire": 12,
+      "electrical_components": 8,
+      "moving_parts": 6
+    },
+    "hit_height": 37.241,
+    "description": "Replaces the rear chimney with a dedicated generator. No grid draw. Captures 60% of CO₂ on clean loads. On dirty loads, treats 90% of toxic exhaust and recovers trace goods. One G2 filter treats 1,000 exhaust units. Hydrogen bypasses treatment.",
+    "industry": "power",
+    "ports": [
+      {
+        "id": "co2_out",
+        "offset": [
+          5,
+          29
+        ],
+        "direction": "south",
+        "transport_class": "gas",
+        "height": 0.8,
+        "kind": "out",
+        "storage_capacity": 8
+      },
+      {
+        "id": "exhaust_out",
+        "offset": [
+          11,
+          29
+        ],
+        "direction": "south",
+        "transport_class": "exhaust",
+        "height": 1.05,
+        "kind": "out",
+        "storage_capacity": 8
+      }
+    ]
+  },
+  {
+    "id": "gas_turbine_block",
+    "name": "Gas Turbine Block",
+    "grade": 1,
+    "tech_level": 3,
+    "footprint": [
+      20,
+      30
+    ],
+    "footprint_m": [
+      40,
+      60
+    ],
+    "placeable": false,
+    "color": "217e90",
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "asset": "res://assets/buildings/gas_turbine_block/gas_turbine_block_g1.glb",
+    "capabilities": {},
+    "construction_hours": 72,
+    "construction_cost": {
+      "concrete_block": 24,
+      "steel": 16,
+      "vessel": 6,
+      "piping": 12,
+      "wire": 12,
+      "electrical_components": 8,
+      "moving_parts": 6
+    },
+    "hit_height": 12.539,
+    "description": "Adds 2,500 kW to a G1 Gas Power Plant or 5,000 kW to G2. Shares the plant operator, exhaust and electrical connection. Uses 50 fuel units per hour at G1 or 100 at G2.",
+    "industry": "power"
+  },
+  {
+    "id": "gas_power_plant_g1",
+    "name": "Gas Power Plant G1",
+    "grade": 1,
+    "tech_level": 3,
+    "footprint": [
+      20,
+      60
+    ],
+    "footprint_m": [
+      40,
+      120
+    ],
+    "color": "307585",
+    "worker_slots": 4,
+    "allowed_recipes": [],
+    "asset": "res://assets/buildings/gas_power_plant/gas_power_plant_g1.glb",
+    "capabilities": {},
+    "construction_hours": 144,
+    "construction_cost": {
+      "concrete_block": 48,
+      "steel": 32,
+      "brick": 16,
+      "vessel": 12,
+      "piping": 24,
+      "wire": 24,
+      "electrical_components": 16,
+      "transformer": 2,
+      "moving_parts": 12,
+      "window_glazing": 8
+    },
+    "hit_height": 54.508,
+    "description": "Generates 5,000 kW at full condition. Assign an operator and supply 100 Methane per game-hour. Fit a conditioning block to blend fuels. Unused power is discarded.",
+    "ports": [
+      {
+        "id": "gas_in",
+        "offset": [
+          15,
+          59
+        ],
+        "height": 0.45,
+        "direction": "south",
+        "transport_class": "gas",
+        "kind": "in"
+      },
+      {
+        "id": "water_in",
+        "offset": [
+          2,
+          59
+        ],
+        "height": 0.65,
+        "direction": "south",
+        "transport_class": "liquid",
+        "kind": "in"
+      },
+      {
+        "id": "electricity_out",
+        "offset": [
+          8,
+          0
+        ],
+        "height": 20.5,
+        "direction": "north",
+        "transport_class": "electricity",
+        "kind": "out"
+      },
+      {
+        "id": "exhaust_out",
+        "offset": [
+          16,
+          0
+        ],
+        "height": 3.2,
+        "direction": "north",
+        "transport_class": "exhaust",
+        "kind": "out"
+      },
+      {
+        "id": "hot_water_out",
+        "offset": [
+          17,
+          0
+        ],
+        "height": 1.05,
+        "direction": "north",
+        "transport_class": "hot_water",
+        "kind": "out"
+      },
+      {
+        "id": "coolant_in",
+        "offset": [
+          18,
+          0
+        ],
+        "height": 0.65,
+        "direction": "north",
+        "transport_class": "liquid",
+        "kind": "in"
+      }
+    ],
+    "industry": "power"
+  },
+  {
+    "id": "gas_power_plant_g2",
+    "name": "Gas Power Plant G2",
+    "grade": 2,
+    "tech_level": 5,
+    "footprint": [
+      20,
+      60
+    ],
+    "footprint_m": [
+      40,
+      120
+    ],
+    "color": "307585",
+    "worker_slots": 4,
+    "allowed_recipes": [],
+    "asset": "res://assets/buildings/gas_power_plant/gas_power_plant_g2.glb",
+    "capabilities": {},
+    "construction_hours": 216,
+    "construction_cost": {
+      "concrete_block": 72,
+      "steel": 48,
+      "brick": 24,
+      "vessel": 18,
+      "piping": 36,
+      "wire": 36,
+      "electrical_components": 24,
+      "transformer": 3,
+      "moving_parts": 18,
+      "window_glazing": 12
+    },
+    "hit_height": 66,
+    "description": "Generates 10,000 kW at full condition. Assign an operator and supply 200 Methane per game-hour. Fit a conditioning block to blend fuels. Unused power is discarded.",
+    "ports": [
+      {
+        "id": "gas_in",
+        "offset": [
+          15,
+          59
+        ],
+        "height": 0.45,
+        "direction": "south",
+        "transport_class": "gas",
+        "kind": "in"
+      },
+      {
+        "id": "water_in",
+        "offset": [
+          2,
+          59
+        ],
+        "height": 0.65,
+        "direction": "south",
+        "transport_class": "liquid",
+        "kind": "in"
+      },
+      {
+        "id": "electricity_out",
+        "offset": [
+          8,
+          0
+        ],
+        "height": 20.5,
+        "direction": "north",
+        "transport_class": "electricity",
+        "kind": "out"
+      },
+      {
+        "id": "exhaust_out",
+        "offset": [
+          16,
+          0
+        ],
+        "height": 3.2,
+        "direction": "north",
+        "transport_class": "exhaust",
+        "kind": "out"
+      },
+      {
+        "id": "hot_water_out",
+        "offset": [
+          17,
+          0
+        ],
+        "height": 1.05,
+        "direction": "north",
+        "transport_class": "hot_water",
+        "kind": "out"
+      },
+      {
+        "id": "coolant_in",
+        "offset": [
+          18,
+          0
+        ],
+        "height": 0.65,
+        "direction": "north",
+        "transport_class": "liquid",
+        "kind": "in"
+      }
+    ],
+    "industry": "power"
+  }
 ]

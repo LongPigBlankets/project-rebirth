@@ -1,0 +1,90 @@
+{
+  "id": "cracker_g2",
+  "assemblies": 109,
+  "triangles": 2180144,
+  "bounds": [
+    [
+      -20.0,
+      20.0
+    ],
+    [
+      -60.0,
+      60.0
+    ],
+    [
+      0.0,
+      59.7995
+    ]
+  ],
+  "ports": {
+    "west_south": [
+      -20,
+      -30,
+      1.52
+    ],
+    "west_north": [
+      -20,
+      30,
+      1.52
+    ],
+    "east_south": [
+      20,
+      -30,
+      1.52
+    ],
+    "east_north": [
+      20,
+      30,
+      1.52
+    ]
+  },
+  "panes": 328,
+  "tech_level": 6,
+  "dispatch": {
+    "pipe_out_1": {
+      "point": [
+        -15,
+        60,
+        0.65
+      ],
+      "mode": "fluid",
+      "source": "Rear receiver 1"
+    },
+    "pipe_out_2": {
+      "point": [
+        -11,
+        60,
+        0.65
+      ],
+      "mode": "fluid",
+      "source": "Rear receiver 2"
+    },
+    "pipe_out_3": {
+      "point": [
+        -7,
+        60,
+        0.65
+      ],
+      "mode": "fluid",
+      "source": "Rear receiver 3"
+    },
+    "pipe_out_4": {
+      "point": [
+        -3,
+        60,
+        0.65
+      ],
+      "mode": "fluid",
+      "source": "Rear receiver 4"
+    },
+    "pipe_out_bulk": {
+      "point": [
+        -1,
+        60,
+        0.65
+      ],
+      "mode": "bulk",
+      "source": "Solids feeder"
+    }
+  }
+}

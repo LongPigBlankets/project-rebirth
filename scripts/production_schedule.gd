@@ -10,24 +10,28 @@ var _active:=false
 var _runs:Dictionary={}
 
 # Reference scheduler. The native path uses a single ordered transaction.
-func due(b:BuildingData,recipe:Dictionary,workers:Array,automated:bool,now:float,process_speed:float=1.0) -> bool:
+func due(b:BuildingData,recipe:Dictionary,workers:Array,automated:bool,now:float,process_speed:float=1.0,secondary:bool=false) -> bool:
+	var progress:float=b.stats.get("second_progress",0.) if secondary else b.progress
+	var slot:int=~b.id if secondary else b.id
 	var key:=[b.condition,automated,process_speed,recipe.duration,recipe.knowledge_domain]
 	for s:SettlerData in workers:
 		key.append([s.id,s.working_speed,Skills.level(s,recipe.knowledge_domain)])
-	var run:Dictionary=_runs.get(b.id,{})
-	if run.is_empty() or not is_same(run.recipe,recipe) or run.key!=key or run.next!=now or run.progress!=b.progress:
+	var run:Dictionary=_runs.get(slot,{})
+	if run.is_empty() or not is_same(run.recipe,recipe) or run.key!=key or run.next!=now or run.progress!=progress:
 		var rate:=1.0 if automated else Skills.crew_speed(workers,recipe.knowledge_domain)
 		var increment:=Definitions.TICK*rate*b.condition*process_speed
 		if increment<=0: return false
-		var ticks:=maxi(1,ceili((recipe.duration-0.000001-b.progress)/increment))
+		var ticks:=maxi(1,ceili((recipe.duration-0.000001-progress)/increment))
 		run={"key":key,"recipe":recipe,"step":increment,"end":now+(ticks-1)*Definitions.TICK}
-		_runs[b.id]=run
-	b.progress+=run.step
-	run.progress=b.progress
+		_runs[slot]=run
+	progress+=run.step
+	if secondary: b.stats.second_progress=progress
+	else: b.progress=progress
+	run.progress=progress
 	run.next=now+Definitions.TICK
-	if now<run.end and b.progress<recipe.duration-0.000001: return false
-	_runs.erase(b.id)
-	return b.progress>=recipe.duration-0.000001
+	if now<run.end and progress<recipe.duration-0.000001: return false
+	_runs.erase(slot)
+	return progress>=recipe.duration-0.000001
 
 const Skills=preload("res://scripts/skill_progression.gd")
 

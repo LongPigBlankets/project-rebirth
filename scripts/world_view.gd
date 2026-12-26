@@ -170,6 +170,7 @@ func build(model:WorldSnapshot) -> void:
 	add_child(frontier_view)
 	frontier_view.build(self)
 	for key in state.Restoration.SITES:
+		if state.Restoration.modules(state,key).is_empty(): continue
 		var yard:=RestorationView.new()
 		add_child(yard)
 		yard.build(self,key)
@@ -448,7 +449,7 @@ func refresh_buildings() -> void:
 		var depth: float = size.y * 2.0 - 0.3
 		var color: Color = Definitions.BUILDINGS[b.kind].color
 		node.set_meta("construction",b.under_construction)
-		if b.kind=="trap": node.set_meta("pit_open",b.hp>0)
+		if b.kind in ["trap","steelmaking","smelting"]: node.set_meta("pit_open",b.hp>0)
 		if b.under_construction and not b.stats.has("yard"):
 			preload("res://scripts/construction_view.gd").build(self,visual,width,depth)
 		else:
@@ -458,7 +459,7 @@ func refresh_buildings() -> void:
 			if b.kind=="water_wheel": _set_wheel_river(node,visual,b)
 			preload("res://scripts/defence_view.gd").build(self,visual,b,width,depth,ramparts)
 			if b.kind in Definitions.CRAFT_WORKS:
-				preload("res://scripts/craft_works_view.gd").build(visual,b)
+				preload("res://scripts/craft_works_view.gd").build(visual,b,state)
 				var terrain=map_layer.get_node_or_null("Terrain") if map_layer!=null else null
 				if b.kind in Definitions.LIQUID_VALVES and terrain!=null:
 					var mouth:=Definitions.tile_center(b.valve_tile(2,Definitions.BUILDINGS[b.kind].size.y-1))
@@ -510,6 +511,12 @@ func refresh_buildings() -> void:
 					visual.add_child(StorageFactory.create())
 		if b.stats.has("yard") and state.Restoration.broken(b):
 			if b.kind!="apartment_g1": RestorationView.weather(visual)
+			if b.kind in Definitions.GAS_POWER_PLANTS:
+				var valley=state.Restoration.Valley
+				var mid:Vector2=valley.START+valley.FALL*valley.LENGTH*.5
+				var fallen:=_collider(visual,Vector3(5,4.4,valley.LENGTH),Vector3.UP*2.2,"building",b.id)
+				fallen.position=Vector3(mid.x,0,mid.y)
+				fallen.rotation.y=atan2(valley.FALL.x,valley.FALL.y)
 			if b.under_construction: preload("res://scripts/construction_view.gd").build(self,visual,width,depth)
 		var footprint = b.footprint()
 		var hit_height: float = preload("res://scripts/building_height.gd").of(b.kind,b.furnace_layout)
@@ -615,7 +622,7 @@ func update_people(playback_delta:float=0.0,speed:float=1.0) -> void:
 		map_layer.get_node("Terrain").update_wear(state.foot_traffic)
 	if state.enclosure_revision!=applied_enclosure_revision: refresh_buildings()
 	for b in state.buildings:
-		if b.kind=="trap" and building_nodes.has(b.id) and building_nodes[b.id].get_meta("pit_open")!=(b.hp>0):
+		if b.kind in ["trap","steelmaking","smelting"] and building_nodes.has(b.id) and building_nodes[b.id].get_meta("pit_open")!=(b.hp>0):
 			refresh_buildings(); break
 		if building_nodes.has(b.id) and building_nodes[b.id].get_meta("construction",false)!=b.under_construction:
 			refresh_buildings(); break
@@ -700,7 +707,7 @@ func update_people(playback_delta:float=0.0,speed:float=1.0) -> void:
 		if building_nodes.has(b.id):
 			var visual: Node3D = building_nodes[b.id].get_child(0)
 			operations.sync(b, visual, playback_delta)
-			if b.kind in Definitions.CRAFT_WORKS: preload("res://scripts/craft_works_view.gd").sync(visual,b,playback_delta)
+			if b.kind in Definitions.CRAFT_WORKS: preload("res://scripts/craft_works_view.gd").sync(visual,b,playback_delta,state)
 			if b.kind in Definitions.INDUSTRIAL_FARMS: preload("res://scripts/industrial_farm_view.gd").sync(visual,b,state,playback_delta)
 			if b.kind in Definitions.GARDENS: GardenView.sync(visual,b,state.recipe_progress(b) if b.kind=="garden_g4" else 0.,playback_delta)
 			if visual.has_meta("field_lights"):

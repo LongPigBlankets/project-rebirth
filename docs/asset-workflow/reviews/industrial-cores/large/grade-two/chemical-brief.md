@@ -1,0 +1,43 @@
+# Chemical Plant G2 · TL6
+
+The core keeps the 37 existing orders and doubles the G1 processing speed. Its specialty is batch processing and separation for catalysts, mineral salts, acids, alkalis, solvents, cleaners and paint. The proposed second level carries the dosing and filtration equipment, keeping the jacketed vessels and maintenance paths visible below.
+
+## Site and access
+
+Retain 40 × 120 m on 20 × 60 tiles with a ground-centred pivot. Face the filter presses south. Use four operator positions and twin rear entrances at local tiles (9, −1) and (10, −1). Keep accessible controls about 1.2 m above each deck. Leave opening travel for each press and clear paths to the raised gallery. Four 4 × 6 m stations at X ±20 m and Y ±30 m retain five horizontal connections at Z 1.52 m on 1.057 m centres. All process feeds to the terraced building stay at ground level. Stay within the 60 m equipment envelope.
+
+## Detail and review
+
+The [Blender model](../../../../../../art_source/industrial_cores/large/chemical_g2/chemical_g2.blend) uses pearl panel cladding with deep blue frames, narrow cyan reveals and satin stainless steel. Yellow presses, green wash columns and blue kettles carry over the G1 colour coding. The [matching front views](chemical-comparison-front.png) and [strategy views](chemical-comparison-strategy.png) use the same camera for each grade.
+
+The revised tanks measure 14 m in diameter with 14.6 m shells on 0.6 m foundations. Both flat roofs sit 2 m lower than in the first model. The revised centres are 18 m apart. A braced walkway crosses the 4 m gap between shells, leaving 4 m along each outer edge for pipework and access. The cooler banks occupy the upper roof of the four-storey rear building.
+
+Blender checks cover the tank diameters and clearance from the racks, neighbouring stations and gallery, the roof crossing, four five-way interfaces, twelve ground-floor entries and inset glazing. The model has three separate plate shifters and eight cooler fan pivots. Installed at TL6 with LOD generation enabled. The Godot core test passed 37 orders for each grade, including double speed, rotated footprints, station alignment and the active and paused mechanisms. [Godot view](../../../../../../art_source/industrial_cores/large/chemical_g2/godot.png) · [Tank detail](../../../../../../art_source/industrial_cores/large/chemical_g2/godot-terraces.png).
+
+One built-in ImageGen mockup for review. The references in order are [G1 Blender front](../../../../../../art_source/industrial_cores/large/chemical/front.png) and [G1 study](../chemical/concept.png). [G1 design review](../chemical/concept-review.md) documents equipment and scale.
+
+## ImageGen prompt
+
+Make one new concept image for Project Rebirth, a TL6 Grade 2 specialty chemical plant. Upgrade the plant in image 1 (the G1 Blender render) and use image 2 (the original G1 design sketch) for the convincing industrial detail, blue kettles, green scrubbers and yellow filter presses. The upgrade must have a new and unmistakably more advanced silhouette while retaining the plant's family resemblance. Precision manufacturing in a state-of-the-art chemical works.
+
+One large landscape composition. Orthographic elevated three-quarter view looking from the front right, with the front short edge at lower left and depth receding to upper right. Show the whole long narrow 40 by 120 metre concrete plot, three times as deep as wide. Let it fill the image, with a clean visible margin at every corner. Highly detailed realistic Blender Cycles game asset, pale warm-grey studio ground, soft neutral daylight, restrained steel reflections and crisp contact shadows. No vignette or labels.
+
+At the near end keep THREE long yellow-framed automatic filter presses side by side with silver plate packs, sliding crossheads and blue pumps. Give each a travelling plate shifter on rails. A small, very modern glazed process booth at the right. Keep three emerald green cylindrical scrubber columns rising just behind the presses, taller than G1, with stainless curved top ducts, access rings and yellow railings.
+In the middle retain three parallel open-air rows of large round deep ocean blue and teal jacketed mixing kettles with electric gearmotors. Large blue vessels remain very visible below. The signature NEW TL6 feature is a second storey on a dark steel bridge frame ABOVE the rear half of these vats, like an automated process mezzanine. Show three bright stainless enclosed dosing and filtration skids with conical-bottom feed vessels, banks of smaller polished vertical filter cartridges, motorised valve manifolds and neat lines of instrumentation. A slender elevated laboratory gallery with blue-tinted recessed glass and visible equipment connects to the upper works by an enclosed footbridge. Keep the gallery narrow, no roof over the forward reactors. Put flanged silver pipe bundles on steel supports. Visible switchback stairs and access landings, tiny safety-yellow rails.
+
+At the far end give the existing four-level stair-stepped control and lab building a refined modern finish, silver-white panels, deep teal fascias, broad dark ribbon windows with inset frames. Four generous flat terraces rising successively to the rear, the lowest roof carrying an array of exposed fan coolers, next one with switchgear and transformers, upper roofs with ducted HVAC equipment, roof seams, drains, clean parapets and service aisles. Process pipes enter this main building only at ground level. On each long side exactly two small 4x6m low flanged transfer stations at quarter points, facing outwards, all within the site. No attached neighbouring modules. No oil refinery towers, flare stacks, spherical tanks, fuel chimneys, people, vehicles, smoke, text, logos, diagram elements, insets or neon.
+
+
+## Revision 2 · original flat-top tank concept before resizing
+
+[Revised concept](chemical-v2.png) · [Original concept used as input](chemical.png)
+
+Two stainless steel tanks replace the lowest terrace. Each has an 18 m target diameter. The proposed 14 m height keeps the upper terraces visible above the tanks and the lab gallery visible in front. At 40 m overall width, the pair leaves 4 m across both edges and the centre gap. Check the side pipe supports, stairs, connection stations and access to the gallery when modelling. The tank dimensions are concept targets.
+
+### Built-in ImageGen revision prompt
+
+Revise this exact Project Rebirth Chemical Plant G2 TL6 mockup. Single landscape game asset render, same elevated orthographic front-right camera, same long 40 m wide by 120 m deep concrete plot, same detailed Blender style, same colour palette, soft daylight and warm grey studio ground. Make just one major architectural change.
+
+REMOVE the lowest front step of the terraced building, the teal roof with two green transformers just behind the narrow blue-glazed laboratory bridge. In the space opened by cutting away that lowest building tier all the way to the ground, place EXACTLY TWO huge matching vertical cylindrical chemical storage tanks SIDE BY SIDE across the width of the plant. Their bases are on concrete ring foundations on the ground BEHIND the glass lab bridge and IN FRONT OF the remaining stepped building. Each tank is 18 metres in diameter, nearly half of the entire plant width, with a narrow central gap. Make them visually prominent broad silvery satin stainless steel cylinders about 14 metres tall, just high enough for both roofs and considerable curved side walls to show clearly above the glazed gallery from this angle. Both must have completely FLAT circular metal tops, horizontal disc lids, very fine radial seams, small flush inspection hatch and short vent, fine guardrails around the edge of each roof, welded horizontal shell courses, a caged ladder or curved stair and a narrow maintenance catwalk connecting the two tank tops over the gap. Absolutely no conical, domed or open tops. Keep upper terraces clearly visible behind and higher than the tanks. Set the remaining rear building back slightly within its own footprint to make space if needed. Maintain ground-level pipe entry, neat supported low pipe runs, two side coupling stations on each long edge.
+
+Preserve the raised glazed laboratory gallery in front of the tanks, the yellow stairways, silver dosing and filtration decks, blue and teal reactor vessels, three tall green scrubbers, three yellow front presses, small front booth, and the upper terraced teal roofs with HVAC and white ribbon-window facades. Keep the entire plant and all slab corners in the frame with a small clear margin. No lettering, labels, insets, figures, vehicles or other buildings.

@@ -192,6 +192,13 @@ func rail_apron(row:int) -> Vector2i:
 	return tile+preload("res://scripts/industrial_modules.gd").rotate(Vector2i(plan.x,plan.y/2+row),quarter_turns,plan)
 
 func _compute_entrance() -> Vector2i:
+	if kind in Definitions.POWER_ATTACHMENTS or kind==Definitions.SCRUBBER: return local_tile(20,15)
+	if kind in Definitions.GAS_POWER_PLANTS: return front_tiles([18])[0]
+	if kind in Definitions.JOB_ATTACHMENTS: return local_tile(-1,15)
+	if kind in Definitions.MANUFACTURING_CORES: return front_tiles([1])[0]
+	if kind in Definitions.METAL_REFINERIES: return front_tiles([9])[0]
+	if kind in Definitions.PETROLEUM_REFINERIES or kind in Definitions.PETROCHEMICAL_PLANTS: return front_tiles([15])[0]
+	if kind in Definitions.POLYMER_WORKS or kind in Definitions.CHEMICAL_PLANTS: return local_tile(10,-1)
 	if kind in Definitions.WASTE_TREATMENT: return front_tiles([2 if kind=="waste_g1" else 6])[0]
 	if kind=="data_centre_g1": return front_tiles([4])[0]
 	if kind in Definitions.MAINTENANCE_CENTRES: return front_tiles([7 if kind=="maintenance_g3" else 6])[0]
@@ -235,6 +242,14 @@ func entry_tiles() -> Array[Vector2i]:
 	return _layout_entries.duplicate()
 
 func _compute_entries() -> Array[Vector2i]:
+	if kind in Definitions.POWER_ATTACHMENTS or kind==Definitions.SCRUBBER: return [local_tile(20,15),local_tile(20,14)]
+	if kind in Definitions.GAS_POWER_PLANTS: return front_tiles([18,1])
+	if kind in Definitions.JOB_ATTACHMENTS: return [local_tile(-1,15),local_tile(-1,14)]
+	if kind in Definitions.MANUFACTURING_CORES: return front_tiles([1,18])
+	if kind in Definitions.METAL_REFINERIES: return front_tiles([9,10])
+	if kind in Definitions.PETROLEUM_REFINERIES or kind in Definitions.PETROCHEMICAL_PLANTS: return front_tiles([15,14])
+	if kind in Definitions.CHEMICAL_PLANTS: return [local_tile(10,-1),local_tile(9,-1)]
+	if kind in Definitions.POLYMER_WORKS: return [local_tile(10,-1),local_tile(11,-1)]
 	if kind in Definitions.WASTE_TREATMENT: return front_tiles([2,5] if kind=="waste_g1" else [6,9])
 	if kind=="data_centre_g1": return front_tiles([4,5])
 	if kind in Definitions.MAINTENANCE_CENTRES: return front_tiles([7,10] if kind=="maintenance_g3" else [6,8])
@@ -291,6 +306,21 @@ func stands() -> Array[Vector2i]:
 	return _layout_stands.duplicate()
 
 func _compute_stands() -> Array[Vector2i]:
+	# A restoration crew needs ten places clear of both the adjacent bays
+	# and the delivery dock. The usual operator stands return after repairs.
+	if under_construction and stats.has("yard"):
+		if kind in Definitions.GAS_POWER_PLANTS: return front_tiles(range(5,15))
+		if kind in Definitions.POWER_ATTACHMENTS:
+			var outside:Array[Vector2i]=[]
+			for row in range(10,20): outside.append(local_tile(20,row))
+			return outside
+	if kind in Definitions.POWER_ATTACHMENTS or kind==Definitions.SCRUBBER: return [local_tile(20,15),local_tile(20,14)]
+	if kind in Definitions.JOB_ATTACHMENTS: return [local_tile(-1,15),local_tile(-1,14),local_tile(-1,16),local_tile(-1,13)]
+	if kind in Definitions.GAS_POWER_PLANTS or kind in Definitions.MANUFACTURING_CORES: return front_tiles([1,18,0,19])
+	if kind in Definitions.METAL_REFINERIES: return front_tiles([8,9,10,11])
+	if kind in Definitions.PETROLEUM_REFINERIES or kind in Definitions.PETROCHEMICAL_PLANTS: return front_tiles([13,14,15,16])
+	if kind in Definitions.CHEMICAL_PLANTS: return [local_tile(8,-1),local_tile(11,-1),local_tile(9,-2),local_tile(10,-2)]
+	if kind in Definitions.POLYMER_WORKS: return [local_tile(8,-1),local_tile(13,-1),local_tile(10,-2),local_tile(11,-2)]
 	if kind in Definitions.WASTE_TREATMENT: return front_tiles([3,4] if kind=="waste_g1" else [8,11])
 	if kind=="data_centre_g1": return front_tiles([3,6])
 	if kind in Definitions.MAINTENANCE_CENTRES: return front_tiles([1,4,6] if kind=="maintenance_g3" else [1,5])
