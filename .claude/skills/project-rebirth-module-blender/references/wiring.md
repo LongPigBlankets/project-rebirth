@@ -57,6 +57,7 @@ Copy `tests/assembly_test.gd`. It checks what a picture does not show: the plot 
 
 ## Tests
 
+- Never write a map position into a test: the map will change. `tests/any_map.gd` finds a building site, a riverbank or open meadow on whatever map there is.
 - `module.py test --related FILES` picks the suites that name the changed files or the buildings that use them. Run it after each change that matters.
 - `module.py test --all` runs every suite, longest first. Some suites fail on `main` too, so compare with a saved run (`--against`) and read only what differs. `references/test_seconds.json` holds how long each suite takes; refresh it from a `--save` file now and then.
 - A suite with no result line, or that reaches the time limit, counts as not clean even though the engine may report success.

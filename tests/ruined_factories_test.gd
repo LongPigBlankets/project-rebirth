@@ -1,4 +1,5 @@
 extends SceneTree
+const Anywhere=preload("res://tests/any_map.gd")
 ## Run headless for gameplay or with a renderer for the live salvage sequence.
 const Factory := preload("res://scripts/factory_salvage.gd")
 const Frontier := preload("res://scripts/frontier.gd")
@@ -651,17 +652,12 @@ func travel(w: WorldState, cart: Dictionary, site: Dictionary) -> bool:
 func test_round_trips(id: int, kind: String) -> void:
 	var site: Dictionary=Frontier.FACTORIES[id]
 	var w := WorldState.new()
-	var stores: Dictionary={12:Vector2i(31,-7),13:Vector2i(93,87),14:Vector2i(112,34),15:Vector2i(101,-7)}
 	w.needs_enabled=false
 	if id>=Frontier.ChemicalStore.ID:
 		w.create_map(812,false)
-		stores[id]=site.area.position+Vector2i(0,site.area.size.y+3)
-	# The tree west of the garden loading lane leaves space one tile farther west.
-	if id in [Frontier.Apartment.GARDEN_ID,Frontier.Grocery.ID]: stores[id]+=Vector2i.LEFT
-	var store:=w.place_building("storage",stores[id],0,true)
-	if not store:
-		expect(false,w.placement_error("storage",stores[id],0,-1,true))
-		return
+	var store:=w.place_building("storage",Anywhere.site(w,"storage",site.area.position+Vector2i(0,site.area.size.y+3)),0,true)
+	expect(store!=null,"Room for a store near "+site.title)
+	if not store: return
 	var start:=store.entrance_tile()
 	var cart:=w.Carts.create(w,start,kind)
 	var driver:=SettlerData.new()

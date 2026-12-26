@@ -9,14 +9,33 @@ func check(ok:bool,desc:String) -> void:
 	checks+=1
 	if not ok:
 		failed+=1
-		if failed<12: push_error(desc)
-## Places on the survey grid: a tile, or a point in metres.
-func at(x:int,z:int) -> Vector2i: return Vector2i(x,z)-Land.ORIGIN/2
-func spot(x:int,z:int) -> Vector2i: return Vector2i(x,z)-Land.ORIGIN
-func level(x:int,z:int) -> float: return Land.ground(spot(x,z).x,spot(x,z).y)
+		push_error(desc)
+const Anywhere=preload("res://tests/any_map.gd")
+var w:WorldState
+var nav
+## A foot or wheel route is legal when every step is to a free neighbour the ground lets you reach.
+func legal(route:Array[Vector2i],from:Vector2i,to:Vector2i,label:String) -> void:
+	check(not route.is_empty() and route.front()==from and route.back()==to,"A route joins "+label)
+	for i in range(1,route.size()):
+		if w.walkable(route[i]) and (route[i]-route[i-1]).length_squared() in [1,2] and w.terrain_edge_allowed(route[i-1],route[i]): continue
+		check(false,"Illegal step at %s: %s"%[route[i],label]); return
+func arrive(s:SettlerData,minutes:int) -> float:
+	var effort:=0.0
+	for minute in minutes:
+		w.Movement.advance(w,60.0); effort+=s.uphill_seconds
+		if s.path.is_empty(): break
+	return effort
 func _init() -> void:
 	run.call_deferred()
 func run() -> void:
+	swell(); w=WorldState.new(); w.create_map(42); w.needs_enabled=false; nav=w.navigation
+	check(Definitions.map_region()==Land.REGION and nav.region==Land.CORE and Land.REGION.encloses(Land.CORE),"A detailed valley inside a wide, sparse world")
+	coast(); rim()
+	var found:=regions(); travel(found); climbs(found); edits(found)
+	print("EXPANDED_WORLD ",checks," checks, ",failed," failures"); quit(1 if failed else 0)
+
+## The sea and its waves do not depend on the map.
+func swell() -> void:
 	var swell:=Swash.new()
 	var waves:=swell.sample(876543.21).duplicate()
 	var energy:=0.0
@@ -32,215 +51,125 @@ func run() -> void:
 	var earlier:=Swash.tide_height(6480.)
 	check(is_equal_approx(Swash.tide_height(6480.+period*10000.),earlier),"Long saves keep the same tide phase")
 	check(Swash.tide_height(6480.)==earlier,"Rewinding the water clock restores the tide")
-	var w:=WorldState.new()
-	w.create_map(42)
-	var nav:=w.navigation
-	check(Definitions.map_region().size==Vector2i(5000,11300) and nav.region.get_area()==85425,"The extended field keeps its sparse navigation")
-	var lo:=INF
-	var hi:=-INF
+
+## Wherever the shoreline runs, the sea is closed to walkers and the ground behind it is not sea.
+func coast() -> void:
+	var beaches:=0
 	for x in range(Land.REGION.position.x+150,Land.REGION.end.x-150,29):
-		var shoreline:=Land.shore(x*2.0+1.0)
-		lo=minf(shoreline,lo)
-		hi=maxf(shoreline,hi)
-		var first_dry:=ceili(shoreline/2.0)
-		var wet:=Vector2i(x,first_dry-1)
-		var dry:=Vector2i(x,first_dry)
-		check(Land.sea(wet) and not w.walkable(wet) and not Land.sea(dry),"Northern waterline at "+str(x))
-		if Land.bank(x*2.0+1.0,first_dry*2.0+1.0)>1.0: check(w.walkable(dry),"Dry beach at "+str(x))
-	check(hi-lo>1000 and hi<Land.CORNER.y+1600 and lo>Land.CORNER.y+100,"Coastal headlands and bays")
-	for z in range(Land.CORNER.y+2000,Land.CORNER.y+19601,67):
-		check(Land.mountain(Land.CORNER.x,z)==1.0 and Land.mountain(Land.CORNER.x+10000,z)==1.0,"Both long sides rise to a ridge")
-	var west:=at(-1595,5245)
-	var east:=at(20,5145)
-	check(Land.region_name(west)=="Southwest highlands" and Land.region_name(east)=="Southeast uplands","Basins belong to the regions they open into")
-	for p in [west,east]:
-		check(w.walkable(p) and Land.camera_limit(p.x*2)>=p.y*2,"The player can visit "+str(p))
-		check(w.placement_error("storage",p,0,-1,true).is_empty(),"Build on a plateau "+str(p))
-	for p in [at(-1750,6000),at(-950,5800),at(1250,5075),at(1900,6150)]:
-		check(not w.walkable(p) and Land.region_name(p).is_empty(),"Closed beyond the mountains "+str(p))
-		check(nav.get_id_path(west,p).is_empty() and not w.teleport(w.settlers[0],Definitions.tile_center(p)),"No path or teleport beyond the rim")
-		check(not w.placement_error("storage",p,0,-1,true).is_empty(),"No construction beyond the rim")
-	# Follow the ridge from the far side of the lake, across the divide, back
-	# into the southwest and up to the west wall. Low foothills sit in front.
-	for summit in [spot(4560,10900),spot(1700,12300),spot(-200,11050),
-			spot(-960,9860),spot(-2200,10900),spot(-4230,10850),spot(-4350,9550)]:
-		check(Land.ground(summit.x,summit.y)>115,"Southern ridge "+str(summit))
-	check(level(-2200,10900)>level(-2200,10000)+70,"Western ridge recedes beyond the low slopes")
-	check(Land.bank(spot(2050,11200).x,spot(2050,11200).y)<-100 and not w.walkable(at(1025,5600)),"The lake is beyond the playable rim")
-	check(level(2050,11200)>level(2260,9800) and level(2260,9800)>level(1360,-7470),"Lake drains downhill through the future dam site")
-	for p in [spot(2300,9990),spot(2260,9800),spot(1430,7990),spot(1810,4460),spot(1030,-160),spot(735,-5680)]:
-		check(Land.bank(p.x,p.y)<-55,"Wide main river "+str(p))
-	check(not w.walkable(at(1130,4900)) and Land.mountain(spot(2260,9800).x,spot(2260,9800).y)==0.0,"The future dam site is open water")
-	for peak in [at(-655,-1545),at(380,2265),at(1495,-2080),
-			at(-1775,695),at(-1120,2630),at(-1825,3460),at(1765,3640),at(1480,3605)]:
-		check(not w.walkable(peak) and Land.level(peak)>60,"Inland mountain divides block movement")
-	for mouth in [at(-1675,-4275),at(1815,-4445),at(680,-3735)]:
-		check(not w.walkable(mouth) and Land.bank(mouth.x*2+1,mouth.y*2+1)<0,"River or delta is wet")
-	# Measure the contiguous channel west of the recurved spit at the
-	# 2 m simulation resolution. Do not count sea or the sheltered bay.
-	var widths:=PackedInt32Array()
-	for z in [-9401,-9521,-9631]:
-		var width:=0
-		for x in range(1401,1961,2):
-			var p:=spot(x,z)
-			if Land.bank(p.x,p.y)<0. and p.y>Land.shore(p.x): width+=2
-			elif width>0: break
-		widths.append(width)
-	print("Delta channel widths (m) ",widths)
-	check(widths[0]>90 and widths[1]>widths[0]*1.5 and widths[2]>widths[1]*1.4,"Estuary flares towards the sea")
-	check(w.walkable(at(900,-4828)) and w.walkable(at(935,-4816)),"Dry spit connects to the beach")
-	for tile in [at(880,-4855),at(915,-4816)]:
-		check(not Land.sea(tile) and not w.walkable(tile),"Wet sandbar and sheltered channel")
-		check(not w.placement_error("storage",tile,0,-1,true).is_empty(),"No building on estuary water")
-	for gate in Land.blockades.values():
-		check(not w.walkable(gate.tiles[0]),"Blocked low crossing "+str(gate.id))
-	for t in [at(-2499,0),at(2498,35),at(4,-4998),at(15,4998),at(2500,0)]:
-		check(not w.walkable(t),"Blocked perimeter "+str(t))
-		check(not w.placement_error("storage",t,0,-1,true).is_empty(),"No buildings in surf or on ridges")
-	var course=preload("res://scripts/river_course.gd")
-	for y in range(-80,50):
-		var channel:Vector2i=course.west_span(y)
-		for bank in [channel.x-1,channel.y+1]:
-			check(Elevation.level(w.terrain_heights,Vector2i(bank,y))>=course.west_level(y*2.0+1.0)-0.25,"Both upstream banks stand above the rapids")
-	var rivers=preload("res://scripts/outer_rivers.gd")
-	var cap:=Vector2i(179,rivers.north_bank(179))
-	check(w.walkable(cap) and not w.walkable(cap+Vector2i(0,7)),"The river cap only blocks the wet part of the bank")
-	var seed:=w.depot
-	var coast:=at(-200,-4406)
-	var start:=Time.get_ticks_usec()
-	var route:=nav.get_id_path(seed,coast)
-	print("Route ",route.size()," tiles in ",(Time.get_ticks_usec()-start)/1000.0," ms, native ",nav.native_searches)
-	check(not route.is_empty() and route.front()==seed and route.back()==coast,"Valley to north beach")
-	for i in range(1,route.size()):
-		var delta:=route[i]-route[i-1]
-		check(w.walkable(route[i]) and w.terrain_edge_allowed(route[i-1],route[i]) and delta.length_squared() in [1,2],"Illegal route step "+str(route[i]))
-	if OS.get_environment("REBIRTH_SIM")=="rust":
-		check(nav.native_searches>0 and nav._native!=null,"Native routing for the expanded map")
-	var northwest:=at(-2310,-4660)
-	var southeast:=at(2290,4810)
-	var across:=nav.get_id_path(northwest,southeast)
-	check(across.size()>=southeast.y-northwest.y+1 and across.front()==northwest and across.back()==southeast,"Travel the length of the world")
-	for i in range(1,across.size()):
-		var step:=across[i]-across[i-1]
-		check(w.walkable(across[i]) and step.length_squared() in [1,2] and w.terrain_edge_allowed(across[i-1],across[i]),"Illegal step on cross-country route")
-	print("Route signatures ",hash(route)," ",hash(across)," across ",across.size())
-	# From the settlement to each of the other six regions, one delta island
-	# and both banks of the lake outlet at the future dam.
-	var sites: Array[Vector2i]=[at(0,-3875),at(-1940,-370),at(-1890,2000),at(-1700,4325),
-			at(1745,2840),at(1640,4715),at(300,-4450),at(1085,4900),at(1175,4900),
-			at(-1800,5550)]
-	var summits:Array[Vector2i]=[at(-1350,-2845),at(1640,-2570),at(1160,-1930),at(2140,-505),
-			at(-1285,-1390),at(-1465,-145),at(-995,1910),at(-2065,1120),
-			at(-2180,3530),at(-1995,4275),at(1845,1655),at(2190,3585),
-			at(1260,4405),at(-225,4420),west,east]
-	for summit in summits:
-		check(w.placement_error("storage",summit,0,-1,true).is_empty(),"Usable plateau "+str(summit))
-		sites.append(summit)
-	for site in sites:
-		var journey:=nav.get_id_path(seed,site)
-		check(not journey.is_empty() and journey.front()==seed and journey.back()==site,"Regional trip to "+str(site))
-		print("Regional route ",site," ",journey.size()," steps, signature ",hash(journey))
-		for j in range(1,journey.size()):
-			var prev:=journey[j-1]
-			var next:=journey[j]
-			check(w.walkable(next) and (prev-next).length_squared() in [1,2] and w.terrain_edge_allowed(prev,next),"Invalid regional route step "+str(next))
-	var coast_block:=coast+Vector2i(0,3)
-	var alternate:=nav.detour(coast,coast+Vector2i(0,6),[coast_block])
-	check(not alternate.is_empty() and not alternate.has(coast_block) and w.walkable(coast_block),"Temporary obstacle detours do not persist")
-	var sea_hit=Elevation.raycast({},Vector3(spot(1100,0).x,350,spot(0,-9900).y),Vector3.DOWN)
-	check(sea_hit!=null and absf(sea_hit.y-Land.SEA_LEVEL)<0.01,"Picking stops at sea level")
-	var tile:=at(890,-905)
-	var b=w.place_building("storage",tile,0,true)
-	check(b!=null and not w.walkable(tile),"Distant site blocks navigation")
-	var sess=Session.new(w)
-	sess.publish()
-	check(not sess.snapshot.walkable(tile) and sess.snapshot.walkable(coast),"Sparse overlay published")
-	nav.set_point_solid(coast,true)
-	check(not w.walkable(coast) and sess.snapshot.walkable(coast),"Published obstacles remain detached from later edits")
-	nav.set_point_solid(coast,false)
-	var s:SettlerData=w.settlers[0]
-	var edge_start:=Vector2i(123,30)
-	while edge_start.y<95 and (not w.walkable(edge_start) or not w.walkable(edge_start+Vector2i.RIGHT)): edge_start.y+=1
-	check(w.teleport(s,Definitions.tile_center(edge_start)),"Walkable near original rim")
-	var exit_tile:=edge_start+Vector2i(22,0)
-	check(w.command_move(s,exit_tile),"Cross old east boundary")
-	w.needs_enabled=false
-	for i in 20: w.advance(60)
-	check(Definitions.world_tile(s.position)==exit_tile,"Movement beyond dense grid "+str(s.position))
-	check(w.teleport(s,Definitions.tile_center(coast)) and w.command_move(s,coast+Vector2i(0,30)),"Beach travel")
-	var start_z:=s.position.z
-	w.advance(60)
-	check(s.position.z>start_z,"Movement on external slopes")
-	# Start at lower, dry foothills identified by tools/terrain/access.py.
-	# Exercise the actual movement loop as well as checking the map routes.
-	var approaches:Array[Vector2i]=[
-		at(-1657,-2823),at(1803,-2720),at(950,-1806),at(1954,-727),
-		at(-1473,-1229),at(-1679,-350),at(-1296,1999),at(-1842,1352),
-		at(-2077,3775),at(-1921,4018),at(1612,1608),at(2115,3325),
-		at(960,4315),at(-445,4434),at(-1508,5072),at(69,5082)]
-	check(approaches.size()==summits.size(),"Every plateau has a foot approach")
-	for k in summits.size():
-		var start_tile:=approaches[k]
-		var finish:=summits[k]
-		var rise:=Land.level(finish)-Land.level(start_tile)
-		var climb:=nav.get_id_path(start_tile,finish)
-		check(rise>5.0 and not climb.is_empty(),"A lower approach reaches "+str(finish))
-		var biggest:=0.0
-		for j in range(1,climb.size()):
-			var a:=climb[j-1]
-			var b_tile:=climb[j]
-			biggest=maxf(biggest,absf(Land.level(a)-Land.level(b_tile)))
-			check(w.walkable(b_tile) and w.terrain_edge_allowed(a,b_tile),"Foot route crosses a cliff "+str(b_tile))
-		print("Foot ascent ",finish," rise ",snappedf(rise,.01)," max step ",snappedf(biggest,.0001)," signature ",hash(climb))
-		check(w.teleport(s,Definitions.tile_center(start_tile)) and not s.driving and w.command_move(s,finish),"Walk uphill "+str(finish))
-		# Budget for every step being a diagonal climbed at half speed.
-		var minutes:=ceili(climb.size()*2.83/(s.walking_speed()*.5*60.0))+2
-		var effort:=0.0
-		var elapsed_minutes:=0
-		for minute in minutes:
-			elapsed_minutes+=1
-			w.Movement.advance(w,60.0)
-			effort+=s.uphill_seconds
-			if s.path.is_empty(): break
-		print("Foot arrival ",finish," minutes ",elapsed_minutes," uphill seconds ",roundi(effort))
-		check(effort>0.0,"Climbing must incur uphill effort "+str(finish))
-		check(s.path.is_empty() and Definitions.world_tile(s.position)==finish,"Arrive on foot at %s, stopped at %s"%[finish,s.position])
-	for face in [at(1265,-1835),at(-1130,1800),at(-1985,1285),at(-2100,4165)]:
-		var other:Vector2i=face+Vector2i.DOWN
-		check(w.walkable(face) and w.walkable(other) and absf(Land.level(face)-Land.level(other))>Elevation.STEP
-			and not w.terrain_edge_allowed(face,other) and not w.terrain_edge_allowed(other,face),"Cliff blocks both directions "+str(face))
-	var path:=OS.get_environment("TMPDIR").path_join("expanded-world-%d.json"%OS.get_process_id()) if not OS.get_environment("TMPDIR").is_empty() else "user://expanded-world-%d.json"%OS.get_process_id()
-	var edit:=at(1400,1700)
-	w.terrain_heights[edit]=0.0
-	check(w.place_building("storage",west,0,true)!=null,"Build on the western shelf")
-	var pad:=west+Vector2i(12,0)
-	w.terrain_heights[pad]=95.5
-	check(w.save_to(path)==OK,"Save")
-	var restored:=WorldState.load_from(path)
-	check(restored!=null and restored.terrain_heights.get(pad)==95.5 and not restored.walkable(west),"High plateau edits and buildings survive reload")
-	check(restored!=null and restored.terrain_heights.has(edit) and restored.terrain_heights[edit]==0 and not restored.walkable(tile),"Save restores sparse edits and buildings")
-	check(restored!=null and restored.settlers[0].position.is_equal_approx(s.position),"Distant position restored")
-	# Move a real driver over sloping outer tiles with the same movement path
-	# used in the native differential tests.
-	var ford:=at(935,4560)
-	var crossing:=Vector2i(50,-50)
-	check(w.walkable(ford) and Land.bank(spot(1871,0).x,spot(0,9121).y)<-55,"The marked ford is open")
-	check(not w.placement_error("storage",ford,0,-1,true).is_empty(),"Keep the ford clear of buildings")
-	for trip in 2:
-		var driver:SettlerData=w.settlers[trip+1]
-		var start_tile:=at(300,-4450) if trip==0 else ford-crossing
-		check(w.teleport(driver,Definitions.tile_center(start_tile)),"Set up regional driver")
-		var cart:=w.Carts.create(w,start_tile,"lorry")
-		driver.driving=true
-		driver.cart_id=cart.id
-		cart.driver=driver.id
-		cart.fuel_metres=1000.0
-		var finish:=start_tile+Vector2i(0,85) if trip==0 else ford+crossing
-		check(w.command_move(driver,finish,false),"Lorry accepts an external route")
-		for i in 30:
-			w.Movement.advance(w,60.0)
-			if driver.path.is_empty(): break
-		check(Definitions.world_tile(driver.position)==finish,"Lorry reaches the requested tile "+str(driver.position))
+		var first_dry:=ceili(Land.shore(x*2.0+1.0)/2.0); var wet:=Vector2i(x,first_dry-1); var dry:=Vector2i(x,first_dry)
+		if not Land.REGION.has_point(wet): continue
+		check(Land.sea(wet) and not w.walkable(wet) and not Land.sea(dry),"The waterline at %d"%x)
+		beaches+=int(w.walkable(dry))
+	check(beaches>0,"People can walk on a beach")
+	var offshore:=Anywhere.places(5,Land.sea)
+	for tile in offshore:
+		var p:=Definitions.tile_center(tile); var hit=Elevation.raycast({},Vector3(p.x,350,p.z),Vector3.DOWN)
+		check(hit!=null and absf(hit.y-Land.SEA_LEVEL)<0.01,"Picking stops at the sea's surface")
+
+## Nobody leaves the world, and nothing is built on its rim or in its rivers.
+func rim() -> void:
+	var r:=Land.REGION
+	for i in range(60):
+		var t:=i/59.0
+		for tile:Vector2i in [Vector2i(r.position.x+int(t*(r.size.x-1)),r.position.y),Vector2i(r.position.x+int(t*(r.size.x-1)),r.end.y-1),Vector2i(r.position.x,r.position.y+int(t*(r.size.y-1))),Vector2i(r.end.x-1,r.position.y+int(t*(r.size.y-1)))]:
+			check(not w.walkable(tile) and not w.placement_error("storage",tile,0,-1,true).is_empty(),"The edge of the world is closed at %s"%tile)
+	var closed:=Anywhere.places(12,func(tile): return Land.region_name(tile).is_empty() and not Land.CORE.has_point(tile) and not Land.usable(tile),3)
+	for tile in closed:
+		check(nav.get_id_path(w.depot,tile).is_empty() and not w.teleport(w.settlers[0],Definitions.tile_center(tile)),"No way beyond the mountains to %s"%tile)
+	var deep:=Anywhere.places(40,func(tile): return not Land.CORE.has_point(tile) and Land.bank(tile.x*2+1,tile.y*2+1)<-6.0 and not Land.sea(tile),4)
+	check(deep.size()>10,"Rivers and lakes run through the wide world")
+	for tile in deep: check(not w.placement_error("storage",tile,0,-1,true).is_empty(),"Nothing is built in open water, nor on a ford, at %s"%tile)
+	for gate in Land.blockades.values(): check(not w.walkable(gate.tiles[0]),"A blocked crossing is closed until cleared: %s"%gate.id)
+
+## Every named region can be reached from the camp and has somewhere to build.
+func regions() -> Array[Vector2i]:
+	var reached:Array[Vector2i]=[]
+	for id in range(1,Land.REGIONS.size()):
+		var title:String=Land.REGIONS[id]; var spots:=Anywhere.places(8,func(tile): return Land.region_id(tile)==id and w.walkable(tile),20+id)
+		check(spots.size()==8,"There is open ground in the "+title)
+		var here:=0; var room:=false
+		for spot in spots:
+			room=room or w.placement_error("storage",spot,0,-1,true).is_empty()
+			var route:Array[Vector2i]=nav.get_id_path(w.depot,spot)
+			if route.is_empty(): continue
+			here+=1; reached.append(spot); legal(route,w.depot,spot,"the camp and the %s at %s"%[title,spot])
+		check(here*2>=spots.size(),"Most of the %s is joined to the camp: %d of %d places"%[title,here,spots.size()]); check(room,"There is room to build in the "+title)
+	if OS.get_environment("REBIRTH_SIM")=="rust": check(nav.native_searches>0 and nav._native!=null,"The compiled core finds the way in the wide world")
+	return reached
+
+func travel(found:Array[Vector2i]) -> void:
+	# From one end of the world to the other.
+	var north:Vector2i=found[0]; var south:Vector2i=found[0]
+	for tile in found:
+		if tile.y<north.y: north=tile
+		if tile.y>south.y: south=tile
+	legal(nav.get_id_path(north,south),north,south,"the north and the south of the world")
+	# Out of the valley's own grid into the country around it.
+	var s:SettlerData=w.settlers[0]; var crossed:=0
+	for y in range(Land.CORE.position.y+5,Land.CORE.end.y-5,7):
+		for side in [-1,1]:
+			var a:=Vector2i(Land.CORE.end.x-3 if side>0 else Land.CORE.position.x+2,y); var b:=a+Vector2i(side*20,0)
+			if crossed>=2 or not w.walkable(a) or not w.walkable(b): continue
+			var way:Array[Vector2i]=nav.get_id_path(a,b)
+			if way.is_empty() or way.size()>40: continue
+			crossed+=1; check(w.teleport(s,Definitions.tile_center(a)) and w.command_move(s,b),"Set out across the valley's edge at %s"%a); arrive(s,60)
+			check(Definitions.world_tile(s.position)==b,"Walk across the valley's edge at %s"%a)
+	check(crossed>0,"The valley is open to the country around it")
+	# A lorry over open country.
+	var driven:=0
+	for tile in found:
+		if driven>=2 or Land.CORE.has_point(tile): continue
+		for offset:Vector2i in [Vector2i(0,60),Vector2i(0,-60),Vector2i(60,0),Vector2i(-60,0)]:
+			var goal:=tile+offset
+			if not w.walkable(goal): continue
+			var way:Array[Vector2i]=nav.get_id_path(tile,goal,false,Land.Access.HEAVY)
+			if way.is_empty() or way.size()>140: continue
+			var driver:SettlerData=w.settlers[1+driven]; check(w.teleport(driver,Definitions.tile_center(tile)),"A driver out in the country")
+			var cart:=w.Carts.create(w,tile,"lorry"); driver.driving=true; driver.cart_id=cart.id; cart.driver=driver.id; cart.fuel_metres=5000.0
+			check(w.command_move(driver,goal,false),"A lorry takes a route over open country"); arrive(driver,60)
+			check(Definitions.world_tile(driver.position)==goal,"The lorry reaches %s from %s"%[goal,tile]); driven+=1; break
+	check(driven>0,"There is open country for a lorry")
+
+## Hills cost effort but can be climbed, and cliffs stop people both ways.
+func climbs(found:Array[Vector2i]) -> void:
+	var s:SettlerData=w.settlers[0]; var climbed:=0; var cliffs:=0
+	for spot in found:
+		if climbed>=6: break
+		var route:Array[Vector2i]=nav.get_id_path(w.depot,spot)
+		for j in range(0,route.size()-90,45):
+			var a:=route[j]; var b:=route[j+90]
+			if Land.CORE.has_point(a) or Land.level(b)-Land.level(a)<5.0: continue
+			var way:Array[Vector2i]=nav.get_id_path(a,b)
+			if way.size()>150: continue
+			climbed+=1; check(w.teleport(s,Definitions.tile_center(a)) and not s.driving and w.command_move(s,b),"Set off uphill from %s"%a)
+			var effort:=arrive(s,ceili(way.size()*2.83/(s.walking_speed()*0.5*60.0))+2)
+			check(effort>0.0 and s.path.is_empty() and Definitions.world_tile(s.position)==b,"Climb on foot from %s to %s, stopped at %s"%[a,b,s.position]); break
+	check(climbed>0,"There are hills to climb")
+	for tile in Anywhere.places(4000,func(t): return not Land.CORE.has_point(t) and w.walkable(t) and w.walkable(t+Vector2i.DOWN),9,20000):
+		var other:=tile+Vector2i.DOWN
+		if absf(Land.level(tile)-Land.level(other))<=Elevation.STEP: continue
+		cliffs+=1; check(not w.terrain_edge_allowed(tile,other) and not w.terrain_edge_allowed(other,tile),"A cliff stops people both ways at %s"%tile)
+	print("Climbs ",climbed,", cliffs met ",cliffs)
+
+## Building and digging far from the camp is kept, published and saved like anywhere else.
+func edits(found:Array[Vector2i]) -> void:
+	var far:=found.filter(func(tile): return not Land.CORE.has_point(tile) and w.placement_error("storage",tile,0,-1,true).is_empty()); far.reverse()
+	check(far.size()>=2,"Distant places to build"); if far.size()<2: return
+	var tile:Vector2i=far[0]; var open:Vector2i=far[1]
+	check(w.place_building("storage",tile,0,true)!=null and not w.walkable(tile),"A distant building blocks the way")
+	var sess:=Session.new(w); sess.publish()
+	check(not sess.snapshot.walkable(tile) and sess.snapshot.walkable(open),"The view of the world knows the distant building")
+	nav.set_point_solid(open,true); check(not w.walkable(open) and sess.snapshot.walkable(open),"A published view does not change afterwards"); nav.set_point_solid(open,false)
+	var way:Array[Vector2i]=[]; var goal:=open
+	for offset:Vector2i in [Vector2i(0,6),Vector2i(0,-6),Vector2i(6,0),Vector2i(-6,0)]:
+		way=nav.get_id_path(open,open+offset); goal=open+offset
+		if way.size()>4: break
+	if way.size()>4:
+		var block:Vector2i=way[way.size()/2]; var around:Array[Vector2i]=nav.detour(open,goal,[block])
+		check(not around.is_empty() and not around.has(block) and w.walkable(block),"People step round something in the way, and it does not stay on the map")
+	var dug:=open+Vector2i(3,0); var raised:=open+Vector2i(12,0); w.terrain_heights[dug]=0.0; w.terrain_heights[raised]=95.5
+	var s:SettlerData=w.settlers[0]; w.teleport(s,Definitions.tile_center(open)); var path:="user://expanded-world-%d.json"%OS.get_process_id()
+	check(w.save_to(path)==OK,"Save"); var restored:=WorldState.load_from(path)
+	check(restored!=null and restored.terrain_heights.get(raised)==95.5 and restored.terrain_heights.get(dug)==0.0 and not restored.walkable(tile),"Distant ground and buildings survive a save")
+	check(restored!=null and restored.settlers[0].position.is_equal_approx(s.position),"A distant person is where they were")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
-	print("EXPANDED_WORLD ",checks," checks, ",failed," failures")
-	quit(1 if failed else 0)

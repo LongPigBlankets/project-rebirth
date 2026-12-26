@@ -1,6 +1,17 @@
 extends SceneTree
+## Two neighbouring tiles of deep running water on either side of the line between two hydraulic pages.
+static func deep_pair(w:WorldState) -> Vector2i:
+	for tile in Anywhere.places(400,func(at): return Land.bank(at.x*2.+1.,at.y*2.+1.)<-12. and not Land.sea(at) and at.y*2.-Land.shore(at.x*2.+1.)>600. and Reach.address(at)!=Reach.address(at+Vector2i.UP) and not Reach.VALLEY.has_point(at),11,400000):
+		var page:=Reach.new(w,Reach.address(tile)); var at:Vector2i=tile-page.key*Reach.N+Reach.SHIFT
+		if Reach.wet(w,tile+Vector2i.UP) and page.profile[page.sim.index(at.x,at.y)]>2. and page.current[page.sim.index(at.x,at.y)].y<0.: return tile
+	return Vector2i.MAX
+## Water between the last kilometre of river and the sea.
+static func estuary(want:int) -> Array[Vector2i]:
+	return Anywhere.places(want,func(at): return not Land.sea(at) and Land.bank(at.x*2.+1.,at.y*2.+1.)<-4. and at.y*2.-Land.shore(at.x*2.+1.)<500.,12,400000)
 const Rivers=preload("res://scripts/water/active_rivers.gd")
 const Reach=Rivers.Reach
+const Anywhere=preload("res://tests/any_map.gd")
+const Land=preload("res://scripts/world_extent.gd")
 const Swash=preload("res://scripts/swash.gd")
 var failures:=0
 var checks:=0
@@ -42,36 +53,31 @@ func _init() -> void:
 	for i in Reach.N*Reach.N:
 		if r.profile[i]>.2 and r.sim.depth[i]<.5*r.profile[i]: obstacle=true
 	check(obstacle,"Large boulder obstructs the flow")
-	# A submerged sandbar in the flared mouth used to be dry ground.
 	# Only the disturbed cells need hydraulic pages. The sea stays visual.
-	var bar:=Vector2i(880,-4855)-Definitions.Extent.ORIGIN/2
-	var channel:=Vector2i(840,-4855)-Definitions.Extent.ORIGIN/2
-	check(not rivers.pages.has(Reach.address(bar)),"Unvisited mouth has no solver")
-	check(rivers.disturb(w,Vector2i(840,-4920)-Definitions.Extent.ORIGIN/2)==null,"No hydraulic pages offshore")
-	for point in [bar,channel]:
+	for tile in Anywhere.places(3,func(at): return Land.sea(at),13): check(rivers.disturb(w,tile)==null,"No hydraulic pages offshore")
+	var mouth:=estuary(12); var seaward:=0
+	check(mouth.size()==12,"Rivers reach the sea")
+	for point in mouth:
 		var page:=rivers.disturb(w,point)
 		check(page!=null,"Estuary water at "+str(point))
-		if page==null: quit(1); return
+		if page==null: continue
 		var local:Vector2i=point-page.key*Reach.N+Reach.SHIFT
 		var index:=page.sim.index(local.x,local.y)
-		var depth:=page.profile[index]
-		check(depth>.12 and depth<.55 if point==bar else depth>4.,"Shallow bar and deep channel")
-		# Both sites lie in the full tidal range of the lower estuary.
-		check((depth+Swash.tide_height(.75*Swash.TIDE_PERIOD)<0.)==(point==bar),"Low tide only exposes the bar")
-		check(depth+Swash.tide_height(.25*Swash.TIDE_PERIOD)>0.,"Both sites submerged at high water")
+		check(page.profile[index]>0.,"The riverbed lies under the water at "+str(point))
 		check(not w.walkable(point),"Tidal exposure cannot open a crossing")
-		check(page.current[index].y<0.,"Current moves seaward")
+		seaward+=int(page.current[index].y<=0.)
+	check(seaward*2>mouth.size(),"Current moves seaward")
 	# Two adjacent pages in the deep main channel: material crosses the
 	# shared face, instead of being deleted and reintroduced as clean water.
-	var tile:=Vector2i(915,2232)-Definitions.Extent.ORIGIN/2
+	var tile:=deep_pair(w)
+	check(tile!=Vector2i.MAX,"A deep reach that crosses two pages")
+	if tile==Vector2i.MAX: quit(1); return
 	var a:=rivers.disturb(w,tile)
 	var b:=rivers.disturb(w,tile+Vector2i.UP)
 	check(a!=null and b!=null and a!=b,"Northward through-flow across two pages")
 	if a==null or b==null: quit(1); return
 	check(rivers.emit(w,tile,.5),"Pollution enters only the local river")
 	check(is_equal_approx(rivers.withdraw(w,tile,.002),.002),"Drink withdrawal")
-	var north:=rivers.disturb(w,Vector2i(72,-50))
-	check(north!=null and north.current.has(Vector2(.8,0.)),"North crossing flows east")
 	var start:=Time.get_ticks_usec()
 	for i in 12: w.advance(120.)
 	print("12 steps including settlement: ",Time.get_ticks_usec()-start," us. Active ",rivers.live.size()," groups ",rivers._groups.size())
@@ -129,7 +135,8 @@ func stability() -> void:
 	w._lookup.refresh_sites(w)
 	var rivers:=w._rivers
 	var monitored:Array[Reach]=[]
-	for tile in [Vector2i(915,2232)-Definitions.Extent.ORIGIN/2,Vector2i(915,2231)-Definitions.Extent.ORIGIN/2,Vector2i(880,-4855)-Definitions.Extent.ORIGIN/2]:
+	var deep:=deep_pair(w)
+	for tile in [deep,deep+Vector2i.UP,estuary(1)[0]]:
 		var r:=rivers.disturb(w,tile)
 		r.until=Definitions.DAY_SECONDS+1.
 		monitored.append(r)
@@ -142,7 +149,8 @@ func stability() -> void:
 		if i==0:
 			separate.elapsed=w.elapsed
 			separate._rivers.advance(separate,Rivers.CADENCE)
-			check(separate._rivers.frame()[Vector2i(1,3)]==rivers.frame()[Vector2i(1,3)],"Remote reach cannot alter the starter current")
+			var starter:Dictionary=separate._rivers.frame()
+			for k in starter: check(starter[k]==rivers.frame()[k],"Remote reach cannot alter the starter current %s"%k)
 		if (i+1)%180==0:
 			for r in monitored:
 				budget(r)

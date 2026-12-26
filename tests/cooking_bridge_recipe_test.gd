@@ -52,14 +52,22 @@ func _test_bridge() -> void:
 		if building.kind == "bridge_g2": bridge = building
 	expect(bridge != null, "Starting map contains a river bridge")
 	var person := world.settlers[0]
-	expect(world.command_move(person, Vector2i(17, 50)), "Settler can route from camp to the far bank")
-	expect(world.walkable(Vector2i(21, 50)), "Bridge deck makes covered water walkable")
+	var deck := Rect2i(bridge.tile, bridge.footprint())
+	var along := Vector2i.RIGHT if deck.size.x > deck.size.y else Vector2i.DOWN
+	var middle := deck.position + deck.size / 2
+	var ends: Array[Vector2i] = []
+	for way in [-along, along]:
+		var tile: Vector2i = middle
+		while deck.has_point(tile) or not world.walkable(tile): tile += way
+		ends.append(tile)
+	expect(world.walkable(middle) and world.water_tiles.has(middle), "Bridge deck makes covered water walkable")
+	expect(world.teleport(person, Definitions.tile_center(ends[0])) and world.command_move(person, ends[1]), "Settler can route from one bank to the other")
 	world.advance(2400)
-	expect(person.path.is_empty() and Definitions.world_tile(person.position) == Vector2i(17, 50), "Settler crosses bridge to the far bank")
+	expect(person.path.is_empty() and Definitions.world_tile(person.position) == ends[1], "Settler crosses bridge to the far bank")
 	bridge.enabled = false
 	world.advance(Definitions.TICK)
-	expect(not world.walkable(Vector2i(21, 50)), "Disabled bridge closes its water crossing")
-	expect(not world.placement_error("bridge", Vector2i(50, 50), 0).is_empty(), "Bridge cannot be placed entirely on land")
+	expect(not world.walkable(middle), "Disabled bridge closes its water crossing")
+	expect(not world.placement_error("bridge", world.depot + Vector2i(4, 4), 0).is_empty(), "Bridge cannot be placed entirely on land")
 	var rotated := WorldState.new()
 	for y in range(11, 13):
 		for x in range(10, 12): rotated.water_tiles[Vector2i(x, y)] = true

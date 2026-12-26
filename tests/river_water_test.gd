@@ -1,5 +1,6 @@
 extends SceneTree
 const Needs=preload("res://scripts/settler_needs.gd")
+const Anywhere=preload("res://tests/any_map.gd")
 const Water=preload("res://scripts/water_access.gd")
 var checks:=0
 var failures:=0
@@ -20,9 +21,10 @@ func _init() -> void:
 	# distribution would transfer starting supplies into carried loads.
 	w.create_map(42,false)
 	expect(w.river_banks.size()>100,"River has many possible drinking spots")
+	var flowing:=preload("res://scripts/power_network.gd").flowing_cells(w)
 	for tile in w.river_banks:
-		expect(tile.y<0 or tile.x<40,"Pond is not treated as river drinking access")
-	expect(Vector2i(76,-57) in w.river_banks and Vector2i(-111,74) in w.river_banks,"Both new rivers provide drinking access")
+		if not w.navigation.region.grow(-2).has_point(tile): continue
+		expect([Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN].any(func(side): return flowing.has(tile+side)),"People drink from running water, not from a closed pond: %s"%tile)
 	w.advance(9*3600)
 	var thirsty:=0
 	for s in w.settlers:
@@ -100,7 +102,7 @@ func _init() -> void:
 	w.create_map(42,false)
 	w.settlers.resize(1)
 	s=w.settlers[0]
-	store=w.place_building("storage",Vector2i(55,53),0,true)
+	store=w.place_building("storage",Anywhere.site(w,"storage",w.depot),0,true)
 	if store==null:
 		expect(false,"Completed storage fixture")
 		quit(1)

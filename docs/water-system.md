@@ -331,10 +331,10 @@ water field and patch takes about 2.7 s at load, 0.26 s of it the rapid patch.
 | Test | Covers |
 |---|---|
 | `tests/river_hydraulics_test.gd` | Continuity, speed limits, the bridge channel's depth, pier wakes |
-| `tests/western_river_test.gd` | The western river's course, stepped levels and drops, banks, drinking, bridges, coves, wheels, reachability, dam sites |
+| `tests/map_rules_test.gd` | What holds for any river on any map: it runs through, falls in steps, can be drunk from, is drawn at its own level and is seen to flow; standing bridges, wheels, boggy ground |
 | `tests/rapid_detail_test.gd` | The detailed rapid: its fall, glassy lip and tongue, white band, standing waves, boulders' pillows, gameplay levels left alone, the seam |
 | `tests/water_effects_test.gd` | Spray, mist, reeds, lily pads, the shaders' field inputs and texture budget |
-| `tests/landscape_test.gd`, `tests/north_strip_test.gd` | Terrain and banks, the northern bend and backswamp |
+| `tests/landscape_test.gd` | How the ground is built, painted and planted |
 | `tests/river_detail_render_test.gd` | Water visibly moving round the rocks and driftwood near the camera |
 
 `tests/river_look_capture.gd` renders fixed review cameras at a fixed water clock;

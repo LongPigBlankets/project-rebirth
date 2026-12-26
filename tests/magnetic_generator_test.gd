@@ -1,4 +1,5 @@
 extends SceneTree
+const Anywhere=preload("res://tests/any_map.gd")
 const Factory=preload("res://scripts/power_factory.gd")
 var checks:=0
 var failures:=0
@@ -43,9 +44,10 @@ func _init() -> void:
 	var w:=WorldState.new(); w.needs_enabled=false; w.research.cheat_unlock_all=true
 	w.create_map(); w.resources.clear(); w.terrain_heights.clear()
 	w.rebuild_navigation()
-	var wheel:=w.place_building("water_wheel",Vector2i(28,35),0,true)
-	var piston:=w.place_building("piston_chamber",Vector2i(31,35),0,true)
-	var generator:=w.place_building("electric_turbine",Vector2i(34,35),0,true)
+	var at:Vector2i=Anywhere.row(w,[["water_wheel",Vector2i.ZERO],["piston_chamber",Vector2i(3,0)],["electric_turbine",Vector2i(6,0)]],w.depot)
+	var wheel:=w.place_building("water_wheel",at,0,true)
+	var piston:=w.place_building("piston_chamber",at+Vector2i(3,0),0,true)
+	var generator:=w.place_building("electric_turbine",at+Vector2i(6,0),0,true)
 	expect(wheel!=null and piston!=null and generator!=null,"Place original chain")
 	if generator==null: quit(1); return
 	w.industry.tick(w)

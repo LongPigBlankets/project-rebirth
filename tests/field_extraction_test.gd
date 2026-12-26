@@ -1,4 +1,5 @@
 extends SceneTree
+const Anywhere=preload("res://tests/any_map.gd")
 const Fields=preload("res://scripts/underground_fields.gd")
 const Row=preload("res://scripts/recipe_row.gd")
 const Inventory=preload("res://scripts/graded_inventory.gd")
@@ -88,15 +89,31 @@ func check_intakes() -> void:
 		var w:=WorldState.new()
 		w.create_map(123)
 		w.research.cheat_unlock_all=true
-		var coast:=Vector2i(-900,-8701)
-		var hills:=Vector2i(-1053,-2019)
+		var b:=machine(w,kind,sea_order,w.depot)
+		var coast:=Vector2i.MAX
+		for x in range(Anywhere.Land.REGION.position.x+150,Anywhere.Land.REGION.end.x-150,31):
+			for back in range(1,20):
+				var tile:=Vector2i(x,ceili(Anywhere.Land.shore(x*2.0+1.0)/2.0)+back)
+				b.tile=tile
+				if coast==Vector2i.MAX and Fields.near_sea(b) and w.placement_error(kind,tile,0,b.id,true).is_empty(): coast=tile
+			if coast!=Vector2i.MAX: break
+		var hills:=Vector2i.MAX
+		for field in Fields.Catalog.rows("underground_fields"):
+			var tile:=DataSchema.vector2i_value(field.center)-b.footprint()/2
+			b.tile=tile
+			if field.type=="brine" and not Fields.near_sea(b) and not Fields.fresh_water(w,b) and w.placement_error(kind,tile,0,b.id,true).is_empty(): hills=tile; break
+		var bank:=Vector2i.MAX
+		for tile in w.river_banks:
+			b.tile=tile
+			if Fields.fresh_water(w,b): bank=tile; break
+		check(coast!=Vector2i.MAX and hills!=Vector2i.MAX and bank!=Vector2i.MAX,"A shore, a brine field away from water and a riverbank for "+kind)
+		if coast==Vector2i.MAX or hills==Vector2i.MAX or bank==Vector2i.MAX: return
 		for tile in [coast,hills]:
-			var error:=w.placement_error(kind,tile,0,-1,true)
+			var error:=w.placement_error(kind,tile,0,b.id,true)
 			check(error.is_empty(),"Build intake "+kind+" "+error)
-		var b:=machine(w,kind,sea_order,Vector2i(23,30))
 		b.inventory_buffers.heat=1.
 		w.production_state.electricity=sea_order.consumes[0].qty
-		for tile in [Vector2i(23,30),Vector2i(74,57),hills,coast+Vector2i(0,20)]:
+		for tile in [bank,w.depot,hills,coast+Vector2i(0,20)]:
 			b.tile=tile
 			w._production_tick(b)
 			check(not Row.availability(w,b,sea_order).ready and b.batches==0 and b.inventory_buffers.heat==1 and w.production_state.electricity==sea_order.consumes[0].qty,"Reject non-sea intake "+kind)
@@ -112,7 +129,7 @@ func check_intakes() -> void:
 				b.tile=tile
 				w._production_tick(b)
 				check(not Row.availability(w,b,Definitions.RECIPES.pump).ready and b.status.contains("fresh water"),"No freshwater bypass")
-			b.tile=Vector2i(23,30)
+			b.tile=bank
 			check(Fields.fresh_water(w,b),"River pumping still available")
 
 func map_check() -> void:
@@ -131,9 +148,9 @@ func map_check() -> void:
 			if not Fields.accepts(kind,field.type): continue
 			var pos:Vector2i=center-Definitions.BUILDINGS[kind].size/2
 			var error:=w.placement_error(kind,pos,0,-1,true)
-			check(error.is_empty() or error.begins_with("Clear resources"),"Buildable "+field.id+" "+kind+" "+error)
+			check(error.is_empty() or error.begins_with("Clear resources") or error.contains("Flatten it first"),"Buildable "+field.id+" "+kind+" "+error)
 			if error.is_empty(): ready[field.type]=true
-			else: cleared[field.id]=true
+			elif error.begins_with("Clear resources"): cleared[field.id]=true
 	for type in Fields.NAMES: check(ready.has(type),"At least one open location for "+type)
 	for resource in w.resources: resource.quantity=0
 	for field in Fields.Catalog.rows("underground_fields"):

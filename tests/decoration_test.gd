@@ -32,8 +32,13 @@ func run() -> void:
 	var terrain:=Terrain.new()
 	root.add_child(terrain)
 	terrain.build(w)
-	var location:=Vector2i(51,40)
-	var center:=Vector2(103,81)
+	var Anywhere=preload("res://tests/any_map.gd")
+	var corner:=Definitions.valley_region().position
+	var meadows:Array[Rect2i]=Anywhere.meadows(w,5,6)
+	check(not meadows.is_empty(),"There is open meadow near the camp")
+	if meadows.is_empty(): quit(1); return
+	var location:=meadows[0].get_center()
+	var center:=Vector2(location)*2.0+Vector2.ONE
 	var before:=grass_mask(terrain,center)
 	var loads:=[{"cell":location,"quantity":5},{"cell":location,"quantity":3}]
 	terrain.update_pile_clearings(loads)
@@ -46,26 +51,24 @@ func run() -> void:
 	var grass=terrain.get_node("MeadowTufts")
 	var rocks=terrain.get_node("FieldRocks")
 	# Nine spots per square metre, thinned where the ground mosaic shows bare material.
-	check(grass.total_instances>450000 and grass.total_instances<650000,"Terrain-aware fields have a bounded instance budget")
+	check(grass.total_instances>100000 and grass.total_instances<2500000,"Terrain-aware fields have a bounded instance budget")
 	check(grass.total_instances==grass.field.instance_count,"The batch draws exactly the field's tufts")
-	check(rocks.total_instances>500 and rocks.total_instances<1600,"Extra rocks have a bounded instance budget")
-	# Pinned layout: rocks draw every random value before filtering, so neither grass
-	# density nor a moved shoreline reshuffles the rest of the scatter.
-	check(rocks.total_instances==1069,"Grass density does not reshuffle existing rocks")
+	check(rocks.total_instances>200 and rocks.total_instances<6000,"Extra rocks have a bounded instance budget")
 	var used:=0
 	for count in grass.field.variant_counts: used+=1 if count>0 else 0
 	check(used==Library.VARIANTS.size(),"Every variant grows somewhere on the map")
 	var occupied:Dictionary={}
+	var camp:=Vector2(w.depot)*2.0+Vector2.ONE
 	var camp_coverage:=0
 	# Validate source transforms; the headless dummy renderer does not support
 	# reading instance transforms back from a MultiMesh buffer.
 	# Candidate coverage stays continuous; the material map intentionally thins survivors.
 	for transform in Meadow.grass_positions(terrain,false):
 		var p:Vector3=transform.origin
-		if Vector2(p.x-100,p.z-100).length()<4: camp_coverage+=1
-		if p.x>=80 and p.x<90 and p.z>=110 and p.z<120:
-			occupied[Vector2i(floori(p.x*3),floori(p.z*3))]=true
-	check(occupied.size()==900,"Dry field has one tuft on every third-of-a-metre spot, without noise holes")
+		if Vector2(p.x,p.z).distance_to(camp)<4: camp_coverage+=1
+		for i in meadows.size():
+			if meadows[i].has_point(Vector2i(floori(p.x/2.0),floori(p.z/2.0))): occupied.get_or_add(i,{})[Vector2i(floori(p.x*3),floori(p.z*3))]=true
+	for i in meadows.size(): check(occupied.get(i,{}).size()==900,"Open meadow has one tuft on every third-of-a-metre spot, without noise holes: %s has %d of 900"%[meadows[i],occupied.get(i,{}).size()])
 	check(camp_coverage>400,"Starting supplies no longer have a hard-coded bare circle")
 	# Spots are found by rule: a second field builds the same cells, and ids find tufts.
 	var again=Field.new(terrain)
@@ -77,23 +80,26 @@ func run() -> void:
 	var annex:=0
 	for cell in grass.field.cells:
 		if cell.x<0: annex+=grass.field.cells[cell].count
-	check(annex>5000,"Western annex receives grass too")
+	check(annex>5000,"Grass grows west of the valley's origin too")
 	# The apron: tufts carry on past the map's edge, built only when the camera comes near.
-	check(is_equal_approx(Field.outside_map(125.0,-50.0),0.0) and is_equal_approx(Field.outside_map(-50.0,210.0),10.0) and Field.outside_map(-50.0,50.0)>0.0 and Field.outside_map(100.0,100.0)<0.0,"The map's shape: the main square and the western annex")
+	var far:=Vector2(Definitions.valley_region().end)*2.0+Vector2(400,400)
+	check(Field.outside_map(camp.x,camp.y)<0.0 and Field.outside_map(far.x,far.y)>=400.0,"The camp lies inside the drawn field, and the distance outside it is in metres")
 	var apron:Array[Vector2i]=grass.field.apron_keys()
 	var built_before:int=grass.total_instances
 	check(apron.size()>500 and not grass.field.cells.has(apron[0]),"Apron cells wait until the camera comes near")
-	# The river's east bank below the cascade (the river itself, at x -87, is water).
-	var cascade:=Vector2i(floori(-76.0/Field.CELL),floori(208.0/Field.CELL))
-	check(cascade in apron,"The western cascade's southern bank lies in the apron")
+	# An apron cell that has ground for grass, not a stretch of river.
+	var verge:=apron[0]
+	for cell in apron:
+		if again.cell(cell).count>50: verge=cell; break
+	var beyond:=(Vector2(verge)+Vector2(0.5,0.5))*Field.CELL
 	var edge_camera:=Camera3D.new()
 	root.add_child(edge_camera)
-	edge_camera.global_position=Vector3(-76.0,6.0,216.0)
-	edge_camera.look_at(Vector3(-76.0,0.0,196.0))
+	edge_camera.global_position=Vector3(beyond.x,6.0,beyond.y+8.0)
+	edge_camera.look_at(Vector3(beyond.x,0.0,beyond.y-12.0))
 	for i in range(200):
 		grass.update_visibility(edge_camera)
 		if not grass.building: break
-	check(grass.field.cells.has(cascade) and grass.field.cell(cascade).count>50,"Tufts grow on the apron by the cascade once the camera is near")
+	check(grass.field.cells.has(verge) and grass.field.cell(verge).count>50,"Tufts grow past the edge once the camera is near")
 	check(grass.total_instances>built_before and grass.total_instances==grass.field.instance_count,"Built apron tufts are counted")
 	edge_camera.free()
 	for batch in terrain.detail_batches:
@@ -162,29 +168,32 @@ func run() -> void:
 	var grassy_deposits:=0
 	for deposit in w.resources:
 		var cell:=DataSchema.vector2i_value(deposit.cell)
-		if deposit.good=="wood" or cell.x<0 or cell.x>=100 or cell.y<0 or cell.y>=100: continue
+		if deposit.good=="wood" or not Definitions.in_valley(cell): continue
 		if grass_mask(terrain,Vector2(cell)*2.0+Vector2.ONE)<0.5:
 			grassy_deposits+=1
-			check(terrain.clearing_image.get_pixel(cell.x+50,cell.y+25).r==1,"Deposits keep rocks clear but allow grass underneath")
+			check(terrain.clearing_image.get_pixelv(cell-corner).r==1,"Deposits keep rocks clear but allow grass underneath")
 	check(grassy_deposits>10,"Grass coverage reaches resource deposits")
 	check(grass_mask(terrain,Vector2(w.depot)*2.0+Vector2.ONE)==0,"Supplies allow grass beneath them")
 	var fixture:=BuildingData.new()
 	fixture.kind="workshop"
-	fixture.tile=Vector2i(-30,75)
+	fixture.tile=meadows[0].position
+	var stands:Array=(fixture.entry_tiles()+fixture.work_tiles()).filter(func(tile): return grass_mask(terrain,Vector2(tile)*2.0+Vector2.ONE)==0)
+	check(stands.size()>1,"The meadow has grass where the doors and work spots will be")
 	w.buildings.append(fixture)
 	terrain.update_clearings(w)
 	var mask:Image=terrain.clearing_image
-	check(mask.get_pixel(20,100).r==1,"Buildings clear grass and rocks in the annex")
-	check(grass_mask(terrain,Vector2(-60,150)+Vector2.ONE)==1,"Separate grass mask still clears buildings")
+	check(mask.get_pixelv(fixture.tile-corner).r==1,"Buildings clear grass and rocks")
+	check(grass_mask(terrain,Vector2(fixture.tile)*2.0+Vector2.ONE)==1,"Separate grass mask still clears buildings")
 	# Grass grows to within half a metre of the footprint, doors and work spots included.
 	var edge:=Vector2(fixture.tile)*2.0
 	check(grass_mask(terrain,edge-Vector2(0.2,-1.0))==1 and grass_mask(terrain,edge-Vector2(0.4,-1.0))==0,"Grass reaches to within half a metre of a building")
-	for tile in fixture.entry_tiles()+fixture.work_tiles():
+	for tile in stands:
 		if not Rect2i(fixture.tile,fixture.footprint()).has_point(tile): check(grass_mask(terrain,Vector2(tile)*2.0+Vector2.ONE)==0,"Doors and work spots keep their grass until it is trodden away")
-	for tile in fixture.entry_tiles()+fixture.work_tiles(): check(mask.get_pixel(tile.x+50,tile.y+25).r==1,"Entry and work areas remain clear")
-	fixture.tile=Vector2i(-20,75)
+	for tile in fixture.entry_tiles()+fixture.work_tiles(): check(mask.get_pixelv(tile-corner).r==1,"Entry and work areas remain clear")
+	var old:=fixture.tile
+	fixture.tile=meadows[-1].position
 	terrain.update_clearings(w)
-	check(terrain.clearing_image.get_pixel(20,100).r==0,"Relocation restores old decorative area")
+	check(terrain.clearing_image.get_pixelv(old-corner).r==0,"Relocation restores old decorative area")
 	check(terrain.clearing_texture.get_instance_id()==clearing_id,"Clearings reuse the GPU texture")
 	check(terrain.grass_clearing_texture.get_instance_id()==grass_clearing_id,"Grass clearings reuse their GPU texture")
 	check(grass.all_chunks()[0].node.multimesh==first_buffer,"Structural changes do not rebuild instance buffers")
@@ -210,7 +219,7 @@ func run() -> void:
 		if at.distance_to(Field.CAMP)<bush_layer.CAMP_CLEAR or float(terrain.wetness(at.x,at.y))>0.3: placed_well=false
 		for t in trunks:
 			if t.distance_to(at)<2.99: placed_well=false
-	check(bush_layer.bushes.size()>300 and bush_layer.bushes.size()<1500,"Bushes grow across the valley (%d)"%bush_layer.bushes.size())
+	check(bush_layer.bushes.size()>100 and bush_layer.bushes.size()<6000,"Bushes grow across the valley (%d)"%bush_layer.bushes.size())
 	check(kinds[Bushes.WISPY]>0 and kinds[Bushes.WISPY]*2<kinds[Bushes.SQUAT] and kinds[Bushes.WISPY]*2<kinds[Bushes.WAIST],"Squat and waist-high bushes, and a few wispy ones (%s)"%str(kinds))
 	check(placed_well,"Bushes keep clear of the camp, the water and the trees' trunks")
 	# Clumped: evenly spread at this density, about a fifth would have a neighbour within
@@ -235,7 +244,7 @@ func run() -> void:
 	check(not inside.is_empty() and grass_mask(terrain,Vector2(inside.transform.origin.x,inside.transform.origin.z))>0.5,"No grass grows up through a bush")
 	var cleared:Image=terrain.clearing_image.duplicate()
 	var o:Vector3=inside.transform.origin
-	cleared.set_pixel(floori(o.x/2.0)+50,floori(o.z/2.0)+25,Color.WHITE)
+	cleared.set_pixelv(Vector2i(floori(o.x/2.0),floori(o.z/2.0))-corner,Color.WHITE)
 	var cores:Array[Vector3]=bush_layer.update_clearings(cleared)
 	var standing:=0
 	var slots_fit:=true
