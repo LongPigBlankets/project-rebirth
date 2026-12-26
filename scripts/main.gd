@@ -2026,7 +2026,7 @@ func _fill_recipe_picker(picker:OptionButton, allowed:Array, selected:String, qu
 		if meta.has("retort"): tip+="\n"+meta.detail
 		if meta.has("line"):
 			tip+="\n"+preload("res://scripts/process_lines.gd").guide(host,meta.line)
-		if slow: tip+="\nHalf speed here. Full speed one building grade up."
+		if slow: tip+="\nHalf speed here. Full speed at "+Definitions.BUILDINGS[r.building_type].name+"."
 		var warning:String=preload("res://scripts/data/catalog.gd").document("production_warnings").get(id,"")
 		if not warning.is_empty(): tip+="\n"+warning
 		picker.get_popup().set_item_tooltip(idx,tip)
@@ -2091,7 +2091,7 @@ func _recipe_controls(b) -> void:
 	var warning:String=preload("res://scripts/data/catalog.gd").document("production_warnings").get(current.id,"")
 	if not warning.is_empty(): _hint(inspector,warning)
 	if current.id in half_speed:
-		_paragraph(inspector,"Half speed · each batch takes twice as long here. A building one grade higher works at full speed.",GOLD)
+		_paragraph(inspector,"Half speed · each batch takes twice as long here. Full speed at "+Definitions.BUILDINGS[current.building_type].name+".",GOLD)
 	if not current.produces.is_empty():
 		var made:Dictionary=current.produces[0]
 		var kind:String=state.Carts.BUILT.get(state.Inventory.key(made.good,int(made.grade)),"")

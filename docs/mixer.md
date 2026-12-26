@@ -1,8 +1,12 @@
 # The Mixer, grades 1 to 3
 
-*Design of 26 December 2026, waiting for the owner. The recipes marked "in the game" work today; the three buildings are free drafts, not models. Costs, power and speeds are proposals.*
+*Design of 26 December 2026. The recipes marked "in the game" work today; the three buildings are mockups, not models. Costs, power and speeds are proposals.*
 
-![Drafts of the three grades](plans/mixer-drafts.jpg)
+| Grade 1 | Grade 2 | Grade 3 |
+|---|---|---|
+| ![The wheel pan](plans/mixer-g1.jpg) | ![The tipping pot](plans/mixer-g2.jpg) | ![The mixing tower](plans/mixer-g3.jpg) |
+
+The [true-scale drafts](plans/mixer-drafts.jpg) behind them set the sizes.
 
 Owner, 26 December 2026: concrete is made from cement in a mixer, blocks are made from concrete in a shaping module. Grade 1 is for Tech Level 1, grade 2 for 3, grade 3 for 5 to 6. "Mixer should be suitable not just for concrete but at G2 and G3 for acids, petrochem and anything else that needs mixing 2 or more substances."
 
@@ -63,7 +67,7 @@ Each takes an hour.
 
 Until the new grade 1 is built, the Press or the chemical Mixer mixes concrete.
 
-**A gap at Tech Level 1:** the Press needs Tech Level 2. A settlement could mix concrete at Tech Level 1 but not make blocks of it. Moulds filled by hand at the Workshop would close that.
+The Workshop makes concrete and blocks too, at half speed, so blocks are possible from Tech Level 1 (owner, 26 December: "Workshop should be able to do any recipe at 50 pc speed").
 
 ## Proposed cost
 
@@ -75,6 +79,12 @@ Until the new grade 1 is built, the Press or the chemical Mixer mixes concrete.
 
 Grade 1 asks for no concrete, so the first mixer never waits for the thing it makes.
 
+## What to put right when building from the mockups
+
+- Grade 2: the liquid pipe and the belt stop short of the slab edge; both must reach it. The skip has a spout under it as well as the chute; it needs only the chute.
+- Grade 3: the picture runs the liquid pump into the covered belt, and the belt into the cabin. They are two separate ways out, as in the draft: the belt from the flap under the drum, the pipe from its own valve.
+- Grade 1 is right as drawn.
+
 ## Next
 
-Paid mockups, one for each grade, then the models. The drafts are drawn by `mixer_g1_part.py` to `mixer_g3_part.py` in the notes folder `mockups-dec26`.
+The owner's yes to the three looks, then the models. The drafts are drawn by `mixer_g1_part.py` to `mixer_g3_part.py`, and the briefs are `brief_mixer_g1.md` to `brief_mixer_g3.md`, all in the notes folder `mockups-dec26`.

@@ -20,7 +20,7 @@ func _init() -> void:
 	check_site(CRACKER,16,15)
 	check_site(CHEMICAL,8,37)
 	check_site(METAL,0,47)
-	check_site(FACTORY,0,156)
+	check_site(FACTORY,0,155)
 	quit(int(failures>0))
 
 func check_site(base:String,fans:int,orders:int) -> void:

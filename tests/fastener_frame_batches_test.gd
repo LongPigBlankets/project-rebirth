@@ -24,8 +24,8 @@ const RUNS:=[
 	["order_piping_2_d21f7962c2f8","drawing_extrusion_g2",{"steel@2":5},"piping@2",4,{"steel@2":1}],
 	["order_piping_2_6a2c9b8f2c2c","drawing_extrusion_g2",{"copper@2":7},"piping@2",2,{"copper@2":1}],
 	["order_piping_2_2e106d40170c","drawing_extrusion_g2",{"copper@2":3,"piping":3},"piping@2",2,{"copper@2":1,"piping":1}],
-	["order_wire_2_e47445a95529","drawing_extrusion_g2",{"copper@2":3},"wire@2",18,{"copper@2":1}],
-	["order_wire_2_b70495531fcc","drawing_extrusion_g2",{"wire":13,"copper@2":3},"wire@2",12,{"wire":1,"copper@2":1}],
+	["order_wire_2_e47445a95529","drawing_extrusion_g2",{"copper@2":3},"wire@2",24,{"copper@2":1}],
+	["order_wire_2_b70495531fcc","drawing_extrusion_g2",{"wire":13,"copper@2":3},"wire@2",18,{"wire":1,"copper@2":1}],
 	["order_wire_2_db42885da484","drawing_extrusion_g2",{"wire":37},"wire@2",18,{"wire":1}],
 	["order_copper_plates_1_bd2e36c05265","press_g1",{"copper":7},"copper_plates",12,{"copper":1}],
 	["order_sheet_1_3ae84e40b259","press_g1",{"lead":5},"sheet",8,{"lead":1}],
@@ -62,6 +62,9 @@ const RUNS:=[
 	["order_concrete_2_6cc1944e40c7","press_g2",{"cement@2":5,"sand@2":9,"water":3},"concrete@2",12,{"cement@2":1,"sand@2":1,"water":1}],
 	["order_concrete_3_f5c786e53f8f","press_g3",{"cement@3":5,"sand@2":9,"water":3},"concrete@3",12,{"cement@3":1,"sand@2":1,"water":1}],
 	["order_concrete_block_1_94ec3309ed03","press_g1",{"concrete":9,"heat":2},"concrete_block",8,{"concrete":1,"heat":1}],
+	# A Workshop shapes concrete too, slowly.
+	["order_concrete_1_6165371c65d1","workshop",{"cement":5,"sand":9,"water":3},"concrete",12,{"cement":1,"sand":1,"water":1}],
+	["order_concrete_block_1_94ec3309ed03","workshop",{"concrete":9,"heat":2},"concrete_block",8,{"concrete":1,"heat":1}],
 	["order_concrete_block_2_d138444cfce8","press_g2",{"concrete@2":9,"rebar":5,"heat":2},"concrete_block@2",8,{"concrete@2":1,"rebar":1,"heat":1}],
 	["order_concrete_block_3_ef1b269ca1e7","press_g3",{"concrete@3":9,"rebar@2":5,"heat":2},"concrete_block@3",8,{"concrete@3":1,"rebar@2":1,"heat":1}],
 ]

@@ -85,7 +85,7 @@
       "armour_scrap"
     ],
     "color": "64685d",
-    "description": "Rudimentary Workshop: repair Broken Tools or craft Tools G1 from Metal Scrap; use Iron G2 or Steel G1 for Tools G2, or Iron G3 or Steel G2 for Tools G3. Also presses agricultural or forestry waste into biofuel slabs and lignin, leaches Wood Ash into Alkali, makes Soap with Vegetable Oil, sorts broken glass into cullet, shapes small containers, makes Moving Parts and dismantles salvaged Cars for engine inspection.",
+    "description": "Rudimentary Workshop: repair Broken Tools or craft Tools G1 from Metal Scrap; use Iron G2 or Steel G1 for Tools G2, or Iron G3 or Steel G2 for Tools G3. Also presses agricultural or forestry waste into biofuel slabs and lignin, leaches Wood Ash into Alkali, makes Soap with Vegetable Oil, sorts broken glass into cullet, shapes small containers, makes Moving Parts and dismantles salvaged Cars for engine inspection. Also does the work of a press, lathe, loom, mixer or assembly shop by hand, at half speed.",
     "footprint": [
       4,
       4
@@ -735,7 +735,7 @@
     ],
     "worker_slots": 4,
     "color": "687567",
-    "description": "Unlock: produce 10 Iron G1. Inherits all Rudimentary Workshop recipes; makes Moving Parts and tools from graded metal. Converts Solid Biofuel into Ethanol or Methanol. Weapon repair unlocks after 10 Steel.",
+    "description": "Unlock: produce 10 Iron G1. Inherits all Rudimentary Workshop recipes; makes Moving Parts and tools from graded metal. Converts Solid Biofuel into Ethanol or Methanol. Weapon repair unlocks after 10 Steel. Also does the work of a press, lathe, loom, mixer or assembly shop by hand, at half speed.",
     "allowed_recipes": [
       "workshop",
       "repair_tools",

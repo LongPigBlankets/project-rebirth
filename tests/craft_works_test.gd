@@ -69,7 +69,8 @@ func exercise(kinds:Array,counts:Array,moving:Array,size:Vector2i) -> void:
 			expect(w.set_recipe(b,id),"Select "+id)
 			for shop in ["workshop","advanced_workshop","modern_workshop","advanced_workshop_g4"]:
 				var early_cart:bool=kind in Definitions.GARAGES and r.product_family in ["motorised_cart","wheelbarrow"]
-				expect((id in Definitions.BUILDING_TYPES[shop].allowed_recipes)==early_cart,"Workshop access "+id)
+				var type:Dictionary=Definitions.BUILDING_TYPES[shop]
+				expect((id in type.allowed_recipes and id not in type.half_speed)==early_cart,"Full speed at a Workshop "+id)
 			w.stock.clear()
 			for line in r.consumes: Inventory.add(w.stock,line.good,line.qty,line.min_grade)
 			var fleet_size:=w.frontier.carts.size()
