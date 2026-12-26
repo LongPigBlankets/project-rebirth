@@ -77,7 +77,7 @@ VEHICLES = {
     ('military_vehicles', 4, 'Vehicle overhaul'): [DIESEL],
 }
 GRADES = {('piping', 1): 'Clay, lead or iron', ('piping', 2): 'Steel or copper',
-          ('wire', 1): 'Salvaged'}
+          ('wire', 1): 'Iron or salvaged'}
 # Owner, 26 December 2026: stale diesel can be freshened from Tech Level 2.
 # Water settles out in the tank and clay filters take out the gums.
 FRESHEN = 'order_diesel_2_80027911464e'
@@ -151,7 +151,7 @@ VARIANTS = {
     ('order_piping_2_74152a7803b1', 'From grade 2 steel'): ([line('steel', 4, 2)], 4, ''),
     ('order_piping_2_74152a7803b1', 'Copper sleeve on grade 1 pipe'): ([line('copper', 2, 2), line('piping', 2, 1, 1)], 2, ''),
     ('order_wire_2_e47445a95529', 'Copper over grade 1 wire'): ([line('wire', 12, 1, 1), line('copper', 2, 2)], 18, ''),
-    ('order_wire_2_e47445a95529', 'Strand grade 1 wire'): ([line('wire', 36, 1, 1)], 18, ''),
+    ('order_wire_2_e47445a95529', 'Strand and coat grade 1 wire'): ([line('wire', 36, 1, 1), line('copper', 4, 2)], 36, ''),
     ('order_sheet_1_04be13b6122f', 'From lead'): ([line('lead', 4)], 8, ''),
     ('order_moving_parts_1_a667cf9006bf', 'From iron and wood'): ([line('iron', 2), line('wood', 2)], 4, ''),
     ('order_moving_parts_1_a667cf9006bf', 'From iron'): ([line('iron', 4)], 8, ''),
@@ -200,9 +200,14 @@ BLOCKS = {1: 'order_concrete_block_1_94ec3309ed03', 2: 'order_concrete_block_2_d
 SCREENED = 'order_concrete_block_1_51db432eb380'
 
 
-def salvaged_wire(orders):
-    """Owner, 26 December 2026: grade 1 wire is what people salvage. Nobody draws it new."""
-    orders[:] = [r for r in orders if r['id'] != 'order_wire_1_5c362ec9329f']
+def grade_one_wire(orders):
+    """Owner, 26 December 2026: grade 1 wire is drawn from iron or salvaged. The iron amounts are provisional."""
+    iron = manufacture('wire', 'Wire', 1, 'From iron', 'Alloys and parts', 'metallurgy',
+                       ['drawing_extrusion', 'drawing_extrusion_g2', 'drawing_extrusion_g3'], [line('iron', 2)], '')
+    iron['produces'][0]['qty'] = 12
+    iron['production']['station'] = 'Alloys and parts'
+    # The second is the old order that turned grade 1 wire into copper wire without any copper.
+    orders[:] = [r for r in orders if r['id'] not in ('order_wire_1_5c362ec9329f', 'order_wire_2_db42885da484', iron['id'])]
     for order in orders:
         if order['id'] != 'order_wire_2_42a1f39ce63e':
             continue
@@ -212,6 +217,7 @@ def salvaged_wire(orders):
         order['production']['detail'] = 'One roll per piece. Recover either old wire or Metal Scrap, never both.'
         orders.insert(next(i for i, r in enumerate(orders) if r['product_family'] == 'wire'), orders.pop(orders.index(order)))
         break
+    orders.insert(next(i for i, r in enumerate(orders) if r['product_family'] == 'wire'), iron)
 
 
 def concrete(orders):
@@ -515,7 +521,7 @@ def revise(export):
     assert not approved, f'Missing petrochemical recipes {approved}'
     freshen_diesel(orders)
     owner_batches(orders)
-    salvaged_wire(orders)
+    grade_one_wire(orders)
     concrete(orders)
     arc_furnaces(orders)
     # Both core grades run the same orders.

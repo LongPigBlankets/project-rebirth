@@ -6,11 +6,11 @@
 |---|---|---|
 | ![The wheel pan](plans/mixer-g1.jpg) | ![The tipping pot](plans/mixer-g2.jpg) | ![The mixing tower](plans/mixer-g3.jpg) |
 
-The [first true-scale drafts](plans/mixer-drafts.jpg) are behind these pictures. For grades 2 and 3 the sizes have changed since. Owner, 26 December: "Make the mixer g2 s drum larger and less storage on the footprint. G3 should have larger white drums."
+The [first true-scale drafts](plans/mixer-drafts.jpg) are behind these pictures. For grades 2 and 3 the sizes have changed since. Owner, 26 December: "Make the mixer g2 s drum larger and less storage on the footprint. G3 should have larger white drums." Then: "7m drum instead please."
 
 ![Grades 2 and 3 before and now](plans/mixer-drafts-2.jpg)
 
-- **Grade 2:** the drum is 6 m across instead of 3.9 m, about 2.8 times the volume. The two heaps and both tanks are gone: goods come straight in by belt and pipe.
+- **Grade 2:** the drum is 7 m across instead of 3.9 m, about 3.8 times the volume. The two heaps and both tanks are gone: goods come straight in by belt and pipe.
 - **Grade 3:** the white silos are 3.8 m across instead of 2.9 m and a little taller, about 1.9 times the volume each. The deck is wider to carry them, and the two bronze liquid tanks are smaller to make room.
 
 The mockups still set the materials and finish. The new drafts set the shapes.
@@ -30,7 +30,7 @@ Owner, 26 December 2026: concrete is made from cement in a mixer, blocks are mad
 | Thick mixes leave | A gate at the front, then a trough | The pot tips 65 degrees and pours from a low mouth into the hopper under it | A flap under the drum, then a covered belt |
 | Liquids leave | Never | A valve under the pot, then a pipe | A second valve, then a pump and pipe |
 | Concrete an hour | 12 | 24 | 48 |
-| Height | 4 m | 11 m | 18.4 m |
+| Height | 4 m | 12 m | 18.4 m |
 
 All three stand on 12 x 10 m. Loose goods come in at the west edge, liquids at the north, and everything leaves at the east. The ports slide to a shared edge like those of the other modules.
 

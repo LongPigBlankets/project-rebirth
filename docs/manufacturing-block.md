@@ -167,8 +167,8 @@ The rest, built the same day. Amounts marked * are mine, because the owner gave 
 | Concrete, Concrete Blocks | see [mixer.md](mixer.md) |
 | Piping G1 | 4 bricks to 1; 4 lead to 2; 3 ceramics to 2; 6 iron to 3 |
 | Piping G2 | 6 Copper G2 to 2; 4 steel to 2; 4 Steel G2 to 4; 2 Copper G2 + 2 Piping G1 to 2 |
-| Wire G1 | salvage only |
-| Wire G2 | 2 Copper G2 to 24; 12 Wire G1 + 2 Copper G2 to 18; 36 Wire G1 to 18 |
+| Wire G1 | 2 Iron to 12 (provisional), or salvage |
+| Wire G2 | 2 Copper G2 to 24; 12 Wire G1 + 2 Copper G2 to 18; 36 Wire G1 + 4 Copper G2 to 36 (the 36 made is my reading) |
 | Copper Plates | 6 copper to 12 |
 | Sheet G1 | 4 lead to 8; 4 iron to 8 |
 | Sheet G2 | 8 Sheet G1 + 2 steel to 8; 4 steel to 12 (the Rolling Mill makes 24 from 6) |
@@ -190,7 +190,7 @@ The rest, built the same day. Amounts marked * are mine, because the owner gave 
 **7. Iron G2 is asked where steel would do.** `refine_iron` gives 1 in 8 h. `order_magnetic_core_1_ae0c203be139`, `order_drill_1_fc29bceea425` and `order_agricultural_equipment_1_368b26421d18` all need it. This is most of a motor's 20 hours.
 *Proposal:* accept Steel G1 instead. Core: 4 sheet to 2 cores. Drill: 1 wood + 1 steel + 2 fasteners to 2.
 
-**8. Copper needs parts the player cannot make.** Copper ore goes through `concentrate_beneficiation_g1`, which costs a Hydraulic Equipment G3. The other way, `order_iron_1_01f2481c7182`, needs 1 MWh. Wire G1 is salvage only.
+**8. Copper needs parts the player cannot make.** Copper ore goes through `concentrate_beneficiation_g1`, which costs a Hydraulic Equipment G3. The other way, `order_iron_1_01f2481c7182`, needs 1 MWh. Wire G1 is drawn from iron or salvaged.
 *Proposal:* lower that bill to G1 hydraulics, and give the furnace 10 waste metal + 1 heat to 5 iron + 2 copper in 1 h, no electricity. That also gives waste metal a use.
 
 **9. Moving Parts: no steel route at G1, and G2 needs Steel G3.** *Solved 26 December: iron at G1; iron, steel, zinc or Durable Alloy at G2.* G1 parts are made of wood or ceramics. G2 (`order_moving_parts_2_0ba34ace76fe`, `_dabea47ab6dc`) needs Steel G3, or solvent G3. That stops compressor G2, hydraulics G2 and engine G3.
