@@ -23,6 +23,7 @@ import argparse, math, random, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from advanced_kit import *
+from roof_kit import hall
 from arc_furnace_builder import cabin as control_room
 
 T = .15; HALF = (8., 10.); PLOT_AT = Matrix.Translation(V((-8., -10., 0)))
@@ -99,34 +100,6 @@ def arms_(R_, z, n=4, hue=ORANGE):
                 x = R_*q; tint(.85, DARK); bar(COAT, (x, 0, z), (x, 0, z-.55), .09); tint(1., hue)
                 g.hexa(COAT, [(x+a*.30, a*.13+b*.025, zz) for zz in (z-.62, z-.20) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
 
-def hall(x0, x1, y0, y1, low, high, wall=PEARL, base='5f7684', rise='X', bays=4, doors=(), windows=(), roof='6f787d'):
-    """A works hall of fitted panels on a dark base, its single-pitch roof climbing along `rise`, with skylights, gutters and vents.
-    Doors and windows are (side, from, to, z0, z1); sides are W, E, S, N."""
-    cx, cy, w, d = (x0+x1)/2, (y0+y1)/2, x1-x0, y1-y0; z = lambda x, y: low+(high-low)*((x-x0)/w if rise == 'X' else (y-y0)/d); block(cx, cy, w+.16, d+.16, T+.18)
-    q = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]; tint(.94, wall); g.hexa(COAT, [(x, y, T+.18) for x, y in q]+[(x, y, z(x, y)) for x, y in q]); tint(.95, base); box(COAT, (cx, cy, T+.62), (w+.05, d+.05, .90))
-    for x, y in q: tint(.95, DARK); bar(COAT, (x, y, T+.18), (x, y, z(x, y)), .16, .16)
-    if not far():
-        for side in 'WESN':
-            L = d if side in 'WE' else w; k = max(2, round(L/1.15))
-            for i in range(1, k): p = L*i/k; x, y = {'W': (x0-.012, y0+p), 'E': (x1+.012, y0+p), 'S': (x0+p, y0-.012), 'N': (x0+p, y1+.012)}[side]; tint(.72, wall); bar(COAT, (x, y, T+1.08), (x, y, z(min(max(x, x0), x1), min(max(y, y0), y1))-.05), .045, .045)
-    e = .22; r = [(x0-e, y0-e), (x1+e, y0-e), (x1+e, y1+e), (x0-e, y1+e)]; tint(.95, roof); g.hexa(COAT, [(x, y, z(x, y)+h) for h in (0, .14) for x, y in r])
-    if not far():
-        L = d if rise == 'X' else w; k = max(3, round(L/.62))
-        for i in range(k+1):
-            p = -e+(L+2*e)*i/k; a, b = ((x0-e, y0+p), (x1+e, y0+p)) if rise == 'X' else ((x0+p, y0-e), (x0+p, y1+e)); tint(.82, roof); bar(COAT, (*a, z(*a)+.17), (*b, z(*b)+.17), .05, .07)
-    L = d if rise == 'X' else w; tint(1.)
-    for i in range(bays):                                               # skylights
-        p = L*(i+.5)/bays
-        for f0, f1 in ((.22, .72),):
-            c = [(x0+w*f0, y0+p-.42), (x0+w*f1, y0+p-.42), (x0+w*f1, y0+p+.42), (x0+w*f0, y0+p+.42)] if rise == 'X' else [(x0+p-.42, y0+d*f0), (x0+p+.42, y0+d*f0), (x0+p+.42, y0+d*f1), (x0+p-.42, y0+d*f1)]
-            tint(.9, STEEL); g.hexa(ALLOY, [(x, y, z(x, y)+h) for h in (.12, .25) for x, y in c]); m_ = [sum(v[0] for v in c)/4, sum(v[1] for v in c)/4]; tint(1.); g.hexa(GLASS, [(m_[0]+(x-m_[0])*.88, m_[1]+(y-m_[1])*.88, z(m_[0]+(x-m_[0])*.88, m_[1]+(y-m_[1])*.88)+h) for h in (.24, .265) for x, y in c])
-    for kind, group in (('door', doors), ('window', windows)):
-        for side, a, b, za, zb in group:
-            o = .03; m_ = (a+b)/2; c, n = {'W': ((x0-o, m_), 0), 'E': ((x1+o, m_), 0), 'S': ((m_, y0-o), 1), 'N': ((m_, y1+o), 1)}[side]; size = lambda t, grow, zz: ((b-a+grow, t, zz) if n else (t, b-a+grow, zz)); zc = (za+zb)/2
-            tint(.95, DARK); box(COAT, (*c, zc), size(.10, .20, zb-za+.20))
-            if kind == 'window': tint(1.); box(GLASS, (*c, zc), size(.14, 0, zb-za)); tint(.95, DARK); far() or [box(COAT, ((c[0]+(a+(b-a)*i/k-m_)) if n else c[0], c[1] if n else c[1]+(a+(b-a)*i/k-m_), zc), (.07, .18, zb-za) if n else (.18, .07, zb-za)) for k in (max(2, round((b-a)/1.1)),) for i in range(1, k)]
-            else:
-                tint(1., SEA); box(COAT, (*c, zc), size(.14, 0, zb-za)); tint(.72, SEA); far() or [box(COAT, (*c, za+.25*i), size(.165, 0, .035)) for i in range(1, int((zb-za)/.25)+1)]
 def skid(x, y, L=1.5, hue=SEA, turn=0.):
     """A motor and a fan or compressor on one frame."""
     with placed(Matrix.Translation(V((x, y, 0))) @ Matrix.Rotation(turn, 4, 'Z')):
@@ -226,9 +199,9 @@ class G2:
         # Goods in: the belt runs through the shed and climbs a little, to drop into the skip.
         conveyor((.02, .80), (X-1.05, 1.76), 15., .62, feet=(.30, 6.35)); spread(.03, .50, 15., .80, .87, .42, SAND, .09); spread(5.95, X-1.10, 15., 1.62, 1.755, .42, SAND, .09, 5)
         W, B, F = '8e989b', '46545b', '565d62'
-        hall(.55, 5.95, 12.95, 19.35, 3.3, 4.5, W, B, 'Y', 3, (('S', 1.0, 3.2, T+.2, 2.8), ('W', 16.7, 18.7, T+.2, 2.8)), (('S', 3.7, 5.5, 1.75, 2.7), ('E', 16.3, 18.6, 1.75, 2.9)), F)
-        for x, d in ((.55, -1), (5.95, 1)): z = 1.18 if d < 0 else 1.92; tint(.12); box(BLACK, (x, 15., z), (.12, 1.10, .95)); tint(.95, DARK); [box(COAT, (x+d*.02, 15.+e*.60, z), (.16, .10, 1.10)) for e in (-1, 1)]; box(COAT, (x+d*.02, 15., z+.55), (.16, 1.30, .10))
-        fan_case(2.0, 18.0, 4.12, .42, .50, STEEL)
+        hall(.55, 5.95, 12.95, 19.35, 3.3, 4.5, W, B, 'Y', 3, (('S', 1.0, 3.2, T+.2, 2.8), ('W', 16.7, 18.7, T+.2, 2.8)), (('S', 3.7, 5.5, 1.75, 2.7), ('E', 16.3, 18.6, 1.75, 2.9)), F, clear=((0, 6, 14.2, 15.8),), openings=(('W', 14.45, 15.55, .72, 1.66), ('E', 14.45, 15.55, 1.45, 2.40)))
+        for x, d in ((.55, -1), (5.95, 1)): z = 1.18 if d < 0 else 1.92; tint(.95, DARK); [box(COAT, (x+d*.02, 15.+e*.60, z), (.16, .10, 1.10)) for e in (-1, 1)]; box(COAT, (x+d*.02, 15., z+.55), (.16, 1.30, .10))
+        fan_case(3.25, 18.55, 4.33, .36, .42, STEEL, COAT)
         # The dosing house: valves and small pumps for the two liquids, which leave it by the south wall and climb the post.
         hall(10.35, 15.65, 16.05, 19.10, 3.0, 3.7, W, B, 'Y', 3, (('W', 16.7, 18.3, T+.2, 2.5),), (('S', 10.7, 12.6, 1.6, 2.4), ('E', 16.6, 18.6, 1.6, 2.5)), F)
         a = s.BIG @ V(s.ARM); y = 15.45
@@ -236,7 +209,7 @@ class G2:
             m = COAT if hue == SEA else ALLOY; xx = a.x+q*.34; tint(.92, hue); tube(m, [(x, 19.6, .65), (x, 19.0, .65)], .10, 12); inlet_flange((x, 19.6, .65), 'Y', .10, hue); tube(m, [(xx, 16.1, 2.1), (xx, y, 2.1), (xx, y, a.z-.77), (a.x+q*.14, a.y+.07, a.z-.28)], .115, 14, .20); valve((xx, y, 3.2), 'Z', .115)
             tint(.7, DARK); rev_flange((xx, 16.0, 2.1), .22)
         # The pump house over the drain's pump, and the cabin from which the pot is watched.
-        hall(10.55, 15.62, .38, 4.30, 2.75, 3.45, W, B, 'Y', 3, (('S', 11.0, 13.0, T+.2, 2.45),), (('S', 13.5, 15.2, 1.55, 2.3), ('E', 1.7, 3.8, 1.55, 2.5), ('W', 1.2, 3.4, 1.55, 2.4)), F)
+        hall(10.55, 15.58, .46, 4.30, 2.75, 3.45, W, B, 'Y', 3, (('S', 11.0, 13.0, T+.2, 2.45),), (('S', 13.5, 15.2, 1.55, 2.3), ('E', 1.7, 3.8, 1.55, 2.5), ('W', 1.2, 3.4, 1.55, 2.4)), F)
         tint(.92, STEEL); tube(ALLOY, [(15.4, s.DRAIN, .65), (15.6, s.DRAIN, .65)], .16, 16); inlet_flange((15.6, s.DRAIN, .65), 'X', .16)
         control_room(.65, 4.35, .55, 3.15, 2.85, W, DARK); skid(8.1, 18.3, 1.7, SEA); cabinet(9.55, 16.9, hue=F); cabinet(1.15, 5.0, hue=F)
         for x, y in ((5.6, 1.2), (5.6, 4.0), (10.0, 5.3)): tint(1., SAFETY); rev_at(x, y, [(T, .065), (1.05, .065), (1.05, 0)], COAT, 14); tint(.25); far() or rev_at(x, y, [(.78, .067), (.90, .067)], BLACK, 14)

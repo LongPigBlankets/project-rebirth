@@ -58,6 +58,8 @@ Built by `tools/blender/arc_furnace_builder.py` (`--grade 3` or `4`; `twin_furna
 by `scripts/arc_furnace_model.gd`: electrodes trim and lift before the metal is poured, fans turn, skips climb, the robot turns to the spout.
 `tests/arc_furnace_asset_test.gd` checks all three machines.
 
+The paint and bright steel of G3 and G4 changed on 26 December to the smooth finishes first made for the Machine Tools, their ceramic is cleaner, and their control rooms have clear glass with desks and seats inside. Mixers G2 and G3 got the same.
+
 Like Furnace G2 they are prototypes: they melt what their recipes allow and join a Ventilation, but have no worker and no molten iron
 outlet. G3 takes its air from the north, G4 from the east. The G4 has the G3's recipes; its cost and materials are provisional.
 
@@ -77,3 +79,57 @@ outlet. G3 takes its air from the north, G4 from the east. The G4 has the G3's r
 Left as it is: near by, G4 has 86,000 triangles in 49 surfaces, a quarter more than the compressor.
 
 When Heat Source G2 is modelled: only two of the four burners show.
+
+## The four shops the basic recipes still need, 26 December 2026
+
+*Free drafts at true scale. The owner accepted these four as grade 1 on 26 December ("for g1 these are fine"). Not in the game.*
+
+![Drafts of the four shops](plans/shops-g1-drafts.jpg)
+
+The Machine Tool and the Mixer are done. Of the recipes in `recipe-rulings.md` and `manufacturing-block.md`, most of the rest are made in four modules that still have their first small models:
+
+| Module | Makes | Main machine | Tallest |
+|---|---|---|---|
+| Press G1 | fasteners, copper plates, sheet, magnetic cores, insulators, glazing, tiles, blocks, tyres | a crank press with a 4 m flywheel, driven by a lorry engine | 7.8 m |
+| Drawing G1 | pipe, wire | a 14 m draw bench, and four wire drums in a row | 5.4 m |
+| Joining G1 | vessels, frames | a riveter whose lower arm reaches into the vessel, with plate rolls, a forge and a jib crane | 9.4 m |
+| Assembly G1 | frames, windows; motors and electrical components at half speed | a gantry crane over a turntable on which a motor is built | 8.3 m |
+
+- Proposed: all four on 16 x 10 m with the Machine Tool's conveyor along the back edge, so that the shops stand in a row on one belt. This replaces the larger plots in `manufacturing-block.md`. Today they stand on 12 x 6, 12 x 6, 8 x 6 and 12 x 8 m.
+- Nothing stands behind the conveyor. Each machine away from it has rollers, skids or a hoist that lead to it.
+- Later grades would keep the plot, as the Machine Tool does.
+- Not settled in the drafts: where heat and exhaust connect on the Press and Joining, and whether Drawing G1 should also show an extrusion press.
+
+### How the shops grow, 26 December 2026
+
+Owner's rule: at higher grades the shop increasingly fills its whole footprint with large, hulking machinery that connects to each other, and shows only one mechanism that tells what the module does, such as pressing.
+
+![Drafts of Assembly, grades 1 to 5](plans/assembly-grades-drafts.jpg)
+
+Assembly is drafted first. The one mechanism is the same at every grade and in the same place: a motor's rotor going into its housing on a turntable.
+
+| Grade | Machine | Tallest |
+|---|---|---|
+| G1 | an open yard; a gantry crane lowers the rotor by hand | 8.2 m |
+| G2 | the winder in the west third is cased in; press, motor, gears, pumps and an electric hoist stand open on a steel frame | 7.6 m |
+| G3 | fitted composite shells on one axis; a yoke with three jaws slides the rotor home | 8.1 m |
+| G4 | a driverless shop of about 2030: two glass-fronted cells, a store tower and robots on a beam between them | 10.1 m |
+| G5 | the same parts grown into one tall shell; a bridge carries two robots on lifting masts, a third stands on the floor | 12.1 m |
+
+- Owner on the first round, 26 December: G2 more exposed, so that the step from G1 is less steep, but with its left third cased in; G4 was too futuristic and should aim at a 2030 concept, fully autonomous with some parts still visible; G4 25% taller than G3 and G5 50% taller.
+- All five stand on 16 x 10 m with the conveyor along the back edge. In G2 finished motors roll out under the deck; from G3 on goods pass through two openings in the back.
+- The catalogue has Assembly at grades 1 to 4 only. G5 would be a new building.
+- These are free drafts, not in the game. Mockups wait for the owner's yes.
+
+## Roofs, 26 December 2026
+
+Forty buildings of the last ten days were looked at from above. The four plants, the tanks and the canvas of Mixed Storage G1 were fine. Ten models were rebuilt:
+
+![Roofs before and after](plans/roofs-dec26.jpg)
+
+- Mixers G2 and G3, Furnaces G3 and G4 and Machine Tool G5: folded metal sheets with laps, ridge and gutter in place of plain slabs. Roof windows are holes with a frame and clear glass, so the room shows below. A roof window of Mixer G3 with a ventilation box through it is gone.
+- Palletised Storage G1: clear panes over the shelves, one boarded up, one patched, one broken.
+- Mixer G1, Furnace G2 and Mixed Storage G2: sheets in two lengths and varied tones, with soft rust streaks. Before, the same rust picture repeated or the rust was hard rectangles.
+- Loose Storage G4: panels, hatches and a walking strip on the bare white silo lids.
+
+The shared parts are in `tools/blender/roof_kit.py`. Attachments were left alone.

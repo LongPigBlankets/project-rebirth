@@ -25,7 +25,7 @@ def advanced_materials():
             kind = next(k for k in ('color', 'normal', 'roughness') if k in n.image.name); space = n.image.colorspace_settings.name
             n.image = bpy.data.images.load(str(folder/f'advanced_{stem}_{kind}.png'), check_existing=True); n.image.name = f'advanced_{stem}_{kind}'; n.image.colorspace_settings.name = space
     m = drum.material(GLASS, (.045, .075, .09)); m.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .16
-    m = drum.material(PANE, (.09, .17, .19)); b = m.node_tree.nodes['Principled BSDF']; b.inputs['Alpha'].default_value = .26; b.inputs['Roughness'].default_value = .10; m.surface_render_method = 'BLENDED'
+    pane(PANE)
     drum.material(MELT, (.12, .03, .005), (.90, .19, .015)); drum.material(EMBER, (.10, .02, .005), (.42, .05, .005)); drum.material(TEAL, (.02, .16, .15), (.05, .75, .68))
 
 

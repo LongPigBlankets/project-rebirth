@@ -124,11 +124,7 @@ def sheets(x0, z0, x1, z1, n, seed, old=()):
     r = random.Random(seed); way = V((x1-x0, 0, z1-z0)); w = (R1-R0)/n
     up = V((-way.z, 0, way.x)).normalized(); up = up if up.z > 0 else -up
     for i in range(n):
-        old_ = i in old; tint(r.uniform(.66, .78) if old_ else r.uniform(.74, .96), 'a59a90' if old_ else 'aeb0ac'); p = V((x0, R0+w*i, z0+.012*(i % 2))); W = w+(.05 if i < n-1 else 0); corrugated(p, way, (0, W, 0), GALV, .16, .026)
-        if far(): continue
-        rib = W/round(W/.16)
-        for _ in range(3 if old_ else 1): # Rust, a few ribs wide.
-            k, m = r.randint(0, 3), r.randint(1, 2); t, L = r.uniform(.04, .62), r.uniform(.10, .30); tint(r.uniform(.85, 1.1), '8a7262'); corrugated(p+up*.004+V((0, rib*k, 0))+way*t, way*L, (0, rib*m, 0), COAT, .16, .026)
+        old_ = i in old; tint(r.uniform(.60, .74) if old_ else r.uniform(.66, .90), 'a59a90' if old_ else 'aeb0ac'); p = V((x0, R0+w*i, z0+.012*(i % 2))); W = w+(.05 if i < n-1 else 0); corrugated(p, way, (0, W, 0), GALV, .16, .026, rust=rusting(seed*10+i, 1.6 if old_ else .7), hue='8a5f42')
 def hall():
     r = random.Random(3)
     for x, h in ((-4.88, OUT2), (-THIRD, EAVE2), (THIRD, EAVE2), (4.88, OUT2)):

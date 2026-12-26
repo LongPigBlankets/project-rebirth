@@ -10,7 +10,8 @@ import argparse, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from machine_tool_kit import *
-from mixer_builder import hall, spread
+from mixer_builder import spread
+from roof_kit import hall
 import machine_tool_kit as K
 
 LONG = 3.8; START = 2.6; BED = .74; SHEETS = '9aa3a8'; HEAD = 7.5
@@ -113,7 +114,7 @@ def machine():
     a, b, c, d = 11.45, 13.75, 4.22, 5.78; filter_house(a, b, c, d, 2.25, 4.6, WHITE, DARK, 1.12, .18); conveyor((a+.25, .80), (16., .80), OUT, .62, DARK, (a+.55, 14.3, 15.7)); spread(a+.8, 16., OUT, .80, .80, .46, 'd2a970', .10)
     duct([(8.0, y0+.10, 3.20), (8.0, y0+.10, 3.75), (8.0, 4.72, 3.75), (a+.02, 4.72, 3.75)], .17, .3); tint(.85, DARK); bar(COAT, (9.55, 4.72, T), (9.55, 4.72, 3.58), .12); duct([(b-.02, OUT, 4.05), (b+.42, OUT, 4.05), (b+.42, OUT, 5.55)], .15, .22)
     # The arm's plinth and its stack; coolers, cabinets and the cabin.
-    pad(12.3, 7.25, .95, .95, T+.45); stack(13.2, 15.7, 6.70, 7.80, 9); cabin(.5, 3.4, .35, 2.25, 3.0, WHITE, '7d8a92'); lockers(4.0, 5.95, .35, 1.25, 2.0, 2, WHITE); laser(); centre()
+    pad(12.3, 7.25, .95, .95, T+.45); stack(13.2, 15.7, 6.70, 7.80, 9); cabin(.5, 3.4, .46, 2.30, 3.0, WHITE, '7d8a92'); lockers(4.0, 5.95, .35, 1.25, 2.0, 2, WHITE); laser(); centre()
     for x in (6.55, 7.55): pad(x, 1.3, .86, 1.5, T+.12); tint(.96, WHITE); box(COAT, (x, 1.3, .95), (.78, 1.4, 1.35)); tint(.9, DARK); rev_at(x, 1.3, [(1.625, .33), (1.72, .33), (1.72, .29), (1.64, .05), (1.64, 0)], COAT, 24)
 def rev_at(x, y, rings, m=COAT, n=20):
     with here(x, y): rev(m, rings, n)

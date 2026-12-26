@@ -136,7 +136,7 @@ def shed():
     for x in posts:
         for y, h in ((y0, lo), (y1, hi)): tint(.80); bar(WOOD, (x, y, T), (x, y, h), .18); tint(.7); box(CON, (x, y, T+.05), (.38, .38, .12))
     for y, h in ((y0, lo), (y1, hi)): tint(.78); bar(WOOD, (x0-.12, y, h+.06), (x1+.12, y, h+.06), .13, .19); far() or [bar(WOOD, (x+k*.62, y, h-.02), (x, y, h-.62), .08) for x in posts for k in (-1, 1) if x0-.1 < x+k*.62 < x1+.1]
-    tint(.72); [bar(WOOD, (x, y0-.35, lo+.10), (x, y1+.18, hi+.18), .09, .13) for x in [x0+(x1-x0)*i/9 for i in range(10)]]; cladding((x0-.20, y0-.42, lo+.18), (0, y1-y0+.66, hi-lo+.12), (x1-x0+.40, 0, 0), .72, .62, 1., 7)
+    tint(.72); [bar(WOOD, (x, y0-.35, lo+.10), (x, y1+.18, hi+.18), .09, .13) for x in [x0+(x1-x0)*i/9 for i in range(10)]]; cladding((x0-.20, y0-.42, lo+.18), (0, y1-y0+.66, hi-lo+.12), (x1-x0+.40, 0, 0), .72, .40, 1., 7)
     tint(.75); [bar(WOOD, (x0+.05, y1, z), (x1-.05, y1, z), .05, .20) for z in ((.6, 1.0, 1.4, 1.8, 2.2) if not far() else (1.0, 2.0))]
     for p, x in enumerate((posts[0]+.16, posts[0]+1.58, posts[1]+.16, posts[1]+1.58)):
         a, b = x, x+1.26; planks(a, b, y0+.45, y1-.35, .30, 'x', .16, .035, WOOD, 4); tint(.6); [box(WOOD, (q, (y0+y1)/2+.05, .21), (.10, y1-y0-.9, .12)) for q in (a+.08, (a+b)/2, b-.08)]

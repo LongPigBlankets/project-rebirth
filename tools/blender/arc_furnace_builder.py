@@ -21,6 +21,7 @@ import argparse, math, random, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from advanced_kit import *
+from roof_kit import flat_roof
 
 T = .15; HALF = (10., 12.); PLOT_AT = Matrix.Translation(V((-10., -12., 0))); FLOW = 3.   # the trough's line, from the south edge
 def at(x, y, z=0.): return Matrix.Translation(V((x-10, y-12, z)))
@@ -63,8 +64,8 @@ def cabin(x0, x1, y0, y1, h, wall_hue, roof_hue, roof=COAT, sill=1.25):
     """The control room: panel walls under a band of windows, desks and screens inside."""
     cx, cy, w, d = (x0+x1)/2, (y0+y1)/2, x1-x0, y1-y0; tint(.78); box(CON, (cx, cy, T+.06), (w+.24, d+.24, .12)); lo, hi = sill, h-.42; panel_box((cx, cy, (T+.12+lo)/2), (w, d, lo-T-.12), CERAMIC, wall_hue, 1., 4); panel_box((cx, cy, (hi+h)/2), (w, d, h-hi), CERAMIC, wall_hue, 1., 4)
     glazed(x0, x1, y0, y1, lo, hi); tint(.95, DARK); k = max(2, round(w/1.25)); [bar(COAT, (x0+w*i/k, y+s*.0, lo), (x0+w*i/k, y, hi), .08) for i in range(k+1) for y, s in ((y0+.03, -1), (y1-.03, 1))]; q = max(2, round(d/1.25)); [bar(COAT, (x, y0+d*i/q, lo), (x, y0+d*i/q, hi), .08) for i in range(1, q) for x in (x0+.03, x1-.03)]
-    tint(.95, roof_hue); box(roof, (cx, cy, h+.10), (w+.36, d+.36, .20))
-    if not far(): tint(.80, roof_hue); [bar(roof, (x0-.1+(w+.2)*i/9, y0-.12, h+.21), (x0-.1+(w+.2)*i/9, y1+.12, h+.21), .05, .05) for i in range(10)] if roof != CERAMIC else None; tint(.9, STEEL); box(ALLOY, (cx+w*.22, cy+d*.15, h+.42), (1.0, .8, .45)); tint(.3); box(BLACK, (cx+w*.22, cy+d*.15, h+.655), (.7, .5, .02)); tint(.95, wall_hue); box(COAT, (x1+.03, cy+d*.24, 1.18), (.06, .92, 2.05)); tint(.5); box(ALLOY, (x1+.08, cy+d*.24-.33, 1.15), (.05, .04, .26))
+    flat_roof(x0, x1, y0, y1, h, roof_hue, DARK if roof != CERAMIC else None, roof == CERAMIC, (cx+w*.20, cy+d*.13))
+    if not far(): tint(.95, wall_hue); box(COAT, (x1+.03, cy+d*.24, 1.18), (.06, .92, 2.05)); tint(.5); box(ALLOY, (x1+.08, cy+d*.24-.33, 1.15), (.05, .04, .26))
 def cabinets(x, y, k, hue=WHITE, face='-Y'):
     for i in range(k):
         c = x+1.02*i; tint(rnd.uniform(.94, 1.), hue); box(COAT, (c, y, 1.38), (.96, .95, 2.2)); tint(.7); box(CON, (c, y, T+.07), (1.02, 1.05, .14))
