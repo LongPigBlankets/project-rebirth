@@ -4,6 +4,8 @@
 
 ![The five Machine Tools](plans/machine-tools.jpg)
 
+![Grades 1 to 4, laid out like Assembly](plans/machine-tools-in-game.jpg)
+
 Owner, 26 December: "Sawn lumber should be made in a cutter module rather than a dedicated lumber mill." Later the same day, on merging that Cutter with another module: "I suggest making it a machine tool at g1 and sliding all the other grades of machine tool to g2 onwards". There is no separate Cutter any more.
 
 | | G1, saw bench | G2, lathe and drill | G3, milling machine | G4, precision grinder | G5, CNC cell |
