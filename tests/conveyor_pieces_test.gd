@@ -39,6 +39,7 @@ func joining() -> void:
 	expect(Runs.survey([belt(1,g1,Vector2i(20,20)),belt(2,"flat_conveyor_g2_single",Vector2i(20,22))]).is_empty(),"Grades do not share a belt")
 	expect(Runs.survey([belt(1,g1,Vector2i(20,20)),belt(2,g1,Vector2i(21,20))]).is_empty(),"Belts side by side stay apart")
 	expect(Runs.survey([belt(1,g1,Vector2i(20,20)),belt(2,g1+"_merge",Vector2i(20,22)),belt(3,g1,Vector2i(20,23))]).is_empty(),"A merge ends the run")
+	expect(Runs.survey([belt(1,g1,Vector2i(20,20)),belt(2,g1+"_splitter",Vector2i(20,22)),belt(3,g1,Vector2i(20,23))]).is_empty(),"So does a splitter")
 func models() -> void:
 	var menu:Array=[]
 	for section in JSON.parse_string(FileAccess.get_file_as_string("res://data/catalog/build_menu.json")): if section.id=="transport": menu=section.buildings

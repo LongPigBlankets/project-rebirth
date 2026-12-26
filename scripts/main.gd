@@ -2285,7 +2285,7 @@ func _refresh_inspector() -> void:
 			for port in b.stats.get("connections",{}):
 				var other=state.get_building(int(b.stats.connections[port]))
 				if other!=null: connected.append(port.capitalize()+" → "+other.display_name)
-			live_details.text+="\nConnected:\n"+("\n".join(connected) if not connected.is_empty() else "None — align matching ports")
+			if not b.kind.begins_with("flat_conveyor_"): live_details.text+="\nConnected:\n"+("\n".join(connected) if not connected.is_empty() else "None — align matching ports")
 			var stored:=PackedStringArray()
 			for token in b.inventory_buffers:
 				if DataSchema.number(b.inventory_buffers[token])<=0: continue

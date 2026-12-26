@@ -30,6 +30,7 @@ static func openings(b) -> Array[Vector2i]:
 	var turn:int=posmod(b.quarter_turns,4)
 	var flow:Vector2i=FLOW[turn]
 	if b.kind.ends_with("_corner"): return [-flow,SIDE[turn]]
+	if b.kind.begins_with("flat_conveyor_") and b.kind.ends_with("_splitter"): return [flow,-flow,SIDE[turn],-SIDE[turn]] # A turntable: conveyor_splitter.gd.
 	if b.kind.ends_with("_splitter") or b.kind.ends_with("_merge"): return [flow,-flow,SIDE[turn]]
 	return [flow,-flow]
 ## The piece's own tile at that opening.
@@ -70,7 +71,7 @@ static func survey(buildings:Array,ports:Array,trough:=false) -> Dictionary:
 			if trough:
 				var b=pieces.filter(func(q): return q.id==piece)[0]
 				# The belt climbs into a hopper, and a branch cannot climb.
-				if p.kind=="in" and b.kind.ends_with("_merge"): blunt[piece]=true; continue
+				if p.kind=="in" and (b.kind.ends_with("_merge") or b.kind.ends_with("_splitter")): blunt[piece]=true; continue
 				for i in meets[piece].size():
 					if openings(b)[i]==-p.direction and mouth(b,-p.direction)==p.cell+p.direction: meets[piece][i]=SOURCE if p.kind=="out" else INLET
 			if not docked.has(piece): docked[piece]=[]
@@ -159,7 +160,7 @@ static func tick(world,network) -> void:
 		elif run.sources==0: b.status="Connect a Carbon Source" if belt else "Connect a molten outlet"
 		elif run.inlets==0: b.status="Connect a Process Chamber or an Injection Lance" if belt else "Connect a Process Chamber or Casting Mould"
 		else: b.status="Connected · empty"
-const BLUNT:="A merge cannot climb to an inlet · put a straight section or a bend between them"
+const BLUNT:="A merge or splitter cannot climb to an inlet · put a straight section or a bend between them"
 ## Which way each belt runs: 1 towards the end it is laid to (a bend's side, a merge's head), -1 the other way, and the
 ## same for a merge's branch, where 1 is out of the belt.
 static func _head(pieces:Dictionary,via:Array,ways:Dictionary) -> void:
@@ -167,7 +168,8 @@ static func _head(pieces:Dictionary,via:Array,ways:Dictionary) -> void:
 		var meets:Array=pieces[via[i]].meets
 		var out:int=meets.find(via[i+1] if i<via.size()-1 else INLET); var into:int=meets.find(via[i-1] if i>0 else SOURCE)
 		var way:Array=ways.get(via[i],[0,0])
-		if meets.size()==3:
+		if meets.size()==4: way=[into,out] # A splitter's two sides.
+		elif meets.size()==3:
 			if out==2: way[1]=1
 			if into==2: way[1]=-1
 			if out==0 or into==1: way[0]=1

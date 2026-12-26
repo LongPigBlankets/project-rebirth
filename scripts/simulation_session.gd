@@ -226,6 +226,8 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 			ok=_world.remove_poster(int(a.get("hall",-1)),int(a.get("index",-1)))
 		"fit_repair_attachment":
 			ok=_world.Production.fit_attachment(_world,b)
+		"split_share":
+			ok=_world.Industry.Lines.Splitter.set_share(b,int(a.get("way",-1)),int(a.get("share",-1)))
 		"manufacturing_dispatch":
 			ok=_world.Manufacturing.Dispatch.select(_world,b,str(a.get("route","")))
 		"second_recipe":
