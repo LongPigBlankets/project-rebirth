@@ -11,7 +11,7 @@ The [first true-scale drafts](plans/mixer-drafts.jpg) are behind these pictures.
 ![Grades 2 and 3 before and now](plans/mixer-drafts-2.jpg)
 
 - **Grade 2:** the drum is 6 m across instead of 3.9 m, about 2.8 times the volume. The two heaps and both tanks are gone: goods come straight in by belt and pipe.
-- **Grade 3:** the white silos are 3.8 m across instead of 2.9 m and a little taller, about 1.9 times the volume each. The deck is wider to carry them.
+- **Grade 3:** the white silos are 3.8 m across instead of 2.9 m and a little taller, about 1.9 times the volume each. The deck is wider to carry them, and the two bronze liquid tanks are smaller to make room.
 
 The mockups still set the materials and finish. The new drafts set the shapes.
 
