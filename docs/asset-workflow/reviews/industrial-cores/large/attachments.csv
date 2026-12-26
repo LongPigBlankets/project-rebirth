@@ -1,0 +1,359 @@
+Core,Order,Order ID,Standalone host,Proposed speed bonus options
+metal_refinery,Iron G1 · Sort and remelt waste metal,order_iron_1_01f2481c7182,furnace,Smelting
+metal_refinery,Molten Iron G2 · Furnace,order_iron_2_48be6e3add13,furnace_g2,Smelting
+metal_refinery,Molten Iron G2 · Remelt and cast,order_iron_2_30c67e01030b,furnace_g2,Smelting
+metal_refinery,Molten Iron G3 · Furnace,order_iron_3_c5ca87ff6093,furnace_g3,Smelting
+metal_refinery,Molten Iron G4 · Furnace,order_iron_4_2120bdb218b8,furnace_g3,Smelting
+metal_refinery,Molten Iron · Blast furnace,order_molten_hematite_1_96e7948b5706,furnace,Smelting
+metal_refinery,Molten Iron · Integrated coke oven and blast furnace,order_molten_hematite_1_573406cc5b19,furnace,Smelting
+metal_refinery,Molten Steel G1 · Direct from the furnace,order_molten_steel_1_2dccd52aa5da,process_chamber,Alloying Chamber
+metal_refinery,Molten Steel G1 · Remelt cast iron,order_molten_steel_1_b8a835407896,process_chamber,Alloying Chamber
+metal_refinery,Molten Steel G1 · Remelt refined ingots,order_molten_steel_1_6f98eb7576a8,process_chamber,Alloying Chamber
+metal_refinery,Molten Steel G2 · Direct from the furnace,order_molten_steel_2_84304d518512,process_chamber_g2,Alloying Chamber
+metal_refinery,Molten Steel G2 · Remelt cast iron,order_molten_steel_2_eaba37e44f0b,process_chamber_g2,Alloying Chamber
+metal_refinery,Molten Steel G2 · Remelt refined ingots,order_molten_steel_2_2a5f663055eb,process_chamber_g2,Alloying Chamber
+metal_refinery,Molten Steel G2 · Electric furnace · direct steel,order_molten_steel_2_58c980ad6af3,process_chamber_g2,Alloying Chamber
+metal_refinery,Molten Steel G2 · Refine basic steel,order_molten_steel_2_cc8305febcd1,process_chamber_g2,Alloying Chamber
+metal_refinery,Molten Steel G3 · Direct from the furnace,order_molten_steel_3_fb2a440436d7,process_chamber_g3,Alloying Chamber
+metal_refinery,Molten Steel G3 · Remelt cast iron,order_molten_steel_3_6f5d30c3cf3a,process_chamber_g3,Alloying Chamber
+metal_refinery,Molten Steel G3 · Remelt refined ingots,order_molten_steel_3_435a4e7b9ada,process_chamber_g3,Alloying Chamber
+metal_refinery,Molten Steel G3 · Alloy standard stock,order_molten_steel_3_541fed05b76a,process_chamber_g3,Alloying Chamber
+metal_refinery,Sponge Iron · Shaft furnace,order_sponge_iron_1_be1703dd080d,furnace,Smelting
+metal_refinery,Copper G1 · Recover oxidised copper contacts,order_copper_1_59225272d3ab,electrolyser_g1,Electrolysis
+metal_refinery,Molten Magnesium · Reduce magnesium concentrate,order_magnesium_1_a9185a4e59d6,brick_retort,Smelting
+metal_refinery,Molten Copper G1 · Furnace / refinery,order_copper_1_19cd0602ba42,furnace,Smelting
+metal_refinery,Molten Copper G2 · Furnace / refinery,order_copper_2_836a4861447f,furnace_g2,Smelting
+metal_refinery,Molten Copper G2 · Refine and recast,order_copper_2_07dd787dcd5a,furnace_g2,Smelting
+metal_refinery,Molten Copper G3 · Electrorefine remelted stock,order_copper_3_e61c8c0ed640,electrolyser_g3,Electrolysis
+metal_refinery,Molten Copper G4 · Furnace / refinery,order_copper_4_b316f1f4cb19,furnace_g3,Smelting
+metal_refinery,Molten Tin · Smelter,order_tin_1_36cbd423a533,furnace,Smelting
+metal_refinery,Molten Lead · Smelter,order_lead_1_784ae0d88bbb,furnace,Smelting
+metal_refinery,Molten Zinc · Retort and condenser,order_zinc_1_048a561d7cd5,retort,Smelting
+metal_refinery,Molten Aluminium · Primary aluminium,order_aluminium_1_a1a31aa7903a,electrolyser_g1,Electrolysis
+metal_refinery,Molten Silver · Precious metals works,order_silver_1_c086b0dd3837,liquid_reactor_g1,Wet refining
+metal_refinery,Molten Gold · Refine gold concentrate,order_gold_1_a9a49296273f,liquid_reactor_g1,Wet refining
+metal_refinery,Molten Nickel · Refinery,order_nickel_1_ab36e8abe591,liquid_reactor_g1,Wet refining
+metal_refinery,Molten Ferromanganese · Furnace,order_ferromanganese_1_70487b2aaf50,furnace,Alloying Chamber
+metal_refinery,Molten Ferrochrome · Electric furnace,order_ferrochrome_1_f345fb59bc4b,furnace_g3,Alloying Chamber
+metal_refinery,Molten Silicon G1 · Electric furnace,order_silicon_1_669aeffa052e,furnace_g3,Smelting
+metal_refinery,Silicon G2 · High-purity refining,order_silicon_2_2ef82525aca1,furnace_g3,Smelting
+metal_refinery,Molybdenum · Refinery,order_molybdenum_1_33f031c9a29e,liquid_reactor_g1,Wet refining
+metal_refinery,Tungsten · Refinery,order_tungsten_1_62adcf4d9e16,liquid_reactor_g1,Wet refining
+metal_refinery,Molten Cobalt · Refinery,order_cobalt_1_248ddd805068,liquid_reactor_g1,Wet refining
+metal_refinery,Molten Titanium · Refinery,order_titanium_1_78f59b47032d,liquid_reactor_g1,Wet refining
+metal_refinery,Molten Lithium · Electrolyser,order_lithium_1_27a4a871ca50,electrolyser_g1,Electrolysis
+metal_refinery,Molten Rare Earths · Specialist refinery,order_rare_earths_1_0f839af2dd51,liquid_reactor_g1,Wet refining
+metal_refinery,Tantalum · Specialist refinery,order_tantalum_1_3ebff8641f7b,liquid_reactor_g1,Wet refining
+metal_refinery,Tantalum · Specialist tantalum powder,order_tantalum_1_fb3560e73f5d,liquid_reactor_g1,Wet refining
+metal_refinery,Molten Platinum Group Metals · Specialist refinery,order_platinum_group_metals_1_a8d40a1bf12b,liquid_reactor_g1,Wet refining
+metal_refinery,Molten Sodium Metal · Electrolyser,order_sodium_metal_1_cc5de845fa57,electrolyser_g1,Electrolysis
+metal_refinery,Vanadium · Refine vanadium,order_vanadium_1_8d4404b309ff,liquid_reactor_g1,Wet refining
+metal_refinery,Alumina · Refine bauxite to alumina,order_alumina_1_8f08baaf49bd,liquid_reactor_g1,Wet refining
+metal_refinery,Durable Alloy G1 · Case harden,order_durable_alloy_1_c1c5ba267028,process_chamber,Alloying Chamber
+metal_refinery,Molten Durable Alloy G1 · Manganese steel,order_durable_alloy_1_b7048ae4658e,process_chamber,Alloying Chamber
+metal_refinery,Molten Durable Alloy G2 · Tungsten tool steel,order_durable_alloy_2_139ae3f6e8cb,process_chamber_g2,Alloying Chamber
+metal_refinery,Molten Durable Alloy G2 · Carbide composite,order_durable_alloy_2_f0ef193312e6,process_chamber_g2,Alloying Chamber
+metal_refinery,Molten Durable Alloy G2 · Alloy tool steel,order_durable_alloy_2_64a4ddfbac3e,process_chamber_g2,Alloying Chamber
+metal_refinery,Molten Durable Alloy G3 · Silicon carbide,order_durable_alloy_3_f6ac5c302101,process_chamber_g3,Alloying Chamber
+metal_refinery,Durable Alloy G3 · Hard facing,order_durable_alloy_3_4c31693e469e,process_chamber_g3,Alloying Chamber
+metal_refinery,Durable Alloy G4 · Diamond facing,order_durable_alloy_4_676a05383385,process_chamber_g4,Alloying Chamber
+metal_refinery,Molten Durable Alloy G4 · Multilayer carbide,order_durable_alloy_4_daf72e35b79a,process_chamber_g4,Alloying Chamber
+metal_refinery,Molten Conductive Alloy G1 · Iron conductor,order_conductive_alloy_1_695123a8376d,process_chamber,Alloying Chamber
+metal_refinery,Conductive Alloy G1 · Recover copper,order_conductive_alloy_1_c10e9e086218,process_chamber,Alloying Chamber
+metal_refinery,Molten Conductive Alloy G2 · Electrolytic copper,order_conductive_alloy_2_06a22f3708af,process_chamber_g2,Alloying Chamber
+metal_refinery,Conductive Alloy G2 · Refine recovered conductor,order_conductive_alloy_2_3578e3c1984f,process_chamber_g2,Alloying Chamber
+metal_refinery,Molten Conductive Alloy G3 · Silver-bearing,order_conductive_alloy_3_fc6b318d3733,process_chamber_g3,Alloying Chamber
+metal_refinery,Molten Conductive Alloy G3 · Gold contacts,order_conductive_alloy_3_0785db48bba0,process_chamber_g3,Alloying Chamber
+metal_refinery,Conductive Alloy G4 · Composite core,order_conductive_alloy_4_632ac1cf1c4e,process_chamber_g4,Alloying Chamber
+metal_refinery,Conductive Alloy G4 · Reinforced conductor,order_conductive_alloy_4_ba668e2c0bb1,process_chamber_g4,Alloying Chamber
+metal_refinery,Molten Flexible Alloy G1 · Brass strip,order_flexible_alloy_1_0f900a015a57,process_chamber,Alloying Chamber
+metal_refinery,Molten Flexible Alloy G1 · Bronze strip,order_flexible_alloy_1_3ae682949f8d,process_chamber,Alloying Chamber
+metal_refinery,Molten Flexible Alloy G2 · Spring bronze,order_flexible_alloy_2_993e59035f96,process_chamber_g2,Alloying Chamber
+metal_refinery,Flexible Alloy G2 · Copper–nickel,order_flexible_alloy_2_324bcf19a3ee,process_chamber_g2,Alloying Chamber
+metal_refinery,Molten Flexible Alloy G3 · Spring steel,order_flexible_alloy_3_59eb9ea532a6,process_chamber_g3,Alloying Chamber
+metal_refinery,Flexible Alloy G3 · Spring strip,order_flexible_alloy_3_71945fc1b47d,process_chamber_g3,Alloying Chamber
+metal_refinery,Molten Flexible Alloy G4 · Shape memory,order_flexible_alloy_4_fdf3ea571979,process_chamber_g4,Alloying Chamber
+metal_refinery,Flexible Alloy G4 · Precision spring,order_flexible_alloy_4_d5531b9d8bbd,process_chamber_g4,Alloying Chamber
+metal_refinery,Molten Lightweight Alloy G1 · Cast stock,order_lightweight_alloy_1_331466e31bf9,process_chamber,Alloying Chamber
+metal_refinery,Molten Lightweight Alloy G1 · Foundry blend,order_lightweight_alloy_1_95b0c8819b46,process_chamber,Alloying Chamber
+metal_refinery,Lightweight Alloy G2 · Roll stock,order_lightweight_alloy_2_89f0892e5d5e,process_chamber_g2,Alloying Chamber
+metal_refinery,Molten Lightweight Alloy G2 · Wrought blend,order_lightweight_alloy_2_838529be7aba,process_chamber_g2,Alloying Chamber
+metal_refinery,Molten Lightweight Alloy G3 · Al–Mg,order_lightweight_alloy_3_28d44371e3c5,process_chamber_g3,Alloying Chamber
+metal_refinery,Molten Lightweight Alloy G3 · Al–Li,order_lightweight_alloy_3_62ba3fad411f,process_chamber_g3,Alloying Chamber
+metal_refinery,Molten Lightweight Alloy G3 · Al–Sc proxy,order_lightweight_alloy_3_d65a843c09cc,process_chamber_g3,Alloying Chamber
+metal_refinery,Lightweight Alloy G3 · Rework wrought stock,order_lightweight_alloy_3_30420f0beda2,process_chamber_g3,Alloying Chamber
+metal_refinery,Molten Lightweight Alloy G4 · Titanium alloy,order_lightweight_alloy_4_26e285583f95,process_chamber_g4,Alloying Chamber
+metal_refinery,Molten Lightweight Alloy G4 · Refine Al–Li,order_lightweight_alloy_4_0b213bc57e1a,process_chamber_g4,Alloying Chamber
+metal_refinery,Molten Lightweight Alloy G4 · Refine Al–Sc,order_lightweight_alloy_4_f174f744e4d5,process_chamber_g4,Alloying Chamber
+metal_refinery,Molten High-Temperature Alloy G1 · Chromium steel,order_high_temperature_alloy_1_cc61b6b821bc,process_chamber,Alloying Chamber
+metal_refinery,Molten High-Temperature Alloy G1 · Nickel steel,order_high_temperature_alloy_1_7424b3ce0630,process_chamber,Alloying Chamber
+metal_refinery,Molten High-Temperature Alloy G2 · Nickel base,order_high_temperature_alloy_2_45b336adb04a,process_chamber_g2,Alloying Chamber
+metal_refinery,Molten High-Temperature Alloy G2 · Heat-resistant blend,order_high_temperature_alloy_2_787219d58353,process_chamber_g2,Alloying Chamber
+metal_refinery,Molten High-Temperature Alloy G3 · Fresh charge,order_high_temperature_alloy_3_ed4b7446c7a0,process_chamber_g3,Alloying Chamber
+metal_refinery,Molten High-Temperature Alloy G3 · Selected remelt,order_high_temperature_alloy_3_5e206ef59399,process_chamber_g3,Alloying Chamber
+metal_refinery,Molten High-Temperature Alloy G4 · Vacuum melt,order_high_temperature_alloy_4_f13575678838,process_chamber_g4,Alloying Chamber
+metal_refinery,Molten High-Temperature Alloy G4 · Selected remelt,order_high_temperature_alloy_4_7149b25818b8,process_chamber_g4,Alloying Chamber
+metal_refinery,Iron G1 · Cast and cool,order_refinery_cast_iron_1,casting_mould + cooling,Core casting and cooling
+metal_refinery,Steel G1 · Cast and cool,order_refinery_cast_steel_1,casting_mould + cooling,Core casting and cooling
+metal_refinery,Steel G2 · Cast and cool,order_refinery_cast_steel_2,casting_mould_g2 + cooling_g2,Core casting and cooling
+metal_refinery,Steel G3 · Cast and cool,order_refinery_cast_steel_3,casting_mould_g3 + cooling_g2,Core casting and cooling
+metal_refinery,Iron G2 · Cast and cool,order_refinery_cast_iron_2,casting_mould + cooling,Core casting and cooling
+metal_refinery,Iron G3 · Cast and cool,order_refinery_cast_iron_3,casting_mould + cooling,Core casting and cooling
+metal_refinery,Iron G4 · Cast and cool,order_refinery_cast_iron_4,casting_mould + cooling,Core casting and cooling
+metal_refinery,Magnesium G1 · Cast and cool,order_refinery_cast_magnesium_1,casting_mould + cooling,Core casting and cooling
+metal_refinery,Copper G1 · Cast and cool,order_refinery_cast_copper_1,casting_mould + cooling,Core casting and cooling
+metal_refinery,Copper G2 · Cast and cool,order_refinery_cast_copper_2,casting_mould + cooling,Core casting and cooling
+metal_refinery,Copper G3 · Cast and cool,order_refinery_cast_copper_3,casting_mould + cooling,Core casting and cooling
+metal_refinery,Copper G4 · Cast and cool,order_refinery_cast_copper_4,casting_mould + cooling,Core casting and cooling
+metal_refinery,Tin G1 · Cast and cool,order_refinery_cast_tin_1,casting_mould + cooling,Core casting and cooling
+metal_refinery,Lead G1 · Cast and cool,order_refinery_cast_lead_1,casting_mould + cooling,Core casting and cooling
+metal_refinery,Zinc G1 · Cast and cool,order_refinery_cast_zinc_1,casting_mould + cooling,Core casting and cooling
+metal_refinery,Aluminium G1 · Cast and cool,order_refinery_cast_aluminium_1,casting_mould + cooling,Core casting and cooling
+metal_refinery,Silver G1 · Cast and cool,order_refinery_cast_silver_1,casting_mould + cooling,Core casting and cooling
+metal_refinery,Gold G1 · Cast and cool,order_refinery_cast_gold_1,casting_mould + cooling,Core casting and cooling
+metal_refinery,Nickel G1 · Cast and cool,order_refinery_cast_nickel_1,casting_mould + cooling,Core casting and cooling
+metal_refinery,Ferromanganese G1 · Cast and cool,order_refinery_cast_ferromanganese_1,casting_mould + cooling,Core casting and cooling
+metal_refinery,Ferrochrome G1 · Cast and cool,order_refinery_cast_ferrochrome_1,casting_mould + cooling,Core casting and cooling
+metal_refinery,Silicon G1 · Cast and cool,order_refinery_cast_silicon_1,casting_mould + cooling,Core casting and cooling
+metal_refinery,Cobalt G1 · Cast and cool,order_refinery_cast_cobalt_1,casting_mould + cooling,Core casting and cooling
+metal_refinery,Titanium G1 · Cast and cool,order_refinery_cast_titanium_1,casting_mould + cooling,Core casting and cooling
+metal_refinery,Lithium G1 · Cast and cool,order_refinery_cast_lithium_1,casting_mould + cooling,Core casting and cooling
+metal_refinery,Rare Earths G1 · Cast and cool,order_refinery_cast_rare_earths_1,casting_mould + cooling,Core casting and cooling
+metal_refinery,Platinum Group Metals G1 · Cast and cool,order_refinery_cast_platinum_group_metals_1,casting_mould + cooling,Core casting and cooling
+metal_refinery,Sodium Metal G1 · Cast and cool,order_refinery_cast_sodium_metal_1,casting_mould + cooling,Core casting and cooling
+metal_refinery,Durable Alloy G1 · Cast and cool,order_refinery_cast_durable_alloy_1,casting_mould + cooling,Core casting and cooling
+metal_refinery,Durable Alloy G2 · Cast and cool,order_refinery_cast_durable_alloy_2,casting_mould + cooling,Core casting and cooling
+metal_refinery,Durable Alloy G3 · Cast and cool,order_refinery_cast_durable_alloy_3,casting_mould + cooling,Core casting and cooling
+metal_refinery,Durable Alloy G4 · Cast and cool,order_refinery_cast_durable_alloy_4,casting_mould + cooling,Core casting and cooling
+metal_refinery,Conductive Alloy G1 · Cast and cool,order_refinery_cast_conductive_alloy_1,casting_mould + cooling,Core casting and cooling
+metal_refinery,Conductive Alloy G2 · Cast and cool,order_refinery_cast_conductive_alloy_2,casting_mould + cooling,Core casting and cooling
+metal_refinery,Conductive Alloy G3 · Cast and cool,order_refinery_cast_conductive_alloy_3,casting_mould + cooling,Core casting and cooling
+metal_refinery,Flexible Alloy G1 · Cast and cool,order_refinery_cast_flexible_alloy_1,casting_mould + cooling,Core casting and cooling
+metal_refinery,Flexible Alloy G2 · Cast and cool,order_refinery_cast_flexible_alloy_2,casting_mould + cooling,Core casting and cooling
+metal_refinery,Flexible Alloy G3 · Cast and cool,order_refinery_cast_flexible_alloy_3,casting_mould + cooling,Core casting and cooling
+metal_refinery,Flexible Alloy G4 · Cast and cool,order_refinery_cast_flexible_alloy_4,casting_mould + cooling,Core casting and cooling
+metal_refinery,Lightweight Alloy G1 · Cast and cool,order_refinery_cast_lightweight_alloy_1,casting_mould + cooling,Core casting and cooling
+metal_refinery,Lightweight Alloy G2 · Cast and cool,order_refinery_cast_lightweight_alloy_2,casting_mould + cooling,Core casting and cooling
+metal_refinery,Lightweight Alloy G3 · Cast and cool,order_refinery_cast_lightweight_alloy_3,casting_mould + cooling,Core casting and cooling
+metal_refinery,Lightweight Alloy G4 · Cast and cool,order_refinery_cast_lightweight_alloy_4,casting_mould + cooling,Core casting and cooling
+metal_refinery,High-Temperature Alloy G1 · Cast and cool,order_refinery_cast_high_temperature_alloy_1,casting_mould + cooling,Core casting and cooling
+metal_refinery,High-Temperature Alloy G2 · Cast and cool,order_refinery_cast_high_temperature_alloy_2,casting_mould + cooling,Core casting and cooling
+metal_refinery,High-Temperature Alloy G3 · Cast and cool,order_refinery_cast_high_temperature_alloy_3,casting_mould + cooling,Core casting and cooling
+metal_refinery,High-Temperature Alloy G4 · Cast and cool,order_refinery_cast_high_temperature_alloy_4,casting_mould + cooling,Core casting and cooling
+petroleum_refinery,Light Oil · Heavy cut,order_light_oil_1_84032542c276,process_column_g1,Distillation
+petroleum_refinery,Light Oil · Light cut,order_light_oil_1_452b021af265,process_column_g1,Distillation
+petroleum_refinery,Light Oil · Medium cut,order_light_oil_1_5fce48a365b0,process_column_g1,Distillation
+petroleum_refinery,Light Oil · Advanced light cut,order_light_oil_1_edd13a08469d,process_column_g2,Distillation
+petroleum_refinery,Light Oil · Advanced medium cut,order_light_oil_1_dd33bd723405,process_column_g2,Distillation
+petroleum_refinery,Fuel Gas G1 · Catalytic cracking,order_fuel_gas_1_0e0e7d85650f,gas_reactor_g1,Fuel conversion
+petroleum_refinery,Vacuum Residue · Vacuum separation,order_vacuum_residue_1_30c375e46c25,process_column_g2,Distillation
+petroleum_refinery,Naphtha G2 · Salvage / column,order_naphtha_2_1d252230ba1d,process_column_g2,Fuel recovery
+petroleum_refinery,Naphtha G2 · Recover stale naphtha,order_naphtha_2_66f9d8544c1e,process_column_g2,Fuel recovery
+petroleum_refinery,Kerosene · Refinery,order_kerosene_1_75bb21ee5323,process_column_g1,Fuel conversion
+petroleum_refinery,Diesel G2 · Hydrotreat sour distillate,order_diesel_2_890c4fe6ca89,liquid_reactor_g1,Fuel conversion
+petroleum_refinery,Diesel G2 · Recover stale fuel,order_diesel_2_80027911464e,liquid_reactor_g1,Fuel recovery
+petroleum_refinery,Lubricant G1 · Refinery / synthesis,order_lubricant_1_37065c111875,liquid_reactor_g1,Fuel conversion
+petrochemical_plant,Fuel Gas G2 · Blend synthesis gas,order_fuel_gas_2_3d74df7029a8,gas_reactor_g2,Gas treatment
+petrochemical_plant,Fuel Gas G3 · Gas plant,order_fuel_gas_3_c9b2428cc27a,contactor_g1,Gas treatment
+petrochemical_plant,Fuel Gas G3 · Sour gas treatment,order_fuel_gas_3_e997c910b350,contactor_g1,Gas treatment
+petrochemical_plant,Olefins G2 · Cracker / separator,order_olefins_2_8af84d49d12a,gas_reactor_g3,Cracking
+petrochemical_plant,Olefins G3 · Cracker / separator,order_olefins_3_fce1d387e76a,gas_reactor_g3,Cracking
+petrochemical_plant,Aromatics · Naphtha reforming,order_aromatics_1_b1f083cc1541,process_column_g1,Reforming
+petrochemical_plant,Hydrogen · Steam reforming,order_hydrogen_1_4e9ac772eeef,gas_reactor_g1,Reforming
+petrochemical_plant,Hydrogen · Shift and separate,order_hydrogen_1_0d9dab7ade51,gas_reactor_g1,Reforming
+petrochemical_plant,Methanol · Methanol synthesis,order_methanol_1_b54e56d83f36,gas_reactor_g1,Synthesis
+petrochemical_plant,Lubricant G2 · Refinery / synthesis,order_lubricant_2_604be0e270b5,liquid_reactor_g1,Synthesis
+petrochemical_plant,Solvent G2 · Distillery / chemical plant,order_solvent_2_5b42ede540b1,process_column_g2,Synthesis
+petrochemical_plant,Fuel Gas G2 · Gas plant,order_petrochemical_plant_fuel_gas_2_6e84b8688a1e,flow_heater_g1,Gas treatment
+petrochemical_plant,Fuel Gas G2 · Reform light fuel gas,order_petrochemical_plant_fuel_gas_2_a6af2b673920,flow_heater_g1,Gas treatment
+petrochemical_plant,Olefins G1 · Steam cracking,order_petrochemical_plant_olefins_1_5ef62f189478,flow_heater_g1,Cracking
+petrochemical_plant,Olefins G2 · Ethane steam cracking and separation,order_petrochemical_plant_olefins_2_6289d6061530,flow_heater_g1,Cracking
+chemical_plant,Lithium Salt G1 · Concentrate lithium brine,order_lithium_salt_1_11d38d8f4a77,liquid_reactor_g1,Salt separation
+chemical_plant,Lithium Salt G2 · Hard-rock alternative,order_lithium_salt_2_41243b43cb71,liquid_reactor_g1,Salt separation
+chemical_plant,Lithium Salt G2 · Recover brine carbonate,order_lithium_salt_2_cb8568095cb1,liquid_reactor_g1,Salt separation
+chemical_plant,Lithium Salt G3 · Convert carbonate to hydroxide,order_lithium_salt_3_12887af9b499,liquid_reactor_g1,Salt separation
+chemical_plant,Acid G4 · Specialist chemical works,order_acid_4_d9f2181136f2,liquid_reactor_g1,Reactor train
+chemical_plant,Fluorine · Fluorine supply,order_fluorine_1_df766d233d80,liquid_reactor_g1,Reactor train
+chemical_plant,Solvent G3 · Closed solvent plant,order_solvent_3_4abc5d77fc98,liquid_reactor_g1,Reactor train
+chemical_plant,Solvent G3 · Solvent recovery plant,order_solvent_3_3e04636f89a4,liquid_reactor_g1,Reactor train
+chemical_plant,Cleaning Products G1 · Compounding,order_cleaning_products_1_5eb958ddc7de,mixer_g1,Blending
+chemical_plant,Cleaning Products G1 · Blend limescale cleaner,order_cleaning_products_1_22cf361b307e,mixer_g1,Blending
+chemical_plant,Cleaning Products G2 · Compounding,order_cleaning_products_2_232c29ad5b48,mixer_g1,Blending
+chemical_plant,Cleaning Products G3 · Compounding,order_cleaning_products_3_42a8fd2a9de0,mixer_g1,Blending
+chemical_plant,Cleaning Products G4 · Specialist cleaning line,order_cleaning_products_4_933f1f6d78d3,liquid_reactor_g1,Blending
+chemical_plant,Cleaning Products G4 · Detergent blending,order_cleaning_products_4_a2964d24be03,mixer_g1,Blending
+chemical_plant,Iron Catalyst G1 · Catalyst works,order_catalyst_iron_1_416da9955eae,liquid_reactor_g1,Catalyst preparation
+chemical_plant,Iron Catalyst G2 · Catalyst works,order_catalyst_iron_2_48259b0a3aa9,liquid_reactor_g1,Catalyst preparation
+chemical_plant,Iron Catalyst G2 · Promote iron catalyst,order_catalyst_iron_2_d29bab57ce9f,liquid_reactor_g1,Catalyst preparation
+chemical_plant,Fischer-Tropsch Catalyst · Catalyst works,order_catalyst_fischer_tropsch_1_974358ea7383,liquid_reactor_g1,Catalyst preparation
+chemical_plant,Cu-Zn Catalyst · Catalyst works,order_catalyst_cu_zn_1_02b7bdefbc04,liquid_reactor_g1,Catalyst preparation
+chemical_plant,Vanadium Catalyst · Make vanadium catalyst,order_catalyst_vanadium_1_07c34ec4f9d2,liquid_reactor_g1,Catalyst preparation
+chemical_plant,Platinum Catalyst · Catalyst works,order_catalyst_platinum_1_a7069f9817a2,liquid_reactor_g1,Catalyst preparation
+chemical_plant,Zeolite Catalyst · Catalyst works,order_catalyst_zeolite_1_bf70ff9e1976,liquid_reactor_g1,Catalyst preparation
+chemical_plant,Co-Mo Catalyst · Catalyst works,order_catalyst_co_mo_1_3eaccf71da31,liquid_reactor_g1,Catalyst preparation
+chemical_plant,Alumina Catalyst · Activate alumina,order_catalyst_alumina_1_c809a9300d47,liquid_reactor_g1,Catalyst preparation
+chemical_plant,Ziegler-Natta Catalyst · Catalyst works,order_catalyst_ziegler_natta_1_f8814a99676d,liquid_reactor_g1,Catalyst preparation
+chemical_plant,Paint · Blend oil paint,order_paint_1_0f6c15142435,mixer_g1,Blending
+chemical_plant,Phosgene · Chemical plant,order_chemical_plant_phosgene_1_c364e48dd3d4,gas_reactor_g1,Reactor train
+chemical_plant,Formaldehyde · Chemical plant,order_chemical_plant_formaldehyde_1_719cb6a7dc4b,gas_reactor_g1,Reactor train
+chemical_plant,Acid G1 · Chemical plant,order_chemical_plant_acid_1_bcdc1f766cb3,process_column_g1,Reactor train
+chemical_plant,Acid G2 · Contact process,order_chemical_plant_acid_2_c71fc5ae44d0,gas_reactor_g1,Reactor train
+chemical_plant,Acid G3 · Acid works,order_chemical_plant_acid_3_b4b40ef60dfa,gas_reactor_g1,Reactor train
+chemical_plant,Acid G3 · Recover hydrochloric acid from mineral chlorides,order_chemical_plant_acid_3_b482fe55033e,flow_heater_g1,Reactor train
+chemical_plant,Alkali G2 · Chemical plant,order_chemical_plant_alkali_2_d5c7fc0abb81,mixer_g1,Salt separation
+chemical_plant,Alkali G3 · Chemical plant,order_chemical_plant_alkali_3_bad13a1d0697,electrolyser_g1,Salt separation
+chemical_plant,Alkali G3 · Press bauxite residue,order_chemical_plant_alkali_3_24fb8a66c50a,liquid_filter_g2,Salt separation
+chemical_plant,Alkali G4 · Chemical plant,order_chemical_plant_alkali_4_5ab606ec36a5,process_column_g1,Salt separation
+chemical_plant,Amine · Chemical plant,order_chemical_plant_amine_1_4ceea3acc31d,liquid_reactor_g1,Reactor train
+polymer_works,Thermoset Plastics G1 · Polymer plant,order_polymer_works_thermoset_plastic_1_4f2cbe9ed8cb,mixer_g1,Blending
+polymer_works,Thermoset Plastics G1 · Coal-tar phenolics,order_polymer_works_thermoset_plastic_1_3b686a9f6e30,process_column_g1,Solvent recovery / Blending
+polymer_works,Thermoset Plastics G2 · Polymer plant,order_polymer_works_thermoset_plastic_2_206aa0b8d49c,mixer_g1,Blending / Granulation
+polymer_works,Thermoset Plastics G3 · Polymer plant,order_polymer_works_thermoset_plastic_3_e2e696e10fa8,mixer_g1,Blending / Solvent recovery
+polymer_works,Thermoset Plastics G4 · Polymer plant,order_polymer_works_thermoset_plastic_4_b89d2b2cb98d,mixer_g1,Blending / Purification
+polymer_works,Thermoplastics G1 · Polymer plant,order_polymer_works_thermoplastic_1_82b7a1106756,liquid_reactor_g1,Granulation
+polymer_works,Thermoplastics G2 · Polyolefin line,order_polymer_works_thermoplastic_2_e6961a562aba,gas_reactor_g2,Granulation
+polymer_works,Thermoplastics G3 · Polymer plant,order_polymer_works_thermoplastic_3_469377636e76,liquid_reactor_g1,Solvent recovery / Granulation
+polymer_works,Thermoplastics G3 · Polycarbonate line,order_polymer_works_thermoplastic_3_2cebfd5b9927,liquid_reactor_g1,Purification
+polymer_works,Thermoplastics G4 · Specialist polymer line,order_polymer_works_thermoplastic_4_ea3876caa7af,liquid_reactor_g1,Purification
+manufacturing_core,Magnetic Core G1 · Lamination,order_magnetic_core_1_ae0c203be139,press_g1,Forming and drawing
+manufacturing_core,Magnetic Core G2 · Lamination,order_magnetic_core_2_11e07fd59a0c,press_g2,Forming and drawing
+manufacturing_core,Magnetic Core G2 · Rebuild magnetic core,order_magnetic_core_2_fc4b02b8877e,press_g2,Forming and drawing
+manufacturing_core,Magnetic Core G3 · Lamination,order_magnetic_core_3_45904cbd0941,press_g3,Forming and drawing
+manufacturing_core,Magnetic Core G3 · Rebuild magnetic core,order_magnetic_core_3_e5e01ed8bf48,press_g3,Forming and drawing
+manufacturing_core,Magnetic Core G4 · Lamination,order_magnetic_core_4_c168a04d1b22,press_g4,Forming and drawing
+manufacturing_core,Magnetic Core G4 · Rebuild magnetic core,order_magnetic_core_4_4b70bb065cc3,press_g4,Forming and drawing
+manufacturing_core,Fastener G1 · Press / machine tool,order_fastener_1_7e748f6760d6,press_g1,Forming and drawing
+manufacturing_core,Fastener G2 · Press / machine tool,order_fastener_2_a4528222fd32,press_g2,Forming and drawing
+manufacturing_core,Fastener G2 · Reforge stock,order_fastener_2_9416fc22bc7d,press_g2,Forming and drawing
+manufacturing_core,Fastener G3 · Press / machine tool,order_fastener_3_26374bed29aa,press_g3,Forming and drawing
+manufacturing_core,Fastener G3 · Reforge and plate,order_fastener_3_d283d8d01821,press_g3,Forming and drawing
+manufacturing_core,Fastener G4 · Press / machine tool,order_fastener_4_3cc1a49ad4b6,press_g4,Forming and drawing
+manufacturing_core,Fastener G4 · High-temperature refit,order_fastener_4_fbac1a35ff24,press_g4,Forming and drawing
+manufacturing_core,Insulator G1 · Fit terminals and mounting hardware,order_insulator_1_9289a7a310d9,press_g1,Forming and drawing
+manufacturing_core,Insulator G2 · Fit terminals and mounting hardware,order_insulator_2_a24f860d4a40,press_g2,Forming and drawing
+manufacturing_core,Insulator G2 · Rebuild insulation,order_insulator_2_a1fc497e4ff4,press_g2,Forming and drawing
+manufacturing_core,Insulator G3 · Fit terminals and mounting hardware,order_insulator_3_0633650797d2,press_g3,Forming and drawing
+manufacturing_core,Insulator G3 · Rebuild insulation,order_insulator_3_3cb850efd052,press_g3,Forming and drawing
+manufacturing_core,Insulator G3 · Porcelain bushings,order_insulator_3_e0380857f00f,press_g3,Forming and drawing
+manufacturing_core,Insulator G4 · Fit terminals and mounting hardware,order_insulator_4_ccba2bc38619,press_g4,Forming and drawing
+manufacturing_core,Insulator G4 · Alumina insulation,order_insulator_4_62e6ad69888d,press_g4,Forming and drawing
+manufacturing_core,Vessel G1 · Casting / joining,order_vessel_1_849e4bbfee66,joining_g1,Machining and fabrication
+manufacturing_core,Vessel G2 · Casting / joining,order_vessel_2_4a8e923b9cc8,joining_g2,Machining and fabrication
+manufacturing_core,Vessel G2 · Refit previous grade,order_vessel_2_8cdcd9d833d5,joining_g2,Machining and fabrication
+manufacturing_core,Vessel G3 · Casting / joining,order_vessel_3_2d620acc6469,joining_g3,Machining and fabrication
+manufacturing_core,Vessel G3 · Refit previous grade,order_vessel_3_0e896106ccbd,joining_g3,Machining and fabrication
+manufacturing_core,Vessel G4 · Casting / joining,order_vessel_4_0431d6c2aa13,joining_g4,Machining and fabrication
+manufacturing_core,Vessel G4 · Refit previous grade,order_vessel_4_91f9376bf206,joining_g4,Machining and fabrication
+manufacturing_core,Vessel G5 · Casting / joining,order_vessel_5_dee116b3ffbb,joining_g4,Machining and fabrication
+manufacturing_core,Vessel G5 · Refit previous grade,order_vessel_5_f201947db897,joining_g4,Machining and fabrication
+manufacturing_core,Wire G1 · Draw basic wire,order_wire_1_5c362ec9329f,drawing_extrusion,Forming and drawing
+manufacturing_core,Wire G2 · Draw copper wire,order_wire_2_e47445a95529,drawing_extrusion_g2,Forming and drawing
+manufacturing_core,Wire G3 · Strand and insulate,order_wire_3_bbe6ac1fd09e,drawing_extrusion_g3,Forming and drawing
+manufacturing_core,Wire G4 · Precision cable,order_wire_4_1d1eaf967e1b,drawing_extrusion_g3,Forming and drawing
+manufacturing_core,Wire G4 · Diamond die · fine filament,order_wire_4_9b69ae77574e,drawing_extrusion_g3,Forming and drawing
+manufacturing_core,Tool G2 · Refit previous grade,order_tool_2_ba21e0ed0ebe,machine_tool_g1,Machining and fabrication
+manufacturing_core,Tool G2 · Forge with Iron,order_tool_2_f6240072cf4f,machine_tool_g1,Machining and fabrication
+manufacturing_core,Tool G2 · Forge with Steel,order_tool_2_0c288d0e7686,machine_tool_g1,Machining and fabrication
+manufacturing_core,Tool G3 · Steel powered tool,order_tool_3_d12ca88b1e95,machine_tool_g2,Machining and fabrication
+manufacturing_core,Tool G3 · Refined iron powered tool,order_tool_3_8c26e609d0d5,machine_tool_g2,Machining and fabrication
+manufacturing_core,"Tool G3 · Refit previous grade · Tool G2, Steel G2",order_tool_3_1d51a43de755,machine_tool_g2,Machining and fabrication
+manufacturing_core,"Tool G3 · Refit previous grade · Tool G2, Iron G3",order_tool_3_fbe0785a7861,machine_tool_g2,Machining and fabrication
+manufacturing_core,Tool G4 · Bench tool assembly,order_tool_4_09c2435db9b0,machine_tool_g3,Machining and fabrication
+manufacturing_core,Tool G4 · Refit previous grade,order_tool_4_b5779f7ce03c,machine_tool_g3,Machining and fabrication
+manufacturing_core,Tool G5 · Workshop / machine tool,order_tool_5_b5c17962d2ff,machine_tool_g4,Machining and fabrication
+manufacturing_core,Tool G5 · Refit previous grade,order_tool_5_d591c1caa37b,machine_tool_g4,Machining and fabrication
+manufacturing_core,Tool G6 · Workshop / machine tool,order_tool_6_785de12ad2bd,machine_tool_g4,Machining and fabrication
+manufacturing_core,Tool G6 · Refit previous grade,order_tool_6_30b7cb4da253,machine_tool_g4,Machining and fabrication
+manufacturing_core,Moving Parts G1 · Carve wooden components,order_moving_parts_1_a667cf9006bf,machine_tool_g1,Machining and fabrication
+manufacturing_core,Moving Parts G1 · Fit ceramic components,order_moving_parts_1_91b20375c075,machine_tool_g1,Machining and fabrication
+manufacturing_core,Moving Parts G2 · Machine tool,order_moving_parts_2_0ba34ace76fe,machine_tool_g2,Machining and fabrication
+manufacturing_core,Moving Parts G2 · Refit previous grade,order_moving_parts_2_dabea47ab6dc,machine_tool_g2,Machining and fabrication
+manufacturing_core,Moving Parts G2 · Degrease recovered parts,order_moving_parts_2_01cca660fef0,machine_tool_g2,Machining and fabrication
+manufacturing_core,Moving Parts G3 · Machine tool,order_moving_parts_3_41cdbc4a3e16,machine_tool_g3,Machining and fabrication
+manufacturing_core,Moving Parts G3 · Refit previous grade,order_moving_parts_3_05dde55adbcd,machine_tool_g3,Machining and fabrication
+manufacturing_core,Moving Parts G3 · Ceramic hybrid bearings,order_moving_parts_3_27b14dad4d26,machine_tool_g3,Machining and fabrication
+manufacturing_core,Moving Parts G4 · Machine tool,order_moving_parts_4_6d2269d49974,machine_tool_g4,Machining and fabrication
+manufacturing_core,Moving Parts G4 · Refit previous grade,order_moving_parts_4_0d3ca5518b8d,machine_tool_g4,Machining and fabrication
+manufacturing_core,Compressor G1 · Assembly,order_compressor_1_073f4feb8227,assembly_g1,Mechanical assembly
+manufacturing_core,Compressor G2 · Assembly,order_compressor_2_9c29f73e68ed,assembly_g2,Mechanical assembly
+manufacturing_core,Compressor G2 · Refit previous grade,order_compressor_2_eee45e93ad6a,assembly_g2,Mechanical assembly
+manufacturing_core,Compressor G3 · Assembly,order_compressor_3_ed0280364952,assembly_g3,Mechanical assembly
+manufacturing_core,Compressor G3 · Refit previous grade,order_compressor_3_725ed340badd,assembly_g3,Mechanical assembly
+manufacturing_core,Compressor G4 · Assembly,order_compressor_4_a4d73904f676,assembly_g4,Mechanical assembly
+manufacturing_core,Compressor G4 · Refit previous grade,order_compressor_4_fb5b512437c5,assembly_g4,Mechanical assembly
+manufacturing_core,Motor G2 · Assembly,order_motor_2_77ddbd632552,assembly_g2,Mechanical assembly
+manufacturing_core,Motor G2 · Refit previous grade,order_motor_2_50c7bfdef302,assembly_g2,Mechanical assembly
+manufacturing_core,Motor G3 · Assembly,order_motor_3_ce4cfc8504d2,assembly_g3,Mechanical assembly
+manufacturing_core,Motor G3 · Refit previous grade,order_motor_3_3a80ddc57eff,assembly_g3,Mechanical assembly
+manufacturing_core,Motor G4 · Assembly,order_motor_4_30be8c65879f,assembly_g4,Mechanical assembly
+manufacturing_core,Motor G4 · Refit previous grade,order_motor_4_1323feed12c9,assembly_g4,Mechanical assembly
+manufacturing_core,Motor G5 · Assembly,order_motor_5_038d2d6540f3,assembly_g4,Mechanical assembly
+manufacturing_core,Motor G5 · Refit previous grade,order_motor_5_ff5ec7125852,assembly_g4,Mechanical assembly
+manufacturing_core,Engine G2 · Assembly,order_engine_2_fbb67cdcc640,assembly_g2,Mechanical assembly
+manufacturing_core,Engine G2 · Refit previous grade,order_engine_2_789c1df6539d,assembly_g2,Mechanical assembly
+manufacturing_core,Engine G3 · Assembly,order_engine_3_1da0c35d4261,assembly_g3,Mechanical assembly
+manufacturing_core,Engine G3 · Refit previous grade,order_engine_3_51bc201c7b4a,assembly_g3,Mechanical assembly
+manufacturing_core,Engine G4 · Assembly,order_engine_4_c42e31c0a160,assembly_g4,Mechanical assembly
+manufacturing_core,Engine G4 · Refit previous grade,order_engine_4_af509c1d5045,assembly_g4,Mechanical assembly
+manufacturing_core,Drill G1 · Workshop,order_drill_1_fc29bceea425,machine_tool_g1,Machining and fabrication
+manufacturing_core,Drill G2 · Workshop,order_drill_2_e1c794f9db6e,machine_tool_g2,Machining and fabrication
+manufacturing_core,Drill G2 · Refit previous grade,order_drill_2_bc6e8fa437ae,machine_tool_g2,Machining and fabrication
+manufacturing_core,Drill G3 · Tungsten tooling,order_drill_3_1ef4ea314b65,machine_tool_g3,Machining and fabrication
+manufacturing_core,Drill G3 · Diamond tooling,order_drill_3_b7af47a9a53b,machine_tool_g3,Machining and fabrication
+manufacturing_core,Drill G3 · Refit previous grade · Tungsten G1,order_drill_3_c4120f67f2d0,machine_tool_g3,Machining and fabrication
+manufacturing_core,Drill G3 · Refit previous grade · Diamond G2,order_drill_3_7caea9871011,machine_tool_g3,Machining and fabrication
+manufacturing_core,Drill G4 · Tungsten tooling,order_drill_4_b105ea677ff7,machine_tool_g4,Machining and fabrication
+manufacturing_core,Drill G4 · Diamond tooling,order_drill_4_0f988d90c14a,machine_tool_g4,Machining and fabrication
+manufacturing_core,Drill G4 · Refit previous grade · Tungsten G1,order_drill_4_2de0a9c25cec,machine_tool_g4,Machining and fabrication
+manufacturing_core,Drill G4 · Refit previous grade · Diamond G3,order_drill_4_e8dc44117ad4,machine_tool_g4,Machining and fabrication
+manufacturing_core,Lighting G1 · Assembly,order_lighting_1_fd3b37844666,assembly_g1,Power electrics
+manufacturing_core,Lighting G2 · Assembly,order_lighting_2_7432938e7ffb,assembly_g2,Power electrics
+manufacturing_core,Lighting G2 · Refit previous grade,order_lighting_2_4dc170ef18d8,assembly_g2,Power electrics
+manufacturing_core,Lighting G3 · Assembly,order_lighting_3_5c02ffe207c9,assembly_g3,Power electrics
+manufacturing_core,Lighting G3 · Refit previous grade,order_lighting_3_d748df8ccfb4,assembly_g3,Power electrics
+manufacturing_core,Lighting G4 · Assembly,order_lighting_4_22bb92718902,assembly_g4,Power electrics
+manufacturing_core,Lighting G4 · Refit previous grade,order_lighting_4_fe07201784b7,assembly_g4,Power electrics
+manufacturing_core,Hydraulic Equipment G2 · Assembly,order_hydraulic_equipment_2_6ce81fe54900,assembly_g2,Mechanical assembly
+manufacturing_core,Hydraulic Equipment G2 · Refit previous grade,order_hydraulic_equipment_2_dfb4ea1eadbc,assembly_g2,Mechanical assembly
+manufacturing_core,Hydraulic Equipment G3 · Assembly,order_hydraulic_equipment_3_4c76ba68c545,assembly_g3,Mechanical assembly
+manufacturing_core,Hydraulic Equipment G3 · Refit previous grade,order_hydraulic_equipment_3_1ba6a3f0a8bd,assembly_g3,Mechanical assembly
+manufacturing_core,Hydraulic Equipment G4 · Assembly,order_hydraulic_equipment_4_9e85ae03772e,assembly_g4,Mechanical assembly
+manufacturing_core,Hydraulic Equipment G4 · Refit previous grade,order_hydraulic_equipment_4_0322f33a1873,assembly_g4,Mechanical assembly
+manufacturing_core,Construction Equipment G1 · Assembly,order_construction_equipment_1_f2047ed678d4,assembly_g1,Mechanical assembly
+manufacturing_core,Construction Equipment G2 · Assembly,order_construction_equipment_2_e60da300e330,assembly_g2,Mechanical assembly
+manufacturing_core,Construction Equipment G3 · Assembly,order_construction_equipment_3_6439a1c98031,assembly_g3,Mechanical assembly
+manufacturing_core,Industrial Robots G2 · Assembly,order_industrial_robots_2_ce973cb5529b,assembly_g2,Robotics & Automation
+manufacturing_core,Industrial Robots G3 · Assembly,order_industrial_robots_3_11b922eac758,assembly_g3,Robotics & Automation
+manufacturing_core,Agri-Forestry Robots G2 · Assembly,order_agri_forestry_robots_2_1cb6a5254595,assembly_g2,Robotics & Automation
+manufacturing_core,Agri-Forestry Robots G3 · Assembly,order_agri_forestry_robots_3_89920ad7d280,assembly_g3,Robotics & Automation
+manufacturing_core,Welding Equipment G1 · Workshop,order_welding_equipment_1_93cdabb62673,machine_tool_g1,Machining and fabrication
+manufacturing_core,Welding Equipment G2 · Workshop,order_welding_equipment_2_cabf8ab197d5,machine_tool_g2,Machining and fabrication
+manufacturing_core,Battery · Lead-acid cell,order_battery_1_985f60ce4313,assembly_g1,Power electrics
+manufacturing_core,Battery · High-nickel lithium-ion cell,order_battery_1_5ca34bb02d02,assembly_g1,Power electrics
+manufacturing_core,Electrical Components G2 · Electronics,order_electrical_components_2_a1f10ea7492e,assembly_g2,Power electrics
+manufacturing_core,Electrical Components G2 · Stamp contacts,order_electrical_components_2_e6c78ce462e2,assembly_g2,Power electrics
+manufacturing_core,Electrical Components G3 · Electronics,order_electrical_components_3_8a9ce8b37526,assembly_g3,Power electrics
+manufacturing_core,Electrical Components G4 · Electronics,order_electrical_components_4_dab846e6f992,assembly_g4,Power electrics
+manufacturing_core,Electrical Components G4 · Air-insulated switchgear,order_electrical_components_4_86b9997932e8,assembly_g4,Power electrics
+manufacturing_core,Computers · Servers G2 · Server assembly,order_computers_2_da5daa85a952,assembly_g2,Electronics Assembly
+manufacturing_core,Computers · Servers G3 · Server assembly,order_computers_3_258fce58102d,assembly_g3,Electronics Assembly
+manufacturing_core,Computers · Servers G4 · Server assembly,order_computers_4_84efc55b8c7e,assembly_g4,Electronics Assembly
+manufacturing_core,Transformer G2 · Assembly,order_transformer_2_5ff32b9dd35c,assembly_g2,Power electrics
+manufacturing_core,Transformer G2 · Refit previous grade,order_transformer_2_67038a99c98a,assembly_g2,Power electrics
+manufacturing_core,Transformer G3 · Assembly,order_transformer_3_b76f797e936a,assembly_g3,Power electrics
+manufacturing_core,Transformer G3 · Refit previous grade,order_transformer_3_7695b8f7c7dc,assembly_g3,Power electrics
+manufacturing_core,Transformer G4 · Assembly,order_transformer_4_cab61f594ca8,assembly_g4,Power electrics
+manufacturing_core,Transformer G4 · Refit previous grade,order_transformer_4_7571bdd77ac6,assembly_g4,Power electrics
+manufacturing_core,Personal Electronics · Assembly,order_personal_electronics_1_5aed3c32b407,assembly_g1,Electronics Assembly
+manufacturing_core,Home Appliances · Assembly,order_home_appliances_1_24a2ab90b5ff,assembly_g1,Mechanical assembly
+manufacturing_core,Integrated Electronics G2 · Populate and test,order_integrated_electronics_2_17aec2409ce7,assembly_g2,Electronics Assembly
+manufacturing_core,Integrated Electronics G2 · Populate a tested salvaged board,order_integrated_electronics_2_5dd4de751748,assembly_g2,Electronics Assembly
+manufacturing_core,Integrated Electronics G3 · Populate and test,order_integrated_electronics_3_a9503612e9eb,assembly_g3,Electronics Assembly
+manufacturing_core,Integrated Electronics G4 · Populate and test,order_integrated_electronics_4_8beb925dc42b,assembly_g4,Electronics Assembly
+manufacturing_core,Integrated Electronics G4 · Flexible controller,order_integrated_electronics_4_0a7c0ab8e602,assembly_g4,Electronics Assembly
+manufacturing_core,Medical Imaging Equipment G1 · Medical assembly,order_medical_imaging_equipment_1_2968ff550f30,assembly_g1,Robotics & Automation
+manufacturing_core,Medical Imaging Equipment G2 · Medical assembly,order_medical_imaging_equipment_2_395cb3a837b2,assembly_g2,Robotics & Automation
+manufacturing_core,Medical Imaging Equipment G3 · Medical assembly,order_medical_imaging_equipment_3_8a9a1182dd44,assembly_g3,Robotics & Automation
+manufacturing_core,Medical Imaging Equipment G4 · Medical assembly,order_medical_imaging_equipment_4_51cfae59a521,assembly_g4,Robotics & Automation
+manufacturing_core,Medical Robots G2 · Assembly,order_medical_robots_2_d9b4bfccd309,assembly_g2,Robotics & Automation
+manufacturing_core,Medical Robots G3 · Assembly,order_medical_robots_3_1d2d3d208429,assembly_g3,Robotics & Automation

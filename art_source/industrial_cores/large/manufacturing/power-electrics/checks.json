@@ -1,0 +1,30 @@
+{
+  "bounds": [
+    [
+      -20.0,
+      20.0
+    ],
+    [
+      -30.0,
+      30.0
+    ],
+    [
+      0.0,
+      23.2145
+    ]
+  ],
+  "attachment_triangles": 308908,
+  "checked_frames": 145,
+  "portal_underside_m": 5.94,
+  "received_past_seam_m": 0.11,
+  "remaining_deck_m": 0.11,
+  "lip_error_m": 0.0,
+  "track_width_m": 5.14,
+  "couplings_checked": 4,
+  "skid_width_m": 4.54,
+  "side_support_margin_m": 0.3,
+  "travel_m": 14.68,
+  "bushing_clearance_m": 0.4,
+  "fully_received": true,
+  "unobstructed": true
+}

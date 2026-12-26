@@ -1,0 +1,44 @@
+{
+  "id": "metals_g2",
+  "assemblies": 119,
+  "triangles": 942656,
+  "bounds": [
+    [
+      -20.0,
+      20.0
+    ],
+    [
+      -60.0,
+      60.0
+    ],
+    [
+      0.0,
+      39.7598
+    ]
+  ],
+  "ports": {
+    "west_south": [
+      -20,
+      -30,
+      1.52
+    ],
+    "west_north": [
+      -20,
+      30,
+      1.52
+    ],
+    "east_south": [
+      20,
+      -30,
+      1.52
+    ],
+    "east_north": [
+      20,
+      30,
+      1.52
+    ]
+  },
+  "panes": 333,
+  "tech_level": 5,
+  "molten_out": "east_south"
+}

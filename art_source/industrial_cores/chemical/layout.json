@@ -1,0 +1,70 @@
+[
+  {
+    "host": "gas_reactor_g1",
+    "port": "product_out",
+    "side": "reactor",
+    "origin_m": [
+      -10,
+      9,
+      0
+    ],
+    "yaw": 0,
+    "centre": [
+      -7,
+      9,
+      0.45
+    ],
+    "glb_marker": true
+  },
+  {
+    "host": "mixer_g1",
+    "port": "mix_out",
+    "side": "mixer",
+    "origin_m": [
+      -15,
+      -8,
+      0
+    ],
+    "yaw": 0,
+    "centre": [
+      -7,
+      -7,
+      0.65
+    ],
+    "glb_marker": true
+  },
+  {
+    "host": "contactor_g2",
+    "port": "gas_in",
+    "side": "contactor",
+    "origin_m": [
+      10,
+      9,
+      0
+    ],
+    "yaw": 0,
+    "centre": [
+      7,
+      9,
+      0.45
+    ],
+    "glb_marker": true
+  },
+  {
+    "host": "settling_tank_g1",
+    "port": "feed_in",
+    "side": "settler",
+    "origin_m": [
+      15,
+      -8,
+      0
+    ],
+    "yaw": 0,
+    "centre": [
+      7,
+      -7,
+      0.65
+    ],
+    "glb_marker": true
+  }
+]
