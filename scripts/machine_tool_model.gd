@@ -2,8 +2,8 @@ extends Node3D
 ## The Machine Tools at work. The view calls run(); lengths come from the builders in tools/blender: great_saw, great_lathe, portal_mill,
 ## bridge_grinder and cutting_cell.
 ## Grade 1: a carriage takes a log past a round saw, and one board at a time slides on to the goods line. Grade 2: an engine turns a line shaft that drives
-## a lathe, a shaping machine and a drill. Grade 3: a table carries engine blocks under a portal with three milling heads. Grade 4: a bridge grinds a
-## gear on a turning table. Grade 5: a log is scanned and sawn, and a laser cuts plate.
+## a lathe, a shaping machine and a drill. Grade 3: a table carries engine blocks under a portal with three milling heads. Grade 4: a bridge with a
+## five-axis arm grinds a gear on a turning table. Grade 5: a log is scanned and sawn, and a laser cuts plate.
 const SAW:=12. # Radians a second as shown; faster only flickers.
 const SHAFT:=4.
 ## Wheels on one belt turn at speeds that fit their sizes. Each entry: the axis, then radians a second.
@@ -11,9 +11,11 @@ const SPINS:={
 	"Blade":["z",-SAW],"Engine":["z",-SAW*.42/.34],"Fan1":["z",-SAW*.22/.16],"WheelA":["z",-SAW*.30/.28],"WheelB":["z",-SAW*.30/.28],
 	"Shaft":["x",SHAFT],"Head":["x",SHAFT*.45/.42],"Counter":["x",SHAFT*.32/.42],"Top":["x",SHAFT*.28/.24],"Crank":["x",SHAFT*.50/.62],"Chuck":["x",1.1],"Fan2":["x",SHAFT*.50/.62],"Drill":["y",-7.],
 	"Mill":["y",-6.],"End":["y",-9.],"Side":["z",-6.],"Stone":["z",-SAW],"Turn":["y",.22]}
-const IDS:=["Blade","Engine","Fan","WheelA","WheelB","Carriage","Board","Shaft","Head","Counter","Top","Crank","Chuck","Saddle","Ram","Drill","Rod0","Rod1","Rod2","Rod3","Table","Mill","End","Side","Bridge","Stone","Turn","Log","Scan","Arm","Grip","Gantry","Torch","Spark"]
+const IDS:=["Blade","Engine","Fan","WheelA","WheelB","Carriage","Board","Shaft","Head","Counter","Top","Crank","Chuck","Saddle","Ram","Drill","Rod0","Rod1","Rod2","Rod3","Table","Mill","End","Side","Bridge","Slide","Turret","Wrist","Jack","Plunger","Stone","Turn","Log","Scan","Arm","Grip","Gantry","Torch","Spark"]
 const THROW:=.36  # The crank's arm and its rods, grade 2.
 const ROD:=1.2
+const PULL:=Vector2(-.50,.30)  # Grade 4: the wrist's cylinders, seen from its hinge as (north, up): on the turret and on the wrist's levers.
+const HOLD:=Vector2(-.44,-.42)
 var parts:={}
 var clock:=0.
 var speed:=0.
@@ -41,7 +43,7 @@ func slide(id:String,offset:Vector3) -> void: node(id).position=parts[id][1]+off
 func pose(at:float) -> void:
 	if has("Carriage"): carriage(at)
 	if has("Crank"): engine(at)
-	if has("Bridge"): slide("Bridge",Vector3(.30*sin(at*.35),0,0))
+	if has("Bridge"): arm(at)
 	if has("Scan"): cell(at)
 	elif has("Table"):
 		# The table feeds slowly under the cutters and runs back fast.
@@ -63,6 +65,15 @@ func engine(at:float) -> void:
 		rod.position=Vector3(parts["Rod%d"%i][1].x,node("Crank").position.y,node("Crank").position.z)+pin; rod.rotation.x=-asin(pin.z/ROD)
 	var cut:=fposmod(at,30.); slide("Saddle",Vector3(2.85*(cut/26. if cut<26. else (30.-cut)/4.),0,0))
 	slide("Ram",Vector3(.26*sin(at*1.6),0,0)); slide("Drill",Vector3(0,-.24*smoothstep(0.,1.,.5-.5*cos(at*.5)),0))
+## Grade 4: the arm grinds, rises, turns and tilts to look for its next place, and comes down again; the cylinders follow the wrist.
+func arm(at:float) -> void:
+	slide("Bridge",Vector3(.30*sin(at*.35),0,0))
+	var t:=fposmod(at,26.); var side:=1. if fposmod(at,52.)<26. else -1.
+	slide("Slide",Vector3(0,.36*(smoothstep(12.,14.5,t)-smoothstep(22.5,25.,t)),0))
+	node("Turret").rotation.y=side*.85*(smoothstep(14.,17.,t)-smoothstep(19.5,22.5,t))
+	var tilt:=side*.34*(smoothstep(14.5,17.5,t)-smoothstep(19.5,22.,t)); node("Wrist").rotation.x=tilt
+	var pin:=HOLD.rotated(tilt); var lean:=atan2(pin.x-PULL.x,PULL.y-pin.y)
+	slide("Plunger",Vector3(0,pin.y-HOLD.y,HOLD.x-pin.x)); node("Jack").rotation.x=lean; node("Plunger").rotation.x=lean
 ## Grade 5: the log goes through in a straight line; the torch draws one row of tiles after another; the arm swings from the line to the stack.
 func cell(at:float) -> void:
 	var t:=fposmod(at,12.); slide("Log",Vector3(11.4*smoothstep(.4,11.,t),0,0)); node("Log").visible=t<11.05

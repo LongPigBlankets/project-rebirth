@@ -11,10 +11,10 @@ Owner, 26 December: "Sawn lumber should be made in a cutter module rather than a
 | Was | Cutter G1 | Machine Tool G1 | Machine Tool G2 and Cutter G2 | Machine Tool G3 and Cutter G3 | Machine Tool G4 and Cutter G4 |
 | Tech Level | 1 | 2 | 3 | 4 | 5 |
 | Sawn Lumber an hour | 12 | 24 | 48 | 96 | 192 |
-| Main machine | A round saw 2.8 m across, past which a carriage takes the log | A lathe that turns rolls 4 m long | A portal over a table that carries steel blocks | A bridge on two walls that grinds a gear on a turning table | A glazed cell with a scanner, saws and lasers |
+| Main machine | A round saw 2.8 m across, past which a carriage takes the log | A lathe that turns rolls 4 m long | A portal over a table that carries steel blocks | A five-axis arm, hung from a bridge on two walls, that grinds a gear on a turning table | A glazed cell with a scanner, saws and lasers |
 | Also | A band saw that trims boards | A shaping machine and a drill | Three heads that cut at once, and a rack of cutters | A flat bed, and a rack of saw, mill, grinding and drill heads | A machining centre, and a laser for plate |
 | Driven by | A tractor, by belt | An open four-cylinder engine, by one line shaft | One enclosed motor, 2 m across, with a gearbox | Motors in the heads | Motors in the heads |
-| Highest point | 5.2 m | 5.3 m | 7.6 m | 7.3 m | 5.6 m |
+| Highest point | 5.2 m | 5.3 m | 7.6 m | 7.0 m | 5.6 m |
 
 - Each grade does all that the one before it does. Grade 1 takes wood and nothing else, and is not lent any grade 2 goods: metal starts at grade 2.
 - One machine runs one recipe at a time, so it makes lumber or metal parts, not both at once.
@@ -38,7 +38,11 @@ Owner, 26 December: "Any machines that process objects that are not next to the 
 
 - G1 and G2 are salvage: a tractor, rusted steel, old machine paint, bare timber. G3 is blue and grey painted steel. G4 and G5 are pale composite over dark steel, with orange on moving and gripping parts. No brick from grade 3 up.
 - Drives join up. Wheels on one belt turn at speeds that fit their sizes, and in G2 the rods follow the crank.
+- **G3**: beam and pillars are one section, joined by bolted flanges with braces in the corners. On the back of the beam one box, 20 cm proud, takes the place of two covers (owner).
+- **G4** (owner, 26 December: "a more irregular shape for the bar above the machine ... protrusions for electronics ... a more detailed arm ... with hydraulics and hose on show and one more hinge or joint for 5 axes"): the beam is eight-sided, rises to a hump over the arm and slopes away at both ends. Control cabinets, a cooler with two fans, lamps and a sensor stand out of it. The five movements are: along the walls with the bridge, across on the carriage, up and down with the ram, round on a turret, and tilting at the wrist. Two cylinders bear the ram and two tilt the wrist; they lengthen and shorten with it. In the game all but the carriage move.
+- The control room on G4 has clear panes with a seat, a desk and three screens behind them.
+- Paint and bright steel on all five are two finishes of their own, `advanced_enamel` and `advanced_turned`. The coat that other modules from Tech Level 3 up share is mottled like bark at this distance and has no depth, which made the large machines look flat.
 - Dust and shavings: G1 has a fan and a cyclone, G2 a channel with a scraper, G3 a belt under the table and a filter, G4 and G5 a filter. All end at the waste outlet.
-- Moving parts were checked against fixed ones at 12 moments and against each other at 16. They touch only where they should: bearings, slides, rollers, rails, and a cutter on its work.
+- Moving parts were checked against fixed ones at 12 moments and against each other at 16; for G4 these cover the arm's whole cycle of 52 seconds. They touch only where they should: bearings, slides, rollers, rails, and a cutter on its work.
 
 Code: `tools/blender/machine_tool_kit.py` (shared parts), `great_saw_builder.py`, `great_lathe_builder.py`, `portal_mill_builder.py`, `bridge_grinder_builder.py` and `cutting_cell_builder.py` in the same folder (G1 to G5), `scripts/machine_tool_model.gd` (motion), `scripts/process_lines.gd` (pace). Test: `tests/machine_tool_test.gd`.

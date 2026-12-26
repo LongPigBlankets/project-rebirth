@@ -9,7 +9,12 @@ import math, random, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from advanced_kit import *
-from mixer_builder import motor, funnel, conveyor, PEARL, SEA
+import mixer_builder as mixer
+from mixer_builder import funnel, PEARL, SEA
+import advanced_kit
+
+COAT, ALLOY = 'Advanced_Enamel', 'Advanced_Turned'
+PANE = 'Machine_Pane'                    # glass one can see through     # a smooth coat and turned steel of their own; the older ones look like bark at this size
 
 T = .15; HALF = (8., 5.); PLOT_AT = Matrix.Translation(V((-8., -5., 0)))
 LINE, OUT, TOP_Z = 9., 5., .8          # the goods line, the waste trough, and the height of both
@@ -20,7 +25,74 @@ BARK, SAPWOOD, BRIGHT, STEEL_, SWARF = '6b4a33', 'c99a62', 'b3b9bc', '868e92', '
 def at(x, y, z=0.): return Matrix.Translation(V((x-HALF[0], y-HALF[1], z)))
 def here(x, y, z=0., turn=0.): return placed(Matrix.Translation(V((x, y, z))) @ Matrix.Rotation(turn, 4, 'Z'))
 def lying(p, axis='Y'): return placed(Matrix.Translation(V(p)) @ AXIS[axis])
-def block(x0, x1, y0, y1, z0, z1, m=CON): box(m, ((x0+x1)/2, (y0+y1)/2, (z0+z1)/2), (x1-x0, y1-y0, z1-z0))
+def block(x0, x1, y0, y1, z0, z1, m=CON):
+    if m == COAT and min(x1-x0, y1-y0, z1-z0) > .16: return plated([(x, y, z) for z in (z0, z1) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))])
+    box(m, ((x0+x1)/2, (y0+y1)/2, (z0+z1)/2), (x1-x0, y1-y0, z1-z0))
+def machine_materials():
+    """The advanced ones, and the two that belong to the Machine Tools."""
+    advanced_materials(); folder = g.ROOT/'assets/materials/advanced'
+    for name, stem, metal in ((COAT, 'enamel', .04), (ALLOY, 'turned', .60)):
+        m = bpy.data.materials['Furnace_Iron'].copy(); m.name = name; m.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = metal
+        for n in m.node_tree.nodes:
+            if n.type != 'TEX_IMAGE': continue
+            kind = next(k for k in ('color', 'normal', 'roughness') if k in n.image.name); space = n.image.colorspace_settings.name
+            n.image = bpy.data.images.load(str(folder/f'advanced_{stem}_{kind}.png'), check_existing=True); n.image.name = f'advanced_{stem}_{kind}'; n.image.colorspace_settings.name = space
+    m = drum.material(PANE, (.09, .17, .19)); b = m.node_tree.nodes['Principled BSDF']; b.inputs['Alpha'].default_value = .26; b.inputs['Roughness'].default_value = .10; m.surface_render_method = 'BLENDED'
+def plated(p, c=.03, m=None, low=.80, high=.93):
+    """A welded body from eight corners, the lower four first and each four in order round. Its edges are rounded and catch the light,
+    its sides darken toward the foot and its top is the lightest, so that large plain faces do not look like cut card."""
+    m = m or COAT; p = [V(q) for q in p]; mid = sum(p, V((0, 0, 0)))/8; hue = TINT[:]; z0, z1 = min(q.z for q in p), max(q.z for q in p); tone = lambda z: low+(high-low)*(z-z0)/max(.01, z1-z0)
+    sides = [(3, 2, 1, 0), (4, 5, 6, 7)]+[(i, (i+1) % 4, (i+1) % 4+4, i+4) for i in range(4)]; c = min(c, .22*min((p[a]-p[b]).length for a, b in ((0, 1), (1, 2), (0, 4)))); inner = {}
+    def put(q, shade):
+        a, b, d = q[0], q[1], q[2]
+        if (b-a).cross(d-a).dot(sum(q, V((0, 0, 0)))/len(q)-mid) < 0: q, shade = q[::-1], shade[::-1]
+        faces(m, q, [tuple(range(len(q)))], False, [[min(1., x*k) for x in hue] for k in shade])
+    for i, f in enumerate(sides):
+        q = []
+        for j, v in enumerate(f):
+            a, b = p[f[j-1]]-p[v], p[f[(j+1) % 4]]-p[v]; u = p[v] if not near() else p[v]+a.normalized()*c+b.normalized()*c; inner[i, v] = u; q.append(u)
+        put(q, [high*1.06]*4 if i == 1 else [low*.8]*4 if i == 0 else [tone(u.z) for u in q])
+    if not near(): return
+    for i in range(6):
+        for k in range(i+1, 6):
+            e = [v for v in sides[i] if v in sides[k]]
+            if len(e) == 2: put([inner[i, e[0]], inner[i, e[1]], inner[k, e[1]], inner[k, e[0]]], [min(1.12, tone(inner[i, v].z)*1.22) for v in (e[0], e[1], e[1], e[0])])
+    for v in range(8): put([inner[i, v] for i in range(6) if (i, v) in inner], [min(1.12, tone(p[v].z)*1.22)]*3)
+def turned_out(q, mid, v, hue, m=None):
+    """One flat plate that faces away from `mid`, whichever way round its corners were given."""
+    q = [V(p) for p in q]
+    if (q[1]-q[0]).cross(q[2]-q[0]).dot(sum(q, V((0, 0, 0)))/len(q)-V(mid)) < 0: q = q[::-1]
+    tint(v, hue); faces(m or COAT, q, [tuple(range(len(q)))])
+def cover(face, at_, u0, u1, z0, z1, hue, v=.9, m=None, screws=True, out=.022):
+    """A bolted cover plate with a dark joint round it. `face` is 'x', '-x', 'y', '-y' or 'z': the way it looks; `at_` is where the wall behind it lies.
+    u runs along the wall; on top ('z') u is x and the other pair is y."""
+    s = -1 if face[0] == '-' else 1; a = face[-1]
+    def lay(d0, d1, in_, m):
+        lo, hi = sorted((at_+s*d0, at_+s*d1)); q = (u0+in_, u1-in_, z0+in_, z1-in_)
+        box_ = (lo, hi)+q if a == 'x' else q[:2]+(lo, hi)+q[2:] if a == 'y' else q+(lo, hi); box(m, tuple((box_[2*i]+box_[2*i+1])/2 for i in range(3)), tuple(box_[2*i+1]-box_[2*i] for i in range(3)))
+    if far(): return
+    tint(.30); lay(-.01, .004, 0., BLACK); tint(v, hue); lay(0., out, .018, m or COAT)
+    if near() and screws:
+        tint(.40, '8a9096'); w, h = u1-u0, z1-z0
+        for u in (u0+.07, u1-.07) if w < 1.3 else (u0+.07, (u0+u1)/2, u1-.07):
+            for z in (z0+.07, z1-.07) if h < 1.3 else (z0+.07, (z0+z1)/2, z1-.07): d = at_+s*(out+.006); box(ALLOY, (d, u, z) if a == 'x' else (u, d, z) if a == 'y' else (u, z, d), (.035, .035, .035))
+def louvres(face, at_, u0, u1, z0, z1, hue, v=.5):
+    """Slits that let a cabinet breathe."""
+    s = -1 if face[0] == '-' else 1; k = max(2, round((z1-z0)/.09))
+    if far(): return
+    tint(.28); q = lambda z, h, d, m: block(*sorted((at_-s*.01, at_+s*d)), u0, u1, z, z+h, m) if face[-1] == 'x' else block(u0, u1, *sorted((at_-s*.01, at_+s*d)), z, z+h, m); q(z0, z1-z0, .005, BLACK); tint(v+.35, hue); near() and [q(z0+(z1-z0)*i/k+.02, (z1-z0)/k*.5, .03, COAT) for i in range(k)]
+def joint(x0, x1, y0, y1, z, hue, v=.86, out=.07, h=.09, turn=False):
+    """Two flanges bolted together all round, where one welded body stands on another; the joint lies at z."""
+    if far(): return
+    tint(.25); block(x0-out+.02, x1+out-.02, y0-out+.02, y1+out-.02, z-.012, z+.012, BLACK); tint(v, hue); [block(x0-out, x1+out, y0-out, y1+out, a, b, COAT) if h > .16 else box(COAT, ((x0+x1)/2, (y0+y1)/2, (a+b)/2), (x1-x0+2*out, y1-y0+2*out, b-a)) for a, b in ((z-h, z-.012), (z+.012, z+h))]
+    if near():
+        tint(.40, '8a9096'); d = out*.55; nx, ny = max(2, round((x1-x0)/.32)), max(2, round((y1-y0)/.32)); spots = [(x0+(x1-x0)*i/nx, y) for i in range(nx+1) for y in (y0-d, y1+d)]+[(x, y0+(y1-y0)*i/ny) for i in range(1, ny) for x in (x0-d, x1+d)]
+        [box(ALLOY, (x, y, z+s*(h+.015)), (.055, .055, .035)) for x, y in spots for s in (-1, 1)]
+def motor(r, L, hue=SEA):
+    """The shared electric motor, with a grille over its fan."""
+    mixer.motor(r, L, hue, COAT); tint(.42, '6a7075'); far() or [rev(ALLOY, [(L-.045, a), (L-.025, a), (L-.025, a+r*.09), (L-.045, a+r*.09)], 24) for a in (0, r*.28, r*.55)]
+def duct(pts, r, bend=None, m=None, hue=STEEL, v=1., seams=1.6, n=None): advanced_kit.duct(pts, r, bend, m or ALLOY, hue, v, seams, n)
+def conveyor(a, b, y, w=.62, hue=DARK, feet=(), m=None, load=None): mixer.conveyor(a, b, y, w, hue, feet, m or COAT, load)
 def drumlike(p, axis, r, a, b, m, n=24):
     """A closed cylinder from a to b along an axis through p."""
     with lying(p, axis): rev(m, [(a, 0), (a, r), (b, r), (b, 0)], n)
@@ -83,7 +155,10 @@ def shavings(x0, x1, y0, y1, z, k, seed=5, r=.05):
 def pulley(z, r, w=.20, hue=RED, spokes=True):
     """Round the local Z axis, its middle at z."""
     tint(.72, hue); rev(PAINT, [(z-w/2, .05), (z-w/2, r-.03), (z-w/2+.01, r), (z+w/2-.01, r), (z+w/2, r-.03), (z+w/2, .05)], 30); tint(.30)
-    for i in range(4 if spokes and near() and r > .2 else 0): a = math.tau*i/4+.4; [box(BLACK, (r*.56*math.cos(a), r*.56*math.sin(a), z+s*(w/2+.002)), (r*.32, r*.32, .008), a) for s in (-1, 1)]
+    for i in range(5 if spokes and not far() and r > .2 else 0): # round holes, dark inside, with a lighter rim
+        a = math.tau*i/5+.4; q, c = r*.56, r*.165
+        for s in (-1, 1):
+            face = z+s*(w/2+.003); ring_ = [(q*math.cos(a)+c*math.cos(math.tau*j/12), q*math.sin(a)+c*math.sin(math.tau*j/12), face) for j in range(12)]; faces(BLACK, ring_, [tuple(range(12)) if s > 0 else tuple(reversed(range(12)))])
 def belt(a, ra, b, rb, axis='Y', w=.15, hue=None):
     """A flat belt round two pulleys whose shafts lie along `axis`; a and b are their middles."""
     a, b = V(a), V(b); s = V((0, 1, 0)) if axis == 'Y' else V((1, 0, 0)); L = (b-a).length; d = (b-a)/L; n = d.cross(s).normalized(); k = 10 if near() else 5; t = .014; ra += t/2+.004; rb += t/2+.004; tint(.30)
@@ -110,10 +185,18 @@ def slats(x0, x1, y0, y1, hue=GREEN, m=PAINT, z=TOP_Z):
     for x in (x0-.05, x1+.05): tint(.72, hue); block(x-.04, x+.04, y0, y1, z-.20, z+.05, m); [bar(m, (x, y, T), (x, y, z-.20), .09) for y in (y0+.25, (y0+y1)/2, y1-.25)]
     tint(.62, hue); [bar(m, (x0, y, .35), (x1, y, .35), .06) for y in (y0+.25, y1-.25)]
     tint(.6); rod((0, y0+.10, z-.12), 'X', .09, x0-.02, x1+.02, IRON, 14)
+def passes(a, b, r, e, top=1.02):
+    """The marks of each pass of the tool along a turned surface: (place, radius, shade), bright bands with a fine groove between them."""
+    out = []; k = 0 if far() else max(3, round((b-a)/.24))
+    for i in range(k): u, w, v = a+(b-a)*i/k, a+(b-a)*(i+1)/k, e.uniform(top*.82, top); out += [(u+.006, r, v), (w-.014, r, v*.96), (w-.010, r-.007, .60), (w, r-.007, .60)]
+    return out
 def roll_(x0, x1, y, z, r, m=ALLOY, neck=.45):
     """A turned roll along X with its necks."""
     n = min(.5, (x1-x0)*.13)
-    with lying((0, y, z), 'X'): tint(.92, BRIGHT); rev(m, [(x0, 0), (x0, r*neck), (x0+n, r*neck), (x0+n, r*.7), (x0+n+.10, r*.72), (x0+n+.16, r), (x1-n-.16, r), (x1-n-.10, r*.72), (x1-n, r*.7), (x1-n, r*neck), (x1, r*neck), (x1, 0)], 36)
+    e = random.Random(4); a, b = x0+n+.16, x1-n-.16; shade = lambda v: lin(BRIGHT, v)
+    ends = lambda s, x: [(x, 0, .70), (x, r*neck, .80), (x+s*n, r*neck, .92), (x+s*n, r*.7, .62), (x+s*(n+.10), r*.72, .82), (x+s*(n+.16), r, .90)]
+    path = ends(1, x0)+passes(a, b, r, e)+ends(-1, x1)[::-1]
+    with lying((0, y, z), 'X'): rev(m, [(q[0], q[1]) for q in path], 36, [shade(q[2]) for q in path])
 
 
 # ------------------------------------------------------------------ grades 3 and 4
@@ -124,8 +207,10 @@ def filter_house(x0, x1, y0, y1, low, high, body, leg, spout=.95, w=.22):
         for y in (y0+.09, y1-.09): tint(.85, leg); bar(COAT, (x, y, T), (x, y, low+.05), .14); tint(.6); box(CON, (x, y, T+.03), (.28, .28, .07))
     far() or [(tint(.8, leg), bar(COAT, (x0+.09, y, .35), (x1-.09, y, low-.10), .06), bar(COAT, (x1-.09, y, .35), (x0+.09, y, low-.10), .06)) for y in (y0+.09, y1-.09)]
     funnel(COAT, body, (cx-w, cx+w, cy-w, cy+w), spout, (x0+.02, x1-.02, y0+.02, y1-.02), low, .85); tint(.94, body); block(x0, x1, y0, y1, low, high, COAT); tint(.78, body); block(x0-.05, x1+.05, y0-.05, y1+.05, high, high+.10, COAT); tint(.74, leg); block(x0-.03, x1+.03, y0-.03, y1+.03, low-.05, low+.07, COAT)
-    if not far(): # ribs, and a door with its hinges
-        tint(.80, body); [bar(COAT, (x, y, low+.1), (x, y, high), .05, .05) for x in (x0+(x1-x0)*i/3 for i in (0, 1, 2, 3)) for y in (y0-.012, y1+.012)]; [bar(COAT, (x, y, low+.1), (x, y, high), .05, .05) for x in (x0-.012, x1+.012) for y in (y0+(y1-y0)*i/2 for i in (0, 1, 2))]; tint(.5); near() and [box(COAT, (x0+(x1-x0)*(i+.5)/9, y0-.02, high-.35-.05*j), (.12, .012, .018)) for i in range(9) for j in range(4)]
+    w = (x1-x0-.12)/2                      # two doors to change the bags on each long side, vents at the ends, a hatch on top
+    for f, q in (('-y', y0), ('y', y1)): [cover(f, q, x0+.06+w*i+.03, x0+.06+w*(i+1)-.03, low+.18, high-.40, body, .97) for i in (0, 1)]; louvres(f, q, x0+.16, x1-.16, high-.32, high-.08, body)
+    for f, q in (('-x', x0), ('x', x1)): cover(f, q, y0+.12, y1-.12, low+.18, high-.95, body, .97); louvres(f, q, y0+.22, y1-.22, high-.82, high-.20, body)
+    cover('z', high+.10, x0+.25, x1-.25, y0+.22, y1-.22, body, .88)
 def mill(r, h, k=10, hue=BRIGHT, tip='c08a35', deep=None):
     """A face mill round the local Z axis, its teeth down at z = 0."""
     tint(.85, hue); rev(ALLOY, [(.05, 0), (.05, r*.62), (.10, r*.93), (h, r*.93), (h+.04, r*.70), (h+.12, r*.45), (h+.12, 0)], 40)

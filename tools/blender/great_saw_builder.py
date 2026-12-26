@@ -192,4 +192,4 @@ PARTS = [('Steel', None, Matrix.Identity(4), fixed), ('CutBlade', None, at(SX, F
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('--output', required=True); q = p.parse_args(sys.argv[sys.argv.index('--')+1:]); 
-    advanced_materials(); export(PARTS, MARKS, (Path(q.output)/'machine_tool_g1.glb').resolve(), Pictures(), HALF, 5.3)
+    machine_materials(); export(PARTS, MARKS, (Path(q.output)/'machine_tool_g1.glb').resolve(), Pictures(), HALF, 5.3)

@@ -42,7 +42,8 @@ def chuck():
         tint(.62); rev(IRON, [(3.0, 0), (3.0, .42), (3.2, .42), (3.2, 0)], 28); tint(.60, STEEL_); rev(ALLOY, [(3.2, 0), (3.2, 1.55), (3.24, 1.60), (3.44, 1.60), (3.50, 1.55), (3.50, 1.30), (3.48, 1.28), (3.48, .95), (3.50, .93), (3.50, 0)], 64)
         tint(.35); near() and [box(BLACK, (r*math.cos(t), r*math.sin(t), 3.503), (.16, .05, .01), t) for r in (.72, 1.12) for t in (math.tau*i/8+.39 for i in range(8))]
         for i in range(4): t = math.tau*i/4; tint(.55); box(IRON, (.80*math.cos(t), .80*math.sin(t), 3.59), (.86, .26, .18), t); tint(.65, RED); box(PAINT, (.62*math.cos(t), .62*math.sin(t), 3.80), (.30, .24, .26), t)
-        tint(.90, BRIGHT); rev(ALLOY, [(3.5, .47), (4.42, .47), (4.42, .40), (4.62, .40), (4.74, .62), (8.60, .62), (8.72, .42), (9.00, .42), (9.00, .24), (10.02, .24), (10.02, 0)], 48)
+        path = [(3.5, .47, .85), (4.42, .47, .85), (4.42, .40, .6), (4.62, .40, .8), (4.74, .62, .9)]+passes(4.76, 8.24, .62, random.Random(6))+[(8.25, .634, .40), (8.60, .634, .40), (8.72, .42, .42), (9.00, .42, .42), (9.00, .24, .7), (10.02, .24, .9), (10.02, 0, .8)]   # what the tool has not reached yet is still dark from the forge
+        rev(ALLOY, [(q[0], q[1]) for q in path], 48, [lin(BRIGHT, q[2]) for q in path])
 def saddle():
     """The tool carriage, drawn from the middle of its width; y and z as in the plot."""
     tint(.74, GREEN); block(-.62, .62, LY-1.12, LY+.85, 1.11, 1.25, PAINT); tint(.70, GREEN); block(-.60, .60, LY-1.16, LY-.94, .52, 1.20, PAINT); block(-.34, .34, LY-1.10, LY-.60, 1.25, 1.52, PAINT); tint(.6); block(-.24, .24, LY-1.02, LY-.66, 1.52, 1.72, IRON); tint(.85, BRIGHT); block(-.045, .045, LY-.92, LY-.625, 1.72, 1.80, ALLOY); block(-.09, .09, LY-1.0, LY-.74, 1.80, 1.90, ALLOY)
@@ -188,4 +189,4 @@ PARTS = [('Steel', None, Matrix.Identity(4), fixed), ('CutShaft', None, at(0., S
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('--output', required=True); q = p.parse_args(sys.argv[sys.argv.index('--')+1:])
-    advanced_materials(); export(PARTS, MARKS, (Path(q.output)/'machine_tool_g2.glb').resolve(), Pictures(), HALF, 5.4)
+    machine_materials(); export(PARTS, MARKS, (Path(q.output)/'machine_tool_g2.glb').resolve(), Pictures(), HALF, 5.4)

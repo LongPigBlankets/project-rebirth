@@ -4,7 +4,8 @@ blender -b art_source/furnace/furnace_g2.blend --python-exit-code 1 --python too
 
 How it works. Goods run on rollers along the back edge. Two closed tunnels pass through the back wall, below the bridge's rails: rough blocks go in through
 the west one to the flat bed, finished parts come out through the east one. Pieces too large for a tunnel are lifted by the gripper that hangs from the
-bridge's overhang, straight above the goods line. The bridge carries a ram with a grinding wheel over the round table; other heads wait on a rack at the
+bridge's overhang, straight above the goods line. The bridge carries an arm over the round table that moves five ways: along with the bridge, across
+on its carriage, up and down with the ram, round on a turret, and tilting at the wrist. Hydraulic cylinders bear the ram's weight and tilt the wrist; other heads wait on a rack at the
 east end. Coolant is kept, cooled and pumped along the front. The mist goes to a filter; its sludge and the chips leave by the trough in the middle of
 the east edge.
 """
@@ -16,7 +17,10 @@ from machine_tool_kit import *
 C, BX = 4.7, 9.4                       # the beds' middle line; where the bridge stands at rest
 NORTH, SOUTH, RAIL_Z = 7.95, 1.35, 1.45
 RX, RY = BX-1.45, 4.7-1.30             # the ram: over the rim of the gear on the round table
-WHEEL, WZ = 1.02, 2.32
+WHEEL, WZ = .80, 2.10
+TURN_Z, HINGE = 3.72, 3.42                 # where the turret turns, and the hinge below it
+PULL, HOLD = (-.50, .30), (-.44, -.42)   # the wrist's cylinders: (y, z) from the hinge, on the turret and on the wrist's levers
+REST = math.hypot(PULL[0]-HOLD[0], PULL[1]-HOLD[1])
 FLOOR = .62; IN_X, OUT_X = 3.30, 11.55 # the machine's bed, and the two tunnels
 SHELL, SOLID, GRIT = 'd9d6cd', '3b4146', 'cfc8b4'
 
@@ -24,28 +28,130 @@ SHELL, SOLID, GRIT = 'd9d6cd', '3b4146', 'cfc8b4'
 # ------------------------------------------------------------------ what moves
 def bridge():
     """Drawn from its own middle; y and z as in the plot."""
+    W, LEG, JOIN = 1.02, .40, 4.86; y0, y1 = SOUTH-LEG, 9.55     # half the width of beam and legs, half a leg's depth, and the joint between them
     for y, s in ((SOUTH, -1), (NORTH, 1)):
-        tint(.92, SOLID); g.hexa(COAT, [(x, y+v*.40, z) for z, a in ((RAIL_Z+.02, 1.45), (1.95, 1.45), ) for x, v in ((-a, -1), (a, -1), (a, 1), (-a, 1))]); g.hexa(COAT, [(x, y+v*.38, z) for z, a in ((1.95, 1.40), (2.25, .92)) for x, v in ((-a, -1), (a, -1), (a, 1), (-a, 1))]); tint(.96, SHELL); g.hexa(COAT, [(x, y+v*.34, z) for z, a in ((2.25, .84), (4.95, .92)) for x, v in ((-a, -1), (a, -1), (a, 1), (-a, 1))])
-        if not far(): tint(.78, SHELL); [bar(COAT, (-.90, y+q*.345, z), (.90, y+q*.345, z), .02, .04) for z in (3.1, 4.0) for q in (-1, 1)]; tint(1., SAFETY); [block(a-.10, a+.10, y-.412, y+.412, 1.60, 1.72, COAT) for a in (-1.25, 1.25)]
-    y0, y1 = .85, 9.55; tint(.97, SHELL); block(-1.02, 1.02, y0, y1, 4.92, 6.22, COAT); tint(.86, SHELL); [block(-1.06, 1.06, y-.03, y+.03, 4.88, 6.26, COAT) for y in (y0+.03, (y0+y1)/2+1.6, y1-.03)]; tint(.90, SOLID); block(-1.04, 1.04, y0+.1, y1-.1, 4.86, 5.0, COAT)
-    tint(.85, BRIGHT); [block(-1.10, -1.02, y0+.15, y1-.12, z, z+.14, ALLOY) for z in (5.12, 5.92)]; tint(.35); far() or block(-1.045, -1.02, y0+.15, y1-.12, 5.40, 5.72, BLACK)
-    # Cables in jointed carriers lie in a tray along the top.
-    tint(.85, SOLID); block(-.62, .62, y0+.35, y1-.35, 6.22, 6.27, COAT); [cable_chain([(x, y0+.5, 6.32), (x, y1-.6, 6.32)], .30, .11) for x in (-.32, .32)]; cable_chain([(-.32, RY, 6.40), (-.70, RY, 6.68), (-1.15, RY, 6.82), (-1.45, RY, 6.80)], .18, .08)
-    # The ram.
-    x = RX-BX; tint(.90, SOLID); block(x-.42, -1.08, RY-.72, RY+.72, 4.55, 6.52, COAT); tint(.97, SHELL); block(x-.35, x+.30, RY-.40, RY+.40, 2.70, 7.25, COAT); tint(.80, SHELL); far() or [bar(COAT, (x-.36, RY+q, 2.75), (x-.36, RY+q, 7.2), .03, .03) for q in (-.36, .36)]; tint(.6, SHELL); far() or block(x-.22, x+.18, RY-.26, RY+.26, 7.25, 7.29, COAT)
-    # The wheel hangs between two arms under an orange guard that is open below.
-    tint(.90, SOLID); [block(x-.20, x+.20, RY+q*.37-.05, RY+q*.37+.05, WZ-.22, 2.75, COAT) for q in (-1, 1)]; k = 14 if near() else 8 if not far() else 5; a0, a1 = 8, 172; r = WHEEL+.10; tint(.97, ORANGE); p = [(x+r*math.cos(t), WZ+r*math.sin(t)) for t in (math.radians(a0+(a1-a0)*i/k) for i in range(k+1))]
-    for q0, q1 in ((-.31, .31),): faces(COAT, [(a, RY+q, z) for q in (q0, q1) for a, z in p], [(i, i+1, k+2+i, k+1+i) for i in range(k)], True); faces(COAT, [(a, RY+q, z) for q in (q0, q1) for a, z in p], [(k+1+i, k+2+i, i+1, i) for i in range(k)], True)
-    inner = [(x+(r-.42)*math.cos(t), WZ+(r-.42)*math.sin(t)) for t in (math.radians(a0+(a1-a0)*i/k) for i in range(k+1))]
-    for q in (-.31, .31): pts = [(a, RY+q, z) for a, z in p]+[(a, RY+q, z) for a, z in inner]; f = [(i, i+1, k+2+i, k+1+i) for i in range(k)]; faces(COAT, pts, f); faces(COAT, pts, [tuple(reversed(w)) for w in f])
-    tint(.75, ORANGE); far() or [bar(COAT, (x+(r+.01)*math.cos(t), RY-.31, WZ+(r+.01)*math.sin(t)), (x+(r+.01)*math.cos(t), RY+.31, WZ+(r+.01)*math.sin(t)), .04, .03) for t in (math.radians(a) for a in (10, 50, 90, 130, 170))]
-    tint(.7, STEEL); [tube(ALLOY, [(x+.36, RY+q, 4.5), (x+.62, RY+q, 3.4), (x+.98, RY+q, 1.95)], .035, 8, .1) for q in (-.16, .16)]
+        tint(1., SOLID); plated([(x, y+v*.42, z) for z, a in ((RAIL_Z+.02, 1.50), (2.20, 1.50)) for x, v in ((-a, -1), (a, -1), (a, 1), (-a, 1))]); plated([(x, y+v*.41, z) for z, a in ((2.18, 1.49), (2.42, 1.36)) for x, v in ((-a, -1), (a, -1), (a, 1), (-a, 1))])
+        # The leg narrows from the carriage to the width of the beam.
+        half = lambda z: 1.30+(W-1.30)*(z-2.40)/(JOIN-2.40); tint(.97, SHELL); plated([(x, y+v*LEG, z) for z in (2.40, JOIN) for x, v in ((-half(z), -1), (half(z), -1), (half(z), 1), (-half(z), 1))], .05); joint(-W, W, y-LEG, y+LEG, JOIN, SOLID, 1., .055, .06)
+        if not far(): tint(1., SAFETY); [box(COAT, (a, y+q*.424, 1.66), (.22, .012, .12)) for a in (-1.25, 1.25) for q in (-1, 1)]
+        for q in (-1, 1):   # woven panels in the leg's sides, following its slope
+            if far() or q*s > 0 and s < 0: continue
+            for z0, z1 in ((2.62, 3.58), (3.72, 4.62)):
+                for d, i, m, hue, v in ((.006, 0., BLACK, None, .3), (.022, .02, CARBON, SLATE, .8)): tint(v, hue) if hue else tint(v); g.hexa(m, [(x, y+q*(LEG+e), z) for z, k in ((z0+i, -1), (z1-i, 1)) for x, e in ((-(half(z)-.22-i), -.01*q), (half(z)-.22-i, -.01*q), (half(z)-.22-i, d), (-(half(z)-.22-i), d))][:8] if q > 0 else [(x, y-LEG-e, z) for z in (z0+i, z1-i) for x, e in ((-(half(z)-.22-i), d), (half(z)-.22-i, d), (half(z)-.22-i, -.01), (-(half(z)-.22-i), -.01))])
+        for t, long in ((-s, .50),)+(((s, .62),) if s > 0 else ()):   # braces under the beam: inside both legs, and under the overhang
+            i = y+t*LEG; tint(.92, SHELL); plated([(x, q, z) for z, d in ((JOIN-.20, .10), (JOIN+.20, long)) for x, q in ((-.62, i-t*.04), (.62, i-t*.04), (.62, i+t*d), (-.62, i+t*d))])
+    beam(W); electronics()
+    # The carriage, with sloped cheeks, runs on the beam's rails; two cylinders on it bear the weight of the ram.
+    x = RX-BX; tint(1., SOLID); plated([(q, RY+v, z) for z, d in ((4.52, .60), (5.0, .86)) for q, v in ((x-.40, -d), (-1.12, -d), (-1.12, d), (x-.40, d))], .04); plated([(q, RY+v, z) for z, d in ((4.98, .86), (5.95, .86)) for q, v in ((x-.40, -d), (-1.12, -d), (-1.12, d), (x-.40, d))], .04); plated([(q, RY+v, z) for z, d, e in ((5.93, .86, 0), (6.50, .52, .16)) for q, v in ((x-.40+e, -d), (-1.12, -d), (-1.12, d), (x-.40+e, d))], .04)
+    cover('-x', x-.40, RY-.34, RY+.34, 5.06, 5.84, SHELL, .95); tint(1., SAFETY); far() or box(COAT, (x-.430, RY, 5.70), (.010, .36, .09)); [louvres(f, q, x-.26, -1.24, 5.15, 5.75, SOLID, .7) for f, q in (('-y', RY-.86), ('y', RY+.86))]
+    for s in (-1, 1):
+        with here(x-.52, RY+s*.60, 0): tint(.95, ORANGE); rev(COAT, [(4.72, .05), (4.72, .115), (6.42, .115), (6.42, .05), (6.46, 0)], 20); tint(.55, SOLID); far() or [rev(COAT, [(z, .115), (z, .140), (z+.09, .140), (z+.09, .115)], 20) for z in (4.72, 5.56, 6.33)]
+        tint(1., SOLID); far() or [block(x-.46, x-.38, RY+s*.60-.10, RY+s*.60+.10, z, z+.10, COAT) for z in (4.95, 6.02)]; tint(.35); far() or tube(BLACK, [(x-.52, RY+s*.72, 6.28), (x-.52, RY+s*.95, 6.28), (x-.10, RY+s*.95, 6.05), (x+.05, RY+s*.84, 5.60)], .030, 8, .12)
+    with here(x+.18, RY+.40, 0): tint(.60, SOLID); rev(COAT, [(6.30, .09), (6.80, .09), (6.80, .05)], 16)   # the socket in which the ram's cables slide
     # The gripper on the overhang hangs over the goods line.
-    y = LINE; tint(.90, SOLID); block(x+.02, -1.08, y-.34, y+.34, 5.02, 6.08, COAT); tint(.97, SHELL); block(x-.10, x+.22, y-.17, y+.17, 2.62, 6.35, COAT); gx = x+.06; tint(.92, SOLID); block(gx-.62, gx+.62, y-.24, y+.24, 2.42, 2.64, COAT); tint(.97, ORANGE); [block(gx+s*.52-.06, gx+s*.52+.06, y-.22, y+.22, 1.72, 2.42, COAT) for s in (-1, 1)]; tint(.30); far() or [block(gx+s*.43-.03, gx+s*.43+.03, y-.18, y+.18, 1.74, 1.92, BLACK) for s in (-1, 1)]
+    y = LINE; tint(.90, SOLID); block(x+.02, -1.12, y-.34, y+.34, 5.02, 6.08, COAT); tint(.97, SHELL); block(x-.10, x+.22, y-.17, y+.17, 2.62, 6.35, COAT); gx = x+.06; tint(.92, SOLID); block(gx-.62, gx+.62, y-.24, y+.24, 2.42, 2.64, COAT); tint(.80, STEEL); far() or [rod((0, y+q*.15, 2.30), 'X', .035, gx-.46, gx+.46, ALLOY, 10) for q in (-1, 1)]; tint(.35); far() or [tube(BLACK, [(x+.22, y+q*.08, 4.7), (x+.42, y+q*.08, 4.5), (x+.42, y+q*.08, 2.95), (x+.30, y+q*.08, 2.62)], .028, 8, .12) for q in (-1, 1)]; tint(.97, ORANGE); [block(gx+s*.52-.06, gx+s*.52+.06, y-.22, y+.22, 1.72, 2.42, COAT) for s in (-1, 1)]; tint(.30); far() or [block(gx+s*.43-.03, gx+s*.43+.03, y-.18, y+.18, 1.74, 1.92, BLACK) for s in (-1, 1)]
     # The cabin rides on the front leg, with its ladder.
-    a, b, y0, y1 = -1.25, .95, .10, 1.00; tint(.92, SOLID); block(a-.08, b+.08, y0-.04, y1, 2.62, 2.80, COAT); [bar(COAT, (q, .55, 2.64), (q*.8, .98, 2.0), .10) for q in (-.8, .8)]; tint(.95, SHELL); block(a, b, y0, y1-.02, 2.80, 3.30, COAT); block(a-.08, b+.08, y0-.05, y1, 4.62, 4.78, COAT); tint(1.); block(a+.05, b-.05, y0+.05, y1-.05, 3.30, 4.62, GLASS); tint(.92, SOLID)
-    [bar(COAT, (q, w, 3.28), (q, w, 4.64), .07) for q in (a+.035, (a+b)/2, b-.035) for w in (y0+.035,)]; [bar(COAT, (q, y1-.05, 3.28), (q, y1-.05, 4.64), .07) for q in (a+.035, b-.035)]; far() or lit(TEAL, lambda m: block(a+.25, a+.65, y0+.5, y0+.52, 3.42, 3.66, m))
+    a, b, y0, y1 = -1.25, .95, .10, 1.00; tint(.92, SOLID); block(a-.08, b+.08, y0-.04, y1, 2.62, 2.80, COAT); [bar(COAT, (q, .55, 2.64), (q*.8, .98, 2.0), .10) for q in (-.8, .8)]; tint(.95, SHELL); block(a, b, y0, y1-.02, 2.80, 3.30, COAT); block(a-.08, b+.08, y0-.05, y1, 4.62, 4.78, COAT); cabin(a, b, y0, y1); tint(.92, SOLID)
+    [bar(COAT, (q, w, 3.28), (q, w, 4.64), .07) for q in (a+.035, (a+b)/2, b-.035) for w in (y0+.035,)]; [bar(COAT, (q, y1-.05, 3.28), (q, y1-.05, 4.64), .07) for q in (a+.035, b-.035)]
     x = b+.28; tint(.92, SOLID); block(b+.08, x+.24, .30, .95, 2.70, 2.78, COAT); [bar(COAT, (x+.10, q, .30), (x+.10, q, 3.75), .05) for q in (.34, .82)]; far() or [bar(COAT, (x+.10, .34, .5+.29*i), (x+.10, .82, .5+.29*i), .035) for i in range(11)]
+def cabin(a, b, y0, y1):
+    """Three real panes with the driver's place behind them; from afar one dark block will do."""
+    if far(): tint(1.); block(a+.05, b-.05, y0+.05, y1-.05, 3.30, 4.62, GLASS); return
+    tint(.62, SLATE); block(a+.04, b-.04, y1-.09, y1-.03, 3.28, 4.62, COAT); tint(.45, SLATE); block(a+.04, b-.04, y0+.05, y1-.05, 3.27, 3.31, COAT)
+    m = (a+b)/2+.10; tint(.95, SOLID); plated([(x, y, z) for z, d in ((3.31, .30), (3.62, .36)) for x, y in ((a+.22, y0+.10), (b-.22, y0+.10), (b-.22, y0+d), (a+.22, y0+d))], .02)   # the desk
+    for x in (m-.62, m, m+.42): tint(.8, SOLID); block(x-.16, x+.16, y0+.17, y0+.20, 3.70, 3.96, COAT); block(x-.02, x+.02, y0+.17, y0+.20, 3.60, 3.72, COAT); lit(TEAL, lambda k: block(x-.135, x+.135, y0+.201, y0+.206, 3.725, 3.935, k))
+    tint(.95, ORANGE); block(m-.22, m+.22, y1-.42, y1-.16, 3.52, 3.62, COAT); block(m-.21, m+.21, y1-.20, y1-.12, 3.60, 4.14, COAT); block(m-.11, m+.11, y1-.19, y1-.13, 4.18, 4.34, COAT); tint(.6, SOLID); block(m-.05, m+.05, y1-.34, y1-.24, 3.30, 3.54, COAT)   # the seat
+    tint(1.); block(a+.06, b-.06, y0+.045, y0+.057, 3.30, 4.62, PANE); [block(x-.006, x+.006, y0+.06, y1-.09, 3.30, 4.62, PANE) for x in (a+.05, b-.05)]
+STATIONS = [   # along the beam: y, half width west and east, underside, top, and how far the lower and upper edges are cut back
+    (.95, .95, .92, 4.86, 5.66, .10, .12), (1.55, 1.02, 1.02, 4.86, 6.16, .10, .24), (1.85, 1.02, 1.06, 4.86, 6.32, .10, .30), (2.40, 1.02, 1.12, 5.06, 6.52, .10, .40), (4.45, 1.02, 1.12, 5.06, 6.52, .10, .40), (5.20, 1.02, 1.02, 5.06, 6.10, .10, .20),
+    (7.05, 1.02, 1.02, 5.06, 6.10, .10, .20), (7.50, 1.02, 1.02, 4.86, 6.10, .10, .20), (8.45, 1.02, 1.02, 4.86, 6.10, .10, .20), (8.90, 1.02, .98, 5.06, 6.08, .08, .18), (9.32, 1.02, .90, 5.08, 6.06, .08, .16), (9.55, .80, .62, 5.24, 5.84, .08, .12)]
+def section(q, grow=0.):
+    y, w, e, lo, hi, c, d = q; w += grow; e += grow; lo -= grow; hi += grow; return [(-w, y, lo+c), (-w, y, hi-d), (-w+d, y, hi), (e-d, y, hi), (e, y, hi-d), (e, y, lo+c), (e-c, y, lo), (-w+c, y, lo)]
+def beam(W):
+    """Eight-sided, with cut edges: it rises to a hump where the arm hangs, and its nose and tail slope away."""
+    shade = (.90, 1.05, 1.0, 1.05, .90, .78, .70, .78); rows = [section(q) for q in STATIONS]; out = lambda q, k: turned_out(q, sum((V(v) for r in k for v in r), V((0, 0, 0)))/16, .97, SHELL)
+    for a, b in zip(rows, rows[1:]):
+        for i in range(8): turned_out([a[i], a[(i+1) % 8], b[(i+1) % 8], b[i]], sum((V(v) for v in a+b), V((0, 0, 0)))/16, shade[i]*.95, SHELL)
+        if near():
+            for i in range(8): tint(min(1.12, shade[i]*1.10), SHELL); bar(COAT, a[i], b[i], .030)
+    mid = V((0, 5, 5.5)); turned_out(rows[0], mid, .88, SHELL); turned_out(rows[-1], mid, .88, SHELL)
+    # Dark frames where the plates are joined.
+    for y in (2.40, 4.45, 7.28) if not far() else ():
+        k = next(j for j in range(len(STATIONS)-1) if STATIONS[j][0] <= y <= STATIONS[j+1][0]); p, q = STATIONS[k], STATIONS[k+1]; t = (y-p[0])/(q[0]-p[0]); u = [m+(n-m)*t for m, n in zip(p, q)]; ends = [section([y+d]+u[1:], .028) for d in (-.045, .045)]; c = V((0, y, 5.6))
+        for i in range(8): turned_out([ends[0][i], ends[0][(i+1) % 8], ends[1][(i+1) % 8], ends[1][i]], c, 1.05, SOLID)
+        [turned_out(e, c, .8, SOLID) for e in ends]
+    # The rails that the carriage and the gripper run on, with a toothed rack between them.
+    y0, y1 = 1.45, 9.28; m, L = (y0+y1)/2, y1-y0; tint(.60, SOLID); box(COAT, (-W-.012, m, 5.52), (.04, L, .74)); tint(.98, BRIGHT); [block(-1.12, -1.03, y0+.08, y1-.08, z, z+.13, ALLOY) for z in (5.20, 5.71)]; tint(.35); far() or box(BLACK, (-1.036, m, 5.52), (.02, L-.2, .24)); near() and [tint(.60) or box(BLACK, (-1.050, y0+.2+.14*i, 5.52), (.014, .05, .22)) for i in range(int((L-.4)/.14))]
+    cover('y', 9.55, -.50, .36, 5.36, 5.72, SOLID, 1.05, screws=False)
+def electronics():
+    """What the machine thinks and cools itself with stands out of the beam: cabinets on the back, a cooler and lamps on top, a sensor below."""
+    tint(1., SOLID); plated([(x, y, z) for z, q in ((5.10, 1.46), (5.30, 1.66)) for x, y in ((1.08, 2.62), (q, 2.62), (q, 4.24), (1.08, 4.24))], .03); plated([(x, y, z) for z, q in ((5.28, 1.66), (5.84, 1.66)) for x, y in ((1.08, 2.62), (q, 2.62), (q, 4.24), (1.08, 4.24))], .03); plated([(x, y, z) for z, q in ((5.82, 1.66), (6.12, 1.30)) for x, y in ((1.08, 2.62), (q, 2.62), (q, 4.24), (1.08, 4.24))], .03)
+    cover('x', 1.66, 2.74, 3.42, 5.36, 5.78, SOLID, 1.2); louvres('x', 1.66, 3.56, 4.12, 5.38, 5.76, SOLID, .8); far() or lit(TEAL, lambda m: box(m, (1.690, 2.95, 5.66), (.008, .26, .05)))
+    tint(.97, SHELL); plated([(x, y, z) for z, q in ((5.30, 1.34), (5.86, 1.26)) for x, y in ((.98, 5.62), (q, 5.62), (q, 6.52), (.98, 6.52))], .03); louvres('x', 1.29, 5.74, 6.40, 5.42, 5.72, SHELL)
+    tint(.35); far() or [(tube(BLACK, [(1.40, 4.22, z), (1.40, 4.70, z), (1.14, 5.20, z), (1.14, 5.64, z)], .030, 8, .14), tube(BLACK, [(1.16, 6.50, z), (1.16, 6.90, z), (1.10, 7.20, z), (1.10, 8.50, z), (.96, 8.72, z)], .030, 8, .14)) for z in (5.40, 5.50, 5.60)]
+    tint(.60, SOLID); far() or [box(COAT, (1.10, y, 5.50), (.12, .05, .30)) for y in (7.45, 8.05)]
+    # The cooler, its two fans, and hoses to the hump.
+    tint(.97, SHELL); plated([(x, y, z) for z, d, e in ((6.08, 0, 0), (6.52, .10, .16)) for x, y in ((-.58+d, 5.42+e), (.58-d, 5.42+e), (.58-d, 7.0-e*.4), (-.58+d, 7.0-e*.4))], .035); louvres('-x', -.52, 5.72, 6.80, 6.18, 6.42, SHELL)
+    for y in (5.95, 6.57):
+        with here(0, y, 0): tint(.95, SOLID); rev(COAT, [(6.50, .285), (6.585, .285), (6.585, .245), (6.53, .245)], 28); tint(.30); rev(BLACK, [(6.535, .25), (6.535, 0)], 24); tint(.5, STEEL); far() or [box(ALLOY, (.12*math.cos(t), .12*math.sin(t), 6.55), (.22, .07, .012), t) for t in (math.tau*i/5 for i in range(5))]; tint(.75, SOLID); far() or [box(COAT, (0, 0, 6.580), (.50, .025, .02), t) for t in (0, math.pi/2)]
+    tint(.35); far() or [tube(BLACK, [(x, 5.70, 6.36), (x, 5.25, 6.36), (x, 4.95, 6.66), (x, 4.45, 6.70), (x, 4.22, 6.50)], .045, 10, .16) for x in (-.26, -.10)]
+    cover('z', 6.52, -.42, .50, 2.62, 4.0, SOLID, 1.05)
+    # Cables to the gripper along the tail, then the lamps and an aerial.
+    cable_chain([(.10, 7.12, 6.15), (.10, 9.0, 6.14)], .34, .10); tint(.95, SOLID); box(COAT, (.56, 7.9, 6.16), (.34, .60, .14))
+    for y, m, hue in ((7.76, COAT, ORANGE), (8.02, TEAL, None)):
+        with here(.56, y, 0): tint(.6, SOLID); rev(COAT, [(6.22, .075), (6.27, .075), (6.27, .05)], 12); tint(1., hue) if hue else tint(1.); rev(m, [(6.27, .055), (6.41, .055), (6.44, 0)], 14)
+    tint(.7, STEEL); far() or rod((.56, 8.30, 0), 'Z', .016, 6.05, 6.95, ALLOY, 6)
+    # The sensor that watches the flat bed.
+    tint(1., SOLID); plated([(x, y, z) for z, d in ((4.74, .13), (5.08, .22)) for x, y in ((-.30-d, 5.80-d), (-.30+d, 5.80-d), (-.30+d, 5.80+d), (-.30-d, 5.80+d))], .025); far() or lit(TEAL, lambda m: drumlike((-.30, 5.80, 0), 'Z', .075, 4.725, 4.745, m, 16))
+
+
+# ------------------------------------------------------------------ the arm, each part drawn from its own joint
+def ram():
+    """Goes up and down. Drawn from the ram's middle, heights as in the plot."""
+    k = .10; q = lambda a, b, z: [(-a, -b+k, z), (-a+k, -b, z), (a-k, -b, z), (a, -b+k, z), (a, b-k, z), (a-k, b, z), (-a+k, b, z), (-a, b-k, z)]; lo, hi = q(.33, .36, 3.98), q(.33, .36, 6.72); cap = q(.24, .27, 6.84); m = V((0, 0, 5.4))
+    for i in range(8): j = (i+1) % 8; e = 1.08 if i % 2 else .95; turned_out([lo[i], lo[j], hi[j], hi[i]], m, e, SHELL); turned_out([hi[i], hi[j], cap[j], cap[i]], m, 1.08, SHELL)
+    turned_out(cap, m, 1., SHELL); turned_out(lo, m, .6, SHELL)
+    tint(.98, BRIGHT); [block(-.345, -.30, s*.17-.035, s*.17+.035, 4.25, 6.60, ALLOY) for s in (-1, 1)]; [cover(f, y, -.20, .20, 4.30, 5.05, SLATE, .8, CARBON) for f, y in (('-y', -.36), ('y', .36))]
+    # The collar at its foot, which the two cylinders hold.
+    tint(1., SOLID); plated([(x, y, z) for z, d in ((3.86, .44), (4.12, .44)) for x, y in ((-d, -d-.02), (d, -d-.02), (d, d+.02), (-d, d+.02))], .05); [plated([(x, y, z) for z in (3.92, 4.08) for x, y in ((-.66, s*.60-.12), (-.30, s*.60-.12), (-.30, s*.60+.12), (-.66, s*.60+.12))], .03) for s in (-1, 1)]
+    for s in (-1, 1): tint(1., 'd5dadd'); rod((-.52, s*.60, 0), 'Z', .055, 4.06, 5.75, ALLOY, 14); tint(.45, '8a9096'); rod((-.52, s*.60, 0), 'Z', .085, 4.06, 4.16, ALLOY, 6)
+    # Cables from the socket on the carriage over the top; hoses down to the ring above the turret.
+    tint(.35); far() or tube(BLACK, [(.18, .40, 6.40), (.18, .40, 6.98), (.10, .12, 6.98), (.10, .12, 6.78)], .045, 10, .10); tint(.97, SHELL); block(.33, .56, -.24, .24, 4.22, 4.66, COAT); louvres('x', .56, -.17, .17, 4.32, 4.56, SHELL)
+    for i, y in enumerate((-.14, 0., .14)): tint(.35 if i != 1 else .8, None if i != 1 else ORANGE); far() or tube(BLACK if i != 1 else COAT, [(.50, y, 4.26), (.50, y, 4.17), (.62, y*1.5, 4.15), (.62, y*1.5, 4.0), (.42, y*1.5, 4.0)], .028, 8, .06)
+    tint(.75, SOLID); rev(COAT, [(3.74, .30), (3.74, .47), (3.88, .47)], 40)
+def turret():
+    """Turns about the upright; its fork carries the hinge. Drawn from the middle of its top face."""
+    h = HINGE-TURN_Z; tint(1., SOLID); rev(COAT, [(-.14, 0), (-.14, .50), (-.03, .50), (0, .46), (0, 0)], 44); tint(.90, BRIGHT); far() or rev(ALLOY, [(.0, .44), (.012, .44), (.012, .40), (0, .40)], 40); tint(.40, '8a9096'); near() and [box(ALLOY, (.505*math.cos(t), .505*math.sin(t), -.085), (.03, .05, .05), t) for t in (math.tau*i/16 for i in range(16))]
+    far() or lit(TEAL, lambda m: rev(m, [(-.045, .502), (-.035, .502)], 44))
+    for s in (-1, 1):
+        tint(.97, SHELL); plated([(s*x, y, z) for z, d in ((h-.02, .20), (-.12, .34)) for x, y in ((.36, -d), (.50, -d), (.50, d), (.36, d))], .025); tint(1., SOLID); drumlike((0, 0, h), 'X', .20, s*.35, s*.52, COAT, 28); tint(.95, BRIGHT); drumlike((0, 0, h), 'X', .11, s*.52, s*.545, ALLOY, 20)
+        y, z = PULL; z += h; tint(1., SOLID); plated([(s*a, b, c) for c, e in ((-.13, 0), (z+.07, 0)) for a, b in ((.47, y-.09), (.59, y-.09), (.59, y+.20-e), (.47, y+.20-e))], .02); drumlike((0, y, z), 'X', .05, s*.45, s*.75, COAT, 14)   # what the cylinder hangs from
+def jack():
+    """The two cylinders that tilt the wrist, hanging along -Z from their pins."""
+    for s in (-1, 1): tint(.95, ORANGE); x = s*.67; [rev_x(x, c) for c in (((0, .04), (0, .075), (-.46, .075), (-.46, .04)),)]; tint(.55, SOLID); drumlike((0, 0, 0), 'X', .085, x-.05, x+.05, COAT, 14); far() or [rev_x(x, ((z, .07), (z, .092), (z-.05, .092), (z-.05, .07))) for z in (-.08, -.41)]
+def rev_x(x, rings):
+    with here(x, 0, 0): rev(COAT, sorted(rings, key=lambda q: 0)[::-1], 18)
+def plunger():
+    """The rods of those cylinders, standing along +Z on the pins of the wrist's levers."""
+    for s in (-1, 1): x = s*.67; tint(1., 'd5dadd'); rod((x, 0, 0), 'Z', .036, 0, .52, ALLOY, 12); tint(.55, SOLID); drumlike((0, 0, 0), 'X', .070, x-.045, x+.045, COAT, 14)
+def wrist():
+    """Tilts about X: the drum of the hinge, levers for the cylinders, a cranked arm, the spindle motor and the guard. Drawn from the hinge."""
+    d = WZ-HINGE; tint(.90, BRIGHT); drumlike((0, 0, 0), 'X', .185, -.34, .34, ALLOY, 28); tint(1., SOLID); drumlike((0, 0, 0), 'X', .215, -.24, .24, COAT, 28)
+    for s in (-1, 1):
+        tint(1., SOLID); drumlike((0, 0, 0), 'X', .10, s*.54, s*.645, COAT, 18); y, z = HOLD; g.hexa(COAT, [(s*a, b, c) for b, c, e in ((0, 0, .09), (y, z, .055)) for a, c, b in ((.585, c-e, b), (.635, c-e, b), (.635, c+e, b), (.585, c+e, b))]); drumlike((0, y, z), 'X', .045, s*.585, s*.735, COAT, 12)
+    # The arm bends back round the wheel, to the motor behind it.
+    tint(.97, SHELL); plated([(x*w, y, z) for z, a, b, w in ((-.62, .36, .84, .24), (-.14, -.20, .46, .30)) for x, y in ((-1, a), (1, a), (1, b), (-1, b))], .035); plated([(x*w, y, z) for z, a, b, w in ((-.16, -.20, .46, .30), (.10, -.17, .20, .22)) for x, y in ((-1, a), (1, a), (1, b), (-1, b))], .03); tint(1., SOLID); plated([(x, y, z) for z in (d-.20, -.60) for x, y in ((-.24, .36), (.24, .36), (.24, .84), (-.24, .84))], .035)
+    tint(.40, '8a9096'); near() and [box(ALLOY, (s*.285, y, z), (.05, .06, .06)) for s in (-1, 1) for y, z in ((.02, -.10), (.28, -.10))]
+    with lying((0, .34, d), 'Y'): tint(.85, BRIGHT); rev(ALLOY, [(-.16, .11), (.06, .11)] if AXIS['Y'].to_3x3() @ V((0, 0, 1)) @ V((0, 1, 0)) > 0 else [(-.06, .11), (.16, .11)], 20)
+    with lying((0, .40, d), 'Y' if AXIS['Y'].to_3x3() @ V((0, 0, 1)) @ V((0, 1, 0)) > 0 else '-Y'): motor(.27, .82, SOLID)
+    # The guard, open below.
+    k = 16 if near() else 8 if not far() else 5; a0, a1, r = 14, 166, WHEEL+.08; T_ = [math.radians(a0+(a1-a0)*i/k) for i in range(k+1)]; p = [(r*math.cos(t), d+r*math.sin(t)) for t in T_]; inner = [((r-.36)*math.cos(t), d+(r-.36)*math.sin(t)) for t in T_]; tint(.97, ORANGE); F = [(i, i+1, k+2+i, k+1+i) for i in range(k)]
+    rim = [(a, q, z) for q in (-.28, .28) for a, z in p]; faces(COAT, rim, F, True); faces(COAT, rim, [w[::-1] for w in F], True)
+    for q in (-.28, .28): pts = [(a, q, z) for a, z in p]+[(a, q, z) for a, z in inner]; faces(COAT, pts, F); faces(COAT, pts, [w[::-1] for w in F])
+    tint(.78, ORANGE); far() or [bar(COAT, ((r+.008)*math.cos(t), -.29, d+(r+.008)*math.sin(t)), ((r+.008)*math.cos(t), .29, d+(r+.008)*math.sin(t)), .045, .03) for t in (math.radians(a) for a in (16, 53, 90, 127, 164))]; tint(1., SOLID); block(-.16, .16, -.10, .40, d+r-.02, d+r+.14, COAT)
+    # Hoses from the hinge's end, which does not move when the wrist tilts, to the motor; and the pipes that wet the wheel.
+    for i, (x, m, hue) in enumerate(((.78, BLACK, None), (.86, COAT, ORANGE), (-.80, BLACK, None))): tint(.35) if hue is None else tint(.9, hue); far() or tube(m, [(math.copysign(.62, x), 0, .0), (x, .0, .0), (x, .62, -.22-.05*i), (x*.8, 1.02, -.75), (math.copysign(.24, x), .98, d+.05)], .034, 8, .18)
+    tint(.85, STEEL); far() or [tube(ALLOY, [(.22, q, d+r-.12), (.62, q, d+r-.05), (r+.06, q, d+.30), (r+.02, q, d-.10), (WHEEL-.06, q, d-.42)], .022, 8, .10) for q in (-.12, .12)]
 def wheel_():
     """The grinding wheel, round Y."""
     with placed(AXIS['Y']): tint(1., GRIT); rev(CON, [(-.21, .30), (-.21, WHEEL-.03), (-.18, WHEEL), (.18, WHEEL), (.21, WHEEL-.03), (.21, .30)], 60); tint(.85, BRIGHT); rev(ALLOY, [(-.26, 0), (-.26, .20), (-.22, .30), (.22, .30), (.26, .20), (.26, 0)], 30); bolts(.24, .22, 6, .05); tint(.60, GRIT); far() or [rev(CON, [(z, .62), (z, .66)] if z > 0 else [(z, .66), (z, .62)], 40) for z in (-.212, .212)]
@@ -62,7 +168,7 @@ def walls():
     for y in (SOUTH, NORTH):
         for a, b in ((.50, 15.30),) if y == SOUTH else ((.50, IN_X-.62), (IN_X+.62, OUT_X-.62), (OUT_X+.62, 15.30)):
             tint(.90, SOLID); block(a, b, y-.37, y+.37, T, .46, COAT); tint(.97, SHELL); block(a, b, y-.34, y+.34, .46, 1.34, COAT)
-            if not far(): n = max(1, round((b-a)/2.4)); tint(.74, SHELL); [block(a+(b-a)*i/n-.012, a+(b-a)*i/n+.012, y-.345, y+.345, .48, 1.33, COAT) for i in range(1, n)]; tint(.5); near() and [box(IRON, (a+.25+(b-a-.5)*i/(n*3), y-.375, .38), (.06, .02, .06)) for i in range(n*3+1)]
+            n = max(1, round((b-a)/1.9)); w = (b-a)/n; [cover('-y' if y == SOUTH else 'y', y+(-.34 if y == SOUTH else .34), a+w*i+.10, a+w*(i+1)-.10, .56, 1.22, SHELL, .93) for i in range(n)]; [cover('y' if y == SOUTH else '-y', y+(.34 if y == SOUTH else -.34), a+w*i+.10, a+w*(i+1)-.10, .72, 1.22, SHELL, .93, screws=False) for i in range(n)]
         if y == NORTH: tint(.97, SHELL); [block(x-.64, x+.64, y-.34, y+.34, 1.26, 1.34, COAT) for x in (IN_X, OUT_X)]
         tint(.92, SOLID); block(.50, 15.30, y-.30, y+.30, 1.34, 1.38, COAT); tint(.85, BRIGHT); block(.60, 15.20, y-.14, y+.14, 1.38, RAIL_Z, ALLOY); tint(.95, ORANGE); [block(a, a+.16, y-.22, y+.22, 1.38, 1.80, COAT) for a in (.52, 15.12)]
 def tunnels():
@@ -75,8 +181,8 @@ def tunnels():
         far() or lit(TEAL, lambda m: block(x-.12, x+.12, y0-.028, y0-.022, 1.24, 1.29, m))
         rollers((x, y0, TOP_Z), (x, 6.02, TOP_Z), .98, SOLID, (.55,), COAT, .30, ALLOY, .16, .05)   # inside the walls the rollers go on over the bed
 def bed_():
-    tint(.88, SOLID); block(1.10, 13.10, 2.55, 6.66, T, FLOOR, COAT); tint(.72, SOLID); block(1.06, 13.14, 2.51, 6.70, T, .30, COAT); tint(.80, SOLID); far() or [bar(COAT, (1.10, y, FLOOR+.03), (13.10, y, FLOOR+.03), .08, .08) for y in (2.60, 6.62)]
-    with here(RX, C): tint(.82, SOLID); rev(COAT, [(FLOOR, 2.08), (FLOOR+.10, 2.08), (FLOOR+.10, 1.93)], 56); tint(.45, '6f7f80'); far() or rev(COAT, [(FLOOR+.012, 2.5), (FLOOR+.012, 2.05)], 40)
+    tint(.88, SOLID); block(1.10, 13.10, 2.55, 6.66, T, FLOOR, COAT); tint(.72, SOLID); block(1.06, 13.14, 2.51, 6.70, T, .30, COAT); tint(.80, SOLID); far() or [bar(COAT, (1.10, y, FLOOR+.03), (13.10, y, FLOOR+.03), .04, .08) for y in (2.575, 6.64)]
+    with here(RX, C): tint(.82, SOLID); rev(COAT, [(FLOOR, 2.08), (FLOOR+.10, 2.08), (FLOOR+.10, 1.93)], 56); tint(.80, '4a5056'); far() or rev(COAT, [(FLOOR+.012, 2.5), (FLOOR+.012, 2.05)], 40)
     # The flat bed with a rail that is being drilled; rough blocks come to it from the tunnel.
     tint(.60, STEEL_); block(1.45, 5.60, 2.95, 5.75, FLOOR, .88, ALLOY); tint(.25); far() or [block(1.44, 5.61, y-.035, y+.035, .85, .883, BLACK) for y in (3.2, 3.65, 4.1, 4.55, 5.0, 5.45)]
     tint(.80, BRIGHT); block(1.80, 5.25, 3.55, 4.15, .88, 1.10, ALLOY); tint(.92, BRIGHT); block(1.80, 5.25, 3.68, 4.02, 1.10, 1.55, ALLOY); tint(.22); far() or [rod((2.05+.42*i, 0, 1.33), 'Y', .10, 3.675, 4.025, BLACK, 14) for i in range(8)]; far() or [rod((2.0+.35*i, 3.85, 0), 'Z', .05, 1.545, 1.555, BLACK, 10) for i in range(10)]
@@ -127,8 +233,10 @@ def fixed():
     with placed(PLOT_AT): walls(); bed_(); tunnels(); rack(); waste_(); coolant(); lines()
 
 
-PARTS = [('Steel', None, Matrix.Identity(4), fixed), ('CutBridge', None, at(BX, 0.), bridge), ('CutStone', 'CutBridge', Matrix.Translation(V((RX-BX, RY, WZ))), wheel_), ('CutTurn', None, at(RX, C, FLOOR), turntable)]
+LEAN = Matrix.Rotation(math.atan2(HOLD[0]-PULL[0], PULL[1]-HOLD[1]), 4, 'X')   # the wrist's cylinders at rest
+PARTS = [('Steel', None, Matrix.Identity(4), fixed), ('CutBridge', None, at(BX, 0.), bridge), ('CutSlide', 'CutBridge', Matrix.Translation(V((RX-BX, RY, 0))), ram), ('CutTurret', 'CutSlide', Matrix.Translation(V((0, 0, TURN_Z))), turret), ('CutWrist', 'CutTurret', Matrix.Translation(V((0, 0, HINGE-TURN_Z))), wrist),
+    ('CutJack', 'CutTurret', Matrix.Translation(V((0, PULL[0], HINGE-TURN_Z+PULL[1]))) @ LEAN, jack), ('CutPlunger', 'CutTurret', Matrix.Translation(V((0, HOLD[0], HINGE-TURN_Z+HOLD[1]))) @ LEAN, plunger), ('CutStone', 'CutWrist', Matrix.Translation(V((0, 0, WZ-HINGE))), wheel_), ('CutTurn', None, at(RX, C, FLOOR), turntable)]
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('--output', required=True); q = p.parse_args(sys.argv[sys.argv.index('--')+1:])
-    advanced_materials(); export(PARTS, MARKS, (Path(q.output)/'machine_tool_g4.glb').resolve(), Pictures(), HALF, 7.5)
+    machine_materials(); export(PARTS, MARKS, (Path(q.output)/'machine_tool_g4.glb').resolve(), Pictures(), HALF, 7.1)

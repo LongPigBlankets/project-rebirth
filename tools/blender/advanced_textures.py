@@ -1,4 +1,5 @@
-"""Four tileable finishes for Tech Level 4 and 5 machines: woven carbon composite, ceramic composite, satin alloy and clean paint.
+"""Six tileable finishes for Tech Level 3 to 5 machines: woven carbon composite, ceramic composite, satin alloy, clean paint, and for the Machine
+Tools a smooth enamel and turned steel.
 
 python3 tools/blender/advanced_textures.py assets/materials/advanced
 Drawn like salvage_textures.py: near white, so that a model's vertex colour gives the hue; one tile covers 2.5 m; "down" in the picture
@@ -36,9 +37,19 @@ def coat():
     c = mix(c, (.76, .72, .66), .34*step(cloud(2, 16, 1.2), .3, 2.)); c = mix(c, (.55, .52, .48), .32*step(cloud(4, 40, 1., 2.6, .3), 1.0, 2.5)); c = mix(c, (.52, .53, .54), scuff*.75)
     return c, .03*peel-.10*scuff, .62+.03*peel+.12*scuff, 1.0
 
+def enamel():
+    """Satin machine enamel: smooth and even, so that the shape of a machine shows; faint washed-down dust and a few small chips."""
+    peel = cloud(90, 420, .25); chip = step(cloud(40, 240, .9), 3.3, 3.6); dust = np.clip(runs(step(cloud(4, 140, 1.4), 1.9, 3.5), 90)*.25, 0, .09)
+    c = flat((.91, .91, .905))*(1+.006*peel+.012*cloud(1, 4))[..., None]; c = mix(c, (.66, .63, .58), dust); c = mix(c, (.50, .51, .52), chip*.7)
+    return c, .05*peel-.10*chip, .46+.015*peel+.010*cloud(2, 8)+.25*chip, 1.6
+def turned():
+    """Steel fresh from the cutter: very fine lines one way, almost no colour of its own."""
+    brush = cloud(140, 500, .1, .02, 1.); wide = cloud(6, 60, .8, .04, 1.); c = flat((.80, .81, .825))*(1+.022*brush+.030*wide)[..., None]
+    c = mix(c, (.70, .68, .64), .16*step(cloud(1, 6, 1.), .8, 2.2)); return c, .02*brush, .36+.03*brush+.04*wide, .8
+
 
 if __name__ == '__main__':
     out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True); s.rng = np.random.default_rng(2031)
-    for make in (carbon, ceramic, alloy, coat):
+    for make in (carbon, ceramic, alloy, coat, enamel, turned):
         if len(sys.argv) < 3 or make.__name__ in sys.argv[2:]: s.save(out, make.__name__, *make())
     for f in out.glob('salvage_*'): f.rename(out/f.name.replace('salvage_', 'advanced_', 1))
