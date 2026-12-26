@@ -36,19 +36,20 @@ func models() -> void:
 		pan.run(.5,true); var box:=bounds(pan.node("Rotor"),pan); expect(box.position.x>-6. and box.end.x<6. and box.position.z>-5. and box.end.z<5. and box.position.y>.4,"The beam stays over the plot %s"%box)
 	expect(pan.node("Fresh").visible and is_equal_approx(pan.node("WheelA").rotation.x,-pan.node("WheelB").rotation.x) and pan.angle>10.,"The wheels roll")
 	var pot:=Factory.create("mixer_g2"); var leant:=0.; var poured:=false; var hoist:=0.
+	expect(pot.node("Mix").visible and is_equal_approx(pot.node("Mix").position.y,pot.FULL),"A pot that stands still shows its mix")
 	for i in int(pot.period()*4.):
-		pot.pose(i*.25,true); var lean:float=pot.node("Pot").rotation.x; leant=maxf(leant,lean); poured=poured or pot.node("Stream").visible; hoist=maxf(hoist,pot.node("Skip").position.y)
-		if pot.node("Stream").visible: expect(lean>deg_to_rad(60.) and pot.node("Gate").position.x>.2,"It pours only when it leans and its mouth is open")
-		if lean>.01: expect(is_equal_approx(pot.node("Chute").rotation.x,deg_to_rad(43.)) and is_equal_approx(pot.node("Arm").rotation.y,deg_to_rad(39.5)) and pot.node("Skip").position.y<1.1,"Chute, arm and skip are out of the way at %.1f"%(i*.25))
+		pot.pose(i*.25,true); var lean:float=pot.node("Pot").rotation.x; var mix:Node3D=pot.node("Mix"); leant=maxf(leant,lean); poured=poured or pot.node("Fall").visible; hoist=maxf(hoist,pot.node("Skip").position.y)
+		if pot.node("Fall").visible: expect(pot.node("Gate").position.x>.2,"It pours only when its mouth is open")
+		if lean>.01:
+			expect(is_equal_approx(pot.node("Chute").rotation.x,deg_to_rad(43.)) and is_equal_approx(pot.node("Arm").rotation.y,deg_to_rad(39.5)) and pot.node("Skip").position.y<1.1,"Chute, arm and skip are out of the way at %.1f"%(i*.25))
+			if mix.visible: expect(mix.position.y+3.5*tan(lean)*mix.scale.x<1.7,"Nothing spills over the rim at %.1f"%(i*.25))
 		expect(bounds(pot,pot).end.y<=Routes.row("mixer_g2").hit_height+.01,"The pot stays under its height")
 		var rope:Node3D=pot.node("Rope"); expect(absf(rope.position.y-rope.scale.y-(pot.node("Skip").position.y+.56))<.02,"The rope reaches the skip at %.1f"%(i*.25))
-	expect(absf(leant-deg_to_rad(65.))<.001 and poured and hoist>10.,"The skip climbs, the pot leans 65 degrees and pours")
-	for i in int(pot.period()*4.): pot.pose(i*.25,false); expect(pot.node("Pot").rotation.x==0. and not pot.node("Stream").visible,"A liquid never tips the pot")
-	pot.pose(0.); pot.clock=pot.LOAD+pot.STIR+pot.CLEAR+pot.TIP
+	expect(absf(leant-deg_to_rad(30.))<.001 and poured and hoist>10.,"The skip climbs, the pot pours and leans 30 degrees")
+	for i in int(pot.period()*4.): pot.pose(i*.25,false); expect(pot.node("Pot").rotation.x==0. and not pot.node("Stream").visible and not pot.node("Fall").visible,"A liquid never tips the pot")
+	pot.clock=pot.LOAD+pot.STIR+pot.CLEAR+pot.POUR+pot.TIP; pot.speed=1.; pot.pose(pot.clock,true)
 	for i in 400: pot.run(.2,false)
-	pot.clock=pot.LOAD+pot.STIR+pot.CLEAR+pot.TIP; pot.speed=1.
-	for i in 400: pot.run(.2,false)
-	expect(is_zero_approx(pot.node("Pot").rotation.x),"A stopped pot swings back upright")
+	expect(is_zero_approx(pot.node("Pot").rotation.x) and pot.speed<=0.,"A stopped pot swings back upright and rests")
 func pace() -> void:
 	for i in 3:
 		var kind:String=Definitions.MIXERS[i]; var types:Dictionary=Definitions.BUILDING_TYPES[kind]; var w:=WorldState.new(false); w.research.cheat_unlock_all=true

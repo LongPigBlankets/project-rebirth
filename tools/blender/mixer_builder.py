@@ -7,9 +7,10 @@ Finish after the mockups mixer_g2_tipping_pot-v1.png and mixer_g3_tower-v1.png i
 drafts in docs/plans/mixer-drafts-2.jpg, which the owner enlarged (26 December 2026: a 7 m drum, larger white silos).
 
 Grade 2 (Tech Level 3). A belt brings loose goods from the west edge (0.8 m) to a skip, which a winch hoists behind the pot and tips into a chute
-over the lid. Liquids come in at the north edge (0.65 m), climb a post and run along a swinging arm to the lid. The motor on the lid stirs. A liquid
-leaves by the drain under the pot, which stays upright, and by a pump to the east edge (0.65 m). For something thick the chute drops, the arm
-swings aside and a geared wheel leans the pot 65 degrees: its low mouth then hangs over the hopper, and a belt takes the mix east (0.8 m).
+over the rim. Liquids come in at the north edge (0.65 m), climb a post and run along a swinging arm into the pot. The pot is open, so that the arms
+which stir it can be seen (owner, 26 December 2026). A liquid leaves by the drain under the pot, which stays upright, and by a pump to the east edge
+(0.65 m). For something thick the low mouth opens first and the mix runs down a slide into the hopper; only then does a geared wheel lean the pot 30
+degrees to clear the cone, or an open pot would spill over its rim. A belt takes the mix east (0.8 m).
 
 Grade 3 (Tech Level 5). A bucket elevator lifts dry goods from the covered pit into two silos; liquids wait in two alloy tanks. All four are weighed out
 into a closed drum with a stirrer. Below it a flap feeds the covered belt and a separate pipe feeds the pump. A scrubber washes the fumes.
@@ -71,27 +72,41 @@ def pump(x, y, z, L=1.0, hue=SEA):
     with spot((x-L/2+.18, y+.02, z+.24), 'Z'): tint(.8, hue); rev(COAT, [(0, .13), (.10, .13), (.10, 0)], 14)
     with lying((x-L/2+.36, y, z)): motor(.21, L-.36, hue)
 
+def surface(R_, z, hue, arms, seed=4, light=1.):
+    """The mix seen from above: a dished, swirling surface with lighter streaks trailing behind the arms."""
+    n = 72 if near() else 36 if not far() else 16; k = 22 if near() else 11 if not far() else 4; r_ = random.Random(seed); c = lin(hue, light); hi = lin('e4e8e0', 1.); pts, cols = [], []
+    for j in range(k+1):
+        r = R_*(.06+.94*j/k)
+        for i in range(n):
+            t = math.tau*i/n; ph = t*arms+5.4*r/R_; s = max(0, math.cos(ph))**7*(.25+.75*min(1, r/R_*1.4)); v = (.80+.20*r/R_)*r_.uniform(.97, 1.03)
+            pts.append((r*math.cos(t), r*math.sin(t), z-.10*(1-r/R_)**2+.035*s)); cols.append([(a*(1-.6*s)+b*.6*s)*v for a, b in zip(c, hi)])
+    faces(COAT, pts, [(j*n+i, (j+1)*n+i, (j+1)*n+(i+1) % n, j*n+(i+1) % n) for j in range(k) for i in range(n)], True, cols)
+    tint(.6, hue); rev(COAT, [(z-.09, R_*.065), (z-.09, 0)], n)
+
+
+def arms_(R_, z, n=4, hue=ORANGE):
+    """The turning arms, above the mix, each with paddles that reach down into it."""
+    tint(.75, STEEL); rev(ALLOY, [(z-.45, .20), (z+.55, .20)], 20); tint(.95, hue); rev(COAT, [(z-.10, .42), (z+.16, .42), (z+.16, 0)], 26)
+    for i in range(n):
+        with placed(Matrix.Rotation(math.tau*i/n, 4, 'Z')):
+            tint(1., hue); bar(COAT, (.30, 0, z+.03), (R_-.22, 0, z+.03), .17, .17); bar(COAT, (.30, 0, z+.42), (R_*.62, 0, z+.10), .09)
+            for q in (.34, .60, .86):
+                x = R_*q; tint(.85, DARK); bar(COAT, (x, 0, z), (x, 0, z-.55), .09); tint(1., hue)
+                g.hexa(COAT, [(x+a*.30, a*.13+b*.025, zz) for zz in (z-.62, z-.20) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+
 
 # ================================================================== grade 2
 class G2:
-    X, Y, Z, R = 6., 4.4, 6.15, 3.5; LEAN = 65.; top = 12.6; LIFT_Y, LIP, RIM, HOIST = 8.45, 8.72, 1.05, 9.72; WINCH = 11.78
+    X, Y, Z, R = 6., 4.4, 6.15, 3.5; LEAN = 30.; LEVEL = .95; SLIDE = ((.25, 3.60), (2.90, 1.95)); top = 12.6; LIFT_Y, LIP, RIM, HOIST = 8.45, 8.72, 1.05, 9.72; WINCH = 11.78
     HINGE = (6., 8.44, 10.50); ARM = (10., 9.0, 8.95); INLET = V((7.2, 5.6)); BELT, DRAIN = 3., 1.
     def pot(s):
         R = s.R; shell([(-1.70, R), (-.02, R)], FLAME, 64, 1., COAT, .34, .4); shell([(-.02, R), (1.50, R)], FLAME, 64, 1.02, COAT, .34); c = lin(FLAME, .95); rev(COAT, [(-3.15, .60), (-2.95, .95), (-1.70, R)], 64, [blend(c, STAIN, .5), blend(c, STAIN, .2), c])
         ring(-1.68, R, .16, .055, COAT, DARK, 64, .95); [ring(z, R, .10, .045, COAT, DARK, 64, .95) for z in (.10, .85)]
-        tint(.86, DARK); rev(COAT, [(1.46, R-.02), (1.46, R+.18), (1.72, R+.18), (1.72, R-.02)], 64); tint(.52, DARK); far() or rev(COAT, [(1.585, R+.181), (1.60, R+.184), (1.615, R+.181)], 64); d = lin('a3a8a8', .92); lid = [(1.72, R), (1.98, 2.61), (2.24, 1.72), (2.45, .98)]; rev(ALLOY, lid, 64, [blend(d, STAIN, .34), blend(d, STAIN, .08), d, blend(d, STAIN, .26)])
-        for k in range(12 if not far() else 0): t = math.tau*(k+.5)/12; tint(.78, 'a3a8a8'); bar(ALLOY, (R*math.cos(t), R*math.sin(t), 1.725), (1.0*math.cos(t), 1.0*math.sin(t), 2.455), .05, .03)   # the lid's welded seams
+        tint(.86, DARK); rev(COAT, [(1.46, R-.02), (1.46, R+.18), (1.72, R+.18), (1.72, R-.02)], 64); tint(.52, DARK); far() or rev(COAT, [(1.585, R+.181), (1.60, R+.184), (1.615, R+.181)], 64); tint(.9, FLAME); rev(COAT, [(1.70, R-.03), (-1.70, R-.03), (-2.95, .90)], 64)   # the inside
         for k in range(44 if near() else 0): t = math.tau*k/44; tint(.55); box(IRON, ((R+.10)*math.cos(t), (R+.10)*math.sin(t), 1.59), (.07, .07, .36), t)
-        for k in range(4 if not far() else 0): t = math.tau*(k+.5)/4; tint(.7, DARK); p = V((2.6*math.cos(t), 2.6*math.sin(t), 2.0)); e = V((-math.sin(t), math.cos(t), 0)); tube(COAT, [p-e*.14, p-e*.14+UP*.24, p+e*.14+UP*.24, p+e*.14], .035, 8, .08)
-        # Stirrer: bearing, gearbox and motor.
-        tint(.80, DARK); rev(COAT, [(2.36, 1.02), (2.52, 1.02), (2.52, .70), (2.85, .66), (2.85, 0)], 30); bolts(2.53, .90, 16, .07); tint(.95, DARK); box(COAT, (0, 0, 3.08), (1.05, 1.05, .46)); far() or [tint(.70, DARK) or box(COAT, (0, 0, z), (1.13, 1.13, .05)) for z in (2.88, 3.29)]
-        with here(0, 0, 3.31): motor(.43, 1.06)
-        # Goods inlet with its flap, liquid funnels.
-        tint(.88, DARK); q = (-.52, .52, 1.92, 2.62); funnel(COAT, DARK, (q[0]+.08, q[1]-.08, 1.98, 2.56), 1.80, q, 2.42)
-        for v in s.nozzles(): z = 2.45-.73*(v.length-1)/2.5; tint(.75, STEEL); tube(ALLOY, [(v.x, v.y, z-.10), (v.x, v.y, z+.10)], .09, 10);
-        for v in s.nozzles():
-            z = 2.45-.73*(v.length-1)/2.5
-            with here(v.x, v.y, 0): tint(.80, STEEL); rev(ALLOY, [(z+.08, .09), (z+.24, .19)], 16); tint(.4); rev(BLACK, [(z+.20, .16), (z+.20, 0)], 14)
+        # Two beams across the rim carry the motor.
+        tint(.95, DARK); [ibeam(COAT, (-R-.12, q*.34, 1.98), (R+.12, q*.34, 1.98), .36, .18) for q in (-1, 1)]; tint(.8, DARK); box(COAT, (0, 0, 2.18), (1.2, 1.0, .05)); tint(.95, DARK); rev(COAT, [(2.20, .52), (2.34, .52), (2.34, .40), (2.72, .38), (2.72, 0)], 28)
+        with here(0, 0, 2.72): motor(.38, 1.0)
         # Trunnions, stiffened where they join the pot; the east one carries the gear wheel.
         for q in (-1, 1):
             tint(.90, DARK); box(COAT, (q*(R-.02), 0, 0), (.22, 1.70, 1.36)); far() or [box(COAT, (q*(R+.10), y, 0), (.10, .07, 1.30)) for y in (-.72, .72)]
@@ -100,7 +115,7 @@ class G2:
             tint(.60, STEEL); rev(ALLOY, [(0, .98), (0, 1.11), (.20, 1.11), (.20, .98), (0, .98)], 44); rev(ALLOY, [(.02, .30), (.02, .42), (.18, .42), (.18, 0)], 24); [tint(.66, DARK) or bar(COAT, (.38*math.cos(t), .38*math.sin(t), .10), (1.0*math.cos(t), 1.0*math.sin(t), .10), .17, .08) for t in (math.tau*i/6 for i in range(6))]
             k = 48 if near() else 0; tint(.55, STEEL); [box(ALLOY, (1.14*math.cos(t), 1.14*math.sin(t), .10), (.09, .075, .19), t) for t in (math.tau*i/k for i in range(k))]
         # The mouth, low in the front wall, and the rails its cover slides on.
-        with spot((0, -3.25, -.78), (0, -1, 0)): c = lin(FLAME, .9); rev(COAT, [(0, .80), (.40, .80)], 36, [blend(c, STAIN, .4), c]); tint(.75, DARK); rev(COAT, [(.36, .80), (.36, .92), (.46, .92), (.46, .74)], 36); tint(.10); rev(BLACK, [(.46, .74), (.10, .74), (.10, 0)], 36)
+        with spot((0, -3.25, -.78), (0, -1, 0)): c = lin(FLAME, .9); rev(COAT, [(0, .80), (.40, .80)], 36, [blend(c, STAIN, .4), c]); tint(.75, DARK); rev(COAT, [(.36, .80), (.36, .92), (.46, .92), (.46, .74)], 36); tint(.10); rev(BLACK, [(.40, .79), (.275, .79), (.275, 0)], 36)
         for z in (.14, -1.70): tint(.85, DARK); bar(COAT, (-.95, -3.79, z), (2.70, -3.79, z), .09, .06); [bar(COAT, (x, -3.79, z), (x, -math.sqrt(R*R-x*x)+.05 if z > -1.6 else -math.sqrt(R*R-x*x)+.12, z), .06, .06) for x in (-.93, .93, 2.62)]
         # Drain: a valve and an elbow that goes back, clear of the hopper.
         tint(.80, REDP); rev(COAT, [(-3.42, .24), (-3.36, .34), (-3.28, .34), (-3.22, .24), (-3.10, .30)], 20); tint(.85, STEEL); tube(ALLOY, [(0, 0, -3.35), (0, .30, -3.55), (0, .80, -3.62), (0, .80, -3.82)], .16, 16, .14); 
@@ -111,7 +126,16 @@ class G2:
         """The round cover of the mouth; local origin on the mouth's axis."""
         with spot((0, 0, 0), (0, -1, 0)): tint(.86, DARK); rev(COAT, [(0, 0), (0, .87), (.06, .87), (.06, 0)], 36); tint(.70, DARK); far() or rev(COAT, [(.06, .80), (.09, .80), (.09, .70), (.06, .70)], 36); [bar(COAT, (.78*math.cos(t), .78*math.sin(t), .08), (-.78*math.cos(t), -.78*math.sin(t), .08), .10, .05) for t in (0, math.pi/2)]; bolts(.07, .75, 12, .05)
         tint(.7, STEEL); far() or [tube(ALLOY, [(-.22, -.08, z), (-.22, -.17, z), (.22, -.17, z), (.22, -.08, z)], .022, 6, .05) for z in (0,)]
-    def fan(s): blades(.33, 8)
+    def stirrer(s):
+        """Arms over the mix, and a shaft with a pair of blades low in the pot."""
+        arms_(s.R-.12, 1.28); tint(.8, STEEL); rev(ALLOY, [(-2.45, 0), (-2.45, .13), (.9, .13)], 18); tint(.95, ORANGE); [g.hexa(COAT, [(q*x, q*(y+(z+1.3)*.35), z) for z in (-1.45, -1.05) for x, y in ((.1, -.03), (2.5, -.03), (2.5, .03), (.1, .03))]) for q in (-1, 1)]
+    def mix(s): surface(s.R-.05, 0., '9aa19c', 4)
+    def fall(s):
+        """What drops from the mouth, one metre long; the game stretches it down to the slide."""
+        n = 9; r = random.Random(2); k = 6 if near() else 3 if not far() else 1; c = lin(WET, 1.); pts, cols = [], []
+        for i in range(k+1):
+            for j in range(n): a = math.tau*j/n; e = r.uniform(.9, 1.06); pts.append(((.52-.06*i/k)*math.cos(a)*e, .15*math.sin(a)*e, -i/k)); cols.append([q*r.uniform(.9, 1.05) for q in c])
+        faces(CON, pts, [(j+i*n, (j+1) % n+i*n, (j+1) % n+(i+1)*n, j+(i+1)*n) for i in range(k) for j in range(n)], True, cols)
     def fixed(s):
         X, Y, Z = s.X, s.Y, s.Z; spots = [near_to((X-6, s.BELT-5), 2.4), near_to((X-6.4, 4.), 1.8), near_to((3.2, 0), 1.6)]; slab(T, lambda x, y: .06+.55*max(f(x, y) for f in spots), 9)
         with placed(PLOT_AT):
@@ -131,6 +155,11 @@ class G2:
             funnel(ZINC, 'c4c8c8', (X-.34, X+.34, s.BELT-.27, s.BELT+.27), .92, (X-.88, X+.88, 2.66, 4.36), 1.78); tint(.90, DARK); L = [(X+a, y) for a in (-1.02, 1.02) for y in (2.40, 4.50)]; [ibeam(COAT, (x, y, T), (x, y, 1.62), .14, .12) for x, y in L]; [bar(COAT, (X-1.02, y, 1.60), (X+1.02, y, 1.60), .10, .12) for y in (2.40, 4.50)]; [bar(COAT, (X+a, 2.40, 1.60), (X+a, 4.50, 1.60), .10, .12) for a in (-1.02, 1.02)]
             far() or [bar(COAT, (X+a, y, 1.60), (X+a*.84, y+e, 1.66), .06) for a in (-1.02, 1.02) for y, e in ((2.40, .27), (4.50, -.15))]
             conveyor((X-.70, .80), (12., .80), s.BELT, .62, feet=(X-.45, 8.1, 9.6, 11.75))
+            # The slide from the mouth to the hopper: clear of the mouth's path when the pot leans.
+            (ya, za), (yb, zb) = s.SLIDE; at_ = lambda y: za+(zb-za)*(y-ya)/(yb-ya); w = lambda y: .95-.22*(y-ya)/(yb-ya); tint(.9, 'c4c8c8'); g.hexa(ZINC, [(X+q*w(y), y, at_(y)+h) for h in (-.04, 0) for q, y in ((-1, ya), (1, ya), (1, yb), (-1, yb))]); tint(.78, 'c4c8c8')
+            for q in (-1, 1): g.hexa(ZINC, [(X+q*w(y)+e, y, at_(y)+h) for h in (-.04, .13) for e, y in ((-.02, ya), (.02, ya), (.02, yb), (-.02, yb))])
+            for q in (-1, 1): block(X+q*.80, .62, .40, .40, T+.12); tint(.95, DARK); bar(COAT, (X+q*.80, .62, T+.12), (X+q*.80, .62, at_(.62)-.12), .12); bar(COAT, (X+q*.80, .40, at_(.40)-.10), (X+q*.80, 2.50, at_(2.50)-.10), .08, .12); far() or bar(COAT, (X+q*.80, .62, 1.0), (X+q*1.02, 2.40, 1.45), .07)
+            tint(.95, DARK); bar(COAT, (X-.86, .62, at_(.62)-.17), (X+.86, .62, at_(.62)-.17), .09)
             # Drain, back of the hopper: it receives the elbow of the upright pot.
             y = Y+.80; z0 = Z-3.87; tint(.92, STEEL); tube(ALLOY, [(X, y, z0-.05), (X, y, .65), (X+.9, 5., .65), (8.9, 5., .65), (8.9, 4.3, .33), (8.9, 1.7, .33), (9.25, s.DRAIN, .65), (12-.4, s.DRAIN, .65)], .16, 18, .24)   # it dips under the belt; tint(.74, STEEL)
             with here(X, y, z0-.05): rev(ALLOY, [(-.05, .16), (-.05, .26), (.045, .26), (.045, .15)], 20); tint(.12); rev(BLACK, [(.03, .15), (.03, 0)], 14)
@@ -169,23 +198,25 @@ class G2:
         tint(.42, SAFETY); q = [V((x*.95, .06+y*.93, -.67)) for x, y in b]+[V((x*.955, .035+y*.945, 0)) for x, y in a]; faces(PAINT, q, [(0, 1, 2, 3)]+[(4+i, 4+(i+1) % 4, (i+1) % 4, i) for i in range(4)]); tint(.80, SAFETY); [bar(PAINT, (*a[i], 0), (*a[(i+1) % 4], 0), .05, .07) for i in range(4)]
     def rope(s): tint(.55); [bar(IRON, (q*.38, 0, -1), (q*.38, 0, 0), .035) for q in (-1, 1)]
     def stream(s):
-        k = 9 if near() else 5 if not far() else 1; r = random.Random(2); c = lin(WET, 1.); pts, cols = [], []; n = 12
-        for i in range(k+1):
-            t = i/k; q = .52-.22*t
-            for j in range(n): a = math.tau*j/n; v = r.uniform(.85, 1.08); w = q*(1 if far() else r.uniform(.88, 1.08)); pts.append((s.X+w*math.cos(a), 3.52-.12*t+w*.8*math.sin(a), 2.50-1.35*t)); cols.append([x*v for x in c])
-        faces(CON, pts, [(j*n+i, (j+1)*n+i, (j+1)*n+(i+1) % n, j*n+(i+1) % n) for j in range(k) for i in range(n)], True, cols)
+        """The mix on the slide, and where it drops into the hopper."""
+        (ya, za), (yb, zb) = s.SLIDE; n = 14 if near() else 6 if not far() else 2; r = random.Random(3); c = lin(WET, 1.); pts, cols = [], []; at_ = lambda y: za+(zb-za)*(y-ya)/(yb-ya)
+        for i in range(n+1):
+            y = .32+(yb-.32)*i/n
+            for u, k in ((-1, 0), (-.5, .8), (0, 1), (.5, .8), (1, 0)): pts.append((s.X+u*(.86-.20*i/n), y, at_(y)+.004+.13*k*r.uniform(.75, 1.1))); cols.append([q*r.uniform(.84, 1.05) for q in c])
+        for u, k in ((-1, 0), (-.5, .8), (0, 1), (.5, .8), (1, 0)): pts.append((s.X+u*.55, yb+.22, 1.30+.05*k)); cols.append(c)
+        faces(CON, pts, [(5*i+j, 5*i+1+j, 5*i+6+j, 5*i+5+j) for i in range(n+1) for j in range(4)], True, cols)
         tint(1., WET); g.hexa(CON, [(x, y, z) for z, e in ((1.12, .5), (1.45, .82)) for x, y in ((s.X-e*.74, s.BELT-.20), (s.X+e*.74, s.BELT-.20), (s.X+e*.74, s.BELT+.3+e*.75), (s.X-e*.74, s.BELT+.3+e*.75))])
     def load(s): spread(s.X-.4, 12., s.BELT, .80, .80, .50, WET, .12)
     def parts(s):
         X, Y, Z = s.X, s.Y, s.Z; W = s.WINCH
-        return [('Steel', None, Matrix.Identity(4), s.fixed), ('MixerPot', None, at(X, Y, Z), s.pot), ('MixerGate', 'MixerPot', Matrix.Translation(V((0, -3.72, -.78))), s.gate), ('MixerFan', 'MixerPot', Matrix.Translation(V((0, 0, 4.42))), s.fan),
+        return [('Steel', None, Matrix.Identity(4), s.fixed), ('MixerPot', None, at(X, Y, Z), s.pot), ('MixerGate', 'MixerPot', Matrix.Translation(V((0, -3.72, -.78))), s.gate), ('MixerBlades', 'MixerPot', Matrix.Identity(4), s.stirrer), ('MixerMix', 'MixerPot', Matrix.Translation(V((0, 0, s.LEVEL))), s.mix), ('MixerFall', None, at(X, .7, 4.7), s.fall),
                 ('MixerArm', None, at(*s.ARM), s.arm), ('MixerChute', None, at(*s.HINGE), s.chute), ('MixerSkip', None, at(X, s.LIP, s.RIM), s.skip), ('MixerBucket', 'MixerSkip', Matrix.Identity(4), s.bucket),
                 ('MixerRope', None, at(X, s.LIP-.06, W) @ Matrix.Diagonal((1, 1, W-s.RIM-.56, 1)), s.rope), ('MixerStream', None, PLOT_AT, s.stream), ('MixerBelt', None, PLOT_AT, s.load)]
     def marks(s): return {'Port_loose_in': (-6, 4, .8), 'Port_feed_in': (3, 5, .65), 'Port_additive_in': (5, 5, .65), 'Port_mix_out': (6, -4, .65), 'Port_batch_out': (6, -2, .8)}
     def poses(s):
         """(what moves, its place, what it must miss, where that stands), step by step."""
         turn = lambda a, axis: Matrix.Rotation(math.radians(a), 4, axis); home = {n: m for n, p, m, _ in s.parts()}; parked = {'MixerChute': home['MixerChute'] @ turn(43, 'X'), 'MixerArm': home['MixerArm'] @ turn(39.5, 'Z')}
-        for a in range(0, 66, 3): m = home['MixerPot'] @ turn(a, 'X'); yield f'pot {a}', {'MixerPot': m, 'MixerGate': m @ Matrix.Translation(V((1.7*(a > 62), -3.72, -.78)))}, {'Steel': home['Steel'], 'MixerSkip': home['MixerSkip'], 'MixerBucket': home['MixerSkip'], 'MixerRope': home['MixerRope'], **parked}
+        for a in range(0, 31, 2): m = home['MixerPot'] @ turn(a, 'X'); yield f'pot {a}', {'MixerPot': m, 'MixerGate': m @ Matrix.Translation(V((1.7*(a > 0), -3.72, -.78)))}, {'Steel': home['Steel'], 'MixerSkip': home['MixerSkip'], 'MixerBucket': home['MixerSkip'], 'MixerRope': home['MixerRope'], **parked}
         for a in range(0, 44, 6): yield f'chute {a}', {'MixerChute': home['MixerChute'] @ turn(a, 'X')}, {n: home[n] for n in ('Steel', 'MixerPot', 'MixerRope', 'MixerSkip')}
         for a in range(0, 41, 5): yield f'arm {a}', {'MixerArm': home['MixerArm'] @ turn(a, 'Z')}, {n: home[n] for n in ('MixerPot',)}
         up = lambda h, a=0: {'MixerSkip': Matrix.Translation(V((0, 0, h))) @ home['MixerSkip'], 'MixerBucket': Matrix.Translation(V((0, 0, h))) @ home['MixerSkip'] @ turn(a, 'X')}; rest = {n: home[n] for n in ('Steel', 'MixerPot', 'MixerChute', 'MixerArm')}

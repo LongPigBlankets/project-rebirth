@@ -27,18 +27,18 @@ Owner, 26 December 2026: concrete is made from cement in a mixer, blocks are mad
 |---|---|---|---|
 | Tech Level | 1 | 3 | 5 |
 | Mixes | Concrete | Loose goods and liquids, acids included | The same, with fumes and strong acids |
-| Machine | Two tractor wheels roll round a brick pan, two ploughs turn the mix back under them | One closed, rubber-lined pot with a stirrer in its lid | One sealed alloy drum under a weighing deck |
+| Machine | Two tractor wheels roll round a brick pan, two ploughs turn the mix back under them | One open pot, rubber-lined, with four arms turning over the mix | One sealed alloy drum under a weighing deck |
 | Driven by | A push pole | A motor | A motor |
 | Loose goods come in | By barrow over the side | A belt to a skip hoist | Bucket lift to two silos |
 | Liquids come in | A pipe to the water tank | Two pipes and hoses, measured by valves | Two alloy tanks, piped up the back legs |
-| Thick mixes leave | A gate at the front, then a trough | The pot tips 65 degrees and pours from a low mouth into the hopper under it | A flap under the drum, then a covered belt |
+| Thick mixes leave | A gate at the front, then a trough | A low mouth opens, the mix runs down a slide to a hopper and a belt, then the pot leans 30 degrees to clear its cone | A flap under the drum, then a covered belt |
 | Liquids leave | Never | A valve under the pot, then a pipe | A second valve, then a pump and pipe |
 | Concrete an hour | 12 | 24 | 48 |
 | Height | 4 m | 12 m | 18.4 m |
 
 All three stand on 12 x 10 m. Loose goods come in at the west edge, liquids at the north, and everything leaves at the east. The liquid outlet of grades 2 and 3 is on the last row, so a Process Column at the back and a Liquid Reactor at the side both fit against the Mixer.
 
-**One vessel for everything.** Each grade has one mixing vessel, not a concrete mixer beside a chemical one. Grades 2 and 3 are closed and lined, so the same vessel can take sand and cement in one order and acid in the next. The two ways out are what differ.
+**One vessel for everything.** Grades 1 and 2 have one mixing vessel, not a concrete mixer beside a chemical one. The two ways out are what differ.
 
 **Grade 1 never takes acid or fuel.** It is an open pan on brick. The rule that lets a machine make goods one grade above it at half speed gives it Concrete G2 and nothing else.
 
@@ -49,7 +49,7 @@ All three stand on 12 x 10 m. Loose goods come in at the west edge, liquids at t
 - Grade 3: the drum stands on its own feet, so the deck carries only the silos and tanks. The fume pipe goes to a washer at the back right corner.
 - Grade 2: the pot was turned from upright to 66 degrees in 3 degree steps. It clears the hopper, belt, lift and drain; only the chute and the slack hoses are in its way.
 - Grade 2: the mouth moved from high on the wall to its foot. From the high mouth, nearly a metre of mix would have stayed in the pot.
-- In the finished grade 2 the pot, chute, arm, skip and bucket were moved through their whole paths in steps. Nothing touches except the gear wheel and the pinion that turns it. Its drain dips under the outgoing belt.
+- In the finished grade 2 the pot, chute, arm, skip and bucket were moved through their whole paths in steps. Nothing touches except the gear wheel and the pinion that turns it. Its drain dips under the outgoing belt. An open pot would spill if it leaned while full, so it empties first.
 - In the finished grade 3 the control cabin moved to the front, out of the way of the drain pipe.
 
 ## The chemical Mixer becomes grades 2 and 3
@@ -99,6 +99,21 @@ Grade 1 asks for no concrete, so the first mixer never waits for the thing it ma
 - Motion: `scripts/mixer_model.gd`. The pot only leans for loose goods, which means concrete; everything else drains from below.
 - Test: `tests/mixer_test.gd`.
 
+## Open mixers, and a larger grade 3
+
+Owner, 26 December, on the first three models: "they don't indicate their function that well esp g3. The open air or ground circles with arms on top indicate that better."
+
+![Now and drafts](plans/mixer-drafts-3.jpg)
+
+- **Grade 2 is open now** (owner: "G2 is good now") and in the game. A pot that stands still shows its mix.
+- **Grade 3 is a draft**, not in the game: 16 x 20 m (8 x 10 tiles) with an open vat of 8.5 m in front of today's tower. The vat is for paint, cleaners, lubricants and feeds; the sealed drum for concrete and whatever gives off fumes.
+- After the owner's "G3 needs to fill its space better", the second draft puts the pumps and pipes in a hall on the east side and the incoming belt and pit in a shed, and adds a tall tank and two motor sets.
+
+![Grade 3, second draft](plans/mixer-g3-halls-draft.jpg)
+
+**Filters.** The mixing tanks need none: a Mixer blends, and a Settling Tank or filter separates. What does need them are the dry silos, which push out dusty air as they fill, so the draft has a dust filter on each roof. The white column at the back washes the fumes of the drum. One recipe uses up a filter as a good: Lubricant G3 takes Filter Media.
+
 ## Next
 
-The recipes proposed above for grades 2 and 3 (soap, resins, fertiliser liquor, Acid G3 and G4) are not moved yet.
+- The owner's yes to the second grade 3 draft, then the model on 16 x 20 m.
+- The recipes proposed above for grades 2 and 3 (soap, resins, fertiliser liquor, Acid G3 and G4) are not moved yet.
