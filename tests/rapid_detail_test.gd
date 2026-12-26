@@ -18,6 +18,7 @@ func _init() -> void:
 	w.create_map()
 	var terrain=load("res://scripts/terrain_layer.gd").new()
 	root.add_child(terrain)
+	preload("res://tests/ready_town.gd").bare()
 	terrain.build(w)
 	var detail=terrain.rapid_detail
 	expect(detail!=null,"The exit cascade has a detailed surface")

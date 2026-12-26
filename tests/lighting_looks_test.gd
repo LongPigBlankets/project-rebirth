@@ -18,7 +18,7 @@ func select_look(id:String) -> void:
 	app.shadow_settings.apply_to(app.view,app.distance)
 func run() -> void:
 	DirAccess.make_dir_recursive_absolute(output)
-	app=load("res://scenes/main.tscn").instantiate(); root.add_child(app)
+	app=preload("res://tests/ready_town.gd").open(); root.add_child(app)
 	app.speed=0; app.set_process(false); app.set_physics_process(false)
 	root.content_scale_size=Vector2i(1920,1080)
 	root.content_scale_mode=Window.CONTENT_SCALE_MODE_VIEWPORT

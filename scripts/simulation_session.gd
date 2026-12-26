@@ -41,7 +41,8 @@ func publish() -> void:
 		var region: Rect2i=_navigation.region
 		for y in range(region.position.y,region.end.y):
 			for x in range(region.position.x,region.end.x):
-				_navigation.set_point_solid(Vector2i(x,y),_world.navigation.is_point_solid(Vector2i(x,y)))
+				# A fresh grid is clear, so only the blocked tiles are copied.
+				if _world.navigation.grid.is_point_solid(Vector2i(x,y)): _navigation.set_point_solid(Vector2i(x,y))
 		_nav_revision=_world.navigation_revision
 	var core:=_world._core
 	var can_track:bool=core!=null and core._prior.size()>=4*_world.settlers.size() and _world.needs_enabled

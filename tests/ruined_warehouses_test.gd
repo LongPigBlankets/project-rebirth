@@ -81,7 +81,7 @@ func run() -> void:
 	# Keep the legacy hangar plot in the works yard free of random starter caches.
 	seed(241214)
 	DirAccess.make_dir_recursive_absolute("res://test-results")
-	app = load("res://scenes/main.tscn").instantiate()
+	app = preload("res://tests/ready_town.gd").open()
 	root.add_child(app)
 	app.speed = 0
 	app.set_process(false)

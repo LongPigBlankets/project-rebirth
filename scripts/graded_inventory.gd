@@ -13,12 +13,14 @@ static func quantity(stock: Dictionary, id: String, minimum: int = 1, maximum: i
 	return total
 static func plan(stock: Dictionary, entries: Array, grades: Dictionary={}) -> Dictionary:
 	var selected := {}
-	var keys: Array=[]
-	if grades.is_empty() and not entries.is_empty():
-		keys=stock.keys()
-		keys.sort_custom(func(a,b): return grade(str(a)) < grade(str(b)))
 	for entry in entries:
 		var left: float = entry.qty
+		# Only this good's own few grades are looked at, lowest first, however much else is in store.
+		var keys: Array=[]
+		if grades.is_empty():
+			for token in stock:
+				if str(token).begins_with(entry.good) and good(str(token)) == entry.good: keys.append(token)
+			if keys.size() > 1: keys.sort_custom(func(a,b): return grade(str(a)) < grade(str(b)))
 		for token in grades.get(entry.good,keys):
 			var level := grade(str(token))
 			if good(str(token)) != entry.good or level < int(entry.get("min_grade",1)) or (int(entry.get("max_grade",0)) > 0 and level > int(entry.max_grade)): continue

@@ -14,6 +14,7 @@ func run() -> void:
 	var original_deposits:int=world.resources.size()
 	var terrain:=Terrain.new()
 	root.add_child(terrain)
+	preload("res://tests/ready_town.gd").bare()
 	terrain.build(world)
 	var detail=terrain.river_details
 	check(world.water_tiles==original_water,"Visual obstacles do not alter water or navigation tiles")

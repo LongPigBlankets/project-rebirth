@@ -158,7 +158,7 @@ func manuals() -> void:
 	check(Books.applies(restored,a.world_position(),"mechanical",5),"Restored network works")
 
 func inspectors() -> void:
-	var app=load("res://scenes/main.tscn").instantiate()
+	var app=preload("res://tests/ready_town.gd").open()
 	root.add_child(app)
 	app.speed=0
 	app.set_process(false)

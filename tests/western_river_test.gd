@@ -118,6 +118,7 @@ func _init() -> void:
 	# Terrain and water field agree with the simulation.
 	var terrain=preload("res://scripts/terrain_layer.gd").new()
 	root.add_child(terrain)
+	preload("res://tests/ready_town.gd").bare()
 	terrain.build(w)
 	var garage: Rect2i = w.Frontier.ruin_area(0)
 	var slab_level := Elevation.level(w.terrain_heights, w.Frontier.RUIN)

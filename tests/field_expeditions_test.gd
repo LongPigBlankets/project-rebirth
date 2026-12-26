@@ -151,7 +151,7 @@ func travel() -> void:
 		check(not Field.talk(again,1,"join").ok and Skills.level(again.get_settler(student.id),"negotiation")==1,"No repeat on load")
 
 func panel() -> void:
-	var app=load("res://scenes/main.tscn").instantiate()
+	var app=preload("res://tests/ready_town.gd").open()
 	root.add_child(app)
 	app.speed=0
 	app.set_process(false)

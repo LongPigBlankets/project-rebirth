@@ -77,6 +77,7 @@ func _init() -> void:
 	# The terrain draws what the map says, and the bend's bed varies.
 	var terrain=preload("res://scripts/terrain_layer.gd").new()
 	root.add_child(terrain)
+	preload("res://tests/ready_town.gd").bare()
 	terrain.build(w)
 	for y in range(-25,0):
 		for x in range(0,125):

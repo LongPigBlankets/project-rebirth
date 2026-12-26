@@ -21,7 +21,7 @@ func run() -> void:
 	clock=WorldState.new(); clock.advance_real_seconds(1.2,10)
 	expect(is_equal_approx(clock.elapsed,Definitions.SECONDS_PER_HOUR),"A requested 10x is clamped to the 5x cap")
 
-	app=load("res://scenes/main.tscn").instantiate(); root.add_child(app); app.set_process(false); app.set_physics_process(false)
+	app=preload("res://tests/ready_town.gd").open(); root.add_child(app); app.set_process(false); app.set_physics_process(false)
 	expect(app.speed==1.0 and app.previous_speed==1.0,"The game starts at 1x")
 	var buttons:Dictionary={}
 	for b in app.find_children("*","Button",true,false):

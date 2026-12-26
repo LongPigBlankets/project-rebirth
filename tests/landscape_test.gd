@@ -87,7 +87,8 @@ func _init() -> void:
 		seam+=absf(meadow.get_pixel(1023,y).get_luminance()-meadow.get_pixel(0,y).get_luminance())
 		inside+=absf(meadow.get_pixel(511,y).get_luminance()-meadow.get_pixel(512,y).get_luminance())
 	check(seam<inside*1.5,"Meadow bake tiles without a seam")
-	var families:Image=terrain.material_textures.meadow_families.get_image()
+	# The texture itself keeps no picture without a renderer, so the map is drawn again from the same field.
+	var families:Image=preload("res://scripts/grass_field.gd").family_image(terrain,terrain.MEADOW_FAMILY_RECT,2.0,Image.new())
 	var patches:=Vector4.ZERO
 	for y in range(families.get_height()):
 		for x in range(families.get_width()):
@@ -101,7 +102,7 @@ func _init() -> void:
 	check(terrain.get_node("HillOutcrops").total_instances>20,"Hills have physical shadow-casting outcrops")
 	check(not terrain.get_node("HillOutcrops").material_override.get_shader_parameter("field_bound"),"Hill rock surfaces are dry, not glossy shoreline")
 	var clearing: Image=terrain.clearing_texture.get_image()
-	check(clearing.get_pixel(world.buildings[0].tile.x+50,world.buildings[0].tile.y+25).r==1,"Placed buildings suppress grass")
+	check(clearing.get_pixel(world.buildings[0].tile.x+130,world.buildings[0].tile.y+75).r==1,"Placed buildings suppress grass")
 	for z in range(100):
 		for x in range(100):
 			var tile := Vector2i(x,z)

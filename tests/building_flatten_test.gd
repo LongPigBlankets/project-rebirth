@@ -47,6 +47,7 @@ func _init() -> void:
 	world.create_map()
 	var terrain=preload("res://scripts/terrain_layer.gd").new()
 	root.add_child(terrain)
+	preload("res://tests/ready_town.gd").bare()
 	terrain.build(world)
 	var spot:=Vector2i(-20,51)
 	var placed:=world.place_building("kiln",spot,0,true)

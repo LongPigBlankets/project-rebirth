@@ -35,6 +35,8 @@ func validate_materials(node:Node,seen:Dictionary) -> void:
 			seen[key]=actual
 	for child in node.get_children(): validate_materials(child,seen)
 func run() -> void:
+	# Everything here is judged from pictures, and there are none without a window.
+	if DisplayServer.get_name()=="headless": print("GROUND_MOSAIC_TEST: skipped, needs a window (AGENT_GODOT_WINDOW=1)"); quit(); return
 	DirAccess.make_dir_recursive_absolute(OUT)
 	app=load("res://scenes/main.tscn").instantiate(); root.add_child(app)
 	app.speed=0; app.set_process(false); app.set_physics_process(false)

@@ -30,7 +30,7 @@ The owner decides from pictures. Each round of pictures is cheap; each wrong bui
    - `clearance KIND --script res://scripts/<x>_model.gd --was HEAD` finds moving parts that cut through others. Lines marked `NEW` are pairs that did not touch in the earlier model: explain or fix each one. A contact at every moment is usually a bearing or slide; one at a few moments is usually a clash. Pairs marked `as before` still need a look if you moved them (`--places 50` lists where).
    - `test --related <changed files>` runs the suites that name what you changed, in a minute or two.
 7. **Show it in the game at once.** `play` puts real buildings with crews and stock into the running game. Send the picture **before** the full test run: the owner once waited twenty minutes for a picture that was ready.
-8. **Finish.** `icons` for the build menu, `pair` for the Desktop folder, the module's doc, then the full suite in the background: `test --all --save new.json --against old.json` (about 13 minutes). It leaves out the `*_render` suites, which need a window, and `generated_modules`, which takes far longer: run that one with `test generated_modules --cap 1500` when many models or the shared finish changed. Commit when it is clean.
+8. **Finish.** `icons` for the build menu, `pair` for the Desktop folder, the module's doc, then the full suite in the background: `test --all --save new.json --against old.json` (about 5 minutes). It leaves out the `*_render` suites, which need a window, and `generated_modules`, which takes far longer: run that one with `test generated_modules --cap 1500` when many models or the shared finish changed. Commit when it is clean.
 
 ## Commands you will use most
 
