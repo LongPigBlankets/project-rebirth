@@ -55,10 +55,12 @@ func _init() -> void:
 	expect(not Definitions.GOODS.has("engine_knowledge") and not w.stock.has("engine_knowledge"),"Knowledge is a research milestone only")
 	expect(w.research.progress("engines_inspected")==1 and not w.recipe_unlocked("inspect_engine"),"Inspection awards knowledge once")
 	var start_count:=w.frontier.carts.size()
+	w.stock.frame=1; w.stock["diesel@2"]=DataSchema.number(w.stock.get("diesel@2"))+1
 	w.set_recipe(workshop,"build_cart")
 	workshop.progress=28800-60
 	w._production_tick(workshop)
 	expect(w.stock.engine==0 and w.frontier.carts.size()==start_count+1,"Build Cart consumes exactly one engine and creates vehicle")
+	expect(w.stock.frame==0 and w.frontier.carts.back().fuel_metres==5000,"The cart takes a chassis and leaves with a full tank")
 	w.stock.wood=3
 	expect(w.set_recipe(workshop,"build_wheelbarrow"),"Wheelbarrow recipe at the rudimentary workshop")
 	workshop.progress=14400-60
@@ -86,9 +88,9 @@ func _init() -> void:
 	w.Needs.resume(w,s)
 	s.position=Definitions.tile_center(s.work_tile)
 	s.path.clear()
-	dig.progress=28800-60
+	dig.progress=3600-60
 	w._production_tick(dig)
-	expect(w.ground_goods.size()==1 and w.ground_goods[0].good=="hematite" and w.ground_goods[0].quantity==1,"8h mining produces one hematite, not a three-item gather batch")
+	expect(w.ground_goods.size()==1 and w.ground_goods[0].good=="hematite" and w.ground_goods[0].quantity==6,"One worker mines 6 iron ore in an hour")
 	# Furnace costs, skills, local buffers and casting.
 	w=WorldState.new()
 	w.needs_enabled=false
@@ -101,6 +103,7 @@ func _init() -> void:
 	expect(a!=null and b!=null and w.stock.brick==20,"Two furnaces cost thirty bricks")
 	a.under_construction=false
 	b.under_construction=false
+	for site in [a,b]: preload("res://tests/steel_line.gd").stoke(site)
 	s=worker(w,a,1)
 	w.stock.hematite=20
 	w.set_recipe(a,"melt_hematite")
@@ -108,20 +111,21 @@ func _init() -> void:
 	w._production_tick(a)
 	expect(w.stock.hematite==15 and w.stock.iron==1 and w.stock.waste_metal==2,"Hematite melt uses 5:1 plus two waste")
 	w.set_recipe(a,"preheat_hematite")
-	a.progress=28800-60
+	a.progress=3600-60
 	w._production_tick(a)
 	expect(a.status=="Requires Metallurgy" and w.stock.hematite==15,"Unskilled worker cannot preheat")
 	s.skills.metallurgy=1
 	w._production_tick(a)
-	expect(w.stock.hematite==12 and a.inventory_buffers.molten_hematite==3 and w.stock.molten_hematite==0,"Preheat produces local, not global, molten buffer")
+	expect(w.stock.hematite==3 and a.inventory_buffers.molten_hematite==12 and w.stock.molten_hematite==0,"Preheat produces local, not global, molten buffer")
 	for i in range(60): w.frontier.tick(w)
-	expect(a.inventory_buffers.molten_hematite==3 and b.inventory_buffers.get("molten_hematite",0)==0,"Each furnace keeps its molten stock")
+	expect(a.inventory_buffers.molten_hematite==12 and b.inventory_buffers.get("molten_hematite",0)==0,"Each furnace keeps its molten stock")
 	worker(w,b,2)
 	w.set_recipe(a,"cast_hematite")
 	a.progress=28800-60
 	w._production_tick(a)
-	expect(w.stock.iron==2 and is_zero_approx(a.inventory_buffers.molten_hematite),"Cast consumes three local molten to make one iron")
+	expect(w.stock.iron==2 and is_equal_approx(a.inventory_buffers.molten_hematite,9),"Cast consumes three local molten to make one iron")
 	s.skills.erase("metallurgy")
+	w.stock.hematite=20
 	s.furnace_seconds=160*3600-60
 	s.skill_practice.metallurgy={"solo":160.0-1.0/60.0}
 	w.practice_jobs.clear()
@@ -174,7 +178,7 @@ func _test_cart() -> void:
 	w.Carts.order(w,cart,Vector2i(30,30),true)
 	var before:=s.position
 	w.Movement.advance(w,10)
-	expect(is_equal_approx(s.animation_distance,3) and is_equal_approx(cart.fuel_metres,997) and w.stock["diesel@2"]==1,"Ten seconds driving moves three metres and consumes three metres of fuel range")
+	expect(is_equal_approx(s.animation_distance,3) and is_equal_approx(cart.fuel_metres,1997) and w.stock["diesel@2"]==0,"Ten seconds driving moves three metres and consumes three metres of fuel range")
 	# Reserve 1000m per fuel unit and charge every travelled metre.
 	w.Carts.record_travel(w,s,997)
 	s.position=Definitions.tile_center(storage.entrance_tile())

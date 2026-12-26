@@ -46,8 +46,12 @@ static func show_panel(ui,kind: String,id: int) -> void:
 			ui._hint(ui.inspector,"Secondary-click to push the wheelbarrow or wait at a worksite. Nearby workers can load it. When full it returns to Storage and comes back. No fuel needed.")
 			refresh(ui,kind,id)
 			return
+		if ui.state.Carts.single_good(cart): ui._hint(ui.inspector,"Secondary-click a grade 3 or 4 Loose Store to fill up with what it holds. The load stays aboard until you unload it.")
 		ui._hint(ui.inspector,"Secondary-click ground to drive, or a deposit / workplace to wait there. Nearby workers deliver to the cart. When full it unloads at the nearest reachable Storage and returns. The driver remains linked during food, water and sleep breaks.")
-		ui._paragraph(ui.inspector,"Out of fuel? Select a settler carrying Diesel G2 and secondary-click the vehicle to refuel it. It can also refuel from stored Diesel G2 near Storage or a Workshop. One litre lasts 1 km.")
+		if ui.state.Carts.electric(cart):
+			ui._paragraph(ui.inspector,"Charges from the settlement's electricity while it stands near Storage or a Workshop. Run flat elsewhere? Select a settler carrying a Battery and secondary-click the car. One Battery recharges it fully.")
+		else:
+			ui._paragraph(ui.inspector,"Out of fuel? Select a settler carrying Diesel G2 and secondary-click the vehicle to refuel it. It fills up from stored Diesel G2 whenever its driver passes Storage or a Workshop. One unit lasts %.0f km."%(ui.state.Carts.unit_metres(cart)/1000.0))
 	elif not site.is_empty():
 		var shop := preload("res://scripts/machine_shop_panel.gd").new()
 		shop.name = "ShopInventory"
@@ -61,8 +65,13 @@ static func show_panel(ui,kind: String,id: int) -> void:
 		if id == 0: ui._hint(ui.inspector,"Recovery registers one salvaged Car at the Workshop. Dismantle it for an Engine and have Ada inspect it. Haul the diesel cans from the entrance.")
 	else:
 		dig_controls(ui)
-		ui._hint(ui.inspector,"100 plots, each 1×1m. Build a Digsite within 5m of the edge. One worker digs 1m per eight effective work-hours; each assistant adds 25% speed to the shared shift. Hematite starts at 2m. Select Mine Hematite at the Digsite to extract one unit per shift with a Tool.")
+		ui._hint(ui.inspector,"100 plots, each 1×1m. Build a Digsite within 5m of the edge. Each worker digs 1m per eight effective work-hours, and up to eight work side by side. Hematite starts at 2m. Select Mine Hematite at the Digsite to dig 6 Iron Ore an hour with each worker, 48 with eight. A Tool, which mining needs, adds 5%; Mining Equipment set up at the Digsite adds 10% per grade.")
 	refresh(ui,kind,id)
+
+static func fuel_text(carts,cart:Dictionary) -> String:
+	var left:=DataSchema.number(cart.get("fuel_metres"))
+	if carts.electric(cart): return "Battery %.0f%% · range %.1f km"%[100.0*left/carts.tank_metres(cart),left/1000.0]
+	return "Tank %.1f / %d Diesel G2 · range %.1f km"%[left/carts.unit_metres(cart),carts.tank_units(cart),left/1000.0]
 
 static func refresh(ui,kind: String,id: int) -> void:
 	if kind=="ruin" and ui.inspector.has_node("ManualCache"):
@@ -79,7 +88,7 @@ static func refresh(ui,kind: String,id: int) -> void:
 		for token in cart.cargo:
 			if cart.cargo[token]<=0: continue
 			var good:String=ui.state.Inventory.good(token)
-			contents.append("%s G%d × %d"%[Definitions.GOODS[good].name,ui.state.Inventory.grade(token),cart.cargo[token]])
+			contents.append("%s %s × %d"%[Definitions.GOODS[good].name,ui.Oxide.roman(ui.state.Inventory.grade(token)),cart.cargo[token]])
 		ui.live_details.text="%s\nCargo %s / %d weight\n%s\nMode: %s"%[driver,Definitions.format_weight(ui.state.Carts.weight(cart)),ui.state.Carts.capacity(cart),"\n".join(contents),cart.mode]
 		if ui.state.Carts.deck_full(cart): ui.live_details.text+="\nCargo bed full"
 		var operator=ui.state.get_settler(int(cart.driver))
@@ -87,7 +96,7 @@ static func refresh(ui,kind: String,id: int) -> void:
 			ui.live_details.text+="\nHand-pushed · %.2fm / game-second"%(operator.walking_speed() if operator!=null and operator.driving else SettlerData.CARRY_SPEED)
 		else:
 			var speed:float=operator.walking_speed() if operator!=null and operator.driving else 0.30
-			ui.live_details.text+="\nDriving speed %.2f m / game-second\nFuel range %.0fm · 1 Fuel / km"%[speed,DataSchema.number(cart.get("fuel_metres"))]
+			ui.live_details.text+="\nDriving speed %.2f m / game-second\n%s"%[speed,fuel_text(ui.state.Carts,cart)]
 	elif kind=="ruin" and ui.inspector.has_node("ShopInventory"):
 		ui.inspector.get_node("ShopInventory").refresh()
 	elif kind=="ruin":
@@ -97,7 +106,7 @@ static func refresh(ui,kind: String,id: int) -> void:
 		for good in goods:
 			var unit := " kg" if Definitions.GOODS[good].unit == "kg" else ""
 			var grade: int = ui.state.Frontier.ruin_grade(id,good)
-			var suffix := " G%d" % grade if grade>1 else ""
+			var suffix: String = " "+ui.Oxide.roman(grade) if grade>1 else ""
 			items.append("%s%s  ×  %d%s" % [Definitions.GOODS[good].name, suffix, goods[good], unit])
 		ui.live_details.text = "Salvaged — haul the goods to Storage" if recovered else "\n".join(items) + "\nRequires Survival"
 	elif kind=="excavation":
@@ -152,11 +161,16 @@ static func update_dig_grid(ui) -> void:
 		button.set_pressed_no_signal(i in ui.state.frontier.focused_plots)
 		button.tooltip_text="1m plot · current depth %dm"%ui.state.frontier.depths[i]
 		if ui.state.frontier.depths[i]>=2:
-			button.tooltip_text+="\nHematite remaining: %d / 10 in this 1m block\n1 per work cycle; after 10, dig down 1m to the next block."%ui.state.frontier.ore_remaining(i)
+			button.tooltip_text+="\nIron Ore remaining: %d / %d in this 1m block."%[ui.state.frontier.ore_remaining(i),ui.state.Frontier.HEMATITE_PER_BLOCK]
 		else: button.tooltip_text+="\nDig to 2m to expose hematite."
 
 static func furnace_controls(ui,b) -> void:
 	if b.kind=="digsite":
+		var kit: int=preload("res://scripts/skill_progression.gd").equipment_grade(b)
+		ui._button(ui.inspector,"Pack up Mining Equipment %s"%preload("res://scripts/oxide.gd").roman(kit) if kit>0 else "Set up Mining Equipment · +10% per grade",func() -> void:
+			var result: Dictionary=ui._command("mining_equipment",{"building":b.id,"install":kit==0})
+			ui.message(("Mining Equipment packed back into Storage." if kit>0 else "Mining Equipment set up.") if result.ok else "Bring Mining Equipment to Storage first.")
+			ui._show_building.call_deferred(ui.state.get_building(b.id)))
 		ui._button(ui.inspector,"Choose digging / mining plots",func() -> void:
 			ui._select("excavation",0)
 			ui.camera_target=Vector3(143,0,105)

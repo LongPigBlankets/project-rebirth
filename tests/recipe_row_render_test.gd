@@ -22,7 +22,7 @@ func run() -> void:
 	w.set_recipe(b,"make_bottles"); w.stock.glass=2
 	app.simulation.publish(); app._sync_snapshot(); app.view.refresh_buildings()
 	app.camera_target=b.world_position(); app.distance=38; app._update_camera()
-	app._select("building",b.id); await settle()
+	app._select("building",b.id); app.toggle_details(); await settle()
 	expect(app.recipe_row.recipe_id=="make_bottles","Initial dropdown equation")
 	expect(not app.recipe_row.all_inputs_ready,"Missing glass amber dot")
 	expect(app.recipe_row.terms[0].tooltip_text.contains("2/3"),"Hover available/required")
@@ -38,7 +38,7 @@ func run() -> void:
 	expect(app.recipe_row.recipe_id=="bottle_water","Dropdown replaces equation immediately")
 	expect(app.recipe_row.equation.has_node("Input_bottles") and app.recipe_row.equation.has_node("Input_water") and app.recipe_row.equation.has_node("Output_bottled_water"),"Quantity icons on both sides of equals")
 	var chamber:=w.place_building("process_chamber",Vector2i(48,35),0,true)
-	w.set_recipe(chamber,"steel_g1")
+	w.set_recipe(chamber,"steel_g2")
 	app.simulation.publish(); app._sync_snapshot(); app.view.refresh_buildings(); app._select("building",chamber.id)
 	await settle()
 	var y: float=-1
@@ -50,8 +50,9 @@ func run() -> void:
 	expect(app.inspector.size.x<600,"Equation does not expand inspector width")
 	RenderingServer.force_draw(false)
 	root.get_texture().get_image().save_png("/private/tmp/rebirth-recipe-row-steel.png")
-	expect(app.recipe_row.terms[0].tooltip_text.contains("G2+"),"Grade requirement in hover")
-	chamber.stats.industrial_batch={"recipe":"steel_g1","inputs":{"iron@2":2,"carbon":1,"heat":2}}
+	expect(app.recipe_row.terms[0].tooltip_text.contains("II+"),"Grade requirement in hover")
+	w.set_recipe(chamber,"steel_g1")
+	chamber.stats.industrial_batch={"recipe":"steel_g1","inputs":{"molten_hematite":12,"carbon":2}}
 	publish(w)
 	picker=app.inspector.find_child("RecipePicker",true,false)
 	for i in range(picker.item_count):

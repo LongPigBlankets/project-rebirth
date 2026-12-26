@@ -5,6 +5,7 @@ const Icons=preload("res://scripts/good_icons.gd")
 const Inventory=preload("res://scripts/graded_inventory.gd")
 const Modules=preload("res://scripts/industrial_modules.gd")
 const Power=preload("res://scripts/power_network.gd")
+const Oxide:=preload("res://scripts/oxide.gd")
 const GREEN=Color("8cdb91")
 const AMBER=Color("e5b66a")
 var recipe_id: String=""
@@ -21,7 +22,7 @@ static func amount(value: float) -> String:
 static func grade_text(entry: Dictionary,input: bool) -> String:
 	var minimum:=int(DataSchema.number(entry.get("min_grade" if input else "grade"),1))
 	var maximum:=int(DataSchema.number(entry.get("max_grade")))
-	var label: String="G%d"%minimum if not input or maximum==minimum else ("G%d–%d"%[minimum,maximum] if maximum>0 else "G%d+"%minimum)
+	var label: String=Oxide.roman(minimum) if not input or maximum==minimum else ("%s–%s"%[Oxide.roman(minimum),Oxide.roman(maximum)] if maximum>0 else Oxide.roman(minimum)+"+")
 	var grade_name:=Definitions.grade_name(entry.get("good",""),minimum)
 	if grade_name not in ["","Standard","G%d"%minimum,Definitions.GOODS.get(entry.get("good",""),{}).get("name","")]:
 		label+=" ("+grade_name+(" or better" if input and maximum==0 else "")+")"
@@ -45,24 +46,22 @@ static func availability(world,b,recipe: Dictionary) -> Dictionary:
 	elif b.kind in ["casting_mould","cooling"]:
 		pool={}
 		source="Connected "+("Process Chamber" if b.kind=="casting_mould" else "Casting Mould")
-		var matches:=Modules.port_matches(world,b)
 		var port: String="molten" if b.kind=="casting_mould" else "casting"
+		var matches:=DataSchema.dictionary(b.stats.get("connections")) # Follows a Molten Metal Channel to its far end.
+		if matches.is_empty():
+			var touching:=Modules.port_matches(world,b)
+			for id in touching: matches[id]=touching[id].building
 		if matches.has(port):
-			var upstream=world.get_building(int(matches[port].building))
+			var upstream=world.get_building(int(matches[port]))
 			if upstream!=null and upstream.enabled and upstream.hp>0 and upstream.condition>0 and upstream.mode=="production":
 					pool=DataSchema.dictionary(upstream.inventory_buffers).duplicate()
-		if b.kind=="cooling":
-			# Water comes from Storage, never from the Casting module's buffer.
-			for token in pool.keys():
-				if Inventory.good(token)=="water": pool.erase(token)
-			for token in world.stock:
-				if Inventory.good(token)=="water": pool[token]=world.stock[token]
 	elif b.kind in Definitions.IRRIGATED_SITES:
 		pool.water=DataSchema.number(pool.get("water"))+DataSchema.number(b.inventory_buffers.get("water"))
 		source="Water inlet + storage"
 	elif not Modules.is_module(b):
 		# This intermediate is local to furnaces, never drawn from global stock.
 		pool.molten_hematite=DataSchema.number(b.inventory_buffers.get("molten_hematite"))
+		if b.kind=="furnace": pool.merge(Modules.Heat.at_hand(world,b),true)
 	if b.kind in Definitions.GAS_POWER_PLANTS:
 		var bays=preload("res://scripts/gas_turbine_bays.gd")
 		var batch_plan:=bays.plan(world,b,b,recipe.consumes[0].qty)
@@ -90,8 +89,7 @@ static func availability(world,b,recipe: Dictionary) -> Dictionary:
 		if e.good.begins_with("molten_") and (b.kind in Definitions.METAL_REFINERIES or b.kind in Definitions.METAL_ATTACHMENTS):
 			location="Refinery ladle + standalone production"
 		if source!="Reserved for this batch" and recipe.get("production",{}).is_empty():
-			if b.kind=="cooling" and e.good=="water": location="Storage"
-			if Modules.connected_input(recipe,e.good) and b.kind not in Power.TRANSMISSIONS and b.kind not in Power.CONSUMERS: location="Connected module buffer"
+			if Modules.connected_input(recipe,e.good,b) and b.kind not in Power.TRANSMISSIONS and b.kind not in Power.CONSUMERS: location="Connected module buffer"
 			elif e.good=="molten_hematite" and not Modules.is_module(b): location="Building buffer"
 		inputs.append({"entry":e,"have":have,"need":e.qty,"ready":have>=e.qty,"optional":optional,"source":location})
 	var ready:bool=Inventory.plan(pool,required).ok
@@ -101,6 +99,7 @@ static func availability(world,b,recipe: Dictionary) -> Dictionary:
 		ready=ready and order.Fields.site_issue(world,b,recipe.production).is_empty()
 		if recipe.production.get("finite",false):
 			ready=ready and world.production_state.get(recipe.production.reserve,0)<recipe.production.get("limit",1)
+	if b.kind in Modules.Coolant.STATIONS: ready=ready and Modules.Coolant.issue(world,b).is_empty()
 	if recipe.get("id")=="pump":
 		ready=ready and preload("res://scripts/underground_fields.gd").fresh_water(world,b)
 	return {"inputs":inputs,"ready":ready,"source":source}
@@ -140,7 +139,9 @@ func term(entry: Dictionary,input: bool) -> void:
 	qty.add_theme_font_size_override("font_size",18)
 	qty.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	box.add_child(qty)
-	box.add_child(Icons.process_picture(entry.good,int(entry.get("min_grade" if input else "grade",1))))
+	var grade:=int(DataSchema.number(entry.get("min_grade" if input else "grade"),1))
+	box.add_child(Icons.process_picture(entry.good,grade))
+	if grade>1: Oxide.badge(box,grade,24).mouse_filter=Control.MOUSE_FILTER_IGNORE
 	box.tooltip_text="%s %s · %s per cycle (base recipe)"%[Definitions.GOODS.get(entry.good,{}).get("name",str(entry.good)),grade_text(entry,input),amount(entry.qty)]
 	if entry.good in ["mechanical_power","electricity"]: box.tooltip_text+="\nMWh per game-hour at full flow; continuous power, not stored stock."
 	if input: terms.append(box); quantities.append(qty)

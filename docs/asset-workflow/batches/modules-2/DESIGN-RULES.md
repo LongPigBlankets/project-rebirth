@@ -21,6 +21,14 @@ contracts to dock with, the ladder registry, goods), `example-brief.json` (the s
   **chutes** (class `bulk`, or `carbon` for Pure Carbon powder) for loose bulk, the **square refractory throat** for
   `heat`, a **half coupling** for `mechanical`. **Electricity is never a visible connection**: no electricity ports,
   no cables to the edge; machines that need power simply have it.
+- **Water pipes** are copper with bolted iron flanges, a contents band (blue cold, orange hot) and no flow arrows.
+  Build them with `tools/blender/water_pipe_builder.py`.
+- **A run of belt is one machine**: one motor at its head, however many sections long. Only corners, merges and changes
+  of grade end a run. Corners are driven rollers at Grades 1–2 and curved belts at Grades 3–4
+  (`tools/blender/conveyor_piece_builder.py`, `scripts/conveyor_runs.gd`).
+- **Bends are never built directly** (owner). The player sets anchors and the belt routes itself between them
+  (`scripts/conveyor_route.gd`). Pieces only a route lays, the corners and one-tile sections, are `"routed": true` in
+  the catalogue and stay out of the build menu.
 - **Heat is one ungraded good.** Heat ports are 1.05 m. The heat port band and the Recovery module's header are
   **orange, never red** (red is reserved for mechanical transmission and real red pressure vessels at TL4). A heat
   port is **not a player connection**: heat passes between two modules that touch, or through the Process Heat
@@ -49,11 +57,18 @@ contracts to dock with, the ladder registry, goods), `example-brief.json` (the s
   bands; TL5 stainless and light cabinets with **LED strips**, glass guards, orange robot arms. Each level has one
   required accent; leave it out only with an `accent_waivers` entry and a real reason (a water turbine has no cables).
 - **Module ladders start at TL2.** TL1 (timber, rope, thatch) is for primitive buildings only.
-- **Industry paint** (material `blue`, tinted in game: metallurgy muted blue, chemistry forest green, power dark red,
-  manufacturing orange, agriculture straw, civic limewash) marks the module without covering it: **8–25 % of what the
-  cameras see** at TL4–TL5, at most 25 % at TL3, at most 10 % at TL2. **Put it high**: upper casings, vessel tops,
+- **Industry paint** (material `blue`, tinted in game: metallurgy muted blue, power dark red, manufacturing orange,
+  agriculture straw, civic limewash) marks the module without covering it: **2–25 % of what the cameras see** at TL4,
+  8–25 % at TL5, at most 25 % at TL3, at most 10 % at TL2. **Put it high**: upper casings, vessel tops,
   hoods, the top band of a tower. Lower halves, skids and ducts stay plain (iron, stainless, brick, concrete).
   Large shells are two-toned, paint above the waist.
+- **Chemistry follows the new plants** (owner, 2026-12-23), not forest green. Any module may use any of their accents,
+  but a family keeps one at every grade: oxide red for hot reactors, teal for separation towers, blue for gas and
+  cooling, dark green for liquids. Add a new family to `family_accents` in `style_tokens.json`; the game tints it.
+- **In chemistry the colour is the function** (owner, 2026-12-23). Yellow is for safety only and never names a function,
+  and red means hot, so a gas receiver is blue even where a real one may be red. Two exceptions follow from this:
+  `contactor_g4` has plain steel rails and no safety yellow, and `compressor_g3` has a
+  blue receiver. Power and the mechanical transmission keep their reds.
 - **Accents are 3–12 % and functional**: a cable runs from somewhere to a motor; a yellow guard guards something.
   Put the level cue on one tall element and near the drive. No yellow within 1 m of a port.
 - **The hero** is the defining vessel or machine. It takes a large share of the footprint, stands where the

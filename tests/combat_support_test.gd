@@ -49,7 +49,7 @@ func _init() -> void:
 		var recipe:Dictionary=Definitions.RECIPES[id]
 		for output in recipe.produces:
 			if output.good in ["salvaged_plastic","fabric","ranged_weapons"]:
-				expect(not recipe.consumes.is_empty() and recipe.production.get("station","") in ["Salvage and waste","Loom","Armoury refit"],"Cache goods require a supplied production route")
+				expect(not recipe.consumes.is_empty() and recipe.production.get("station","") in ["Salvage and waste","Loom","Armoury refit","Armoury production"],"Cache goods require a supplied production route")
 	# Two latrine visitors, 30 minutes, one waste, once/day, local bounded storage.
 	w=world(); var latrine:=w.place_building("latrine",Vector2i(20,20),0, true); s=person(w); var other:=person(w,Vector2i(31,30))
 	expect(w.support.visit(w,s,latrine,"latrine"),"Reserve latrine")
@@ -70,12 +70,12 @@ func _init() -> void:
 	w.elapsed=86400; w.support.auto_visit(w,s); expect(s.need_task=="","Full latrine cannot accept daily task")
 	# Healing and assistants, independent of wellbeing; zero staff never heals.
 	w=world(); var clinic:=w.place_building("medical_station",Vector2i(20,20),0, true); var medic:=staff(w,clinic)
-	s=person(w); s.combat.hp=10
+	w.stock.medicine=1; s=person(w); s.combat.hp=10
 	expect(w.support.visit(w,s,clinic,"medical"),"Patient visits clinic")
 	arrive(s); w.support.service(w,s,3600); expect(s.combat.hp==20 and s.health==6,"Unskilled worker heals ten HP/hour, wellbeing unchanged")
 	medic.skills.medical=1; w.support.service(w,s,3600); expect(s.combat.hp==50,"Medical background heals thirty HP/hour")
 	var assistant:=staff(w,clinic); assistant.skills.medical=1
-	w.support.service(w,s,3600); expect(s.combat.hp==87.5,"Second medic contributes 25%")
+	w.support.service(w,s,3600); expect(s.combat.hp==80,"A second medic heals no faster")
 	w.support.service(w,s,3600); expect(w.Combat.equipment_grades("melee_weapons")==[1,2,3] and w.Combat.equipment_grades("ranged_weapons")==[1,2,3,4,5],"Armoury offers all weapon grades")
 	expect(s.combat.hp==100 and s.need_task=="","Healing caps and returns to prior job")
 	var extra:=person(w,Vector2i(36,35)); expect(not w.assign(extra,"Work",clinic.id),"Clinic caps at two workers")

@@ -1,6 +1,7 @@
 extends SceneTree
 const Inventory=preload("res://scripts/graded_inventory.gd")
 const Orders=preload("res://scripts/production_orders.gd")
+const Fixture=preload("res://tests/process_fixture.gd")
 var failures:=0
 var tested:=0
 func expect(ok:bool,msg:String) -> void:
@@ -36,12 +37,15 @@ func _init() -> void:
 			var field=Orders.Catalog.rows("underground_fields").filter(func(f):return f.type==spec.deposit)[0]
 			b.tile=DataSchema.vector2i_value(field.center)-b.footprint()/2
 		w.buildings.resize(1)
-		preload("res://tests/process_fixture.gd").assemble(w,b,spec)
+		Fixture.assemble(w,b,spec)
 		w.water_tiles.clear()
 		if b.kind in Definitions.LIQUID_VALVES:
 			var size:Vector2i=Definitions.BUILDINGS[b.kind].size
 			for y in range(b.valve_bank().size.y,size.y):
 				for x in size.x: w.water_tiles[b.valve_tile(x,y)]=true
+		if b.kind in Orders.Coolant.STATIONS: # A Coolant Tank on its inlet, full.
+			Fixture.assemble(w,b,{"line":[{"source":0,"port":"coolant_in","peer":"coolant_out","kinds":["coolant_tank_g1"]}]})
+			w.buildings[-1].inventory_buffers.water=500.
 		b.stats={}
 		b.inventory_buffers={}
 		w.production_state={}

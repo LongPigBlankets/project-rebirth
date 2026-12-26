@@ -83,10 +83,12 @@ system; their material costs are displayed in the build menu.
   Refugees walk to camp and become ordinary settlers. The pre-existing day-12
   refugee event remains separate. The cadence and base radius are tuning defaults.
 - **Armoury:** equipment collection, no workers.
-- **Improvised Medical Station:** two worker slots, one patient at a time.
+- **Improvised Medical Station:** two worker slots, one patient at a time, up to 5 a day.
+  The G2 clinic treats 25 a day in 5 beds and the G3 centre 150 in 30. Each settler
+  treated uses 1 Medicine, which lasts them until midnight.
   Injured settlers visit automatically when a doctor is present. A healthy worker
-  heals 10 HP/hour, a Medical-skilled worker 30. The strongest worker leads and a
-  second contributes 25%, matching the existing assistant rule; condition and
+  heals 10 HP/hour, a Medical-skilled worker 30. The strongest worker sets the
+  pace and a second adds none, as in every building; condition and
   worker wellbeing also affect throughput. Jonah (fourth founder) has Medical,
   including migration of pre-combat saves. Working doctors earn Medical practice
   only while the patient is present. No staff means no healing.

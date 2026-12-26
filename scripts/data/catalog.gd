@@ -4,6 +4,9 @@ extends RefCounted
 const METAL_BAYS := {"WS":"smelting","ES":"steelmaking","WN":"wet_refining","EN":"electrolysis"}
 static var cache: Dictionary = {}
 static var indexes: Dictionary = {}
+# Lines whose members do not share an ID with a _g2 style suffix.
+const LINES := {"workshop":["workshop","advanced_workshop","modern_workshop","advanced_workshop_g4"],
+	"kitchen":["improvised_kitchen","kitchen","food_hall"]}
 static func document(section: String) -> Variant:
 	if not cache.has(section):
 		var path := "res://data/catalog/" + section + ".json"
@@ -49,11 +52,53 @@ static func document(section: String) -> Variant:
 								building.allowed_recipes.push_front(recipe.id)
 							else:
 								building.allowed_recipes.append(recipe.id)
+					_lend_recipes(buildings,production.recipes)
 					# Only manufacturing shares the entire catalogue. Metal orders name their bay explicitly.
 					for id in ["machining_fabrication","mechanical_assembly","forming_drawing","power_electrics","electronics_assembly","robotics_automation"]:
 						buildings[id].allowed_recipes=buildings.manufacturing_core_g1.allowed_recipes.duplicate()
+						buildings[id].half_speed=buildings.manufacturing_core_g1.get("half_speed",[]).duplicate()
 		cache[section] = decoded
 	return cache[section]
+## The next grade down in the same line of buildings, or nothing.
+static func _lower(buildings:Dictionary) -> Dictionary:
+	var lines := {}
+	for ladder in document("ladders").ladders:
+		for rung in ladder.rungs:
+			lines[rung.building]=[ladder.id,int(rung.grade)]
+	for line in LINES:
+		for i in LINES[line].size(): lines[LINES[line][i]]=[line,i+1]
+	var suffix := RegEx.create_from_string("^(.+)_g(\\d)$")
+	for id in buildings:
+		if lines.has(id): continue
+		var found := suffix.search(id)
+		lines[id]=[found.get_string(1),int(found.get_string(2))] if found!=null else [id,1]
+	var rungs := {}
+	for id in lines:
+		if buildings.has(id): rungs["%s/%d"%lines[id]]=id
+	var result := {}
+	for id in buildings:
+		result[id]=rungs.get("%s/%d"%[lines[id][0],lines[id][1]-1],"")
+	return result
+
+## Goods of G2 and above can also be made one building grade lower, at half
+## speed. G1 goods and field work keep their listed buildings.
+static func _lend_recipes(buildings:Dictionary,recipes:Array) -> void:
+	var lower := _lower(buildings)
+	for recipe in recipes:
+		if recipe.consumes.is_empty() or recipe.produces.is_empty() or recipe.production.get("field",false): continue
+		if int(recipe.produces[0].grade)<2: continue
+		# Maintenance cover lasts one cycle at full speed. Half speed would leave gaps.
+		if recipe.product_family=="maintenance": continue
+		for host in recipe.hosts:
+			var id:String=lower[host]
+			if id.is_empty() or id in recipe.hosts: continue
+			var building:Dictionary=buildings[id]
+			# Buildings without production orders of their own stay as they are.
+			if not building.get("capabilities",{}).has("production_orders"): continue
+			if not building.has("half_speed"): building.half_speed=[]
+			if recipe.id in building.half_speed: continue
+			building.half_speed.append(recipe.id)
+			building.allowed_recipes.append(recipe.id)
 static func rows(section: String) -> Array:
 	var value: Variant = document(section)
 	return value if value is Array else []

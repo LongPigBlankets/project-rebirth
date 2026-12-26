@@ -32,9 +32,9 @@ func run() -> void:
 		buttons[label].pressed.emit()
 		expect(app.speed==float(label.trim_suffix("×")) and app.previous_speed==app.speed,label+" button selects that speed")
 	app.speed=5; app._refresh_summary()
-	expect(app.clock_label.text.ends_with("5× speed"),"Clock shows the speed as a whole number: "+app.clock_label.text)
+	expect(app.clock_label.tooltip_text.ends_with("5× speed"),"Clock shows the speed as a whole number: "+app.clock_label.tooltip_text)
 	app.speed=0; app._refresh_summary()
-	expect(app.clock_label.text.ends_with("PAUSED"),"Clock shows PAUSED at speed 0")
+	expect(app.clock_label.tooltip_text.ends_with("PAUSED"),"Clock shows PAUSED at speed 0")
 
 	# Day and night are drawn at 1x and 2x; 5x holds steady noon light; pause keeps whatever was showing.
 	var w: WorldState=app.simulation._world

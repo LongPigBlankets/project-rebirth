@@ -296,6 +296,13 @@ func placement_error(kind:String,tile:Vector2i,rotation:int) -> String:
 	_ensure_people()
 	_ensure_buildings()
 	return _query.placement_error(kind,tile,rotation)
+func conveyor_plan(kind:String,points:Array,to:Vector2i,other:bool=false) -> Dictionary:
+	_ensure_people()
+	_ensure_buildings()
+	return _query.conveyor_plan(kind,points,to,other)
+func conveyor_pieces(kind:String,points:Array) -> Array:
+	_ensure_buildings()
+	return _query.conveyor_pieces(kind,points)
 func nearby_work_target(point:Vector3) -> Dictionary:
 	_ensure_buildings()
 	return Record.frozen(_query.nearby_work_target(point))

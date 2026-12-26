@@ -5,6 +5,7 @@ these on top of it. To apply them to the checked-in catalogue, run
 `python3 tools/recipe_revisions.py`. Running it again changes nothing.
 New orders are installed here alongside revisions to existing recipes.
 """
+import hashlib
 import json
 from pathlib import Path
 
@@ -53,7 +54,71 @@ RECIPES = {
         [need('transformer', 1, 1), need('wire', 2), need('insulator', 2)],
         'Rewind and insulate the coils. The core and tank are reused.'),
 }
+# Owner rule: a powered vehicle needs a chassis and either diesel or electricity.
+# The review already lists the chassis, or a frame for carts and ships.
+# Steam locomotives and balloons have no engine to fuel.
+DIESEL, POWER = need('diesel', 2), need('electricity')
+VEHICLES = {
+    ('motorised_cart', 1, 'Cart assembly'): [DIESEL],
+    ('pickup_truck', 2, 'Garage'): [DIESEL],
+    ('truck', 1, 'Assembly'): [DIESEL],
+    ('car', 2, 'Garage'): [DIESEL],
+    ('car', 2, 'Car restoration'): [DIESEL],
+    ('car', 3, 'Garage'): [DIESEL],
+    ('car', 4, 'Garage'): [POWER],
+    ('locomotive', 3, 'Rail works'): [DIESEL],
+    ('locomotive', 4, 'Rail works'): [POWER],
+    ('ship', 2, 'Shipyard'): [DIESEL],
+    ('ship', 2, 'Ship restoration'): [DIESEL],
+    ('ship', 3, 'Shipyard'): [POWER],
+    ('flying_vehicles', 2, 'Hangar'): [DIESEL],
+    ('flying_vehicles', 3, 'Hangar'): [DIESEL],
+    ('military_vehicles', 1, 'Fleet conversion'): [DIESEL],
+    ('military_vehicles', 1, 'Vehicle overhaul'): [DIESEL],
+    ('military_vehicles', 2, 'Fleet conversion'): [DIESEL],
+    ('military_vehicles', 2, 'Vehicle overhaul'): [DIESEL],
+    ('military_vehicles', 3, 'Fleet conversion'): [DIESEL],
+    ('military_vehicles', 3, 'Vehicle overhaul'): [DIESEL],
+    ('military_vehicles', 4, 'Vehicle overhaul'): [DIESEL],
+}
 GRADES = {('piping', 2): 'Steel or lead'}
+# Owner, 26 December 2026: stale diesel can be freshened from Tech Level 2.
+# Water settles out in the tank and clay filters take out the gums.
+FRESHEN = 'order_diesel_2_80027911464e'
+FRESHEN_HOSTS = ['settling_tank_g1', 'settling_tank_g2']
+
+
+def freshen_diesel(orders):
+    order = next(r for r in orders if r['id'] == FRESHEN)
+    order['consumes'] = [dict(need('diesel', 1, 1), qty=20), dict(need('filter_media'), qty=2)]
+    order['produces'] = [dict(good='diesel', grade=2, qty=16), dict(good='oil_waste', grade=1, qty=4)]
+    order['production']['station'] = 'Settling tank / refinery'
+    order['production']['detail'] = 'Let the water settle out, then filter the gums through clay.'
+    order['hosts'] = FRESHEN_HOSTS + [h for h in order['hosts'] if h not in FRESHEN_HOSTS]
+    order['building_type'] = FRESHEN_HOSTS[0]
+
+
+# Recipes the review never had. A label makes the ID stable.
+def manufacture(good, name, level, label, group, domain, hosts, consumes, detail):
+    code = hashlib.sha1(f'{good} {level} {label}'.encode()).hexdigest()[:12]
+    return {
+        'id': f'order_{good}_{level}_{code}', 'name': f'{name} G{level} · {label}',
+        'product_family': good, 'duration': 3600, 'knowledge_domain': domain,
+        'consumes': consumes, 'produces': [dict(good=good, grade=level, qty=1)],
+        'production': dict(detail=detail, source='', gate='', group=group, station=label, label=label),
+        'hosts': hosts, 'building_type': hosts[0],
+        'requires': [dict(capability='production_orders', min_level=1)]}
+
+
+ADDED = [
+    # Owner: Ranged Weapons G2 must not depend on finding or making a G1.
+    manufacture('ranged_weapons', 'Ranged Weapons', 2, 'Armoury production', 'Defence and fieldwork',
+                'weaponry', ['armoury_g2', 'armoury_g3', 'armoury_g4'],
+                [need('wood'), need('steel'), need('lead'), need('munitions')],
+                'Make a black-powder firearm from new materials. No salvaged weapon needed.'),
+]
+# Owner: settlers each clinic grade can treat in a day.
+CLINIC_DAILY = {1: 5, 2: 25, 3: 150}
 
 
 def retort_orders(export):
@@ -228,6 +293,7 @@ def metal_refining(orders):
 def revise(export):
     retort_orders(export)
     pending = dict(RECIPES)
+    vehicles = dict(VEHICLES)
     for recipe in export['recipes']:
         if not recipe['produces']:
             continue
@@ -236,7 +302,17 @@ def revise(export):
         if change:
             recipe['consumes'] = [dict(line) for line in change[0]]
             recipe['production']['detail'] = change[1]
-    assert not pending, f'The review no longer contains {list(pending)}'
+        for line in vehicles.pop((first['good'], first['grade'], recipe['production'].get('label')), []):
+            if all(line['good'] != t['good'] for t in recipe['consumes']):
+                recipe['consumes'].append(dict(line))
+    assert not pending and not vehicles, f'The review no longer contains {[*pending, *vehicles]}'
+    added = {recipe['id']: recipe for recipe in ADDED}
+    export['recipes'] = [r for r in export['recipes'] if r['id'] not in added]
+    for recipe in added.values():
+        family = [i for i, r in enumerate(export['recipes']) if r['product_family'] == recipe['product_family']]
+        export['recipes'].insert(family[-1]+1, recipe)
+    for station in export['rules']['healthcare']['stations']:
+        station['daily'] = CLINIC_DAILY[station['grade']]
     for grade in export['grades']:
         grade['name'] = GRADES.get((grade['good_id'], grade['level']), grade['name'])
     # A self-contained facility can run the same processes internally.
@@ -280,6 +356,7 @@ def revise(export):
         orders.append(dict(original,id=f'order_{prefix}_'+original['id'].removeprefix('order_'),
                            hosts=[host],building_type=host,production=production))
     assert not approved, f'Missing petrochemical recipes {approved}'
+    freshen_diesel(orders)
     # Both core grades run the same orders.
     metal_refining(orders)
     factory='manufacturing_core_g1'
@@ -321,4 +398,4 @@ def save(export):
 
 if __name__ == '__main__':
     save(revise(json.loads(CATALOGUE.read_text())))
-    print(len(RECIPES), 'recipes revised')
+    print(len(RECIPES)+len(VEHICLES), 'recipes revised,', len(ADDED), 'added')

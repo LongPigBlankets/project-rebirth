@@ -24,8 +24,19 @@ static func paint_color(industry:String) -> Color:
 ## Albedo tint for the paintable shell. The shell colour map is neutral grey with a known linear mean, so
 ## tint = paint colour / mean (in linear light) shows exactly the paint colour; components may exceed 1.
 static func paint(industry:String) -> Color:
+	return shell_tint(paint_color(industry))
+## The same for one building kind: an industry with several accents gives each family its own.
+static func kind_paint(kind:String,industry:String) -> Color:
+	return shell_tint(kind_color(kind,industry))
+static func kind_color(kind:String,industry:String) -> Color:
+	var row:Dictionary=section("industries").get(industry,{})
+	var grade:=kind.rfind("_g")
+	var family:=kind.substr(0,grade) if grade>0 and kind.substr(grade+2).is_valid_int() else kind
+	var accent:=str(row.get("family_accents",{}).get(family,""))
+	return Color.html(str(row.accents[accent])) if not accent.is_empty() else paint_color(industry)
+static func shell_tint(color:Color) -> Color:
 	var mean:=float(material("Shared_BlueShell").get("shell_mean_linear",0.5))
-	var target:=paint_color(industry).srgb_to_linear()
+	var target:=color.srgb_to_linear()
 	return Color(target.r/mean,target.g/mean,target.b/mean).linear_to_srgb()
 
 ## Token for a token name or any factory material name ("Power_Iron" -> "Shared_Iron"); "" if unknown.

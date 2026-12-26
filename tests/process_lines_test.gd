@@ -7,6 +7,7 @@ const Inventory=preload("res://scripts/graded_inventory.gd")
 var checks:=0
 var failures:=0
 var layouts:=0
+var slid:=0
 var sockets:={}
 var exercised:={}
 
@@ -89,8 +90,13 @@ func exercise(r:Dictionary,kind:String,choices:Array,turn:int) -> void:
 		helper.enabled=true
 		helper.quarter_turns=(helper.quarter_turns+2)%4
 		w.industry.dirty=true
-		w._production_tick(b)
-		expect(b.status.begins_with("Connect ") and b.batches==0 and before==w.stock,"Wrong direction "+tag)
+		w.industry.rebuild(w)
+		# Turned round it joins only where the inlet can slide to the edge they still share (port_slide.gd).
+		if w.industry.moved_ports.any(func(j): return j.from==source.id and j.out==edge.port and j.to==helper.id and j["in"]==edge.peer):
+			slid+=1
+		else:
+			w._production_tick(b)
+			expect(b.status.begins_with("Connect ") and b.batches==0 and before==w.stock,"Wrong direction "+tag)
 		helper.quarter_turns=(helper.quarter_turns+2)%4
 		w.industry.dirty=true
 	# Try both visit orders. The crew is only at the first building.
@@ -205,5 +211,6 @@ func _init() -> void:
 			for kind in edge.kinds: expect(available.has(kind),"Build menu "+kind)
 		for host in entry.hosts: variants(r,host,[])
 	expect(exercised.size()==30,"24 new lines and six existing orders")
+	expect(slid>0 and slid<layouts/4,"A few turned machines still join by a moved port: %d"%slid)
 	print("PROCESS_LINES_TEST: %d orders, %d layouts, %d checks, %d failures"%[exercised.size(),layouts,checks,failures])
 	quit(1 if failures else 0)

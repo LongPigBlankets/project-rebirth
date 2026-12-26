@@ -179,10 +179,18 @@ static func drink(world,s: SettlerData) -> void:
 	resume(world,s)
 	leave_access(world,s)
 
-static func leave_access(world,s: SettlerData) -> void:
+static func leave_access(world,s: SettlerData,doors: Array=[]) -> void:
 	if s.job!="Idle" or not s.path.is_empty() or s.manual_wait: return
-	for offset in [Vector2i(2,0),Vector2i(-2,0),Vector2i(0,2),Vector2i(0,-2)]:
+	var offsets:Array=[Vector2i(2,0),Vector2i(-2,0),Vector2i(0,2),Vector2i(0,-2)]
+	# A busy door needs more room than the four nearest spots.
+	if not doors.is_empty():
+		for radius in range(3,8):
+			for y in range(-radius,radius+1):
+				for x in range(-radius,radius+1):
+					if maxi(absi(x),absi(y))==radius: offsets.append(Vector2i(x,y))
+	for offset in offsets:
 		var tile: Vector2i=s.need_target+offset
+		if tile in doors: continue
 		if tile not in world.river_banks and Water.free_access(world,s,tile) and world.command_move(s,tile,false): return
 
 static func resume(world,s: SettlerData) -> void:
@@ -353,6 +361,8 @@ static func arrive(world,s:SettlerData) -> void:
 	if s.position.distance_to(Definitions.tile_center(s.need_target))>=1.5:
 		world.command_move(s,s.need_target,false)
 		return
+	# Anyone with work picks up a spare Tool while at Storage anyway. Only jobs that need one make the trip for it.
+	if world.needs_enabled and not s.basic_tool and s.need_task!="tool" and int(DataSchema.number(s.suspended_task.get("workplace"),-1))>=0 and at_supply(world,s): world.Inventory.equip(world,s)
 	if world.needs_enabled and s.need_task!="food" and s.food_seconds<=0 and at_supply(world,s) and reserve_meal(world,s):
 		s.need_task="food"
 		start_meal(world,s)

@@ -140,13 +140,11 @@ static func build(parent:Node3D,b,world=null) -> void:
 	var parts:Dictionary={}
 	for part in model.find_children("*","MeshInstance3D",true,false):
 		var key:=String(part.name)
-		part.material_override=glass if key.begins_with("WindowPane") else surface
+		part.material_override=_well_finish(key,false)
 		if b.kind in Definitions.JOB_ATTACHMENTS or b.kind==Definitions.SCRUBBER or b.kind in Definitions.INDUSTRIAL_CORES or b.kind in Definitions.POWER_ATTACHMENTS:
 			if damaged:
 				part.material_override=glass if key=="WindowPane" else preload("res://scripts/valley_finish.gd").for_mesh(key,b.kind in Definitions.GAS_POWER_PLANTS)
 				part.set_meta("ruin_finish",true)
-			else:
-				part.material_override=glass if key.begins_with("WindowPane") else _well_finish(key,false)
 			if b.kind in Definitions.METAL_ATTACHMENTS:
 				if key=="Pavingmovementjoints": part.material_override=_well_finish("Pavingandfalls",false)
 				if key.begins_with("Agitatedleach"): part.material_override=_well_finish("PolishedLids",false)
@@ -546,7 +544,8 @@ static func sync(parent:Node3D,b,delta:float,world=null) -> void:
 			"Circularsaw":
 				if product=="sawn_lumber": part.rotation.x=phase*5
 			"Chipperdrive","Feeddrum":
-				if product in ["woodchips","sawn_lumber"]: part.rotation.x=-phase*3
+				# The G1 mill has no paper reel. Its chipper shows the pulping.
+				if product in ["woodchips","sawn_lumber"] or (key=="Chipperdrive" and product in ["paper","cardboard"]): part.rotation.x=-phase*3
 			"Finishedreel":
 				if product in ["paper","cardboard"]: part.rotation.x=phase
 			"Vatpaddle": part.rotation.y=phase

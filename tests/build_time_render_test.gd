@@ -14,7 +14,7 @@ func run() -> void:
 	app.simulation.publish()
 	app._sync_snapshot()
 	app._select("cart",pickup.id)
-	expect(app.live_details.text.contains("Metal Scrap G1 × 5"),"Pickup cargo uses the catalogue name")
+	expect(app.live_details.text.contains("Metal Scrap I × 5"),"Pickup cargo uses the catalogue name")
 	pickup.cargo.clear()
 	var wreck: Dictionary=w.frontier.carts.filter(func(c): return c.broken)[0]
 	app._select("cart",wreck.id)

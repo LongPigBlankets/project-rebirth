@@ -49,7 +49,7 @@ func _init() -> void:
 	expect(w.command_move(s,Vector2i(25,25)),"Manual order interrupts toilet visit")
 	expect(w.support.available(w,b) and not s.combat.in_latrine,"Interrupted visitor releases reservation and visibility")
 	# No doctor means no healing, and a patient in transit cannot teach medicine.
-	w=world(); b=w.place_building("medical_station",Vector2i(20,20),0, true); s=person(w); s.combat.hp=50
+	w=world(); w.stock.medicine=2; b=w.place_building("medical_station",Vector2i(20,20),0, true); s=person(w); s.combat.hp=50
 	w.support.visit(w,s,b,"medical"); s.position=Definitions.tile_center(s.need_target); s.path.clear()
 	w.support.service(w,s,3600)
 	expect(s.combat.hp==50 and s.need_task=="","Unstaffed clinic releases patient without healing")

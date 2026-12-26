@@ -34,8 +34,8 @@
           ],
           "direction": "west",
           "kind": "out",
-          "transport_class": "air",
-          "height": 1.05
+          "transport_class": "carbon",
+          "height": 1.2
         },
         {
           "id": "air_in",
@@ -80,7 +80,7 @@
       ],
       "tech_level": 3,
       "industry": "metallurgy",
-      "notes": "Owner request 2026-09-17 (overnight). Buildings doc: Injection Lance -> Electric Injection Lance. Catalogue uses: steel (puddling or crucible) with Furnace G1 + Process chamber + Injection lance; electric smelting of iron ore with Pure Carbon G1 + electricity. Blows air (and later oxygen) with entrained carbon powder into the Process Chamber melt. lance_out docks with the Process Chamber's east air inlet; carbon_in takes powder from a Carbon Source to the north; air_in takes blast from a Compressor or Ventilation.",
+      "notes": "Owner request 2026-09-17 (overnight). Buildings doc: Injection Lance -> Electric Injection Lance. Catalogue uses: steel (puddling or crucible) with Furnace G1 + Process chamber + Injection lance; electric smelting of iron ore with Pure Carbon G1 + electricity. Blows air (and later oxygen) with entrained carbon powder into the Process Chamber melt. lance_out docks with the Process Chamber's carbon inlet (moved from the air inlet on 24 December 2026, so Ventilation keeps its own); carbon_in takes powder from a Carbon Source to the north; air_in takes blast from a Compressor or Ventilation.",
       "enclosable": true
     },
     {
@@ -109,8 +109,8 @@
           ],
           "direction": "west",
           "kind": "out",
-          "transport_class": "air",
-          "height": 1.05
+          "transport_class": "carbon",
+          "height": 1.2
         },
         {
           "id": "air_in",

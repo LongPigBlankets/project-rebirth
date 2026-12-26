@@ -28,12 +28,10 @@ func model_for(kind:String) -> Node3D:
 		if kind in Definitions.GARDENS:
 			garden.new().build(model,{"kind":kind,"id":0})
 		else:
-			var view:=WorldView.new()
-			garden.pipe(view,model,kind)
-			view.operations.free()
-			view.free()
+			garden.pipe(model,kind)
 		return model
 	if kind=="boiler": return load("res://scripts/boiler_factory.gd").create()
+	if kind=="digsite": return load("res://scripts/digsite_factory.gd").create()
 	return null
 func marker_height(anchor:Node3D,root:Node3D) -> float:
 	var t:=anchor.transform; var parent:=anchor.get_parent()

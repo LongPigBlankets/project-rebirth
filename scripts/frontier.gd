@@ -128,7 +128,7 @@ static func ruin_center(id: int, omitted: Array = []) -> Vector3:
 	return Vector3(mid.x, 0, mid.y)
 
 const DAY:=86400.0
-const HEMATITE_PER_BLOCK:=10
+const HEMATITE_PER_BLOCK:=1920 # 40 hours of digging for a full crew of eight at 48 an hour. A cubic metre of ore is about 5 t.
 var depths: Array[int]=[]
 var hematite_mined: Array[int]=[] # Units extracted from each current 1m ore block.
 var revision:=0
@@ -267,6 +267,22 @@ func skilled(s: SettlerData,recipe: String) -> bool:
 	if recipe in ["preheat_hematite","cast_hematite"]: return DataSchema.number(s.skills.get("metallurgy"))>=1
 	return true
 
+## How long one batch takes: a 1 m block of dirt is a full shift, ore comes out by the hour.
+static func shift(b: BuildingData) -> float:
+	return Definitions.cached_recipe(b.kind,"mine_hematite").duration if b.current_recipe=="mine_hematite" else Definitions.WORK_CYCLE_SECONDS
+
+## Sets up the best kit in Storage, or packs it back there.
+static func install_equipment(world,b,install: bool) -> bool:
+	if b==null or b.kind!="digsite" or b.under_construction or install==(world.Skills.equipment_grade(b)>0): return false
+	var from: Dictionary=world.stock if install else b.inventory_buffers
+	var best:=""
+	for token in from:
+		if world.Inventory.good(token)=="mining_equipment" and float(from[token])>=1. and (best.is_empty() or world.Inventory.grade(token)>world.Inventory.grade(best)): best=token
+	if best.is_empty(): return false
+	world.Inventory.take(from,{best:1})
+	world.Inventory.add(b.inventory_buffers if install else world.stock,"mining_equipment",1,world.Inventory.grade(best))
+	return true
+
 func dig_tick(world,b: BuildingData) -> void:
 	b.status="Waiting for workers"
 	if not world.usable_building(b) or b.mode!="production":
@@ -302,6 +318,7 @@ func dig_tick(world,b: BuildingData) -> void:
 			continue
 		people.append(s)
 	if people.is_empty(): return
+	if mining and world.Industry.Lines.jammed(b,"ore"): b.status="Iron Ore waits for the conveyor"; return
 	var domain: String="mining" if mining else "digging"
 	for s in people:
 		s.working=true
@@ -311,21 +328,23 @@ func dig_tick(world,b: BuildingData) -> void:
 	b.operation_plot = plot
 	b.operation_floor = -float(depths[plot])
 	b.note_recipe_work()
-	b.progress+=Definitions.TICK*world.Skills.crew_speed(people,domain)*b.condition
-	if b.progress<Definitions.WORK_CYCLE_SECONDS: return
-	b.progress-=Definitions.WORK_CYCLE_SECONDS
+	b.progress+=Definitions.TICK*world.Skills.site_speed(b,people,domain)*b.condition
+	var cycle:=shift(b)
+	if b.progress<cycle: return
+	b.progress-=cycle
+	var ore:=int(Definitions.cached_recipe(b.kind,"mine_hematite").produces[0].qty)
 	if mining:
-		hematite_mined[plot]+=1
+		hematite_mined[plot]+=ore
 		if hematite_mined[plot]>=HEMATITE_PER_BLOCK:
-			hematite_mined[plot]=0
+			hematite_mined[plot]-=HEMATITE_PER_BLOCK
 			depths[plot]+=1
 	else: depths[plot]+=1
 	revision+=1
 	b.batches+=1
 	if mining:
-		world.drop_goods("hematite",1,b.entrance_tile())
-		world.GoodsAccounting.record(world,"hematite",1,0)
-		world.research.record("hematite",1)
+		if not world.Industry.Lines.hand_over(world,world.industry,b,"ore","hematite",ore): world.drop_goods("hematite",ore,b.entrance_tile())
+		world.GoodsAccounting.record(world,"hematite",ore,0)
+		world.research.record("hematite",ore)
 
 # Don't put newly introduced ruins on top of development in an older save.
 func preserve_occupied_sites(world, first_id: int = 1) -> void:
@@ -524,7 +543,7 @@ func restore(value: Variant) -> void:
 		if p.size()!=3: p=[0,0,0]
 		var site:=DataSchema.vector2i_value(entry.get("site"))
 		var mode:=DataSchema.string_value(entry.get("mode"),"manual")
-		if mode not in ["site","manual","unload","substation","collect","yard"]: mode="manual"
+		if mode not in ["site","manual","unload","substation","collect","yard","loading"]: mode="manual"
 		var yard:=str(entry.get("yard",""))
 		if mode=="yard" and not Restoration.SITES.has(yard): mode="manual"
 		var cargo: Dictionary={}
@@ -546,7 +565,7 @@ func restore(value: Variant) -> void:
 			cargo[good]=amount
 			free_weight-=amount*Definitions.unit_weight(base)
 		var vehicle_kind := str(entry.get("vehicle_kind", "cart"))
-		if vehicle_kind not in ["pickup", "lorry", "wheelbarrow"]: vehicle_kind = "cart"
+		if vehicle_kind not in ["pickup", "lorry", "wheelbarrow", "car"]: vehicle_kind = "cart"
 		# Preserve parking positions in both arms of the expanded map.
 		var x:=DataSchema.number(p[0])
 		var z:=DataSchema.number(p[2])
@@ -554,5 +573,9 @@ func restore(value: Variant) -> void:
 			var bounds:=Definitions.map_region()
 			x=clampf(x,bounds.position.x*2+1,bounds.end.x*2-1)
 			z=clampf(z,bounds.position.y*2+1,bounds.end.y*2-1)
-		carts.append({"id":id,"vehicle_kind":vehicle_kind,"broken":entry.get("broken")==true,"driver":int(DataSchema.number(entry.get("driver"),-1)),"position":[x,0,z],"site":[site.x,site.y],"mode":mode,"yard":yard,"auto_haul":entry.get("auto_haul")==true,"body_good":str(entry.get("body_good","")),"cargo":cargo,"fuel_metres":clampf(DataSchema.number(entry.get("fuel_metres")),0,1000),"distance_driven":maxf(0,DataSchema.number(entry.get("distance_driven")))})
+		carts.append({"id":id,"vehicle_kind":vehicle_kind,"grade":clampi(int(DataSchema.number(entry.get("grade"),1)),1,4),"broken":entry.get("broken")==true,"driver":int(DataSchema.number(entry.get("driver"),-1)),"position":[x,0,z],"site":[site.x,site.y],"mode":mode,"yard":yard,"auto_haul":entry.get("auto_haul")==true,"body_good":str(entry.get("body_good","")),"cargo":cargo,"fuel_metres":clampf(DataSchema.number(entry.get("fuel_metres")),0,Carts.tank_metres(entry)),"distance_driven":maxf(0,DataSchema.number(entry.get("distance_driven")))})
+		if entry.get("keep")==true: carts[-1].keep=true
+		if mode=="loading":
+			for key in ["store","leg","owed","clock","leave"]:
+				if entry.has(key): carts[-1][key]=entry[key]
 	revision+=1

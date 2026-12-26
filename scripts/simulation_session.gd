@@ -161,7 +161,7 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 			var job:=str(a.get("job","Idle"))
 			# Sending someone to the flats also gives them a bed there.
 			if s!=null and job in ["Work","Rest"] and _world.Restoration.housing(b) and _world.usable_building(b): _world.Restoration.house(_world,b,[s])
-			if b!=null and job=="Work" and b.worker_capacity()==0 and b.kind!="campfire" and _world.Access.sleep_capacity(b)==0 and not (b.kind=="storage" and s!=null and s.carried_amount>0):
+			if b!=null and job=="Work" and b.worker_capacity()==0 and b.kind!="campfire" and _world.Access.sleep_capacity(b)==0 and not (Definitions.general_store(b.kind) and s!=null and s.carried_amount>0):
 				message="This building doesn't need workers"
 			elif s!=null:
 				ok=_world.assign(s,job,int(a.get("building",-1)))
@@ -200,6 +200,12 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 			var created:=_world.place_building(str(a.get("kind","")),DataSchema.vector2i_value(a.get("tile")),int(a.get("rotation",0)))
 			ok=created!=null
 			if ok: id=created.id
+		"build_conveyor":
+			var points:=DataSchema.array(a.get("points")).map(func(p): return DataSchema.vector2i_value(p))
+			message=_world.ConveyorRoute.error(_world,str(a.get("kind","")),points)
+			var laid:=_world.build_conveyor(str(a.get("kind","")),points) if message.is_empty() else []
+			ok=not laid.is_empty()
+			if ok: id=laid[-1]
 		"build_enclosure":
 			var r:=DataSchema.array(a.get("rect"))
 			if r.size()==4:
@@ -220,6 +226,8 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 			ok=_world.remove_poster(int(a.get("hall",-1)),int(a.get("index",-1)))
 		"fit_repair_attachment":
 			ok=_world.Production.fit_attachment(_world,b)
+		"split_share":
+			ok=_world.Industry.Lines.Splitter.set_share(b,int(a.get("way",-1)),int(a.get("share",-1)))
 		"manufacturing_dispatch":
 			ok=_world.Manufacturing.Dispatch.select(_world,b,str(a.get("route","")))
 		"second_recipe":
@@ -239,7 +247,7 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 				match str(a.get("field","")):
 					"display_name": b.display_name=str(a.get("value","")).left(40); ok=true
 					"enabled": b.enabled=a.get("value")==true; ok=true
-					"priority": b.priority=clampi(int(DataSchema.number(a.get("value"),3)),1,5); ok=true
+					"priority": b.priority=clampi(int(DataSchema.number(a.get("value"),5)),1,10); ok=true
 					"condition": b.condition=clampf(DataSchema.number(a.get("value")),0,1); ok=true
 					"hp": b.hp=clampf(DataSchema.number(a.get("value")),0,Definitions.BUILDING_TYPES[b.kind].max_hp); ok=true
 		"focus_dig":
@@ -270,6 +278,7 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 		"insulate": return _world.Needs.Rest.insulate(_world,b)
 		"heating": return _world.Needs.Rest.set_heating(_world,b,str(a.get("source","")))
 		"evict": return _world.Restoration.evict(_world,b,int(a.get("settler",-1)))
+		"load_vehicle": return _world.Industry.Loose.dispatch(_world,b,cart)
 		"station_vehicle": return _world.Frontier.Station.dispatch(_world,cart)
 		"station_delivery": return _world.Frontier.Station.send(_world,s,-1)
 		"station_repair": return _world.Frontier.Station.send(_world,s,int(a.get("role",-2)))
@@ -317,6 +326,12 @@ func _execute(kind:String,a:Dictionary) -> Dictionary:
 				ok=true
 		"cart_order":
 			if not cart.is_empty(): ok=_world.Carts.order(_world,cart,DataSchema.vector2i_value(a.get("tile")),a.get("site")==true)
+		"mining_equipment":
+			ok=_world.Frontier.install_equipment(_world,b,a.get("install",true)==true)
+		"store_duty":
+			ok=_world.Keepers.set_duty(b,str(a.get("duty","")),str(a.get("good","")))
+		"loose_store_good":
+			ok=_world.Industry.Loose.set_good(b,str(a.get("good","")))
 		"ventilation_engine":
 			ok=_world.Industry.install_engine(_world,b,a.get("install",true)==true)
 		"cheat":

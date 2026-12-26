@@ -3,7 +3,7 @@ extends Node3D
 const CargoVisual := preload("res://scripts/cargo_visual.gd")
 const PICKUP = preload("res://scripts/pickup_view.gd")
 const FLATBED: PackedScene = CargoVisual.STANDALONE.truck
-const VEHICLE_BOUNDS := {"cart": Vector3(1.48, 1.16, 2.55), "wheelbarrow": Vector3(0.86, 1.05, 1.72), "pickup": Vector3(2.45, 2.05, 5.4), "lorry": Vector3(3.4, 4.1, 16.2)}
+const VEHICLE_BOUNDS := {"cart": Vector3(1.48, 1.16, 2.55), "wheelbarrow": Vector3(0.86, 1.05, 1.72), "pickup": Vector3(2.45, 2.05, 5.4), "car": Vector3(1.9, 1.61, 4.5), "lorry": Vector3(3.4, 4.1, 16.2)}
 
 const RUIN_SCENES := [
 	preload("res://assets/buildings/ruins/ruined_garage.glb"),
@@ -234,6 +234,7 @@ func _mount(ruin: Node3D, scene: PackedScene) -> Node3D:
 		# Adjacent ranges must meet even on the first frame after a model swap.
 		mesh.visibility_range_begin_margin = 0
 		mesh.visibility_range_end_margin = 0
+	preload("res://scripts/detail_levels.gd").join(model)
 	return model
 
 func _update_factory(id: int, site: Dictionary) -> void:
@@ -449,7 +450,7 @@ func update_live() -> void:
 			elif kind == "pickup":
 				PICKUP.build(node, cart.get("broken", false))
 			else:
-				CargoVisual.build_vehicle(node, "truck" if kind=="lorry" else "motorised_cart")
+				CargoVisual.build_vehicle(node, {"lorry":"truck","car":"car"}.get(kind,"motorised_cart"))
 			var size: Vector3 = VEHICLE_BOUNDS.get(kind, Vector3(2, 2, 3))
 			var title:=label(node, view.state.Carts.display_name(cart).to_upper(), Vector3.UP * (size.y + 0.7))
 			if kind=="wheelbarrow":
@@ -459,6 +460,7 @@ func update_live() -> void:
 			cart_nodes[cart.id]=node
 		var node: Node3D=cart_nodes[cart.id]
 		CargoVisual.update_vehicle(node,cart)
+		if cart.mode=="loading": CargoVisual.raise_heap(node,cart)
 		var destination:Vector3=view.state.Carts.position(cart)
 		var pushed:=false
 		var s=view.state.get_pose(int(cart.driver))
@@ -468,6 +470,9 @@ func update_live() -> void:
 			if s.moving:
 				var direction: Vector3=s.next_point-s.position
 				if direction.length()>0.001: node.rotation.y=atan2(-direction.x,-direction.z)
+		if cart.mode=="loading" and cart.get("leg")=="pour":
+			var store=view.state.get_building(int(cart.store))
+			if store!=null: destination=view.Loose.berth(store,cart); destination.y=0; node.rotation.y=view.Loose.facing(store,cart)
 		node.position=view.travel_pose(node,destination)
 		node.position.y=view.travel_height(node.position)
 		var forward:=Vector3(-sin(node.rotation.y),0,-cos(node.rotation.y))

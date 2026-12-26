@@ -6,6 +6,12 @@ Consolidates everything defined so far. Grades run G1 upward; higher satisfies l
 
 ---
 
+## Working one building grade lower
+
+Goods of G2 and above can also be made in the building one grade below the listed one, in the same line of buildings. Each batch takes twice as long there and uses the same ingredients. For example, a G3 machine tool can make Tool G6, which the G4 machine tool itself needs. G1 goods, field work and maintenance cover keep their listed buildings. The recipe list marks these orders "half speed".
+
+---
+
 ## 1. Carbon & Fuel
 
 See [Mining, recovery and metal states](mining-and-metal-states.md) for the proposed feed controls. Recipes set minimum grades and players select eligible stock. Ore is ungraded.
@@ -667,6 +673,25 @@ The proposed Lorry powertrain options can be built as ICE, hybrid, electric or h
 
 Install one set of the exact garden grade. G1 uses hand tools, G2 uses a cart and implements, G3 uses a tractor in the service yard and G4 fits precision implements to the gantry. G3 and G4 require Hydraulic Equipment G2 and G3 respectively in their recipes. Only Garden G4 requires an Agri-Forestry Robot. Water, glass, light and existing crop recipes still apply. The robot changes the quantity harvested while the crop stays G1.
 
+### Building a vehicle
+
+Every powered vehicle needs a Chassis and either Diesel G2 or electricity in its recipe. Motorised carts and ships use a Frame. Steam locomotives burn coal and balloons have no engine, so neither takes diesel.
+
+Motorised carts, wheelbarrows, pickups (G2), lorries and cars (G2–G4) leave the building as vehicles, parked on clear ground beside the entrance. Powered ones start with a full tank or battery. Salvaged G1 pickups and cars go to Storage until they are reconditioned. Locomotives, ships, aircraft and military vehicles also go to Storage, because nothing can drive them yet.
+
+| Vehicle | Full tank, Diesel G2 | One unit lasts | Full range |
+|---|---:|---:|---:|
+| Motorised cart | 5 | 1 km | 5 km |
+| Pickup | 30 | 3 km | 90 km |
+| Car | 20 | 4 km | 80 km |
+| Lorry | 70 | 2 km | 140 km |
+
+Load makes no difference. A vehicle with a driver fills up from stored Diesel G2 whenever it passes Storage or a Workshop. A settler can also carry fuel to it. Diesel it carries as cargo goes into the tank one unit at a time when it runs dry on the road. An electric car has the same 80 km range as other cars, and one Battery recharges it fully.
+
+An electric car charges from the settlement's electricity while it stands near Storage or a Workshop. If it runs flat elsewhere, a settler can bring it a Battery. Cars carry 20 weight units.
+
+Recipes that use up a finished pickup or car take one that is parked, empty and without a driver.
+
 ### Pickup Truck and Lorry
 
 Pickup Truck has G1 Salvaged pickup and G2 Reconditioned pickup. Lorry has one grade.
@@ -1208,6 +1233,18 @@ Each grade unlocks a local medical production order through matching research. P
 
 Provisional salvage limit per surviving hospital cache is one or two sealed packs total across G1 and G2. A depleted cache or shelled foundation yields none.
 
+### Clinics and Medicine
+
+Clinics use up Medicine to treat injured settlers (owner, 22 December 2026). Each settler treated uses 1 Medicine, which lasts them until midnight.
+
+| Clinic | Settlers treated a day | Beds |
+|---|---:|---:|
+| Improvised Medical Station G1 | 5 | 1 |
+| Community Clinic G2 | 25 | 5 |
+| Medical Centre G3 | 150 | 30 |
+
+Without Medicine in Storage a clinic treats nobody. Clinics also make Medicine from Field Supplies. Antibiotics, Painkillers, IV Fluid and Vaccines have no effect on patients yet.
+
 ### Medical Equipment
 Masks to ventilators. Imaging split out below.
 G1 Hand instruments — Steel G2, boiled. Scalpels, forceps, splints, masks, stretchers
@@ -1281,6 +1318,8 @@ G4 Advanced modern rifles · *Steel G3, Tool G5, Moving Parts G3, Lightweight Al
 G5 Night-capable weapons — **requires Optics G3** · *+ Chips G2, Electrical Components G3, Lightweight Alloy G3*
 
 **Darkness rule.** G1–G4 take a **75 % damage malus when the target is in the dark**: after dusk and before dawn (19:00–05:00; the sun sets 18–19 and rises 05–06) with no lighting within 10 m of the target. **G5 takes no malus** and fights at full damage at night. Lighting near the target (a campfire, a lit kiln, furnace or kitchen, later the Lighting good) lifts the malus for everyone, so lighting the perimeter is the cheap answer and G5 the expensive one. Implemented in `scripts/combat_system.gd` from `data/catalog/combat.json` ("darkness").
+
+**Two ways to make G2 (owner, 22 December 2026).** The Armoury G2 makes it from Wood, Steel, Lead and Munitions G1, with no weapon to start from. It can also refit a Broken Ranged Weapon.
 
 **Broken Ranged Weapons** is a separate good: what ruins and defeated raiders yield. It is repaired into Ranged Weapons (Tool G2+, Moving Parts, Steel) rather than being a rung of the ladder.
 

@@ -20,30 +20,35 @@ func _init() -> void:
 	var steel: Dictionary=Definitions.RECIPES.steel_g1
 	var chamber:=building("process_chamber",2,Vector2i(40,40))
 	w.stock.iron=100; w.stock["iron@2"]=0; w.stock.charcoal=1; w.stock.coal=2
-	expect(not Row.availability(w,chamber,steel).ready,"Iron G1 cannot satisfy Iron G2")
-	for item in Row.availability(w,chamber,steel).inputs:
+	expect(not Row.availability(w,chamber,Definitions.RECIPES.steel_g2).ready,"Iron G1 cannot satisfy Iron G2")
+	expect(not Row.availability(w,chamber,steel).ready,"Steel G1 waits for molten iron")
+	for item in Row.availability(w,chamber,steel).inputs+Row.availability(w,chamber,Definitions.RECIPES.steel_g2).inputs:
 		var location: String="Storage" if item.entry.good=="iron" else "Connected module buffer"
 		expect(item.source==location,"Steel input location for "+item.entry.good)
-	chamber.stats.industrial_batch={"recipe":"steel_g1","inputs":{"iron@2":2,"carbon":1,"heat":2}}
+	chamber.stats.industrial_batch={"recipe":"steel_g1","inputs":{"molten_hematite":12,"carbon":2}}
 	w.stock.charcoal=0; w.stock.coal=0
 	model=Row.availability(w,chamber,steel)
 	expect(model.ready and model.source=="Reserved for this batch","Reserved batch stays green after storage withdrawal")
 	chamber.stats.clear()
-	var mould:=building("casting_mould",3,Vector2i(41,45))
+	var mould:=building("casting_mould",3,Vector2i(30,60)); mould.quarter_turns=1
 	w.buildings.append(chamber); w.buildings.append(mould)
 	w.stock.molten_steel=100
 	expect(not Row.availability(w,mould,Definitions.RECIPES.cast_steel_g1).ready,"Casting ignores global stock")
-	chamber.inventory_buffers.molten_steel=2
+	chamber.inventory_buffers.molten_steel=6
 	expect(Row.availability(w,mould,Definitions.RECIPES.cast_steel_g1).ready,"Casting reads connected chamber")
 	chamber.enabled=false
 	expect(not Row.availability(w,mould,Definitions.RECIPES.cast_steel_g1).ready,"Unavailable upstream is not ready")
 	chamber.enabled=true
-	mould.tile+=Vector2i.RIGHT
+	mould.tile+=Vector2i.DOWN # Along the shared edge its port would only slide.
 	expect(not Row.availability(w,mould,Definitions.RECIPES.cast_steel_g1).ready,"Disconnected upstream is not ready")
 	var furnace:=building("furnace",4)
 	w.stock.molten_hematite=100
 	expect(not Row.availability(w,furnace,Definitions.RECIPES.cast_hematite).ready,"Furnace ignores remote molten hematite")
 	furnace.inventory_buffers.molten_hematite=3
+	expect(not Row.availability(w,furnace,Definitions.RECIPES.cast_hematite).ready,"A cold furnace is not ready")
+	furnace.inventory_buffers.heat=1
+	expect(not Row.availability(w,furnace,Definitions.RECIPES.cast_hematite).ready,"Low heat is not enough")
+	furnace.inventory_buffers["heat@2"]=1
 	expect(Row.availability(w,furnace,Definitions.RECIPES.cast_hematite).ready,"Furnace uses its local buffer")
 	var pump:=building("pump",5,Vector2i(10,10))
 	expect(not Row.availability(w,pump,Definitions.RECIPES.pump).ready,"Dry intake is unavailable")

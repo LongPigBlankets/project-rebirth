@@ -10,6 +10,41 @@ static func reserved(world,b) -> int:
 			used += 1
 	return used
 
+## Patients on their way to this clinic or in one of its beds.
+static func patients(world,b) -> Array:
+	return world.settlers.filter(func(s): return s.need_task=="medical" and int(s.combat.service_building)==b.id)
+
+static func cared_today(world,s) -> bool:
+	return int(s.combat.last_care_day)>=world.day_index()
+
+static func treated_today(world,b) -> int:
+	return int(b.stats.get("care_count",0)) if int(b.stats.get("care_day",-1))==world.day_index() else 0
+
+## Why this clinic can't take one more patient now, or "" if it can. A visit
+## uses one Medicine, which covers that settler until midnight.
+static func care_block(world,b,s=null) -> String:
+	var here:=patients(world,b)
+	if here.size()>=Definitions.care_beds(b.kind): return "All beds taken"
+	if s!=null and cared_today(world,s): return ""
+	var unpaid:=func(p): return not p.combat.in_latrine and not cared_today(world,p)
+	var limit:=Definitions.care_limit(b.kind)
+	if treated_today(world,b)+here.filter(unpaid).size()>=limit: return "Daily limit of %d reached"%limit
+	var promised:int=world.settlers.filter(func(p): return p.need_task=="medical" and unpaid.call(p)).size()
+	if world.Inventory.quantity(world.stock,"medicine")<promised+1: return "Needs Medicine in Storage"
+	return ""
+
+## Spend the Medicine on arrival. Returning the same day costs nothing.
+static func admit(world,b,s) -> bool:
+	if s.combat.in_latrine or cared_today(world,s): return true
+	var limit:=Definitions.care_limit(b.kind)
+	if treated_today(world,b)>=limit or world.Inventory.quantity(world.stock,"medicine")<1: return false
+	world.stock.medicine-=1
+	world.GoodsAccounting.record(world,"medicine",0,1)
+	b.stats.care_count=treated_today(world,b)+1
+	b.stats.care_day=world.day_index()
+	s.combat.last_care_day=world.day_index()
+	return true
+
 static func waste_space(b) -> int:
 	return int(Definitions.BUILDING_TYPES[b.kind].storage_capacity) - int(b.inventory_buffers.get("biowaste",0))
 
@@ -17,25 +52,24 @@ func cancel(world,s) -> void:
 	s.changed_data()
 	if s.combat.in_latrine and s.inside_building>=0:
 		if not world.Access.exit_tent(world,s,true): s.inside_building=-1
-	var b=world.get_building(int(s.combat.service_building))
-	if b!=null and int(b.stats.get("visitor",-1))==s.id: b.stats.visitor=-1
 	s.combat.in_latrine=false; s.combat.visit_seconds=0; s.combat.service_building=-1
 func finish(world,s) -> void:
+	var b=world.get_building(int(s.combat.service_building))
+	var doors:Array=[] if b==null else b.entry_tiles()
 	cancel(world,s)
 	world.Needs.resume(world,s)
-	world.Needs.leave_access(world,s)
+	world.Needs.leave_access(world,s,doors)
 func available(world,b) -> bool:
 	var slots := Definitions.visitor_slots(b.kind)
 	if slots>0:
 		return reserved(world,b) < mini(slots,waste_space(b))
-	var id:=int(b.stats.get("visitor",-1))
-	var visitor=world.get_settler(id)
-	return visitor==null or visitor.need_task not in TASKS or int(visitor.combat.service_building)!=b.id
+	return patients(world,b).size()<Definitions.care_beds(b.kind)
 func visit(world,s,b,task: String) -> bool:
 	s.changed_data()
 	if not world.usable_building(b) or not s.need_task.is_empty() or s.combat.engaged or s.inside_building>=0: return false
 	if task=="latrine" and (Definitions.visitor_slots(b.kind)==0 or int(s.combat.last_latrine_day)>=world.day_index()): return false
-	if task!="equip" and not available(world,b): return false
+	if task=="latrine" and not available(world,b): return false
+	if task=="medical" and not care_block(world,b,s).is_empty(): return false
 	var entrances: Array[Vector2i] = b.entry_tiles()
 	if task=="latrine" and entrances.size()>1:
 		var queues := {}
@@ -48,7 +82,6 @@ func visit(world,s,b,task: String) -> bool:
 	world.Needs.interrupt(world,s,task)
 	s.combat.service_building=b.id; s.combat.visit_seconds=0
 	s.need_target=target
-	if task=="medical": b.stats.visitor=s.id
 	world.command_move(s,target,false); s.activity="Going to "+b.display_name
 	return true
 func request_equipment(world,s,good: String,grade: int) -> bool:
@@ -95,15 +128,22 @@ func service(world,s,delta: float) -> void:
 			s.combat.last_latrine_day=world.day_index()
 			finish(world,s)
 		"medical":
-			s.activity="Receiving medical care"
 			var people: Array=world.combat.staff(world,b)
-			if people.is_empty() or b.mode!="production": finish(world,s); return
-			var total:=0.0; var lead:=0.0
+			if people.is_empty() or b.mode!="production" or not admit(world,b,s): finish(world,s); return
+			# Patients lie inside, so the door stays clear for the next one.
+			s.activity="Receiving medical care"
+			s.inside_building=b.id
+			s.combat.in_latrine=true
+			var lead:=0.0
 			for medic in people:
 				var rate: float=(30.0 if world.Skills.level(medic,"medical")>=1 else 10.0)*medic.working_speed
-				total+=rate; lead=maxf(lead,rate)
-			s.combat.hp=minf(100,float(s.combat.hp)+(lead+(total-lead)*0.25)*delta/3600.0*b.condition)
-			if s.combat.hp>=100 or s.food_seconds<=0 or s.water_seconds<=0: finish(world,s)
+				lead=maxf(lead,rate)
+			s.combat.hp=minf(100,float(s.combat.hp)+lead*delta/3600.0*b.condition)
+			if s.combat.hp<100 and s.food_seconds>0 and s.water_seconds>0: return
+			if not world.Access.exit_tent(world,s,true):
+				s.activity="Waiting for a clear exit"
+				return
+			finish(world,s)
 		"equip":
 			var request: Dictionary=s.combat.equipment_request
 			var good: String=request.get("good",""); var grade:=int(request.get("grade",1))
@@ -124,16 +164,27 @@ func service(world,s,delta: float) -> void:
 static func handles(kind:String) -> bool:
 	return Definitions.visitor_slots(kind)!=0 or kind in Definitions.MEDICAL_STATIONS or kind in Definitions.WATCHTOWERS or Definitions.ARMOURY_HEIGHTS.has(kind) or Definitions.is_field_defence(kind)
 
+## Medics gain practice from patients, whatever else the clinic is making.
+func care(world,b) -> int:
+	if b.mode!="production": return 0
+	var inside:int=patients(world,b).filter(func(s): return s.combat.in_latrine).size()
+	if inside>0:
+		for s in world.combat.staff(world,b): s.working=true; s.activity="Treating injured settlers"; world.Skills.record(world,s,"medical",Definitions.TICK)
+	return inside
+
+static func care_status(world,b,inside:int) -> String:
+	if inside>0: return "Healing %d patient%s"%[inside,"" if inside==1 else "s"]
+	var block:=care_block(world,b)
+	return "Ready for patients" if block.is_empty() else block
+
 func building_tick(world,b) -> bool:
 	if not handles(b.kind): return false
 	if not world.usable_building(b): b.status="Destroyed / unavailable"; return true
 	match b.kind:
 		"medical_station", "medical_station_g2", "medical_station_g3":
 			var people: Array=world.combat.staff(world,b)
-			b.status="Needs 1 worker present" if people.is_empty() else "Ready for patients" if available(world,b) else "Healing patient"
-			var patient=world.get_settler(int(b.stats.get("visitor",-1)))
-			if b.mode=="production" and patient!=null and patient.need_task=="medical" and patient.position.distance_to(Definitions.tile_center(patient.need_target))<1.5:
-				for s in people: s.working=true; s.activity="Treating injured settler"; world.Skills.record(world,s,"medical",Definitions.TICK)
+			var inside:=care(world,b)
+			b.status="Needs 1 worker present" if people.is_empty() else care_status(world,b,inside)
 		_ when b.kind in Definitions.WATCHTOWERS: pass # Combat system updates staff and attraction timer once/tick.
 		"latrine", "public_toilets", "public_toilets_g3":
 			var slots := Definitions.visitor_slots(b.kind)

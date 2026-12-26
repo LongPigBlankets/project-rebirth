@@ -1,4 +1,5 @@
 extends RefCounted
+const STACKS:=["exhaust_tower","exhaust_chimneys"]
 ## Generic value-only exhaust routing. Units are nominal duct-load units/hour,
 ## not kilograms or pollution removal. Passive stacks never filter emissions.
 static func active(world,b,network) -> bool:
@@ -13,12 +14,44 @@ static func active(world,b,network) -> bool:
 		if s.workplace_id==b.id and s.working: return true
 	return false
 
+## The chimney smokes with each batch of the chamber or furnace behind the Ventilation (operation_view.gd draws it).
+static func puff(tower,host) -> void:
+	if host==null: return
+	tower.operation_working=true
+	if tower.operation_batch!=host.batches:
+		tower.operation_batch=host.batches
+		tower.operation_starts+=1
+
+## Where a machine's fumes go: the stack at its own outlet, or the one its neighbours pass them on to (port_slide.gd, flues).
+## Without either, a Heat Source's follow the heat into the furnace or
+## chamber it serves, and those of a furnace or chamber leave through their Ventilation, if that has a stack.
+static func stack(world,b,network,seen:=[]):
+	seen.append(b.id)
+	for tower in network.reached(world,b,"exhaust"):
+		if tower.kind in STACKS: return tower
+	for flue in network.flues:
+		if flue.from!=b.id or flue.to in seen: continue
+		var next=world.get_building(flue.to); var far=stack(world,next,network,seen) if world.usable_building(next) else null
+		if far!=null: return far
+	var on:Array=network.reached(world,b,"heat_w") if b.kind=="heat_source" else network.reached(world,b,"air") if b.kind in ["furnace","process_chamber"] else []
+	for next in on:
+		var found=null if next.id in seen else stack(world,next,network,seen)
+		if found!=null: return found
+	return null
+
+## What a machine that burns something says about its fumes.
+static func report(world,b) -> String:
+	var profile:=DataSchema.dictionary(Definitions.BUILDING_TYPES[b.kind].get("exhaust_profile"))
+	if not profile.has("toxic"): return ""
+	var tower=world.get_building(int(b.stats.get("exhaust_destination",-1)))
+	return "\nToxic exhaust: %.0f an hour while it burns · %s"%[profile.toxic,"to the "+tower.display_name if tower!=null else "escapes here. Place an Exhaust against it, or lay a Gas Pipe to one"]
+
 static func tick(world,network) -> void:
 	var towers:Array=[]
 	for b in world.buildings:
 		b.stats.erase("exhaust_destination")
 		b.stats.erase("exhaust_flow")
-		if b.kind not in ["exhaust_tower","exhaust_chimneys"]: continue
+		if b.kind not in STACKS: continue
 		towers.append(b)
 		b.stats.exhaust_flow={}
 		b.stats.exhaust_received_per_hour=0.0
@@ -27,8 +60,7 @@ static func tick(world,network) -> void:
 	for source in world.prioritized_buildings():
 		var profile:=DataSchema.dictionary(Definitions.BUILDING_TYPES.get(source.kind,{}).get("exhaust_profile"))
 		if profile.is_empty(): continue
-		var tower=network.connected(world,source,"exhaust")
-		if tower!=null and tower.kind not in ["exhaust_tower","exhaust_chimneys"]: tower=null
+		var tower=stack(world,source,network)
 		source.stats.exhaust_destination=tower.id if tower!=null else -1
 		if not active(world,source,network): continue
 		var hourly:Dictionary={}
@@ -48,6 +80,7 @@ static func tick(world,network) -> void:
 			tower.stats.exhaust_overflow_per_hour+=hourly[medium]-amount
 			tower.stats.exhaust_flow[medium]=DataSchema.number(tower.stats.exhaust_flow.get(medium))+amount
 			totals[medium]=DataSchema.number(totals.get(medium))+amount*Definitions.TICK/3600.0
+			if amount>0: puff(tower,source if source.kind in network.FUME_SOURCES else network.connected(world,source,"air"))
 		tower.stats.exhaust_totals=totals
 	for tower in towers:
 		if tower.under_construction or not world.usable_building(tower) or tower.mode!="production": continue

@@ -2,14 +2,13 @@ extends RefCounted
 ## Crop templates and fixed plant share a GLB. One instanced crop is drawn per farm.
 const Cart = preload("res://scripts/cart_logistics.gd")
 static var glass:StandardMaterial3D
-static var finish:StandardMaterial3D
+static var finish:ShaderMaterial
 
 static func build(parent:Node3D,b) -> void:
 	var model:Node3D=load(Definitions.BUILDING_TYPES[b.kind].asset).instantiate()
 	if finish==null:
-		finish=StandardMaterial3D.new()
-		finish.vertex_color_use_as_albedo=true
-		finish.roughness=.72
+		finish=ShaderMaterial.new()
+		finish.shader=preload("res://shaders/crop_field.gdshader")
 		glass=StandardMaterial3D.new()
 		glass.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
 		glass.albedo_color=Color(.53,.71,.77,.18)
@@ -20,7 +19,7 @@ static func build(parent:Node3D,b) -> void:
 			crops[str(item.name).trim_prefix("FarmPlants_")]=item.mesh
 			item.free()
 		else:
-			item.material_override=glass if item.name=="FarmWindowglass" else finish
+			item.material_override=glass if item.name=="FarmWindowglass" else preload("res://scripts/craft_works_view.gd")._well_finish(String(item.name).trim_prefix("Farm"),false)
 	parent.add_child(model)
 	parent.set_meta("farm_crops",crops)
 	var field:=MultiMeshInstance3D.new()
@@ -37,7 +36,9 @@ static func build(parent:Node3D,b) -> void:
 	for i in nx:
 		for j in nz:
 			var pos:=Vector3(10+(i+.5-nx*.5)*6,0,(j+.5-nz*.5)*4)
-			var unit:=Transform3D(Basis(Vector3.UP,PI*((i+j)%2)),pos)
+			# A regular turn showed as a chequerboard: turn by position, and let the stand vary a little in height.
+			var turn:=hash(Vector2i(i*7+3,j*13+5))
+			var unit:=Transform3D(Basis(Vector3.UP,PI*(turn%2)).scaled(Vector3(1.,.9+.2*float(turn/2%16)/15.,1.)),pos)
 			tiles.set_instance_transform(i*nz+j,unit)
 			distant.set_instance_transform(i*nz+j,unit)
 	field.multimesh=tiles

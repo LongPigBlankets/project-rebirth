@@ -46,7 +46,5 @@ static func configure(node:Node,_paint_industry:String="manufacturing") -> void:
 		var level:String=str(node.name).get_slice("_",str(node.name).count("_"))
 		var limits:Vector2=RANGES.get(level,Vector2.ZERO)
 		node.visibility_range_begin=limits.x; node.visibility_range_end=limits.y
-		node.visibility_range_begin_margin=2 if limits.x>0 else 0
-		node.visibility_range_end_margin=2 if limits.y>0 else 0
 		node.visibility_range_fade_mode=GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
 	for child in node.get_children(): configure(child,_paint_industry)
