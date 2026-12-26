@@ -112,7 +112,7 @@ def link(port, kinds, peer, source=0):
 
 
 HEATERS = ladder('flow_heater', 2)
-MIXERS = ladder('mixer', 2)
+MIXERS = ('mixer_g2', 'mixer_g3')   # Grade 1 is an open pan for concrete only.
 DRYERS = ladder('granulator', 2)
 SETTLERS = ladder('settling_tank', 2)
 COOL = link('hot_out', ladder('heat_exchanger', 2), 'gas_in')
@@ -203,7 +203,7 @@ def resolve(r):
     if (k=='paint' or k=='cleaning_products' and label!='Specialist cleaning line'
             or k=='lubricant' and label in ('Lithium soap grease','Fluid blending plant')):
         spec['station']='Mixer'
-        return ('mixer_g1','mixer_g2',)
+        return MIXERS
     hosts=base_hosts(r)
     if (k=='water' and label in ('Settle and filter','Clarify and polish','Recover coal fines')
             or k=='dirt' and label=='Screen and wash spoil' or k=='sand' and label=='Wash and screen'):
@@ -425,14 +425,19 @@ def compile_bills(rules, buildings):
             for line in row['inputs']:
                 add(site,line)
     equipment={
-        'mixer_g1':dict(concrete_block=3,vessel=1,piping=2,motor=1,moving_parts=1),
         'heat_exchanger_g1':dict(concrete_block=2,vessel=1,piping=6),
         'settling_tank_g1':dict(concrete_block=6,piping=3,motor=1,moving_parts=1),
         'flow_heater_g1':dict(concrete_block=3,brick=6,piping=6,vessel=1),
         'granulator_g1':dict(concrete_block=3,vessel=2,piping=4,motor=2,moving_parts=2),
     }
+    # The three Mixers are different machines, each with a bill of its own (docs/mixer.md).
+    mixers={'mixer_g1':dict(brick=20,wood=15,iron=4,tyre=2),
+            'mixer_g2':dict(steel=15,concrete_block=10,frame=2,vessel=2,piping=4,rubber=4,motor=1),
+            'mixer_g3':dict(steel=30,durable_alloy=10,concrete_block=20,vessel=4,piping=8,motor=2,integrated_electronics=1)}
     for b in buildings:
         site=b['id']
+        for good,qty in mixers.get(site,{}).items():
+            add(site,dict(good=good,qty=qty,min_grade=2 if site=='mixer_g3' and good in ('vessel','piping','motor') else 1))
         # The apartment is a restoration site with its own repair bill.
         if site=='apartment_g1' and not b.get('placeable',True):
             bills[site]={}

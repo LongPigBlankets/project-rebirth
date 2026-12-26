@@ -1,6 +1,10 @@
 # The Mixer, grades 1 to 3
 
-*Design of 26 December 2026. The recipes marked "in the game" work today; the three buildings are mockups, not models. Costs, power and speeds are proposals.*
+*26 December 2026. All three are built and in the game. Costs and build times are provisional.*
+
+![The three Mixers in the game](plans/mixers-in-game.jpg)
+
+The owner chose these looks from mockups:
 
 | Grade 1 | Grade 2 | Grade 3 |
 |---|---|---|
@@ -22,21 +26,21 @@ Owner, 26 December 2026: concrete is made from cement in a mixer, blocks are mad
 | | Grade 1, the wheel pan | Grade 2, the tipping pot | Grade 3, the mixing tower |
 |---|---|---|---|
 | Tech Level | 1 | 3 | 5 |
-| Mixes | Concrete and other wet, loose goods | Loose goods and liquids, acids included | The same, with fumes and strong acids |
+| Mixes | Concrete | Loose goods and liquids, acids included | The same, with fumes and strong acids |
 | Machine | Two tractor wheels roll round a brick pan, two ploughs turn the mix back under them | One closed, rubber-lined pot with a stirrer in its lid | One sealed alloy drum under a weighing deck |
-| Driven by | Two people walking the push pole | Motor, about 5 kW | Motor, about 15 kW |
+| Driven by | A push pole | A motor | A motor |
 | Loose goods come in | By barrow over the side | A belt to a skip hoist | Bucket lift to two silos |
-| Liquids come in | Hose from a water tank | Two pipes and hoses, measured by valves | Two alloy tanks, piped up the back legs |
+| Liquids come in | A pipe to the water tank | Two pipes and hoses, measured by valves | Two alloy tanks, piped up the back legs |
 | Thick mixes leave | A gate at the front, then a trough | The pot tips 65 degrees and pours from a low mouth into the hopper under it | A flap under the drum, then a covered belt |
 | Liquids leave | Never | A valve under the pot, then a pipe | A second valve, then a pump and pipe |
 | Concrete an hour | 12 | 24 | 48 |
 | Height | 4 m | 12 m | 18.4 m |
 
-All three stand on 12 x 10 m. Loose goods come in at the west edge, liquids at the north, and everything leaves at the east. The ports slide to a shared edge like those of the other modules.
+All three stand on 12 x 10 m. Loose goods come in at the west edge, liquids at the north, and everything leaves at the east. The liquid outlet of grades 2 and 3 is on the last row, so a Process Column at the back and a Liquid Reactor at the side both fit against the Mixer.
 
 **One vessel for everything.** Each grade has one mixing vessel, not a concrete mixer beside a chemical one. Grades 2 and 3 are closed and lined, so the same vessel can take sand and cement in one order and acid in the next. The two ways out are what differ.
 
-**Grade 1 never takes acid or fuel.** It is an open pan on brick. The rule that lets a machine make goods one grade above it at half speed has to leave liquids out here.
+**Grade 1 never takes acid or fuel.** It is an open pan on brick. The rule that lets a machine make goods one grade above it at half speed gives it Concrete G2 and nothing else.
 
 ## Checked in the drafts
 
@@ -45,11 +49,12 @@ All three stand on 12 x 10 m. Loose goods come in at the west edge, liquids at t
 - Grade 3: the drum stands on its own feet, so the deck carries only the silos and tanks. The fume pipe goes to a washer at the back right corner.
 - Grade 2: the pot was turned from upright to 66 degrees in 3 degree steps. It clears the hopper, belt, lift and drain; only the chute and the slack hoses are in its way.
 - Grade 2: the mouth moved from high on the wall to its foot. From the high mouth, nearly a metre of mix would have stayed in the pot.
-- Not checked: the skip in motion, and how the pipes meet a neighbour in the game.
+- In the finished grade 2 the pot, chute, arm, skip and bucket were moved through their whole paths in steps. Nothing touches except the gear wheel and the pinion that turns it. Its drain dips under the outgoing belt.
+- In the finished grade 3 the control cabin moved to the front, out of the way of the drain pipe.
 
 ## The chemical Mixer becomes grades 2 and 3
 
-The game already has a Mixer G1 at Tech Level 3 and a Mixer G2 at Tech Level 5, for paint, cleaners, lubricants and the feed of the Granulator and polymer lines. Those are the owner's levels for grades 2 and 3. So: **keep one Mixer family.** The wheel pan becomes the new grade 1, the chemical ones move up one grade and get the new models. No save needs converting.
+The game had a Mixer G1 at Tech Level 3 and a Mixer G2 at Tech Level 5, for paint, cleaners, lubricants and the feed of the Granulator and polymer lines. They moved up one grade and got the new models, and the wheel pan is the new grade 1. With liquids grade 2 works at the old grade 1 speed, and grade 3 twice as fast.
 
 | | Goes to the Mixer | Why |
 |---|---|---|
@@ -74,11 +79,11 @@ Each takes an hour.
 | Concrete Blocks G2 | 8 Concrete G2 + 4 rebar + 1 Low heat to 8 (provisional) |
 | Concrete Blocks G3 | 8 Concrete G3 + 4 Rebar G2 + 1 Low heat to 8 (provisional) |
 
-Until the new grade 1 is built, the Press or the chemical Mixer mixes concrete.
+Only a Mixer mixes concrete now. The Press still shapes the blocks.
 
 The Workshop makes concrete and blocks too, at half speed, so blocks are possible from Tech Level 1 (owner, 26 December: "Workshop should be able to do any recipe at 50 pc speed").
 
-## Proposed cost
+## Cost, provisional
 
 | | Materials |
 |---|---|
@@ -88,12 +93,12 @@ The Workshop makes concrete and blocks too, at half speed, so blocks are possibl
 
 Grade 1 asks for no concrete, so the first mixer never waits for the thing it makes.
 
-## What to put right when building from the mockups
+## How they are made
 
-- Grade 2: follow the new draft for the drum, the low mouth and the bare plot. In the picture the liquid pipe and the belt stop short of the slab edge, and the skip has a spout it does not need.
-- Grade 3: follow the new draft for the silos and deck. The picture runs the liquid pump into the covered belt, and the belt into the cabin. They are two separate ways out, as in the draft: the belt from the flap under the drum, the pipe from its own valve.
-- Grade 1 is right as drawn.
+- Models: `tools/blender/wheel_pan_builder.py`, `mixer_builder.py` (grade 2, and `--check` for the moving parts) and `mixing_tower.py`.
+- Motion: `scripts/mixer_model.gd`. The pot only leans for loose goods, which means concrete; everything else drains from below.
+- Test: `tests/mixer_test.gd`.
 
 ## Next
 
-The owner's yes to the three looks, then the models. The drafts are drawn by `mixer_g1_part.py`, `mixer_g2b_part.py` and `mixer_g3b_part.py`, and the briefs are `brief_mixer_g1.md` to `brief_mixer_g3.md`, all in the notes folder `mockups-dec26`.
+The recipes proposed above for grades 2 and 3 (soap, resins, fertiliser liquor, Acid G3 and G4) are not moved yet.

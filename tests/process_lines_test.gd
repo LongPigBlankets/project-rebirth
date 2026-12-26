@@ -105,7 +105,7 @@ func exercise(r:Dictionary,kind:String,choices:Array,turn:int) -> void:
 	if turn%2: visits.reverse()
 	b.progress=0
 	for node in visits: w._production_tick(node)
-	var fast:=nodes.any(func(n): return n.kind in Definitions.PROCESS_G2) and not nodes.any(func(n): return n.kind in Definitions.PROCESS_G1)
+	var fast:=nodes.any(func(n): return Definitions.process_pace(n.kind)==2.) and not nodes.any(func(n): return Definitions.process_pace(n.kind)==1.)
 	var step:=Definitions.TICK*preload("res://scripts/skill_progression.gd").crew_speed([worker],r.knowledge_domain)
 	expect(is_equal_approx(b.progress,step*(2 if fast else 1)) and w.stock==before,"Speed "+tag+" "+b.status)
 	b.progress=r.duration-1

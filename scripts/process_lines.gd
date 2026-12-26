@@ -8,11 +8,12 @@ static func names(kinds:Array) -> String:
 	for kind in kinds:
 		labels.append(str(Definitions.BUILDINGS[kind].name).split(" · ")[0])
 	if labels.size()>1:
-		var stem:=labels[0].trim_suffix(" G1")
+		var first:=int(labels[0].right(1))
+		var stem:=labels[0].trim_suffix(" G"+str(first))
 		var consecutive:=true
 		for i in labels.size():
-			if labels[i]!=stem+" G"+str(i+1): consecutive=false
-		if consecutive: return stem+" G1–G"+str(labels.size())
+			if labels[i]!=stem+" G"+str(first+i): consecutive=false
+		if consecutive: return stem+" G%d–G%d"%[first,first+labels.size()-1]
 	return " / ".join(labels)
 
 static func instruction(source,edge:Dictionary) -> String:
@@ -102,7 +103,9 @@ static func rate(world,b,spec:Dictionary) -> float:
 	if b.kind in Definitions.GAS_POWER_PLANTS: return 1.0
 	if b.kind in Definitions.INDUSTRIAL_CORES:
 		return 2.0 if Definitions.BUILDING_TYPES[b.kind].grade==2 else 1.0
-	var speed:=2.0 if b.kind in Definitions.PROCESS_G2 else 1.0
+	# Concrete an hour: 12, 24 and 48 in the three Mixers.
+	if b.kind in Definitions.MIXERS and spec.get("station")=="Concrete mixer": return pow(2.,Definitions.MIXERS.find(b.kind))
+	var speed:=maxf(1.,Definitions.process_pace(b.kind))
 	if not spec.has("line"): return speed
 	# Only the five scalable equipment families throttle the process.
 	# Fixed auxiliaries such as a condenser do not cancel the G2 upgrade.
@@ -110,8 +113,9 @@ static func rate(world,b,spec:Dictionary) -> float:
 	var slow:=false
 	for id in reservation(world,b).members:
 		var member=world.get_building(id)
-		if member.kind in Definitions.PROCESS_G1: slow=true
-		if member.kind in Definitions.PROCESS_G2: fast=true
+		var pace:=Definitions.process_pace(member.kind)
+		if pace==1.: slow=true
+		if pace==2.: fast=true
 		if member==b: continue
 		member.operation_working=true
 		member.status="Running with "+Definitions.BUILDINGS[b.kind].name

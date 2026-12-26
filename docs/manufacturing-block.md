@@ -168,7 +168,7 @@ The rest, built the same day. Amounts marked * are mine, because the owner gave 
 | Piping G1 | 4 bricks to 1; 4 lead to 2; 3 ceramics to 2; 6 iron to 3 |
 | Piping G2 | 6 Copper G2 to 2; 4 steel to 2; 4 Steel G2 to 4; 2 Copper G2 + 2 Piping G1 to 2 |
 | Wire G1 | 2 Iron to 12 (provisional), or salvage |
-| Wire G2 | 2 Copper G2 to 24; 12 Wire G1 + 2 Copper G2 to 18; 36 Wire G1 + 4 Copper G2 to 36 (the 36 made is my reading) |
+| Wire G2 | 2 Copper G2 to 24; 12 Wire G1 + 2 Copper G2 to 30; 36 Wire G1 + 4 Copper G2 to 60 |
 | Copper Plates | 6 copper to 12 |
 | Sheet G1 | 4 lead to 8; 4 iron to 8 |
 | Sheet G2 | 8 Sheet G1 + 2 steel to 8; 4 steel to 12 (the Rolling Mill makes 24 from 6) |

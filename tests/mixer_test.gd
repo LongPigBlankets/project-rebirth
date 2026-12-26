@@ -1,0 +1,67 @@
+extends SceneTree
+## The three Mixers as installed: they fill their plots, their ports are where the pipes end, they move without leaving the plot, and
+## they mix concrete at the owner's pace. The wheel pan never takes a liquid good.
+const Factory:=preload("res://scripts/power_factory.gd")
+const Routes:=preload("res://scripts/module_routes.gd")
+const Contract:=preload("res://scripts/asset_contract.gd")
+const Lines:=preload("res://scripts/process_lines.gd")
+const Orders:=preload("res://scripts/production_orders.gd")
+const CONCRETE:="order_concrete_1_6165371c65d1"
+var checks:=0
+var failures:=0
+func expect(ok:bool,label:String) -> void:
+	checks+=1
+	if not ok: failures+=1; push_error(label)
+func bounds(node:Node3D,root_node:Node3D,level:="_near") -> AABB:
+	var out:=AABB(); var first:=true
+	for m in ([node] if node is MeshInstance3D else [])+node.find_children("*"+level,"MeshInstance3D",true,false):
+		var to:=Transform3D.IDENTITY; var n:Node=m
+		while n!=root_node: to=n.transform*to; n=n.get_parent()
+		var box:AABB=to*m.get_aabb(); out=box if first else out.merge(box); first=false
+	return out
+func models() -> void:
+	for kind in Definitions.MIXERS:
+		var row:=Routes.row(kind); var model:=Factory.create(kind); expect(model!=null and model.has_method("run"),kind+" moves")
+		if model==null: continue
+		expect(row.footprint==[6,5] or row.footprint==[6.,5.],kind+" stands on 12 by 10 m")
+		for level in ["_near","_medium","_far"]:
+			var box:=bounds(model,model,level); expect(box.position.x>=-6.01 and box.end.x<=6.01 and box.position.z>=-5.01 and box.end.z<=5.01,"%s%s stays on its plot %s"%[kind,level,box])
+			expect(box.size.x>11.7 and box.size.z>9.7 and box.end.y<=row.hit_height+.01 and box.end.y>row.hit_height-.8,"%s%s fills it, %.1f m tall"%[kind,level,box.end.y])
+		for port in row.ports:
+			var mark:=model.find_child("Port_"+port.id,true,false) as Node3D
+			expect(mark!=null and mark.position.distance_to(Contract.position(port,row.footprint))<.01,kind+" "+port.id)
+	var pan:=Factory.create("mixer_g1")
+	expect(not pan.node("Fresh").visible,"An idle pan is empty")
+	for i in 30:
+		pan.run(.5,true); var box:=bounds(pan.node("Rotor"),pan); expect(box.position.x>-6. and box.end.x<6. and box.position.z>-5. and box.end.z<5. and box.position.y>.4,"The beam stays over the plot %s"%box)
+	expect(pan.node("Fresh").visible and is_equal_approx(pan.node("WheelA").rotation.x,-pan.node("WheelB").rotation.x) and pan.angle>10.,"The wheels roll")
+	var pot:=Factory.create("mixer_g2"); var leant:=0.; var poured:=false; var hoist:=0.
+	for i in int(pot.period()*4.):
+		pot.pose(i*.25,true); var lean:float=pot.node("Pot").rotation.x; leant=maxf(leant,lean); poured=poured or pot.node("Stream").visible; hoist=maxf(hoist,pot.node("Skip").position.y)
+		if pot.node("Stream").visible: expect(lean>deg_to_rad(60.) and pot.node("Gate").position.x>.2,"It pours only when it leans and its mouth is open")
+		if lean>.01: expect(is_equal_approx(pot.node("Chute").rotation.x,deg_to_rad(43.)) and is_equal_approx(pot.node("Arm").rotation.y,deg_to_rad(39.5)) and pot.node("Skip").position.y<1.1,"Chute, arm and skip are out of the way at %.1f"%(i*.25))
+		expect(bounds(pot,pot).end.y<=Routes.row("mixer_g2").hit_height+.01,"The pot stays under its height")
+		var rope:Node3D=pot.node("Rope"); expect(absf(rope.position.y-rope.scale.y-(pot.node("Skip").position.y+.56))<.02,"The rope reaches the skip at %.1f"%(i*.25))
+	expect(absf(leant-deg_to_rad(65.))<.001 and poured and hoist>10.,"The skip climbs, the pot leans 65 degrees and pours")
+	for i in int(pot.period()*4.): pot.pose(i*.25,false); expect(pot.node("Pot").rotation.x==0. and not pot.node("Stream").visible,"A liquid never tips the pot")
+	pot.pose(0.); pot.clock=pot.LOAD+pot.STIR+pot.CLEAR+pot.TIP
+	for i in 400: pot.run(.2,false)
+	pot.clock=pot.LOAD+pot.STIR+pot.CLEAR+pot.TIP; pot.speed=1.
+	for i in 400: pot.run(.2,false)
+	expect(is_zero_approx(pot.node("Pot").rotation.x),"A stopped pot swings back upright")
+func pace() -> void:
+	for i in 3:
+		var kind:String=Definitions.MIXERS[i]; var types:Dictionary=Definitions.BUILDING_TYPES[kind]; var w:=WorldState.new(false); w.research.cheat_unlock_all=true
+		var b:=BuildingData.new(); b.kind=kind; b.id=1; w.buildings.append(b)
+		expect(CONCRETE in types.allowed_recipes and w.set_recipe(b,CONCRETE),kind+" mixes concrete")
+		var recipe:Dictionary=Definitions.RECIPES[CONCRETE]; var hourly:float=Lines.rate(w,b,recipe.production)*3600./recipe.duration*recipe.produces[0].qty
+		expect(hourly==[12.,24.,48.][i],"%s mixes %s an hour"%[kind,hourly]); expect(types.tech_level==[1,3,5][i],kind+" Tech Level")
+	for id in Definitions.BUILDING_TYPES.mixer_g1.allowed_recipes: expect(Definitions.RECIPES[id].product_family=="concrete","The wheel pan makes only concrete, not "+id)
+	expect("order_concrete_2_6cc1944e40c7" in Definitions.BUILDING_TYPES.mixer_g1.half_speed,"The wheel pan makes Concrete G2 at half speed")
+	for id in ["order_paint_1_0f6c15142435","order_lubricant_3_09c27ef8a3b5"]: expect(id in Definitions.BUILDING_TYPES.mixer_g2.allowed_recipes and id in Definitions.BUILDING_TYPES.mixer_g3.allowed_recipes,"Mixers G2 and G3 take "+id)
+	for kind in Definitions.BUILDING_TYPES:
+		if kind.begins_with("press_"): expect(CONCRETE not in Definitions.BUILDING_TYPES[kind].allowed_recipes,kind+" shapes concrete and no longer mixes it")
+	expect(Lines.names(["mixer_g2","mixer_g3"])=="Mixer G2–G3" and Lines.names(["settling_tank_g1","settling_tank_g2"])=="Settling Tank G1–G2","Names of partners")
+func _init() -> void:
+	models(); pace()
+	print("MIXER_TEST: %d checks, %d failures"%[checks,failures]); quit(1 if failures else 0)

@@ -77,7 +77,7 @@ func check_order(kind:String,id:String,turn:int,mixed:=false) -> void:
 	var w:=WorldState.new()
 	w.needs_enabled=false
 	w.research.cheat_unlock_all=true
-	var large:=kind in Definitions.PROCESS_G2
+	var large:=Definitions.process_pace(kind)==2.
 	var grade2_partner:=large!=mixed
 	var primary_left:bool=(Definitions.process_base(kind)=="flow_heater_g1")!=(turn>=2)
 	var shift:=Vector2i.ZERO
@@ -129,6 +129,7 @@ func check_order(kind:String,id:String,turn:int,mixed:=false) -> void:
 		if turn%2==0:w._production_tick(partner)
 	b.progress=0
 	var speed:=2. if large and not mixed else 1.
+	if r.production.station=="Concrete mixer": speed=2.*speed
 	if id in Definitions.BUILDING_TYPES[kind].get("half_speed",[]): speed/=2. # A product one grade above the machine.
 	var stock:=w.stock.duplicate()
 	w._production_tick(b)
@@ -160,7 +161,8 @@ func check_line(primary:String,helper:String) -> void:
 	var left:=primary.begins_with("flow_heater")
 	var offset:=13 if primary in Definitions.PROCESS_G2 else 8
 	var b:=w.place_building(primary,Vector2i(4 if left else 4+offset,4),0,true)
-	var partner:=w.place_building(helper,Vector2i(4+offset if left else 4,4),0,true)
+	var mixer:=helper in Definitions.MIXERS # Its liquid leaves on the fifth row, where the Granulator's inlet has to stand.
+	var partner:=w.place_building(helper,Vector2i(4+offset if left else (4+offset-6 if mixer else 4),4+Definitions.BUILDING_TYPES[primary].ports.filter(func(p): return p.id=="slurry_in")[0].offset[1]-4 if mixer else 4),0,true)
 	expect(b!=null and partner!=null,"Build line "+primary)
 	if b==null or partner==null:return
 	for id in Definitions.BUILDING_TYPES[primary].allowed_recipes:
@@ -193,16 +195,16 @@ func check_line(primary:String,helper:String) -> void:
 	expect(false,"No paired recipe "+primary)
 
 func _init() -> void:
-	check_line("granulator_g1","mixer_g1")
+	check_line("granulator_g1","mixer_g2")
 	check_line("flow_heater_g1","heat_exchanger_g1")
-	check_line("granulator_g2","mixer_g2")
+	check_line("granulator_g2","mixer_g3")
 	check_line("flow_heater_g2","heat_exchanger_g2")
-	for kind in Definitions.PROCESS_EQUIPMENT:
-		check_model(kind)
+	for kind in Definitions.PROCESS_EQUIPMENT+["mixer_g2","mixer_g3"]:
+		if kind in Definitions.PROCESS_EQUIPMENT: check_model(kind) # The Mixers have a test of their own (mixer_test.gd).
 		for id in Definitions.BUILDING_TYPES[kind].allowed_recipes:
 			# Longer lines and other grade ladders run in process_lines_test.
 			var line:Array=Definitions.RECIPES[id].production.get("line",[])
-			if not line.is_empty() and (line.size()!=1 or line[0].kinds[0] not in ["heat_exchanger_g1","mixer_g1"]): continue
+			if not line.is_empty() and (line.size()!=1 or line[0].kinds[0] not in ["heat_exchanger_g1","mixer_g2"]): continue
 			for turn in (4 if Definitions.RECIPES[id].production.has("line") else 1):
 				check_order(kind,id,turn)
 				if Definitions.RECIPES[id].production.has("line"):check_order(kind,id,turn,true)

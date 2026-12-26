@@ -150,8 +150,8 @@ VARIANTS = {
     ('order_piping_1_8099125b5a7a', 'From bricks'): ([line('brick', 4)], 1, ''),
     ('order_piping_2_74152a7803b1', 'From grade 2 steel'): ([line('steel', 4, 2)], 4, ''),
     ('order_piping_2_74152a7803b1', 'Copper sleeve on grade 1 pipe'): ([line('copper', 2, 2), line('piping', 2, 1, 1)], 2, ''),
-    ('order_wire_2_e47445a95529', 'Copper over grade 1 wire'): ([line('wire', 12, 1, 1), line('copper', 2, 2)], 18, ''),
-    ('order_wire_2_e47445a95529', 'Strand and coat grade 1 wire'): ([line('wire', 36, 1, 1), line('copper', 4, 2)], 36, ''),
+    ('order_wire_2_e47445a95529', 'Copper over grade 1 wire'): ([line('wire', 12, 1, 1), line('copper', 2, 2)], 30, ''),
+    ('order_wire_2_e47445a95529', 'Strand and coat grade 1 wire'): ([line('wire', 36, 1, 1), line('copper', 4, 2)], 60, ''),
     ('order_sheet_1_04be13b6122f', 'From lead'): ([line('lead', 4)], 8, ''),
     ('order_moving_parts_1_a667cf9006bf', 'From iron and wood'): ([line('iron', 2), line('wood', 2)], 4, ''),
     ('order_moving_parts_1_a667cf9006bf', 'From iron'): ([line('iron', 4)], 8, ''),
@@ -194,7 +194,7 @@ def owner_batches(orders):
 
 
 # Owner, 26 December 2026: a mixer turns cement into concrete, and a shaping machine turns concrete into blocks.
-# Until the Concrete Mixer is built (docs/mixer.md) the Press that mixed it before, or a Mixer, does the first step.
+# Mixers G1 to G3 stand at Tech Levels 1, 3 and 5 (docs/mixer.md).
 # Grade 1 amounts are the owner's; grades 2 and 3 are provisional.
 BLOCKS = {1: 'order_concrete_block_1_94ec3309ed03', 2: 'order_concrete_block_2_d138444cfce8', 3: 'order_concrete_block_3_ef1b269ca1e7'}
 SCREENED = 'order_concrete_block_1_51db432eb380'
@@ -231,7 +231,7 @@ def concrete(orders):
     made = []
     for level, label, consumes, detail in mixes:
         near = known[BLOCKS[level]]
-        hosts = [h for h in near['hosts'] if h.startswith('press_')]+['mixer_g1', 'mixer_g2'][level//3:] # The two chemical Mixers stand at Tech Levels 3 and 5.
+        hosts = ['mixer_g1', 'mixer_g2', 'mixer_g3'][level-1:]
         order = manufacture('concrete', 'Concrete', level, label, near['production']['group'], near['knowledge_domain'], hosts, consumes, detail)
         order['production']['station'] = 'Concrete mixer'
         order['produces'][0]['qty'] = 12

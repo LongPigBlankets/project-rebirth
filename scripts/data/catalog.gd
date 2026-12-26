@@ -93,6 +93,8 @@ static func _lend_recipes(buildings:Dictionary,recipes:Array) -> void:
 		for host in recipe.hosts:
 			var id:String=lower[host]
 			if id.is_empty() or id in recipe.hosts: continue
+			# The first Mixer is an open pan: no acid, paint or other liquid goods.
+			if id=="mixer_g1" and recipe.production.get("station")!="Concrete mixer": continue
 			var building:Dictionary=buildings[id]
 			# Buildings without production orders of their own stay as they are.
 			if not building.get("capabilities",{}).has("production_orders"): continue
