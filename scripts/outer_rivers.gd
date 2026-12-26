@@ -27,11 +27,12 @@ static func channels(water: Dictionary, level, apron := false) -> void:
 		var bank := north_bank(x)
 		var cut:=_cap(mini(x+13,179-x)+0.5,NORTH_WIDTH) if apron else 0
 		for y in range(bank+cut,bank+NORTH_WIDTH-cut): water[Vector2i(x,y)] = level
-	for y in range(-150 if apron else 50,100):
-		if apron and y >= 50 and y < 100: continue
+	# The playable launch bank replaces the old decorative western
+	# continuation. Both rendering and navigation use this same edge.
+	if apron: return
+	for y in range(50,100):
 		var bank := west_bank(y)
-		var cut:=_cap(y+150.5,WEST_WIDTH) if apron else 0
-		for x in range(bank+cut,bank+WEST_WIDTH-cut): water[Vector2i(x,y)] = level
+		for x in range(bank,bank+WEST_WIDTH): water[Vector2i(x,y)] = level
 
 static func populate(world) -> void:
 	channels(world.water_tiles,true)

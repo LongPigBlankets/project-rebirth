@@ -93,6 +93,7 @@ var speed: float = Definitions.DEFAULT_SPEED
 var previous_speed: float = Definitions.DEFAULT_SPEED
 var selected_kind: String = ""
 var selected_id: int = -1
+const Fields=preload("res://scripts/underground_fields.gd")
 var build_kind: String = ""
 var build_rotation: int = 0
 var last_preview: String = ""
@@ -765,11 +766,13 @@ func _update_preview() -> void:
 	if point == null: return
 	var tile = Definitions.world_tile(point)
 	var error = state.placement_error(build_kind, tile, build_rotation)
-	var key: String = "%s:%s:%d:%s" % [build_kind, tile, build_rotation, error]
+	var survey:=Fields.placement_hint(state,build_kind,tile) if Fields.supports(build_kind) else ""
+	var key: String = "%s:%s:%d:%s:%s" % [build_kind, tile, build_rotation, error, survey]
 	if key != last_preview:
 		last_preview = key
 		view.show_preview(build_kind, tile, build_rotation, error.is_empty())
 		build_hint.text = "%s · tile %d, %d · R rotate · right-click cancel" % [Definitions.BUILDINGS[build_kind].name, tile.x, tile.y] if error.is_empty() else error
+		if not survey.is_empty(): build_hint.text+=" · "+survey
 
 func _place_at(screen: Vector2) -> void:
 	var point: Variant = _ground_point(screen)
@@ -1614,7 +1617,15 @@ func _show_building(b) -> void:
 	building_facts.size = _fact(facts, "footprint")
 	building_facts.size.text = "%d×%d" % [b.footprint().x, b.footprint().y]
 	building_facts.size.tooltip_text = "Footprint · %d × %d tiles (1 tile = 2 m)" % [b.footprint().x, b.footprint().y]
-	if not b.under_construction: _recipe_controls(b)
+	if b.kind in Definitions.PROCESS_EQUIPMENT:
+		var site:Dictionary=Definitions.Catalog.index("buildings")[b.kind]
+		var metres:Array=site.footprint_m
+		building_facts.size.text="%d × %d m"%[metres[0],metres[1]]
+		building_facts.size.tooltip_text="TL%d · %d × %d tiles including couplings"%[int(site.tech_level),d.size.x,d.size.y]
+	if not b.under_construction:
+		building_facts.maintenance=_paragraph(inspector,"")
+		if Fields.supports(b.kind): building_facts.deposit=_paragraph(inspector,"")
+		_recipe_controls(b)
 	if not b.under_construction and b.kind in preload("res://scripts/workshop_manuals.gd").SHOPS:
 		preload("res://scripts/manuals_panel.gd").new().build(self,b)
 	_hint(inspector, d.description)
@@ -1665,7 +1676,11 @@ func _show_building(b) -> void:
 		preload("res://scripts/residents_panel.gd").new().build(self,b)
 	if b.worker_capacity()==0:
 		_paragraph(inspector,"This building doesn't need workers")
-	if b.worker_capacity() > 0:
+	if b.stats.has("process_owner"):
+		for s in state.settlers:
+			if state.assigned_to(s,b.id):
+				_button(inspector,s.display_name+" · unassign",func() -> void: _command("assign",{"settler":s.id,"job":"Idle"}); _show_building.call_deferred(b))
+	elif b.worker_capacity() > 0:
 		_label(inspector, "WORKERS", 13, GOLD)
 		var worker_picker:=OptionButton.new()
 		worker_picker.name="WorkerPicker"
@@ -1693,7 +1708,7 @@ func _show_building(b) -> void:
 			message("No available worker slot or reachable idle settler."))
 	_refresh_live_details()
 
-func _fill_recipe_picker(picker:OptionButton, allowed:Array, selected:String, query:String) -> void:
+func _fill_recipe_picker(picker:OptionButton, allowed:Array, selected:String, query:String, host:String) -> void:
 	picker.clear()
 	var terms:=query.to_lower().split(" ",false)
 	var current:=-1
@@ -1702,6 +1717,8 @@ func _fill_recipe_picker(picker:OptionButton, allowed:Array, selected:String, qu
 		var meta:Dictionary=r.production
 		if not terms.is_empty():
 			var text:=str(r.name," ",meta.get("group","")," ",meta.get("station","")," ",meta.get("source",""))
+			for edge in meta.get("line",[]):
+				for kind in edge.kinds: text+=" "+Definitions.BUILDINGS[kind].name
 			for ingredient in r.consumes+r.produces:
 				text+=" "+Definitions.GOODS[ingredient.good].name
 			text=text.to_lower()
@@ -1714,6 +1731,8 @@ func _fill_recipe_picker(picker:OptionButton, allowed:Array, selected:String, qu
 		picker.set_item_disabled(idx,not state.recipe_unlocked(id))
 		picker.set_item_metadata(idx,id)
 		var tip:=str(r.name," · ",meta.get("station",Definitions.BUILDINGS[r.building_type].name))
+		if meta.has("line"):
+			tip+="\n"+preload("res://scripts/process_lines.gd").guide(host,meta.line)
 		var warning:String=preload("res://scripts/data/catalog.gd").document("production_warnings").get(id,"")
 		if not warning.is_empty(): tip+="\n"+warning
 		picker.get_popup().set_item_tooltip(idx,tip)
@@ -1723,6 +1742,15 @@ func _fill_recipe_picker(picker:OptionButton, allowed:Array, selected:String, qu
 	if current<0: picker.text="No matching recipes" if picker.disabled else "Select a recipe (%d)"%picker.item_count
 
 func _recipe_controls(b) -> void:
+	var process_kind:=Definitions.process_base(b.kind)
+	if b.stats.has("process_owner"):
+		var owner=state.get_building(int(b.stats.process_owner))
+		if owner!=null:
+			_hint(inspector,"Part of "+Definitions.cached_recipe(owner.kind,owner.current_recipe).name+". Assign workers or change the order at "+Definitions.BUILDINGS[owner.kind].name+".")
+			return
+	if process_kind=="heat_exchanger_g1":
+		_hint(inspector,"Join the gas inlet to a Heating Container or Gas Reactor. Select the order at the start of the line.")
+		return
 	var allowed: Array=Definitions.BUILDING_TYPES[b.kind].allowed_recipes
 	if allowed.is_empty(): return
 	_label(inspector,"RECIPE",13,GOLD)
@@ -1736,9 +1764,9 @@ func _recipe_controls(b) -> void:
 			search.name="RecipeSearch"
 			search.placeholder_text="Search goods, ingredients or facilities"
 			search.clear_button_enabled=true
-			search.text_changed.connect(func(query:String): _fill_recipe_picker(picker,allowed,current.id,query))
+			search.text_changed.connect(func(query:String): _fill_recipe_picker(picker,allowed,current.id,query,b.kind))
 			inspector.add_child(search)
-		_fill_recipe_picker(picker,allowed,current.id,"")
+		_fill_recipe_picker(picker,allowed,current.id,"",b.kind)
 		picker.item_selected.connect(func(index: int):
 			var result:=_command("recipe",{"building":b.id,"recipe":picker.get_item_metadata(index)})
 			message("Recipe changed; work progress restarted." if result.ok else "Recipe unavailable or a batch is already in progress.")
@@ -1749,10 +1777,21 @@ func _recipe_controls(b) -> void:
 	if not warning.is_empty(): _hint(inspector,warning)
 	var spec:Dictionary=current.production
 	if not spec.is_empty():
-		_paragraph(inspector,str(spec.group,"  /  ",spec.station),GOLD)
+		var station:String=spec.station
+		if spec.has("line"): station=Definitions.BUILDINGS[b.kind].name.split(" · ")[0]
+		if process_kind=="settling_tank_g1": station="Settling Tank"
+		if process_kind=="granulator_g1":
+			station="Granulation" if spec.has("line") else "Powder drying"
+		_paragraph(inspector,str(spec.group,"  /  ",station),GOLD)
+		if spec.has("line"):
+			_hint(inspector,preload("res://scripts/process_lines.gd").guide(b.kind,spec.line))
 		if spec.get("temporary_host",false):
 			_hint(inspector,"Temporary production site until the dedicated facility is available.")
-		if spec.get("source","")!="":
+		if spec.has("deposit"):
+			_hint(inspector,"Centre this building inside the surveyed %s ring."%Fields.NAMES[spec.deposit])
+		elif spec.get("coastal",false):
+			_hint(inspector,"Place the intake within 3 tiles of the sea. Rivers and ponds supply fresh water.")
+		elif spec.get("source","")!="":
 			var site:=str(spec.source)
 			if spec.get("finite",false):
 				var left:=int(spec.get("limit",1))-int(state.production_state.get(spec.reserve,0))
@@ -1767,7 +1806,7 @@ func _recipe_controls(b) -> void:
 				_button(inspector,"Fit attachment · 1 Tool G2+",func():
 					if _command("fit_repair_attachment",{"building":b.id}).ok:
 						_show_building.call_deferred(state.get_building(b.id))
-					else: message("Requires one Tool G2 or better and a working Workshop."))
+					else: message("Requires one Tool G2 or better and a working workshop or O&M repair bay."))
 		if spec.has("catalyst"):
 			_paragraph(inspector,"Retained catalyst · "+Definitions.GOODS[spec.catalyst.good].name+" G%d+"%spec.catalyst.min_grade)
 		if spec.has("installed") and not b.stats.get("equipped",{}).has(current.id):
@@ -1915,8 +1954,8 @@ func _refresh_live_details() -> void:
 				stored.append("%s G%d: %.1f"%[Definitions.GOODS[state.Inventory.good(token)].name,state.Inventory.grade(token),b.inventory_buffers[token]])
 			if not stored.is_empty(): live_details.text+="\nBuffers: "+" · ".join(stored)
 		if b.kind=="storage": live_details.text+="\nWater delivered here: %d\nUsable for drinking and refilling small containers\nSettlement stock: Hematite %d\nCars %d · Engines %d · Diesel %d L" % [state.Water.stored(b),state.stock.hematite,state.stock.car,state.Inventory.quantity(state.stock,"engine"),state.stock.get("diesel@2",0)]
-		if b.kind=="pump": live_details.text+="\nA connected garden fills first. Haul surplus water to storage."
-		if b.kind in Definitions.GARDENS and b.kind!="garden_g1":
+		if b.kind=="pump": live_details.text+="\nA connected garden or industrial farm fills first. Haul surplus water to storage."
+		if b.kind in Definitions.IRRIGATED_SITES and b.kind!="garden_g1":
 			live_details.text+="\nWater inlet · %.0f / %.0f L   Storage · %.0f L"%[DataSchema.number(b.inventory_buffers.get("water")),Definitions.BUILDING_TYPES[b.kind].ports[0].storage_capacity,state.stock.water]
 		if b.kind=="furnace":
 			live_details.text+="\nMolten Hematite in furnace: %.2f"%DataSchema.number(b.inventory_buffers.get("molten_hematite"))
@@ -2006,6 +2045,20 @@ func _fact(parent: Node, icon: String) -> Button:
 	return chip
 
 func _refresh_facts(b, count: Vector2i) -> void:
+	var deposit:Label=building_facts.get("deposit")
+	if is_instance_valid(deposit):
+		var field:=Fields.at_site(b)
+		deposit.text=Fields.summary(state,field) if not field.is_empty() else ("Sea coast · seawater intake" if Fields.near_sea(b) else "No matching underground field")
+	var service:Label=building_facts.get("maintenance")
+	if is_instance_valid(service):
+		var orders=preload("res://scripts/production_orders.gd")
+		var own:bool=b.kind in Definitions.MAINTENANCE_CENTRES
+		var radius:float=orders.maintenance_radius(state,b) if own else orders.maintenance_at(state,b)
+		service.visible=own or radius>0
+		if own:
+			service.text="Active maintenance coverage · %d m"%radius if radius>0 else "Maintenance coverage inactive"
+		elif service.visible:
+			service.text="Covered by O&M centre · %d m radius"%radius
 	var chip: Button = building_facts.get("staff")
 	if is_instance_valid(chip):
 		chip.text = "%d/%d" % [count.x, b.worker_capacity()]

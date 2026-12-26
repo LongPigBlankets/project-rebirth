@@ -121,7 +121,7 @@ def compile_review(path):
             for route in y['routes']:
                 if route['name'].startswith('World wiring') and route['outputs'][0]['good']=='scrap':
                     continue
-                emit(route)
+                emit(route, field=bool(route.get('field')))
 
     # An acquisition is a crew order, not a free repeatable manufacturing recipe.
     # Keep finite salvage distinct from repeatable extraction and harvesting.
@@ -129,14 +129,16 @@ def compile_review(path):
     with audit.open(encoding='utf-8-sig') as fp:
         sources = {(r[3], int(r[1])): r[5] for r in list(csv.reader(fp))[1:] if r[7]=='True'}
     for (k,g), detail in sources.items():
+        # Wreck salvage already awards the actual chassis at its location.
+        if k == 'chassis': continue
         y = items[k]['levels'][g-1]
         source = y['source'] if y['source'] not in ('','Salvage') else detail.split('.')[0]
         renewable = k in {'wood','clay','berries','mixed_ore','coal','fuel_coal','crude_oil','limestone','gypsum',
-                          'bog_iron_oxide','ethane','wool','honey','rubber','yeast','solid_rubbish'}
+                          'bog_iron_oxide','wool','honey','rubber','yeast','solid_rubbish'}
         products = [dict(good=k,grade=g,qty=4 if k in ('limestone','gypsum') else 1)]
         inputs = []
-        if k == 'ethane':
-            products.append(dict(good='methane',grade=1,qty=1))
+        if k == 'crude_oil':
+            inputs.append(dict(good='electricity',min_grade=1,qty=1))
         if k == 'crude_oil' and g == 1:
             inputs.append(dict(good='heat',min_grade=1,qty=1))
         emit(dict(name='Gather' if renewable else 'Recover', inputs=inputs, outputs=products,
@@ -152,10 +154,10 @@ def compile_review(path):
         if order.get('module') == 'liquid_valve':
             key = order['consume'][0]['good']
             recipes.append(dict(id='order_discharge_'+key, name=order['name'], product_family=key,
-                                building_type='pump', hosts=['pump'], duration=3600,
+                                duration=3600,
                                 knowledge_domain='mechanical', consumes=order['consume'], produces=[],
                                 production=dict(group='Water treatment', station='Liquid Valve',
-                                                action='discharge', detail='Discharge at a riverbank. Adds surface water pollution.')))
+                                                action='discharge', detail=order['detail'])))
     # The authored continuous generator is tied to a physical shaft.
     # Reuse its conversion ratio for the reviewed standalone generators.
     generator = next(row for row in json.loads((CAT/'recipes.json').read_text())

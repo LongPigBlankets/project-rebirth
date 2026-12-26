@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Rebirth · Production buildings</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f1ea;color:#203535;font:15px/1.47 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{display:grid;grid-template-columns:263px minmax(0,1fr)}aside{height:100vh;position:sticky;top:0;background:#153735;color:#fbf7ea;padding:25px 13px;overflow:auto}
+label,.caps,figcaption,h4{font-weight:700;font-size:11px;letter-spacing:1.3px;text-transform:uppercase}
+h1{font:normal clamp(30px,3.4vw,51px)/1.08 Georgia,serif;letter-spacing:-1.25px;margin:9px 0 12px}
+aside header{padding:0 10px 11px}aside header div{font-size:23px;font-weight:600;letter-spacing:-.7px}aside small,aside .caps{color:#d9bf88}
+a{color:inherit;text-underline-offset:3px}input,button{color:inherit;font:inherit}button{cursor:pointer;border:none}
+input[type=search]{background:#ffffff0c;padding:11px 13px;border:1px solid #819590;border-radius:5px;width:100%;margin-top:19px;font-size:14px}
+input::placeholder{color:#c7d5d1}nav a{font-size:13px;text-decoration:none;display:grid;grid-template-columns:22px 1fr 19px;align-items:start;gap:5px;padding:9px;border-radius:4px;color:#e5ede6}
+nav a:hover{background:#304e48}nav a.active{background:#ecd29e;color:#1c352f;font-weight:650}nav i,nav b{font:12px/1.6 ui-monospace,monospace;opacity:.78}
+main{padding:30px clamp(22px,3vw,60px) 60px;width:100%;max-width:1710px;margin:auto;margin-top:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.muted{color:#5d706a}p{margin:8px 0 17px;max-width:83ch}
+.controls{margin:18px 0 12px}button,.link{display:inline-block;border:1px solid #b7bcb1;border-radius:5px;padding:9px 15px;background:#faf9f4;font-size:13px;text-decoration:none;font-weight:600}
+button.active,.link.primary{color:white;background:#1f5550;border-color:#1f5550}button:hover,.link:hover{border-color:#27756a}
+#grades,.links{display:flex;gap:6px;flex-wrap:wrap}#step button{font-size:16px;padding:4px 13px;margin-left:4px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:15px}figure{margin:0;min-width:0;background:#e1dbd1;border-radius:6px;overflow:hidden}
+figure a{display:block;aspect-ratio:1.19;overflow:hidden;position:relative;cursor:zoom-in}figure img{display:block;width:100%;height:100%;object-fit:contain}
+#concept{position:absolute;height:100%;top:0;max-width:none}figcaption{background:#e4e0d6;padding:9px 13px;display:flex;justify-content:space-between}
+h2{font-size:20px;margin:0 0 7px;letter-spacing:-.5px}h4{margin:0 0 7px;color:#52716c}
+section{padding:20px 0;border-bottom:1px solid #cccec3}.details{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;font-size:14px}.details p{margin-bottom:4px}
+#recipes{margin-top:14px}article{display:grid;grid-template-columns:38px minmax(180px,1fr) 2fr;gap:12px;padding:12px 0;border-top:1px solid #d9dbd1;font-size:14px}
+article b{color:#426a62}article span{color:#516360}mark{background:#ebd299}
+footer{padding:18px 0;font-size:13px;color:#546962}footer a{margin-right:19px}summary{cursor:pointer;font-weight:600}
+dialog{width:96vw;background:#193a38;color:white;border:none;border-radius:6px;padding:8px}dialog img{width:100%;max-height:82vh;object-fit:contain}dialog button{color:#21312d}dialog::backdrop{background:#081c1ce0}
+@media(max-width:910px){body{grid-template-columns:206px minmax(0,1fr)}.compare{gap:8px}figcaption{letter-spacing:.4px}.details{grid-template-columns:1fr}article{display:block}article b{margin-right:10px}article span{display:block}}
+@media(max-width:690px){body{display:block}aside{position:relative;height:auto;padding:13px}aside header{padding:0}aside header div{font-size:19px}input[type=search]{margin:8px 0}.compare{grid-template-columns:1fr}nav{display:flex;overflow:auto;gap:6px}nav a{white-space:nowrap;display:flex;gap:8px}nav b{display:none}main{padding:18px}.details{gap:12px}}
+#angles{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+#angles:not(:empty){margin-top:10px}
+#angles button{padding:7px 12px}
+#size{font-variant-numeric:tabular-nums}
+</style>
+<aside><header><span class="caps">Project Rebirth</span><div>Production buildings</div><small id="totals"></small>
+<p><a href="process/index.html">Five process modules ↗</a></p>
+<input id="filter" type="search" aria-label="Search buildings and orders" placeholder="Find a module or recipe"></header><nav id="nav"></nav></aside>
+<main>
+<div class="row"><span class="caps muted" id="position"></span><div id="step"><button id="prev" aria-label="Previous layout">←</button><button id="next" aria-label="Next layout">→</button></div></div>
+<h1 id="heading"></h1>
+<p id="why"></p>
+<div class="row controls"><div id="grades"></div><div id="size" class="muted"></div></div>
+<div class="compare">
+<figure><a id="sheet" href="#"><img id="concept" alt="ImageGen concept"></a><figcaption>ImageGen concept <span>Full sheet ↗</span></figcaption></figure>
+<figure><a id="still" href="#"><img id="model" alt="Blender render"></a><figcaption><b id="medium">Blender render</b> <span>Enlarge ↗</span></figcaption></figure>
+</div>
+<div id="angles" role="group" aria-label="Model view"></div>
+<section class="details"><div><h4>Production</h4><p id="new"></p></div><div><h4>Model notes</h4><p id="changes"></p></div></section>
+<section class="row"><div class="links"><a class="link primary" id="download" download>Download .blend</a><a class="link" id="brief">Read brief</a><a class="link" id="full">Full concept</a></div>
+<span class="muted">Source art · Proposed routes</span></section>
+<section><div class="row"><h2 id="orderTitle"></h2><div><input id="inherit" type="checkbox"><label for="inherit">Include earlier grades</label></div></div><div id="recipes"></div></section>
+<section><details><summary>Orders using existing equipment</summary><div id="reuse"></div></details></section>
+<footer><a href="README.md">Audit</a><a href="models.tsv">Dimensions</a><a href="orders.tsv">Order map</a><a href="reviews.md">Review notes</a></footer>
+</main>
+<dialog id="zoom"><div class="row"><span id="caption"></span><button id="close">Close</button></div><img id="large" alt="Full-size reference"></dialog>
+<script>
+const db=/*CATALOGUE*/null;
+const by=id=>document.getElementById(id), items=db.sites, pad=i=>String(i+1).padStart(2,'0');
+let i=0,g=1;
+const search=()=>by('filter').value.trim().toLowerCase();
+function visible(){
+ const q=search();
+ return items.map((s,n)=>n).filter(n=>[items[n].title,...items[n].orders.flatMap(id=>db.orders[id])].join(' ').toLowerCase().includes(q))
+}
+function nav(){
+ const root=by('nav');root.replaceChildren();
+ for(const j of visible()){
+  const s=items[j],a=document.createElement('a');
+  a.href='#'+s.id+'/1';a.className=i===j?'active':'';
+  for(const [tag,value] of [['i',pad(j)],['span',s.title],['b',s.grades.length]]){
+   const field=document.createElement(tag);field.textContent=value;a.append(field)
+  }
+  root.append(a)
+ }
+ if(!root.children.length)root.textContent='No matching layouts';
+}
+function render(){
+ const s=items[i],sheet=pad(i)+'-'+s.id, stem=db.base+'/'+s.id+'/'+s.id+'_g'+g;
+ nav();
+ by('heading').textContent=s.title;
+ by('position').textContent='Layout '+pad(i)+' / '+items.length+'   ·   '+s.orders.length+' orders'+(['textiles','leather','paper','insulation','valve','garage','rail','marine','hangar','oil','water','maintenance','waste','industrial_farm'].includes(s.id)?'   ·   Installed in game':'');
+ by('why').textContent=s.reason;
+ const [width,depth]=s.plots?s.plots[g-1]:s.plot;
+ const side=s.beds?.[g-1];
+ let size=width+' × '+depth+' m plot · '+(width*depth).toLocaleString('en-GB')+' m²';
+ if(s.growing){
+  const [w,d]=s.growing[g-1];
+  size+='  ·  '+w+' × '+d+' m planted  ·  '+w*d+' m² ('+(w*d/50).toFixed(1)+'%)';
+ }
+ if(s.seats)size+='  ·  '+s.seats[g-1]+' seats';
+ if(side)size+='  ·  '+side+' × '+side+' m planted block  ·  '+side*side+' m² ('+(100*side*side/(width*depth)).toFixed(1)+'%)';
+ if(s.airstrip)size+=' · '+s.airstrip.join(' × ')+' m unmarked airstrip';
+ if(s.ship_slot)size+=' · '+s.ship_slot.join(' × ')+' m ship slot';
+ if(s.id==='maintenance')size+=g===3?'  ·  2 vehicle bays  ·  2 storeys  ·  rooftop workshop':'  ·  1 vehicle bay';
+ if(s.id==='waste'&&g===2)size+='  ·  TL5+  ·  updated from the original TL4 concept';
+ by('size').textContent=size;
+ by('grades').replaceChildren();
+ s.grades.forEach(([tl],j)=>{
+  const btn=document.createElement('button');btn.textContent='G'+(j+1)+'  ·  TL'+tl+(['industrial_farm','waste'].includes(s.id)&&j===1?'+':'');
+  btn.className=g===j+1?'active':'';btn.setAttribute('aria-pressed',String(j+1===g));
+  btn.onclick=()=>location.hash=s.id+'/'+(j+1);by('grades').append(btn)
+ });
+ by('full').href=by('sheet').href=by('concept').src=sheet+'.png';
+ by('concept').style.width=s.grades.length*100+'%';by('concept').style.left=-(g-1)*100+'%';
+ const angles=by('angles');
+ angles.replaceChildren();
+ const views=s.views[g-1];
+ function showView(suffix,title){
+  by('model').src=by('still').href=stem+suffix+'.png';
+  by('medium').textContent=suffix==='_godot'?'Godot capture':'Blender render';
+  by('model').alt=s.title+' G'+g+' · '+title;
+  for(const button of angles.children){
+   const on=button.textContent===title;
+   button.className=on?'active':'';
+   button.setAttribute('aria-pressed',String(on));
+  }
+ }
+ if(views.length>1)for(const [suffix,title] of views){
+  const button=document.createElement('button');
+  button.textContent=title;
+  button.onclick=()=>showView(suffix,title);
+  angles.append(button)
+ }
+ showView(...views[0]);
+ by('download').href=stem+'.blend';by('brief').href=sheet+'.md';
+ by('new').textContent=s.grades[g-1][1]+'.';
+ by('changes').textContent=db.notes[i][g-1];
+ const capacityUpgrade=!!s.throughput && g>1;
+ if(capacityUpgrade)by('inherit').checked=true;
+ by('inherit').disabled=!!s.independent||capacityUpgrade;
+ const ids=s.orders.filter(id=>s.first_grade[id]===g||(!s.independent&&by('inherit').checked&&s.first_grade[id]<g));
+ by('orderTitle').textContent=ids.length+(by('inherit').checked||s.independent?' available':' newly available')+(ids.length===1?' order':' orders');
+ by('recipes').replaceChildren();
+ for(const id of ids){
+  const row=document.createElement('article'),[name,inputs,outputs]=db.orders[id];
+  for(const [tag,val] of [['b','G'+s.first_grade[id]],['strong',name],['span',inputs+' → '+(outputs||'Discharge')]]){
+   const e=document.createElement(tag);e.textContent=val;row.append(e)
+  }
+  by('recipes').append(row)
+ }
+}
+function route(){
+ const [key,grade]=location.hash.slice(1).split('/');
+ i=Math.max(0,items.findIndex(s=>s.id===key));g=Math.min(items[i].grades.length,Math.max(1,parseInt(grade,10)||1));render()
+}
+function step(n){
+ const list=visible();if(!list.length)return;
+ const j=list[(list.indexOf(i)+n+list.length)%list.length];location.hash=items[j].id+'/1';
+}
+by('prev').onclick=()=>step(-1);by('next').onclick=()=>step(1);
+by('filter').oninput=()=>{
+ nav();const list=visible();if(!list.length||!search())return;
+ const j=list[0],s=items[j],id=s.orders.find(id=>db.orders[id].join(' ').toLowerCase().includes(search()));
+ location.hash=s.id+'/'+(id?s.first_grade[id]:1)
+};
+by('inherit').onchange=render;
+by('totals').textContent=db.totals[0]+' families   ·   '+db.totals[1]+' models';
+for(const [name,host] of db.reuse){const p=document.createElement('p');p.textContent=name+' — '+host;by('reuse').append(p)}
+for(const link of ['sheet','still'])by(link).onclick=e=>{
+ e.preventDefault();by('large').src=by(link).href;by('caption').textContent=link==='sheet'?items[i].title+' · Concept':by('model').alt;
+ by('zoom').showModal()
+};
+by('close').onclick=()=>by('zoom').close();
+window.onhashchange=route;route();
+</script></html>

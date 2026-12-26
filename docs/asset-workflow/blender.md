@@ -4,6 +4,20 @@ This is the modelling half of [the asset workflow](README.md), not image-to-3D c
 
 See [shared contracts and acceptance](shared-contracts.md) for connector banks, mounted parts, deterministic motion, strict defaults, scoped worker packets and provenance/usage records.
 
+## Production module footprints
+
+Use at least **80 m² per grade** for remaining and future building modules. The reference footprint is 10 × 8 m (5 × 4 tiles on the 2 m grid). Other proportions are fine at the same area or above. Use extra space for the process, loading, storage or safe access. Keep human-operated equipment and ports at their intended scale. Check every grade independently in the brief and compare it with the model and placement footprint at installation.
+
+## Window, wall and roof pass for every module grade
+
+Compare each grade with its approved concept and a finished in-game building of similar construction. Review both an oblique close-up and the usual game view. Check the reverse side too when a duct, canopy or neighbouring bay hides an opening.
+
+- Form openings in the wall, with jambs, sill and head. Recess the frame and glass within the wall thickness. Inspect through individual panes for solid backings, trim, posts and trusses. Check the exported glass material in Godot.
+- Follow the construction in the concept. Stagger brick or stone courses and expose mortar and returns at openings. Give boards directional grain and sheet metal folded edges and seams. Vary colour and roughness at the scale of the material. Keep weathering consistent with the age of the grade.
+- Review the roof from above. Check slate overlap, ridge caps, membrane laps, metal ribs, parapet coping, flashings and drainage where applicable. Inspect joins at vents, ducts, skylights and gutters. Preserve useful relief and colour variation in the game export.
+- Record the close views, deviations and corrections in the module review. Mark absent features as inapplicable, for example on open machinery.
+
+In the production pass, use `envelope.open_wall` or `glazing` to register openings in `window_bays`. The Blender verifier checks every registered pane for recess depth and obstructions. Keep window and roof views ahead of any cutaway in the render sequence.
 ## Learn from these four implementations
 
 | Worked example | Pattern to reuse | Important complication |

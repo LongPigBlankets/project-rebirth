@@ -1,0 +1,27 @@
+{
+  "id": "maintenance_g2",
+  "tech": 4,
+  "triangles": 106312,
+  "assemblies": 25,
+  "bounds": [
+    [
+      -9.925,
+      9.925
+    ],
+    [
+      -5.925,
+      5.925
+    ],
+    [
+      0,
+      6.92
+    ]
+  ],
+  "cycle_parts": [
+    "Hose reel",
+    "Overhead crane",
+    "Winch",
+    "Lifting hook",
+    "Gearbox"
+  ]
+}

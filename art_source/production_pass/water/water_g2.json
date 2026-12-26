@@ -1,0 +1,25 @@
+{
+  "id": "water_g2",
+  "tech": 4,
+  "triangles": 299528,
+  "assemblies": 32,
+  "bounds": [
+    [
+      -11.0,
+      11.0
+    ],
+    [
+      -9.925,
+      10.0
+    ],
+    [
+      0,
+      5.154
+    ]
+  ],
+  "cycle_parts": [
+    "Press follower",
+    "Air plumes",
+    "Clarifier rake"
+  ]
+}

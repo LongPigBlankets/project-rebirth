@@ -1,0 +1,23 @@
+{
+  "id": "farm_g1",
+  "tech": 2,
+  "triangles": 166488,
+  "assemblies": 25,
+  "bounds": [
+    [
+      -11.86,
+      11.928
+    ],
+    [
+      -9.8,
+      9.8
+    ],
+    [
+      0,
+      8.951
+    ]
+  ],
+  "cycle_parts": [
+    "Butter churn"
+  ]
+}

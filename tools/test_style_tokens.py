@@ -15,7 +15,7 @@ class TokenTests(unittest.TestCase):
         cls.t = tokens.load(PROJECT)
 
     def test_sections_and_levels(self):
-        self.assertEqual(sorted(self.t.tech_levels), ['1', '2', '3', '4', '5'])
+        self.assertEqual(sorted(self.t.tech_levels), ['1', '2', '3', '4', '5', '6'])
         for industry in ['metallurgy', 'manufacturing', 'chemistry', 'power', 'agriculture', 'civic']:
             row = self.t.industries[industry]
             self.assertRegex(row['paint_color'], r'^#[0-9a-f]{6}$')
@@ -38,7 +38,7 @@ class TokenTests(unittest.TestCase):
                 self.assertEqual(self.t.token_for_name(name), token)
                 self.assertEqual(self.t.token_for_name(name + '.001'), token)
             low, high = entry['tech_levels']
-            self.assertTrue(1 <= low <= high <= 5, token)
+            self.assertTrue(1 <= low <= high <= 6, token)
         self.assertIsNone(self.t.token_for_name('Power_MachinePaint_Literal'))
 
     def test_only_the_shell_is_paintable_and_its_names_say_so(self):
@@ -53,8 +53,9 @@ class TokenTests(unittest.TestCase):
                 self.assertTrue(self.t.allowed_at(accents[accent], level), (accent, level))
 
     def test_technology_level_rules(self):
+        self.assertEqual(self.t.material_problems(['Shared_Stainless','Emissive_LedTeal'], 6), [])
         problems = self.t.material_problems(['Shared_Iron', 'Shared_Stainless', 'Accent_Brass'], 2)
-        self.assertEqual(problems, ['Shared_Stainless is not allowed at TL2 (TL4-TL5)'])
+        self.assertEqual(problems, ['Shared_Stainless is not allowed at TL2 (TL4-TL6)'])
         problems = self.t.material_problems(['Shared_Iron', 'Accent_Brass', 'Accent_SafetyYellow'], 4)
         self.assertEqual(problems, ['Accent_Brass is not allowed at TL4 (TL2-TL3)'])
         self.assertIn('requires the safety_yellow accent', self.t.material_problems(['Shared_Iron'], 4)[0])

@@ -1,0 +1,1397 @@
+[
+  {
+    "id": "mill",
+    "title": "Grain and feed mill",
+    "plot": [
+      12,
+      15,
+      11
+    ],
+    "stations": [
+      "Feed mill",
+      "Grain mill",
+      "Pasta works"
+    ],
+    "reason": "Stone grinding and a separate feed line share grain receiving. Powered mixing, precise dosing and drying justify one upgrade.",
+    "ports": "West grain, east separate feed intake, front bag collection, rear water at G2",
+    "motion": "turn shaft and metering wheel, fill sacks, advance pasta rack",
+    "grades": [
+      [
+        2,
+        "Flour, roughage and crushed grain feed",
+        "Two 2.5 m diameter timber silos behind the mill reach the chimney cap. The rear yard extends the original 10 m plot by 3 m. Stone walls and timber, slate gable roof with dormer sack hoist, millstone, brass bearing cups, belt wheel and feed chute."
+      ],
+      [
+        4,
+        "Adds pasta, egg noodles and fortified feed",
+        "Pale steel mill with a shallow gable and straw stripe. Two freestanding 4 m diameter steel silos behind the mill finish 2 m above the elevator head. A 5 m rear extension gives the silos clearance for inspection. Grain elevator, yellow access deck, mixer, pasta press, tray trolley and dust collection."
+      ]
+    ],
+    "plots": [
+      [
+        12,
+        13,
+        8
+      ],
+      [
+        12,
+        15,
+        11
+      ]
+    ],
+    "orders": [
+      "order_animal_feed_1_f0a1829ce0ce",
+      "order_animal_feed_2_eecc1ddd55ab",
+      "order_animal_feed_3_a13cd16eccb3",
+      "order_dry_carbs_1_663313693dd8",
+      "order_dry_carbs_1_fec12c498aa6",
+      "order_flour_1_201757bff4e4"
+    ],
+    "first_grade": {
+      "order_animal_feed_1_f0a1829ce0ce": 1,
+      "order_animal_feed_2_eecc1ddd55ab": 1,
+      "order_animal_feed_3_a13cd16eccb3": 2,
+      "order_dry_carbs_1_663313693dd8": 2,
+      "order_dry_carbs_1_fec12c498aa6": 2,
+      "order_flour_1_201757bff4e4": 1
+    }
+  },
+  {
+    "id": "kitchen",
+    "title": "Community kitchen",
+    "plot": [
+      20,
+      16,
+      8
+    ],
+    "stations": [
+      "Kitchen"
+    ],
+    "reason": "An open hearth grows into a brick canteen and then a food hall. Shared tables and shaded terraces keep dining separate from the serving queue. The seating counts are design targets for the models.",
+    "ports": "South serving counter, west provisions, rear water, east wash return. Preserve the existing hearth centres",
+    "motion": "stir pot, open oven door, vent steam under the hood",
+    "grades": [
+      [
+        1,
+        "Cook basics and simple dishes",
+        "A 10 × 8 m field kitchen with a central hearth, sheltered prep and storage bays and a five-seat timber bench at a shared table on the forecourt. Open hand-hewn timber shelter, steep plank roof, low stone cook hearth, single black hanging cauldron, work table, baskets, barrel."
+      ],
+      [
+        3,
+        "Adds multi-pan and mixed dishes",
+        "Brick canteen with four outdoor tables and sixteen seats beneath canvas umbrellas. Tall steel-framed windows span the upper front. Metal canopy, metal hood and black flue, two cast ranges, chopping counters with utensils, wide serving hatch with folding awning, glazed clerestory and black lighting cables."
+      ],
+      [
+        4,
+        "Adds elaborate meals and feast service",
+        "A 12 m servery connects to a glazed two-storey dining wing. Six tables on each floor and four on the terrace seat 64. Two clipped corners shape the plan. Post-war food hall, warm cream and straw yellow steel fascia, broad kitchen opening, three stainless ranges, exhaust hoods, three roof extractor cowls, pass counter and metal trays."
+      ]
+    ],
+    "plots": [
+      [
+        10,
+        8,
+        5
+      ],
+      [
+        10,
+        10,
+        6
+      ],
+      [
+        20,
+        16,
+        8
+      ]
+    ],
+    "seats": [
+      5,
+      16,
+      64
+    ],
+    "orders": [
+      "order_cooked_food_1_d6f66f029c1c",
+      "order_cooked_food_1_62c2167a6378",
+      "order_cooked_food_1_b4f946e9c85c",
+      "order_cooked_food_1_e09ac36d3435",
+      "order_cooked_food_2_8970c9fd4f2a",
+      "order_cooked_food_2_a88543bd0346",
+      "order_cooked_food_2_38fdf522037f",
+      "order_cooked_food_2_3a4f19f4fd9f",
+      "order_cooked_food_2_286007d067f2",
+      "order_cooked_food_2_62d1621c1fa6",
+      "order_cooked_food_2_c3db7a2367ba",
+      "order_cooked_food_2_32494b6c098c",
+      "order_cooked_food_3_56ab55141cce",
+      "order_cooked_food_3_95addcef7d57",
+      "order_cooked_food_3_3e0086002f27",
+      "order_cooked_food_3_460bfafc534d",
+      "order_cooked_food_3_a52e31f6fc39",
+      "order_cooked_food_3_08619dc585d9",
+      "order_cooked_food_3_1fa025975eda",
+      "order_cooked_food_4_1613f65744a6",
+      "order_cooked_food_4_073043a89014",
+      "order_cooked_food_4_a342b617b2f1",
+      "order_cooked_food_4_221e5bd6c233",
+      "order_cooked_food_4_c261a1ad7793",
+      "order_cooked_food_5_c6a5914a8138",
+      "order_cooked_food_5_44b01d91faf0",
+      "order_cooked_food_5_b35a4f9d752d",
+      "order_cooked_food_6_49dd90babc0c",
+      "order_cooked_food_6_c242adc56465",
+      "order_cooked_food_6_18bff1f52b24",
+      "order_fish_1_d69a9fb97efb",
+      "order_fruit_1_2c822d37d564",
+      "order_meat_1_dc8b9d7cae95",
+      "order_starch_roots_1_92c6a9d12ead",
+      "order_vegetables_1_f7a2b31c9709"
+    ],
+    "first_grade": {
+      "order_cooked_food_1_d6f66f029c1c": 1,
+      "order_cooked_food_1_62c2167a6378": 1,
+      "order_cooked_food_1_b4f946e9c85c": 1,
+      "order_cooked_food_1_e09ac36d3435": 1,
+      "order_cooked_food_2_8970c9fd4f2a": 1,
+      "order_cooked_food_2_a88543bd0346": 1,
+      "order_cooked_food_2_38fdf522037f": 1,
+      "order_cooked_food_2_3a4f19f4fd9f": 1,
+      "order_cooked_food_2_286007d067f2": 1,
+      "order_cooked_food_2_62d1621c1fa6": 1,
+      "order_cooked_food_2_c3db7a2367ba": 1,
+      "order_cooked_food_2_32494b6c098c": 1,
+      "order_cooked_food_3_56ab55141cce": 2,
+      "order_cooked_food_3_95addcef7d57": 2,
+      "order_cooked_food_3_3e0086002f27": 2,
+      "order_cooked_food_3_460bfafc534d": 2,
+      "order_cooked_food_3_a52e31f6fc39": 2,
+      "order_cooked_food_3_08619dc585d9": 2,
+      "order_cooked_food_3_1fa025975eda": 1,
+      "order_cooked_food_4_1613f65744a6": 2,
+      "order_cooked_food_4_073043a89014": 2,
+      "order_cooked_food_4_a342b617b2f1": 2,
+      "order_cooked_food_4_221e5bd6c233": 2,
+      "order_cooked_food_4_c261a1ad7793": 1,
+      "order_cooked_food_5_c6a5914a8138": 3,
+      "order_cooked_food_5_44b01d91faf0": 3,
+      "order_cooked_food_5_b35a4f9d752d": 1,
+      "order_cooked_food_6_49dd90babc0c": 3,
+      "order_cooked_food_6_c242adc56465": 3,
+      "order_cooked_food_6_18bff1f52b24": 1,
+      "order_fish_1_d69a9fb97efb": 1,
+      "order_fruit_1_2c822d37d564": 1,
+      "order_meat_1_dc8b9d7cae95": 1,
+      "order_starch_roots_1_92c6a9d12ead": 1,
+      "order_vegetables_1_f7a2b31c9709": 1
+    }
+  },
+  {
+    "id": "fields",
+    "title": "Field farm",
+    "plot": [
+      24,
+      20,
+      6
+    ],
+    "stations": [
+      "Field",
+      "Irrigated paddy",
+      "Trellis",
+      "Plantation",
+      "Pasture",
+      "Farming and gathering"
+    ],
+    "reason": "Gardens already grow all ten crops. Keep those routes. A field farm only earns its space if bulk irrigation and harvesting save labour per unit. This optional design trades a fixed 480 m² plot and extra equipment for larger batches. Crop grades stay the same.",
+    "ports": "South gate and produce pad, west water, east crop bins, north covered inputs",
+    "motion": "move irrigation and pump drive, open header gates, fill harvest bins",
+    "grades": [
+      [
+        2,
+        "Base and organic harvests, shade-grown mushrooms",
+        "An 8 × 8 m block of grains, legumes and oil crops with a fallow margin, low split rail fence, timber slate-roof utility shed, shaded trays, hand pump, manure cart, brass tap."
+      ],
+      [
+        3,
+        "Adds chemical dressing and flooded paddy cultivation",
+        "A 12 × 12 m growing block with bunded flooded rice rows, inlet sluice, electrified brick pump house, black cable over timber poles, pipe headers, fertiliser drums, modest hop trellis."
+      ],
+      [
+        5,
+        "Adds advanced precision dressing for all crops",
+        "A 16 × 16 m block of open crop beds, moving overhead irrigation boom spanning on ground rails, flat white automated fertigation hut, tiny teal lamps, straw yellow crop totes, drip manifolds. No greenhouse."
+      ]
+    ],
+    "beds": [
+      8,
+      12,
+      16
+    ],
+    "orders": [
+      "order_fibre_crops_1_68e8b7cf36b2",
+      "order_fibre_crops_1_bc36042e27b6",
+      "order_fibre_crops_1_52ea66635e8a",
+      "order_fibre_crops_1_4be7da12a234",
+      "order_grains_1_d39bb81e0a25",
+      "order_grains_1_ab1aafab1623",
+      "order_grains_1_4ea17909caa2",
+      "order_grains_1_cfcb70f5f0fe",
+      "order_grasses_1_31a2889878a6",
+      "order_grasses_1_c504891ac7d1",
+      "order_grasses_1_237c73dda9ce",
+      "order_grasses_1_38a80d514cf8",
+      "order_hops_1_dd4754c34876",
+      "order_hops_1_ad2801c5404c",
+      "order_hops_1_2a7610a142ad",
+      "order_hops_1_860d477afa9e",
+      "order_legumes_1_1a495c0bef9e",
+      "order_legumes_1_e4958409acaf",
+      "order_legumes_1_662d1fa9b299",
+      "order_legumes_1_2339d1c03a8a",
+      "order_mushrooms_1_00b60f4a0504",
+      "order_oilseed_1_76217b90eca0",
+      "order_oilseed_1_53b4b3f8bed8",
+      "order_oilseed_1_27e6f38d23f7",
+      "order_oilseed_1_027488050043",
+      "order_rice_1_e2bb169ad278",
+      "order_rice_1_88a6fea5d4e8",
+      "order_rice_1_a927da154224",
+      "order_rice_1_3cf2e0125f7d",
+      "order_sugar_beets_1_d3bfd1742bc0",
+      "order_sugar_beets_1_d090d3239bd8",
+      "order_sugar_beets_1_897048f2c889",
+      "order_sugar_beets_1_d0560d3a387e",
+      "order_sugarcane_1_72881e1d0a06",
+      "order_sugarcane_1_2574e1e426d5",
+      "order_sugarcane_1_3dcbd1debb16",
+      "order_sugarcane_1_c9609671f94e",
+      "order_tea_and_coffee_1_00d0abb93371",
+      "order_tea_and_coffee_1_311f3b742d5e",
+      "order_tea_and_coffee_1_f371fe0a01cc",
+      "order_tea_and_coffee_1_89e189d9ee32"
+    ],
+    "first_grade": {
+      "order_fibre_crops_1_68e8b7cf36b2": 3,
+      "order_fibre_crops_1_bc36042e27b6": 1,
+      "order_fibre_crops_1_52ea66635e8a": 2,
+      "order_fibre_crops_1_4be7da12a234": 1,
+      "order_grains_1_d39bb81e0a25": 3,
+      "order_grains_1_ab1aafab1623": 1,
+      "order_grains_1_4ea17909caa2": 2,
+      "order_grains_1_cfcb70f5f0fe": 1,
+      "order_grasses_1_31a2889878a6": 3,
+      "order_grasses_1_c504891ac7d1": 1,
+      "order_grasses_1_237c73dda9ce": 2,
+      "order_grasses_1_38a80d514cf8": 1,
+      "order_hops_1_dd4754c34876": 3,
+      "order_hops_1_ad2801c5404c": 1,
+      "order_hops_1_2a7610a142ad": 2,
+      "order_hops_1_860d477afa9e": 1,
+      "order_legumes_1_1a495c0bef9e": 3,
+      "order_legumes_1_e4958409acaf": 1,
+      "order_legumes_1_662d1fa9b299": 2,
+      "order_legumes_1_2339d1c03a8a": 1,
+      "order_mushrooms_1_00b60f4a0504": 1,
+      "order_oilseed_1_76217b90eca0": 3,
+      "order_oilseed_1_53b4b3f8bed8": 1,
+      "order_oilseed_1_27e6f38d23f7": 2,
+      "order_oilseed_1_027488050043": 1,
+      "order_rice_1_e2bb169ad278": 3,
+      "order_rice_1_88a6fea5d4e8": 2,
+      "order_rice_1_a927da154224": 2,
+      "order_rice_1_3cf2e0125f7d": 2,
+      "order_sugar_beets_1_d3bfd1742bc0": 3,
+      "order_sugar_beets_1_d090d3239bd8": 1,
+      "order_sugar_beets_1_897048f2c889": 2,
+      "order_sugar_beets_1_d0560d3a387e": 1,
+      "order_sugarcane_1_72881e1d0a06": 3,
+      "order_sugarcane_1_2574e1e426d5": 1,
+      "order_sugarcane_1_3dcbd1debb16": 2,
+      "order_sugarcane_1_c9609671f94e": 1,
+      "order_tea_and_coffee_1_00d0abb93371": 3,
+      "order_tea_and_coffee_1_311f3b742d5e": 1,
+      "order_tea_and_coffee_1_f371fe0a01cc": 2,
+      "order_tea_and_coffee_1_89e189d9ee32": 1
+    }
+  },
+  {
+    "id": "farm",
+    "title": "Livestock and dairy farm",
+    "plot": [
+      24,
+      20,
+      9
+    ],
+    "stations": [
+      "Dairy",
+      "Dairy herd",
+      "Poultry yard",
+      "Farming and gathering"
+    ],
+    "reason": "Dairy and poultry share a feed store, water and yard. Keep raw animal handling, fish water and food finishing in distinct sanitary zones. A pond is an alternative rear pen layout.",
+    "ports": "West feed store, north fresh water, front milk collection, east isolated waste drain",
+    "motion": "turn churn, move feeder auger and cycle milk pump",
+    "grades": [
+      [
+        2,
+        "Egg collection, grazing dairy herd and butter",
+        "Red brown timber dairy barn with stone footings, slate roof, open shaded milking stalls, small fenced paddock with a cow and separate chicken coop, real wood butter churn and milk cans."
+      ],
+      [
+        4,
+        "Adds fed livestock, meat and hides, cheese, managed egg production and fed fish",
+        "Dairy with open milking stalls and a separate glazed clean processing bay, closed stainless milk cooler and pipework, feed silo, poultry run, lined outdoor fish raceway at rear, steel low pitch roof with straw stripe, yellow guard rails."
+      ]
+    ],
+    "orders": [
+      "order_butter_1_8ca0d1b4968c",
+      "order_cheese_1_c305f9efd8a4",
+      "order_eggs_1_efe31c02d180",
+      "order_eggs_1_ff0a8e715e29",
+      "order_fish_1_f1a896120f8d",
+      "order_meat_1_4ac16b26608a",
+      "order_milk_1_761773857140",
+      "order_milk_1_5bb7db8b9830"
+    ],
+    "first_grade": {
+      "order_butter_1_8ca0d1b4968c": 1,
+      "order_cheese_1_c305f9efd8a4": 2,
+      "order_eggs_1_efe31c02d180": 2,
+      "order_eggs_1_ff0a8e715e29": 1,
+      "order_fish_1_f1a896120f8d": 2,
+      "order_meat_1_4ac16b26608a": 2,
+      "order_milk_1_761773857140": 1,
+      "order_milk_1_5bb7db8b9830": 2
+    }
+  },
+  {
+    "id": "fermentation",
+    "title": "Sugar and fermentation works",
+    "plot": [
+      16,
+      14,
+      10
+    ],
+    "stations": [
+      "Mill",
+      "Bottling",
+      "Brewery",
+      "Winery",
+      "Fermentation"
+    ],
+    "reason": "Juice extraction, evaporation and controlled fermentation share a wash house, heat, tanks and bottling. Keep vinegar cultures segregated. Industrial ethanol still runs through the installed distillation equipment.",
+    "ports": "West crop intake, north water and heat, front bottles, east drain",
+    "motion": "turn cane rolls, circulate vat liquid and index bottle conveyor",
+    "grades": [
+      [
+        2,
+        "Cane sugar, fruit wine, basic ale, vinegar and starter culture",
+        "Victorian red brick sugar and brew house, slate roof with exposed beams, cane crusher rollers with side hopper, copper kettle under vent hood, wooden fermentation vats, short flue and loading doors with barrels."
+      ],
+      [
+        4,
+        "Adds beet diffusion, controlled cultures, hopped and selected brews, selected wine and carbonation",
+        "1970s cream steel brewery and sugar works with straw bands, tall stainless conical fermenters, insulated steam pipes, safety-yellow catwalk, outside steel beet washer and covered bottle conveyor with green bottles."
+      ]
+    ],
+    "orders": [
+      "order_beer_1_ccbc95b79550",
+      "order_beer_1_0aacfd43bed6",
+      "order_beer_1_bd6ca8a0126d",
+      "order_carbonated_beverage_1_809bebeae74e",
+      "order_sugar_1_dd4f0265abc6",
+      "order_sugar_1_34c2ad7c6052",
+      "order_vinegar_1_044b4025ce27",
+      "order_wine_1_a4243675ae6c",
+      "order_wine_1_d92e85549808",
+      "order_yeast_2_46f301155892",
+      "order_yeast_3_cfb35df39368"
+    ],
+    "first_grade": {
+      "order_beer_1_ccbc95b79550": 1,
+      "order_beer_1_0aacfd43bed6": 2,
+      "order_beer_1_bd6ca8a0126d": 2,
+      "order_carbonated_beverage_1_809bebeae74e": 2,
+      "order_sugar_1_dd4f0265abc6": 2,
+      "order_sugar_1_34c2ad7c6052": 1,
+      "order_vinegar_1_044b4025ce27": 1,
+      "order_wine_1_a4243675ae6c": 1,
+      "order_wine_1_d92e85549808": 2,
+      "order_yeast_2_46f301155892": 1,
+      "order_yeast_3_cfb35df39368": 2
+    }
+  },
+  {
+    "id": "preserves",
+    "title": "Preserving house and cannery",
+    "plot": [
+      14,
+      12,
+      7
+    ],
+    "stations": [
+      "Smokehouse",
+      "Preserving",
+      "Pickling",
+      "Cannery",
+      "Packing"
+    ],
+    "reason": "Curing, drying, bottling and canning share receiving and packing. Restrict this line to food and keep fresh preparation apart from the cooked discharge.",
+    "ports": "West raw bench, north wash water and heat, east waste, front sealed goods",
+    "motion": "smoke from active flue, rotate can seamer and move tray conveyor",
+    "grades": [
+      [
+        2,
+        "Salt, cure, smoke, pickle and dry fruit, vegetables, fish and meat",
+        "Brick smokehouse with paired brick flues, slate roofs, timber canopy with open hanging racks of smoked fish and herbs, salt barrel, pickle crocks, preserving kettle and wooden packing tables."
+      ],
+      [
+        4,
+        "Adds sealed tins, mixed meals and packed rations",
+        "Postwar cannery, enamelled cream cladding and ochre stripe, low pitch roof, open front packing bay with twin horizontal pressure retorts on legs with circular locking doors, steam headers, stacks of silver tins on a conveyor and a yellow seamer."
+      ]
+    ],
+    "orders": [
+      "order_preserved_fish_1_0cb19f458923",
+      "order_preserved_fish_1_929956b425c7",
+      "order_preserved_fish_1_1ab0ab627f52",
+      "order_preserved_fruit_1_deb436e1f3a1",
+      "order_preserved_fruit_1_8e5100f944c5",
+      "order_preserved_fruit_1_e9cc593eddf5",
+      "order_preserved_fruit_1_6915ca89ecb7",
+      "order_preserved_meat_1_1566df35ba8a",
+      "order_preserved_meat_1_3dd51b6d38c9",
+      "order_preserved_meat_1_6c1d10c4c2db",
+      "order_preserved_vegetables_1_6cb1fef6b2e0",
+      "order_preserved_vegetables_1_aeb33e3a4836",
+      "order_rations_1_ac8098c1b566",
+      "order_rations_1_410df6b49767",
+      "order_rations_1_d8f4909f2135",
+      "order_rations_1_31a3ee2a6165",
+      "order_tinned_goods_2_096c9cf8d8ff",
+      "order_tinned_goods_2_39c4c98ec9f6",
+      "order_tinned_goods_2_f042e89f9e42",
+      "order_tinned_goods_2_65896b689a06",
+      "order_tinned_goods_2_5e51578a4416",
+      "order_tinned_goods_3_c787cd0e1467",
+      "order_tinned_goods_3_adbbd06392db"
+    ],
+    "first_grade": {
+      "order_preserved_fish_1_0cb19f458923": 1,
+      "order_preserved_fish_1_929956b425c7": 1,
+      "order_preserved_fish_1_1ab0ab627f52": 1,
+      "order_preserved_fruit_1_deb436e1f3a1": 1,
+      "order_preserved_fruit_1_8e5100f944c5": 1,
+      "order_preserved_fruit_1_e9cc593eddf5": 1,
+      "order_preserved_fruit_1_6915ca89ecb7": 1,
+      "order_preserved_meat_1_1566df35ba8a": 1,
+      "order_preserved_meat_1_3dd51b6d38c9": 1,
+      "order_preserved_meat_1_6c1d10c4c2db": 1,
+      "order_preserved_vegetables_1_6cb1fef6b2e0": 1,
+      "order_preserved_vegetables_1_aeb33e3a4836": 1,
+      "order_rations_1_ac8098c1b566": 2,
+      "order_rations_1_410df6b49767": 2,
+      "order_rations_1_d8f4909f2135": 2,
+      "order_rations_1_31a3ee2a6165": 2,
+      "order_tinned_goods_2_096c9cf8d8ff": 2,
+      "order_tinned_goods_2_39c4c98ec9f6": 2,
+      "order_tinned_goods_2_f042e89f9e42": 2,
+      "order_tinned_goods_2_65896b689a06": 2,
+      "order_tinned_goods_2_5e51578a4416": 2,
+      "order_tinned_goods_3_c787cd0e1467": 2,
+      "order_tinned_goods_3_adbbd06392db": 2
+    }
+  },
+  {
+    "id": "textiles",
+    "title": "Textile and garment works",
+    "plot": [
+      16,
+      12,
+      9
+    ],
+    "stations": [
+      "Spinning",
+      "Loom",
+      "Tailor",
+      "Tailor and jeweller"
+    ],
+    "reason": "One spinning, weaving and garment hall with clean cutting tables replaces separate thread and weaving shops. The finishing bench fits jewellery and trims the fur coat for Luxury Goods.",
+    "ports": "West fibre bales, east cloth and garment racks, north power, south service door",
+    "motion": "spin bobbins, drive shuttle and advance cloth across rollers",
+    "grades": [
+      [
+        2,
+        "Spun thread, plain woven fabric and simple clothing",
+        "Early industrial brick mill with steep slate roof, open loom bay, timber frame loom with visible thread and hanging cream woven cloth, tall spinning bobbins, overhead line shaft, brass lamps, wool bales."
+      ],
+      [
+        3,
+        "Adds denser fabrics, cold-weather layers and sewn protective clothing",
+        "Electrified pre-war weaving shed, sawtooth roof and brick piers, long green power looms, large flywheel, overhead motor with black wiring and hanging lights, cutting table with blue fabric rolls."
+      ],
+      [
+        5,
+        "Adds technical laminates, advanced protective clothing and luxury finishing",
+        "Clean automated textile hall with panel parapet and teal status lamps, computerised jacquard gantry weaving a striped textile, fabric roll lift, enclosed garment cutting bed, small enclosed fine finishing room."
+      ]
+    ],
+    "orders": [
+      "order_clothing_1_668d4d245ea2",
+      "order_clothing_2_cb2c6e8bc37c",
+      "order_clothing_3_42ea325fcf8d",
+      "order_cold_weather_clothing_1_bbea8a02651c",
+      "order_cold_weather_clothing_2_8083330987e9",
+      "order_cold_weather_clothing_3_830951f196c9",
+      "order_fabric_1_497b5ab7729a",
+      "order_fabric_2_45d2e3c2db4b",
+      "order_fabric_3_9d01f55c8a0b",
+      "order_fabric_4_c1e925ea3ac9",
+      "order_industrial_protective_equipment_1_a621338ce155",
+      "order_industrial_protective_equipment_2_9f91969bbc8f",
+      "order_industrial_protective_equipment_3_bf3c42069b63",
+      "order_industrial_protective_equipment_4_6ac4d298bb0f",
+      "order_luxury_goods_1_f9477d82f6b4",
+      "order_thread_1_c0fb4fc8eb8f"
+    ],
+    "first_grade": {
+      "order_clothing_1_668d4d245ea2": 1,
+      "order_clothing_2_cb2c6e8bc37c": 2,
+      "order_clothing_3_42ea325fcf8d": 3,
+      "order_cold_weather_clothing_1_bbea8a02651c": 2,
+      "order_cold_weather_clothing_2_8083330987e9": 2,
+      "order_cold_weather_clothing_3_830951f196c9": 3,
+      "order_fabric_1_497b5ab7729a": 1,
+      "order_fabric_2_45d2e3c2db4b": 2,
+      "order_fabric_3_9d01f55c8a0b": 3,
+      "order_fabric_4_c1e925ea3ac9": 3,
+      "order_industrial_protective_equipment_1_a621338ce155": 2,
+      "order_industrial_protective_equipment_2_9f91969bbc8f": 2,
+      "order_industrial_protective_equipment_3_bf3c42069b63": 3,
+      "order_industrial_protective_equipment_4_6ac4d298bb0f": 3,
+      "order_luxury_goods_1_f9477d82f6b4": 3,
+      "order_thread_1_c0fb4fc8eb8f": 1
+    }
+  },
+  {
+    "id": "leather",
+    "title": "Tannery and leatherworks",
+    "plot": [
+      12,
+      10,
+      7
+    ],
+    "stations": [
+      "Tannery",
+      "Leatherworker"
+    ],
+    "reason": "Hide treatment and finished leather share a yard but have separate wet and dry rooms. The upgrade adds powered drum finishing and precision stitching.",
+    "ports": "Hides west, clean bench east, north wash water and isolated effluent, front collection",
+    "motion": "rotate tanning drum and drive sewing treadle",
+    "grades": [
+      [
+        2,
+        "Salt-cured leather and simple leather goods",
+        "Stone and ochre timber tannery with gabled slate roof, open timber beamhouse, oak steeping vats with iron hoops, two natural hides stretched on frames, trestle and hand stitching bench."
+      ],
+      [
+        4,
+        "Adds dyed leather and fitted goods G2–G3",
+        "1970s red brick and steel tannery, low roof, large horizontal wood tanning drum with steel hoops on geared trunnions, covered trough with drain, glazed dry sewing room with sewing machines and russet leather rolls, yellow guard."
+      ]
+    ],
+    "orders": [
+      "order_leather_2_8883c4de883b",
+      "order_leather_3_767493d16bc0",
+      "order_leather_goods_1_0cd42851267f",
+      "order_leather_goods_2_d7bf996bc846",
+      "order_leather_goods_3_1e179b571282"
+    ],
+    "first_grade": {
+      "order_leather_2_8883c4de883b": 1,
+      "order_leather_3_767493d16bc0": 2,
+      "order_leather_goods_1_0cd42851267f": 1,
+      "order_leather_goods_2_d7bf996bc846": 2,
+      "order_leather_goods_3_1e179b571282": 2
+    }
+  },
+  {
+    "id": "paper",
+    "title": "Timber, pulp and packaging works",
+    "plot": [
+      18,
+      14,
+      10
+    ],
+    "stations": [
+      "Sawpit",
+      "Chipper",
+      "Paper mill",
+      "Board mill",
+      "Print and binding workshop",
+      "Packing workshop"
+    ],
+    "reason": "A shared woodyard feeds dry conversion and wet pulping. Bookbinding and carton finishing can use recovered stock before a wet line is built.",
+    "ports": "West log and bale entry, north steam and water, east effluent, south dry goods",
+    "motion": "run saw and chipper, feed sheet rollers and index cutter",
+    "grades": [
+      [
+        2,
+        "Sawn lumber, chips from logs and offcuts, hand cut cartons and short-run binding",
+        "Timber sawmill with high slate truss canopy, horizontal log carriage and blade guard, neatly stickered lumber, timber chute to chip bin, separate enclosed brick paper finishing bay with a book press and folded cardboard."
+      ],
+      [
+        4,
+        "Adds repulping, new sheets and board, die-cut packaging and batch printing",
+        "Wide post-war board mill. A steel chip conveyor rises to a covered pulper. Stainless drying roller train feeds a large white paper reel at open front. Corrugated cardboard packs and press in separate bay, twin rear tanks and yellow grated access platforms."
+      ]
+    ],
+    "orders": [
+      "order_books_1_5e7d77acf3d4",
+      "order_books_1_5178905b3f40",
+      "order_cardboard_2_3751d0fc1232",
+      "order_cardboard_2_31e9719da5c8",
+      "order_packaging_1_99e63db65e3e",
+      "order_packaging_1_51eec325a33a",
+      "order_paper_2_771a471f14b0",
+      "order_paper_2_b5df7b643d7e",
+      "order_sawn_lumber_1_24b04843bd00",
+      "order_woodchips_1_d4bb524b270e",
+      "order_woodchips_1_963bc84dd464"
+    ],
+    "first_grade": {
+      "order_books_1_5e7d77acf3d4": 1,
+      "order_books_1_5178905b3f40": 2,
+      "order_cardboard_2_3751d0fc1232": 2,
+      "order_cardboard_2_31e9719da5c8": 2,
+      "order_packaging_1_99e63db65e3e": 1,
+      "order_packaging_1_51eec325a33a": 2,
+      "order_paper_2_771a471f14b0": 2,
+      "order_paper_2_b5df7b643d7e": 2,
+      "order_sawn_lumber_1_24b04843bd00": 1,
+      "order_woodchips_1_d4bb524b270e": 1,
+      "order_woodchips_1_963bc84dd464": 1
+    }
+  },
+  {
+    "id": "insulation",
+    "title": "Insulation works",
+    "plot": [
+      14,
+      10,
+      8
+    ],
+    "stations": [
+      "Insulation works"
+    ],
+    "reason": "One finishing line cuts and packs insulating mats. The hot glass and closed resin cells are isolated. A powered enclosure justifies one upgrade, not a building per feedstock.",
+    "ports": "West dry feed, north power and hot service, east extraction, front finished rolls",
+    "motion": "turn felting rollers and advance cutting carriage",
+    "grades": [
+      [
+        2,
+        "Press grasses and forestry residues into fibre mats",
+        "Straw-filled timber press shop with wood truss slate roof, stacked dry fibres, broad twin wooden rollers, brass screw platen, bundled mats underneath open bay and flat carts."
+      ],
+      [
+        5,
+        "Adds glass fibre, thermoset and advanced silica insulation",
+        "Contemporary clean steel facility, grey cladding, flat parapet roof, insulated high heat cell, extraction cyclone with supported broad duct, three teal status lights, guarded roller conveyor dispensing thick golden mineral wool rolls and cut white panels."
+      ]
+    ],
+    "orders": [
+      "order_insulation_1_976249f3042b",
+      "order_insulation_2_024f788c8097",
+      "order_insulation_3_317dcaf4b83b",
+      "order_insulation_4_e2d989244bdb"
+    ],
+    "first_grade": {
+      "order_insulation_1_976249f3042b": 1,
+      "order_insulation_2_024f788c8097": 2,
+      "order_insulation_3_317dcaf4b83b": 2,
+      "order_insulation_4_e2d989244bdb": 2
+    }
+  },
+  {
+    "id": "garage",
+    "title": "Vehicle assembly garage",
+    "plot": [
+      18,
+      14,
+      9
+    ],
+    "stations": [
+      "Garage",
+      "Transport",
+      "Assembly",
+      "Fleet conversion",
+      "Vehicle overhaul"
+    ],
+    "reason": "Axle, chassis, driveline and electrical bays share a vehicle lift. Recovery and repairs to passenger vehicles remain in situ. Workshop cart assembly is an early alternative.",
+    "ports": "South drive-through, west parts dock, rear power, east vehicle clearance",
+    "motion": "cycle motor hoist, lift chassis, index wheel trolley",
+    "grades": [
+      [
+        3,
+        "Hand carts, motorised carts, regular cars, pickups and early fleet conversions",
+        "Electrified brick motor works with northlight roof, overhead chain hoist on steel I-beam, exposed motor on trolley, axle bench and four-door 1930s saloon chassis on stands and black cable."
+      ],
+      [
+        4,
+        "Adds lorries, heavier conversions and hybrid fitting",
+        "Low-pitched industrial garage with muted blue cladding, tall roller doors, yellow twin-post lift supporting a blue pickup, tyre stacks, steel tool cabinets and overhead travelling crane."
+      ],
+      [
+        5,
+        "Adds electric assembly and advanced fleet conversion",
+        "Modern ceramic grey vehicle plant with blue trim and flat parapet, open electrically isolated bay with battery sled, two orange articulated arms beside silver unfinished car body, teal stack lights and enclosed electronics room."
+      ]
+    ],
+    "orders": [
+      "order_car_2_79aa1cfee3a2",
+      "order_car_3_90068a5dbaec",
+      "order_car_4_1ed2b1118cee",
+      "order_chassis_2_c3de9bc1da84",
+      "order_chassis_2_de5c0c3fcf9c",
+      "order_chassis_3_5c0682f06eb6",
+      "order_truck_1_0680759b4972",
+      "order_military_vehicles_1_23a421753a28",
+      "order_military_vehicles_1_e5468547c564",
+      "order_military_vehicles_2_ec5b3c8d145c",
+      "order_military_vehicles_2_8ad4678d20a4",
+      "order_military_vehicles_3_e5b9d3db65a0",
+      "order_military_vehicles_3_cbe23d8fbaf6",
+      "order_military_vehicles_4_3a826de74fe4",
+      "order_motorised_cart_1_49d6d3575eb7",
+      "order_pickup_truck_2_7b23fb2829ca",
+      "order_wheelbarrow_1_4e85bd9890c3"
+    ],
+    "first_grade": {
+      "order_car_2_79aa1cfee3a2": 1,
+      "order_car_3_90068a5dbaec": 2,
+      "order_car_4_1ed2b1118cee": 3,
+      "order_chassis_2_c3de9bc1da84": 1,
+      "order_chassis_2_de5c0c3fcf9c": 1,
+      "order_chassis_3_5c0682f06eb6": 2,
+      "order_truck_1_0680759b4972": 2,
+      "order_military_vehicles_1_23a421753a28": 1,
+      "order_military_vehicles_1_e5468547c564": 1,
+      "order_military_vehicles_2_ec5b3c8d145c": 2,
+      "order_military_vehicles_2_8ad4678d20a4": 2,
+      "order_military_vehicles_3_e5b9d3db65a0": 3,
+      "order_military_vehicles_3_cbe23d8fbaf6": 3,
+      "order_military_vehicles_4_3a826de74fe4": 3,
+      "order_motorised_cart_1_49d6d3575eb7": 1,
+      "order_pickup_truck_2_7b23fb2829ca": 1,
+      "order_wheelbarrow_1_4e85bd9890c3": 1
+    }
+  },
+  {
+    "id": "rail",
+    "title": "Rail and heavy assembly works",
+    "plot": [
+      30,
+      20,
+      12
+    ],
+    "stations": [
+      "Rail works",
+      "Heavy assembly yard"
+    ],
+    "reason": "A gantry and bogie pit build rolling stock and handle heavy crane chassis. This also gives heavy assemblies an alternative to the existing assembly line.",
+    "ports": "West steel, north services, east assembly apron and an east–west rail exit",
+    "motion": "move bridge hoist along runway, raise hook block and drive wheel lathe",
+    "grades": [
+      [
+        3,
+        "Wagons and coal locomotives",
+        "Long masonry locomotive shed, four glazed sawteeth, full-width folding doors, black steam locomotive boiler on wheeled frame protruding from end doors, open front shows trussed crane, stacked flanged railway wheels and chain block."
+      ],
+      [
+        5,
+        "Adds diesel and electric locomotives and heavy crane assembly",
+        "Modern tall grey and blue rolling-stock hall with three rows of roof units and a raised full-width shutter, boxy electric locomotive body over bogies on rails, yellow double-girder gantry with cable reel and hook, crane boom fabrication jig, flat roof vents and teal indicators."
+      ]
+    ],
+    "plots": [
+      [
+        30,
+        20,
+        12
+      ],
+      [
+        30,
+        22,
+        12
+      ]
+    ],
+    "orders": [
+      "order_construction_equipment_4_374b4b0d235f",
+      "order_construction_equipment_4_1ad3957e0807",
+      "order_locomotive_2_f5625b094c1b",
+      "order_locomotive_3_5bbb4dcb8492",
+      "order_locomotive_4_45297f832531",
+      "order_wagon_1_ced36bd38245"
+    ],
+    "first_grade": {
+      "order_construction_equipment_4_374b4b0d235f": 2,
+      "order_construction_equipment_4_1ad3957e0807": 2,
+      "order_locomotive_2_f5625b094c1b": 1,
+      "order_locomotive_3_5bbb4dcb8492": 2,
+      "order_locomotive_4_45297f832531": 2,
+      "order_wagon_1_ced36bd38245": 1
+    }
+  },
+  {
+    "id": "marine",
+    "title": "Shipworks and waterfront fit-out",
+    "plot": [
+      240,
+      80,
+      54
+    ],
+    "stations": [
+      "Shipyard"
+    ],
+    "reason": "A ship-only building would have two orders. This is the waterfront installation of the rail and heavy assembly works. It shares the same crane, plate work and workshop. The slipway replaces the track apron on shore, without adding another building ladder.",
+    "ports": "Clear 180 × 30 m container ship slot with an east slipway terminating at water, north steel and south fitting dock, rear power",
+    "motion": "travel slings and wind slipway winch",
+    "grades": [
+      [
+        4,
+        "Diesel and electric hull fitting on the shared heavy works line",
+        "Waterfront version of heavy vehicle yard with inclined launch rails under a 180 × 30 m container ship with dark steel sides, red antifouling, forward container bays and the command centre aft, two yellow portal cranes and access scaffolds clearing the mast, a taller blue fitting shop with offices on the right, mooring bollards. Show only a narrow water strip at the launch end."
+      ]
+    ],
+    "ship_slot": [
+      180,
+      30
+    ],
+    "orders": [
+      "order_ship_2_81c885cfb35b",
+      "order_ship_3_492da6a5400e"
+    ],
+    "first_grade": {
+      "order_ship_2_81c885cfb35b": 1,
+      "order_ship_3_492da6a5400e": 1
+    }
+  },
+  {
+    "id": "hangar",
+    "title": "Aviation and drone hangar",
+    "plot": [
+      100,
+      40,
+      10
+    ],
+    "stations": [
+      "Hangar",
+      "Fleet depot refit",
+      "Drone assembly"
+    ],
+    "reason": "Flight control, airframe assembly and drone integration share a clear-span bay, test bench and overhead lifting. Drone recovery stays in the workshop.",
+    "ports": "24 × 20 m hangar and apron with a 100 m unmarked asphalt strip running east–west across the front of the hangar, west parts, north power, east avionics room",
+    "motion": "index hoist, test a propeller and move inspection lamp",
+    "grades": [
+      [
+        3,
+        "First flying vehicle and conventional airframes",
+        "Early hangar, exposed arched steel trusses, brick footings, ribbed metal curved roof, wide doors retracted. Fabric-covered single engine high wing monoplane inside facing out, timber propeller, wheeled tool trolley and spares rack."
+      ],
+      [
+        5,
+        "Adds G2–G3 aircraft, drone assembly and refit",
+        "Clean modern wide hangar with telescoping doors, flat blue-trim roof, small twin engine aircraft with slender wings, workstand below one engine, distinct side electronics bay with large industrial survey quadcopter, hanging work lights and teal indicators."
+      ]
+    ],
+    "airstrip": [
+      100,
+      18
+    ],
+    "orders": [
+      "order_drones_2_fad6491a1164",
+      "order_drones_3_f7e8d8b7186e",
+      "order_flying_vehicles_1_7203170f551e",
+      "order_flying_vehicles_2_ce895083b927",
+      "order_flying_vehicles_3_e44e45b12d70"
+    ],
+    "first_grade": {
+      "order_drones_2_fad6491a1164": 2,
+      "order_drones_3_f7e8d8b7186e": 2,
+      "order_flying_vehicles_1_7203170f551e": 1,
+      "order_flying_vehicles_2_ce895083b927": 2,
+      "order_flying_vehicles_3_e44e45b12d70": 2
+    }
+  },
+  {
+    "id": "oil",
+    "title": "Oil and gas wellhead",
+    "plot": [
+      30,
+      30,
+      15
+    ],
+    "stations": [
+      "Production wellhead"
+    ],
+    "reason": "Each well occupies a 30 × 30 m pad. The pumpjack at full lift and the closed gas train each reach 15 m. Upgrading changes lift and gas handling. Deposits determine oil grade, not the building.",
+    "ports": "South inspection path, west heat input, east oil outlet and G2 rear gas and wastewater outlets",
+    "motion": "move walking beam with crank and counterweights or cycle separator valves",
+    "grades": [
+      [
+        3,
+        "Heated viscous crude and liquid-only wells",
+        "Early industrial oil pad with red-brown working horsehead pumpjack on massive steel A-frame, polished sucker rod, paired crank weights and belt drive, small riveted receiver, steam pipe and insulated manifold, brick motor shed."
+      ],
+      [
+        4,
+        "Extracts methane and ethane together with a separate produced-water outlet. Also recovers helium on the specialised order. All four crude grades remain deposit-dependent",
+        "Post-war well pad with flanged valve tree, large horizontal white separator on saddles with gauges, vertical scrubber, insulated flowlines on supports to the edge, pale control hut, olive green stripe, yellow access rail and checkerplate stairs."
+      ]
+    ],
+    "orders": [
+      "order_crude_oil_1_430835147bfa",
+      "order_crude_oil_2_8a0faede7659",
+      "order_crude_oil_3_e06843588033",
+      "order_crude_oil_4_a520ac445822",
+      "order_methane_1_283a2714a6cd",
+      "order_methane_1_f9fe09540517"
+    ],
+    "first_grade": {
+      "order_crude_oil_1_430835147bfa": 1,
+      "order_crude_oil_2_8a0faede7659": 1,
+      "order_crude_oil_3_e06843588033": 1,
+      "order_crude_oil_4_a520ac445822": 1,
+      "order_methane_1_283a2714a6cd": 2,
+      "order_methane_1_f9fe09540517": 2
+    }
+  },
+  {
+    "id": "water",
+    "title": "Water treatment facility",
+    "plot": [
+      18,
+      14,
+      8
+    ],
+    "stations": [
+      "Water Treatment Facility"
+    ],
+    "reason": "Clarification, sludge dewatering and biological polishing are distinct stages. Collect sanitation return at the inlet. Keep the oil recovery line separate.",
+    "ports": "West dirty inlet, east clean outlet, rear sludge collection, front sampling and service aisle",
+    "motion": "turn clarifier rake, aerate, cycle filter press",
+    "grades": [
+      [
+        3,
+        "Sanitation return, settling, clarification, coal fines and sludge pressing",
+        "Brick pump house and 8.96 m diameter circular concrete settling basin with green-grey water, riveted radial scraper bridge, entry screen, pipe elbows and red wheels, black motor cables and small plate press."
+      ],
+      [
+        4,
+        "Adds biological and nutrient-assisted treatment",
+        "Postwar municipal plant, larger 11.2 m diameter circular settling tank with yellow steel radial scraper bridge, adjoining rectangular aerated basins, low green-striped pump house, blue pipe manifolds and plate filter press."
+      ]
+    ],
+    "plots": [
+      [
+        18,
+        14,
+        8
+      ],
+      [
+        22,
+        20,
+        8
+      ]
+    ],
+    "clarifier_diameters_m": [
+      8.96,
+      11.2
+    ],
+    "orders": [
+      "order_wastewater_1_cf5569d2f138",
+      "order_water_1_94a0e040a42f",
+      "order_water_1_638cd720bf7d",
+      "order_water_1_3224c9dd3b72",
+      "order_water_1_a476e993cda0",
+      "order_water_1_5084ea0b4096",
+      "order_water_1_7253b5fb9ef9"
+    ],
+    "first_grade": {
+      "order_wastewater_1_cf5569d2f138": 1,
+      "order_water_1_94a0e040a42f": 2,
+      "order_water_1_638cd720bf7d": 1,
+      "order_water_1_3224c9dd3b72": 2,
+      "order_water_1_a476e993cda0": 1,
+      "order_water_1_5084ea0b4096": 1,
+      "order_water_1_7253b5fb9ef9": 1
+    }
+  },
+  {
+    "id": "waste",
+    "title": "Waste treatment plant",
+    "plot": [
+      15,
+      10,
+      8
+    ],
+    "stations": [
+      "Waste Treatment Plant"
+    ],
+    "reason": "Sorting provides a clean organic fraction for a segregated compost bay. Isolate the heated oil-recovery train from the open sort area. No selectable recovery bias.",
+    "ports": "South rubbish tipping pad, separate east sorted bins, bunded west oil connections, rear sludge outlet",
+    "motion": "run picking belt and drum, turn compost aerator, cycle sealed oil pump",
+    "grades": [
+      [
+        3,
+        "Mixed rubbish and electronic sorting plus three organic compost routes",
+        "Pre-war sorting works with raised steel tipping hopper, inclined cleated conveyor to a rotary perforated trommel, scrap and bottle bins under chutes, separate walled compost bays, brick and sawtooth lean-to, visible drive and black cable."
+      ],
+      [
+        5,
+        "Adds filtration and recovery of heavy oil with toxic sludge",
+        "Modern automated materials recovery plant retaining conveyor, rotating drum, sorted skips and compost bays, new separate concrete containment bund with two oil tanks, cylindrical filter, pipe rack, pump and sludge tote, green stripe and yellow rails."
+      ]
+    ],
+    "plots": [
+      [
+        15,
+        10,
+        8
+      ],
+      [
+        30,
+        15,
+        9
+      ]
+    ],
+    "orders": [
+      "order_fertiliser_1_63d26356fff5",
+      "order_fertiliser_1_82fd3b4ce3ac",
+      "order_fertiliser_1_4cc638894fc7",
+      "order_heavy_oil_fraction_1_88a2ebc8ded7",
+      "order_scrap_1_336b358851b9",
+      "order_scrap_1_ee4e213ac59c"
+    ],
+    "first_grade": {
+      "order_fertiliser_1_63d26356fff5": 1,
+      "order_fertiliser_1_82fd3b4ce3ac": 1,
+      "order_fertiliser_1_4cc638894fc7": 1,
+      "order_heavy_oil_fraction_1_88a2ebc8ded7": 2,
+      "order_scrap_1_336b358851b9": 1,
+      "order_scrap_1_ee4e213ac59c": 1
+    }
+  },
+  {
+    "id": "valve",
+    "title": "Liquid valve",
+    "plot": [
+      10,
+      8,
+      3
+    ],
+    "stations": [
+      "Liquid Valve"
+    ],
+    "reason": "Six waste streams share one outlet. A shore pump and longer pier quadruple capacity without changing the streams.",
+    "ports": "North pipe connection, south riprap shore outlet, east handwheel access",
+    "motion": "move stem and wheel and show a discharge only when active",
+    "grades": [
+      [
+        2,
+        "One unit per hour for Black Water, Oil Waste, Sludge, Sour Water, Toxic Sludge and Wastewater",
+        "Shoreline industrial valve with stepped service access and reinforced banks. One large weathered cast iron pipe runs from the back through two bolted flanges and a vertical gate valve with red horizontal spoked handwheel and exposed rising stem to a projecting open outfall over a narrow strip of water. Masonry headwall, bed of stones, iron access grating with tubular rail and small black-cabled limit switch. No building."
+      ],
+      [
+        5,
+        "Four units per hour for the same six streams",
+        "Onshore twin-pump house with glazed side windows, ventilated roof, two flanged pump sets joining a broad steel discharge pipe on concrete piers. Extend a railed inspection catwalk 12 m over the water."
+      ]
+    ],
+    "plots": [
+      [
+        10,
+        8,
+        3
+      ],
+      [
+        10,
+        20,
+        7
+      ]
+    ],
+    "throughput": [
+      1,
+      4
+    ],
+    "orders": [
+      "order_discharge_black_water",
+      "order_discharge_oil_waste",
+      "order_discharge_sludge",
+      "order_discharge_sour_water",
+      "order_discharge_toxic_sludge",
+      "order_discharge_wastewater"
+    ],
+    "first_grade": {
+      "order_discharge_black_water": 1,
+      "order_discharge_oil_waste": 1,
+      "order_discharge_sludge": 1,
+      "order_discharge_sour_water": 1,
+      "order_discharge_toxic_sludge": 1,
+      "order_discharge_wastewater": 1
+    }
+  },
+  {
+    "id": "maintenance",
+    "title": "Operations and maintenance centre",
+    "plot": [
+      20,
+      12,
+      7
+    ],
+    "stations": [
+      "O&M Centre G1",
+      "O&M Centre G2",
+      "O&M Centre G3",
+      "Workshop repair"
+    ],
+    "reason": "Share workshop attachments and allow repair of industrial, medical and farm robots in equipped service bays. Existing workshop and mechanic requirements remain. Maintenance coverage is a local service. Increasing radius, tooling and server control justify the agreed three grades.",
+    "ports": "Front parts and service, west supplies, rear power, east dispatch rack",
+    "motion": "rotate tool bench, wind hose reel and light dispatch panel",
+    "grades": [
+      [
+        3,
+        "Local G1 coverage and basic tool dispatch",
+        "Brick repair shop with sawtooth skylight strip, open bay with dark blue bench and vice, large steel spares shelf, grease drum, red hose reel, hanging black cabled lamps, mechanical dispatch map. Separate one-vehicle garage with timber doors."
+      ],
+      [
+        4,
+        "Regional G2 service with powered handling and assisted repairs",
+        "1970s blue steel service depot, open roller door, yellow monorail hoist lifting gearbox, welding trolley and gas cylinders chained upright, tool boards, large wall hose reel and glazed dispatch office. Single roller-shutter vehicle garage."
+      ],
+      [
+        5,
+        "Wider G3 server-assisted coverage and specialist robot service",
+        "Modern diagnostic depot with grey flat parapet and blue trim, open lab, deactivated industrial robot on turntable being serviced, teal monitors, glazed side control room with server racks, compact communications mast. Two storeys with a double garage, upper dispatch studio and open rooftop workshop with a lifting beam and rear stair access."
+      ]
+    ],
+    "plots": [
+      [
+        20,
+        12,
+        7
+      ],
+      [
+        20,
+        12,
+        7
+      ],
+      [
+        24,
+        18,
+        14
+      ]
+    ],
+    "orders": [
+      "order_agri_forestry_robots_1_be7832f2201b",
+      "order_industrial_robots_1_1d89672974e3",
+      "order_maintenance_1_fa19a7c93b90",
+      "order_maintenance_2_c0f21395e9c8",
+      "order_maintenance_3_8beb8730195b",
+      "order_medical_robots_1_6483d6e99bc5"
+    ],
+    "first_grade": {
+      "order_agri_forestry_robots_1_be7832f2201b": 2,
+      "order_industrial_robots_1_1d89672974e3": 2,
+      "order_maintenance_1_fa19a7c93b90": 1,
+      "order_maintenance_2_c0f21395e9c8": 2,
+      "order_maintenance_3_8beb8730195b": 3,
+      "order_medical_robots_1_6483d6e99bc5": 3
+    }
+  },
+  {
+    "id": "data",
+    "title": "Data centre",
+    "plot": [
+      20,
+      20,
+      9
+    ],
+    "stations": [
+      "Data Centre G1",
+      "Server assembly"
+    ],
+    "reason": "A single TL5 centre with an isolated server commissioning and burn-in room also accepts the three server integration orders. Existing electronics assembly remains an independent host, so bringing 100 servers to build this centre never requires a second centre.",
+    "ports": "South loading airlock, west dual power entry, north cooling plant, east dry service lane",
+    "motion": "spin cooling fans and alternate server activity LEDs",
+    "grades": [
+      [
+        5,
+        "100 installed servers and 100 Compute per operating cycle, plus optional commissioning of server G2–G4",
+        "Modern 20 metre square secure computer building, pale insulated panel walls, dark graphite flat parapet, recessed loading airlock and glazed commissioning room, glimpse of orderly black server aisles, three large banks of rooftop air coolers with visible individual fans, silver insulated return pipes, separate electrical yard with switch cabinets and subtle teal status lighting."
+      ]
+    ],
+    "orders": [
+      "order_compute_1_4ceebc4ff693",
+      "order_computers_2_da5daa85a952",
+      "order_computers_3_258fce58102d",
+      "order_computers_4_84efc55b8c7e"
+    ],
+    "first_grade": {
+      "order_compute_1_4ceebc4ff693": 1,
+      "order_computers_2_da5daa85a952": 1,
+      "order_computers_3_258fce58102d": 1,
+      "order_computers_4_84efc55b8c7e": 1
+    }
+  },
+  {
+    "id": "industrial_farm",
+    "title": "Industrial Farm",
+    "plot": [
+      100,
+      50,
+      17
+    ],
+    "stations": [
+      "Industrial Farm"
+    ],
+    "reason": "Bulk harvests use the same crop grades as gardens. Each planted square metre yields 25% more per matching cycle. Corn supplies Grains and cotton supplies Fibre Crops. A crew can collect output in the yard by pickup or lorry.",
+    "ports": "West water inlet 4 m north of centre at 0.35 m. Front left 20 × 6 m yard for two crane stations",
+    "motion": "slew the loader arms at collection and traverse the spray boom during irrigation",
+    "grades": [
+      [
+        4,
+        "One operator, base harvests and organic or chemical dressing",
+        "72 × 40 m cultivated. Cream ribbed pump house with yellow trim, water and fertiliser tanks, three grain bins with elevator. Sprinkler risers and surface lines."
+      ],
+      [
+        5,
+        "Automated harvests with advanced fertiliser options",
+        "78 × 48 m cultivated. Glazed control room, two elevated grain hoppers and a long travelling spray boom. TL5+ automation."
+      ]
+    ],
+    "growing": [
+      [
+        72,
+        40
+      ],
+      [
+        78,
+        48
+      ]
+    ],
+    "independent": true,
+    "orders": [
+      "industrial_farm_g1_grains_base",
+      "industrial_farm_g1_grains_organic",
+      "industrial_farm_g1_grains_chemical",
+      "industrial_farm_g1_corn_base",
+      "industrial_farm_g1_corn_organic",
+      "industrial_farm_g1_corn_chemical",
+      "industrial_farm_g1_rice_base",
+      "industrial_farm_g1_rice_organic",
+      "industrial_farm_g1_rice_chemical",
+      "industrial_farm_g1_cotton_base",
+      "industrial_farm_g1_cotton_organic",
+      "industrial_farm_g1_cotton_chemical",
+      "industrial_farm_g1_sugarcane_base",
+      "industrial_farm_g1_sugarcane_organic",
+      "industrial_farm_g1_sugarcane_chemical",
+      "industrial_farm_g1_vegetables_base",
+      "industrial_farm_g1_fruit_base",
+      "industrial_farm_g1_legumes_base",
+      "industrial_farm_g1_legumes_organic",
+      "industrial_farm_g1_legumes_chemical",
+      "industrial_farm_g1_starches_base",
+      "industrial_farm_g1_sugar_beets_base",
+      "industrial_farm_g1_sugar_beets_organic",
+      "industrial_farm_g1_sugar_beets_chemical",
+      "industrial_farm_g2_grains_base",
+      "industrial_farm_g2_grains_organic",
+      "industrial_farm_g2_grains_chemical",
+      "industrial_farm_g2_grains_advanced",
+      "industrial_farm_g2_corn_base",
+      "industrial_farm_g2_corn_organic",
+      "industrial_farm_g2_corn_chemical",
+      "industrial_farm_g2_corn_advanced",
+      "industrial_farm_g2_rice_base",
+      "industrial_farm_g2_rice_organic",
+      "industrial_farm_g2_rice_chemical",
+      "industrial_farm_g2_rice_advanced",
+      "industrial_farm_g2_cotton_base",
+      "industrial_farm_g2_cotton_organic",
+      "industrial_farm_g2_cotton_chemical",
+      "industrial_farm_g2_cotton_advanced",
+      "industrial_farm_g2_sugarcane_base",
+      "industrial_farm_g2_sugarcane_organic",
+      "industrial_farm_g2_sugarcane_chemical",
+      "industrial_farm_g2_sugarcane_advanced",
+      "industrial_farm_g2_vegetables_base",
+      "industrial_farm_g2_fruit_base",
+      "industrial_farm_g2_legumes_base",
+      "industrial_farm_g2_legumes_organic",
+      "industrial_farm_g2_legumes_chemical",
+      "industrial_farm_g2_legumes_advanced",
+      "industrial_farm_g2_starches_base",
+      "industrial_farm_g2_sugar_beets_base",
+      "industrial_farm_g2_sugar_beets_organic",
+      "industrial_farm_g2_sugar_beets_chemical",
+      "industrial_farm_g2_sugar_beets_advanced"
+    ],
+    "first_grade": {
+      "industrial_farm_g1_grains_base": 1,
+      "industrial_farm_g1_grains_organic": 1,
+      "industrial_farm_g1_grains_chemical": 1,
+      "industrial_farm_g1_corn_base": 1,
+      "industrial_farm_g1_corn_organic": 1,
+      "industrial_farm_g1_corn_chemical": 1,
+      "industrial_farm_g1_rice_base": 1,
+      "industrial_farm_g1_rice_organic": 1,
+      "industrial_farm_g1_rice_chemical": 1,
+      "industrial_farm_g1_cotton_base": 1,
+      "industrial_farm_g1_cotton_organic": 1,
+      "industrial_farm_g1_cotton_chemical": 1,
+      "industrial_farm_g1_sugarcane_base": 1,
+      "industrial_farm_g1_sugarcane_organic": 1,
+      "industrial_farm_g1_sugarcane_chemical": 1,
+      "industrial_farm_g1_vegetables_base": 1,
+      "industrial_farm_g1_fruit_base": 1,
+      "industrial_farm_g1_legumes_base": 1,
+      "industrial_farm_g1_legumes_organic": 1,
+      "industrial_farm_g1_legumes_chemical": 1,
+      "industrial_farm_g1_starches_base": 1,
+      "industrial_farm_g1_sugar_beets_base": 1,
+      "industrial_farm_g1_sugar_beets_organic": 1,
+      "industrial_farm_g1_sugar_beets_chemical": 1,
+      "industrial_farm_g2_grains_base": 2,
+      "industrial_farm_g2_grains_organic": 2,
+      "industrial_farm_g2_grains_chemical": 2,
+      "industrial_farm_g2_grains_advanced": 2,
+      "industrial_farm_g2_corn_base": 2,
+      "industrial_farm_g2_corn_organic": 2,
+      "industrial_farm_g2_corn_chemical": 2,
+      "industrial_farm_g2_corn_advanced": 2,
+      "industrial_farm_g2_rice_base": 2,
+      "industrial_farm_g2_rice_organic": 2,
+      "industrial_farm_g2_rice_chemical": 2,
+      "industrial_farm_g2_rice_advanced": 2,
+      "industrial_farm_g2_cotton_base": 2,
+      "industrial_farm_g2_cotton_organic": 2,
+      "industrial_farm_g2_cotton_chemical": 2,
+      "industrial_farm_g2_cotton_advanced": 2,
+      "industrial_farm_g2_sugarcane_base": 2,
+      "industrial_farm_g2_sugarcane_organic": 2,
+      "industrial_farm_g2_sugarcane_chemical": 2,
+      "industrial_farm_g2_sugarcane_advanced": 2,
+      "industrial_farm_g2_vegetables_base": 2,
+      "industrial_farm_g2_fruit_base": 2,
+      "industrial_farm_g2_legumes_base": 2,
+      "industrial_farm_g2_legumes_organic": 2,
+      "industrial_farm_g2_legumes_chemical": 2,
+      "industrial_farm_g2_legumes_advanced": 2,
+      "industrial_farm_g2_starches_base": 2,
+      "industrial_farm_g2_sugar_beets_base": 2,
+      "industrial_farm_g2_sugar_beets_organic": 2,
+      "industrial_farm_g2_sugar_beets_chemical": 2,
+      "industrial_farm_g2_sugar_beets_advanced": 2
+    }
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "id": "maintenance_g1",
+  "tech": 3,
+  "triangles": 238396,
+  "assemblies": 21,
+  "bounds": [
+    [
+      -9.925,
+      9.925
+    ],
+    [
+      -5.925,
+      5.925
+    ],
+    [
+      0,
+      6.736
+    ]
+  ],
+  "cycle_parts": [
+    "Hose reel"
+  ]
+}

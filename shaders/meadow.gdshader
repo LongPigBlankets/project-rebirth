@@ -92,6 +92,8 @@ void vertex() {
 	vec2 main_d=abs(origin.xz-vec2(125.0,25.0))-vec2(125.0,175.0);
 	vec2 annex_d=abs(origin.xz-vec2(-130.0,310.0))-vec2(130.0,210.0);
 	float outside=min(length(max(main_d,vec2(0.0)))+min(max(main_d.x,main_d.y),0.0),length(max(annex_d,vec2(0.0)))+min(max(annex_d.x,annex_d.y),0.0));
+	vec2 field_d=abs(origin.xz-vec2(190.0,260.0))-vec2(60.0);
+	outside=min(outside,length(max(field_d,vec2(0.0)))+min(max(field_d.x,field_d.y),0.0));
 	// Far off, each tuft sinks into the baked ground at its own distance: the lowest ranks
 	// (first in a cell's buffer) reach furthest, so no line shows where the tufts end.
 	float rank=INSTANCE_CUSTOM.b;

@@ -1,0 +1,24 @@
+{
+  "id": "leather_g2",
+  "tech": 4,
+  "triangles": 238028,
+  "assemblies": 24,
+  "bounds": [
+    [
+      -5.925,
+      5.925
+    ],
+    [
+      -4.925,
+      4.925
+    ],
+    [
+      0,
+      5.622
+    ]
+  ],
+  "cycle_parts": [
+    "Drive pinion",
+    "Tanning drum"
+  ]
+}

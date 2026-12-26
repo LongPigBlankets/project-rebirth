@@ -20,7 +20,7 @@ const SPOTS:=3
 const STRIDE:=16
 ## Metre squares that carry grass: the main map, the northern and eastern strips and the
 ## western annex's southern half.
-const REGIONS:=[Rect2i(-260,100,260,420),Rect2i(0,-150,250,350)]
+const REGIONS:=[Rect2i(-260,100,260,420),Rect2i(0,-150,250,350),Rect2i(130,200,120,120)]
 ## The tufts carry on this far past the map's edge (metres), up the hills, thinning out
 ## one by one over the last APRON_FADE (the share kept falls cubically, highest ranks
 ## first), so neither a camera at the edge nor one looking out sees the grass end.
@@ -110,9 +110,12 @@ static func in_grass(x:int,z:int) -> bool:
 	return outside_map(x+0.5,z+0.5)<APRON
 
 ## How far a point lies outside the map (metres; negative inside): the main square and
-## the western annex (REGIONS). meadow.gdshader draws the same shape.
+## the western annex and southeast meadow (REGIONS). meadow.gdshader draws the same shape.
 static func outside_map(x:float,z:float) -> float:
-	return minf(_box_distance(Vector2(x,z),Vector2(125.0,25.0),Vector2(125.0,175.0)),_box_distance(Vector2(x,z),Vector2(-130.0,310.0),Vector2(130.0,210.0)))
+	var p:=Vector2(x,z)
+	var main:=_box_distance(p,Vector2(125.0,25.0),Vector2(125.0,175.0))
+	var annex:=_box_distance(p,Vector2(-130.0,310.0),Vector2(130.0,210.0))
+	return minf(minf(main,annex),_box_distance(p,Vector2(190.0,260.0),Vector2(60.0,60.0)))
 
 static func _box_distance(p:Vector2,centre:Vector2,half:Vector2) -> float:
 	var d:=(p-centre).abs()-half

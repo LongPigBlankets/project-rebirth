@@ -1,0 +1,30 @@
+{
+  "id": "hangar_g2",
+  "tech": 5,
+  "triangles": 99108,
+  "assemblies": 47,
+  "bounds": [
+    [
+      -50.0,
+      50.0
+    ],
+    [
+      -20.0,
+      20.0
+    ],
+    [
+      0.0,
+      9.935
+    ]
+  ],
+  "cycle_parts": [
+    "Drone rotor -1 -1",
+    "Drone rotor -1 1",
+    "Drone rotor 1 -1",
+    "Drone rotor 1 1",
+    "Travelling hook",
+    "Inspection lamp",
+    "Propeller -1",
+    "Propeller 1"
+  ]
+}

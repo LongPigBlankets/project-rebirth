@@ -165,7 +165,44 @@ func entrance_tile() -> Vector2i:
 	if _layout_door==null: _layout_door=_compute_entrance()
 	return _layout_door
 
+func valve_tile(column:int,row:int) -> Vector2i:
+	return local_tile(column,row)
+
+func local_tile(column:int,row:int) -> Vector2i:
+	var plan:Vector2i=Definitions.BUILDINGS[kind].size
+	return tile+preload("res://scripts/industrial_modules.gd").rotate(Vector2i(column,row),quarter_turns,plan)
+
+func shore_bank() -> Rect2i:
+	if kind=="marine_g1":
+		# Five 2 m tiles at the east end form the launch apron.
+		var first:=local_tile(0,0)
+		var last:=local_tile(114,39)
+		return Rect2i(first.min(last),(first-last).abs()+Vector2i.ONE)
+	if kind not in Definitions.LIQUID_VALVES: return Rect2i(tile,footprint())
+	return valve_bank()
+
+func valve_bank() -> Rect2i:
+	var last:=3 if kind=="valve_g2" else 2
+	var a:=valve_tile(0,0)
+	var b:=valve_tile(4,last)
+	return Rect2i(a.min(b), (a-b).abs()+Vector2i.ONE)
+
+func rail_apron(row:int) -> Vector2i:
+	var plan:Vector2i=Definitions.BUILDINGS[kind].size
+	return tile+preload("res://scripts/industrial_modules.gd").rotate(Vector2i(plan.x,plan.y/2+row),quarter_turns,plan)
+
 func _compute_entrance() -> Vector2i:
+	if kind in Definitions.WASTE_TREATMENT: return front_tiles([2 if kind=="waste_g1" else 6])[0]
+	if kind=="data_centre_g1": return front_tiles([4])[0]
+	if kind in Definitions.MAINTENANCE_CENTRES: return front_tiles([7 if kind=="maintenance_g3" else 6])[0]
+	if kind in Definitions.PROCESS_EQUIPMENT: return front_tiles([4 if kind in Definitions.PROCESS_G2 else 2])[0]
+	if kind in Definitions.WATER_TREATMENT: return front_tiles([2 if kind=="water_g1" else 4])[0]
+	if kind in Definitions.WELLHEADS: return local_tile(2,15)
+	if kind in Definitions.HANGARS: return local_tile(24,-1)
+	if kind=="marine_g1": return local_tile(26,-1)
+	if kind in Definitions.RAIL_WORKS: return rail_apron(1)
+	if kind in Definitions.LIQUID_VALVES: return valve_tile(2,-1)
+	if kind in Definitions.INDUSTRIAL_FARMS: return front_tiles([3])[0]
 	if kind in Definitions.WATCHTOWERS: return front_tiles([1])[0]
 	if kind in ["frozen_storage_g1","frozen_storage_g2"]: return entry_tiles()[0]
 	if kind in Definitions.MEDICAL_STATIONS: return entry_tiles()[0]
@@ -198,6 +235,16 @@ func entry_tiles() -> Array[Vector2i]:
 	return _layout_entries.duplicate()
 
 func _compute_entries() -> Array[Vector2i]:
+	if kind in Definitions.WASTE_TREATMENT: return front_tiles([2,5] if kind=="waste_g1" else [6,9])
+	if kind=="data_centre_g1": return front_tiles([4,5])
+	if kind in Definitions.MAINTENANCE_CENTRES: return front_tiles([7,10] if kind=="maintenance_g3" else [6,8])
+	if kind in Definitions.PROCESS_EQUIPMENT: return front_tiles([4,8] if kind in Definitions.PROCESS_G2 else [2,5])
+	if kind in Definitions.WATER_TREATMENT: return front_tiles([2,7] if kind=="water_g1" else [4,9])
+	if kind in Definitions.WELLHEADS: return front_tiles([2,12])
+	if kind in Definitions.HANGARS: return [local_tile(24,-1),local_tile(25,-1)]
+	if kind=="marine_g1": return [local_tile(26,-1),local_tile(27,-1)]
+	if kind in Definitions.RAIL_WORKS: return [rail_apron(1),rail_apron(0)]
+	if kind in Definitions.INDUSTRIAL_FARMS: return front_tiles([3,7])
 	if BridgeLayout.supports(kind): return work_tiles()
 	if kind in Definitions.WATCHTOWERS: return front_tiles([1,0])
 	if kind=="frozen_storage_g2": return front_tiles([7,1,3,5]) # Stair and three sealed bays.
@@ -244,6 +291,16 @@ func stands() -> Array[Vector2i]:
 	return _layout_stands.duplicate()
 
 func _compute_stands() -> Array[Vector2i]:
+	if kind in Definitions.WASTE_TREATMENT: return front_tiles([3,4] if kind=="waste_g1" else [8,11])
+	if kind=="data_centre_g1": return front_tiles([3,6])
+	if kind in Definitions.MAINTENANCE_CENTRES: return front_tiles([1,4,6] if kind=="maintenance_g3" else [1,5])
+	if kind in Definitions.PROCESS_EQUIPMENT: return front_tiles([4,8] if kind in Definitions.PROCESS_G2 else [2,5])
+	if kind in Definitions.WATER_TREATMENT: return front_tiles([1,5] if kind=="water_g1" else [3,7])
+	if kind in Definitions.WELLHEADS: return front_tiles([1,13])
+	if kind in Definitions.HANGARS: return [local_tile(23,-1),local_tile(26,-1)]
+	if kind=="marine_g1": return [local_tile(24,-1),local_tile(25,-1),local_tile(28,-1),local_tile(29,-1)]
+	if kind in Definitions.RAIL_WORKS: return [rail_apron(2),rail_apron(3)]
+	if kind in Definitions.LIQUID_VALVES: return [valve_tile(0,-1),valve_tile(4,-1)]
 	if Definitions.BUILDING_TYPES[kind].get("module",false):
 		var around: Array[Vector2i]=[]
 		var size:=footprint()
@@ -270,6 +327,8 @@ func _compute_stands() -> Array[Vector2i]:
 	var result: Array[Vector2i]=[]
 	var size:=footprint()
 	var entries:=entry_tiles()
+	if kind in Definitions.INDUSTRIAL_FARMS:
+		return front_tiles([1,8])
 	if kind in Definitions.GARDENS:
 		# Keep crews on the two sides perpendicular to irrigation, even after rotation.
 		var plan: Vector2i=Definitions.BUILDINGS[kind].size

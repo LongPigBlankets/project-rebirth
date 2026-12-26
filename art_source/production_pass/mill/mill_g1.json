@@ -1,0 +1,24 @@
+{
+  "id": "mill_g1",
+  "tech": 2,
+  "triangles": 66048,
+  "assemblies": 28,
+  "bounds": [
+    [
+      -5.9,
+      5.9
+    ],
+    [
+      -6.4,
+      6.4
+    ],
+    [
+      0.0,
+      7.982
+    ]
+  ],
+  "cycle_parts": [
+    "Runner stone",
+    "Belt and pulley"
+  ]
+}

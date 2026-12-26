@@ -24,7 +24,7 @@ RB_METAL_GOODS = {
     'silicon': {'revision': 'silicon_v2', 'part': 'rb_silicon', 'metal': 'metal_silicon', 'view': 'group', 'what': 'a broken lump of silicon, traced from the 2D icon'},
     'rare_earths': {'revision': 'rare_earths_v3', 'part': 'rb_rare_earths', 'metal': 'metal_silicon', 'view': 'samples', 'what': 'a green cube, a grey wedge, a blue slab and ivory and pink oxide powder heaps'},
     'tungsten': {'revision': 'tungsten_v1', 'part': 'rb_tungsten', 'metal': 'metal_nickel', 'view': 'rod', 'what': 'four TIG welding electrodes with green tips, fanned out'},
-    'tungsten_ore': {'revision': 'tungsten_ore_v1', 'part': 'rb_tungsten', 'metal': 'metal_nickel', 'view': 'crystal_bars', 'options': {'form': 'bars'}, 'what': 'two rough tungsten crystal bars crusted with crystals, some with specks of rainbow heat tint'},
+    # Tungsten Ore uses the recovered mesh build in kit/ores/README.md.
     'sodium_metal': {'revision': 'sodium_metal_v2', 'part': 'rb_sodium_jar', 'metal': 'oil_sodium', 'view': 'front', 'what': 'a block of sodium under oil in a glass jar with a teal cap and an Na band'},
 }
 

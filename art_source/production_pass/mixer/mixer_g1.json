@@ -1,0 +1,23 @@
+{
+  "id": "mixer_g1",
+  "tech": 3,
+  "triangles": 49032,
+  "assemblies": 15,
+  "bounds": [
+    [
+      -8.0,
+      8.0
+    ],
+    [
+      -7.5,
+      7.5
+    ],
+    [
+      0,
+      4.948
+    ]
+  ],
+  "cycle_parts": [
+    "Agitator"
+  ]
+}

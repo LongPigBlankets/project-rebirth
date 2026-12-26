@@ -727,7 +727,7 @@ def fleet_panel(e,name,points,depth,tone,label):
     return e.loft(name,[points,[Vector(p)+Vector(depth) for p in points]],tone,label)
 
 
-def build_car():
+def cargo_car():
     e=MarketGoods('car',6.2,47)
     supply_paint(e,'lacquer','73302b','a4433d','c05547')
     if e.small:

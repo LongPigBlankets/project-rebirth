@@ -1,0 +1,25 @@
+{
+  "id": "valve_g1",
+  "tech": 2,
+  "triangles": 114052,
+  "assemblies": 15,
+  "bounds": [
+    [
+      -4.983,
+      4.983
+    ],
+    [
+      -3.986,
+      3.985
+    ],
+    [
+      0,
+      2.946
+    ]
+  ],
+  "cycle_parts": [
+    "Rising stem",
+    "Gate wheel",
+    "Discharge \u2022 operating cue"
+  ]
+}

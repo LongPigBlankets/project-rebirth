@@ -1,0 +1,23 @@
+{
+  "id": "oil_g2",
+  "tech": 4,
+  "triangles": 157980,
+  "assemblies": 22,
+  "bounds": [
+    [
+      -15.0,
+      15.0
+    ],
+    [
+      -15.0,
+      15.0
+    ],
+    [
+      0,
+      15.0
+    ]
+  ],
+  "cycle_parts": [
+    "Wellhead valve"
+  ]
+}

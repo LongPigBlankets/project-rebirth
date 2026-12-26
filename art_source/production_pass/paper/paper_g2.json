@@ -1,0 +1,31 @@
+{
+  "id": "paper_g2",
+  "tech": 4,
+  "triangles": 94876,
+  "assemblies": 23,
+  "bounds": [
+    [
+      -8.925,
+      8.925
+    ],
+    [
+      -6.925,
+      6.925
+    ],
+    [
+      0,
+      9.956
+    ]
+  ],
+  "cycle_parts": [
+    "Binding platen",
+    "Feed drum",
+    "Dryer roll 0",
+    "Dryer roll 1",
+    "Dryer roll 2",
+    "Dryer roll 3",
+    "Dryer roll 4",
+    "Dryer roll 5",
+    "Finished reel"
+  ]
+}

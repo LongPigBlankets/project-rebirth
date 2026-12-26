@@ -1,0 +1,26 @@
+{
+  "id": "garage_g2",
+  "tech": 4,
+  "triangles": 155448,
+  "assemblies": 21,
+  "bounds": [
+    [
+      -8.925,
+      8.925
+    ],
+    [
+      -6.925,
+      6.925
+    ],
+    [
+      0,
+      8.787
+    ]
+  ],
+  "cycle_parts": [
+    "Overhead crane",
+    "Winch",
+    "Lifting hook",
+    "Lift arms"
+  ]
+}

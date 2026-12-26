@@ -44,7 +44,7 @@ func _init() -> void:
 	expect(Tokens.is_metal("Power_Stainless") and not Tokens.is_metal("Power_Brick"),"metal flag")
 	expect(Tokens.accent_id("Accent_Brass")=="brass" and Tokens.accent_id("Emissive_LedTeal")=="led_teal" and Tokens.accent_id("Shared_Iron")=="","accent ids")
 	expect(Tokens.allowed_at("Accent_Brass",2) and not Tokens.allowed_at("Accent_Brass",4) and not Tokens.allowed_at("Shared_Stainless",2),"technology-level ranges")
-	for level in range(1,6): expect(Tokens.tech_level(level).has("accent_share"),"TL%d row"%level)
+	for level in range(1,7): expect(Tokens.tech_level(level).has("accent_share"),"TL%d row"%level)
 	var ports:=0
 	for building in Catalog.rows("buildings"):
 		for port in building.get("ports",[]):

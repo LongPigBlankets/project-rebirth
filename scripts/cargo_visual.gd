@@ -260,6 +260,7 @@ const MODELS := {
 	"carbonated_beverage": preload("res://assets/goods/props/loose_carbonated_beverage.glb"),
 	"diesel": preload("res://assets/goods/props/loose_diesel.glb"),
 	"fastener": preload("res://assets/goods/props/loose_fastener.glb"),
+	"chassis": preload("res://assets/goods/props/loose_chassis.glb"),
 	"frame": preload("res://assets/goods/props/loose_frame.glb"),
 	"hematite": preload("res://assets/goods/props/loose_hematite.glb"),
 	"insulator": preload("res://assets/goods/props/loose_insulator.glb"),
@@ -489,7 +490,7 @@ static func pile(parent: Node3D,good: String,amount: int,grade: int = 1) -> void
 		spots = [Vector3(-0.37,0,back),Vector3(0.37,0,back),Vector3(0,0,0.35)]
 	# Two large units fit on a two-metre ground tile.
 	var electrical := good in Electrical.GROUND
-	if good in ["mining_equipment","medical_imaging_equipment","agri_forestry_robots","home_appliances","furniture"]:
+	if good in ["chassis","mining_equipment","medical_imaging_equipment","agri_forestry_robots","home_appliances","furniture"]:
 		parent.add_child(create(good,grade,false))
 		return
 	if good=="transformer" or (good in Machinery.PICKUP and not electrical):

@@ -1,0 +1,23 @@
+{
+  "id": "settling_tank_g1",
+  "tech": 2,
+  "triangles": 21108,
+  "assemblies": 13,
+  "bounds": [
+    [
+      -8.0,
+      8.0
+    ],
+    [
+      -8.0,
+      7.5
+    ],
+    [
+      0,
+      3.596
+    ]
+  ],
+  "cycle_parts": [
+    "Rake bridge"
+  ]
+}

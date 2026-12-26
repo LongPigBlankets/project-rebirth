@@ -1,0 +1,23 @@
+{
+  "id": "leather_g1",
+  "tech": 2,
+  "triangles": 203000,
+  "assemblies": 18,
+  "bounds": [
+    [
+      -5.925,
+      5.925
+    ],
+    [
+      -4.925,
+      4.925
+    ],
+    [
+      0,
+      6.961
+    ]
+  ],
+  "cycle_parts": [
+    "Vat paddle"
+  ]
+}

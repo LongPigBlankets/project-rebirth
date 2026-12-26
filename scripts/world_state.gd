@@ -262,6 +262,14 @@ func rebuild_navigation() -> void:
 					for z in range(deck.position.y, deck.end.y):
 						bridge_tiles[Vector2i(x,z)] = building
 		navigation.fill_solid_region(Rect2i(building.tile, building.footprint()), not open_bridge and building.kind not in Definitions.TRAPS and building.hp>0)
+		if building.kind in Definitions.HANGARS and not building.under_construction and building.hp>0:
+			# Reserve the land for the airfield but only block the hangar itself.
+			var a:=building.local_tile(19,0)
+			var c:=building.local_tile(30,8)
+			navigation.fill_solid_region(Rect2i(building.tile,building.footprint()),false)
+			navigation.fill_solid_region(Rect2i(a.min(c),(a-c).abs()+Vector2i.ONE),true)
+		if building.kind in Definitions.INDUSTRIAL_FARMS and not building.under_construction:
+			navigation.fill_solid_region(Definitions.farm_yard(building),false)
 	Enclosures.apply_stands(self)
 
 func walkable(tile: Vector2i) -> bool:
@@ -300,11 +308,12 @@ func carried_bottles() -> Vector2i:
 	return count
 
 ## Lowest and highest ground under a footprint and its access ring.
-func _site_range(rect: Rect2i) -> Vector2:
+func _site_range(rect: Rect2i, shore:bool=false) -> Vector2:
 	var lo:=INF
 	var hi:=-INF
 	for z in range(rect.position.y-1,rect.end.y+1):
 		for x in range(rect.position.x-1,rect.end.x+1):
+			if shore and water_tiles.has(Vector2i(x,z)): continue
 			var height: float=Elevation.level(terrain_heights,Vector2i(x,z))
 			lo=minf(lo,height)
 			hi=maxf(hi,height)
@@ -314,7 +323,7 @@ func _site_range(rect: Rect2i) -> Vector2:
 ## on the half-metre lattice. Water, trees and other buildings' ground keep their height.
 func _flatten_site(b: BuildingData) -> void:
 	if BridgeLayout.supports(b.kind): return
-	var rect:=Rect2i(b.tile,b.footprint())
+	var rect:=b.shore_bank()
 	var heights:=PackedFloat32Array()
 	for z in range(rect.position.y-1,rect.end.y+1):
 		for x in range(rect.position.x-1,rect.end.x+1):
@@ -429,20 +438,36 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 		return "The communal stockpile must remain accessible."
 	for bridge in fixed_bridges:
 		if rect.intersects(bridge.rect): return "The concrete bridge stands here."
+	var shore:=kind in Definitions.LIQUID_VALVES or kind=="marine_g1"
+	var bank:=candidate.shore_bank() if shore else rect
+	if kind=="marine_g1":
+		# Require clear water for the entire 30 m beam, with room either side.
+		for x in range(115,120):
+			for y in range(12,28):
+				if not water_tiles.has(candidate.local_tile(x,y)):
+					return "Point the Shipworks launch rails over water. The north bank of the wide western river fits."
+	elif kind in Definitions.LIQUID_VALVES:
+		var size:Vector2i=Definitions.BUILDINGS[kind].size
+		for row in range(4 if kind=="valve_g2" else 3,size.y):
+			if not water_tiles.has(candidate.valve_tile(2,row)):
+				return "Rotate the outlet toward open water and keep the station on land."
 	var hall_error:=Enclosures.building_error(self,kind,rect,candidate)
 	if not hall_error.is_empty(): return hall_error
 	if not BridgeLayout.supports(kind):
-		var site:=_site_range(rect)
+		var site:=_site_range(bank,shore)
 		if site.y-site.x>FLATTEN_LIMIT+0.001: return "The ground here varies by more than 1 m. Flatten it first."
 	for y in range(rect.position.y, rect.end.y):
 		for x in range(rect.position.x, rect.end.x):
 			var cell := Vector2i(x, y)
+			if shore and not bank.has_point(cell) and water_tiles.has(cell): continue
 			if water_tiles.has(cell) and not BridgeLayout.supports(kind) and kind not in ["water_wheel"]:
 				return "Build on dry land."
 			if NorthSwamp.boggy(cell): return "Too boggy to build here."
-			for r in resources:
-				if r.cell == cell and int(r.quantity)>0:
-					return "Clear resources before building here."
+	# The Shipworks footprint spans 4,800 tiles. Check each resource once.
+	for r in resources:
+		if int(r.quantity)<=0 or not rect.has_point(r.cell): continue
+		if shore and not bank.has_point(r.cell) and water_tiles.has(r.cell): continue
+		return "Clear resources before building here."
 	for b in buildings:
 		if b.id != ignore_id:
 			if Industry.is_connectable(candidate) and Industry.is_connectable(b):
@@ -463,13 +488,9 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 	if kind=="water_wheel":
 		var shore_error:=preload("res://scripts/power_network.gd").shore_error(self,candidate)
 		if not shore_error.is_empty(): return shore_error
-	if kind=="pump":
-		var reach:=rect.grow(3)
-		var near_water:=false
-		for x in range(reach.position.x,reach.end.x):
-			for y in range(reach.position.y,reach.end.y):
-				if Rivers.Reach.wet(self,Vector2i(x,y)): near_water=true
-		if not near_water: return "Place the pump within 3 tiles of river or pond."
+	if kind=="pump" and not Production.Fields.fresh_water(self,candidate):
+		if not Production.Fields.near_sea(candidate) and Production.Fields.at_site(candidate).is_empty():
+			return "Place the pump within 3 tiles of water or over a brine deposit."
 	if Industry.is_connectable(candidate): return Industry.placement_error(self,candidate,ignore_id)
 	var entrance := candidate.entrance_tile()
 	if BridgeLayout.supports(kind):
@@ -516,6 +537,8 @@ func place_building(kind: String, tile: Vector2i, rotation: int, scenario: bool=
 	b.display_name = Definitions.BUILDINGS[kind].name
 	b.tile = tile
 	b.quarter_turns = rotation
+	if kind in Definitions.WELLHEADS or (kind in Production.Fields.PUMPS and not Production.Fields.fresh_water(self,b)):
+		b.current_recipe=Production.Fields.default_order(b)
 	if BridgeLayout.supports(kind): BridgeLayout.fit(self, b, b.id)
 	buildings.append(b)
 	if scenario and kind in Skills.Manuals.SHOPS: Skills.Manuals.file_pending(self)
@@ -1396,6 +1419,7 @@ func _tick() -> void:
 		b._view_before_batches=b.batches
 		b._view_before_status=b.status
 	var ordered:=prioritized_buildings()
+	industry.reservations=Production.Lines.plan(self,ordered)
 	if detail!=null:
 		detail.visits+=ordered.size()
 		detail.production(&"site_checks_and_special_cases")
@@ -1404,6 +1428,7 @@ func _tick() -> void:
 	else:
 		for b in ordered: _production_tick(b)
 		_schedule.finish()
+	industry.reservations=null
 	if detail!=null: detail.production(&"status_changes")
 	for b:BuildingData in ordered:
 		var previous_status:=b._view_before_status
@@ -1414,7 +1439,7 @@ func _tick() -> void:
 	industry.tick(self)
 	for b in buildings:
 		var progressed:=b.progress!=b._view_before_progress or b.batches!=b._view_before_batches
-		b.stats.phase_state="active" if progressed or b.stats.get("power_running")==true else ("blocked" if b.progress>0 or not b.stats.get("industrial_batch",{}).is_empty() else "idle")
+		b.stats.phase_state="active" if progressed or ((b.kind in Definitions.PROCESS_EQUIPMENT or b.stats.has("process_owner")) and b.operation_working) or b.stats.get("power_running")==true else ("blocked" if b.progress>0 or not b.stats.get("industrial_batch",{}).is_empty() else "idle")
 	if _profile!=null: _profile.mark(&"combat")
 	combat.watch_tick(self,Definitions.TICK)
 	_lookup.crews_ready=false
@@ -1593,10 +1618,22 @@ func _work_recipe(s:SettlerData,b:BuildingData,recipe:Dictionary) -> void:
 	if b.kind=="furnace": s.furnace_seconds+=Definitions.TICK
 
 func _production_tick(b: BuildingData) -> void:
-	if _core!=null and (b.under_construction or b.kind=="digsite" or b.current_recipe.begins_with("order_") or b.stats.has("robot_grade")): _core.factory.flush(self)
+	if _core!=null and (b.under_construction or b.kind=="digsite" or b.kind in Definitions.INDUSTRIAL_FARMS or b.current_recipe.begins_with("order_") or b.stats.has("robot_grade")): _core.factory.flush(self)
 	if Construction.tick(self,b,Definitions.TICK): return
+	b.stats.erase("process_owner")
+	var owner=Production.line_owner(self,b)
+	if owner!=null:
+		b.stats.process_owner=owner.id
+		b.status=("Running with " if b.operation_working else "Linked to ")+Definitions.BUILDINGS[owner.kind].name
+		return
+	if Definitions.process_base(b.kind)=="heat_exchanger_g1":
+		b.status="Waiting for process line" if usable_building(b) and b.mode=="production" else "Unavailable"
+		return
 	# Selected catalogue orders own their batch, including on buildings
 	# which normally run a dedicated port, support or extraction simulation.
+	if b.kind=="pump" and b.current_recipe=="pump" and not Production.Fields.fresh_water(self,b):
+		b.status="Requires fresh water within 3 tiles"
+		return
 	if not b.current_recipe.begins_with("order_"):
 		if support.building_tick(self,b): return
 		if Industry.is_module(b): return
@@ -1700,6 +1737,19 @@ func _deliver_product(b:BuildingData,entry:Dictionary,amount:float,committed:flo
 				return
 	Skills.Manuals.manufactured(self,entry.good,entry.grade,amount)
 	record_product(entry.good,amount,entry.grade)
+	if b.kind in Definitions.INDUSTRIAL_FARMS and entry.good!="agricultural_waste":
+		# Keep the primary harvest local for the normal pickup/lorry loading orders.
+		# Reuse an existing pile and keep the second crane free for a different crop.
+		var bays:=[Definitions.farm_tile(b,Vector2i(3,23)),Definitions.farm_tile(b,Vector2i(7,23))]
+		var bay:Vector2i=bays[0]
+		for pile in ground_goods:
+			if pile.quantity<=0 or pile.cell not in bays: continue
+			if pile.good==entry.good:
+				bay=pile.cell
+				break
+			if pile.cell==bays[0]: bay=bays[1]
+		drop_goods(entry.good,roundi(amount),bay,false,entry.grade)
+		return
 	match entry.good:
 		"steam","hot_water","molten_hematite": Inventory.add(b.inventory_buffers,entry.good,amount,entry.grade)
 		"motorised_cart": Carts.create(self,b.entrance_tile())

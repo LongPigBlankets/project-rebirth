@@ -1,0 +1,24 @@
+{
+ "good": "vanadium_ore",
+ "revision": "vanadium_ore_v2",
+ "overlapping_triangle_pairs": {},
+ "fold_points_on_mesh": {},
+ "pieces": {
+  "vanadium": {
+   "triangles": 120000,
+   "size_m": [
+    0.3949,
+    0.4017,
+    0.1699
+   ],
+   "lowest_point_m": 0.0,
+   "stretch": 0.9997,
+   "location_m": [
+    0.082,
+    -0.0702,
+    0.0
+   ]
+  }
+ },
+ "stacking_agreement": 1.0
+}

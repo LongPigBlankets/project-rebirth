@@ -1,0 +1,30 @@
+{
+  "id": "oil_g1",
+  "tech": 3,
+  "triangles": 221476,
+  "assemblies": 33,
+  "bounds": [
+    [
+      -15.0,
+      15.0
+    ],
+    [
+      -15.0,
+      15.0
+    ],
+    [
+      0,
+      15.0
+    ]
+  ],
+  "cycle_parts": [
+    "Walking beam",
+    "Counterweights",
+    "Pitman -1",
+    "Pitman 1",
+    "Crosshead",
+    "Bridle",
+    "Rod clamp",
+    "Polished rod"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "textiles_g3",
+  "tech": 5,
+  "triangles": 145512,
+  "assemblies": 33,
+  "bounds": [
+    [
+      -7.925,
+      7.987
+    ],
+    [
+      -5.925,
+      5.925
+    ],
+    [
+      0,
+      8.652
+    ]
+  ],
+  "cycle_parts": [
+    "Reed and shuttle",
+    "Feed roll",
+    "Cutting carriage",
+    "Lift cradle"
+  ]
+}

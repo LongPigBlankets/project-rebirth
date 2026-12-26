@@ -1,0 +1,76 @@
+{
+ "good": "e_waste",
+ "revision": "e_waste_v2",
+ "overlapping_triangle_pairs": {
+  "blue / red": 0,
+  "blue / big": 0,
+  "blue / phone": 0,
+  "red / big": 0,
+  "red / phone": 0,
+  "big / phone": 0
+ },
+ "fold_points_on_mesh": {},
+ "pieces": {
+  "blue": {
+   "triangles": 808,
+   "size_m": [
+    0.4225,
+    0.3051,
+    0.0343
+   ],
+   "lowest_point_m": 0.0,
+   "stretch": 1.0007,
+   "location_m": [
+    0.1303,
+    -0.0047,
+    0.0
+   ]
+  },
+  "red": {
+   "triangles": 628,
+   "size_m": [
+    0.3643,
+    0.2566,
+    0.0342
+   ],
+   "lowest_point_m": 0.0,
+   "stretch": 1.0006,
+   "location_m": [
+    0.1119,
+    -0.021,
+    0.0
+   ]
+  },
+  "big": {
+   "triangles": 68,
+   "size_m": [
+    0.362,
+    0.2545,
+    0.0849
+   ],
+   "lowest_point_m": 0.0,
+   "stretch": 1.0,
+   "location_m": [
+    -0.0636,
+    0.0104,
+    0.0
+   ]
+  },
+  "phone": {
+   "triangles": 100,
+   "size_m": [
+    0.3271,
+    0.2291,
+    0.0133
+   ],
+   "lowest_point_m": 0.0,
+   "stretch": 0.9998,
+   "location_m": [
+    0.0493,
+    -0.1279,
+    0.0
+   ]
+  }
+ },
+ "stacking_agreement": 1.0
+}

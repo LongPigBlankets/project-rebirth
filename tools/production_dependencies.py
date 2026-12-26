@@ -60,6 +60,8 @@ def main(data):
         kinds[key]='Recipe'
         requirements[key].append(hosts[key])
         spec=r['production']
+        for edge in spec.get('line', []):
+            requirements[key].append({'site/'+kind for kind in edge['kinds']})
         needs(key,r['consumes']+spec.get('installed',[]))
         if spec.get('catalyst'): needs(key,[spec['catalyst']])
         for t in r['produces']: producers[grades[t['good']][int(t['grade'])]].add(key)
@@ -127,7 +129,7 @@ def main(data):
         for k in sorted(missing,key=lambda k:(kinds[k],label(k),k)):
             writer.writerow([kinds[k],label(k),'On a cycle' if k in loops else 'Downstream',causes(k),chain(loops.get(k,[])),k])
     doc=['# Production dependency review','',
-         'The audit starts with the camp supplies, gathering, potential seeded cache goods and the G1 construction kit. It then adds the contents of the valley and neighbourhood ruins, wrecks, the substation lorry and map caches. Recovery orders still require their host and inputs. Each pass checks construction grades, equipment loans, recipe inputs, catalyst retention and one-time installations. Higher grades satisfy minimums within the specified grade range.','',
+         'The audit starts with the camp supplies, gathering, potential seeded cache goods and the G1 construction kit. It then adds the contents of the valley and neighbourhood ruins, wrecks, the substation lorry and map caches. Recovery orders still require their host and inputs. Each pass checks construction grades, equipment loans, all mandatory line stages, recipe inputs, catalyst retention and one-time installations. Higher grades satisfy minimums within the specified grade range.','',
          'This is a best-case test of availability. It ignores quantities, walking access, ruin damage, power throughput and research timing. Each loop shows one possible route. Brackets show the accepted grades when the example uses one of several options. A good can have more than one blocked production path. The [full audit](production-dependencies.csv) lists the alternatives and all affected orders.','',
          'Build and recipe tooltips flag these paths. The warnings are static catalogue notes. They never disable an order or change its costs.','',
          '| Result | Affected entries |','|---|---|',

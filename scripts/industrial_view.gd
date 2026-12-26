@@ -100,8 +100,8 @@ static func controls(ui,b) -> void:
 	if b.kind in Definitions.HOT_WATER_PIPES:
 		ui._hint(ui.inspector,"Join the orange ports to the boiler’s north outlet. Each segment holds 2 L. Cold water lines are separate.")
 		return
-	if b.kind in Definitions.COLD_WATER_PIPES or b.kind=="pump" or (b.kind in Definitions.GARDENS and b.kind!="garden_g1"):
-		ui._hint(ui.inspector,"Join Water OUT on a pump to Water IN on a garden. Use straight pipe or elbows for longer runs. Rotate with R. Matching ports flash green.")
+	if b.kind in Definitions.COLD_WATER_PIPES or b.kind=="pump" or (b.kind in Definitions.IRRIGATED_SITES and b.kind!="garden_g1"):
+		ui._hint(ui.inspector,"Join Water OUT on a pump to Water IN on a garden or industrial farm. Use straight pipe or elbows for longer runs. Rotate with R. Matching ports flash green.")
 		return
 	if b.kind=="boiler":
 		ui._hint(ui.inspector,"West entry face: fuel IN + raised steam OUT · South: water IN · North: hot water OUT. Rotate with R. Select one product and fuel in the recipe menu. Hot water travels only through orange pipes. The boiler stores up to 8 L. There are no downstream consumers yet.")

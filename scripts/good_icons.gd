@@ -8,9 +8,8 @@ const DISPLAY:=60
 ## An icon installed as assets/goods/<good>.png replaces the silhouette. Icons and silhouettes are made
 ## once at three times 60 px, so they stay sharp in the goods graph's 1.5x cards on a 2x display.
 const INSTALLED:="res://assets/goods/%s.png"
-# Borrow existing silhouettes until these six production goods have dedicated art.
-const TEMPORARY_ART:={"vanadium_ore":"tantalum_ore","magnesium_ore":"gypsum","brine":"water",
-	"e_waste":"scrap","alumina":"industrial_salt","vanadium":"aluminium"}
+# Magnesium Ore still uses a temporary silhouette.
+const TEMPORARY_ART:={"magnesium_ore":"gypsum"}
 const INSTALLED_SIZE:=DISPLAY*3
 const Slot:="res://scripts/good_icon_rect.gd"
 static func root_window() -> Window:

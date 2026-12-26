@@ -29,8 +29,6 @@ const POSTER_SIZE:=4.0
 ## a roof poster's lower edge sits from the wall line (metres).
 const POSTER_BOTTOM:=1.15
 const POSTER_EAVE_GAP:=0.3
-## The western annex, which no hall may enter (WorldState keeps it solid).
-const ANNEX:=Definitions.NORTHWEST_GAP
 
 static func kit(kind: String) -> Dictionary:
 	return Catalog.index("enclosures").get(kind,{})

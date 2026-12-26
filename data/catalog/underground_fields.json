@@ -1,0 +1,15 @@
+[
+  {"id":"north_sour","type":"crude_g2","center":[-150,-58],"radius_m":22,"batches":1200},
+  {"id":"valley_sour","type":"crude_g2","center":[50,65],"radius_m":18,"batches":800},
+  {"id":"west_sweet","type":"crude_g3","center":[-120,-30],"radius_m":20,"batches":900},
+  {"id":"east_sweet","type":"crude_g3","center":[85,102],"radius_m":18,"batches":600},
+  {"id":"light_pocket","type":"crude_g4","center":[-150,2],"radius_m":16,"batches":300},
+  {"id":"west_gas","type":"gas","center":[-120,30],"radius_m":22,"batches":1200},
+  {"id":"valley_gas","type":"gas","center":[66,37],"radius_m":18,"batches":800},
+  {"id":"helium_basin","type":"helium_gas","center":[-165,30],"radius_m":20,"batches":600},
+  {"id":"river_brine","type":"brine","center":[23,30],"radius_m":10,"batches":1000},
+  {"id":"pond_brine","type":"brine","center":[74,57],"radius_m":10,"batches":1000},
+  {"id":"heavy_basin","type":"crude_g1","center":[15,-86],"radius_m":24,"batches":1800},
+  {"id":"western_foothills","type":"brine","center":[-1053,-2019],"radius_m":16,"batches":1200},
+  {"id":"eastern_foothills","type":"brine","center":[3788,-2278],"radius_m":16,"batches":1200}
+]

@@ -2,6 +2,7 @@ extends RefCounted
 ## Additional catalogue orders use the same worker clock and graded stock as
 ## authored recipes. Both the native and reference scheduler call this path
 ## for site claims, reusable equipment and variable batch yields.
+const Fields=preload("res://scripts/underground_fields.gd")
 const Ore=preload("res://scripts/ore_parcels.gd")
 const Inventory = preload("res://scripts/graded_inventory.gd")
 const Skills = preload("res://scripts/skill_progression.gd")
@@ -9,6 +10,22 @@ const Rest = preload("res://scripts/accommodation.gd")
 const Catalog = preload("res://scripts/data/catalog.gd")
 static var FLOWS: Array = ["electricity","mechanical_power","steam","hot_water","heat","compute",
 	"supercritical_co2","polluted_exhaust","molten_hematite","molten_glass","molten_steel","hot_cast_steel"] + Catalog.document("production").rules.phases.keys()
+
+# Coverage is a renewable service. Overlapping centres do not stack.
+static func maintenance_radius(world,centre) -> float:
+	if centre.under_construction or not centre.enabled or centre.hp<=0: return 0.
+	if centre.stats.get("coverage_until",0)<=world.elapsed: return 0.
+	return centre.stats.get("coverage_radius",0.)
+
+static func maintenance_at(world,target) -> float:
+	var best:=0.
+	for centre in world.buildings:
+		if centre.kind not in Definitions.MAINTENANCE_CENTRES: continue
+		var radius:=maintenance_radius(world,centre)
+		if radius<=best: continue
+		var offset:Vector3=target.world_position()-centre.world_position()
+		if offset.x*offset.x+offset.z*offset.z<=radius*radius: best=radius
+	return best
 
 static func supply_power(world, amount:float) -> float:
 	# Never turn unused generator output into a haulable item. Supply only
@@ -19,6 +36,7 @@ static func supply_power(world, amount:float) -> float:
 		if not building.enabled or building.under_construction or building.stats.get("derelict",false): continue
 		var r:Dictionary=Definitions.RECIPES.get(building.current_recipe,{})
 		if r.get("production",{}).is_empty(): continue
+		if not Fields.site_issue(world,building,r.production).is_empty(): continue
 		for t in r.consumes:
 			if t.good=="electricity": demand+=t.qty
 	var supplied:=minf(amount,maxf(0,demand-world.production_state.get("electricity",0.0)))
@@ -31,12 +49,14 @@ static func pool_for(world,b) -> Dictionary:
 		if Inventory.good(token) in FLOWS:
 			if token=="compute" and world.elapsed>=world.production_state.get("compute_expires",INF): continue
 			pool[token]=world.production_state[token]
-	if b.kind in Definitions.GARDENS:
+	if b.kind in Definitions.IRRIGATED_SITES:
 		Inventory.add(pool,"water",b.inventory_buffers.get("water",0.0))
 	return pool
 
+const REPAIR_SITES := ["workshop","advanced_workshop","modern_workshop","advanced_workshop_g4","maintenance_g2","maintenance_g3"]
+
 static func fit_attachment(world,b) -> bool:
-	if b==null or b.kind not in ["workshop","advanced_workshop","modern_workshop","advanced_workshop_g4"] or not world.usable_building(b): return false
+	if b==null or b.kind not in REPAIR_SITES or not world.usable_building(b): return false
 	if int(b.stats.get("repair_attachment",0))>=2: return false
 	var tools:=Inventory.plan(world.stock,[{"good":"tool","qty":1,"min_grade":2}])
 	if not tools.ok: return false
@@ -44,15 +64,26 @@ static func fit_attachment(world,b) -> bool:
 	b.stats.repair_attachment=Inventory.grade(tools.items.keys()[0])
 	return true
 
+const Lines=preload("res://scripts/process_lines.gd")
+
+static func line_owner(world,b):
+	var owner:int=Lines.reservation(world,b).get("owner",-1)
+	return world.get_building(owner) if owner>=0 and owner!=b.id else null
+
 static func qualification(world,b,recipe:Dictionary,workers:Array) -> String:
 	var spec:Dictionary=recipe.production
 	if spec.get("action")=="discharge" and outfall(world,b)==Vector2i(-9999,-9999):
-		return "Requires a riverbank pump"
+		return "Requires a water-facing outlet"
+	var issue:=Fields.site_issue(world,b,spec)
+	if not issue.is_empty(): return issue
 	if spec.get("finite",false) and world.production_state.get(spec.reserve,0)>=spec.get("limit",1):
 		return "Depleted · "+str(spec.source)
+	if spec.has("line"):
+		var claim:=Lines.reservation(world,b)
+		if claim.get("owner")!=b.id: return claim.get("reason","Production line unavailable")
 	if spec.get("repair",false):
 		var rule:Dictionary=Catalog.document("production").rules.repairRule
-		if b.kind not in ["workshop","advanced_workshop","modern_workshop","advanced_workshop_g4"]: return "Workshop required"
+		if b.kind not in REPAIR_SITES: return "Workshop required"
 		if int(b.stats.get("repair_attachment",0))>=rule.attachment: return ""
 		for s in workers:
 			if Skills.level(s,"mechanical")>=rule.mechanic: return ""
@@ -118,11 +149,9 @@ static func outputs(world,recipe:Dictionary) -> Array:
 	return result
 
 static func outfall(world,b) -> Vector2i:
-	var size:Vector2i=b.footprint()
-	for index in size.x*size.y:
-		var tile:Vector2i=b.tile+Vector2i(index%size.x,index/size.x)
-		for delta in [Vector2i.ZERO,Vector2i.UP,Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT]:
-			if world.water_tiles.has(tile+delta): return tile+delta
+	if b.kind in Definitions.LIQUID_VALVES:
+		var tile:Vector2i=b.valve_tile(2,Definitions.BUILDINGS[b.kind].size.y-1)
+		if world.water_tiles.has(tile): return tile
 	return Vector2i(-9999,-9999)
 
 static func spend(world,b,items:Dictionary) -> void:
@@ -131,7 +160,7 @@ static func spend(world,b,items:Dictionary) -> void:
 		var grade:=Inventory.grade(token)
 		var amount:float=items[token]
 		if good=="water" and grade==1:
-			var piped:=minf(amount,b.inventory_buffers.get("water",0.0)) if b.kind in Definitions.GARDENS else 0.0
+			var piped:=minf(amount,b.inventory_buffers.get("water",0.0)) if b.kind in Definitions.IRRIGATED_SITES else 0.0
 			if piped>0:
 				b.inventory_buffers.water-=piped
 				world.GoodsAccounting.record(world,good,0,piped)
@@ -154,7 +183,7 @@ static func tick(world,b,recipe:Dictionary) -> void:
 	for s in world.workplace_candidates(b.id):
 		if s.workplace_id!=b.id or not s.need_task.is_empty() or s.eating or s.combat.engaged: continue
 		if world.at_building(s,b) and Skills.qualified(s,recipe): workers.append(s)
-	var automated:bool=b.kind=="garden_g4"
+	var automated:bool=b.kind in ["garden_g4","industrial_farm_g2"]
 	var reason:=qualification(world,b,recipe,workers)
 	if not reason.is_empty(): b.status=reason; return
 	if workers.is_empty() and not automated: b.status="Waiting for workers"; return
@@ -162,8 +191,9 @@ static func tick(world,b,recipe:Dictionary) -> void:
 	if not chosen.ok: b.status="Needs "+chosen.missing; return
 	for s in workers: world._work_recipe(s,b,recipe)
 	b.note_recipe_work()
+	var speed:=Lines.rate(world,b,recipe.production)
 	b.status="Producing · "+recipe.name
-	if not world._schedule.due(b,recipe,workers,automated,world.elapsed): return
+	if not world._schedule.due(b,recipe,workers,automated,world.elapsed,speed): return
 	b.progress-=recipe.duration
 	var spec:Dictionary=recipe.production
 	var results:=outputs(world,recipe)
@@ -183,7 +213,9 @@ static func tick(world,b,recipe:Dictionary) -> void:
 	if spec.has("installed"):
 		if not b.stats.has("equipped"): b.stats.equipped={}
 		b.stats.equipped[recipe.id]=true
-	if recipe.product_family=="mixed_ore":
+	if spec.has("deposit"):
+		Fields.draw(world,b)
+	elif recipe.product_family=="mixed_ore":
 		Ore.extract(world)
 	elif spec.get("finite",false):
 		world.production_state[spec.reserve]=world.production_state.get(spec.reserve,0)+1

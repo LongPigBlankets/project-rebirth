@@ -102,7 +102,7 @@ def check_candidate(report, entry, family, tokens, ladder_ids, registered=None, 
     if entry['industry'] not in tokens.industries:
         report.error(scope, 'unknown industry %r (style_tokens.json has %s)' % (entry['industry'], ', '.join(tokens.industries)))
     if str(entry['tech_level']) not in tokens.tech_levels or not isinstance(entry['tech_level'], int):
-        report.error(scope, 'unknown tech_level %r (an integer 1-5)' % (entry['tech_level'],))
+        report.error(scope, 'unknown tech_level %r (an integer 1-6)' % (entry['tech_level'],))
     footprint = entry['footprint']
     if not (isinstance(footprint, list) and len(footprint) == 2 and all(isinstance(v, int) and v > 0 for v in footprint)):
         report.error(scope, 'footprint must be [width, depth] in whole tiles')

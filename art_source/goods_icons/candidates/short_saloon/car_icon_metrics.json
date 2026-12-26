@@ -1,0 +1,90 @@
+{
+  "revision": "car_v5_short_saloon",
+  "objects": 93,
+  "structural_hosts": [
+    "passat_new_continuous_body"
+  ],
+  "topology": "a four-door saloon car",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      16,
+      32,
+      56
+    ]
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.003,
+    "spacing_fraction": 0.014,
+    "strength": 0.18,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 36
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "car",
+  "dimensions": {
+    "body_dimensions_xyz": [
+      2.378671884536743,
+      5.639999628067017,
+      1.5823775678873062
+    ],
+    "wheelbase": 3.69,
+    "wheel_diameter": 0.86
+  },
+  "camera_degrees": [
+    79.99999767274336,
+    0.0,
+    43.49999950295049
+  ],
+  "validation": [
+    "bbox world 2.76 x 5.67 x 1.81"
+  ],
+  "mesh_checks": {
+    "passat_new_continuous_body": {
+      "vertices": 48490,
+      "faces": 48720,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 5.73,
+    "target": [
+      0.377,
+      0.055,
+      0.889
+    ]
+  }
+}

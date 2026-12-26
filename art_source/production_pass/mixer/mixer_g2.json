@@ -1,0 +1,24 @@
+{
+  "id": "mixer_g2",
+  "tech": 5,
+  "triangles": 101400,
+  "assemblies": 31,
+  "bounds": [
+    [
+      -13.0,
+      13.0
+    ],
+    [
+      -10.0,
+      10.0
+    ],
+    [
+      0,
+      5.105
+    ]
+  ],
+  "cycle_parts": [
+    "Agitator",
+    "Agitator Twin"
+  ]
+}

@@ -45,7 +45,10 @@ func _init() -> void:
 	expect(not Row.availability(w,furnace,Definitions.RECIPES.cast_hematite).ready,"Furnace ignores remote molten hematite")
 	furnace.inventory_buffers.molten_hematite=3
 	expect(Row.availability(w,furnace,Definitions.RECIPES.cast_hematite).ready,"Furnace uses its local buffer")
-	expect(Row.availability(w,building("pump",5),Definitions.RECIPES.pump).ready,"No-input extraction is ready")
+	var pump:=building("pump",5,Vector2i(10,10))
+	expect(not Row.availability(w,pump,Definitions.RECIPES.pump).ready,"Dry intake is unavailable")
+	w.water_tiles[Vector2i(8,10)]=true
+	expect(Row.availability(w,pump,Definitions.RECIPES.pump).ready,"Freshwater intake is ready")
 	var custom:=DataSchema.normalize("recipe",{"id":"test","consumes":[{"good":"wood","qty":5}],"produces":[{"good":"charcoal","qty":1}]})
 	w.stock.wood=3
 	model=Row.availability(w,b,custom)
