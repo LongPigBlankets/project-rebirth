@@ -14,12 +14,14 @@ func run() -> void:
 	var w: WorldState=app.simulation._world
 	w.research.cheat_unlock_all=true; w.needs_enabled=false
 	for r in w.resources:
-		if Rect2i(34,25,25,25).has_point(r.cell): r.quantity=0; r.exhausted=true
-	for y in range(25,50):
-		for x in range(34,59): w.terrain_heights.erase(Vector2i(x,y))
+		if Rect2i(50,100,30,20).has_point(r.cell): r.quantity=0; r.exhausted=true
+	for y in range(100,120):
+		for x in range(50,80): w.terrain_heights.erase(Vector2i(x,y))
 	w.rebuild_navigation()
-	var heat:=w.place_building("heat_source",Vector2i(40,35),0)
-	var carbon:=w.place_building("carbon_feeder",Vector2i(48,35),0)
+	var heat:=w.place_building("heat_source",Vector2i(54,106),0,true)
+	var carbon:=w.place_building("carbon_feeder",Vector2i(66,106),0,true)
+	expect(heat!=null and carbon!=null,"Both stand")
+	if heat==null or carbon==null: quit(1); return
 	w.stock.coal=3; w.stock.charcoal=2
 	app.simulation.publish(); app._sync_snapshot(); app.view.refresh_buildings()
 	app.camera_target=heat.world_position(); app.distance=38; app._update_camera()

@@ -460,6 +460,7 @@ func update_live() -> void:
 			cart_nodes[cart.id]=node
 		var node: Node3D=cart_nodes[cart.id]
 		CargoVisual.update_vehicle(node,cart)
+		if cart.mode=="loading": CargoVisual.raise_heap(node,cart)
 		var destination:Vector3=view.state.Carts.position(cart)
 		var pushed:=false
 		var s=view.state.get_pose(int(cart.driver))
@@ -469,6 +470,9 @@ func update_live() -> void:
 			if s.moving:
 				var direction: Vector3=s.next_point-s.position
 				if direction.length()>0.001: node.rotation.y=atan2(-direction.x,-direction.z)
+		if cart.mode=="loading" and cart.get("leg")=="pour":
+			var store=view.state.get_building(int(cart.store))
+			if store!=null: destination=view.Loose.berth(store,cart); destination.y=0; node.rotation.y=view.Loose.facing(store,cart)
 		node.position=view.travel_pose(node,destination)
 		node.position.y=view.travel_height(node.position)
 		var forward:=Vector3(-sin(node.rotation.y),0,-cos(node.rotation.y))

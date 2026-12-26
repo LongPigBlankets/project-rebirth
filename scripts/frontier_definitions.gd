@@ -2,13 +2,13 @@ extends RefCounted
 ## Data adapters for excavation, engines and metallurgy.
 const RECIPES = [
 	["dig", "digsite", {}, {"dirt":1}],
-	["mine_hematite", "digsite", {}, {"hematite":1}],
+	["mine_hematite", "digsite", {}, {"hematite":6}, 3600],
 	["dismantle_car", "workshop", {"car":1}, {"engine":1}],
 	["inspect_engine", "workshop", {"engine":1}, {}],
 	["build_cart", "workshop", {"engine":1}, {"motorised_cart":1}],
 	["melt_scrap", "furnace", {"scrap":3}, {"iron":1,"waste_metal":1}],
 	["melt_hematite", "furnace", {"hematite":5}, {"iron":1,"waste_metal":2}],
-	["preheat_hematite", "furnace", {"hematite":3}, {"molten_hematite":3}],
+	["preheat_hematite", "furnace", {"hematite":12}, {"molten_hematite":12,"slag":6}, 3600],
 	["cast_hematite", "furnace", {"molten_hematite":3}, {"iron":1}]
 ]
 static func recipes(result: Dictionary) -> Dictionary:
@@ -17,7 +17,7 @@ static func recipes(result: Dictionary) -> Dictionary:
 		var outputs:=[]
 		for good in row[2]: inputs.append({"good":good,"qty":row[2][good]})
 		for good in row[3]: outputs.append({"good":good,"qty":row[3][good]})
-		result[row[0]]=DataSchema.normalize("recipe",{"id":row[0],"name":str(row[0]).capitalize(),"building_type":row[1],"duration":28800,"labour_profile":{"general":1},"consumes":inputs,"produces":outputs})
+		result[row[0]]=DataSchema.normalize("recipe",{"id":row[0],"name":str(row[0]).capitalize(),"building_type":row[1],"duration":row[4] if row.size()>4 else 28800,"labour_profile":{"general":1},"consumes":inputs,"produces":outputs})
 	result.inspect_engine.name="Inspect Engine"
 	result.build_cart.name="Build Motorised Cart"
 	return result

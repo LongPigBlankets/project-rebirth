@@ -8,7 +8,7 @@ These quantities, costs and unlock placement are provisional design defaults; th
 
 | Building | Unlock | Construction | Operation |
 | --- | --- | --- | --- |
-| Coking Furnace | Basic Furnace | 15 Bricks, 48h / 2 builders | 3 Charcoal **or** 3 Coal G1 → 1 Coal G2 per 8 work-hours. 1 operator; second +25%. |
+| Coking Furnace | Basic Furnace | 15 Bricks, 48h / 2 builders | 3 Charcoal **or** 3 Coal G1 → 1 Coal G2 per 8 work-hours. 1 operator. |
 | Water Wheel | Workshop | 20 Wood, 5 Bricks, 5 Iron; 48h / 2 builders | 10 kW mechanical power, no operators. |
 | Shaft: Straight (`piston_chamber`) | Workshop | 5 Bricks, 5 Wood, 10 Iron; 48h / 2 builders | West + east shaft, no operators. |
 | Shaft: Corner (`shaft_corner`) | Workshop | 5 Bricks, 5 Wood, 12 Iron; 48h / 2 builders | West + south bevel gearbox, no operators. |
@@ -34,7 +34,7 @@ The four shaft pieces (formerly the single Piston Chamber, whose save ID the str
 
 Power settles per connected shaft network, independently of building array order and safe around loops. All running wheels on a network add up. Generators share the result in proportion to what each can take (10 kW each), so a tee never duplicates power and one wheel feeding two generators gives each 5 kW. Shaft pieces have no throughput cap of their own; the worst shaft piece's condition limits the whole network (a 50% piece halves what the wheels deliver). Paused, disabled, damaged, unfinished or research-locked pieces break the network at that point, and a one-sided stale link cannot bridge two networks. The inspector reports what the generators use and how many shaft ends are unconnected. The shared `piston_transfer` recipe is kept for research gating and the recipe row; its quantity is no longer a cap.
 
-Mechanical power and electricity are catalogued energy goods, measured in canonical MWh; the inspector displays instantaneous kW. Recipes describe hourly throughput, and do not invent stackable mechanical energy. Neither good can be carried. There are **no electrical consumers, batteries or grid distribution in this pass**. Generated electricity is reported and dissipated, not added to communal storage. The output port is a connection contract for future consumers, not a claim that existing machines are now electrified. The rolling goods ledger records unused generation as produced and dissipated/consumed, keeping net stock zero. The inspector also retains lifetime MWh generated.
+Mechanical power and electricity are catalogued energy goods, measured in canonical MWh; the inspector displays instantaneous kW. Recipes describe hourly throughput, and do not invent stackable mechanical energy. Neither good can be carried. The first pass had no electrical consumers, batteries or grid. Since then electric carts, heated housing and the grade 1 Ventilation's motor (5 kW, December 2026) draw on electricity. Carts and housing take it from the settlement's pool, wherever it was generated. The Ventilation takes it only by cable, over Power Poles (`power-lines.md`), and is served before the pool. There are still no batteries. Generated electricity is reported and dissipated, not added to communal storage. The output port is a connection contract for future consumers, not a claim that existing machines are now electrified. The rolling goods ledger records unused generation as produced and dissipated/consumed, keeping net stock zero. The inspector also retains lifetime MWh generated.
 
 ## Assets and performance
 

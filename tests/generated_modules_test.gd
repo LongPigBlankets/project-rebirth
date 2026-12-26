@@ -31,11 +31,19 @@ func run() -> void:
 		var kind:String=row.id
 		expect(ResourceLoader.exists(str(row.get("asset",""))),kind+": the catalog names a model that exists")
 		var passive:=bool(row.get("prototype",false))
-		expect(row.allowed_recipes.is_empty()==passive and (row.worker_slots==0)==passive,kind+": production and crew match status")
+		var vessel:bool=preload("res://scripts/coolant.gd").vessel(kind) # A tank works without a recipe or a crew.
+		var pipe:bool=preload("res://scripts/gas_pipes.gd").is_pipe(kind) # So does a pipe, which like a Water Pipe needs no research (gas_pipes_test.gd).
+		var channel:bool=preload("res://scripts/molten_channel.gd").is_channel(kind) # So does a trough, which comes with the steelworks' own research.
+		var heap:bool=preload("res://scripts/loose_store.gd").is_store(kind) # And a store of loose goods.
+		var racks:bool=preload("res://scripts/pallet_store.gd").is_store(kind) # And one of boxed goods.
+		var bays:bool=preload("res://scripts/mixed_store.gd").is_store(kind) # And one of anything.
+		var belt:bool=kind.begins_with("flat_conveyor_") # A belt works by itself, and its ends are its own (goods_lines_test.gd).
+		var idle:=passive or belt or vessel or channel or heap or racks or bays or pipe or kind=="power_pole_g1" # A pole only carries cables (power_line_test.gd).
+		expect(row.allowed_recipes.is_empty()==idle and (row.worker_slots==0)==idle,kind+": production and crew match status")
 		var mine:bool=kind in preload("res://scripts/build_catalog.gd").grouped_buildings().mining
 		expect(float(row.get("hit_height",0))>=1.0,kind+": click box height set")
 		for field in row.get("provisional",[]): expect(row.has(field),kind+": provisional field present: "+str(field))
-		if not mine and kind not in ["hydro_turbine","kaplan_turbine"]: expect(row.has("unlock") and str(row.unlock.get("room","")).ends_with("_room"),kind+": unlock names the industry room")
+		if not mine and not channel and not pipe and kind not in ["hydro_turbine","kaplan_turbine","power_pole_g1"]: expect(row.has("unlock") and str(row.unlock.get("room","")).ends_with("_room"),kind+": unlock names the industry room")
 		var model:=model_for(kind)
 		expect(model!=null,kind+": its factory builds the model")
 		if model==null: continue
@@ -43,12 +51,21 @@ func run() -> void:
 			if mine and port.id in ["face_in","face_out","cradle_in","cradle_out","rough_reject_in","skip_out"]:
 				expect(port.has("offset") and port.has("direction"),kind+": logical extraction connector")
 				continue
+			if belt: continue
 			expect(model.find_child("Port_"+str(port.id),true,false)!=null,kind+": model has marker Port_"+str(port.id))
 		var lods:=0
 		for mesh in model.find_children("*","MeshInstance3D",true,false):
 			if str(mesh.name).ends_with("_near"): lods+=1
 		if mine: expect(not model.find_children("*","MeshInstance3D",true,false).is_empty(),kind+": mine assembly has geometry")
 		else: expect(lods>0,kind+": model has near LOD meshes")
+		if vessel:
+			var last:=INF
+			for level in ["near","medium","far"]:
+				var mesh:MeshInstance3D=model.find_child(("Steel_" if preload("res://scripts/coolant.gd").view(kind)!=null else "Tank_")+level,true,false); var limits:Vector2=preload("res://scripts/tank_finish.gd").RANGES[level]
+				expect(mesh!=null,kind+": has a "+level+" model")
+				if mesh==null: continue
+				var size:=mesh.mesh.get_faces().size()/3.
+				expect(size<last*.8 and mesh.visibility_range_begin==limits.x and mesh.visibility_range_end==limits.y,"%s: the %s model is lighter and drawn at its distance: %d"%[kind,level,size]); last=size
 		expect(model.scene_file_path==row.asset,kind+": reviewed model path")
 		model.free()
 		if not row.get("placeable",true): continue
@@ -60,6 +77,7 @@ func run() -> void:
 		expect(placed!=null,kind+": places on the map")
 		if placed!=null:
 			w.industry.rebuild(w); w.advance(60)
-			expect(placed.status.contains("not configured" if passive else "Waiting for workers"),kind+": correct idle state "+placed.status)
+			var says:="Open at both ends" if pipe else "No cable" if kind=="power_pole_g1" else "Connect a goods outlet" if kind.begins_with("flat_conveyor_") else "not configured" if passive else "0 / %d Water"%row.storage_capacity if kind.begins_with("liquid_storage") else "Empty · connect" if vessel else " in the settlement" if heap else "Racks empty" if racks else "Settlement stock" if bays else "Connect a molten outlet" if channel else "Connect a Coolant Tank" if kind in preload("res://scripts/coolant.gd").STATIONS else "Requires a sea coast" if kind in ["pump_g2","pump_g3"] else "Waiting for workers" # The pumps are set down inland here.
+			expect(placed.status.contains(says),kind+": correct idle state "+placed.status)
 	print("GENERATED_MODULES_TEST: %d checks, %d failures (%d routed modules)"%[checks,failures,routed.size()])
 	quit(1 if failures else 0)

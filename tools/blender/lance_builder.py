@@ -12,7 +12,7 @@ import sys
 project=sys.argv[sys.argv.index('--project')+1]
 exec(compile(Path(project,'tools/blender/candidate_kit.py').read_text(),'candidate_kit','exec'))
 
-GLAND=Vector((-2.80,1.05,0.0))   # lance passes through the centre of the ball-joint lance port
+GLAND=Vector((-2.80,1.20,0.0))   # lance passes through the centre of the ball-joint lance port, level with the chamber's carbon inlet
 # G2 only: a mid-dark control grey (kit cabinet_grey renders near-white in game) and matte aluminium lagging.
 CONTROL_GREY=paint('ControlGrey',(.20,.215,.21),.7,.1)
 LAGGING=paint('Lagging',(.42,.43,.42),.85,.2)
@@ -118,10 +118,10 @@ def injection_lance(b):
     rod(b,'Lance_hot_front',at(-2.02),at(-1.58),.10,HOT,lod_pick(b,12,8,6))
     rod(b,'Lance_coating',at(-1.58),at(-1.20),.10,refractory,lod_pick(b,12,8,6))
     # Flare at the mouth: a glow disc in the bore and short rays in the flange plane.
-    b.cyl('Tip_flare_core',(-2.99,1.05,0),.10,.025,FLARE,axis='x',n=lod_pick(b,12,10,8))
+    b.cyl('Tip_flare_core',(-2.99,GLAND.y,0),.10,.025,FLARE,axis='x',n=lod_pick(b,12,10,8))
     for i in range(lod_pick(b,8,6,4)):
         a=i*math.tau/lod_pick(b,8,6,4)+.2; ln=.36 if i%2==0 else .26
-        b.beam('Tip_flare_ray',(-3.0,1.05+math.sin(a)*.10,math.cos(a)*.10),(-3.0,1.05+math.sin(a)*ln,math.cos(a)*ln),.028,FLARE)
+        b.beam('Tip_flare_ray',(-3.0,GLAND.y+math.sin(a)*.10,math.cos(a)*.10),(-3.0,GLAND.y+math.sin(a)*ln,math.cos(a)*ln),.028,FLARE)
     rod(b,'Lance_pipe',at(-1.26),at(.98),.058,iron,lod_pick(b,10,8,6))
     for x in ([-1.20,-.2] if not far(b) else []): rod(b,'Lance_joint_collar',at(x-.05),at(x+.05),.078,iron,lod_pick(b,10,8,6))
     rod(b,'Lance_head',at(.92),at(1.12),.10,iron,lod_pick(b,12,8,6))
@@ -300,7 +300,7 @@ def injection_lance(b):
     # Self-checks: lance clears the rail; clamps sit on the lance axis; rope reaches the trolley.
     assert (RAIL-DEPTH/2)-.075>.2
     assert abs((at(XT)-GLAND).normalized().dot(d))>.999
-    assert abs(at(-2.985).y-1.05)<.13-.055-.004   # nozzle stays inside the spigot bore
+    assert abs(at(-2.985).y-GLAND.y)<.13-.055-.004   # nozzle stays inside the spigot bore
     assert rail_top(1.55)+.26<SPEC['height_max']
 
 # ================================================================= G2: Electric Injection Lance (TL4)
@@ -315,13 +315,13 @@ def electric_injection_lance(b):
     # Plasma-assisted tip: arc core in the port bore, arc strands crackling across the mouth, a glow ring
     # in the torch sight window behind the gland.
     rod(b,'Plasma_tip_core',at(-2.985),at(-2.66),.05,ARC,lod_pick(b,10,8,6))
-    b.cyl('Arc_core_disc',(-2.99,1.05,0),.09,.025,ARC,axis='x',n=lod_pick(b,12,10,8))
+    b.cyl('Arc_core_disc',(-2.99,GLAND.y,0),.09,.025,ARC,axis='x',n=lod_pick(b,12,10,8))
     random.seed(77)
     for k in range(lod_pick(b,5,2,2)):
         a=k*math.tau/lod_pick(b,5,2,2)+.4; pts=[]
         for t in range(5):
             r_=.09+t*.055; jit=random.uniform(-.22,.22)
-            pts.append((-3.0,1.05+math.sin(a+jit)*r_,math.cos(a+jit)*r_))
+            pts.append((-3.0,GLAND.y+math.sin(a+jit)*r_,math.cos(a+jit)*r_))
         for q0,q1 in zip(pts,pts[1:]): b.beam('Arc_strand',q0,q1,.024,ARC)
     # Water-cooled lance and head block with gas and water nipples.
     rod(b,'Lance_tube',at(-2.66),at(.96),.075,stainless,lod_pick(b,12,8,6))

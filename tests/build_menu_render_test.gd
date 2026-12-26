@@ -13,7 +13,7 @@ func run() -> void:
 	expect(groups.keys()==["housing","storage","amenities","extraction","production","structures","transport","defence"],"Eight sections including Structures and Defence")
 	expect(groups.structures.is_empty(),"Structures holds halls, not buildings")
 	expect(groups.housing==["tent"],"Housing contains only tent")
-	expect(groups.storage==["storage","storage_g2","storage_g3","storage_g4","gas_storage_g1","gas_storage_g2","gas_storage_g3","frozen_storage_g1","frozen_storage_g2"],"Storage lists dry, gas and frozen grades in order")
+	expect(groups.storage==["storage","storage_g2","storage_g3","storage_g4","loose_store_g1","loose_store_g2","loose_store_g3","loose_store_g4","pallet_store_g1","mixed_store_g1","mixed_store_g2","gas_storage_g1","gas_storage_g2","gas_storage_g3","frozen_storage_g1","frozen_storage_g2","coolant_tank_g1","coolant_tank_g2","coolant_tank_g3","coolant_tank_g4","liquid_storage_g1","liquid_storage_g2","liquid_storage_g3","liquid_storage_g4"],"Storage lists dry, loose, palletised, gas, frozen, coolant and liquid grades in order")
 	expect(groups.amenities==["campfire","improvised_kitchen","kitchen","food_hall","medical_station","medical_station_g2","medical_station_g3","latrine","public_toilets","public_toilets_g3"],"Amenities includes medical care and sanitation")
 	expect(groups.defence==["trap","trap_g2","fortification","fortification_g2","fortification_g2_long",
 		"fortification_g3","fortification_g3_tower","fortification_g4","fortification_g4_tower",

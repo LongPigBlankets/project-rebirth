@@ -8,61 +8,64 @@ static func brick_material() -> StandardMaterial3D:
 		masonry=preload("res://scripts/kiln_factory.gd").brick_material().duplicate()
 		masonry.resource_name="Steelworks_Masonry"; masonry.normal_scale=.10
 	return masonry
-static func create(kind:String,compact_furnace:bool=false) -> Node3D:
+const MODELS={"heat_source":"salvage/heat_source_tunnel","carbon_feeder":"salvage/carbon_source_drum","process_chamber":"chamber/process_chamber_drum","rudimentary_ventilation":"salvage/ventilation_blower","casting_mould":"salvage/casting_ingot_wheel","cooling":"salvage/cooling_ubend","exhaust_tower":"salvage/exhaust_small_chimney","exhaust_chimneys":"salvage/exhaust_brick_chimney"}
+static func create(kind:String) -> Node3D:
 	if kind not in SUPPORTED: return null
-	# Session-only visual pilot; default assets and saves remain unchanged.
-	if kind=="heat_source" and "--heat-source-pilot" in OS.get_cmdline_user_args():
-		return load("res://scripts/heat_pilot_factory.gd").create()
-	var path:="res://assets/buildings/steelworks/"+kind+".glb"
-	if kind in ["exhaust_tower","exhaust_chimneys"]: path="res://assets/buildings/steelworks/exhaust/"+kind+".glb"
-	if kind=="furnace": path="res://assets/buildings/furnace/basic_blast_furnace.glb"
-	if kind=="furnace" and compact_furnace: path="res://assets/buildings/furnace/basic_blast_furnace_compact.glb"
-	if kind=="heat_source" and "--heat-source-legacy" not in OS.get_cmdline_user_args():
-		var octagonal:="res://assets/buildings/steelworks/octagonal/heat_source_octagonal.glb"
-		if ResourceLoader.exists(octagonal): path=octagonal
-	if kind=="rudimentary_ventilation" and "--ventilation-legacy" not in OS.get_cmdline_user_args():
-		var salvaged:="res://assets/buildings/steelworks/ventilation/ventilation_salvaged.glb"
-		if ResourceLoader.exists(salvaged): path=salvaged
-	if kind=="carbon_feeder" and "--carbon-source-legacy" not in OS.get_cmdline_user_args():
-		var carbon:="res://assets/buildings/steelworks/carbon/carbon_grinder.glb"
-		if ResourceLoader.exists(carbon): path=carbon
-	if kind=="process_chamber" and "--process-chamber-legacy" not in OS.get_cmdline_user_args():
-		var chamber:="res://assets/buildings/steelworks/chamber/process_chamber_industrial.glb"
-		if ResourceLoader.exists(chamber): path=chamber
-	if kind=="casting_mould" and "--casting-legacy" not in OS.get_cmdline_user_args():
-		var casting:="res://assets/buildings/steelworks/casting/casting_press.glb"
-		if ResourceLoader.exists(casting): path=casting
-	if kind=="cooling" and "--cooling-legacy" not in OS.get_cmdline_user_args():
-		var cooler:="res://assets/buildings/steelworks/cooling/cooling_spray.glb"
-		if ResourceLoader.exists(cooler): path=cooler
+	var path:="res://assets/buildings/furnace/furnace_tall_g1.glb" if kind=="furnace" else "res://assets/buildings/steelworks/%s.glb"%MODELS[kind]
 	if not ResourceLoader.exists(path): return null
 	var scene:=load(path) as PackedScene
 	if scene==null: return null
 	var model:Node3D=scene.instantiate()
 	model.name="DetailedSteel_"+kind
-	if kind=="rudimentary_ventilation" and model.find_child("VentilationPinion",true,false)!=null:
-		model.set_script(load("res://scripts/ventilation_model.gd"))
+	if kind=="rudimentary_ventilation" and model.find_child("VentilationRotor",true,false)!=null: model.set_script(load("res://scripts/ventilation_blower_model.gd"))
+	if kind=="heat_source" and model.find_child("HeatSkip",true,false)!=null: model.set_script(load("res://scripts/heat_model.gd"))
 	if kind=="carbon_feeder" and model.find_child("CarbonLoaderCrank",true,false)!=null:
 		model.set_script(load("res://scripts/carbon_model.gd"))
 	if kind=="process_chamber" and model.find_child("ChamberLid",true,false)!=null:
 		model.set_script(load("res://scripts/process_chamber_model.gd"))
-	if kind=="casting_mould" and model.find_child("CastingRig",true,false)!=null:
-		model.set_script(load("res://scripts/casting_model.gd"))
-	if kind=="cooling" and model.find_child("CoolingRig",true,false)!=null:
-		model.set_script(load("res://scripts/cooling_model.gd"))
-	if kind=="process_chamber" and model.find_child("CarbonRoundInlet",true,false)==null and "--carbon-source-legacy" not in OS.get_cmdline_user_args():
-		var adapter:="res://assets/buildings/steelworks/carbon/carbon_chamber_adapter.glb"
-		if ResourceLoader.exists(adapter):
-			var inlet:Node3D=load(adapter).instantiate()
-			inlet.name="CarbonRoundInlet"
-			model.add_child(inlet)
+	if kind=="casting_mould" and model.find_child("CastingWheel",true,false)!=null: model.set_script(load("res://scripts/casting_wheel_model.gd"))
+	if kind=="cooling" and model.find_child("DriveWheel",true,false)!=null: model.set_script(load("res://scripts/cooling_ubend_model.gd"))
 	configure(model)
+	if kind in ["process_chamber","carbon_feeder","heat_source","rudimentary_ventilation","exhaust_tower","exhaust_chimneys","casting_mould","cooling","furnace"]: preload("res://scripts/power_factory.gd").configure(model,"metallurgy") # The same iron and sheet metal as the higher grades.
+	if kind in ["process_chamber","furnace"]: # Where a Molten Metal Channel meets them.
+		for metal in ["iron","steel"] if kind=="process_chamber" else ["iron"]:
+			var runner:Node3D=load("res://assets/buildings/steelworks/runners/%s_%s_runner.glb"%["furnace" if kind=="furnace" else "chamber",metal]).instantiate()
+			runner.name=metal.capitalize()+"Runner"
+			preload("res://scripts/workshop_factory.gd").configure(runner,"metallurgy")
+			preload("res://scripts/molten_channel.gd").dress(runner)
+			model.add_child(runner)
+		var site:Dictionary=Definitions.BUILDING_TYPES[kind]
+		for port in site.ports:
+			if port.id!="molten_iron" or model.find_child("Port_molten_iron",true,false)!=null: continue
+			var mark:=Marker3D.new(); mark.name="Port_molten_iron"; model.add_child(mark)
+			mark.position=preload("res://scripts/asset_contract.gd").position(port,site.footprint)
+	if kind=="furnace": model.find_child("Yard_slag_se",true,false).hide() # Its iron runner lies there (molten_runners.gd).
+	if kind=="process_chamber": preload("res://scripts/carbon_trough.gd").fit_hopper(model)
+	if kind in STUBS: _stubs(model,kind)
+	if model.has_method("fit"): model.fit()
 	if model.has_method("sync_state"): model.sync_state(false,false,false)
 	if model.has_method("sync_cycle"): model.sync_cycle(0,0,false,false,0,false)
 	if model.has_method("sync_cooling"): model.sync_cooling(0,0,false,false,false,false)
 	var engine:=model.find_child("MountedEngine",true,false) as Node3D
 	if engine!=null: engine.visible=false
 	return model
+## The flanged pipe ends for heat and fumes: from the edge of the plot in to the machine, by port, in the model's own metres.
+const STUBS:={"heat_source":{"exhaust":[Vector3(3,3.2,-3.3)]}}
+static func _stubs(model:Node3D,kind:String) -> void:
+	var Pipes=preload("res://scripts/snap_pipes.gd"); var site:Dictionary=Definitions.BUILDING_TYPES[kind]
+	for port in site.ports:
+		if not STUBS[kind].has(port.id): continue
+		var from:Vector3=preload("res://scripts/asset_contract.gd").position(port,site.footprint); var tool:=SurfaceTool.new(); var radius:=.3
+		var anchor:=Marker3D.new(); anchor.name="Port_"+port.id; model.add_child(anchor); anchor.position=from
+		for to:Vector3 in STUBS[kind][port.id]:
+			var way:=(to-from).normalized(); var long:=from.distance_to(to); var turn:=Basis(Quaternion(Vector3.UP,way))
+			Pipes._rod(tool,(from+to)*.5,turn,radius,long)
+			for at in [.05,long*.6]: Pipes._rod(tool,from+way*at,turn,radius*1.45,.1)
+			var foot:=from+way*long*.6; Pipes._rod(tool,Vector3(foot.x,(foot.y-radius)*.5,foot.z),Basis.IDENTITY,.07,foot.y-radius)
+			if to!=STUBS[kind][port.id][-1]:
+				var bend:=SphereMesh.new(); bend.radius=radius*1.2; bend.height=radius*2.4; bend.radial_segments=16; bend.rings=8; tool.append_from(bend,0,Transform3D(Basis.IDENTITY,to))
+			from=to
+		var mesh:=MeshInstance3D.new(); mesh.name="Stub_"+port.id; mesh.mesh=tool.commit(); mesh.material_override=Pipes._finish("Pipe_ForgedIron"); mesh.visibility_range_end=160.; model.add_child(mesh)
 static func configure(node:Node) -> void:
 	if node is MeshInstance3D:
 		for i in range(node.mesh.get_surface_count()):

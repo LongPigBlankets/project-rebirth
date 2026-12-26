@@ -56,6 +56,7 @@ func build_stage() -> void:
 	camera=Camera3D.new(); camera.projection=Camera3D.PROJECTION_ORTHOGONAL; camera.far=600.; stage.add_child(camera)
 func photograph(model:Node3D,kind:String) -> bool:
 	for extra in model.find_children("*","Label3D",true,false): extra.hide()
+	for metal in model.find_children("metal_*","MeshInstance3D",true,false): metal.show()
 	for extra in model.find_children("*","GPUParticles3D",true,false): extra.hide()
 	for extra in model.find_children("*","CPUParticles3D",true,false): extra.hide()
 	for i in 3: await process_frame

@@ -10,14 +10,14 @@ const STEELWORKS:="res://assets/buildings/steelworks/"
 const PAINT_WEAR:="res://assets/materials/industrial/surface_wear_paint.png"
 const CONCRETE_WEAR:="res://assets/materials/industrial/surface_wear_concrete.png"
 ## Colour maps with real detail of their own. Everything else opaque takes a wear layer.
-const DETAILED:=["Kiln_Brick","FiredBrick","Steelworks_Iron","Timber","weathering","baked albedo","_albedo","Canvas","timber_grain","timber_boards","slate_courses"]
+const DETAILED:=["salvage_","Kiln_Brick","FiredBrick","Steelworks_Iron","Timber","weathering","baked albedo","_albedo","Canvas","timber_grain","timber_boards","slate_courses"]
 ## The brick picture holds 11 courses. Most models lay it once per 4.2 m, which makes a course 38 cm high.
 const BRICK_REPEAT:=3.7
-const BRICK_KINDS:=["boiler","burner_g2","process_chamber_g2","coking_furnace","water_wheel","piston_chamber","shaft_corner","shaft_tee","shaft_cross","compressor_g1","rolling_mill","rolling_mill_g2","steam_engine","steam_turbine","drawing_extrusion","process_heat_recovery_g2","transmission_g2","transmission_g2_corner","transmission_g2_tee","transmission_g2_cross","heat_battery_g1","joining_g1","liquid_storage_g1","crusher_g1","gas_storage_g1","gas_storage_g2","exhaust_tower","retort","brick_retort","particulate_filter_g1","contactor_g1","workshop_room_electrical","workshop_room_forge","workshop_room_forge_g2","workshop_room_mechanical","workshop_room_tools","liquid_filter_g1","process_column_g1","separator_g1","machine_tool_g1","machine_works","assembly_g1","furnace_g2"]
+const BRICK_KINDS:=["boiler","burner_g2","process_chamber_g2","coking_furnace","water_wheel","piston_chamber","shaft_corner","shaft_tee","shaft_cross","compressor_g1","rolling_mill","rolling_mill_g2","steam_engine","steam_turbine","drawing_extrusion","process_heat_recovery_g2","transmission_g2","transmission_g2_corner","transmission_g2_tee","transmission_g2_cross","heat_battery_g1","joining_g1","crusher_g1","gas_storage_g1","gas_storage_g2","retort","brick_retort","particulate_filter_g1","contactor_g1","workshop_room_electrical","workshop_room_forge","workshop_room_forge_g2","workshop_room_mechanical","workshop_room_tools","liquid_filter_g1","process_column_g1","separator_g1","machine_tool_g1","machine_works","assembly_g1"]
 ## Laid at a course of about 18 cm.
 const BRICK_HALF_KINDS:=["workshop","advanced_workshop"]
 ## Large and right-sized brick in one mesh: projected in metres instead of by UV.
-const BRICK_MIXED_KINDS:=["burner_g1","process_heat_recovery","furnace"]
+const BRICK_MIXED_KINDS:=["burner_g1","process_heat_recovery","furnace","process_chamber"]
 ## Slab maps so pale that they burn out in daylight.
 const PALE_SLABS:={"PressConcrete":.62,"JoiningConcrete":.62,"PlatingConcrete":.72,"GasReactorConcrete":.68}
 ## Metals whose mirror finish turned them sky blue. The value scales their roughness map.
@@ -29,7 +29,6 @@ const PAINTED:={
 	"furnace_g3":["CleanEnamel"],
 	"ventilation_g2":["SheetGrey","CleanEnamel"],
 	"ventilation_g3":["ForgedIron"],
-	"exhaust_chimneys":["BrushedFittings"],
 	"kaplan_turbine":["CleanEnamel"],
 	"carbon_feeder_g2":["SheetGrey"],
 	"casting_mould_g2":["CleanEnamel"],
@@ -61,8 +60,6 @@ const PAINTED:={
 	"condenser_g3":["CleanEnamel"],
 	"contactor_g3":["CleanEnamel"],
 	"contactor_g4":["CleanEnamel","SheetGrey"],
-	"coolant_tank_g3":["CleanEnamel"],
-	"coolant_tank_g4":["CleanEnamel"],
 	"fractionating_tray_g2":["CleanEnamel"],
 	"fractionating_tray_g3":["CleanEnamel"],
 	"fractionating_tray_g4":["NeutralEnamel"],
@@ -75,7 +72,7 @@ const PAINTED:={
 }
 ## Tech Level 2 machines painted past the 10% limit go back to bare iron, except nodes whose name starts so.
 ## Four of them carry all their paint in one mesh, so none of it can stay.
-const PAINT_KEPT:={"process_chamber":["ChamberLid"],"cooling":[],"casting_mould":[],"electric_turbine":[],"rolling_mill":[]}
+const PAINT_KEPT:={"process_chamber":[],"cooling":[],"casting_mould":[],"electric_turbine":[],"rolling_mill":[]}
 ## Tech Level 2 and 3 modules that were as pale as Tech Level 4 and 5. The owner keeps those levels darker than
 ## the new plants (2026-12-23): riveted iron and brass at 2, dark painted steel at 3. Material -> coat.
 const DARKENED:={
@@ -83,7 +80,8 @@ const DARKENED:={
 	"coolant_valve":{"TankGrey":"iron","SteelFittings":"brass"},
 	"process_column_g1":{"CoatedCabinet":"iron"},
 	"joining_g2":{"JoiningCastIron":"iron"},
-	"furnace_g2":{"SheetGrey":"steel","CleanEnamel":"steel","Refractory":"grey"},
+	"furnace":{"SheetGrey":"steel"},
+	"furnace_g2":{"SheetGrey":"steel"},
 	"separator_g2":{"SheetGrey":"steel","SatinSteel":"gunmetal"},
 	"steam_turbine":{"CleanEnamel":"steel"},
 	"modern_workshop":{"SheetGrey":"grey","SatinSteel":"steel"},
@@ -130,6 +128,7 @@ const RECOATED:={
 }
 ## Maps kept, but darker and less polished: part -> brightness.
 const DULLED:={
+	"process_chamber":{"Furnace_Iron":1.5,"Power_ForgedIron":1.35,"Power_WorkingSteel":.65,"Power_SheetGrey":.75},
 	"mine_waste_handling_g1":{"Cyclone/Mine Waste Handling G1 finish 0.75 0.50":.34,"Cyclone/Mine Waste Handling G1 finish 0.50 0.50":.42,"Scrubber/Mine Waste Handling G1 finish 0.75 0.50":.34,"Scrubber/Mine Waste Handling G1 finish 0.50 0.50":.5,"WaterReturn/Mine Waste Handling G1 finish 0.50 0.75":.45},
 	"surface_treatment_g1":{"AcidPaver":.72,"Timber":.62,"PicklingOak":.5},
 }
@@ -142,7 +141,6 @@ const CARVED:={
 	"process_column_g2":{"SatinSteel":["rail",[AABB(Vector3(-5,1.97,-5),Vector3(10,.1,10)),AABB(Vector3(-5,6.97,-5),Vector3(10,.1,10)),AABB(Vector3(-5,11.97,-5),Vector3(10,.1,10))]]},
 	"drawing_extrusion_g2":{"Iron":["rail",[AABB(Vector3(2.05,2.98,-.63),Vector3(3.8,.24,.16)),AABB(Vector3(.98,1.29,1.15),Vector3(4.6,.22,.16))]]},
 	"crusher_g2":{"Iron":["yard",[AABB(Vector3(-15.1,.14,-10.1),Vector3(30.2,.08,20.2))]]},
-	"heat_source":{"Charcoal":["cast",[AABB(Vector3(-1.9,3.05,-1.9),Vector3(3.8,.06,3.8))]]},
 	"boiler":{"Iron":["brass",[AABB(Vector3(-1.42,.7,-.45),Vector3(.12,2.2,2.2)),AABB(Vector3(1.08,.7,-.45),Vector3(.12,2.2,2.2)),AABB(Vector3(-.16,.7,-.45),Vector3(.12,2.2,2.2))]]},
 }
 ## Small parts no model has: status strips at Tech Level 5, stack bands and one handrail at Tech Level 4.
@@ -154,7 +152,6 @@ const FITTED:={
 	"supercritical_turbine":[["led",Vector3(3.25,3.2,2.2),Vector3(3.94,.07,1.04)]],
 	"transformer_g2":[["led",Vector3(-1,2.03,2.8),Vector3(1.4,.05,.7)]],
 	"alloy_retort":[["led",Vector3(-2.6,1.97,1.85),Vector3(.84,.05,.54)],["led",Vector3(-3.35,2.07,0),Vector3(.64,.05,1.84)]],
-	"exhaust_chimneys":[["paint",Vector3(1.5,8.95,-.425),.7,.505,.49],["paint",Vector3(0,8.05,-.425),.7,.505,.49],["paint",Vector3(-1.5,7.15,-.425),.7,.505,.49]],
 	"boiler_g2":[["rail",Vector3(-1,1.25,1.84),Vector3(3.3,.05,.05)],["rail",Vector3(-1,.75,1.84),Vector3(3.3,.04,.04)],["rail",Vector3(-1,.28,1.84),Vector3(3.3,.12,.02)],["rail",Vector3(-2.62,.74,1.84),Vector3(.05,1.08,.05)],["rail",Vector3(-1.54,.74,1.84),Vector3(.05,1.08,.05)],["rail",Vector3(-.46,.74,1.84),Vector3(.05,1.08,.05)],["rail",Vector3(.62,.74,1.84),Vector3(.05,1.08,.05)]],
 }
 const FITTED_RANGE:=300.
@@ -180,6 +177,7 @@ static var remade:Dictionary={}
 static var fittings:Dictionary={}
 
 static func refine(root:Node,kind:String) -> void:
+	if preload("res://scripts/coolant.gd").vessel(kind) and preload("res://scripts/coolant.gd").view(kind)==null: return # tank_finish.gd made these
 	if kind in NO_FAR_VERSION: _hold_medium(root)
 	for mesh in root.find_children("*","MeshInstance3D",true,false):
 		if mesh.mesh==null: continue
@@ -189,6 +187,7 @@ static func refine(root:Node,kind:String) -> void:
 		if CARVED.has(kind) or RECOATED.has(kind): _remake(mesh,kind,root)
 		for i in mesh.mesh.get_surface_count():
 			var active:Material=mesh.get_active_material(i)
+			if active!=null and active.resource_name.begins_with("Loose_"): continue # loose_store.gd made these
 			if active is ShaderMaterial and _coat_of(kind,String(mesh.name),active.resource_name)!="":
 				var plain:=StandardMaterial3D.new()
 				plain.resource_name=active.resource_name

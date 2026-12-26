@@ -6,6 +6,7 @@ const MapGenerator = preload("res://scripts/map_generator.gd")
 const Research = preload("res://scripts/research.gd")
 const BridgeLayout = preload("res://scripts/bridge_layout.gd")
 const Priorities = preload("res://scripts/settler_priorities.gd")
+const Keepers = preload("res://scripts/store_keepers.gd")
 const Orders=preload("res://scripts/job_reservations.gd")
 const Movement = preload("res://scripts/settler_movement.gd")
 const Needs = preload("res://scripts/settler_needs.gd")
@@ -271,6 +272,8 @@ func rebuild_navigation() -> void:
 			var c:=building.local_tile(30,8)
 			navigation.fill_solid_region(Rect2i(building.tile,building.footprint()),false)
 			navigation.fill_solid_region(Rect2i(a.min(c),(a-c).abs()+Vector2i.ONE),true)
+		if Industry.Loose.has_lane(building.kind) and not building.under_construction and building.hp>0:
+			navigation.fill_solid_region(Industry.Loose.lane(building),false)
 		if building.kind in Definitions.INDUSTRIAL_FARMS and not building.under_construction:
 			navigation.fill_solid_region(Definitions.farm_yard(building),false)
 	Enclosures.apply_stands(self)
@@ -291,12 +294,13 @@ func retire_deposits() -> bool:
 func recipe_progress(b: BuildingData) -> float:
 	if b.under_construction: return clampf(b.construction_progress/(Restoration.duration(b) if b.stats.has("yard") else Construction.duration(b.kind)),0,1)
 	if b.kind=="digsite":
-		var progress:=b.progress/Definitions.WORK_CYCLE_SECONDS
+		var cycle:float=frontier.shift(b)
+		var progress:=b.progress/cycle
 		if b.stats.get("pooled_dig_progress",false): return clampf(progress,0,1)
 		for s in settlers:
 			if not assigned_to(s,b.id): continue
 			var work: float=s.task_progress if s.need_task.is_empty() else DataSchema.number(s.suspended_task.get("progress"))
-			progress+=work/Definitions.WORK_CYCLE_SECONDS
+			progress+=work/cycle
 		return clampf(progress,0,1)
 	var recipe:=Definitions.cached_recipe(b.kind,b.current_recipe)
 	return clampf(b.progress/recipe.duration,0,1) if recipe.duration>0 else 0.0
@@ -783,13 +787,16 @@ func teleport(s: SettlerData, position: Vector3) -> bool:
 	DebugLog.write("INFO", "settler_teleported", {"settler": s.id, "position": str(s.position)}, elapsed)
 	return true
 
+## "Keep" is Work at a store, even for someone with goods in hand, who would otherwise only bring them there.
 func assign(s: SettlerData, job: String, workplace_id: int = -1) -> bool:
+	var stay:=job=="Keep"
+	if stay: job="Work"
 	if s.cart_id>=0 and job!="Cart": return false
 	if s.inside_building>=0 and not Access.exit_tent(self,s): return false
 	apply_research()
 	if Definitions.RESOURCE_TYPES.has(job) and not s.can_carry(job): return false
 	var b := get_building(workplace_id)
-	if b!=null and b.kind=="storage" and s.carried_amount>0 and usable_building(b):
+	if not stay and b!=null and s.carried_amount>0 and usable_building(b) and (Definitions.general_store(b.kind) or Industry.Loose.is_store(b.kind) and Industry.Loose.good(b)==s.carried_good or Industry.Pallets.is_store(b.kind) and Industry.Pallets.takes(s.carried_good)):
 		if not command_move(s,b.entrance_tile(),false): return false
 		Orders.cancel(self,s)
 		s.job="Haul"
@@ -806,6 +813,7 @@ func assign(s: SettlerData, job: String, workplace_id: int = -1) -> bool:
 		s.auto_task=""
 		s.working=false
 		return true
+	if not stay and b!=null and not b.under_construction and Definitions.keeper_slots(b.kind)>0 and s.carried_amount>0 and not Keepers.takes(b,s.carried_good): return false
 	if (job == "Rest" or (b != null and (b.kind == "campfire" or Access.sleep_capacity(b)>0))) and (b==null or not b.under_construction):
 		return assign_rest(s, b)
 	if workplace_id >= 0:
@@ -1134,7 +1142,7 @@ func _loose_tick(s: SettlerData) -> void:
 	if s.job=="Haul":
 		var target := _delivery_target(s,true)
 		var ordered_store := get_building(s.workplace_id)
-		if usable_building(ordered_store) and ordered_store.kind=="storage": target={"mode":"storage","tile":ordered_store.entrance_tile(),"building":ordered_store.id}
+		if usable_building(ordered_store) and (Definitions.general_store(ordered_store.kind) or Industry.Loose.is_store(ordered_store.kind) or Industry.Pallets.is_store(ordered_store.kind)): target={"mode":"storage","tile":ordered_store.entrance_tile(),"building":ordered_store.id}
 		if target.get("mode") not in ["storage","cart"]:
 			s.job="Idle"
 			s.workplace_id=-1
@@ -1194,6 +1202,10 @@ func _delivery_target(s: SettlerData, allow_cart: bool=false) -> Dictionary:
 	var from:=Definitions.world_tile(s.position)
 	if not walkable(from): return {}
 	var store:=_nearest_delivery_building(s,from,_lookup.stores if _lookup.sites_ready else buildings,"storage")
+	if allow_cart: # Someone with goods in hand: a Loose Store set to that good will do, when it is nearer.
+		var heap=Industry.Loose.nearest(self,s,from)
+		if heap==null: heap=Industry.Pallets.nearest(self,s,from) # No good belongs in both.
+		if heap!=null and (store==null or s.position.distance_squared_to(heap.world_position())<s.position.distance_squared_to(store.world_position())): store=heap
 	if store!=null: return {"mode":"storage","tile":store.entrance_tile(),"building":store.id}
 	var tent:=_nearest_delivery_building(s,from,_lookup.tents if _lookup.sites_ready else buildings,"tent")
 	if tent!=null: return {"mode":"drop","tile":tent.entrance_tile(),"building":tent.id}
@@ -1204,7 +1216,7 @@ func _nearest_delivery_building(s:SettlerData,from:Vector2i,sites:Array[Building
 	var best:=INF
 	var tied:=false
 	for b in sites:
-		if b.kind!=kind or not usable_building(b): continue
+		if (b.kind!=kind and not (kind=="storage" and Definitions.general_store(b.kind))) or not usable_building(b): continue
 		var distance:=s.position.distance_squared_to(b.world_position())
 		if distance<best:
 			best=distance
@@ -1506,6 +1518,7 @@ func _tick() -> void:
 	if detail!=null: detail.production(&"")
 	if _profile!=null: _profile.mark(&"industry_and_poses")
 	industry.tick(self)
+	Keepers.tick(self)
 	for b in buildings:
 		var progressed:=b.progress!=b._view_before_progress or b.batches!=b._view_before_batches
 		b.stats.phase_state="active" if progressed or (b.operation_working and (b.kind in Definitions.DUAL_JOB_SITES or b.kind in Definitions.PROCESS_EQUIPMENT or b.stats.has("process_owner"))) or b.stats.get("power_running")==true else ("blocked" if b.progress>0 or not b.stats.get("industrial_batch",{}).is_empty() else "idle")
@@ -1735,6 +1748,13 @@ func _production_tick(b: BuildingData) -> void:
 	if not recipe.production.is_empty() or b.stats.has("robot_grade"):
 		Production.tick(self,b,recipe)
 		return
+	if b.kind=="furnace" and Industry.furnace_full(b,recipe):
+		b.status="Molten iron is full · "+("waiting for the Process Chamber" if not industry.reached(self,b,"molten_iron").is_empty() else "place it against a Process Chamber, or run a Molten Metal Channel to one")
+		return
+	if b.kind=="furnace":
+		var cold:=Industry.Heat.stoke(self,b,recipe)
+		if not cold.is_empty(): b.status=cold; return
+		recipe=Industry.Heat.without(recipe)
 	if not recipe.capital.is_empty() or recipe.energy>0: b.status="Requires tooling, capital or utilities"; return
 	var capabilities: Dictionary=Definitions.BUILDING_TYPES[b.kind].capabilities
 	for requirement in recipe.requires:
@@ -1862,6 +1882,7 @@ func _deliver_product(b:BuildingData,entry:Dictionary,amount:float,committed:flo
 func _finish_batch(b:BuildingData,recipe:Dictionary,completed:int,inputs:Dictionary) -> void:
 	var run_counts:=DataSchema.dictionary(b.stats.get("recipe_runs"))
 	b.batches+=1; run_counts[recipe.id]=completed+1; b.stats.recipe_runs=run_counts
+	if b.kind=="furnace": Industry.Heat.spend(self,b,recipe.id)
 	if not recipe.emits.is_empty():
 		var cell:=get_cell(b.pollution_cell())
 		for emission in recipe.emits:

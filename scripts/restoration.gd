@@ -1,5 +1,6 @@
 extends RefCounted
-## Recoverable yards include the mine, apartments, works and valley gas station.
+## Recoverable yards: the mine, the apartments, the works, the valley gas station,
+## and near the camp the Process Chamber of the first steelworks.
 ## Their modules are ordinary catalogue buildings that start damaged. Parts
 ## and equipment gather in the site's yard, then a crew of mechanics repairs
 ## one module at a time. Belts carry the work from one module to the next.
@@ -105,6 +106,18 @@ static func _layout() -> Dictionary:
 				{"kind":"exhaust_treatment","bay":"EN",
 					"bill":{"concrete_block":20,"steel":15,"piping@2":16,"vessel@2":4,"motor@2":2}},
 			]},
+		# The first steelworks (owner, 2026-12-24). Its chamber comes with a small lance and a small flue, which serve until
+		# the real modules stand (industrial_modules.gd). "near" the camp, so whoever works here later goes home at night.
+		"steelworks":{
+			"title":"Old steelworks","area":Rect2i(Vector2i(145,44),Vector2i(24,28)),"near":true,
+			"crew":5,"rank":0,"skill":"mechanical","level":1,"hours":24,"dock":Vector2i(21,24),"height":26.0,
+			"shed":{"tile":Vector2i(14,22),"door":Vector2i(15,25),"goods":{"welding_equipment":1,"construction_equipment":1}},
+			"modules":[
+				{"kind":"process_chamber","tile":Vector2i(0,0),"starter":["lance","flue"],
+					"kit":{"welding_equipment":1,"construction_equipment":1},
+					"bill":{"brick":10,"iron":5,"concrete_block":5}},
+			],
+			"belts":[]},
 	}
 	result.make_read_only()
 	return result
@@ -142,6 +155,7 @@ static func populate(world) -> void:
 			b.display_name=Definitions.BUILDINGS[b.kind].name
 			b.condition=0.0
 			b.stats={"yard":key,"module":index,"derelict":true}
+			if spec.has("starter"): b.stats.starter=spec.starter.duplicate()
 			if spec.has("bay"):
 				var mount:Dictionary=world.TurbineBays.layout(core,spec.bay)
 				b.tile=mount.tile
@@ -305,7 +319,7 @@ static func dispatch(world,key:String,cart:Dictionary) -> Dictionary:
 	if not useful:
 		if world.Carts.single_good(cart) and world.Carts.count(cart)>0: return result(false,world.Carts.UNLOAD_FIRST)
 		var place:Vector3=world.Carts.position(cart)
-		if world.buildings.any(func(b): return b.kind=="storage" and world.usable_building(b) and place.distance_to(Definitions.tile_center(b.entrance_tile()))<3.0):
+		if world.buildings.any(func(b): return Definitions.general_store(b.kind) and world.usable_building(b) and place.distance_to(Definitions.tile_center(b.entrance_tile()))<3.0):
 			pickup=_pick(world,cart,missing)
 		if pickup.is_empty(): return result(false,"Load required parts, or park at Storage that has some.")
 	if not world.Carts.order(world,cart,dock(key),true): return result(false,"No route to the site.")
@@ -401,7 +415,10 @@ static func start(world,b) -> Dictionary:
 	if site.hours==0:
 		send_crew(world,b)
 		return result(true,"%d of %d builders on their way."%[world.settlers.filter(func(s): return world.assigned_to(s,b.id)).size(),crew_size(site)])
-	return result(true,"Repairs ordered. Send %d %s."%[crew_size(site),trade(site)[1]])
+	return result(true,"Repairs ordered. Send %d %s."%[crew_size(site),hands(site)])
+## What a crew of this site is called.
+static func hands(site:Dictionary) -> String:
+	return trade(site)[1] if rank(site)>0 else "settlers"
 
 static func crew_size(site:Dictionary) -> int:
 	return site.get("crew",CREW)
@@ -440,19 +457,22 @@ static func send_crew(world,b) -> Dictionary:
 	for s in free:
 		if here.size()+sent>=crew_size(site): break
 		if world.assign(s,"Work",b.id): sent+=1
-	if sent==0: return result(false,"No idle settler with %s L%d."%[trade(site)[0],rank(site)])
-	return result(true,"%d %s sent. Crew %d/%d."%[sent,trade(site)[1],here.size()+sent,crew_size(site)])
+	if sent==0: return result(false,"No idle settler with %s L%d."%[trade(site)[0],rank(site)] if rank(site)>0 else "No idle settler.")
+	return result(true,"%d %s sent. Crew %d/%d."%[sent,hands(site),here.size()+sent,crew_size(site)])
 
 static func requirement(site:Dictionary) -> String:
-	var text:="%d settlers with %s L%d"%[crew_size(site),trade(site)[0],rank(site)]
-	return text+", one of them with %s L%d"%[site.skill.capitalize(),site.level] if site.has("skill") else text
+	var text:="%d settlers"%crew_size(site)
+	if rank(site)>0: text+=" with %s L%d"%[trade(site)[0],rank(site)]
+	return text+", one of them with %s L%d"%[skill_name(site),site.level] if site.has("skill") else text
+static func skill_name(site:Dictionary) -> String:
+	return TRADES[site.skill][0] if TRADES.has(site.skill) else site.skill.capitalize()
 
 ## Repair crews and later operators carry rations and bed down on site, since
 ## the walk from camp takes most of a day. Meals still come out of Storage.
 static func encamped(world,s) -> bool:
 	if s.job!="Work" or not s.need_task.is_empty() or s.workplace_id<0: return false
 	var b=world.get_building(s.workplace_id)
-	return b!=null and b.stats.has("yard") and not derelict(b)
+	return b!=null and b.stats.has("yard") and not derelict(b) and (b.under_construction or not SITES[b.stats.yard].has("near"))
 
 static func night(world) -> bool:
 	return world.needs_enabled and (world.hour_of_day()>=22.0 or world.hour_of_day()<6.0)
@@ -547,10 +567,10 @@ static func work(world,b,delta:float) -> bool:
 		and s.work_tile in stands and s.position.distance_to(Definitions.tile_center(s.work_tile))<1.2 and qualified(site,s))
 	var needed:=crew_size(site)
 	if crew.size()<needed:
-		b.status="Repairs need %d %s present · %d/%d"%[needed,trade(site)[1],crew.size(),needed]
+		b.status="Repairs need %d %s present · %d/%d"%[needed,hands(site),crew.size(),needed]
 		return true
 	if not crew.any(func(s): return specialist(site,s)):
-		b.status="The crew needs %s L%d"%[site.skill.capitalize(),site.level]
+		b.status="The crew needs %s L%d"%[skill_name(site),site.level]
 		return true
 	for s in crew:
 		s.working=true
