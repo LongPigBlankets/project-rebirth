@@ -1,0 +1,270 @@
+{
+  "revision": "retort_gas_v3",
+  "objects": 82,
+  "structural_hosts": [
+    "Rolled lip",
+    "Bright outer edge",
+    "Inner copper wall",
+    "Dark outlet bore",
+    "Bolt seat",
+    "Outlet bolt",
+    "Bolt seat.001",
+    "Outlet bolt.001",
+    "Bolt seat.002",
+    "Outlet bolt.002",
+    "Bolt seat.003",
+    "Outlet bolt.003",
+    "Bolt seat.004",
+    "Outlet bolt.004",
+    "Bolt seat.005",
+    "Outlet bolt.005",
+    "Bolt seat.006",
+    "Outlet bolt.006",
+    "Bolt seat.007",
+    "Outlet bolt.007",
+    "Retort gas",
+    "Neck wisp",
+    "Rolling gas",
+    "Lower curl",
+    "Crown",
+    "Trailing puff",
+    "Beak glint",
+    "Charging hatch glint"
+  ],
+  "topology": "G1 copper retort with a curling cloud across the copper belly",
+  "outline": {
+    "host_ownership": true,
+    "component_boundaries": true,
+    "standard_weights": {
+      "outer": 7.03125,
+      "inner": 3.90625
+    },
+    "ink_rgb": [
+      35,
+      17,
+      14
+    ],
+    "id_step": 16
+  },
+  "stipple": {
+    "version": 1,
+    "dot_radius_fraction": 0.0031,
+    "spacing_fraction": 0.012,
+    "strength": 0.41,
+    "groups": [
+      {
+        "name": "shadowed_faces",
+        "labels": [
+          2,
+          6,
+          7,
+          8
+        ],
+        "thresholds": [
+          0.65,
+          0.53,
+          0.42
+        ]
+      }
+    ],
+    "levels": [
+      [
+        0.68,
+        0.16
+      ],
+      [
+        0.47,
+        0.1
+      ]
+    ],
+    "dark_below": 45
+  },
+  "standard": "rebirth_goods_v11",
+  "view": "retort_gas",
+  "camera_degrees": [
+    78.00000217054775,
+    0.0,
+    28.99999966863366
+  ],
+  "validation": [
+    "bbox world 2.15 x 1.35 x 1.67"
+  ],
+  "mesh_checks": {
+    "Rolled lip": {
+      "vertices": 128,
+      "faces": 128,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Bright outer edge": {
+      "vertices": 128,
+      "faces": 128,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Inner copper wall": {
+      "vertices": 128,
+      "faces": 128,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Dark outlet bore": {
+      "vertices": 96,
+      "faces": 50,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Bolt seat": {
+      "vertices": 96,
+      "faces": 50,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Outlet bolt": {
+      "vertices": 96,
+      "faces": 50,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Bolt seat.001": {
+      "vertices": 96,
+      "faces": 50,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Outlet bolt.001": {
+      "vertices": 96,
+      "faces": 50,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Bolt seat.002": {
+      "vertices": 96,
+      "faces": 50,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Outlet bolt.002": {
+      "vertices": 96,
+      "faces": 50,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Bolt seat.003": {
+      "vertices": 96,
+      "faces": 50,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Outlet bolt.003": {
+      "vertices": 96,
+      "faces": 50,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Bolt seat.004": {
+      "vertices": 96,
+      "faces": 50,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Outlet bolt.004": {
+      "vertices": 96,
+      "faces": 50,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Bolt seat.005": {
+      "vertices": 96,
+      "faces": 50,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Outlet bolt.005": {
+      "vertices": 96,
+      "faces": 50,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Bolt seat.006": {
+      "vertices": 96,
+      "faces": 50,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Outlet bolt.006": {
+      "vertices": 96,
+      "faces": 50,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Bolt seat.007": {
+      "vertices": 96,
+      "faces": 50,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Outlet bolt.007": {
+      "vertices": 96,
+      "faces": 50,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Retort gas": {
+      "vertices": 336,
+      "faces": 170,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Neck wisp": {
+      "vertices": 112,
+      "faces": 58,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Rolling gas": {
+      "vertices": 168,
+      "faces": 86,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Lower curl": {
+      "vertices": 140,
+      "faces": 72,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Crown": {
+      "vertices": 112,
+      "faces": 58,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Trailing puff": {
+      "vertices": 56,
+      "faces": 30,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Beak glint": {
+      "vertices": 84,
+      "faces": 44,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    },
+    "Charging hatch glint": {
+      "vertices": 56,
+      "faces": 30,
+      "non_manifold_edges": 0,
+      "zero_area_faces": 0
+    }
+  },
+  "frame": {
+    "span": 2.252,
+    "target": [
+      -0.199,
+      0.371,
+      0.807
+    ]
+  }
+}

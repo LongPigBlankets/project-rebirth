@@ -1,0 +1,80 @@
+{
+  "bounds_m": [
+    [
+      -20.0,
+      20.0
+    ],
+    [
+      -30.0,
+      30.0
+    ],
+    [
+      0.0,
+      12.539
+    ]
+  ],
+  "assemblies": 29,
+  "triangles": 219180,
+  "mating_faces": [
+    {
+      "centre_m": [
+        20.0,
+        -32.114,
+        1.52
+      ],
+      "radius_m": 0.296,
+      "rim_error_mm": 0.0038
+    },
+    {
+      "centre_m": [
+        20.0,
+        -31.057,
+        1.52
+      ],
+      "radius_m": 0.296,
+      "rim_error_mm": 0.0019
+    },
+    {
+      "centre_m": [
+        20.0,
+        -30.0,
+        1.52
+      ],
+      "radius_m": 0.296,
+      "rim_error_mm": 0.0
+    },
+    {
+      "centre_m": [
+        20.0,
+        -28.943,
+        1.52
+      ],
+      "radius_m": 0.296,
+      "rim_error_mm": 0.0019
+    },
+    {
+      "centre_m": [
+        20.0,
+        -27.886,
+        1.52
+      ],
+      "radius_m": 0.296,
+      "rim_error_mm": 0.0
+    },
+    {
+      "centre_m": [
+        20.0,
+        -30.0,
+        11.04
+      ],
+      "radius_m": 1.499,
+      "rim_error_mm": 0.0
+    }
+  ],
+  "saddle_contact": "Exhaust chimney -34.2",
+  "saddle_seating_mm": [
+    8.0,
+    8.0
+  ],
+  "bypass_nearest_sample_m": 0.475
+}
