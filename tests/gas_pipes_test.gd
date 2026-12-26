@@ -189,7 +189,7 @@ func fittings(parent:Node) -> int:
 
 ## With the mouse, paid for, and without any research.
 func clicks() -> void:
-	var app=load("res://scenes/main.tscn").instantiate(); root.add_child(app); app.speed=0
+	var app=preload("res://tests/ready_town.gd").open(); root.add_child(app); app.speed=0
 	var w:WorldState=app.simulation._world
 	for s in w.settlers: s.position=Definitions.tile_center(w.depot)
 	w.research.cheat_unlock_all=true; w.resources.clear(); var at:=AT

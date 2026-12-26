@@ -144,7 +144,49 @@ func _fine_route(a:Vector2i,b:Vector2i,access:int) -> Array[Vector2i]:
 	for i in range(0,pairs.size(),2): result.append(Vector2i(pairs[i],pairs[i+1]))
 	return result
 
-var graph
+## What the ground alone decides: how high each tile lies and which neighbours a person can step to. It is worked out once and shared by every
+## settlement and snapshot on the same ground, so a new game, a load or a test does not go over the whole map again.
+class Ground extends RefCounted:
+	const KEPT:=4
+	static var kept:Array=[]
+	var region:Rect2i
+	var heights:Dictionary
+	var levels:=PackedFloat32Array()
+	var _steps:=PackedInt32Array()
+	static func of(ground:Dictionary,area:Rect2i) -> Ground:
+		for i in kept.size():
+			var known:Ground=kept[i]
+			if known.region!=area or known.heights!=ground: continue
+			if i>0: kept.remove_at(i); kept.push_front(known)
+			return known
+		var fresh:=Ground.new(); fresh.region=area; fresh.heights=ground.duplicate(); fresh.levels.resize(area.get_area())
+		var id:=0
+		for z in range(area.position.y,area.end.y):
+			for x in range(area.position.x,area.end.x): fresh.levels[id]=Elevation.level(ground,Vector2i(x,z)); id+=1
+		kept.push_front(fresh)
+		if kept.size()>KEPT: kept.pop_back()
+		return fresh
+	## Pairs of tile ids, in the order the graph has always joined them: ties between equal paths depend on it.
+	func steps() -> PackedInt32Array:
+		if not _steps.is_empty(): return _steps
+		var width:=region.size.x
+		for z in range(region.position.y,region.end.y):
+			for x in range(region.position.x,region.end.x):
+				var tile:=Vector2i(x,z)
+				for delta in [Vector2i.RIGHT,Vector2i.DOWN,Vector2i(1,1),Vector2i(-1,1)]:
+					var next:Vector2i=tile+delta
+					if region.has_point(next) and Elevation.edge_allowed(heights,tile,next):
+						_steps.append((z-region.position.y)*width+x-region.position.x); _steps.append((next.y-region.position.y)*width+next.x-region.position.x)
+		return _steps
+var ground:Ground
+## Whether slopes or walls matter here. The path graph itself is only built when a search in script needs it: the compiled core has its own.
+var sloped:bool:
+	get: return ground!=null
+var _graph:Graph
+var graph:Graph:
+	get:
+		if _graph==null and ground!=null: _build_graph()
+		return _graph
 var heights: Dictionary={}
 # Sparse connected regions learned from successful delivery searches.
 # All edges are bidirectional. Slope changes cost, never connectivity.
@@ -210,11 +252,10 @@ var walls: Dictionary={}
 func set_walls(value: Dictionary) -> void:
 	_invalidate()
 	walls=value.duplicate()
-	if graph==null and not walls.is_empty(): configure(heights,true)
-	elif graph!=null and walls.is_empty() and heights.is_empty(): graph=null
-	_push_walls()
-func _push_walls() -> void:
-	if graph==null: return
+	if ground==null and not walls.is_empty(): configure(heights,true)
+	elif ground!=null and walls.is_empty() and heights.is_empty(): ground=null; _graph=null
+	if _graph!=null: _graph.walls=_local_walls()
+func _local_walls() -> Dictionary:
 	var local:={}
 	for key in walls:
 		var a:=Vector2i(key.x,key.y)
@@ -223,7 +264,7 @@ func _push_walls() -> void:
 			var p:=_id(a)
 			var q:=_id(b)
 			local[Vector2i(mini(p,q),maxi(p,q))]=true
-	graph.walls=local
+	return local
 ## Whether a step from one tile to the next crosses a wall (a diagonal step: any wall at
 ## the corner it passes).
 func crosses_wall(a: Vector2i,b: Vector2i) -> bool:
@@ -240,36 +281,34 @@ static func _edge(a: Vector2i,b: Vector2i) -> Vector4i:
 func update() -> void:
 	_invalidate()
 	grid.update()
-	if graph!=null and built_region!=region: configure(heights,true)
+	if ground!=null and built_region!=region: configure(heights,true)
 func configure(value: Dictionary,force: bool=false) -> void:
 	if not force and heights==value and built_region==region: return
 	_invalidate()
 	heights=value.duplicate()
 	built_region=region
-	graph=null
+	_graph=null
+	ground=null
 	if heights.is_empty() and walls.is_empty(): return
-	graph=Graph.new()
-	graph.width=region.size.x
-	graph.straight=cell_size.x
-	graph.vertical=cell_size.y
-	graph.diagonal=cell_size.length()
-	graph.neighbor_filter_enabled=true
-	graph.reserve_space(region.size.x*region.size.y)
-	graph.elevations.resize(region.size.x*region.size.y)
+	ground=Ground.of(heights,region)
+func _build_graph() -> void:
+	_graph=Graph.new()
+	_graph.width=region.size.x
+	_graph.straight=cell_size.x
+	_graph.vertical=cell_size.y
+	_graph.diagonal=cell_size.length()
+	_graph.neighbor_filter_enabled=true
+	_graph.reserve_space(region.get_area())
+	_graph.elevations=ground.levels
 	for z in range(region.position.y,region.end.y):
 		for x in range(region.position.x,region.end.x):
 			var tile:=Vector2i(x,z)
 			var id:=_id(tile)
-			graph.add_point(id,Vector2(tile)*cell_size)
-			graph.elevations[id]=Elevation.level(heights,tile)
-			graph.set_point_disabled(id,grid.is_point_solid(tile))
-	for z in range(region.position.y,region.end.y):
-		for x in range(region.position.x,region.end.x):
-			var tile:=Vector2i(x,z)
-			for delta in [Vector2i.RIGHT,Vector2i.DOWN,Vector2i(1,1),Vector2i(-1,1)]:
-				var next: Vector2i=tile+delta
-				if region.has_point(next) and Elevation.edge_allowed(heights,tile,next): graph.connect_points(_id(tile),_id(next))
-	_push_walls()
+			_graph.add_point(id,Vector2(tile)*cell_size)
+			if grid.is_point_solid(tile): _graph.set_point_disabled(id)
+	var steps:=ground.steps()
+	for i in range(0,steps.size(),2): _graph.connect_points(steps[i],steps[i+1])
+	_graph.walls=_local_walls()
 func _id(tile: Vector2i) -> int: return (tile.y-region.position.y)*region.size.x+tile.x-region.position.x
 func is_in_boundsv(tile: Vector2i) -> bool: return bounds().has_point(tile)
 func is_point_solid(tile: Vector2i) -> bool:
@@ -286,7 +325,7 @@ func _set_solid(tile:Vector2i,solid:bool) -> void:
 			else: exterior.erase(tile)
 		return
 	grid.set_point_solid(tile,solid)
-	if graph!=null: graph.set_point_disabled(_id(tile),solid)
+	if _graph!=null: _graph.set_point_disabled(_id(tile),solid)
 func fill_solid_region(rect: Rect2i,solid: bool=true) -> void:
 	_invalidate()
 	if expanded and not region.encloses(rect):
@@ -299,9 +338,9 @@ func fill_solid_region(rect: Rect2i,solid: bool=true) -> void:
 	var clipped:=rect.intersection(region)
 	if not clipped.has_area(): return
 	grid.fill_solid_region(clipped,solid)
-	if graph==null: return
+	if _graph==null: return
 	for z in range(clipped.position.y,clipped.end.y):
-		for x in range(clipped.position.x,clipped.end.x): graph.set_point_disabled(_id(Vector2i(x,z)),solid)
+		for x in range(clipped.position.x,clipped.end.x): _graph.set_point_disabled(_id(Vector2i(x,z)),solid)
 func _root(id:int) -> int:
 	while _links.has(id):
 		var parent:int=_links[id]
@@ -321,7 +360,7 @@ func can_reach(a:Vector2i,b:Vector2i) -> bool:
 	# Keep actual path requests independent so waypoints and ties never change.
 	var cells:=get_id_path(a,b)
 	if cells.is_empty():
-		if graph!=null and _components.is_empty(): _label_components()
+		if ground!=null and _components.is_empty(): _label_components()
 		return false
 	for cell in cells:
 		var other:=_root(_id(cell))
@@ -332,15 +371,16 @@ func can_reach(a:Vector2i,b:Vector2i) -> bool:
 # original edge order, heuristic and directional costs. A reverse tree would
 # choose different waypoints on ties. Build only after sustained demand.
 func native_map() -> RefCounted:
-	if _native!=null or graph==null or not Native.enabled(): return _native
+	if _native!=null or ground==null or not Native.enabled(): return _native
 	var solid:=PackedByteArray()
 	solid.resize(region.get_area())
-	for i in solid.size(): solid[i]=int(graph.is_point_disabled(i))
+	var width:=region.size.x
+	for i in solid.size(): solid[i]=int(grid.is_point_solid(region.position+Vector2i(i%width,i/width)))
 	# The first request may itself be a detour. Only save permanent solids.
 	for tile in _overlay:
 		if region.has_point(tile): solid[_id(tile)]=0
 	var edges:=PackedInt32Array()
-	for edge in graph.walls:
+	for edge in _local_walls():
 		edges.append(edge.x)
 		edges.append(edge.y)
 	var streets:=PackedInt32Array()
@@ -350,9 +390,9 @@ func native_map() -> RefCounted:
 	var engine:RefCounted=ClassDB.instantiate(&"RebirthNavigation")
 	var observer:=_observer()
 	var t:=Time.get_ticks_usec() if observer!=null else 0
-	if engine.configure(region,cell_size,solid,graph.elevations,edges,streets) and (not expanded or _outside(engine)):
+	if engine.configure(region,cell_size,solid,ground.levels,edges,streets) and (not expanded or _outside(engine)):
 		_native=engine
-	if observer!=null: observer.cross(&"terrain",t,24+solid.size()+4*(graph.elevations.size()+edges.size()+streets.size()),1)
+	if observer!=null: observer.cross(&"terrain",t,24+solid.size()+4*(ground.levels.size()+edges.size()+streets.size()),1)
 	return _native
 
 func _compile_routes() -> void:
@@ -438,7 +478,7 @@ func _record_route(status:int,stable:bool) -> void:
 # Commands need a packed world path and its exact trip length. Keep tile
 # queries for the editor, partial routes and calls with temporary obstacles.
 func trip(a:Vector2i,b:Vector2i,at:Vector3,access:int=0) -> Array:
-	if graph!=null and region.has_point(a) and region.has_point(b) and _overlay.is_empty() and not is_point_solid(a) and not is_point_solid(b) and native_map()!=null:
+	if ground!=null and region.has_point(a) and region.has_point(b) and _overlay.is_empty() and not is_point_solid(a) and not is_point_solid(b) and native_map()!=null:
 		return _native_trip(a,b,at)
 	var points:=PackedVector3Array()
 	var length:=0.0
@@ -460,9 +500,9 @@ func _native_trip(a:Vector2i,b:Vector2i,at:Vector3) -> Array:
 func get_id_path(from:Vector2i,to:Vector2i,allow_partial:bool=false,access:int=0) -> Array[Vector2i]:
 	var result:Array[Vector2i]=[]
 	if not region.has_point(from) or not region.has_point(to): return _world_path(from,to,access)
-	if graph!=null and (is_point_solid(from) or is_point_solid(to)): return result
+	if ground!=null and (is_point_solid(from) or is_point_solid(to)): return result
 	var pair:=Vector2i(_id(from),_id(to))
-	if not allow_partial and graph!=null and native_map()!=null:
+	if not allow_partial and ground!=null and native_map()!=null:
 		var stable:=_overlay.is_empty()
 		var blocked:=PackedInt32Array()
 		for tile in _overlay:
@@ -485,7 +525,7 @@ func get_id_path(from:Vector2i,to:Vector2i,allow_partial:bool=false,access:int=0
 			component_hits+=1
 			return result
 	searches+=1
-	if graph==null:
+	if ground==null:
 		result=grid.get_id_path(from,to,allow_partial)
 	else:
 		var network:Graph=graph

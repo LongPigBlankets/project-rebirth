@@ -129,12 +129,13 @@ def pair(a):
 
 def one_test(name, cap, logs):
     start = time.time(); code, late, text = run(['godot', '--headless', '--path', '.', '-s', f'tests/{name}_test.gd'], cap, log=logs/f'{name}.log')
-    count = re.findall(r'(\d+) (?:checks|orders)\D*(\d+) fail', text)
-    return {'exit': None if late else code, 'checks': int(count[-1][0]) if count else None, 'failures': int(count[-1][1]) if count else None, 'seconds': round(time.time()-start, 1),
-            'errors': sorted({l[:230] for l in text.splitlines() if l.startswith(('ERROR:', 'SCRIPT ERROR:')) and 'leaked' not in l and 'still in use' not in l})[:12] if late or code or not count else []}
+    count = re.findall(r'(\d+) checks\D*?(\d+) fail|(\d+) checks\D*failures (\d+)', text) or re.findall(r'(\d+) (?:checks|orders)\D*(\d+) fail', text); count = [[x for x in c if x] for c in count]
+    skipped = 'skipped, needs a window' in text
+    return {'skipped': skipped, 'exit': None if late else code, 'checks': int(count[-1][0]) if count else None, 'failures': int(count[-1][1]) if count else None, 'seconds': round(time.time()-start, 1),
+            'errors': sorted({l[:230] for l in text.splitlines() if l.startswith(('ERROR:', 'SCRIPT ERROR:')) and 'leaked' not in l and 'still in use' not in l})[:12] if late or code or not count and not skipped else []}
 def test(a):
-    every = sorted(n for p in (ROOT/'tests').glob('*_test.gd') if not (n := p.name.removesuffix('_test.gd')).endswith('_render') and n != 'generated_modules'); known = json.loads(DURATIONS.read_text()) if DURATIONS.exists() else {}
-    # The *_render suites need a window, and generated_modules is far over the time limit in one piece: name those when they matter.
+    every = sorted(n for p in (ROOT/'tests').glob('*_test.gd') if not (n := p.name.removesuffix('_test.gd')).endswith('render') and n != 'generated_modules'); known = json.loads(DURATIONS.read_text()) if DURATIONS.exists() else {}
+    # The render suites need a window, and generated_modules is far over the time limit in one piece: name those when they matter.
     names = every if a.all else list(a.names)
     if a.related:       # tests that name what changed: file stems, and the building ids whose model is one of the files
         words = {Path(p).stem.removesuffix('_builder') for p in a.related} | {k for k, b in buildings().items() if any(b.get('asset', '').endswith(Path(p).name) for p in a.related)}
@@ -144,8 +145,8 @@ def test(a):
     with cf.ThreadPoolExecutor(AT_ONCE) as ex:
         for f in cf.as_completed([ex.submit(lambda n=n: (n, one_test(n, a.cap, logs))) for n in names]):
             n, r = f.result(); results[n] = r; same = n in old and [old[n][k] for k in ('exit', 'failures')] == [r['exit'], r['failures']]
-            if (r['exit'] != 0 or not r['checks']) and not same: print(f"  {n}: exit {r['exit']}, {r['failures']} failures of {r['checks']}, {r['seconds']} s", *r['errors'][:4], sep='\n      ', flush=True)
-    bad = [n for n, r in results.items() if r['exit'] != 0 or not r['checks']]; new = [n for n in bad if n not in old or [old[n][k] for k in ('exit', 'failures')] != [results[n][k] for k in ('exit', 'failures')]]
+            if (r['exit'] != 0 or not r['checks'] and not r['skipped']) and not same: print(f"  {n}: exit {r['exit']}, {r['failures']} failures of {r['checks']}, {r['seconds']} s", *r['errors'][:4], sep='\n      ', flush=True)
+    bad = [n for n, r in results.items() if r['exit'] != 0 or not r['checks'] and not r['skipped']]; new = [n for n in bad if n not in old or [old[n][k] for k in ('exit', 'failures')] != [results[n][k] for k in ('exit', 'failures')]]
     if a.save: Path(a.save).write_text(json.dumps(results, indent=1, sort_keys=True))
     print(f"{len(results)} suites in {time.time()-start:.0f} s; {len(bad)} not clean"+(f', of which {len(new)} differ from {a.against}: {" ".join(sorted(new)) or "none"}' if old else ': '+' '.join(sorted(bad))), f'Logs: {logs}', sep='\n'); sys.exit(bool(new if old else bad))
 

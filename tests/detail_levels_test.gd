@@ -79,7 +79,7 @@ func run() -> void:
 			for levels in parts(pile):
 				var hole:=gap(levels); expect(hole.is_empty(),"%s: %s"%[good,hole])
 			pile.free()
-	var app=load("res://scenes/main.tscn").instantiate(); root.add_child(app)
+	var app=preload("res://tests/ready_town.gd").open(); root.add_child(app)
 	app.speed=0; app.set_process(false); app.set_physics_process(false)
 	var w:WorldState=app.simulation._world
 	var several:=0

@@ -17,7 +17,7 @@ static func passive_load(world,loads:Dictionary,point:Vector3) -> void:
 
 static func advance(world:WorldState,people:Array[SettlerData],delta:float,now:float=-1.0) -> bool:
 	var nav=world.navigation
-	if delta>60.0 or nav.graph==null or nav.cell_size!=Vector2(2,2) or not nav._overlay.is_empty(): return false
+	if delta>60.0 or not nav.sloped or nav.cell_size!=Vector2(2,2) or not nav._overlay.is_empty(): return false
 	var core:WorldState.NativeWorld=world.native_world()
 	if core==null: return false
 	var map:RefCounted=nav.native_map()

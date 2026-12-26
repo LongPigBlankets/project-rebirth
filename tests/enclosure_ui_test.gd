@@ -30,7 +30,7 @@ func mouse(app,tile:Vector2i,pressed:bool) -> void:
 	event.position=screen_of(app,tile)
 	app._unhandled_input(event)
 func run() -> void:
-	var app=load("res://scenes/main.tscn").instantiate()
+	var app=preload("res://tests/ready_town.gd").open()
 	root.add_child(app)
 	app.speed=0
 	await settle()

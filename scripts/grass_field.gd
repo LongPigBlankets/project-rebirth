@@ -250,8 +250,12 @@ func cell_keys() -> Array[Vector2i]:
 func apron_keys() -> Array[Vector2i]:
 	return _keys(true)
 
+## Set by tests that never look at the grass (tests/ready_town.gd): the meadow then holds no tufts.
+static var bare:=false
+
 func _keys(apron:bool) -> Array[Vector2i]:
 	var keys:Array[Vector2i]=[]
+	if bare: return keys
 	var lo:=Vector2i(REGIONS[0].position)
 	var hi:=Vector2i(REGIONS[0].end)
 	for region in REGIONS:

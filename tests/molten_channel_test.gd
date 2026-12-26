@@ -154,7 +154,7 @@ func short_gap() -> void:
 	expect(w.conveyor_pieces(G1,[Vector2i(60,60)]).is_empty(),"In the open one click is an ordinary section")
 
 func clicks() -> void:
-	var app=load("res://scenes/main.tscn").instantiate(); root.add_child(app); app.speed=0
+	var app=preload("res://tests/ready_town.gd").open(); root.add_child(app); app.speed=0
 	var w:WorldState=app.simulation._world; w.research.cheat_unlock_all=true
 	for s in w.settlers: s.position=Definitions.tile_center(w.depot)
 	for r in w.resources: if Rect2i(20,20,80,60).has_point(r.cell): r.quantity=0

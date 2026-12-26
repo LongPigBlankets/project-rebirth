@@ -19,7 +19,7 @@ func capture(label: String) -> void:
 	RenderingServer.force_draw(false)
 	expect(root.get_texture().get_image().save_png("res://test-results/"+label+".png")==OK,"Saved "+label)
 func run() -> void:
-	app=load("res://scenes/main.tscn").instantiate()
+	app=preload("res://tests/ready_town.gd").open()
 	root.add_child(app)
 	await process_frame
 	app.shadow_settings.path="/private/tmp/rebirth-shadow-menu-test.cfg"

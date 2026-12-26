@@ -22,7 +22,7 @@ func run() -> void:
 	expect(range(1,7).map(func(g): return Oxide.roman(g))==["I","II","III","IV","V","VI"],"Grades are Roman numerals")
 	expect(Oxide.grades("Need Iron G2, G1–G3 and G4+ for GAS")=="Need Iron II, I–III and IV+ for GAS","Text swaps every grade")
 	root.size=Vector2i(1920,1080)
-	app=load("res://scenes/main.tscn").instantiate(); root.add_child(app); app.speed=0
+	app=preload("res://tests/ready_town.gd").open(); root.add_child(app); app.speed=0
 	var w:WorldState=app.simulation._world
 	w.research.cheat_unlock_all=true
 	for s in w.settlers: w.assign(s,"Idle",-1)

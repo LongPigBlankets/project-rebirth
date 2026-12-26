@@ -16,6 +16,7 @@ func _init() -> void:
 	w.create_map()
 	var terrain=preload("res://scripts/terrain_layer.gd").new()
 	root.add_child(terrain)
+	preload("res://tests/ready_town.gd").bare()
 	terrain.build(w)
 	# Spray and mist over each rapid of the western river.
 	var spray:Node3D=terrain.get_node("RiverSpray")
