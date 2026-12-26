@@ -347,7 +347,7 @@ static func _face_h(st: SurfaceTool, start: Vector3, along: Vector3, out: Vector
 
 ## How big a hole a port's class needs (metres across and high).
 static func _aperture(transport: String) -> Vector2:
-	if transport in ["palletized","hot_cast_steel","molten_steel","bulk","carbon"]: return Vector2(1.3,0.9)
+	if transport in ["palletized","hot_cast_steel","molten_iron","molten_steel","bulk","carbon"]: return Vector2(1.3,0.9)
 	if transport in ["air","exhaust","heat"]: return Vector2(0.8,0.8)
 	return Vector2(0.6,0.6)
 

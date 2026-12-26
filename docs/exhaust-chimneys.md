@@ -1,40 +1,51 @@
-# Exhaust variants
+# Exhaust chimneys
 
-The original brick-and-brown-metal model is now **Rudimentary Exhaust**. Its
+The owner, 25 December 2026: the small one is the **Exhaust Chimney**, with one grade only. The large one is the **Large Exhaust
+Chimney**, a line of three grades of which grade 1 is the only one in the game. Grades 2 and 3 are planned (`planned_grades` in
+`data/catalog/ladders.json`); they have no building, so nobody can place them.
+
+The small one is the **Exhaust Chimney**. Its
 `exhaust_tower` type ID remains stable for saves; only the old default display
 name is migrated. Player-assigned custom names are preserved.
 
-**Exhaust Chimneys** (`exhaust_chimneys`) is a separate Production-menu building,
-unlocked with Steelmaking. Three aligned, flared steel stacks ascend left to
-right at 9.4, 10.3 and 11.2 m,
-versus about 7 m for the rudimentary variant. Clean silver PBR metal, subtle
-welds, bolted feet, small anchor pads, service hatches, rear ladder and open,
-sooted mouths replace masonry and brown weathered shells. Matte charcoal soot
-fades into polished steel over the upper 0.95 m using small cylindrical bakes,
-not a hard painted band. Base radius flares to 0.705 m versus 0.43 m at the tips.
-The welded intake header turns into both outer stacks through smooth elbows;
-a round-to-square transition meets the unchanged Ventilation flange.
+**Large Exhaust Chimney** (`exhaust_chimneys`, once "Exhaust Chimneys": three thin silver stacks on 6 x 6 m) is a Production-menu building,
+unlocked with Steelmaking. The owner, 24 and 25 December 2026: "Exhaust g1 should be a simple metal and brick chimney with a reinforced
+wide base", "it should be 40m tall", "The brick support rings should only go up 3 rings".
 
-Both variants use the same single south exhaust inlet at local (0, 3.2, 3),
-which connects **only to Ventilation**. Neither has side ports. Smoke, Steam
-and Other exhausts are routed through that connection. Both remain passive
-12 nominal duct-load units/hour outlets, reduced by condition, with no
-filtration or production bonus. Unconnected/unavailable/overflow exhaust vents
-locally. This is a visual variation, not a hidden balance upgrade: construction
-cost and time remain the existing modular-building defaults (10 bricks,
-10 iron, 10 concrete; 48 hours). Future refinery/chemical uses are not new
-production systems in this change.
+- **Plot:** 10 x 10 m (5 x 5 tiles; the owner cut it from 12 x 12 m on 25 December), 40 m tall, so it clears the 19 m furnace and the 16 m chamber.
+- **Look:** a leaning-walled brick block 8 m wide at the foot, with corner irons, two steel bands, a buttress on each side and a
+  concrete ring beam; five brick steps; a round brick shaft with three steel rings up to 13.2 m; then eight lengths of bolted steel stack,
+  sooty at the top. After `.asset-image/concepts/steelworks-g1/exhaust_brick_chimney-v1.png`.
+- **How it works:** nothing moves. The height of the hot chimney draws the smoke. The pipes enter beside the middle of their walls, so the
+  smoke swirls and drops its soot, which is raked out of the arched door. The 2.6 m mouth is as wide as the three 1.84 m pipes together.
+- **Pipes:** the south one (tile 3, 3.2 m up) meets Ventilation. The north and east ones are blanked off. Fumes of modules that do not touch it
+  reach it through their neighbours (docs/snap-pipes.md), or by a Gas Pipe to any free stretch of its wall (docs/gas-pipes.md).
+- **Capacity:** 500 units an hour (owner). No workers, no power, no cleaning of the smoke.
+- **Smoke:** each batch of the chamber or furnace behind the Ventilation sends a puff out of the mouth (`exhaust_network.gd`, `puff`).
+- **Picking:** two colliders, the base and the chimney, so that what stands behind can still be clicked.
 
-Rebuild using `tools/blender/exhaust_chimneys_builder.py` with Blender's
-`--background --python … -- --kind exhaust_chimneys --output DIR --project REPO`.
-The editable Blender source and metrics are under `art_source/steelworks/exhaust`.
-Three opaque, shared-mesh LODs use the existing 40/100 m transitions and engine
-culling. No extra per-frame logic, lights, particles or reflection probes.
-Final mesh budgets: 9,824 / 4,996 / 2,160 triangles (near / medium / far),
-five opaque materials per LOD. Two shared 512×256 soot maps (colour and packed
-roughness/metallic) retain mipmaps and anisotropic filtering. The close mesh is
-lighter than the previous revision; no procedural shader runs in-game.
+Build: `blender -b art_source/furnace/furnace_g2.blend --python-exit-code 1 --python tools/blender/exhaust_brick_chimney_builder.py --
+--output assets/buildings/steelworks/salvage`, then import. Triangles: 34,029 / 10,980 / 3,445 (near / medium / far).
+Tests: `large_exhaust_asset_test`, `exhaust_chimneys_test`, `exhaust_chimneys_render_test`.
+The old silver model, its builder (`tools/blender/exhaust_chimneys_builder.py`) and its source are kept but no longer used.
 
-Tests: `exhaust_chimneys_test.gd`, `steel_asset_test.gd`, `metal_specs_test.gd`
-and `exhaust_chimneys_render_test.gd` (actual game lighting, close/medium/far,
-both variants and inspector).
+## Exhaust Chimney
+
+`exhaust_tower`, one slim chimney for one furnace. The owner, 25 December 2026: "Could we give one of the furnaces a small exhaust (5x5m)
+which is just a 1 chimney. And reduce the need for exhaust to travel to the large exhaust chimney".
+
+- **Plot:** 6 x 6 m (3 x 3 tiles; plots go by 2 m), 22 m tall. The 30 m furnace beside it is taller.
+- **Look:** a plain cylinder, installed 25 December 2026. The owner: "thinner brick base, Basically no wedge shape, just a cylinder with the
+  first 3m height made of brick", and "the brick can be a bit thcker than the recovered metal tube". So 3 m of round brickwork 2.4 m wide,
+  then a 1.8 m steel tube of four recovered lengths. No steps, no wires. The soot door is on the north side, away from the pipe.
+- **Pipes run on to the brickwork:** it is much narrower than its plot, so `PortSlide.core` and `GasPipes.wall` take a pipe to the middle.
+- **Capacity:** 100 units an hour, which is one Basic Furnace (75) and its Heat Source (25). Set it against both at once.
+- **In the 80 x 80 m plan** it stands, turned twice, between the south furnace and its Heat Source. The Large Exhaust Chimney then
+  carries 126 an hour instead of 226, and nothing from that side has to cross the yard.
+- **Pipes:** one south inlet 3.2 m up, for a Ventilation. Fumes of a machine that touches it enter wherever they share an edge. A Gas Pipe may
+  come to its south, east or west wall.
+- No workers, no power, no cleaning of the smoke. Cost and time are the modular defaults (10 bricks, 10 iron, 10 concrete; 48 hours).
+
+Build: `blender -b art_source/furnace/furnace_g2.blend --python-exit-code 1 --python tools/blender/exhaust_small_chimney_builder.py --
+--output assets/buildings/steelworks/salvage`, then import. Triangles: 6,091 / 2,191 / 953. Test: `small_exhaust_test`.
+The old three-stack model, its builder (`tools/blender/exhaust_builder.py`) and its source are kept but no longer used.

@@ -38,7 +38,7 @@ Build gardens under Extraction. Use the recipe picker to grow one crop at a time
 - Starch Roots grow as potatoes and sweet potatoes.
 - Fruit grows on low strawberry patches and dwarf apple trees.
 
-Each mix yields a single inventory good. One baseline harvest takes 24 work-hours. Each additional present worker adds 25% of their work rate. G4 runs unattended once construction is complete.
+Each mix yields a single inventory good. One baseline harvest takes 24 work-hours. Extra workers do not speed it up. G4 runs unattended once construction is complete.
 
 | Grade | Size | Map tiles | Operator slots | Water per harvest (L) | Yield | Equipment |
 |---|---|---|---:|---:|---:|---|

@@ -73,7 +73,7 @@ article:target{{background:#fff2ce}}h4{{margin:0}}div{{display:flex;flex-wrap:wr
 <nav><a href="../index.html">← Industrial cores</a><a href="#cracker">Installed petrochemical plant</a><a href="#refinery">Installed refinery</a><a href="#chemical">Installed chemical plant</a><a href="#polymer">Polymer Works</a><a href="#metals">Metal Refinery</a><a href="#manufacturing">Manufacturing Core</a></nav>
 <h1>Industrial core recipes</h1>
 <p>The refinery supplies fresh naphtha for the cracker. Gas wells supply ethane and methane directly. The petrochemical plant stops at intermediates and selected refined products. Polymer Works handles plastics separately.</p>
-<p>The <a href="grade-two/index.html#refinery">G2 Petroleum Refinery</a> and <a href="grade-two/index.html#cracker">G2 Petrochemical Plant</a> are TL6. Other G2 cores start at TL5. G2 doubles process speed or the rated output of the <a href="#power">Gas Power Plant</a>. Input grades are minimums. Catalysts are labelled separately. Select a plant below to review its model.</p>
+<p>At G2 the Metal Refinery and Gas Power Plant unlock at TL5. The <a href="grade-two/index.html#refinery">Petroleum Refinery</a>, <a href="grade-two/index.html#cracker">Petrochemical Plant</a>, Chemical Plant, Polymer Works and Manufacturing Core unlock at TL6. G2 doubles process speed or the rated output of the <a href="#power">Gas Power Plant</a>. Input grades are minimums. Catalysts are labelled separately. Select a plant below to review its model.</p>
 <section id="cracker"><h2><a href="cracker/pass.html">Petrochemical Plant</a> · {len(approved)} installed orders</h2>
 <p>The <a href="https://www.eia.gov/energyexplained/hydrocarbon-gas-liquids/uses-of-hydrocarbon-gas-liquids.php">EIA description of cracker feeds</a> supports ethane and naphtha as inputs to olefins. The wider gas and derivatives sections represent an integrated site. Existing modular routes stay available.</p>"""]
     for title, group in TRAINS.items():
@@ -114,7 +114,16 @@ article:target{{background:#fff2ce}}h4{{margin:0}}div{{display:flex;flex-wrap:wr
             page.append('<p>The TL3 core casts and cools in one job. Each TL4 attachment adds two specialist jobs. '
                         'All five sites run at 1.5× speed on G1 and 3× on G2. '
                         'Send liquid iron directly to the Alloying Chamber by leaving it uncast. '
-                        'Steel needs one water per unit. Magnesium Ore uses the temporary gypsum artwork.</p>')
+                        'Magnesium Ore uses the temporary gypsum artwork.</p>')
+            page.append('<h3>Steel casting · water and time per batch</h3><p>Before core speed bonuses</p><nav>')
+            for cast in selected:
+                if cast['product_family']!='steel' or 'casting' not in cast['production']:
+                    continue
+                steel=next(item for item in cast['produces'] if item['good']=='steel')
+                water=sum(item['qty'] for item in cast['consumes'] if item['good']=='water')
+                page.append(f'<a href="#{cast["id"]}">G{steel["grade"]} · {water:g} water for '
+                            f'{steel["qty"]:g} steel · {cast["duration"]/60:g} min</a>')
+            page.append('</nav>')
             groups={host:[r for r in recipes.values() if host in r['hosts']] for host in METAL_SITES}
             page.append('<nav>'+''.join(f'<a href="#metal-{k}">{label} · {len(groups[k])}</a>'
                                         for k,label in METAL_SITES.items())+'</nav>')

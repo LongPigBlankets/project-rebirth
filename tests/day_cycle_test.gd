@@ -177,7 +177,7 @@ func auto_freight() -> void:
 	w.place_building("storage",Vector2i(30,10),0,true)
 	var driver:=person(w,Vector2i(10,10))
 	var cart:=w.Carts.create(w,Vector2i(10,10),"lorry")
-	cart.fuel_metres=500
+	cart.fuel_metres=w.Carts.tank_metres(cart) # A full tank leaves the delivery alone.
 	w.Carts.assign_driver(w,cart,driver)
 	w.drop_goods("wood",2,Vector2i(12,10))
 	w.drop_goods("diesel",12,Vector2i(25,10),true,2)

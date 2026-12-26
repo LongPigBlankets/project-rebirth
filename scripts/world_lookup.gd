@@ -171,8 +171,8 @@ func index_sites(world) -> void:
 					var tile:=Vector2i(x,y)
 					if not bridges.has(tile): bridges[tile]=[]
 					bridges[tile].append(b)
-		elif b.kind in ["storage","tent"]:
-			if b.kind=="storage": stores.append(b)
+		elif b.kind=="tent" or Definitions.general_store(b.kind):
+			if Definitions.general_store(b.kind): stores.append(b)
 			else: tents.append(b)
 			_mark_supply(b.entrance_tile())
 		elif b.kind=="campfire":

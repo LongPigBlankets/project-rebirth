@@ -39,6 +39,4 @@ static func configure(node:Node,paint_industry:String="chemistry") -> void:
 		if str(node.name).ends_with("_near"): node.visibility_range_end=40
 		if str(node.name).ends_with("_medium"): node.visibility_range_begin=40; node.visibility_range_end=100
 		if str(node.name).ends_with("_far"): node.visibility_range_begin=100
-		node.visibility_range_begin_margin=2 if node.visibility_range_begin>0 else 0
-		node.visibility_range_end_margin=2 if node.visibility_range_end>0 else 0
 	for child in node.get_children(): configure(child,paint_industry)

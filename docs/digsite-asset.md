@@ -56,7 +56,7 @@ to the source directory. Godot imports the GLB normally.
   directions, four rotations, worker capacity, scaffolding and real UI plot
   selection with remaining ore and batched outlines.
 - `tests/digsite_excavation_test.gd`: 138 checks; digging selected plots to 2m,
-  ten hematite per ore block, physical output, deeper blocks, save/load and
+  1,920 ore per block, 24 an hour, physical output, deeper blocks, save/load and
   malformed-data handling. Uses a completed-building fixture so it tests digging
   independently of construction.
 

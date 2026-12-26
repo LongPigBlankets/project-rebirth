@@ -1,87 +1,90 @@
-# Industrial Process Chamber
+# Process Chamber (grade 1)
 
-Default visual replacement, 2026-09-12. The approved heavy steel-shell concept is
-implemented in Blender and Godot; the former brick chamber is retained for rollback.
+A drum of patched plate on a brick base, on a 40 x 40 m plot. It replaced the 10 m
+chamber on 24 Dec 2026 (owner: at least 12 m tall, a large drum whose lid opens 90 degrees now and then, and a plot that
+is well filled). Grades 2 to 4 still stand on the old 10 m plot with the old ports.
 
-## Model and exhaust
+## What the review found
 
-- Curved blue-gray steel shell, stiffeners, curved bolted inspection panels,
-  replaceable refractory lining and insulated hinged lid.
-- Ground-level geared lid control, separate tap control and charge-skip winch.
-- West: brick-only arched heat channel, matching the Heat Source's .64 m bore
-  radius and 1 m spring height. North: .13 m diameter powder inlet with .19 m
-  coupling. East: round air duct transitioning to the existing ventilation flange.
-- South: refractory molten runner to the unchanged Casting Mould connection.
-- Separate fixed upper-chamber exhaust, with a continuous side takeoff, open
-  vertical bore, joint collars, brace and reachable damper linkage. It is not the
-  air inlet. The outlet is at local (2.05, 3.91, -2.05).
-- Exhaust is built in and needs no external connection. This is explained in the
-  building inspector. No new exhaust-network requirement or pollution calculation
-  was added, and the Ventilation module's existing exhaust is unchanged.
+| | Old chamber | New drum |
+| --- | ---: | ---: |
+| Plot | 10 x 10 m | 40 x 40 m |
+| Height | under 4 m | 14.6 m to the rim, 15.9 m with the lid, 21.3 m stack |
+| Plot covered above 0.6 m | 30% | 72% |
+| Triangles near / medium / far | 11,864 / 6,496 / 3,952 | about 58,700 / 33,700 / 19,900 as repaired, with its troughs |
 
-The chamber remains stationary; only its lid changes pose. Cold idle opens the lid
-17 degrees; processing or stored Molten Steel closes it. Hot bath/tap/runner meshes
-are hidden when cold or unavailable. Presentation updates from the existing world
-snapshot, with no per-frame model script. Poses are discrete, not a timed loading
-animation. The charge winch/skip and hand controls are static visual machinery.
+- **Tints.** Blender 5.2's exporter keeps vertex colours only for the first material of a mesh and writes white for the
+  rest. `keep_every_tint()` in the builder corrects it; the asset test checks every material. Other builders that export a
+  named colour layer (`iron_runner_builder.py`) still lose theirs.
+- **Mipmaps.** Twelve shared pictures (sheet grey, fine concrete, forged iron, working steel) had none and would shimmer
+  far away. They are on now, for every module that uses them.
+
+## How it works, as built
+
+- Liquid iron arrives from a Basic Furnace at the west edge and runs down a trough into a pan. A hoist on the north-west
+  lifts the pan 15 m, tips it into the open mouth and brings it back.
+- The lid (16.5 m across, lined with fire bricks) turns on bearings at the back. Two stacks of iron blocks on cables round
+  quarter wheels balance it, and a hand winch tips the balance. The blocks sink exactly as far as the wheels turn.
+- Air from the Ventilation enters on the east and feeds a ring of nozzles round the drum.
+- Heat (Steel G2 only) comes through a brick flue on the north. Carbon comes in on the north, up a bucket lift and down a
+  chute; `chamber_carbon_hopper.glb` stands at the edge when nothing touches the inlet.
+- Smoke goes from the shoulder through a dust catcher and down a duct to the Ventilation at the east edge. A found chamber
+  has a small flue instead.
+- Water from the tank tower cools the rim and runs back to a tub; a pipe rack carries it along the south side.
+- Steel leaves by a tap on the south-west, down a trough to the Casting Mould.
+- The yard holds what the drum uses: scrap, pressed cars, solid iron in a bunker with a crane, fire bricks, spare pans,
+  ingot moulds, plate and pipe, and the crew's shed. The loose stock is in parts of its own (`Yard_*`), and gives way where
+  a runner to a moved port passes (docs/snap-pipes.md).
+
+## The found chamber and the built one
+
+There are two, both grade 1 (owner, 24 Dec 2026). The grades stay what they are for every module, a step up in technology,
+so the two are told apart by what stands on the plot (`stats.starter`), not by grade.
+
+- **Found.** A ruin 210 m east of the depot, at tile (145, 44), repaired like the [other sites](repairable-sites.md).
+  It has a small lance and a small flue of its own, which stand in for the real modules.
+- **Built.** Has neither, so it needs Ventilation from the start and takes carbon by hand, trough or lance.
+
+| Found chamber, with a furnace, a Casting Mould and Cooling | Molten Steel an hour |
+| --- | ---: |
+| As repaired: small lance (2 Carbon an hour, brought from Storage) and small flue (half the air) | 3 |
+| With Ventilation joined to an Exhaust; the flue and its stack go | 6 |
+| With an Injection Lance and a Carbon Source; the small lance goes | up to 12 |
+
+- The last step doubles what the chamber can take, not what feeds it: 12 an hour takes the iron of two furnaces.
+  One Carbon Source is enough. With one furnace the chamber still gives 6.
+- The real modules may come in either order. Each takes over only when it works: Ventilation must be turning and have
+  Exhaust Chimneys or an Exhaust, and the lance must have Carbon behind it. Until then the small part keeps going.
+- A small part that has gone never comes back, even if the real module is later removed.
+- In the model they are the nodes `StarterFlue`, `FumeDuct` (the duct that follows it), `StarterLance` and `Ruin` (bare
+  lining, fallen plates and bricks). `dress()` in `process_chamber_model.gd` shows them. A ruin's lid is stuck ajar.
+- Rules: `hand_over()` and `FLUE_AIR` in `scripts/industrial_modules.gd`. Test: `tests/found_chamber_test.gd`.
+
+## Ports (tile on the 20 x 20 plot)
+
+| Port | Tile | Side | Height |
+| --- | --- | --- | ---: |
+| iron | 2, 0 | north | 0.8 m |
+| heat | 6, 0 | north | 1.05 m |
+| carbon | 14, 0 | north | 1.2 m |
+| air | 19, 4 | east | 1.05 m |
+| molten (out) | 4, 19 | south | 0.8 m |
+| molten_iron | 0, 4 | west | 0.8 m |
+
+Neighbours that touch it, from its corner tile: Heat Source 3,-10 and Carbon Source 10,-6, both turned three quarters; Ventilation 20,0, turned half round; Casting Mould -10,20 and
+Cooling -13,23, both turned a quarter. A steel hall (5.6 m eaves) cannot stand over it or over the 10 m casting wheel, so the `steel mill` cheat roofs only Cooling.
+
+## The lid
+
+`scripts/process_chamber_model.gd`, played by `world_view.gd` with the game's own clock: every 45 seconds of play while
+steel is being made, for 17 seconds. It stands still while the game is paused, and always comes down again if work stops.
+It is presentation only and never touches the recipe.
 
 ## Files
 
-- Runtime: `assets/buildings/steelworks/chamber/process_chamber_industrial.glb`
-- Editable Blender source and metrics: `art_source/steelworks/chamber/`
-- Reproducible builder: `tools/blender/process_chamber_builder.py`
-- Runtime state: `scripts/process_chamber_model.gd`
-- Integration: `scripts/steel_factory.gd`, `scripts/world_view.gd`,
-  `scripts/industrial_view.gd`
-- Dedicated regression: `tests/process_chamber_asset_test.gd`
-
-Builder reuses the project geometry kit and bakes the new blue-shell and refractory
-materials with Cycles. The .blend packs its texture images. The GLB embeds them;
-Godot extracts the normal project import PNGs. Existing brick/iron maps are rebound
-to shared texture resources by SteelFactory to avoid duplicate live texture use.
-No new image generation was used for this implementation.
-
-## Performance and compatibility
-
-| LOD | Total triangles, including lid and hot parts | Opaque surfaces |
-| --- | ---: | ---: |
-| Near, under 40 m | 11,864 | 9 |
-| Medium, 40–100 m | 6,496 | 9 |
-| Far, 100 m onward | 3,952 | 9 |
-
-Cold state hides the hot surface (8 instead of 9 surfaces). Meshes and materials
-are shared across instances. Texture filtering retains mipmaps and anisotropy.
-No added lights, transparent effects or particles. LOD ranges have zero hysteresis
-margins to avoid existing cold-start visibility gaps. These are asset budgets and
-render checks, not a claim of measured FPS or GPU temperature improvement.
-
-The 10 x 10 m footprint, height under 4 m (including raised lid), catalogue port
-coordinates, rotations, staffing, construction costs/time and steel recipes are
-unchanged. The old wide carbon inlet and its temporary adapter are not layered
-over the replacement; the new model has its own native round inlet.
-
-Session-only rollback: `-- --process-chamber-legacy`. This restores the old chamber
-and its carbon adapter when the current Carbon Source is used. Use both
-`--process-chamber-legacy --carbon-source-legacy` for both original models. No save
-migration, new research or rebuild of saved buildings is required; reload the game
-to pick up the replacement asset.
-
-## Review and verification
-
-Final runs: chamber asset 161 checks; shared steel asset 375; carbon asset 152;
-steel production 30; construction 204; actual chamber renderer 42; connected
-compound renderer 24; legacy rollback 384. All passed with zero failures.
-
-Local visual review corrected radial UV stretching on the lid/rim, replaced square
-pipe holes with fitted bores, aligned the heat opening to its vault, and connected
-the lid's lifting arm to a geared hinge axle. No independent reviewer score claimed.
-
-Tests cover all-assembly budgets, shared geometry, mipmaps, cold/open and hot/closed
-states, clear exhaust bore and powder mouth, all four rotations, construction,
-compound mating anchors, port feedback, single-worker steel production and rollback.
-Final logs and actual Godot screenshots are staged in
-`/Users/crisu/Documents/ChatGPT/Project Rebirth/chamber-build/`.
-
-This is industrially inspired game art, not an engineering-certified furnace.
-It borrows the shell/lining/maintenance architecture of real melting equipment;
-it does not add induction heating or electrical power requirements to the game.
+- Model: `assets/buildings/steelworks/chamber/process_chamber_drum.glb`, built by
+  `blender -b art_source/furnace/furnace_g2.blend --python tools/blender/process_chamber_drum_builder.py -- --output assets/buildings/steelworks/chamber`
+- Troughs: `tools/blender/iron_runner_builder.py`. Glowing fire bricks: `shaders/hot_lining.gdshader`.
+- Drawn near under 75 m, medium to 190 m, far beyond. No lights or particles of its own.
+- Tests: `tests/process_chamber_asset_test.gd`, `tests/found_chamber_test.gd`, `tests/steel_render_test.gd -- process_chamber` (needs a window).
+- The old model, its textures and `tools/blender/process_chamber_builder.py` are kept.

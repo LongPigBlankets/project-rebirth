@@ -15,7 +15,7 @@ func due(b:BuildingData,recipe:Dictionary,workers:Array,automated:bool,now:float
 	var slot:int=~b.id if secondary else b.id
 	var key:=[b.condition,automated,process_speed,recipe.duration,recipe.knowledge_domain]
 	for s:SettlerData in workers:
-		key.append([s.id,s.working_speed,Skills.level(s,recipe.knowledge_domain)])
+		key.append([s.id,s.working_speed,s.basic_tool,Skills.level(s,recipe.knowledge_domain)])
 	var run:Dictionary=_runs.get(slot,{})
 	if run.is_empty() or not is_same(run.recipe,recipe) or run.key!=key or run.next!=now or run.progress!=progress:
 		var rate:=1.0 if automated else Skills.crew_speed(workers,recipe.knowledge_domain)

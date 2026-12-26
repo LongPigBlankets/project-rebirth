@@ -107,6 +107,7 @@ func _run() -> void:
 			break
 	app.selected_kind = ""
 	app._show_overview()
+	app._show_settlers_panel()
 	app.build_toggle.pressed.emit()
 	check(app.build_panel.visible and not app.founders_panel.visible, "Build button opens horizontal menu and hides roster")
 	await process_frame

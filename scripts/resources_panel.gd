@@ -97,8 +97,8 @@ func refresh(report: Dictionary) -> void:
 				var grade_name: String="Standard" if grade=="1" else ""
 				for definition in Definitions.GOOD_GRADES:
 					if definition.good_id==good and str(definition.level)==grade: grade_name=str(definition.name)
-				row.set_text(0,"G%s"%grade)
-				row.set_tooltip_text(0,"%s · G%s · %s"%[Definitions.GOODS[good].name,grade,grade_name])
+				row.set_text(0,preload("res://scripts/oxide.gd").roman(int(grade)))
+				row.set_tooltip_text(0,"%s · %s · %s"%[Definitions.GOODS[good].name,preload("res://scripts/oxide.gd").roman(int(grade)),grade_name])
 				row.set_custom_color(0,Color("b1c3af"))
 				grade_rows[good][grade]=row
 			_set_values(grade_rows[good][grade],data.grades[grade])

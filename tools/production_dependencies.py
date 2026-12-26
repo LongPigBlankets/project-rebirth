@@ -129,7 +129,7 @@ def main(data):
         for k in sorted(missing,key=lambda k:(kinds[k],label(k),k)):
             writer.writerow([kinds[k],label(k),'On a cycle' if k in loops else 'Downstream',causes(k),chain(loops.get(k,[])),k])
     doc=['# Production dependency review','',
-         'The audit starts with the camp supplies, gathering, potential seeded cache goods and the G1 construction kit. It then adds the contents of the valley and neighbourhood ruins, wrecks, the substation lorry and map caches. Recovery orders still require their host and inputs. Each pass checks construction grades, equipment loans, all mandatory line stages, recipe inputs, catalyst retention and one-time installations. Higher grades satisfy minimums within the specified grade range.','',
+         'The audit starts with the camp supplies, gathering, potential seeded cache goods and the G1 construction kit. It then adds the contents of the valley and neighbourhood ruins, wrecks, the substation lorry and map caches. Recovery orders still require their host and inputs. Each pass checks construction grades, equipment loans, all mandatory line stages, recipe inputs, catalyst retention and one-time installations. Higher grades satisfy minimums within the specified grade range. Goods of G2 and above can also use a building one grade lower, at half speed.','',
          'This is a best-case test of availability. It ignores quantities, walking access, ruin damage, power throughput and research timing. Each loop shows one possible route. Brackets show the accepted grades when the example uses one of several options. A good can have more than one blocked production path. The [full audit](production-dependencies.csv) lists the alternatives and all affected orders.','',
          'Build and recipe tooltips flag these paths. The warnings are static catalogue notes. They never disable an order or change its costs.','',
          '| Result | Affected entries |','|---|---|',
@@ -146,6 +146,7 @@ def main(data):
     unlocked=sorted(label(k) for k in after-before if kinds.get(k)=='Building')
     doc+=['','With those potential sources, the following buildings have a route to all their requirements.','']
     doc.extend('- '+name for name in unlocked)
+    hypothetical=len(doc)
     doc+=['','## Hypothetical salvage for review','',
           'Each row independently treats one more grade as available in sufficient quantity and repeats the same test. The totals overlap. No new salvage is placed in the game.','',
           '| Additional grade | More building types | More recipes | Example buildings |','|---|---:|---:|---|']
@@ -160,6 +161,8 @@ def main(data):
         scenarios.append((len(added),orders,label(seed),examples))
     for sites,orders,grade,examples in sorted(scenarios,reverse=True):
         doc.append(f'| {grade} | {sites} | {orders} | {examples} |')
+    if not scenarios: del doc[hypothetical:]
+    loops_from=len(doc)
     doc+=['','## Construction loops after salvage','','Each row follows an unmet requirement back to the same building. No salvage, grade or host edits are applied by this audit.','',
           '| Building | Example path |','|---|---|']
     for k in sorted(loops,key=label):
@@ -167,6 +170,8 @@ def main(data):
     doc+=['','## Other blocked buildings','','| Building | Still needs |','|---|---|']
     for k in sorted(missing-loops.keys(),key=label):
         if kinds[k]=='Building': doc.append(f'| {label(k)} | {causes(k)} |')
+    if not missing:
+        doc[loops_from:]=['','## Blocked routes','','Nothing in the catalogue is blocked once map salvage is included.']
     (DOC/'production-dependencies.md').write_text('\n'.join(doc)+'\n')
     print(counts(missing), 'blocked, including',counts(loops),'on circular paths')
 

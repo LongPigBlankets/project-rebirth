@@ -1,5 +1,7 @@
 # Octagonal Heat Source
 
+**Replaced on 24 December 2026 by the [brick fire tunnel](heat-source-asset.md).** The model is still in the project, unused.
+
 Implemented 12 September 2026 as the default Heat Source visual. This is an art-only replacement: recipes, costs, workers, ports, simulation and saves are unchanged.
 
 Follow-up: the top is now completely coated in matte neutral-black soot at every LOD, with no exposed brick pattern. It reuses the existing charcoal material, so triangles, textures and surface counts are unchanged. Wall caps and coping are recessed slightly below the coating to prevent coplanar flicker. `tests/soot_roof_test.gd` checks coverage, neutral-dark linear reflectance, roughness and the unchanged five-surface budget. Final roof previews are in `/Users/crisu/Documents/ChatGPT/Project Rebirth/octagonal-heat-source/sooted-roof-previews/`.
@@ -22,7 +24,7 @@ Existing inlet anchors are unchanged. Ray tests check the full rectangular chamb
 
 Rebuild with Blender in background mode using the script and arguments after `--`: `--kind heat_source --output /private/tmp/rebirth-octagonal-heat --project <repo>`. The script reuses the existing pilot/shared baking helpers, not the legacy box geometry. Copy the exported GLB into the runtime location and the Blender source/metrics into the authoring directory.
 
-The original GLB and previous pilot remain intact. Launch Godot with user argument `--heat-source-legacy` (after `--`) to restore the original model for that session. `--heat-source-pilot` still selects the earlier pilot and takes precedence if both flags are supplied.
+The game no longer offers this older model: since 25 December 2026 each module has one model (`MODELS` in `scripts/steel_factory.gd`).
 
 ## Rendering budget
 

@@ -44,8 +44,33 @@ static func belt_end(world,site,port:String) -> Vector2i:
 		port="out"+inlet.trim_prefix("in")
 	return world.Industry.outlet(site,port)
 
+## Where a belt that leaves this outlet brings the goods: {"line"} if it runs into a store or a module that takes
+## them, {"cell"} if it ends in the open, {"blocked"} if it can do neither, {} without a belt.
+static func along(world,core,port:String,goods:Array) -> Dictionary:
+	var network=world.industry; var Lines=world.Industry.Lines; var first=null
+	var tile:Vector2i=world.Industry.outlet(core,port)
+	for b in world.buildings:
+		if Lines.belt(b.kind) and not b.under_construction and Rect2i(b.tile,b.footprint()).has_point(tile): first=b
+	if first==null: return {}
+	if not world.usable_building(first): return {"blocked":ROUTES[port]}
+	for line in network.goods.lines:
+		if line.from==core.id and line.out==port and Lines.works(world,line) and goods.all(func(good): return Lines.accepts(world.get_building(line.to),good,line["in"])): return {"line":line}
+	var end:=belt_end(world,core,port)
+	if end!=Vector2i.MAX and end!=tile and world.walkable(end): return {"cell":end}
+	# Round corners and past merges: the first end in the open.
+	var run:=[first.id]
+	for id in run:
+		var b=world.get_building(id); var meets:Array=network.goods.pieces[id].meets; var ways:Array=Lines.Channel.openings(b)
+		for i in meets.size():
+			if meets[i]>=0 and meets[i] not in run: run.append(meets[i])
+			elif meets[i]==Lines.OPEN:
+				for from in Lines._edge(b,ways[i]):
+					if world.walkable(from+ways[i]): return {"cell":from+ways[i]}
+	return {"blocked":ROUTES[port]}
+static func _made(b) -> Array: return Definitions.RECIPES.get(b.current_recipe,{}).get("produces",[]).map(func(e): return e.good)
+
 # Empty result keeps stock delivery. A chosen route must stay clear before inputs are spent.
-static func target(world,b,core) -> Dictionary:
+static func target(world,b,core,goods:Array=[]) -> Dictionary:
 	var route:String=b.stats.get("dispatch","auto")
 	if b.kind in CAST_DOCKS:
 		var column:int=CAST_DOCKS[b.kind].get(route,-1)
@@ -59,23 +84,27 @@ static func target(world,b,core) -> Dictionary:
 		return {"cell":bay} if world.walkable(bay) else {"blocked":ROUTES[route]}
 	if world.industry.dirty: world.industry.rebuild(world)
 	if route in BELTS:
-		var end:=belt_end(world,core,route)
+		var way:=along(world,core,route,_made(b) if goods.is_empty() else goods)
+		if not way.is_empty(): return way
+		var end:Vector2i=world.Industry.outlet(core,route) # No belt yet: set down at the outlet.
 		return {"cell":end} if world.walkable(end) else {"blocked":ROUTES[route]}
-	var connected:Dictionary=world.industry.links.get(core.id,{})
 	var blocked:=false
 	for i in BELTS.size():
 		var lane:=(int(core.stats.get("next_belt",0))+i)%BELTS.size()
-		if not connected.has(BELTS[lane]): continue
-		var end:=belt_end(world,core,BELTS[lane])
-		if world.walkable(end): return {"cell":end,"next":(lane+1)%BELTS.size()}
-		blocked=true
+		var way:=along(world,core,BELTS[lane],_made(b) if goods.is_empty() else goods)
+		if way.has("blocked"): blocked=true
+		elif not way.is_empty(): return way.merged({"next":(lane+1)%BELTS.size()})
 	return {"blocked":"All connected conveyors"} if blocked else {}
 
 static func deliver(world,b,entry:Dictionary,amount:float) -> bool:
 	if Definitions.GOODS[entry.good].transport_class in ["liquid","gas"] or amount!=roundf(amount): return false
 	var core=owner(world,b)
 	if core==null: return false
-	var destination:=target(world,b,core)
+	var destination:=target(world,b,core,[entry.good])
+	if destination.has("line"): # It reaches the settlement's stock by belt.
+		world.Industry.Lines._show(world,world.industry,destination.line,entry.good)
+		if destination.has("next"): core.stats.next_belt=destination.next
+		return false
 	if not destination.has("cell"): return false
 	if not world.drop_goods(entry.good,roundi(amount),destination.cell,false,entry.grade): return false
 	if destination.has("next"): core.stats.next_belt=destination.next

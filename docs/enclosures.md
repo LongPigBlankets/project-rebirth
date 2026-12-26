@@ -49,8 +49,7 @@ passes through. Settlers cross the walls only at doors; a diagonal step past a
 wall's end is refused too, so nobody squeezes through a corner.
 
 A building's work stands on the far side of a wall from it are not its own: an
-operator outside cannot work a machine inside (the hand-cranked ventilation
-outside the steel mill keeps its crank operators outside).
+operator outside cannot work a machine inside, nor the other way round.
 
 Where a building's port meets a wall, the wall opens for the duct, pipe, chute
 or conveyor, at the port's height, framed in the port class's colour (the style
@@ -127,13 +126,12 @@ poster**.
 ## The steel mill
 
 The terminal cheat `steel mill` (F12) builds the documented steelworks
-(`graded-tools-and-steelworks.md`: heat source, process chamber, carbon feeder,
-casting mould and cooling) inside a 9 × 15 steel hall, with the ventilation and
-the exhaust chimneys outside its east wall: the air duct enters through the
-east wall at 1.05 m and the cooled steel leaves through the south wall at 0.8 m.
+(`graded-tools-and-steelworks.md`). Since 25 December 2026 it raises no hall:
+every grade 1 module but the Coolant Tank is now too tall for one.
+It needs about 60 × 44 tiles of clear ground.
 It needs Steelmaking (`unlock all` grants it), is free, and builds at the
 documented site (chamber at tile 40, 30) when that is clear, otherwise on the
-nearest clear, dry, level ground within 40 tiles. The mill still needs workers.
+nearest clear, dry, level ground within 100 tiles. The mill still needs workers.
 
 ## Data and code
 

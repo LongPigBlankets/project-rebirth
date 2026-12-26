@@ -198,10 +198,10 @@ static func error(world, kind: String, r: Rect2i, ignore_id: int=-1, scenario: b
 		var inside:=r.encloses(footprint)
 		if footprint.intersects(r) and not inside: return "%s would stand across the wall."%b.display_name
 		if inside and b.kind in ["bridge","bridge_g2","bridge_g3","bridge_g4","water_wheel"]: return "%s cannot be roofed over."%b.display_name
-		if inside and BuildingHeight.of(b.kind,b.furnace_layout)>eave-0.4: return "%s is too tall for the roof; leave it outside."%b.display_name
+		if inside and BuildingHeight.of(b.kind)>eave-0.4: return "%s is too tall for the roof; leave it outside."%b.display_name
 		if not footprint.grow(1).intersects(r): continue
 		# Staff keep stands on their own side of the wall, and doors stay on it.
-		if b.worker_capacity()>0 and not Definitions.is_field_defence(b.kind):
+		if b.worker_capacity()>0 and Definitions.keeper_slots(b.kind)==0 and not Definitions.is_field_defence(b.kind):
 			var open:=0
 			for t in b.stands():
 				if r.has_point(t)==inside and world.walkable(t): open+=1
@@ -225,11 +225,11 @@ static func building_error(world, kind: String, footprint: Rect2i, b=null) -> St
 			if footprint.has_point(d[0]) or footprint.has_point(d[0]+d[1]): return "Keep the hall's doorways clear."
 		if not footprint.intersects(r): continue
 		if not r.encloses(footprint): return "It would stand across a hall's wall."
-		if kind in ["bridge","bridge_g2","bridge_g3","bridge_g4","water_wheel"] or BuildingHeight.of(kind,b.furnace_layout if b!=null else 2)>float(kit(e.kind).get("eave_height",5.6))-0.4: return "Too tall for the hall's roof."
+		if kind in ["bridge","bridge_g2","bridge_g3","bridge_g4","water_wheel"] or BuildingHeight.of(kind)>float(kit(e.kind).get("eave_height",5.6))-0.4: return "Too tall for the hall's roof."
 		home=int(e.id)
 	if b==null or world.enclosures.is_empty() or Definitions.is_field_defence(kind): return ""
 	if not Definitions.BUILDING_TYPES[kind].get("module",false) and not b.entry_tiles().is_empty() and hall_at(world,b.entrance_tile())!=home: return "Its entrance would face a hall's wall."
-	if b.worker_capacity()>0:
+	if b.worker_capacity()>0 and Definitions.keeper_slots(b.kind)==0:
 		var near:=0
 		for t in b.stands():
 			if hall_at(world,t)==home: near+=1
@@ -259,7 +259,7 @@ static func products(world, hall: Dictionary) -> Array[String]:
 		if holder(world,b)!=int(hall.id): continue
 		var recipe:=Definitions.recipe_for(b.kind,b.current_recipe)
 		for need in recipe.consumes: used[str(need.good)]=true
-		if not recipe.produces.is_empty() and not str(recipe.produces[0].good) in made: made.append(str(recipe.produces[0].good))
+		if not recipe.produces.is_empty() and not Definitions.building_only(str(recipe.produces[0].good)) and not str(recipe.produces[0].good) in made: made.append(str(recipe.produces[0].good))
 	var result: Array[String]=[]
 	for good in made:
 		if not used.has(good): result.append(good)

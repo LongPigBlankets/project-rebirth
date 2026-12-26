@@ -508,6 +508,7 @@ func _vehicle(wreck:Node3D,kind:String,angle:float) -> void:
 	else:
 		var scene:=preload("res://assets/vehicles/pickups/pickup_destroyed.glb") if kind=="pickup" else preload("res://assets/vehicles/trailer_trucks/flatbed_regular.glb")
 		var model:=scene.instantiate() as Node3D
+		preload("res://scripts/detail_levels.gd").join(model)
 		wreck.add_child(model)
 		model.rotation=Vector3(.012,angle,-.108)
 		model.position=origin+Vector3.DOWN*.108

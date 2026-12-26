@@ -15,6 +15,7 @@ class Reservations:
 	var _kitchens:Array[BuildingData]=[]
 	var _rests:Dictionary={}
 	var _open:Dictionary={}
+	var _ranks:Variant=null
 
 	# Include indoor settlers and count duplicate claims separately. Only
 	# active fields count here, as in the original assignment scans.
@@ -55,6 +56,11 @@ class Reservations:
 				sites.append({"anchor":anchor,"entries":b.entry_tiles()})
 			_rests[kind]=sites
 		return _rests[kind]
+
+	# The piles a building sets down are as urgent as the building.
+	func rank(world,pile:Dictionary) -> int:
+		if _ranks==null: _ranks=world.Priorities.urgent(world)
+		return world.Priorities.pile_rank(_ranks,pile)
 
 	func open_tile(world,tile:Vector2i) -> bool:
 		if not _open.has(tile): _open[tile]=world.walkable(tile)
@@ -185,11 +191,22 @@ static func rest(world,s:SettlerData,reservations:Reservations,desired:String,pr
 static func try_pickup(world,s:SettlerData,reservations:Reservations) -> bool:
 	reservations.prepare_jobs(world,s)
 	var piles:Array=world.ground_goods.duplicate()
-	piles.sort_custom(func(a,b): return s.position.distance_squared_to(Definitions.tile_center(a.cell))<s.position.distance_squared_to(Definitions.tile_center(b.cell)))
+	piles.sort_custom(func(a,b):
+		var one:=reservations.rank(world,a); var two:=reservations.rank(world,b)
+		return one<two if one!=two else s.position.distance_squared_to(Definitions.tile_center(a.cell))<s.position.distance_squared_to(Definitions.tile_center(b.cell)))
 	for pile in piles:
 		if pile.quantity<1 or int(pile.quantity)<=reservations.claims.get(pile.id,0) or world.pickup_capacity(s,pile)<=0: continue
 		if world.assign_pickup(s,pile.id,false): return true
 	return false
+
+## Buildings with a priority of their own, and the ground around them where their goods lie.
+static func urgent(world) -> Array:
+	return world.buildings.filter(func(b): return b.priority!=BuildingData.NORMAL).map(func(b): return [Rect2i(b.tile,b.footprint()).grow(2),b.priority])
+static func pile_rank(ranks:Array,pile:Dictionary) -> int:
+	var best:=-1
+	for row in ranks:
+		if row[0].has_point(pile.cell): best=row[1] if best<0 else mini(best,row[1])
+	return BuildingData.NORMAL if best<0 else best
 
 static func can_cook(world,recipe: Dictionary) -> bool:
 	for input in recipe.consumes:

@@ -104,8 +104,13 @@ static func tick(world,network) -> void:
 			if b.kind in CONSUMERS:
 				var recipe:=Definitions.recipe_for(b.kind,b.current_recipe)
 				var conversion:float=recipe.produces[0].qty/recipe.consumes[0].qty
-				var supplied:float=world.Production.generate(world,b,kw*conversion)
-				b.status="Generating %.1f kW"%b.stats.electrical_kw+(" · production supply" if supplied>0 else " · no electrical consumers yet (not stored)")
+				b.stats.electrical_kw=kw*conversion
+				var generated:=energy*conversion
+				b.stats.generated_mwh=DataSchema.number(b.stats.get("generated_mwh"))+generated
+				var wired:float=network.Cables.feed(world,network,b,generated)
+				var supplied:float=wired+world.Production.supply_power(world,generated-wired)
+				world.GoodsAccounting.record(world,"electricity",generated,generated-supplied)
+				b.status="Generating %.1f kW"%b.stats.electrical_kw+(" · by cable" if wired>0 and is_equal_approx(wired,supplied) else " · production supply" if supplied>0 else " · no electrical consumers yet (not stored)")
 				if consumers>1: b.status+=" · sharing the shaft with %d other generator%s"%[consumers-1,"" if consumers==2 else "s"]
 			elif b.kind in SOURCES:
 				world.GoodsAccounting.record(world,"mechanical_power",energy,energy)

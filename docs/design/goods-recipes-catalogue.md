@@ -6,6 +6,12 @@ Consolidates everything defined so far. Grades run G1 upward; higher satisfies l
 
 ---
 
+## Working one building grade lower
+
+Goods of G2 and above can also be made in the building one grade below the listed one, in the same line of buildings. Each batch takes twice as long there and uses the same ingredients. For example, a G3 machine tool can make Tool G6, which the G4 machine tool itself needs. G1 goods, field work and maintenance cover keep their listed buildings. The recipe list marks these orders "half speed".
+
+---
+
 ## 1. Carbon & Fuel
 
 See [Mining, recovery and metal states](mining-and-metal-states.md) for the proposed feed controls. Recipes set minimum grades and players select eligible stock. Ore is ungraded.
@@ -199,19 +205,19 @@ Eighteen graded goods replacing the earlier flat recipe list. Named compounds (n
 ### Ore recovery and catalysts
 
 - Separate Magnesium Ore from compatible Mixed Ore. The refinery takes the concentrate, metallurgical silicon, medium heat and power to yield magnesium, slag and carbon dioxide. [USGS magnesium production](https://pubs.usgs.gov/of/2001/of01-341/of01-341.pdf#page=24)
-- Separate Vanadium Ore from a qualifying parcel and refine solid Vanadium. Alternatively, each 10 kg Metal Scrap batch gives 10 kg Waste Metal, with a provisional 5% chance of replacing 1 kg with Vanadium. Use Vanadium, oxygen and low heat for Vanadium Catalyst. The oxide is internal to the workshop. The catalyst remains installed on the Acid G2 (Sulfuric) line. [Royal Society of Chemistry](https://periodic-table.rsc.org/element/23/vanadium)
+- Separate Vanadium Ore from a qualifying parcel and refine solid Vanadium. Alternatively, each 10 kg Metal Scrap batch gives 10 kg Waste Metal, with a provisional 5% chance of replacing 1 kg with Vanadium. Use Vanadium, oxygen and low heat for Vanadium Catalyst. The oxide is internal to the workshop. The catalyst remains installed on the Acid G1 (Sulfuric) line. [Royal Society of Chemistry](https://periodic-table.rsc.org/element/23/vanadium)
 - Refine 4 Bauxite with 2 Alkali G3 (Caustic soda), 2 Water and medium heat for 2 Alumina and 4 Red Mud. Activate Alumina in the catalyst workshop or supply the primary aluminium cell. That cell uses 2 Alumina, 0.1 Flux G3 (Synthetic cryolite), 0.4 Petroleum Coke G2 (Calcined petroleum coke), 0.1 Tar G3 (Pitch), nitrogen and electricity per aluminium unit. Red Mud is charged only at refining. [Alumina refining](https://aluminium.org.au/about-aluminium/how-aluminium-is-made/alumina-refining/)
 
 ### Acid
-Use exact grades for industrial acid inputs. G1 is vinegar-derived acetic acid, G2 is sulfuric acid including dilute electrolyte, G3 represents strong mineral acid (hydrochloric in the current draft) and G4 is hydrofluoric acid.
+Use exact grades for industrial acid inputs. G1 is sulfuric acid including dilute electrolyte, G2 is hydrochloric acid and G3 is hydrofluoric acid. Vinegar is its own good and no grade of acid (owner, 26 December 2026).
 
-G1 cleans oxidised copper contacts before remelting and supplies descaling cleaner. Copper electrorefining takes G2. Each industrial acid-consuming run produces one Toxic Sludge stream. Wet gold concentration and refining each have one such stream. Finished jewellery and culinary vinegar do not incur that cost. [Copper cleaning](https://www.exploratorium.edu/explore/science/activity/copper-caper) and [electrorefining](https://web.mit.edu/2.813/www/Class%20Slides%202012/Materials%20Production%202012.pdf#page=41)
+Vinegar cleans oxidised copper contacts before remelting and supplies descaling cleaner. Copper electrolysis and electrorefining take G1. Each industrial acid-consuming run produces one Toxic Sludge stream. Wet gold concentration and refining each have one such stream. Finished jewellery and culinary vinegar do not incur that cost. [Copper cleaning](https://www.exploratorium.edu/explore/science/activity/copper-caper) and [electrorefining](https://web.mit.edu/2.813/www/Class%20Slides%202012/Materials%20Production%202012.pdf#page=41)
 
 **Recipes**: lead chamber (roast pyrite/bog iron → SO2 + air + water + nitre; *Burner, Contactor, lead-lined chamber*) · contact process (vanadium catalyst; *Reactor, Compressor*) · salt + sulfuric → HCl · chlorine + hydrogen burned → clean HCl · ammonia + oxygen + platinum → nitric · fluorspar + sulfuric → HF (**requires Monel or nickel vessel**)
 
 **Consumed by**: copper electrorefining, batteries, phosphate fertiliser, wood hydrolysis, e-waste leaching, tanning, pickling, nitration, explosives, fluoropolymers.
 
-G4 gates fluorine chemistry and needs special vessels.
+G3 gates fluorine chemistry and needs special vessels.
 
 ### Alkali
 G1 Wood-ash lye and lime · G2 Soda ash · G3 Caustic soda (NaOH/KOH) · G4 Anhydrous / high purity
@@ -293,7 +299,7 @@ G3 Shampoo, toothpaste, deodorant — + synthetic surfactants, Pigment, fragranc
 G4 Cosmetics and personal care — + emulsifiers, preservatives, packaging
 
 ### Cleaning Products
-G1 Lye, sand scour, vinegar — Alkali G1, Acid G1
+G1 Lye, sand scour, vinegar — Alkali G1, Vinegar
 G2 Washing soda, bleach, scouring powder — Alkali G2, Chlorine
 G3 Synthetic detergent — surfactants from Olefins or Aromatics, builders, Mineral Salts
 G4 Enzymatic and specialised — biological detergent, degreasers, CIP chemicals for food and pharma plant
@@ -667,6 +673,25 @@ The proposed Lorry powertrain options can be built as ICE, hybrid, electric or h
 
 Install one set of the exact garden grade. G1 uses hand tools, G2 uses a cart and implements, G3 uses a tractor in the service yard and G4 fits precision implements to the gantry. G3 and G4 require Hydraulic Equipment G2 and G3 respectively in their recipes. Only Garden G4 requires an Agri-Forestry Robot. Water, glass, light and existing crop recipes still apply. The robot changes the quantity harvested while the crop stays G1.
 
+### Building a vehicle
+
+Every powered vehicle needs a Chassis and either Diesel G2 or electricity in its recipe. Motorised carts and ships use a Frame. Steam locomotives burn coal and balloons have no engine, so neither takes diesel.
+
+Motorised carts, wheelbarrows, pickups (G2), lorries and cars (G2–G4) leave the building as vehicles, parked on clear ground beside the entrance. Powered ones start with a full tank or battery. Salvaged G1 pickups and cars go to Storage until they are reconditioned. Locomotives, ships, aircraft and military vehicles also go to Storage, because nothing can drive them yet.
+
+| Vehicle | Full tank, Diesel G2 | One unit lasts | Full range |
+|---|---:|---:|---:|
+| Motorised cart | 5 | 1 km | 5 km |
+| Pickup | 30 | 3 km | 90 km |
+| Car | 20 | 4 km | 80 km |
+| Lorry | 70 | 2 km | 140 km |
+
+Load makes no difference. A vehicle with a driver fills up from stored Diesel G2 whenever it passes Storage or a Workshop. A settler can also carry fuel to it. Diesel it carries as cargo goes into the tank one unit at a time when it runs dry on the road. An electric car has the same 80 km range as other cars, and one Battery recharges it fully.
+
+An electric car charges from the settlement's electricity while it stands near Storage or a Workshop. If it runs flat elsewhere, a settler can bring it a Battery. Cars carry 20 weight units.
+
+Recipes that use up a finished pickup or car take one that is parked, empty and without a driver.
+
 ### Pickup Truck and Lorry
 
 Pickup Truck has G1 Salvaged pickup and G2 Reconditioned pickup. Lorry has one grade.
@@ -993,7 +1018,7 @@ Three goods, three recipe families. Each preserved good accepts any grade of its
 |---|---|---|---|
 | **Smoking** | Raw food + Solid Biofuel G2-3 | Retort G1 | Earliest. Meat and fish only. Adds flavour, partial preservation |
 | **Salting / curing** | Raw food + Industrial Salt | Process chamber | Meat and vegetables. Cheap, needs a salt source |
-| **Pickling** | Raw food + Vinegar or Acid G1 + Industrial Salt | Vessel G1, Process chamber | Vegetables and fruit. Uses the vinegar line |
+| **Pickling** | Raw food + Vinegar + Industrial Salt | Vessel G1, Process chamber | Vegetables and fruit. Uses the vinegar line |
 | **Drying** | Raw food + heat | Burner G1, Ventilation | All three. Lowest quality, lowest cost |
 | **Tinning / canning** | Raw food + Sheet G2 (tin-plated) or Bottle | Press, Burner G2 (retort sterilise), Joining | Best quality and shelf life. Needs the tinplate or glass chain |
 | **Sugaring** | Fruit + Sugar | Burner G1, Vessel G1 | Jam and preserves |
@@ -1003,7 +1028,7 @@ Three goods, three recipe families. Each preserved good accepts any grade of its
 ### Sugar
 G1 Raw sugar — Sugar Beets or Sugarcane + Limestone + CO2 (carbonatation) · *Crusher, Process chamber, Contactor*
 G2 Refined sugar — + Filter Media G2 (activated carbon decolourising)
-G3 Syrup and glucose — Grains or Starch Roots hydrolysed with Acid G2 or enzymes
+G3 Syrup and glucose — Grains or Starch Roots hydrolysed with Acid G1 or enzymes
 
 **Consumed by**: Cooked Food, Preserved Fruit (sugaring), Ethanol, carbonated beverages, Yeast culture, and as a settler morale good in its own right.
 
@@ -1014,7 +1039,7 @@ G3 Syrup and glucose — Grains or Starch Roots hydrolysed with Acid G2 or enzym
 | **Flour** | Grains milled | Crusher / millstone, water wheel or Motor |
 | **Bread** | 1 Flour + 1 Water → 1 Bread | Any kitchen |
 | **Cooked Rice** | 1 Rice → 1 Cooked Rice | Any kitchen |
-| **Vinegar** | Ethanol + air, acetic fermentation | Process chamber. *Also Acid G1 for industry* |
+| **Vinegar** | Ethanol + air, acetic fermentation | Process chamber. *Also cleans metal and limescale* |
 | **Vegetable Oil** | Oil Crops pressed, optionally solvent-extracted | Press G2, Separator, Liquid filter. *Solvent extraction at G3 raises yield but consumes Solvent G2* |
 
 ### Cooked Food
@@ -1067,7 +1092,7 @@ What everything becomes when decay finishes. Not a dead end — it is the input 
 | **Forestry Waste** | Bark, sawdust, prunings, offcuts | Solid Biofuel G2, particleboard, hydrolysis feed |
 | **Lignin** | Byproduct of pressing biomass, wood hydrolysis and pulping | **Solid Biofuel G4** (dense lignin matter), Pure Carbon G2 (hard carbon) feedstock, binder |
 
-*This is the loop that makes agriculture worth the investment beyond calories: waste streams feed fuel, carbon and chemistry. The wood ethanol route consumes Acid G2 and returns Lignin — so the food chain and the plastics chain share a plant.*
+*This is the loop that makes agriculture worth the investment beyond calories: waste streams feed fuel, carbon and chemistry. The wood ethanol route consumes Acid G1 and returns Lignin — so the food chain and the plastics chain share a plant.*
 
 ### Design notes
 - **Perishability** is a per-good decay rate, not a grade. Milk, Meat, Vegetables and Fruit spoil fast; Grains, Rice and Flour keep; Dairy, Beer and Wine improve or hold
@@ -1176,7 +1201,7 @@ G4 Modern analgesics
 
 ### Anaesthetics
 All three early routes come from chains already built.
-G1 Ether — Ethanol + Acid G2 · *Column, Condenser*
+G1 Ether — Ethanol + Acid G1 · *Column, Condenser*
 G2 Chloroform — Methane + Chlorine · *Reactor G2*. Nitrous oxide — ammonium nitrate heated · *Retort*
 G3 Modern inhaled and injectable — fluorinated agents, so gated on Fluorine
 G4 Precision anaesthesia with monitoring — needs Medical Equipment G3+
@@ -1207,6 +1232,18 @@ Each grade unlocks a local medical production order through matching research. P
 | G4 (mRNA and engineered) | 20 | None |
 
 Provisional salvage limit per surviving hospital cache is one or two sealed packs total across G1 and G2. A depleted cache or shelled foundation yields none.
+
+### Clinics and Medicine
+
+Clinics use up Medicine to treat injured settlers (owner, 22 December 2026). Each settler treated uses 1 Medicine, which lasts them until midnight.
+
+| Clinic | Settlers treated a day | Beds |
+|---|---:|---:|
+| Improvised Medical Station G1 | 5 | 1 |
+| Community Clinic G2 | 25 | 5 |
+| Medical Centre G3 | 150 | 30 |
+
+Without Medicine in Storage a clinic treats nobody. Clinics also make Medicine from Field Supplies. Antibiotics, Painkillers, IV Fluid and Vaccines have no effect on patients yet.
 
 ### Medical Equipment
 Masks to ventilators. Imaging split out below.
@@ -1281,6 +1318,8 @@ G4 Advanced modern rifles · *Steel G3, Tool G5, Moving Parts G3, Lightweight Al
 G5 Night-capable weapons — **requires Optics G3** · *+ Chips G2, Electrical Components G3, Lightweight Alloy G3*
 
 **Darkness rule.** G1–G4 take a **75 % damage malus when the target is in the dark**: after dusk and before dawn (19:00–05:00; the sun sets 18–19 and rises 05–06) with no lighting within 10 m of the target. **G5 takes no malus** and fights at full damage at night. Lighting near the target (a campfire, a lit kiln, furnace or kitchen, later the Lighting good) lifts the malus for everyone, so lighting the perimeter is the cheap answer and G5 the expensive one. Implemented in `scripts/combat_system.gd` from `data/catalog/combat.json` ("darkness").
+
+**Two ways to make G2 (owner, 22 December 2026).** The Armoury G2 makes it from Wood, Steel, Lead and Munitions G1, with no weapon to start from. It can also refit a Broken Ranged Weapon.
 
 **Broken Ranged Weapons** is a separate good: what ruins and defeated raiders yield. It is repaired into Ranged Weapons (Tool G2+, Moving Parts, Steel) rather than being a rung of the ladder.
 

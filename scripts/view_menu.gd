@@ -1,5 +1,5 @@
 extends PanelContainer
-## The view menu: an eye at the left end of the bottom bar that opens a column of
+## The view menu: an eye at the left end of the tool row that opens a column of
 ## tickboxes for what the world draws. Main decides what each one does (main.gd: roofs cut
 ## every hall away when unticked, as H does; trees hide every tree with its shade). This
 ## panel owns the eye's button and icon, its tickboxes, and when it is open: the eye
@@ -19,26 +19,20 @@ func populate(ui, bar: HBoxContainer) -> void:
 	button.icon=eye_icon()
 	button.toggle_mode=true
 	button.focus_mode=Control.FOCUS_NONE
-	button.custom_minimum_size=Vector2(42,34)
-	button.add_theme_constant_override("icon_max_width",22)
+	button.custom_minimum_size=Vector2(45,41)
+	button.add_theme_constant_override("icon_max_width",28)
+	preload("res://scripts/oxide.gd").dress(button,Vector2(5,4))
 	button.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	button.tooltip_text="View: what the world shows"
 	button.toggled.connect(set_open)
 	bar.add_child(button)
 	bar.move_child(button,0)
-	# A popup over whatever panel it overlaps: outlined, with a soft shadow.
-	var style: StyleBoxFlat=ui._style(Color("1c2b29"))
-	style.set_border_width_all(1)
-	style.border_color=Color("4f6a5f")
-	style.shadow_color=Color(0,0,0,0.4)
-	style.shadow_size=8
-	add_theme_stylebox_override("panel",style)
-	# Above the bottom bar's left end, growing upward as tickboxes are added.
+	add_theme_stylebox_override("panel",preload("res://scripts/oxide.gd").plate(2,12))
+	# Above the eye, growing upward as tickboxes are added.
 	anchor_top=1.0
 	anchor_bottom=1.0
-	offset_left=18
-	offset_top=-68
-	offset_bottom=-68
+	offset_top=-80
+	offset_bottom=-80
 	grow_vertical=Control.GROW_DIRECTION_BEGIN
 	mouse_filter=Control.MOUSE_FILTER_STOP
 	var column:=VBoxContainer.new()
@@ -66,7 +60,9 @@ func _tickbox(parent: Node, text: String, tip: String) -> CheckBox:
 func set_open(open: bool) -> void:
 	visible=open
 	button.set_pressed_no_signal(open)
-	if open: get_parent().move_child(self,-1)
+	if open:
+		offset_left=button.global_position.x-10; offset_right=offset_left
+		get_parent().move_child(self,-1)
 
 ## Closes the menu for a press anywhere but on it or its eye.
 func close_unless_on(point: Vector2) -> void:

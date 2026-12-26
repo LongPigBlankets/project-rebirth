@@ -46,10 +46,10 @@ func check_display_goods(model:Node3D,kind:String) -> void:
 
 func run() -> void:
 	var kinds:Array=Definitions.BUILDING_TYPES[Definitions.MACHINING].allowed_recipes
-	check(kinds.size()==142 and kinds.filter(func(id):return Bays.matches(Definitions.RECIPES[id],Definitions.MACHINING)).size()==45,"Recipe coverage")
+	check(kinds.size()==160 and kinds.filter(func(id):return Bays.matches(Definitions.RECIPES[id],Definitions.MACHINING)).size()==58,"Recipe coverage")
 	check(Definitions.BUILDING_TYPES[Definitions.MECHANICAL_ASSEMBLY].allowed_recipes==kinds,"Assembly catalogue")
 	check(Definitions.BUILDING_TYPES[Definitions.FORMING_DRAWING].allowed_recipes==kinds,"Forming catalogue")
-	check(kinds.filter(func(id):return Bays.matches(Definitions.RECIPES[id],Definitions.FORMING_DRAWING)).size()==27,"Drawing and press bonus")
+	check(kinds.filter(func(id):return Bays.matches(Definitions.RECIPES[id],Definitions.FORMING_DRAWING)).size()==32,"Drawing and press bonus")
 	check(kinds.filter(func(id):return Bays.matches(Definitions.RECIPES[id],Definitions.MECHANICAL_ASSEMBLY)).size()==31,"Assembly bonus")
 	check(Definitions.BUILDING_TYPES[Definitions.POWER_ELECTRICS].allowed_recipes==kinds,"Power Electrics catalogue")
 	check(kinds.filter(func(id):return Bays.matches(Definitions.RECIPES[id],Definitions.POWER_ELECTRICS)).size()==20,"Power Electrics bonus")
@@ -237,7 +237,7 @@ func production(grade:int) -> void:
 			check(w.assign(s,"Work",b.id),"Assign operator")
 			s.path.clear()
 			s.position=Definitions.tile_center(s.work_tile)
-		w.stock={"wood":1.,"ceramics":1.}
+		w.stock={"wood":4.,"leather":4.,"ceramics":4.}
 		w._production_tick(b)
 		var expected:float=Definitions.TICK*grade*(1.5 if b==block else 1.)
 		check(is_equal_approx(b.progress,expected) and is_equal_approx(b.stats.get("second_progress",0.),expected),"Independent speed "+str(b.progress)+" expected "+str(expected))
@@ -248,16 +248,16 @@ func production(grade:int) -> void:
 		w._production_tick(b)
 		check(b.batches==2 and w.stock.get("moving_parts",0)>=2,"Both jobs complete")
 		check(Bays.select_second(w,b,JOB),"Duplicate selection")
-		w.stock={"wood":1.}
+		w.stock={"wood":4.,"leather":4.}
 		b.progress=Definitions.RECIPES[JOB].duration-1.
 		b.stats.second_progress=b.progress
 		w._production_tick(b)
 		check(b.batches==3 and w.stock.get("wood",0)==0,"One input can fund only one completed batch")
-	var wire:="order_wire_1_5c362ec9329f"
+	var wire:="order_wire_2_e47445a95529"
 	var fastener:="order_fastener_1_7e748f6760d6"
 	check(w.set_recipe(forming,wire) and Bays.select_second(w,forming,fastener),"Forming and drawing in parallel")
-	w.stock={"conductive_alloy":1.}
-	w.Inventory.add(w.stock,"iron",1,2)
+	w.stock={"copper@3":2.}
+	w.Inventory.add(w.stock,"iron",2,2) # One batch of Fasteners takes two.
 	for i in 2:
 		var worker:=SettlerData.new()
 		worker.id=w.next_id
@@ -273,7 +273,7 @@ func production(grade:int) -> void:
 	forming.progress=Definitions.RECIPES[wire].duration-1.
 	forming.stats.second_progress=Definitions.RECIPES[fastener].duration-1.
 	w._production_tick(forming)
-	check(forming.batches==2 and w.stock.get("wire",0)>=1 and w.stock.get("fastener",0)>=1,"Complete a wire and a fastener order")
+	check(forming.batches==2 and w.stock.get("wire@2",0)>=24 and w.stock.get("fastener",0)>=1,"Complete a wire and a fastener order")
 	var host:=Node3D.new()
 	View.build(host,core,w)
 	check(host.find_child("PanelWideWS",true,false)!=null and host.find_child("Regularwestsouth",true,false)==null,"Widen only fitted receiver")
@@ -316,11 +316,11 @@ func production(grade:int) -> void:
 	w._production_tick(assembly)
 	check(is_equal_approx(assembly.progress,Definitions.TICK*grade*1.5),"Assembly bonus "+assembly.status)
 	check(w.set_recipe(assembly,JOB),"Switch to non-specialist order")
-	w.stock={"wood":2.}
+	w.stock={"wood":8.,"leather":8.}
 	w._production_tick(assembly)
 	check(is_equal_approx(assembly.progress,Definitions.TICK*grade),"No machining bonus on assembly stand")
 	core.enabled=false
-	w.stock={"wood":10.}
+	w.stock={"wood":40.,"leather":40.}
 	w._production_tick(block)
 	check(not block.operation_working,"Offline host")
 	var app:=preload("res://scripts/main.gd").new()
@@ -329,7 +329,7 @@ func production(grade:int) -> void:
 	app.inspector=VBoxContainer.new()
 	root.add_child(app.inspector)
 	Bays.panel(app,app.state.get_building(block.id))
-	check(app.inspector.get_node("SecondRecipePicker").item_count==142,"Second picker")
+	check(app.inspector.get_node("SecondRecipePicker").item_count==160,"Second picker")
 	var dispatch:=app.inspector.get_node_or_null("ManufacturingDispatch") as OptionButton
 	check((dispatch!=null)==(grade==2),"Dispatch only on G2")
 	if grade==2:

@@ -316,8 +316,8 @@ func run():
 	w.needs_enabled=false
 	var session:=SimulationSession.new(w)
 	var camp:=Definitions.tile_center(w.depot)
-	var range:={"mine":Vector2(1000,1500),"works":Vector2(2000,3000),"apartments":Vector2(1000,1500),"valley_power":Vector2(7000,7600)}
-	var count:={"mine":4,"works":7,"apartments":1,"valley_power":2}
+	var range:={"mine":Vector2(1000,1500),"works":Vector2(2000,3000),"apartments":Vector2(1000,1500),"valley_power":Vector2(7000,7600),"steelworks":Vector2(100,250)}
+	var count:={"mine":4,"works":7,"apartments":1,"valley_power":2,"steelworks":1}
 	for key in Restoration.SITES:
 		var site:Dictionary=Restoration.SITES[key]
 		var away:=camp.distance_to(Restoration.centre(key))

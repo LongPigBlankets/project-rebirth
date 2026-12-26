@@ -8,7 +8,10 @@ const Fields=preload("res://scripts/underground_fields.gd")
 const Ore=preload("res://scripts/ore_parcels.gd")
 const Thermal=preload("res://scripts/thermal_pipes.gd")
 const Inventory = preload("res://scripts/graded_inventory.gd")
+const Carts = preload("res://scripts/cart_logistics.gd")
 const Skills = preload("res://scripts/skill_progression.gd")
+const Heat = preload("res://scripts/furnace_heat.gd")
+const Coolant = preload("res://scripts/coolant.gd")
 const Rest = preload("res://scripts/accommodation.gd")
 const Catalog = preload("res://scripts/data/catalog.gd")
 static var FLOWS: Array = ["electricity","mechanical_power","steam","hot_water","heat","compute",
@@ -34,6 +37,7 @@ static func supply_power(world, amount:float) -> float:
 	# Never turn unused generator output into a haulable item. Supply only
 	# outstanding cycle demand, including simultaneous consumers.
 	var demand:=0.0
+	for cart in world.frontier.carts: demand+=Carts.charge_demand(world,cart)
 	for building in world.buildings:
 		demand+=Rest.power_demand(building)
 		if building.kind==Definitions.SCRUBBER and Bays.Byproducts.request_power(world,building):
@@ -70,13 +74,14 @@ static func pool_for(world,b,recipe:Dictionary={}) -> Dictionary:
 		for token in pool.keys():
 			if token.begins_with("molten_"): pool.erase(token)
 	for token in world.production_state:
-		if Inventory.good(token) in FLOWS:
+		if Inventory.good(token) in FLOWS and Inventory.good(token)!="heat":
 			if token=="compute" and world.elapsed>=world.production_state.get("compute_expires",INF): continue
 			pool[token]=world.production_state[token]
 	if core!=null:
 		for token in core.inventory_buffers:
 			if token.begins_with("molten_"):
 				pool[token]=pool.get(token,0.)+core.inventory_buffers[token]
+	if recipe.get("consumes",[]).any(func(t): return t.good=="heat"): pool.merge(Heat.pool(world,b),true)
 	if recipe.get("consumes",[]).any(func(t): return t.good=="steam"):
 		for token in pool.keys():
 			if Inventory.good(token)=="steam": pool.erase(token)
@@ -87,9 +92,20 @@ static func pool_for(world,b,recipe:Dictionary={}) -> Dictionary:
 		pool.retort_gas=RetortGas.amount(RetortGas.source(world,b))
 	if b.kind in Definitions.IRRIGATED_SITES:
 		Inventory.add(pool,"water",b.inventory_buffers.get("water",0.0))
+	# Built vehicles are never in Storage. Refits take one parked empty.
+	if Definitions.RECIPES.get(b.current_recipe,{}).get("consumes",[]).any(func(t): return t.good in Carts.FLEET):
+		for cart in world.frontier.carts:
+			if Carts.spare(world,cart): Inventory.add(pool,Carts.fleet_good(cart),1,maxi(1,int(cart.get("grade",1))))
 	return pool
 
 const REPAIR_SITES := ["workshop","advanced_workshop","modern_workshop","advanced_workshop_g4","maintenance_g2","maintenance_g3"]
+
+static func _take_vehicles(world,token:String,amount:int) -> void:
+	for cart in world.frontier.carts.duplicate():
+		if amount<=0: return
+		if Carts.fleet_token(cart)!=token or not Carts.spare(world,cart): continue
+		world.frontier.carts.erase(cart)
+		amount-=1
 
 static func fit_attachment(world,b) -> bool:
 	if b==null or b.kind not in REPAIR_SITES or not world.usable_building(b): return false
@@ -112,6 +128,7 @@ static func qualification(world,b,recipe:Dictionary,workers:Array) -> String:
 	if spec.get("action")=="discharge" and outfall(world,b)==Vector2i(-9999,-9999):
 		return "Requires a water-facing outlet"
 	var issue:=Fields.site_issue(world,b,spec)
+	if issue.is_empty() and b.kind in Coolant.STATIONS: issue=Coolant.issue(world,b)
 	if not issue.is_empty(): return issue
 	if spec.get("finite",false) and world.production_state.get(spec.reserve,0)>=spec.get("limit",1):
 		return "Depleted · "+str(spec.source)
@@ -157,6 +174,8 @@ static func plan(world,b,recipe:Dictionary) -> Dictionary:
 	if b.kind in Thermal.BOILERS and recipe.product_family in ["steam","hot_water"]:
 		if Inventory.quantity(b.inventory_buffers,recipe.product_family)+recipe.produces[0].qty>8.:
 			return {"ok":false,"items":{},"missing":"output space","site_issue":"Output full · check the pipe"}
+	if recipe.product_family=="heat" and Inventory.quantity(b.inventory_buffers,"heat")>=Heat.FULL*recipe.produces[0].qty:
+		return {"ok":false,"items":{},"missing":"output space","site_issue":"Hot enough · waiting for a module against it to take the heat"}
 	if recipe.product_family=="steam" or inputs.any(func(t): return t.good=="steam"):
 		inputs=Thermal.adjust_inputs(b,inputs)
 	var cut:Dictionary={}
@@ -217,6 +236,9 @@ static func spend(world,b,items:Dictionary) -> void:
 		elif good=="steam":
 			Thermal.take(b,token,amount)
 			world.GoodsAccounting.record(world,good,0,amount,grade)
+		elif good=="heat":
+			Heat.draw(world,b,token,amount)
+			world.GoodsAccounting.record(world,good,0,amount,grade)
 		elif good=="retort_gas":
 			var source=RetortGas.source(world,b)
 			Inventory.take(source.inventory_buffers,{token:amount})
@@ -229,6 +251,8 @@ static func spend(world,b,items:Dictionary) -> void:
 			if amount>piped: world.Water.consume_stock(world,amount-piped)
 		else:
 			var flow:bool=good in FLOWS and world.production_state.has(token)
+			if good in Carts.FLEET:
+				_take_vehicles(world,token,ceili(amount-DataSchema.number(world.stock.get(token))))
 			Inventory.take(world.production_state if flow else world.stock,{token:amount})
 			world.GoodsAccounting.record(world,good,0,amount,grade)
 
@@ -239,6 +263,12 @@ static func yield_factor(b,recipe:Dictionary) -> float:
 	if b.kind in Definitions.GARDENS and recipe.production.get("label","") in ["Base harvest","Organic dressing","Chemical dressing","Advanced dressing"]:
 		factor=[0.25,1.0,4.0,25.0][Definitions.GARDENS.find(b.kind)]
 	return factor*(1.0+0.25*(int(b.stats.get("robot_grade",1))-1))
+
+## A building one grade below the recipe's own works at half speed. A batch
+## takes twice as long, so ingredients per item stay the same.
+const LOWER_GRADE_PACE:=0.5
+static func pace(kind:String,recipe_id:String) -> float:
+	return LOWER_GRADE_PACE if recipe_id in Definitions.BUILDING_TYPES[kind].half_speed else 1.0
 
 static func generate(world,b,kw:float) -> float:
 	var energy:float=kw*Definitions.TICK/3600000.0
@@ -285,12 +315,21 @@ static func run_order(world,b,recipe:Dictionary,workers:Array,speed:float=-1.,se
 		return
 	var chosen:=plan(world,b,recipe)
 	if not chosen.ok: b.status=chosen.get("site_issue","Needs "+chosen.missing); return
+	var flow:=Coolant.draw(world,b) if b.kind in Coolant.STATIONS else 1.
+	if flow<=0.: b.status="Its Coolant Tank already gives all it can"; return
 	for s in workers: world._work_recipe(s,b,recipe)
 	b.note_recipe_work()
 	Casting.note_work(b,recipe,secondary)
 	if speed<0.: speed=Lines.rate(world,b,recipe.production)
+	speed*=flow
+	# An order takes its carbon from Storage, so a chamber's worker shovels it in.
+	if b.kind.begins_with("process_chamber"): speed=minf(speed,world.Industry.feed_limit(recipe,"hand")/maxf(.01,Skills.crew_speed(workers,recipe.knowledge_domain)))
 	b.status="Producing · "+recipe.name
-	if not world._schedule.due(b,recipe,workers,automated,world.elapsed,speed,secondary): return
+	speed*=pace(b.kind,recipe.id)
+	# Batches an hour, as gas is measured by the hour.
+	var share:=Lines.gas_share(world,b,recipe,speed*b.condition*(1. if automated else Skills.crew_speed(workers,recipe.knowledge_domain))*3600./recipe.duration)
+	if share<.999: b.status+=" · Gas Pipe full, %.0f%% speed"%(share*100.)
+	if not world._schedule.due(b,recipe,workers,automated,world.elapsed,speed*share,secondary): return
 	if secondary: b.stats.second_progress-=recipe.duration
 	else: b.progress-=recipe.duration
 	var spec:Dictionary=recipe.production
@@ -324,8 +363,8 @@ static func run_order(world,b,recipe:Dictionary,workers:Array,speed:float=-1.,se
 			var heat:=Thermal.heat_used(chosen.items) if product.good=="steam" else 0
 			Thermal.add(b,Inventory.key(product.good,product.grade),product.qty,heat*Thermal.STEP)
 			world.record_product(product.good,product.qty,product.grade)
-		elif product.good=="retort_gas":
-			Inventory.add(b.inventory_buffers,product.good,product.qty)
+		elif product.good in ["retort_gas","heat"]:
+			Inventory.add(b.inventory_buffers,product.good,product.qty,product.grade)
 			world.record_product(product.good,product.qty,product.grade)
 		elif product.good in FLOWS:
 			if product.good=="compute":

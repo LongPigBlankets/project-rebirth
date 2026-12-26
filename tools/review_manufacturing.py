@@ -125,7 +125,7 @@ def generate(log):
 <div>Other hosts</div><div>{escape(hosts)}</div>
 <div>Order ID</div><code>{escape(key)}</code></div></details>''')
     html.append(FOOTER)
-    (OUT/'recipe-bonuses.html').write_text('\n'.join(html))
+    (OUT/'recipe-bonuses.html').write_text('\n'.join(html)+'\n')
     print(tally, counts)
 
 

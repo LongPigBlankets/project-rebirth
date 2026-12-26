@@ -21,18 +21,23 @@ An unrotated example, using the Process Chamber's northwest tile as `(0,0)`:
 
 | Module | Tile offset | Footprint |
 |---|---|---|
-| Process Chamber | 0, 0 | 5 × 5 |
-| Heat Source | -3, 1 | 3 × 3 |
-| Carbon Source | 1, -3 | 3 × 3 |
-| Rudimentary Ventilation | 5, 1 | 3 × 3 |
-| Casting Mould | 1, 5 | 3 × 3 |
-| Cooling | 1, 8 | 3 × 3 |
+| Process Chamber | 0, 0 | 20 × 20 |
+| Heat Source, turned three quarters | 3, -10 | 7 × 10 |
+| Carbon Source, turned three quarters | 10, -6 | 10 × 6 |
+| Rudimentary Ventilation, turned half round | 20, 0 | 10 × 10 |
+| Large Exhaust Chimney, turned half round | 20, 10 | 10 × 10 |
+| Casting Mould, turned a quarter | -10, 20 | 18 × 10 |
+| Cooling, turned a quarter | -21, 20 | 7 × 11 |
+| Coolant Tank G1, touching Cooling | -16, 27 | 6 × 3 |
+| Liquid Storage G1, touching the tank and Cooling | -21, 27 | 5 × 3 |
 
-The chamber's separate iron inlet remains accessible in the northwest corner. Heat has a north fuel inlet and heat connectors on its other three sides. Every module has two worker slots and needs one present operator (a second adds 25% throughput). Perimeter stands are chosen from reachable, unoccupied alternatives, keeping ports free and existing compounds accessible. Ventilation has an air connector and an exhaust; its optional Car Engine replaces manual operators with six-worker airflow and does not stack with manual power.
+The grade 1 chamber is a 40 m drum (docs/process-chamber-asset.md); grades 2 to 4 keep the old 5 × 5 plot. It is too tall for a steel hall, and so are the casting wheel and Cooling.
 
-The Heat Source and Carbon Source each offer Coal and Charcoal recipes. A source reserves one fuel from storage and produces one unit of Heat or Carbon into its local buffer after eight effective hours (6.4 game-hours with two baseline workers). Both outputs have a twelve-unit local buffer limit. The chamber reserves Iron from storage and actual Heat/Carbon from matching connected sources; it never burns the source fuel again. Heat stays in connected modules. Settlers and vehicles can haul loose Carbon. The process chamber still draws every grade of Carbon from its connected feeder. Every required module must be connected and enabled. Disconnection pauses a batch without discarding reservations. Older version-7 batches finish their original reserved coal/charcoal once; subsequent batches use the new utility chain.
+Steel G1 takes molten iron through the inlet at the north end of the chamber's west side: the Basic Furnace must stand against it, where the tap and the inlet move to the shared edge (docs/snap-pipes.md), or reach it along a Molten Metal Channel. The furnace holds 24 and then waits. The chamber's separate solid iron inlet, for Steel G2, remains accessible on the north side. Heat has a north fuel inlet and heat connectors on its other three sides. Every module but Ventilation has two worker slots and needs one present operator. Perimeter stands are chosen from reachable, unoccupied alternatives, keeping ports free and existing compounds accessible. Ventilation has an air connector and an exhaust. An electric motor on the settlement's electricity turns it, or an Engine from Storage (docs/ventilation-asset.md).
 
-Casting and cooling automatically choose the incoming grade, but both need one present worker. Each stage takes one game hour with one baseline worker, or 0.8 hours with two. Chamber speed is limited by the lower of its crew throughput and effective airflow; staffing bonuses do not multiply between modules. Unstaffed chamber or unpowered ventilation pauses smelting without losing progress or reserved materials. Heat/Carbon producers need staff to replenish outputs, not to consume existing buffers. All workplaces use the strongest present qualified worker at full contribution plus 25% of each assistant's health/skill-adjusted rate; practice still counts actual work hours. Digsite shifts now share building progress, migrating old workers' saved progress once. Worker slots and zero-worker facilities are unchanged. Cooling drops finished steel at its output port, where settlers can collect it. It only reaches storage once hauled. Buffers, reservations, progress, grades and installed engines persist in saves.
+The Heat Source and Carbon Source each offer Coal and Charcoal recipes. A source reserves one fuel from storage and produces one unit of Heat or Carbon into its local buffer: Heat one unit in eight effective hours, Carbon two in one. Both outputs have a twelve-unit local buffer limit. The chamber reserves Iron from storage and actual Heat/Carbon from matching connected sources; it never burns the source fuel again. Heat stays in connected modules. Settlers and vehicles can haul loose Carbon. Every required module must be connected and enabled, except that a chamber with nothing at its carbon inlet is fed by hand (below). Disconnection pauses a batch without discarding reservations. Older version-7 batches finish their original reserved coal/charcoal once; subsequent batches use the new utility chain.
+
+Casting and cooling automatically choose the incoming grade, but both need one present worker. Each stage takes one game hour with one baseline worker, however many are present. Chamber speed is limited by the lower of its crew throughput and effective airflow; staffing bonuses do not multiply between modules. Unstaffed chamber or unpowered ventilation pauses smelting without losing progress or reserved materials. Heat/Carbon producers need staff to replenish outputs, not to consume existing buffers. All workplaces run at the rate of the strongest present qualified worker, by health and skill. Extra workers give no bonus (owner, 24 Dec 2026): they keep a building running while the first is away, and practice still counts actual work hours. At the Digsite each of up to eight workers digs a full share. A Tool in hand adds 5% to its owner's work anywhere; settlers with a workplace pick up a spare one when they are at Storage for food or water. A kit of Mining Equipment set up at a Digsite adds 10% per grade, on top of the Tools; the Digsite's panel has the button, and the best kit in Storage is used. Digsite shifts now share building progress, migrating old workers' saved progress once. Worker slots and zero-worker facilities are unchanged. Cooling drops finished steel at its output port, where settlers can collect it. It only reaches storage once hauled. Buffers, reservations, progress, grades and installed engines persist in saves.
 
 The inspector shows assigned and present staff, a worker reassignment picker, all missing inputs, grade-specific stock and batch reservations. Workerless buildings explicitly say “This building doesn't need workers”; rest assignment is offered only at tents and campfires. Industrial status transitions and command rejection messages are logged. Matching input/output ports pulse green with a raised unshaded beacon during valid placement and inspection; the visual uses the same direction/type/adjacency predicate as simulation connections. No extra scene lights or shadow maps are added.
 
@@ -42,8 +47,29 @@ These are editable JSON values, not real-world metallurgical ratios:
 
 - Kiln charcoal: 3 Wood → 2 Charcoal. Coal and Charcoal retain separate identities and are alternative feedstocks at either source module.
 - Basic Furnace refining: 2 Iron G1 + 1 Coal → 1 Iron G2 + 1 Waste Metal, enabled by Workshop research.
-- Heat Source: 1 Coal or 1 Charcoal → 1 Heat. Carbon Source: 1 Coal or 1 Charcoal → 1 Carbon, selected in the recipe dropdown.
-- Steel G1: 2 Iron G2+ + 1 Carbon + 2 Heat → 2 Steel G1, through molten/cast intermediates. Chamber: 8 worker-equivalent hours.
+- Heat Source: 1 Coal or 1 Charcoal → 1 High heat in 1 hour, for the Basic Furnace and Steel G2 (`furnace-heat.md`). Carbon Source: 4 Coal or 4 Charcoal → 4 Carbon in 1 hour, selected in the recipe dropdown.
+- Steel G1, all with one worker and per game hour (owner, 24 Dec 2026): Digsite 6 Iron Ore for each worker, 48 with a full crew of eight · Basic Furnace 12 Iron Ore → 12 Molten Iron · Carbon Source 4 Coal or Charcoal → 4 Carbon · Process Chamber 12 Molten Iron + 2 Carbon → 6 Molten Steel · Casting Mould 6 → 6 · Cooling 6 → 6 with 5 Coolant · Rolling Mill 6 Steel → 30 Rebar or 24 Sheets. Two workers in the pit feed one furnace, a full crew four. No Heat Source: the iron arrives molten. `tests/steel_chain_test.gd` runs the whole chain.
+- Rolling Mill recipes that use steel take 6 and give a multiple of 6 that suits the size of the piece against a plate.
+- An ore block is 1,920 Iron Ore, which keeps the pit at one metre per 40 hours of work for a full crew.
+- Carbon into a chamber on Steel G1 (owner, 24 Dec 2026). Two furnaces of one metal may pour into one Molten Metal Channel through a splitter; two metals may not.
+
+| How | Carbon an hour | Molten Iron | Molten Steel |
+| --- | --- | --- | --- |
+| By hand, from Storage, by the chamber's own worker | 1 | 6 | 3 |
+| Trough: a Carbon Source touching the inlet, or at the other end of a single conveyor | 2 | 12 | 6 |
+| Injection Lance, fed by a Carbon Source that touches it or by a single conveyor | 4 | 24 | 12 |
+
+The chamber found near the camp has a small lance that blows in 2 an hour from Storage, and a small flue that gives half the
+air, until the real modules replace them: 3, then 6, then 12 Molten Steel an hour ([how](process-chamber-asset.md#the-found-chamber-and-the-built-one)).
+
+Carbon is a loose bulk good like cement, lime, flux and flour, so it travels in the open (owner, 24 Dec 2026: a pipe for
+gases and liquids, a trough for anything loose). A single conveyor that meets a carbon port gets side boards and a moving
+bed of powder (`scripts/carbon_trough.gd`), and its last section climbs 0.5 m to tip into the hopper, whose rim is at
+1.2 m on every chamber and lance. A merge cannot climb, so it cannot stand at an inlet. Only two closed pipes are left:
+the lance, which blows carbon in with gas, and the short screw feeder of a Carbon Source that touches what it feeds. The
+Process Chamber shows its open hopper unless a module touches its carbon inlet.
+
+  A Tool does not raise these limits. A Carbon Source makes 4 an hour, so one of them and one lance keep one chamber at full speed (owner, 24 Dec 2026). Without a lance it fills up and waits. One joined to nothing sets its Carbon down, up to 12, to be hauled to Storage. Molten Steel orders take Carbon from Storage and so run at the pace of hand feeding. Belts show no carbon on them yet, and other goods do not travel on conveyors. `tests/steel_chain_test.gd` measures each way.
 - Steel G2: 3 Iron G2+ + 2 Carbon + 3 Heat → 2 Steel G2. Chamber: 16 worker-equivalent hours; enabled at the 10-Steel milestone.
 - Ventilation engines currently consume no operating fuel. The existing cart rule of one fuel per kilometre does not define a stationary-engine rate.
 - New modules use simple low-cost prototype geometry. Construction costs remain unspecified, as for most existing sandbox buildings.

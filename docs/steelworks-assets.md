@@ -10,8 +10,7 @@ feeder. See [Carbon Source asset](carbon-source-asset.md) for current model budg
 drive behavior, the chamber adapter and rollback. The original Carbon Source
 description and review below refer to the legacy asset.
 
-Rudimentary Ventilation now defaults to the salvaged curved-blower model with geared
-crank and an empty engine/motor mounting bay. See [Ventilation asset](ventilation-asset.md)
+Rudimentary Ventilation is now a 20 × 20 m blower turned by an electric motor. See [Ventilation asset](ventilation-asset.md)
 for current budgets, implementation and rollback. Ventilation descriptions and review
 scores in the original six-module pass below describe the legacy asset, not this revision.
 

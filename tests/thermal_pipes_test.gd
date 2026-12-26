@@ -76,10 +76,10 @@ func working_route() -> void:
 	var sim:=SimulationSession.new(w)
 	expect(sim.submit("steam_heat",{"building":b.id,"level":4}).ok,"Select superhigh heat")
 	w.stock.water=4
-	w.production_state={"heat":1,"heat@4":1}
+	b.inventory_buffers.merge({"heat":1.,"heat@4":1.})
 	b.progress=3599
 	w._production_tick(b)
-	expect(w.production_state["heat@4"]==0 and w.production_state.heat==1 and not w.production_state.has("steam"),"Attach heat once")
+	expect(b.inventory_buffers["heat@4"]==0 and b.inventory_buffers.heat==1 and not w.production_state.has("steam"),"Attach heat once")
 	w.industry.tick(w)
 	expect(T.batches(elbow,"steam")==[{"qty":1.,"range":3998}],"Elbow counts 2 m")
 	var file:="/private/tmp/rebirth-thermal-test.json"

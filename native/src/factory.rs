@@ -88,19 +88,14 @@ impl Order {
         let (&header, crew) = row.split_first_chunk::<10>()?;
         let mut workers = Vec::new();
         let mut lead = 0f64;
-        let mut total = 0.;
         for (i, worker) in crew.chunks_exact(3 + recipe.minima.len()).enumerate() {
             if let Some(speed) = recipe.worker_rate(worker) {
                 lead = lead.max(speed);
-                total += speed;
                 workers.push(i as f64);
             }
         }
-        let rate = if recipe.automated {
-            1.
-        } else {
-            lead + 0.25 * (total - lead)
-        };
+        // The strongest worker sets the pace, as skill_progression.gd crew_speed.
+        let rate = if recipe.automated { 1. } else { lead };
         Some(Self {
             header,
             workers,

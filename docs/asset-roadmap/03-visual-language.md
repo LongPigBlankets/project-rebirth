@@ -39,22 +39,25 @@ The family renames in `candidate_kit.py:36-42` disappear: every builder uses the
 
 ## 3.4 Colour rules with numbers
 
+> **Changed 23 December 2026:** the owner made the four new plants the finish standard. The brightness ceiling, the silver rule, the emissive rule and the chemistry colour below follow them. Values and source: `finish_standard` in `data/catalog/style_tokens.json`.
+
 Industry paint is the primary hue channel; luminance is the secondary channel so colour-blind players still separate industries. Proposed targets (sRGB of the painted shell in the balanced daylight look, to be measured from captures):
 
 | Industry | Hue | Luminance target (sRGB Y) | Rationale |
 | --- | --- | --- | --- |
 | power | dark red (trial) | 0.20–0.28 | darkest paint; sits with black iron machines |
 | metallurgy | muted blue | 0.30–0.40 | the existing blue shell, mid value |
-| chemistry | plum | 0.42–0.52 | lighter than blue so blue/purple do not merge under deuteranopia |
+| chemistry | oxide red, teal, blue or dark green, one per family (was plum, then forest green) | open | set by the new plants; families are in `family_accents` in the tokens; red and blue sit close to power and metallurgy, so shape tells those apart, not the ΔE rule |
 | manufacturing | orange (trial) | 0.55–0.65 | brightest; reads at distance on long low machines |
 
 Rules:
 
 - Pairwise ΔE (CIELAB, from the captured swatches) between any two industry paints ≥ 25, and pairwise luminance difference ≥ 0.08. Test in 3.6.
 - Safety yellow (TL4 accent) must stay ≥ 0.15 brighter than manufacturing orange and more saturated, or the two collide; this is the constraint that argues against the orange trial, so measure before deciding.
-- Body luminance for any building, mean over its silhouette at the strategy camera, in 0.15–0.55 and at least 0.10 away from the surrounding ground mean; the boiler and the all-black machines fail this today and get a lighter riveted-iron value or visible brick piers.
-- Silver (`Shared_SatinSteel`, `Shared_Stainless`) is a TL5 material and a chimney material only; the G1 condenser and coolant tank move to painted steel with the chemistry accent band, which also fixes their mutual similarity.
-- Emissives (ember, hot bath, beacons, LEDs) are the only surfaces allowed above luminance 0.8, so "hot" and "on" remain unmistakable.
+- Body luminance for any building, mean over its silhouette at the strategy camera, in 0.15–0.72 (0.55 before; the new plants measure 0.67–0.71) and at least 0.10 away from the surrounding ground mean; the boiler and the all-black machines fail this today and get a lighter riveted-iron value or visible brick piers.
+- Silver (`Shared_SatinSteel`, `Shared_Stainless`) is a TL4–TL5 material (the new TL4 plants use pale metal and lagging widely) and a chimney material; below TL4 the G1 condenser and coolant tank move to painted steel with the chemistry accent band, which also fixes their mutual similarity.
+- Emissives (ember, hot bath, beacons, LEDs) are the only surfaces allowed above luminance 0.9 (0.8 before; a fifth of each new plant sits between the two), so "hot" and "on" remain unmistakable.
+- In chemistry the accent names the function: oxide red hot reactors and heaters, teal separation towers, blue gas and cooling, dark green liquids; yellow is safety only (owner, 23 December 2026). `contactor_g4` (no safety yellow) and `compressor_g3` (blue receiver, not red) are the two exceptions, recorded under `exceptions` in the tokens.
 - Red stays rare (real pressure vessels at TL4; fire points were removed on 2026-09-18) as the grade language says; the power trial (dark red paint) must be dark enough not to read as a safety colour.
 
 ## 3.5 Shape rules: one archetype and one signature per role

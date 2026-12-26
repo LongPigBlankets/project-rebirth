@@ -73,7 +73,7 @@ static func tick(world,b,delta: float) -> bool:
 		if b.kind in world.Skills.Manuals.SHOPS: world.Skills.Manuals.file_pending(world)
 		for s in builders:
 			s.working=false
-			if b.worker_capacity()==0: world.assign(s,"Idle")
+			if Definitions.worker_slots(b.kind)==0: world.assign(s,"Idle")
 		world.rebuild_navigation(); world._replan_paths()
 		DebugLog.write("INFO","construction_completed",{"building":b.id,"kind":b.kind},world.elapsed)
 	return true

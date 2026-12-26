@@ -55,8 +55,8 @@ func run() -> void:
 	await capture("resources-panel")
 	expect(app.top_bar.size.y<=80 and app.top_right.size.y<=80,"Expanded resource text leaves the corner clusters one row high")
 	expect(app.menu_button.get_global_rect().end.x<=1920,"Top bar controls remain on screen")
-	panel.search.text="hematite"
-	panel.search.text_changed.emit("hematite")
+	panel.search.text="iron ore"
+	panel.search.text_changed.emit("iron ore")
 	expect(panel.rows.hematite.visible and not panel.rows.wood.visible,"Search filters parent and child rows together")
 	panel.search.text=""
 	panel.search.text_changed.emit("")
