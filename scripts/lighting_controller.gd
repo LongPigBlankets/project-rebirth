@@ -154,6 +154,19 @@ func configure(settings:Environment,light:DirectionalLight3D) -> void:
 	sky.sky_material=sky_material
 	pristine_sky=ShaderMaterial.new()
 	pristine_sky.shader=preload("res://shaders/pristine_sky.gdshader")
+	# Tiled 3D detail for the sky volume. The seeded 2D field below still
+	# controls weather, positions, shadows and reflected cloud coverage.
+	var detail:=NoiseTexture3D.new()
+	detail.width=64
+	detail.height=64
+	detail.depth=64
+	detail.seamless=true
+	var generator:=FastNoiseLite.new()
+	generator.seed=72941
+	generator.frequency=0.075
+	generator.fractal_octaves=4
+	detail.noise=generator
+	pristine_sky.set_shader_parameter("erosion",detail)
 	settings.sky=sky
 	_make_cloud_noise()
 	settings.background_mode=Environment.BG_COLOR

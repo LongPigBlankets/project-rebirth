@@ -1,14 +1,16 @@
 extends RefCounted
-## The valley's trees, grown by rule: oak, maple, birch, elm, poplar, spruce and fir. A
+## Procedural oak, maple, birch, elm, poplar, spruce, fir and pine. A
 ## tree is a trunk (forking where the species forks), scaffold branches reaching out to
 ## its crown's outline, twigs on those and leaf cards on the twigs, each card showing a
 ## spray baked from the species' own leaves (leaf_shapes.gd, tools/bake_leaves.gd). Trees
 ## grown in the open spread wide; trees in a stand grow taller with narrower, higher
 ## crowns. Each species, variant and form is planned once and drawn at two levels of
 ## detail; tree_factory.gd picks and places them.
-enum {OAK,MAPLE,BIRCH,ELM,POPLAR,SPRUCE,FIR}
-const COUNT:=7
-const NAMES:=["oak","maple","birch","elm","poplar","spruce","fir"]
+enum {OAK,MAPLE,BIRCH,ELM,POPLAR,SPRUCE,FIR,PINE}
+# Keep seeded settlement trees stable. Pine grows in the outer woodland.
+const VALLEY_COUNT:=PINE
+const COUNT:=PINE+1
+const NAMES:=["oak","maple","birch","elm","poplar","spruce","fir","pine"]
 const VARIANTS:=3
 ## Forms: grown in the open (meadow) or in a stand (woodland).
 enum {OPEN,STAND}
@@ -35,6 +37,7 @@ const SPECIES:=[
 	{"height":Vector2(15,20),"bole":0.14,"radius":0.022,"crown":"column","width":0.1,"branches":26,"angle":20.0,"droop":0.02,"forks":1,"fork":1.0,"clusters":200,"card":1.05,"cards":5},
 	{"height":Vector2(13,18),"bole":0.07,"radius":0.024,"crown":"spire","width":0.28,"branches":150,"angle":100.0,"droop":0.35,"forks":1,"fork":1.0,"clusters":0,"card":1.3,"cards":7,"whorl":5},
 	{"height":Vector2(12,16),"bole":0.25,"radius":0.023,"crown":"cone","width":0.3,"branches":170,"angle":94.0,"droop":0.05,"forks":1,"fork":1.0,"clusters":0,"card":1.35,"cards":8,"whorl":6},
+	{"height":Vector2(14,19),"bole":0.42,"radius":0.019,"crown":"pine","width":0.235,"branches":96,"angle":80.0,"droop":0.16,"forks":1,"fork":1.0,"clusters":0,"card":1.42,"cards":9,"whorl":4},
 ]
 
 static var _plans:={}
@@ -57,6 +60,7 @@ static func envelope(shape:String,t:float) -> float:
 		# rounded rather than a flat skirt.
 		"cone": return (1.0-t)*lerpf(0.72,1.0,smoothstep(0.0,0.14,t))
 		"spire": return pow(1.0-t,1.3)
+		"pine": return pow(1.0-t,0.64)*lerpf(0.56,1.14,smoothstep(0.0,0.31,t))
 	return 1.0
 
 ## Season of the broadleaves (conifers keep their needles): autumn 0 (summer green) to 1
@@ -113,7 +117,7 @@ static func plan(species:int,variant:int,form:int) -> Dictionary:
 	var height:=rng.randf_range(span.x,span.y)*(1.1 if stand else 1.0)
 	var bole:=height*minf(float(p.bole)*(1.5 if stand else 1.0),0.55)
 	var width:=height*float(p.width)*(0.6 if stand else 1.0)*rng.randf_range(0.9,1.1)
-	var conifer:=species==SPRUCE or species==FIR
+	var conifer:=species>=SPRUCE
 	var excurrent:=int(p.forks)<=1
 	var base_radius:=float(p.radius)*height
 	var centre:=Vector3(0,(bole+height)*0.5,0)
@@ -294,7 +298,7 @@ static func plan(species:int,variant:int,form:int) -> Dictionary:
 			# The leading shoot: two small upright cards, crossed, reaching the full height.
 			for c in range(2):
 				var face:=Vector3(cos(c*PI*0.5+0.4),0,sin(c*PI*0.5+0.4))
-				cards.append([tip+Vector3(0,0.2,0),face,Vector3.UP,0.55,species*SPRAYS+c%SPRAYS,Color(1,1,1),rng.randf()])
+				cards.append([tip+Vector3(0,0.2,0),face,Vector3.UP,0.55,_first_tile(species)+c%SPRAYS,Color(1,1,1),rng.randf()])
 	var result:={"species":species,"height":height,"bole":bole,"width":width,"base_radius":base_radius,"centre":centre,"radii":radii,"limbs":limbs,"cards":cards}
 	_plans[key]=result
 	return result
@@ -373,10 +377,14 @@ static func _card(at:Vector3,reach:Vector3,size:float,species:int,conifer:bool,r
 	var toward:=reach+Vector3(rng.randf_range(-0.6,0.6),rng.randf_range(-0.4,0.25),rng.randf_range(-0.6,0.6))
 	toward-=facing*toward.dot(facing)
 	if toward.length()<0.05: toward=_frame(facing)[0]
-	var tile:=species*SPRAYS+rng.randi()%SPRAYS
+	var tile:=_first_tile(species)+rng.randi()%SPRAYS
 	var tint:=Color(rng.randf_range(0.88,1.1),rng.randf_range(0.9,1.08),rng.randf_range(0.85,1.08))
 	if not conifer: tint=shade*Color(rng.randf_range(0.96,1.04),rng.randf_range(0.97,1.03),rng.randf_range(0.95,1.04))
 	return [at,facing,toward.normalized(),size,tile,tint,cluster if cluster>=0.0 else rng.randf()]
+
+# Pine uses the fir needle sprays on its own trunk, branches and crown.
+static func _first_tile(species:int) -> int:
+	return (FIR if species==PINE else species)*SPRAYS
 
 static func _draw(tree_plan:Dictionary,level:int) -> ArrayMesh:
 	var wood:=SurfaceTool.new()
@@ -413,6 +421,30 @@ static func _draw(tree_plan:Dictionary,level:int) -> ArrayMesh:
 	var shared:=materials()
 	mesh.surface_set_material(0,shared[0])
 	mesh.surface_set_material(1,shared[1])
+	return mesh
+
+## A distant broadleaf keeps a tapered trunk and a sparse selection of
+## the same leaf sprays, using the same normals, colours and wind response.
+static func distant_broadleaf(species:int,leaves:ShaderMaterial) -> ArrayMesh:
+	var p:=plan(species,0,STAND)
+	var trunk:=SurfaceTool.new()
+	trunk.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var height:float=p.height
+	var radius:float=p.base_radius
+	_tube(trunk,PackedVector3Array([Vector3.DOWN,Vector3.UP*height*.48,Vector3.UP*height*.91]),
+		PackedFloat32Array([radius,radius*.68,radius*.14]),5,Color(species/8.,0.,0.))
+	var mesh:=trunk.commit()
+	var crown:=SurfaceTool.new()
+	crown.begin(Mesh.PRIMITIVE_TRIANGLES)
+	crown.set_custom_format(0,SurfaceTool.CUSTOM_RGBA_FLOAT)
+	crown.set_custom_format(1,SurfaceTool.CUSTOM_RG_FLOAT)
+	# Distribute the samples across the entire tree, including the leader.
+	for i in 64:
+		var card:Array=p.cards[floori((i+.5)*p.cards.size()/64.)]
+		_emit_card(crown,card,2.85,p)
+	crown.commit(mesh)
+	mesh.surface_set_material(0,materials()[0])
+	mesh.surface_set_material(1,leaves)
 	return mesh
 
 ## A tube along a polyline: bark UVs run around (u, 0-1) and along (v, metres); UV2 is
@@ -460,7 +492,7 @@ static func _tube(st:SurfaceTool,points:PackedVector3Array,radii:PackedFloat32Ar
 ## inside, and the whole tree would draw nearly black.
 static func _crown_shell(p:Vector3,tree_plan:Dictionary) -> Array:
 	var species:=int(tree_plan.species)
-	if species!=SPRUCE and species!=FIR:
+	if species<SPRUCE:
 		var rel:=(p-Vector3(tree_plan.centre))/Vector3(tree_plan.radii)
 		return [clampf(rel.length(),0.0,1.2)/1.2,(rel/Vector3(tree_plan.radii)).normalized()]
 	var shape:String=SPECIES[species].crown
@@ -503,7 +535,7 @@ static func _emit_card(st:SurfaceTool,card:Array,scale:float,tree_plan:Dictionar
 	# conifer's instead keeps its tip where the near card's is and grows back along the
 	# branch: its crown is a dense shell of fronds, and far cards reaching past the near
 	# ones would shade the whole sunlit shell (the far level casts every tree's shadow).
-	var conifer:=int(tree_plan.species)==SPRUCE or int(tree_plan.species)==FIR
+	var conifer:=int(tree_plan.species)>=SPRUCE
 	var start:=at-toward*size*0.08+(centre-at).normalized()*(scale-1.0)*float(card[3])*0.5
 	if conifer: start=at-toward*(float(card[3])*0.08+(size-float(card[3])))
 	# Near cards fold down their middle (wings 22 degrees below the spine), so no view sees

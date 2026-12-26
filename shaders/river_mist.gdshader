@@ -4,6 +4,7 @@ shader_type spatial;
 render_mode blend_mix, depth_draw_never, cull_disabled, shadows_disabled;
 uniform float mist_amount : hint_range(0.0, 1.0) = 0.0;
 uniform float motion_time = -1.0;
+#include "res://shaders/river_coordinates.gdshaderinc"
 uniform sampler2D shore_mask : filter_linear, repeat_disable;
 uniform sampler2D depth_tex : hint_depth_texture, filter_nearest, repeat_disable;
 varying vec3 world;
@@ -37,7 +38,7 @@ void fragment() {
 	float billows = fbm(world.xz * 0.07 + vec2(t * 0.004, t * 0.010)) * 0.65 + fbm(world.xz * 0.21 - vec2(t * 0.008, t * 0.003)) * 0.35;
 	float density = smoothstep(0.32, 0.82, billows);
 	// Hug the water: thin out over the banks.
-	density *= smoothstep(0.08, 0.6, texture(shore_mask, ((world.xz + 160.0) * 0.5 + 0.5) / 261.0).r);
+	density *= smoothstep(0.08, 0.6, texture(shore_mask, shore_uv(world.xz)).r);
 	// Soft where the sheet meets banks, rocks and reeds.
 	float scene = linear_depth(SCREEN_UV, texture(depth_tex, SCREEN_UV).r, INV_PROJECTION_MATRIX);
 	density *= clamp((scene + VERTEX.z) / 2.0, 0.0, 1.0);

@@ -4,6 +4,8 @@ const Elevation=preload("res://scripts/terrain_elevation.gd")
 const WaterField=preload("res://scripts/water_field.gd")
 const RiverCourse=preload("res://scripts/river_course.gd")
 const NorthSwamp=preload("res://scripts/north_swamp.gd")
+const Horizon=preload("res://scripts/world_horizon.gd")
+var horizon:Horizon
 var terrain_heights: Dictionary={}
 var garage_pad := Vector3.INF
 ## Filtered water mask at 2 m tile corners over the water field's extent: corner (i,j)
@@ -19,7 +21,6 @@ var water_field
 ## Water tiles to draw: gameplay water plus the river's continuation beyond the map.
 var visual_water: Dictionary={}
 var ridge_noise:=FastNoiseLite.new()
-var hill_noise:=FastNoiseLite.new()
 var bank_noise:=FastNoiseLite.new()
 ## Depth and bank variation along both rivers: pools, scours, bars, ledges, shelves.
 var bed_noise:=FastNoiseLite.new()
@@ -122,8 +123,6 @@ func _init() -> void:
 	ridge_noise.fractal_octaves=3
 	ridge_noise.fractal_gain=0.35
 	ridge_noise.fractal_lacunarity=1.8
-	hill_noise.seed=1938
-	hill_noise.frequency=0.013
 	bank_noise.seed=5519
 	bank_noise.frequency=0.085
 	bank_noise.fractal_octaves=3
@@ -218,49 +217,26 @@ func _channel_at(z: float) -> Vector4:
 	return Vector4(lerpf(channel_centre[i],channel_centre[j],f),lerpf(channel_curve[i],channel_curve[j],f),inside,lerpf(channel_half[i],channel_half[j],f))
 
 func surface_height(x: float, z: float) -> float:
-	var outside := maxf(maxf(-x,x-250.0),maxf(-150.0-z,z-200.0))
-	# The expanded western annex joins the southwest half without moving the old camp.
-	var annex_outside:=maxf(maxf(-260.0-x,x),maxf(100.0-z,z-520.0))
-	outside=minf(outside,annex_outside)
-	var wet := wetness(x,z)
-	var hills := 0.0
-	var west := x < WEST_SIDE and x >= -100.0 and z<=200.
-	if outside > 0:
-		var valley := 1.0
-		# Both rivers run on through the hills beyond the map in their own valleys.
-		if west:
-			var half := RiverCourse.west_half_width(z)
-			valley = smoothstep(half+3.0,half+18.0,absf(x-RiverCourse.west_centre(z)))
-		elif z < -50.0 or z > 200.0:
-			valley = smoothstep(7.0,22.0,absf(x-RiverCourse.main_centre(z)))
-		var warp:=hill_noise.get_noise_2d(x,z)*11.0
-		var ridge:=ridge_noise.get_noise_2d(x+warp,z-warp)*0.5+0.5
-		var broad:=hill_noise.get_noise_2d(x+130,z-75)*0.5+0.5
-		# The hills' foot wanders up to 14 m out from the map's edge and they climb gently
-		# at first, so no straight crease marks the border (the western upland keeps its
-		# own shape).
-		var foot:=0.0 if west else (hill_noise.get_noise_2d(x*1.4+57.0,z*1.4-31.0)*0.5+0.5)*14.0
-		hills = (1.0-smoothstep(0.01,0.35,wet))*smoothstep(foot,foot+(45.0 if west else 50.0),outside)*(3.0+ridge*10.0+broad*8.0)*valley
+	var wet:=wetness(x,z)
+	var west:=x<WEST_SIDE and x>=-100.0 and z<=200.0
 	# Hold the dry lip at walking height, then cut more sharply into the river.
 	# Keep the pond's gradual shore and all navigation/water tiles unchanged.
 	var river:=1.0-smoothstep(75.0,100.0,x)
 	var tiles:=Elevation.height_at(terrain_heights,Vector3(x,0,z))
-	var ground:=hills+tiles-0.035
+	var ground:=tiles-0.035
 	if west:
 		# Seat the garage slab on the uphill corner. Blend back to the original
 		# surface by the first walkable tile centre outside the 6 m footprint.
 		var offset := maxf(absf(x - garage_pad.x), absf(z - garage_pad.z))
 		if offset < 4.0:
 			ground = lerpf(garage_pad.y - 0.035, ground, smoothstep(3.0, 4.0, offset))
-		# Past the annex the western upland carries on under the hills.
-		if outside > 0.0: ground=hills+lerpf(tiles,RiverCourse.west_upland(x,z),smoothstep(0.0,6.0,outside))-0.035
 		return _west_channel(x,z,wet,ground)
 	if wet<=0.18: return ground
 	# Banks standing above the floodplain (the northern cut bank) fall to the water in a
 	# steep earth face that reaches the bank top before a dry tile's centre.
 	if tiles>0.05 and river>0.0:
 		var back:=maxf((0.46-wet)*4.0,_water_distance(x,z))
-		ground=minf(ground,hills-0.035+3.4*pow(minf(back,1.2),1.25))
+		ground=minf(ground,-0.035+3.4*pow(minf(back,1.2),1.25))
 	# Outer bends cut steeper banks; only the river's underwater slope is affected.
 	var cut:=cut_bank(x,z) if river>0.0 and wet>0.43 else 0.0
 	var drop:=lerpf(smoothstep(0.40,0.95,wet),smoothstep(0.43,0.76-0.14*cut,wet),river)
@@ -522,13 +498,20 @@ func _build_mask() -> void:
 			value+=corners[mini(z+1,MASK_SIZE-1)*MASK_SIZE+x]*0.1
 			mask_values[z*MASK_SIZE+x]=value
 	_smooth_scenery_banks()
+	# Clamp-to-edge used to prolong the rivers and expose dry stream beds
+	# past the water mesh. Close their masks within the actual water field.
+	for i in MASK_SIZE:
+		mask_values[i]=0.0
+		mask_values[(MASK_SIZE-1)*MASK_SIZE+i]=0.0
+		mask_values[i*MASK_SIZE]=0.0
+		mask_values[i*MASK_SIZE+MASK_SIZE-1]=0.0
 	mask=Image.create_from_data(MASK_SIZE,MASK_SIZE,false,Image.FORMAT_RF,mask_values.to_byte_array())
 
 ## Beyond the map the river is scenery: its banks follow the smooth course instead of
 ## one-tile steps, blending in over the first metres past the map edge. The profile is
 ## the filtered cross-section of a straight tile river, so the two meet seamlessly.
 func _smooth_scenery_banks() -> void:
-	var region:=Definitions.map_region()
+	var region:=Definitions.valley_region()
 	for western in [false,true]:
 		# Rows where each river is gameplay water: the whole map for the floodplain river,
 		# the annex for the western river.
@@ -536,9 +519,10 @@ func _smooth_scenery_banks() -> void:
 		var south:float=520.0 if western else 200.0
 		for j in range(MASK_SIZE):
 			var z:=MASK_ORIGIN.y+j*2.0
+			if z< -160.0 or (not western and z<north): continue
 			var beyond:=maxf(north-z,z-south)
 			if beyond<=0.0: continue
-			var blend:=smoothstep(0.0,8.0,beyond)
+			var blend:=smoothstep(0.0,8.0,beyond)*smoothstep(-160.0,-152.0,z)
 			var centre:float=RiverCourse.west_centre(z) if western else RiverCourse.main_centre(z)
 			var half:float=RiverCourse.west_half_width(z) if western else RiverCourse.main_half_width(z)
 			for i in range(maxi(0,floori((centre-half-8.0-MASK_ORIGIN.x)*0.5)),mini(MASK_SIZE,ceili((centre+half+8.0-MASK_ORIGIN.x)*0.5)+1)):
@@ -561,10 +545,15 @@ func build(model) -> void:
 	streets.build(model.Frontier.District.Streets.RUNS,model)
 	street_regions.append_array(streets.sidewalks)
 	add_child(streets)
-	terrain_heights=model.terrain_heights.duplicate()
+	horizon=Horizon.new()
+	horizon.name="Horizon"
+	add_child(horizon)
+	horizon.build(model.terrain_heights)
+	terrain_heights.clear()
+	for tile in model.terrain_heights:
+		if Horizon.APRON.has_point(tile): terrain_heights[tile]=model.terrain_heights[tile]
 	garage_pad = Definitions.tile_center(model.Frontier.RUIN)
 	garage_pad.y = Elevation.height_at(terrain_heights, garage_pad)
-	_extend_upland()
 	_build_smooth_levels()
 	_build_channel(model)
 	_collect_visual_water(model)
@@ -922,21 +911,23 @@ func smooth_tile_offset(x:float,z:float) -> float:
 	return Elevation.height_at(smooth_levels,Vector3(x,0,z))-Elevation.height_at(terrain_heights,Vector3(x,0,z))
 
 func update_terrain(model) -> void:
+	if horizon!=null: horizon.set_edits(model.terrain_heights)
 	var changed:=Rect2i()
 	var found:=false
 	for tile in model.terrain_heights:
+		if not Horizon.APRON.has_point(tile): continue
 		if not is_equal_approx(float(terrain_heights.get(tile,0.0)),float(model.terrain_heights[tile])):
 			changed=Rect2i(tile,Vector2i.ONE) if not found else changed.expand(tile).expand(tile+Vector2i.ONE)
 			found=true
 	for tile in terrain_heights.keys():
-		if Definitions.on_map(tile) and not model.terrain_heights.has(tile) and float(terrain_heights[tile])!=0.0:
+		if Horizon.APRON.has_point(tile) and not model.terrain_heights.has(tile) and float(terrain_heights[tile])!=0.0:
 			changed=Rect2i(tile,Vector2i.ONE) if not found else changed.expand(tile).expand(tile+Vector2i.ONE)
 			found=true
 	if not found: return
 	for y in range(changed.position.y,changed.end.y):
 		for x in range(changed.position.x,changed.end.x):
 			var tile:=Vector2i(x,y)
-			if not Definitions.on_map(tile): continue
+			if not Horizon.APRON.has_point(tile): continue
 			if model.terrain_heights.has(tile): terrain_heights[tile]=model.terrain_heights[tile]
 			else: terrain_heights.erase(tile)
 	_smooth_levels_around(changed)
@@ -944,6 +935,9 @@ func update_terrain(model) -> void:
 	# few tiles further, so resample around it.
 	var reach:=2.0+SMOOTH_REACH*2.0
 	var world:=Rect2(Vector2(changed.position)*2.0-Vector2(reach,reach),Vector2(changed.size)*2.0+Vector2(reach,reach)*2.0)
+	if not MAIN_AREA.encloses(world) and not ANNEX_SQUARE.encloses(world):
+		var apron:=get_node_or_null("SurroundingHills")
+		if apron!=null: apron.mesh=_ring_mesh()
 	for area in detail_areas:
 		var cells:Rect2i=area.cells_for(world)
 		if cells.size.x<=0 or cells.size.y<=0: continue
@@ -1092,16 +1086,6 @@ func _square_height(px: float, pz: float, square: Rect2) -> float:
 	var a := Vector2(lo,pz) if along_x else Vector2(px,lo)
 	var b := Vector2(lo+step,pz) if along_x else Vector2(px,lo+step)
 	return lerpf(surface_height(a.x,a.y),surface_height(b.x,b.y),(t-lo)/step)
-
-## Upland heights for the tiles just outside the annex, so the terrain continues across
-## its edges. Rendering only: navigation keeps the world's own heights.
-func _extend_upland() -> void:
-	for y in range(46,104):
-		for x in range(-54,0):
-			var tile:=Vector2i(x,y)
-			if Definitions.on_map(tile) or terrain_heights.has(tile): continue
-			var h:=RiverCourse.west_upland(x*2.0+1.0,y*2.0+1.0)
-			if h>0.0: terrain_heights[tile]=h
 
 ## The western river's tongue at world z: the line of its deepest bed, where the most
 ## water runs and a rapid's fast, unbroken water goes over the lip.
@@ -1346,7 +1330,7 @@ func _details(model) -> void:
 		var radius:=rng.randf_range(0.5,1.8)*2.6
 		var lean:=Vector3(rng.randf()-0.5,0.0,rng.randf()-0.5)*0.3
 		var yaw:=rng.randf()*TAU
-		if Definitions.on_map(Vector2i(floori(x/2.0),floori(z/2.0))): continue
+		if Definitions.in_valley(Vector2i(floori(x/2.0),floori(z/2.0))): continue
 		var height:=surface_height(x,z)
 		if height<7 or wetness(x,z)>0.1: continue
 		if ridge_noise.get_noise_2d(x,z)<0.1: continue
@@ -1431,6 +1415,7 @@ func _pit_openings(buildings) -> void:
 var street_regions:Array[Rect2i]=[]
 
 func update_clearings(model) -> void:
+	if horizon!=null: horizon.scenery.clear_sites(model.buildings)
 	_pit_openings(model.buildings)
 	# Includes the western annex, excavation, entrances and work areas. GPU mask
 	# updates only on structural changes, never in simulation/movement hot loops.

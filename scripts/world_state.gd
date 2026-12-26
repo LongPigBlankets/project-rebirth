@@ -58,6 +58,8 @@ var cells: Dictionary = {}
 var caches: Array = []
 var events: Array = []
 var ground_goods: Array[Dictionary] = []
+const Rivers=preload("res://scripts/water/active_rivers.gd")
+var _rivers:Rivers
 var water_tiles: Dictionary = {}
 ## Water surface height (m) of water tiles that are not at the floodplain level. A stand-in
 ## for simulated levels; regenerated with the map, like water_tiles.
@@ -122,12 +124,14 @@ func _init(initialize_navigation:bool=true,snapshot_query:bool=false) -> void:
 	# A detached query gets both the exact frozen stock and its navigation
 	# from the captured generation. No default catalogue is needed.
 	if snapshot_query: return
+	_rivers=Rivers.new()
 	for good in Definitions.GOODS:
 		if not stock.has(good): stock[good] = 0.0
 	for grade in Definitions.GOOD_GRADES:
 		if grade.level>1: stock[Inventory.key(grade.good_id,grade.level)]=0.0
 	for good in stock: stock[good] = float(stock[good])
-	navigation.region = Definitions.map_region()
+	navigation.region = Definitions.valley_region()
+	navigation.expanded=true
 	navigation.cell_size = Vector2.ONE * Definitions.TILE_SIZE
 	navigation.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	navigation.default_compute_heuristic = AStarGrid2D.HEURISTIC_OCTILE
@@ -135,6 +139,7 @@ func _init(initialize_navigation:bool=true,snapshot_query:bool=false) -> void:
 	if initialize_navigation: navigation.update()
 
 func create_map(seed_value: int=0, fresh: bool=true) -> void:
+	_rivers=Rivers.new()
 	MapGenerator.populate(self)
 	Frontier.District.populate(self)
 	if fresh:
@@ -219,8 +224,11 @@ func rebuild_navigation() -> void:
 	navigation.set_walls(edges)
 	# update() does not clear points unless dirty; explicitly clear occupied cells.
 	navigation.fill_solid_region(navigation.region, false)
-	navigation.fill_solid_region(Definitions.NORTHWEST_GAP,true)
-	navigation.fill_solid_region(Definitions.SOUTHEAST_GAP,true)
+	if navigation.expanded:
+		navigation.reset_exterior()
+	else:
+		navigation.fill_solid_region(Definitions.NORTHWEST_GAP,true)
+		navigation.fill_solid_region(Definitions.SOUTHEAST_GAP,true)
 	for crater in Frontier.District.Streets.CRATERS:
 		navigation.fill_solid_region(Frontier.District.Streets.global_rect(crater),true)
 	navigation.fill_solid_region(Frontier.PATCH_TILES,true)
@@ -228,6 +236,9 @@ func rebuild_navigation() -> void:
 	for id in Frontier.RUINS:
 		if Frontier.RUINS[id].has("wreck") and id in frontier.recovered_houses: continue
 		if id not in frontier.omitted_houses:
+			if Frontier.RUINS[id].has("blockade"):
+				for tile in Frontier.RUINS[id].blockade.tiles: navigation.set_point_solid(tile)
+				continue
 			for block in Frontier.ruin_blocks(id,frontier.omitted_houses):
 				navigation.fill_solid_region(block, true)
 	for tile in water_tiles:
@@ -312,13 +323,15 @@ func _flatten_site(b: BuildingData) -> void:
 	for z in range(rect.position.y-1,rect.end.y+1):
 		for x in range(rect.position.x-1,rect.end.x+1):
 			var tile:=Vector2i(x,z)
-			if water_tiles.has(tile) or not navigation.region.has_point(tile): continue
+			if water_tiles.has(tile) or not navigation.is_in_boundsv(tile) or not Definitions.Extent.usable(tile): continue
 			if not rect.has_point(tile) and _keeps_ground(tile,b): continue
 			if is_equal_approx(Elevation.level(terrain_heights,tile),pad): continue
-			if pad>0.0: terrain_heights[tile]=pad
+			if pad>0.0 or not navigation.region.has_point(tile): terrain_heights[tile]=pad
 			else: terrain_heights.erase(tile)
 			changed=true
-	if changed: terrain_revision+=1
+	if changed:
+		terrain_revision+=1
+		_rivers.bank_edit(self,rect)
 
 ## Ring tiles a new building must not reshape: trees and other buildings' ground.
 func _keeps_ground(tile: Vector2i, b: BuildingData) -> bool:
@@ -396,9 +409,17 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 	if ignore_id<0 and not scenario:
 		var shortage:=Construction.shortage(self,kind)
 		if not shortage.is_empty(): return shortage
-	if not navigation.region.encloses(rect):
+	if not navigation.bounds().encloses(rect):
 		return "Keep the footprint inside the map."
-	if rect.intersects(Definitions.NORTHWEST_GAP) or rect.intersects(Definitions.SOUTHEAST_GAP): return "Keep the footprint inside the western annex."
+	if not Definitions.in_valley(rect.position) or not Definitions.in_valley(rect.end-Vector2i.ONE):
+		for z in range(rect.position.y-1,rect.end.y+1):
+			for x in range(rect.position.x-1,rect.end.x+1):
+				var edge_tile:=Vector2i(x,z)
+				if Definitions.Extent.trails.has(edge_tile) and not (Definitions.Extent.trails[edge_tile].y&Definitions.Extent.PAD):
+					return "Keep the mountain approach clear."
+				if Definitions.Extent.sea(edge_tile): return "Keep the site above the high tide line."
+				if Definitions.Extent.bank(x*2.0+1.0,z*2.0+1.0)<1.0: return "Keep river crossings clear."
+				if not Definitions.Extent.usable(edge_tile) or navigation.apron.has(edge_tile): return "Keep the site clear of mountain slopes and river channels."
 	if rect.has_point(depot):
 		return "The communal stockpile must remain accessible."
 	for bridge in fixed_bridges:
@@ -442,7 +463,7 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 		var near_water:=false
 		for x in range(reach.position.x,reach.end.x):
 			for y in range(reach.position.y,reach.end.y):
-				if water_tiles.has(Vector2i(x,y)): near_water=true
+				if Rivers.Reach.wet(self,Vector2i(x,y)): near_water=true
 		if not near_water: return "Place the pump within 3 tiles of river or pond."
 	if Industry.is_connectable(candidate): return Industry.placement_error(self,candidate,ignore_id)
 	var entrance := candidate.entrance_tile()
@@ -453,7 +474,7 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 			for stand in candidate.work_tiles():
 				if not walkable(stand) or water_tiles.has(stand):
 					return "Clear space for two builders on the bank or rotate twice to use the opposite bank."
-	if not Definitions.on_map(entrance) or water_tiles.has(entrance):
+	if not Definitions.Extent.usable(entrance) or navigation.apron.has(entrance) or water_tiles.has(entrance):
 		return "The entrance needs a clear land tile."
 	for r in resources:
 		if r.cell == entrance and int(r.quantity)>0:
@@ -463,7 +484,7 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 			return "A building blocks the entrance."
 	if not BridgeLayout.supports(kind):
 		for access in candidate.entry_tiles()+candidate.work_tiles():
-			if not Definitions.on_map(access) or water_tiles.has(access): return "Entry areas and worker slots need clear land."
+			if not Definitions.Extent.usable(access) or navigation.apron.has(access) or water_tiles.has(access): return "Entry areas and worker slots need clear land."
 			for resource in resources:
 				if resource.cell==access and int(resource.quantity)>0: return "Clear resources from the entry area and worker slots."
 			for existing in buildings:
@@ -606,7 +627,7 @@ func command_move(s: SettlerData, tile: Vector2i, clear_job: bool = true) -> boo
 	var from := Definitions.world_tile(s.position)
 	if not walkable(from):
 		return false
-	var route:=navigation.trip(from,tile,s.position)
+	var route:=navigation.trip(from,tile,s.position,Movement.access(self,s))
 	var points:PackedVector3Array=route[2]
 	if points.is_empty():
 		if clear_job: DebugLog.write("WARN", "move_rejected", {"settler": s.id, "tile": str(tile), "reason": "unreachable"}, elapsed)
@@ -1229,6 +1250,8 @@ func _fixed_step(step:float,now:float,left:float,part:float) -> bool:
 	GoodsAccounting.prune(self)
 	tick_remainder=part
 	if part==0: _tick()
+	if _profile!=null: _profile.mark(&"hydraulics")
+	_rivers.advance(self,step)
 	if _profile!=null: _profile.mark(&"")
 	return not combat.enemies.is_empty()
 
@@ -1661,6 +1684,14 @@ func _add_product(entry:Dictionary,amount:float,committed:float) -> void:
 	else: Inventory.add(stock,entry.good,amount,entry.grade)
 
 func _deliver_product(b:BuildingData,entry:Dictionary,amount:float,committed:float=-1.0) -> void:
+	if b.kind=="pump" and entry.good=="water":
+		var intake:=Rivers.nearest(self,Rect2i(b.tile,b.footprint()),3)
+		if intake!=Vector2i.MAX:
+			var litres:=_rivers.withdraw(self,intake,amount*.001)*1000.
+			amount=minf(amount,litres)
+			if amount<=0.:
+				b.status="Intake dry"
+				return
 	Skills.Manuals.manufactured(self,entry.good,entry.grade,amount)
 	record_product(entry.good,amount,entry.grade)
 	match entry.good:
@@ -1679,7 +1710,9 @@ func _finish_batch(b:BuildingData,recipe:Dictionary,completed:int,inputs:Diction
 	b.batches+=1; run_counts[recipe.id]=completed+1; b.stats.recipe_runs=run_counts
 	if not recipe.emits.is_empty():
 		var cell:=get_cell(b.pollution_cell())
-		for emission in recipe.emits: cell.pollution_fields[emission.field]=DataSchema.number(cell.pollution_fields.get(emission.field))+emission.qty
+		for emission in recipe.emits:
+			if emission.field=="surface_water" and _rivers.emit(self,b.pollution_cell(),emission.qty): continue
+			cell.pollution_fields[emission.field]=DataSchema.number(cell.pollution_fields.get(emission.field))+emission.qty
 		cells[b.pollution_cell()]=cell
 	DebugLog.write("INFO","production_batch",{"building":b.id,"kind":b.kind,"inputs":inputs,"outputs":recipe.produces,"batches":b.batches},elapsed)
 
@@ -1721,7 +1754,7 @@ func save_to(path: String) -> Error:
 	if file == null:
 		DebugLog.write("ERROR", "save_failed", {"path": path, "error": FileAccess.get_open_error()}, elapsed)
 		return FileAccess.get_open_error()
-	file.store_string(JSON.stringify({"version": DataSchema.VERSION,"cache_seed":cache_seed,"production_state":production_state,"combat":combat.to_dict(),"outer_rivers":true,"terrain_heights":Elevation.encode(terrain_heights),"goods_history":goods_history,"cheats":{"unlock_all":research.cheat_unlock_all},"frontier":frontier.to_dict(), "research_extracted": research.extracted, "settlers": people, "buildings": structures, "resources": deposits, "ground_goods": dropped, "cells": cell_records, "caches": caches, "events": events, "stock": stock, "elapsed": elapsed, "tick_remainder": tick_remainder, "pending_seconds":pending_seconds, "next_id": next_id, "needs_enabled": needs_enabled, "foot_traffic": _encode_foot_traffic(), "enclosures": enclosures}, "\t"))
+	file.store_string(JSON.stringify({"version": DataSchema.VERSION,"rivers":_rivers.save(),"geography": Definitions.Extent.VERSION,"cache_seed":cache_seed,"production_state":production_state,"combat":combat.to_dict(),"outer_rivers":true,"terrain_heights":Elevation.encode(terrain_heights),"goods_history":goods_history,"cheats":{"unlock_all":research.cheat_unlock_all},"frontier":frontier.to_dict(), "research_extracted": research.extracted, "settlers": people, "buildings": structures, "resources": deposits, "ground_goods": dropped, "cells": cell_records, "caches": caches, "events": events, "stock": stock, "elapsed": elapsed, "tick_remainder": tick_remainder, "pending_seconds":pending_seconds, "next_id": next_id, "needs_enabled": needs_enabled, "foot_traffic": _encode_foot_traffic(), "enclosures": enclosures}, "\t"))
 	file.flush()
 	var write_error:=file.get_error()
 	file.close()
@@ -1801,7 +1834,7 @@ static func load_from(path: String) -> WorldState:
 			entry.building_type = "fortification"
 			if entry.get("name") == "Palisade": entry.name = Definitions.BUILDINGS.fortification.name
 		var building := BuildingData.from_dict(entry)
-		if state.navigation.region.encloses(Rect2i(building.tile, building.footprint())): state.buildings.append(building)
+		if state.navigation.bounds().encloses(Rect2i(building.tile, building.footprint())): state.buildings.append(building)
 	for entry in DataSchema.array(d.get("resources")):
 		if not entry is Dictionary: continue
 		var source: Dictionary = entry.duplicate(true)
@@ -1814,7 +1847,7 @@ static func load_from(path: String) -> WorldState:
 		if int(d.version)<5 and deposit.good=="glass": deposit.good="broken_glass"
 		deposit.cell = DataSchema.vector2i_value(deposit.cell)
 		if Frontier.PATCH_TILES.has_point(deposit.cell): deposit.quantity=0
-		if not Definitions.RESOURCE_TYPES.has(deposit.good) or not state.navigation.region.has_point(deposit.cell): continue
+		if not Definitions.RESOURCE_TYPES.has(deposit.good) or not state.navigation.bounds().has_point(deposit.cell): continue
 		deposit.id = state.resources.size()
 		deposit.regen_rate = Definitions.DEPOSIT_REGEN_PER_DAY.get(deposit.good, 0.0)
 		if deposit.good=="fish":
@@ -1826,7 +1859,7 @@ static func load_from(path: String) -> WorldState:
 		if not entry is Dictionary: continue
 		var pile := DataSchema.normalize("ground_good", entry)
 		pile.cell = DataSchema.vector2i_value(pile.cell)
-		if Definitions.GOODS.has(pile.good) and (pile.get("cheat_spawned")==true or SettlerData.new().can_carry(pile.good,pile.grade) or pile.good in state.research.goods() or Orders.vehicle_only(pile.good)) and pile.quantity >= 0 and state.navigation.region.has_point(pile.cell):
+		if Definitions.GOODS.has(pile.good) and (pile.get("cheat_spawned")==true or SettlerData.new().can_carry(pile.good,pile.grade) or pile.good in state.research.goods() or Orders.vehicle_only(pile.good)) and pile.quantity >= 0 and state.navigation.bounds().has_point(pile.cell):
 			pile.id = state.ground_goods.size()
 			state.ground_goods.append(pile)
 	# Append excess from old five-unit loads after restoring pile IDs used by active orders.
@@ -1864,8 +1897,9 @@ static func load_from(path: String) -> WorldState:
 	for resource in new_woods:
 		state._add_resource(resource.good,resource.cell,resource.quantity)
 	Frontier.District.seed_gardens(state)
-	state.terrain_heights=Elevation.decode(d.terrain_heights,state.navigation.region) if d.get("terrain_heights") is Array else Elevation.generate(state)
+	state.terrain_heights=Elevation.decode(d.terrain_heights,state.navigation.bounds()) if d.get("terrain_heights") is Array else Elevation.generate(state)
 	if not d.has("outer_rivers"): Elevation.grade_west_bank(state.terrain_heights)
+	if not d.has("geography"): Elevation.extend_headwaters(state.terrain_heights)
 	if int(d.version) < 4:
 		state.tick_remainder = 0
 		for s in state.settlers:
@@ -1957,5 +1991,6 @@ static func load_from(path: String) -> WorldState:
 	state.combat.ensure_caches(state)
 	Skills.Manuals.restore(state)
 	Access.enforce_beds(state)
+	if d.has("rivers") and not state._rivers.restore(state,d.rivers): return null
 	DebugLog.write("INFO", "load_completed", {"path": path}, state.elapsed)
 	return state

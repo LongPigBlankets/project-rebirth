@@ -9,6 +9,7 @@ struct Edge {
     cost: f32,
 }
 pub struct Graph {
+    pub outside: Option<crate::outskirts::Outside>,
     pub width: i32,
     pub origin: [i32; 2],
     cell: [f32; 2],
@@ -110,6 +111,7 @@ impl Graph {
         }
         offsets.push(edges.len());
         Some(Self {
+            outside: None,
             width,
             origin,
             cell,

@@ -88,7 +88,7 @@ func _init() -> void:
 		i+=1
 		for side in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
 			var next:Vector2i=tile+side
-			if seen.has(next) or not w.walkable(next) or not Elevation.edge_allowed(w.terrain_heights,tile,next): continue
+			if not Definitions.in_valley(next) or seen.has(next) or not w.walkable(next) or not Elevation.edge_allowed(w.terrain_heights,tile,next): continue
 			seen[next]=true
 			queue.append(next)
 	var unreached:=0

@@ -23,7 +23,7 @@ uniform float forward_reflection = 0.8;
 // whole landscape, plus turbulence, sediment, pollutant and wet memory.
 uniform sampler2D field_a : filter_linear, repeat_disable;
 uniform sampler2D field_b : filter_linear, repeat_disable;
-uniform vec4 field_rect = vec4(-160.0, -160.0, 520.0, 520.0);
+#include "res://shaders/river_coordinates.gdshaderinc"
 // The detailed rapid (rapid_detail.gd): a quarter-metre surface over one patch, with
 // height (m), aeration and current (m/s, x and z). A zero-width rect means none.
 uniform sampler2D water_detail : filter_linear, repeat_disable;
@@ -32,9 +32,6 @@ uniform vec2 detail_texels = vec2(1.0);
 varying vec3 world;
 // Default lighting, with the clouds' shadows on the sun (sunlight.gdshaderinc).
 #include "res://shaders/sunlight.gdshaderinc"
-// Filtered water fraction at 2 m tile corners from the field origin (terrain_layer.gd).
-vec2 shore_uv(vec2 p) { return ((p-field_rect.xy)*0.5+0.5)/(field_rect.zw*0.5+1.0); }
-vec2 field_uv(vec2 p) { return (p-field_rect.xy)/field_rect.zw; }
 vec2 detail_uv(vec2 p) { return ((p-detail_rect.xy)/0.25+0.5)/detail_texels; }
 // None at the patch's edge and all of it 1.5 m in (rapid_detail.gd weight()).
 float detail_weight(vec2 p) {
@@ -59,6 +56,9 @@ float waves(vec2 p,float fine,float turbulence,vec2 offset_a,vec2 offset_b,float
 	// with the local current creates tight moire; unbounded TIME stretches UVs.
 	return mix(water_height(p-offset_a,fine,turbulence),water_height(p-offset_b,fine,turbulence),blend);
 }
+#include "res://shaders/hydraulics.gdshaderinc"
+#include "res://shaders/surface_water.gdshaderinc"
+
 void vertex() {
 	world=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
 	sun_clouds=cloud_transmittance(world);
@@ -66,12 +66,15 @@ void vertex() {
 	float level=textureLod(field_a,field_uv(world.xz),0.0).r;
 	float detail=detail_weight(world.xz);
 	if(level>-500.0 && detail>0.0) level=mix(level,textureLod(water_detail,detail_uv(world.xz),0.0).r,detail);
+	vec4 hydraulic,tracers;
+	sample_reach(world.xz,hydraulic,tracers);
+	level+=hydraulic.z*tracers.a;
 	if(level>-500.0) { VERTEX.y+=level-world.y; world.y=level; }
 }
 void fragment() {
 	float depth=texture(shore_mask,shore_uv(world.xz)).r;
 	if(depth<0.44) discard;
-	float t=motion_time>=0.0?motion_time:TIME;
+	float t=motion_time>=0.0?motion_time:(river_seconds>=0.?river_seconds:TIME);
 	float river=1.0-smoothstep(75.0,100.0,world.x);
 	float fine=1.0-smoothstep(0.035,0.20,max(fwidth(world.x),fwidth(world.z)));
 	vec2 p=world.xz;
@@ -102,6 +105,14 @@ void fragment() {
 		float hx=texture(water_detail,detail_uv(p+vec2(0.2,0.0))).r-texture(water_detail,detail_uv(p-vec2(0.2,0.0))).r;
 		float hz=texture(water_detail,detail_uv(p+vec2(0.0,0.2))).r-texture(water_detail,detail_uv(p-vec2(0.0,0.2))).r;
 		detail_slope=-vec2(hx,hz)/0.4*detail;
+	}
+	vec4 hydraulic,tracers;
+	sample_reach(p,hydraulic,tracers);
+	vec2 measured=mix(direction*speed*.8,hydraulic.xy,tracers.a);
+	if(tracers.a>0.) {
+		direction=normalize(measured+vec2(.00001));
+		speed=length(measured)/.8;
+		turbulence=max(turbulence,tracers.x*tracers.a);
 	}
 	// Rapids churn the foam, not the ripples: steeper ripples would mirror the sky.
 	float wave_turbulence=min(turbulence,0.3);
@@ -164,6 +175,7 @@ void fragment() {
 	}
 	// Silt and pollution from the water field tint the opaque water too.
 	vec4 quality=texture(field_b,field_uv(p));
+	quality.gb=max(quality.gb,water_load(tracers)*tracers.a);
 	ALBEDO=mix(mix(ALBEDO,vec3(0.36,0.35,0.30),quality.g*0.7),vec3(0.24,0.19,0.08),quality.b*0.8);
 	ALBEDO=mix(ALBEDO,mix(vec3(0.65,0.73,0.69),vec3(0.55,0.52,0.42),quality.b),foam*0.8);
 	METALLIC=0.12;

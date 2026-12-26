@@ -151,14 +151,37 @@ func select_wings(center: Vector3, size: Vector2, depth: float, east := false) -
 		var span := (corners[i]-corners[i-1]).abs()
 		view.box(root,Vector3(maxf(span.x,.09),.08,maxf(span.y,.09)),Vector3(mid.x,.1,mid.y),Color("f4d99a"))
 
+func select_blockade(id:int) -> void:
+	var wreck:Node3D=wreck_colliders[id].get_parent()
+	var selection:=view.selection
+	selection.visible=true
+	selection.position=wreck.position
+	for child in selection.get_children():
+		selection.remove_child(child)
+		child.queue_free()
+	var body:StaticBody3D=wreck_colliders[id]
+	for shape in body.get_children():
+		var size:Vector3=shape.shape.size
+		for side in [-1.,1.]:
+			var rail:=view.box(selection,Vector3(.11,.11,size.z),Vector3.ZERO,Color("f4d99a"))
+			rail.transform=shape.transform.translated_local(Vector3(side*size.x*.5,-size.y*.5+.18,0.))
+
 func _build_ruins() -> void:
+	var queues:=preload("res://scripts/pass_wrecks.gd").new()
+	add_child(queues)
 	for id in view.state.Frontier.RUINS:
 		if id in view.state.frontier.omitted_houses: continue
 		var site: Dictionary = view.state.Frontier.RUINS[id]
 		if site.has("wreck"):
-			var wreck:Node3D=view.map_layer.get_node("Terrain/OldStreets").wreck_nodes[id]
+			var streets=view.map_layer.get_node("Terrain/OldStreets")
+			var wreck:Node3D
 			var size:=Vector2(site.area.size)*Definitions.TILE_SIZE
-			wreck_colliders[id]=view._collider(wreck,Vector3(size.x,site.height,size.y),Vector3.UP*site.height*.5,"ruin",id)
+			if site.has("blockade"):
+				wreck_colliders[id]=queues.place(view,site)
+				wreck=wreck_colliders[id].get_parent()
+			else:
+				wreck=streets.wreck_nodes[id]
+				wreck_colliders[id]=view._collider(wreck,Vector3(size.x,site.height,size.y),Vector3.UP*site.height*.5,"ruin",id)
 			ruin_labels[id]=label(wreck,"",Vector3.UP*(site.height+.55))
 			ruin_labels[id].visibility_range_end=39
 			_update_wreck(id)
@@ -355,6 +378,7 @@ func _update_wreck(id:int) -> void:
 	var surveyed:=not Factory.surveys(site,frontier).is_empty()
 	var status:="%d LEFT"%Factory.total(Factory.available(site,frontier)) if surveyed else "SURVIVAL"
 	marker.text=site.name.to_upper()+" · "+status
+	if site.has("blockade"): marker.text="%d VEHICLES · %s"%[site.blockade.vehicles.size(),status]
 
 func update_live() -> void:
 	station.update_status(view.state.frontier.station)
@@ -438,7 +462,7 @@ func update_live() -> void:
 				var direction: Vector3=s.next_point-s.position
 				if direction.length()>0.001: node.rotation.y=atan2(-direction.x,-direction.z)
 		node.position=view.travel_pose(node,destination)
-		node.position.y=view.state.walking_surface_height(node.position)
+		node.position.y=view.travel_height(node.position)
 		var forward:=Vector3(-sin(node.rotation.y),0,-cos(node.rotation.y))
 		var right:=Vector3(cos(node.rotation.y),0,-sin(node.rotation.y))
 		# Sample near the axles as the vehicle straddles a landing or crest.
@@ -455,13 +479,13 @@ func update_live() -> void:
 		var front := node.position+forward*reach
 		var rear := node.position-forward*reach
 		if view.state.on_graded_deck(front) or view.state.on_graded_deck(rear) or view.state.on_graded_deck(node.position):
-			var a: float = view.state.walking_surface_height(front)
-			var b: float = view.state.walking_surface_height(rear)
+			var a: float = view.travel_height(front)
+			var b: float = view.travel_height(rear)
 			node.rotation.x = atan2(a-b,2*reach)
 			node.position.y = maxf(node.position.y-0.12,(a+b)*0.5)
 		else:
-			node.rotation.x=atan2(view.state.walking_surface_height(node.position+forward)-view.state.walking_surface_height(node.position-forward),2.0)
-		node.rotation.z=atan2(view.state.walking_surface_height(node.position+right*0.8)-view.state.walking_surface_height(node.position-right*0.8),1.6)
+			node.rotation.x=atan2(view.travel_height(node.position+forward)-view.travel_height(node.position-forward),2.0)
+		node.rotation.z=atan2(view.travel_height(node.position+right*0.8)-view.travel_height(node.position-right*0.8),1.6)
 
 func quad(surface: SurfaceTool,points: Array) -> void:
 	for i in [0,1,2,0,2,3]: surface.add_vertex(points[i])

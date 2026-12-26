@@ -156,6 +156,12 @@ static func drink(world,s: SettlerData) -> void:
 		if not Water.consume_at(world,world.get_building(int(s.water_source.building))):
 			route_water(world,s)
 			return
+	elif s.water_source.kind=="river":
+		for side in Water.SIDES:
+			var tile:Vector2i=s.need_target+side
+			if world.water_tiles.has(tile):
+				world._rivers.withdraw(world,tile,.002)
+				break
 	s.water_capacity=DRINK
 	s.water_seconds=DRINK
 	s.water_credit=s.need_drain

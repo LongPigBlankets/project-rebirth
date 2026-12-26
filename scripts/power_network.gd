@@ -12,7 +12,7 @@ static func flowing_cells(world) -> Dictionary:
 	# Rivers connect to the map boundary; closed pond components do not.
 	var found:Dictionary={}; var queue:Array=[]
 	for cell in world.water_tiles:
-		if not Definitions.on_map(cell+Vector2i.UP) or not Definitions.on_map(cell+Vector2i.DOWN):
+		if not Definitions.in_valley(cell+Vector2i.UP) or not Definitions.in_valley(cell+Vector2i.DOWN):
 			found[cell]=true; queue.append(cell)
 	var cursor:=0
 	while cursor<queue.size():

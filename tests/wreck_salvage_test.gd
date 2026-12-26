@@ -35,6 +35,9 @@ func run() -> void:
 	driver.path.clear()
 	driver.driving=true
 	cart.fuel_metres=800.
+	# A newly assigned driver starts on automatic haulage. The player's
+	# Send to wreck order sets the return site for repeated salvage runs.
+	check(w.Carts.order(w,cart,lorry.dock,true),"Dispatch to the wreck")
 	var session:=SimulationSession.new(w)
 	var load_args:={"cart":cart.id,"ruin":64,"section":"vehicle","all":true}
 	check(not session.submit("factory_collect",load_args).ok,"No loading before survey")

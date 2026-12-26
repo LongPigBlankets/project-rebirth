@@ -7,6 +7,7 @@ var _parked:Array[SettlerData]=[]
 var order:Dictionary={}
 var decks:Dictionary={}
 var loads:Dictionary={}
+var single_track_loads:Dictionary[int,int]={}
 var max_speed:=0.0
 var candidate_checks:=0
 func cell(point:Vector3) -> Vector2i:
@@ -20,6 +21,7 @@ func _add(s:SettlerData,i:int) -> void:
 	if s.inside_building>=0: return
 	max_speed=maxf(max_speed,s.walking_speed())
 	_load(s.position,2 if s.motor_vehicle() else 1)
+	if s.motor_vehicle(): _section_load(Definitions.world_tile(s.position),1)
 	var key:=cell(s.position)
 	_insert(buckets,key,s)
 	if s.motor_vehicle(): _insert(vehicles,key,s)
@@ -27,6 +29,7 @@ func _add(s:SettlerData,i:int) -> void:
 func rebuild(people:Array[SettlerData],world=null) -> void:
 	decks=world.bridge_tiles if world!=null else {}
 	loads.clear()
+	single_track_loads.clear()
 	buckets.clear()
 	vehicles.clear()
 	order.clear()
@@ -64,7 +67,14 @@ func _load(position:Vector3,units:int) -> void:
 	var bridge=decks.get(Definitions.world_tile(position))
 	if bridge!=null: loads[bridge]=loads.get(bridge,0)+units
 
+func _section_load(tile:Vector2i,amount:int) -> void:
+	var section:=Definitions.Extent.single_track(tile)
+	if section!=0: single_track_loads[section]=single_track_loads.get(section,0)+amount
+
 func moved(s:SettlerData,previous:Vector3) -> void:
+	if s.motor_vehicle() and Definitions.world_tile(previous)!=Definitions.world_tile(s.position):
+		_section_load(Definitions.world_tile(previous),-1)
+		_section_load(Definitions.world_tile(s.position),1)
 	if not decks.is_empty() and Definitions.world_tile(previous)!=Definitions.world_tile(s.position):
 		var units:=2 if s.motor_vehicle() else 1
 		_load(previous,-units)

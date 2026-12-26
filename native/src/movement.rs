@@ -107,6 +107,7 @@ pub struct Map<'a> {
     pub graph: &'a Graph,
     pub bridges: Vec<Bridge>,
     pub decks: HashMap<usize, usize>,
+    pub single_track_loads: HashMap<i32, i32>,
 }
 impl Map<'_> {
     fn tile(&self, p: V) -> Option<usize> {
@@ -114,23 +115,40 @@ impl Map<'_> {
         self.graph.id(x, z)
     }
     fn walk(&self, p: V) -> bool {
-        self.tile(p).is_some_and(|i| self.graph.solid[i] == 0)
+        self.graph.walk_cell(p.tile())
     }
     fn edge(&self, a: V, b: V) -> bool {
-        self.tile(a)
-            .zip(self.tile(b))
-            .is_some_and(|(i, j)| self.graph.edge(i, j))
+        self.graph.walk_edge(a.tile(), b.tile())
     }
     fn deck(&self, p: V) -> Option<usize> {
         self.decks.get(&self.tile(p)?).copied()
     }
     fn admit(&self, s: &Person, b: V) -> bool {
+        if s.motor() && s.p.tile() != b.tile() {
+            let next = self.graph.single_track(b.tile());
+            if next != 0
+                && next != self.graph.single_track(s.p.tile())
+                && self.single_track_loads.get(&next).is_some_and(|&n| n > 0)
+            {
+                return false;
+            }
+        }
         self.deck(b).is_none_or(|j| {
             self.deck(s.p) == Some(j)
                 || self.bridges[j].load + s.units() <= self.bridges[j].capacity
         })
     }
+    fn section_load(&mut self, at: V, amount: i32) {
+        let section = self.graph.single_track(at.tile());
+        if section != 0 {
+            *self.single_track_loads.entry(section).or_default() += amount;
+        }
+    }
     fn change_load(&mut self, s: &Person, b: V) {
+        if s.motor() && s.p.tile() != b.tile() {
+            self.section_load(s.p, -1);
+            self.section_load(b, 1);
+        }
         let (old, new) = (self.deck(s.p), self.deck(b));
         if old == new {
             return;
@@ -142,12 +160,13 @@ impl Map<'_> {
             self.bridges[i].load += s.units();
         }
     }
-    fn segment(&self, a: V, b: V) -> bool {
+    fn segment(&self, a: V, b: V, access: u8) -> bool {
         let n = (((a - b).len() as f64 / 0.2).ceil() as usize).max(1);
         let mut last = a;
         for k in 0..=n {
             let next = a.lerp(b, k as f32 / n as f32);
-            if !self.walk(next) || !self.edge(last, next) {
+            if !self.walk(next) || !self.graph.allows(next.tile(), access) || !self.edge(last, next)
+            {
                 return false;
             }
             last = next;
@@ -164,11 +183,28 @@ impl Map<'_> {
         routes: &mut Routes,
         start: V,
         goal: V,
-        motor: bool,
+        access: u8,
         blocked: Vec<Cell>,
     ) -> (Status, Vec<V>) {
+        let motor = access != 0;
         let Some((a, b)) = self.tile(start).zip(self.tile(goal)) else {
-            return (Status::Invalid, vec![]);
+            let path = self
+                .graph
+                .long_route(start.tile(), goal.tile(), &blocked, access);
+            if path.len() < 2 {
+                return (Status::Invalid, vec![]);
+            }
+            let mut points: Vec<V> = path
+                .into_iter()
+                .map(|(x, z)| V((2 * x + 1) as f32, (2 * z + 1) as f32))
+                .collect();
+            if self.segment(start, points[1], access) {
+                points.remove(0);
+            }
+            if motor {
+                self.align(&mut points, start, &routes.streets);
+            }
+            return (Status::Search, points);
         };
         let cells = blocked
             .into_iter()
@@ -179,7 +215,7 @@ impl Map<'_> {
             return (status, vec![]);
         }
         let mut points = Vec::with_capacity(path.len());
-        if !self.segment(start, self.centre(path[1])) {
+        if !self.segment(start, self.centre(path[1]), access) {
             points.push(self.centre(path[0]));
         }
         points.extend(path[1..].iter().map(|&i| self.centre(i)));
@@ -291,11 +327,7 @@ impl Map<'_> {
         let z = p.1.floor();
         let u = (p.0 - x) as f64;
         let v = (p.1 - z) as f64;
-        let h = |i, j| {
-            self.graph
-                .id(x as i32 + i, z as i32 + j)
-                .map_or(0., |k| self.graph.heights[k] as f64)
-        };
+        let h = |i, j| self.graph.level((x as i32 + i, z as i32 + j));
         let lo = h(0, 0) + (h(1, 0) - h(0, 0)) * u;
         let hi = h(0, 1) + (h(1, 1) - h(0, 1)) * u;
         lo + (hi - lo) * v
@@ -349,6 +381,7 @@ const DRIVING: u32 = 1 << 2;
 const WEAR: u32 = 1 << 3;
 const MOTOR: u32 = 1 << 4;
 const ENGAGED: u32 = 1 << 5;
+const HEAVY: u32 = 1 << 6;
 
 #[derive(Default)]
 pub struct Person {
@@ -383,6 +416,15 @@ impl Person {
     }
     pub fn driving(&self) -> bool {
         self.flags & DRIVING != 0
+    }
+    fn access(&self) -> u8 {
+        if !self.motor() {
+            0
+        } else if self.flags & HEAVY == 0 {
+            1
+        } else {
+            2
+        }
     }
     fn motor(&self) -> bool {
         self.flags & MOTOR != 0
@@ -542,7 +584,7 @@ pub struct Frame<'a> {
     pub wear: Vec<i32>,
     pub grid: Grid,
 }
-type Detour<'a> = dyn FnMut(&Map<'_>, V, V, bool, Vec<Cell>) -> Vec<V> + 'a;
+type Detour<'a> = dyn FnMut(&Map<'_>, V, V, u8, Vec<Cell>) -> Vec<V> + 'a;
 
 impl<'a> Frame<'a> {
     pub fn new(mut map: Map<'a>, people: Vec<Person>, mut grid: Grid, wear_grid: WearGrid) -> Self {
@@ -555,6 +597,11 @@ impl<'a> Frame<'a> {
             vmax = vmax.max(s.speed);
             if let Some(deck) = map.deck(s.p) {
                 map.bridges[deck].load += s.units();
+            }
+            // Rebuild from vehicle positions, including parked pickups,
+            // so no reservations survive a reload or an abandoned trip.
+            if s.motor() {
+                map.section_load(s.p, 1);
             }
             grid.insert(s.p.cell(), i);
         }
@@ -590,7 +637,7 @@ impl<'a> Frame<'a> {
                     if self.map.walk(point)
                         && self.map.admit(s, point)
                         && !self.grid.occupied(&self.people, point, Some(i), 1.)
-                        && self.map.segment(start, point)
+                        && self.map.segment(start, point, s.access())
                     {
                         self.map.change_load(s, point);
                         self.grid.update(i, start, point);
@@ -622,9 +669,11 @@ impl<'a> Frame<'a> {
         for &b in &s.path[s.head..] {
             let (x, z) = at.tile();
             let (u, v) = b.tile();
-            if self.map.deck(at).is_some()
+            if self.map.tile(at).is_none()
+                || self.map.tile(b).is_none()
+                || self.map.deck(at).is_some()
                 || self.map.deck(b).is_some()
-                || !self.map.walk(b)
+                || !self.map.walk(b) && self.map.graph.allows(b.tile(), s.access())
                 || !self.map.edge(at, b)
                 || !self.map.walk(V(at.0, b.1))
                 || !self.map.walk(V(b.0, at.1))
@@ -733,6 +782,7 @@ impl<'a> Frame<'a> {
         );
         let clear = |b: V| {
             self.map.walk(b)
+                && self.map.graph.allows(b.tile(), s.access())
                 && self.map.edge(a, b)
                 && neighbours.iter().all(|&j| {
                     let o = &self.people[j];
@@ -763,7 +813,7 @@ impl<'a> Frame<'a> {
                     }
                 }
                 if !blocked.is_empty() {
-                    let path = detour(&self.map, a, finish, s.motor(), blocked);
+                    let path = detour(&self.map, a, finish, s.access(), blocked);
                     if !path.is_empty() && path != s.path[s.head..] {
                         let s = &mut self.people[i];
                         s.retry = retry;
@@ -774,7 +824,10 @@ impl<'a> Frame<'a> {
                     }
                 }
             }
-            if s.head + 1 < s.path.len() && dist < 1.1 && self.map.segment(a, s.path[s.head + 1]) {
+            if s.head + 1 < s.path.len()
+                && dist < 1.1
+                && self.map.segment(a, s.path[s.head + 1], s.access())
+            {
                 let s = &mut self.people[i];
                 s.head += 1;
                 s.retry = retry;
@@ -886,6 +939,7 @@ mod tests {
         };
         let map = Map {
             graph: &graph,
+            single_track_loads: HashMap::new(),
             bridges: vec![bridge],
             decks: HashMap::from([(7, 0)]),
         };
@@ -932,6 +986,7 @@ mod tests {
         let graph = Graph::build(6, [0, 0], [2.; 2], &[0; 36], &[0.; 36], &[]).unwrap();
         let map = Map {
             graph: &graph,
+            single_track_loads: HashMap::new(),
             bridges: vec![],
             decks: HashMap::new(),
         };

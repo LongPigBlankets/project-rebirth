@@ -143,7 +143,7 @@ func force_place(kind:String,tile:Vector2i,turns:int) -> BuildingData:
 	return b
 func area_clear(rect:Rect2i,margin:int) -> bool:
 	var grown:=rect.grow(margin)
-	if not Definitions.map_region().encloses(grown): return false
+	if not Definitions.valley_region().encloses(grown): return false
 	for b in w.buildings:
 		if Rect2i(b.tile,b.footprint()).intersects(grown): return false
 	for y in range(grown.position.y,grown.end.y):
@@ -166,7 +166,7 @@ func river_site(size:Vector2i) -> Vector2i:
 	# than 4 tiles (a turbine under a dam) take a 4-wide crossing and sit one tile in from the west.
 	var width:=maxi(size.x,4)
 	var flowing:Dictionary=preload("res://scripts/power_network.gd").flowing_cells(w)
-	var region:=Definitions.map_region()
+	var region:=Definitions.valley_region()
 	var best:=Vector2i(-1,-1); var best_score:=-1.0
 	for y in range(region.position.y,region.end.y-size.y):
 		for x in range(region.position.x,region.end.x-width):

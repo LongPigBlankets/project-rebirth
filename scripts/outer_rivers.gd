@@ -14,15 +14,24 @@ static func west_bank(y: int) -> int:
 	var d := y - clampi(y,65,82)
 	return WEST.x + 1 + roundi(3.0*sin(d*0.11))
 
+# The former backdrop now ends on visible ground. Round the free ends of
+# the wide channels into pools. Rendering and navigation share these tiles.
+static func _cap(distance:float,width:int) -> int:
+	var radius:=width*0.5
+	if distance>=radius: return 0
+	return roundi(radius-sqrt(maxf(0.0,radius*radius-pow(radius-distance,2.0))))
+
 static func channels(water: Dictionary, level, apron := false) -> void:
 	for x in range(-13 if apron else 0,180 if apron else 125):
 		if apron and x >= 0 and x < 125: continue
 		var bank := north_bank(x)
-		for y in range(bank,bank+NORTH_WIDTH): water[Vector2i(x,y)] = level
+		var cut:=_cap(mini(x+13,179-x)+0.5,NORTH_WIDTH) if apron else 0
+		for y in range(bank+cut,bank+NORTH_WIDTH-cut): water[Vector2i(x,y)] = level
 	for y in range(-150 if apron else 50,100):
 		if apron and y >= 50 and y < 100: continue
 		var bank := west_bank(y)
-		for x in range(bank,bank+WEST_WIDTH): water[Vector2i(x,y)] = level
+		var cut:=_cap(y+150.5,WEST_WIDTH) if apron else 0
+		for x in range(bank+cut,bank+WEST_WIDTH-cut): water[Vector2i(x,y)] = level
 
 static func populate(world) -> void:
 	channels(world.water_tiles,true)

@@ -55,7 +55,7 @@ static func seed_caches(world,seed_value: int) -> void:
 		for attempt in range(2000):
 			# Starter brick stashes are on the camp side of the river, away from the base.
 			var tile:=Vector2i(rng.randi_range(32,90),rng.randi_range(10,88)) if i<2 else Vector2i(rng.randi_range(region.position.x+2,region.end.x-3),rng.randi_range(region.position.y+2,region.end.y-3))
-			if tile.distance_to(world.depot)<14 or not world.walkable(tile): continue
+			if not Definitions.in_valley(tile) or tile.distance_to(world.depot)<14 or not world.walkable(tile): continue
 			if world.navigation.get_id_path(world.depot,tile).is_empty(): continue
 			if world.resources.any(func(r): return r.cell==tile and r.quantity>0): continue
 			if world.caches.any(func(c): return DataSchema.vector2i_value(c.location).distance_to(tile)<8): continue

@@ -1,5 +1,6 @@
 extends Node3D
 const Station=preload("res://scripts/substation.gd")
+const RidgeSpurs=preload("res://scripts/ridge_spurs.gd")
 const BridgeLayout = preload("res://scripts/bridge_layout.gd")
 
 const Accordion = preload("res://scripts/settler_accordion.gd")
@@ -163,7 +164,8 @@ func _ready() -> void:
 	simulation.create_map()
 	shadow_settings.load_preferences()
 	_create_view()
-	camera_controller.height_sampler=func(point: Vector3) -> float: return state.walking_surface_height(point)
+	camera_controller.height_sampler=func(point: Vector3) -> float:
+		return RidgeSpurs.surface(point,state.walking_surface_height(point))
 	add_child(camera_controller)
 	_update_camera()
 	_create_ui()
@@ -218,7 +220,7 @@ func _physics_process(delta: float) -> void:
 		simulation.advance_real_seconds(delta, speed)
 		_sync_snapshot()
 	view.update_people(delta if speed > 0 else 0.0,speed)
-	if not game_menu.visible: view.update_lighting(speed)
+	if not game_menu.visible: view.update_lighting(speed,simulation.water_clock())
 	shadow_settings.update_distance(view,distance)
 	if selected_kind == "settler":
 		var s = _selected_settler()
@@ -397,18 +399,119 @@ func _unhandled_input(event: InputEvent) -> void:
 				if not build_kind.is_empty(): build_rotation = (build_rotation + 1) % 4
 			KEY_SPACE: _toggle_pause()
 			KEY_F: _focus_selected()
+			KEY_HOME: camera_controller.survey(Vector2(100,99),0.3,0.85,90)
+			KEY_C: camera_controller.survey(Vector2(-400,Definitions.Extent.shore(-400)+2),0.88,0.16,86)
+			KEY_V: camera_controller.survey(Vector2(1450,-8450),0.04,0.56,815)
+			KEY_P: _survey_blockade()
+			KEY_J: _survey_plateau(Vector2(-3190,10490),2.78,.53,810)
+			KEY_U: _survey_plateau(Vector2(40,10290),-.67,.84,735)
+			KEY_K: _survey_plateau(Vector2(2320,-3860),.43,.35,815)
+			KEY_L: camera_controller.survey(Vector2(2300,9990),3.34,0.32,820)
+			KEY_N: _survey_climb()
+			KEY_I: _survey_fork()
+			KEY_O: _survey_pass(event.shift_pressed)
+			KEY_Y:
+				if event.shift_pressed: _survey_wall()
+				else: _survey_bay()
+			KEY_M: camera_controller.survey(Vector2(4860,120),-1.08,0.15,540)
 			KEY_H: _set_roofs(not roofs_shown)
 			KEY_F5: _save()
 			KEY_F9: _load()
 
+var next_climb:=0
+var next_fork:=0
+var next_pass:=0
+
+func _survey_fork() -> void:
+	for i in RidgeSpurs.Trails.sites.size():
+		var site:Dictionary=RidgeSpurs.Trails.sites[next_fork]
+		next_fork=(next_fork+1)%RidgeSpurs.Trails.sites.size()
+		var fork:Dictionary=site.fork
+		if fork.is_empty(): continue
+		var centre:Vector2=fork.junction.lerp(Vector2(fork.goal),.5)
+		camera_controller.survey(centre,RidgeSpurs.Trails.bearing(site),.8,170.)
+		message("%s · Footpath from %s · %.0f m" % [fork.name,site.name,fork.level])
+		return
+
+var next_blockade:=0
+
+func _survey_blockade() -> void:
+	var sites:=Definitions.Extent.blockades.values()
+	var gate:Dictionary=sites[next_blockade]
+	next_blockade=(next_blockade+1)%sites.size()
+	camera_controller.survey(gate.centre,atan2(gate.direction.x,gate.direction.y)+.27,1.13,clampf(gate.spine.size()*9.,98.,230.))
+	var kind:="Low saddle" if gate.road<0 else "Paved pass"
+	var status:="Open" if gate.id in state.frontier.recovered_houses else "Survey and salvage the wreckage to reopen"
+	if gate.id not in state.frontier.recovered_houses: kind+=" · %d vehicles"%gate.vehicles.size()
+	message("%s · %s · P for next crossing"%[kind,status])
+
+var next_wall:=0
+
+func _survey_wall() -> void:
+	# Visit one representative section per road, then each low saddle.
+	var walls:Dictionary=RidgeSpurs.Trails.ROADS.get_meta("walls")
+	var crossings:=range(Definitions.Extent.passes.size())
+	for gate in Definitions.Extent.blockades.values():
+		if gate.road<0: crossings.append(-gate.id)
+	for step in crossings.size():
+		var id:int=crossings[next_wall]
+		next_wall=(next_wall+1)%crossings.size()
+		for patch in walls.values():
+			for wall in patch:
+				if wall.road!=id: continue
+				var rows:PackedFloat32Array=wall.rows
+				var i:=(rows.size()/7/2)*7
+				var angle:=atan2(-rows[i+4],-rows[i+5])
+				camera_controller.survey(Vector2(rows[i],rows[i+2]),angle+.92,.61,53.)
+				message("Retaining wall · Shift+Y for next crossing")
+				return
+
+var next_bay:=0
+
+func _survey_bay() -> void:
+	const Land=Definitions.Extent
+	for i in Land.passes.size():
+		var road:Dictionary=Land.passes[next_bay]
+		next_bay=(next_bay+1)%Land.passes.size()
+		if road.bays.is_empty(): continue
+		var point:Vector2=road.bays[road.bays.size()/2]
+		var axis:Vector2=Vector2(road.goal-road.start)
+		camera_controller.survey(point,atan2(axis.x,axis.y)+.45,.94,100.)
+		message("%s – %s · %d passing bays" % [Land.REGIONS[road.regions[0]],Land.REGIONS[road.regions[1]],road.bays.size()])
+		return
+
+func _survey_pass(bends:bool=false) -> void:
+	const Land=Definitions.Extent
+	var road:Dictionary=Land.passes[next_pass]
+	next_pass=(next_pass+1)%Land.passes.size()
+	var dir:Vector2=road.facing if bends else road.bearing
+	if bends:
+		camera_controller.survey(road.bend,atan2(dir.x,dir.y)+.25,.99,235.)
+	else:
+		camera_controller.survey(Vector2(road.crest),atan2(dir.x,dir.y)+.28,.59,185.)
+	var kind:="Single-track dirt" if road.lanes==1 else "%d lanes · Paved"%road.lanes
+	if road.gate!=-1 and road.gate not in state.frontier.recovered_houses: kind+=" · Blocked"
+	message("%s – %s · %s · %d%% · %.0f m" % [Land.REGIONS[road.regions[0]],Land.REGIONS[road.regions[1]],kind,road.fraction*100.,road.level])
+
+func _survey_climb() -> void:
+	var site:Dictionary=RidgeSpurs.Trails.sites[next_climb]
+	next_climb=(next_climb+1)%RidgeSpurs.Trails.sites.size()
+	camera_controller.survey(Vector2(site.origin)+Vector2.ONE*160.,RidgeSpurs.Trails.bearing(site),.59,285.)
+	message("%s · %s · %.0f m ascent" % [site.name,"Pickup track" if site.pickup else "Footpath",site.level-site.base])
+
+func _survey_plateau(at:Vector2,bearing:float,angle:float,zoom:float) -> void:
+	camera_controller.survey(at,bearing,angle,zoom)
+	var region:=Definitions.Extent.region_name(Definitions.world_tile(camera_target))
+	message("%s · %.0f m" % [region,camera_target.y])
+
 func _ground_point(screen: Vector2) -> Variant:
-	return preload("res://scripts/terrain_elevation.gd").raycast(state.terrain_heights,camera.project_ray_origin(screen),camera.project_ray_normal(screen))
+	return preload("res://scripts/terrain_elevation.gd").raycast(state.terrain_heights,camera.project_ray_origin(screen),camera.project_ray_normal(screen),RidgeSpurs.surface)
 
 func _context_order(screen: Vector2, force_move: bool = false) -> void:
 	var s = _selected_settler()
 	var target: Dictionary = {}
 	var origin = camera.project_ray_origin(screen)
-	var query = PhysicsRayQueryParameters3D.create(origin, origin + camera.project_ray_normal(screen) * 700)
+	var query = PhysicsRayQueryParameters3D.create(origin, origin + camera.project_ray_normal(screen) * camera.far)
 	var hit = get_world_3d().direct_space_state.intersect_ray(query)
 	if not force_move and not hit.is_empty():
 		var collider: Object = hit.collider
@@ -445,6 +548,19 @@ func _context_order(screen: Vector2, force_move: bool = false) -> void:
 		if target.get("kind")=="ruin":
 			var site:=state.Frontier.salvage_site(target.id,state.frontier.station)
 			if not site.is_empty(): tile=state.Frontier.Factory.dock(site,cart)
+		if not Definitions.Extent.permits(tile,state.Carts.access(cart)):
+			var track:=Definitions.Extent.trails[tile]
+			if track.y&Definitions.Extent.PASS:
+				message("Lorries need a paved pass. This dirt road only fits a pickup.")
+				return
+			if track.y&Definitions.Extent.FORK:
+				message("Footpath only beyond the junction.")
+				return
+			var site:Dictionary=RidgeSpurs.Trails.sites[track.z]
+			if not site.pickup: message("Footpath only. People and wheelbarrows can climb here.")
+			elif cart.get("vehicle_kind")=="lorry": message("This track is too narrow for lorries.")
+			else: message("Choose the centre of the track or landing to clear the wall.")
+			return
 		message("Cart destination assigned." if _command("cart_order",{"cart":selected_id,"tile":tile,"site":not target.is_empty()}).ok else "Assign a driver and choose a reachable destination.")
 		return
 	if not target.is_empty():
@@ -509,7 +625,7 @@ func _context_order(screen: Vector2, force_move: bool = false) -> void:
 
 func _pick(screen: Vector2) -> void:
 	var origin = camera.project_ray_origin(screen)
-	var query = PhysicsRayQueryParameters3D.create(origin, origin + camera.project_ray_normal(screen) * 700)
+	var query = PhysicsRayQueryParameters3D.create(origin, origin + camera.project_ray_normal(screen) * camera.far)
 	var hit = get_world_3d().direct_space_state.intersect_ray(query)
 	if hit.is_empty():
 		selected_kind = ""
@@ -551,7 +667,9 @@ func _select(kind: String, id: int) -> void:
 			elif kind=="ruin": point=state.Frontier.ruin_center(id,state.frontier.omitted_houses)
 			var size := Vector2(2,3) if kind=="cart" else Vector2(10,10)
 			if kind=="ruin": size = Vector2(state.Frontier.RUINS[id].area.size) * Definitions.TILE_SIZE
-			if kind=="ruin" and state.Frontier.RUINS[id].has("wing"):
+			if kind=="ruin" and state.Frontier.RUINS[id].has("blockade"):
+				view.frontier_view.select_blockade(id)
+			elif kind=="ruin" and state.Frontier.RUINS[id].has("wing"):
 				view.frontier_view.select_wings(point,size,state.Frontier.RUINS[id].wing*Definitions.TILE_SIZE,state.Frontier.RUINS[id].get("east",false))
 			else:
 				view.select_at(point,size)
@@ -1110,7 +1228,7 @@ func _create_ui() -> void:
 	bottom_style.content_margin_top=6
 	bottom_style.content_margin_bottom=6
 	bottom_panel.add_theme_stylebox_override("panel",bottom_style)
-	bottom_panel.tooltip_text="Two-finger pan · pinch zoom · Shift + two fingers orbit/tilt · right-click or Command-click assign/move · WASD pan · F focus · Space pause · F11 fullscreen"
+	bottom_panel.tooltip_text="C coast · M mountains · Home settlement · Shift + WASD fast pan · pinch zoom · Shift + two fingers orbit/tilt · right-click or Command-click assign/move · WASD pan · F focus · Space pause · F11 fullscreen"
 	ui.add_child(bottom_panel)
 	var actions:=HBoxContainer.new()
 	actions.add_theme_constant_override("separation",6)

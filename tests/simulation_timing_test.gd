@@ -25,7 +25,7 @@ func snapshot(w: WorldState) -> Dictionary:
 		people.append({"record":s.to_dict(),"path":s.path,"avoidance":s.avoidance_retry,"working":s.working,"animation_distance":s.animation_distance,"work_animation_time":s.work_animation_time})
 	var structures:=[]
 	for b in w.buildings: structures.append(b.to_dict())
-	return {"people":people,"buildings":structures,"stock":w.stock,"resources":w.resources,"ground_goods":w.ground_goods,"research":w.research.extracted,"frontier":w.frontier.to_dict(),"elapsed":w.elapsed,"tick":w.tick_remainder}.duplicate(true)
+	return {"rivers":w._rivers.save(),"people":people,"buildings":structures,"stock":w.stock,"resources":w.resources,"ground_goods":w.ground_goods,"research":w.research.extracted,"frontier":w.frontier.to_dict(),"elapsed":w.elapsed,"tick":w.tick_remainder}.duplicate(true)
 func run() -> void:
 	var baseline:Array[Dictionary]=[]
 	for mode in ["1x","2x","5x","jitter","large"]:

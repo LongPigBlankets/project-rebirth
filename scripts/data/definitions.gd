@@ -193,9 +193,15 @@ static func _transport_classes() -> Dictionary:
 const SOUTHEAST_GAP := Rect2i(0,100,125,160)
 const NORTHWEST_GAP := Rect2i(-130,-75,130,125)
 
+const Extent=preload("res://scripts/world_extent.gd")
 static func map_region() -> Rect2i:
-	var a: Array = Catalog.document("map_features").get("bounds_tiles",[-130,-75,255,335])
-	return Rect2i(int(a[0]),int(a[1]),int(a[2]),int(a[3]))
+	return Extent.REGION
+
+static func valley_region() -> Rect2i:
+	return Extent.CORE
+
+static func in_valley(tile:Vector2i) -> bool:
+	return Extent.CORE.has_point(tile) and not NORTHWEST_GAP.has_point(tile) and not SOUTHEAST_GAP.has_point(tile)
 
 static func on_map(tile: Vector2i) -> bool:
-	return map_region().has_point(tile) and not NORTHWEST_GAP.has_point(tile) and not SOUTHEAST_GAP.has_point(tile)
+	return Extent.REGION.has_point(tile)

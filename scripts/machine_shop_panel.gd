@@ -74,6 +74,8 @@ func build(owner_ui, factory: Dictionary) -> void:
 	if site.has("wreck"):
 		sections.hide()
 		dispatch.text="Send to wreck"
+		if site.has("blockade"):
+			ui._paragraph(self,"%d vehicles · %d destroyed · %d damaged"%[site.blockade.vehicles.size(),site.destroyed,site.blockade.vehicles.size()-site.destroyed])
 		if site.has("station_lorry"):
 			ui._paragraph(self,"Recover all goods to clear the lorry. Stale diesel needs a vehicle.").name="ClearanceHint"
 			ui._button(self,"Back to substation",func(): ui._select("substation",0))
@@ -116,7 +118,13 @@ func send_worker() -> void:
 	var done: bool = key in Factory.surveys(site,ui.state.frontier)
 	var result: Dictionary
 	if done:
-		result = ui._command("move",{"settler":worker_id(),"tile":Factory.door(site,key)})
+		var worker=ui.state.get_settler(worker_id())
+		if worker==null: return
+		var door:=Factory.work_position(site,key,worker.position)
+		result = ui._command("move",{"settler":worker_id(),"tile":door})
+		if not result.ok and site.has("blockade"):
+			var sides:Array=site.blockade.doors
+			result=ui._command("move",{"settler":worker_id(),"tile":sides[1] if door==sides[0] else sides[0]})
 	else:
 		result = ui._command("recover_ruin",{"settler":worker_id(),"ruin":site.id,"section":key})
 	if site.has("wreck"):
@@ -132,7 +140,13 @@ func vehicle_order(deliver: bool) -> void:
 	if deliver:
 		result = ui._command("cart_unload",{"cart":vehicle_id()})
 	else:
-		result = ui._command("cart_order",{"cart":vehicle_id(),"tile":Factory.dock(site,cart),"site":true})
+		var dock:=Factory.dock(site,cart)
+		result = ui._command("cart_order",{"cart":vehicle_id(),"tile":dock,"site":true})
+		# A lorry on the near side of a bend may only be able to get to
+		# the other loading point while the direct crossing is blocked.
+		if not result.ok and site.has("blockade"):
+			var sides:Array=site.blockade.docks
+			result=ui._command("cart_order",{"cart":vehicle_id(),"tile":sides[1] if dock==sides[0] else sides[0],"site":true})
 	ui.message(("Returning to Storage." if deliver else "Heading to the wreck." if site.has("wreck") else "Heading to the loading bay.") if result.ok else "Assign a driver and clear the route.")
 	refresh()
 
@@ -263,6 +277,7 @@ func refresh() -> void:
 				contents.text="A Survival settler clears the loose rubble on arrival."
 			else:
 				contents.text="Survey the wreck to identify its contents."
+				if site.has("blockade"): contents.text="Survey from either side, then collect all salvage to reopen the pass."
 		elif here:
 			worker_status.text=worker_status.text.replace("At the section","At the wreck")
 		else:

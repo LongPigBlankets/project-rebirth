@@ -1,13 +1,13 @@
-# Water field: the contract between water state and water rendering
+# Water fields and rendering
 
-`scripts/water_field.gd` holds everything the renderer needs to draw water, as a grid
-of 2 m cells over the whole landscape (the map and the surrounding hills, world
-−160…360 m on both axes). Cells line up with map tiles: tile (0,0) is cell (80,80).
+`scripts/water_field.gd` holds the settlement valley’s base water in 330 × 330 cells
+of 2 m each. Both axes run from −300 m to 360 m. Tile (0, 0) is cell (150, 150).
+The shoreline mask samples 331 × 331 corners. All valley quality settings and mist
+share the same transform in `shaders/river_coordinates.gdshaderinc`.
 
-Today a stand-in fills it from the fixed map (`terrain_layer.gd` builds it from
-`world.water_tiles`, `world.water_surface` and the river courses). A water simulation
-can write the same arrays and call `upload()` instead; nothing else in rendering reads
-gameplay water directly.
+`terrain_layer.gd` builds the base water from `world.water_tiles`,
+`world.water_surface` and the river courses. The expanded region uses its own
+surveyed channels. Both surfaces overlay the same live water data.
 
 ## Per-cell data
 
@@ -80,17 +80,24 @@ carry a quarter-metre patch (`scripts/rapid_detail.gd`, described in
 [western-river.md](western-river.md)): a half-float texture of surface height,
 aeration and current (m/s) over a rectangle on whole metres, and its own quarter-metre
 mesh. The main water mesh leaves the rectangle out, and every water shader blends the
-patch in over its outer 1.5 m, so the two meet exactly. The patch is presentation
-only, baked from the field, the terrain and the boulders: gameplay and a simulation
-keep reading and writing the field. A simulation that changes a rapid's discharge
-would rebake its patch. On the 5 km map, patches like this would sit in a sparse atlas,
-baked near the camera.
+patch in over its outer 1.5 m, so the two meet exactly. The patch adds detail around boulders and steep drops.
 
-## Adapting a simulation
+## Live sections
 
-The Codex surface-water solver (`scripts/water/surface_water.gd` in the
-`machine-tool-g4-direct` worktree) already produces bed, depth and face flows on 2 m
-cells. Mapping its region onto this grid is an offset copy: surface = bed + depth,
-velocity = face flow ÷ (cell width × depth), turbulence from its mixing field,
-sediment and pollutant from its quality concentrations normalised to the display
-thresholds. Call `upload()` after each hydraulic step that changed anything.
+The [active river manager](../scripts/water/active_rivers.gd) steps connected groups
+of 16 × 16 cells. It publishes a new dictionary of packed floats per water tick.
+`WorldSnapshot` carries those values while the mutable solvers stay in the simulation.
+`scripts/water/reach_textures.gd` uploads a page table when the set of active keys
+changes and refreshes the data atlas when a new frame arrives.
+
+Each 32 × 16 texel page contains two adjacent RGBA fields. The first holds
+X and Z velocity in m/s, stage offset in metres and depth in metres. The second
+holds mixing, sediment and pollutant concentrations in kg/m³, and a blend weight.
+The weight tapers at the perimeter where surveyed flow takes over. Connected
+neighbours exchange water and tracers before publication.
+
+The table uses the game tile coordinates with an eight-tile Z offset so the
+starting bridge is near the centre of its page. Addressing and sampling are shared
+by the regional shader and all three valley shaders in
+`shaders/hydraulics.gdshaderinc`. See [the expanded world](expanded-world.md#water-from-the-mountains-to-the-sea)
+for triggers, timing and boundary behaviour.

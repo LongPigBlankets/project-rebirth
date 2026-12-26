@@ -52,7 +52,98 @@ func record_detours(stats:PackedInt64Array) -> void:
 	native_searches+=stats[2]
 	component_hits+=stats[3]
 
+const Extent=preload("res://scripts/world_extent.gd")
+const Outskirts=preload("res://scripts/outskirts.gd")
+const Guide=preload("res://scripts/regional_guide.gd")
+var _guide:Guide
+var expanded:=false
+var exterior:Dictionary={}
+var apron:Dictionary={}
+var exterior_sites:=false
 var grid:=AStarGrid2D.new()
+
+func bounds() -> Rect2i:
+	return Extent.REGION if expanded else region
+
+# Keep visual river continuations solid without turning them into fresh
+# water sources or changing the original connected river catchments.
+func reset_exterior() -> void:
+	_guide=null
+	exterior.clear()
+	exterior_sites=false
+	if apron.is_empty():
+		preload("res://scripts/outer_rivers.gd").channels(apron,true,true)
+		var river=preload("res://scripts/river_course.gd")
+		for z in range(-80,180):
+			if z>=100:
+				var span:Vector2i=river.main_span(z)
+				for x in range(span.x,span.y+1): apron[Vector2i(x,z)]=true
+			if z<50:
+				var west:Vector2i=river.west_span(z)
+				for x in range(west.x,west.y+1): apron[Vector2i(x,z)]=true
+	for tile in apron: _set_solid(tile,true)
+
+func _outside(engine:RefCounted) -> bool:
+	var occupied:=PackedInt32Array()
+	for tile in exterior:
+		if tile not in _overlay: occupied.append_array([tile.x,tile.y])
+	var changes:=PackedFloat64Array()
+	for tile in heights:
+		if not region.has_point(tile): changes.append_array([tile.x,tile.y,heights[tile]])
+	var edges:=PackedInt32Array()
+	for k in walls:
+		if not region.has_point(Vector2i(k.x,k.y)) or not region.has_point(Vector2i(k.z,k.w)):
+			edges.append_array([k.x,k.y,k.z,k.w])
+	return engine.set_regional_terrain(Extent.samples,occupied,changes,edges) and engine.set_mountain_trails(Extent.trail_data)
+
+func _entrance(tile:Vector2i,toward:Vector2i) -> Vector2i:
+	# A worker approaching a wreck must enter from their side of the cut.
+	if Extent.trails.has(tile) and Extent.trails[tile].y&Extent.PAVED:
+		var road:Dictionary=Extent.passes[Extent.trails[tile].z-Extent.heads.size()]
+		var gate:Dictionary=Extent.blockades[road.gate]
+		if exterior.has(gate.tiles[0]):
+			var delta:=Vector2(tile)*2.+Vector2.ONE-Vector2(gate.centre)
+			return ((road.start if delta.dot(gate.direction)<0 else road.goal)-Vector2i.ONE)/2
+	return Extent.approach(tile,toward)
+
+func _world_path(a:Vector2i,b:Vector2i,access:int=0) -> Array[Vector2i]:
+	var result:Array[Vector2i]=[]
+	if not expanded or is_point_solid(a) or is_point_solid(b): return result
+	if not Extent.permits(a,access) or not Extent.permits(b,access): return result
+	searches+=1
+	if Extent.same_climb(a,b): return _fine_route(a,b,access)
+	# Guide nodes are 20 m apart. Route to the entrance first so the
+	# guide cannot jump across switchbacks or target the wrong mountainside.
+	var start:=_entrance(a,b)
+	var end:=_entrance(b,a)
+	var via:Array[Vector2i]=[]
+	if a!=start: via.append(start)
+	if start.distance_squared_to(end)>120*120:
+		if _guide==null: _guide=Guide.new(exterior)
+		via.append_array(_guide.via(self,start,end,access))
+	if end!=b: via.append(end)
+	if via.is_empty(): return _fine_route(a,b,access)
+	via.append(b)
+	var previous:=a
+	for point in via:
+		if point==previous: continue
+		var part:=_fine_route(previous,point,access)
+		if part.is_empty(): return _fine_route(a,b,access)
+		if not result.is_empty(): result.pop_back()
+		result.append_array(part)
+		previous=point
+	return result
+
+func _fine_route(a:Vector2i,b:Vector2i,access:int) -> Array[Vector2i]:
+	var result:Array[Vector2i]=[]
+	if native_map()==null: return Outskirts.path(self,a,b,access)
+	var avoid:=PackedInt32Array()
+	for p in _overlay: avoid.append_array([p.x,p.y])
+	var pairs:PackedInt32Array=_native.world_path(a,b,avoid,access)
+	native_searches+=1
+	for i in range(0,pairs.size(),2): result.append(Vector2i(pairs[i],pairs[i+1]))
+	return result
+
 var graph
 var heights: Dictionary={}
 # Sparse connected regions learned from successful delivery searches.
@@ -180,20 +271,35 @@ func configure(value: Dictionary,force: bool=false) -> void:
 				if region.has_point(next) and Elevation.edge_allowed(heights,tile,next): graph.connect_points(_id(tile),_id(next))
 	_push_walls()
 func _id(tile: Vector2i) -> int: return (tile.y-region.position.y)*region.size.x+tile.x-region.position.x
-func is_in_boundsv(tile: Vector2i) -> bool: return region.has_point(tile)
-func is_point_solid(tile: Vector2i) -> bool: return not region.has_point(tile) or grid.is_point_solid(tile)
+func is_in_boundsv(tile: Vector2i) -> bool: return bounds().has_point(tile)
+func is_point_solid(tile: Vector2i) -> bool:
+	if region.has_point(tile): return grid.is_point_solid(tile)
+	return not expanded or exterior.has(tile) or not Extent.usable(tile)
 func set_point_solid(tile: Vector2i,solid: bool=true) -> void:
 	if not _paths.is_empty() or not _links.is_empty() or not _components.is_empty() or _shared!=null or _native!=null: _invalidate()
 	_set_solid(tile,solid)
 
 func _set_solid(tile:Vector2i,solid:bool) -> void:
+	if not region.has_point(tile):
+		if expanded and Extent.REGION.has_point(tile):
+			if solid: exterior[tile]=true
+			else: exterior.erase(tile)
+		return
 	grid.set_point_solid(tile,solid)
 	if graph!=null: graph.set_point_disabled(_id(tile),solid)
 func fill_solid_region(rect: Rect2i,solid: bool=true) -> void:
 	_invalidate()
-	grid.fill_solid_region(rect,solid)
-	if graph==null: return
+	if expanded and not region.encloses(rect):
+		exterior_sites=true
+		var area:=rect.intersection(Extent.REGION)
+		for y in range(area.position.y,area.end.y):
+			for x in range(area.position.x,area.end.x):
+				var t:=Vector2i(x,y)
+				if not region.has_point(t): _set_solid(t,solid)
 	var clipped:=rect.intersection(region)
+	if not clipped.has_area(): return
+	grid.fill_solid_region(clipped,solid)
+	if graph==null: return
 	for z in range(clipped.position.y,clipped.end.y):
 		for x in range(clipped.position.x,clipped.end.x): graph.set_point_disabled(_id(Vector2i(x,z)),solid)
 func _root(id:int) -> int:
@@ -205,6 +311,7 @@ func _root(id:int) -> int:
 
 func can_reach(a:Vector2i,b:Vector2i) -> bool:
 	if is_point_solid(a) or is_point_solid(b): return false
+	if not region.has_point(a) or not region.has_point(b): return not _world_path(a,b).is_empty()
 	if not _components.is_empty():
 		component_hits+=1
 		return _components[_id(a)]==_components[_id(b)]
@@ -230,7 +337,8 @@ func native_map() -> RefCounted:
 	solid.resize(region.get_area())
 	for i in solid.size(): solid[i]=int(graph.is_point_disabled(i))
 	# The first request may itself be a detour. Only save permanent solids.
-	for tile in _overlay: solid[_id(tile)]=0
+	for tile in _overlay:
+		if region.has_point(tile): solid[_id(tile)]=0
 	var edges:=PackedInt32Array()
 	for edge in graph.walls:
 		edges.append(edge.x)
@@ -242,7 +350,7 @@ func native_map() -> RefCounted:
 	var engine:RefCounted=ClassDB.instantiate(&"RebirthNavigation")
 	var observer:=_observer()
 	var t:=Time.get_ticks_usec() if observer!=null else 0
-	if engine.configure(region,cell_size,solid,graph.elevations,edges,streets):
+	if engine.configure(region,cell_size,solid,graph.elevations,edges,streets) and (not expanded or _outside(engine)):
 		_native=engine
 	if observer!=null: observer.cross(&"terrain",t,24+solid.size()+4*(graph.elevations.size()+edges.size()+streets.size()),1)
 	return _native
@@ -288,7 +396,7 @@ func _label_components() -> void:
 
 # Apply an overlay only to the editable graph. The canonical list is part
 # of the route key and never changes once inserted in the cache.
-func detour(a:Vector2i,b:Vector2i,blocked:Array[Vector2i]) -> Array[Vector2i]:
+func detour(a:Vector2i,b:Vector2i,blocked:Array[Vector2i],access:int=0) -> Array[Vector2i]:
 	var cells:Array[Vector2i]=[]
 	for tile in blocked:
 		if is_point_solid(tile): continue
@@ -296,13 +404,13 @@ func detour(a:Vector2i,b:Vector2i,blocked:Array[Vector2i]) -> Array[Vector2i]:
 		cells.append(tile)
 	cells.sort()
 	_overlay=cells
-	var result:=get_id_path(a,b)
+	var result:=get_id_path(a,b,false,access)
 	for tile in cells: _set_solid(tile,false)
 	_overlay=[]
 	return result
 
 func connected_if_known(a:Vector2i,b:Vector2i) -> bool:
-	return _components.is_empty() or _components[_id(a)]==_components[_id(b)]
+	return _components.is_empty() or not region.has_point(a) or not region.has_point(b) or _components[_id(a)]==_components[_id(b)]
 
 func _remember(key:Variant,cells:Array[Vector2i]) -> void:
 	# Evict one entry at a time so a busy change of shift cannot flush
@@ -329,12 +437,12 @@ func _record_route(status:int,stable:bool) -> void:
 
 # Commands need a packed world path and its exact trip length. Keep tile
 # queries for the editor, partial routes and calls with temporary obstacles.
-func trip(a:Vector2i,b:Vector2i,at:Vector3) -> Array:
-	if graph!=null and _overlay.is_empty() and not is_point_solid(a) and not is_point_solid(b) and native_map()!=null:
+func trip(a:Vector2i,b:Vector2i,at:Vector3,access:int=0) -> Array:
+	if graph!=null and region.has_point(a) and region.has_point(b) and _overlay.is_empty() and not is_point_solid(a) and not is_point_solid(b) and native_map()!=null:
 		return _native_trip(a,b,at)
 	var points:=PackedVector3Array()
 	var length:=0.0
-	for cell in get_id_path(a,b):
+	for cell in get_id_path(a,b,false,access):
 		var point:=Definitions.tile_center(cell)
 		points.append(point)
 		length+=at.distance_to(point)
@@ -349,15 +457,16 @@ func _native_trip(a:Vector2i,b:Vector2i,at:Vector3) -> Array:
 	_record_route(result[0],true)
 	return result
 
-func get_id_path(from:Vector2i,to:Vector2i,allow_partial:bool=false) -> Array[Vector2i]:
+func get_id_path(from:Vector2i,to:Vector2i,allow_partial:bool=false,access:int=0) -> Array[Vector2i]:
 	var result:Array[Vector2i]=[]
-	if not region.has_point(from) or not region.has_point(to): return result
+	if not region.has_point(from) or not region.has_point(to): return _world_path(from,to,access)
 	if graph!=null and (is_point_solid(from) or is_point_solid(to)): return result
 	var pair:=Vector2i(_id(from),_id(to))
 	if not allow_partial and graph!=null and native_map()!=null:
 		var stable:=_overlay.is_empty()
 		var blocked:=PackedInt32Array()
-		for tile in _overlay: blocked.append(_id(tile))
+		for tile in _overlay:
+			if region.has_point(tile): blocked.append(_id(tile))
 		var observer:=_observer()
 		var t:=Time.get_ticks_usec() if observer!=null else 0
 		var ids:PackedInt32Array=_native.route(pair.x,pair.y,blocked)

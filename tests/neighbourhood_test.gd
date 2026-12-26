@@ -17,8 +17,8 @@ func check(ok:bool,what:String):
 func _init():
 	var w:=WorldState.new()
 	w.create_map(812)
-	check(Definitions.on_map(Vector2i(-130,259)) and not Definitions.on_map(Vector2i(0,100)),"Southwest extension")
-	check(not w.walkable(Vector2i(0,100)),"No southeast shortcut")
+	check(Definitions.in_valley(Vector2i(-130,259)) and not Definitions.in_valley(Vector2i(0,100)),"Southwest extension")
+	check(Definitions.on_map(Vector2i(0,100)) and w.walkable(Vector2i(0,100)),"The old southeast cutout opens into the surrounding plain")
 	for id in Frontier.VALLEY_RUINS:
 		check(Frontier.ruin_area(id)==Frontier.VALLEY_RUINS[id].area,"Valley site %d remains in place"%id)
 	for edge in District.fences(Frontier.RUINS):
@@ -47,6 +47,11 @@ func _init():
 		for other in sites:
 			check(not area.intersects(other),"Overlapping ruins %s %s"%[area,other])
 		sites.append(area)
+		if Frontier.RUINS[id].has("blockade"):
+			# Regional wrecks use mountain_blockades_test for both sets of
+			# doors and docks. Keep the street-footprint check local.
+			check(not Plan.overlaps(area),"Remote pass overlaps streets")
+			continue
 		check(Plan.overlaps(area)==Frontier.RUINS[id].has("wreck"),"Street footprint %s"%area)
 		var points:=[Frontier.ruin_approach(id)]
 		if Frontier.SALVAGE_SITES.has(id):

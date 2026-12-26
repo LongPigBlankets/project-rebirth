@@ -1,8 +1,7 @@
 extends RefCounted
-## Water state for rendering: a grid of 2 m cells over the whole landscape (map and
-## surrounding hills). Today a stand-in fills it from the fixed map; a water simulation
-## can write the same arrays and call upload() instead. Contract: docs/water-field.md.
-## Presentation only: gameplay reads world.water_tiles and world.water_surface.
+## Valley base water in two-metre cells. Active reaches overlay the field
+## through the same shader lookup used by the regional rivers.
+## See docs/water-field.md for the mesh, shoreline and texture coordinates.
 const CELL:=2.0
 const ORIGIN:=Vector2(-300.0,-300.0) # world metres at the corner of cell (0,0)
 const SIZE:=Vector2i(330,330) # cells; covers -300..360 m on both axes

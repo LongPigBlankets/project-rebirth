@@ -194,7 +194,12 @@ func check_map() -> void:
 	var w := WorldState.new()
 	w.create_map(505)
 	expect(w.buildings[0].kind=="bridge_g2" and w.buildings[0].bridge_span()==4,"8 m starting crossing")
-	expect(not w.walkable(Vector2i(-3,-30)),"NW gap stays closed")
+	var gap:=Vector2i(-3,-30)
+	expect(w.walkable(gap),"The expanded map opens the old NW boundary")
+	var compact:=WorldState.new()
+	compact.navigation.expanded=false
+	compact.rebuild_navigation()
+	expect(not compact.walkable(gap),"NW gap stays closed on the compact map")
 	check_profile(w,w.buildings[0],5.0,0.625)
 	for data in [["bridge_g3",Rivers.NORTH,3,15,"bridge_g2"],["bridge_g4",Rivers.WEST,2,40,"bridge_g3"]]:
 		var k: String = data[0]
@@ -204,9 +209,12 @@ func check_map() -> void:
 		expect(Layout.span_at(w,anchor,turn,k)==data[3],k+" real river width")
 		expect(Layout.span_at(w,anchor,turn,data[4])==0,k+" lower grade rejected")
 		for good in Construction.cost(k): w.stock[good] = 1000
+		var loan:=Construction.Inventory.key("construction_equipment",Construction.equipment_grade(k))
+		w.stock[loan]=1
 		var b := w.place_building(k,anchor,turn)
 		expect(b!=null,k+" paid placement "+w.placement_error(k,anchor,turn))
 		if b==null: continue
+		expect(b.stats.get("equipment_loan")==loan and w.stock[loan]==0,k+" reserves graded equipment")
 		expect(not w.walkable(anchor+along),k+" construction closed")
 		for i in 2:
 			var s := w.settlers[i]
@@ -218,6 +226,7 @@ func check_map() -> void:
 			s.job = "Work"
 		Construction.tick(w,b,Construction.duration(k))
 		expect(w.walkable(anchor+along) and not b.under_construction,k+" built and opened")
+		expect(w.stock[loan]==1 and not b.stats.has("equipment_loan"),k+" returns equipment")
 		check_profile(w,b,16.0 if turn==3 else 40.0,2.0 if turn==3 else 5.0)
 	var path := "res://test-results/bridge_grades.json"
 	DirAccess.make_dir_recursive_absolute("res://test-results")

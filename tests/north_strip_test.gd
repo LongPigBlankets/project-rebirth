@@ -52,7 +52,10 @@ func _init() -> void:
 		for x in range(0,90):
 			if w.walkable(Vector2i(x,y)) and not seen.has(Vector2i(x,y)): unreached+=1
 	expect(unreached==0,"Every walkable tile of the strip is reachable, the terrace too: %d are not" % unreached)
-	expect(seen.has(Vector2i(33,-13)),"The salvage cache beside the river stays reachable")
+	# Follow the authored cache rather than a former placement on the river.
+	var cache:Dictionary=preload("res://scripts/data/catalog.gd").document("map_features").cache
+	var location:=DataSchema.vector2i_value(cache.location)
+	expect(seen.has(location),"The northern cache at %s stays reachable"%location)
 	# Backswamp: pools of standing water on a boggy floor that refuses buildings.
 	var pools:=0
 	var bog:=0

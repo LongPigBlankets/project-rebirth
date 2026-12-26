@@ -19,10 +19,18 @@ static func nearby(world,point:Vector3,radius:float,mover:SettlerData=null) -> A
 # Each vehicle reserves a full lane, each pedestrian half. Only check
 # admission at the boundary so a full deck never blocks people leaving.
 static func can_enter(world, person: SettlerData, point: Vector3) -> bool:
-	if world.bridge_tiles.is_empty(): return true
+	var motor:=person.motor_vehicle()
+	if not motor and world.bridge_tiles.is_empty(): return true
 	var dest := Definitions.world_tile(point)
 	var start := Definitions.world_tile(person.position)
 	if start == dest: return true
+	if motor:
+		var section:=Definitions.Extent.single_track(dest)
+		if section!=0 and section!=Definitions.Extent.single_track(start):
+			if not world.movement_index_active:
+				world.movement_index.rebuild(world.movement_people(),world)
+			if world.movement_index.single_track_loads.get(section,0)>0: return false
+	if world.bridge_tiles.is_empty(): return true
 	var b = world.bridge_tiles.get(dest)
 	if b == null or b == world.bridge_tiles.get(start): return true
 	var free := int(BridgeLayout.spec(b.kind).pedestrian_capacity) - (2 if person.driving and not person.pushing else 1)
@@ -38,8 +46,12 @@ static func can_enter(world, person: SettlerData, point: Vector3) -> bool:
 			free -= 1 if world.Carts.hand_pushed(cart) else 2
 	return free >= 0
 
+static func access(world,s:SettlerData) -> int:
+	return world.Carts.access(world.get_cart(s.cart_id)) if s.motor_vehicle() else Definitions.Extent.Access.FOOT
+
 static func clear_position(world, person: SettlerData, point: Vector3, separate_spawn:bool=false) -> bool:
 	if not world.walkable(Definitions.world_tile(point)): return false
+	if person.motor_vehicle() and not Definitions.Extent.permits(Definitions.world_tile(point),access(world,person)): return false
 	if not can_enter(world,person,point): return false
 	if not separate_spawn and not person.motor_vehicle() and world._core!=null and world._core.exit_grid:
 		return world._core.clear_exit(point)
@@ -47,12 +59,12 @@ static func clear_position(world, person: SettlerData, point: Vector3, separate_
 		if other != person and other.inside_building<0 and point.distance_squared_to(other.position)<SEPARATION*SEPARATION: return false
 	return true
 
-static func clear_segment(world, start: Vector3, finish: Vector3) -> bool:
+static func clear_segment(world, start: Vector3, finish: Vector3,mode:int=0) -> bool:
 	var samples := maxi(1,ceili(start.distance_to(finish)/0.2))
 	var previous:=Definitions.world_tile(start)
 	for index in range(samples+1):
 		var tile:=Definitions.world_tile(start.lerp(finish,float(index)/samples))
-		if not world.walkable(tile) or not world.terrain_edge_allowed(previous,tile): return false
+		if not world.walkable(tile) or not Definitions.Extent.permits(tile,mode) or not world.terrain_edge_allowed(previous,tile): return false
 		previous=tile
 	return true
 
@@ -61,7 +73,7 @@ static func uphill(world,start: Vector3,finish: Vector3) -> bool:
 	var deck = world.bridge_tiles.get(Definitions.world_tile(start))
 	if deck != null:
 		return BridgeLayout.height_at(deck,probe) > BridgeLayout.height_at(deck,start)+0.000001
-	if world.terrain_heights.is_empty(): return false
+	if world.terrain_heights.is_empty() and not world.navigation.expanded: return false
 	return world.Elevation.height_at(world.terrain_heights,probe)>world.Elevation.height_at(world.terrain_heights,start)+0.000001
 
 static func travel_speed(world,s: SettlerData,goal: Vector3) -> float:
@@ -80,21 +92,21 @@ static func route_around_people(world, s: SettlerData) -> bool:
 		if tile!=start and tile!=finish and world.walkable(tile):
 			if tile not in blocked: blocked.append(tile)
 	if blocked.is_empty(): return false
-	var route:=detour_path(s.position,s.path[-1],s.motor_vehicle(),blocked,world)
+	var route:=detour_path(s.position,s.path[-1],access(world,s),blocked,world)
 	if route.is_empty() or route==s.path: return false
 	s.path=route
 	return true
 
 # Reference loop for flat grids and steps requiring live vehicle inventory.
-static func detour_path(position:Vector3,goal:Vector3,motor:bool,blocked:Array[Vector2i],world) -> PackedVector3Array:
+static func detour_path(position:Vector3,goal:Vector3,mode:int,blocked:Array[Vector2i],world) -> PackedVector3Array:
 	var start:=Definitions.world_tile(position)
 	var finish:=Definitions.world_tile(goal)
-	var cells:Array[Vector2i]=world.navigation.detour(start,finish,blocked)
+	var cells:Array[Vector2i]=world.navigation.detour(start,finish,blocked,mode)
 	var route:=PackedVector3Array()
 	if cells.size()<2: return route
-	if not clear_segment(world,position,Definitions.tile_center(cells[1])): route.append(Definitions.tile_center(start))
+	if not clear_segment(world,position,Definitions.tile_center(cells[1]),mode): route.append(Definitions.tile_center(start))
 	for i in range(1,cells.size()): route.append(Definitions.tile_center(cells[i]))
-	if motor:
+	if mode!=Definitions.Extent.Access.FOOT:
 		BridgeLayout.align_vehicles(world.bridge_tiles,route,position)
 		world.Frontier.District.Streets.align_vehicles(route,world)
 	return route
@@ -119,6 +131,9 @@ static func _open_walk(world,s:SettlerData,delta:float) -> bool:
 		if not world.walkable(b) or not world.terrain_edge_allowed(a,b): return false
 		if not world.walkable(Vector2i(a.x,b.y)) or not world.walkable(Vector2i(b.x,a.y)): return false
 		if goal!=Definitions.tile_center(b) or at.distance_to(goal)>2.83: return false
+		# Outside the valley heights come from the packed terrain, even when
+		# the sparse edit dictionary is empty. Match native open_walk.
+		if world.navigation.expanded and (not world.navigation.region.has_point(a) or not world.navigation.region.has_point(b)): return false
 		# Any nonzero interpolation sample falls back to precise slope timing.
 		for y in range(mini(a.y,b.y)-1,maxi(a.y,b.y)+2):
 			for x in range(mini(a.x,b.x)-1,maxi(a.x,b.x)+2):
@@ -163,7 +178,7 @@ static func advance(world:WorldState, delta: float, now:float=-1.0) -> void:
 			for index in range(16):
 				var angle := index*TAU/16.0
 				var point: Vector3 = s.position+Vector3(cos(angle),0,sin(angle))*float(ring)*(SEPARATION+0.02)
-				if clear_position(world,s,point) and clear_segment(world,s.position,point):
+				if clear_position(world,s,point) and clear_segment(world,s.position,point,access(world,s)):
 					var previous:Vector3=s.position
 					s.position=point
 					world.movement_index.moved(s,previous)
@@ -231,7 +246,7 @@ static func _travel(world,s:SettlerData,step:float,speed:float) -> void:
 			if route_around_people(world,s): return
 		# Shared intermediate tile centres are guidance, not destinations.
 		# Bypass a crowded waypoint only when the next segment stays on land.
-		if s.path.size()>1 and distance<1.1 and clear_segment(world,s.position,s.path[1]):
+		if s.path.size()>1 and distance<1.1 and clear_segment(world,s.position,s.path[1],access(world,s)):
 			s.path.remove_at(0)
 			return
 		var side := Vector3(-direction.z,0,direction.x)
@@ -269,6 +284,7 @@ static func _travel(world,s:SettlerData,step:float,speed:float) -> void:
 
 static func clear_move(world,s:SettlerData,point:Vector3,neighbours:Array[SettlerData]) -> bool:
 	if not world.walkable(Definitions.world_tile(point)): return false
+	if s.motor_vehicle() and not Definitions.Extent.permits(Definitions.world_tile(point),access(world,s)): return false
 	if not world.terrain_edge_allowed(Definitions.world_tile(s.position),Definitions.world_tile(point)): return false
 	for other in neighbours:
 		# Callers can also supply an unfiltered neighbour list.
