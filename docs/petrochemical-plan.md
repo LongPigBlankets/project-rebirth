@@ -2,6 +2,8 @@
 
 *Plan of 25 December 2026, waiting for the owner. Only the stale diesel order is in the game (owner's yes, 26 December). All rates, crews, heights and power figures marked as proposals are provisional.*
 
+**27 December: smaller, denser versions of this plan are proposed in [module-footprints.md](module-footprints.md).**
+
 ![Three footprints at one scale](plans/petrochem-options.png)
 
 ![The recommended layout](plans/petrochem-recommended.png)
