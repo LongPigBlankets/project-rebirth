@@ -264,3 +264,5 @@ After two photos of real cokers from the owner: the derricks are straight square
 - **Heat** comes from what touches the Coker, as at the Reformer and the Gas Reactor.
 - **Open:** vacuum residue first comes from the Process Tower G2, at Tech Level 4. A Coker G1 at Tech Level 3 would have nothing to work on, unless it also takes heavy oil.
 - Drawn by [`coker_draft.py`](plans/coker_draft.py).
+
+Mockups, three paid pictures ordered by the owner on 27 December, waiting for a yes: [G1](plans/coker-g1-mockup.jpg), [G2](plans/coker-g2-mockup.jpg), [G3](plans/coker-g3-mockup.jpg). Briefs in [`plans/briefs`](plans/briefs). They keep the draft's layout. To correct when building: people are drawn about half as tall again as they should be; G3 lacks the purple band on its oil column and most of the rings on its filters, and shows a stray orange bottle.
