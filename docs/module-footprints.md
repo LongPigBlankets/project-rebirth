@@ -302,6 +302,13 @@ The stirred kettle stands in the same place at every grade, and its stirrer is t
 | G3 | A larger kettle with two walkways | A second kettle, a high-pressure vessel with its own hydrogen compressor, two exchangers |
 | G4 | The kettle in an eight-sided casing with a window on the real blades | Twin high-pressure vessels, a sealed section for acids with two washing towers, pump houses with fans |
 
-Openings: liquid in at the west (y 1 m), hydrogen in at the west from G3 (y 3 m), steam in at the west from G2 (y 9 m), product out at the east (y 3 m). G1 burns its own fuel and has no steam opening. Heights are 9.6, 12.5, 18.3 and 21.9 m. These, the way each grade is driven and the openings are proposals, as is the split of the recipes over four grades, which is still to be settled.
+Openings: liquid in at the west (y 1 m), hydrogen in at the west from G3 (y 3 m), steam in at the west from G2 (y 9 m), product out at the east (y 3 m). G1 burns its own fuel and has no steam opening. Heights are 9.6, 12.2, 18.2 and 21.8 m. These, the way each grade is driven and the openings are proposals, as is the split of the recipes over four grades, which is still to be settled.
 
-Checked: the turning parts touch only their bearings, and at G1 the mix; the versions for a distance were looked at; the Gas Reactors and Reformers, which share some of the code, come out identical. Not checked: anything in the running game.
+How the liquid flows, after the owner's pass for engineering realism (27 December):
+
+- **G1.** Both feed tanks stand lower than the kettle's rim, so a hand pump on the floor lifts from them. The small water tank stands above the rim and runs down by itself. The mix runs downhill from the kettle into the low product barrel, which has a vent. The engine stands on a bench so that its shaft lies flat enough for its joints.
+- **From G2.** Steam enters the jacket near its top; the water it turns into leaves at the foot through a steam trap. The kettle is emptied from its lowest point. Every closed lid has a safety valve. Vapour enters the column near its foot, and a small cooler at the head sends part of it back.
+- **G3.** The high-pressure vessel has a pumped ring, fed from the main kettle. Its product is cooled and let down through a valve into the drum. The kettle's vapour has the other cooler to itself.
+- **G4.** Pumps sit in the lines of the twin vessels, and the second kettle drains to the product pumps. Every casing has bevelled corners and roof edges (`soft` in the builder).
+
+Checked: `--audit` on the builder follows every pipe from end to end. What it still lists is there on purpose: branches, brackets, spouts, the vent and the exhaust. The turning parts touch only their bearings, and at G1 the mix; the versions for a distance were looked at. Not checked: anything in the running game.
