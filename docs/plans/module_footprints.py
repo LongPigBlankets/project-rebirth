@@ -80,7 +80,7 @@ def boxes(dr, p, X, Y, s, big):
         b = (X(a["x"]), Y(a["y"]), X(a["x"]+a["w"]), Y(a["y"]+a["d"])); area = a["w"]*a["d"]
         dr.rectangle((b[0]+1, b[1]+1, b[2]-1, b[3]-1), fill=COL[a["kind"]], outline=INK, width=3)
         if a["id"] == "Process Tower":
-            for cx, cy, r, t in ((13, 13, 10, "50 m tall\n20 m across"), (30, 29.5, 7.5, "40 m tall\n15 m across")):
+            for cx, cy, r, t in ((11.4, 11.4, 10, "50 m tall\n20 m across"), (31.1, 31.1, 7.5, "40 m tall\n15 m across")):
                 c = (X(a["x"]+cx-r), Y(a["y"]+cy-r), X(a["x"]+cx+r), Y(a["y"]+cy+r)); dr.ellipse(c, fill="#d5e8e5", outline=INK, width=4); fit(dr, t, (c[0]+20, c[1]+20, c[2]-20, c[3]-20), 26, True)
             fit(dr, "Process Tower\n40 x 40 m", (X(a["x"]+1), Y(a["y"]+26), X(a["x"]+21), Y(a["y"]+38)), 36, True); continue
         t = a["id"]+(f"\n{a['w']} x {a['d']} m" if area >= 100 else "")

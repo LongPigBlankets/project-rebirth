@@ -1,8 +1,8 @@
 # Footprints that fill the sites
 
-*Plan of 27 December 2026, waiting for the owner. Nothing here is in the game. The Process Tower's size is the owner's; every other size, and what goes in each slot, is a proposal.*
+*Plan of 27 December 2026, waiting for the owner. Nothing here is in the game. The sizes of the Process Tower's four grades are the owner's; every other size, and what goes in each slot, is a proposal.*
 
-**In short:** use three sizes. Modules on a belt or a lane are 10 m deep, hot modules are 20 m wide, and the big centrepieces are 40 x 40 m. In these plans only one joint carries something that is not a good: hot gas from the Reformer's furnace to its cooler. Put both in one module and it is gone.
+**In short:** use three sizes. Modules on a belt or a lane are 10 m deep, hot modules are 20 m wide, and the big centrepieces are 40 x 40 m. In these plans only one joint carries something that is not a good: hot gas from the Reformer's furnace to its cooler. Both now stand in one module, so it is gone.
 
 ## The chains
 
@@ -27,7 +27,8 @@
 | Flare | none | 12 x 12 | **10 x 10** | Like the Large Exhaust Chimney |
 | Heat Source | 20 x 14 | 20 x 14 | **keep** | 14 + 26 = 40, the depth of the tower |
 | Cracker | 6 x 6 and 8 x 6, two modules | 24 x 20 | **20 x 26** | Fills the 40 m under a Heat Source |
-| Reformer | 16 x 16 at G1, 26 x 20 at G2, and a Heat Exchanger as large again | 20 x 16 | **20 x 26** | Furnace and cooler in one. The two G1 modules take 512 m² today, this takes 520 |
+| Reformer | 16 x 16 at G1, 26 x 20 at G2, and a Heat Exchanger as large again | 20 x 16 | **20 x 26** | Its heat exchanger stands inside. The two G1 modules take 512 m² today, this takes 520 |
+| Heat Exchanger | 16 x 16 at G1, 26 x 20 at G2 | – | **2 x 6** | An attachment. 6 m is the side of the Gas Reactor and the Contactor |
 | Settling Tank | 16 x 16 at G1, 26 x 20 at G2 | Diesel Works, 24 x 20 | **20 x 26** | G2 has this size already. It freshens diesel today, so no separate Diesel Works |
 | Process Tower | 12 x 12 | four modules, 20 x 20 to 14 x 14 | **40 x 40** | Owner, 27 December |
 | Oil well | 30 x 30 | not planned | **keep** | It stands alone on its field; two turned stores make it 36 x 30 |
@@ -48,46 +49,74 @@ Every size holds for all grades of a module.
 
 29 orders in the game already run through several machines, with 42 such links ([list](design/process-lines.md)).
 
-| Where the link runs | Links | With the Process Tower |
+| Where the link runs | Links | What becomes of it |
 |---|---|---|
-| Between two machines that fit in the tower | 6 | gone |
-| From another module into one that fits in the tower | 17 | a pipe into the tower |
-| From one that fits in the tower to another module | 4 | a pipe out of the tower |
-| Neither end fits | 15 | stays |
+| Reformer's furnace to Heat Exchanger | 4 | gone, inside the Reformer |
+| Between two machines that fit in the tower | 3 | gone, inside the tower |
+| Gas Reactor to Heat Exchanger | 2 | the exchanger is attached |
+| From another module into one that fits in the tower | 14 | a pipe into the tower, or touch |
+| From one that fits in the tower to another module | 4 | a pipe out of the tower, or touch |
+| None of these | 15 | stays |
 
-This counts the Heat Exchanger, Condenser, Contactor, Settling Tank, Separator and Liquid Filter as fitting. The Heat Exchanger and Settling Tank are my additions to the [stacking list](design/buildings-and-modules.md).
+This counts the Condenser, Contactor, Settling Tank, Separator and Liquid Filter as fitting in the tower. The Settling Tank is my addition to the [stacking list](design/buildings-and-modules.md).
 
 **In these four chains:**
 
 - **Manufacturing: none.** Every step makes a good that can be stored.
 - **Oil well to tower: none.** All three cuts are goods.
-- **Reformer: one.** Hot raw gas goes from the furnace (`flow_heater`) to the Heat Exchanger. It counts for Fuel Gas G2 and for olefins from naphtha.
-- Olefins from ethane need two more, both inside the tower.
-
-**Proposal for the Reformer:** make the cooler part of it. The Heat Exchanger makes nothing by itself; it is only the second half of six orders. The other two, formaldehyde and Acid G1, would use a cooling slot in the tower.
+- **Reformer: none any more.** The hot gas from its furnace to its heat exchanger stays inside the module.
+- Olefins from ethane then go through a condenser and a column, which both fit in the tower.
 
 **The 15 that stay** are in plastics, fertiliser and waste: Mixer to Liquid Reactor (5), Mixer to Granulator (4), Liquid Reactor to Granulator (2), and Gas Reactor to Drawing, Drawing to Granulator, Waste to Granulator and Waste to Drawing (1 each). They should keep the rule they have: the machines touch, a short duct forms by itself, and nothing can be stored on the way.
 
 Heat, steam, fumes and coolant also pass between modules without being goods. They are services, not half-made products.
 
-## Process Tower G1
+## Process Tower
 
-![Free draft at true scale](plans/process-tower-g1-draft.jpg)
+![Free drafts of the four grades](plans/process-tower-grades-draft.jpg)
 
-- **40 x 40 m.** One tower 20 m across and 50 m tall, one 15 m across and 40 m tall, pipes included. They stand on the diagonal, which leaves room for coolers and receivers in one corner and pumps in the other.
-- **Slots (proposal):** two in each tower, four in all. G1: crude into three cuts, kerosene, naphtha, solvent. G2 would have three in each and add vacuum distillation and washing; G3 four in each. The towers and the plot stay the same.
+| Grade | Heights (owner) | Around the towers (my draft) | Slots in each tower (my proposal) |
+|---|---|---|---|
+| G1 | 50 m and 40 m | open pipe rack and pumps, a brick hut, stairs round the shells | 2 |
+| G2 | 60 m and 45 m | fans that cool the pipes, enclosed pumps, a steel control room, no brick | 3 |
+| G3 | 80 m and 60 m, and a third tank 10 m tall and 2 m across | smooth cladding, two decks of coolers, a lift with bridges to both towers | 4 |
+| G4 | as G3 | ceramic and stainless cladding, closed machinery, a sight glass on every slot, inspection robots | 4 |
+
+- **Every grade stands on 40 x 40 m**, with towers 20 m and 15 m across. The heights include the pipe on top.
+- **The towers stand 10 m apart** instead of 6 m, in opposite corners. That is as far as the plot allows with a gallery round each.
+- **Slots at G1:** crude into three cuts, kerosene, naphtha, solvent. G2 adds vacuum distillation and washing.
 - **All slots work together.** Today a column runs one order at a time.
 - **What cannot go in:** the Cracker makes coke, a solid, and the Reformer is a furnace.
 
-The game's Process Column is one tower, 8 m across and under 14 m tall, on 12 x 12 m.
+The game's Process Column has three grades, one tower 8 m across and up to 24 m tall, on 12 x 12 m. G4 is new and needs a Tech Level. With as many slots as G3 it also needs its own gain, such as speed.
+
+## Reformer and Heat Exchanger
+
+![Free drafts of both](plans/reformer-exchanger-draft.jpg)
+
+The owner's rule: if 75% or more of the Reformer's recipes need a heat exchanger, build it in. **4 of 5 do (80%)**, so it is built in.
+
+| Recipe | Runs on | Heat exchanger |
+|---|---|---|
+| Fuel Gas G2, gas plant | Reformer | built in |
+| Fuel Gas G2, from light fuel gas | Reformer | built in |
+| Olefins G1, steam cracking | Reformer | built in |
+| Olefins G2, from ethane | Reformer, then condenser and column | built in |
+| Acid G2, from mineral chlorides | Reformer | not needed |
+| Formaldehyde | Gas Reactor, then Contactor | **attached** |
+| Acid G1, contact process | Gas Reactor G1, then Contactor | **attached** |
+
+- **The attached Heat Exchanger is 2 x 6 m.** It fits between a Gas Reactor and a Contactor, 6 x 6 m each, so the three make a block of 14 x 6 m. The gas ports of all three already line up in the middle of that side.
+- **It makes nothing by itself**, and no recipe changes. The game already refuses both orders without one. Today a Gas Pipe may also lead to it; I propose that it must touch the Gas Reactor.
+- Only 1 or 2 of a Gas Reactor's 21 to 32 recipes need it, so it stays a separate module there.
 
 ## What does not work yet
 
 - **Crude.** An oil well gives 1 an hour and the tower takes 10 a batch, so one batch an hour needs ten wells. The petrochemical plan already proposes 10 an hour a well.
-- **The big refinery.** The tower is nearly as tall as Petroleum Refinery G1 (59 m, 40 x 120 m) and comes two Tech Levels earlier.
+- **The big refinery.** The G1 tower is nearly as tall as Petroleum Refinery G1 (59 m, 40 x 120 m) and comes two Tech Levels earlier. From G2 it is taller.
 - **Heat Source 1 and the chimney** assume that fumes pass through the tower. Today they pass only through furnaces, Heat Sources, Ventilation and the Process Chamber.
 - **Turned stores.** Between modules that touch, their ports slide. A belt still docks only at a store's set place.
 
 ## Checked and not checked
 
-[`plans/module_footprints.py`](plans/module_footprints.py) checks overlaps, joints, a way in on foot, every pipe, and no joint over 30 an hour. Fuel stores are at least 16 m from fire and 40 m from the flare. [`plans/process_tower_draft.py`](plans/process_tower_draft.py) makes the draft. Not checked: anything in the game, lorry turning circles, the fumes of the Cracker and Reformer, and power.
+[`plans/module_footprints.py`](plans/module_footprints.py) checks overlaps, joints, a way in on foot, every pipe, and no joint over 30 an hour. Fuel stores are at least 16 m from fire and 40 m from the flare. The drafts come from [`process_tower_draft.py`](plans/process_tower_draft.py) and [`reformer_draft.py`](plans/reformer_draft.py), and [`process_tower_sheet.py`](plans/process_tower_sheet.py) labels them. Not checked: anything in the game, lorry turning circles, the fumes of the Cracker and Reformer, and power.
