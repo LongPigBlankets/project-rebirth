@@ -92,9 +92,16 @@ The game's Process Column has three grades, one tower 8 m across and up to 24 m 
 
 ### Mockup of G1
 
-![Mockup of the G1 Process Tower](plans/process-tower-g1-mockup.jpg)
+![Second mockup of the G1 Process Tower](plans/process-tower-g1-mockup-2.jpg)
 
-One paid picture, 27 December, waiting for the owner ([brief](plans/briefs/process_tower_g1.md)). The build should follow its shapes and finish, but take these from the draft: true sizes for people and railings (the picture draws people about one and a half times too large), the crude pipe ending at the slab edge, product pipes that reach the slab edge, and three draws at three heights on the big tower.
+Second paid picture, 27 December, waiting for the owner ([brief](plans/briefs/process_tower_g1_v2.md)). The owner found the plot of the [first](plans/process-tower-g1-mockup.jpg) too empty ([brief](plans/briefs/process_tower_g1.md)). Added: crude strainer and charge pump, a bank of heat exchangers, an oil and water separator pit, two receivers on the rack, a reboiler, a water box with cooling pipes, a valve station, a transformer and switchgear.
+
+The build follows its shapes and finish, but takes places and sizes from the [draft at true scale](plans/process-tower-g1-filled-draft.jpg):
+
+- The picture draws the slab about a tenth too wide for the towers, so the real plot is tighter. All pieces fit it in the draft.
+- People are still too large.
+- The desalter, a drum between the towers that washes salt out of the crude, is missing from the picture.
+- The crude pipe and the six product pipes end at the slab edge, and the big tower's three draws leave at three heights.
 
 ## Reformer and Heat Exchanger
 

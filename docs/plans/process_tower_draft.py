@@ -77,7 +77,7 @@ tube([(*B, HB-2.6), (*B, HB-.65), (38.6, 13.4, HB-.65), (38.6, 19.6, HB-2), (38.
 if G < 4:
     for y in (25., 33.): drum((23.8, y, 7.6), (39., y, 7.6), 1.9, CREAM[0], (.18, .82)); drum((24.6, y+4., 3.), (38.6, y+4., 3.), 1.5, TEAL[0], (.2, .8)); tube([(31, y, 5.8), (31, y+4, 5.), (31, y+4, 4.4)], .35, lag, .7)
 # Side draws: one from every slot and one from the bottom, down to the pipe rack in the south-west.
-RACK = 5.2; hues = [LAG, RED, STEEL, DARK, YEL] if G < 3 else [STEEL, LAG, TEAL[0], STEEL, LAG]
+RACK = 5.2; hues = [LAG, RED, STEEL, DARK, STEEL] if G < 3 else [STEEL, LAG, TEAL[0], STEEL, LAG]
 if G < 4:
     for i in range(SLOTS+1):
         z = 7.6 if i == SLOTS else ea[SLOTS-i]-4.; a = -1.98+.13*i; p = nozzle(A, RA, a, z, .42, hues[i], 1.2); y = 13.8-.85*i
@@ -92,6 +92,30 @@ if G < 4:
         tube([(x, 10.4, 1.6), (x, 10.4, RACK)], .16, lag)
 if G == 1:
     box(1.5, 10., .9, 4.3, .25, 3.3, BRICK); box(1.1, 10.4, .5, 4.7, 3.3, 3.55, DARK); [box(x, x+1.5, .84, .9, 1.3, 2.6, GLASS) for x in (4., 6., 8.)]; box(2., 3.1, .84, .9, .25, 2.5, RED)
+if G == 1:                                              # the rest of the plot: every piece belongs to the oil's way through
+    def shell(a, b, r, m, saddle):                      # a lying vessel with a bolted head at each end
+        drum(a, b, r, m, (.22, .78), saddle); a, b = V(a), V(b); d = (b-a).normalized(); L = (b-a).length
+        for t in (.12, .88): p = a+d*L*t; tube([p-d*.16, p-d*.02], r*1.14, STEEL); tube([p+d*.02, p+d*.16], r*1.14, STEEL)
+    def wheel(x, y, z): tube([(x, y, z), (x, y, z+.5)], .06, DARK); revolve((x, y), [(z+.5, .22), (z+.5, .34), (z+.58, .34), (z+.58, .22)], RED, 24)
+    # Crude comes in at the west edge: strainer, charge pump, desalter, big tower.
+    tube([(0, 16.1, 1.1), (2.2, 16.1, 1.1)], .45, DARK, .5); revolve((2.7, 16.1), [(.25, .8), (2.1, .8), (2.5, .4), (2.5, 0)], RED, 32); box(3.7, 7.1, 15.3, 16.9, .25, .6, CONC); tube([(3.4, 16.1, 1.3), (4.6, 16.1, 1.3)], .55, STEEL); tube([(5., 16.1, 1.3), (6.9, 16.1, 1.3)], .62, TEAL[0])
+    tube([(4.2, 16.1, 1.6), (4.2, 16.1, 3.4), (8., 16.1, 3.4), (8., 16.1, 5.6), (15.8, 16.1, 5.6)], .4, DARK, .7)
+    frame(16.4, 23., 15.4, 17.6, 3.6); shell((15.6, 16.5, 5.6), (23.9, 16.5, 5.6), 1.4, STEEL, 1.4); tube([(16.9, 17.4, 5.2), (15.2, 19.8, 5.2)], .4, DARK)
+    # Hot products warm the crude in four shells, two on two, in front of the rack.
+    for y in (1.7, 3.7):
+        for z, m in ((1.35, STEEL), (3.05, RED)): shell((11.2, y, z), (18.2, y, z), .72, m, z-.85)
+        [tube([(x, y, 1.9), (x, y, 2.5)], .22, LAG) for x in (12.6, 16.8)]; tube([(12.6, y, 3.7), (12.6, y, 4.6), (12.6, 6.6, 4.6), (12.6, 6.6, 5.4)], .22, LAG, .5)
+    # The kettle that boils the foot of the small tower, and the pit that takes the oil out of its water.
+    shell((20.9, 9.6, 1.75), (20.9, 15., 1.75), 1., CREAM[0], 1.1); tube([(20.9, 13.4, 2.7), (20.9, 13.4, 4.2), (24.2, 12.9, 4.2)], .4, LAG, .6); tube([(21.8, 11., 1.2), (23., 10.6, 1.2)], .25, DARK)
+    for a in ((19., 22.6, .8, 1.1), (19., 22.6, 5.3, 5.6), (19., 19.3, .8, 5.6), (22.3, 22.6, .8, 5.6), (19., 22.6, 3., 3.2)): box(*a, .25, 1.5, CONC)
+    box(19.3, 22.3, 1.1, 5.3, .25, 1.1, GLASS); box(18.9, 22.7, 3.5, 4.3, 1.5, 1.6, GRATE); [tube([(18.9, y, 2.6), (22.7, y, 2.6)], .04, YEL) for y in (3.5, 4.3)]
+    # Two receivers on the rack, and a valve station where the products leave at the west edge.
+    for x in (3., 11.2): shell((x, 10.65, 6.6), (x+6.8, 10.65, 6.6), .78, (CREAM[0], TEAL[0])[x > 5], 1.4)
+    for y, r, m in [(13.8-.85*i, .33, hues[i]) for i in range(3)]+[(9.2-.75*i, .26, hues[-1-i]) for i in range(3)]: tube([(1.2, y, RACK+.3), (.9, y, RACK+.3), (.9, y, 1.1), (0, y, 1.1)], r, m if m != YEL else STEEL, .5); box(.6, 1.2, y-.3, y+.3, 1.9, 2.5, DARK); tube([(1.2, y, 2.2), (1.6, y, 2.2)], .07, DARK); tube([(1.58, y, 2.2), (1.66, y, 2.2)], .3, RED)
+    # A steel water box behind the small tower cools the last cut in a coil; transformer and switchgear stand in the corner.
+    for a in ((27., 39.4, 18.6, 18.8), (27., 39.4, 22.4, 22.6), (27., 27.2, 18.6, 22.6), (39.2, 39.4, 18.6, 22.6)): box(*a, .25, 4.6, RED)
+    box(27.2, 39.2, 18.8, 22.4, .25, 4.1, GLASS); [tube([(27.8, y, 4.25), (38.7, y, 4.25)], .2, STEEL) for y in (19.3, 20.1, 20.9, 21.7)]; [box(x-.1, x+.1, 18.45, 18.6, .25, 4.6, DARK) for x in (28, 30.4, 32.8, 35.2, 37.6, 39.2)]
+    box(37.3, 39.5, .5, 2., .25, .5, CONC); box(37.6, 39.2, .7, 1.8, .5, 2.3, STEEL); [tube([(x, 1.25, 2.3), (x, 1.25, 3.)], .1, RED) for x in (37.9, 38.4, 38.9)]
 if G in (2, 3):                                         # a bank of fans over the rack cools the products in air
     tiers = (9.2,) if G == 2 else (9.2, 13.4)
     for z in tiers: frame(2., 19.6, 5.4, 14.6, z-.8); body(1.4, 20.2, 4.8, 15.2, z-.8, z+.6, CREAM[0] if G == 2 else TEAL[0], .15); box(1.6, 20., 4.76, 4.82, z-.45, z+.25, DARK)
@@ -125,7 +149,7 @@ if G == 4:                                              # closed machinery fills
         for z in ed[1:]: o = body(-L/2, L/2, -1., 1., 0, 2.4, GRAPH, .25); m = V((x, y, z+.4))+d*L/2; o.location = m; o.rotation_euler[2] = a; o = box(-L/2+.3, L/2-.3, -1.04, 1.04, 0, 1., GLASS); o.location = m+V((0, 0, .1)); o.rotation_euler[2] = a
     for c, R, z in ((A, RA, 47.), (B, RB, 27.)):         # an inspection robot travels round the shell on a rail
         ring(c, R, R+.35, z, STAIN, .3); a = S-.72; u = V((math.cos(a), math.sin(a), 0)); o = body(-.9, .9, -.6, .6, 0, 1.6, OX if 0 else mat("robot", "d9822b", .4), .2); o.location = V((*c, z+.2))+u*(R+.8); o.rotation_euler[2] = a+math.pi/2
-if G < 4: tube([(0, 18.4, 1.4), (1.1, 18.4, 1.4), (1.1, 18.4, 6.), (3.6, 21.9, 6.)], .5, DARK, .7)
-for x, y in ((12.6, 1.6) if G < 4 else (15.2, 1.2), (20.6, 2.6), (22.4, 1.4)): person(x, y)
+if G in (2, 3): tube([(0, 18.4, 1.4), (1.1, 18.4, 1.4), (1.1, 18.4, 6.), (3.6, 21.9, 6.)], .5, DARK, .7)
+for x, y in ((10.6, 4.9), (23.6, 1.), (24.6, 2.)) if G == 1 else ((12.6, 1.6) if G < 4 else (15.2, 1.2), (20.6, 2.6), (22.4, 1.4)): person(x, y)
 pickup(8, -6.6); [box(-7.4, -7., 34, 34.4, z, z+10, YEL if i % 2 == 0 else DARK) for i, z in enumerate(range(0, HA, 10))]
 shoot(OUT, (17.0, 17, 32.5), 118, 1000, 1500, dict(pole=(-7.2, 34.2, HA), a=(*A, HA), b=(*B, HB), third=(17.2, 1.4, 9)))
