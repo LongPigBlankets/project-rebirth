@@ -25,6 +25,7 @@ TOP = {1: 20.6, 2: 23., 3: 25.}
 K, F = (15.5, 8.4), (14.9, 14.4)                      # the cooler and the regenerator
 IN_Y, OUT_Y, DRAIN_X, SIDE_Y = 1., 5., 11., 15.       # gas in, gas out, liquids out, and the flange for an attachment
 LADDER = math.radians(-43)
+PILLARS = (-92, -20, 52, 105, 155, 205)                # degrees; clear of the portholes, the ladder, the cooler and every pipe
 EYES = {1: (-1.05, (6.85, 11.9)), 2: (-1.05, (6.35, 10.6, 15.1)), 3: (-1.1781, (7.4, 14.0))}      # the way the portholes look, and their heights
 
 
@@ -192,25 +193,35 @@ def reactor():
     if G == 1: [patch(C, R, a, z, w, h, hue) for a, z, w, h, hue in ((-1.95, 6.6, 1.3, 1.6, 'cbc4b0'), (-1.62, 11.2, 1.0, 1.7, '8d8d88'), (-.42, 6.9, 1.2, 1.5, 'c9c6bd'), (-.30, 11.3, 1.3, 1.4, '9a988f'), (.5, 7., 1.4, 1.6, 'a59a80'), (-2.4, 14.0-3.2, 1.2, 1.5, 'c9c6bd'), (2.6, 6.6, 1.5, 1.8, '8d8d88'), (1.5, 11.2, 1.3, 1.6, 'c9c6bd'), (-.75, 4.75, 1.1, .9, '9a988f'))]
     return hz
 def frame():
-    """Girders and walkways round the vessel: salvaged at G1, a full steel frame at G2, only eight-sided walkways at G3."""
-    H = TOP[G]-3.4; Q = 5.35; r1 = 5.75; deck_z = {1: (9.4, H-1.2), 2: (8.4, 13.2, H-1.2), 3: (10.2, 18.)}[G]; x0, x1, y0, y1 = C[0]-Q, C[0]+Q, C[1]-Q, C[1]+Q
+    """Walkways round the vessel on a ring of round pillars; at G3 eight-sided ones that hang on the vessel itself."""
+    H = TOP[G]-3.4; r1 = 5.75; deck_z = {1: (9.4, H-1.2), 2: (8.4, 13.2, H-1.2), 3: (10.2, 18.)}[G]
     if G == 3:
         for i, z in enumerate(deck_z):
             gallery(C, 4.62, 6.05, z, 8, (-math.pi/8,), slide=.35)
             with here(*C, 0, math.pi/8): far() or [(tint(.7, STEELP), bar(ZINC, polar(4.40, a, z-.16), polar(5.5, a, z-.16), .12, .18), bar(ZINC, polar(4.40, a, z-1.0), polar(5.3, a, z-.2), .09)) for a in (math.tau*k/8 for k in range(8))]
         s = .35; way_up((C[0]+s*math.sin(math.pi/8), C[1]+s*math.cos(math.pi/8)), 6.05*math.cos(math.pi/8), -math.pi/8, deck_z, True, 4.42); return deck_z
-    for x in (x0, x1):
-        for y in (y0, y1): leg(x, y, deck_z[-1]+.1, .40); tint(.7, IRONP); far() or box(PAINT, (x, y, deck_z[-1]+.14), (.56, .56, .08))
-    for i, z in enumerate(deck_z):
-        tint(.68, IRONP); [ibeam(PAINT, (x0, y, z-.30), (x1, y, z-.30), .34, .26, .04) for y in (y0, y1)]; [ibeam(PAINT, (x, y0, z-.30), (x, y1, z-.30), .34, .26, .04) for x in (x0, x1)]
-        if not far(): [box(PAINT, (x+s*.05, y+t*.05, z-.30), (.52, .52, .5)) for x, s in ((x0, 1), (x1, -1)) for y, t in ((y0, 1), (y1, -1))]; [bar(PAINT, (x+s*1.7, y, z-.24), (x, y+t*1.7, z-.24), .16, .2) for x, s in ((x0, 1), (x1, -1)) for y, t in ((y0, 1), (y1, -1))]
+    # Owner, 27 December 2026: no square frame. Round pillars stand against the walkways' edge and link them, with curved beams and braces.
+    rp, rr, m = r1+.13, .15 if G == 1 else .14, PAINT; A_ = [math.radians(q) for q in PILLARS]; top = deck_z[-1]
+    with here(*C):
+        for i, q in enumerate(A_):
+            old = G == 1 and i == 1; tint(.72); box(CON, polar(rp, q, (T+.52)/2), (.66, .66, .52-T), q); tint(.8 if not old else .95, IRONP if not old else '7f8482'); tube(m, [polar(rp, q, .5), polar(rp, q, top+.12)], rr, 14 if near() else 8 if not far() else 6)
+            if far(): continue
+            tint(.66, IRONP); rev_at = lambda z, r, h: tube(m, [polar(rp, q, z), polar(rp, q, z+h)], r, 12 if near() else 8); rev_at(.52, .29, .05); rev_at(top+.12, rr+.05, .05)
+            for lo, hi in zip((.5,)+deck_z, deck_z): z = (lo+hi)/2+((2.3 if lo < 1 else .9) if i == 1 else .5 if i % 2 else -.4); near() and (rev_at(z, rr+.10, .05), rev_at(z+.065, rr+.10, .05))       # the pipe lengths are bolted together
+            for z in deck_z: rev_at(z-.46, rr+.05, .42); box(m, polar(rp-.16, q, z-.25), (.20, .46, .34), q); near() and [box(IRON, polar(rp-.02, q, z-.25+t)+V((-math.sin(q), math.cos(q), 0))*w, (.06, .05, .05), q) for w in (-.19, .19) for t in (-.1, .1)]
+    for z in deck_z:
+        with here(*C):
+            tint(.68, IRONP); rev(m, [(z-.42, r1-.18), (z-.42, r1+.01), (z-.09, r1+.01), (z-.09, r1-.18), (z-.42, r1-.18)], 48)
+            if not far(): [bar(m, polar(R+.02, q, z-.2), polar(r1-.12, q, z-.2), .11, .22) for q in (math.radians(PILLARS[0])+math.tau*i/12 for i in range(12 if near() else 6))]
+            tint(.7, IRONP); not near() or rev(m, [(z-.34, R-.02), (z-.34, R+.09), (z-.09, R+.09), (z-.09, R-.02)], 48)
         gallery(C, R+.14, r1, z, 48, (LADDER,), None)
-    brace = lambda a, b, w=.13: (tint(.62, IRONP), bar(PAINT, a, b, w, w)); lo, hi = deck_z[-2]+.1, deck_z[-1]-.5
-    if G == 1: brace((x1, y0, lo), (x0, y0, hi), .16); brace((x0, y0, .6), (x0, y1, 8.9), .16); brace((x0, y1, .6), (x1, y1, 8.9), .16); brace((x1, y0, lo), (x1, y1, hi), .16)
-    else:
-        for a, b in ((.6, 7.9), (8.5, 12.7), (13.3, deck_z[-1]-.5)):
-            brace((x0, y0, a), (x0, y1, b)); brace((x0, y1, a), (x0, y0, b)); brace((x0, y1, a), (x1, y1, b)); brace((x1, y1, a), (x0, y1, b))
-        brace((x1, y0, 8.5), (x1, y1, 12.7)); brace((x1, y1, 8.5), (x1, y0, 12.7)); brace((x1, y0, 13.3), (x1, C[1], deck_z[-1]-.5)); brace((x0, y0, 13.3), (x0+2.6, y0, deck_z[-1]-.5)); brace((x0, y0, 8.5), (x0+2.6, y0, 12.7))
+    def brace(k, lo, hi, up=True):
+        """A flat bar bent to the ring, from one pillar to the next."""
+        q0, q1 = math.radians(PILLARS[k]), math.radians((PILLARS+(PILLARS[0]+360,))[k+1]); n = 8 if near() else 4 if not far() else 2; lo, hi = (lo, hi) if up else (hi, lo); tint(.62, IRONP)
+        with here(*C): at = [polar(rp, q0+(q1-q0)*i/n, lo+(hi-lo)*i/n) for i in range(n+1)]; [bar(m, a, b, .06, .13 if G == 1 else .10) for a, b in zip(at, at[1:])]
+    tiers = [(lo+(.6 if lo > 1 else .4), hi-.6) for lo, hi in zip((.4,)+deck_z, deck_z)]
+    if G == 1: brace(2, *tiers[0]); brace(3, *tiers[0], False); brace(5, *tiers[1]); brace(4, *tiers[1], False); brace(2, *tiers[1], False); brace(1, *tiers[1])
+    else: [brace(k, *tiers[t], up) for k, ts in ((2, (0, 1, 2)), (3, (0, 1, 2)), (4, (1, 2)), (5, (1, 2))) for t in ts for up in (True, False)]
     way_up(C, r1, LADDER, deck_z, True); return deck_z
 
 
@@ -244,8 +255,7 @@ def gas_way(hz):
     if G == 1: old_tank((7.3, 2.6, 2.3), 5.8, 1.35, TEALP, 'X', [(1.3, .3, .3), (1.3, -.3, .3), (4., 1.2, .2), (4., -1.2, .2)], 4, .55, '3f382f', feet=(.2, .8))
     else: vessel((7.3, 2.6, 2.3), 5.8, 1.35, TEALP, 'X', feet=(.2, .8), seed=4)
     zo = 4.7 if G == 1 else 5.9; pipe([(8.6, 2.6, 3.55), (8.6, 2.6, zo), (8.6, 3.9, zo), (13.5, 3.9, zo), (13.5, OUT_Y, zo), (17.28, OUT_Y, zo), (17.28, OUT_Y, LOW+.62)], .33, hot, bend=.62, ends=False); far() or [collar((8.6, 2.6, z), UP, .33, SEAM if G == 1 else hot, 1.55, .06) for z in (3.72, 3.86)]; far() or [collar(p, q, .33, SEAM if G == 1 else hot, 1.4, .06) for p, q in (((11., 3.9, zo), (1, 0, 0)), ((15.4, OUT_Y, zo), (1, 0, 0)), ((17.28, OUT_Y, 3.4), (0, 0, 1)))]
-    leave(17.28, OUT_Y, .33, hot); tint(.62, IRONP); far() or [bar(PAINT, (x, C[1]-5.35, zo-.45), (x, 3.55, zo-.45), .10, .14) for x in (12.75,)]
-    if G == 2 and not far(): tint(.62, IRONP); bar(PAINT, (12.75, 3.9, zo-.45), (12.75, 3.9, zo-.30), .3, .12)
+    leave(17.28, OUT_Y, .33, hot); tint(.65, IRONP if G < 3 else STEELP); mm = PAINT if G < 3 else ZINC; bar(mm, (12.75, 3.9, T), (12.75, 3.9, zo-.36), .15); far() or (box(mm, (12.75, 3.9, zo-.37), (.26, .5, .07)), box(mm, (12.75, 3.9, T+.03), (.36, .36, .06)))       # its own post
     pipe([(DRAIN_X, 2.6, 1.1), (DRAIN_X, 2.6, LOW), (DRAIN_X, .06, LOW)], .17, IRONP if G < 3 else STEELP, bend=.3, ends=False); mouth((DRAIN_X, 0, LOW), (0, -1, 0), .17, IRONP if G < 3 else STEELP); valve((DRAIN_X, 1.05, LOW+.06), (0, 0, 1), .20, .34); far() or gauge((9.6, 1.22, 2.7), '-Y', .15)
     if not far(): tint(.5, STEELP); [bar(ZINC, (12.2, 1.18, z), (12.2, 1.35, z), .08) for z in (1.6, 3.0)]; tube(ZINC, [(12.2, 1.12, 1.5), (12.2, 1.12, 3.1)], .05, 8)         # the level glass
 def leave(x, y, r, hue):
@@ -324,7 +334,7 @@ def yard(decks):
     if G < 3:
         if G == 1: old_tank((1.0, 8.0, 1.35), 6.6, .76, 'a3a49e', 'Y', [(1.4, .5, .2), (4.8, -.6, .2)], 5, .6, '5b4a3c', feet=(.18, .82))
         else: vessel((1.0, 8.0, 1.35), 6.6, .76, BODY, 'Y', feet=(.18, .82), seed=5)
-        pipe([(1.0, 9.6, 2.05), (1.0, 9.6, 2.45), (1.0, 6.9, 2.45), (1.0, 6.9, .6), (2.75, 6.9, .6), (2.75, 6.9, 2.7)], .10, STEELP, bend=.22, ends=False) if not far() else None; far() or (valve((1.0, 9.6, 2.35), (0, 0, 1), .16, .24), gauge((1.0, 7.98, 1.6), '-Y', .14))
+        pipe([(1.0, 9.6, 2.05), (1.0, 9.6, 2.45), (1.0, 6.9, 2.45), (1.0, 6.9, .6), (2.75, 6.9, .6), (2.75, 6.9, 2.95)], .10, STEELP, bend=.22, ends=False) if not far() else None; far() or (valve((1.0, 9.6, 2.35), (0, 0, 1), .16, .24), gauge((1.0, 7.98, 1.6), '-Y', .14))
     if G == 1:
         pump(15.3, 2.25, math.pi/2, .95, '5b6468'); pipe([(12.85, 2.25, 1.7), (13.5, 2.25, 1.7), (13.5, 2.25, .93), (14.3, 2.25, .93)], .14, PIPEH, bend=.25); pipe([(14.4, 2.25, 1.5), (14.4, 2.25, 3.3), (14.4, 7.4, 3.3)], .13, PIPEH, bend=.35); valve((14.4, 4.2, 3.35), (0, 0, 1), .18, .3); far() or gauge((14.4, 2.08, 2.5), '-Y', .13)
         [barrel(x, y, h, T) for x, y, h in ((14.4, .75, '5b5e5e'), (15.2, .7, 'a9a79f'), (16.0, .78, '2c5558'), (16.8, .72, '7b7d7a'))]

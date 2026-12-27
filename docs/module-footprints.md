@@ -220,7 +220,7 @@ Mockups: [G1](plans/gas-reactor-g1-mockup.jpg), [G2](plans/gas-reactor-g2-mockup
 
 ![The three Gas Reactors built in Blender, front and back, above their mockups](plans/gas-reactor-built.jpg)
 
-Built the same day: `tools/blender/gas_reactor_builder.py` for all three grades. Grade 3 has two portholes, without the middle one of its mockup (owner). The glass is 1.2 m across in a rim of 1.9 m. Where the model differs from the mockups: the gas inlet ends in a flange on the west edge, two thick pipes join vessel and regenerator, the six bottles stand on one closed case, and the solids screw enters the vessel to the right of the ladder at G2 and to its left at G3, so that nothing passes through it.
+Built the same day: `tools/blender/gas_reactor_builder.py` for all three grades. Grade 3 has two portholes, without the middle one of its mockup (owner). The glass is 1.2 m across in a rim of 1.9 m. Where the model differs from the mockups: the gas inlet ends in a flange on the west edge, at G1 and G2 the walkways stand on six round pillars set against their edge, with curved beams and braces, in place of the square frame (owner), two thick pipes join vessel and regenerator, the six bottles stand on one closed case, and the solids screw enters the vessel to the right of the ladder at G2 and to its left at G3, so that nothing passes through it.
 
 ![The three Gas Reactors in the running game, above the same models in Blender](plans/gas-reactors-in-game.jpg)
 
