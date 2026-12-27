@@ -35,7 +35,7 @@ func check_model(kind:String) -> void:
 		expect(b.entrance_tile() in b.entry_tiles(),"Access "+kind)
 		var center:=Definitions.tile_center(b.tile)+Vector3(size.x-1,0,size.y-1)
 		var endpoints:=Modules.ports(b)
-		expect(endpoints.size()==(4 if family=="heat_exchanger_g1" else 3 if family in ["settling_tank_g1","flow_heater_g1"] else 2),"Port count "+kind)
+		expect(endpoints.size()==(4 if family=="heat_exchanger_g1" else 3 if family=="settling_tank_g1" else 2),"Port count "+kind)
 		for p in endpoints:
 			var local:Vector3=(p.position-center).rotated(Vector3.UP,turn*PI*.5)
 			var marker:Node3D=n.find_child("Port_"+p.id,true,false)
@@ -44,10 +44,7 @@ func check_model(kind:String) -> void:
 	View.sync(n,b,.42)
 	for key in parts:
 		var part:MeshInstance3D=parts[key]
-		if key.begins_with("Glow"):
-			expect(part.visible,"Fire visible")
-		else:
-			expect(part.rotation.length()>.01,"Motion "+key)
+		expect(part.rotation.length()>.01,"Motion "+key)
 		if key.begins_with("Needle"):
 			expect(part.mesh.get_aabb().size.length()<.4,"Only the needle moves "+key)
 	b.operation_working=false
@@ -55,7 +52,6 @@ func check_model(kind:String) -> void:
 		var pose:Transform3D=parts[key].transform
 		View.sync(n,b,.26)
 		expect(parts[key].transform==pose,"Parked "+key)
-	if parts.has("Glow"): expect(not parts.Glow.visible,"Extinguish idle burner")
 	n.free()
 
 # Validate placement, then skip rebuilding full-map navigation on every fixture.
@@ -79,7 +75,7 @@ func check_order(kind:String,id:String,turn:int,mixed:=false) -> void:
 	w.research.cheat_unlock_all=true
 	var large:=kind in Definitions.PROCESS_G2 or kind=="mixer_g3"
 	var grade2_partner:=large!=mixed
-	var primary_left:bool=(Definitions.process_base(kind)=="flow_heater_g1")!=(turn>=2)
+	var primary_left:=turn>=2
 	var shift:=Vector2i.ZERO
 	if not primary_left:shift=Vector2i(13 if grade2_partner else 8,0)
 	elif not large and grade2_partner:shift.y=1
@@ -110,7 +106,7 @@ func check_order(kind:String,id:String,turn:int,mixed:=false) -> void:
 		var marker:=BuildingData.new()
 		marker.kind=peer
 		marker.quarter_turns=turn
-		var peer_port:="gas_in" if peer.begins_with("heat_exchanger") else "mix_out"
+		var peer_port:="mix_out"
 		var offset:=Modules.outlet(b,r.production.line[0].port)
 		for port in Modules.ports(marker):
 			if port.id==peer_port:offset-=port.cell
@@ -161,13 +157,12 @@ func check_line(primary:String,helper:String) -> void:
 	var w:=WorldState.new()
 	w.needs_enabled=false
 	w.research.cheat_unlock_all=true
-	var left:=primary.begins_with("flow_heater")
 	var offset:=13 if primary in Definitions.PROCESS_G2 else 8
 	var mixer:=helper in Definitions.MIXERS # Its liquid leaves on the row of its outlet, where the Granulator's inlet has to stand.
 	var row:=func(kind:String,port:String) -> int: return int(Definitions.BUILDING_TYPES[kind].ports.filter(func(p): return p.id==port)[0].offset[1])
 	var top:=12 if mixer else 4
-	var b:=w.place_building(primary,Vector2i(4 if left else 4+offset,top),0,true)
-	var beside:=Vector2i(4+offset if left else 4,top)
+	var b:=w.place_building(primary,Vector2i(4+offset,top),0,true)
+	var beside:=Vector2i(4,top)
 	if mixer: beside=Vector2i(4+offset-int(Definitions.BUILDING_TYPES[helper].footprint[0]),top+row.call(primary,"slurry_in")-row.call(helper,"mix_out"))
 	var partner:=w.place_building(helper,beside,0,true)
 	expect(b!=null and partner!=null,"Build line "+primary)
@@ -204,15 +199,13 @@ func check_line(primary:String,helper:String) -> void:
 
 func _init() -> void:
 	check_line("granulator_g1","mixer_g2")
-	check_line("flow_heater_g1","heat_exchanger_g1")
 	check_line("granulator_g2","mixer_g3")
-	check_line("flow_heater_g2","heat_exchanger_g2")
 	for kind in Definitions.PROCESS_EQUIPMENT+["mixer_g2","mixer_g3"]:
 		if kind in Definitions.PROCESS_EQUIPMENT: check_model(kind) # The Mixers have a test of their own (mixer_test.gd).
 		for id in Definitions.BUILDING_TYPES[kind].allowed_recipes:
 			# Longer lines and other grade ladders run in process_lines_test.
 			var line:Array=Definitions.RECIPES[id].production.get("line",[])
-			if not line.is_empty() and (line.size()!=1 or line[0].kinds[0] not in ["heat_exchanger_g1","mixer_g2"]): continue
+			if not line.is_empty() and (line.size()!=1 or line[0].kinds[0]!="mixer_g2"): continue
 			for turn in (4 if Definitions.RECIPES[id].production.has("line") else 1):
 				check_order(kind,id,turn)
 				if Definitions.RECIPES[id].production.has("line"):check_order(kind,id,turn,true)

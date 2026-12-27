@@ -223,6 +223,7 @@
       "settling_tank_g2",
       "flow_heater_g1",
       "flow_heater_g2",
+      "flow_heater_g3",
       "granulator_g1",
       "granulator_g2",
       "compressor_g1",

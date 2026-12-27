@@ -2052,7 +2052,7 @@ func _recipe_controls(b) -> void:
 			_hint(inspector,"Part of "+Definitions.cached_recipe(owner.kind,owner.current_recipe).name+". Assign workers or change the order at "+Definitions.BUILDINGS[owner.kind].name+".")
 			return
 	if process_kind=="heat_exchanger_g1":
-		_hint(inspector,"Join the gas inlet to a Heating Container or Gas Reactor. Select the order at the start of the line.")
+		_hint(inspector,"Join the gas inlet to a Gas Reactor. Select the order at the start of the line.")
 		return
 	var allowed: Array=Definitions.BUILDING_TYPES[b.kind].allowed_recipes
 	var half_speed: Array=Definitions.BUILDING_TYPES[b.kind].half_speed

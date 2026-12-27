@@ -186,7 +186,11 @@ func check_grade(base:String,kind:String,fans:int,orders:int) -> void:
 		for key in ["wire","fastener","moving_parts","electrical_components","motor","integrated_electronics"]:
 			check(products.has(key),"Factory order "+key)
 	elif base==CRACKER:
-		check(integrated==4,"Four integrated processes")
+		check(integrated>0,"Lines of several machines run inside the plant")
+		# Whatever a Reformer makes, with or without neighbours, the plant makes by itself.
+		for id in Definitions.BUILDING_TYPES.flow_heater_g1.allowed_recipes:
+			if Definitions.RECIPES[id].product_family in ["fuel_gas","olefins"]:
+				check(Definitions.BUILDING_TYPES[kind].allowed_recipes.any(func(own): return Definitions.RECIPES[own].production.get("derived_from",own)==id),kind+" makes "+id)
 		check(products=={"fuel_gas":5,"olefins":4,"hydrogen":2,"aromatics":1,"methanol":1,"solvent":1,"lubricant":1},"Approved recipe families")
 	elif base==CHEMICAL:
 		check(integrated==10,"Integrated reactor and filter lines")

@@ -6,15 +6,12 @@ Every grade of a machine runs at twice the speed of the grade below it (owner, 2
 
 | Order | Select at | Required connections |
 |---|---|---|
-| Fuel Gas G2 · Gas plant | Continuous Flow Heating Container G1–G2 | Continuous Flow Heating Container G1–G2 (hot_out) ↔ Heat Exchanger G1–G2 (gas_in) |
-| Fuel Gas G2 · Reform light fuel gas | Continuous Flow Heating Container G1–G2 | Continuous Flow Heating Container G1–G2 (hot_out) ↔ Heat Exchanger G1–G2 (gas_in) |
-| Olefins G1 · Steam cracking | Continuous Flow Heating Container G1–G2 | Continuous Flow Heating Container G1–G2 (hot_out) ↔ Heat Exchanger G1–G2 (gas_in) |
-| Olefins G2 · Ethane steam cracking and separation | Continuous Flow Heating Container G1–G2 | Continuous Flow Heating Container G1–G2 (hot_out) ↔ Heat Exchanger G1–G2 (gas_in)<br>Heat Exchanger G1–G2 (gas_out) ↔ Condenser G3 (gas_in)<br>Condenser G3 (gas_out) ↔ Process Tower G1–G3 (gas_in) |
+| Olefins G2 · Ethane steam cracking and separation | Reformer G1–G3 | Reformer G1–G3 (gas_out) ↔ Condenser G3 (gas_in)<br>Condenser G3 (gas_out) ↔ Process Tower G1–G3 (gas_in) |
 | Phosgene · Chemical plant | Gas Reactor G1–G3 | Gas Reactor G1–G3 (product_out) ↔ Contactor G1–G4 (gas_in) |
 | Formaldehyde · Chemical plant | Gas Reactor G1–G3 | Gas Reactor G1–G3 (product_out) ↔ Heat Exchanger G1–G2 (gas_in)<br>Heat Exchanger G1–G2 (gas_out) ↔ Contactor G1–G4 (gas_in) |
 | Acid G1 · Contact process | Gas Reactor G1 | Gas Reactor G1 (product_out) ↔ Heat Exchanger G1–G2 (gas_in)<br>Heat Exchanger G1–G2 (gas_out) ↔ Contactor G1–G4 (gas_in) |
 | Acid G2 · Acid works | Gas Reactor G1–G3 | Gas Reactor G1–G3 (product_out) ↔ Contactor G1–G4 (gas_in) |
-| Acid G2 · Recover hydrochloric acid from mineral chlorides | Continuous Flow Heating Container G1–G2 | Continuous Flow Heating Container G1–G2 (hot_out) ↔ Contactor G1–G4 (gas_in) |
+| Acid G2 · Recover hydrochloric acid from mineral chlorides | Reformer G1–G3 | Reformer G1–G3 (gas_out) ↔ Contactor G1–G4 (gas_in) |
 | Alkali G2 · Chemical plant | Mixer G2–G3 | Mixer G2–G3 (mix_out) ↔ Settling Tank G1–G2 (feed_in)<br>Settling Tank G1–G2 (clear_out) ↔ Granulator G1–G2 (slurry_in) |
 | Alkali G3 · Chemical plant | Electrolyser G1–G3 | Electrolyser G1–G3 (liquor_out) ↔ Settling Tank G1–G2 (feed_in) |
 | Alkali G3 · Press bauxite residue | Liquid Filter G2 | Liquid Filter G2 (filtrate_out) ↔ Settling Tank G1–G2 (feed_in) |

@@ -187,14 +187,8 @@ static func build(parent:Node3D,b,world=null) -> void:
 		if b.kind in Definitions.PROCESS_EQUIPMENT:
 			var mechanism:=key.trim_suffix("Twin")
 			part.material_override=basin if mechanism in ["Settledwater","Slurry"] else _well_finish(key,false)
-			if mechanism in ["Agitator","Needlehot","Needlecold","Rakebridge","Glow","Meter","Impeller"]:
+			if mechanism in ["Agitator","Needlehot","Needlecold","Rakebridge","Meter","Impeller"]:
 				parts[key]=part
-			if mechanism=="Glow":
-				var fire:=surface.duplicate() as StandardMaterial3D
-				fire.emission_enabled=true
-				fire.emission=Color("d94807")
-				part.material_override=fire
-				part.visible=false
 			continue
 		if b.kind=="data_centre_g1":
 			part.material_override=_well_finish(key,false)
@@ -368,8 +362,6 @@ static func sync(parent:Node3D,b,delta:float,world=null) -> void:
 		parent.get_meta("mechanisms").Discharge.visible=working
 	if b.kind=="oil_g2" and not working:
 		parent.get_meta("mechanisms").Wellheadvalve.rotation.y=0
-	if b.kind in ["flow_heater_g1","flow_heater_g2"]:
-		for fire in parent.get_meta("mechanisms").values(): fire.visible=working
 	var treatment:=""
 	if b.kind in Definitions.WATER_TREATMENT:
 		var train:Dictionary=parent.get_meta("mechanisms")
@@ -463,7 +455,6 @@ static func sync(parent:Node3D,b,delta:float,world=null) -> void:
 				"Needlehot": part.rotation.z=.52*sin(angle)
 				"Needlecold": part.rotation.z=.33*sin(angle-.78)
 				"Rakebridge": part.rotation.y=angle/7.
-				"Glow": part.material_override.emission_energy_multiplier=.54+.17*sin(angle*13.)+.11*sin(angle*19.)
 				"Impeller": part.rotation.z=angle*3.
 				"Meter": part.rotation.z=-angle
 		return

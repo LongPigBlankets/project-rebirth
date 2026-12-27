@@ -149,15 +149,27 @@ Build them again with `python3 .claude/skills/project-rebirth-module-blender/scr
 
 | Grade | Tech Level | Furnace (owner, 27 December) | Around it (my draft) |
 |---|---|---|---|
-| G1 | 3 (*mine*, 4 in the game) | one small improvised box | Box 8 x 8 m of scrap plate, a boiler as heat exchanger, a tank wagon's barrel as steam drum, chimney 20 m |
-| G2 | 4 (*mine*, 6 in the game) | two boxes of the same size as G1's, better materials, more equipment nearby | Welded plate, two heat exchangers, fans, pumps, switchgear, one shared chimney of 24 m |
+| G1 | 3 (*mine*) | one small improvised box | Box 8 x 8 m of scrap plate, a boiler as heat exchanger, a tank wagon's barrel as steam drum, chimney 20 m |
+| G2 | 4 (*mine*) | two boxes of the same size as G1's, better materials, more equipment nearby | Welded plate, two heat exchangers, fans, pumps, switchgear, one shared chimney of 24 m |
 | G3 | 5 (owner) | one large box in stainless steel and new materials, a sleeker shape with chamfers, same colours; a process column 15 m tall in the corner, upright tanks on the front side | Box 10 x 16 m (18 m before the tanks) of enamel panels between stainless edges, tubes behind one long window, steam drum and four air coolers on a stainless housing, heat recovery behind the box, chimney 30 m. Three tanks, 3 m across, clean the gas before the furnace |
 
-**Built in Blender, 27 December, not in the game yet**, each beside its mockup: [G1](plans/reformer-g1-model.jpg), [G2](plans/reformer-g2-model.jpg), [G3](plans/reformer-g3-model.jpg). All three stand on the same plot and take gas in at the west edge and send it out at the east edge in the same places. The mockups' slips were put right: no orange posts, a timber trestle and wires anchored on the slab at G1, an open chimney at G2, glass over the roof tubes and gas in from the left edge at G3. After the owner's review the same day: chipped paint and rust runs on G1's three lying tanks, a caged ladder to each of G2's roofs, and darker stainless steel with harder reflections at G3. Then: bolted branches where the gas pipes meet the roof pipes (G1 and G2), and a brick base round the foot of G1's chimney. Made by [`reformer_builder.py`](../tools/blender/reformer_builder.py)
+![The three Reformers in the running game](plans/reformers-in-game.jpg)
+
+**In the game since 27 December** (owner: "Put them in"), in place of the two Continuous Flow Heating Containers, whose building ids they keep (`flow_heater_g1` to `flow_heater_g3`). Each beside its mockup: [G1](plans/reformer-g1-model.jpg), [G2](plans/reformer-g2-model.jpg), [G3](plans/reformer-g3-model.jpg). All three stand on the same plot and take gas in at the west edge and send it out at the east edge in the same places. The mockups' slips were put right: no orange posts, a timber trestle and wires anchored on the slab at G1, an open chimney at G2, glass over the roof tubes and gas in from the left edge at G3. After the owner's review the same day: chipped paint and rust runs on G1's three lying tanks, a caged ladder to each of G2's roofs, and darker stainless steel with harder reflections at G3. Then: bolted branches where the gas pipes meet the roof pipes (G1 and G2), and a brick base round the foot of G1's chimney. Made by [`reformer_builder.py`](../tools/blender/reformer_builder.py)
 
 - **All three stand on 20 x 26 m**, and each makes twice as much as the one below.
 - **Colours** follow the big plants: a red box with a purple stripe at the top and bottom.
-- G3 is new. The game has two grades today, called Continuous Flow Heating Container.
+- **An hour:** 1, 2 and 4 batches at G1, G2 and G3. Two workers at every grade.
+- **On their own** they make both kinds of synthesis gas and mixed olefins. Olefins G2 still need a Condenser G3 and a Process Tower beside them, and Acid G2 a Contactor. The Petrochemical Plant still makes all of the first four.
+- **Gas** enters at the west edge and leaves at the east edge, at 0.45 m like every other gas opening, so a neighbour that touches joins by itself. The drawn pipes narrow and drop to that height over the last 70 cm.
+- Costs and building times are *mine*: G1 brick, steel and piping; G2 more steel and two motors; G3 durable alloy and electronics.
+- **Checked against Blender:** colours, rust, shine and relief of all three are the same in the game as in the exported files (`finish_carried_over_test`). [`reformer_test`](../tests/reformer_test.gd) covers the rest.
+
+| Triangles | Near | Medium | Far |
+|---|---|---|---|
+| G1 | 95,262 | 25,780 | 7,198 |
+| G2 | 93,352 | 34,542 | 10,404 |
+| G3 | 89,358 | 33,712 | 13,478 |
 
 ![Free draft of the small Heat Exchanger](plans/exchanger-draft.jpg)
 

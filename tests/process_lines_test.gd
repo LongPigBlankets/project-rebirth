@@ -164,7 +164,7 @@ func live_line() -> void:
 	first.kind="flow_heater_g1"
 	first.id=1
 	plan.buildings.append(first)
-	var drawn:=Fixture.assemble(plan,first,r.production,["heat_exchanger_g1","condenser_g3","process_column_g1"])
+	var drawn:=Fixture.assemble(plan,first,r.production,["condenser_g3","process_column_g1"])
 	settle(w,drawn)
 	var nodes:=[]
 	for part in drawn:
@@ -188,12 +188,12 @@ func live_line() -> void:
 	w.advance(Definitions.TICK)
 	expect(b.progress>0 and b.batches==0,"Line starts "+b.status)
 	var done:float=b.progress
-	nodes[3].enabled=false
+	nodes[-1].enabled=false
 	w.advance(Definitions.TICK)
 	expect(b.progress==done and w.stock.ethane==1 and b.status.contains("Process Tower"),"Disconnected column pauses batch "+b.status)
 	for node in nodes.slice(1):
 		expect(not node.stats.has("process_owner") and not node.operation_working,"Release "+node.kind)
-	nodes[3].enabled=true
+	nodes[-1].enabled=true
 	b.progress=r.duration-1
 	w.advance(Definitions.TICK)
 	expect(b.batches==1 and w.stock.ethane==0 and w.stock["olefins@2"]==1 and w.stock.hydrogen==1,"One batch on restart "+b.status)
@@ -240,7 +240,7 @@ func _init() -> void:
 		for edge in r.production.line:
 			for kind in edge.kinds: expect(available.has(kind),"Build menu "+kind)
 		for host in entry.hosts: variants(r,host,[])
-	expect(exercised.size()==29,"23 new lines and six existing orders")
+	expect(exercised.size()>20 and exercised.size()==Definitions.RECIPES.values().filter(func(r): return r.get("production",{}).has("line")).size(),"Every line was laid out: %d"%exercised.size())
 	expect(slid>0 and slid<layouts/4,"A few turned machines still join by a moved port: %d"%slid)
 	print("PROCESS_LINES_TEST: %d orders, %d layouts, %d checks, %d failures"%[exercised.size(),layouts,checks,failures])
 	quit(1 if failures else 0)

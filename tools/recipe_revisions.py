@@ -416,7 +416,7 @@ def materials(orders):
         known[key]['hosts'] = [h for h in known[key]['hosts'] if h not in MACHINE_TOOLS]+MACHINE_TOOLS[first-1:]
     # Leather. The older recipe in recipes.json is the Workshop's own.
     # Acid. Sulfur comes late, gypsum can be dug at Tech Level 2: roasted with carbon it gives off the gas and leaves lime.
-    add('order_acid_1_c71fc5ae44d0', 'acid', 'Acid', 1, 'Roast gypsum', ['process_column_g1', 'process_column_g2', 'process_column_g3'],
+    add('order_acid_1_c71fc5ae44d0', 'acid', 'Acid', 1, 'Roast gypsum', ['process_column_g1', 'process_column_g2', 'process_column_g3', 'process_column_g4'],
         [line('gypsum', 6), line('carbon', 1), line('water', 1), line('heat', 1, 3)], [out('acid', 3), out('lime', 2)],
         'Gypsum and carbon give off sulfur gas at High heat. Water takes it up in the tower as sulfuric acid.')
     change('order_cleaning_products_1_22cf361b307e', [line('vinegar', 1), line('water', 2), line('bottles', 1)], [out('cleaning_products', 2)],

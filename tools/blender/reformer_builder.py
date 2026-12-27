@@ -20,7 +20,7 @@ import assembly_kit as fab, process_tower_builder as towers
 from process_tower_builder import *
 STAINLESS, INOX = fab.STAINLESS, '8f9597'
 G, W, D = 1, 20., 26.
-IN_Y, OUT_Y, LOW = 1.2, 1., .65              # where gas comes in at the west edge and leaves at the east edge, and the height of both
+IN_Y, OUT_Y, LOW, PORT = 1., 1., .65, .45              # where gas comes in at the west edge and leaves at the east edge, and the height of both
 TOP = {1: 20.5, 2: 24., 3: 30.}
 SIDE = {'S': ((1, 0, 0), (0, 0, 1), (0, -1, 0)), 'E': ((0, 1, 0), (0, 0, 1), (1, 0, 0)), 'N': ((-1, 0, 0), (0, 0, 1), (0, 1, 0)), 'W': ((0, -1, 0), (0, 0, 1), (-1, 0, 0))}
 SCRAP = ('69392e', '5a3026', '74443a', '653d34', '6d382d')
@@ -111,7 +111,12 @@ def lamp(x, y, z0, h=1.9):
     tint(.5, DARKP); bar(PAINT, (x, y, z0), (x, y, z0+h), .06); bar(PAINT, (x, y, z0+h), (x+.22, y-.12, z0+h), .05); box(PAINT, (x+.25, y-.14, z0+h-.03), (.26, .20, .09)); tint(1.6, 'fff0cf'); box(PAINT, (x+.25, y-.14, z0+h-.085), (.20, .14, .02))
 def yellow_out(x, y, z, r=.36, up=1.1):
     """The cooled gas: out of the exchanger's front, down and away at the east edge."""
-    pipe([(x, y, z), (x, y, z+up), (x, OUT_Y, z+up), (x, OUT_Y, LOW), (W-.22, OUT_Y, LOW)], r, YELLOW, bend=r*2.2, ends=False); mouth((W, OUT_Y, LOW), (1, 0, 0), r, YELLOW); [foot(q, OUT_Y, LOW-r) for q in (x+1.6, W-.9)]; valve((x+2.6, OUT_Y, LOW+r*.4), (0, 0, 1), .30, r*1.9); far() or collar((x, y, z+.1), UP, r, SEAM, 1.6)
+    pipe([(x, y, z), (x, y, z+up), (x, OUT_Y, z+up), (x, OUT_Y, LOW), (W-.70, OUT_Y, LOW)], r, YELLOW, bend=r*2.2, ends=False); edge(W, OUT_Y, 1, r, YELLOW); [foot(q, OUT_Y, LOW-r) for q in (x+1.6, W-1.05)]; valve((x+2.6, OUT_Y, LOW+r*.4), (0, 0, 1), .30, r*1.9); far() or collar((x, y, z+.1), UP, r, SEAM, 1.6)
+def edge(x, y, d, r, hue):
+    """The last 70 cm of a gas pipe: it narrows and drops to the height where every gas opening in the game stands."""
+    a, b = V((x-d*.72, y, LOW)), V((x-d*.24, y, PORT)); n = .20
+    with spot(a, b-a): tint(.9, hue); rev(ZINC if hue == STEELP else PAINT, [(-.04, r), (.05, r), ((b-a).length-.03, n), ((b-a).length+.05, n)], 24 if not far() else 10)
+    far() or collar(a, (d, 0, 0), r, hue, 1.36, .07); pipe([b, (x-d*.06, y, PORT)], n, hue, ends=False); mouth((x, y, PORT), (d, 0, 0), n, hue)
 def foot(x, y, z, w=.45): tint(.7); box(CON, (x, y, (T+z)/2), (w, w, max(.06, z-T))) if z > T+.03 else None
 def ground(spots):
     e = random.Random(2+G); tint(.62); block(.004, W-.004, .004, D-.004, 0, T, CON); step = .65 if near() else 1.3 if not far() else 3.3; nx, ny = round(W/step), round(D/step); bay = [[e.uniform(.74, .90) for _ in range(8)] for _ in range(8)]; pts, cols = [], []
@@ -175,7 +180,7 @@ def g1():
     scrap_box(x0, x1, y0, y1, z0, z1); tint(.62, SCRAP[1]); block(x0-.18, x1+.18, y0-.18, y1+.18, z1+.02, z1+.14); tint(.5, SCRAP[0]); far() or [bar(PAINT, (x0-.1, y, z1+.16), (x1+.1, y, z1+.16), .10, .05) for y in (y0+2., y0+4., y0+6.)]
     roof_tubes((2.9, 5., 7.1), y0+1.05, y1-.7, z1+.14, 1.5, 8, .31, '9aa0a0', '7b7f7e'); z = z1+1.64
     # Gas in along the front, up the wall, and over the roof into the three pipes.
-    R_ = '6e3527'; mouth((0, IN_Y, LOW), (-1, 0, 0), .27, R_); pipe([(.22, IN_Y, LOW), (8.35, IN_Y, LOW), (8.35, 8.3, LOW), (8.35, 8.3, z), (8.35, y0+1.05, z), (7.5, y0+1.05, z)], .27, R_, bend=.7, ends=False); header(2.35, 7.5, y0+1.05, z, .40, R_, (2.9, 5., 7.1), .31, z1+.14, (3.95, 6.05)); far() or [collar((q, y0+1.05, z), (1, 0, 0), .27, SEAM, 1.6, .05) for q in (7.70, 7.80)]; [foot(x, IN_Y, LOW-.27) for x in (1.6, 5.4)]; valve((2.9, IN_Y, LOW+.1), (0, 0, 1), .30, .5)
+    R_ = '6e3527'; edge(0, IN_Y, -1, .27, R_); pipe([(.70, IN_Y, LOW), (8.35, IN_Y, LOW), (8.35, 8.3, LOW), (8.35, 8.3, z), (8.35, y0+1.05, z), (7.5, y0+1.05, z)], .27, R_, bend=.7, ends=False); header(2.35, 7.5, y0+1.05, z, .40, R_, (2.9, 5., 7.1), .31, z1+.14, (3.95, 6.05)); far() or [collar((q, y0+1.05, z), (1, 0, 0), .27, SEAM, 1.6, .05) for q in (7.70, 7.80)]; [foot(x, IN_Y, LOW-.27) for x in (1.6, 5.4)]; valve((2.9, IN_Y, LOW+.1), (0, 0, 1), .30, .5)
     far() or [(tint(.6, DARKP), bar(PAINT, (8.35, 8.3, q), (8.35, y0-.05, q), .10, .12), collar((8.35, 8.3, q), UP, .27, DARKP, 1.25, .08)) for q in (4.2, 7.1, 9.9)]
     deck(x0+.1, 7.7, 7.75, y0-.12, z0+.05, 'SW', True); tint(.6, '5c3a2c'); [bar(PAINT, (x, y0-.1, z0-.1), (x, 7.8, z0-.1), .12) for x in (2.2, 4.8, 7.4)]; far() or [bar(PAINT, (x, y0, z0-1.2), (x, 7.9, z0-.15), .08) for x in (2.2, 4.8, 7.4)]; climb(1.2+.75, 7.72, T, z0+.1, 'S', False)
     deck(x0-1.1, x0-.2, y0, y1, z1+.12, 'SNW', True); tint(.6, '5c3a2c'); [bar(PAINT, (x0, y, z1-1.), (x0-1.05, y, z1), .09) for y in (y0+.3, y0+4., y1-.3)]; fence([(x1+.12, y0+1.2, z1+.14), (x1+.12, y1, z1+.14), (x0, y1+.12, z1+.14)]); climb(x1+.2, y0+.6, T, z1+.1, 'E')
@@ -294,7 +299,7 @@ def g2():
     deck(4.6, 5.8, 9.9+.1, 13.0, z1+.08, 'EW'); tint(.7, DARKP); [bar(PAINT, (x, 9.9, z1-.05), (x, 13.1, z1-.05), .10, .18) for x in (4.65, 5.75)]
     tint(.95, STEELP); block(4.6, 6.6, 9.9, 13.1, 4., 5.9, ZINC); far() or [(tint(.7, STEELP), block(4.52, 6.68, y-.06, y+.06, 3.92, 5.98, ZINC)) for y in (10.4, 11.5, 12.6)]
     # Gas in along the front to both roofs.
-    mouth((0, IN_Y, LOW), (-1, 0, 0), .28, R_); pipe([(.22, IN_Y, LOW), (8.9, IN_Y, LOW), (8.9, IN_Y, zr), (8.9, 2.9-.70, zr)], .28, R_, bend=.68, ends=False); [foot(x, IN_Y, LOW-.28) for x in (1.9, 5., 7.8)]; valve((3.4, IN_Y, LOW+.1), (0, 0, 1), .30, .5); far() or [(tint(.6, DARKP), bar(PAINT, (8.9, IN_Y, q), (8.9, 1.9, q), .10, .12), collar((8.9, IN_Y, q), UP, .28, DARKP, 1.25, .08)) for q in (4., 7., 10.)]
+    edge(0, IN_Y, -1, .28, R_); pipe([(.70, IN_Y, LOW), (8.9, IN_Y, LOW), (8.9, IN_Y, zr), (8.9, 2.9-.70, zr)], .28, R_, bend=.68, ends=False); [foot(x, IN_Y, LOW-.28) for x in (1.9, 5., 7.8)]; valve((3.4, IN_Y, LOW+.1), (0, 0, 1), .30, .5); far() or [(tint(.6, DARKP), bar(PAINT, (8.9, IN_Y, q), (8.9, 1.9, q), .10, .12), collar((8.9, IN_Y, q), UP, .28, DARKP, 1.25, .08)) for q in (4., 7., 10.)]
     pipe([(1.0, IN_Y, LOW), (1.0, 11.5, LOW), (3.55, 11.5, LOW), (3.55, 11.5, zr), (3.55, 14.1-.70, zr)], .24, R_, bend=.65, ends=False); valve((1., 6., LOW+.1), (0, 0, 1), .27, .44); far() or [(tint(.6, DARKP), bar(PAINT, (3.55, 11.5, q), (3.55, 13.1, q), .10, .12), collar((3.55, 11.5, q), UP, .24, DARKP, 1.25, .08)) for q in (4.5, 8.5)]
     # One chimney for both.
     s = (5.7, 23.45); tint(.95, CREAM); block(4.1, 7.3, 21.1, 22.8, 5.2, 8.8); far() or [(tint(.7, DARKP), [bar(PAINT, (4.05, 21.7, z), (7.35, 21.7, z), .12) for z in (5.2, 8.8)])]
@@ -404,7 +409,7 @@ def g3():
         tint(1., INOX); rev(STAINLESS, [(29., r(29)), (29.9, r(29.9)), (29.98, r(29.9)+.05), (29.98, r(30)-.10)], 48); tint(.14); rev(BLACK, [(29.98, r(30)-.10), (26., r(30)-.10), (26., 0)], 32); walkway(r(18.), 18.3, None, 12); walkway(r(22.), 22.6, None, 12)
     climb(c[0]+1.22, c[1], 13.4, 18.3, 'E', hue=GREYP); climb(c[0]+1.18, c[1], 18.6, 22.6, 'E', hue=GREYP); [lamp(*p) for p in ((3.1, 6.6, 15.28), (3.1, 18.6, 15.28), (9.3, 18.4, 15.28))]
     # Three tanks clean the gas before the fire: in at the foot of the first, over the top, into the furnace.
-    X = (2.1, 5.55, 9.); zt = 10.; mouth((0, IN_Y, LOW), (-1, 0, 0), .28, STEELP); pipe([(.22, IN_Y, LOW), (1.4, IN_Y, LOW)], .28, STEELP, ends=False)
+    X = (2.1, 5.55, 9.); zt = 10.; edge(0, IN_Y, -1, .28, STEELP); pipe([(.70, IN_Y, LOW), (1.4, IN_Y, LOW)], .28, STEELP, ends=False)
     for i, (x, h) in enumerate(zip(X, (7.75, 7.75, 6.3))):
         top = can(x, 2.05, 1.45, 1.7, h, ((1.9, .85), (h-1.5, .85)), 20+i)
         with here(x, 2.05): manway(1.45, math.radians(-68), 4.1, .60)
@@ -440,7 +445,7 @@ def g3():
     far() or pipe([(12.3, 23.3, .95), (12.3, 23.3, .5), (12.3, 20.3, .5), (11.4, 20.3, .85)], .12, STEELP, bend=.25)
     deck(11.35, 12.75, 8.4, 19.2, 5.2, 'E'); climb(12.05, 19.2, T, 5.2, 'N', cage=False); tint(.6, DARKP); [bar(PAINT, (x1, y, 5.1), (12.75, y, 5.1), .10, .14) for y in (8.6, 11.4, 14.2, 17., 19.)]; [lamp(*p) for p in ((13.6, 4.8, 11.), (18.6, 19.4, 11.), (15.1, 25.4, T))]
 def yellow_side(x):
-    y = 3.86; z = 6.9; r = .42; pipe([(x, y+.1, z), (x, OUT_Y, z), (x, OUT_Y, LOW), (W-.22, OUT_Y, LOW)], r, YELLOW, bend=1., ends=False); mouth((W, OUT_Y, LOW), (1, 0, 0), r, YELLOW); collar((x, y-.12, z), (0, 1, 0), r, YELLOW, 1.4, .10); [foot(q, OUT_Y, LOW-r) for q in (x+1.7, W-.8)]
+    y = 3.86; z = 6.9; r = .42; pipe([(x, y+.1, z), (x, OUT_Y, z), (x, OUT_Y, LOW), (W-.70, OUT_Y, LOW)], r, YELLOW, bend=1., ends=False); edge(W, OUT_Y, 1, r, YELLOW); collar((x, y-.12, z), (0, 1, 0), r, YELLOW, 1.4, .10); [foot(q, OUT_Y, LOW-r) for q in (x+1.7, W-1.05)]
 
 
 # ------------------------------------------------------------------
@@ -449,7 +454,7 @@ def fixed():
     with here(-W/2, -D/2): {1: g1, 2: g2, 3: g3}[G]()
 def main(grade):
     setup(grade); parts = [('Steel', None, Matrix.Identity(4), fixed)]+[(f'ReformerFan{i}', None, Matrix.Translation(V((x-W/2, y-D/2, z+.32))), lambda r=r: blade(r*.93)) for i, (x, y, z, r) in enumerate(fans())]
-    marks = {'Port_gas_in': (-W/2, IN_Y-D/2, LOW), 'Port_gas_out': (W/2, OUT_Y-D/2, LOW)}
+    marks = {'Port_gas_in': (-W/2, IN_Y-D/2, PORT), 'Port_gas_out': (W/2, OUT_Y-D/2, PORT)}
     p = argparse.ArgumentParser(); p.add_argument('--output', required=True); q = p.parse_args(sys.argv[sys.argv.index('--')+1:])
     fab.finishes(); export(parts, marks, (Path(q.output)/f'reformer_g{G}.glb').resolve(), Pictures(), (W/2, D/2), TOP[G]+.05)
 if __name__ == '__main__': main(1)

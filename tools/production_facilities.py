@@ -130,8 +130,8 @@ def main():
              'Select the order and assign one crew at the first machine. Align every listed pair of ports directly. '
              'Each grade range offers a choice. Each row uses one batch of inputs from shared supplies. '
              'A missing, disabled or occupied module pauses the line before it spends inputs.', '',
-             'G2 Mixers, Heating Containers, Heat Exchangers, Settling Tanks and Granulators run at twice the standard rate. '
-             'A G1 machine in any of those five families limits the whole line to standard speed. Other module grades determine eligibility.', '',
+             'G2 Mixers, Heat Exchangers, Settling Tanks and Granulators run at twice the standard rate. '
+             'A G1 machine in any of those four families limits the whole line to standard speed. Other module grades determine eligibility.', '',
              '| Order | Select at | Required connections |', '|---|---|---|']
     for r in rows:
         if r['production'].get('line'):
