@@ -3,6 +3,9 @@ extends Node3D
 ## A few split slabs share one batch per sector, independent of the trees.
 const Land=preload("res://scripts/world_extent.gd")
 const RELIEF:Image=preload("res://data/ridge_relief.res")
+## One seamless square of peaks that repeats past the borders of the map (tools/terrain/border.py).
+const BORDER:Image=preload("res://data/border_mountains.res")
+static var border_bytes:=BORDER.get_data()
 const SIZE:=320
 const RADIUS:=5
 const VARIANTS:=12
@@ -17,6 +20,7 @@ const Trails=preload("res://scripts/mountain_trails.gd")
 
 # Match the displaced rock and the higher resolution cuts for ground picks.
 static func surface(point:Vector3,base:float) -> float:
+	if Land.past_border(point.x,point.z)>0.: return border_surface(point.x,point.z)
 	var p:=Vector2(point.x,point.z)
 	var site:=Trails.index_at(p)
 	if site>=0:
@@ -27,9 +31,33 @@ static func surface(point:Vector3,base:float) -> float:
 	if road.a>0.: return cut_height(p,road)
 	if base<22.: return base
 	if Land.mountain(p.x,p.y)<=.004: return base
-	var level:=Land.ground(p.x,p.y)+offset(p)
-	var outside:=maxf(absf(p.x-Land.CORNER.x-5000.)-5000.,p.y-Land.CORNER.y-22600.)
-	return level-maxf(0.,level-28.)*smoothstep(0.,235.,outside)
+	return Land.ground(p.x,p.y)+offset(p)
+
+# The land past the borders, the same as surface_level in ridge.gdshaderinc.
+static func border_surface(x:float,z:float) -> float:
+	# The place on the border is where the land inside it is mirrored.
+	var edge:=Vector2(clampf(x,Land.CORNER.x,Land.CORNER.x+10000.),minf(z-Land.coast_shift(x)*(1.-smoothstep(2000.,3000.,z-Land.CORNER.y)),Land.CORNER.y+22600.))
+	var rim:=Land.ground(edge.x,edge.y)+offset(edge)
+	var rise:=rim-Land.ground(x,z)-offset(Vector2(x,z))
+	var level:=maxf(rim+rise/(1.+maxf(0.,rise)/70.),-16.)
+	var share:=border_share(x,z)
+	return lerpf(level,border_height(x,z),share) if share>0. else level
+
+static func border_share(x:float,z:float) -> float:
+	var start:=9.+6.*sin(.019*(x+z))+3.*sin(.047*(x+z))
+	var share:=smoothstep(start,start+85.,Land.past_border(x,z))
+	if z<Land.CORNER.y+2500.: share*=smoothstep(35.,300.,z-Land.shore(x))
+	return share
+
+static func border_height(x:float,z:float) -> float:
+	var size:=BORDER.get_width()
+	var u:=(x-Land.CORNER.x)*.2
+	var v:=(z-Land.CORNER.y)*.2
+	var i:=floori(u)
+	var j:=floori(v)
+	var corners:=[0.,0.,0.,0.]
+	for k in 4: corners[k]=border_bytes.decode_u16((posmod(j+k/2,size)*size+posmod(i+k%2,size))*3)
+	return lerpf(lerpf(corners[0],corners[1],u-i),lerpf(corners[2],corners[3],u-i),v-j)*.01-16.
 
 static func cut_height(p:Vector2,cut:Color) -> float:
 	return lerpf(Land.ground(p.x,p.y)+offset(p),(cut.r+256.*cut.g)*2.55,cut.a)
@@ -37,6 +65,7 @@ static func cut_height(p:Vector2,cut:Color) -> float:
 static func offset(p:Vector2) -> float:
 	# Keep the arithmetic in scalar floats. Vector2 rounds the southern
 	# coordinates before interpolation, visible on near-vertical slopes.
+	if Land.past_border(p.x,p.y)>0.: p=Land.folded(p.x,p.y)
 	var u:=clampf((p.x-Land.CORNER.x)*.2,0.,2000.)
 	var v:=clampf((p.y-Land.CORNER.y)*.2,0.,4520.)
 	var x:=mini(1999,floori(u))

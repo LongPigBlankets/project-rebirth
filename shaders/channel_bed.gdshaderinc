@@ -4,6 +4,7 @@
 uniform sampler2D estuary_map : filter_linear, repeat_disable;
 vec4 estuary_at(vec2 p) {
 	if(p.y>=FIELD.y+2000. || p.y<FIELD.y-400.) return vec4(0.);
+	p=folded(p);
 	vec2 pixel=(p-FIELD+vec2(0.,400.))*.2+.5;
 	return textureLod(estuary_map,pixel/vec2(textureSize(estuary_map,0)),0.);
 }

@@ -218,8 +218,8 @@ void fragment() {
 		land=mix(land,dust,edge*track.a);
 		NORMAL=normalize(mix(NORMAL,mat3(VIEW_MATRIX)*n,edge));
 	}
-	float lanes;
-	vec4 road=road_at(p,lanes);
+	float lanes=0.;
+	vec4 road=past_border(p)>0. ? vec4(0.) : road_at(p,lanes);
 	float offset_m=abs(road.b*25.5-12.8);
 	float aa=clamp(length(fwidth(p))*.46,.03,1.);
 	if(lanes==3.) {

@@ -91,17 +91,43 @@ static func camera_limit(x:float) -> float:
 
 ## First row is the northern shoreline, quantized in 1/32 m from the boundary.
 static func shore(x:float) -> float:
+	var shift:=0.0
+	if past_border(x,CORNER.y)>0.0:
+		shift=coast_shift(x)
+		x=folded(x,CORNER.y).x
 	var px:=clampf((x-CORNER.x)*0.1,0.0,1000.0)
 	var i:=mini(floori(px),999)
-	return lerpf(samples.decode_u16(i*4),samples.decode_u16(i*4+4),px-i)/32.0+CORNER.y
+	return lerpf(samples.decode_u16(i*4),samples.decode_u16(i*4+4),px-i)/32.0+CORNER.y+shift
 
 static func sea(tile:Vector2i) -> bool:
 	return tile.y < CORNER.y/2+800 and tile.y*2.0 < shore(tile.x*2.0+1.0)
+
+## Metres past the west, east or south border, negative inside. The north is open sea.
+static func past_border(x:float,z:float) -> float:
+	return maxf(maxf(CORNER.x-x,x-CORNER.x-10000.0),z-CORNER.y-22600.0)
+
+## Metres the coast lies further south past a border, as in survey_frame.gdshaderinc.
+static func coast_shift(x:float) -> float:
+	var d:=maxf(CORNER.x-x,x-CORNER.x-10000.0)
+	if d<=0.0: return 0.0
+	return smoothstep(0.0,350.0,d)*(95.0*sin(d*0.0043)+48.0*sin(d*0.0117+1.3)+17.0*sin(d*0.0310+0.4))
+
+## Only for looks: past a border, the place up to 200 m inside it that stands in, as in survey_frame.gdshaderinc.
+static func folded(x:float,z:float) -> Vector2:
+	z-=coast_shift(x)*(1.0-smoothstep(2000.0,3000.0,z-CORNER.y))
+	var east:=CORNER.x+10000.0
+	var south:=CORNER.y+22600.0
+	var edge:=Vector2(clampf(x,CORNER.x,east),minf(z,south))
+	return edge-(Vector2(x,z)-edge).clampf(-200.0,200.0)
 
 ## Bilinear interpolation of the same four samples as the terrain material.
 ## RG is the surface level in cm. B measures distance to a channel bank.
 ## A above 128 is a ridge, below 64 is a ford.
 static func _attribute(x:float,z:float,channel:int) -> float:
+	if past_border(x,z)>0.0:
+		var inside:=folded(x,z)
+		x=inside.x
+		z=inside.y
 	var u:=clampf((x-CORNER.x)*0.1,0.0,1000.0)
 	var v:=clampf((z-CORNER.y)*0.1,0.0,2260.0)
 	var i:=mini(floori(u),999)
