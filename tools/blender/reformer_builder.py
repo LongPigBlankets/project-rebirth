@@ -18,7 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import assembly_kit as fab, process_tower_builder as towers
 from process_tower_builder import *
-STAINLESS = fab.STAINLESS
+STAINLESS, INOX = fab.STAINLESS, '8f9597'
 G, W, D = 1, 20., 26.
 IN_Y, OUT_Y, LOW = 1.2, 1., .65              # where gas comes in at the west edge and leaves at the east edge, and the height of both
 TOP = {1: 20.5, 2: 24., 3: 30.}
@@ -30,7 +30,7 @@ g.DETAIL = {'near': (0., 1.), 'medium': (.05, .55), 'far': (.11, .38)}
 def setup(grade):
     towers.setup({1: 1, 2: 2, 3: 4}[grade])
     if grade == 2: towers.CREAM = 'b9bab5'
-    if grade == 3: towers.ZINC, towers.RAIL, towers.OXIDE, towers.OUT, towers.SEAM = STAINLESS, YELLOW, '3a2950', .95, '8f9698'; COARSE.update({STAINLESS: .16, COAT: .3})     # their cloudy shine looks blotchy on bodies this large
+    if grade == 3: towers.ZINC, towers.RAIL, towers.OXIDE, towers.OUT, towers.SEAM = STAINLESS, YELLOW, '3a2950', .95, '8f9698'; towers.STEELP = '949a9c'; COARSE.update({STAINLESS: .16, COAT: .3})     # their cloudy shine looks blotchy on bodies this large
     globals().update({k: getattr(towers, k) for k in ('PAINT', 'ZINC', 'PLUM', 'CREAM', 'OXIDE', 'DARKP', 'STEELP', 'GREYP', 'FLANGE', 'RAIL', 'SEAM')}); globals().update(G=grade, HOT={1: '69392e', 2: '833c2d', 3: '8d3f2f'}[grade])
 
 
@@ -174,7 +174,7 @@ def g1():
         tint(.5, '5c3a2c'); rev(PAINT, [(17.9, .9), (17.9, 1.05), (18.1, 1.05), (18.1, .9)], 28)
     for a in ((.8, 25.2), (12.4, 25.2), (.8, 17.7)): d = V((a[0]-s[0], a[1]-s[1], 0)).normalized(); tint(.7); box(CON, (*a, .42), (1., 1., .54)); tint(.45); bar(IRON, (*a, .6), (*a, 1.0), .08); tint(.35); bar(ZINC, V((*s, 18.))+d*1.0, (*a, .98), .05 if not far() else .09)
     # An old locomotive boiler cools the gas; the barrel of a tank wagon holds the steam.
-    bx = 15.1; vessel((bx, 4.8, 2.6), 13.6, 1.55, '73392b', 'Y', feet=(.18, .5, .82), seed=3); [hoopy(bx, y, 2.6, 1.55) for y in (6.8, 9.6, 12.6, 15.6)]
+    bx = 15.1; old_tank((bx, 4.8, 2.6), 13.6, 1.55, '73392b', 'Y', [(3.2, 1.3, .3), (9.4, 1.3, .3), (3.2, -1.3, .2), (9.4, -1.3, .2), (6.1, .4, .4), (6.1, -.4, .4)], 3, .8, '3e241b', feet=(.18, .5, .82)); [hoopy(bx, y, 2.6, 1.55) for y in (6.8, 9.6, 12.6, 15.6)]
     if not far():
         with spot((bx, 4.86, 2.6), '-Y'): tint(.7, '5c3a2c'); rev(PAINT, [(0, 1.1), (.12, 1.1), (.22, .95), (.34, 0)], 30); bolts(.13, 1.02, 18, .06); tint(.6); bar(IRON, (-1.0, 0, .30), (1.0, 0, .30), .10); placed_wheel(.3, .46)
     duct_('E', (x1+.05, 9.0+1.9, 5.0), (bx, 9.0+1.9, 5.0), (bx, 9.0+1.9, 3.9), .62, SCRAP[2])
@@ -182,15 +182,41 @@ def g1():
         for x in (12.7, 17.6): tint(.40, 'b0906a'); bar(WOOD, (x, y, .4), (x, y, 7.), .36); tint(.7); box(CON, (x, y, .3), (.7, .7, .32)); far() or (tint(.36, 'b0906a'), bar(WOOD, (x, y, 5.4), (x+(1.4 if x < 15 else -1.4), y, 7.), .20))
         tint(.44, 'b0906a'); bar(WOOD, (12.3, y, 7.15), (18., y, 7.15), .34, .38)
     tint(.46, 'b0906a'); [bar(WOOD, (x, 5.9, 7.5), (x, 17.7, 7.5), .32, .32) for x in (13.9, 16.3)]; far() or [(tint(.36, 'b0906a'), bar(WOOD, (17.6, a, .8), (17.6, b, 6.6), .20, .12)) for a, b in ((6.4, 12.4), (12.4, 17.2))]; far() or [(tint(.36, 'b0906a'), bar(WOOD, (12.7, 12.4, .8), (12.7, 17.2, 6.6), .20, .12))]
-    vessel((bx, 6.0, 9.15), 11.4, 1.3, 'a89c80', 'Y', feet=(), seed=6); [hoopy(bx, y, 9.15, 1.3) for y in (8.2, 11.7, 15.2)]
+    old_tank((bx, 6.0, 9.15), 11.4, 1.3, 'a89c80', 'Y', [(2., 1.5, .25), (8.2, 1.5, .25), (2., -1.5, .25), (8.2, -1.5, .25), (5.2, .35, .5), (5.2, -.35, .5)], 6, 1., feet=()); [hoopy(bx, y, 9.15, 1.3) for y in (8.2, 11.7, 15.2)]
     for y in (7., 11.6, 16.4): tint(.40, 'b0906a'); block(13.7, 16.5, y-.18, y+.18, 7.66, 8.35, WOOD)
     with here(bx, 11.2, 10.3): tint(.9, SCRAP[0]); rev(PAINT, [(0, .56), (.72, .56), (.72, .66), (.82, .66), (.86, 0)], 24); bolts(.86, .58, 12, .05)
     far() or [(pipe([(bx, 9.6, 10.35), (bx, 9.6, 11.0)], .09, STEELP), valve((bx, 9.6, 11.1), (0, 0, 1), .14, .22))]
     for y in (8.6, 14.6): pipe([(bx+1.2, y, 3.5), (18.3, y, 3.5), (18.3, y, 9.3), (bx+1.2, y, 9.3)], .20, '9aa0a0', bend=.55)
     yellow_out(bx, 5.9, 4.0, .34, 1.4); far() or [gauge(p, a, .17) for p, a in (((bx+1.32, 7.4, 9.5), 'X'), ((bx-.3, 4.72, 3.9), '-Y'))]
     # Its feed water, and a small pump for the gas tank.
-    vessel((11.4, 23.3, 1.75), 7., .95, '8b9091', 'X', seed=5); pump(17.4, 20.6, 0., .95, '5d4c6d'); pipe([(17.4, 21.6, 1.08), (17.4, 22.6, 1.3)], .16, STEELP) if not far() else None; pipe([(17.4, 21.5, 1.6), (17.4, 21.5, 3.), (bx, 21.5, 3.), (bx, 18.3, 3.)], .15, STEELP, bend=.35); valve((16.2, 21.5, 3.05), (0, 0, 1), .22, .32); far() or gauge((13.2, 22.33, 2.1), '-Y', .15)
+    old_tank((11.4, 23.3, 1.75), 7., .95, '8b9091', 'X', [(1.8, 1.2, .15), (5., .5, .2), (5., -.5, .2)], 5, .8); pump(17.4, 20.6, 0., .95, '5d4c6d'); pipe([(17.4, 21.6, 1.08), (17.4, 22.6, 1.3)], .16, STEELP) if not far() else None; pipe([(17.4, 21.5, 1.6), (17.4, 21.5, 3.), (bx, 21.5, 3.), (bx, 18.3, 3.)], .15, STEELP, bend=.35); valve((16.2, 21.5, 3.05), (0, 0, 1), .22, .32); far() or gauge((13.2, 22.33, 2.1), '-Y', .15)
     pump(12.3, 2.7, math.pi/2, .8, SCRAP[2]); far() or pipe([(11.55, 2.7, 1.3), (11.55, 2.7, 1.9), (13.1, 2.7, 1.9), (13.1, 4.9, 1.9), (13.7, 5.6, 1.9)], .10, STEELP, bend=.25); far() or [barrel(x, y, h, T) for x, y, h in ((10.9, 24.9, '7c4a34'), (18.9, 12.9, '5d6a6c'), (18.9, 13.7, '7c4a34'))]
+def old_tank(p, L, r, hue, axis, drips=(), seed=1, much=1., rust='6b3a22', **kw):
+    """A second-hand tank. Over the plain vessel lies a skin with chipped paint: scuffs, brown seams, a rusty belly and runs below every pipe joint.
+    `drips` are (metres along the tank, how far round from the top in radians, half width)."""
+    vessel(p, L, r, hue, axis, seed=seed, **kw); e = random.Random(seed*7+1); o = .008 if near() else r*(.03 if not far() else .07); k = max(2, round(L/2.4)); a0, a1 = r*.42, L-r*.42; seams = [a0+(a1-a0)*i/k for i in range(k+1)]; step = .24 if near() else .5 if not far() else 1.5
+    head = [(r*.42*(1-math.cos(t*math.pi/8)), r*math.sin(t*math.pi/8)) for t in range(5)]; zs = sorted({round(q, 3) for a, b in zip(seams, seams[1:]) for q in [a+(b-a)*i/max(1, round((b-a)/step)) for i in range(max(1, round((b-a)/step))+1)]})
+    prof = head[:-1]+[(z, r) for z in zs]+[(L-a, b) for a, b in reversed(head[:-1])]; n = max(12, round(math.tau*r/step)); low, base = lin(rust), [lin(hue, e.uniform(.86, 1.06)) for _ in range(k)]
+    spots = [(e.uniform(0, L), e.uniform(0, math.tau), e.uniform(.12, .5)*(1.6 if e.random() < .15 else 1)) for _ in range(round(L*r*3.*much))]; runs = [(z, a, w, e.uniform(.8, 1.)) for z, a, w in drips]+[(e.choice(seams)+e.uniform(-.1, .1), e.uniform(-1.3, 1.3), e.uniform(.08, .22), e.uniform(.35, .8)) for _ in range(round(L*.9*much))]
+    with spot(p, axis):
+        m3 = PLACE[-1].to_3x3(); c0 = m3.col[2]
+        def round_(a): u = m3 @ V((math.cos(a), math.sin(a), 0)); h = u.cross(UP).dot(c0); return math.atan2(h, u.z)      # 0 on top, plus or minus pi underneath
+        pts, cols, uvs = [], [], []; sx, sy = e.random(), e.random()
+        for z, q in prof:
+            for i in range(n+1):
+                a = math.tau*i/n; t = round_(a); c = base[min(k-1, max(0, int((z-a0)/(a1-a0)*k)))]; j = .5+.5*math.sin(z*9.7+seed)*math.sin(t*5.3+z*3.1)
+                w = .55*much*max(0, abs(t)-2.0)*(.5+.6*j)                                                              # the belly, where water hangs
+                w = max(w, *(.75*much*max(0, 1-abs(z-q_)/.20)*(.35+.65*j) for q_ in seams), .5*much*max(0, 1-q/r)*(.4+.6*j))      # seams, and the middle of each end
+                w = max(w, *(.95*max(0, 1-math.hypot(z-z_, ((a-a_+math.pi) % math.tau-math.pi)*r*1.3)/r_)**.6*(.5+.5*j) for z_, a_, r_ in spots))
+                for z_, t_, h, g_ in runs:
+                    if t*t_ >= 0 or abs(t_) < .15:
+                        d = abs(t)-abs(t_)
+                        if d > -.12: w = max(w, g_*max(0, 1-abs(z-z_)/(h*(1+.4*d)))*max(0, 1-d/1.9))
+                c = blend(c, STAIN, min(.5, w*.6)); pts.append(((q+o)*math.cos(a), (q+o)*math.sin(a), z+(o if z > L/2 else -o)*(1-q/r))); cols.append(blend(c, low, min(.85, w))); uvs.append((z, abs(t)*r))
+        for c_ in range(k):         # each course is a sheet of its own: one in three keeps whole paint, the others are chipped
+            js = [j for j in range(len(prof)-1) if (c_ == 0 or prof[j][0] >= seams[c_]-.01) and (c_ == k-1 or prof[j+1][0] <= seams[c_+1]+.01)]; whole = (c_+seed) % 3 == 1; fu, fv = CLEAN[(c_+seed) % 3]; u0 = pts[js[0]*(n+1)][2]; big = .09/(math.tau*r)
+            mapped = [(fu+v*big*.5, 1-fv+(u-u0)*big*.5) if whole else (u*.55+sx+c_*.37, -v*.55+sy+c_*.61) for u, v in uvs[js[0]*(n+1):(js[-1]+2)*(n+1)]]; o_ = js[0]*(n+1)
+            faces(PAINT, pts[o_:(js[-1]+2)*(n+1)], [(j*(n+1)+i-o_, j*(n+1)+i+1-o_, (j+1)*(n+1)+i+1-o_, (j+1)*(n+1)+i-o_) for j in js for i in range(n)], True, cols[o_:(js[-1]+2)*(n+1)], mapped)
 def hoopy(x, y, z, r):
     if far(): return
     with spot((x, y-.06, z), 'Y'): tint(.55, '5c3a2c'); rev(PAINT, [(0, r-.03), (0, r+.05), (.12, r+.05), (.12, r-.03)], 30)
@@ -222,11 +248,11 @@ def g2():
         ribbed_box(x0, x1, y0, y1, z0, z1, 4, 3); tint(.62, HOT); block(x0, x1, y0, y1, z1, z1+.10); roof_tubes((2.6, 4.5, 6.4, 8.2), y0+.8, y1-.7, z1+.10, 1.65, 10, .32)
         pipe([(2.6, y0+1., zr), (8.9, y0+1., zr)], .34, STEELP)
         deck(x0-.95, x0, y0-.2, y1+.2, z1+.08, 'SNW'); tint(.6, DARKP); far() or [bar(PAINT, (x0, y, z1-.9), (x0-.9, y, z1), .08) for y in (y0+.4, y0+4., y1-.4)]; ex = x1+.12
-        if n: fence([(x0, y0-.12, z1+.1), (4.5, y0-.12, z1+.1)]); fence([(5.9, y0-.12, z1+.1), (ex, y0-.12, z1+.1), (ex, y1+.12, z1+.1), (x0, y1+.12, z1+.1)])
-        else: fence([(x0, y0-.12, z1+.1), (ex, y0-.12, z1+.1), (ex, y1+.12, z1+.1), (5.9, y1+.12, z1+.1)]); fence([(4.5, y1+.12, z1+.1), (x0, y1+.12, z1+.1)])
+        if n: fence([(x0, y0-.12, z1+.1), (4.5, y0-.12, z1+.1)]); fence([(5.9, y0-.12, z1+.1), (ex, y0-.12, z1+.1), (ex, y0+3.75, z1+.1)]); fence([(ex, y0+4.45, z1+.1), (ex, y1+.12, z1+.1), (x0, y1+.12, z1+.1)])
+        else: fence([(x0, y0-.12, z1+.1), (ex, y0-.12, z1+.1), (ex, y0+3.75, z1+.1)]); fence([(ex, y0+4.45, z1+.1), (ex, y1+.12, z1+.1), (5.9, y1+.12, z1+.1)]); fence([(4.5, y1+.12, z1+.1), (x0, y1+.12, z1+.1)])
         with on('E', x1, y0): [fire_door(u, z0+1.75, .55) for u in (1., 5., 7.)]
         if not far(): [tube(PAINT, [(x, y, 1.75), (x, y, z0)], .22, 12) for x in (3.4, 7.6) for y in (y0+2., y0+6.)]; [pipe([(x, y0+1.4, 1.75), (x, y1-1.4, 1.75)], .13, YELLOW) for x in (3.4, 7.6)]; pipe([(3.4, y0+4., 1.75), (7.6, y0+4., 1.75)], .13, YELLOW)
-        climb(x0-.02, y0+1.4, T, z1+.1, 'W', hue=DARKP) if n else None
+        climb(x1+.10, y0+4.1, T, z1+.1, 'E')
         # Its exchanger: hot gas into the pale upper shell, on into the purple one below, out by the yellow pipe.
         xc = 13.; a = y0+.5; vessel((xc, a, 2.35), 7.8, 1.3, PLUM, 'Y', feet=(.18, .82), seed=4+n); vessel((xc, a+.2, 5.55), 7.4, 1.12, STEELP, 'Y', feet=(), seed=8+n)
         for y in (y0+2.0, y0+6.4):
@@ -264,14 +290,19 @@ def g2():
 
 
 # ------------------------------------------------------------------ grade 3
+def mirror(q, mid, z0, z1):
+    """What a flat steel plate throws back: dark ground low down, a bright skyline, then sky; each way it can face has a strength of its own."""
+    N_ = (q[1]-q[0]).cross(q[2]-q[0]).normalized(); a = math.atan2(N_.y, N_.x); face = .86+.30*math.cos(2*a+.9)+.14*math.cos(4*a)
+    if abs(N_.z) > .2: return [face*(1.02+.34*(p.z-z0)/max(.1, z1-z0)) for p in q]
+    return [face*(.56+.80*max(0, min(1, ((p.z-z0)/max(.1, z1-z0)-.12)/.5))**1.6) for p in q]
 def loft(x0, x1, y0, y1, cut, levels, m, hue, v=1., skin=(2.4, 1.6, .55, 0), skip=(), seed=1, lids=()):
     """A closed body whose upright corners are cut off; `levels` are (height, how far it is drawn in). Its sides are fitted plates with fine joints."""
     def line(z, q): a, b, e, f = x0+q, x1-q, y0+q, y1-q; k = max(.05, cut-q*.35); return [V(p) for p in ((a+k, e, z), (b-k, e, z), (b, e+k, z), (b, f-k, z), (b-k, f, z), (a+k, f, z), (a, f-k, z), (a, e+k, z))]
-    rows = [line(*q) for q in levels]; e = random.Random(seed); mid = V(((x0+x1)/2, (y0+y1)/2, (levels[0][0]+levels[-1][0])/2)); base = lin(hue, v); z0, z1 = levels[0][0], levels[-1][0]; soft = lambda z: .84+.28*((z-z0)/max(.1, z1-z0)) if m == STAINLESS else .93+.09*(z-z0)/max(.1, z1-z0)
+    rows = [line(*q) for q in levels]; e = random.Random(seed); mid = V(((x0+x1)/2, (y0+y1)/2, (levels[0][0]+levels[-1][0])/2)); base = lin(hue, v); z0, z1 = levels[0][0], levels[-1][0]; soft = lambda z: .93+.09*(z-z0)/max(.1, z1-z0)
     def put(q, k=1., mat=None):
         k = list(k) if isinstance(k, (list, tuple)) else [k]*len(q)
         if (q[1]-q[0]).cross(q[2]-q[0]).dot(sum(q, V((0, 0, 0)))/len(q)-mid) < 0: q, k = q[::-1], k[::-1]
-        faces(mat or m, q, [tuple(range(len(q)))], False, [[min(1., x*w*soft(p.z)) for x in base] for p, w in zip(q, k)])
+        t = mirror(q, mid, z0, z1) if m == STAINLESS else [soft(p.z) for p in q]; faces(mat or m, q, [tuple(range(len(q)))], False, [[min(1., x*w*t_) for x in base] for t_, w in zip(t, k)])
     for n, (lo, hi) in enumerate(zip(rows, rows[1:])):
         for i in range(8):
             if (n, i) in skip: continue
@@ -279,14 +310,14 @@ def loft(x0, x1, y0, y1, cut, levels, m, hue, v=1., skin=(2.4, 1.6, .55, 0), ski
             if far() or not skin or flat: put(q, 1. if not flat else .8); continue
             fab.plates(q, mid, put, skin, e); [fab.lid(q, mid, put, h[2:]) for h in lids if h[:2] == (n, i)] if near() else None
     put(rows[-1], 1.02); put(rows[0], .5); return rows
-def trim(rows, w=.13, hue='c6cacb', m=STAINLESS, ends=(True, True)):
+def trim(rows, w=.13, hue='b9bebf', m=STAINLESS, ends=(True, True)):
     """Narrow steel strips over the edges of a loft."""
     tint(.95, hue); k = 4 if not far() else 0; pairs = list(zip(rows, rows[1:])); [bar(m, a[i], b[i], w) for a, b in pairs for i in range(8) if not far() or i % 2]
     for line, yes in ((rows[0], ends[0]), (rows[-1], ends[1])): yes and [bar(m, line[i], line[(i+1) % 8], w) for i in range(8)]
 def glass(side, x, y, z, w, h, inside):
     """A long window let into a wall: dark behind, `inside` drawn in the gap, a pane and a steel frame in front."""
     with on(side, x, y, z):
-        tint(.35, DARKP); box(BLACK, (w/2, h/2, .03), (w, h, .03)); inside(); tint(.9, 'c6cacb'); [bar(STAINLESS, a, b, .09, .16) for a, b in (((0, 0, .08), (w, 0, .08)), ((w, 0, .08), (w, h, .08)), ((w, h, .08), (0, h, .08)), ((0, h, .08), (0, 0, .08)))]; tint(1.); far() or faces(PANE, [(0, 0, .13), (w, 0, .13), (w, h, .13), (0, h, .13)], [(0, 1, 2, 3)])
+        tint(.35, DARKP); box(BLACK, (w/2, h/2, .03), (w, h, .03)); inside(); tint(.9, INOX); [bar(STAINLESS, a, b, .09, .16) for a, b in (((0, 0, .08), (w, 0, .08)), ((w, 0, .08), (w, h, .08)), ((w, h, .08), (0, h, .08)), ((0, h, .08), (0, 0, .08)))]; tint(1.); far() or faces(PANE, [(0, 0, .13), (w, 0, .13), (w, h, .13), (0, h, .13)], [(0, 1, 2, 3)])
 def flames(n, w, h):
     def draw(): tint(1.); [box(MELT, (w*(i+.5)/n, h*.5, .055), (w/n*.62, h*.62, .03)) for i in range(n)]
     return draw
@@ -295,9 +326,9 @@ def dials(w, h):
         tint(.45, '7f8a90'); box(PAINT, (w/2, h*.3, .055), (w*.96, h*.34, .03)); e = random.Random(3); n = round(w/.42)
         if near(): [(tint(1.3, e.choice(('7fa89c', 'a8a590', '9a6a3a'))), box(PAINT, (w*(i+.5)/n, h*.66, .06), (.16, .12, .03))) for i in range(n) if e.random() < .45]
     return draw
-def bright(rings, hue='c6cacb', v=1., n=48, turn=.5):
+def bright(rings, hue=None, v=1., n=48, turn=.5):
     """A round body in brushed steel: it mirrors sky and ground in soft upright bands, which the flat light of the game would not show."""
-    n = max(8, round(n*g.DETAIL[g.LOD][1])); c = lin(hue, v); A_ = [math.tau*i/n for i in range(n+1)]; tone = [.70+.42*max(0, math.cos(a-turn+1.75))**6+.34*max(0, math.cos(a-turn+.45))**12+.36*max(0, math.cos(a-turn-2.2))**5+.30*max(0, math.cos(a-turn+3.2))**9 for a in A_]
+    n = max(8, round(n*g.DETAIL[g.LOD][1])); c = lin(hue or 'b6bcbe', v); A_ = [math.tau*i/n for i in range(n+1)]; tone = [.36+1.75*max(0, math.cos(a-turn+1.95))**22+.9*max(0, math.cos(a-turn+1.2))**70+1.3*max(0, math.cos(a-turn+.2))**14+1.4*max(0, math.cos(a-turn-2.2))**14+1.2*max(0, math.cos(a-turn+3.4))**18 for a in A_]
     for (z0, r0), (z1, r1) in zip(rings, rings[1:]): faces(STAINLESS, [(r*math.cos(a), r*math.sin(a), z) for z, r in ((z0, r0), (z1, r1)) for a in A_], [(i, i+1, n+2+i, n+1+i) for i in range(n)], True, [[min(1., x*t) for x in c] for _ in (0, 1) for t in tone], [(a*R_*.4, z*.4) for z, R_ in ((z0, r0), (z1+(.0 if abs(z1-z0) > .01 else abs(r1-r0)), r0)) for a in A_])
 def can(x, y, R, z0, h, bands, seed, nozzle=.24, foot_=.35):
     """An upright pressure vessel in stainless steel on a flared skirt; `bands` are purple."""
@@ -307,38 +338,38 @@ def can(x, y, R, z0, h, bands, seed, nozzle=.24, foot_=.35):
         hi = h; Z = sorted({z0, hi, *(b for b, _ in bands), *(b+k for b, k in bands)}); base = STEELP
         for a, b in zip(Z, Z[1:]):
             purple = any(abs(a-q) < .01 for q, _ in bands); hue = PLUM if purple else base; k = 1 if purple or far() else max(1, round((b-a)/1.8))
-            for i in range(k): c = lin(hue, e.uniform(.93, 1.02)); u, w = a+(b-a)*i/k, a+(b-a)*(i+1)/k; o = .018 if purple else 0; rev(PAINT, [(u, R), (u, R+o), (w, R+o), (w, R)], n, [c]*4) if purple else bright([(u, R), (w, R)], base, e.uniform(.95, 1.02), n); tint(.62, base); near() and not purple and rev(ZINC, [(w-.02, R), (w-.02, R+.012), (w+.02, R+.012), (w+.02, R)], n)
-        rise = R*.52; bright([(hi+rise*math.sin(t*math.pi/16), R*math.cos(t*math.pi/16)) for t in range(9)], STEELP, 1., n)
+            for i in range(k): c = lin(hue, e.uniform(.93, 1.02)); u, w = a+(b-a)*i/k, a+(b-a)*(i+1)/k; o = .018 if purple else 0; rev(PAINT, [(u, R), (u, R+o), (w, R+o), (w, R)], n, [c]*4) if purple else bright([(u, R), (w, R)], None, e.uniform(.95, 1.02), n); tint(.62, base); near() and not purple and rev(ZINC, [(w-.02, R), (w-.02, R+.012), (w+.02, R+.012), (w+.02, R)], n)
+        rise = R*.52; bright([(hi+rise*math.sin(t*math.pi/16), R*math.cos(t*math.pi/16)) for t in range(9)], None, 1., n)
         if not far(): tint(.8, STEELP); rev(ZINC, [(hi-.10, R), (hi-.10, R+.07), (hi+.04, R+.07), (hi+.04, R)], n); collar((0, 0, hi+rise+.12), UP, nozzle, STEELP, 1.6, .06)
     return h+R*.52
 def g3():
-    x0, x1, y0, y1, cut = 1.2, 11.2, 4.6, 20.6, 1.3; ground([((6, 12), 7, .3), ((16, 8), 5, .3), ((15, 22), 4, .3)]); red = dict(m=COAT, hue=HOT); inox = dict(m=STAINLESS, hue='c6cacb')
+    x0, x1, y0, y1, cut = 1.2, 11.2, 4.6, 20.6, 1.3; ground([((6, 12), 7, .3), ((16, 8), 5, .3), ((15, 22), 4, .3)]); red = dict(m=COAT, hue=HOT); inox = dict(m=STAINLESS, hue=INOX)
     loft(x0+1., x1-1., y0+1., y1-1., .8, [(T, 0), (1.9, 0)], COAT, '8d9392', .9); loft(x0, x1, y0, y1, cut, [(1.7, 1.1), (3.1, 0)], COAT, '8d9392', .8, None)
     body = loft(x0, x1, y0, y1, cut, [(3.5, 0), (12.0, 0)], **red, skin=(3.35, 4.3, .6, .05), seed=4, lids=((0, 2, .60, .68, .60, .74), (0, 0, .70, .85, .55, .68))); slopes = loft(x0, x1, y0, y1, cut, [(12.4, 0), (15.2, 2.2)], m=COAT, hue='7c2a1b', v=.9, skin=(3.35, 5., .6, .05), seed=7)
-    for a, b, hue, m, o in ((3.1, 3.5, 'c6cacb', STAINLESS, .10), (3.5, 4.6, PLUM, COAT, .05), (10.8, 12.0, PLUM, COAT, .05), (12.0, 12.4, 'c6cacb', STAINLESS, .12)): loft(x0-o, x1+o, y0-o, y1+o, cut, [(a, 0), (b, 0)], m, hue, 1., None if m == STAINLESS else (3.35, 2., .6, 0))
+    for a, b, hue, m, o in ((3.1, 3.5, INOX, STAINLESS, .10), (3.5, 4.6, PLUM, COAT, .05), (10.8, 12.0, PLUM, COAT, .05), (12.0, 12.4, INOX, STAINLESS, .12)): loft(x0-o, x1+o, y0-o, y1+o, cut, [(a, 0), (b, 0)], m, hue, 1., None if m == STAINLESS else (3.35, 2., .6, 0))
     trim(slopes, .13, ends=(False, True)); w = .24
     for i in range(1, 5):           # flush straps up the long walls and over the shoulders
         y = y0+cut+(y1-y0-2*cut)*i/5
-        for x, s in ((x0, -1), (x1, 1)): tint(.92, 'c6cacb'); bar(STAINLESS, (x+s*.03, y, 4.6), (x+s*.03, y, 10.8), .10, w) if far() else block(min(x, x+s*.06), max(x, x+s*.06), y-w/2, y+w/2, 4.6, 10.8, STAINLESS); bar(STAINLESS, (x+s*.02, y, 12.4), (x-s*2.17, y, 15.2), .16, .10)
-    for x in (4.5, 7.9): tint(.92, 'c6cacb'); block(x-w/2, x+w/2, y0-.06, y0, 4.6, 10.8, STAINLESS); block(x-w/2, x+w/2, y1, y1+.06, 4.6, 5.6, STAINLESS); bar(STAINLESS, (x, y0-.02, 12.4), (x, y0+2.17, 15.2), .16, .10)
+        for x, s in ((x0, -1), (x1, 1)): tint(.92, INOX); bar(STAINLESS, (x+s*.03, y, 4.6), (x+s*.03, y, 10.8), .10, w) if far() else block(min(x, x+s*.06), max(x, x+s*.06), y-w/2, y+w/2, 4.6, 10.8, STAINLESS); bar(STAINLESS, (x+s*.02, y, 12.4), (x-s*2.17, y, 15.2), .16, .10)
+    for x in (4.5, 7.9): tint(.92, INOX); block(x-w/2, x+w/2, y0-.06, y0, 4.6, 10.8, STAINLESS); block(x-w/2, x+w/2, y1, y1+.06, 4.6, 5.6, STAINLESS); bar(STAINLESS, (x, y0-.02, 12.4), (x, y0+2.17, 15.2), .16, .10)
     glass('S', 4.75, y0, 6.1, 2.9, .95, flames(4, 2.9, .95)); [glass('E', x1, y, 6.1, 2.2, .95, flames(3, 2.2, .95)) for y in (8.7, 14.2)]; [glass('W', x0, y, 6.1, 2.2, .95, flames(3, 2.2, .95)) for y in (10.9, 16.6)]
     # The hood: closed plates, with the tubes in sight behind one long window.
-    a0, a1, b0, b1 = 3.7, 8.7, 7., 18.2; tint(.5); loft(x0+1.75, x1-1.75, y0+1.75, y1-1.75, .7, [(15.12, 0), (15.28, 0)], ALLOY, '7d8486', .8, None); fence([(3.1, 7.4, 15.28), (3.1, 18.1, 15.28), (4.0, 18.75, 15.28), (8.3, 18.75, 15.28), (9.3, 18.1, 15.28), (9.3, 7.3, 15.28), (8.3, 6.45, 15.28), (4.0, 6.45, 15.28), (3.1, 7.4, 15.28)])
+    a0, a1, b0, b1 = 3.7, 8.7, 7., 18.2; tint(.5); loft(x0+1.75, x1-1.75, y0+1.75, y1-1.75, .7, [(15.12, 0), (15.28, 0)], ALLOY, '7d8486', .8, None); fence([(3.1, 12.8, 15.28), (3.1, 18.1, 15.28), (4.0, 18.75, 15.28), (8.3, 18.75, 15.28), (9.3, 18.1, 15.28), (9.3, 7.3, 15.28), (8.3, 6.45, 15.28), (4.0, 6.45, 15.28), (3.1, 7.4, 15.28), (3.1, 12.0, 15.28)])
     hood = loft(a0, a1, b0, b1, .8, [(15.25, 0), (16.2, 0), (18.0, 1.0)], **inox, skip=((1, 2),), seed=9, skin=(2.4, 2.2, .5, 0)); trim(hood[1:], .11); loft(a0-.04, a1+.04, b0-.04, b1+.04, .8, [(15.55, 0), (15.95, 0)], COAT, PLUM, 1., None)
     s = lambda t, y, o=0.: V((a1-1.0*t+o*.874, y, 16.2+1.8*t+o*.486)); lo, hi = hood[1][2].y, hood[1][3].y; lo2, hi2 = hood[2][2].y, hood[2][3].y
     def strip(t0, t1, y0_, y1_, o, m, hue, v=1.): tint(v, hue); faces(m, [s(t0, y0_, o), s(t0, y1_, o), s(t1, y1_, o), s(t1, y0_, o)], [(0, 1, 2, 3)])
-    ya, yb = lo+.45, hi-.45; strip(0, .10, lo, hi, 0, STAINLESS, 'c6cacb', .8); strip(.90, 1., lo, hi, 0, STAINLESS, 'c6cacb', 1.05); strip(.1, .9, lo, ya, 0, STAINLESS, 'c6cacb', .9); strip(.1, .9, yb, hi, 0, STAINLESS, 'c6cacb', .9); strip(.02, .98, ya-.2, yb+.2, -.42, BLACK, DARKP, .5)
+    ya, yb = lo+.45, hi-.45; strip(0, .10, lo, hi, 0, STAINLESS, INOX, .8); strip(.90, 1., lo, hi, 0, STAINLESS, INOX, 1.05); strip(.1, .9, lo, ya, 0, STAINLESS, INOX, .9); strip(.1, .9, yb, hi, 0, STAINLESS, INOX, .9); strip(.02, .98, ya-.2, yb+.2, -.42, BLACK, DARKP, .5)
     n = 17 if not far() else 9
     for k in range(n): y = ya+.3+(yb-ya-.6)*k/(n-1); tint(1. if k % 2 else .85, STEELP); tube(ZINC, [s(.08, y, -.18), s(.92, y, -.18)], .14, 12 if near() else 7)
-    tint(1., '9a5a3a'); far() or tube(ZINC, [s(.5, ya, -.33), s(.5, yb, -.33)], .10, 8); tint(1.); far() or faces(PANE, [s(.1, ya, .02), s(.1, yb, .02), s(.9, yb, .02), s(.9, ya, .02)], [(0, 1, 2, 3)]); tint(.95, 'c6cacb'); [bar(STAINLESS, s(*p, .03), s(*q, .03), .12) for p, q in (((.1, ya), (.1, yb)), ((.9, ya), (.9, yb)), ((.1, ya), (.9, ya)), ((.1, yb), (.9, yb)))]; far() or [bar(STAINLESS, s(.1, ya+(yb-ya)*q/3, .03), s(.9, ya+(yb-ya)*q/3, .03), .06) for q in (1, 2)]
-    if not far(): a, b = V((9.6, 6.1, 12.45)), V((8.35, 7.05, 15.3)); u = (b-a).normalized(); w_ = V((.62, .78, 0))*.30; tint(.9, YELLOW); [bar(PAINT, a+w_*q+UP*.12, b+w_*q+UP*.12, .06) for q in (-1, 1)]; [bar(PAINT, a.lerp(b, (i+.5)/10)+w_+UP*.12, a.lerp(b, (i+.5)/10)-w_+UP*.12, .04) for i in range(10)]
+    tint(1., '9a5a3a'); far() or tube(ZINC, [s(.5, ya, -.33), s(.5, yb, -.33)], .10, 8); tint(1.); far() or faces(PANE, [s(.1, ya, .02), s(.1, yb, .02), s(.9, yb, .02), s(.9, ya, .02)], [(0, 1, 2, 3)]); tint(.95, INOX); [bar(STAINLESS, s(*p, .03), s(*q, .03), .12) for p, q in (((.1, ya), (.1, yb)), ((.9, ya), (.9, yb)), ((.1, ya), (.9, ya)), ((.1, yb), (.9, yb)))]; far() or [bar(STAINLESS, s(.1, ya+(yb-ya)*q/3, .03), s(.9, ya+(yb-ya)*q/3, .03), .06) for q in (1, 2)]
+    if not far(): a, b = V((x0+.03, 12.4, 12.45)), V((x0+2.15, 12.4, 15.3)); w_ = V((0, .26, 0)); tint(.9, YELLOW); [bar(PAINT, a+w_*q+UP*.12, b+w_*q+UP*.12, .06) for q in (-1, 1)]; [bar(PAINT, a.lerp(b, (i+.5)/10)+w_+UP*.12, a.lerp(b, (i+.5)/10)-w_+UP*.12, .04) for i in range(10)]
     # Heat recovery, and the chimney on top of it.
     r_ = loft(2.8, 9.6, 20.3, 25.6, .9, [(T, .5), (1.6, .5), (2.4, 0), (10.8, 0), (13.4, 1.5)], **inox, seed=12, lids=((2, 2, .2, .5, .3, .45), (2, 5, .55, .75, .2, .32))); trim(r_[2:], .11, ends=(False, True)); loft(2.75, 9.65, 20.25, 25.65, .9, [(4.0, 0), (5.1, 0)], COAT, PLUM, 1., None)
     c = (6.2, 22.95)
     with here(*c):
         r = lambda z: 1.5 if z < 13.4 else 1.5-.3*min(1, (z-13.4)/1.6) if z < 15 else 1.2-.12*(z-15)/15; Z = [13.2, 15., 17.4, 19.8, 22.2, 24.6, 26.2, 29.]; e = random.Random(6)
-        for a, b in zip(Z, Z[1:]): purple = a == 26.2; q = lin(PLUM if purple else 'c6cacb', e.uniform(.92, 1.02)); rev(COAT, [(a, r(a)), (b, r(b))], 48, [q, q]) if purple else bright([(a, r(a)), (b, r(b))], 'c6cacb', e.uniform(.95, 1.02)); tint(.66, 'c6cacb'); far() or rev(STAINLESS, [(b-.04, r(b)-.01), (b-.04, r(b)+.035), (b+.04, r(b)+.035), (b+.04, r(b)-.01)], 48)
-        tint(1., 'c6cacb'); rev(STAINLESS, [(29., r(29)), (29.9, r(29.9)), (29.98, r(29.9)+.05), (29.98, r(30)-.10)], 48); tint(.14); rev(BLACK, [(29.98, r(30)-.10), (26., r(30)-.10), (26., 0)], 32); walkway(r(18.), 18.3, None, 12); walkway(r(22.), 22.6, None, 12)
+        for a, b in zip(Z, Z[1:]): purple = a == 26.2; q = lin(PLUM if purple else INOX, e.uniform(.92, 1.02)); rev(COAT, [(a, r(a)), (b, r(b))], 48, [q, q]) if purple else bright([(a, r(a)), (b, r(b))], None, e.uniform(.95, 1.02)); tint(.66, INOX); far() or rev(STAINLESS, [(b-.04, r(b)-.01), (b-.04, r(b)+.035), (b+.04, r(b)+.035), (b+.04, r(b)-.01)], 48)
+        tint(1., INOX); rev(STAINLESS, [(29., r(29)), (29.9, r(29.9)), (29.98, r(29.9)+.05), (29.98, r(30)-.10)], 48); tint(.14); rev(BLACK, [(29.98, r(30)-.10), (26., r(30)-.10), (26., 0)], 32); walkway(r(18.), 18.3, None, 12); walkway(r(22.), 22.6, None, 12)
     climb(c[0]+1.22, c[1], 13.4, 18.3, 'E', hue=GREYP); climb(c[0]+1.18, c[1], 18.6, 22.6, 'E', hue=GREYP); [lamp(*p) for p in ((3.1, 6.6, 15.28), (3.1, 18.6, 15.28), (9.3, 18.4, 15.28))]
     # Three tanks clean the gas before the fire: in at the foot of the first, over the top, into the furnace.
     X = (2.1, 5.55, 9.); zt = 10.; mouth((0, IN_Y, LOW), (-1, 0, 0), .28, STEELP); pipe([(.22, IN_Y, LOW), (1.4, IN_Y, LOW)], .28, STEELP, ends=False)
@@ -354,13 +385,15 @@ def g3():
     for y in (6., 12., 18.):
         for x in (13.6, 18.55): loft(x-.32, x+.32, y-.32, y+.32, .12, [(T, 0), (5.6, 0)], COAT, '9a9f9e', .95, None); tint(.76); block(x-.55, x+.55, y-.55, y+.55, T, .34, CON)
     H = (12.9, 19.45, 3.8, 20.4); house = loft(*H, 1., [(5., .7), (5.9, 0), (9.2, 0), (11., 1.3)], **inox, seed=15, skin=(2.6, 1.9, .55, .03), lids=((1, 2, .06, .13, .30, .62), (1, 2, .90, .96, .30, .62), (1, 0, .30, .62, .2, .5))); trim(house[1:], .11, ends=(True, True)); loft(H[0]-.05, H[1]+.05, H[2]-.05, H[3]+.05, 1., [(8.3, 0), (9.0, 0)], COAT, PLUM, 1., None); glass('E', H[1], 6.9, 6.7, 10.2, .85, dials(10.2, .85))
-    vessel((14.95, 5.4, 12.15), 13., .92, STEELP, 'Y', feet=(), seed=6); [(tint(.6, DARKP), block(14.45, 15.45, y-.15, y+.15, 10.98, 11.5)) for y in (7.4, 11.9, 16.4)]; [fan_case_on(*f) for f in fans()]
+    vessel((14.95, 5.4, 12.15), 13., .92, STEELP, 'Y', feet=(), seed=6)
+    with spot((14.95, 5.4, 12.15), 'Y'): [bright([(a, .932), (b, .932)], None, v_) for a, b, v_ in ((.62, 3.2, 1.), (3.2, 5.8, .95), (5.8, 8.4, 1.02), (8.4, 12.38, .97))]
+    [(tint(.6, DARKP), block(14.45, 15.45, y-.15, y+.15, 10.98, 11.5)) for y in (7.4, 11.9, 16.4)]; [fan_case_on(*f) for f in fans()]
     for y in (7.4, 16.6): pipe([(16., y, 3.95), (16., y, 5.2)], .5, STEELP)
     for y in (9.4, 14.6): far() or [pipe([(17.4, y, 3.2), (18.9, y, 3.2), (18.9, y, 5.6)], .16, STEELP, bend=.4), pipe([(14.95, y, 10.6), (14.95, y, 11.4)], .18, STEELP)]
     yellow_side(16.2)
     # Cables, sample lines and drains.
     if not far():
-        for i, x in enumerate((9.35, 9.5, 9.65)): tint(.8, 'c6cacb'); tube(ZINC, [(x, y0-.14, .5), (x, y0-.14, 9.4)], .045, 6)
+        for i, x in enumerate((9.35, 9.5, 9.65)): tint(.8, INOX); tube(ZINC, [(x, y0-.14, .5), (x, y0-.14, 9.4)], .045, 6)
         tint(.6, DARKP); [bar(PAINT, (9.2, y0-.1, z), (9.8, y0-.1, z), .05, .10) for z in (1.6, 3.4, 5.2, 7., 8.8)]; tint(.95, GREYP); box(COAT, (9.5, y0-.16, 9.7), (.75, .34, .9))
         for z, x_ in ((5.2, 19.0), (5.45, 19.15)): tint(.85, STEELP); tube(ZINC, [(x_, 5.4, z-.3), (x_, 19.4, z-.3), (x_-.2, 20.9, z-.3), (18.2, 22.1, z-.3)], .07, 8, .4)
         for y in (7.6, 10.4, 13.4, 16.2): pipe([(17.55, y, 1.9), (19.0, y, 1.9), (19.0, y, .5), (19.0, y+.9, .5)], .11, STEELP, bend=.25); valve((19.0, y, 1.2), (1, 0, 0), .16, .28); tint(.7); box(CON, (19.0, y+.5, .24), (.4, 1., .18))
@@ -373,7 +406,7 @@ def g3():
     vessel((10.6, 23.3, 1.75), 4.9, .85, PLUM, 'X', seed=8); pipe([(17.4, 20.2, 6.), (17.4, 21.9, 6.)], .26, STEELP); climb(C[0]+R, C[1], 1., 4.1, 'E'); climb(C[0]+R, C[1]-.0, 4.3, 7.9, 'E'); climb(C[0]+R, C[1], 8.1, 11.2, 'E')
     for x in (11.4, 13.2): pump(x, 21.5, math.pi, .85, 'a3a5a1')
     far() or pipe([(12.3, 23.3, .95), (12.3, 23.3, .5), (12.3, 20.3, .5), (11.4, 20.3, .85)], .12, STEELP, bend=.25)
-    deck(11.35, 12.75, 8.4, 19.2, 5.2, 'E'); tint(.6, DARKP); [bar(PAINT, (x1, y, 5.1), (12.75, y, 5.1), .10, .14) for y in (8.6, 11.4, 14.2, 17., 19.)]; [lamp(*p) for p in ((13.6, 4.8, 11.), (18.6, 19.4, 11.), (15.1, 25.4, T))]
+    deck(11.35, 12.75, 8.4, 19.2, 5.2, 'E'); climb(12.05, 19.2, T, 5.2, 'N', cage=False); tint(.6, DARKP); [bar(PAINT, (x1, y, 5.1), (12.75, y, 5.1), .10, .14) for y in (8.6, 11.4, 14.2, 17., 19.)]; [lamp(*p) for p in ((13.6, 4.8, 11.), (18.6, 19.4, 11.), (15.1, 25.4, T))]
 def yellow_side(x):
     y = 3.86; z = 6.9; r = .42; pipe([(x, y+.1, z), (x, OUT_Y, z), (x, OUT_Y, LOW), (W-.22, OUT_Y, LOW)], r, YELLOW, bend=1., ends=False); mouth((W, OUT_Y, LOW), (1, 0, 0), r, YELLOW); collar((x, y-.12, z), (0, 1, 0), r, YELLOW, 1.4, .10); [foot(q, OUT_Y, LOW-r) for q in (x+1.7, W-.8)]
 
