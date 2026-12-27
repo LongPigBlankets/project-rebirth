@@ -153,6 +153,8 @@ Build them again with `python3 .claude/skills/project-rebirth-module-blender/scr
 | G2 | 4 (*mine*, 6 in the game) | two boxes of the same size as G1's, better materials, more equipment nearby | Welded plate, two heat exchangers, fans, pumps, switchgear, one shared chimney of 24 m |
 | G3 | 5 (owner) | one large box in stainless steel and new materials, a sleeker shape with chamfers, same colours; a process column 15 m tall in the corner, upright tanks on the front side | Box 10 x 16 m (18 m before the tanks) of enamel panels between stainless edges, tubes behind one long window, steam drum and four air coolers on a stainless housing, heat recovery behind the box, chimney 30 m. Three tanks, 3 m across, clean the gas before the furnace |
 
+**Mockups, 27 December, waiting for the owner's yes:** [G1](plans/reformer-g1-mockup.jpg), [G2](plans/reformer-g2-mockup.jpg), [G3](plans/reformer-g3-mockup.jpg). To put right when building: leave out the orange posts (G1, G2); anchor G1's chimney wires on the slab and make its trestle timber; open the top of G2's chimney; put glass over G3's roof tubes, and bring its gas in from the left edge as in the draft.
+
 - **All three stand on 20 x 26 m**, and each makes twice as much as the one below.
 - **Colours** follow the big plants: a red box with a purple stripe at the top and bottom.
 - G3 is new. The game has two grades today, called Continuous Flow Heating Container.

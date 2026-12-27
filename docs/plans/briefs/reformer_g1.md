@@ -1,0 +1,15 @@
+Turn the FIRST image into a photoreal mockup of one building for a strategy game. The FIRST image is a plain layout draft at true scale: keep its camera angle, the slab, and the place, height, width, shape and number of every piece. Its small orange pins are people. The SECOND image is a finished mockup of another plant in the same game: take from it only the photoreal finish, the soft daylight, the plain light-grey background, how richly the machinery is detailed and how densely the yard is filled. Do not copy its towers, its layout or its teal colour.
+
+The building is a gas reformer on a 20 x 26 m concrete slab: a furnace box that heats rows of tubes full of gas and steam, with a chimney behind it, and on the right the heat exchanger that cools the hot gas and makes steam.
+
+This is grade 1: one small improvised furnace, built by survivors from salvaged 1960s to 1990s parts, well used but working.
+- Furnace: one box 8 x 8 m and 8 m high on short steel legs, its walls patched together from odd riveted and bolted scrap plates of different sizes, most in faded rusty red, a few in grey and cream where a plate was replaced. Uneven angle-iron bracing. The purple stripes are washed out and worn. Small firing doors with a faint orange glow, burner pipes under the floor.
+- On its roof: three thick horizontal pipes, each with a row of thin bent tubes going down through the roof.
+- Behind it: a 20 m chimney of three riveted barrels that do not match, two rusty and one grey, held by steel wires that are anchored on the slab.
+- Right: an old riveted locomotive boiler lying on concrete feet as the heat exchanger. Above it on a trestle of heavy timber lies the cream barrel of a railway tank wagon as the steam drum, joined to the boiler by pipes.
+- Front left: a hooped upright gas tank in washed-out purple. Beside it a blower with its electric motor, and small pumps. Back right: a salvaged horizontal tank with a pump.
+- A ladder, a plank walkway with rails, gauges, valves with hand wheels, bolted flanges, patches and light rust streaks everywhere. It looks cobbled together, but solid and safe to walk round.
+
+Colours: the furnace is brick-orange red, with one purple stripe near its foot and one near its top. Purple is this plant's own colour and appears on nothing outside what is named here. Yellow is only for safety rails and for the one large gas pipe that leaves at the front right.
+
+Scale: a person is 1.8 m tall, railings are 1.1 m high. Show three workers, small beside the furnace. Everything is supported and joined to something, parts never pass through each other, no pipe leads nowhere, and only the incoming and the outgoing gas pipe reach the edge of the slab, where they end exactly. Leave walkways about 1 m wide between the pieces. The whole slab and the whole chimney are in the frame with a margin on every side. The red furnace with its tubes stays the bold, unmistakable outline. No other buildings, huts, vehicles, towers, flares, open water, smoke or steam. No readable text, numerals, logos or labels.

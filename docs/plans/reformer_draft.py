@@ -133,7 +133,7 @@ elif WHAT == "g3":     # The large box, Tech Level 5: flush panels between stain
     people((12.6, 2.2), (18.4, 3.)); MARKS = dict(furnace=(3.4, y0+1., 13.6), tanks=(2.15, .55, 5.), hood=(8.35, 9.8, 17.1), cooler=(16., 3.4, 2.4), housing=(19.4, 12., 8.6), stack=(7.2, 22.4, 24.), column=(18.4, 22.2, 9.8))
 if WHAT != "exchanger":
     bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); P = [o.matrix_world @ V(v) for o in bpy.data.objects if o.type in ("MESH", "CURVE") and max(o.dimensions) < 100 for v in [w.co for w in o.evaluated_get(dg).to_mesh().vertices]]
-    print("ON THE PLOT", [round(f(p[i] for p in P), 2) for i in range(3) for f in (min, max)]); pickup(6, -5.2); shoot(OUT, AIM, SCALE, 1300, 1300, MARKS, samples=28, **VIEW)
+    print("ON THE PLOT", [round(f(p[i] for p in P), 2) for i in range(3) for f in (min, max)]); PLAIN = "plain" in sys.argv; PLAIN or pickup(6, -5.2); Q = 1600 if PLAIN else 1300; shoot(OUT, AIM, SCALE, Q, Q, MARKS, samples=28, **VIEW)      # "plain": no pickup, larger, as the layout for a mockup
 else:
     ground(14, 6)
     def game(name, x, y):
