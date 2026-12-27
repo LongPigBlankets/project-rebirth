@@ -271,6 +271,7 @@ After two photos of real cokers from the owner: the derricks are straight square
 
 - G1's [recovered equipment](plans/coker-g1-yard.jpg): a riveted boiler as the blowdown drum, a tank-wagon barrel for heavy oil, lorry radiators on scaffolding as the condenser, a lorry engine under a lean-to, three propane tanks and a water tank.
 - G3's drums have smooth steel sides. The many bars in its mockup were a fault of the picture.
+- The kiln's tube is [3.7 m wide in the middle and 2.7 m at both ends](plans/coker-kiln.jpg), at the owner's request on 27 December. The toothed ring sits on the wide part; its 48 teeth and the small wheel's 12 mesh.
 - In every grade the crane drops coke on a slide that leads to the hopper beside the pit.
 - Builders: `tools/blender/coker_builder.py`, `coker_g2_builder.py` and `coker_g3_builder.py`. Up to 164,000 triangles close up, 66,000 at middle distance, 24,000 far away.
 

@@ -31,7 +31,8 @@ ZT, Z1, RD, Q = 7.4, 9.6, 3.2, 1.9                    # the tables, the drums' c
 X, Y = (.8, 4.85, 8.9, 12.9), (19.05, 23.3)           # posts of the frame behind
 PIT = (1.75, 11.9, 3.9, 10.5); RAILX = (1.15, 12.5); ZC = 7.2; HOP = (13.35, 14.95, 3.9, 6.1)
 COL = (17.6, 21.6); LAD_X = 12.5
-A, B = V((17.3, 16.4, 6.)), V((17.3, 4.6, 4.9)); TUBE = 1.35; TEETH, SMALL = 36, 10
+A, B = V((17.45, 16.4, 6.)), V((17.45, 4.6, 4.9)); TUBE, WIDE = 1.35, 1.85; TEETH, SMALL = 48, 12      # the kiln's axis, the tube's radius at its ends and in the middle, the teeth of its two wheels
+TYRES = (.2, .8); SHOULDERS = ((2.95, 3.75), (8.1, 8.9)); RING = WIDE+.35
 
 
 def setup(grade):
@@ -402,27 +403,30 @@ def propane():
         steel_pipe([(x, y, 4.8), (x, y, 5.35)], .09, ends=False); valve((x, y, 5.05), (0, -1, 0), .11, .2)
     steel_pipe([(GAS_X, 22.9, 3.65), (GAS_X, y, 3.65), (GAS_X, y, 5.35), (xs[-1]+.2, y, 5.35)], .13, bend=.3, ends=False); cap((xs[-1]+.2, y, 5.35), 'X', .13, PAINT, 12); joints([((GAS_X, 20.4, 3.65), (0, 1, 0))], .25)
 def axis_(): return (B-A).normalized()
+def mesh_():
+    """Where the small wheel stands beside the ring: its direction from the axis, and that direction's angle as the turning parts are drawn."""
+    u = axis_(); side = V((1, 0, 0)); up = side.cross(u).normalized(); up = up if up.z > 0 else -up; a = math.radians(-54); d = side*math.cos(a)+up*math.sin(a); m = toward(u).to_3x3(); q = m.transposed() @ d; return d, math.atan2(q.y, q.x)
 def kiln_tube():
-    """Drawn along Z from its high end; it turns, so its shine is not painted on."""
-    L = (B-A).length; m, hue = (COAT, BODY) if G == 2 else (STAINLESS, INOX); n = 8; e = random.Random(6)
-    for i in range(n): a, b = L*i/n, L*(i+1)/n; c = lin(hue, e.uniform(.95, 1.02)*(1. if G == 2 else 1.5)); rev(m, [(a, TUBE), (b, TUBE)], 48, [c, c]); i and not far() and (tint(.72, hue), rev(m, [(a-.035, TUBE), (a-.035, TUBE+.02), (a+.035, TUBE+.02), (a+.035, TUBE)], 48))
+    """Drawn along Z from its high end: narrow at both ends, wide in the middle, where the coke stays longest. It turns, so its shine is not painted on."""
+    L = (B-A).length; m, hue = (COAT, BODY) if G == 2 else (STAINLESS, INOX); e = random.Random(6); (a0, a1), (b0, b1) = SHOULDERS; cuts_ = [(0, TUBE), (a0, TUBE), (a1, WIDE), ((a1+b0)/2, WIDE), (b0, WIDE), (b1, TUBE), (L-1.4, TUBE), (L, TUBE)]
+    for (a, p), (b, q) in zip(cuts_, cuts_[1:]): c = lin(hue, e.uniform(.95, 1.02)*(1. if G == 2 else 1.5)); rev(m, [(a, p), (b, q)], 48, [c, c])
+    if not far(): tint(.72, hue); [rev(m, [(a-.04, w-.02), (a-.04, w+.03), (a+.04, w+.03), (a+.04, w-.02)], 48) for a, w in cuts_[1:-1]]
     tint(1., BAND); rev(COAT, [(.75, TUBE), (.75, TUBE+.025), (1.75, TUBE+.025), (1.75, TUBE)], 48)
-    for s in (.2, .78): tint(.85, STEELP); rev(ZINC, [(L*s-.26, TUBE), (L*s-.26, TUBE+.26), (L*s+.26, TUBE+.26), (L*s+.26, TUBE)], 56); near() and [box(ZINC, polar(TUBE+.06, math.tau*k/14, L*s+q), (.16, .22, .14), math.tau*k/14) for k in range(14) for q in (-.36, .36)]
-    tint(.55, '3a3d3f'); rev(PAINT, [(L*.5-.20, TUBE), (L*.5-.20, TUBE+.27), (L*.5+.20, TUBE+.27), (L*.5+.20, TUBE)], 56); far() or [box(PAINT, polar(TUBE+.34, math.tau*k/TEETH, L*.5), (.17, .15, .36), math.tau*k/TEETH) for k in range(TEETH)]
+    for s in TYRES: tint(.85, STEELP); rev(ZINC, [(L*s-.26, TUBE), (L*s-.26, TUBE+.26), (L*s+.26, TUBE+.26), (L*s+.26, TUBE)], 56); near() and [box(ZINC, polar(TUBE+.06, math.tau*k/14, L*s+q), (.16, .22, .14), math.tau*k/14) for k in range(14) for q in (-.36, .36)]
+    t = mesh_()[1]; tint(.55, '3a3d3f'); rev(PAINT, [(L*.5-.20, WIDE), (L*.5-.20, WIDE+.27), (L*.5+.20, WIDE+.27), (L*.5+.20, WIDE)], 56); far() or [box(PAINT, polar(RING-.01, t+math.tau*k/TEETH, L*.5), (.17, .15, .36), t+math.tau*k/TEETH) for k in range(TEETH)]
 def pinion():
-    tint(.6, '3a3d3f'); r = (TUBE+.35)*SMALL/TEETH; rev(PAINT, [(-.22, 0), (-.22, r-.09), (.22, r-.09), (.22, 0)], 20); far() or [box(PAINT, polar(r-.02, math.tau*(k+.5)/SMALL, 0), (.17, .13, .40), math.tau*(k+.5)/SMALL) for k in range(SMALL)]
-def pinion_at():
-    r = (TUBE+.35)*(1+SMALL/TEETH); c = A.lerp(B, .5); u = axis_(); side = V((1, 0, 0)); up = side.cross(u).normalized(); up = up if up.z > 0 else -up; a = math.radians(-54); return c+(side*math.cos(a)+up*math.sin(a))*r
+    t = mesh_()[1]+math.pi; tint(.6, '3a3d3f'); w = RING*SMALL/TEETH; rev(PAINT, [(-.22, 0), (-.22, w-.09), (.22, w-.09), (.22, 0)], 20); far() or [box(PAINT, polar(w-.02, t+math.tau*(k+.5)/SMALL, 0), (.17, .13, .40), t+math.tau*(k+.5)/SMALL) for k in range(SMALL)]
+def pinion_at(): return A.lerp(B, .5)+mesh_()[0]*RING*(1+SMALL/TEETH)
 def kiln():
     u = axis_(); xk = A.x; L = (B-A).length; m = PAINT if G < 3 else ZINC; side = V((1, 0, 0)); up = side.cross(u); up = up if up.z > 0 else -up
-    for s in (.2, .78):
-        p = A.lerp(B, s); far_ = 2.05; top = p.z-far_*math.sin(math.radians(57))-.52; tint(.76 if G == 2 else .86); block(xk-1.75, xk+1.75, p.y-.75, p.y+.75, T, top, CON); tint(.7); block(xk-1.6, xk+1.6, p.y-.62, p.y+.62, top, top+.10, m)
+    for s in TYRES:
+        p = A.lerp(B, s); far_ = 2.05; top = p.z-far_*math.sin(math.radians(57))-.52; tint(.76 if G == 2 else .86); block(xk-1.75, xk+1.75, p.y-.75, p.y+.75, T, top, CON); tint(.7, STEELP); block(xk-1.6, xk+1.6, p.y-.62, p.y+.62, top, top+.10, m)
         for t in (-1, 1):
             q = p+(side*t*math.cos(math.radians(57))-up*math.sin(math.radians(57)))*far_
             with spot(q-u*.42, u): tint(.65, '4a4d4f'); rev(PAINT, [(0, 0), (0, .43), (.84, .43), (.84, 0)], 24); tint(.7, STEELP); far() or rev(ZINC, [(-.22, 0), (-.22, .12), (1.06, .12), (1.06, 0)], 12)
             far() or [(tint(.75, IRONP if G < 3 else STEELP), box(m, q+u*k+V((0, 0, -.16)), (.42, .16, .56))) for k in (-.56, .56)]
     # Motor and gearbox turn the small wheel that drives the toothed ring.
-    q = pinion_at(); zf = q.z-.52; tint(.76 if G == 2 else .86); block(q.x-.62, q.x+.72, q.y-2.35, q.y+.9, T, zf, CON); tint(.95, TEALP if G == 2 else STEELP); box(COAT if G == 2 else ZINC, q+u*.62, (.78, .62, .86)); cyl(q+u*1.0, u, .36, 1.1, '5b6468'); near() and [box(PAINT, q+u*1.5+V((.37*math.cos(a), 0, .37*math.sin(a))), (.05, .8, .05)) for a in (math.tau*k/12 for k in range(12))]; tint(.6); tube(ZINC, [q-u*.75, q+u*.35], .10, 12); tint(.7, IRONP); box(PAINT, q-u*.62+UP*-.2, (.4, .18, .62)); block(q.x-.4, q.x+.4, q.y-2.2, q.y-1.0, zf, zf+.16, PAINT)
+    q = pinion_at(); zf = q.z-.74; tint(.76 if G == 2 else .86); block(q.x-.62, q.x+.72, q.y-2.35, q.y+.9, T, zf, CON); tint(.95, TEALP if G == 2 else STEELP); block(q.x-.39, q.x+.39, q.y-.93, q.y-.31, zf, q.z+.43, COAT if G == 2 else ZINC); cyl(q+u*1.0, u, .36, 1.1, '5b6468'); near() and [box(PAINT, q+u*1.5+V((.37*math.cos(a), 0, .37*math.sin(a))), (.05, .8, .05)) for a in (math.tau*k/12 for k in range(12))]; tint(.6); tube(ZINC, [q-u*.75, q+u*.35], .10, 12); tint(.7, IRONP); block(q.x-.2, q.x+.2, q.y+.53, q.y+.71, zf, q.z+.14, PAINT); block(q.x-.4, q.x+.4, q.y-2.2, q.y-1.0, zf, q.z-.36, PAINT)
     # The high end: coke drops in from the conveyor, hot gas leaves through a dust catcher and a short stack.
     hm, hue, thue = (COAT, CREAM, '4a5052') if G == 2 else (COAT, BODY, '9ba1a3'); hood = loft(xk-1.9, xk+1.9, 16.2, 18.5, .32, [(4.0, .5), (4.6, 0), (7.9, 0), (8.75, .7)], hm, hue, 1., (1.35, 1.3, .3, .03), seed=4); far() or trim(hood, .07, thue, PAINT if G < 3 else STAINLESS)
     [bar(fr(.85), (xk+a*1.5, y, T), (xk+a*1.5, y, 4.75), .22) for a in (-1, 1) for y in (16.55, 18.15)]; far() or [(bar(fr(.8), (xk-1.5, y, .5), (xk+1.5, y, 4.2), .10), bar(fr(.8), (xk+1.5, y, .5), (xk-1.5, y, 4.2), .10)) for y in (18.15,)]
