@@ -211,7 +211,7 @@ The split below is in the game since 27 December (owner: "ok install them").
 
 - **To the Reformer:** both hydrogen recipes and olefins from ethanol.
 - **To the Process Tower:** separating Olefins G2 and G3.
-- **Coke** was never made here. It stays with the Coking Furnace and the Kiln.
+- **Coke** was never made here. It gets a module of its own, the Coker below.
 - **What gets later:** catalytic cracking moves from G1 to G2, one Tech Level. Olefins still come out of it as a by-product.
 
 ![The Gas Reactor with a Compressor and a Heat Exchanger beside it](plans/gas-reactor-attachments-draft.jpg)
@@ -243,3 +243,22 @@ The Compressor only has to touch the reactor, so no invented good passes between
 ## Checked and not checked
 
 [`plans/module_footprints.py`](plans/module_footprints.py) checks overlaps, joints, a way in on foot, every pipe, and no joint over 30 an hour. Fuel stores are at least 16 m from fire and 40 m from the flare. The drafts come from [`process_tower_draft.py`](plans/process_tower_draft.py) and [`reformer_draft.py`](plans/reformer_draft.py), and [`process_tower_sheet.py`](plans/process_tower_sheet.py) labels them. Not checked: anything in the game, lorry turning circles, the fumes of the Cracker and Reformer, and power.
+
+## The Coker
+
+![Free drafts of the Coker in three grades](plans/coker-grades-draft.jpg)
+
+The owner's decisions, 27 December: a new Coker makes all three grades of coke, "even though G2 is a little unrealistic", on 20 x 24 m. The rest is a proposal and nothing is in the game yet.
+
+Two drums take turns. One fills with hot residue; the other is drilled empty with water jets and drops its coke into the pit. The derricks and their drills are the mechanism that names the module.
+
+| Grade | Height | Adds | Opens | An hour |
+|---|---|---|---|---|
+| G1 | 33 m | two drums, two derricks, coke pit with a grab, oil column | Coke G1: 10 vacuum residue, 2 steam and Low heat make 3 coke, 4 heavy oil, 2 naphtha, 1 fuel gas, 2 sour water | 1 batch |
+| G2 | 37 m | a rotary kiln fed from the pit, a lift | Coke G2: 5 Coke G1 and Medium heat make 4 | 2 batches of G1 |
+| G3 | 40 m | a clean feed line: four filters and a slim tower | Coke G3: 1 aromatics and Low heat make 1 | 4 batches of G1 |
+
+- **The recipes** are the ones in the game today, unchanged. They leave the Rudimentary Kiln and the Coking Furnace, which keeps coal and charcoal.
+- **Heat** comes from what touches the Coker, as at the Reformer and the Gas Reactor.
+- **Open:** vacuum residue first comes from the Process Tower G2, at Tech Level 4. A Coker G1 at Tech Level 3 would have nothing to work on, unless it also takes heavy oil.
+- Drawn by [`coker_draft.py`](plans/coker_draft.py).
