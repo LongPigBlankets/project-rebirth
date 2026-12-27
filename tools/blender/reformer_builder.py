@@ -63,17 +63,28 @@ def fire_door(u, v, s=.62, hue=None):
     if far(): return
     for a, b, c, d in ((-1, -1, 1, -1), (1, -1, 1, 1), (1, 1, -1, 1), (-1, 1, -1, -1)): bar(PAINT, (u+a*s*.56, v+b*s*.46, .11), (u+c*s*.56, v+d*s*.46, .11), .10, .16)
     tint(.7, hue or DARKP); box(PAINT, (u+s*.62+.05, v, .11+s*.42), (.06, s*.9, s*.84)); [bar(PAINT, (u-s*.5, v+q*s, .12), (u+s*.5, v+q*s, .12), .03) for q in (-.12, .12)]
-def roof_tubes(xs, y0, y1, top, lift, n, r=.32, hue=None, thin=None):
+def roof_tubes(xs, y0, y1, top, lift, n, r=.32, hue=None, thin=None, first=.85):
     """Thick pipes along the roof, each with a row of thin tubes that bend down into the furnace."""
     hue = hue or STEELP; z = top+lift
     for x in xs:
         tint(.95, hue); tube(ZINC, [(x, y0, z), (x, y1, z)], r, 18 if not far() else 9); [cap((x, y, z), a, r, ZINC) for y, a in ((y0, '-Y'), (y1, 'Y'))]
         for k in range(n if not far() else n//2):
-            y = y0+.35+(y1-y0-.7)*k/((n if not far() else n//2)-1); tint(.72 if k % 3 else .62, thin or hue)
+            y = y0+first+(y1-y0-first-.35)*k/((n if not far() else n//2)-1); tint(.72 if k % 3 else .62, thin or hue)
             if far(): bar(ZINC, (x+.55, y, top), (x+.35, y, z-.05), .20); continue
             tube(ZINC, [(x+r*.7, y, z), (x+.62, y, z), (x+.62, y, top-.05)], .085, 9 if near() else 6, .28)
             if near(): tint(.6, DARKP); box(PAINT, (x+.62, y, top+.05), (.26, .26, .08))
-        if not far(): [collar((x, y0+(y1-y0)*q, z), (0, 1, 0), r, SEAM if G == 1 else hue, 1.2, .05) for q in (.03, .35, .67, .97)]; tint(.6, DARKP); [bar(PAINT, (x, y, top), (x, y, z-r), .12) for y in (y0+.9, y1-.9)]
+        if not far(): [collar((x, y0+(y1-y0)*q, z), (0, 1, 0), r, SEAM if G == 1 else hue, 1.2, .05) for q in (.35, .67, .97)]; tint(.6, DARKP); [bar(PAINT, (x, y, top), (x, y, z-r), .12) for y in (y0+.9, y1-.9)]
+def header(x0, x1, y, z, r, hue, xs, tube_r, top, posts=()):
+    """The cross pipe that feeds the roof pipes `xs`: closed at both ends, wider than they are, with a welded ring where each one leaves it."""
+    hue = hue or STEELP; m = ZINC if hue == STEELP else PAINT; tint(.95, hue); tube(m, [(x0, y, z), (x1, y, z)], r, 20 if not far() else 10); [cap((x, y, z), a, r, m, 20) for x, a in ((x0, '-X'), (x1, 'X'))]
+    if far(): return
+    [collar((x, y+r+.05, z), (0, 1, 0), tube_r, SEAM if G == 1 else hue, 1.22, .06) for x in xs]; [collar((x, y, z), (1, 0, 0), r, SEAM if G == 1 else hue, 1.10, .04) for x in (x0+.06, x1-.06)]; tint(.6, DARKP); [(bar(PAINT, (x, y, top), (x, y, z-r+.03), .14), box(PAINT, (x, y, top+.04), (.34, .34, .06))) for x in posts]
+def branch(x, y, z, r, R_, hue, own):
+    """A bolted joint on the front of a header at `y`: a short stub of the header's own steel, and two flanges face to face."""
+    m = ZINC if own == STEELP else PAINT; tint(.95, own); tube(m, [(x, y, z), (x, y-R_-.16, z)], r*1.04, 16 if not far() else 8)
+    if far(): return
+    collar((x, y-R_-.02, z), (0, 1, 0), r, own, 1.22, .04); collar((x, y-R_-.17, z), (0, 1, 0), r, own, 1.62, .05); collar((x, y-R_-.28, z), (0, 1, 0), r, hue, 1.62, .05)
+    if near(): tint(.5); [box(IRON, (x+r*1.4*math.cos(a), y-R_-.225, z+r*1.4*math.sin(a)), (.06, .28, .06)) for a in (math.tau*(i+.5)/8 for i in range(8))]
 def deck(x0, x1, y0, y1, z, rails='SENW', wood=False, t=.07):
     if wood: planks(x0, x1, y0, y1, z-.03, 'y' if y1-y0 > x1-x0 else 'x', .26, v=.55)
     else: tint(.50); block(x0, x1, y0, y1, z-t, z, ZINC)
@@ -136,14 +147,35 @@ def scrap_box(x0, x1, y0, y1, z0, z1):
     if not far():
         c, m_ = (y0+y1)/2, (z0+z1)/2; [bar(PAINT, a, b, .13, .08) for a, b in (((x0, y0-f-.03, z0), ((x0+x1)/2, y0-f-.03, m_)), (((x0+x1)/2, y0-f-.03, m_), (x1, y0-f-.03, z1)), ((x1+f+.03, y0, z1), (x1+f+.03, c, m_)), ((x1+f+.03, c, m_), (x1+f+.03, y1, z0)), ((x0-f-.03, y0, z0), (x0-f-.03, c, m_)), ((x0-f-.03, c, z1), (x0-f-.03, y1, m_)))]
         with on('S', x0, y0): [(plate(u, u+.8, v, v+.95, .15, '6a3626', 5, .4, rivets=.2), tint(.5), bar(IRON, (u+.62, v+.35, .20), (u+.62, v+.62, .20), .05)) for u, v in ((.9, 4.9), (5.4, 5.6))]
+def brick_foot(x, y, r):
+    """Brickwork added round the foot of the chimney to steady it: a wide base, one step in, a buttress on each side, a cement slope and two iron straps."""
+    e = random.Random(12); low = lin('2c2420'); k = .22 if near() else .6 if not far() else 9.; tint(.68); block(x-2.25, x+2.25, y-2.25, y+2.25, T, .34, CON)
+    def wall(a, b, z0, z1, h0, h1, turn, seed, hue='c2a496'):
+        """One side, `a` to `b` along it, leaning from `h0` out at the foot to `h1` at the top; damp below, sooty in places."""
+        n, m = max(1, round((b-a)/k)), max(1, round((z1-z0)/k)); rot = Matrix.Rotation(turn, 3, 'Z'); pts, cols, uvs = [], [], []; f = random.Random(seed); base = lin(hue, f.uniform(.92, 1.06)); blots = [(f.uniform(a, b), f.uniform(z0, z1), f.uniform(.3, .8), f.uniform(.2, .5)) for _ in range(4)]
+        for j in range(m+1):
+            for i in range(n+1):
+                u, z = a+(b-a)*i/n, z0+(z1-z0)*j/m; h = h0+(h1-h0)*j/m; q = max([.55*math.exp(-((z-.34)/.4)**2)]+[w*max(0, 1-math.hypot(u-c, z-d)/g_) for c, d, g_, w in blots]); pts.append(V((x, y, z))+rot @ V((u, -h, 0))); cols.append(blend(base, low, q)); uvs.append((u*FINE+.31*seed, z*FINE))
+        faces(BRICKS, pts, [(j*(n+1)+i, j*(n+1)+i+1, (j+1)*(n+1)+i+1, (j+1)*(n+1)+i) for j in range(m) for i in range(n)], False, cols, uvs)
+    A, B, z0, z1, z2 = 1.98, 1.72, .34, 2.25, 3.45; rot = lambda t, u, h, z: V((x, y, z))+Matrix.Rotation(t, 3, 'Z') @ V((u, -h, 0))
+    for i in range(4):
+        t = math.pi/2*i; wall(-A, A, z0, z1, A, A, t, 3+i); wall(-B, B, z1, z2, B, B, t, 9+i)
+        c = lin('8a857b', e.uniform(.85, 1.)); faces(CON, [rot(t, -A, A, z1), rot(t, A, A, z1), rot(t, B, B, z1+.16), rot(t, -B, B, z1+.16)], [(0, 1, 2, 3)], False, [c]*4)                                      # cement over the step
+        faces(CON, [rot(t, -B, B, z2), rot(t, B, B, z2), rot(t, r*.72, r*.72, z2+.42), rot(t, -r*.72, r*.72, z2+.42)], [(0, 1, 2, 3)], False, [c]*4)
+        w = .34; q = [rot(t, u, h, z) for z, h in ((z0, A+.26), (z1+.55, B+.24), (z1+.80, B-.02)) for u in (-w, w)]; d = [lin('b09186', v) for v in (.55, .55, .95, .95, .9, .9)]; faces(BRICKS, q, [(0, 1, 3, 2), (2, 3, 5, 4)], False, d, [(u*FINE, p.z*FINE) for p, u in zip(q, (-w, w)*3)])
+        for s_ in (-1, 1): p = [rot(t, s_*w, h, z) for h, z in ((A+.26, z0), (A-.02, z0), (B-.02, z1+.80), (B+.24, z1+.55))]; faces(BRICKS, p, [(0, 1, 2, 3) if s_ > 0 else (3, 2, 1, 0)], False, [lin('a08478', .7)]*4, [(h*FINE, z*FINE) for h, z in ((A, z0), (0, z0), (0, z1+.8), (.3, z1+.55))])
+        if far(): continue
+        for z, h in ((1.15, A), (3.0, B)): tint(.5, '5c3a2c'); [bar(PAINT, rot(t, a, h+.02, z), rot(t, b, h+.02, z), .05, .13) for a, b in ((-h-.04, -w), (w, h+.04))]; tint(.45); near() and [box(IRON, rot(t, a*(h-.12), h+.06, z), (.09, .09, .09)) for a in (-1, 1)]
+        for _ in range(9 if near() else 0):          # odd pale bricks from another wall
+            row = e.randint(4, 17); z = row*.147; h = A if z < z1-.1 else B; u = e.choice((-1, 1))*e.uniform(.55, h-.25); v = e.uniform(.55, .9); tint(v); TINT[1] = v*.86; TINT[2] = v*.70; bar(CON, rot(t, u-.165, h+.002, z), rot(t, u+.165, h+.002, z), .02, .115) if abs(z-1.15) > .16 and abs(z-3.) > .16 else None
 def g1():
     x0, x1, y0, y1, z0, z1 = 1.8, 9.8, 9., 17., 3., 11.; ground([((5.8, 9.), 5., .6), ((10, 5.4), 3., .5), ((15, 5), 3.4, .5), ((3.6, 4.6), 2.6, .4), ((16.5, 20.5), 3., .5), ((6, 21), 3., .4)])
     for x in (2.2, 5.8, 9.4):
         for y in (9.4, 13., 16.6): tint(.62, '5c3a2c'); ibeam(PAINT, (x, y, T), (x, y, z0), .36, .34, .05); tint(.7); box(CON, (x, y, .28), (.8, .8, .28))
     scrap_box(x0, x1, y0, y1, z0, z1); tint(.62, SCRAP[1]); block(x0-.18, x1+.18, y0-.18, y1+.18, z1+.02, z1+.14); tint(.5, SCRAP[0]); far() or [bar(PAINT, (x0-.1, y, z1+.16), (x1+.1, y, z1+.16), .10, .05) for y in (y0+2., y0+4., y0+6.)]
-    roof_tubes((3.2, 5.5, 7.7), y0+.7, y1-.7, z1+.14, 1.5, 8, .31, '9aa0a0', '7b7f7e'); z = z1+1.64
+    roof_tubes((2.9, 5., 7.1), y0+1.05, y1-.7, z1+.14, 1.5, 8, .31, '9aa0a0', '7b7f7e'); z = z1+1.64
     # Gas in along the front, up the wall, and over the roof into the three pipes.
-    R_ = '6e3527'; mouth((0, IN_Y, LOW), (-1, 0, 0), .27, R_); pipe([(.22, IN_Y, LOW), (8.35, IN_Y, LOW), (8.35, 8.3, LOW), (8.35, 8.3, z), (8.35, y0+1.05, z), (3.2, y0+1.05, z)], .27, R_, bend=.7, ends=False); [foot(x, IN_Y, LOW-.27) for x in (1.6, 5.4)]; valve((2.9, IN_Y, LOW+.1), (0, 0, 1), .30, .5)
+    R_ = '6e3527'; mouth((0, IN_Y, LOW), (-1, 0, 0), .27, R_); pipe([(.22, IN_Y, LOW), (8.35, IN_Y, LOW), (8.35, 8.3, LOW), (8.35, 8.3, z), (8.35, y0+1.05, z), (7.5, y0+1.05, z)], .27, R_, bend=.7, ends=False); header(2.35, 7.5, y0+1.05, z, .40, R_, (2.9, 5., 7.1), .31, z1+.14, (3.95, 6.05)); far() or [collar((q, y0+1.05, z), (1, 0, 0), .27, SEAM, 1.6, .05) for q in (7.70, 7.80)]; [foot(x, IN_Y, LOW-.27) for x in (1.6, 5.4)]; valve((2.9, IN_Y, LOW+.1), (0, 0, 1), .30, .5)
     far() or [(tint(.6, DARKP), bar(PAINT, (8.35, 8.3, q), (8.35, y0-.05, q), .10, .12), collar((8.35, 8.3, q), UP, .27, DARKP, 1.25, .08)) for q in (4.2, 7.1, 9.9)]
     deck(x0+.1, 7.7, 7.75, y0-.12, z0+.05, 'SW', True); tint(.6, '5c3a2c'); [bar(PAINT, (x, y0-.1, z0-.1), (x, 7.8, z0-.1), .12) for x in (2.2, 4.8, 7.4)]; far() or [bar(PAINT, (x, y0, z0-1.2), (x, 7.9, z0-.15), .08) for x in (2.2, 4.8, 7.4)]; climb(1.2+.75, 7.72, T, z0+.1, 'S', False)
     deck(x0-1.1, x0-.2, y0, y1, z1+.12, 'SNW', True); tint(.6, '5c3a2c'); [bar(PAINT, (x0, y, z1-1.), (x0-1.05, y, z1), .09) for y in (y0+.3, y0+4., y1-.3)]; fence([(x1+.12, y0+1.2, z1+.14), (x1+.12, y1, z1+.14), (x0, y1+.12, z1+.14)]); climb(x1+.2, y0+.6, T, z1+.1, 'E')
@@ -166,9 +198,9 @@ def g1():
     pipe([(b[0], 6.3, 1.62), (b[0], 7.5, 1.62), (7.6, 10.1, 1.62)], .34, SCRAP[2], bend=.7)
     # Three barrels that never matched make the chimney; wires hold it.
     s = (5.9, 21.2); tint(.8, SCRAP[0]); GRAIN[0] = 3.; block(4., 7.8, y1, 20.4, 5., 8.2); GRAIN[0] = 1.; far() or [(tint(.5, '5c3a2c'), [bar(PAINT, (x, y, 4.95), (x, y, 8.25), .14) for x in (3.95, 7.85)], [bar(PAINT, (3.9, y, z), (7.9, y, z), .14) for z in (4.95, 8.25)]) for y in (17.5, 18.8)]
+    brick_foot(*s, 1.38)
     with here(*s):
-        tint(.7); rev(CON, [(T, 2.), (.55, 2.), (.55, 0)], 36)
-        for a, b_, r, hue in ((.55, 4.8, 1.38, SCRAP[2]), (4.8, 9., 1.38, SCRAP[0]), (9., 12., 1.12, '8b9091'), (12., 15., 1.12, '82878a'), (15., 17.6, .92, SCRAP[2]), (17.6, 20.45, .92, SCRAP[4])): shell([(a, r), (b_, r)], hue, 36, stain=.6); near() and bolts(b_-.1, r+.02, 26, .045)
+        for a, b_, r, hue in ((.35, 4.8, 1.38, SCRAP[2]), (4.8, 9., 1.38, SCRAP[0]), (9., 12., 1.12, '8b9091'), (12., 15., 1.12, '82878a'), (15., 17.6, .92, SCRAP[2]), (17.6, 20.45, .92, SCRAP[4])): shell([(a, r), (b_, r)], hue, 36, stain=.6); near() and bolts(b_-.1, r+.02, 26, .045)
         tint(.14); rev(BLACK, [(20.45, .84), (17.5, .84), (17.5, 0)], 28); tint(.7, SCRAP[0]); rev(PAINT, [(20.3, .9), (20.3, 1.0), (20.46, 1.0), (20.46, .84)], 28)
         for q, r in ((9., 1.38), (15., 1.12)): tint(.6, '5c3a2c'); rev(PAINT, [(q-.12, r-.3), (q-.12, r+.2), (q+.12, r+.2), (q+.12, r-.4)], 36); bolts(q+.13, r+.08, 18, .07)
         tint(.5, '5c3a2c'); rev(PAINT, [(17.9, .9), (17.9, 1.05), (18.1, 1.05), (18.1, .9)], 28)
@@ -245,8 +277,8 @@ def g2():
         y1 = y0+S
         for x in (x0+.4, 5.6, x1-.4):
             for y in (y0+.4, (y0+y1)/2, y1-.4): tint(.7, DARKP); ibeam(PAINT, (x, y, T), (x, y, z0), .34, .32, .05); tint(.74); box(CON, (x, y, .28), (.75, .75, .28))
-        ribbed_box(x0, x1, y0, y1, z0, z1, 4, 3); tint(.62, HOT); block(x0, x1, y0, y1, z1, z1+.10); roof_tubes((2.6, 4.5, 6.4, 8.2), y0+.8, y1-.7, z1+.10, 1.65, 10, .32)
-        pipe([(2.6, y0+1., zr), (8.9, y0+1., zr)], .34, STEELP)
+        ribbed_box(x0, x1, y0, y1, z0, z1, 4, 3); tint(.62, HOT); block(x0, x1, y0, y1, z1, z1+.10); roof_tubes((2.6, 4.5, 6.4, 8.2), y0+1., y1-.7, z1+.10, 1.65, 10, .32)
+        header(2.05, 9.25, y0+1., zr, .44, None, (2.6, 4.5, 6.4, 8.2), .32, z1+.10, (3.55, 7.3)); branch((8.9, 3.55)[n], y0+1., zr, (.28, .24)[n], .44, R_, STEELP)
         deck(x0-.95, x0, y0-.2, y1+.2, z1+.08, 'SNW'); tint(.6, DARKP); far() or [bar(PAINT, (x0, y, z1-.9), (x0-.9, y, z1), .08) for y in (y0+.4, y0+4., y1-.4)]; ex = x1+.12
         if n: fence([(x0, y0-.12, z1+.1), (4.5, y0-.12, z1+.1)]); fence([(5.9, y0-.12, z1+.1), (ex, y0-.12, z1+.1), (ex, y0+3.75, z1+.1)]); fence([(ex, y0+4.45, z1+.1), (ex, y1+.12, z1+.1), (x0, y1+.12, z1+.1)])
         else: fence([(x0, y0-.12, z1+.1), (ex, y0-.12, z1+.1), (ex, y0+3.75, z1+.1)]); fence([(ex, y0+4.45, z1+.1), (ex, y1+.12, z1+.1), (5.9, y1+.12, z1+.1)]); fence([(4.5, y1+.12, z1+.1), (x0, y1+.12, z1+.1)])
@@ -262,8 +294,8 @@ def g2():
     deck(4.6, 5.8, 9.9+.1, 13.0, z1+.08, 'EW'); tint(.7, DARKP); [bar(PAINT, (x, 9.9, z1-.05), (x, 13.1, z1-.05), .10, .18) for x in (4.65, 5.75)]
     tint(.95, STEELP); block(4.6, 6.6, 9.9, 13.1, 4., 5.9, ZINC); far() or [(tint(.7, STEELP), block(4.52, 6.68, y-.06, y+.06, 3.92, 5.98, ZINC)) for y in (10.4, 11.5, 12.6)]
     # Gas in along the front to both roofs.
-    mouth((0, IN_Y, LOW), (-1, 0, 0), .28, R_); pipe([(.22, IN_Y, LOW), (8.9, IN_Y, LOW), (8.9, IN_Y, zr), (8.9, 2.95, zr)], .28, R_, bend=.75, ends=False); [foot(x, IN_Y, LOW-.28) for x in (1.9, 5., 7.8)]; valve((3.4, IN_Y, LOW+.1), (0, 0, 1), .30, .5); far() or [(tint(.6, DARKP), bar(PAINT, (8.9, IN_Y, q), (8.9, 1.9, q), .10, .12), collar((8.9, IN_Y, q), UP, .28, DARKP, 1.25, .08)) for q in (4., 7., 10.)]
-    pipe([(1.0, IN_Y, LOW), (1.0, 11.5, LOW), (3.1, 11.5, LOW), (3.1, 11.5, zr), (3.1, 14.1, zr)], .24, R_, bend=.65); valve((1., 6., LOW+.1), (0, 0, 1), .27, .44); far() or [(tint(.6, DARKP), bar(PAINT, (3.1, 11.5, q), (3.1, 13.1, q), .10, .12)) for q in (4.5, 8.5)]
+    mouth((0, IN_Y, LOW), (-1, 0, 0), .28, R_); pipe([(.22, IN_Y, LOW), (8.9, IN_Y, LOW), (8.9, IN_Y, zr), (8.9, 2.9-.70, zr)], .28, R_, bend=.68, ends=False); [foot(x, IN_Y, LOW-.28) for x in (1.9, 5., 7.8)]; valve((3.4, IN_Y, LOW+.1), (0, 0, 1), .30, .5); far() or [(tint(.6, DARKP), bar(PAINT, (8.9, IN_Y, q), (8.9, 1.9, q), .10, .12), collar((8.9, IN_Y, q), UP, .28, DARKP, 1.25, .08)) for q in (4., 7., 10.)]
+    pipe([(1.0, IN_Y, LOW), (1.0, 11.5, LOW), (3.55, 11.5, LOW), (3.55, 11.5, zr), (3.55, 14.1-.70, zr)], .24, R_, bend=.65, ends=False); valve((1., 6., LOW+.1), (0, 0, 1), .27, .44); far() or [(tint(.6, DARKP), bar(PAINT, (3.55, 11.5, q), (3.55, 13.1, q), .10, .12), collar((3.55, 11.5, q), UP, .24, DARKP, 1.25, .08)) for q in (4.5, 8.5)]
     # One chimney for both.
     s = (5.7, 23.45); tint(.95, CREAM); block(4.1, 7.3, 21.1, 22.8, 5.2, 8.8); far() or [(tint(.7, DARKP), [bar(PAINT, (4.05, 21.7, z), (7.35, 21.7, z), .12) for z in (5.2, 8.8)])]
     with here(*s):
