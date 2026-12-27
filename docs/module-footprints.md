@@ -94,7 +94,13 @@ Heat, steam, fumes and coolant also pass between modules without being goods. Th
 
 Installed 27 December in place of the Process Column, one tower 8 m across and at most 24 m tall on 12 x 12 m. It is called Process Tower; its id is still `process_column`.
 
-- **Recipes and speeds are those of the Process Column.** G4 is new and does what G3 does. Without slots or more speed it has no advantage yet.
+- **Every grade makes twice as much as the one below it** (owner, 27 December, a rule for all modules). G1 to G4 run at 1, 2, 4 and 8 times the speed. An order that starts at a higher grade counts from there. Recipes are those of the Process Column, and G4 makes what G3 makes.
+- **Paint** (owner, 27 December): purple is the colour of petrochemicals.
+  - G1: washed-out, rusty purple with a few grey and cream replacement plates.
+  - G2: clean dark purple with white bands 2 m tall at the walkways.
+  - G3: clean dark purple, with the slight differences in tone that G2 has.
+  - G4: white with dark purple bands 3 m tall.
+- **The Petrochemical Plant and the Petroleum Refinery** keep the colours of their chimneys and furnace boxes, with a purple stripe round the top and bottom of each box (owner). `tools/import_petrochemicals.gd` adds the stripes on import and leaves the model files alone.
 - **Tech Levels** of G1 to G3 are unchanged. G4 has 5, with 200 chemistry instead of 150, like the other fourth grades (*mine*). It costs what G3 costs.
 - **Ports:** crude in on the west edge, gas in north-west, liquid out east from the collecting drum. The other pipes at the edge are for show, because the rest of the products still go straight to stock.
 - **What moves:** fans from G2, the lift from G3, the two robots at G4 (`scripts/process_tower_model.gd`). They stop when work stops.

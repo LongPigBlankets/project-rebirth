@@ -245,7 +245,7 @@ static func finished(source:StandardMaterial3D,kind:String,node_name:String) -> 
 	if belt and id.begins_with("Rubber"): m.albedo_color=Color(2.1,2.05,1.95)
 	if PALE_SLABS.has(id): m.albedo_color=Color(m.albedo_color*float(PALE_SLABS[id]),1.)
 	if not painted and coat.is_empty() and SOFT_METALS.has(id): m.roughness=SOFT_METALS[id]
-	if m.transparency==BaseMaterial3D.TRANSPARENCY_DISABLED and (belt or not _detailed(m)): _wear(m,"Concrete" if coat in ["yard","paving"] else "" if not coat.is_empty() else id,belt)
+	if m.transparency==BaseMaterial3D.TRANSPARENCY_DISABLED and (belt or not _detailed(m)) and not Finish.finished_in_blender(source.resource_name): _wear(m,"Concrete" if coat in ["yard","paving"] else "" if not coat.is_empty() else id,belt)
 	shared[key]=m
 	return m
 

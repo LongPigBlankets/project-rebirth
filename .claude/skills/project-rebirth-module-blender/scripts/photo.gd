@@ -21,14 +21,16 @@ func run() -> void:
 		else: shots[-1].append(a)
 	var models:={}
 	for a in shots:
-		var key:String=a[1]
+		var key:String=a[1]+a[2] # The same model can be shown twice: for a kind of "-" just as Blender exported it.
 		for m in models.values(): m.hide()
 		if not models.has(key):
-			if not ResourceLoader.exists(key): print("NO MODEL ",key); quit(1); return
-			var model:Node3D=load(key).instantiate(); if a[3]!="-": model.set_script(load(a[3]))
-			preload("res://scripts/power_factory.gd").configure(model,preload("res://scripts/building_finish.gd").industry(a[2])); preload("res://scripts/shared_finish.gd").refine(model,a[2]); stage.add_child(model)
+			if not ResourceLoader.exists(a[1]): print("NO MODEL ",a[1]); quit(1); return
+			var model:Node3D=load(a[1]).instantiate(); if a[3]!="-": model.set_script(load(a[3]))
+			if a[2]!="-": preload("res://scripts/power_factory.gd").configure(model,preload("res://scripts/building_finish.gd").industry(a[2]))
+			if a[2]!="-": preload("res://scripts/shared_finish.gd").refine(model,a[2])
+			stage.add_child(model)
 			for m in model.find_children("*","MeshInstance3D",true,false):
-				if m.visibility_range_begin>0: m.hide()
+				if m.visibility_range_begin>0 or str(m.name).ends_with("_medium") or str(m.name).ends_with("_far"): m.hide()
 				else: m.visibility_range_end=0.
 			if model.has_method("fit"): model.fit()
 			models[key]=model

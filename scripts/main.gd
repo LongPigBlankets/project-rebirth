@@ -2092,6 +2092,8 @@ func _recipe_controls(b) -> void:
 	if not warning.is_empty(): _hint(inspector,warning)
 	if current.id in half_speed:
 		_paragraph(inspector,"Half speed · each batch takes twice as long here. Full speed at "+Definitions.BUILDINGS[current.building_type].name+".",GOLD)
+	var times:float=current.production.get("paces",{}).get(b.kind,1.)
+	if times>1. and not current.production.has("line"): _hint(inspector,"%d times the speed of the lowest grade that makes this. Each grade makes twice as much as the one below."%int(times))
 	if not current.produces.is_empty():
 		var made:Dictionary=current.produces[0]
 		var kind:String=state.Carts.BUILT.get(state.Inventory.key(made.good,int(made.grade)),"")

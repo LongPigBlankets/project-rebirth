@@ -2,7 +2,7 @@
 
 Select the order and assign one crew at the first machine. Align every listed pair of ports directly. Each grade range offers a choice. Each row uses one batch of inputs from shared supplies. A missing, disabled or occupied module pauses the line before it spends inputs.
 
-G2 Mixers, Heating Containers, Heat Exchangers, Settling Tanks and Granulators run at twice the standard rate. A G1 machine in any of those five families limits the whole line to standard speed. Other module grades determine eligibility.
+Every grade of a machine runs at twice the speed of the grade below it (owner, 27 December 2026), counted from the lowest grade that can do the step. The slowest machine sets the speed of the whole line. `_paces()` in `scripts/data/catalog.gd` works the speeds out.
 
 | Order | Select at | Required connections |
 |---|---|---|

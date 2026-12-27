@@ -58,6 +58,8 @@ A view is `front`, `back`, `left`, `right`, `top`, or turn/tilt/width/x/y/z in m
 - **Never run** `production_facilities.py` or `install_recipe_review.py`: they overwrite hand-made catalogue changes. Recipes change in `tools/recipe_revisions.py`; `buildings.json` by small text edits, never by writing the whole file again.
 - A material with "Glass" in its name is tinted by the game. Use the kit's panes.
 - Bright steel that looks right on the photo stage can turn white or black in the game. Judge it with `play`.
+- **Compare the export with the game, every time** (the owner has seen finishes get lost). `finish_carried_over_test.gd` compares colour, polish, roughness, relief and glass of every kit-built module. Then look: `photo MODEL.glb@view --kind -` shows the bare export, `--kind KIND` the finish the game gives it, `play` the real thing.
+- **Judge the far version too.** Players mostly see that one. Rings need as many sides as the shell they sit on, or they dip in and out of it, and stairs should become one ramp, not a few loose treads. Large models switch to simpler versions later than small ones (`allow_for_size` in `scripts/detail_levels.gd`).
 - "One colour" from the owner has meant the main machine's own colour, not a new one. When something is moved away, the space it leaves is filled.
 - Gears mesh only when teeth divided by radius is equal for both; `mesh`, `beside` and `spur` in `assembly_kit.py` see to that. Their speeds in the moving script must follow from the teeth.
 - Pipes, rods and shafts must end in something. Follow each one with a close view.

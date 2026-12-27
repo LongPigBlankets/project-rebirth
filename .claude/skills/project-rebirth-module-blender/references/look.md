@@ -23,7 +23,7 @@ Rulings up to 26 December 2026. A newer word from the owner wins over anything h
 | 5 | More advanced again. |
 
 - Yellow is for safety only. Orange marks moving and gripping parts at the top grades.
-- Chemistry by function: oxide red for hot reactors, teal for separation towers, blue for gas and cooling, dark green for liquids.
+- Chemistry by function: purple for petrochemicals and separation towers, oxide red for hot reactors, teal for other chemistry, blue for gas and cooling, dark green for liquids.
 - An extension takes the colour, material and finish of the machine it extends.
 - Bright steel needs something to reflect: `STAINLESS` with painted bands (`SHEEN` in `assembly_kit.py`), on a middle grey.
 - From Tech Level 3 use `advanced_enamel` and `advanced_turned`. The older shared coat looks like bark from a distance.

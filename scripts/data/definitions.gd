@@ -217,9 +217,6 @@ static func cached_recipe(type_id: String, recipe_id: String = "") -> Dictionary
 	return recipe if recipe.building_type in [type_id,type.get("inherits","")] or not recipe.production.is_empty() else _missing_recipe
 
 # Both grades use the same order IDs and process port roles.
-## How fast a machine that works in process lines runs: 2 for the upper grade, 1 for the lower, 0 for machines that set no pace.
-static func process_pace(kind:String) -> float:
-	return 2. if kind in PROCESS_G2 or kind=="mixer_g3" else 1. if kind in PROCESS_G1 or kind=="mixer_g2" else 0.
 static func process_base(kind:String) -> String:
 	return kind.trim_suffix("_g2")+"_g1" if kind in PROCESS_G2 else kind
 

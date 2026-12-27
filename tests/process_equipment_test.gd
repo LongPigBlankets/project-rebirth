@@ -77,7 +77,7 @@ func check_order(kind:String,id:String,turn:int,mixed:=false) -> void:
 	var w:=WorldState.new()
 	w.needs_enabled=false
 	w.research.cheat_unlock_all=true
-	var large:=Definitions.process_pace(kind)==2.
+	var large:=kind in Definitions.PROCESS_G2 or kind=="mixer_g3"
 	var grade2_partner:=large!=mixed
 	var primary_left:bool=(Definitions.process_base(kind)=="flow_heater_g1")!=(turn>=2)
 	var shift:=Vector2i.ZERO
@@ -98,7 +98,8 @@ func check_order(kind:String,id:String,turn:int,mixed:=false) -> void:
 	w.settlers.append(s)
 	w.stock={}
 	for t in Orders.required(r,b)+([r.production.catalyst] if r.production.has("catalyst") else []):
-		Inventory.add(b.inventory_buffers if t.good=="heat" else w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
+		if t.good=="steam": Orders.Thermal.add(b,Inventory.key("steam",t.min_grade),t.qty,Orders.Thermal.STEP)
+		else: Inventory.add(b.inventory_buffers if t.good=="heat" else w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
 	var partner:BuildingData
 	b.progress=r.duration-1
 	if r.production.has("line"):
@@ -128,8 +129,10 @@ func check_order(kind:String,id:String,turn:int,mixed:=false) -> void:
 		expect(Orders.line_owner(w,partner)==b,"Linked owner "+id)
 		if turn%2==0:w._production_tick(partner)
 	b.progress=0
-	var speed:=2. if large and not mixed else 1.
-	if r.production.station=="Concrete mixer": speed=2.*speed
+	# Each grade doubles, and the slower machine of a pair sets the pace.
+	var speed:float=r.production.paces.get(kind,1.)
+	if partner!=null: speed=minf(speed,r.production.line[0].paces.get(partner.kind,speed)) if r.production.paces.has(kind) else float(r.production.line[0].paces.get(partner.kind,1.))
+	if r.production.station=="Concrete mixer": speed=pow(2.,Definitions.MIXERS.find(kind)) # 12, 24 and 48 an hour.
 	if id in Definitions.BUILDING_TYPES[kind].get("half_speed",[]): speed/=2. # A product one grade above the machine.
 	var stock:=w.stock.duplicate()
 	w._production_tick(b)
@@ -183,7 +186,8 @@ func check_line(primary:String,helper:String) -> void:
 		s.path.clear()
 		w.stock={}
 		for t in Orders.required(r,b):
-			Inventory.add(b.inventory_buffers if t.good=="heat" else w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
+			if t.good=="steam": Orders.Thermal.add(b,Inventory.key("steam",t.min_grade),t.qty,Orders.Thermal.STEP)
+			else: Inventory.add(b.inventory_buffers if t.good=="heat" else w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
 		var speed:=2 if primary in Definitions.PROCESS_G2 else 1
 		var minutes:=ceili(r.duration/(Definitions.TICK*speed))
 		for tick in minutes-1:w.advance(Definitions.TICK)

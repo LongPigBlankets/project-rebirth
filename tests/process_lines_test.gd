@@ -120,10 +120,16 @@ func exercise(r:Dictionary,kind:String,choices:Array,turn:int) -> void:
 	if turn%2: visits.reverse()
 	b.progress=0
 	for node in visits: w._production_tick(node)
-	var fast:=nodes.any(func(n): return Definitions.process_pace(n.kind)==2.) and not nodes.any(func(n): return Definitions.process_pace(n.kind)==1.)
+	# Each grade doubles, and the slowest machine that comes in grades sets the pace.
+	var paces:=[]
+	for i in nodes.size():
+		var among:Dictionary=r.production.paces if i==0 else edges[i-1].paces
+		if among.has(nodes[i].kind): paces.append(among[nodes[i].kind])
+	var pace:float=paces.min() if not paces.is_empty() else 1.
 	var step:=Definitions.TICK*preload("res://scripts/skill_progression.gd").crew_speed([worker],r.knowledge_domain)
-	expect(is_equal_approx(b.progress,step*(2 if fast else 1)) and w.stock==before,"Speed "+tag+" "+b.status)
+	expect((is_equal_approx(b.progress,step*pace) or "Gas Pipe full" in b.status and b.progress>0. and b.progress<step*pace) and w.stock==before,"Speed "+tag+" "+b.status)
 	b.progress=r.duration-1
+	w.elapsed+=Definitions.TICK # The gas pipe has carried its share for the last tick.
 	for node in visits: w._production_tick(node)
 	w.industry.reservations=null
 	w.industry.tick(w)

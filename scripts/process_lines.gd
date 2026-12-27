@@ -107,21 +107,20 @@ static func rate(world,b,spec:Dictionary) -> float:
 	if b.kind in Definitions.MIXERS and spec.get("station")=="Concrete mixer": return pow(2.,Definitions.MIXERS.find(b.kind))
 	# Lumber an hour: 12, 24, 48, 96 and 192 in the five Machine Tools.
 	if b.kind in Definitions.MACHINE_TOOLS and spec.get("station")=="Sawing": return [1.,2.,4.,8.,16.][Definitions.MACHINE_TOOLS.find(b.kind)]
-	var speed:=maxf(1.,Definitions.process_pace(b.kind))
-	if not spec.has("line"): return speed
-	# Only the five scalable equipment families throttle the process.
-	# Fixed auxiliaries such as a condenser do not cancel the G2 upgrade.
-	var fast:=false
-	var slow:=false
-	for id in reservation(world,b).members:
-		var member=world.get_building(id)
-		var pace:=Definitions.process_pace(member.kind)
-		if pace==1.: slow=true
-		if pace==2.: fast=true
-		if member==b: continue
+	var own:Dictionary=spec.get("paces",{})
+	if not spec.has("line"): return own.get(b.kind,1.)
+	# The slowest machine that comes in several grades sets the pace of a line.
+	# Fixed auxiliaries such as a condenser do not cancel a better grade.
+	var paces:=[]
+	if own.has(b.kind): paces.append(own[b.kind])
+	var members:Array=reservation(world,b).members
+	for i in range(1,members.size()):
+		var member=world.get_building(members[i])
+		var among:Dictionary=spec.line[i-1].get("paces",{})
+		if among.has(member.kind): paces.append(among[member.kind])
 		member.operation_working=true
 		member.status="Running with "+Definitions.BUILDINGS[b.kind].name
-	return 2.0 if fast and not slow else 1.0
+	return paces.min() if not paces.is_empty() else 1.
 
 ## The gas one batch sends down the line: what it uses or makes of gas, whichever is more. A line with steam or vapour
 ## only between its machines counts as one.
