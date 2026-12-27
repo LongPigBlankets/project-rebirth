@@ -32,6 +32,19 @@ def reformer():
         d.text((W*i+40, H+180), head, font=F(40, 1), fill=INK); [d.text((W*i+40, H+236+42*j), t, font=F(30), fill=GREY) for j, t in enumerate((one, two))]
         if i: d.line((W*i, 160, W*i, H+350), fill=PAPER, width=8)
     o.resize((W*3*4//5, (H+350)*4//5), Image.LANCZOS).save(OUT/"reformer-grades-draft.jpg", quality=88)
+def liquid():
+    W, H = 1010, 1262; o = Image.new("RGB", (W*4, H*2+560), PAPER); d = ImageDraw.Draw(o)
+    d.text((40, 26), "Liquid Reactor, grades 1 to 4 on the same 18 x 18 m", font=F(58, 1), fill=INK); d.text((40, 100), "Free drafts at one scale. The stirred kettle stands in the same place at every grade. Each grade makes twice as much as the one before and keeps its recipes.", font=F(32), fill=GREY)
+    G_ = (("G1, Tech Level 1: 10 m tall", "Timber, old brick and salvage. A lorry's engine and axle", "stir an open iron kettle over a fire", dict(stirrer=("stirrer", 640, 330), kettle=("open kettle", 30, 560), feed=("feed tanks", 780, 470), product=("finished mix", 560, 1130), hoist=("hoist", 30, 380), engine=("lorry engine", 700, 400))),
+          ("G2, Tech Level 2: 12 m tall", "A closed steel kettle with a steam jacket,", "a geared motor and flanged pipes", dict(stirrer=("stirrer drive", 620, 260), kettle=("steam-heated kettle", 30, 480), solids=("solids hopper", 30, 1120), feed=("feed tanks", 800, 380), condenser=("condenser", 640, 1130), reflux=("column", 180, 260))),
+          ("G3, Tech Level 4: 18 m tall", "Adds a high-pressure vessel fed with hydrogen", "and a second kettle", dict(stirrer=("stirrer drive", 520, 170), high=("+ high-pressure vessel", 660, 110), second=("+ second kettle", 780, 1090), hydrogen=("+ hydrogen compressor", 20, 1120), exchangers=("exchangers", 30, 560), solids=("solids hopper", 640, 1180))),
+          ("G4, Tech Level 5+: 21 m tall", "Adds a sealed, lined section for dangerous chemicals.", "Cased kettles, twin high-pressure vessels, no driver", dict(window=("window on the stirrer", 20, 520), stirrer=("stirrer drive", 560, 250), high=("twin high-pressure vessels", 560, 130), sealed=("+ sealed section", 60, 1190), washers=("+ fume washers", 20, 640), second=("second kettle", 790, 1100))))
+    for i, (head, one, two, tags) in enumerate(G_):
+        im, m, top = load(f"p{i+1}"); k = W/im.width; o.paste(im.resize((W, H), Image.LANCZOS), (W*i, 160)); o.paste(Image.open(D/f"b{i+1}.png").convert("RGB").resize((W, H), Image.LANCZOS), (W*i, H+410))
+        for q, (t, x, y) in tags.items(): a = m[q]; tag(d, (a[0]*k+W*i, a[1]*k+160), W*i+x, y+60, t)
+        d.text((W*i+40, H+180), head, font=F(42, 1), fill=INK); [d.text((W*i+40, H+238+42*j), t, font=F(30), fill=GREY) for j, t in enumerate((one, two))]; d.text((W*i+40, H*2+340), f"G{i+1} from behind", font=F(34, 1), fill="white")
+        if i: d.line((W*i, 160, W*i, H*2+410), fill=PAPER, width=8)
+    o.resize((W*4*3//4, (H*2+560)*3//4), Image.LANCZOS).crop((0, 0, W*3, (H*2+415)*3//4)).save(OUT/"liquid-reactor-grades-draft.jpg", quality=86)
 def cracker():
     W, H, cut, up = 1010, 1190, 150, 30; o = Image.new("RGB", (W*3, H+350), PAPER); d = ImageDraw.Draw(o)
     d.text((40, 26), "Cracker, grades 1 to 3 on the same 20 x 26 m", font=F(58, 1), fill=INK); d.text((40, 100), "Free drafts at one scale. One drum fills with hot oil while the other is drilled empty and drops its coke. Each grade makes twice as much.", font=F(32), fill=GREY)
@@ -82,5 +95,5 @@ def exchanger():
     for t, x, y in (("Gas Reactor", 110, 1000), ("Contactor", 1020, 860)): d.text((x, y), t, font=F(28, 1), fill=INK)
     for i, t in enumerate(("It makes nothing by itself. Attached, it opens two recipes:", "Formaldehyde, and Acid G1 by the contact process.", "The recipes stay as they are.")): d.text((40, 1125+i*44), t, font=F(32), fill=INK)
     o.save(OUT/"exchanger-draft.jpg", quality=88)
-for name, make in (("g1", tower), ("ref_g1", reformer), ("crk_g1", cracker), ("ck_g1", coker), ("gr_g1", gas_reactor), ("hx", exchanger)):
+for name, make in (("g1", tower), ("p1", liquid), ("ref_g1", reformer), ("crk_g1", cracker), ("ck_g1", coker), ("gr_g1", gas_reactor), ("hx", exchanger)):
     if (D/f"{name}.png").exists(): make()

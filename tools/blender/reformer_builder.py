@@ -346,7 +346,7 @@ def loft(x0, x1, y0, y1, cut, levels, m, hue, v=1., skin=(2.4, 1.6, .55, 0), ski
             q = [lo[i], hi[i], hi[(i+1) % 8], lo[(i+1) % 8]]; flat = abs(levels[n][0]-levels[n+1][0]) < .02
             if far() or not skin or flat: put(q, 1. if not flat else .8); continue
             fab.plates(q, mid, put, skin, e); [fab.lid(q, mid, put, h[2:]) for h in lids if h[:2] == (n, i)] if near() else None
-    put(rows[-1], 1.02); put(rows[0], .5); return rows
+    'top' in skip or put(rows[-1], 1.02); 'foot' in skip or put(rows[0], .5); return rows
 def trim(rows, w=.13, hue='b9bebf', m=STAINLESS, ends=(True, True)):
     """Narrow steel strips over the edges of a loft."""
     tint(.95, hue); k = 4 if not far() else 0; pairs = list(zip(rows, rows[1:])); [bar(m, a[i], b[i], w) for a, b in pairs for i in range(8) if not far() or i % 2]

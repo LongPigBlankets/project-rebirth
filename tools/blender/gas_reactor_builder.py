@@ -52,11 +52,12 @@ def gleam(p, q, r, turn=.5, v=1.):
     p, q = V(p), V(q)
     if G > 1 and not far():
         with spot(p, q-p): bright([(0, r*1.012), ((q-p).length, r*1.012)], None, v, 32, turn)
-def gallery(at, r0, r1, z, n=48, gates=(), shell=None, first=0., h=1.1, slide=0.):
+def gallery(at, r0, r1, z, n=48, gates=(), shell=None, first=0., h=1.1, slide=0., deck=None):
     """A round or eight-sided walkway: deck, edge, railing with gaps of a metre at the `gates` (radians), brackets to a shell of radius `shell`."""
     with here(*at):
         n = n if n < 9 else n if near() else 24 if not far() else 14; A_ = [first+math.tau*i/n for i in range(n+1)]; tint(.62 if G == 1 else .52, '6a6662' if G == 1 else None)
-        for a, b in zip(A_, A_[1:]): g.hexa(PAINT if G == 1 else ZINC, [polar(r, t, q) for q in (z-.08, z) for r, t in ((r0, a), (r1, a), (r1, b), (r0, b))])
+        deck and tint(1., deck)
+        for a, b in zip(A_, A_[1:]): g.hexa(PAINT if G == 1 or deck else ZINC, [polar(r, t, q) for q in (z-.08, z) for r, t in ((r0, a), (r1, a), (r1, b), (r0, b))])
         w = .05 if not far() else .09; tint(.62, IRONP if G < 3 else STEELP); far() or [bar(PAINT if G < 3 else ZINC, polar(r1, a, z-.07), polar(r1, b, z-.07), .05, .20) for a, b in zip(A_, A_[1:])]
         for a in (first+math.tau*(i+.5)/16 for i in range(16)) if shell and near() else (): tint(.6, IRONP); bar(PAINT, polar(shell-.03, a, z-.17), polar(r1-.06, a, z-.17), .09, .14); bar(PAINT, polar(shell-.03, a, z-.17-(r1-shell)*.75), polar(r1-.25, a, z-.22), .08)
         tint(.95, RAIL); m = PAINT if G < 3 else ZINC; edge_ = (r1-.05)*(math.cos(math.pi/n) if n < 9 else 1.); open_ = [polar(edge_, a, z)+V((-math.sin(a), math.cos(a), 0))*slide for a in gates]
@@ -146,8 +147,8 @@ def leg(x, y, z, w=.30, hue=None):
 
 
 # ------------------------------------------------------------------ the vessel
-def ground_():
-    e = random.Random(3+G); spots = [((3.3, 2.6), 3., .45), ((10., 2.6), 3.5, .45), ((15.5, 8.4), 3.2, .4), ((7.4, 10), 6.6, .45), ((15, 14.4), 3.4, .3), ((15.6, 2.4), 2.6, .5), ((1, 11), 3, .3)]; tint(.62); block(.004, W-.004, .004, W-.004, 0, T, CON); step = .6 if near() else 1.2 if not far() else 3.; n = round(W/step); bay = [[e.uniform(.74, .90) for _ in range(7)] for _ in range(7)]; pts, cols = [], []
+def ground_(spots=None):
+    e = random.Random(3+G); spots = spots or [((3.3, 2.6), 3., .45), ((10., 2.6), 3.5, .45), ((15.5, 8.4), 3.2, .4), ((7.4, 10), 6.6, .45), ((15, 14.4), 3.4, .3), ((15.6, 2.4), 2.6, .5), ((1, 11), 3, .3)]; tint(.62); block(.004, W-.004, .004, W-.004, 0, T, CON); step = .6 if near() else 1.2 if not far() else 3.; n = round(W/step); bay = [[e.uniform(.74, .90) for _ in range(7)] for _ in range(7)]; pts, cols = [], []
     for j in range(n+1):
         for i in range(n+1):
             x, y = min(W-.01, max(.01, step*i)), min(W-.01, max(.01, step*j)); d = sum(k*near_to(p, r)(x, y) for p, r, k in spots)*{1: 1., 2: .6, 3: .4}[G]; blot = {1: .11, 2: .05, 3: .03}[G]*(1+math.sin(x*1.3+2*math.sin(y*.9))*math.sin(y*1.7+1.4*math.sin(x*.7)))

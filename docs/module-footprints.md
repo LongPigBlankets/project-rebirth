@@ -282,3 +282,26 @@ After two photos of real cokers from the owner: the derricks are straight square
 - Builders: `tools/blender/coker_builder.py`, `coker_g2_builder.py` and `coker_g3_builder.py`. Up to 164,000 triangles close up, 66,000 at middle distance, 24,000 far away.
 
 Mockups, three paid pictures ordered by the owner on 27 December: [G1](plans/coker-g1-mockup.jpg), [G2](plans/coker-g2-mockup.jpg), [G3](plans/coker-g3-mockup.jpg). Briefs in [`plans/briefs`](plans/briefs). They keep the draft's layout. Corrected in the build: people are drawn about half as tall again as they should be; G3 lacks the purple band on its oil column and most of the rings on its filters, and shows a stray orange bottle.
+
+## The Liquid Reactor
+
+![Free drafts of the Liquid Reactor in four grades](plans/liquid-reactor-grades-draft.jpg)
+
+The owner's decisions, 27 December: 18 x 18 m and four grades, at Tech Levels 1, 2, 4 and 5+. G1 is wood, brick and salvage, with recovered metal in many colours as on Assembly G1; G2 is cleaner, with proper machinery and piping; G3 matches the other plants of Tech Level 4; G4 is top of the line. The plot fills up more at every grade. The mockups were approved the same day.
+
+The models are built (`tools/blender/liquid_reactor_builder.py`, output in `assets/buildings/liquid_reactor_plant/`). **They are not in the game yet**: the catalogue still has the old single grade.
+
+![Each mockup beside its model](plans/liquid-reactor-models.jpg)
+
+The stirred kettle stands in the same place at every grade, and its stirrer is the part that moves.
+
+| Grade | What stands there | What it adds |
+|---|---|---|
+| G1 | An open iron kettle over a wood and coal fire in a brick ring, stirred by a lorry's engine through its own rear axle | Two feed tanks on a stand, a tank wagon's barrel for the product, a hand pump |
+| G2 | A closed kettle with a steam jacket | Pumps, a closed screw for solids, a condenser over its drum, two filters, two tanks, a slim column |
+| G3 | A larger kettle with two walkways | A second kettle, a high-pressure vessel with its own hydrogen compressor, two exchangers |
+| G4 | The kettle in an eight-sided casing with a window on the real blades | Twin high-pressure vessels, a sealed section for acids with two washing towers, pump houses with fans |
+
+Openings: liquid in at the west (y 1 m), hydrogen in at the west from G3 (y 3 m), steam in at the west from G2 (y 9 m), product out at the east (y 3 m). G1 burns its own fuel and has no steam opening. Heights are 9.6, 12.5, 18.3 and 21.9 m. These, the way each grade is driven and the openings are proposals, as is the split of the recipes over four grades, which is still to be settled.
+
+Checked: the turning parts touch only their bearings, and at G1 the mix; the versions for a distance were looked at; the Gas Reactors and Reformers, which share some of the code, come out identical. Not checked: anything in the running game.
