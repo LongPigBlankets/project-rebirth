@@ -195,7 +195,7 @@ The owner's rule: if 75% or more of the Reformer's recipes need a heat exchanger
 
 The owner's decisions, 27 December: no separate Cracker. One Gas Reactor of 18 x 18 m, at most 25 m tall, handles cracking and other gas reactions. Every grade keeps what the grade below can make, adds equipment that opens more recipes, and makes twice as much. Coke, hydrogen and olefins leave the Gas Reactor.
 
-Colours, the owner's rule of the same day: no terracotta red. Stainless steel, cream, off-white, white and dark metal. Purple, yellow and teal only by exception: here one purple band and the exhaust tip, yellow rails, and one teal drum.
+Colours, the owner's rule of the same day: no terracotta red. Stainless steel, cream, off-white, white and dark metal. Purple, yellow and teal only by exception: here one purple band and the exhaust tip, yellow rails, and one teal drum. The reactor has small round portholes with a dim amber glow, no large windows.
 
 The split below is a proposal. Nothing in it is in the game yet.
 
@@ -215,6 +215,8 @@ The split below is a proposal. Nothing in it is in the game yet.
 - **What gets later:** catalytic cracking moves from G1 to G2, one Tech Level. Olefins still come out of it as a by-product.
 
 ![The Gas Reactor with a Compressor and a Heat Exchanger beside it](plans/gas-reactor-attachments-draft.jpg)
+
+Mockups: [G1](plans/gas-reactor-g1-mockup.jpg), [G2](plans/gas-reactor-g2-mockup.jpg), [G3](plans/gas-reactor-g3-mockup.jpg), ordered 27 December and not yet approved. Their briefs are in [`plans/briefs`](plans/briefs).
 
 The Compressor only has to touch the reactor, so no invented good passes between them. Its G1 is 12 x 18 m and fits one side exactly. G2 to G4 are still the older 8 x 6 m models.
 

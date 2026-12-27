@@ -29,11 +29,11 @@ def reactor():
     if G == 2: [ring(C, R, R+.09, z, DARK, .1) for z in (7.8, 10.4, 13., 15.6)]
     if G == 3:                                     # an eight-sided stainless casing with cut shoulders; the round vessel shows only at its head
         octa(0, [(1.2, 5.2), (3.6, 5.2), (4.6, 4.75), (17.6, 4.75), (18.7, 4.5)], INOX); octa(0, [(5.2, 4.8), (15.4, 4.8)], SMOOTH); [tube([(C[0]+4.82*math.cos(k*math.tau/8), C[1]+4.82*math.sin(k*math.tau/8), z) for z in (4.6, 17.6)], .13, INOX) for k in range(8)]; octa(0, [(15.7, 4.85), (17., 4.85)], LILA)
-    # What tells it apart: a tall sight glass on the glowing bed, facing the front.
-    a = -1.178 if G == 3 else -1.05; r = (4.75*math.cos(math.pi/8) if G == 3 else R); u = V((math.cos(a), math.sin(a), 0)); s = V((-u.y, u.x, 0)); w = (.5, .6, .8)[G-1]
-    for z, h in (((6.9, 1.2), (11., 1.2)), ((6.2, 1.6), (9.9, 2.6), (14.6, 1.6)), ((5.8, 2.), (8.1, 1.7), (11.3, 1.9), (13.5, 1.8)))[G-1]:
-        for grow, out, m in ((.22, .14, FR), (0., .20, GLOW)):
-            q = [V((*C, 0))+u*(r+o_)+s*x for o_ in (-.35, out) for x in (-w-grow, w+grow)]; me = bpy.data.meshes.new("glass"); me.from_pydata([(p.x, p.y, zz) for zz in (z-grow, z+h+grow) for p in q], [], [(2, 3, 7, 6), (0, 2, 6, 4), (3, 1, 5, 7), (6, 7, 5, 4), (0, 1, 3, 2)]); o = bpy.data.objects.new("glass", me); bpy.context.collection.objects.link(o); add(o, m)
+    # Small round portholes, 0.5 m of glass in a heavy bolted rim: a dim amber light shows that it is running.
+    a = -1.178 if G == 3 else -1.05; r = (4.8*math.cos(math.pi/8) if G == 3 else R)
+    for z, q in (((7.4, 0), (11.6, 0)), ((6.6, 0), (10.9, 0), (15., 0)), ((7.4, 0), (12.4, 0), (14.2, 0)))[G-1]:
+        u = V((math.cos(a), math.sin(a), 0)); s = V((-u.y, u.x, 0)); c = V((*C, z))+u*r; tube([c-u*.3, c+u*.16], .46, (RUST, DARK, INOX)[G-1]); tube([c+u*.1, c+u*.2], .27, GLOW)
+        [tube([c+u*.1+(s*math.cos(k*math.tau/8)+V((0, 0, 1))*math.sin(k*math.tau/8))*.365, c+u*.2+(s*math.cos(k*math.tau/8)+V((0, 0, 1))*math.sin(k*math.tau/8))*.365], .045, STEEL) for k in range(8)]
     # Feed gas goes round the foot in a ring and in through many nozzles.
     RR = R+(1.15 if G < 3 else 1.55); zr = 3.; P = [(C[0]+RR*math.cos(t*math.tau/40), C[1]+RR*math.sin(t*math.tau/40), zr) for t in range(41)]; tube(P, .42, PIPE, .01); N = (6, 10, 8)[G-1]
     [tube([(C[0]+q*math.cos(t*math.tau/N+.3), C[1]+q*math.sin(t*math.tau/N+.3), z) for q, z in ((RR, zr), (RR, zr+1.5), (R-.2, zr+1.9))], .2, PIPE, .4) for t in range(N)]
@@ -71,9 +71,9 @@ def reactor():
         lx = C[0]+5.95; [tube([(lx, C[1]-.25+q, .25), (lx, C[1]-.25+q, 19.2)], .05, YEL) for q in (0, .5)]; [tube([(lx, C[1]-.25, z*.4), (lx, C[1]+.25, z*.4)], .03, YEL) for z in range(1, 48)]
     [body(3.+1.9*i, 4.7+1.9*i, 16.2, 17.4, .25, 2.5, (PATCH[3], PALE, INOX)[G-1], .08) for i in range(4)]
     if G < 3: shell((1.1, 14.9, 1.5), (1.1, 8., 1.5), .8, (PATCH[3], WHITE)[G-1])
-    return dict(vessel=(C[0]-R*.72, C[1]-R*.72, 14.), glass=tuple(V((*C, (7.4, 10.6, 9.4)[G-1]))+u*(r+.3)), regen=(F[0]+1.4, F[1]-1.4, 13.6), feeder=(16.6, .5, 5.), high=(1.3, 5.3, 7.6), ring=(C[0]+RR*.25, C[1]-RR, 3.), blower=(b[0], b[1]-.9, 2.6), cooler=(K[0]+1.2, K[1]-1.2, 10.), drum=(9.6, 1.25, 2.6), top=(11., 11.4, TOP-.3))
+    return dict(vessel=(C[0]-R*.72, C[1]-R*.72, 14.), glass=tuple(V((*C, (11.6, 10.9, 12.4)[G-1]))+u*(r+.2)), regen=(F[0]+1.4, F[1]-1.4, 13.6), feeder=(16.6, .5, 5.), high=(1.3, 5.3, 7.6), ring=(C[0]+RR*.25, C[1]-RR, 3.), blower=(b[0], b[1]-.9, 2.6), cooler=(K[0]+1.2, K[1]-1.2, 10.), drum=(9.6, 1.25, 2.6), top=(11., 11.4, TOP-.3))
 if not FIT:
-    box(-400, 500, -400, 500, -.3, -.02, GROUND); pad(0, 18, 0, 18); MARKS = reactor(); MARKS["over"] = MARKS.pop("top"); bay("E", 15.); people((12.4, .8), (17.4, 11.6)); pickup(4, -4.4)
+    box(-400, 500, -400, 500, -.3, -.02, GROUND); pad(0, 18, 0, 18); MARKS = reactor(); MARKS["over"] = MARKS.pop("top"); bay("E", 15.); people((12.4, .8), (17.4, 11.6)); "plain" in sys.argv or pickup(4, -4.4)
 else:
     AIM = (3.6, 9., 9.); SCALE = 48; box(-400, 500, -400, 500, -.3, -.02, GROUND); pad(0, 18, 0, 18); pad(-12, 0, 0, 18); pad(18, 20, 12, 18); [box(*q, .25, .27, YEL) for q in ((-.08, .08, 0, 18), (17.92, 18.08, 12, 18))]
     MARKS = reactor(); MARKS.pop("top"); old = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=str(HERE.parents[1]/"assets/buildings/steelworks/salvage/compressor_beam.glb")); new = [o for o in bpy.data.objects if o not in old]
@@ -86,4 +86,4 @@ else:
     for z, m in ((1.45, BLUE), (3.15, PALE)): shell((x, 12.45, z), (x, 17.55, z), .68, m, z-.9)
     MARKS = dict(reactor=MARKS["vessel"], compressor=(-6., 3., 6.), exchanger=(19.6, 13., 3.4)); people((-1.2, 1.2), (12.4, .8)); pickup(4, -4.4)
 bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); P = [o.matrix_world @ V(v) for o in bpy.data.objects if o.type in ("MESH", "CURVE") and not o.hide_render and max(o.dimensions) < 100 for v in [w.co for w in o.evaluated_get(dg).to_mesh().vertices]]
-print("ON THE PLOT", [round(f(p[i] for p in P), 2) for i in range(3) for f in (min, max)]); shoot(OUT, AIM, SCALE, 1300, 1300, MARKS, samples=28, **VIEW)
+print("ON THE PLOT", [round(f(p[i] for p in P), 2) for i in range(3) for f in (min, max)]); Q = 1600 if "plain" in sys.argv else 1300; shoot(OUT, AIM, SCALE*(.86 if Q == 1600 else 1), Q, Q, MARKS, samples=28, **VIEW)
