@@ -113,7 +113,7 @@ The owner's rule: if 75% or more of the Reformer's recipes need a heat exchanger
 ## What does not work yet
 
 - **Crude.** An oil well gives 1 an hour and the tower takes 10 a batch, so one batch an hour needs ten wells. The petrochemical plan already proposes 10 an hour a well.
-- **The big refinery.** The G1 tower is nearly as tall as Petroleum Refinery G1 (59 m, 40 x 120 m) and comes two Tech Levels earlier. From G2 it is taller.
+- **The big refinery.** The G1 tower is nearly as tall as Petroleum Refinery G1 (59 m, 40 x 120 m) and comes two Tech Levels earlier. The G3 tower, at 80 m, is taller than Refinery G2 (72 m).
 - **Heat Source 1 and the chimney** assume that fumes pass through the tower. Today they pass only through furnaces, Heat Sources, Ventilation and the Process Chamber.
 - **Turned stores.** Between modules that touch, their ports slide. A belt still docks only at a store's set place.
 
