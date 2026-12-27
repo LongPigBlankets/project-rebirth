@@ -1,4 +1,4 @@
-"""Joins and labels the free drafts: python3 docs/plans/process_tower_sheet.py FOLDER, which holds g1.png to g4.png (towers), ref_g1.png to ref_g3.png (Reformer) or hx.png."""
+"""Joins and labels the free drafts: python3 docs/plans/process_tower_sheet.py FOLDER, which holds g1.png to g4.png (towers), ref_g1.png to ref_g3.png (Reformer), crk_g1.png to crk_g3.png (Cracker) or hx.png."""
 import json, sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -32,6 +32,18 @@ def reformer():
         d.text((W*i+40, H+180), head, font=F(40, 1), fill=INK); [d.text((W*i+40, H+236+42*j), t, font=F(30), fill=GREY) for j, t in enumerate((one, two))]
         if i: d.line((W*i, 160, W*i, H+350), fill=PAPER, width=8)
     o.resize((W*3*4//5, (H+350)*4//5), Image.LANCZOS).save(OUT/"reformer-grades-draft.jpg", quality=88)
+def cracker():
+    W, H, cut, up = 1010, 1190, 150, 30; o = Image.new("RGB", (W*3, H+350), PAPER); d = ImageDraw.Draw(o)
+    d.text((40, 26), "Cracker, grades 1 to 3 on the same 20 x 26 m", font=F(58, 1), fill=INK); d.text((40, 100), "Free drafts at one scale. One drum fills with hot oil while the other is drilled empty and drops its coke. Each grade makes twice as much.", font=F(32), fill=GREY)
+    G = (("G1: two salvaged drums", "29 m tall, patched boiler shells, oil-field derricks", "A swinging grab empties an open coke pit", dict(derrick=("derrick with drill", 640, 330), drums=("coke drums", 40, 600), column=("gas column", 780, 590), pit=("coke pit", 60, 1030), heater=("oil heater", 800, 1110))),
+         ("G2: two new, taller drums", "38 m tall, welded steel, a lift to the top", "A powered crane works the coke pit", dict(derrick=("steel derrick", 700, 250), drums=("coke drums", 40, 600), column=("gas column", 790, 400), crane=("grab crane", 30, 800), heater=("oil heater", 800, 1110))),
+         ("G3: four drums, Tech Level 5", "42 m tall, stainless steel, drills run by themselves", "Coke falls straight into a closed hall with a window", dict(house=("drill house", 40, 300), drums=("four coke drums", 20, 600), column=("gas column", 790, 330), hall=("coke hall", 30, 860), belt=("covered coke belt", 740, 1210), heater=("oil heater", 800, 900))))
+    for i, (head, one, two, tags) in enumerate(G):
+        im, m, top = load(f"crk_g{i+1}"); o.paste(im.crop((cut, up, cut+W, up+H)), (W*i, 160))
+        for k, (t, x, y) in tags.items(): a = m[k]; tag(d, (a[0]-cut+W*i, a[1]-up+160), W*i+x, y, t)
+        d.text((W*i+40, H+180), head, font=F(40, 1), fill=INK); [d.text((W*i+40, H+236+42*j), t, font=F(30), fill=GREY) for j, t in enumerate((one, two))]
+        if i: d.line((W*i, 160, W*i, H+350), fill=PAPER, width=8)
+    o.resize((W*3*4//5, (H+350)*4//5), Image.LANCZOS).save(OUT/"cracker-grades-draft.jpg", quality=88)
 def exchanger():
     b, n, _ = load("hx"); o = Image.new("RGB", (1300, 1290), PAPER); d = ImageDraw.Draw(o); o.paste(b.resize((1300, 900)), (0, 190))
     d.text((40, 24), "Heat Exchanger, 2 x 6 m", font=F(50, 1), fill=INK); d.text((40, 88), "An attachment. It slots between the Gas Reactor and the Contactor,", font=F(29), fill=GREY); d.text((40, 126), "shown in grey as they stand in the game, 6 x 6 m each.", font=F(29), fill=GREY)
@@ -39,5 +51,5 @@ def exchanger():
     for t, x, y in (("Gas Reactor", 110, 1000), ("Contactor", 1020, 860)): d.text((x, y), t, font=F(28, 1), fill=INK)
     for i, t in enumerate(("It makes nothing by itself. Attached, it opens two recipes:", "Formaldehyde, and Acid G1 by the contact process.", "The recipes stay as they are.")): d.text((40, 1125+i*44), t, font=F(32), fill=INK)
     o.save(OUT/"exchanger-draft.jpg", quality=88)
-for name, make in (("g1", tower), ("ref_g1", reformer), ("hx", exchanger)):
+for name, make in (("g1", tower), ("ref_g1", reformer), ("crk_g1", cracker), ("hx", exchanger)):
     if (D/f"{name}.png").exists(): make()
