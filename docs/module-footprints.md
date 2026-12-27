@@ -94,7 +94,7 @@ The game's Process Column has three grades, one tower 8 m across and up to 24 m 
 
 ![Second mockup of the G1 Process Tower](plans/process-tower-g1-mockup-2.jpg)
 
-Second paid picture, 27 December, waiting for the owner ([brief](plans/briefs/process_tower_g1_v2.md)). The owner found the plot of the [first](plans/process-tower-g1-mockup.jpg) too empty ([brief](plans/briefs/process_tower_g1.md)). Added: crude strainer and charge pump, a bank of heat exchangers, an oil and water separator pit, two receivers on the rack, a reboiler, a water box with cooling pipes, a valve station, a transformer and switchgear.
+Second paid picture, 27 December, approved by the owner without its water box and brick hut ([brief](plans/briefs/process_tower_g1_v2.md)). The owner found the plot of the [first](plans/process-tower-g1-mockup.jpg) too empty ([brief](plans/briefs/process_tower_g1.md)). Added: crude strainer and charge pump, a bank of heat exchangers, an oil and water separator pit, two receivers on the rack, a reboiler, a water box with cooling pipes, a valve station, a transformer and switchgear.
 
 The build follows its shapes and finish, but takes places and sizes from the [draft at true scale](plans/process-tower-g1-filled-draft.jpg):
 
@@ -102,6 +102,21 @@ The build follows its shapes and finish, but takes places and sizes from the [dr
 - People are still too large.
 - The desalter, a drum between the towers that washes salt out of the crude, is missing from the picture.
 - The crude pipe and the six product pipes end at the slab edge, and the big tower's three draws leave at three heights.
+
+### The G1 model
+
+![The G1 Process Tower in Blender](plans/process-tower-g1-model.jpg)
+
+Built 27 December by `tools/blender/process_tower_builder.py`. It is a draft: the game still has the 12 x 12 m Process Column.
+
+- **Removed, as the owner asked:** the water box behind the small tower and the brick hut in front. The transformer and switchgear stand where the hut was.
+- **Coolers:** cooling water now enters and leaves at the east edge, because the box is gone. The high shells stand on steel frames.
+- **Ports:** crude in and six products out on the west edge, waste water out in front. Each pipe ends exactly on the edge.
+- **Height:** 49.98 m to the top of the high pipe.
+- **Checked part against part:** what touches is joined on purpose. No pipe or bracket blocks a stair.
+- **Triangles:** 184,224 near, 58,468 at medium distance, 17,008 far. The usual limits of 90,000, 36,000 and 12,000 were set for modules of 16 x 10 m; this plot is ten times that. The ruined refinery has 205,760, 72,225 and 26,973.
+
+Build it again with `python3 .claude/skills/project-rebirth-module-blender/scripts/module.py build process_tower --out assets/buildings/draft_process_tower`. The model file (17 MB) stays out of the repository until it is installed.
 
 ## Reformer and Heat Exchanger
 
