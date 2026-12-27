@@ -265,4 +265,13 @@ After two photos of real cokers from the owner: the derricks are straight square
 - **Open:** vacuum residue first comes from the Process Tower G2, at Tech Level 4. A Coker G1 at Tech Level 3 would have nothing to work on, unless it also takes heavy oil.
 - Drawn by [`coker_draft.py`](plans/coker_draft.py).
 
-Mockups, three paid pictures ordered by the owner on 27 December, waiting for a yes: [G1](plans/coker-g1-mockup.jpg), [G2](plans/coker-g2-mockup.jpg), [G3](plans/coker-g3-mockup.jpg). Briefs in [`plans/briefs`](plans/briefs). They keep the draft's layout. To correct when building: people are drawn about half as tall again as they should be; G3 lacks the purple band on its oil column and most of the rings on its filters, and shows a stray orange bottle.
+![The three Cokers built in Blender](plans/coker-built.jpg)
+
+**Built in Blender on 27 December, not in the game yet.** The owner approved the G1 and G2 mockups, then changed G1: a single drum and derrick, with the rest of the plot filled by recovered equipment and improvised petrochemical structures. G2 keeps two, so it is twice G1. This overrides the two drums of G1 in the draft, the table and the G1 mockup.
+
+- G1's [recovered equipment](plans/coker-g1-yard.jpg): a riveted boiler as the blowdown drum, a tank-wagon barrel for heavy oil, lorry radiators on scaffolding as the condenser, a lorry engine under a lean-to, three propane tanks and a water tank.
+- G3's drums have smooth steel sides. The many bars in its mockup were a fault of the picture.
+- In every grade the crane drops coke on a slide that leads to the hopper beside the pit.
+- Builders: `tools/blender/coker_builder.py`, `coker_g2_builder.py` and `coker_g3_builder.py`. Up to 164,000 triangles close up, 66,000 at middle distance, 24,000 far away.
+
+Mockups, three paid pictures ordered by the owner on 27 December: [G1](plans/coker-g1-mockup.jpg), [G2](plans/coker-g2-mockup.jpg), [G3](plans/coker-g3-mockup.jpg). Briefs in [`plans/briefs`](plans/briefs). They keep the draft's layout. To correct when building: people are drawn about half as tall again as they should be; G3 lacks the purple band on its oil column and most of the rings on its filters, and shows a stray orange bottle.
