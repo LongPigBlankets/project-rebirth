@@ -25,7 +25,7 @@ def reformer():
     d.text((40, 26), "Reformer, grades 1 to 3 on the same 20 x 26 m", font=F(58, 1), fill=INK); d.text((40, 100), "Free drafts at one scale. Each grade makes twice as much as the one before. The heat exchanger stands inside at every grade.", font=F(32), fill=GREY)
     G = (("G1: one improvised box", "Box 8 x 8 m of scrap plate, chimney 20 m", "A boiler and a tank wagon as cooler and steam drum", dict(furnace=("furnace", 60, 500), stack=("chimney", 700, 330), drum=("steam drum", 780, 640), cooler=("heat exchanger", 740, 1260))),
          ("G2: two boxes of the same size", "New welded plate, one shared chimney, 24 m", "Two heat exchangers, fans, pumps and switchgear", dict(furnace=("box 1", 60, 600), second=("box 2", 780, 480), drum=("steam drum", 780, 640), cooler=("two heat exchangers", 660, 1260))),
-         ("G3: one large box, Tech Level 5", "Box 10 x 18 m, chimney 30 m", "Its fumes are used again before they leave", dict(furnace=("furnace", 60, 420), fans=("air coolers", 780, 420), drum=("steam drum", 780, 540), cooler=("heat exchanger", 740, 1260))))
+         ("G3: one large box, Tech Level 5", "Box 10 x 18 m, chimney 30 m, stainless steel and enamel", "Cut corners, sloping shoulders, pipework closed in", dict(furnace=("furnace", 60, 420), hood=("tubes behind glass", 640, 400), housing=("steam and air coolers", 600, 520), cooler=("heat exchanger", 740, 1260))))
     for i, (head, one, two, tags) in enumerate(G):
         im, m, top = load(f"ref_g{i+1}"); assert abs(top-(20.5, 24, 30)[i]) < .2, top; o.paste(im.crop((cut, 60, cut+W, 60+H)), (W*i, 160))
         for k, (t, x, y) in tags.items(): a = m[k]; tag(d, (a[0]-cut+W*i, a[1]-60+160), W*i+x, y, t)
