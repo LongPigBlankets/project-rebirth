@@ -257,7 +257,10 @@
       "coker_g1",
       "coker_g2",
       "coker_g3",
-      "liquid_reactor_g1"
+      "liquid_reactor_g1",
+      "liquid_reactor_g2",
+      "liquid_reactor_g3",
+      "liquid_reactor_g4"
     ]
   },
   {

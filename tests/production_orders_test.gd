@@ -38,6 +38,9 @@ func _init() -> void:
 			b.tile=DataSchema.vector2i_value(field.center)-b.footprint()/2
 		w.buildings.resize(1)
 		Fixture.assemble(w,b,spec)
+		if b.kind in Definitions.METAL_ATTACHMENTS: # A bay works only inside its refinery.
+			var core:=BuildingData.new(); core.id=w.next_id; w.next_id+=1; core.kind="metal_refinery_g1"; core.tile=b.tile+Vector2i(60,0); w.buildings.append(core)
+			b.stats={"refinery_core":core.id,"bay":"north"}
 		w.water_tiles.clear()
 		if b.kind in Definitions.LIQUID_VALVES:
 			var size:Vector2i=Definitions.BUILDINGS[b.kind].size
@@ -46,7 +49,7 @@ func _init() -> void:
 		if b.kind in Orders.Coolant.STATIONS: # A Coolant Tank on its inlet, full.
 			Fixture.assemble(w,b,{"line":[{"source":0,"port":"coolant_in","peer":"coolant_out","kinds":["coolant_tank_g1"]}]})
 			w.buildings[-1].inventory_buffers.water=500.
-		b.stats={}
+		b.stats=b.stats.duplicate() if b.kind in Definitions.METAL_ATTACHMENTS else {}
 		b.inventory_buffers={}
 		w.production_state={}
 		w.stock={"water":0.0}

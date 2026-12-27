@@ -15,7 +15,7 @@ gathers in the drum below it; what boils off lightly goes up the slim column. Th
 G3 adds a second kettle and the high-pressure vessel, to which a compressor sends hydrogen along the rack and the back of the plot.
 G4 adds the sealed section along the front, whose fumes are washed in two lined towers. A window in the kettle's casing shows the real blades.
 Colours are the owner's: stainless steel, cream, off-white, white and dark metal; purple, yellow and teal only by exception; no terracotta.
-Moving parts: LiquidStirrer0, from G3 LiquidStirrer1 as well, and at G1 LiquidShaft. scripts/liquid_reactor_model.gd is to turn them.
+Moving parts: LiquidStirrer0, from G3 LiquidStirrer1 as well, and at G1 LiquidShaft. scripts/liquid_reactor_model.gd turns them.
 In this file: x east, y north, z up, metres from the plot's south-west corner.
 """
 import argparse, math, random, sys
@@ -25,7 +25,7 @@ import gas_reactor_builder as gas, mixer_builder as mixer, heat_source_tunnel_bu
 from gas_reactor_builder import *
 ref, towers = gas.ref, gas.towers
 g.DETAIL = {'near': (0., 1.), 'medium': (.05, .55), 'far': (.11, .38)}
-G, W = 1, 18.
+G, W, DEPTH = 1, 18., 18.                             # plant_kit.py gives other plots their own size
 C = (7.2, 10.2)                                       # the kettle's middle
 S = {3: (15.0, 8.2), 4: (14.8, 9.3)}                  # the second kettle's
 H = (14.9, 14.7); T2 = ((13.9, 15.1), (16.4, 15.1))   # the high-pressure vessels of G3 and G4
@@ -139,6 +139,12 @@ def into_ground(x, y, r, hue, z=None):
 def port(y, r, hue, side=-1, z=LOW, inner=.7):
     """The last piece of a pipe at the west (-1) or east (1) edge."""
     e = 0. if side < 0 else W; pipe([(e-side*inner, y, z), (e-side*.06, y, z)], r, hue, ends=False); mouth((e, y, z), (side, 0, 0), r, hue)
+def vapour_out(c, r, z, y):
+    """What the small cooler at the column's head cannot turn liquid goes down behind it, along the ground, and leaves at the north edge, three metres from the
+    corner: there a Condenser fits against the edge without standing in front of a Mixer on the west side."""
+    x, o = 1., 3.; run([(x, c[1]+.36, z), (x, y, z), (x, y, PORT), (o, y, PORT), (o, W-.06, PORT)], .13, bend=.2, ends=(True, False)); joints([((x, y, q), UP) for q in (3.2, 7.4, z-1.4)]+[((1.9, y, PORT), (1, 0, 0))], .13)
+    mouth((o, W, PORT), (0, 1, 0), .13, STEELP)
+    if not far(): a = math.atan2(y-c[1], x-c[0]); m = frame(.75); [bar(m, at_c(c, r-.04, a, q), (x, y, q), .08) for q in (3.6, 9.2)]
 def pillars(c, r, tops, angles, w=.105):
     """Slim round pillars against the edge of a walkway, on small feet."""
     for a in angles:
@@ -202,9 +208,9 @@ def relief(p, turn=0.):
     nozzle(p, .11, None, .16)
     with here(*p, turn):
         tint(.75, IRONP); rev(PAINT, [(.22, .10), (.26, .15), (.48, .15), (.52, .10), (.80, .085), (.84, .05), (.92, .05), (.92, 0)], 16); far() or steel_tube([V((.10, 0, .38)), V((.42, 0, .38)), V((.42, 0, 1.45))], .075, .16); far() or [box(PAINT, (.20, 0, .38), (.04, .24, .24))]
-def top_condenser(c, r, a, top, z0, z1, z_back, R=.42, z_arch=None, r_=.21):
+def top_condenser(c, r, a, top, z0, z1, z_back, R=.42, z_arch=None, r_=.21, gap=.24):
     """What leaves the column at its head turns liquid in this small cooler, which hangs on the column, and runs back into it."""
-    q = at_c(c, r+.24+R, a, 0); d = polar(1, a); z_arch = z_arch or top+1.1; run([(*c, top), (*c, z_arch), (q.x, q.y, z_arch), (q.x, q.y, z1+.1)], r_, bend=min(.5, (r+.2+R)*.42))
+    q = at_c(c, r+gap+R, a, 0); d = polar(1, a); z_arch = z_arch or top+1.1; run([(*c, top), (*c, z_arch), (q.x, q.y, z_arch), (q.x, q.y, z1+.1)], r_, bend=min(.5, (r+.2+R)*.42))
     with here(q.x, q.y):
         bright([(z0+.26, R), (z1-.26, R)], None, 1., 32, 2.05); tint(.8, STEELP); rev(ZINC, [(z1-.26, R), (z1-.10, R*.86), (z1, .22), (z1, 0)], 28); rev(ZINC, [(z0, 0), (z0, .14), (z0+.10, R*.86), (z0+.26, R)], 28)
         if not far(): tint(.7, FRAME); [rev(METAL, [(z+o-.04, R-.01), (z+o-.04, R*1.2), (z+o+.04, R*1.2), (z+o+.04, R-.01)], 28) for z in (z0+.36, z1-.36) for o in (-.045, .045)]
@@ -639,8 +645,8 @@ def g3():
     yield lambda: feed_in(5.4, 3.2)
     yield lambda: steam_in(5.72, 3.6)
     def back():
-        c = (3.0, 15.7); column(c, 1.05, 15.4, STEELP, (6.6, 12.35), math.radians(-60), (13.62, 14.7)); x, y = 5.4, 11.9; z = lid_z(3.45, 9.6, 1.55, math.hypot(x-C[0], y-C[1])); nozzle((x, y, z), .22, None, .12)
-        run([(x, y, z), (x, y, 11.3), (x, c[1], 11.3), (c[0]+.97, c[1], 11.3)], .22, bend=.32); top_condenser(c, 1.05, math.pi, 15.2, 13.75, 15.75, 13.4)
+        c = (3.0, 15.7); vapour_out(c, 1.05, 14.6, 17.42); column(c, 1.05, 15.4, STEELP, (6.6, 12.35), math.radians(-60), (13.62, 14.7)); x, y = 5.4, 11.9; z = lid_z(3.45, 9.6, 1.55, math.hypot(x-C[0], y-C[1])); nozzle((x, y, z), .22, None, .12)
+        run([(x, y, z), (x, y, 11.3), (x, c[1], 11.3), (c[0]+.97, c[1], 11.3)], .22, bend=.32); top_condenser(c, 1.05, math.pi, 15.2, 13.75, 15.75, 13.4, gap=.53)
         run([(c[0], c[1]-.97, 1.95), (c[0], 7.95, 1.95), (5.27, 7.95, 1.95)], .14, bend=.3); inline_pump((c[0], 12.7, 1.95), (0, 1, 0), .72, TEALP); far() or prop(4.4, 7.95, T, 1.81, .10)
         rack_(.5, 1.68, (5.9, 7.9, 11.4, 14.4), 3.9, ((.62, .15, 'b1b2ad', 5.55, 14.9), (1.08, .14, TEALP, 5.55, 14.9)))
         for x, r_, hue in ((.62, .15, 'b1b2ad'), (1.08, .14, TEALP)): z = 3.99+r_; [pipe([(x, a, z), (x, b, z), (x, b, .3)], r_, hue, bend=.26, ends=False) or into_ground(x, b, r_, hue) for a, b in ((14.85, 15.15), (5.6, 5.38))]
@@ -800,8 +806,8 @@ def g4_yard():
     cased(.25, 2.32, 5.3, 14.3, .36, 3.55, 3.95, .20, INOX, (2.25, 2.95), STAINLESS, 5, v=1.1); [fan_(1.285, y, 3.93, .56) for y in (6.6, 8.2, 9.8, 11.4, 13.0)]; cased(.5, 4.6, 1.85, 4.55, .5, 2.75, 3.45, .5, WHITE, (1.5, 2.2), COAT, 6)
     port(IN_Y, .20, PIPEH, inner=.6); run([(.6, IN_Y, LOW), (3.0, IN_Y, LOW), (3.0, 1.95, LOW)], .20, bend=.35, ends=(False, True)); joints([((1.5, IN_Y, LOW), (1, 0, 0))], .20); foot(1.9, IN_Y, LOW-.2, .3); port(GAS_Y, .16, PIPEH, z=PORT, inner=.5); port(HOT_Y, .22, PIPEH, z=1.05, inner=.4)
     run([(3.6, 4.45, .62), (3.6, 5.12, .62), (6.25, 5.12, .62), (6.25, 5.88, .62)], .20, bend=.3); [run([(2.22, y, .64), (2.88, y, .64)], .22, ends=(False, False)) or joints([((2.55, y, .64), (1, 0, 0))], .22) for y in (9.1, 11.3)]
-    x, y = .96, 17.74; pipe([(x, 14.2, 1.9), (x, 14.75, 1.9), (x, 14.75, 4.1), (x, y, 4.1), (T2[0][0], y, 4.1), (T2[0][0], y, 3.2), (T2[0][0], 16.06, 3.2)], .14, PIPEH, bend=.32, ends=False); joints([((T2[0][0], 16.30, 3.2), (0, 1, 0)), ((x, 14.45, 1.9), (0, 1, 0)), ((5.0, y, 4.1), (1, 0, 0)), ((9.0, y, 4.1), (1, 0, 0)), ((12.2, y, 4.1), (1, 0, 0))], .14); far() or [prop(q, y, T, 3.96, .10, STEELP) for q in (4.6, 12.1)]
-    c = (2.65, 16.1); r = 1.1
+    x, y = 1.40, 17.74; pipe([(x, 14.2, 1.9), (x, 14.75, 1.9), (x, 14.75, 4.1), (x, y, 4.1), (T2[0][0], y, 4.1), (T2[0][0], y, 3.2), (T2[0][0], 16.06, 3.2)], .14, PIPEH, bend=.32, ends=False); joints([((T2[0][0], 16.30, 3.2), (0, 1, 0)), ((x, 14.45, 1.9), (0, 1, 0)), ((5.0, y, 4.1), (1, 0, 0)), ((9.0, y, 4.1), (1, 0, 0)), ((12.2, y, 4.1), (1, 0, 0))], .14); far() or [prop(q, y, T, 3.96, .10, STEELP) for q in (4.6, 12.1)]
+    c = (2.76, 16.1); r = 1.1; vapour_out(c, r, 17.4, 17.66)
     with here(*c):
         tint(.84); rev(CON, [(T, 1.5), (.36, 1.5), (.36, 0)], 36); tint(.8, STEELP); rev(ZINC, [(.36, 1.36), (.48, 1.36), (.48, 1.2), (1.2, r)], 36); near() and bolts(.5, 1.28, 18, .07); bright([(1.1, r), (15.6, r)], None, 1.1, 48, 2.05); gas.wrap(r, 15.55, 16.8, BAND, 4); bright([(16.8, r), (17.5, r), (18.3, .40), (18.6, .34)], None, 1.1, 48, 2.05); far() or [(tint(.75, STEELP), rev(ZINC, [(z-.05, r-.01), (z-.05, r+.06), (z+.05, r+.06), (z+.05, r-.01)], 40)) for z in (4.5, 10.4, 17.45)]
     a = math.radians(-42); [gallery(c, r+.07, 1.78, z, 24, (a,), r) for z in (7.4, 14.4)]; gas.way_up(c, 1.78, a, (7.4, 14.4), True, r); e = V((5.4, 11.9, 0)); z = 11.3+1.35*math.sqrt(1-((e.x-C[0])**2+(e.y-C[1])**2)/3.1**2); nozzle((e.x, e.y, z), .26, None, .12)
@@ -823,7 +829,7 @@ PIECES = []
 def follow():
     """Follows every pipe from end to end: what crosses its middle or cuts into its side, and which ends touch nothing."""
     from mathutils.bvhtree import BVHTree
-    P, F, own, at = [], [], [], {}; shift = V((W/2, W/2, 0))
+    P, F, own, at = [], [], [], {}; shift = V((W/2, DEPTH/2, 0))
     for m, b in g.B.items():
         b.faces.ensure_lookup_table(); b.verts.index_update(); k = len(P); P += [v.co+shift for v in b.verts]; at[m] = len(F)
         for f in b.faces: F.append([k+v.index for v in f.verts]); own.append(['?', None])
@@ -868,9 +874,9 @@ def parts_():
     if G > 2: foot, h, r = LANTERN1[G]; out.append(('LiquidStirrer1', None, put(S[G], foot) @ Matrix.Rotation(.8, 4, 'Z'), coupling(h, r)))
     return out
 def main(grade):
-    setup(grade); marks = {'Port_liquid_in': (-W/2, IN_Y-W/2, LOW), 'Port_product_out': (W/2, OUT_Y-W/2, LOW)}
+    setup(grade); marks = {'Port_process_in': (-W/2, IN_Y-W/2, LOW), 'Port_liquor_out': (W/2, OUT_Y-W/2, LOW)}      # as in data/catalog/process_ports.json
     if grade > 1: marks['Port_heat_in'] = (-W/2, HOT_Y-W/2, 1.05)
-    if grade > 2: marks['Port_gas_in'] = (-W/2, GAS_Y-W/2, PORT)
+    if grade > 2: marks.update(Port_gas_in=(-W/2, GAS_Y-W/2, PORT), Port_vapour_out=(3.-W/2, W/2, PORT))
     p = argparse.ArgumentParser(); p.add_argument('--output', required=True); p.add_argument('--count', action='store_true'); p.add_argument('--audit', action='store_true'); q = p.parse_args(sys.argv[sys.argv.index('--')+1:])
     if q.audit:
         global AUDIT; AUDIT = True; g.LOD = 'near'; g.B.clear(); fixed(); follow(); return

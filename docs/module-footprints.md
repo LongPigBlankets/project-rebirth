@@ -289,7 +289,10 @@ Mockups, three paid pictures ordered by the owner on 27 December: [G1](plans/cok
 
 The owner's decisions, 27 December: 18 x 18 m and four grades, at Tech Levels 1, 2, 4 and 5+. G1 is wood, brick and salvage, with recovered metal in many colours as on Assembly G1; G2 is cleaner, with proper machinery and piping; G3 matches the other plants of Tech Level 4; G4 is top of the line. The plot fills up more at every grade. The mockups were approved the same day.
 
-The models are built (`tools/blender/liquid_reactor_builder.py`, output in `assets/buildings/liquid_reactor_plant/`). **They are not in the game yet**: the catalogue still has the old single grade.
+**In the game since 27 December** (owner: "Put them in"), in place of the old single grade of 14 x 20 m at Tech Level 5. Builder: `tools/blender/liquid_reactor_builder.py`, models in `assets/buildings/liquid_reactor_plant/`.
+
+![The four Liquid Reactors at work in the running game](plans/liquid-reactors-in-game.jpg)
+
 
 ![Each mockup beside its model](plans/liquid-reactor-models.jpg)
 
@@ -302,7 +305,20 @@ The stirred kettle stands in the same place at every grade, and its stirrer is t
 | G3 | A larger kettle with two walkways | A second kettle, a high-pressure vessel with its own hydrogen compressor, two exchangers |
 | G4 | The kettle in an eight-sided casing with a window on the real blades | Twin high-pressure vessels, a sealed section for acids with two washing towers, pump houses with fans |
 
-Openings: liquid in at the west (y 1 m), hydrogen in at the west from G3 (y 3 m), steam in at the west from G2 (y 9 m), product out at the east (y 3 m). G1 burns its own fuel and has no steam opening. Heights are 9.6, 12.2, 18.2 and 21.8 m. These, the way each grade is driven and the openings are proposals, as is the split of the recipes over four grades, which is still to be settled.
+What each grade can make. Every grade also makes all that the one below makes, twice as fast. The split is *mine* and follows the equipment.
+
+| Grade | Tech Level | Opens | Recipes in all |
+|---|---|---|---|
+| G1 | 1 | soap (Toiletries G2), Lithium Salt G1, Iron Catalyst G1 | 3 |
+| G2 | 2 | cleaned Diesel G2, Lubricant G1, Lithium Salts G2 and G3, Toiletries G3, one solvent, iodine, nine catalysts | 20 |
+| G3 | 4 | Diesel G2 treated with hydrogen (two ways), Lubricant G2, amine, two plastics, one solvent, Toiletries G4, plastics catalyst | 29 |
+| G4 | 5 | Acid G3, fluorine, two plastics made with phosgene or fluorine, aramid, Cleaning Products G4 | 35 |
+
+- **Metals leave the Liquid Reactor.** Its old grade also had thirteen recipes for metals and alumina. The wet bay of the Metal Refinery makes all of them, and furnaces or electrolysers eight, so nothing is lost.
+- **Equipment.** Orders that need the steam jacket, the filters, the high-pressure vessel, the second kettle or the sealed section do not run one grade lower at half speed. Other buildings that make the same goods keep their old rules (`equipment_of` in the recipe).
+- **Two workers** at every grade. Building times 48, 72, 96 and 120 hours; those, costs, unlocks and Tech Levels are provisional.
+- **Openings:** liquid in at the west (y 1 m), hydrogen in at the west from G3 (y 3 m), steam in at the west from G2 (y 9 m), product out at the east (y 3 m), vapour out at the north from G3 (x 3 m) for the Condenser. G1 burns its own fuel and has no steam opening. Heights are 9.6, 12.2, 18.2 and 21.8 m.
+- **Moves:** the stirrers, and at G1 the lorry's shaft (`scripts/liquid_reactor_model.gd`). [`liquid_reactor_test`](../tests/liquid_reactor_test.gd) checks all of this.
 
 How the liquid flows, after the owner's pass for engineering realism (27 December):
 
@@ -313,4 +329,4 @@ How the liquid flows, after the owner's pass for engineering realism (27 Decembe
 
 Two rules from the owner's next review, the same day. **Pipes run straight along the plot and meet a vessel square on**: through its middle line, into the middle of a flat face, or upright into a lid. For this G4's eight-sided casings were turned so that their faces look along the pipes. **What stands on a roof fits on its flat part**, flange included: the fan house is wider now, and the washing towers are slimmer on a broader roof.
 
-Checked: `--audit` on the builder follows every pipe from end to end. `AUDIT LEAN` names the ends that meet a wall at a slant and `AUDIT SLANT` the runs that leave the grid; the powder chutes and some of G1's hand-bent pipes remain. What it still lists is there on purpose: branches, brackets, spouts, the vent and the exhaust. The turning parts touch only their bearings, and at G1 the mix; the versions for a distance were looked at. Not checked: anything in the running game.
+Checked: `--audit` on the builder follows every pipe from end to end. `AUDIT LEAN` names the ends that meet a wall at a slant and `AUDIT SLANT` the runs that leave the grid; the powder chutes and some of G1's hand-bent pipes remain. What it still lists is there on purpose: branches, brackets, spouts, the vent and the exhaust. The turning parts touch only their bearings, and at G1 the mix; the versions for a distance were looked at, and all four were seen at work in the running game.

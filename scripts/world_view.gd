@@ -593,6 +593,16 @@ func refresh_buildings() -> void:
 			else: bodies.append_array([[Vector3(12.8,[0.,23.6,25.2][g],6.6),Vector2(-3.2,-3.7)],[Vector3(12.8,[0.,23.6,25.2][g],5.),Vector2(-3.2,-9.2)],[Vector3(9.4,[0.,36.3,39.8][g],4.4),Vector2(-3.2,-3.7)],[Vector3(4.4,8.6,16.),Vector2(7.45,1.7)],[Vector3(2.,14.4,2.),Vector2(7.75,-5.5)]])
 			if g>1: bodies.append_array([[Vector3(1.8,34.2,1.8),Vector2(4.1,-9.6)],[Vector3(6.4,5.6,2.2),Vector2(-1.2,10.4)]])
 			for part in bodies: _collider(visual,part[0],Vector3(part[1].x,part[0].y*.5,part[1].y),"building",b.id)
+		elif not b.under_construction and b.kind in Definitions.LIQUID_REACTORS:
+			# The yard, then the kettle, and what stands high round it at each grade: tanks, the chimney, columns, the second kettle, the pressure vessels.
+			var g:=Definitions.LIQUID_REACTORS.find(b.kind)
+			_collider(node,Vector3(footprint.x*2,2.6,footprint.y*2),Vector3.UP*1.3,"building",b.id)
+			var bodies:=[[Vector3([9.2,8.8,9.8,10.8][g],[6.2,8.4,11.2,11.6][g],[9.2,8.8,9.8,10.8][g]),Vector2(-1.8,-1.2)]]
+			bodies.append_array([[[Vector3(2.2,9.6,2.2),Vector2(-5.6,-7.4)],[Vector3(5.6,6.8,7.2),Vector2(6.,-3.)]],
+				[[Vector3(3.6,12.2,3.6),Vector2(-6.,-6.9)],[Vector3(4.2,9.,8.8),Vector2(6.3,-3.4)],[Vector3(7.4,5.4,2.6),Vector2(1.4,6.)]],
+				[[Vector3(4.,17.2,4.),Vector2(-6.3,-6.7)],[Vector3(5.6,18.,5.6),Vector2(5.9,-5.7)],[Vector3(5.8,9.,5.8),Vector2(6.,.8)],[Vector3(7.4,7.,3.2),Vector2(.6,6.6)],[Vector3(3.,6.,3.),Vector2(6.,7.)]],
+				[[Vector3(3.6,20.4,3.6),Vector2(-6.2,-7.1)],[Vector3(5.4,21.6,3.2),Vector2(6.2,-6.1)],[Vector3(5.8,9.2,5.8),Vector2(5.8,-.3)],[Vector3(10.,5.9,4.),Vector2(.7,6.5)],[Vector3(4.2,13.,1.9),Vector2(-1.6,6.5)],[Vector3(2.4,8.,5.2),Vector2(7.4,5.9)]]][g])
+			for part in bodies: _collider(visual,part[0],Vector3(part[1].x,part[0].y*.5,part[1].y),"building",b.id)
 		elif not b.under_construction and b.kind=="mixer_g1":
 			# The yard with the pan, and the shed and water tank behind it.
 			_collider(node,Vector3(footprint.x*2,2.4,footprint.y*2),Vector3.UP*1.2,"building",b.id)
@@ -942,7 +952,7 @@ func update_people(playback_delta:float=0.0,speed:float=1.0) -> void:
 				var owner=state.get_building(int(b.stats.process_owner)) if b.stats.has("process_owner") else b
 				var order:Dictionary=Definitions.RECIPES.get(owner.current_recipe,{}) if owner!=null else {}
 				mixer.run(playback_delta,state.usable_building(b) and b.mode=="production" and (b.status.begins_with("Producing") or b.stats.has("process_owner") and b.operation_working),owner==b and not order.is_empty() and Definitions.GOODS[order.produces[0].good].transport_class=="bulk")
-		if (b.kind in ["compressor_g1","furnace_g3","furnace_g4"] or b.kind in Definitions.MACHINE_TOOLS or b.kind in Definitions.ASSEMBLIES or b.kind in Definitions.PROCESS_TOWERS or b.kind in Definitions.REFORMERS or b.kind in Definitions.COKERS) and building_nodes.has(b.id):
+		if (b.kind in ["compressor_g1","furnace_g3","furnace_g4"] or b.kind in Definitions.MACHINE_TOOLS or b.kind in Definitions.ASSEMBLIES or b.kind in Definitions.PROCESS_TOWERS or b.kind in Definitions.REFORMERS or b.kind in Definitions.COKERS or b.kind in Definitions.LIQUID_REACTORS) and building_nodes.has(b.id):
 			var machine=building_nodes[b.id].find_child("DetailedPower_"+b.kind,true,false)
 			if machine!=null and machine.has_method("run"): machine.run(playback_delta,state.usable_building(b) and b.mode=="production" and (b.status.begins_with("Producing") or b.stats.has("process_owner") and b.operation_working))
 		if b.kind=="heat_source" and building_nodes.has(b.id):

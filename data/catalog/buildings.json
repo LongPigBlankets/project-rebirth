@@ -22799,39 +22799,84 @@
     "id": "liquid_reactor_g1",
     "ladder": "liquid_reactor",
     "grade": 1,
-    "tech_level": 5,
+    "tech_level": 1,
     "industry": "chemistry",
-    "name": "Liquid Reactor G1 · Four-stage hydroprocessing with recycle",
+    "name": "Liquid Reactor G1",
     "footprint": [
-      7,
-      10
+      9,
+      9
     ],
-    "asset": "res://assets/buildings/liquid_reactor/liquid_reactor_g1.glb",
+    "asset": "res://assets/buildings/liquid_reactor_plant/liquid_reactor_g1.glb",
     "factory": "power",
-    "prototype": true,
-    "hit_height": 13.2,
-    "color": "7f8b8d",
+    "hit_height": 9.8,
+    "color": "5b4470",
     "module": true,
-    "worker_slots": 0,
+    "kind": "module",
+    "placeable": true,
+    "worker_slots": 2,
     "allowed_recipes": [],
+    "capabilities": {},
     "construction_cost": {
-      "electrical_components": 5,
-      "steel": 15,
-      "brick": 5,
-      "piping": 5,
-      "motor": 1,
-      "compressor": 1,
+      "wood": 50,
+      "brick": 30,
+      "iron": 15,
       "vessel": 1,
-      "frame": 5,
-      "durable_alloy": 5
+      "piping": 4
     },
     "construction_hours": 48,
-    "research": "weapons_repair",
     "unlock": {
       "room": "chemistry_room",
-      "room_grade": 4,
+      "room_grade": 1,
       "knowledge": {
-        "chemistry": 50
+        "chemistry": 10
+      },
+      "practice": {
+        "industry": "chemistry"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "construction_hours",
+      "unlock"
+    ],
+    "description": "An open iron kettle over a wood and coal fire, stirred by a lorry's engine. Boils soap, thickens brine and stirs salts together. Everything else about it was recovered.",
+    "ports": []
+  },
+  {
+    "id": "liquid_reactor_g2",
+    "ladder": "liquid_reactor",
+    "grade": 2,
+    "tech_level": 2,
+    "industry": "chemistry",
+    "name": "Liquid Reactor G2",
+    "footprint": [
+      9,
+      9
+    ],
+    "asset": "res://assets/buildings/liquid_reactor_plant/liquid_reactor_g2.glb",
+    "factory": "power",
+    "hit_height": 12.4,
+    "color": "5b4470",
+    "module": true,
+    "kind": "module",
+    "placeable": true,
+    "worker_slots": 2,
+    "allowed_recipes": [],
+    "capabilities": {},
+    "construction_cost": {
+      "steel": 30,
+      "concrete_block": 12,
+      "frame": 4,
+      "vessel": 4,
+      "piping": 16,
+      "motor": 2
+    },
+    "construction_hours": 72,
+    "unlock": {
+      "room": "chemistry_room",
+      "room_grade": 1,
+      "knowledge": {
+        "chemistry": 30
       },
       "practice": {
         "industry": "chemistry",
@@ -22840,105 +22885,172 @@
     },
     "provisional": [
       "construction_cost",
-      "research",
+      "construction_hours",
       "unlock"
     ],
-    "description": "Liquid Reactor G1 · Four-stage hydroprocessing with recycle.",
-    "port_areas": [
-      {
-        "id": "feed_area",
-        "kind": "in",
-        "area": "pipe",
-        "offset": [
-          3,
-          0
-        ],
-        "direction": "north",
-        "connections": [
-          {
-            "id": "oil_feed",
-            "transport_class": "liquid",
-            "carries": [
-              "heavy_oil_fraction",
-              "vacuum_residue",
-              "diesel",
-              "kerosene"
-            ]
-          },
-          {
-            "id": "process_gas",
-            "transport_class": "gas",
-            "carries": [
-              "fuel_gas",
-              "coal_gas",
-              "olefins"
-            ]
-          },
-          {
-            "id": "hydrogen_makeup",
-            "transport_class": "gas",
-            "carries": [
-              "hydrogen"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "product_area",
-        "kind": "out",
-        "area": "pipe",
-        "offset": [
-          3,
-          9
-        ],
-        "direction": "south",
-        "connections": [
-          {
-            "id": "distillate",
-            "transport_class": "liquid",
-            "carries": [
-              "diesel",
-              "kerosene",
-              "naphtha"
-            ]
-          },
-          {
-            "id": "sour_water",
-            "transport_class": "liquid",
-            "carries": [
-              "sour_water"
-            ]
-          },
-          {
-            "id": "purge_gas",
-            "transport_class": "gas",
-            "carries": [
-              "fuel_gas",
-              "hydrogen",
-              "carbon_dioxide"
-            ]
-          }
-        ]
-      }
-    ],
-    "kind": "module",
-    "slot_form": "Standalone four-stage package; column slot variant not included.",
-    "motion": "static",
-    "moving_groups": [],
-    "metrics": "res://art_source/liquid_reactor/liquid_reactor_g1_metrics.json",
-    "placeable": true,
+    "description": "A closed kettle in a steam jacket, with two filters and a cooler for what boils off. Makes catalysts, lithium salts and lubricant, and cleans stale diesel. Makes all that grade 1 makes, twice as fast.",
     "ports": [
       {
         "id": "heat_in",
         "offset": [
           0,
-          6
+          4
         ],
         "direction": "west",
         "kind": "in",
         "transport_class": "heat",
         "height": 1.05,
         "carries": []
+      }
+    ]
+  },
+  {
+    "id": "liquid_reactor_g3",
+    "ladder": "liquid_reactor",
+    "grade": 3,
+    "tech_level": 4,
+    "industry": "chemistry",
+    "name": "Liquid Reactor G3",
+    "footprint": [
+      9,
+      9
+    ],
+    "asset": "res://assets/buildings/liquid_reactor_plant/liquid_reactor_g3.glb",
+    "factory": "power",
+    "hit_height": 18.4,
+    "color": "5b4470",
+    "module": true,
+    "kind": "module",
+    "placeable": true,
+    "worker_slots": 2,
+    "allowed_recipes": [],
+    "capabilities": {},
+    "construction_cost": {
+      "steel": 60,
+      "concrete_block": 20,
+      "frame": 8,
+      "vessel": 7,
+      "piping": 28,
+      "motor": 4,
+      "compressor": 1,
+      "electrical_components": 5
+    },
+    "construction_hours": 96,
+    "unlock": {
+      "room": "chemistry_room",
+      "room_grade": 3,
+      "knowledge": {
+        "chemistry": 80
+      },
+      "practice": {
+        "industry": "chemistry",
+        "prefer_ladder": "liquid_reactor"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "construction_hours",
+      "unlock"
+    ],
+    "description": "Adds a high-pressure vessel with its own hydrogen compressor, and a second kettle. Treats oils with hydrogen and starts plastics. Makes all that grade 2 makes, twice as fast.",
+    "ports": [
+      {
+        "id": "heat_in",
+        "offset": [
+          0,
+          4
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "heat",
+        "height": 1.05,
+        "carries": []
+      },
+      {
+        "id": "gas_in",
+        "offset": [
+          0,
+          7
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "gas",
+        "height": 0.45
+      }
+    ]
+  },
+  {
+    "id": "liquid_reactor_g4",
+    "ladder": "liquid_reactor",
+    "grade": 4,
+    "tech_level": 5,
+    "industry": "chemistry",
+    "name": "Liquid Reactor G4",
+    "footprint": [
+      9,
+      9
+    ],
+    "asset": "res://assets/buildings/liquid_reactor_plant/liquid_reactor_g4.glb",
+    "factory": "power",
+    "hit_height": 22.0,
+    "color": "5b4470",
+    "module": true,
+    "kind": "module",
+    "placeable": true,
+    "worker_slots": 2,
+    "allowed_recipes": [],
+    "capabilities": {},
+    "construction_cost": {
+      "steel": 70,
+      "durable_alloy": 25,
+      "concrete_block": 24,
+      "vessel": 10,
+      "piping": 36,
+      "motor": 6,
+      "compressor": 1,
+      "integrated_electronics": 1
+    },
+    "construction_hours": 120,
+    "unlock": {
+      "room": "chemistry_room",
+      "room_grade": 4,
+      "knowledge": {
+        "chemistry": 200
+      },
+      "practice": {
+        "industry": "chemistry",
+        "prefer_ladder": "liquid_reactor"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "construction_hours",
+      "unlock"
+    ],
+    "description": "Adds a sealed section, where nobody goes in, for strong acids, fluorine and phosgene. Its fumes are washed in two towers. Makes all that grade 3 makes, twice as fast.",
+    "ports": [
+      {
+        "id": "heat_in",
+        "offset": [
+          0,
+          4
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "heat",
+        "height": 1.05,
+        "carries": []
+      },
+      {
+        "id": "gas_in",
+        "offset": [
+          0,
+          7
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "gas",
+        "height": 0.45
       }
     ]
   },

@@ -44,6 +44,10 @@ func models() -> void:
 			var mark:=model.find_child("Port_"+port.id,true,false) as Node3D
 			expect(mark!=null and mark.position.distance_to(Contract.position(port,row.footprint))<.001,kind+" "+port.id)
 		model.free()
+## Whether an order needs equipment that a Gas Reactor has to have. What a Liquid Reactor needs for it is that machine's own matter.
+func special(id:String) -> bool:
+	var spec:Dictionary=Definitions.RECIPES[id].production
+	return spec.has("equipment") and "gas_reactor".begins_with(spec.get("equipment_of",""))
 func work() -> void:
 	var below:=[]
 	for g in Definitions.GAS_REACTORS.size():
@@ -54,10 +58,10 @@ func work() -> void:
 		for id in below:
 			if not Definitions.RECIPES[id].production.paces.has(kind): expect(false,"%s has a pace for %s"%[kind,id]); continue
 			expect(Definitions.RECIPES[id].production.paces[kind]==2.*Definitions.RECIPES[id].production.paces.get(Definitions.GAS_REACTORS[g-1],1.),"%s makes %s twice as fast"%[kind,id])
-		for id in type.half_speed: expect(not Definitions.RECIPES[id].production.has("equipment"),"%s has not the equipment for %s"%[kind,id])
+		for id in type.half_speed: expect(not special(id),"%s has not the equipment for %s"%[kind,id])
 		for id in type.allowed_recipes: expect(Definitions.RECIPES[id].product_family not in ["hydrogen","olefins"],kind+" leaves %s to others"%id)
 		below=full
-	for id in Definitions.BUILDING_TYPES.gas_reactor_g1.allowed_recipes: expect(not Definitions.RECIPES[id].production.has("equipment"),"Grade 1 has no added equipment: "+id)
+	for id in Definitions.BUILDING_TYPES.gas_reactor_g1.allowed_recipes: expect(not special(id),"Grade 1 has no added equipment: "+id)
 	for family in ["hydrogen","olefins"]: expect(Definitions.BUILDING_TYPES.flow_heater_g1.allowed_recipes.any(func(id): return Definitions.RECIPES[id].product_family==family),"The Reformer makes "+family)
 	expect(Definitions.BUILDING_TYPES.process_column_g3.allowed_recipes.any(func(id): return Definitions.RECIPES[id].product_family=="olefins"),"The Process Tower separates olefins")
 ## Every order, with the help it asks for beside it, delivers a batch in the time that the slowest of the machines allows.

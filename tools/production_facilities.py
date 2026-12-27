@@ -20,7 +20,7 @@ RELATED = {
     'Rolling Mill G4': ('rolling_mill_g3',),
     'Drawing & Extrusion G4': ('drawing_extrusion_g3',),
     'Crude column G2': ('process_column_g2',),
-    'Hydroprocessing Reactor G4': ('liquid_reactor_g1',),
+    'Hydroprocessing Reactor G4': ('liquid_reactor_g4',),
     'Supercritical steam plant': ('supercritical_turbine',),
     'Combined-cycle gas turbine G2': ('gas_turbine_g2',),
     'Research computing room': ('workshop_room_computer', 'workshop_room_hpc'),
