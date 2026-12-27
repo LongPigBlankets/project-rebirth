@@ -195,6 +195,8 @@ The owner's rule: if 75% or more of the Reformer's recipes need a heat exchanger
 
 The owner's decisions, 27 December: no separate Cracker. One Gas Reactor of 18 x 18 m, at most 25 m tall, handles cracking and other gas reactions. Every grade keeps what the grade below can make, adds equipment that opens more recipes, and makes twice as much. Coke, hydrogen and olefins leave the Gas Reactor.
 
+Colours, the owner's rule of the same day: no terracotta red. Stainless steel, cream, off-white, white and dark metal. Purple, yellow and teal only by exception: here one purple band and the exhaust tip, yellow rails, and one teal drum.
+
 The split below is a proposal. Nothing in it is in the game yet.
 
 | Has | Opens | Recipes |

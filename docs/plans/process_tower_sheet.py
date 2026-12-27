@@ -57,7 +57,7 @@ def gas_reactor():
         if i: d.line((W*i, 160, W*i, H+420), fill=PAPER, width=8)
     o.resize((W*3*4//5, (H+420)*4//5), Image.LANCZOS).save(OUT/"gas-reactor-grades-draft.jpg", quality=88)
     im, m, _ = load("gr_fitted"); up = 230; o = Image.new("RGB", (1300, 1230), PAPER); d = ImageDraw.Draw(o); o.paste(im.crop((0, up, 1300, up+840)), (0, 170))
-    d.text((40, 24), "Gas Reactor G2 with both attachments", font=F(50, 1), fill=INK); d.text((40, 92), "The Compressor we have and the small Heat Exchanger we planned. Both simply touch the reactor.", font=F(29), fill=GREY)
+    d.text((40, 24), "Gas Reactor G2 with both attachments", font=F(50, 1), fill=INK); d.text((40, 92), "The Compressor we have and the small Heat Exchanger we planned both just touch it.", font=F(29), fill=GREY)
     for k, t, x, y in (("compressor", "Compressor G1, 12 x 18 m", 60, 420), ("reactor", "Gas Reactor G2, 18 x 18 m", 330, 260), ("exchanger", "Heat Exchanger, 2 x 6 m", 940, 940)): tag(d, (m[k][0], m[k][1]-up+170), x, y, t)
     for i, t in enumerate(("Compressor beside it: ammonia and methanol. On its own: compressed air, as before.", "Heat Exchanger beside it: formaldehyde and Acid G1.", "The Compressor's long side fits exactly. G3 has its own high-pressure stage.")): d.text((40, 1050+i*52), t, font=F(31), fill=INK)
     o.save(OUT/"gas-reactor-attachments-draft.jpg", quality=88)
