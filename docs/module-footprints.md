@@ -145,7 +145,19 @@ Build them again with `python3 .claude/skills/project-rebirth-module-blender/scr
 
 ## Reformer and Heat Exchanger
 
-![Free drafts of both](plans/reformer-exchanger-draft.jpg)
+![Free drafts of the three Reformer grades](plans/reformer-grades-draft.jpg)
+
+| Grade | Tech Level | Furnace (owner, 27 December) | Around it (my draft) |
+|---|---|---|---|
+| G1 | 3 (*mine*, 4 in the game) | one small improvised box | Box 8 x 8 m of scrap plate, a boiler as heat exchanger, a tank wagon's barrel as steam drum, chimney 20 m |
+| G2 | 4 (*mine*, 6 in the game) | two boxes of the same size as G1's, better materials, more equipment nearby | Welded plate, two heat exchangers, fans, pumps, switchgear, one shared chimney of 24 m |
+| G3 | 5 (owner) | one large box | Box 10 x 18 m, four air coolers, heat recovery behind the box, chimney 30 m |
+
+- **All three stand on 20 x 26 m**, and each makes twice as much as the one below.
+- **Colours** follow the big plants: a red box with a purple stripe at the top and bottom.
+- G3 is new. The game has two grades today, called Continuous Flow Heating Container.
+
+![Free draft of the small Heat Exchanger](plans/exchanger-draft.jpg)
 
 The owner's rule: if 75% or more of the Reformer's recipes need a heat exchanger, build it in. **4 of 5 do (80%)**, so it is built in.
 

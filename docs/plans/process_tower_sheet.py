@@ -1,4 +1,4 @@
-"""Joins and labels the free drafts: python3 docs/plans/process_tower_sheet.py FOLDER, which holds g1.png to g4.png, ref.png and hx.png."""
+"""Joins and labels the free drafts: python3 docs/plans/process_tower_sheet.py FOLDER, which holds g1.png to g4.png (towers), ref_g1.png to ref_g3.png (Reformer) or hx.png."""
 import json, sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -21,11 +21,23 @@ def tower():
         if i: d.line((W*i, 160, W*i, H+330), fill=PAPER, width=8)
     o.resize((W*4*3//4, (H+330)*3//4), Image.LANCZOS).save(OUT/"process-tower-grades-draft.jpg", quality=88)
 def reformer():
-    a, m, _ = load("ref"); b, n, _ = load("hx"); o = Image.new("RGB", (1300+1300, 1150+190), PAPER); d = ImageDraw.Draw(o); o.paste(a, (0, 190)); o.paste(b.resize((1300, 900)), (1310, 190))
-    d.text((40, 24), "Reformer, 20 x 26 m", font=F(50, 1), fill=INK); d.text((40, 88), "4 of its 5 recipes need a heat exchanger, so it stands inside.", font=F(29), fill=GREY); d.text((40, 126), "Free draft at true scale.", font=F(29), fill=GREY)
-    d.text((1350, 24), "Heat Exchanger, 2 x 6 m", font=F(50, 1), fill=INK); d.text((1350, 88), "An attachment. It slots between the Gas Reactor and the Contactor,", font=F(29), fill=GREY); d.text((1350, 126), "shown in grey as they stand in the game, 6 x 6 m each.", font=F(29), fill=GREY)
-    q = lambda p, x=0: (p[0]+x, p[1]+190); tag(d, q(m["furnace"]), 30, 300, "furnace"); tag(d, q(m["gas"]), 60, 1080, "hot gas"); tag(d, q(m["cooler"]), 1010, 1130, "heat exchanger"); tag(d, q(m["drum"]), 1000, 420, "steam drum"); tag(d, q(n["hx"], 1310), 1660, 330, "Heat Exchanger")
-    for t, x, y in (("Gas Reactor", 1420, 1000), ("Contactor", 2330, 860)): d.text((x, y), t, font=F(28, 1), fill=INK)
-    for i, t in enumerate(("It makes nothing by itself. Attached, it opens two recipes:", "Formaldehyde, and Acid G1 by the contact process.", "The recipes stay as they are.")): d.text((1350, 1125+i*44), t, font=F(32), fill=INK)
-    o.save(OUT/"reformer-exchanger-draft.jpg", quality=88)
-tower(); reformer()
+    W, H, cut = 1010, 1190, 150; o = Image.new("RGB", (W*3, H+350), PAPER); d = ImageDraw.Draw(o)
+    d.text((40, 26), "Reformer, grades 1 to 3 on the same 20 x 26 m", font=F(58, 1), fill=INK); d.text((40, 100), "Free drafts at one scale. Each grade makes twice as much as the one before. The heat exchanger stands inside at every grade.", font=F(32), fill=GREY)
+    G = (("G1: one improvised box", "Box 8 x 8 m of scrap plate, chimney 20 m", "A boiler and a tank wagon as cooler and steam drum", dict(furnace=("furnace", 60, 500), stack=("chimney", 700, 330), drum=("steam drum", 780, 640), cooler=("heat exchanger", 740, 1260))),
+         ("G2: two boxes of the same size", "New welded plate, one shared chimney, 24 m", "Two heat exchangers, fans, pumps and switchgear", dict(furnace=("box 1", 60, 600), second=("box 2", 780, 480), drum=("steam drum", 780, 640), cooler=("two heat exchangers", 660, 1260))),
+         ("G3: one large box, Tech Level 5", "Box 10 x 18 m, chimney 30 m", "Its fumes are used again before they leave", dict(furnace=("furnace", 60, 420), fans=("air coolers", 780, 420), drum=("steam drum", 780, 540), cooler=("heat exchanger", 740, 1260))))
+    for i, (head, one, two, tags) in enumerate(G):
+        im, m, top = load(f"ref_g{i+1}"); assert abs(top-(20.5, 24, 30)[i]) < .2, top; o.paste(im.crop((cut, 60, cut+W, 60+H)), (W*i, 160))
+        for k, (t, x, y) in tags.items(): a = m[k]; tag(d, (a[0]-cut+W*i, a[1]-60+160), W*i+x, y, t)
+        d.text((W*i+40, H+180), head, font=F(40, 1), fill=INK); [d.text((W*i+40, H+236+42*j), t, font=F(30), fill=GREY) for j, t in enumerate((one, two))]
+        if i: d.line((W*i, 160, W*i, H+350), fill=PAPER, width=8)
+    o.resize((W*3*4//5, (H+350)*4//5), Image.LANCZOS).save(OUT/"reformer-grades-draft.jpg", quality=88)
+def exchanger():
+    b, n, _ = load("hx"); o = Image.new("RGB", (1300, 1290), PAPER); d = ImageDraw.Draw(o); o.paste(b.resize((1300, 900)), (0, 190))
+    d.text((40, 24), "Heat Exchanger, 2 x 6 m", font=F(50, 1), fill=INK); d.text((40, 88), "An attachment. It slots between the Gas Reactor and the Contactor,", font=F(29), fill=GREY); d.text((40, 126), "shown in grey as they stand in the game, 6 x 6 m each.", font=F(29), fill=GREY)
+    tag(d, (n["hx"][0], n["hx"][1]+190), 350, 330, "Heat Exchanger")
+    for t, x, y in (("Gas Reactor", 110, 1000), ("Contactor", 1020, 860)): d.text((x, y), t, font=F(28, 1), fill=INK)
+    for i, t in enumerate(("It makes nothing by itself. Attached, it opens two recipes:", "Formaldehyde, and Acid G1 by the contact process.", "The recipes stay as they are.")): d.text((40, 1125+i*44), t, font=F(32), fill=INK)
+    o.save(OUT/"exchanger-draft.jpg", quality=88)
+for name, make in (("g1", tower), ("ref_g1", reformer), ("hx", exchanger)):
+    if (D/f"{name}.png").exists(): make()
