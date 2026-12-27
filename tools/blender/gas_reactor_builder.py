@@ -25,7 +25,7 @@ TOP = {1: 20.6, 2: 23., 3: 25.}
 K, F = (15.5, 8.4), (14.9, 14.4)                      # the cooler and the regenerator
 IN_Y, OUT_Y, DRAIN_X, SIDE_Y = 1., 5., 11., 15.       # gas in, gas out, liquids out, and the flange for an attachment
 LADDER = math.radians(-43)
-EYES = {1: (-1.05, (6.85, 11.9)), 2: (-1.05, (6.35, 10.6, 15.1)), 3: (-1.1781, (7.4, 12.5, 14.55))}      # the way the portholes look, and their heights
+EYES = {1: (-1.05, (6.85, 11.9)), 2: (-1.05, (6.35, 10.6, 15.1)), 3: (-1.1781, (7.4, 14.0))}      # the way the portholes look, and their heights
 
 
 def setup(grade):

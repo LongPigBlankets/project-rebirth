@@ -92,6 +92,8 @@ static func _lend_recipes(buildings:Dictionary,recipes:Array) -> void:
 		if int(recipe.produces[0].grade)<2: continue
 		# Maintenance cover lasts one cycle at full speed. Half speed would leave gaps.
 		if recipe.product_family=="maintenance": continue
+		# The grade below has not the equipment for it.
+		if recipe.production.has("equipment"): continue
 		for host in recipe.hosts:
 			var id:String=lower[host]
 			if id.is_empty() or id in recipe.hosts: continue

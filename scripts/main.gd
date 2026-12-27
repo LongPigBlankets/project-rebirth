@@ -2024,8 +2024,9 @@ func _fill_recipe_picker(picker:OptionButton, allowed:Array, selected:String, qu
 		picker.set_item_metadata(idx,id)
 		var tip:=str(r.name," · ",meta.get("station",Definitions.BUILDINGS[r.building_type].name))
 		if meta.has("retort"): tip+="\n"+meta.detail
-		if meta.has("line"):
-			tip+="\n"+preload("res://scripts/process_lines.gd").guide(host,meta.line)
+		var needs:Array=preload("res://scripts/process_lines.gd").edges(host,meta)
+		if not needs.is_empty():
+			tip+="\n"+preload("res://scripts/process_lines.gd").guide(host,needs)
 		if slow: tip+="\nHalf speed here. Full speed at "+Definitions.BUILDINGS[r.building_type].name+"."
 		var warning:String=preload("res://scripts/data/catalog.gd").document("production_warnings").get(id,"")
 		if not warning.is_empty(): tip+="\n"+warning
@@ -2052,7 +2053,7 @@ func _recipe_controls(b) -> void:
 			_hint(inspector,"Part of "+Definitions.cached_recipe(owner.kind,owner.current_recipe).name+". Assign workers or change the order at "+Definitions.BUILDINGS[owner.kind].name+".")
 			return
 	if process_kind=="heat_exchanger_g1":
-		_hint(inspector,"Join the gas inlet to a Gas Reactor. Select the order at the start of the line.")
+		_hint(inspector,"Stand it against a Gas Reactor, gas inlet to product outlet. Select the order at the reactor.")
 		return
 	var allowed: Array=Definitions.BUILDING_TYPES[b.kind].allowed_recipes
 	var half_speed: Array=Definitions.BUILDING_TYPES[b.kind].half_speed
@@ -2108,8 +2109,10 @@ func _recipe_controls(b) -> void:
 		if process_kind=="granulator_g1":
 			station="Granulation" if spec.has("line") else "Powder drying"
 		_paragraph(inspector,str(spec.group,"  /  ",station),GOLD)
-		if spec.has("line"):
-			_hint(inspector,preload("res://scripts/process_lines.gd").guide(b.kind,spec.line))
+		var needs:Array=preload("res://scripts/process_lines.gd").edges(b.kind,spec)
+		if not needs.is_empty():
+			_hint(inspector,preload("res://scripts/process_lines.gd").guide(b.kind,needs))
+		if spec.has("equipment") and b.kind in Definitions.GAS_REACTORS: _hint(inspector,"Made with the "+spec.equipment+", which the lower grades do not have.")
 		if spec.get("temporary_host",false):
 			_hint(inspector,"Temporary production site until the dedicated facility is available.")
 		if spec.has("deposit"):

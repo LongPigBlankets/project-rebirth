@@ -12035,7 +12035,7 @@
       "research",
       "unlock"
     ],
-    "description": "A salvaged beam compressor on a 12 by 18 m plot: a line shaft rocks a girder, whose ends squeeze two leather bellows in turn. A tank smooths the air before it leaves on the east side. Placeable prototype: it does not press gas yet.",
+    "description": "A salvaged beam compressor on a 12 by 18 m plot: a line shaft rocks a girder, whose ends squeeze two leather bellows in turn. A tank smooths the air before it leaves on the east side. Stand it against a Gas Reactor to make ammonia and methanol.",
     "ports": [
       {
         "id": "mechanical_in",
@@ -22537,29 +22537,27 @@
     "grade": 1,
     "tech_level": 3,
     "industry": "chemistry",
-    "name": "Gas Reactor G1 · Fixed bed",
+    "name": "Gas Reactor G1",
     "footprint": [
-      3,
-      3
+      9,
+      9
     ],
-    "asset": "res://assets/buildings/gas_reactor/gas_reactor_g1.glb",
+    "asset": "res://assets/buildings/gas_reactor_plant/gas_reactor_g1.glb",
     "factory": "power",
     "prototype": true,
-    "hit_height": 5.5,
-    "color": "7f8b8d",
+    "hit_height": 20.6,
+    "color": "5b4470",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "wire": 10,
-      "steel": 5,
-      "brick": 5,
-      "piping": 5,
-      "iron": 5,
-      "vessel": 1,
-      "frame": 5
+      "steel": 30,
+      "concrete_block": 10,
+      "frame": 4,
+      "vessel": 3,
+      "piping": 14
     },
-    "construction_hours": 48,
+    "construction_hours": 72,
     "research": "steelmaking",
     "unlock": {
       "room": "chemistry_room",
@@ -22575,78 +22573,46 @@
     "provisional": [
       "construction_cost",
       "research",
-      "unlock"
+      "unlock",
+      "tech_level"
     ],
-    "description": "Gas Reactor G1 · Fixed bed.",
+    "description": "Gases react over a catalyst in one tall vessel of patched plate. A blower feeds it, a tube cooler takes the product. Put a Compressor or a Heat Exchanger against it to make more.",
     "kind": "module",
-    "slot_form": "Standalone module build scope. A future slot-section variant must separately resolve chassis service and mount contracts; this build does not provide one.",
-    "motion": "static",
     "moving_groups": [],
-    "metrics": "res://art_source/gas_reactor/gas_reactor_g1_metrics.json",
     "placeable": true,
     "ports": [
       {
         "id": "feed_in",
         "offset": [
-          1,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "coal_gas",
-          "fuel_gas",
-          "carbon_monoxide",
-          "air_gas"
-        ]
-      },
-      {
-        "id": "heat_in",
-        "offset": [
           0,
-          1
+          8
         ],
         "direction": "west",
         "kind": "in",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
+        "transport_class": "gas",
+        "height": 0.45
       },
       {
         "id": "product_out",
         "offset": [
-          2,
-          1
+          8,
+          6
         ],
         "direction": "east",
         "kind": "out",
         "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "olefins",
-          "hydrogen",
-          "fuel_gas",
-          "carbon_dioxide"
-        ]
+        "height": 0.45
       },
       {
         "id": "liquid_out",
         "offset": [
-          2,
-          2
+          5,
+          8
         ],
         "direction": "south",
         "kind": "out",
         "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "acid",
-          "sour_water",
-          "ethanol",
-          "methanol"
-        ]
+        "height": 0.65
       }
     ]
   },
@@ -22656,30 +22622,29 @@
     "grade": 2,
     "tech_level": 4,
     "industry": "chemistry",
-    "name": "Gas Reactor G2 · Fluidised regenerating bed",
+    "name": "Gas Reactor G2",
     "footprint": [
-      3,
-      3
+      9,
+      9
     ],
-    "asset": "res://assets/buildings/gas_reactor/gas_reactor_g2.glb",
+    "asset": "res://assets/buildings/gas_reactor_plant/gas_reactor_g2.glb",
     "factory": "power",
     "prototype": true,
-    "hit_height": 10.4,
-    "color": "7f8b8d",
+    "hit_height": 23.0,
+    "color": "5b4470",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "electrical_components": 5,
-      "steel": 15,
-      "brick": 5,
-      "piping": 5,
-      "motor": 1,
-      "vessel": 1,
-      "moving_parts": 5,
-      "frame": 5
+      "steel": 55,
+      "concrete_block": 16,
+      "frame": 6,
+      "vessel": 5,
+      "piping": 20,
+      "motor": 2,
+      "electrical_components": 5
     },
-    "construction_hours": 48,
+    "construction_hours": 96,
     "research": "steelmaking",
     "unlock": {
       "room": "chemistry_room",
@@ -22695,93 +22660,46 @@
     "provisional": [
       "construction_cost",
       "research",
-      "unlock"
+      "unlock",
+      "tech_level"
     ],
-    "description": "Gas Reactor G2 · Fluidised regenerating bed.",
+    "description": "Adds a regenerator, which burns the catalyst clean for cracking and plastics, and a feeder for coal, coke and plant waste. Makes all that grade 1 makes, twice as fast.",
     "kind": "module",
-    "slot_form": "Standalone module build scope. A future slot-section variant must separately resolve chassis service and mount contracts; this build does not provide one.",
-    "motion": "static",
     "moving_groups": [],
-    "metrics": "res://art_source/gas_reactor/gas_reactor_g2_metrics.json",
     "placeable": true,
     "ports": [
       {
         "id": "feed_in",
         "offset": [
-          1,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "fuel_gas",
-          "coal_gas",
-          "olefins",
-          "air_gas"
-        ]
-      },
-      {
-        "id": "heat_in",
-        "offset": [
           0,
-          1
+          8
         ],
         "direction": "west",
         "kind": "in",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
-      },
-      {
-        "id": "exhaust_out",
-        "offset": [
-          2,
-          0
-        ],
-        "direction": "north",
-        "kind": "out",
-        "transport_class": "exhaust",
-        "height": 3.2,
-        "carries": [
-          "new:flue_gas",
-          "carbon_dioxide"
-        ]
+        "transport_class": "gas",
+        "height": 0.45
       },
       {
         "id": "product_out",
         "offset": [
-          2,
-          1
+          8,
+          6
         ],
         "direction": "east",
         "kind": "out",
         "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "olefins",
-          "naphtha",
-          "fuel_gas",
-          "hydrogen"
-        ]
+        "height": 0.45
       },
       {
         "id": "liquid_out",
         "offset": [
-          2,
-          2
+          5,
+          8
         ],
         "direction": "south",
         "kind": "out",
         "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "heavy_oil_fraction",
-          "oil_waste",
-          "diesel",
-          "sour_water"
-        ]
+        "height": 0.65
       }
     ]
   },
@@ -22789,39 +22707,38 @@
     "id": "gas_reactor_g3",
     "ladder": "gas_reactor",
     "grade": 3,
-    "tech_level": 4,
+    "tech_level": 5,
     "industry": "chemistry",
-    "name": "Gas Reactor G3 · High-pressure synthesis",
+    "name": "Gas Reactor G3",
     "footprint": [
-      3,
-      3
+      9,
+      9
     ],
-    "asset": "res://assets/buildings/gas_reactor/gas_reactor_g3.glb",
+    "asset": "res://assets/buildings/gas_reactor_plant/gas_reactor_g3.glb",
     "factory": "power",
     "prototype": true,
-    "hit_height": 11.6,
-    "color": "7f8b8d",
+    "hit_height": 25.0,
+    "color": "5b4470",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "electrical_components": 5,
-      "steel": 15,
-      "brick": 5,
-      "piping": 5,
-      "motor": 1,
+      "steel": 70,
+      "durable_alloy": 25,
+      "concrete_block": 20,
+      "vessel": 8,
+      "piping": 28,
+      "motor": 3,
       "compressor": 1,
-      "vessel": 1,
-      "frame": 5,
-      "high_temperature_alloy": 5
+      "integrated_electronics": 1
     },
-    "construction_hours": 48,
+    "construction_hours": 120,
     "research": "steelmaking",
     "unlock": {
       "room": "chemistry_room",
-      "room_grade": 3,
+      "room_grade": 4,
       "knowledge": {
-        "chemistry": 120
+        "chemistry": 200
       },
       "practice": {
         "industry": "chemistry",
@@ -22831,78 +22748,46 @@
     "provisional": [
       "construction_cost",
       "research",
-      "unlock"
+      "unlock",
+      "tech_level"
     ],
-    "description": "Gas Reactor G3 · High-pressure synthesis.",
+    "description": "Adds a high-pressure stage of its own, so it makes diesel from gas and needs no Compressor beside it. Makes all that grade 2 makes, twice as fast.",
     "kind": "module",
-    "slot_form": "Standalone module build scope. A future slot-section variant must separately resolve chassis service and mount contracts; this build does not provide one.",
-    "motion": "static",
     "moving_groups": [],
-    "metrics": "res://art_source/gas_reactor/gas_reactor_g3_metrics.json",
     "placeable": true,
     "ports": [
       {
         "id": "feed_in",
         "offset": [
-          1,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "hydrogen",
-          "nitrogen",
-          "carbon_monoxide",
-          "fuel_gas"
-        ]
-      },
-      {
-        "id": "heat_in",
-        "offset": [
           0,
-          1
+          8
         ],
         "direction": "west",
         "kind": "in",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
+        "transport_class": "gas",
+        "height": 0.45
       },
       {
         "id": "product_out",
         "offset": [
-          2,
-          1
+          8,
+          6
         ],
         "direction": "east",
         "kind": "out",
         "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "ammonia",
-          "methanol",
-          "hydrogen",
-          "fuel_gas"
-        ]
+        "height": 0.45
       },
       {
         "id": "liquid_out",
         "offset": [
-          2,
-          2
+          5,
+          8
         ],
         "direction": "south",
         "kind": "out",
         "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "ammonia",
-          "methanol",
-          "sour_water",
-          "oil_waste"
-        ]
+        "height": 0.65
       }
     ]
   },

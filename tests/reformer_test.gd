@@ -79,7 +79,7 @@ func batches() -> void:
 			var b:=BuildingData.new(); b.id=1; b.kind=kind; w.buildings.append(b)
 			expect(w.set_recipe(b,id),"Select %s at %s"%[id,kind])
 			var s:=SettlerData.new(); s.id=50; s.job="Work"; s.workplace_id=1; s.inside_building=1; w.settlers.append(s); w.stock={}
-			for t in Orders.required(r,b):
+			for t in Orders.required(r,b)+([r.production.catalyst] if r.production.has("catalyst") else []):
 				if t.good=="steam": Orders.Thermal.add(b,Inventory.key("steam",t.min_grade),t.qty,Orders.Thermal.STEP)
 				else: Inventory.add(b.inventory_buffers if t.good=="heat" else w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
 			w._production_tick(b)

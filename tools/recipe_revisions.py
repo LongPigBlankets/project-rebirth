@@ -713,11 +713,55 @@ def metal_refining(orders):
                                            casting=[mould['id'], cooler['id']])))
 
 
+GAS_REACTORS = [f'gas_reactor_g{g}' for g in (1, 2, 3)]
+REFORMERS = [f'flow_heater_g{g}' for g in (1, 2, 3)]
+TOWERS = [f'process_column_g{g}' for g in (1, 2, 3, 4)]
+# Equipment a grade adds, and what cannot be made without it: not even at half speed one grade lower.
+REACTOR_EQUIPMENT = {
+    'regenerator': (2, ['order_fuel_gas_1_0e0e7d85650f', 'order_thermoplastic_2_e6961a562aba']),
+    'solids feeder': (2, ['order_fuel_gas_2_8023b3c0da32', 'order_fuel_gas_2_dd4eca03da8c',
+                          'order_fuel_gas_2_7aba4795ecd8', 'order_fuel_gas_2_ea9516656814']),
+    'high-pressure stage': (3, ['order_diesel_2_c441ae16bb5f', 'order_ammonia_1_a23e673c86fa']),
+}
+PRESSED = ['order_ammonia_1_af0061d493d5', 'order_methanol_1_d22ba507dd7f', 'order_methanol_1_b54e56d83f36']
+COOLED = ['order_formaldehyde_1_719cb6a7dc4b', 'order_acid_1_c71fc5ae44d0']
+
+
+def gas_reactors(orders):
+    """Owner, 27 December 2026: one Gas Reactor whose grades add equipment and keep what the grade below makes.
+    Hydrogen and olefins leave it. A Compressor or a Heat Exchanger works for it by standing against it."""
+    by_id = {order['id']: order for order in orders}
+
+    def host(key, new, old=tuple(GAS_REACTORS)):
+        order = by_id[key]
+        kept = [h for h in order['hosts'] if h not in old and h not in new]
+        order['hosts'] = [*new, *kept]
+        order['building_type'] = new[0]
+        return order
+
+    for key in ('order_hydrogen_1_4e9ac772eeef', 'order_hydrogen_1_0d9dab7ade51', 'order_olefins_1_a58865f6104c'):
+        host(key, REFORMERS)['production']['station'] = 'Reformer'
+    for key, first in (('order_olefins_2_8af84d49d12a', 1), ('order_olefins_3_fce1d387e76a', 2)):
+        host(key, TOWERS[first:])
+    for equipment, (grade, keys) in REACTOR_EQUIPMENT.items():
+        for key in keys:
+            host(key, GAS_REACTORS[grade-1:])['production']['equipment'] = equipment
+    for key in PRESSED:
+        order = by_id[key]
+        # The plant that makes methanol by itself gets an order of its own below.
+        order['hosts'] = list(GAS_REACTORS)
+        order['production']['line'] = [dict(source=0, beside=True, kinds=[f'compressor_g{g}' for g in (1, 2, 3, 4)],
+                                            unless=['gas_reactor_g3'])]
+    for key in COOLED:
+        host(key, GAS_REACTORS)['production']['line'][0]['touch'] = True
+
+
 def revise(export):
     shift_copper(export['recipes'])
     shift_acid(export['recipes'])
     slide_machine_tools(export)
     retort_orders(export)
+    gas_reactors(export['recipes'])
     pending = dict(RECIPES)
     vehicles = dict(VEHICLES)
     for recipe in export['recipes']:
@@ -782,6 +826,7 @@ def revise(export):
             continue
         production=dict(spec,station=station,derived_from=original['id'])
         del production['line']
+        production.pop('equipment', None)
         prefix=host.removesuffix('_g1')
         orders.append(dict(original,id=f'order_{prefix}_'+original['id'].removeprefix('order_'),
                            hosts=[host],building_type=host,production=production))

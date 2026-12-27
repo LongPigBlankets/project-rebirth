@@ -189,7 +189,7 @@ func check_grade(base:String,kind:String,fans:int,orders:int) -> void:
 		check(integrated>0,"Lines of several machines run inside the plant")
 		# Whatever a Reformer makes, with or without neighbours, the plant makes by itself.
 		for id in Definitions.BUILDING_TYPES.flow_heater_g1.allowed_recipes:
-			if Definitions.RECIPES[id].product_family in ["fuel_gas","olefins"]:
+			if Definitions.RECIPES[id].product_family in ["fuel_gas","olefins","hydrogen"] and Definitions.RECIPES[id].consumes.all(func(line): return line.good!="ethanol"):
 				check(Definitions.BUILDING_TYPES[kind].allowed_recipes.any(func(own): return Definitions.RECIPES[own].production.get("derived_from",own)==id),kind+" makes "+id)
 		check(products=={"fuel_gas":5,"olefins":4,"hydrogen":2,"aromatics":1,"methanol":1,"solvent":1,"lubricant":1},"Approved recipe families")
 	elif base==CHEMICAL:

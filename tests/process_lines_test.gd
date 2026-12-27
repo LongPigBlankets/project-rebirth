@@ -88,11 +88,18 @@ func exercise(r:Dictionary,kind:String,choices:Array,turn:int) -> void:
 	var before:=w.stock.duplicate()
 	var flows:=w.production_state.duplicate()
 	b.progress=r.duration-1
-	var edges:Array=r.production.line
+	var edges:Array=Orders.Lines.edges(kind,r.production)
 	for i in edges.size():
 		var edge:Dictionary=edges[i]
 		var source=nodes[int(edge.source)]
 		var helper=nodes[i+1]
+		if edge.get("beside",false):
+			var home:Vector2i=helper.tile
+			for away in [Vector2i(1,0),Vector2i(0,helper.footprint().y),Vector2i.ZERO]: # A gap, then only a corner, then its side.
+				helper.tile=home-away; w.industry.dirty=true; w.industry.rebuild(w)
+				var stands:=Orders.Lines.choices(w,source,edge).any(func(one): return one[0]==helper)
+				expect(stands==(away==Vector2i.ZERO),"Only a machine that touches helps %s: %s"%[away,tag])
+			continue
 		var p:=Fixture.socket(source,edge.port)
 		var q:=Fixture.socket(helper,edge.peer)
 		expect(Modules.ports_match(p,q) and p.position.distance_to(q.position)<.001,"Dock "+tag)
@@ -145,10 +152,11 @@ func exercise(r:Dictionary,kind:String,choices:Array,turn:int) -> void:
 	exercised[r.id]=true
 
 func variants(r,kind,choices:Array) -> void:
-	if choices.size()==r.production.line.size():
+	var needs:Array=Orders.Lines.edges(kind,r.production)
+	if choices.size()==needs.size():
 		for turn in 4: exercise(r,kind,choices,turn)
 		return
-	for peer in r.production.line[choices.size()].kinds:
+	for peer in needs[choices.size()].kinds:
 		variants(r,kind,choices+[peer])
 
 func live_line() -> void:

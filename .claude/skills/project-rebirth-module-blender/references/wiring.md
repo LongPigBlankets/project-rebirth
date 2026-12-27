@@ -49,6 +49,7 @@ A new module or a new footprint also needs:
 9. A list of its kinds in `scripts/data/definitions.gd`; its script in `scripts/power_factory.gd`; the line in `scripts/world_view.gd` that calls `run`.
 10. Remove its old entries from the tables in `scripts/shared_finish.gd`, or the new paint is painted over.
 11. Recipes in `tools/recipe_revisions.py`, then run that file; pace in `scripts/process_lines.gd`.
+    A recipe that needs a second machine has a `line`. An edge with `beside` only asks for a machine that touches, without ports; `touch` allows no pipe; `unless` names grades that have it built in. `production.equipment` keeps a recipe from the grade below.
 12. The derelict works in `scripts/restoration.gd`, if one of its machines is this kind: check that its conveyors still meet.
 
 ## The module's test

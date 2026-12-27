@@ -576,6 +576,14 @@ func refresh_buildings() -> void:
 				[[Vector3(10.,12.8,21.6),Vector2(-5.,1.8)],[Vector3(3.6,23.6,3.6),Vector2(-4.,-11.)],[Vector3(6.6,11.2,20.),Vector2(6.6,.6)]],
 				[[Vector3(11.,17.,17.4),Vector2(-4.5,-.2)],[Vector3(4.2,29.6,6.),Vector2(-4.,-10.)],[Vector3(7.2,12.6,18.6),Vector2(6.3,-.6)],[Vector3(4.2,15.,4.2),Vector2(7.,-10.8)],[Vector3(11.6,9.8,4.4),Vector2(-4.2,10.8)]]][Definitions.REFORMERS.find(b.kind)]:
 				_collider(visual,part[0],Vector3(part[1].x,part[0].y*.5,part[1].y),"building",b.id)
+		elif not b.under_construction and b.kind in Definitions.GAS_REACTORS:
+			# The yard, then the vessel in its frame, the cooler, and from grade 2 the regenerator and the hopper, at grade 3 the row of bottles.
+			var g:=Definitions.GAS_REACTORS.find(b.kind)
+			_collider(node,Vector3(footprint.x*2,3.2,footprint.y*2),Vector3.UP*1.6,"building",b.id)
+			var bodies:=[[Vector3(11.4,[17.1,19.5,21.6][g],11.4),Vector2(-1.6,-1.)],[Vector3(3.6,[20.4,22.8,24.8][g],3.6),Vector2(6.5,.6)]]
+			if g>0: bodies.append_array([[Vector3(5.2,[0.,16.,17.][g],5.2),Vector2(6.,-5.6)],[Vector3(4.2,7.2,4.2),Vector2(6.8,6.8)]])
+			if g>1: bodies.append([Vector3(1.6,9.1,10.6),Vector2(-8.2,-1.4)])
+			for part in bodies: _collider(visual,part[0],Vector3(part[1].x,part[0].y*.5,part[1].y),"building",b.id)
 		elif not b.under_construction and b.kind=="mixer_g1":
 			# The yard with the pan, and the shed and water tank behind it.
 			_collider(node,Vector3(footprint.x*2,2.4,footprint.y*2),Vector3.UP*1.2,"building",b.id)
@@ -927,7 +935,7 @@ func update_people(playback_delta:float=0.0,speed:float=1.0) -> void:
 				mixer.run(playback_delta,state.usable_building(b) and b.mode=="production" and (b.status.begins_with("Producing") or b.stats.has("process_owner") and b.operation_working),owner==b and not order.is_empty() and Definitions.GOODS[order.produces[0].good].transport_class=="bulk")
 		if (b.kind in ["compressor_g1","furnace_g3","furnace_g4"] or b.kind in Definitions.MACHINE_TOOLS or b.kind in Definitions.ASSEMBLIES or b.kind in Definitions.PROCESS_TOWERS or b.kind in Definitions.REFORMERS) and building_nodes.has(b.id):
 			var machine=building_nodes[b.id].find_child("DetailedPower_"+b.kind,true,false)
-			if machine!=null and machine.has_method("run"): machine.run(playback_delta,state.usable_building(b) and b.mode=="production" and b.status.begins_with("Producing"))
+			if machine!=null and machine.has_method("run"): machine.run(playback_delta,state.usable_building(b) and b.mode=="production" and (b.status.begins_with("Producing") or b.stats.has("process_owner") and b.operation_working))
 		if b.kind=="heat_source" and building_nodes.has(b.id):
 			var tunnel=building_nodes[b.id].find_child("DetailedSteel_heat_source",true,false)
 			if tunnel!=null and tunnel.has_method("burn"): tunnel.burn(playback_delta,state.usable_building(b) and b.mode=="production" and b.status.begins_with("Producing"),int(DataSchema.number(b.stats.get("workers_present"))))

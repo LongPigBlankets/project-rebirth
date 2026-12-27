@@ -7,9 +7,12 @@ Every grade of a machine runs at twice the speed of the grade below it (owner, 2
 | Order | Select at | Required connections |
 |---|---|---|
 | Olefins G2 · Ethane steam cracking and separation | Reformer G1–G3 | Reformer G1–G3 (gas_out) ↔ Condenser G3 (gas_in)<br>Condenser G3 (gas_out) ↔ Process Tower G1–G3 (gas_in) |
+| Ammonia · Ammonia synthesis | Gas Reactor G1–G3 | Compressor G1–G4 stands against the Gas Reactor, on any side; no port. Grade 3 needs none |
+| Methanol · CO₂ hydrogenation | Gas Reactor G1–G3 | Compressor G1–G4 stands against the Gas Reactor, on any side; no port. Grade 3 needs none |
+| Methanol · Methanol synthesis | Gas Reactor G1–G3 | Compressor G1–G4 stands against the Gas Reactor, on any side; no port. Grade 3 needs none |
 | Phosgene · Chemical plant | Gas Reactor G1–G3 | Gas Reactor G1–G3 (product_out) ↔ Contactor G1–G4 (gas_in) |
 | Formaldehyde · Chemical plant | Gas Reactor G1–G3 | Gas Reactor G1–G3 (product_out) ↔ Heat Exchanger G1–G2 (gas_in)<br>Heat Exchanger G1–G2 (gas_out) ↔ Contactor G1–G4 (gas_in) |
-| Acid G1 · Contact process | Gas Reactor G1 | Gas Reactor G1 (product_out) ↔ Heat Exchanger G1–G2 (gas_in)<br>Heat Exchanger G1–G2 (gas_out) ↔ Contactor G1–G4 (gas_in) |
+| Acid G1 · Contact process | Gas Reactor G1–G3 | Gas Reactor G1–G3 (product_out) ↔ Heat Exchanger G1–G2 (gas_in)<br>Heat Exchanger G1–G2 (gas_out) ↔ Contactor G1–G4 (gas_in) |
 | Acid G2 · Acid works | Gas Reactor G1–G3 | Gas Reactor G1–G3 (product_out) ↔ Contactor G1–G4 (gas_in) |
 | Acid G2 · Recover hydrochloric acid from mineral chlorides | Reformer G1–G3 | Reformer G1–G3 (gas_out) ↔ Contactor G1–G4 (gas_in) |
 | Alkali G2 · Chemical plant | Mixer G2–G3 | Mixer G2–G3 (mix_out) ↔ Settling Tank G1–G2 (feed_in)<br>Settling Tank G1–G2 (clear_out) ↔ Granulator G1–G2 (slurry_in) |
@@ -27,8 +30,10 @@ Every grade of a machine runs at twice the speed of the grade below it (owner, 2
 | Thermoset Plastics G3 · Polymer plant | Mixer G2–G3 | Mixer G2–G3 (mix_out) ↔ Liquid Reactor G1 (process_in)<br>Liquid Reactor G1 (vapour_out) ↔ Condenser G2 / Condenser G3 (gas_in) |
 | Thermoset Plastics G4 · Polymer plant | Mixer G2–G3 | Mixer G2–G3 (mix_out) ↔ Liquid Reactor G1 (process_in)<br>Liquid Reactor G1 (liquor_out) ↔ Settling Tank G1–G2 (feed_in) |
 | Thermoplastics G1 · Polymer plant | Liquid Reactor G1 | Liquid Reactor G1 (liquor_out) ↔ Granulator G1–G2 (slurry_in) |
-| Thermoplastics G2 · Polyolefin line | Gas Reactor G2 | Gas Reactor G2 (product_out) ↔ Drawing & Extrusion G1–G3 (process_in)<br>Drawing & Extrusion G1–G3 (melt_out) ↔ Granulator G1–G2 (slurry_in) |
+| Thermoplastics G2 · Polyolefin line | Gas Reactor G2–G3 | Gas Reactor G2–G3 (product_out) ↔ Drawing & Extrusion G1–G3 (process_in)<br>Drawing & Extrusion G1–G3 (melt_out) ↔ Granulator G1–G2 (slurry_in) |
 | Thermoplastics G3 · Polymer plant | Liquid Reactor G1 | Liquid Reactor G1 (vapour_out) ↔ Condenser G2 / Condenser G3 (gas_in)<br>Condenser G2 / Condenser G3 (liquor_out) ↔ Granulator G1–G2 (slurry_in) |
 | Thermoplastics G3 · Polycarbonate line | Liquid Reactor G1 | Liquid Reactor G1 (vapour_out) ↔ Contactor G1–G4 (gas_in)<br>Contactor G1–G4 (liquor_out) ↔ Settling Tank G1–G2 (feed_in) |
 | Thermoplastics G4 · Specialist polymer line | Liquid Reactor G1 | Liquid Reactor G1 (vapour_out) ↔ Contactor G1–G4 (gas_in) |
 | Amine · Chemical plant | Liquid Reactor G1 | Liquid Reactor G1 (liquor_out) ↔ Process Tower G1–G3 (process_in) |
+
+A Heat Exchanger must touch its Gas Reactor (owner, 27 December 2026). All other gas steps may also go through a Gas Pipe.

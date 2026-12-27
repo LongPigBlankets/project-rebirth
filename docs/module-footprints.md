@@ -186,10 +186,10 @@ The owner's rule: if 75% or more of the Reformer's recipes need a heat exchanger
 | Acid G1, contact process | Gas Reactor G1, then Contactor | **attached** |
 
 - **The attached Heat Exchanger is 2 x 6 m.** It fits between a Gas Reactor and a Contactor, 6 x 6 m each, so the three make a block of 14 x 6 m. The gas ports of all three already line up in the middle of that side.
-- **It makes nothing by itself**, and no recipe changes. The game already refuses both orders without one. Today a Gas Pipe may also lead to it; I propose that it must touch the Gas Reactor.
+- **It makes nothing by itself**, and no recipe changes. The game already refuses both orders without one. Today a Gas Pipe may also lead to it; Since the Gas Reactors came in, it must touch the Gas Reactor.
 - Only 1 or 2 of a Gas Reactor's 21 to 32 recipes need it, so it stays a separate module there.
 
-## The Gas Reactor, draft
+## The Gas Reactor
 
 ![Free drafts of the Gas Reactor in three grades](plans/gas-reactor-grades-draft.jpg)
 
@@ -197,7 +197,7 @@ The owner's decisions, 27 December: no separate Cracker. One Gas Reactor of 18 x
 
 Colours, the owner's rule of the same day: no terracotta red. Stainless steel, cream, off-white, white and dark metal. Purple, yellow and teal only by exception: here one purple band and the exhaust tip, yellow rails, and one teal drum. The reactor has small round portholes with a dim amber glow, no large windows.
 
-The split below is a proposal. Nothing in it is in the game yet.
+The split below is in the game since 27 December (owner: "ok install them").
 
 | Has | Opens | Recipes |
 |---|---|---|
@@ -220,7 +220,16 @@ Mockups: [G1](plans/gas-reactor-g1-mockup.jpg), [G2](plans/gas-reactor-g2-mockup
 
 ![The three Gas Reactors built in Blender, front and back, above their mockups](plans/gas-reactor-built.jpg)
 
-Built in Blender the same day, not yet in the game: `tools/blender/gas_reactor_builder.py` for all three grades. The glass is 1.2 m across in a rim of 1.9 m. Where the model differs from the mockups: the gas inlet ends in a flange on the west edge, two thick pipes join vessel and regenerator, the six bottles stand on one closed case, and the solids screw enters the vessel to the right of the ladder at G2 and to its left at G3, so that nothing passes through it.
+Built the same day: `tools/blender/gas_reactor_builder.py` for all three grades. Grade 3 has two portholes, without the middle one of its mockup (owner). The glass is 1.2 m across in a rim of 1.9 m. Where the model differs from the mockups: the gas inlet ends in a flange on the west edge, two thick pipes join vessel and regenerator, the six bottles stand on one closed case, and the solids screw enters the vessel to the right of the ladder at G2 and to its left at G3, so that nothing passes through it.
+
+![The three Gas Reactors in the running game, above the same models in Blender](plans/gas-reactors-in-game.jpg)
+
+- **An hour:** 1, 2 and 4 batches at G1, G2 and G3, for what G1 can make. The slowest machine of a line sets the pace, so a G1 Compressor holds a G2 reactor at G1's pace.
+- **Equipment is needed.** Recipes for the regenerator, the solids feeder and the high-pressure stage do not run one grade lower at half speed, as other goods of G2 and above do.
+- **Gas** enters at the west edge near the front, leaves at the east edge, liquid at the front, all at the usual heights. The slim port for heat is gone, as at the Reformer: heat comes from what touches the reactor.
+- **Tech Levels** 3, 4 and 5. G3 was 4 before, so its two recipes come one level later. That, the costs and building times (72, 96 and 120 hours) are *mine*.
+- **Not done:** the Compressor needs no power for this work yet, and the Separator still makes the olefins it made before.
+- [`gas_reactor_test`](../tests/gas_reactor_test.gd) covers all this; [`process_lines_test`](../tests/process_lines_test.gd) lays out every line.
 
 The Compressor only has to touch the reactor, so no invented good passes between them. Its G1 is 12 x 18 m and fits one side exactly. G2 to G4 are still the older 8 x 6 m models.
 

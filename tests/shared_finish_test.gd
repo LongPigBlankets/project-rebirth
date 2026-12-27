@@ -114,7 +114,7 @@ func run() -> void:
 	expect(Shared.finished(plain("Workshop_Monitor_Glass"),"modern_workshop","Static").transparency!=BaseMaterial3D.TRANSPARENCY_DISABLED,"windows can be seen through")
 	var brick:=Shared.finished(plain("Workshop_Brick"),"machine_works","Static")
 	expect(brick.albedo_texture!=null and brick.uv1_scale.x>3.,"untextured brick gets the brick picture at the right size")
-	expect(Tokens.kind_color("gas_reactor_g2","chemistry").is_equal_approx(Color.html("983124")),"a family takes its accent at every grade")
+	expect(Tokens.kind_color("alloy_retort","chemistry").is_equal_approx(Color.html("983124")),"a family takes its accent at every grade")
 	expect(Tokens.kind_color("boiler_g2","power").is_equal_approx(Tokens.paint_color("power")),"other industries keep one paint")
 	for family:String in Tokens.section("industries").chemistry.family_accents:
 		expect(Tokens.section("industries").chemistry.accents.has(Tokens.section("industries").chemistry.family_accents[family]),"%s names a real accent"%family)

@@ -96,7 +96,7 @@ Checked against `production.json` and `recipes.json`. One batch takes one game h
 | Kerosene | `order_kerosene_1_75bb21ee5323` | 1 medium → 1 | same, TL2 |
 | Naphtha G2 | `order_naphtha_2_1d252230ba1d` | 1 light → 1 | same, half speed |
 | Solvent G2 | `order_solvent_2_5b42ede540b1` | 1 naphtha → 1 | same, half speed |
-| Fuel gas G1 | `order_fuel_gas_1_0e0e7d85650f` | 1 heavy + 1 heat → 1 gas + 1 olefins + 1 light | `gas_reactor_g1`, TL3 |
+| Fuel gas G1 | `order_fuel_gas_1_0e0e7d85650f` | 1 heavy + 1 heat → 1 gas + 1 olefins + 1 light | `gas_reactor_g2`, TL4 |
 | Fuel gas G2 | `order_fuel_gas_2_a6af2b673920` | 1 fuel gas G1 + 1 steam → 1 | `flow_heater_g1` (Reformer G1), TL3 |
 | Diesel G2 | `order_diesel_2_890c4fe6ca89` | 1 medium + 1 hydrogen → 1 + 1 sour water | `petroleum_refinery_g1`, TL4 |
 | Fresh from stale | `order_diesel_2_80027911464e` | 20 stale + 2 filter media G1 → 16 + 4 oil waste | `settling_tank_g1`, TL2 |
