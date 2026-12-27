@@ -1,6 +1,6 @@
 # Footprints that fill the sites
 
-*Plan of 27 December 2026, waiting for the owner. Nothing here is in the game. The sizes of the Process Tower's four grades are the owner's; every other size, and what goes in each slot, is a proposal.*
+*Plan of 27 December 2026, waiting for the owner. Only the Process Tower is in the game, in all four grades. The sizes of the Process Tower's four grades are the owner's; every other size, and what goes in each slot, is a proposal.*
 
 **In short:** use three sizes. Modules on a belt or a lane are 10 m deep, hot modules are 20 m wide, and the big centrepieces are 40 x 40 m. In these plans only one joint carries something that is not a good: hot gas from the Reformer's furnace to its cooler. Both now stand in one module, so it is gone.
 
@@ -30,7 +30,7 @@
 | Reformer | 16 x 16 at G1, 26 x 20 at G2, and a Heat Exchanger as large again | 20 x 16 | **20 x 26** | Its heat exchanger stands inside. The two G1 modules take 512 m² today, this takes 520 |
 | Heat Exchanger | 16 x 16 at G1, 26 x 20 at G2 | – | **2 x 6** | An attachment. 6 m is the side of the Gas Reactor and the Contactor |
 | Settling Tank | 16 x 16 at G1, 26 x 20 at G2 | Diesel Works, 24 x 20 | **20 x 26** | G2 has this size already. It freshens diesel today, so no separate Diesel Works |
-| Process Tower | 12 x 12 | four modules, 20 x 20 to 14 x 14 | **40 x 40** | Owner, 27 December |
+| Process Tower | **40 x 40**, was 12 x 12 | four modules, 20 x 20 to 14 x 14 | **40 x 40** | Owner, 27 December |
 | Oil well | 30 x 30 | not planned | **keep** | It stands alone on its field; two turned stores make it 36 x 30 |
 
 Every size holds for all grades of a module.
@@ -75,12 +75,12 @@ Heat, steam, fumes and coolant also pass between modules without being goods. Th
 
 ![Free drafts of the four grades](plans/process-tower-grades-draft.jpg)
 
-| Grade | Heights (owner) | Around the towers (my draft) | Slots in each tower (my proposal) |
-|---|---|---|---|
-| G1 | 50 m and 40 m | open pipe rack and pumps, a brick hut, stairs round the shells | 2 |
-| G2 | 60 m and 45 m | fans that cool the pipes, enclosed pumps, a steel control room, no brick | 3 |
-| G3 | 80 m and 60 m, and a third tank 10 m tall and 2 m across | smooth cladding, two decks of coolers, a lift with bridges to both towers | 4 |
-| G4 | as G3 | ceramic and stainless cladding, closed machinery, a sight glass on every slot, inspection robots | 4 |
+| Grade | Tech Level | Heights (owner) | Around the towers | Slots in each tower (my proposal, not built) |
+|---|---|---|---|---|
+| G1 | 2 | 50 m and 40 m | open pipe rack and pumps, a stair round each shell | 2 |
+| G2 | 4 | 60 m and 45 m | welded shells, ten fans over the rack | 3 |
+| G3 | 5 | 80 m and 60 m, and a third tank 10 m tall and 2 m across | sheet cladding, two decks of ten fans, a lift with bridges to both towers | 4 |
+| G4 | 5 | as G3 | ceramic panels, eight larger fans, sight glasses on the trays, inspection robots, a glazed lift | 4 |
 
 - **Every grade stands on 40 x 40 m**, with towers 20 m and 15 m across. The heights include the pipe on top.
 - **The towers stand 10 m apart** instead of 6 m, in opposite corners. That is as far as the plot allows with a gallery round each.
@@ -88,9 +88,19 @@ Heat, steam, fumes and coolant also pass between modules without being goods. Th
 - **All slots work together.** Today a column runs one order at a time.
 - **What cannot go in:** the Cracker makes coke, a solid, and the Reformer is a furnace.
 
-The game's Process Column has three grades, one tower 8 m across and up to 24 m tall, on 12 x 12 m. G4 is new and needs a Tech Level. With as many slots as G3 it also needs its own gain, such as speed.
+### In the game
 
-### Mockup of G1
+![The four grades in the running game](plans/process-towers-in-game.jpg)
+
+Installed 27 December in place of the Process Column, one tower 8 m across and at most 24 m tall on 12 x 12 m. It is called Process Tower; its id is still `process_column`.
+
+- **Recipes and speeds are those of the Process Column.** G4 is new and does what G3 does. Without slots or more speed it has no advantage yet.
+- **Tech Levels** of G1 to G3 are unchanged. G4 has 5, with 200 chemistry instead of 150, like the other fourth grades (*mine*). It costs what G3 costs.
+- **Ports:** crude in on the west edge, gas in north-west, liquid out east from the collecting drum. The other pipes at the edge are for show, because the rest of the products still go straight to stock.
+- **What moves:** fans from G2, the lift from G3, the two robots at G4 (`scripts/process_tower_model.gd`). They stop when work stops.
+- **Checked** by `tests/process_tower_test.gd`, and all 29 orders that run through several machines still join it (`tests/process_lines_test.gd`).
+
+### Mockups
 
 ![Second mockup of the G1 Process Tower](plans/process-tower-g1-mockup-2.jpg)
 
@@ -103,20 +113,29 @@ The build follows its shapes and finish, but takes places and sizes from the [dr
 - The desalter, a drum between the towers that washes salt out of the crude, is missing from the picture.
 - The crude pipe and the six product pipes end at the slab edge, and the big tower's three draws leave at three heights.
 
-### The G1 model
+Pictures of G2, G3 and G4, one paid order each: [G2](plans/process-tower-g2-mockup.jpg) ([brief](plans/briefs/process_tower_g2.md)), [G3](plans/process-tower-g3-mockup.jpg) ([brief](plans/briefs/process_tower_g3.md)), [G4](plans/process-tower-g4-mockup.jpg) ([brief](plans/briefs/process_tower_g4.md)).
 
-![The G1 Process Tower in Blender](plans/process-tower-g1-model.jpg)
+### The models
 
-Built 27 December by `tools/blender/process_tower_builder.py`. It is a draft: the game still has the 12 x 12 m Process Column.
+[G1](plans/process-tower-g1-model.jpg) · [G2](plans/process-tower-g2-model.jpg) · [G3](plans/process-tower-g3-model.jpg) · [G4](plans/process-tower-g4-model.jpg)
 
-- **Removed, as the owner asked:** the water box behind the small tower and the brick hut in front. The transformer and switchgear stand where the hut was.
-- **Coolers:** cooling water now enters and leaves at the east edge, because the box is gone. The high shells stand on steel frames.
-- **Ports:** crude in and six products out on the west edge, waste water out in front. Each pipe ends exactly on the edge.
-- **Height:** 49.98 m to the top of the high pipe.
-- **Checked part against part:** what touches is joined on purpose. No pipe or bracket blocks a stair.
-- **Triangles:** 184,224 near, 58,468 at medium distance, 17,008 far. The usual limits of 90,000, 36,000 and 12,000 were set for modules of 16 x 10 m; this plot is ten times that. The ruined refinery has 205,760, 72,225 and 26,973.
+One builder, `tools/blender/process_tower_builder.py`, draws all four on the same yard; the other three files only name their grade.
 
-Build it again with `python3 .claude/skills/project-rebirth-module-blender/scripts/module.py build process_tower --out assets/buildings/draft_process_tower`. The model file (17 MB) stays out of the repository until it is installed.
+- **Left out, as the owner asked:** the water box behind the small tower and the brick hut in front, at every grade.
+- **Where a picture and the plot disagree, the plot wins.** The pictures draw steps in the slab, people too large and the transformer in different corners.
+- **Behind the small tower at G4** a block with three fans replaces the cooling shell.
+- **Checked part against part:** what touches is joined on purpose. No pipe or bracket blocks a stair, a walkway or a bridge.
+
+| Triangles | Near | Medium | Far |
+|---|---|---|---|
+| G1 | 188,688 | 60,576 | 17,640 |
+| G2 | 215,664 | 73,824 | 23,096 |
+| G3 | 256,140 | 81,404 | 26,236 |
+| G4 | 239,768 | 77,496 | 27,456 |
+
+The usual limits of 90,000, 36,000 and 12,000 were set for modules of 16 x 10 m; this plot is ten times that. The ruined refinery has 205,760, 72,225 and 26,973.
+
+Build them again with `python3 .claude/skills/project-rebirth-module-blender/scripts/module.py build process_tower process_tower_g2 process_tower_g3 process_tower_g4 --out assets/buildings/process_tower`.
 
 ## Reformer and Heat Exchanger
 

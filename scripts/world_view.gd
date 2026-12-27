@@ -562,6 +562,13 @@ func refresh_buildings() -> void:
 				"assembly_g3":[[Vector3(6.4,7.9,4.),Vector2(-.5,-1.4)],[Vector3(15.3,6.2,3.4),Vector2(0,-1.55)],[Vector3(4.,5.4,5.1),Vector2(-5.65,1.95)],[Vector3(5.4,5.4,5.1),Vector2(5.,1.95)]],
 				"assembly_g4":[[Vector3(4.,8.6,7.6),Vector2(-5.5,.7)],[Vector3(5.8,9.9,5.8),Vector2(-.7,-.2)],[Vector3(5.6,11.5,7.6),Vector2(4.9,.7)]]}[b.kind]:
 				_collider(visual,tall[0],Vector3(tall[1].x,tall[0].y*.5,tall[1].y),"building",b.id)
+		elif not b.under_construction and b.kind in Definitions.PROCESS_TOWERS:
+			# The yard, both towers, the rack with its fans, the coolers behind, and from grade 3 the lift: what stands behind can still be picked.
+			_collider(node,Vector3(footprint.x*2,2.4,footprint.y*2),Vector3.UP*1.2,"building",b.id)
+			var g:=Definitions.PROCESS_TOWERS.find(b.kind)
+			var tall:=[[Vector3(17.6,hit_height-2.,17.6),Vector2(-8.6,-8.6)],[Vector3(13.2,[40.,45.,60.,60.][g]-1.5,13.2),Vector2(11.1,11.1)],[Vector3(18.6,[7.4,10.,14.4,12.][g],10.4),Vector2(-9.,10.)],[Vector3(16.4,8.2,17.),Vector2(10.6,-8.5)]]
+			if g>1: tall.append([Vector3(3.,74.,3.),Vector2(3.4,.3)])
+			for part in tall: _collider(visual,part[0],Vector3(part[1].x,part[0].y*.5,part[1].y),"building",b.id)
 		elif not b.under_construction and b.kind=="mixer_g1":
 			# The yard with the pan, and the shed and water tank behind it.
 			_collider(node,Vector3(footprint.x*2,2.4,footprint.y*2),Vector3.UP*1.2,"building",b.id)
@@ -911,7 +918,7 @@ func update_people(playback_delta:float=0.0,speed:float=1.0) -> void:
 				var owner=state.get_building(int(b.stats.process_owner)) if b.stats.has("process_owner") else b
 				var order:Dictionary=Definitions.RECIPES.get(owner.current_recipe,{}) if owner!=null else {}
 				mixer.run(playback_delta,state.usable_building(b) and b.mode=="production" and (b.status.begins_with("Producing") or b.stats.has("process_owner") and b.operation_working),owner==b and not order.is_empty() and Definitions.GOODS[order.produces[0].good].transport_class=="bulk")
-		if (b.kind in ["compressor_g1","furnace_g3","furnace_g4"] or b.kind in Definitions.MACHINE_TOOLS or b.kind in Definitions.ASSEMBLIES) and building_nodes.has(b.id):
+		if (b.kind in ["compressor_g1","furnace_g3","furnace_g4"] or b.kind in Definitions.MACHINE_TOOLS or b.kind in Definitions.ASSEMBLIES or b.kind in Definitions.PROCESS_TOWERS) and building_nodes.has(b.id):
 			var machine=building_nodes[b.id].find_child("DetailedPower_"+b.kind,true,false)
 			if machine!=null and machine.has_method("run"): machine.run(playback_delta,state.usable_building(b) and b.mode=="production" and b.status.begins_with("Producing"))
 		if b.kind=="heat_source" and building_nodes.has(b.id):

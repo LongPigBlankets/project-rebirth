@@ -43,7 +43,7 @@ func run() -> void:
 	app._fill_recipe_picker(lines,Definitions.BUILDING_TYPES.flow_heater_g1.allowed_recipes,"","cryogenic","flow_heater_g1")
 	expect(lines.item_count==1 and lines.get_item_metadata(0)=="order_olefins_2_6289d6061530","Find order by supporting module")
 	var guide:String=lines.get_popup().get_item_tooltip(0)
-	expect(guide.contains("Heat Exchanger") and guide.contains("Condenser G3") and guide.contains("Process Column"),"Tooltip lists every stage")
+	expect(guide.contains("Heat Exchanger") and guide.contains("Condenser G3") and guide.contains("Process Tower"),"Tooltip lists every stage")
 	lines.free()
 	app.inspector.free()
 	app.camera_controller.camera.free()

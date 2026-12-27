@@ -77,8 +77,8 @@ tube([(*B, HB-2.6), (*B, HB-.65), (38.6, 13.4, HB-.65), (38.6, 19.6, HB-2), (38.
 if G < 4:
     for y in (25., 33.): drum((23.8, y, 7.6), (39., y, 7.6), 1.9, CREAM[0], (.18, .82)); drum((24.6, y+4., 3.), (38.6, y+4., 3.), 1.5, TEAL[0], (.2, .8)); tube([(31, y, 5.8), (31, y+4, 5.), (31, y+4, 4.4)], .35, lag, .7)
 # Side draws: one from every slot and one from the bottom, down to the pipe rack in the south-west.
-RACK = 5.2; hues = [LAG, RED, STEEL, DARK, STEEL] if G < 3 else [STEEL, LAG, TEAL[0], STEEL, LAG]
-if G < 4:
+RACK = 5.2; hues = [LAG, RED, STEEL, DARK, STEEL] if G < 3 else [STEEL, LAG, TEAL[0], STEEL, LAG] if G == 3 else [STAIN]*5
+if True:
     for i in range(SLOTS+1):
         z = 7.6 if i == SLOTS else ea[SLOTS-i]-4.; a = -1.98+.13*i; p = nozzle(A, RA, a, z, .42, hues[i], 1.2); y = 13.8-.85*i
         tube([p-V((math.cos(a), math.sin(a), 0))*.1, (p.x, p.y-.5, z), (p.x, p.y-.5, RACK+.8), (p.x, y, RACK+.8), (p.x, y, RACK+.3), (1.2, y, RACK+.3)], .33, hues[i], .9)
@@ -87,12 +87,10 @@ if G < 4:
     frame(2., 19.6, 5.4, 14.6, RACK)
     for i in range(5):
         x = 3.2+3.4*i
-        if G == 1: box(x-.8, x+.8, 7.6, 11.2, .25, .6, CONC); drum((x, 7.9, 1.4), (x, 9.6, 1.4), .55, (RED, TEAL[0], STEEL)[i % 3], (.5,), .6); tube([(x, 9.6, 1.4), (x, 10.6, 1.4)], .35, DARK)
+        if G in (1, 4): box(x-.8, x+.8, 7.6, 11.2, .25, .6, CONC); drum((x, 7.9, 1.4), (x, 9.6, 1.4), .55, (RED, TEAL[0], STEEL)[i % 3], (.5,), .6); tube([(x, 9.6, 1.4), (x, 10.6, 1.4)], .35, DARK)
         else: box(x-1., x+1., 6.2, 11.6, .25, .6, CONC); body(x-.75, x+.75, 6.5, 9.2, .6, 2.5, TEAL[0] if i % 2 else CREAM[0], .2); tube([(x, 9.2, 1.5), (x, 11.2, 1.5)], .5, STEEL); tube([(x, 11.2, 1.5), (x, 11.25, 1.5)], .75, DARK)
         tube([(x, 10.4, 1.6), (x, 10.4, RACK)], .16, lag)
-if G == 1:
-    box(1.5, 10., .9, 4.3, .25, 3.3, BRICK); box(1.1, 10.4, .5, 4.7, 3.3, 3.55, DARK); [box(x, x+1.5, .84, .9, 1.3, 2.6, GLASS) for x in (4., 6., 8.)]; box(2., 3.1, .84, .9, .25, 2.5, RED)
-if G == 1:                                              # the rest of the plot: every piece belongs to the oil's way through
+if True:                                                # the rest of the plot: every piece belongs to the oil's way through
     def shell(a, b, r, m, saddle):                      # a lying vessel with a bolted head at each end
         drum(a, b, r, m, (.22, .78), saddle); a, b = V(a), V(b); d = (b-a).normalized(); L = (b-a).length
         for t in (.12, .88): p = a+d*L*t; tube([p-d*.16, p-d*.02], r*1.14, STEEL); tube([p+d*.02, p+d*.16], r*1.14, STEEL)
@@ -112,18 +110,15 @@ if G == 1:                                              # the rest of the plot: 
     # Two receivers on the rack, and a valve station where the products leave at the west edge.
     for x in (3., 11.2): shell((x, 10.65, 6.6), (x+6.8, 10.65, 6.6), .78, (CREAM[0], TEAL[0])[x > 5], 1.4)
     for y, r, m in [(13.8-.85*i, .33, hues[i]) for i in range(3)]+[(9.2-.75*i, .26, hues[-1-i]) for i in range(3)]: tube([(1.2, y, RACK+.3), (.9, y, RACK+.3), (.9, y, 1.1), (0, y, 1.1)], r, m if m != YEL else STEEL, .5); box(.6, 1.2, y-.3, y+.3, 1.9, 2.5, DARK); tube([(1.2, y, 2.2), (1.6, y, 2.2)], .07, DARK); tube([(1.58, y, 2.2), (1.66, y, 2.2)], .3, RED)
-    # A steel water box behind the small tower cools the last cut in a coil; transformer and switchgear stand in the corner.
-    for a in ((27., 39.4, 18.6, 18.8), (27., 39.4, 22.4, 22.6), (27., 27.2, 18.6, 22.6), (39.2, 39.4, 18.6, 22.6)): box(*a, .25, 4.6, RED)
-    box(27.2, 39.2, 18.8, 22.4, .25, 4.1, GLASS); [tube([(27.8, y, 4.25), (38.7, y, 4.25)], .2, STEEL) for y in (19.3, 20.1, 20.9, 21.7)]; [box(x-.1, x+.1, 18.45, 18.6, .25, 4.6, DARK) for x in (28, 30.4, 32.8, 35.2, 37.6, 39.2)]
-    box(37.3, 39.5, .5, 2., .25, .5, CONC); box(37.6, 39.2, .7, 1.8, .5, 2.3, STEEL); [tube([(x, 1.25, 2.3), (x, 1.25, 3.)], .1, RED) for x in (37.9, 38.4, 38.9)]
-if G in (2, 3):                                         # a bank of fans over the rack cools the products in air
+    # Transformer and switchgear in the front corner.
+    m = STEEL if G < 4 else WHITE; box(1.2, 5., .7, 3.6, .25, .5, CONC); box(2., 4.3, 1.4, 2.9, .5, 2.4, m); [tube([(x, 2., 2.4), (x, 2., 3.2)], .1, RED if G < 4 else STAIN) for x in (2.5, 3.15, 3.8)]
+    if G < 3: box(5.7, 8.5, 1.5, 2.5, .25, 2.4, m)
+if G >= 2:                                              # a bank of fans over the rack cools the products in air
     tiers = (9.2,) if G == 2 else (9.2, 13.4)
-    for z in tiers: frame(2., 19.6, 5.4, 14.6, z-.8); body(1.4, 20.2, 4.8, 15.2, z-.8, z+.6, CREAM[0] if G == 2 else TEAL[0], .15); box(1.6, 20., 4.76, 4.82, z-.45, z+.25, DARK)
-    [fan(3.6+3.55*i, y, tiers[-1]+.6, 1.5) for i in range(5) for y in (7.3, 12.7)]
-    m = CREAM[0] if G == 2 else WHITE; body(1.2, 10.6, .7, 4.2, .25, 4., m, .15); box(2., 10., .62, .7, 2., 3.2, GLASS); box(1.2, 10.6, .66, .7, .5, .9, OX if G == 2 else TEAL[0])
-    [body(11.4+1.7*i, 12.9+1.7*i, 1., 3., .25, 2.7, TEAL[0], .1) for i in range(2)]
+    for z in tiers: frame(2., 19.6, 5.4, 14.6, z-.8); body(1.4, 20.2, 4.8, 15.2, z-.8, z+.6, {2: CREAM[0], 3: TEAL[0], 4: WHITE}[G], .15); box(1.6, 20., 4.76, 4.82, z-.45, z+.25, DARK)
+    [fan(3.6+3.55*i, y, tiers[-1]+.6, 1.5, *((STAIN, .35) if G == 4 else ())) for i in range(5) for y in (7.3, 12.7)]
 if G == 3:                                              # a lift between the towers, with bridges to both
-    x, y = 21.6, 18.6; top = ea[-1]+1.8
+    x, y = 23.4, 19.7; top = ea[-1]+1.8
     for a in (-1.2, 1.2):
         for b in (-1.2, 1.2): box(x+a-.12, x+a+.12, y+b-.12, y+b+.12, .25, top, DARK)
     n = int(top/2.6)
@@ -136,20 +131,19 @@ if G == 3:                                              # a lift between the tow
         for z in ed[1:]:
             tube([V((x, y, z-.72))+d*1.2, V((x, y, z-.72))+d*L], .5, GRATE); [tube([V((x, y, z+.35))+d*1.2+s*k, V((x, y, z+.35))+d*L+s*k], .04, YEL) for k in (-.5, .5)]
 if G >= 3:                                              # the third, small tank: 2 m across, 10 m tall
-    c = (17.2, 2.4); m = CREAM[0] if G == 3 else WHITE; revolve(c, [(.25, 1.5), (.5, 1.5), (.5, .9)], CONC, 40); revolve(c, [(.5, .8), (1.4, 1.), (9.1, 1.)], m, 48); revolve(c, [(9.1+.9*math.sin(t*math.pi/16), math.cos(t*math.pi/16)) for t in range(9)], m, 48)
+    c = (7.1, 2.6); m = CREAM[0] if G == 3 else WHITE; revolve(c, [(.25, 1.5), (.5, 1.5), (.5, .9)], CONC, 40); revolve(c, [(.5, .8), (1.4, 1.), (9.1, 1.)], m, 48); revolve(c, [(9.1+.9*math.sin(t*math.pi/16), math.cos(t*math.pi/16)) for t in range(9)], m, 48)
     [revolve(c, [(z, 1.), (z, 1.08), (z+.16, 1.08), (z+.16, 1.)], OX, 48, False) for z in (1.5, 4.2, 6.8, 9.)]; tube([(c[0], c[1]+.9, 7.6), (c[0], c[1]+2., 7.6), (c[0], c[1]+2., 5.4)], .18, lag, .4); tube([(c[0]+1.12, c[1]-.2, .5), (c[0]+1.12, c[1]-.2, 9.3)], .05, YEL); tube([(c[0]+1.12, c[1]+.2, .5), (c[0]+1.12, c[1]+.2, 9.3)], .05, YEL)
 if G == 4:                                              # closed machinery fills the rest of the plot and joins the towers
     spine(A, RA, -2.0, ea[-1]-1., 3.4); spine(B, RB, 2.9, eb[-1]-1., 2.6)
-    body(.8, 20.6, 5., 16., .25, 9.4, GRAPH, .9); body(1.6, 19.8, 4.7, 15.4, 3.6, 7.4, WHITE, .5); box(2.4, 19., 4.62, 4.72, 4.6, 6.4, GLASS); [fan(3.7+3.5*i, y, 9.4, 1.4, STAIN, .35) for i in range(5) for y in (7.6, 12.6)]
-    body(22.6, 39.4, 21., 39.4, .25, 10.6, GRAPH, 1.); body(22.2, 39.7, 22.2, 38.2, 4., 8.4, WHITE, .5); [fan(26.+4.9*i, y, 10.6, 1.9, STAIN, .35) for i in range(3) for y in (25., 30.2, 35.4) if (i, y) != (0, 35.4)]
-    body(1.2, 14.2, .6, 4., .25, 4.2, WHITE, .4); box(1.9, 13.5, .52, .62, 1.7, 3.3, GLASS); box(1.4, 14., .54, .62, .7, .95, TRIM)
-    x, y = 21.4, 18.8; body(x-1.6, x+1.6, y-1.6, y+1.6, .25, ea[-1]+2., WHITE, .4); box(x-.7, x+.7, y-1.66, y-1.6, 3., ea[-1], GLASS); box(x-1.66, x-1.6, y-.7, y+.7, 3., ea[-1], GLASS)
+    body(26.4, 39.2, 21.2, 29., .25, 6.6, GRAPH, .8); body(26., 39.5, 22., 28.2, 2.4, 5., WHITE, .4); [fan(28.6+4.2*i, 25.1, 6.6, 1.7, STAIN, .35) for i in range(3)]
+    drum((23.8, 33.4, 6.4), (38.8, 33.4, 6.4), 1.85, STAIN, (.2, .8)); drum((25., 37.4, 2.6), (38., 37.4, 2.6), 1.35, WHITE, (.2, .8)); tube([(30, 33.4, 5.), (30, 37.4, 5.), (30, 37.4, 3.8)], .35, STAIN, .7)
+    x, y = 23.4, 19.7; body(x-1.6, x+1.6, y-1.6, y+1.6, .25, ea[-1]+2., WHITE, .4); box(x-.7, x+.7, y-1.66, y-1.6, 3., ea[-1], GLASS); box(x-1.66, x-1.6, y-.7, y+.7, 3., ea[-1], GLASS)
     for c, R, ed in ((A, RA, ea), (B, RB, eb)):
         d = (V((*c, 0))-V((x, y, 0))); L = d.length-R+.1; d = d.normalized(); a = math.atan2(d.y, d.x)
         for z in ed[1:]: o = body(-L/2, L/2, -1., 1., 0, 2.4, GRAPH, .25); m = V((x, y, z+.4))+d*L/2; o.location = m; o.rotation_euler[2] = a; o = box(-L/2+.3, L/2-.3, -1.04, 1.04, 0, 1., GLASS); o.location = m+V((0, 0, .1)); o.rotation_euler[2] = a
     for c, R, z in ((A, RA, 47.), (B, RB, 27.)):         # an inspection robot travels round the shell on a rail
         ring(c, R, R+.35, z, STAIN, .3); a = S-.72; u = V((math.cos(a), math.sin(a), 0)); o = body(-.9, .9, -.6, .6, 0, 1.6, OX if 0 else mat("robot", "d9822b", .4), .2); o.location = V((*c, z+.2))+u*(R+.8); o.rotation_euler[2] = a+math.pi/2
 if G in (2, 3): tube([(0, 18.4, 1.4), (1.1, 18.4, 1.4), (1.1, 18.4, 6.), (3.6, 21.9, 6.)], .5, DARK, .7)
-for x, y in ((10.6, 4.9), (23.6, 1.), (24.6, 2.)) if G == 1 else ((12.6, 1.6) if G < 4 else (15.2, 1.2), (20.6, 2.6), (22.4, 1.4)): person(x, y)
-pickup(8, -6.6); [box(-7.4, -7., 34, 34.4, z, z+10, YEL if i % 2 == 0 else DARK) for i, z in enumerate(range(0, HA, 10))]
+for x, y in ((9.6, 1.), (23.9, 1.), (24.6, 2.)): person(x, y)
+if '--plain' not in sys.argv: pickup(8, -6.6); [box(-7.4, -7., 34, 34.4, z, z+10, YEL if i % 2 == 0 else DARK) for i, z in enumerate(range(0, HA, 10))]
 shoot(OUT, (17.0, 17, 32.5), 118, 1000, 1500, dict(pole=(-7.2, 34.2, HA), a=(*A, HA), b=(*B, HB), third=(17.2, 1.4, 9)))

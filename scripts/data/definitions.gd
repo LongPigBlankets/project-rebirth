@@ -30,6 +30,7 @@ const PROCESS_G2 := ["heat_exchanger_g2","settling_tank_g2","flow_heater_g2","gr
 ## The wheel pan mixes concrete only. The other two work in lines with the process equipment (docs/mixer.md).
 const MACHINE_TOOLS := ["machine_tool_g1","machine_tool_g2","machine_tool_g3","machine_tool_g4","machine_tool_g5"]
 const ASSEMBLIES := ["assembly_g1","assembly_g2","assembly_g3","assembly_g4"]
+const PROCESS_TOWERS := ["process_column_g1","process_column_g2","process_column_g3","process_column_g4"]
 const MIXERS := ["mixer_g1","mixer_g2","mixer_g3"]
 const PROCESS_G1 := ["heat_exchanger_g1","settling_tank_g1","flow_heater_g1","granulator_g1"]
 const PROCESS_EQUIPMENT := PROCESS_G1 + PROCESS_G2

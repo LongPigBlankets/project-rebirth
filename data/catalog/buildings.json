@@ -15298,15 +15298,14 @@
     "grade": 1,
     "tech_level": 2,
     "industry": "chemistry",
-    "name": "Process Column G1",
+    "name": "Process Tower G1",
     "footprint": [
-      6,
-      6
+      20,
+      20
     ],
-    "asset": "res://assets/buildings/reviewed/process_column_g1_filled.glb",
-    "factory": "workshop",
-    "prototype": true,
-    "hit_height": 13.85,
+    "asset": "res://assets/buildings/process_tower/process_tower_g1.glb",
+    "factory": "power",
+    "hit_height": 50.05,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
@@ -15331,149 +15330,25 @@
       "research",
       "unlock"
     ],
-    "description": "Process Column G1.",
+    "description": "Two distillation towers of riveted plate in one crude oil plant, 50 and 40 m tall. Crude goes in, and each fraction leaves at its own height.",
     "ports": [],
     "port_areas": [],
     "kind": "module",
-    "sockets": [
-      {
-        "id": "stage_1",
-        "interface": "column/process-section-v2-8m",
-        "position": [
-          0,
-          1,
-          0
-        ],
-        "rotation_deg": [
-          0,
-          0,
-          0
-        ],
-        "clearance": {
-          "min": [
-            -4.12,
-            0,
-            -4.12
-          ],
-          "max": [
-            4.12,
-            4,
-            4.12
-          ]
-        }
-      },
-      {
-        "id": "stage_2",
-        "interface": "column/process-section-v2-8m",
-        "position": [
-          0,
-          6,
-          0
-        ],
-        "rotation_deg": [
-          0,
-          0,
-          0
-        ],
-        "clearance": {
-          "min": [
-            -4.12,
-            0,
-            -4.12
-          ],
-          "max": [
-            4.12,
-            4,
-            4.12
-          ]
-        }
-      }
-    ],
-    "placeable": true,
-    "column": {
-      "diameter_m": 8,
-      "permanent_base_height_m": 1,
-      "module_height_m": 4,
-      "intermediary_height_m": 1,
-      "slot_pitch_m": 5,
-      "floor_size_m": [
-        12,
-        12
-      ],
-      "filled_height_m": 13.75,
-      "empty_height_m": 10,
-      "section_interface": "column/process-section-v2-8m",
-      "slot_count": 2,
-      "frame_height_m": 10,
-      "dome_allowance_m": 3.75,
-      "dome_owner": "column chassis; fitted only in filled preset",
-      "dome_shell_rise_m": 3.5,
-      "receiver": {
-        "center_xz_m": [
-          5.35,
-          2.4
-        ],
-        "diameter_m": 1.1,
-        "top_m": 2.605,
-        "pipe_outer_diameter_m": 0.32,
-        "liquid_stub_m": [
-          5.75,
-          0.46,
-          1.45
-        ],
-        "gas_stub_m": [
-          5.75,
-          2.1,
-          1.4
-        ],
-        "ownership": "Receiver and lower support rack are chassis-owned; overhead/downpipe and upper mast leave with dome in empty review state.",
-        "semantics": "Visual receiver with liquid drain and gas takeoff; fluid behaviour and operating port declarations remain pending."
-      },
-      "variants": {
-        "filled": {
-          "process_slots": [
-            "stage_1",
-            "stage_2"
-          ],
-          "bypass_slots": []
-        },
-        "bottom_only": {
-          "process_slots": [
-            "stage_1"
-          ],
-          "bypass_slots": [
-            "stage_2"
-          ]
-        },
-        "top_only": {
-          "process_slots": [
-            "stage_2"
-          ],
-          "bypass_slots": [
-            "stage_1"
-          ]
-        },
-        "empty": {
-          "process_slots": [],
-          "bypass_slots": []
-        }
-      }
-    }
+    "placeable": true
   },
   {
     "id": "process_column_g2",
     "grade": 2,
     "tech_level": 4,
     "industry": "chemistry",
-    "name": "Process Column G2",
+    "name": "Process Tower G2",
     "footprint": [
-      6,
-      6
+      20,
+      20
     ],
-    "asset": "res://assets/buildings/reviewed/process_column_g2_filled.glb",
-    "factory": "workshop",
-    "prototype": true,
-    "hit_height": 18.85,
+    "asset": "res://assets/buildings/process_tower/process_tower_g2.glb",
+    "factory": "power",
+    "hit_height": 60.05,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
@@ -15498,161 +15373,25 @@
       "research",
       "unlock"
     ],
-    "description": "Process Column G2.",
+    "description": "Welded towers, 60 and 45 m tall. Ten fans cool the products over the pipe rack.",
     "ports": [],
     "port_areas": [],
     "kind": "module",
-    "sockets": [
-      {
-        "id": "stage_1",
-        "interface": "column/process-section-v2-8m",
-        "position": [
-          0,
-          1,
-          0
-        ],
-        "rotation_deg": [
-          0,
-          0,
-          0
-        ],
-        "clearance": {
-          "min": [
-            -4.12,
-            0,
-            -4.12
-          ],
-          "max": [
-            4.12,
-            4,
-            4.12
-          ]
-        }
-      },
-      {
-        "id": "stage_2",
-        "interface": "column/process-section-v2-8m",
-        "position": [
-          0,
-          6,
-          0
-        ],
-        "rotation_deg": [
-          0,
-          0,
-          0
-        ],
-        "clearance": {
-          "min": [
-            -4.12,
-            0,
-            -4.12
-          ],
-          "max": [
-            4.12,
-            4,
-            4.12
-          ]
-        }
-      },
-      {
-        "id": "stage_3",
-        "interface": "column/process-section-v2-8m",
-        "position": [
-          0,
-          11,
-          0
-        ],
-        "rotation_deg": [
-          0,
-          0,
-          0
-        ],
-        "clearance": {
-          "min": [
-            -4.12,
-            0,
-            -4.12
-          ],
-          "max": [
-            4.12,
-            4,
-            4.12
-          ]
-        }
-      }
-    ],
-    "placeable": true,
-    "column": {
-      "diameter_m": 8,
-      "permanent_base_height_m": 1,
-      "module_height_m": 4,
-      "intermediary_height_m": 1,
-      "slot_pitch_m": 5,
-      "floor_size_m": [
-        12,
-        12
-      ],
-      "filled_height_m": 18.75,
-      "empty_height_m": 15,
-      "section_interface": "column/process-section-v2-8m",
-      "slot_count": 3,
-      "frame_height_m": 15,
-      "dome_allowance_m": 3.75,
-      "dome_owner": "column chassis; fitted only in filled preset",
-      "dome_shell_rise_m": 3.5,
-      "receiver": {
-        "center_xz_m": [
-          5.35,
-          2.4
-        ],
-        "diameter_m": 1.1,
-        "top_m": 2.605,
-        "pipe_outer_diameter_m": 0.32,
-        "liquid_stub_m": [
-          5.75,
-          0.46,
-          1.45
-        ],
-        "gas_stub_m": [
-          5.75,
-          2.1,
-          1.4
-        ],
-        "ownership": "Receiver and lower support rack are chassis-owned; overhead/downpipe and upper mast leave with dome in empty review state.",
-        "semantics": "Visual receiver with liquid drain and gas takeoff; fluid behaviour and operating port declarations remain pending."
-      },
-      "variants": {
-        "filled": {
-          "process_slots": [
-            "stage_1",
-            "stage_2",
-            "stage_3"
-          ],
-          "bypass_slots": []
-        },
-        "empty": {
-          "process_slots": [],
-          "bypass_slots": []
-        }
-      },
-      "green_band_height_m": 1.2
-    }
+    "placeable": true
   },
   {
     "id": "process_column_g3",
     "grade": 3,
     "tech_level": 5,
     "industry": "chemistry",
-    "name": "Process Column G3",
+    "name": "Process Tower G3",
     "footprint": [
-      6,
-      6
+      20,
+      20
     ],
-    "asset": "res://assets/buildings/reviewed/process_column_g3_filled.glb",
-    "factory": "workshop",
-    "prototype": true,
-    "hit_height": 23.85,
+    "asset": "res://assets/buildings/process_tower/process_tower_g3.glb",
+    "factory": "power",
+    "hit_height": 80.05,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
@@ -15677,180 +15416,54 @@
       "research",
       "unlock"
     ],
-    "description": "Process Column G3.",
+    "description": "Clad towers, 80 and 60 m tall, with a lift, two decks of fans and a small third tank.",
     "ports": [],
     "port_areas": [],
     "kind": "module",
-    "sockets": [
-      {
-        "id": "stage_1",
-        "interface": "column/process-section-v2-8m",
-        "position": [
-          0,
-          1,
-          0
-        ],
-        "rotation_deg": [
-          0,
-          0,
-          0
-        ],
-        "clearance": {
-          "min": [
-            -4.12,
-            0,
-            -4.12
-          ],
-          "max": [
-            4.12,
-            4,
-            4.12
-          ]
-        }
-      },
-      {
-        "id": "stage_2",
-        "interface": "column/process-section-v2-8m",
-        "position": [
-          0,
-          6,
-          0
-        ],
-        "rotation_deg": [
-          0,
-          0,
-          0
-        ],
-        "clearance": {
-          "min": [
-            -4.12,
-            0,
-            -4.12
-          ],
-          "max": [
-            4.12,
-            4,
-            4.12
-          ]
-        }
-      },
-      {
-        "id": "stage_3",
-        "interface": "column/process-section-v2-8m",
-        "position": [
-          0,
-          11,
-          0
-        ],
-        "rotation_deg": [
-          0,
-          0,
-          0
-        ],
-        "clearance": {
-          "min": [
-            -4.12,
-            0,
-            -4.12
-          ],
-          "max": [
-            4.12,
-            4,
-            4.12
-          ]
-        }
-      },
-      {
-        "id": "stage_4",
-        "interface": "column/process-section-v2-8m",
-        "position": [
-          0,
-          16,
-          0
-        ],
-        "rotation_deg": [
-          0,
-          0,
-          0
-        ],
-        "clearance": {
-          "min": [
-            -4.12,
-            0,
-            -4.12
-          ],
-          "max": [
-            4.12,
-            4,
-            4.12
-          ]
-        }
-      }
+    "placeable": true
+  },
+  {
+    "id": "process_column_g4",
+    "grade": 4,
+    "tech_level": 5,
+    "industry": "chemistry",
+    "name": "Process Tower G4",
+    "footprint": [
+      20,
+      20
     ],
-    "placeable": true,
-    "column": {
-      "diameter_m": 8,
-      "permanent_base_height_m": 1,
-      "module_height_m": 4,
-      "intermediary_height_m": 1,
-      "slot_pitch_m": 5,
-      "floor_size_m": [
-        12,
-        12
-      ],
-      "filled_height_m": 23.75,
-      "empty_height_m": 20,
-      "section_interface": "column/process-section-v2-8m",
-      "slot_count": 4,
-      "frame_height_m": 20,
-      "dome_allowance_m": 3.75,
-      "dome_owner": "column chassis; fitted only in filled preset",
-      "dome_shell_rise_m": 3.5,
-      "receiver": {
-        "center_xz_m": [
-          5.35,
-          2.4
-        ],
-        "diameter_m": 1.1,
-        "top_m": 2.605,
-        "pipe_outer_diameter_m": 0.32,
-        "liquid_stub_m": [
-          5.75,
-          0.46,
-          1.45
-        ],
-        "gas_stub_m": [
-          5.75,
-          2.1,
-          1.4
-        ],
-        "ownership": "Receiver and lower support rack are chassis-owned; overhead/downpipe and upper mast leave with dome in empty review state.",
-        "semantics": "Visual receiver with liquid drain and gas takeoff; fluid behaviour and operating port declarations remain pending."
+    "asset": "res://assets/buildings/process_tower/process_tower_g4.glb",
+    "factory": "power",
+    "hit_height": 80.05,
+    "color": "7f8b8d",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {
+      "steel": 10
+    },
+    "construction_hours": 48,
+    "research": "weapons_repair",
+    "unlock": {
+      "room": "chemistry_room",
+      "room_grade": 4,
+      "knowledge": {
+        "chemistry": 200
       },
-      "variants": {
-        "filled": {
-          "process_slots": [
-            "stage_1",
-            "stage_2",
-            "stage_3",
-            "stage_4"
-          ],
-          "bypass_slots": []
-        },
-        "empty": {
-          "process_slots": [],
-          "bypass_slots": []
-        }
-      },
-      "green_band_height_m": 2.0,
-      "dome_base_ridge_height_m": 0.28,
-      "frame_plan": {
-        "shape": "regular_hexagon",
-        "circumradius_m": 5.7,
-        "posts": 6,
-        "north_stair_beam_recess": true
+      "practice": {
+        "industry": "chemistry"
       }
-    }
+    },
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "The same towers in ceramic panels. Sight glasses show the trays, and robots inspect the shells.",
+    "ports": [],
+    "port_areas": [],
+    "kind": "module",
+    "placeable": true
   },
   {
     "id": "separator_g1",

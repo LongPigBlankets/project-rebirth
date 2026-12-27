@@ -11,7 +11,7 @@ def ladder(stem, count=4, base=False):
 SHOPS=('workshop','advanced_workshop','modern_workshop','advanced_workshop_g4')
 KITCHENS=('improvised_kitchen','kitchen','food_hall')
 RETORTS=('retort','brick_retort','alloy_retort')
-COLUMNS=ladder('process_column',3)
+COLUMNS=ladder('process_column',4)
 CONDENSERS=ladder('condenser',3,True)
 ELECTROLYSERS=ladder('electrolyser',3)
 FURNACES=ladder('furnace',4,True)

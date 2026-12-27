@@ -42,6 +42,20 @@ func position(b,port:String) -> Vector3:
 	expect(sockets[b.kind].has(port),"Missing model socket "+b.kind+"."+port)
 	return center+Contract.rotate_position(sockets[b.kind].get(port,Vector3.ZERO),b.quarter_turns)
 
+var ground:=Vector2i(4,-56) # Where the last line stood; the next one looks there first.
+# Moves a whole line to the nearest place where all of it can stand, whatever the map.
+func settle(w:WorldState,nodes:Array) -> void:
+	for ring in range(0,60,2):
+		for y in range(-ring,ring+1,2):
+			for x in range(-ring,ring+1,2):
+				if maxi(absi(x),absi(y))!=ring: continue
+				var at:=ground+Vector2i(x,y)
+				if nodes.all(func(node): return w.placement_error(node.kind,node.tile+at,node.quarter_turns,node.id,true).is_empty()):
+					ground=at
+					for node in nodes: node.tile+=at
+					return
+	for node in nodes: node.tile+=ground
+
 func exercise(r:Dictionary,kind:String,choices:Array,turn:int) -> void:
 	var w:=WorldState.new(false)
 	w.needs_enabled=false
@@ -56,7 +70,8 @@ func exercise(r:Dictionary,kind:String,choices:Array,turn:int) -> void:
 	var nodes:=Fixture.assemble(w,b,r.production,choices)
 	var corner:=Vector2i.ZERO
 	for node in nodes: corner=corner.min(node.tile)
-	for node in nodes: node.tile+=Vector2i(4,-56)-corner
+	for node in nodes: node.tile-=corner
+	settle(w,nodes)
 	for node in nodes:
 		var error:=w.placement_error(node.kind,node.tile,node.quarter_turns,node.id,true)
 		expect(error.is_empty(),str(tag," ",node.kind," ",error))
@@ -136,14 +151,22 @@ func live_line() -> void:
 	var w:=WorldState.new()
 	w.needs_enabled=false
 	w.research.cheat_unlock_all=true
+	var r:Dictionary=Definitions.RECIPES["order_olefins_2_6289d6061530"]
+	# Lay the line out in a spare world, then place each machine as a player would.
+	var plan:=WorldState.new(false)
+	var first:=BuildingData.new()
+	first.kind="flow_heater_g1"
+	first.id=1
+	plan.buildings.append(first)
+	var drawn:=Fixture.assemble(plan,first,r.production,["heat_exchanger_g1","condenser_g3","process_column_g1"])
+	settle(w,drawn)
 	var nodes:=[]
-	for item in [["flow_heater_g1",4,4],["heat_exchanger_g1",12,4],["condenser_g3",20,6],["process_column_g1",23,4]]:
-		var machine:=w.place_building(item[0],Vector2i(item[1],item[2]),0,true)
-		expect(machine!=null,"Place live machine "+str(item))
+	for part in drawn:
+		var machine:=w.place_building(part.kind,part.tile,part.quarter_turns,true)
+		expect(machine!=null,"Place live machine "+part.kind)
 		if machine==null: return
 		nodes.append(machine)
 	var b=nodes[0]
-	var r:Dictionary=Definitions.RECIPES["order_olefins_2_6289d6061530"]
 	expect(w.set_recipe(b,r.id),"Select G2 olefins")
 	var worker:=SettlerData.new()
 	worker.id=w.next_id
@@ -161,7 +184,7 @@ func live_line() -> void:
 	var done:float=b.progress
 	nodes[3].enabled=false
 	w.advance(Definitions.TICK)
-	expect(b.progress==done and w.stock.ethane==1 and b.status.contains("Process Column"),"Disconnected column pauses batch "+b.status)
+	expect(b.progress==done and w.stock.ethane==1 and b.status.contains("Process Tower"),"Disconnected column pauses batch "+b.status)
 	for node in nodes.slice(1):
 		expect(not node.stats.has("process_owner") and not node.operation_working,"Release "+node.kind)
 	nodes[3].enabled=true
