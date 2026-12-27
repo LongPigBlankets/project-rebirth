@@ -19,7 +19,7 @@ func run() -> void:
 			expect(Cargo.Carts.load_cargo(carrier,"phosgene",1)==int(allowed),"Phosgene loading on "+method)
 	# Every catalogue good has a dedicated HUD texture. Utility flows and
 	# inspection progress do not form items on the ground or the truck bed.
-	var nonphysical:=["maintenance","compute","hot_water","steam","heat","electricity","mechanical_power","molten_glass","polluted_exhaust","supercritical_co2"]
+	var nonphysical:=["maintenance","compute","hot_water","steam","heat","electricity","mechanical_power","molten_glass","polluted_exhaust","toxic_exhaust","supercritical_co2"]
 	var phases:Dictionary=preload("res://scripts/data/catalog.gd").document("production").rules.phases
 	for good in Definitions.GOODS:
 		expect(preload("res://scripts/good_icons.gd").installed(good)!=null,good+" installed HUD art")

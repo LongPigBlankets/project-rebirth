@@ -223,6 +223,7 @@
       "settling_tank_g2",
       "flow_heater_g1",
       "flow_heater_g2",
+      "flow_heater_g3",
       "granulator_g1",
       "granulator_g2",
       "compressor_g1",
@@ -242,6 +243,7 @@
       "process_column_g1",
       "process_column_g2",
       "process_column_g3",
+      "process_column_g4",
       "particulate_filter_g1",
       "particulate_filter_g2",
       "particulate_filter_g3",
@@ -252,7 +254,13 @@
       "gas_reactor_g1",
       "gas_reactor_g2",
       "gas_reactor_g3",
-      "liquid_reactor_g1"
+      "coker_g1",
+      "coker_g2",
+      "coker_g3",
+      "liquid_reactor_g1",
+      "liquid_reactor_g2",
+      "liquid_reactor_g3",
+      "liquid_reactor_g4"
     ]
   },
   {

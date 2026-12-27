@@ -562,6 +562,47 @@ func refresh_buildings() -> void:
 				"assembly_g3":[[Vector3(6.4,7.9,4.),Vector2(-.5,-1.4)],[Vector3(15.3,6.2,3.4),Vector2(0,-1.55)],[Vector3(4.,5.4,5.1),Vector2(-5.65,1.95)],[Vector3(5.4,5.4,5.1),Vector2(5.,1.95)]],
 				"assembly_g4":[[Vector3(4.,8.6,7.6),Vector2(-5.5,.7)],[Vector3(5.8,9.9,5.8),Vector2(-.7,-.2)],[Vector3(5.6,11.5,7.6),Vector2(4.9,.7)]]}[b.kind]:
 				_collider(visual,tall[0],Vector3(tall[1].x,tall[0].y*.5,tall[1].y),"building",b.id)
+		elif not b.under_construction and b.kind in Definitions.PROCESS_TOWERS:
+			# The yard, both towers, the rack with its fans, the coolers behind, and from grade 3 the lift: what stands behind can still be picked.
+			_collider(node,Vector3(footprint.x*2,2.4,footprint.y*2),Vector3.UP*1.2,"building",b.id)
+			var g:=Definitions.PROCESS_TOWERS.find(b.kind)
+			var tall:=[[Vector3(17.6,hit_height-2.,17.6),Vector2(-8.6,-8.6)],[Vector3(13.2,[40.,45.,60.,60.][g]-1.5,13.2),Vector2(11.1,11.1)],[Vector3(18.6,[7.4,10.,14.4,12.][g],10.4),Vector2(-9.,10.)],[Vector3(16.4,8.2,17.),Vector2(10.6,-8.5)]]
+			if g>1: tall.append([Vector3(3.,74.,3.),Vector2(3.4,.3)])
+			for part in tall: _collider(visual,part[0],Vector3(part[1].x,part[0].y*.5,part[1].y),"building",b.id)
+		elif not b.under_construction and b.kind in Definitions.REFORMERS:
+			# The yard, then the fireboxes, the chimney, the heat exchanger and what else stands high: each a size and a place.
+			_collider(node,Vector3(footprint.x*2,2.4,footprint.y*2),Vector3.UP*1.2,"building",b.id)
+			for part in [[[Vector3(10.,12.6,10.4),Vector2(-5.,0)],[Vector3(3.6,20.,3.6),Vector2(-4.,-9.)],[Vector3(6.6,10.,12.),Vector2(5.3,1.)],[Vector3(7.4,6.4,5.),Vector2(-6.,8.)]],
+				[[Vector3(10.,12.8,21.6),Vector2(-5.,1.8)],[Vector3(3.6,23.6,3.6),Vector2(-4.,-11.)],[Vector3(6.6,11.2,20.),Vector2(6.6,.6)]],
+				[[Vector3(11.,17.,17.4),Vector2(-4.5,-.2)],[Vector3(4.2,29.6,6.),Vector2(-4.,-10.)],[Vector3(7.2,12.6,18.6),Vector2(6.3,-.6)],[Vector3(4.2,15.,4.2),Vector2(7.,-10.8)],[Vector3(11.6,9.8,4.4),Vector2(-4.2,10.8)]]][Definitions.REFORMERS.find(b.kind)]:
+				_collider(visual,part[0],Vector3(part[1].x,part[0].y*.5,part[1].y),"building",b.id)
+		elif not b.under_construction and b.kind in Definitions.GAS_REACTORS:
+			# The yard, then the vessel in its frame, the cooler, and from grade 2 the regenerator and the hopper, at grade 3 the row of bottles.
+			var g:=Definitions.GAS_REACTORS.find(b.kind)
+			_collider(node,Vector3(footprint.x*2,3.2,footprint.y*2),Vector3.UP*1.6,"building",b.id)
+			var bodies:=[[Vector3(11.4,[17.1,19.5,21.6][g],11.4),Vector2(-1.6,-1.)],[Vector3(3.6,[20.4,22.8,24.8][g],3.6),Vector2(6.5,.6)]]
+			if g>0: bodies.append_array([[Vector3(5.2,[0.,16.,17.][g],5.2),Vector2(6.,-5.6)],[Vector3(4.2,7.2,4.2),Vector2(6.8,6.8)]])
+			if g>1: bodies.append([Vector3(1.6,9.1,10.6),Vector2(-8.2,-1.4)])
+			for part in bodies: _collider(visual,part[0],Vector3(part[1].x,part[0].y*.5,part[1].y),"building",b.id)
+		elif not b.under_construction and b.kind in Definitions.COKERS:
+			# The yard with the pit, then the drums with their derricks, the frame behind, the oil column, the crane, and the kiln or the recovered equipment.
+			var g:=Definitions.COKERS.find(b.kind)
+			_collider(node,Vector3(footprint.x*2,2.6,footprint.y*2),Vector3.UP*1.3,"building",b.id)
+			var bodies:=[[Vector3(3.6,[23.8,27.8,30.8][g],3.6),Vector2(7.6,-9.6)],[Vector3(11.8,8.,7.4),Vector2(-3.2,5.1)]]
+			if g==0: bodies.append_array([[Vector3(6.6,32.3,6.6),Vector2(-6.05,-3.7)],[Vector3(6.6,22.,5.),Vector2(-6.05,-9.2)],[Vector3(6.6,8.2,9.6),Vector2(.8,-5.6)],[Vector3(3.6,5.2,3.8),Vector2(7.3,-1.)]])
+			else: bodies.append_array([[Vector3(12.8,[0.,23.6,25.2][g],6.6),Vector2(-3.2,-3.7)],[Vector3(12.8,[0.,23.6,25.2][g],5.),Vector2(-3.2,-9.2)],[Vector3(9.4,[0.,36.3,39.8][g],4.4),Vector2(-3.2,-3.7)],[Vector3(4.4,8.6,16.),Vector2(7.45,1.7)],[Vector3(2.,14.4,2.),Vector2(7.75,-5.5)]])
+			if g>1: bodies.append_array([[Vector3(1.8,34.2,1.8),Vector2(4.1,-9.6)],[Vector3(6.4,5.6,2.2),Vector2(-1.2,10.4)]])
+			for part in bodies: _collider(visual,part[0],Vector3(part[1].x,part[0].y*.5,part[1].y),"building",b.id)
+		elif not b.under_construction and b.kind in Definitions.LIQUID_REACTORS:
+			# The yard, then the kettle, and what stands high round it at each grade: tanks, the chimney, columns, the second kettle, the pressure vessels.
+			var g:=Definitions.LIQUID_REACTORS.find(b.kind)
+			_collider(node,Vector3(footprint.x*2,2.6,footprint.y*2),Vector3.UP*1.3,"building",b.id)
+			var bodies:=[[Vector3([9.2,8.8,9.8,10.8][g],[6.2,8.4,11.2,11.6][g],[9.2,8.8,9.8,10.8][g]),Vector2(-1.8,-1.2)]]
+			bodies.append_array([[[Vector3(2.2,9.6,2.2),Vector2(-5.6,-7.4)],[Vector3(5.6,6.8,7.2),Vector2(6.,-3.)]],
+				[[Vector3(3.6,12.2,3.6),Vector2(-6.,-6.9)],[Vector3(4.2,9.,8.8),Vector2(6.3,-3.4)],[Vector3(7.4,5.4,2.6),Vector2(1.4,6.)]],
+				[[Vector3(4.,17.2,4.),Vector2(-6.3,-6.7)],[Vector3(5.6,18.,5.6),Vector2(5.9,-5.7)],[Vector3(5.8,9.,5.8),Vector2(6.,.8)],[Vector3(7.4,7.,3.2),Vector2(.6,6.6)],[Vector3(3.,6.,3.),Vector2(6.,7.)]],
+				[[Vector3(3.6,20.4,3.6),Vector2(-6.2,-7.1)],[Vector3(5.4,21.6,3.2),Vector2(6.2,-6.1)],[Vector3(5.8,9.2,5.8),Vector2(5.8,-.3)],[Vector3(10.,5.9,4.),Vector2(.7,6.5)],[Vector3(4.2,13.,1.9),Vector2(-1.6,6.5)],[Vector3(2.4,8.,5.2),Vector2(7.4,5.9)]]][g])
+			for part in bodies: _collider(visual,part[0],Vector3(part[1].x,part[0].y*.5,part[1].y),"building",b.id)
 		elif not b.under_construction and b.kind=="mixer_g1":
 			# The yard with the pan, and the shed and water tank behind it.
 			_collider(node,Vector3(footprint.x*2,2.4,footprint.y*2),Vector3.UP*1.2,"building",b.id)
@@ -911,9 +952,9 @@ func update_people(playback_delta:float=0.0,speed:float=1.0) -> void:
 				var owner=state.get_building(int(b.stats.process_owner)) if b.stats.has("process_owner") else b
 				var order:Dictionary=Definitions.RECIPES.get(owner.current_recipe,{}) if owner!=null else {}
 				mixer.run(playback_delta,state.usable_building(b) and b.mode=="production" and (b.status.begins_with("Producing") or b.stats.has("process_owner") and b.operation_working),owner==b and not order.is_empty() and Definitions.GOODS[order.produces[0].good].transport_class=="bulk")
-		if (b.kind in ["compressor_g1","furnace_g3","furnace_g4"] or b.kind in Definitions.MACHINE_TOOLS or b.kind in Definitions.ASSEMBLIES) and building_nodes.has(b.id):
+		if (b.kind in ["compressor_g1","furnace_g3","furnace_g4"] or b.kind in Definitions.MACHINE_TOOLS or b.kind in Definitions.ASSEMBLIES or b.kind in Definitions.PROCESS_TOWERS or b.kind in Definitions.REFORMERS or b.kind in Definitions.COKERS or b.kind in Definitions.LIQUID_REACTORS) and building_nodes.has(b.id):
 			var machine=building_nodes[b.id].find_child("DetailedPower_"+b.kind,true,false)
-			if machine!=null and machine.has_method("run"): machine.run(playback_delta,state.usable_building(b) and b.mode=="production" and b.status.begins_with("Producing"))
+			if machine!=null and machine.has_method("run"): machine.run(playback_delta,state.usable_building(b) and b.mode=="production" and (b.status.begins_with("Producing") or b.stats.has("process_owner") and b.operation_working))
 		if b.kind=="heat_source" and building_nodes.has(b.id):
 			var tunnel=building_nodes[b.id].find_child("DetailedSteel_heat_source",true,false)
 			if tunnel!=null and tunnel.has_method("burn"): tunnel.burn(playback_delta,state.usable_building(b) and b.mode=="production" and b.status.begins_with("Producing"),int(DataSchema.number(b.stats.get("workers_present"))))

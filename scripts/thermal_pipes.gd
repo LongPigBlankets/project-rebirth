@@ -3,7 +3,7 @@ extends RefCounted
 ## Positive range is metres of steam left, 0 down to (but excluding) -HOT is hot water.
 const Inventory=preload("res://scripts/graded_inventory.gd")
 const BOILERS=["boiler","boiler_g2"]
-const SOURCES=["boiler","boiler_g2","heat_recovery","steam_turbine_block"]
+const SOURCES=["boiler","boiler_g2","heat_source","heat_recovery","steam_turbine_block"]
 const STEP:=1000
 const HOT:=5000
 const LABELS=["","Low","Medium","High","Superhigh"]
@@ -165,6 +165,8 @@ static func outlet_range(world,boiler,steam:bool) -> int:
 			var lots:=batches(boiler,token)
 			if not lots.is_empty(): return lots[0].range
 	var recipe:Dictionary=Definitions.RECIPES.get(boiler.current_recipe,{})
+	for entry in recipe.get("produces",[]): # A Heat Source on Diesel: its steam is as hot as its fire.
+		if entry.good=="heat": return int(entry.grade)*STEP
 	for entry in recipe.get("consumes",[]):
 		if entry.good!="heat" or recipe.product_family!="steam": continue
 		if boiler.stats.has("steam_heat"): return int(boiler.stats.steam_heat)*STEP

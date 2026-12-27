@@ -2024,8 +2024,9 @@ func _fill_recipe_picker(picker:OptionButton, allowed:Array, selected:String, qu
 		picker.set_item_metadata(idx,id)
 		var tip:=str(r.name," · ",meta.get("station",Definitions.BUILDINGS[r.building_type].name))
 		if meta.has("retort"): tip+="\n"+meta.detail
-		if meta.has("line"):
-			tip+="\n"+preload("res://scripts/process_lines.gd").guide(host,meta.line)
+		var needs:Array=preload("res://scripts/process_lines.gd").edges(host,meta)
+		if not needs.is_empty():
+			tip+="\n"+preload("res://scripts/process_lines.gd").guide(host,needs)
 		if slow: tip+="\nHalf speed here. Full speed at "+Definitions.BUILDINGS[r.building_type].name+"."
 		var warning:String=preload("res://scripts/data/catalog.gd").document("production_warnings").get(id,"")
 		if not warning.is_empty(): tip+="\n"+warning
@@ -2052,7 +2053,7 @@ func _recipe_controls(b) -> void:
 			_hint(inspector,"Part of "+Definitions.cached_recipe(owner.kind,owner.current_recipe).name+". Assign workers or change the order at "+Definitions.BUILDINGS[owner.kind].name+".")
 			return
 	if process_kind=="heat_exchanger_g1":
-		_hint(inspector,"Join the gas inlet to a Heating Container or Gas Reactor. Select the order at the start of the line.")
+		_hint(inspector,"Stand it against a Gas Reactor, gas inlet to product outlet. Select the order at the reactor.")
 		return
 	var allowed: Array=Definitions.BUILDING_TYPES[b.kind].allowed_recipes
 	var half_speed: Array=Definitions.BUILDING_TYPES[b.kind].half_speed
@@ -2092,6 +2093,8 @@ func _recipe_controls(b) -> void:
 	if not warning.is_empty(): _hint(inspector,warning)
 	if current.id in half_speed:
 		_paragraph(inspector,"Half speed · each batch takes twice as long here. Full speed at "+Definitions.BUILDINGS[current.building_type].name+".",GOLD)
+	var times:float=current.production.get("paces",{}).get(b.kind,1.)
+	if times>1. and not current.production.has("line"): _hint(inspector,"%d times the speed of the lowest grade that makes this. Each grade makes twice as much as the one below."%int(times))
 	if not current.produces.is_empty():
 		var made:Dictionary=current.produces[0]
 		var kind:String=state.Carts.BUILT.get(state.Inventory.key(made.good,int(made.grade)),"")
@@ -2106,8 +2109,10 @@ func _recipe_controls(b) -> void:
 		if process_kind=="granulator_g1":
 			station="Granulation" if spec.has("line") else "Powder drying"
 		_paragraph(inspector,str(spec.group,"  /  ",station),GOLD)
-		if spec.has("line"):
-			_hint(inspector,preload("res://scripts/process_lines.gd").guide(b.kind,spec.line))
+		var needs:Array=preload("res://scripts/process_lines.gd").edges(b.kind,spec)
+		if not needs.is_empty():
+			_hint(inspector,preload("res://scripts/process_lines.gd").guide(b.kind,needs))
+		if spec.has("equipment") and (b.kind in Definitions.GAS_REACTORS or b.kind in Definitions.COKERS or b.kind in Definitions.LIQUID_REACTORS) and b.kind.begins_with(spec.get("equipment_of","")): _hint(inspector,"Made with the "+spec.equipment+", which the lower grades do not have.")
 		if spec.get("temporary_host",false):
 			_hint(inspector,"Temporary production site until the dedicated facility is available.")
 		if spec.has("deposit"):
@@ -2264,7 +2269,7 @@ func _refresh_inspector() -> void:
 		if b.kind==Definitions.SCRUBBER: live_details.text+="\nPower draw · %.0f kW"%b.stats.get("draw_kw",0.)
 		if b.stats.has("exhaust_rate"):
 			var exhaust:Dictionary=b.stats.exhaust_rate
-			live_details.text+="\nVenting %.2f CO₂/h · %.2f toxic exhaust/h"%[exhaust.carbon_dioxide,exhaust.polluted_exhaust]
+			live_details.text+="\nVenting %.2f CO₂/h · %.2f polluted exhaust/h"%[exhaust.carbon_dioxide,exhaust.polluted_exhaust]
 			for good in exhaust.recovered:
 				live_details.text+="\nRecovered · %s %.3f/h"%[Definitions.GOODS[good].name,exhaust.recovered[good]]
 		if b.kind==Definitions.HEAT_RECOVERY:
@@ -2276,7 +2281,9 @@ func _refresh_inspector() -> void:
 			if b.kind in ["exhaust_tower","exhaust_chimneys"]:
 				for medium in DataSchema.dictionary(b.stats.get("exhaust_flow")):
 					live_details.text+="\n%s: %.1f units/h · %.2f total vented"%[str(medium).capitalize(),b.stats.exhaust_flow[medium],DataSchema.number(DataSchema.dictionary(b.stats.get("exhaust_totals")).get(medium))]
-			elif b.kind=="heat_source": live_details.text+=state.Industry.Exhaust.report(state,b)
+			elif b.kind=="heat_source":
+				live_details.text+=state.Industry.Exhaust.report(state,b)
+				if state.Industry.boils(b): live_details.text+="\nWater barrel · %.0f / %.0f L"%[state.Industry.Coolant.stored(b),state.Industry.Coolant.basin(b.kind)]
 			elif b.stats.has("exhaust_destination"):
 				var tower=state.get_building(int(b.stats.exhaust_destination))
 				live_details.text+="\nExhaust: "+(tower.display_name if tower!=null else "Local vent · optional exhaust module")

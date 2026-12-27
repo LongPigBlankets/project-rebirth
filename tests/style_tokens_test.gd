@@ -23,6 +23,9 @@ func _init() -> void:
 	var shown:=shell.albedo_color.srgb_to_linear()*float(Tokens.material("Shared_BlueShell").shell_mean_linear)
 	expect(Color(shown.r,shown.g,shown.b).linear_to_srgb().is_equal_approx(Tokens.paint_color("power")),"tint times the neutral shell's mean is the paint colour as written")
 	expect(Tokens.paint_color("chemistry").h>100.0/360.0 and Tokens.paint_color("chemistry").h<165.0/360.0,"chemistry is green")
+	for kind in ["process_column_g1","process_column_g4","contactor_g3","fractionating_tray_g2","condenser_g3","flow_heater_g1"]:
+		var hue:=Tokens.kind_color(kind,"chemistry").h*360.
+		expect(hue>255. and hue<300.,kind+" is petrochemical purple")
 	var legacy:=StandardMaterial3D.new(); legacy.resource_name="Chamber_BlueShell_Legacy"
 	Finish.paint_accent(legacy,"chemistry")
 	expect(legacy.albedo_color.is_equal_approx(Tokens.paint("chemistry")),"older Blue-named shells still take the paint")

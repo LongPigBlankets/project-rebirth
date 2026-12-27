@@ -49,11 +49,16 @@ A new module or a new footprint also needs:
 9. A list of its kinds in `scripts/data/definitions.gd`; its script in `scripts/power_factory.gd`; the line in `scripts/world_view.gd` that calls `run`.
 10. Remove its old entries from the tables in `scripts/shared_finish.gd`, or the new paint is painted over.
 11. Recipes in `tools/recipe_revisions.py`, then run that file; pace in `scripts/process_lines.gd`.
+    A recipe that needs a second machine has a `line`. An edge with `beside` only asks for a machine that touches, without ports; `touch` allows no pipe; `unless` names grades that have it built in. `production.equipment` keeps a recipe from the grade below.
 12. The derelict works in `scripts/restoration.gd`, if one of its machines is this kind: check that its conveyors still meet.
 
 ## The module's test
 
 Copy `tests/assembly_test.gd`. It checks what a picture does not show: the plot is filled, triangles are within limits, ports lie where goods leave, nothing leaves the plot while it moves, the one mechanism really does what it shows, it stops when work stops, and each grade makes what the grade before made. For new moving parts add a line on how they move together, such as gears that turn at the ratio of their teeth.
+
+Gas openings stand 0.45 m above the ground and liquid ones 0.65 m, in the middle of a 2 m tile. Put the model's `Port_` marks there from the start, or the test of the marks fails and neighbours do not join.
+
+When a new module replaces one with another look, `pair` compares the wrong things if the catalogue already names a committed version of the new model: give it `--was` a commit from before, or use an older game picture from `art_source/`.
 
 ## Tests
 

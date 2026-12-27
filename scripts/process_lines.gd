@@ -1,6 +1,7 @@
 extends RefCounted
 const Gas=preload("res://scripts/gas_pipes.gd")
 const Goods=preload("res://scripts/goods_lines.gd")
+const Heat=preload("res://scripts/furnace_heat.gd")
 ## One reservation per machine for the entire scheduler pass. The primary
 ## pays and runs the clock. Other nodes cannot also run their own orders.
 static func names(kinds:Array) -> String:
@@ -16,17 +17,24 @@ static func names(kinds:Array) -> String:
 		if consecutive: return stem+" G%d–G%d"%[first,first+labels.size()-1]
 	return " / ".join(labels)
 
+## The machines an order needs beside the one it is given to. A better grade may have some of them built in.
+static func edges(kind:String,spec:Dictionary) -> Array:
+	return DataSchema.array(spec.get("line")).filter(func(edge): return kind not in edge.get("unless",[]))
+
 static func instruction(source,edge:Dictionary) -> String:
+	if edge.get("beside",false): return "Connect %s: it must touch %s" % [names(edge.kinds),names([source])]
+	if edge.get("touch",false): return "Connect %s: it must touch %s, %s to %s" % [names(edge.kinds),names([source]),edge.port.replace("_"," "),edge.peer.replace("_"," ")]
 	return "Connect %s (%s) to %s (%s)" % [names(edge.kinds),edge.peer.replace("_"," "),
 		names([source]),edge.port.replace("_"," ")]
 
-static func guide(kind:String,edges:Array) -> String:
+static func guide(kind:String,needs:Array) -> String:
+	if needs.is_empty(): return ""
 	var hints:=PackedStringArray()
-	for edge in edges:
+	for edge in needs:
 		hints.append(instruction(kind,edge) if edge.source==0 else
 			"Then join %s on that module to %s (%s)" % [edge.port.replace("_"," "),names(edge.kinds),edge.peer.replace("_"," ")])
-	var piped:=edges.any(func(edge): return edge.kinds.any(func(to): return gas_port(to,edge.peer)))
-	return ".\n".join(hints)+"."+("\nGas goes from one to the next where they touch, or by Gas Pipe." if piped else "")+"\nAssign workers here for the whole line."
+	var piped:=needs.any(func(edge): return edge.has("peer") and not edge.get("touch",false) and edge.kinds.any(func(to): return gas_port(to,edge.peer)))
+	return ".\n".join(hints)+"."+("\nGas goes from one to the next where they touch, or by Gas Pipe"+(", but not in the first step." if needs[0].get("touch",false) else ".") if piped else "")+"\nAssign workers here for the whole line."
 
 static func gas_port(kind:String,id:String) -> bool:
 	return DataSchema.array(Definitions.BUILDING_TYPES[kind].get("ports")).any(func(p): return p.id==id and p.transport_class=="gas")
@@ -35,9 +43,14 @@ static func gas_port(kind:String,id:String) -> bool:
 ## Each is [module, the pipes on the way, the pipe line they belong to].
 static func choices(world,source,edge:Dictionary) -> Array:
 	var net=world.industry; var found:=[]
+	if edge.get("beside",false): # It only has to stand against the other. Nothing passes between them that could be a good.
+		for other in world.buildings:
+			if other.id!=source.id and other.kind in edge.kinds and world.usable_building(other) and other.mode=="production" and Heat.touching(other,source): found.append([other,[],-1])
+		return found
 	var near=net.connected(world,source,edge.port)
 	if near!=null and near.kind in edge.kinds and net.direct.get(source.id,{}).get(edge.port)==edge.peer and net.connected(world,near,edge.peer)==source:
 		found.append([near,[],-1])
+	if edge.get("touch",false): return found
 	for end in DataSchema.array(net.gases.ends.get(source.id,{}).get(edge.port)):
 		var far=world.get_building(int(end.site))
 		if end.port==edge.peer and net.open(world,end) and world.usable_building(far) and far.mode=="production" and far.kind in edge.kinds:
@@ -63,7 +76,7 @@ static func plan(world,ordered:Array) -> Dictionary:
 		var reason:=""
 		var pipes:=[]
 		var holds:={}
-		for edge in spec.line:
+		for edge in edges(b.kind,spec):
 			var source=nodes[int(edge.source)]
 			var ready:=choices(world,source,edge).filter(func(one): return one[0] not in nodes)
 			if ready.is_empty():
@@ -80,7 +93,7 @@ static func plan(world,ordered:Array) -> Dictionary:
 				break
 			var helper=free[0][0]
 			if free[0][2]>=0: holds[free[0][2]]=gas
-			if gas_port(helper.kind,edge.peer):
+			if edge.has("peer") and gas_port(helper.kind,edge.peer):
 				if free[0][1].is_empty(): pipes.append([[source.id,edge.port],Gas.RATE[mini(Goods.grade(source.kind),Goods.grade(helper.kind))-1]])
 				for id in free[0][1]: pipes.append([id,Gas.RATE[0]])
 			nodes.append(helper)
@@ -107,21 +120,21 @@ static func rate(world,b,spec:Dictionary) -> float:
 	if b.kind in Definitions.MIXERS and spec.get("station")=="Concrete mixer": return pow(2.,Definitions.MIXERS.find(b.kind))
 	# Lumber an hour: 12, 24, 48, 96 and 192 in the five Machine Tools.
 	if b.kind in Definitions.MACHINE_TOOLS and spec.get("station")=="Sawing": return [1.,2.,4.,8.,16.][Definitions.MACHINE_TOOLS.find(b.kind)]
-	var speed:=maxf(1.,Definitions.process_pace(b.kind))
-	if not spec.has("line"): return speed
-	# Only the five scalable equipment families throttle the process.
-	# Fixed auxiliaries such as a condenser do not cancel the G2 upgrade.
-	var fast:=false
-	var slow:=false
-	for id in reservation(world,b).members:
-		var member=world.get_building(id)
-		var pace:=Definitions.process_pace(member.kind)
-		if pace==1.: slow=true
-		if pace==2.: fast=true
-		if member==b: continue
+	var own:Dictionary=spec.get("paces",{})
+	if not spec.has("line"): return own.get(b.kind,1.)
+	# The slowest machine that comes in several grades sets the pace of a line.
+	# Fixed auxiliaries such as a condenser do not cancel a better grade.
+	var needs:=edges(b.kind,spec)
+	var paces:=[]
+	if own.has(b.kind): paces.append(own[b.kind])
+	var members:Array=reservation(world,b).members
+	for i in range(1,members.size()):
+		var member=world.get_building(members[i])
+		var among:Dictionary=needs[i-1].get("paces",{})
+		if among.has(member.kind): paces.append(among[member.kind])
 		member.operation_working=true
 		member.status="Running with "+Definitions.BUILDINGS[b.kind].name
-	return 2.0 if fast and not slow else 1.0
+	return paces.min() if not paces.is_empty() else 1.
 
 ## The gas one batch sends down the line: what it uses or makes of gas, whichever is more. A line with steam or vapour
 ## only between its machines counts as one.

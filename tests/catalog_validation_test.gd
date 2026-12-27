@@ -94,6 +94,8 @@ func needs(recipe: Dictionary) -> Array:
 
 func reachability(recipes:Dictionary) -> void:
 	var available:=world_sources()
+	for site in Definitions.BUILDING_TYPES.values(): # Fumes come with the fire, not from a recipe.
+		for medium in site.exhaust_profile: add(available,str(medium)+"_exhaust",1)
 	var ran:={}
 	var changed:=true
 	while changed:

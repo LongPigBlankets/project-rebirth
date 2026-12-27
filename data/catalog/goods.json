@@ -656,6 +656,7 @@
   {"id": "tyre", "name": "Tyre", "category": "count", "unit": "piece", "display_unit": "piece", "transport_class": "palletized", "tags": ["haulable", "catalogue"]},
   {"id": "molten_glass", "name": "Molten Glass", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "liquid", "tags": ["building_only", "catalogue"], "allowed_transport": ["building_connection"]},
   {"id": "polluted_exhaust", "name": "Polluted Exhaust", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "exhaust", "tags": ["building_only", "catalogue"], "allowed_transport": ["building_connection"]},
+  {"id": "toxic_exhaust", "name": "Toxic Exhaust", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "exhaust", "tags": ["building_only", "catalogue"], "allowed_transport": ["building_connection"]},
   {"id": "supercritical_co2", "name": "Supercritical CO₂", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "gas", "tags": ["building_only", "catalogue"], "allowed_transport": ["building_connection"]},
   {"id": "bauxite", "name": "Bauxite", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "bulk", "tags": ["haulable", "catalogue"]},
   {"id": "chromium_ore", "name": "Chromium Ore", "category": "mass", "unit": "kg", "display_unit": "kg", "transport_class": "bulk", "tags": ["haulable", "catalogue"]},

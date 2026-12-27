@@ -22,6 +22,12 @@ static func view(kind:String):
 static func gives(kind:String) -> float: return GIVES[grade(kind)-1]
 static func needs(kind:String) -> float: return NEEDS[grade(kind)-1]
 static func capacity(kind:String) -> float: return float(Definitions.BUILDING_TYPES[kind].storage_capacity)
+## What the water inlet of a garden, an industrial farm or a Heat Source's barrel holds. 0 for everything else.
+static func basin(kind:String) -> float:
+	if kind not in Definitions.IRRIGATED_SITES and kind!="heat_source": return 0.
+	for port in Definitions.BUILDING_TYPES[kind].ports:
+		if float(port.get("storage_capacity",0.))>0.: return float(port.storage_capacity)
+	return 0.
 static func stored(b) -> float: return DataSchema.number(b.inventory_buffers.get("water"))
 
 ## Takes in what fits and returns that amount.
@@ -41,11 +47,11 @@ static func tick(world,network) -> void:
 		if not world.usable_building(b): continue
 		var store=network.piped(world,b,"liquid_in")
 		if store!=null and store.kind in STORES: _run(world,network,b,"liquid_in",store,b)
-	# A store also waters whatever its outlet is piped to.
+	# A store also waters whatever its outlet is piped to: a garden, or the barrel of a Heat Source.
 	for store in world.buildings:
 		if store.kind not in STORES or not world.usable_building(store): continue
 		var site=network.piped(world,store,"liquid_out")
-		if site!=null and site.kind in Definitions.IRRIGATED_SITES: _run(world,network,store,"liquid_out",store,site)
+		if site!=null and basin(site.kind)>0.: _run(world,network,store,"liquid_out",store,site)
 ## One minute's flow through the pipe on this port, from a store to a tank or a garden.
 static func _run(world,network,at,port:String,store,to) -> void:
 	var Lines:=preload("res://scripts/goods_lines.gd")
@@ -53,7 +59,7 @@ static func _run(world,network,at,port:String,store,to) -> void:
 	var amount:=minf(stored(store),Lines.flow(store,to,through))
 	if vessel(to.kind): amount=fill(to,amount)
 	else:
-		amount=clampf(float(Definitions.BUILDING_TYPES[to.kind].ports[0].storage_capacity)-stored(to),0.,amount)
+		amount=clampf(basin(to.kind)-stored(to),0.,amount)
 		to.inventory_buffers.water=stored(to)+amount
 	if amount<=0.: return
 	store.inventory_buffers.water=stored(store)-amount

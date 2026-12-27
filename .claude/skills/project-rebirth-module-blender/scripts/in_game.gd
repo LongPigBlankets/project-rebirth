@@ -13,9 +13,8 @@ func room(w:WorldState,kind:String,near:Vector2i) -> Vector2i:
 	return Vector2i(-1,-1)
 func recipe_for(kind:String,asked:String) -> Dictionary:
 	if asked!="": return Definitions.RECIPES.get(asked,{})
-	for id in Definitions.RECIPES:
-		var r:Dictionary=Definitions.RECIPES[id]
-		if r.get("building_type","")==kind or kind in r.get("hosts",[]): return r
+	for id in Definitions.BUILDING_TYPES[kind].get("allowed_recipes",[]):
+		if Definitions.RECIPES.has(id) and not Definitions.RECIPES[id].get("production",{}).has("line"): return Definitions.RECIPES[id]
 	return {}
 func run() -> void:
 	create_timer(100).timeout.connect(func(): print("TIMED OUT"); quit(1))
@@ -34,8 +33,13 @@ func run() -> void:
 		var size:=b.footprint(); b.under_construction=false; made.append([b,size])
 		var r:=recipe_for(kind,spec[1] if spec.size()>1 else "")
 		if not r.is_empty():
-			for c in r.get("consumes",[]): w.stock[preload("res://scripts/graded_inventory.gd").key(c.good,int(c.get("min_grade",1)))]=1000.
 			if not w.set_recipe(b,r.id): print("RECIPE REFUSED ",kind," ",r.id)
+			for c in r.get("consumes",[]):
+				var key:String=preload("res://scripts/graded_inventory.gd").key(c.good,int(c.get("min_grade",1)))
+				# Steam and heat are never in stock: a neighbour hands them over.
+				if c.good=="steam": preload("res://scripts/thermal_pipes.gd").add(b,key,20.,1000*int(c.get("min_grade",1)))
+				elif c.good=="heat": b.inventory_buffers[key]=20.
+				else: w.stock[key]=1000.
 		for work in b.work_tiles():
 			var s:=SettlerData.new(); s.id=w.next_id; w.next_id+=1; w.settlers.append(s); s.job="Work"; s.workplace_id=b.id; s.inside_building=b.id; s.position=Definitions.tile_center(work)
 			for d in ["mechanical","digging","metallurgy","chemistry","electrical"]: s.skills[d]=4

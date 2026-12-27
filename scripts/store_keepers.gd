@@ -108,7 +108,7 @@ static func _wanting(world,b,s,good:String,grade:int) -> Dictionary:
 			if other==b or not world.usable_building(other): continue
 			var room:=0.
 			if other.kind in Coolant.TANKS and b.kind in Coolant.STORES: room=Coolant.capacity(other.kind)-Coolant.stored(other)
-			elif other.kind in Definitions.IRRIGATED_SITES: room=float(Definitions.BUILDING_TYPES[other.kind].ports[0].storage_capacity)-Coolant.stored(other)
+			elif Coolant.basin(other.kind)>0. and (other.kind!="heat_source" or world.Industry.boils(other)): room=Coolant.basin(other.kind)-Coolant.stored(other)
 			elif Definitions.general_store(other.kind): room=DRINKING-Water.stored(other)
 			if room>=1.: found.append({"to":"building","id":other.id,"name":other.display_name,"good":"water","room":room,"rank":other.priority,"at":other.world_position()})
 	else:

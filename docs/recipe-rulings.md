@@ -34,7 +34,7 @@ Owner, later the same day: "separate vinegar from acid and make acid have only 3
 
 | Grade | Name | From |
 |---|---|---|
-| 1 | Sulfuric | 6 gypsum + 1 carbon + 1 water + 1 High heat to 3 + 2 lime, in a Process Column G1 from Tech Level 2 (*mine*); or the contact process from sulfur, as before, from Tech Level 3 |
+| 1 | Sulfuric | 6 gypsum + 1 carbon + 1 water + 1 High heat to 3 + 2 lime, in a Process Tower G1 from Tech Level 2 (*mine*); or the contact process from sulfur, as before, from Tech Level 3 |
 | 2 | Hydrochloric | the old grade 3 |
 | 3 | Hydrofluoric | the old grade 4 |
 

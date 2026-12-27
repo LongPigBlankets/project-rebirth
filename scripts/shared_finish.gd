@@ -13,7 +13,7 @@ const CONCRETE_WEAR:="res://assets/materials/industrial/surface_wear_concrete.pn
 const DETAILED:=["salvage_","advanced_","Kiln_Brick","FiredBrick","Steelworks_Iron","Timber","weathering","baked albedo","_albedo","Canvas","timber_grain","timber_boards","slate_courses"]
 ## The brick picture holds 11 courses. Most models lay it once per 4.2 m, which makes a course 38 cm high.
 const BRICK_REPEAT:=3.7
-const BRICK_KINDS:=["boiler","burner_g2","process_chamber_g2","coking_furnace","water_wheel","piston_chamber","shaft_corner","shaft_tee","shaft_cross","rolling_mill","rolling_mill_g2","steam_engine","steam_turbine","drawing_extrusion","process_heat_recovery_g2","transmission_g2","transmission_g2_corner","transmission_g2_tee","transmission_g2_cross","heat_battery_g1","joining_g1","crusher_g1","gas_storage_g1","gas_storage_g2","retort","brick_retort","particulate_filter_g1","contactor_g1","workshop_room_electrical","workshop_room_forge","workshop_room_forge_g2","workshop_room_mechanical","workshop_room_tools","liquid_filter_g1","process_column_g1","separator_g1","machine_works"]
+const BRICK_KINDS:=["boiler","burner_g2","process_chamber_g2","coking_furnace","water_wheel","piston_chamber","shaft_corner","shaft_tee","shaft_cross","rolling_mill","rolling_mill_g2","steam_engine","steam_turbine","drawing_extrusion","process_heat_recovery_g2","transmission_g2","transmission_g2_corner","transmission_g2_tee","transmission_g2_cross","heat_battery_g1","joining_g1","crusher_g1","gas_storage_g1","gas_storage_g2","retort","brick_retort","particulate_filter_g1","contactor_g1","workshop_room_electrical","workshop_room_forge","workshop_room_forge_g2","workshop_room_mechanical","workshop_room_tools","liquid_filter_g1","separator_g1","machine_works"]
 ## Laid at a course of about 18 cm.
 const BRICK_HALF_KINDS:=["workshop","advanced_workshop"]
 ## Large and right-sized brick in one mesh: projected in metres instead of by UV.
@@ -61,8 +61,6 @@ const PAINTED:={
 	"fractionating_tray_g4":["NeutralEnamel"],
 	"liquid_filter_g3":["CleanEnamel"],
 	"liquid_filter_g4":["SheetGrey","WhiteComposite"],
-	"process_column_g2":["CleanEnamel"],
-	"process_column_g3":["CleanEnamel"],
 	"particulate_filter_g3":["CleanEnamel"],
 	"particulate_filter_g4":["CleanEnamel"],
 }
@@ -74,7 +72,6 @@ const PAINT_KEPT:={"process_chamber":[],"cooling":[],"casting_mould":[],"electri
 const DARKENED:={
 	"condenser":{"SatinSteel":"iron","SteelFittings":"brass"},
 	"coolant_valve":{"TankGrey":"iron","SteelFittings":"brass"},
-	"process_column_g1":{"CoatedCabinet":"iron"},
 	"joining_g2":{"JoiningCastIron":"iron"},
 	"furnace":{"SheetGrey":"steel"},
 	"furnace_g2":{"SheetGrey":"steel"},
@@ -117,7 +114,6 @@ const RECOATED:={
 	"drawing_extrusion_g3":{"Iron":"plate"},
 	"alloy_retort":{"Blue":"paint","Fittings":"plate","Stone":"yard","Brick":"yard"},
 	"gas_storage_g3":{"SatinSteel":"stainless"},
-	"process_column_g3":{"Stainless":"stainless"},
 }
 ## Maps kept, but darker and less polished: part -> brightness.
 const DULLED:={
@@ -131,7 +127,6 @@ const CARVED:={
 	# The stop button in the same red stays red.
 	"compressor_g3":{"SignalRed":["paint",[AABB(Vector3(2.5,.2,-2.3),Vector3(1.1,3.4,1.1))]]},
 	"kaplan_turbine":{"ForgedIron":["rail",[AABB(Vector3(.86,.17,.54),Vector3(1.88,1.27,.08)),AABB(Vector3(.86,.17,-.62),Vector3(1.88,1.27,.08))]]},
-	"process_column_g2":{"SatinSteel":["rail",[AABB(Vector3(-5,1.97,-5),Vector3(10,.1,10)),AABB(Vector3(-5,6.97,-5),Vector3(10,.1,10)),AABB(Vector3(-5,11.97,-5),Vector3(10,.1,10))]]},
 	"drawing_extrusion_g2":{"Iron":["rail",[AABB(Vector3(2.05,2.98,-.63),Vector3(3.8,.24,.16)),AABB(Vector3(.98,1.29,1.15),Vector3(4.6,.22,.16))]]},
 	"crusher_g2":{"Iron":["yard",[AABB(Vector3(-15.1,.14,-10.1),Vector3(30.2,.08,20.2))]]},
 	"boiler":{"Iron":["brass",[AABB(Vector3(-1.42,.7,-.45),Vector3(.12,2.2,2.2)),AABB(Vector3(1.08,.7,-.45),Vector3(.12,2.2,2.2)),AABB(Vector3(-.16,.7,-.45),Vector3(.12,2.2,2.2))]]},
@@ -250,7 +245,7 @@ static func finished(source:StandardMaterial3D,kind:String,node_name:String) -> 
 	if belt and id.begins_with("Rubber"): m.albedo_color=Color(2.1,2.05,1.95)
 	if PALE_SLABS.has(id): m.albedo_color=Color(m.albedo_color*float(PALE_SLABS[id]),1.)
 	if not painted and coat.is_empty() and SOFT_METALS.has(id): m.roughness=SOFT_METALS[id]
-	if m.transparency==BaseMaterial3D.TRANSPARENCY_DISABLED and (belt or not _detailed(m)): _wear(m,"Concrete" if coat in ["yard","paving"] else "" if not coat.is_empty() else id,belt)
+	if m.transparency==BaseMaterial3D.TRANSPARENCY_DISABLED and (belt or not _detailed(m)) and not Finish.finished_in_blender(source.resource_name): _wear(m,"Concrete" if coat in ["yard","paving"] else "" if not coat.is_empty() else id,belt)
 	shared[key]=m
 	return m
 

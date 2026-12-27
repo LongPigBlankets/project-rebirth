@@ -923,6 +923,7 @@
   {"good_id": "molten_glass", "level": 3, "name": "Low-iron melt", "icon_modifier": "", "value_mult": 1},
   {"good_id": "molten_glass", "level": 4, "name": "High-purity melt", "icon_modifier": "", "value_mult": 1},
   {"good_id": "polluted_exhaust", "level": 1, "name": "Ducted stream", "icon_modifier": "", "value_mult": 1},
+  {"good_id": "toxic_exhaust", "level": 1, "name": "Ducted stream", "icon_modifier": "", "value_mult": 1},
   {"good_id": "supercritical_co2", "level": 1, "name": "Closed-loop working fluid", "icon_modifier": "", "value_mult": 1},
   {"good_id": "bauxite", "level": 1, "name": "Ungraded", "value_mult": 1, "icon_modifier": ""},
   {"good_id": "chromium_ore", "level": 1, "name": "Ungraded", "value_mult": 1, "icon_modifier": ""},

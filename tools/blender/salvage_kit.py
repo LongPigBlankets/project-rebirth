@@ -18,6 +18,7 @@ CON, BRICK, IRON, WOOD = 'Power_FineConcrete', 'Furnace_Brick', 'Power_ForgedIro
 UP = V((0, 0, 1)); SQUARE = g.SQUARE
 SHIFT = [0., 0.] # moves the picture on each painted plate, so that no two carry the same chips
 GRAIN = [1.]     # above 1, paint chips and stains come out smaller
+COARSE = {}      # for one finish only: below 1, its picture is drawn larger
 PLOT = [(3., 3.)]; TOP = [12.]; BASE = [1.]   # half the plot; the size of the node being drawn
 TINT = [1., 1., 1.]; PLACE = [Matrix.Identity(4)]; rnd = random.Random(7)
 near = lambda: g.LOD == 'near'
@@ -49,13 +50,13 @@ def spot(p, axis='Z'): return placed(Matrix.Translation(V(p)) @ (AXIS[axis] if i
 def faces(m, pts, fs, smooth=False, cols=None, uvs=None):
     dark = .40 if m == IRON else 1.; m = ZINC if m == IRON else m   # Bare machine iron is the same steel, dark with oil.
     b = g.bm(m); b.loops.layers.float_color.get('Weathering') or b.loops.layers.float_color.new('Weathering')
-    paint, uv = b.loops.layers.float_color['Weathering'], b.loops.layers.uv.active; at = PLACE[-1]; fine = FINE if m == BRICKS else .4; pts = [V(p) for p in pts]; put = [at @ p for p in pts]; big = now()*GRAIN[0]; vs = [b.verts.new(p) for p in put]
+    paint, uv = b.loops.layers.float_color['Weathering'], b.loops.layers.uv.active; at = PLACE[-1]; fine = (FINE if m == BRICKS else .4)*COARSE.get(m, 1.); pts = [V(p) for p in pts]; put = [at @ p for p in pts]; big = now()*GRAIN[0]; vs = [b.verts.new(p) for p in put]
     for f in fs:
         try: q = b.faces.new([vs[i] for i in f])
         except ValueError: continue
         q.smooth = smooth; n = (pts[f[1]]-pts[f[0]]).cross(pts[f[2]]-pts[f[0]]); n = [abs(x) for x in n]; k = n.index(max(n)); a = [i for i in range(3) if i != k]
         for l, i in zip(q.loops, f):
-            l[uv].uv = V(uvs[i] if uvs else (pts[i][a[0]]*fine, pts[i][a[1]]*fine))*big; s = min(1, .74+.26*max(0, put[i].z)/1.1); c = cols[i] if cols else TINT; l[paint] = (*[min(1., x*s*dark) for x in c], 1)
+            l[uv].uv = V(uvs[i])*COARSE.get(m, 1.)*big if uvs else V((pts[i][a[0]]*fine, pts[i][a[1]]*fine))*big; s = min(1, .74+.26*max(0, put[i].z)/1.1); c = cols[i] if cols else TINT; l[paint] = (*[min(1., x*s*dark) for x in c], 1)
 g.faces = faces
 box, tube, disc = g.box, g.tube, g.disc
 
@@ -185,12 +186,12 @@ def rungs(a, b, z0, z1, m=ZINC, step=.29):
 def rail(pts, h=.95):
     k = 1/now(); h *= k; pts = [V(p) for p in pts]; tint(.8); [pole(p, p+UP*h, .024*k) for p in pts]
     for a, b in zip(pts, pts[1:]): pole(a+UP*h, b+UP*h, .026*k); far() or pole(a+UP*h*.52, b+UP*h*.52, .02*k)
-def planks(x0, x1, y0, y1, z, along='x', wide=.21, t=.045, m=WOOD, seed=3):
+def planks(x0, x1, y0, y1, z, along='x', wide=.21, t=.045, m=WOOD, seed=3, v=1.):
     r = random.Random(seed)
-    if far(): tint(.75); return box(m, ((x0+x1)/2, (y0+y1)/2, z), (x1-x0, y1-y0, t))
+    if far(): tint(.75*v); return box(m, ((x0+x1)/2, (y0+y1)/2, z), (x1-x0, y1-y0, t))
     lo, hi = (y0, y1) if along == 'x' else (x0, x1); k = max(1, round((hi-lo)/wide)); w = (hi-lo)/k
     for i in range(k):
-        c = lo+(i+.5)*w; e = r.uniform(0, .05); tint(r.uniform(.6, .95)); box(m, ((x0+x1)/2, c, z) if along == 'x' else (c, (y0+y1)/2, z), (x1-x0-e, w-.012, t) if along == 'x' else (w-.012, y1-y0-e, t))
+        c = lo+(i+.5)*w; e = r.uniform(0, .05); tint(r.uniform(.6, .95)*v); box(m, ((x0+x1)/2, c, z) if along == 'x' else (c, (y0+y1)/2, z), (x1-x0-e, w-.012, t) if along == 'x' else (w-.012, y1-y0-e, t))
 def stone(p, s, r, m=BLACK, v=1.):
     c = r.uniform(.16, .46)*v; tint(c); turn = Matrix.Rotation(r.uniform(0, 6), 3, 'Z') @ Matrix.Rotation(r.uniform(-.7, .7), 3, 'X') @ Matrix.Rotation(r.uniform(-.7, .7), 3, 'Y'); w = [s*r.uniform(.55, .95) for _ in 'xyz']
     q = [p+turn @ V([a*k*r.uniform(.55, 1.05) for a, k in zip((x, y, z), w)]) for z in (-1, 1) for x, y in SQUARE]; faces(m, q, [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])

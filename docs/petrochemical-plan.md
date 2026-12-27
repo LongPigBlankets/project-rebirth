@@ -2,6 +2,8 @@
 
 *Plan of 25 December 2026, waiting for the owner. Only the stale diesel order is in the game (owner's yes, 26 December). All rates, crews, heights and power figures marked as proposals are provisional.*
 
+**27 December: smaller, denser versions of this plan are proposed in [module-footprints.md](module-footprints.md).**
+
 ![Three footprints at one scale](plans/petrochem-options.png)
 
 ![The recommended layout](plans/petrochem-recommended.png)
@@ -23,7 +25,7 @@ Yes, they scale up like the steelworks: all eight process modules and the flare 
 | **Light Oil Column** | second `process_column` → 16 × 12 m | 28 m | Two slim towers | 1 | 10 light → naphtha, then solvent |
 | **Cracker** | `gas_reactor` 6 × 6, `coking_furnace` 8 × 6 → 24 × 20 m | 38 m | Two drums under drilling derricks | 3 | 10 heavy → 2 methane, 2 fuel gas, tar; or coke |
 | **Vacuum Column** | `process_column_g2` → 16 × 14 m | 30 m | Squat, wide tower | 1 | 10 heavy → 3 lubricant, 6 residue; or road tar |
-| **Gas Reformer** | `flow_heater_g1` 16 × 16 → 20 × 16 m | 22 m | Firebox full of hanging tubes | 2 | 3 fuel gas G1 → 6 G2 |
+| **Gas Reformer** | `flow_heater_g1`, 20 × 26 m since 27 December | 20 m | Firebox full of hanging tubes | 2 | 3 fuel gas G1 → 6 G2 |
 | **Gas Washer** | `contactor` 6 × 6 → 14 × 14 m | 24 m | Two spray towers | 1 | 2 coal gas G1 → G2; or sulfur from sour water |
 | **Coal Gas Bench** (optional) | `retort` 8 × 6 → 20 × 14 m | 14 m | Brick wall of retorts | 4 | 11 coal → 2 coal gas, 6 fuel coal |
 | **Flare** | new → 12 × 12 m | 40 m | Guyed stack | 0 | Burns gas nobody takes, so nothing stops |
@@ -94,8 +96,8 @@ Checked against `production.json` and `recipes.json`. One batch takes one game h
 | Kerosene | `order_kerosene_1_75bb21ee5323` | 1 medium → 1 | same, TL2 |
 | Naphtha G2 | `order_naphtha_2_1d252230ba1d` | 1 light → 1 | same, half speed |
 | Solvent G2 | `order_solvent_2_5b42ede540b1` | 1 naphtha → 1 | same, half speed |
-| Fuel gas G1 | `order_fuel_gas_1_0e0e7d85650f` | 1 heavy + 1 heat → 1 gas + 1 olefins + 1 light | `gas_reactor_g1`, TL3 |
-| Fuel gas G2 | `order_fuel_gas_2_a6af2b673920` | 1 fuel gas G1 + 1 steam → 1 | `flow_heater_g1`, TL4 |
+| Fuel gas G1 | `order_fuel_gas_1_0e0e7d85650f` | 1 heavy + 1 heat → 1 gas + 1 olefins + 1 light | `gas_reactor_g2`, TL4 |
+| Fuel gas G2 | `order_fuel_gas_2_a6af2b673920` | 1 fuel gas G1 + 1 steam → 1 | `flow_heater_g1` (Reformer G1), TL3 |
 | Diesel G2 | `order_diesel_2_890c4fe6ca89` | 1 medium + 1 hydrogen → 1 + 1 sour water | `petroleum_refinery_g1`, TL4 |
 | Fresh from stale | `order_diesel_2_80027911464e` | 20 stale + 2 filter media G1 → 16 + 4 oil waste | `settling_tank_g1`, TL2 |
 | Sulfur | `order_water_1_5ef912b72df5` | 1 sour water + steam, power, filter G2 → 1 each of water, sulfur, ammonia, sludge | `contactor_g2`, TL3 |

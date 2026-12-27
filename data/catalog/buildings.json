@@ -772,15 +772,17 @@
     "footprint": [10,7],
     "worker_slots": 2,
     "color": "786253",
-    "description": "A brick fire tunnel on a 20 \u00d7 14 m plot. Requires one worker: the crew shovel fuel into a bucket and pump a hand lever that hauls it up a sloping way and tips it into the hopper on top. Every hour it makes one unit of Heat: Medium heat from 2 kg of Wood or 1 kg of Solid Biofuel, High heat from 1 kg of Metallurgical Coal or Charcoal. Heat cannot be stored or carried: it passes straight to a Basic Furnace or a Process Chamber that touches it, on any side. It gives off 25 Toxic Exhaust an hour and leaves ash.",
+    "description": "A brick fire tunnel on a 20 \u00d7 14 m plot. Requires one worker: the crew shovel fuel into a bucket and pump a hand lever that hauls it up a sloping way and tips it into the hopper on top. Every hour it makes one unit of Heat: Medium heat from 2 kg of Wood or 1 kg of Solid Biofuel, High heat from 1 kg of Metallurgical Coal or Charcoal. It also burns 10 L of Diesel, fresh or stale, and boils 10 L of Water with it: that gives Medium heat and Steam, which leaves by pipe on the east side. The water stands in a 4 m barrel that holds 60 L, enough for six hours: a Pump or a Liquid Storage fills it by Water Pipe, or else the crew fill it from Storage. Heat cannot be stored or carried: it passes straight to a machine that touches it, on any side. Solid fuel gives off 25 Toxic Exhaust an hour and leaves ash. Diesel gives off Polluted Exhaust instead: 4 an hour, or 8 when it is stale.",
     "module": true,
-    "ports": [{"id":"fuel","offset":[7,0],"direction":"north","kind":"in","transport_class":"bulk","height":0.8},{"id":"fuel_s","offset":[7,6],"direction":"south","kind":"in","transport_class":"bulk","height":0.8},{"id":"heat_w","offset":[0,3],"direction":"west","kind":"out","transport_class":"heat","height":1.05},{"id": "exhaust", "offset": [6, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2}],
+    "ports": [{"id":"fuel","offset":[7,0],"direction":"north","kind":"in","transport_class":"bulk","height":0.8},{"id":"fuel_s","offset":[7,6],"direction":"south","kind":"in","transport_class":"bulk","height":0.8},{"id":"heat_w","offset":[0,3],"direction":"west","kind":"out","transport_class":"heat","height":1.05},{"id": "exhaust", "offset": [6, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2},{"id":"steam_out","offset":[9, 2],"direction":"east","kind":"out","transport_class":"steam","height":3.08},{"id":"hot_water_out","offset":[9,3],"direction":"east","kind":"out","transport_class":"hot_water","height":1.05}, {"id": "water_in", "offset": [9, 5], "direction": "east", "kind": "in", "transport_class": "liquid", "height": 0.65, "low_height": 0.35, "carries": ["water"], "storage_capacity": 60}],
     "exhaust_profile": {"toxic": 25},
     "allowed_recipes": [
       "heat_coal",
       "heat_charcoal",
       "heat_wood",
-      "heat_biofuel"
+      "heat_biofuel",
+      "heat_diesel",
+      "heat_stale_diesel"
     ],
     "research": "basic_furnace",
     "storage_capacity": 12,
@@ -1798,6 +1800,7 @@
     "exhaust_capacity": 100,
     "exhaust_accepts": [
       "toxic",
+      "polluted",
       "smoke",
       "steam",
       "other"
@@ -1838,6 +1841,7 @@
     "exhaust_capacity": 500,
     "exhaust_accepts": [
       "toxic",
+      "polluted",
       "smoke",
       "steam",
       "other"
@@ -12035,7 +12039,7 @@
       "research",
       "unlock"
     ],
-    "description": "A salvaged beam compressor on a 12 by 18 m plot: a line shaft rocks a girder, whose ends squeeze two leather bellows in turn. A tank smooths the air before it leaves on the east side. Placeable prototype: it does not press gas yet.",
+    "description": "A salvaged beam compressor on a 12 by 18 m plot: a line shaft rocks a girder, whose ends squeeze two leather bellows in turn. A tank smooths the air before it leaves on the east side. Stand it against a Gas Reactor to make ammonia and methanol.",
     "ports": [
       {
         "id": "mechanical_in",
@@ -15298,15 +15302,14 @@
     "grade": 1,
     "tech_level": 2,
     "industry": "chemistry",
-    "name": "Process Column G1",
+    "name": "Process Tower G1",
     "footprint": [
-      6,
-      6
+      20,
+      20
     ],
-    "asset": "res://assets/buildings/reviewed/process_column_g1_filled.glb",
-    "factory": "workshop",
-    "prototype": true,
-    "hit_height": 13.85,
+    "asset": "res://assets/buildings/process_tower/process_tower_g1.glb",
+    "factory": "power",
+    "hit_height": 50.05,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
@@ -15331,149 +15334,25 @@
       "research",
       "unlock"
     ],
-    "description": "Process Column G1.",
+    "description": "Two distillation towers of riveted plate in one crude oil plant, 50 and 40 m tall. Crude goes in, and each fraction leaves at its own height.",
     "ports": [],
     "port_areas": [],
     "kind": "module",
-    "sockets": [
-      {
-        "id": "stage_1",
-        "interface": "column/process-section-v2-8m",
-        "position": [
-          0,
-          1,
-          0
-        ],
-        "rotation_deg": [
-          0,
-          0,
-          0
-        ],
-        "clearance": {
-          "min": [
-            -4.12,
-            0,
-            -4.12
-          ],
-          "max": [
-            4.12,
-            4,
-            4.12
-          ]
-        }
-      },
-      {
-        "id": "stage_2",
-        "interface": "column/process-section-v2-8m",
-        "position": [
-          0,
-          6,
-          0
-        ],
-        "rotation_deg": [
-          0,
-          0,
-          0
-        ],
-        "clearance": {
-          "min": [
-            -4.12,
-            0,
-            -4.12
-          ],
-          "max": [
-            4.12,
-            4,
-            4.12
-          ]
-        }
-      }
-    ],
-    "placeable": true,
-    "column": {
-      "diameter_m": 8,
-      "permanent_base_height_m": 1,
-      "module_height_m": 4,
-      "intermediary_height_m": 1,
-      "slot_pitch_m": 5,
-      "floor_size_m": [
-        12,
-        12
-      ],
-      "filled_height_m": 13.75,
-      "empty_height_m": 10,
-      "section_interface": "column/process-section-v2-8m",
-      "slot_count": 2,
-      "frame_height_m": 10,
-      "dome_allowance_m": 3.75,
-      "dome_owner": "column chassis; fitted only in filled preset",
-      "dome_shell_rise_m": 3.5,
-      "receiver": {
-        "center_xz_m": [
-          5.35,
-          2.4
-        ],
-        "diameter_m": 1.1,
-        "top_m": 2.605,
-        "pipe_outer_diameter_m": 0.32,
-        "liquid_stub_m": [
-          5.75,
-          0.46,
-          1.45
-        ],
-        "gas_stub_m": [
-          5.75,
-          2.1,
-          1.4
-        ],
-        "ownership": "Receiver and lower support rack are chassis-owned; overhead/downpipe and upper mast leave with dome in empty review state.",
-        "semantics": "Visual receiver with liquid drain and gas takeoff; fluid behaviour and operating port declarations remain pending."
-      },
-      "variants": {
-        "filled": {
-          "process_slots": [
-            "stage_1",
-            "stage_2"
-          ],
-          "bypass_slots": []
-        },
-        "bottom_only": {
-          "process_slots": [
-            "stage_1"
-          ],
-          "bypass_slots": [
-            "stage_2"
-          ]
-        },
-        "top_only": {
-          "process_slots": [
-            "stage_2"
-          ],
-          "bypass_slots": [
-            "stage_1"
-          ]
-        },
-        "empty": {
-          "process_slots": [],
-          "bypass_slots": []
-        }
-      }
-    }
+    "placeable": true
   },
   {
     "id": "process_column_g2",
     "grade": 2,
     "tech_level": 4,
     "industry": "chemistry",
-    "name": "Process Column G2",
+    "name": "Process Tower G2",
     "footprint": [
-      6,
-      6
+      20,
+      20
     ],
-    "asset": "res://assets/buildings/reviewed/process_column_g2_filled.glb",
-    "factory": "workshop",
-    "prototype": true,
-    "hit_height": 18.85,
+    "asset": "res://assets/buildings/process_tower/process_tower_g2.glb",
+    "factory": "power",
+    "hit_height": 60.05,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
@@ -15498,161 +15377,25 @@
       "research",
       "unlock"
     ],
-    "description": "Process Column G2.",
+    "description": "Welded towers, 60 and 45 m tall. Ten fans cool the products over the pipe rack.",
     "ports": [],
     "port_areas": [],
     "kind": "module",
-    "sockets": [
-      {
-        "id": "stage_1",
-        "interface": "column/process-section-v2-8m",
-        "position": [
-          0,
-          1,
-          0
-        ],
-        "rotation_deg": [
-          0,
-          0,
-          0
-        ],
-        "clearance": {
-          "min": [
-            -4.12,
-            0,
-            -4.12
-          ],
-          "max": [
-            4.12,
-            4,
-            4.12
-          ]
-        }
-      },
-      {
-        "id": "stage_2",
-        "interface": "column/process-section-v2-8m",
-        "position": [
-          0,
-          6,
-          0
-        ],
-        "rotation_deg": [
-          0,
-          0,
-          0
-        ],
-        "clearance": {
-          "min": [
-            -4.12,
-            0,
-            -4.12
-          ],
-          "max": [
-            4.12,
-            4,
-            4.12
-          ]
-        }
-      },
-      {
-        "id": "stage_3",
-        "interface": "column/process-section-v2-8m",
-        "position": [
-          0,
-          11,
-          0
-        ],
-        "rotation_deg": [
-          0,
-          0,
-          0
-        ],
-        "clearance": {
-          "min": [
-            -4.12,
-            0,
-            -4.12
-          ],
-          "max": [
-            4.12,
-            4,
-            4.12
-          ]
-        }
-      }
-    ],
-    "placeable": true,
-    "column": {
-      "diameter_m": 8,
-      "permanent_base_height_m": 1,
-      "module_height_m": 4,
-      "intermediary_height_m": 1,
-      "slot_pitch_m": 5,
-      "floor_size_m": [
-        12,
-        12
-      ],
-      "filled_height_m": 18.75,
-      "empty_height_m": 15,
-      "section_interface": "column/process-section-v2-8m",
-      "slot_count": 3,
-      "frame_height_m": 15,
-      "dome_allowance_m": 3.75,
-      "dome_owner": "column chassis; fitted only in filled preset",
-      "dome_shell_rise_m": 3.5,
-      "receiver": {
-        "center_xz_m": [
-          5.35,
-          2.4
-        ],
-        "diameter_m": 1.1,
-        "top_m": 2.605,
-        "pipe_outer_diameter_m": 0.32,
-        "liquid_stub_m": [
-          5.75,
-          0.46,
-          1.45
-        ],
-        "gas_stub_m": [
-          5.75,
-          2.1,
-          1.4
-        ],
-        "ownership": "Receiver and lower support rack are chassis-owned; overhead/downpipe and upper mast leave with dome in empty review state.",
-        "semantics": "Visual receiver with liquid drain and gas takeoff; fluid behaviour and operating port declarations remain pending."
-      },
-      "variants": {
-        "filled": {
-          "process_slots": [
-            "stage_1",
-            "stage_2",
-            "stage_3"
-          ],
-          "bypass_slots": []
-        },
-        "empty": {
-          "process_slots": [],
-          "bypass_slots": []
-        }
-      },
-      "green_band_height_m": 1.2
-    }
+    "placeable": true
   },
   {
     "id": "process_column_g3",
     "grade": 3,
     "tech_level": 5,
     "industry": "chemistry",
-    "name": "Process Column G3",
+    "name": "Process Tower G3",
     "footprint": [
-      6,
-      6
+      20,
+      20
     ],
-    "asset": "res://assets/buildings/reviewed/process_column_g3_filled.glb",
-    "factory": "workshop",
-    "prototype": true,
-    "hit_height": 23.85,
+    "asset": "res://assets/buildings/process_tower/process_tower_g3.glb",
+    "factory": "power",
+    "hit_height": 80.05,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
@@ -15677,180 +15420,54 @@
       "research",
       "unlock"
     ],
-    "description": "Process Column G3.",
+    "description": "Clad towers, 80 and 60 m tall, with a lift, two decks of fans and a small third tank.",
     "ports": [],
     "port_areas": [],
     "kind": "module",
-    "sockets": [
-      {
-        "id": "stage_1",
-        "interface": "column/process-section-v2-8m",
-        "position": [
-          0,
-          1,
-          0
-        ],
-        "rotation_deg": [
-          0,
-          0,
-          0
-        ],
-        "clearance": {
-          "min": [
-            -4.12,
-            0,
-            -4.12
-          ],
-          "max": [
-            4.12,
-            4,
-            4.12
-          ]
-        }
-      },
-      {
-        "id": "stage_2",
-        "interface": "column/process-section-v2-8m",
-        "position": [
-          0,
-          6,
-          0
-        ],
-        "rotation_deg": [
-          0,
-          0,
-          0
-        ],
-        "clearance": {
-          "min": [
-            -4.12,
-            0,
-            -4.12
-          ],
-          "max": [
-            4.12,
-            4,
-            4.12
-          ]
-        }
-      },
-      {
-        "id": "stage_3",
-        "interface": "column/process-section-v2-8m",
-        "position": [
-          0,
-          11,
-          0
-        ],
-        "rotation_deg": [
-          0,
-          0,
-          0
-        ],
-        "clearance": {
-          "min": [
-            -4.12,
-            0,
-            -4.12
-          ],
-          "max": [
-            4.12,
-            4,
-            4.12
-          ]
-        }
-      },
-      {
-        "id": "stage_4",
-        "interface": "column/process-section-v2-8m",
-        "position": [
-          0,
-          16,
-          0
-        ],
-        "rotation_deg": [
-          0,
-          0,
-          0
-        ],
-        "clearance": {
-          "min": [
-            -4.12,
-            0,
-            -4.12
-          ],
-          "max": [
-            4.12,
-            4,
-            4.12
-          ]
-        }
-      }
+    "placeable": true
+  },
+  {
+    "id": "process_column_g4",
+    "grade": 4,
+    "tech_level": 5,
+    "industry": "chemistry",
+    "name": "Process Tower G4",
+    "footprint": [
+      20,
+      20
     ],
-    "placeable": true,
-    "column": {
-      "diameter_m": 8,
-      "permanent_base_height_m": 1,
-      "module_height_m": 4,
-      "intermediary_height_m": 1,
-      "slot_pitch_m": 5,
-      "floor_size_m": [
-        12,
-        12
-      ],
-      "filled_height_m": 23.75,
-      "empty_height_m": 20,
-      "section_interface": "column/process-section-v2-8m",
-      "slot_count": 4,
-      "frame_height_m": 20,
-      "dome_allowance_m": 3.75,
-      "dome_owner": "column chassis; fitted only in filled preset",
-      "dome_shell_rise_m": 3.5,
-      "receiver": {
-        "center_xz_m": [
-          5.35,
-          2.4
-        ],
-        "diameter_m": 1.1,
-        "top_m": 2.605,
-        "pipe_outer_diameter_m": 0.32,
-        "liquid_stub_m": [
-          5.75,
-          0.46,
-          1.45
-        ],
-        "gas_stub_m": [
-          5.75,
-          2.1,
-          1.4
-        ],
-        "ownership": "Receiver and lower support rack are chassis-owned; overhead/downpipe and upper mast leave with dome in empty review state.",
-        "semantics": "Visual receiver with liquid drain and gas takeoff; fluid behaviour and operating port declarations remain pending."
+    "asset": "res://assets/buildings/process_tower/process_tower_g4.glb",
+    "factory": "power",
+    "hit_height": 80.05,
+    "color": "7f8b8d",
+    "module": true,
+    "worker_slots": 0,
+    "allowed_recipes": [],
+    "construction_cost": {
+      "steel": 10
+    },
+    "construction_hours": 48,
+    "research": "weapons_repair",
+    "unlock": {
+      "room": "chemistry_room",
+      "room_grade": 4,
+      "knowledge": {
+        "chemistry": 200
       },
-      "variants": {
-        "filled": {
-          "process_slots": [
-            "stage_1",
-            "stage_2",
-            "stage_3",
-            "stage_4"
-          ],
-          "bypass_slots": []
-        },
-        "empty": {
-          "process_slots": [],
-          "bypass_slots": []
-        }
-      },
-      "green_band_height_m": 2.0,
-      "dome_base_ridge_height_m": 0.28,
-      "frame_plan": {
-        "shape": "regular_hexagon",
-        "circumradius_m": 5.7,
-        "posts": 6,
-        "north_stair_beam_recess": true
+      "practice": {
+        "industry": "chemistry"
       }
-    }
+    },
+    "provisional": [
+      "construction_cost",
+      "research",
+      "unlock"
+    ],
+    "description": "The same towers in ceramic panels. Sight glasses show the trays, and robots inspect the shells.",
+    "ports": [],
+    "port_areas": [],
+    "kind": "module",
+    "placeable": true
   },
   {
     "id": "separator_g1",
@@ -22924,29 +22541,27 @@
     "grade": 1,
     "tech_level": 3,
     "industry": "chemistry",
-    "name": "Gas Reactor G1 · Fixed bed",
+    "name": "Gas Reactor G1",
     "footprint": [
-      3,
-      3
+      9,
+      9
     ],
-    "asset": "res://assets/buildings/gas_reactor/gas_reactor_g1.glb",
+    "asset": "res://assets/buildings/gas_reactor_plant/gas_reactor_g1.glb",
     "factory": "power",
     "prototype": true,
-    "hit_height": 5.5,
-    "color": "7f8b8d",
+    "hit_height": 20.6,
+    "color": "5b4470",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "wire": 10,
-      "steel": 5,
-      "brick": 5,
-      "piping": 5,
-      "iron": 5,
-      "vessel": 1,
-      "frame": 5
+      "steel": 30,
+      "concrete_block": 10,
+      "frame": 4,
+      "vessel": 3,
+      "piping": 14
     },
-    "construction_hours": 48,
+    "construction_hours": 72,
     "research": "steelmaking",
     "unlock": {
       "room": "chemistry_room",
@@ -22962,78 +22577,46 @@
     "provisional": [
       "construction_cost",
       "research",
-      "unlock"
+      "unlock",
+      "tech_level"
     ],
-    "description": "Gas Reactor G1 · Fixed bed.",
+    "description": "Gases react over a catalyst in one tall vessel of patched plate. A blower feeds it, a tube cooler takes the product. Put a Compressor or a Heat Exchanger against it to make more.",
     "kind": "module",
-    "slot_form": "Standalone module build scope. A future slot-section variant must separately resolve chassis service and mount contracts; this build does not provide one.",
-    "motion": "static",
     "moving_groups": [],
-    "metrics": "res://art_source/gas_reactor/gas_reactor_g1_metrics.json",
     "placeable": true,
     "ports": [
       {
         "id": "feed_in",
         "offset": [
-          1,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "coal_gas",
-          "fuel_gas",
-          "carbon_monoxide",
-          "air_gas"
-        ]
-      },
-      {
-        "id": "heat_in",
-        "offset": [
           0,
-          1
+          8
         ],
         "direction": "west",
         "kind": "in",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
+        "transport_class": "gas",
+        "height": 0.45
       },
       {
         "id": "product_out",
         "offset": [
-          2,
-          1
+          8,
+          6
         ],
         "direction": "east",
         "kind": "out",
         "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "olefins",
-          "hydrogen",
-          "fuel_gas",
-          "carbon_dioxide"
-        ]
+        "height": 0.45
       },
       {
         "id": "liquid_out",
         "offset": [
-          2,
-          2
+          5,
+          8
         ],
         "direction": "south",
         "kind": "out",
         "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "acid",
-          "sour_water",
-          "ethanol",
-          "methanol"
-        ]
+        "height": 0.65
       }
     ]
   },
@@ -23043,30 +22626,29 @@
     "grade": 2,
     "tech_level": 4,
     "industry": "chemistry",
-    "name": "Gas Reactor G2 · Fluidised regenerating bed",
+    "name": "Gas Reactor G2",
     "footprint": [
-      3,
-      3
+      9,
+      9
     ],
-    "asset": "res://assets/buildings/gas_reactor/gas_reactor_g2.glb",
+    "asset": "res://assets/buildings/gas_reactor_plant/gas_reactor_g2.glb",
     "factory": "power",
     "prototype": true,
-    "hit_height": 10.4,
-    "color": "7f8b8d",
+    "hit_height": 23.0,
+    "color": "5b4470",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "electrical_components": 5,
-      "steel": 15,
-      "brick": 5,
-      "piping": 5,
-      "motor": 1,
-      "vessel": 1,
-      "moving_parts": 5,
-      "frame": 5
+      "steel": 55,
+      "concrete_block": 16,
+      "frame": 6,
+      "vessel": 5,
+      "piping": 20,
+      "motor": 2,
+      "electrical_components": 5
     },
-    "construction_hours": 48,
+    "construction_hours": 96,
     "research": "steelmaking",
     "unlock": {
       "room": "chemistry_room",
@@ -23082,93 +22664,46 @@
     "provisional": [
       "construction_cost",
       "research",
-      "unlock"
+      "unlock",
+      "tech_level"
     ],
-    "description": "Gas Reactor G2 · Fluidised regenerating bed.",
+    "description": "Adds a regenerator, which burns the catalyst clean for cracking and plastics, and a feeder for coal, coke and plant waste. Makes all that grade 1 makes, twice as fast.",
     "kind": "module",
-    "slot_form": "Standalone module build scope. A future slot-section variant must separately resolve chassis service and mount contracts; this build does not provide one.",
-    "motion": "static",
     "moving_groups": [],
-    "metrics": "res://art_source/gas_reactor/gas_reactor_g2_metrics.json",
     "placeable": true,
     "ports": [
       {
         "id": "feed_in",
         "offset": [
-          1,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "fuel_gas",
-          "coal_gas",
-          "olefins",
-          "air_gas"
-        ]
-      },
-      {
-        "id": "heat_in",
-        "offset": [
           0,
-          1
+          8
         ],
         "direction": "west",
         "kind": "in",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
-      },
-      {
-        "id": "exhaust_out",
-        "offset": [
-          2,
-          0
-        ],
-        "direction": "north",
-        "kind": "out",
-        "transport_class": "exhaust",
-        "height": 3.2,
-        "carries": [
-          "new:flue_gas",
-          "carbon_dioxide"
-        ]
+        "transport_class": "gas",
+        "height": 0.45
       },
       {
         "id": "product_out",
         "offset": [
-          2,
-          1
+          8,
+          6
         ],
         "direction": "east",
         "kind": "out",
         "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "olefins",
-          "naphtha",
-          "fuel_gas",
-          "hydrogen"
-        ]
+        "height": 0.45
       },
       {
         "id": "liquid_out",
         "offset": [
-          2,
-          2
+          5,
+          8
         ],
         "direction": "south",
         "kind": "out",
         "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "heavy_oil_fraction",
-          "oil_waste",
-          "diesel",
-          "sour_water"
-        ]
+        "height": 0.65
       }
     ]
   },
@@ -23176,39 +22711,38 @@
     "id": "gas_reactor_g3",
     "ladder": "gas_reactor",
     "grade": 3,
-    "tech_level": 4,
+    "tech_level": 5,
     "industry": "chemistry",
-    "name": "Gas Reactor G3 · High-pressure synthesis",
+    "name": "Gas Reactor G3",
     "footprint": [
-      3,
-      3
+      9,
+      9
     ],
-    "asset": "res://assets/buildings/gas_reactor/gas_reactor_g3.glb",
+    "asset": "res://assets/buildings/gas_reactor_plant/gas_reactor_g3.glb",
     "factory": "power",
     "prototype": true,
-    "hit_height": 11.6,
-    "color": "7f8b8d",
+    "hit_height": 25.0,
+    "color": "5b4470",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "electrical_components": 5,
-      "steel": 15,
-      "brick": 5,
-      "piping": 5,
-      "motor": 1,
+      "steel": 70,
+      "durable_alloy": 25,
+      "concrete_block": 20,
+      "vessel": 8,
+      "piping": 28,
+      "motor": 3,
       "compressor": 1,
-      "vessel": 1,
-      "frame": 5,
-      "high_temperature_alloy": 5
+      "integrated_electronics": 1
     },
-    "construction_hours": 48,
+    "construction_hours": 120,
     "research": "steelmaking",
     "unlock": {
       "room": "chemistry_room",
-      "room_grade": 3,
+      "room_grade": 4,
       "knowledge": {
-        "chemistry": 120
+        "chemistry": 200
       },
       "practice": {
         "industry": "chemistry",
@@ -23218,78 +22752,46 @@
     "provisional": [
       "construction_cost",
       "research",
-      "unlock"
+      "unlock",
+      "tech_level"
     ],
-    "description": "Gas Reactor G3 · High-pressure synthesis.",
+    "description": "Adds a high-pressure stage of its own, so it makes diesel from gas and needs no Compressor beside it. Makes all that grade 2 makes, twice as fast.",
     "kind": "module",
-    "slot_form": "Standalone module build scope. A future slot-section variant must separately resolve chassis service and mount contracts; this build does not provide one.",
-    "motion": "static",
     "moving_groups": [],
-    "metrics": "res://art_source/gas_reactor/gas_reactor_g3_metrics.json",
     "placeable": true,
     "ports": [
       {
         "id": "feed_in",
         "offset": [
-          1,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "hydrogen",
-          "nitrogen",
-          "carbon_monoxide",
-          "fuel_gas"
-        ]
-      },
-      {
-        "id": "heat_in",
-        "offset": [
           0,
-          1
+          8
         ],
         "direction": "west",
         "kind": "in",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
+        "transport_class": "gas",
+        "height": 0.45
       },
       {
         "id": "product_out",
         "offset": [
-          2,
-          1
+          8,
+          6
         ],
         "direction": "east",
         "kind": "out",
         "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "ammonia",
-          "methanol",
-          "hydrogen",
-          "fuel_gas"
-        ]
+        "height": 0.45
       },
       {
         "id": "liquid_out",
         "offset": [
-          2,
-          2
+          5,
+          8
         ],
         "direction": "south",
         "kind": "out",
         "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "ammonia",
-          "methanol",
-          "sour_water",
-          "oil_waste"
-        ]
+        "height": 0.65
       }
     ]
   },
@@ -23297,39 +22799,84 @@
     "id": "liquid_reactor_g1",
     "ladder": "liquid_reactor",
     "grade": 1,
-    "tech_level": 5,
+    "tech_level": 1,
     "industry": "chemistry",
-    "name": "Liquid Reactor G1 · Four-stage hydroprocessing with recycle",
+    "name": "Liquid Reactor G1",
     "footprint": [
-      7,
-      10
+      9,
+      9
     ],
-    "asset": "res://assets/buildings/liquid_reactor/liquid_reactor_g1.glb",
+    "asset": "res://assets/buildings/liquid_reactor_plant/liquid_reactor_g1.glb",
     "factory": "power",
-    "prototype": true,
-    "hit_height": 13.2,
-    "color": "7f8b8d",
+    "hit_height": 9.8,
+    "color": "5b4470",
     "module": true,
-    "worker_slots": 0,
+    "kind": "module",
+    "placeable": true,
+    "worker_slots": 2,
     "allowed_recipes": [],
+    "capabilities": {},
     "construction_cost": {
-      "electrical_components": 5,
-      "steel": 15,
-      "brick": 5,
-      "piping": 5,
-      "motor": 1,
-      "compressor": 1,
+      "wood": 50,
+      "brick": 30,
+      "iron": 15,
       "vessel": 1,
-      "frame": 5,
-      "durable_alloy": 5
+      "piping": 4
     },
     "construction_hours": 48,
-    "research": "weapons_repair",
     "unlock": {
       "room": "chemistry_room",
-      "room_grade": 4,
+      "room_grade": 1,
       "knowledge": {
-        "chemistry": 50
+        "chemistry": 10
+      },
+      "practice": {
+        "industry": "chemistry"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "construction_hours",
+      "unlock"
+    ],
+    "description": "An open iron kettle over a wood and coal fire, stirred by a lorry's engine. Boils soap, thickens brine and stirs salts together. Everything else about it was recovered.",
+    "ports": []
+  },
+  {
+    "id": "liquid_reactor_g2",
+    "ladder": "liquid_reactor",
+    "grade": 2,
+    "tech_level": 2,
+    "industry": "chemistry",
+    "name": "Liquid Reactor G2",
+    "footprint": [
+      9,
+      9
+    ],
+    "asset": "res://assets/buildings/liquid_reactor_plant/liquid_reactor_g2.glb",
+    "factory": "power",
+    "hit_height": 12.4,
+    "color": "5b4470",
+    "module": true,
+    "kind": "module",
+    "placeable": true,
+    "worker_slots": 2,
+    "allowed_recipes": [],
+    "capabilities": {},
+    "construction_cost": {
+      "steel": 30,
+      "concrete_block": 12,
+      "frame": 4,
+      "vessel": 4,
+      "piping": 16,
+      "motor": 2
+    },
+    "construction_hours": 72,
+    "unlock": {
+      "room": "chemistry_room",
+      "room_grade": 1,
+      "knowledge": {
+        "chemistry": 30
       },
       "practice": {
         "industry": "chemistry",
@@ -23338,105 +22885,172 @@
     },
     "provisional": [
       "construction_cost",
-      "research",
+      "construction_hours",
       "unlock"
     ],
-    "description": "Liquid Reactor G1 · Four-stage hydroprocessing with recycle.",
-    "port_areas": [
-      {
-        "id": "feed_area",
-        "kind": "in",
-        "area": "pipe",
-        "offset": [
-          3,
-          0
-        ],
-        "direction": "north",
-        "connections": [
-          {
-            "id": "oil_feed",
-            "transport_class": "liquid",
-            "carries": [
-              "heavy_oil_fraction",
-              "vacuum_residue",
-              "diesel",
-              "kerosene"
-            ]
-          },
-          {
-            "id": "process_gas",
-            "transport_class": "gas",
-            "carries": [
-              "fuel_gas",
-              "coal_gas",
-              "olefins"
-            ]
-          },
-          {
-            "id": "hydrogen_makeup",
-            "transport_class": "gas",
-            "carries": [
-              "hydrogen"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "product_area",
-        "kind": "out",
-        "area": "pipe",
-        "offset": [
-          3,
-          9
-        ],
-        "direction": "south",
-        "connections": [
-          {
-            "id": "distillate",
-            "transport_class": "liquid",
-            "carries": [
-              "diesel",
-              "kerosene",
-              "naphtha"
-            ]
-          },
-          {
-            "id": "sour_water",
-            "transport_class": "liquid",
-            "carries": [
-              "sour_water"
-            ]
-          },
-          {
-            "id": "purge_gas",
-            "transport_class": "gas",
-            "carries": [
-              "fuel_gas",
-              "hydrogen",
-              "carbon_dioxide"
-            ]
-          }
-        ]
-      }
-    ],
-    "kind": "module",
-    "slot_form": "Standalone four-stage package; column slot variant not included.",
-    "motion": "static",
-    "moving_groups": [],
-    "metrics": "res://art_source/liquid_reactor/liquid_reactor_g1_metrics.json",
-    "placeable": true,
+    "description": "A closed kettle in a steam jacket, with two filters and a cooler for what boils off. Makes catalysts, lithium salts and lubricant, and cleans stale diesel. Makes all that grade 1 makes, twice as fast.",
     "ports": [
       {
         "id": "heat_in",
         "offset": [
           0,
-          6
+          4
         ],
         "direction": "west",
         "kind": "in",
         "transport_class": "heat",
         "height": 1.05,
         "carries": []
+      }
+    ]
+  },
+  {
+    "id": "liquid_reactor_g3",
+    "ladder": "liquid_reactor",
+    "grade": 3,
+    "tech_level": 4,
+    "industry": "chemistry",
+    "name": "Liquid Reactor G3",
+    "footprint": [
+      9,
+      9
+    ],
+    "asset": "res://assets/buildings/liquid_reactor_plant/liquid_reactor_g3.glb",
+    "factory": "power",
+    "hit_height": 18.4,
+    "color": "5b4470",
+    "module": true,
+    "kind": "module",
+    "placeable": true,
+    "worker_slots": 2,
+    "allowed_recipes": [],
+    "capabilities": {},
+    "construction_cost": {
+      "steel": 60,
+      "concrete_block": 20,
+      "frame": 8,
+      "vessel": 7,
+      "piping": 28,
+      "motor": 4,
+      "compressor": 1,
+      "electrical_components": 5
+    },
+    "construction_hours": 96,
+    "unlock": {
+      "room": "chemistry_room",
+      "room_grade": 3,
+      "knowledge": {
+        "chemistry": 80
+      },
+      "practice": {
+        "industry": "chemistry",
+        "prefer_ladder": "liquid_reactor"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "construction_hours",
+      "unlock"
+    ],
+    "description": "Adds a high-pressure vessel with its own hydrogen compressor, and a second kettle. Treats oils with hydrogen and starts plastics. Makes all that grade 2 makes, twice as fast.",
+    "ports": [
+      {
+        "id": "heat_in",
+        "offset": [
+          0,
+          4
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "heat",
+        "height": 1.05,
+        "carries": []
+      },
+      {
+        "id": "gas_in",
+        "offset": [
+          0,
+          7
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "gas",
+        "height": 0.45
+      }
+    ]
+  },
+  {
+    "id": "liquid_reactor_g4",
+    "ladder": "liquid_reactor",
+    "grade": 4,
+    "tech_level": 5,
+    "industry": "chemistry",
+    "name": "Liquid Reactor G4",
+    "footprint": [
+      9,
+      9
+    ],
+    "asset": "res://assets/buildings/liquid_reactor_plant/liquid_reactor_g4.glb",
+    "factory": "power",
+    "hit_height": 22.0,
+    "color": "5b4470",
+    "module": true,
+    "kind": "module",
+    "placeable": true,
+    "worker_slots": 2,
+    "allowed_recipes": [],
+    "capabilities": {},
+    "construction_cost": {
+      "steel": 70,
+      "durable_alloy": 25,
+      "concrete_block": 24,
+      "vessel": 10,
+      "piping": 36,
+      "motor": 6,
+      "compressor": 1,
+      "integrated_electronics": 1
+    },
+    "construction_hours": 120,
+    "unlock": {
+      "room": "chemistry_room",
+      "room_grade": 4,
+      "knowledge": {
+        "chemistry": 200
+      },
+      "practice": {
+        "industry": "chemistry",
+        "prefer_ladder": "liquid_reactor"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "construction_hours",
+      "unlock"
+    ],
+    "description": "Adds a sealed section, where nobody goes in, for strong acids, fluorine and phosgene. Its fumes are washed in two towers. Makes all that grade 3 makes, twice as fast.",
+    "ports": [
+      {
+        "id": "heat_in",
+        "offset": [
+          0,
+          4
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "heat",
+        "height": 1.05,
+        "carries": []
+      },
+      {
+        "id": "gas_in",
+        "offset": [
+          0,
+          7
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "gas",
+        "height": 0.45
       }
     ]
   },
@@ -30315,8 +29929,9 @@
   {"id":"heat_exchanger_g2","name":"Heat Exchanger G2","grade":2,"tech_level":6,"footprint":[13,10],"color":"89a5ac","worker_slots":0,"allowed_recipes":[],"asset":"res://assets/buildings/heat_exchanger/heat_exchanger_g2.glb","capabilities":{},"construction_hours":108,"construction_cost":{"concrete_block":3,"vessel":2,"piping":9},"hit_height":5.105,"ports":[{"id":"gas_in","offset":[0,4],"direction":"west","kind":"in","transport_class":"gas","height":0.45},{"id":"gas_out","offset":[12,4],"direction":"east","kind":"out","transport_class":"gas","height":0.45},{"id":"water_in","offset":[12,5],"direction":"east","kind":"in","transport_class":"liquid","height":0.65},{"id":"water_out","offset":[0,5],"direction":"west","kind":"out","transport_class":"liquid","height":0.65}],"description":"2× processing speed. Linked machines run at the slower grade. Connect the gas inlet to a Heating Container or Gas Reactor. Use the gas outlet for downstream separation or absorption.","footprint_m":[25,20]},
   {"id":"settling_tank_g1","name":"Settling Tank G1","grade":1,"tech_level":2,"footprint":[8,8],"color":"74847a","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/settling_tank/settling_tank_g1.glb","capabilities":{},"construction_hours":36,"construction_cost":{"concrete_block":6,"piping":3,"motor":1,"moving_parts":1},"hit_height":3.596,"ports":[{"id":"feed_in","offset":[0,3],"direction":"west","kind":"in","transport_class":"liquid","height":0.65},{"id":"clear_out","offset":[7,3],"direction":"east","kind":"out","transport_class":"liquid","height":0.65},{"id":"sludge_out","offset":[4,7],"direction":"south","kind":"out","transport_class":"liquid","height":0.65}],"description":"Settle suspended solids, wash sand or recover fines. The separate sludge drain faces the operator aisle.","footprint_m":[15,15]},
   {"id":"settling_tank_g2","name":"Settling Tank G2","grade":2,"tech_level":4,"footprint":[13,10],"color":"74847a","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/settling_tank/settling_tank_g2.glb","capabilities":{},"construction_hours":54,"construction_cost":{"concrete_block":9,"piping":5,"motor":2,"moving_parts":2},"hit_height":5.127,"ports":[{"id":"feed_in","offset":[0,4],"direction":"west","kind":"in","transport_class":"liquid","height":0.65},{"id":"clear_out","offset":[12,4],"direction":"east","kind":"out","transport_class":"liquid","height":0.65},{"id":"sludge_out","offset":[6,9],"direction":"south","kind":"out","transport_class":"liquid","height":0.65}],"description":"2× processing speed. Linked machines run at the slower grade. Settle suspended solids, wash sand or recover fines. The separate sludge drain faces the operator aisle.","footprint_m":[25,20]},
-  {"id":"flow_heater_g1","name":"Continuous Flow Heating Container G1","grade":1,"tech_level":4,"footprint":[8,8],"color":"a45d44","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/flow_heater/flow_heater_g1.glb","capabilities":{},"construction_hours":72,"construction_cost":{"concrete_block":3,"brick":6,"piping":6,"vessel":1},"hit_height":7.401,"ports":[{"id":"feed_in","offset":[0,3],"direction":"west","kind":"in","transport_class":"liquid","height":0.65},{"id":"gas_in","offset":[0,4],"direction":"west","kind":"in","transport_class":"gas","height":0.45},{"id":"hot_out","offset":[7,3],"direction":"east","kind":"out","transport_class":"gas","height":0.45}],"description":"Connect the hot outlet to a Heat Exchanger for cracking or reforming, or to a Contactor for acid recovery.","footprint_m":[15,15]},
-  {"id":"flow_heater_g2","name":"Continuous Flow Heating Container G2","grade":2,"tech_level":6,"footprint":[13,10],"color":"a45d44","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/flow_heater/flow_heater_g2.glb","capabilities":{},"construction_hours":108,"construction_cost":{"concrete_block":5,"brick":9,"piping":9,"vessel":2},"hit_height":7.401,"ports":[{"id":"feed_in","offset":[0,4],"direction":"west","kind":"in","transport_class":"liquid","height":0.65},{"id":"gas_in","offset":[0,5],"direction":"west","kind":"in","transport_class":"gas","height":0.45},{"id":"hot_out","offset":[12,4],"direction":"east","kind":"out","transport_class":"gas","height":0.45}],"description":"2× processing speed. Linked machines run at the slower grade. Connect the hot outlet to a Heat Exchanger for cracking or reforming, or to a Contactor for acid recovery.","footprint_m":[25,20]},
+  {"id":"flow_heater_g1","name":"Reformer G1","grade":1,"tech_level":3,"industry":"chemistry","footprint":[10,13],"color":"5b4470","module":true,"kind":"module","factory":"power","asset":"res://assets/buildings/reformer/reformer_g1.glb","hit_height":20.5,"worker_slots":2,"allowed_recipes":[],"capabilities":{},"construction_cost":{"brick":40,"steel":20,"concrete_block":12,"vessel":3,"piping":12},"construction_hours":72,"provisional":["construction_cost","unlock","tech_level"],"description":"A firebox of patched plate and brick heats gas and steam in hanging tubes. Its own heat exchanger cools the product, so nothing else is needed to make synthesis gas or olefins.","ports":[{"id":"gas_in","offset":[0,12],"direction":"west","kind":"in","transport_class":"gas","height":0.45},{"id":"gas_out","offset":[9,12],"direction":"east","kind":"out","transport_class":"gas","height":0.45}],"unlock":{"room":"chemistry_room","room_grade":2,"knowledge":{"chemistry":60},"practice":{"industry":"chemistry"}}},
+  {"id":"flow_heater_g2","name":"Reformer G2","grade":2,"tech_level":4,"industry":"chemistry","footprint":[10,13],"color":"5b4470","module":true,"kind":"module","factory":"power","asset":"res://assets/buildings/reformer/reformer_g2.glb","hit_height":24.05,"worker_slots":2,"allowed_recipes":[],"capabilities":{},"construction_cost":{"steel":50,"concrete_block":24,"frame":6,"vessel":5,"piping":18,"motor":2},"construction_hours":96,"provisional":["construction_cost","unlock","tech_level"],"description":"2× processing speed. Two fireboxes share one chimney, with fans, a steam drum and a heat exchanger beside them.","ports":[{"id":"gas_in","offset":[0,12],"direction":"west","kind":"in","transport_class":"gas","height":0.45},{"id":"gas_out","offset":[9,12],"direction":"east","kind":"out","transport_class":"gas","height":0.45}],"unlock":{"room":"chemistry_room","room_grade":3,"knowledge":{"chemistry":80},"practice":{"industry":"chemistry"}}},
+  {"id":"flow_heater_g3","name":"Reformer G3","grade":3,"tech_level":5,"industry":"chemistry","footprint":[10,13],"color":"5b4470","module":true,"kind":"module","factory":"power","asset":"res://assets/buildings/reformer/reformer_g3.glb","hit_height":30.03,"worker_slots":2,"allowed_recipes":[],"capabilities":{},"construction_cost":{"steel":80,"durable_alloy":25,"concrete_block":40,"vessel":8,"piping":26,"motor":4,"integrated_electronics":1},"construction_hours":120,"provisional":["construction_cost","unlock"],"description":"4× processing speed. One large box in stainless steel, with a 15 m process column, three gas-cleaning tanks and a covered heat exchanger.","ports":[{"id":"gas_in","offset":[0,12],"direction":"west","kind":"in","transport_class":"gas","height":0.45},{"id":"gas_out","offset":[9,12],"direction":"east","kind":"out","transport_class":"gas","height":0.45}],"unlock":{"room":"chemistry_room","room_grade":4,"knowledge":{"chemistry":200},"practice":{"industry":"chemistry"}}},
   {"id":"granulator_g1","name":"Granulator G1","grade":1,"tech_level":4,"footprint":[8,8],"color":"699c98","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/granulator/granulator_g1.glb","capabilities":{},"construction_hours":72,"construction_cost":{"concrete_block":3,"vessel":2,"piping":4,"motor":2,"moving_parts":2},"hit_height":7.339,"ports":[{"id":"slurry_in","offset":[0,3],"direction":"west","kind":"in","transport_class":"liquid","height":0.65},{"id":"powder_out","offset":[7,3],"direction":"east","kind":"out","transport_class":"bulk","height":0.8}],"description":"Dry salts and powders independently, or connect the slurry inlet for fertiliser, polymer and alkali production.","footprint_m":[15,15]},
   {"id":"granulator_g2","name":"Granulator G2","grade":2,"tech_level":6,"footprint":[13,10],"color":"699c98","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/granulator/granulator_g2.glb","capabilities":{},"construction_hours":108,"construction_cost":{"concrete_block":5,"vessel":3,"piping":6,"motor":3,"moving_parts":3},"hit_height":7.339,"ports":[{"id":"slurry_in","offset":[0,4],"direction":"west","kind":"in","transport_class":"liquid","height":0.65},{"id":"powder_out","offset":[12,4],"direction":"east","kind":"out","transport_class":"bulk","height":0.8}],"description":"2× processing speed. Linked machines run at the slower grade. Dry salts and powders independently, or connect the slurry inlet for fertiliser, polymer and alkali production.","footprint_m":[25,20]},
   {"id":"water_g1","name":"Water Treatment Facility G1","grade":1,"tech_level":3,"footprint":[9,7],"color":"95553e","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/water/water_g1.glb","capabilities":{},"construction_hours":72,"construction_cost":{"concrete_block":6,"piping":2,"vessel":1,"motor":1,"moving_parts":1},"hit_height":5.53,"ports":[{"id":"dirty_in","offset":[0,5],"direction":"west","kind":"in","transport_class":"liquid","height":0.45,"lateral_m":-0.13,"carries":["wastewater","black_water","sludge","water"]},{"id":"water_out","offset":[8,5],"direction":"east","kind":"out","transport_class":"liquid","height":0.45,"lateral_m":0.13,"carries":["water"]},{"id":"sludge_out","offset":[4,0],"direction":"north","kind":"out","transport_class":"liquid","height":0.45,"lateral_m":-0.095,"carries":["sludge","wastewater"]}],"description":"TL3 · 18 × 14 m. Treat wastewater and black water, recover coal fines and press sludge."},
@@ -31447,5 +31062,367 @@
   {"id": "molten_channel_g1", "grade": 1, "tech_level": 2, "industry": "metallurgy", "name": "Molten Metal Channel", "footprint": [1, 2], "asset": "res://assets/conveyors/molten/molten_channel_g1.glb", "factory": "workshop", "hit_height": 1.0, "color": "786253", "module": true, "worker_slots": 0, "allowed_recipes": [], "construction_cost": {"iron": 5, "brick": 5, "clay": 5}, "construction_hours": 48, "research": "steelmaking", "provisional": ["construction_cost", "construction_hours", "research"], "description": "An open trough, 1 m wide and lined with fire clay, that carries molten metal and glass from the module that melts it to the next one: iron from the Basic Furnace to a Process Chamber, steel on to a Casting Mould. Not for water. Click where it starts, then where it should go: it bends by itself.", "ports": [], "kind": "module", "placeable": true, "channel": {"width_m": 1.0, "carries": ["molten_iron", "molten_steel", "molten_glass"]}, "transport_contract": {"logical_anchors": {"a": [0, 0.8, -2], "b": [0, 0.8, 2]}, "carrying_height_m": 0.8, "network_implemented": true, "reversible": true}},
   {"id": "molten_channel_g1_splitter", "grade": 1, "tech_level": 2, "industry": "metallurgy", "name": "Molten Metal Channel splitter", "footprint": [1, 1], "asset": "res://assets/conveyors/molten/molten_channel_g1_splitter.glb", "factory": "workshop", "hit_height": 1.7, "color": "786253", "module": true, "worker_slots": 0, "allowed_recipes": [], "construction_cost": {"iron": 10, "brick": 5, "clay": 5}, "construction_hours": 48, "research": "steelmaking", "provisional": ["construction_cost", "construction_hours", "research"], "description": "Shares one source of molten metal or glass between two channels. Rotate with R; any of its three ends can be the way in.", "ports": [], "kind": "module", "placeable": true, "channel": {"width_m": 1.0, "carries": ["molten_iron", "molten_steel", "molten_glass"], "piece": "splitter"}, "transport_contract": {"logical_anchors": {"a": [0, 0.8, -1], "b": [0, 0.8, 1], "side": [1, 0.8, 0]}, "carrying_height_m": 0.8, "network_implemented": true, "reversible": true}},
   {"id": "molten_channel_g1_corner", "grade": 1, "tech_level": 2, "industry": "metallurgy", "name": "Molten Metal Channel bend", "footprint": [1, 1], "asset": "res://assets/conveyors/molten/molten_channel_g1_corner.glb", "factory": "workshop", "hit_height": 1.0, "color": "786253", "module": true, "worker_slots": 0, "allowed_recipes": [], "construction_cost": {"iron": 5, "brick": 5, "clay": 5}, "construction_hours": 48, "research": "steelmaking", "provisional": ["construction_cost", "construction_hours", "research"], "description": "Turns a channel through a right angle. Laid by the channel tool wherever a route bends.", "ports": [], "kind": "module", "placeable": true, "channel": {"width_m": 1.0, "carries": ["molten_iron", "molten_steel", "molten_glass"], "piece": "corner"}, "transport_contract": {"logical_anchors": {"a": [0, 0.8, -1], "b": [1, 0.8, 0]}, "carrying_height_m": 0.8, "network_implemented": true, "reversible": true}, "routed": true},
-  {"id": "molten_channel_g1_half", "grade": 1, "tech_level": 2, "industry": "metallurgy", "name": "Molten Metal Channel short section", "footprint": [1, 1], "asset": "res://assets/conveyors/molten/molten_channel_g1_half.glb", "factory": "workshop", "hit_height": 1.0, "color": "786253", "module": true, "worker_slots": 0, "allowed_recipes": [], "construction_cost": {"iron": 3, "brick": 3, "clay": 3}, "construction_hours": 24, "research": "steelmaking", "provisional": ["construction_cost", "construction_hours", "research"], "description": "A straight channel one tile long. Laid by the channel tool where a run is an odd number of tiles.", "ports": [], "kind": "module", "placeable": true, "channel": {"width_m": 1.0, "carries": ["molten_iron", "molten_steel", "molten_glass"], "piece": "half"}, "transport_contract": {"logical_anchors": {"a": [0, 0.8, -1], "b": [0, 0.8, 1]}, "carrying_height_m": 0.8, "network_implemented": true, "reversible": true}, "routed": true}
+  {"id": "molten_channel_g1_half", "grade": 1, "tech_level": 2, "industry": "metallurgy", "name": "Molten Metal Channel short section", "footprint": [1, 1], "asset": "res://assets/conveyors/molten/molten_channel_g1_half.glb", "factory": "workshop", "hit_height": 1.0, "color": "786253", "module": true, "worker_slots": 0, "allowed_recipes": [], "construction_cost": {"iron": 3, "brick": 3, "clay": 3}, "construction_hours": 24, "research": "steelmaking", "provisional": ["construction_cost", "construction_hours", "research"], "description": "A straight channel one tile long. Laid by the channel tool where a run is an odd number of tiles.", "ports": [], "kind": "module", "placeable": true, "channel": {"width_m": 1.0, "carries": ["molten_iron", "molten_steel", "molten_glass"], "piece": "half"}, "transport_contract": {"logical_anchors": {"a": [0, 0.8, -1], "b": [0, 0.8, 1]}, "carrying_height_m": 0.8, "network_implemented": true, "reversible": true}, "routed": true},
+  {
+    "id": "coker_g1",
+    "ladder": "coker",
+    "grade": 1,
+    "tech_level": 3,
+    "industry": "chemistry",
+    "name": "Coker G1",
+    "footprint": [
+      10,
+      12
+    ],
+    "asset": "res://assets/buildings/coker/coker_g1.glb",
+    "factory": "power",
+    "hit_height": 32.6,
+    "color": "5b4470",
+    "module": true,
+    "kind": "module",
+    "placeable": true,
+    "worker_slots": 2,
+    "allowed_recipes": [],
+    "capabilities": {},
+    "construction_cost": {
+      "steel": 40,
+      "concrete_block": 24,
+      "frame": 8,
+      "vessel": 4,
+      "piping": 20,
+      "moving_parts": 4
+    },
+    "construction_hours": 96,
+    "unlock": {
+      "room": "chemistry_room",
+      "room_grade": 2,
+      "knowledge": {
+        "chemistry": 60
+      },
+      "practice": {
+        "industry": "chemistry"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "construction_hours",
+      "unlock",
+      "tech_level"
+    ],
+    "description": "One steel drum under a drilling derrick bakes heavy oil or vacuum residue into Petroleum Coke G1. Recovered boilers, tank wagons and lorry radiators do the rest. A crane lifts the coke out of the pit.",
+    "ports": [
+      {
+        "id": "liquid_in",
+        "offset": [
+          0,
+          11
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "liquid",
+        "height": 0.65
+      },
+      {
+        "id": "coke_out",
+        "offset": [
+          9,
+          9
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "bulk",
+        "height": 0.8
+      },
+      {
+        "id": "heavy_oil_out",
+        "offset": [
+          9,
+          1
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65
+      },
+      {
+        "id": "naphtha_out",
+        "offset": [
+          3,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65
+      },
+      {
+        "id": "water_out",
+        "offset": [
+          5,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65
+      },
+      {
+        "id": "gas_out",
+        "offset": [
+          7,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "gas",
+        "height": 0.45
+      }
+    ]
+  },
+  {
+    "id": "coker_g2",
+    "ladder": "coker",
+    "grade": 2,
+    "tech_level": 4,
+    "industry": "chemistry",
+    "name": "Coker G2",
+    "footprint": [
+      10,
+      12
+    ],
+    "asset": "res://assets/buildings/coker/coker_g2.glb",
+    "factory": "power",
+    "hit_height": 36.6,
+    "color": "5b4470",
+    "module": true,
+    "kind": "module",
+    "placeable": true,
+    "worker_slots": 2,
+    "allowed_recipes": [],
+    "capabilities": {},
+    "construction_cost": {
+      "steel": 80,
+      "concrete_block": 40,
+      "frame": 14,
+      "vessel": 7,
+      "piping": 32,
+      "motor": 5,
+      "moving_parts": 6
+    },
+    "construction_hours": 120,
+    "unlock": {
+      "room": "chemistry_room",
+      "room_grade": 3,
+      "knowledge": {
+        "chemistry": 100
+      },
+      "practice": {
+        "industry": "chemistry"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "construction_hours",
+      "unlock",
+      "tech_level"
+    ],
+    "description": "Two drums take turns: one fills while the other is drilled empty. Adds a rotary kiln, which bakes Petroleum Coke G1 into G2. Makes all that grade 1 makes, twice as fast.",
+    "ports": [
+      {
+        "id": "liquid_in",
+        "offset": [
+          0,
+          11
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "liquid",
+        "height": 0.65
+      },
+      {
+        "id": "coke_out",
+        "offset": [
+          9,
+          9
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "bulk",
+        "height": 0.8
+      },
+      {
+        "id": "heavy_oil_out",
+        "offset": [
+          9,
+          1
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65
+      },
+      {
+        "id": "naphtha_out",
+        "offset": [
+          3,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65
+      },
+      {
+        "id": "water_out",
+        "offset": [
+          5,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65
+      },
+      {
+        "id": "gas_out",
+        "offset": [
+          7,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "gas",
+        "height": 0.45
+      }
+    ]
+  },
+  {
+    "id": "coker_g3",
+    "ladder": "coker",
+    "grade": 3,
+    "tech_level": 5,
+    "industry": "chemistry",
+    "name": "Coker G3",
+    "footprint": [
+      10,
+      12
+    ],
+    "asset": "res://assets/buildings/coker/coker_g3.glb",
+    "factory": "power",
+    "hit_height": 40.1,
+    "color": "5b4470",
+    "module": true,
+    "kind": "module",
+    "placeable": true,
+    "worker_slots": 2,
+    "allowed_recipes": [],
+    "capabilities": {},
+    "construction_cost": {
+      "steel": 110,
+      "durable_alloy": 30,
+      "concrete_block": 50,
+      "vessel": 10,
+      "piping": 44,
+      "motor": 7,
+      "moving_parts": 8,
+      "integrated_electronics": 1
+    },
+    "construction_hours": 144,
+    "unlock": {
+      "room": "chemistry_room",
+      "room_grade": 4,
+      "knowledge": {
+        "chemistry": 200
+      },
+      "practice": {
+        "industry": "chemistry"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "construction_hours",
+      "unlock",
+      "tech_level"
+    ],
+    "description": "Adds four filters and a feed tower that clean aromatics for Petroleum Coke G3. The drills work in closed cabins. Makes all that grade 2 makes, twice as fast.",
+    "ports": [
+      {
+        "id": "liquid_in",
+        "offset": [
+          0,
+          11
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "liquid",
+        "height": 0.65
+      },
+      {
+        "id": "coke_out",
+        "offset": [
+          9,
+          9
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "bulk",
+        "height": 0.8
+      },
+      {
+        "id": "heavy_oil_out",
+        "offset": [
+          9,
+          1
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65
+      },
+      {
+        "id": "naphtha_out",
+        "offset": [
+          3,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65
+      },
+      {
+        "id": "water_out",
+        "offset": [
+          5,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65
+      },
+      {
+        "id": "gas_out",
+        "offset": [
+          7,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "gas",
+        "height": 0.45
+      },
+      {
+        "id": "clean_feed_in",
+        "offset": [
+          2,
+          11
+        ],
+        "direction": "south",
+        "kind": "in",
+        "transport_class": "liquid",
+        "height": 0.65
+      }
+    ]
+  }
 ]

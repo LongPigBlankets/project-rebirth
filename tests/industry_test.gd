@@ -89,7 +89,8 @@ func _test_modules() -> void:
 	for turns in range(4):
 		var a:=BuildingData.new(); a.kind="heat_source"; a.quarter_turns=turns
 		var ports:=w.Industry.ports(a)
-		expect(ports.size()==4,"Rotated Heat Source has two inputs, one heat side and one outlet for its fumes")
+		var sorts:=ports.map(func(p): return [p.transport,p.kind])
+		for sort in [["bulk","in",2],["heat","out",1],["exhaust","out",1],["liquid","in",1],["steam","out",1],["hot_water","out",1]]: expect(sorts.count([sort[0],sort[1]])==sort[2],"Rotated Heat Source: %d %s %s"%[sort[2],sort[0],sort[1]])
 		for p in ports: expect(Rect2i(a.tile,a.footprint()).has_point(p.cell),"Rotated port stays on footprint")
 	var extra:=SettlerData.new(); extra.id=99; extra.position=Definitions.tile_center(Vector2i(60,50)); w.settlers.append(extra)
 	expect(not w.assign(extra,"Work",vent.id),"Ventilation takes no workers")

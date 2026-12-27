@@ -63,7 +63,8 @@ contracts to dock with, the ladder registry, goods), `example-brief.json` (the s
   hoods, the top band of a tower. Lower halves, skids and ducts stay plain (iron, stainless, brick, concrete).
   Large shells are two-toned, paint above the waist.
 - **Chemistry follows the new plants** (owner, 2026-12-23), not forest green. Any module may use any of their accents,
-  but a family keeps one at every grade: oxide red for hot reactors, teal for separation towers, blue for gas and
+  but a family keeps one at every grade: purple for petrochemicals and separation towers
+  (owner, 2026-12-27), oxide red for hot reactors, teal for other chemistry, blue for gas and
   cooling, dark green for liquids. Add a new family to `family_accents` in `style_tokens.json`; the game tints it.
 - **In chemistry the colour is the function** (owner, 2026-12-23). Yellow is for safety only and never names a function,
   and red means hot, so a gas receiver is blue even where a real one may be red. Two exceptions follow from this:

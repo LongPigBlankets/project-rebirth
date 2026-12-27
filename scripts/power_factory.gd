@@ -31,6 +31,10 @@ static func create_from(kind:String,path:String) -> Node3D:
 	elif model.find_child("CompressorBeam",true,false)!=null: works=preload("res://scripts/beam_compressor_model.gd")
 	elif model.find_child("ArcElectrode0",true,false)!=null: works=preload("res://scripts/arc_furnace_model.gd")
 	elif kind.begins_with("machine_tool_"): works=preload("res://scripts/machine_tool_model.gd")
+	elif kind in Definitions.PROCESS_TOWERS: works=preload("res://scripts/process_tower_model.gd")
+	elif kind in Definitions.REFORMERS: works=preload("res://scripts/reformer_model.gd")
+	elif kind in Definitions.COKERS: works=preload("res://scripts/coker_model.gd")
+	elif kind in Definitions.LIQUID_REACTORS: works=preload("res://scripts/liquid_reactor_model.gd")
 	elif kind.begins_with("assembly_g"): works=preload("res://scripts/assembly_model.gd")
 	elif model.find_child("MixerRotor",true,false)!=null or model.find_child("MixerPot",true,false)!=null or model.find_child("MixerShaft",true,false)!=null: works=preload("res://scripts/mixer_model.gd")
 	model.set_script(works)
@@ -47,6 +51,7 @@ static func create_from(kind:String,path:String) -> Node3D:
 	if model.has_method("fit"): model.fit()
 	preload("res://scripts/process_couplings.gd").fit(model,kind)
 	preload("res://scripts/module_pose_model.gd").bind(model,Routes.row(kind))
+	preload("res://scripts/detail_levels.gd").allow_for_size(model)
 	return model
 static func add_froth(model:Node3D) -> void:
 	# Churned water where the paddles cut the river surface, plus spray where they lift out.
@@ -72,7 +77,8 @@ static func configure(node:Node,paint_industry:String="power") -> void:
 		for index in range(node.mesh.get_surface_count()):
 			var original:StandardMaterial3D=node.mesh.surface_get_material(index)
 			var id:String=original.resource_name
-			var key:String=id+"|"+paint_industry
+			# Two models may use one name for two finishes, so the name alone is not enough.
+			var key:String="%s|%s|%.2f|%.2f|%s"%[id,paint_industry,original.metallic,original.roughness,original.albedo_color.to_html()]
 			if not materials.has(key):
 				var material:StandardMaterial3D=original.duplicate()
 				material.vertex_color_use_as_albedo=true

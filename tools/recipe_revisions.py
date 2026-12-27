@@ -416,7 +416,7 @@ def materials(orders):
         known[key]['hosts'] = [h for h in known[key]['hosts'] if h not in MACHINE_TOOLS]+MACHINE_TOOLS[first-1:]
     # Leather. The older recipe in recipes.json is the Workshop's own.
     # Acid. Sulfur comes late, gypsum can be dug at Tech Level 2: roasted with carbon it gives off the gas and leaves lime.
-    add('order_acid_1_c71fc5ae44d0', 'acid', 'Acid', 1, 'Roast gypsum', ['process_column_g1', 'process_column_g2', 'process_column_g3'],
+    add('order_acid_1_c71fc5ae44d0', 'acid', 'Acid', 1, 'Roast gypsum', ['process_column_g1', 'process_column_g2', 'process_column_g3', 'process_column_g4'],
         [line('gypsum', 6), line('carbon', 1), line('water', 1), line('heat', 1, 3)], [out('acid', 3), out('lime', 2)],
         'Gypsum and carbon give off sulfur gas at High heat. Water takes it up in the tower as sulfuric acid.')
     change('order_cleaning_products_1_22cf361b307e', [line('vinegar', 1), line('water', 2), line('bottles', 1)], [out('cleaning_products', 2)],
@@ -688,7 +688,7 @@ def metal_refining(orders):
             if family in {'ferrochrome', 'ferromanganese'}:
                 bay = 'steelmaking'
             else:
-                bay = {'liquid_reactor':'wet_refining', 'electrolyser':'electrolysis',
+                bay = {'liquid_reactor':'wet_refining', 'wet_refining':'wet_refining', 'electrolyser':'electrolysis',
                        'furnace':'smelting', 'retort':'smelting', 'brick_retort':'smelting'}[machine]
         else:
             continue
@@ -713,11 +713,134 @@ def metal_refining(orders):
                                            casting=[mould['id'], cooler['id']])))
 
 
+GAS_REACTORS = [f'gas_reactor_g{g}' for g in (1, 2, 3)]
+REFORMERS = [f'flow_heater_g{g}' for g in (1, 2, 3)]
+TOWERS = [f'process_column_g{g}' for g in (1, 2, 3, 4)]
+# Equipment a grade adds, and what cannot be made without it: not even at half speed one grade lower.
+REACTOR_EQUIPMENT = {
+    'regenerator': (2, ['order_fuel_gas_1_0e0e7d85650f', 'order_thermoplastic_2_e6961a562aba']),
+    'solids feeder': (2, ['order_fuel_gas_2_8023b3c0da32', 'order_fuel_gas_2_dd4eca03da8c',
+                          'order_fuel_gas_2_7aba4795ecd8', 'order_fuel_gas_2_ea9516656814']),
+    'high-pressure stage': (3, ['order_diesel_2_c441ae16bb5f', 'order_ammonia_1_a23e673c86fa']),
+}
+PRESSED = ['order_ammonia_1_af0061d493d5', 'order_methanol_1_d22ba507dd7f', 'order_methanol_1_b54e56d83f36']
+COOLED = ['order_formaldehyde_1_719cb6a7dc4b', 'order_acid_1_c71fc5ae44d0']
+
+
+def gas_reactors(orders):
+    """Owner, 27 December 2026: one Gas Reactor whose grades add equipment and keep what the grade below makes.
+    Hydrogen and olefins leave it. A Compressor or a Heat Exchanger works for it by standing against it."""
+    by_id = {order['id']: order for order in orders}
+
+    def host(key, new, old=tuple(GAS_REACTORS)):
+        order = by_id[key]
+        kept = [h for h in order['hosts'] if h not in old and h not in new]
+        order['hosts'] = [*new, *kept]
+        order['building_type'] = new[0]
+        return order
+
+    for key in ('order_hydrogen_1_4e9ac772eeef', 'order_hydrogen_1_0d9dab7ade51', 'order_olefins_1_a58865f6104c'):
+        host(key, REFORMERS)['production']['station'] = 'Reformer'
+    for key, first in (('order_olefins_2_8af84d49d12a', 1), ('order_olefins_3_fce1d387e76a', 2)):
+        host(key, TOWERS[first:])
+    for equipment, (grade, keys) in REACTOR_EQUIPMENT.items():
+        for key in keys:
+            host(key, GAS_REACTORS[grade-1:])['production']['equipment'] = equipment
+    for key in PRESSED:
+        order = by_id[key]
+        # The plant that makes methanol by itself gets an order of its own below.
+        order['hosts'] = list(GAS_REACTORS)
+        order['production']['line'] = [dict(source=0, beside=True, kinds=[f'compressor_g{g}' for g in (1, 2, 3, 4)],
+                                            unless=['gas_reactor_g3'])]
+    for key in COOLED:
+        host(key, GAS_REACTORS)['production']['line'][0]['touch'] = True
+
+
+COKERS = [f'coker_g{g}' for g in (1, 2, 3)]
+
+
+def cokers(orders):
+    """Owner, 27 December 2026: one Coker makes all three grades of petroleum coke. Each grade adds the equipment for the next
+    and keeps what the one below makes. Heavy oil serves as well as vacuum residue, which only comes at Tech Level 4."""
+    by_id = {order['id']: order for order in orders}
+    green, calcined, needle = 'order_coke_1_4ddba6c06e55', 'order_coke_2_368b880e9a0e', 'order_coke_3_34784e2d57d1'
+    for key, first, equipment in ((green, 0, None), (calcined, 1, 'rotary kiln'), (needle, 2, 'clean feed line')):
+        order = by_id[key]
+        order['hosts'], order['building_type'] = COKERS[first:], COKERS[first]
+        order['production']['station'] = 'Coker'
+        if equipment: order['production']['equipment'] = equipment
+    by_id[needle]['name'] = 'Petroleum Coke G3 · Needle coke from aromatics'
+    by_id[needle]['production'].update(label='Needle coke from aromatics', gate='Clean feed line',
+                                       detail='Filters and a feed tower clean the aromatics, so that the coke grows in needles. It becomes the best graphite.')
+    # A batch of 12 in and 12 out, as for residue, with less coke and more light cut. The amounts are provisional.
+    heavy = json.loads(json.dumps(by_id[green]))
+    heavy.update(id='order_coke_1_heavy_oil', name='Petroleum Coke G1 · Coke heavy oil',
+                 consumes=[line('heavy_oil_fraction', 10), line('steam', 2, 1, 1), line('heat', 1), line('electricity', .01)],
+                 produces=[out('coke', 2), out('naphtha', 5, 2), out('fuel_gas', 3), out('sour_water', 2)])
+    heavy['production'].update(label='Coke heavy oil', gate='Coker', detail='Heavy oil straight from the first Process Tower. It leaves less coke than vacuum residue and more naphtha.')
+    orders[:] = [order for order in orders if order['id'] != heavy['id']]
+    orders.insert(orders.index(by_id[green])+1, heavy)
+
+
+LIQUID_REACTORS = [f'liquid_reactor_g{g}' for g in (1, 2, 3, 4)]
+# The lowest grade that makes each order at full speed, by the equipment it needs. Orders without a name for it can be made
+# one grade lower at half speed, if they are goods of G2 or above.
+LIQUID_ORDERS = {
+    (1, None): ['lithium_salt_1_11d38d8f4a77', 'toiletries_2_8ba5d57ae038', 'catalyst_iron_1_416da9955eae'],
+    (2, None): ['lithium_salt_2_cb8568095cb1', 'catalyst_iron_2_48259b0a3aa9', 'catalyst_iron_2_d29bab57ce9f', 'toiletries_3_cde7d5b17c10',
+                'catalyst_fischer_tropsch_1_974358ea7383', 'catalyst_cu_zn_1_02b7bdefbc04', 'catalyst_platinum_1_a7069f9817a2',
+                'catalyst_co_mo_1_3eaccf71da31', 'catalyst_zeolite_1_bf70ff9e1976', 'iodine_1_7800c69533d9'],
+    (2, 'steam jacket'): ['lithium_salt_2_41243b43cb71', 'lithium_salt_3_12887af9b499', 'catalyst_vanadium_1_07c34ec4f9d2',
+                          'catalyst_alumina_1_c809a9300d47', 'lubricant_1_37065c111875'],
+    (2, 'filters'): ['diesel_2_80027911464e', 'solvent_3_3e04636f89a4'],
+    (3, 'high-pressure vessel'): ['diesel_2_890c4fe6ca89', 'diesel_2_f7456256fc5f', 'lubricant_2_604be0e270b5', 'amine_1_4ceea3acc31d',
+                                  'thermoplastic_1_82b7a1106756', 'thermoplastic_3_469377636e76'],
+    (3, 'second kettle'): ['catalyst_ziegler_natta_1_f8814a99676d', 'solvent_3_4abc5d77fc98', 'toiletries_4_8de17461209d'],
+    (4, 'sealed section'): ['acid_3_d9f2181136f2', 'fluorine_1_df766d233d80', 'thermoplastic_3_2cebfd5b9927', 'thermoplastic_4_ea3876caa7af',
+                            'aramid_1_c10bac7a8071', 'cleaning_products_4_933f1f6d78d3'],
+}
+# Resins that a Mixer or a Process Tower prepares and a Liquid Reactor cures. Two of them give off vapour or need the second kettle.
+CURED = {'thermoset_plastic_1_4f2cbe9ed8cb': 2, 'thermoset_plastic_1_3b686a9f6e30': 2, 'thermoset_plastic_2_206aa0b8d49c': 2,
+         'thermoset_plastic_3_e2e696e10fa8': 3, 'thermoset_plastic_4_b89d2b2cb98d': 3}
+
+
+def liquid_reactors(orders):
+    """Owner, 27 December 2026: one Liquid Reactor in four grades, at Tech Levels 1, 2, 4 and 5. Each adds equipment and keeps what the one
+    below makes. Metals leave it: the Metal Refinery's wet bay and the furnaces make them. Which order needs which grade is provisional."""
+    by_id = {order['id']: order for order in orders}
+    old = {'liquid_reactor_g1', *LIQUID_REACTORS}
+    for (grade, equipment), keys in LIQUID_ORDERS.items():
+        for key in keys:
+            order = by_id['order_'+key]
+            others = [h for h in order['hosts'] if h not in old]
+            order['hosts'] = [*LIQUID_REACTORS[grade-1:], *others]
+            if order['building_type'] in old: order['building_type'] = LIQUID_REACTORS[grade-1]
+            # The other buildings that make it have means of their own.
+            if equipment: order['production'].update(equipment=equipment, equipment_of='liquid_reactor')
+    for key, grade in CURED.items():
+        edges = [edge for edge in by_id['order_'+key]['production']['line'] if old & set(edge['kinds'])]
+        assert len(edges) == 1
+        edges[0]['kinds'] = LIQUID_REACTORS[grade-1:]
+
+
+def leave_metals(orders):
+    """What is still listed at a Liquid Reactor without a place in the table above is a metal, and has its bay by now."""
+    kept = {'order_'+key for keys in LIQUID_ORDERS.values() for key in keys}
+    for order in orders:
+        if order['id'] in kept or not any(h in LIQUID_REACTORS for h in order['hosts']): continue
+        assert order['production']['group'] == 'Metals' and 'wet_refining' in order['hosts'], order['id']
+        order['hosts'] = [h for h in order['hosts'] if h not in LIQUID_REACTORS]
+        order['building_type'] = 'wet_refining'
+
+
 def revise(export):
     shift_copper(export['recipes'])
     shift_acid(export['recipes'])
     slide_machine_tools(export)
     retort_orders(export)
+    gas_reactors(export['recipes'])
+    cokers(export['recipes'])
+    liquid_reactors(export['recipes'])
     pending = dict(RECIPES)
     vehicles = dict(VEHICLES)
     for recipe in export['recipes']:
@@ -782,6 +905,7 @@ def revise(export):
             continue
         production=dict(spec,station=station,derived_from=original['id'])
         del production['line']
+        production.pop('equipment', None); production.pop('equipment_of', None)
         prefix=host.removesuffix('_g1')
         orders.append(dict(original,id=f'order_{prefix}_'+original['id'].removeprefix('order_'),
                            hosts=[host],building_type=host,production=production))
@@ -795,6 +919,7 @@ def revise(export):
     arc_furnaces(orders)
     # Both core grades run the same orders.
     metal_refining(orders)
+    leave_metals(orders)
     factory='manufacturing_core_g1'
     core_hosts={plant,chemical,polymer,'petroleum_refinery_g1','metal_refinery_g1',factory}
     for order in orders:

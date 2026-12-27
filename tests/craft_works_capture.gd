@@ -55,7 +55,7 @@ func go():
 			camera.position=Vector3(16,23,32)
 			camera.look_at(Vector3(0,2.55 if kind=="valve_g2" else 1.6,0))
 		if kind in Definitions.PROCESS_EQUIPMENT:
-			var tall=Definitions.process_base(kind) in ["flow_heater_g1","granulator_g1"]
+			var tall=Definitions.process_base(kind) in ["granulator_g1"]
 			camera.size=43 if kind in Definitions.PROCESS_G2 else 30
 			camera.position=Vector3(12,23 if tall else 29,32)
 			camera.look_at(Vector3(0,3.28 if tall else 1.61,0))
@@ -218,12 +218,11 @@ func go():
 			await process_frame
 			for i in 3:RenderingServer.force_draw(false)
 			root.get_texture().get_image().save_png("res://art_source/production_pass/"+kind.get_slice("_",0)+"/"+kind+"_wall_godot.png")
-		if Definitions.process_base(kind) in ["granulator_g1","flow_heater_g1"]:
-			var left=Definitions.process_base(kind)=="granulator_g1"
+		if Definitions.process_base(kind)=="granulator_g1":
 			var half=Definitions.BUILDINGS[kind].size.x
-			n.position.x=half if left else -half
+			n.position.x=half
 			var other=BuildingData.new()
-			other.kind="mixer_g"+str(int(kind.right(1))+1) if left else "heat_exchanger_g"+kind.right(1)
+			other.kind="mixer_g"+str(int(kind.right(1))+1)
 			other.operation_working=true
 			var linked=Node3D.new()
 			root.add_child(linked)

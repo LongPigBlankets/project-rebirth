@@ -11,7 +11,7 @@ def ladder(stem, count=4, base=False):
 SHOPS=('workshop','advanced_workshop','modern_workshop','advanced_workshop_g4')
 KITCHENS=('improvised_kitchen','kitchen','food_hall')
 RETORTS=('retort','brick_retort','alloy_retort')
-COLUMNS=ladder('process_column',3)
+COLUMNS=ladder('process_column',4)
 CONDENSERS=ladder('condenser',3,True)
 ELECTROLYSERS=ladder('electrolyser',3)
 FURNACES=ladder('furnace',4,True)
@@ -29,7 +29,7 @@ FILTER=ladder('liquid_filter')
 SEPARATE=ladder('separator')
 CONTACT=ladder('contactor')
 CRUSH=ladder('crusher',2)
-LIQUID=('liquid_reactor_g1',)
+LIQUID=ladder('liquid_reactor')
 MOULDS=ladder('casting_mould',3,True)
 CLINICS=ladder('medical_station',3,True)
 ARMOURY=ladder('armoury',4,True)
@@ -112,11 +112,10 @@ def link(port, kinds, peer, source=0):
     return dict(source=source, port=port, kinds=list(kinds), peer=peer)
 
 
-HEATERS = ladder('flow_heater', 2)
+REFORMERS = ladder('flow_heater', 3)   # Each has its own heat exchanger (owner, 27 December 2026).
 MIXERS = ('mixer_g2', 'mixer_g3')   # Grade 1 is an open pan for concrete only.
 DRYERS = ladder('granulator', 2)
 SETTLERS = ladder('settling_tank', 2)
-COOL = link('hot_out', ladder('heat_exchanger', 2), 'gas_in')
 ABSORB = link('product_out', CONTACT, 'gas_in')
 COOLED = (link('product_out', ladder('heat_exchanger', 2), 'gas_in'),
           link('gas_out', CONTACT, 'gas_in', 1))
@@ -128,10 +127,10 @@ CLOSED = link('vapour_out', CONTACT, 'gas_in')
 # Keyed by family, product grade and the reviewed route (including alternatives).
 # The split reclamation batch has two independent outlets on the sorting plant.
 PROCESS_LINES = {
-    ('olefins', 1, 'Steam cracking'): (HEATERS, COOL),
+    ('olefins', 1, 'Steam cracking'): (REFORMERS,),
     ('olefins', 2, 'Ethane steam cracking and separation'): (
-        HEATERS, COOL, link('gas_out', CONDENSERS[2:], 'gas_in', 1),
-        link('gas_out', COLUMNS, 'gas_in', 2)),
+        REFORMERS, link('gas_out', CONDENSERS[2:], 'gas_in'),
+        link('gas_out', COLUMNS, 'gas_in', 1)),
     ('thermoset_plastic', 1, 'Polymer plant'): (MIXERS, RESIN),
     ('thermoset_plastic', 1, 'Coal-tar phenolics'): (
         COLUMNS, link('fraction_out', MIXERS, 'feed_in'), link('mix_out', LIQUID, 'process_in', 1)),
@@ -156,7 +155,7 @@ PROCESS_LINES = {
     ('acid', 1, 'Contact process'): (GAS[:1], *COOLED),
     ('acid', 2, 'Acid works'): (GAS, ABSORB),
     ('acid', 2, 'Recover hydrochloric acid from mineral chlorides'): (
-        HEATERS, link('hot_out', CONTACT, 'gas_in')),
+        REFORMERS, link('gas_out', CONTACT, 'gas_in')),
     ('alkali', 2, 'Chemical plant'): (
         MIXERS, link('mix_out', SETTLERS, 'feed_in'), link('clear_out', DRYERS, 'slurry_in', 1)),
     ('alkali', 3, 'Chemical plant'): (ELECTROLYSERS, link('liquor_out', SETTLERS, 'feed_in')),
@@ -189,14 +188,14 @@ def resolve(r):
     route=PROCESS_LINES.get((k, grade, label))
     if route:
         hosts, *edges = route
-        spec['line'] = edges
+        if edges: spec['line'] = edges
         if k=='olefins':
-            spec['station']='Continuous Flow Heating Container'
+            spec['station']='Reformer'
         return hosts
     if (k=='fuel_gas' and label in ('Reform light fuel gas','Gas plant')
             and any(t['good']=='steam' for t in r['consumes'])):
-        spec.update(station='Continuous Flow Heating Container',line=[COOL])
-        return HEATERS
+        spec['station']='Reformer'
+        return REFORMERS
     if k=='fertiliser' and grade>=2:
         spec.update(station='Granulator',line=[link('slurry_in', MIXERS, 'mix_out')])
         return DRYERS
@@ -427,15 +426,20 @@ def compile_bills(rules, buildings):
     equipment={
         'heat_exchanger_g1':dict(concrete_block=2,vessel=1,piping=6),
         'settling_tank_g1':dict(concrete_block=6,piping=3,motor=1,moving_parts=1),
-        'flow_heater_g1':dict(concrete_block=3,brick=6,piping=6,vessel=1),
         'granulator_g1':dict(concrete_block=3,vessel=2,piping=4,motor=2,moving_parts=2),
     }
     # The three Mixers are different machines, each with a bill of its own (docs/mixer.md).
     mixers={'mixer_g1':dict(brick=40,wood=30,iron=6,tyre=2),
             'mixer_g2':dict(steel=30,concrete_block=20,frame=4,vessel=3,piping=8,rubber=6,motor=2),
             'mixer_g3':dict(steel=60,durable_alloy=15,concrete_block=40,vessel=6,piping=12,motor=4,integrated_electronics=1)}
+    # So are the three Reformers (docs/module-footprints.md).
+    reformers={'flow_heater_g1':dict(brick=40,steel=20,concrete_block=12,vessel=3,piping=12),
+               'flow_heater_g2':dict(steel=50,concrete_block=24,frame=6,vessel=5,piping=18,motor=2),
+               'flow_heater_g3':dict(steel=80,durable_alloy=25,concrete_block=40,vessel=8,piping=26,motor=4,integrated_electronics=1)}
     for b in buildings:
         site=b['id']
+        for good,qty in reformers.get(site,{}).items():
+            add(site,dict(good=good,qty=qty,min_grade=2 if site!='flow_heater_g1' and good in ('vessel','piping','motor') else 1))
         for good,qty in mixers.get(site,{}).items():
             add(site,dict(good=good,qty=qty,min_grade=2 if site=='mixer_g3' and good in ('vessel','piping','motor') else 1))
         # The apartment is a restoration site with its own repair bill.

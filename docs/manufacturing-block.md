@@ -2,6 +2,8 @@
 
 *Plan of 25 December 2026, waiting for the owner. Nothing here is in the game. All rates, crews, heights and power figures marked as proposals are provisional.*
 
+**27 December: smaller, denser versions of this plan are proposed in [module-footprints.md](module-footprints.md).**
+
 ![The recommended block](plans/manufacturing-block.png)
 
 **Recommendation: one 80 x 80 m block on the south edge of the steelworks** (the picture above). Steel leaves Cooling through its south side into a store that touches it, and a belt takes it down the middle. Six shops turn it into parts, one Block Yard makes concrete. Most shops touch, so ports join by themselves; three belts do the rest.

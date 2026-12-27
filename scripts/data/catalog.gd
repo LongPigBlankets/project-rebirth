@@ -24,6 +24,7 @@ static func document(section: String) -> Variant:
 				"grades":
 					decoded = production.grades
 				"recipes":
+					document("buildings") # Works out how fast each grade makes a recipe.
 					decoded.append_array(production.recipes)
 					for row in decoded:
 						row.knowledge_domain=preload("res://scripts/skill_domains.gd").recipe_skill(row)
@@ -54,6 +55,7 @@ static func document(section: String) -> Variant:
 								building.allowed_recipes.append(recipe.id)
 					_lend_recipes(buildings,production.recipes)
 					_bench_recipes(buildings,production.recipes)
+					_grade_paces(buildings,production.recipes)
 					# Only manufacturing shares the entire catalogue. Metal orders name their bay explicitly.
 					for id in ["machining_fabrication","mechanical_assembly","forming_drawing","power_electrics","electronics_assembly","robotics_automation"]:
 						buildings[id].allowed_recipes=buildings.manufacturing_core_g1.allowed_recipes.duplicate()
@@ -91,6 +93,8 @@ static func _lend_recipes(buildings:Dictionary,recipes:Array) -> void:
 		# Maintenance cover lasts one cycle at full speed. Half speed would leave gaps.
 		if recipe.product_family=="maintenance": continue
 		for host in recipe.hosts:
+			# The grade below has not the equipment for it. `equipment_of` names the one line of buildings that this is about.
+			if recipe.production.has("equipment") and host.begins_with(recipe.production.get("equipment_of","")): continue
 			var id:String=lower[host]
 			if id.is_empty() or id in recipe.hosts: continue
 			# The first Mixer is an open pan: no acid, paint or other liquid goods.
@@ -104,6 +108,25 @@ static func _lend_recipes(buildings:Dictionary,recipes:Array) -> void:
 			if recipe.id in building.half_speed: continue
 			building.half_speed.append(recipe.id)
 			building.allowed_recipes.append(recipe.id)
+## Owner, 27 December 2026: each grade makes twice as much as the one below. A recipe's own amounts are those of the lowest
+## grade that makes it at full speed; every grade above doubles them. Fields grow by their area, maintenance cover lasts
+## one cycle and a generator gives what its shaft brings, so none of those goes faster.
+static func _grade_paces(buildings:Dictionary,recipes:Array) -> void:
+	var lower := _lower(buildings)
+	for recipe in recipes:
+		if recipe.production.get("field",false) or recipe.product_family=="maintenance": continue
+		if recipe.hosts.any(func(host:String): return ["garden","industrial_farm","generator"].has(host.get_slice("_g",0))): continue
+		recipe.production.paces=_paces(recipe.hosts,lower)
+		for edge in recipe.production.get("line",[]): edge.paces=_paces(edge.kinds,lower)
+## {building: times the lowest grade's speed}, for those that come in more than one grade here.
+static func _paces(kinds:Array,lower:Dictionary) -> Dictionary:
+	var result := {}
+	for kind in kinds:
+		var speed := 1.; var below:String=lower[kind]
+		while below in kinds:
+			speed*=2.; result[below]=result.get(below,1.); below=lower[below]
+		if speed>1.: result[kind]=speed
+	return result
 ## Machines whose work a Workshop can also do by hand. Melting, firing, chemistry, cooking, medicine and
 ## weapons keep their own buildings.
 const BENCH_WORK := ["press","machine_tool","joining","assembly","drawing_extrusion","rolling_mill","additive_works","mixer",

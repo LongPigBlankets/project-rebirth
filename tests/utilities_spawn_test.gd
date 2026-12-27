@@ -30,8 +30,9 @@ func _init() -> void:
 			var w:=world(); var b:=w.place_building(kind,Vector2i(30,30),0,true); staff(w,b)
 			w.set_recipe(b,recipe_id)
 			var recipe: Dictionary=Definitions.RECIPES[recipe_id]
-			var fuel: String=recipe.consumes[0].good; var output: String=recipe.produces[0].good
-			w.stock[fuel]=recipe.consumes[0].qty; b.progress=recipe.duration-1
+			var fuel: String=w.Inventory.key(recipe.consumes[0].good,int(recipe.consumes[0].get("min_grade",1))); var output: String=recipe.produces[0].good
+			for e in recipe.consumes: w.stock[w.Inventory.key(e.good,int(e.get("min_grade",1)))]=e.qty
+			b.progress=recipe.duration-1
 			w.industry.tick(w)
 			expect(w.stock[fuel]==0 and b.inventory_buffers.get(w.Inventory.key(output,int(recipe.produces[0].get("grade",1))))==recipe.produces[0].qty,"Real fuel conversion: "+recipe_id)
 			expect(w.stock[output]==0 and w.ground_goods.is_empty(),"Utility never credited to stock/piles")

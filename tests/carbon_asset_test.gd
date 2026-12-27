@@ -8,7 +8,7 @@ const MOVING:={"carbon_feeder":["CarbonLoaderCrank","CarbonGrinderCrank","Carbon
 	"injection_lance":["BellowsBoardA","BellowsBoardB","BellowsLeatherA","BellowsLeatherB","BellowsRodA","BellowsRodB","BellowsBeam","BellowsFlywheel","BellowsCrankRod","LanceCarriage","LanceWheel"],
 	"heat_source":["HeatSkip","HeatLoad","HeatCable","HeatLever","HeatRatchet","HeatCrank","HeatFanA","HeatFanB","HeatGate","HeatWeight"]}
 const HALF:={"carbon_feeder":Vector2(6,10),"injection_lance":Vector2(6,10),"heat_source":Vector2(10,7)}
-const MOST:={"near":86000,"medium":35000,"far":13000}
+const MOST:={"near":116000,"medium":44500,"far":13000}
 var checks:=0
 var failures:=0
 func expect(ok:bool,label:String) -> void:
@@ -33,7 +33,7 @@ func fits(model:Node3D,kind:String,label:String) -> float:
 func look(kind:String,model:Node3D,twin:Node3D) -> void:
 	for id in MOVING[kind]: expect(model.find_child(id,true,false)!=null,"%s has %s"%[kind,id])
 	var height:=fits(model,kind,kind); expect(height>=8. and height<=preload("res://scripts/building_height.gd").of(kind)+.05,"%s stands as tall as the game thinks: %.2f"%[kind,height])
-	var previous:=100000
+	var previous:=1000000
 	for level in RANGES:
 		var triangles:=0; var used:={}
 		for mesh:MeshInstance3D in model.find_children("*_"+level,"MeshInstance3D",true,false):

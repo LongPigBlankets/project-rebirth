@@ -161,13 +161,13 @@ func lines() -> void:
 	expert(worker); expect(is_equal_approx(gain(w,make),2.5) and "full" not in make.status,"The best crew sends 5 an hour, and one pipe holds that: "+make.status)
 	w.get_building(ids[0]).under_construction=true; expect(gain(w,make)==0. and make.status.begins_with("Connect "),"An unfinished pipe carries nothing"); w.get_building(ids[0]).under_construction=false
 	# Side by side the hop is a pipe too, as good as the lesser machine.
-	var t:=world(); var near:=reactor(t,AT); put(t,"contactor_g1",AT+Vector2i(3,0)); crew(t,near); gain(t,near)
+	var t:=world(); var near:=reactor(t,AT); put(t,"contactor_g1",AT+Vector2i(9,5)); crew(t,near); gain(t,near)
 	var pipes:Array=Orders.Lines.reservation(t,near).pipes; expect(pipes.size()==1 and pipes[0][1]==6.,"Touching, 6 an hour as well: %s"%[pipes])
 	t.industry.gas_used={}; t.industry.reservations=Orders.Lines.plan(t,t.prioritized_buildings()); expect(is_equal_approx(Orders.Lines.gas_share(t,near,Definitions.RECIPES[PHOSGENE],6.),.5) and Orders.Lines.gas_share(t,near,Definitions.RECIPES[PHOSGENE],1.)==0.,"Twelve asked for, six given, and then none is left")
 	# Two lines share one trunk between two tees. The first in priority takes its gas first.
-	var u:=world(); var one:=reactor(u,AT); var two:=reactor(u,AT+Vector2i(0,8)); var a:=put(u,"contactor_g1",AT+Vector2i(20,0)); var z:=put(u,"contactor_g1",AT+Vector2i(20,8))
-	put(u,G+"_splitter",AT+Vector2i(8,1),1); put(u,G+"_splitter",AT+Vector2i(13,1),1)
-	lay(u,outlet(one,"gas"),AT+Vector2i(7,1)); lay(u,outlet(two,"gas"),AT+Vector2i(8,2)); lay(u,AT+Vector2i(9,1),AT+Vector2i(12,1)); lay(u,AT+Vector2i(14,1),into(a)); lay(u,AT+Vector2i(13,2),into(z))
+	var u:=world(); var one:=reactor(u,AT); var two:=reactor(u,AT+Vector2i(0,10)); var a:=put(u,"contactor_g1",AT+Vector2i(24,5)); var z:=put(u,"contactor_g1",AT+Vector2i(24,15))
+	put(u,G+"_splitter",AT+Vector2i(12,6),1); put(u,G+"_splitter",AT+Vector2i(17,6),1)
+	lay(u,outlet(one,"gas"),AT+Vector2i(11,6)); lay(u,outlet(two,"gas"),AT+Vector2i(12,7)); lay(u,AT+Vector2i(13,6),AT+Vector2i(16,6)); lay(u,AT+Vector2i(18,6),into(a)); lay(u,AT+Vector2i(17,7),into(z))
 	var c1:=crew(u,one); var c2:=crew(u,two); supplies(u); u.advance(Definitions.TICK)
 	expect(one.status.begins_with("Producing") and two.status.begins_with("Producing") and a.stats.process_owner!=z.stats.process_owner,"Two lines, one trunk, a contactor each: %s / %s"%[one.status,two.status])
 	expert(c1); expert(c2); two.priority=one.priority-1; var lead:=two; var rest:=one; u.industry.dirty=true; u._lookup.sites_ready=false

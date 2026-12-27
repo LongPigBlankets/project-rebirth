@@ -20,7 +20,7 @@ RELATED = {
     'Rolling Mill G4': ('rolling_mill_g3',),
     'Drawing & Extrusion G4': ('drawing_extrusion_g3',),
     'Crude column G2': ('process_column_g2',),
-    'Hydroprocessing Reactor G4': ('liquid_reactor_g1',),
+    'Hydroprocessing Reactor G4': ('liquid_reactor_g4',),
     'Supercritical steam plant': ('supercritical_turbine',),
     'Combined-cycle gas turbine G2': ('gas_turbine_g2',),
     'Research computing room': ('workshop_room_computer', 'workshop_room_hpc'),
@@ -130,8 +130,8 @@ def main():
              'Select the order and assign one crew at the first machine. Align every listed pair of ports directly. '
              'Each grade range offers a choice. Each row uses one batch of inputs from shared supplies. '
              'A missing, disabled or occupied module pauses the line before it spends inputs.', '',
-             'G2 Mixers, Heating Containers, Heat Exchangers, Settling Tanks and Granulators run at twice the standard rate. '
-             'A G1 machine in any of those five families limits the whole line to standard speed. Other module grades determine eligibility.', '',
+             'G2 Mixers, Heat Exchangers, Settling Tanks and Granulators run at twice the standard rate. '
+             'A G1 machine in any of those four families limits the whole line to standard speed. Other module grades determine eligibility.', '',
              '| Order | Select at | Required connections |', '|---|---|---|']
     for r in rows:
         if r['production'].get('line'):

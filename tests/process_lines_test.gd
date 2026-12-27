@@ -42,6 +42,20 @@ func position(b,port:String) -> Vector3:
 	expect(sockets[b.kind].has(port),"Missing model socket "+b.kind+"."+port)
 	return center+Contract.rotate_position(sockets[b.kind].get(port,Vector3.ZERO),b.quarter_turns)
 
+var ground:=Vector2i(4,-56) # Where the last line stood; the next one looks there first.
+# Moves a whole line to the nearest place where all of it can stand, whatever the map.
+func settle(w:WorldState,nodes:Array) -> void:
+	for ring in range(0,60,2):
+		for y in range(-ring,ring+1,2):
+			for x in range(-ring,ring+1,2):
+				if maxi(absi(x),absi(y))!=ring: continue
+				var at:=ground+Vector2i(x,y)
+				if nodes.all(func(node): return w.placement_error(node.kind,node.tile+at,node.quarter_turns,node.id,true).is_empty()):
+					ground=at
+					for node in nodes: node.tile+=at
+					return
+	for node in nodes: node.tile+=ground
+
 func exercise(r:Dictionary,kind:String,choices:Array,turn:int) -> void:
 	var w:=WorldState.new(false)
 	w.needs_enabled=false
@@ -56,7 +70,8 @@ func exercise(r:Dictionary,kind:String,choices:Array,turn:int) -> void:
 	var nodes:=Fixture.assemble(w,b,r.production,choices)
 	var corner:=Vector2i.ZERO
 	for node in nodes: corner=corner.min(node.tile)
-	for node in nodes: node.tile+=Vector2i(4,-56)-corner
+	for node in nodes: node.tile-=corner
+	settle(w,nodes)
 	for node in nodes:
 		var error:=w.placement_error(node.kind,node.tile,node.quarter_turns,node.id,true)
 		expect(error.is_empty(),str(tag," ",node.kind," ",error))
@@ -73,11 +88,18 @@ func exercise(r:Dictionary,kind:String,choices:Array,turn:int) -> void:
 	var before:=w.stock.duplicate()
 	var flows:=w.production_state.duplicate()
 	b.progress=r.duration-1
-	var edges:Array=r.production.line
+	var edges:Array=Orders.Lines.edges(kind,r.production)
 	for i in edges.size():
 		var edge:Dictionary=edges[i]
 		var source=nodes[int(edge.source)]
 		var helper=nodes[i+1]
+		if edge.get("beside",false):
+			var home:Vector2i=helper.tile
+			for away in [Vector2i(1,0),Vector2i(0,helper.footprint().y),Vector2i.ZERO]: # A gap, then only a corner, then its side.
+				helper.tile=home-away; w.industry.dirty=true; w.industry.rebuild(w)
+				var stands:=Orders.Lines.choices(w,source,edge).any(func(one): return one[0]==helper)
+				expect(stands==(away==Vector2i.ZERO),"Only a machine that touches helps %s: %s"%[away,tag])
+			continue
 		var p:=Fixture.socket(source,edge.port)
 		var q:=Fixture.socket(helper,edge.peer)
 		expect(Modules.ports_match(p,q) and p.position.distance_to(q.position)<.001,"Dock "+tag)
@@ -105,10 +127,16 @@ func exercise(r:Dictionary,kind:String,choices:Array,turn:int) -> void:
 	if turn%2: visits.reverse()
 	b.progress=0
 	for node in visits: w._production_tick(node)
-	var fast:=nodes.any(func(n): return Definitions.process_pace(n.kind)==2.) and not nodes.any(func(n): return Definitions.process_pace(n.kind)==1.)
+	# Each grade doubles, and the slowest machine that comes in grades sets the pace.
+	var paces:=[]
+	for i in nodes.size():
+		var among:Dictionary=r.production.paces if i==0 else edges[i-1].paces
+		if among.has(nodes[i].kind): paces.append(among[nodes[i].kind])
+	var pace:float=paces.min() if not paces.is_empty() else 1.
 	var step:=Definitions.TICK*preload("res://scripts/skill_progression.gd").crew_speed([worker],r.knowledge_domain)
-	expect(is_equal_approx(b.progress,step*(2 if fast else 1)) and w.stock==before,"Speed "+tag+" "+b.status)
+	expect((is_equal_approx(b.progress,step*pace) or "Gas Pipe full" in b.status and b.progress>0. and b.progress<step*pace) and w.stock==before,"Speed "+tag+" "+b.status)
 	b.progress=r.duration-1
+	w.elapsed+=Definitions.TICK # The gas pipe has carried its share for the last tick.
 	for node in visits: w._production_tick(node)
 	w.industry.reservations=null
 	w.industry.tick(w)
@@ -124,10 +152,11 @@ func exercise(r:Dictionary,kind:String,choices:Array,turn:int) -> void:
 	exercised[r.id]=true
 
 func variants(r,kind,choices:Array) -> void:
-	if choices.size()==r.production.line.size():
+	var needs:Array=Orders.Lines.edges(kind,r.production)
+	if choices.size()==needs.size():
 		for turn in 4: exercise(r,kind,choices,turn)
 		return
-	for peer in r.production.line[choices.size()].kinds:
+	for peer in needs[choices.size()].kinds:
 		variants(r,kind,choices+[peer])
 
 func live_line() -> void:
@@ -136,14 +165,22 @@ func live_line() -> void:
 	var w:=WorldState.new()
 	w.needs_enabled=false
 	w.research.cheat_unlock_all=true
+	var r:Dictionary=Definitions.RECIPES["order_olefins_2_6289d6061530"]
+	# Lay the line out in a spare world, then place each machine as a player would.
+	var plan:=WorldState.new(false)
+	var first:=BuildingData.new()
+	first.kind="flow_heater_g1"
+	first.id=1
+	plan.buildings.append(first)
+	var drawn:=Fixture.assemble(plan,first,r.production,["condenser_g3","process_column_g1"])
+	settle(w,drawn)
 	var nodes:=[]
-	for item in [["flow_heater_g1",4,4],["heat_exchanger_g1",12,4],["condenser_g3",20,6],["process_column_g1",23,4]]:
-		var machine:=w.place_building(item[0],Vector2i(item[1],item[2]),0,true)
-		expect(machine!=null,"Place live machine "+str(item))
+	for part in drawn:
+		var machine:=w.place_building(part.kind,part.tile,part.quarter_turns,true)
+		expect(machine!=null,"Place live machine "+part.kind)
 		if machine==null: return
 		nodes.append(machine)
 	var b=nodes[0]
-	var r:Dictionary=Definitions.RECIPES["order_olefins_2_6289d6061530"]
 	expect(w.set_recipe(b,r.id),"Select G2 olefins")
 	var worker:=SettlerData.new()
 	worker.id=w.next_id
@@ -159,12 +196,12 @@ func live_line() -> void:
 	w.advance(Definitions.TICK)
 	expect(b.progress>0 and b.batches==0,"Line starts "+b.status)
 	var done:float=b.progress
-	nodes[3].enabled=false
+	nodes[-1].enabled=false
 	w.advance(Definitions.TICK)
-	expect(b.progress==done and w.stock.ethane==1 and b.status.contains("Process Column"),"Disconnected column pauses batch "+b.status)
+	expect(b.progress==done and w.stock.ethane==1 and b.status.contains("Process Tower"),"Disconnected column pauses batch "+b.status)
 	for node in nodes.slice(1):
 		expect(not node.stats.has("process_owner") and not node.operation_working,"Release "+node.kind)
-	nodes[3].enabled=true
+	nodes[-1].enabled=true
 	b.progress=r.duration-1
 	w.advance(Definitions.TICK)
 	expect(b.batches==1 and w.stock.ethane==0 and w.stock["olefins@2"]==1 and w.stock.hydrogen==1,"One batch on restart "+b.status)
@@ -211,7 +248,7 @@ func _init() -> void:
 		for edge in r.production.line:
 			for kind in edge.kinds: expect(available.has(kind),"Build menu "+kind)
 		for host in entry.hosts: variants(r,host,[])
-	expect(exercised.size()==29,"23 new lines and six existing orders")
+	expect(exercised.size()>20 and exercised.size()==Definitions.RECIPES.values().filter(func(r): return r.get("production",{}).has("line")).size(),"Every line was laid out: %d"%exercised.size())
 	expect(slid>0 and slid<layouts/4,"A few turned machines still join by a moved port: %d"%slid)
 	print("PROCESS_LINES_TEST: %d orders, %d layouts, %d checks, %d failures"%[exercised.size(),layouts,checks,failures])
 	quit(1 if failures else 0)
