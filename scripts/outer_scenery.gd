@@ -134,6 +134,7 @@ func placements(key:Vector2i) -> Array:
 		batches[i]=batches[i].filter(func(t:Transform3D)->bool:
 			var p:=t.origin
 			if not cleared.is_empty() and cleared.has(Definitions.world_tile(p)): return false
+			if Land.past_border(p.x,p.z)>0.: return false
 			return Land.mountain(p.x,p.z)<=.012 and not Trails.cut(Vector2(p.x,p.z)))
 	_roadside(key,batches,rng)
 	_woodland(key,batches)

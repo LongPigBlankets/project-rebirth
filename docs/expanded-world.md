@@ -122,6 +122,21 @@ The full bounding box contains 56.5 million possible tiles sharing a 10 m terrai
 
 Long trips with an exterior endpoint use a 20 m route guide to locate passes and fords. The simulation and view create their guides lazily. Every leg then uses the existing weighted eight-way search with slope and wall checks, deterministic ties and no diagonal corner cutting. The GDScript fallback uses the same guide and priorities. The fine search still has a limit of 180,000 discovered cells. A complicated detour may fail or take a longer path. Harvestable deposits, permanent wear, enemies and starter content remain concentrated in the valley.
 
+## Past the edge of the map
+
+Mountains go on to the horizon past the west, east and south edges, and the coast carries on with bays and headlands. This land is only for looks: nobody can walk or build on it.
+
+- **At the edge** the slope inside runs straight on, so there is no line to see.
+- **Within 100 m** it gives way to `data/border_mountains.res`, a square of peaks 5.1 km across that repeats without a seam. It knows nothing about the map, so it still fits after the map changes.
+- The shaders (`border_level` in [ridge.gdshaderinc](../shaders/ridge.gdshaderinc)) and the camera and mouse (`border_surface` in [ridge_spurs.gd](../scripts/ridge_spurs.gd)) do the same sums. Change both together. `tests/explore_map_test.gd` checks that the land joins up at each edge and is not drawn out into stripes.
+
+To make new peaks, edit [border.py](../tools/terrain/border.py) and run:
+
+```sh
+python3 -B tools/terrain/border.py .runtime/terrain
+godot --headless --path . --script tools/terrain/pack_border.gd -- "$PWD/.runtime/terrain"
+```
+
 ## Rebuilding the terrain
 
 The game ships with `data/terrain.res` for simulation, `data/ridge_relief.res` for ridge scenery, `data/mountain_trails.res` for the climbs and terraces and `data/pass_roads.res` for the pass surfaces and roadside scenery. Rebuilding requires NumPy and SciPy. Run these commands from the game root.

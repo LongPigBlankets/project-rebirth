@@ -40,6 +40,24 @@ func look() -> Dictionary:
 			else: seen.land+=1; seen.low=minf(seen.low,hit.y); seen.high=maxf(seen.high,hit.y)
 	return seen
 
+## Past a land border the mountains go on: no step at the border itself, and no last row of the map drawn out into straight ridges behind it.
+func beyond(limit:Vector2,heading:Vector2,way:String) -> void:
+	var tall:=func(p:Vector2) -> float: return Spurs.surface(Vector3(p.x,0,p.y),Extent.ground(p.x,p.y))
+	var rim:=Vector2.ZERO; var side:=heading.orthogonal(); var step:=0.0; var flat:=0; var lines:=0
+	for metres in range(0,6000):
+		rim=limit+heading*metres
+		if Extent.past_border(rim.x,rim.y)>0.0: break
+	expect(Extent.past_border(rim.x,rim.y)>0.0,"The map has a border to the "+way)
+	for i in range(-20,21):
+		var from:=rim+side*i*90.0
+		if Extent.past_border(from.x,from.y)>1.5 or from.y<Extent.shore(from.x)+600.0: continue
+		lines+=1; step=maxf(step,absf(tall.call(from+heading*0.2)-tall.call(from-heading*1.2)))
+		var ups:=0.0; var was:float=tall.call(from+heading*400.0)
+		for out in range(420,2400,20): var now:float=tall.call(from+heading*out); ups+=absf(now-was); was=now
+		if ups<300.0: flat+=1
+	expect(lines>=10 and flat==0,"The land past the %s border has shape: %d of %d lines out are drawn-out stripes"%[way,flat,lines])
+	expect(step<9.0,"The land joins up at the %s border: a step of %.1f m"%[way,step])
+
 func picture(label:String) -> void:
 	for i in range(12): await process_frame
 	RenderingServer.force_draw(false); var img:=root.get_texture().get_image()
@@ -90,6 +108,7 @@ func run() -> void:
 			if not Extent.REGION.has_point(tile): break
 			if Extent.usable(tile): missed=metres
 		expect(missed<=500.0,"The view reaches the last open land to the %s, not %.0f m short of it"%[way,missed])
+		if way!="north": beyond(limit,heading,way)
 		pan(push*20.0); expect(limit.distance_to(at())<0.01,"The view stops at the edge: "+way)
 		pan(-push*20.0); expect((at()-limit).dot(heading)<-0.5,"The view comes back from the edge: "+way)
 	expect(rivers>=2,"Rivers, lakes or the sea come into view on the way round: %d stops"%rivers)
