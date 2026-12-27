@@ -90,6 +90,12 @@ Heat, steam, fumes and coolant also pass between modules without being goods. Th
 
 The game's Process Column has three grades, one tower 8 m across and up to 24 m tall, on 12 x 12 m. G4 is new and needs a Tech Level. With as many slots as G3 it also needs its own gain, such as speed.
 
+### Mockup of G1
+
+![Mockup of the G1 Process Tower](plans/process-tower-g1-mockup.jpg)
+
+One paid picture, 27 December, waiting for the owner ([brief](plans/briefs/process_tower_g1.md)). The build should follow its shapes and finish, but take these from the draft: true sizes for people and railings (the picture draws people about one and a half times too large), the crude pipe ending at the slab edge, product pipes that reach the slab edge, and three draws at three heights on the big tower.
+
 ## Reformer and Heat Exchanger
 
 ![Free drafts of both](plans/reformer-exchanger-draft.jpg)
