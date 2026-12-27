@@ -1,4 +1,4 @@
-"""Joins and labels the free drafts: python3 docs/plans/process_tower_sheet.py FOLDER, which holds g1.png to g4.png (towers), ref_g1.png to ref_g3.png (Reformer), crk_g1.png to crk_g3.png (Cracker) or hx.png."""
+"""Joins and labels the free drafts: python3 docs/plans/process_tower_sheet.py FOLDER, which holds g1.png to g4.png (towers), ref_g1.png to ref_g3.png (Reformer), crk_g1.png to crk_g3.png (Cracker), gr_g1.png to gr_g3.png with gr_fitted.png (Gas Reactor) or hx.png."""
 import json, sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -44,6 +44,23 @@ def cracker():
         d.text((W*i+40, H+180), head, font=F(40, 1), fill=INK); [d.text((W*i+40, H+236+42*j), t, font=F(30), fill=GREY) for j, t in enumerate((one, two))]
         if i: d.line((W*i, 160, W*i, H+350), fill=PAPER, width=8)
     o.resize((W*3*4//5, (H+350)*4//5), Image.LANCZOS).save(OUT/"cracker-grades-draft.jpg", quality=88)
+def gas_reactor():
+    W, H, cut, up = 1010, 1080, 120, 110; o = Image.new("RGB", (W*3, H+420), PAPER); d = ImageDraw.Draw(o)
+    d.text((40, 26), "Gas Reactor, grades 1 to 3 on the same 18 x 18 m", font=F(58, 1), fill=INK); d.text((40, 100), "Free drafts at one scale. One machine that grows: each grade keeps what it had, adds equipment and makes twice as much.", font=F(32), fill=GREY)
+    G = (("G1, 21 m tall: the basic machine", "Reactor, gas blower, cooler and liquid drum", "Acetylene, catalysts, lubricant, phosgene, acid", dict(vessel=("reactor", 60, 480), blower=("gas blower", 30, 1000), cooler=("cooler", 790, 560), drum=("liquid drum", 640, 1170))),
+         ("G2, 23 m tall: adds two pieces", "Regenerator: cracks heavy oil, makes polyolefin plastic", "Solids feeder: gas from coal, coke and plant waste", dict(regen=("+ regenerator", 780, 330), feeder=("+ solids feeder", 700, 1170), vessel=("reactor", 40, 480))),
+         ("G3, 25 m tall: adds one more", "High-pressure stage: diesel from gas, fast ammonia", "It no longer needs a Compressor beside it", dict(high=("+ high-pressure stage", 20, 620), regen=("regenerator", 800, 330), feeder=("solids feeder", 720, 1170))))
+    for i, (head, one, two, tags) in enumerate(G):
+        im, m, top = load(f"gr_g{i+1}"); o.paste(im.crop((cut, up, cut+W, up+H)), (W*i, 160))
+        for k, (t, x, y) in tags.items(): a = m[k]; tag(d, (a[0]-cut+W*i, a[1]-up+160), W*i+x, y, t)
+        d.text((W*i+40, H+190), head, font=F(40, 1), fill=INK); [d.text((W*i+40, H+250+44*j), t, font=F(31), fill=GREY) for j, t in enumerate((one, two))]
+        if i: d.line((W*i, 160, W*i, H+420), fill=PAPER, width=8)
+    o.resize((W*3*4//5, (H+420)*4//5), Image.LANCZOS).save(OUT/"gas-reactor-grades-draft.jpg", quality=88)
+    im, m, _ = load("gr_fitted"); up = 230; o = Image.new("RGB", (1300, 1230), PAPER); d = ImageDraw.Draw(o); o.paste(im.crop((0, up, 1300, up+840)), (0, 170))
+    d.text((40, 24), "Gas Reactor G2 with both attachments", font=F(50, 1), fill=INK); d.text((40, 92), "The Compressor we have and the small Heat Exchanger we planned. Both simply touch the reactor.", font=F(29), fill=GREY)
+    for k, t, x, y in (("compressor", "Compressor G1, 12 x 18 m", 60, 420), ("reactor", "Gas Reactor G2, 18 x 18 m", 330, 260), ("exchanger", "Heat Exchanger, 2 x 6 m", 940, 940)): tag(d, (m[k][0], m[k][1]-up+170), x, y, t)
+    for i, t in enumerate(("Compressor beside it: ammonia and methanol. On its own: compressed air, as before.", "Heat Exchanger beside it: formaldehyde and Acid G1.", "The Compressor's long side fits exactly. G3 has its own high-pressure stage.")): d.text((40, 1050+i*52), t, font=F(31), fill=INK)
+    o.save(OUT/"gas-reactor-attachments-draft.jpg", quality=88)
 def exchanger():
     b, n, _ = load("hx"); o = Image.new("RGB", (1300, 1290), PAPER); d = ImageDraw.Draw(o); o.paste(b.resize((1300, 900)), (0, 190))
     d.text((40, 24), "Heat Exchanger, 2 x 6 m", font=F(50, 1), fill=INK); d.text((40, 88), "An attachment. It slots between the Gas Reactor and the Contactor,", font=F(29), fill=GREY); d.text((40, 126), "shown in grey as they stand in the game, 6 x 6 m each.", font=F(29), fill=GREY)
@@ -51,5 +68,5 @@ def exchanger():
     for t, x, y in (("Gas Reactor", 110, 1000), ("Contactor", 1020, 860)): d.text((x, y), t, font=F(28, 1), fill=INK)
     for i, t in enumerate(("It makes nothing by itself. Attached, it opens two recipes:", "Formaldehyde, and Acid G1 by the contact process.", "The recipes stay as they are.")): d.text((40, 1125+i*44), t, font=F(32), fill=INK)
     o.save(OUT/"exchanger-draft.jpg", quality=88)
-for name, make in (("g1", tower), ("ref_g1", reformer), ("crk_g1", cracker), ("hx", exchanger)):
+for name, make in (("g1", tower), ("ref_g1", reformer), ("crk_g1", cracker), ("gr_g1", gas_reactor), ("hx", exchanger)):
     if (D/f"{name}.png").exists(): make()

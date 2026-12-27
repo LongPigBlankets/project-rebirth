@@ -26,7 +26,7 @@
 | Gas holder | 10 x 10 at G1, 12 x 12 above | 12 x 12 | **10 x 10** | Fits the row of stores |
 | Flare | none | 12 x 12 | **10 x 10** | Like the Large Exhaust Chimney |
 | Heat Source | 20 x 14 | 20 x 14 | **keep** | 14 + 26 = 40, the depth of the tower |
-| Cracker | 6 x 6 and 8 x 6, two modules | 24 x 20 | **20 x 26** | Fills the 40 m under a Heat Source |
+| Gas Reactor, instead of a Cracker | 6 x 6 | 24 x 20 | **18 x 18** | Owner, 27 December. The two site plans still show a Cracker of 20 x 26 |
 | Reformer | 16 x 16 at G1, 26 x 20 at G2, and a Heat Exchanger as large again | 20 x 16 | **20 x 26** | Its heat exchanger stands inside. The two G1 modules take 512 m² today, this takes 520 |
 | Heat Exchanger | 16 x 16 at G1, 26 x 20 at G2 | – | **2 x 6** | An attachment. 6 m is the side of the Gas Reactor and the Contactor |
 | Settling Tank | 16 x 16 at G1, 26 x 20 at G2 | Diesel Works, 24 x 20 | **20 x 26** | G2 has this size already. It freshens diesel today, so no separate Diesel Works |
@@ -188,6 +188,33 @@ The owner's rule: if 75% or more of the Reformer's recipes need a heat exchanger
 - **The attached Heat Exchanger is 2 x 6 m.** It fits between a Gas Reactor and a Contactor, 6 x 6 m each, so the three make a block of 14 x 6 m. The gas ports of all three already line up in the middle of that side.
 - **It makes nothing by itself**, and no recipe changes. The game already refuses both orders without one. Today a Gas Pipe may also lead to it; I propose that it must touch the Gas Reactor.
 - Only 1 or 2 of a Gas Reactor's 21 to 32 recipes need it, so it stays a separate module there.
+
+## The Gas Reactor, draft
+
+![Free drafts of the Gas Reactor in three grades](plans/gas-reactor-grades-draft.jpg)
+
+The owner's decisions, 27 December: no separate Cracker. One Gas Reactor of 18 x 18 m, at most 25 m tall, handles cracking and other gas reactions. Every grade keeps what the grade below can make, adds equipment that opens more recipes, and makes twice as much. Coke, hydrogen and olefins leave the Gas Reactor.
+
+The split below is a proposal. Nothing in it is in the game yet.
+
+| Has | Opens | Recipes |
+|---|---|---|
+| G1, the basic machine | acetylene, ammonia from retort liquor, Lubricant G1, phosgene, Acid G2, seven catalysts | 12 |
+| any grade with a Compressor beside it | ammonia, two ways to methanol | 3 |
+| any grade with a Heat Exchanger beside it | formaldehyde, Acid G1 | 2 |
+| G2 adds a regenerator | catalytic cracking, polyolefin plastic | 2 |
+| G2 adds a solids feeder | Fuel Gas G2 from coal and coke, and from three kinds of plant waste | 4 |
+| G2, higher grades of goods | Lubricant G2, Fuel Gas G2 from blended gas, two Iron Catalysts G2 | 4 |
+| G3 adds a high-pressure stage | diesel from gas, high-throughput ammonia; no Compressor needed any more | 2 |
+
+- **To the Reformer:** both hydrogen recipes and olefins from ethanol.
+- **To the Process Tower:** separating Olefins G2 and G3.
+- **Coke** was never made here. It stays with the Coking Furnace and the Kiln.
+- **What gets later:** catalytic cracking moves from G1 to G2, one Tech Level. Olefins still come out of it as a by-product.
+
+![The Gas Reactor with a Compressor and a Heat Exchanger beside it](plans/gas-reactor-attachments-draft.jpg)
+
+The Compressor only has to touch the reactor, so no invented good passes between them. Its G1 is 12 x 18 m and fits one side exactly. G2 to G4 are still the older 8 x 6 m models.
 
 ## What does not work yet
 
