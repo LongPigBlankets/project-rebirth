@@ -252,10 +252,12 @@ The owner's decisions, 27 December: a new Coker makes all three grades of coke, 
 
 Two drums take turns. One fills with hot residue; the other is drilled empty with water jets and drops its coke into the pit. The derricks and their drills are the mechanism that names the module.
 
+After two photos of real cokers from the owner: the derricks are straight square towers with platforms and a bridge between them. Behind the drums a braced steel frame of four or five floors carries the drilling deck, pipes, stairs and a lift with its hoist house on top. The drums keep round walkways on round pillars in front. The steel is dark or grey, not the orange of one photo.
+
 | Grade | Height | Adds | Opens | An hour |
 |---|---|---|---|---|
-| G1 | 33 m | two drums, two derricks, coke pit with a grab, oil column | Coke G1: 10 vacuum residue, 2 steam and Low heat make 3 coke, 4 heavy oil, 2 naphtha, 1 fuel gas, 2 sour water | 1 batch |
-| G2 | 37 m | a rotary kiln fed from the pit, a lift | Coke G2: 5 Coke G1 and Medium heat make 4 | 2 batches of G1 |
+| G1 | 33 m | two drums, two derricks, coke pit with a grab, oil column, rear frame with a lift | Coke G1: 10 vacuum residue, 2 steam and Low heat make 3 coke, 4 heavy oil, 2 naphtha, 1 fuel gas, 2 sour water | 1 batch |
+| G2 | 37 m | a rotary kiln fed from the pit, driller's cabins | Coke G2: 5 Coke G1 and Medium heat make 4 | 2 batches of G1 |
 | G3 | 40 m | a clean feed line: four filters and a slim tower | Coke G3: 1 aromatics and Low heat make 1 | 4 batches of G1 |
 
 - **The recipes** are the ones in the game today, unchanged. They leave the Rudimentary Kiln and the Coking Furnace, which keeps coal and charcoal.

@@ -8,12 +8,37 @@ HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); sys.dont_
 exec((HERE/"gas_reactor_draft.py").read_text().split("\nFIT =")[0].split("sys.dont_write_bytecode = True\n", 1)[1])      # shapes, and the palette without terracotta
 G = int(WHAT[1]); BACK = "back" in sys.argv; PLAIN = "plain" in sys.argv
 D = ((3.95, 15.7), (10.55, 15.7)); R = (2.35, 2.5, 2.6)[G-1]; ZT = 7.4; Z1 = 9.6; Z2 = (18.6, 20.4, 22.)[G-1]; ZD = Z2+1.75; TOP = (32.5, 36.5, 40.)[G-1]     # drums: table, cone, head, drilling floor
-BODY = (PATCH[0], OX, SMOOTH)[G-1]; FR = (RUST, DARK, BRUSH)[G-1]; PIPE = (RUST, LAG, INOX)[G-1]; BAND = (WORN, PURPLE, LILA)[G-1]; DECK = (TIMBER, GRATE, BRUSH)[G-1]; RAILS = (YEL, YEL, BRUSH)[G-1]; RD = 3.2
+BODY = (PATCH[0], OX, SMOOTH)[G-1]; FR = (mat("worn frame", "625c56", .7, .3, .25), mat("frame steel", "646c70", .5, .35), BRUSH)[G-1]; PIPE = (RUST, LAG, INOX)[G-1]; LEVELS = ((12.2, 16.3), (11.6, 15.1, 18.6), (12., 15.9, 19.8))[G-1]; BAND = (WORN, PURPLE, LILA)[G-1]; DECK = (TIMBER, GRATE, BRUSH)[G-1]; RAILS = (YEL, YEL, BRUSH)[G-1]; RD = 3.2
 at = lambda c, r, a, z: (c[0]+r*math.cos(a), c[1]+r*math.sin(a), z)
 def ladder_(x, y, z0, z1, ax=0): u = (.45, 0) if ax else (0, .45); [tube([(x+u[0]*s, y+u[1]*s, z0), (x+u[0]*s, y+u[1]*s, z1)], .05, YEL) for s in (0, 1)]; [tube([(x, y, z0+.4*k), (x+u[0], y+u[1], z0+.4*k)], .03, YEL) for k in range(1, int((z1-z0)/.4))]
+ZMID = ZD+(TOP-ZD)*.42
+def fence(x0, x1, y0, y1, z, sides="WESN"):
+    for k, a, b in (("W", (x0, y0), (x0, y1)), ("E", (x1, y0), (x1, y1)), ("S", (x0, y0), (x1, y0)), ("N", (x0, y1), (x1, y1))):
+        if k in sides: n = max(1, round(math.dist(a, b)/1.6)); [tube([(*a, z+h), (*b, z+h)], .035, RAILS) for h in (.55, 1.1)]; [tube([(a[0]+(b[0]-a[0])*i/n, a[1]+(b[1]-a[1])*i/n, z+h) for h in (0, 1.1)], .035, RAILS) for i in range(n+1)]
+def superstructure():
+    """Behind the drums, a braced frame of many floors over the lying drums: it carries the drilling deck, the pipes, a stair and a lift with its hoist house."""
+    X, Y = (.8, 4.85, 8.9, 12.9), (19.05, 23.3); F = (ZT+.7,)+LEVELS; w = .2; m2 = (PATCH[5], LAG, SMOOTH)[G-1]
+    [box(x-w, x+w, y-w, y+w, .25, ZD-.1, FR) for x in X for y in Y]
+    for i, z in enumerate(F+(ZD,)):
+        [box(X[0], X[-1], y-.13, y+.13, z-.45, z-.1, FR) for y in Y]; [box(x-.13, x+.13, *Y, z-.45, z-.1, FR) for x in X]; lo = F[i-1] if i else .4
+        for y in Y:
+            for a, b in zip(X, X[1:]): c = (a+b)/2; i and (tube([(a, y, z-2.), (c, y, z-.4)], .09, FR), tube([(b, y, z-2.), (c, y, z-.4)], .09, FR))
+        for x in (X[0], X[-1]): (tube([(x, Y[0], lo), (x, Y[1], z-.4)], .09, FR), tube([(x, Y[1], lo), (x, Y[0], z-.4)], .09, FR))
+        if z < ZD: box(X[0]-.1, X[-1]+.1, Y[0]-.15, Y[1]+.5, z-.1, z, DECK); fence(X[0]-.1, X[-1]+.1, Y[0]-.15, Y[1]+.45, z, "WEN")
+        if i:                      # a stair between the floors, up the outside of the rear
+            a, b = (5.4, 8.3) if i % 2 else (8.3, 5.4); [tube([(a, y, lo+h), (b, y, z+h)], t, m) for y in (22.1, 22.9) for h, t, m in ((0, .09, FR), (1., .035, YEL))]; [box(a+(b-a)*k/12-.16, a+(b-a)*k/12+.16, 22.1, 22.9, lo+(z-lo)*k/12-.04, lo+(z-lo)*k/12, DECK) for k in range(1, 12)]
+    # The drilling deck over everything, and the closed strip of sheet below its rear.
+    box(.55, 13.75, 12.35, 19.2, ZD-.12, ZD, DECK); box(.55, 13.15, 19.2, 23.8, ZD-.12, ZD, DECK); [box(.55, 13.75, y-.13, y+.13, ZD-.45, ZD-.1, FR) for y in (12.5, 19.05)]; [box(x-.13, x+.13, 12.4, 19., ZD-.45, ZD-.1, FR) for x in (.7, 7.25, 13.6)]; fence(.55, 13.75, 12.35, 19.2, ZD, "WSE"); fence(.55, 13.15, 19.2, 23.8, ZD, "WEN")
+    z0 = max(LEVELS[-1]+1.4, ZD-2.6); box(X[0]-.05, X[-1]+.05, Y[0]+.1, Y[1]+.25, z0, ZD-.12, m2); n = 30; [box(X[0]+(X[-1]-X[0])*k/n-.05, X[0]+(X[-1]-X[0])*k/n+.05, Y[1]+.25, Y[1]+.32, z0, ZD-.12, m2) for k in range(n+1)]; [box(x-.05, x+.05, Y[0]+.1+.3*k, Y[0]+.2+.3*k, z0, ZD-.12, m2) for x in (X[0]-.08, X[-1]+.08) for k in range(14)]
+    if G > 1: box(X[0]+1., X[-1]-1., Y[1]+.3, Y[1]+.36, ZD-1.5, ZD-.8, PANE)
+    # Lift shaft in ribbed sheet, with the hoist house on top.
+    H = ZD+(3.2, 4.4, 4.8)[G-1]; box(1.05, 3.45, 19.4, 21.8, .25, H, m2); [box(x-.05, x+.05, y-.03, y+.03, .3, H, FR) for y in (19.38, 21.82) for x in [1.15+.31*k for k in range(8)]]; [box(x-.03, x+.03, y-.05, y+.05, .3, H, FR) for x in (1.03, 3.47) for y in [19.5+.31*k for k in range(8)]]
+    loft(.75, 4.1, 19.1, 22.3, .1 if G < 3 else .4, [(H, 0), (H+2.1, 0), (H+2.4, .25)], (PATCH[4], PALE, SMOOTH)[G-1]); G > 1 and box(1.3, 3.6, 19.05, 19.12, H+.9, H+1.6, PANE); box(1.7, 2.8, 19.3, 19.4, ZD, ZD+2.1, STEEL)
+    # A bridge joins the two derricks.
+    z = ZMID; a, b = D[0][0]+2.75, D[1][0]-2.75; box(a, b, 15.1, 16.3, z-.1, z, DECK); fence(a, b, 15.1, 16.3, z, "SN"); z = TOP-3.9; [tube([(D[0][0]+1.9, y, z+q), (D[1][0]-1.9, y, z+q)], .1, FR) for y in (14.2, 17.2) for q in (0, 1.2)]; [tube([(D[0][0]+1.9+k*.93, y, z+(1.2 if k % 2 else 0)), (D[0][0]+1.9+(k+1)*.93, y, z+(0 if k % 2 else 1.2))], .06, FR) for y in (14.2, 17.2) for k in range(3)]
 rail.__defaults__ = (0., math.tau, RAILS)
 def drums():
-    e = random.Random(4); decks = ((13.2, ZD), (11.8, 16.2, ZD), (12.2, 17.4, ZD))[G-1]
+    e = random.Random(4); decks = LEVELS
     for i, c in enumerate(D):
         # A thick round table on round concrete legs carries the drum; the walkways hang between slim round pillars.
         [revolve(at(c, 2.65, math.tau*(k+.5)/6, 0)[:2], [(.25, .62), (.7, .62), (.7, .46), (ZT, .46)], CONC, 24) for k in range(6)]; revolve(c, [(ZT, 1.7), (ZT, 3.3), (ZT+.7, 3.3), (ZT+.7, 1.7), (ZT, 1.7)], CONC if G < 3 else SMOOTH, 64); revolve(c, [(ZT+.7, R+.35), (ZT+.95, R+.35), (ZT+.95, R*.97), (Z1, R*.97)], FR, 48)
@@ -25,20 +50,24 @@ def drums():
                 a += .35*i; m = e.choice(PATCH[2:5]); vs = [at(c, q, a+w, z+k) for q in (R, R+.06) for k in (0, 1.4) for w in (0, .15, .3, .45)]; me = bpy.data.meshes.new("plate"); me.from_pydata(vs, [], [(8+j, 9+j, 13+j, 12+j) for j in range(3)]+[(8, 12, 4, 0), (11, 3, 7, 15), (8, 0, 3, 11), (12, 15, 7, 4)]); o = bpy.data.objects.new("plate", me); bpy.context.collection.objects.link(o); add(o, m)
         elif G == 2: [ring(c, R, R+.08, z, DARK, .1) for z in (10.8, 13.8, 18.4)]
         else: revolve(c, [(10.4, R+.35), (18.6, R+.35), (19.4, (R+.05)/.924), (19.4, R-.1)], INOX, 8, False); [tube([at(c, R+.36, math.tau*k/8, 10.4), at(c, R+.36, math.tau*k/8, 18.6)], .08, BRUSH) for k in range(8)]
-        for z in decks: ring(c, R+.05 if z < Z2 else .9, RD, z-.1, DECK); ring(c, RD-.15, RD+.02, z-.4, FR, .3); rail(c, RD-.06, z, m=RAILS)
-        [tube([at(c, RD+.08, a, ZT+.6), at(c, RD+.08, a, decks[-1]+.1)], .12, FR) for a in [math.radians(q) for q in ((-155, -100, -45, 45, 100, 155) if i == 0 else (-135, -80, -25, 25, 80, 135))]]
-        # The derrick, and in it the drill with its water jets: low in the drum being emptied, high above the one that fills.
-        low = i == 1; w0 = 1.75; lattice(c, ZD, TOP-.7, w0, .55, (3, 4, 4)[G-1], (TIMBER, DARK, BRUSH)[G-1], (.15, .14, .13)[G-1]); box(c[0]-.8, c[0]+.8, c[1]-.8, c[1]+.8, TOP-.7, TOP, (RUST, YEL, INOX)[G-1]); zb = ZD+(2.2 if low else 6.6)
-        tube([(*c, ZD+.4), (*c, TOP-.7)], .11, STEEL); box(c[0]-.45, c[0]+.45, c[1]-.45, c[1]+.45, zb, zb+1.3, (DARK, YEL, INOX)[G-1]); tube([(c[0]+.4, c[1], zb+.6), (c[0]+1.1, c[1]-.2, zb-1.2), (c[0]+1.5, c[1]-.3, ZD+.1)], .07, DARK)
-        if G == 3: revolve(c, [(ZD, 2.35), (ZD+3.2, 2.35), (ZD+4., 1.75)], SMOOTH, 8, False); revolve(c, [(ZD+1.2, 2.37), (ZD+2.4, 2.37)], PANE, 8, False); revolve(c, [(ZD+.1, 2.39), (ZD+.5, 2.39)], LILA, 8, False)
-        if G == 2: box(c[0]-1.1, c[0]+.2, c[1]-2.6, c[1]-1.9, ZD, ZD+2.1, PALE)           # the driller's cabin
+        for z in decks: ring(c, R+.05, RD, z-.1, DECK); ring(c, RD-.15, RD+.02, z-.4, FR, .3); rail(c, RD-.06, z, math.pi/2+.42, math.tau*1.25-.42)
+        [tube([at(c, RD+.08, a, ZT+.6), at(c, RD+.08, a, ZD-.1)], .12, FR) for a in [math.radians(q) for q in ((-165, -110, -60, -15) if i == 0 else (-165, -120, -70, -15))]]
+        # The derrick, a straight square tower with platforms, and in it the drill with its water jets: low in the drum being emptied, high above the one that fills.
+        q = 1.9; low = i == 1; zb = ZD+(2.6 if low else 6.9); lattice(c, ZD, TOP-1.1, q, q, 5, FR, (.15, .15, .14)[G-1])
+        for z, w, k in ((ZMID, 2.75, 1), (TOP-3.9, 2.5, 0), (TOP-1.1, 2.3, 0)):
+            [box(c[0]+a*q-.12, c[0]+a*q+.12, c[1]-q, c[1]+q, z-.3, z-.08, FR) for a in (-1, 1)]; x_ = c[0]; [box(x_-w, x_+w, y-.32, y+.32, z-.08, z, DECK) for y in (c[1]-w+.32, c[1]+w-.32)]; [box(x-.32, x+.32, c[1]-w, c[1]+w, z-.08, z, DECK) for x in (x_-w+.32, x_+w-.32)]; fence(x_-w, x_+w, c[1]-w, c[1]+w, z)
+            if k: [tube([(c[0]+a*q, c[1]+b*q, z-1.5), (c[0]+a*(w-.1), c[1]+b*(w-.1), z-.1)], .07, FR) for a in (-1, 1) for b in (-1, 1)]
+        box(c[0]-1.1, c[0]+1.1, c[1]-.35, c[1]+.35, TOP-1.1, TOP-.5, (DARK, YEL, INOX)[G-1]); tube([(c[0]-.5, c[1], TOP-.5), (c[0]+.5, c[1], TOP-.5)], .5, DARK)
+        tube([(*c, ZD+.4), (*c, TOP-1.1)], .11, STEEL); box(c[0]-.55, c[0]+.55, c[1]-.55, c[1]+.55, zb, zb+1.5, (PATCH[4], YEL, INOX)[G-1]); a = 1 if i else -1; tube([(c[0]+a*2.45, c[1]-1.2, TOP-4.), (c[0]+a*2.6, c[1]-1.2, ZMID+2.6), (c[0]+a*2.95, c[1]-1.2, ZMID+1.), (c[0]+a*2.5, c[1]-1.2, ZMID+.1)], .075, DARK, .9)
+        if G == 3: loft(c[0]-2.2, c[0]+2.2, c[1]-2.2, c[1]+2.2, .55, [(ZD, 0), (ZD+2.9, 0), (ZD+3.5, .4)], SMOOTH); loft(c[0]-2.23, c[0]+2.23, c[1]-2.23, c[1]+2.23, .55, [(ZD+1.2, 0), (ZD+2.3, 0)], PANE); loft(c[0]-2.25, c[0]+2.25, c[1]-2.25, c[1]+2.25, .55, [(ZD+.1, 0), (ZD+.5, 0)], LILA)
+        if G == 2: box(c[0]-1.1, c[0]+.4, c[1]-3.1, c[1]-2.1, ZD, ZD+2.1, PALE); box(c[0]-1., c[0]+.3, c[1]-3.13, c[1]-3.05, ZD+1., ZD+1.8, PANE)           # the driller's cabin
         # Chute to the pit.
         x = c[0]; loft(x-1.15, x+1.15, 11.2, 12.9, .1, [(2.6, 0), (4.6, 0)], FR) if G == 3 else None; tube([(x, 15.7, 5.9), (x, 15.2, 4.9), (x, 10.9, 2.9)], .95, FR, .8)
     for z in decks: box(D[0][0]+2.9, D[1][0]-2.9, 15.1, 16.3, z-.1, z+.02, DECK)
-    ladder_(D[1][0]+RD+.2, 13.9, .25, ZD+1.1); [tube([(D[1][0]+RD-.4, 13.9+q, z), (D[1][0]+RD+.2, 13.9+q, z)], .04, DARK) for z in decks for q in (0, .45)]
-    if G > 1: body(6.65, 7.85, 17.2, 18.7, .25, ZD+2.4, (PALE, SMOOTH)[G-2], .08); [box(6.62, 7.88, 17.17, 18.73, z, z+.3, FR) for z in decks]; box(6.8, 7.7, 15.9, 17.2, ZD-.1, ZD, DECK)          # lift
+    ladder_(D[1][0]+RD+.2, 13.9, .25, ZD+1.1); [tube([(D[1][0]+RD-.4, 13.9+q, z), (D[1][0]+RD+.2, 13.9+q, z)], .04, DARK) for z in decks+(ZD,) for q in (0, .45)]
+    superstructure()
     # Vapour from both heads goes over to the column at the back; residue comes in below.
-    [tube([(c[0]+.0, c[1]+1.4, Z2+.6), (c[0], c[1]+1.4, ZD+1.5), (c[0], 20.2, ZD+1.5), (c[0]+.01, 20.2, 14.4)], .34, PIPE, .8) for c in D]; tube([(D[0][0], 20.2, 14.4), (17.6, 20.2, 14.4), (17.6, 21.2, 14.4)], .42, PIPE, .8)
+    [tube([(c[0]+.6, c[1]+1.2, Z2+.75), (c[0]+.6, 20.2, Z2+.75), (c[0]+.6, 20.2, 14.4)], .34, PIPE, .8) for c in D]; tube([(D[0][0]+.6, 20.2, 14.4), (17.6, 20.2, 14.4), (17.6, 21.2, 14.4)], .42, PIPE, .8)
 def pit_():
     x0, x1, y0, y1, h = 1., 12.4, 3.6, 10.6, (2.4, 2.8, 2.8)[G-1]; m = (PATCH[5], CONC, CONC)[G-1]; pit(x0, x1, y0, y1, h, m); box(x0-.35, x1+.35, y0-.35, y0, .25, 1.1, m); heap(9.8, 7.6, 2.7, 2.3, 3); heap(4., 8., 2.2, 1.3, 4)
     # A grab on a bridge crane lifts the coke into the hopper by the pit.
@@ -48,10 +77,10 @@ def pit_():
     x = 9.6 if G > 1 else 5.4; box(x-.8, x+.8, 6., 7.8, zc+1.1, zc+1.9, (DARK, OX, INOX)[G-1]); [tube([(x+q, 6.9, zc+1.1), (x+q, 6.9, 4.7)], .045, DARK) for q in (-.3, .3)]; drum((x-.85, 6.9, 4.3), (x+.85, 6.9, 4.3), .7, DARK, ())
     loft(13.3, 15., 5.8, 8.2, .1 if G < 3 else .3, [(1.5, .55), (2.5, 0), (4.2, 0)], (PATCH[4], CREAMY, INOX)[G-1]); legs(13.35, 14.95, 5.85, 8.15, 2.6, 2, 2, FR, .12); box(13.5, 14.8, 6., 8., 4.1, 4.25, COKE)
 def back():
-    c = (17.6, 21.6); h = (24., 28., 31.)[G-1]; column(c, 1.45, h, (PATCH[4], LAG, INOX)[G-1], (h-4.2,), BAND, 3); tube([(*c, h), (*c, h+1.1), (c[0], 23.4, h+1.1), (c[0], 23.4, 5.2), (13., 23.4, 5.2), (13., 22.4, 3.4)], .26, PIPE, .7)
+    c = (17.6, 21.6); h = (24., 28., 31.)[G-1]; column(c, 1.45, h, (PATCH[4], LAG, INOX)[G-1], (h-4.2,), BAND, 3); tube([(*c, h), (*c, h+1.1), (c[0], 23.5, h+1.1), (c[0], 23.5, 5.2), (11.6, 23.6, 5.2), (11.6, 21.2, 5.2), (11.6, 21.2, 2.9)], .26, PIPE, .7)
     # Two lying drums part gas, light oil and sour water; heavy oil leaves the column's side.
-    shell((1.2, 22., 1.9), (6.6, 22., 1.9), 1.25, TEAL); shell((8., 22., 1.9), (13.2, 22., 1.9), 1.25, (PATCH[3], WHITE, INOX)[G-1]); tube([(6.6, 22., 1.9), (8., 22., 1.9)], .22, PIPE)
-    tube([(18.7, 21.2, 9.), (19.4, 20.8, 9.), (19.4, 20.2, 1.05), (20., 20.2, 1.05)], .28, PIPE, .5); [tube([(x, 22.8, 1.2), (x, 23.4, .75), (x, 24., .75)], .2, PIPE, .3) for x in (3.2, 10.6)]; tube([(12., 22., 3.), (12., 22., 3.9), (14.9, 23.2, 3.9), (14.9, 24., 3.9)], .16, YEL, .4)
+    shell((4.3, 21.2, 1.9), (8.1, 21.2, 1.9), 1.25, TEAL); shell((9., 21.2, 1.9), (12.7, 21.2, 1.9), 1.25, (PATCH[3], WHITE, INOX)[G-1]); tube([(8., 21.2, 1.9), (9.1, 21.2, 1.9)], .22, PIPE)
+    tube([(18.7, 21.2, 9.), (19.4, 20.8, 9.), (19.4, 20.2, 1.05), (20., 20.2, 1.05)], .28, PIPE, .5); [tube([(x, 21.9, 1.1), (x, 22.7, .75), (x, 24., .75)], .2, PIPE, .3) for x in (6.8, 10.6)]; tube([(9.9, 21.2, 3.), (9.9, 21.2, 3.9), (9.9, 23.2, 3.9), (9.9, 24., 3.9)], .16, YEL, .4)
 def front():
     # Residue in at the west edge, a pump, and up to the feet of the drums.
     tube([(0, 1.4, 1.05), (2., 1.4, 1.05)], .3, PIPE); pump(2.8, 1.4, DARK if G < 3 else INOX); pump(5.4, 1.4, DARK if G < 3 else INOX) if G < 3 else None
@@ -79,7 +108,7 @@ def kiln_():
     c = (18.2, 17.5); tube([(17.2, 17.5, 8.4), (17.2, 17.5, 9.8), (18.2, 17.5, 9.8)], .42, PIPE, .5); revolve(c, [(8.7, .3), (9.6, .85), (11.6, .85), (12., .5), (13.8, .5), (13.8, .66), (14.4, .66), (14.4, .45)], (PALE, INOX)[G-2], 32); revolve(c, [(13.8, .67), (14.4, .67)], BAND, 32)
 def feedline():
     """G3: a slim tower and four fine filters clean the aromatic feed, so that the coke grows in needles."""
-    c = (14.05, 21.7); revolve(c, [(.25, 1.2), (.9, 1.2), (1.1, .85), (33.4, .85), (34., .3), (34., 0)], INOX, 48); revolve(c, [(29.6, .87), (32.4, .87)], LILA, 48); [(ring(c, .85, 1.2, z, GRATE), rail(c, 1.17, z+.1, m=BRUSH)) for z in (18.5, 26.)]; [ring(c, .85, .92, z, BRUSH, .1) for z in (6., 12., 22.)]
+    c = (14.05, 21.7); revolve(c, [(.25, 1.2), (.9, 1.2), (1.1, .85), (33.4, .85), (34., .3), (34., 0)], INOX, 48); revolve(c, [(29.6, .87), (32.4, .87)], LILA, 48); [(ring(c, .85, 1.2, z, GRATE), rail(c, 1.17, z+.1, m=BRUSH)) for z in (27.4,)]; [ring(c, .85, .92, z, BRUSH, .1) for z in (6., 12., 22.)]
     loft(5.2, 12.2, .5, 2.7, .2, [(.25, 0), (.75, 0)], DARK)
     for k in range(4): p = (6.2+1.65*k, 1.6); revolve(p, [(.75, .45), (1.2, .7), (4.4, .7), (4.8, .45), (5., .18), (5.5, .18)], INOX if k % 2 else SMOOTH, 32); ring(p, .7, .76, 2.4, LILA, .5)
     tube([(6.2, 1.6, 5.5), (11.15, 1.6, 5.5), (12.95, 1.6, 5.5), (12.95, 1.6, 1.3), (12.95, 3., 1.3)], .17, INOX, .4); tube([(0, .5, .7), (5.6, .5, .7), (5.6, 1.2, 1.)], .17, INOX, .3)
