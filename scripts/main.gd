@@ -2112,7 +2112,7 @@ func _recipe_controls(b) -> void:
 		var needs:Array=preload("res://scripts/process_lines.gd").edges(b.kind,spec)
 		if not needs.is_empty():
 			_hint(inspector,preload("res://scripts/process_lines.gd").guide(b.kind,needs))
-		if spec.has("equipment") and b.kind in Definitions.GAS_REACTORS: _hint(inspector,"Made with the "+spec.equipment+", which the lower grades do not have.")
+		if spec.has("equipment") and (b.kind in Definitions.GAS_REACTORS or b.kind in Definitions.COKERS): _hint(inspector,"Made with the "+spec.equipment+", which the lower grades do not have.")
 		if spec.get("temporary_host",false):
 			_hint(inspector,"Temporary production site until the dedicated facility is available.")
 		if spec.has("deposit"):

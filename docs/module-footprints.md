@@ -248,31 +248,37 @@ The Compressor only has to touch the reactor, so no invented good passes between
 
 ![Free drafts of the Coker in three grades](plans/coker-grades-draft.jpg)
 
-The owner's decisions, 27 December: a new Coker makes all three grades of coke, "even though G2 is a little unrealistic", on 20 x 24 m. The rest is a proposal and nothing is in the game yet.
+The owner's decisions, 27 December: a new Coker makes all three grades of coke, "even though G2 is a little unrealistic", on 20 x 24 m. All three are in the game since the same day.
 
-Two drums take turns. One fills with hot residue; the other is drilled empty with water jets and drops its coke into the pit. The derricks and their drills are the mechanism that names the module.
+From grade 2, two drums take turns. One fills with hot residue; the other is drilled empty with water jets and drops its coke into the pit. The derricks and their drills are the mechanism that names the module.
 
 After two photos of real cokers from the owner: the derricks are straight square towers with platforms and a bridge between them. Behind the drums a braced steel frame of four or five floors carries the drilling deck, pipes, stairs and a lift with its hoist house on top. The drums keep round walkways on round pillars in front. The steel is dark or grey, not the orange of one photo.
 
 | Grade | Height | Adds | Opens | An hour |
 |---|---|---|---|---|
-| G1 | 33 m | two drums, two derricks, coke pit with a grab, oil column, rear frame with a lift | Coke G1: 10 vacuum residue, 2 steam and Low heat make 3 coke, 4 heavy oil, 2 naphtha, 1 fuel gas, 2 sour water | 1 batch |
-| G2 | 37 m | a rotary kiln fed from the pit, driller's cabins | Coke G2: 5 Coke G1 and Medium heat make 4 | 2 batches of G1 |
+| G1 | 33 m | one drum, one derrick, recovered equipment, coke pit with a grab, oil column, rear frame with a lift | Coke G1: 10 vacuum residue, 2 steam and Low heat make 3 coke, 4 heavy oil, 2 naphtha, 1 fuel gas, 2 sour water | 1 batch |
+| G1, on heavy oil | | | Coke G1: 10 heavy oil, 2 steam and Low heat make 2 coke, 5 naphtha, 3 fuel gas, 2 sour water | 1 batch |
+| G2 | 37 m | a second drum and derrick, a rotary kiln fed from the pit, driller's cabins | Coke G2: 5 Coke G1 and Medium heat make 4 | 2 batches of G1 |
 | G3 | 40 m | a clean feed line: four filters and a slim tower | Coke G3: 1 aromatics and Low heat make 1 | 4 batches of G1 |
 
-- **The recipes** are the ones in the game today, unchanged. They leave the Rudimentary Kiln and the Coking Furnace, which keeps coal and charcoal.
+- **The recipes** for residue, Coke G2 and Coke G3 kept their amounts. They left the Rudimentary Kiln and the Coking Furnace, which keeps coal and charcoal.
 - **Heat** comes from what touches the Coker, as at the Reformer and the Gas Reactor.
-- **Open:** vacuum residue first comes from the Process Tower G2, at Tech Level 4. A Coker G1 at Tech Level 3 would have nothing to work on, unless it also takes heavy oil.
+- **Heavy oil:** vacuum residue first comes from the Process Tower G2, at Tech Level 4, so the owner agreed on 27 December that G1 also takes heavy oil, which the first Process Tower makes. The amounts are provisional: less coke and more light products than from residue.
+- **Equipment:** the kiln and the clean feed line cannot be done without, so no grade makes the next grade of coke at half speed.
+- **Provisional:** costs, building times (96, 120 and 144 hours), unlocks and Tech Levels 3, 4 and 5.
 - Drawn by [`coker_draft.py`](plans/coker_draft.py).
 
 ![The three Cokers built in Blender](plans/coker-built.jpg)
 
-**Built in Blender on 27 December, not in the game yet.** The owner approved the G1 and G2 mockups, then changed G1: a single drum and derrick, with the rest of the plot filled by recovered equipment and improvised petrochemical structures. G2 keeps two, so it is twice G1. This overrides the two drums of G1 in the draft, the table and the G1 mockup.
+![The three Cokers at work in the running game](plans/cokers-in-game.jpg)
+
+**Built in Blender and installed on 27 December.** The owner approved the G1 and G2 mockups, then changed G1: a single drum and derrick, with the rest of the plot filled by recovered equipment and improvised petrochemical structures. G2 keeps two, so it is twice G1. This overrides the two drums of G1 in the draft, the table and the G1 mockup.
 
 - G1's [recovered equipment](plans/coker-g1-yard.jpg): a riveted boiler as the blowdown drum, a tank-wagon barrel for heavy oil, lorry radiators on scaffolding as the condenser, a lorry engine under a lean-to, three propane tanks and a water tank.
 - G3's drums have smooth steel sides. The many bars in its mockup were a fault of the picture.
 - The kiln's tube is [3.7 m wide in the middle and 2.7 m at both ends](plans/coker-kiln.jpg), at the owner's request on 27 December. The toothed ring sits on the wide part; its 48 teeth and the small wheel's 12 mesh.
 - In every grade the crane drops coke on a slide that leads to the hopper beside the pit.
+- **At work** ([`coker_model.gd`](../scripts/coker_model.gd)): the winch lowers and raises the drill in 46 seconds, and two drums take turns. The crane bites into the heap, carries the coke to the slide and lets go, once every 34 seconds. The small wheel turns the kiln. [`coker_test.gd`](../tests/coker_test.gd) checks all of it.
 - Builders: `tools/blender/coker_builder.py`, `coker_g2_builder.py` and `coker_g3_builder.py`. Up to 164,000 triangles close up, 66,000 at middle distance, 24,000 far away.
 
-Mockups, three paid pictures ordered by the owner on 27 December: [G1](plans/coker-g1-mockup.jpg), [G2](plans/coker-g2-mockup.jpg), [G3](plans/coker-g3-mockup.jpg). Briefs in [`plans/briefs`](plans/briefs). They keep the draft's layout. To correct when building: people are drawn about half as tall again as they should be; G3 lacks the purple band on its oil column and most of the rings on its filters, and shows a stray orange bottle.
+Mockups, three paid pictures ordered by the owner on 27 December: [G1](plans/coker-g1-mockup.jpg), [G2](plans/coker-g2-mockup.jpg), [G3](plans/coker-g3-mockup.jpg). Briefs in [`plans/briefs`](plans/briefs). They keep the draft's layout. Corrected in the build: people are drawn about half as tall again as they should be; G3 lacks the purple band on its oil column and most of the rings on its filters, and shows a stray orange bottle.

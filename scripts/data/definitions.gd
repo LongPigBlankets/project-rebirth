@@ -33,6 +33,7 @@ const ASSEMBLIES := ["assembly_g1","assembly_g2","assembly_g3","assembly_g4"]
 const PROCESS_TOWERS := ["process_column_g1","process_column_g2","process_column_g3","process_column_g4"]
 const REFORMERS := ["flow_heater_g1","flow_heater_g2","flow_heater_g3"]
 const GAS_REACTORS := ["gas_reactor_g1","gas_reactor_g2","gas_reactor_g3"]
+const COKERS := ["coker_g1","coker_g2","coker_g3"]
 const MIXERS := ["mixer_g1","mixer_g2","mixer_g3"]
 const PROCESS_G1 := ["heat_exchanger_g1","settling_tank_g1","granulator_g1"]
 const PROCESS_EQUIPMENT := PROCESS_G1 + PROCESS_G2

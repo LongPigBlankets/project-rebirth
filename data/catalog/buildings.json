@@ -30946,5 +30946,367 @@
   {"id": "molten_channel_g1", "grade": 1, "tech_level": 2, "industry": "metallurgy", "name": "Molten Metal Channel", "footprint": [1, 2], "asset": "res://assets/conveyors/molten/molten_channel_g1.glb", "factory": "workshop", "hit_height": 1.0, "color": "786253", "module": true, "worker_slots": 0, "allowed_recipes": [], "construction_cost": {"iron": 5, "brick": 5, "clay": 5}, "construction_hours": 48, "research": "steelmaking", "provisional": ["construction_cost", "construction_hours", "research"], "description": "An open trough, 1 m wide and lined with fire clay, that carries molten metal and glass from the module that melts it to the next one: iron from the Basic Furnace to a Process Chamber, steel on to a Casting Mould. Not for water. Click where it starts, then where it should go: it bends by itself.", "ports": [], "kind": "module", "placeable": true, "channel": {"width_m": 1.0, "carries": ["molten_iron", "molten_steel", "molten_glass"]}, "transport_contract": {"logical_anchors": {"a": [0, 0.8, -2], "b": [0, 0.8, 2]}, "carrying_height_m": 0.8, "network_implemented": true, "reversible": true}},
   {"id": "molten_channel_g1_splitter", "grade": 1, "tech_level": 2, "industry": "metallurgy", "name": "Molten Metal Channel splitter", "footprint": [1, 1], "asset": "res://assets/conveyors/molten/molten_channel_g1_splitter.glb", "factory": "workshop", "hit_height": 1.7, "color": "786253", "module": true, "worker_slots": 0, "allowed_recipes": [], "construction_cost": {"iron": 10, "brick": 5, "clay": 5}, "construction_hours": 48, "research": "steelmaking", "provisional": ["construction_cost", "construction_hours", "research"], "description": "Shares one source of molten metal or glass between two channels. Rotate with R; any of its three ends can be the way in.", "ports": [], "kind": "module", "placeable": true, "channel": {"width_m": 1.0, "carries": ["molten_iron", "molten_steel", "molten_glass"], "piece": "splitter"}, "transport_contract": {"logical_anchors": {"a": [0, 0.8, -1], "b": [0, 0.8, 1], "side": [1, 0.8, 0]}, "carrying_height_m": 0.8, "network_implemented": true, "reversible": true}},
   {"id": "molten_channel_g1_corner", "grade": 1, "tech_level": 2, "industry": "metallurgy", "name": "Molten Metal Channel bend", "footprint": [1, 1], "asset": "res://assets/conveyors/molten/molten_channel_g1_corner.glb", "factory": "workshop", "hit_height": 1.0, "color": "786253", "module": true, "worker_slots": 0, "allowed_recipes": [], "construction_cost": {"iron": 5, "brick": 5, "clay": 5}, "construction_hours": 48, "research": "steelmaking", "provisional": ["construction_cost", "construction_hours", "research"], "description": "Turns a channel through a right angle. Laid by the channel tool wherever a route bends.", "ports": [], "kind": "module", "placeable": true, "channel": {"width_m": 1.0, "carries": ["molten_iron", "molten_steel", "molten_glass"], "piece": "corner"}, "transport_contract": {"logical_anchors": {"a": [0, 0.8, -1], "b": [1, 0.8, 0]}, "carrying_height_m": 0.8, "network_implemented": true, "reversible": true}, "routed": true},
-  {"id": "molten_channel_g1_half", "grade": 1, "tech_level": 2, "industry": "metallurgy", "name": "Molten Metal Channel short section", "footprint": [1, 1], "asset": "res://assets/conveyors/molten/molten_channel_g1_half.glb", "factory": "workshop", "hit_height": 1.0, "color": "786253", "module": true, "worker_slots": 0, "allowed_recipes": [], "construction_cost": {"iron": 3, "brick": 3, "clay": 3}, "construction_hours": 24, "research": "steelmaking", "provisional": ["construction_cost", "construction_hours", "research"], "description": "A straight channel one tile long. Laid by the channel tool where a run is an odd number of tiles.", "ports": [], "kind": "module", "placeable": true, "channel": {"width_m": 1.0, "carries": ["molten_iron", "molten_steel", "molten_glass"], "piece": "half"}, "transport_contract": {"logical_anchors": {"a": [0, 0.8, -1], "b": [0, 0.8, 1]}, "carrying_height_m": 0.8, "network_implemented": true, "reversible": true}, "routed": true}
+  {"id": "molten_channel_g1_half", "grade": 1, "tech_level": 2, "industry": "metallurgy", "name": "Molten Metal Channel short section", "footprint": [1, 1], "asset": "res://assets/conveyors/molten/molten_channel_g1_half.glb", "factory": "workshop", "hit_height": 1.0, "color": "786253", "module": true, "worker_slots": 0, "allowed_recipes": [], "construction_cost": {"iron": 3, "brick": 3, "clay": 3}, "construction_hours": 24, "research": "steelmaking", "provisional": ["construction_cost", "construction_hours", "research"], "description": "A straight channel one tile long. Laid by the channel tool where a run is an odd number of tiles.", "ports": [], "kind": "module", "placeable": true, "channel": {"width_m": 1.0, "carries": ["molten_iron", "molten_steel", "molten_glass"], "piece": "half"}, "transport_contract": {"logical_anchors": {"a": [0, 0.8, -1], "b": [0, 0.8, 1]}, "carrying_height_m": 0.8, "network_implemented": true, "reversible": true}, "routed": true},
+  {
+    "id": "coker_g1",
+    "ladder": "coker",
+    "grade": 1,
+    "tech_level": 3,
+    "industry": "chemistry",
+    "name": "Coker G1",
+    "footprint": [
+      10,
+      12
+    ],
+    "asset": "res://assets/buildings/coker/coker_g1.glb",
+    "factory": "power",
+    "hit_height": 32.6,
+    "color": "5b4470",
+    "module": true,
+    "kind": "module",
+    "placeable": true,
+    "worker_slots": 2,
+    "allowed_recipes": [],
+    "capabilities": {},
+    "construction_cost": {
+      "steel": 40,
+      "concrete_block": 24,
+      "frame": 8,
+      "vessel": 4,
+      "piping": 20,
+      "moving_parts": 4
+    },
+    "construction_hours": 96,
+    "unlock": {
+      "room": "chemistry_room",
+      "room_grade": 2,
+      "knowledge": {
+        "chemistry": 60
+      },
+      "practice": {
+        "industry": "chemistry"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "construction_hours",
+      "unlock",
+      "tech_level"
+    ],
+    "description": "One steel drum under a drilling derrick bakes heavy oil or vacuum residue into Petroleum Coke G1. Recovered boilers, tank wagons and lorry radiators do the rest. A crane lifts the coke out of the pit.",
+    "ports": [
+      {
+        "id": "liquid_in",
+        "offset": [
+          0,
+          11
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "liquid",
+        "height": 0.65
+      },
+      {
+        "id": "coke_out",
+        "offset": [
+          9,
+          9
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "bulk",
+        "height": 0.8
+      },
+      {
+        "id": "heavy_oil_out",
+        "offset": [
+          9,
+          1
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65
+      },
+      {
+        "id": "naphtha_out",
+        "offset": [
+          3,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65
+      },
+      {
+        "id": "water_out",
+        "offset": [
+          5,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65
+      },
+      {
+        "id": "gas_out",
+        "offset": [
+          7,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "gas",
+        "height": 0.45
+      }
+    ]
+  },
+  {
+    "id": "coker_g2",
+    "ladder": "coker",
+    "grade": 2,
+    "tech_level": 4,
+    "industry": "chemistry",
+    "name": "Coker G2",
+    "footprint": [
+      10,
+      12
+    ],
+    "asset": "res://assets/buildings/coker/coker_g2.glb",
+    "factory": "power",
+    "hit_height": 36.6,
+    "color": "5b4470",
+    "module": true,
+    "kind": "module",
+    "placeable": true,
+    "worker_slots": 2,
+    "allowed_recipes": [],
+    "capabilities": {},
+    "construction_cost": {
+      "steel": 80,
+      "concrete_block": 40,
+      "frame": 14,
+      "vessel": 7,
+      "piping": 32,
+      "motor": 5,
+      "moving_parts": 6
+    },
+    "construction_hours": 120,
+    "unlock": {
+      "room": "chemistry_room",
+      "room_grade": 3,
+      "knowledge": {
+        "chemistry": 100
+      },
+      "practice": {
+        "industry": "chemistry"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "construction_hours",
+      "unlock",
+      "tech_level"
+    ],
+    "description": "Two drums take turns: one fills while the other is drilled empty. Adds a rotary kiln, which bakes Petroleum Coke G1 into G2. Makes all that grade 1 makes, twice as fast.",
+    "ports": [
+      {
+        "id": "liquid_in",
+        "offset": [
+          0,
+          11
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "liquid",
+        "height": 0.65
+      },
+      {
+        "id": "coke_out",
+        "offset": [
+          9,
+          9
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "bulk",
+        "height": 0.8
+      },
+      {
+        "id": "heavy_oil_out",
+        "offset": [
+          9,
+          1
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65
+      },
+      {
+        "id": "naphtha_out",
+        "offset": [
+          3,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65
+      },
+      {
+        "id": "water_out",
+        "offset": [
+          5,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65
+      },
+      {
+        "id": "gas_out",
+        "offset": [
+          7,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "gas",
+        "height": 0.45
+      }
+    ]
+  },
+  {
+    "id": "coker_g3",
+    "ladder": "coker",
+    "grade": 3,
+    "tech_level": 5,
+    "industry": "chemistry",
+    "name": "Coker G3",
+    "footprint": [
+      10,
+      12
+    ],
+    "asset": "res://assets/buildings/coker/coker_g3.glb",
+    "factory": "power",
+    "hit_height": 40.1,
+    "color": "5b4470",
+    "module": true,
+    "kind": "module",
+    "placeable": true,
+    "worker_slots": 2,
+    "allowed_recipes": [],
+    "capabilities": {},
+    "construction_cost": {
+      "steel": 110,
+      "durable_alloy": 30,
+      "concrete_block": 50,
+      "vessel": 10,
+      "piping": 44,
+      "motor": 7,
+      "moving_parts": 8,
+      "integrated_electronics": 1
+    },
+    "construction_hours": 144,
+    "unlock": {
+      "room": "chemistry_room",
+      "room_grade": 4,
+      "knowledge": {
+        "chemistry": 200
+      },
+      "practice": {
+        "industry": "chemistry"
+      }
+    },
+    "provisional": [
+      "construction_cost",
+      "construction_hours",
+      "unlock",
+      "tech_level"
+    ],
+    "description": "Adds four filters and a feed tower that clean aromatics for Petroleum Coke G3. The drills work in closed cabins. Makes all that grade 2 makes, twice as fast.",
+    "ports": [
+      {
+        "id": "liquid_in",
+        "offset": [
+          0,
+          11
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "liquid",
+        "height": 0.65
+      },
+      {
+        "id": "coke_out",
+        "offset": [
+          9,
+          9
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "bulk",
+        "height": 0.8
+      },
+      {
+        "id": "heavy_oil_out",
+        "offset": [
+          9,
+          1
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65
+      },
+      {
+        "id": "naphtha_out",
+        "offset": [
+          3,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65
+      },
+      {
+        "id": "water_out",
+        "offset": [
+          5,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65
+      },
+      {
+        "id": "gas_out",
+        "offset": [
+          7,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "gas",
+        "height": 0.45
+      },
+      {
+        "id": "clean_feed_in",
+        "offset": [
+          2,
+          11
+        ],
+        "direction": "south",
+        "kind": "in",
+        "transport_class": "liquid",
+        "height": 0.65
+      }
+    ]
+  }
 ]

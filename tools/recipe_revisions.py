@@ -756,12 +756,39 @@ def gas_reactors(orders):
         host(key, GAS_REACTORS)['production']['line'][0]['touch'] = True
 
 
+COKERS = [f'coker_g{g}' for g in (1, 2, 3)]
+
+
+def cokers(orders):
+    """Owner, 27 December 2026: one Coker makes all three grades of petroleum coke. Each grade adds the equipment for the next
+    and keeps what the one below makes. Heavy oil serves as well as vacuum residue, which only comes at Tech Level 4."""
+    by_id = {order['id']: order for order in orders}
+    green, calcined, needle = 'order_coke_1_4ddba6c06e55', 'order_coke_2_368b880e9a0e', 'order_coke_3_34784e2d57d1'
+    for key, first, equipment in ((green, 0, None), (calcined, 1, 'rotary kiln'), (needle, 2, 'clean feed line')):
+        order = by_id[key]
+        order['hosts'], order['building_type'] = COKERS[first:], COKERS[first]
+        order['production']['station'] = 'Coker'
+        if equipment: order['production']['equipment'] = equipment
+    by_id[needle]['name'] = 'Petroleum Coke G3 · Needle coke from aromatics'
+    by_id[needle]['production'].update(label='Needle coke from aromatics', gate='Clean feed line',
+                                       detail='Filters and a feed tower clean the aromatics, so that the coke grows in needles. It becomes the best graphite.')
+    # A batch of 12 in and 12 out, as for residue, with less coke and more light cut. The amounts are provisional.
+    heavy = json.loads(json.dumps(by_id[green]))
+    heavy.update(id='order_coke_1_heavy_oil', name='Petroleum Coke G1 · Coke heavy oil',
+                 consumes=[line('heavy_oil_fraction', 10), line('steam', 2, 1, 1), line('heat', 1), line('electricity', .01)],
+                 produces=[out('coke', 2), out('naphtha', 5, 2), out('fuel_gas', 3), out('sour_water', 2)])
+    heavy['production'].update(label='Coke heavy oil', gate='Coker', detail='Heavy oil straight from the first Process Tower. It leaves less coke than vacuum residue and more naphtha.')
+    orders[:] = [order for order in orders if order['id'] != heavy['id']]
+    orders.insert(orders.index(by_id[green])+1, heavy)
+
+
 def revise(export):
     shift_copper(export['recipes'])
     shift_acid(export['recipes'])
     slide_machine_tools(export)
     retort_orders(export)
     gas_reactors(export['recipes'])
+    cokers(export['recipes'])
     pending = dict(RECIPES)
     vehicles = dict(VEHICLES)
     for recipe in export['recipes']:
