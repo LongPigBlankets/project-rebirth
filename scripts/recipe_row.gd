@@ -55,7 +55,7 @@ static func availability(world,b,recipe: Dictionary) -> Dictionary:
 			var upstream=world.get_building(int(matches[port]))
 			if upstream!=null and upstream.enabled and upstream.hp>0 and upstream.condition>0 and upstream.mode=="production":
 					pool=DataSchema.dictionary(upstream.inventory_buffers).duplicate()
-	elif b.kind in Definitions.IRRIGATED_SITES:
+	elif Modules.Coolant.basin(b.kind)>0. and (b.kind!="heat_source" or Modules.boils(b)):
 		pool.water=DataSchema.number(pool.get("water"))+DataSchema.number(b.inventory_buffers.get("water"))
 		source="Water inlet + storage"
 	elif not Modules.is_module(b):
@@ -189,6 +189,9 @@ func refresh(world,b,order_id:String="") -> void:
 		if b.stats.has("robot_grade"): recipe.consumes.append({"good":"compute","min_grade":1,"qty":1})
 		var factor:=orders.yield_factor(b,recipe)
 		for product in recipe.produces: product.qty*=factor
+	# What a furnace or Heat Source gives off besides: Toxic Exhaust, unless the recipe names a milder one itself.
+	var fumes:=Modules.Exhaust.profile(b,recipe)
+	if fumes.has("toxic"): recipe.produces.append({"good":"toxic_exhaust","grade":1,"qty":fumes.toxic*recipe.duration/3600.})
 	if recipe_id!=recipe.id or _equation_variant!=variant:
 		_equation_variant=variant
 		rebuild(recipe)

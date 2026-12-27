@@ -15,7 +15,7 @@ const Coolant = preload("res://scripts/coolant.gd")
 const Rest = preload("res://scripts/accommodation.gd")
 const Catalog = preload("res://scripts/data/catalog.gd")
 static var FLOWS: Array = ["electricity","mechanical_power","steam","hot_water","heat","compute",
-	"supercritical_co2","polluted_exhaust","molten_hematite","molten_glass","molten_steel","hot_cast_steel"] + Catalog.document("production").rules.phases.keys()
+	"supercritical_co2","polluted_exhaust","toxic_exhaust","molten_hematite","molten_glass","molten_steel","hot_cast_steel"] + Catalog.document("production").rules.phases.keys()
 
 # Coverage is a renewable service. Overlapping centres do not stack.
 static func maintenance_radius(world,centre) -> float:

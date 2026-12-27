@@ -2269,7 +2269,7 @@ func _refresh_inspector() -> void:
 		if b.kind==Definitions.SCRUBBER: live_details.text+="\nPower draw · %.0f kW"%b.stats.get("draw_kw",0.)
 		if b.stats.has("exhaust_rate"):
 			var exhaust:Dictionary=b.stats.exhaust_rate
-			live_details.text+="\nVenting %.2f CO₂/h · %.2f toxic exhaust/h"%[exhaust.carbon_dioxide,exhaust.polluted_exhaust]
+			live_details.text+="\nVenting %.2f CO₂/h · %.2f polluted exhaust/h"%[exhaust.carbon_dioxide,exhaust.polluted_exhaust]
 			for good in exhaust.recovered:
 				live_details.text+="\nRecovered · %s %.3f/h"%[Definitions.GOODS[good].name,exhaust.recovered[good]]
 		if b.kind==Definitions.HEAT_RECOVERY:
@@ -2281,7 +2281,9 @@ func _refresh_inspector() -> void:
 			if b.kind in ["exhaust_tower","exhaust_chimneys"]:
 				for medium in DataSchema.dictionary(b.stats.get("exhaust_flow")):
 					live_details.text+="\n%s: %.1f units/h · %.2f total vented"%[str(medium).capitalize(),b.stats.exhaust_flow[medium],DataSchema.number(DataSchema.dictionary(b.stats.get("exhaust_totals")).get(medium))]
-			elif b.kind=="heat_source": live_details.text+=state.Industry.Exhaust.report(state,b)
+			elif b.kind=="heat_source":
+				live_details.text+=state.Industry.Exhaust.report(state,b)
+				if state.Industry.boils(b): live_details.text+="\nWater barrel · %.0f / %.0f L"%[state.Industry.Coolant.stored(b),state.Industry.Coolant.basin(b.kind)]
 			elif b.stats.has("exhaust_destination"):
 				var tower=state.get_building(int(b.stats.exhaust_destination))
 				live_details.text+="\nExhaust: "+(tower.display_name if tower!=null else "Local vent · optional exhaust module")

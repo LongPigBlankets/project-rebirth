@@ -772,15 +772,17 @@
     "footprint": [10,7],
     "worker_slots": 2,
     "color": "786253",
-    "description": "A brick fire tunnel on a 20 \u00d7 14 m plot. Requires one worker: the crew shovel fuel into a bucket and pump a hand lever that hauls it up a sloping way and tips it into the hopper on top. Every hour it makes one unit of Heat: Medium heat from 2 kg of Wood or 1 kg of Solid Biofuel, High heat from 1 kg of Metallurgical Coal or Charcoal. Heat cannot be stored or carried: it passes straight to a Basic Furnace or a Process Chamber that touches it, on any side. It gives off 25 Toxic Exhaust an hour and leaves ash.",
+    "description": "A brick fire tunnel on a 20 \u00d7 14 m plot. Requires one worker: the crew shovel fuel into a bucket and pump a hand lever that hauls it up a sloping way and tips it into the hopper on top. Every hour it makes one unit of Heat: Medium heat from 2 kg of Wood or 1 kg of Solid Biofuel, High heat from 1 kg of Metallurgical Coal or Charcoal. It also burns 10 L of Diesel, fresh or stale, and boils 10 L of Water with it: that gives Medium heat and Steam, which leaves by pipe on the east side. The water stands in a 4 m barrel that holds 60 L, enough for six hours: a Pump or a Liquid Storage fills it by Water Pipe, or else the crew fill it from Storage. Heat cannot be stored or carried: it passes straight to a machine that touches it, on any side. Solid fuel gives off 25 Toxic Exhaust an hour and leaves ash. Diesel gives off Polluted Exhaust instead: 4 an hour, or 8 when it is stale.",
     "module": true,
-    "ports": [{"id":"fuel","offset":[7,0],"direction":"north","kind":"in","transport_class":"bulk","height":0.8},{"id":"fuel_s","offset":[7,6],"direction":"south","kind":"in","transport_class":"bulk","height":0.8},{"id":"heat_w","offset":[0,3],"direction":"west","kind":"out","transport_class":"heat","height":1.05},{"id": "exhaust", "offset": [6, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2}],
+    "ports": [{"id":"fuel","offset":[7,0],"direction":"north","kind":"in","transport_class":"bulk","height":0.8},{"id":"fuel_s","offset":[7,6],"direction":"south","kind":"in","transport_class":"bulk","height":0.8},{"id":"heat_w","offset":[0,3],"direction":"west","kind":"out","transport_class":"heat","height":1.05},{"id": "exhaust", "offset": [6, 0], "direction": "north", "kind": "out", "transport_class": "exhaust", "height": 3.2},{"id":"steam_out","offset":[9, 2],"direction":"east","kind":"out","transport_class":"steam","height":3.08},{"id":"hot_water_out","offset":[9,3],"direction":"east","kind":"out","transport_class":"hot_water","height":1.05}, {"id": "water_in", "offset": [9, 5], "direction": "east", "kind": "in", "transport_class": "liquid", "height": 0.65, "low_height": 0.35, "carries": ["water"], "storage_capacity": 60}],
     "exhaust_profile": {"toxic": 25},
     "allowed_recipes": [
       "heat_coal",
       "heat_charcoal",
       "heat_wood",
-      "heat_biofuel"
+      "heat_biofuel",
+      "heat_diesel",
+      "heat_stale_diesel"
     ],
     "research": "basic_furnace",
     "storage_capacity": 12,
@@ -1798,6 +1800,7 @@
     "exhaust_capacity": 100,
     "exhaust_accepts": [
       "toxic",
+      "polluted",
       "smoke",
       "steam",
       "other"
@@ -1838,6 +1841,7 @@
     "exhaust_capacity": 500,
     "exhaust_accepts": [
       "toxic",
+      "polluted",
       "smoke",
       "steam",
       "other"

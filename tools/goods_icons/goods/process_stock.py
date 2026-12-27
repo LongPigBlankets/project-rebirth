@@ -153,13 +153,16 @@ def build_molten_glass():
     return supply_detail(e,'Amber glass on a blowpipe with air bubbles and a suspended droplet',[1,2])
 
 
-def build_polluted_exhaust():
-    e=MarketGoods('polluted_exhaust',0)
+def build_polluted_exhaust(good='polluted_exhaust',danger=False):
+    e=MarketGoods(good,0)
     for key,tones in dict(red='942e22 db4325 f15d31',limewash='c9aa7f f8dfb2 fff1cf',
                           ironband='303340 776f66 cab48f',bolt='343444 9f8c73 f0d3a0',
                           ash='252735 615c5b e2b86c',soot='191f30 504d50 736861',
                           yellowash='e2b86c',haze='615c5b',coalblack='1a2333').items():
         supply_paint(e,key,*tones.split())
+    if danger: # The worse fume is a far darker cloud (owner, 2026-12-27).
+        for key,tones in dict(ash='10141f 2d2e37 6d5f55',soot='0c101a 24252e 3d3c44',yellowash='6d5f55',haze='34353e').items():
+            supply_paint(e,key,*tones.split())
 
     # Curved courses of a tapered masonry chimney viewed from below.
     def course(name,levels,tone,label):
@@ -201,13 +204,36 @@ def build_polluted_exhaust():
         ('haze',[(26,64),(33,57),(44,55),(51,51),(64,50),(72,54),(65,59),
                  (55,63),(49,64),(39,61)])]:
         _inlay(e,'rolling front',_print_curve(path),-.455,colour,4)
-    for path in [
+    for path in [] if danger else [
         [(58,42),(67,38),(74,40),(83,45),(92,39),(89,46),(80,49),(74,46),(75,51),(69,43)],
         [(32,65),(40,60),(47,63),(52,65),(60,61),(57,66),(49,69),(40,65)],
         [(80,29),(93,23),(103,25),(105,32),(100,35),(100,30),(94,27)],
         [(25,74),(26,68),(32,65),(30,67),(27,69)]]:
         _inlay(e,'curl',_print_curve(path),-.49,'coalblack',4)
-    return supply_detail(e,'Striped stack with riveted cap and windblown industrial soot',[1,2,4])
+    if danger: _skull_and_bones(e,(69,37),52)
+    return supply_detail(e,'Striped stack with riveted cap and windblown industrial soot'+(' under a skull and bones' if danger else ''),[1,2,4])
+
+
+def _skull_and_bones(e,centre,size):
+    # The emblem of the Toxic Sludge drum (sanitation_waste.py), pale on the soot. One label, so one outline runs round it.
+    supply_paint(e,'bone','fff1cf')
+    supply_paint(e,'socket','1a2333')
+    def flat(points,tone='bone',depth=-.56,label=5):
+        _inlay(e,'emblem',[(centre[0]+x*size,centre[1]-z*size) for x,z in points],depth,tone,label)
+    def spot(x,z,u,v,tone='bone',depth=-.56):
+        flat([(x+u*math.cos(math.tau*i/32),z+v*math.sin(math.tau*i/32)) for i in range(32)],tone,depth)
+    for s in (-1,1): # The bones cross behind the jaw.
+        flat([(x*s,z) for x,z in [(-.386,-.488-.036),(-.386,-.488+.036),(.386,-.118+.036),(.386,-.118-.036)]],depth=-.55)
+        for x,z in [(-.393,-.303-.19),(.393,-.303+.19)]:
+            for dz in (-.045,.045): spot(s*(x-dz*.48*(1 if x>0 else 1)),z+dz,.058,.058,depth=-.55)
+    dome=[(.359*math.cos(math.pi*i/24),.189+.293*math.sin(math.pi*i/24)) for i in range(25)]
+    flat(dome+[(-.33,.06),(-.2,-.01),(-.18,-.122),(.18,-.122),(.2,-.01),(.33,.06)])
+    for s in (-1,1): spot(.15*s,.166,.095,.098,'socket',-.575)
+    flat([(-.044,-.0),(0,.081),(.044,-.0)],'socket',-.575)
+    for x in (-.086,0,.086): flat([(x-.009,-.122),(x+.009,-.122),(x+.009,-.05),(x-.009,-.05)],'socket',-.575)
+
+
+def build_toxic_exhaust(): return build_polluted_exhaust('toxic_exhaust',True)
 
 
 def build_supercritical_co2():

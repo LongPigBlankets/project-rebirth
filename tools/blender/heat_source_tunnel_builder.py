@@ -51,7 +51,7 @@ def side_wall(y, x0, x1, z0, z1, shade, holes=()):
     faces(BRICKS, pts, f if y < 0 else [tuple(reversed(q)) for q in f], False, [shade(*p) for p in pts], [(x*FINE, z*FINE) for x, _, z in pts])
 def gable(x, prof, shade, east, hole=None, m=BRICKS):
     """The upright end of a vault, or the ring of brick between it and an opening."""
-    n = len(prof); inner = hole or [(y*.02, 1.2+(z-1.2)*.02) for y, z in prof]; pts = [(x, y, z) for y, z in prof]+[(x, y, z) for y, z in inner]; f = [(i, i+1, n+i+1, n+i) for i in range(n-1)]
+    n = len(prof); inner = hole or [(y*.0004, 1.2+(z-1.2)*.0004) for y, z in prof]; pts = [(x, y, z) for y, z in prof]+[(x, y, z) for y, z in inner]; f = [(i, i+1, n+i+1, n+i) for i in range(n-1)]+([] if hole else [(n-1, 0, n, 2*n-1)])   # a whole wall is closed along the ground too
     if not hole: # A row of points half way in, so that the soot can vary.
         half = [(y*.5, 1.2+(z-1.2)*.5) for y, z in prof]; pts = pts[:n]+[(x, y, z) for y, z in half]+pts[n:]; f += [(a+n, b+n, c+n, d+n) for a, b, c, d in f]
     faces(m, pts, f if not east else [tuple(reversed(q)) for q in f], False, [shade(*p) for p in pts], [(y*FINE, z*FINE) for _, y, z in pts])
@@ -76,7 +76,7 @@ def coals(x0, x1, y0, y1, z, k, size=.09, seed=3):
 
 def fixed():
     dirty = [(near_to(p, q), k) for p, q, k in (((-5.6, -4.6), 1.9, .75), ((-3.5, -4.6), 1.9, .7), ((-1.4, -4.6), 1.9, .75), ((5.6, -5.8), 3.2, .7), ((5, 5.8), 2.8, .8), ((3, -5.8), 1.8, .9), ((7.2, -3), 2.4, .4), ((-9.4, 0), 2.6, .5), ((-2, -6), 2.2, .35), ((8, 2), 3., .35))]; slab(T, lambda x, y: max(k*d(x, y) for d, k in dirty), 8)
-    tunnel(); main_and_gate(); ash_doors(); hopper(); way(); gantry(); winch(); fans(); bays(); yard()
+    tunnel(); main_and_gate(); ash_doors(); hopper(); way(); gantry(); winch(); fans(); bays(); yard(); water_barrel(); outlets()
 
 
 def tunnel():
@@ -145,8 +145,8 @@ def ash_doors():
     if not far(): # Rakes and shovels lean between the last door and the ladder.
         for k, (x, lean) in enumerate(((-.12, .10), (.06, -.06), (.24, .08), (.40, -.04))):
             tint(.6 if k % 2 else .85); tube(RUST if k % 2 else WOOD, [(x, y-.72, T+.02), (x+lean, y-.04, 2.2+.2*(k % 2))], .022, 6); tint(.5); box(IRON, (x, y-.74, T+.10), (.26, .05, .20)) if k % 2 == 0 else [box(IRON, (x+j*.05, y-.74, T+.08), (.02, .04, .16)) for j in range(-2, 3)]
-        with placed(Matrix.Translation(V((6.35, -4.15, T))) @ R3(.12, 4, 'Z')): chest(1.30, .80, .70)
-    for x, yy, hue, a in ((-5.15, -5.85, BLUE, .25), (8.05, -2.70, GREEN, 1.35)):
+        with placed(Matrix.Translation(V((7.70, -3.02, T))) @ R3(.05, 4, 'Z')): chest(1.30, .80, .70)
+    for x, yy, hue, a in ((-5.15, -5.85, BLUE, .25), (-7.15, -4.85, GREEN, 1.57)):
         with placed(Matrix.Translation(V((x, yy, T))) @ R3(a, 4, 'Z')): barrow(hue)
 def chest(w, d, h):
     """A wooden box bound with iron."""
@@ -255,7 +255,7 @@ def fans():
         pts = []; [pts.extend([(.86*math.cos(a), .86*math.sin(a), 0), (h/max(abs(math.cos(a)), abs(math.sin(a)))*math.cos(a), h/max(abs(math.cos(a)), abs(math.sin(a)))*math.sin(a), 0)]) for a in (math.tau*i/k for i in range(k+1))]; tint(.93, IVORY); faces(PAINT, pts, [(2*i, 2*i+1, 2*i+3, 2*i+2) for i in range(k)]); tint(.6); rev(RUST, [(-.30, .86), (.07, .86), (.07, .93), (0, .93)], k); guard(.05, .86)
     tint(.9, IVORY); box(PAINT, (c.x-.10, c.y, 1.02), (1.35, 1.55, 1.42)); tint(.6); [bar(RUST, (c.x+a*.80, c.y+b*.90, T), (c.x+a*.80, c.y+b*.90, c.z-h), .11) for a, b in SQUARE]; [bar(RUST, (c.x-.80, c.y+b*.90, .5), (c.x+.80, c.y+b*.90, 1.7), .06, .05) for b in (-1, 1)]; [bar(RUST, (c.x+a*.80, c.y-.90, 1.95), (c.x+a*.80, c.y+.90, 1.95), .09, .10) for a in (-1, 1)]
     if near(): tint(.35); [box(BLACK, (c.x+.585, c.y, .70+.13*i), (.02, 1.0, .05)) for i in range(6)]
-    tint(.60); tube(BLACK if near() else ZINC, [(x0+.02, c.y, c.z), (6.35, c.y, c.z), (6.35, 2.55, 2.1), (wall+.02, 2.55, 2.1)], .46, 20, .55); tint(.6); [tube(RUST, [(x, c.y if x > 6.5 else 2.55, c.z if x > 6.5 else 2.1), (x+.09, c.y if x > 6.5 else 2.55, c.z if x > 6.5 else 2.1)], .54, 20) for x in (x0-.12, wall+.02)]
+    tint(.62); tube(ZINC, [(x0+.02, c.y, c.z), (6.35, c.y, c.z), (6.35, 2.55, 2.1), (wall+.02, 2.55, 2.1)], .46, 20, .55); tint(.6); [tube(RUST, [(x, c.y if x > 6.5 else 2.55, c.z if x > 6.5 else 2.1), (x+.09, c.y if x > 6.5 else 2.55, c.z if x > 6.5 else 2.1)], .54, 20) for x in (x0-.12, wall+.02)]
     # One crank turns them both by chain.
     t = TURN; tint(.85); pier(t.x-.14, t.y, T, .92, .40, .50, .40); tint(.6); box(IRON, (t.x-.14, t.y, t.z-.02), (.20, .30, .22)); [chain((t.x-.03, t.y, t.z), (t.x-.03, q.y, q.z), .11, .15, (1, 0, 0)) for q in FANS]; tube(IRON, [(FANS[0].x+.4, FANS[0].y, FANS[0].z), (t.x, FANS[0].y, FANS[0].z)], .04, 8); tube(IRON, [(FANS[1].x+.5, FANS[1].y, FANS[1].z), (t.x, FANS[1].y, FANS[1].z)], .04, 8)
 def guard(z, r):
@@ -305,10 +305,139 @@ def yard():
     with true((-7.55, -6.25), T): chest(1.95, .70, .66)
     with placed(Matrix.Translation(V((-8.9, 4.6, T))) @ R3(1.4, 4, 'Z')): chest(1.3, .7, .6)
     if not far():
-        for x, y in ((9.45, -4.35), (9.0, -4.15)):
+        for x, y in ((9.50, -5.35), (9.10, -5.55)):
             with spot((x, y, T)): tint(.8); rev(ZINC, [(0, .11), (.28, .16), (.28, .145)], 14); tint(.4); rev(BLACK, [(.24, .15), (.25, 0)], 14)
         tint(.95); [box(BRICKS, (-9.2+.30*(i % 5), 3.35+.16*(i//5 % 3), T+.06+.12*(i//15)), (.27, .13, .10)) for i in range(42 if near() else 0)]
 RUST_RED = '7e4a3e'
+
+
+def water_barrel():
+    """Water for burning diesel (owner, 27 Dec 2026): a barrel of old staves, 4 m tall and 2.5 m across its middle, on 2 m supports. It
+    fills over the rim from the inlet in the east edge and feeds the tunnel by its own weight. The hot water leaves beneath it."""
+    x, y, foot, top = 7.70, -3.0, 2.0, 5.95; n = 26 if near() else 16 if not far() else 10; r = random.Random(12); LEG = .84
+    swell = lambda z: 1.01+.24*math.sin(math.pi*(z-foot)/(top-foot)); m = 8 if near() else 6 if not far() else 4; zs = [foot+(top-foot)*i/m for i in range(m+1)]
+    # The stand: four posts from old rolled steel on footings, braced on every side, two bearers and sleepers across them.
+    for u, v in SQUARE:
+        a, b = x+u*LEG, y+v*LEG; pier(a, b, T, T+.16, .48, .48); tint(r.uniform(.55, .75)); ibeam(RUST, (a, b, T+.16), (a, b, foot-.42), .20, .18, .025); tint(.5); box(RUST, (a, b, T+.18), (.34, .34, .04))
+    for v in (-1, 1):
+        tint(r.uniform(.6, .8)); ibeam(RUST, (x-1.12, y+v*LEG, foot-.30), (x+1.12, y+v*LEG, foot-.30), .22, .16, .025)
+        if not far(): tint(.6); [bar(RUST, (x+q*LEG, y+v*(LEG+.08), T+.30), (x-q*LEG, y+v*(LEG+.08), foot-.46), .07, .025) for q in (-1, 1)]; [bar(RUST, (x+v*LEG, y+q*LEG, foot-.52), (x+v*LEG, y+q*(LEG-.42), foot-.42), .06, .06) for q in (-1, 1)]
+    k = 7 if not far() else 3
+    for i in range(k): c = -.96+1.92*i/(k-1); h = math.sqrt(max(.2, 1.16**2-c*c)); aged(r.uniform(.6, 1.)); bar(WOOD, (x+c, y-h, foot-.10), (x+c, y+h, foot-.10), .20 if not far() else .6, .18)
+    with spot((x, y, 0)):
+        for i in range(n): # Each stave has weathered in its own way; some are newer, and damp darkens the lower ends.
+            a0, a1 = math.tau*(i+.015)/n, math.tau*(i+.985)/n; end = top+(r.uniform(-.08, 0) if near() else 0); v = r.uniform(.55, 1.05); warm = r.random() < .3; wet = r.uniform(.6, 1.9)
+            up = [*zs[:-1], end]; pts = [(swell(z)*math.cos(a), swell(z)*math.sin(a), z) for z in up for a in (a0, a1)]
+            cols = [[c*v*(.50+.50*min(1, (z-foot)/wet)) for c in ((1.05, .88, .70) if warm else (.70, .78, .90))] for z in up for _ in (0, 1)]
+            faces(WOOD, pts, [(2*j, 2*j+1, 2*j+3, 2*j+2) for j in range(m)], False, cols, [(e*.13+i*.37, z*.4) for z in up for e in (0, 1)])
+        tint(.10); rev(BLACK, [(foot+.02, 0), (foot+.02, swell(foot)-.02)], n); rev(BLACK, [(foot, swell(foot)-.02), *[(z, swell(z)-.02) for z in zs[1:-1]], (top-.12, swell(top)-.02), (top-.12, 0)], n)
+        for i, z in enumerate((2.14, 2.46, 2.92, 3.60, 4.38, 5.10, 5.52, 5.80)): # Hoops lie closer where the water presses harder, each drawn tight by a lug.
+            tint(r.uniform(.5, .8)); hoop(z, swell(z), .10, .018, RUST, 30)
+            if near(): a = -1.9+i*.55; tint(.45); bar(IRON, V((math.cos(a), math.sin(a), 0))*(swell(z)+.05)+UP*z, V((math.cos(a+.16), math.sin(a+.16), 0))*(swell(z)+.04)+UP*z, .05, .07)
+        # Sheets nailed over the bad places.
+        for a, z, w, h, m_ in ((-1.95, 3.98, .42, .50, ZINC), (-.72, 4.74, .36, .46, RUST), (.75, 3.26, .40, .42, ZINC)) if not far() else ():
+            q = [V((math.cos(a+w*i/2), math.sin(a+w*i/2), 0))*(swell(z+h*j/2)+.018)+UP*(z+h*j/2) for j in (-1, 0, 1) for i in (-1, 0, 1)]; tint(r.uniform(.7, .95)); faces(m_, q, [(j*3+i, j*3+i+1, j*3+i+4, j*3+i+3) for j in (0, 1) for i in (0, 1)])
+            tint(.45); near() and [box(IRON, q[i]*1.0, (.05, .05, .05)) for i in (0, 1, 2, 3, 5, 6, 7, 8)]
+        # A lid of boards with two battens and a hatch.
+        k = 9; R = swell(top)-.03; far() and (aged(.95), rev(WOOD, [(top-.02, R), (top+.03, R), (top+.03, 0)], n))
+        for i in range(k if not far() else 0): c = -R+2*R*(i+.5)/k; h = math.sqrt(max(.06, R*R-c*c)); aged(r.uniform(.75, 1.15)); box(WOOD, (0, c, top-.01), (2*h, 2*R/k-.014, .05))
+        if not far(): aged(.8); [box(WOOD, (c, 0, top+.03), (.10, 1.6, .03)) for c in (-.55, .10)]; aged(1.2); box(WOOD, (.52, .12, top+.025), (.55, .55, .04))
+    # In: from the flange in the plot's edge up the east side and over the rim. Out: from its foot to the tunnel's back wall.
+    p = .08; side = lambda z, b: x+math.sqrt(max(.01, swell(z)**2-(b-y)**2)); tint(.75); k = 10 if near() else 6
+    for low in (.35, .65): # The upper flange meets a store or a tank beside it, the lower one the Water Pipe.
+        with spot((9.70, -4., low), 'X'): tint(.7); pipe_end(p, .30, ZINC, .14)
+    tint(.7); tube(ZINC, [(9.74, -4., .65), (8.86, -4., .65)], p, k)
+    tint(.75); tube(ZINC, [(9.74, -4., .35), (8.86, -4., .35), (8.86, -4., 6.10), (8.24, -3.46, 6.10), (8.24, -3.46, 5.92)], p, k, .14)
+    tint(.55); far() or [bar(RUST, (8.86, -4., z), V((x, y, z))+V((1.16, -1., 0)).normalized()*(swell(z)-.02), .06, .04) for z in (2.46, 3.60, 5.10)]
+    out = x-swell(2.32)+.04; tint(.7); tube(ZINC, [(out, y, 2.32), (5.62, y, 2.32), (5.62, y, 1.10), (X1-.02, y, 1.10)], p, k, .16)
+    wall_joint((X1, y, 1.10), 'X', p)
+    if not far():
+        with spot((5.62, y, 2.02)): tint(.6); flange(.16, .04); flange_pair(-.62, p)
+        with spot((5.62, y, 1.72)): tint(.6); rev(IRON, [(-.15, p), (-.13, .15), (.13, .15), (.15, p)], 14)
+        tint(.55); bar(IRON, (5.62, y-.10, 1.72), (5.62, y-.34, 1.72), .05)
+        with spot((5.62, y-.34, 1.72), 'Y'): tint(.85, RED); handwheel(.19, 5, PAINT, .024)
+        # The ladder to the hatch.
+        lx = 9.10; tint(.75); rungs((lx, -3.05, 0), (lx, -2.60, 0), T, 6.75); tint(.6); [bar(RUST, (lx, b, z), (side(z, b)-.02, b, z), .05, .035) for z in (2.46, 3.60, 5.10) for b in (-3.05, -2.60)]
+
+
+def flange_pair(z, r):
+    """Two bolted flanges on a pipe along the local Z axis."""
+    big = r*1.35+.06; tint(.62)
+    if not near(): return rev(RUST, [(z-.05, r), (z-.05, big), (z+.05, big), (z+.05, r)], 14)
+    rev(RUST, [(z-.05, r), (z-.05, big), (z-.006, big), (z-.006, r)], 18); rev(RUST, [(z+.006, r), (z+.006, big), (z+.05, big), (z+.05, r)], 18)
+    if near(): tint(.45); [bar(IRON, V((math.cos(a), math.sin(a), 0))*(big-.03)+UP*(z-.08), V((math.cos(a), math.sin(a), 0))*(big-.03)+UP*(z+.08), .03) for a in (math.tau*k/8 for k in range(8))]
+def wall_joint(at, axis, r, bricks=True):
+    """Where a pipe goes through a wall (owner, 27 Dec 2026: "some sort of join or extra detail"): a ring of bricks on end set in
+    mortar, an iron plate bolted to them, and a gland with its packing drawn up by studs, so that the pipe can grow when it is hot."""
+    turn = random.Random(round(at[1]*10+at[2]*100))
+    with spot(at, axis):
+        if bricks and near():
+            tint(.42); rev(CON, [(0, r+.372), (.035, r+.366), (.035, r)], 24); k = max(11, round(math.tau*(r+.27)/.125))
+            for i in range(k):
+                a, half, out = math.tau*i/k, math.pi/k*.90, .085+turn.uniform(-.012, .012); tint(turn.uniform(.62, 1.05)); row, col = i % 4, (i*7) % 16; mu, mv = (col+.5+.5*(row % 2))/16, 1-(row+.5)/40
+                faces(BRICKS, [((r+.265+.095*u)*math.cos(a+v*half), (r+.265+.095*u)*math.sin(a+v*half), h) for h in (0, out) for u, v in SQUARE], g.CUBE, uvs=[(mu+u*.34/16, mv+v*.30/40) for _ in (0, 1) for u, v in SQUARE])
+        tint(.58); rev(RUST, [(0, r+.18), (.09, r+.18), (.105, r+.165), (.105, r)], 26); bolts(.115, r+.135, 10 if r > .15 else 8, .045)
+        if bricks and not near(): tint(.62); rev(BRICKS, [(0, r+.36), (.07, r+.36), (.07, r+.17)], 20)
+        if not near(): return
+        tint(.70); rev(RUST, [(.10, r+.075), (.24, r+.075), (.26, r+.055), (.26, r)], 20); tint(.85, IVORY); rev(PAINT, [(.25, r+.022), (.33, r+.022)], 16)
+        tint(.55); rev(RUST, [(.32, r), (.32, r+.105), (.37, r+.105), (.37, r)], 20)
+        if near():
+            for a in (math.tau*(q+.5)/6 for q in range(6)): w = V((math.cos(a), math.sin(a), 0))*(r+.085); tint(.8); bar(ZINC, w+UP*.10, w+UP*.45, .022); tint(.45); [box(IRON, w+UP*q, (.05, .05, .035)) for q in (.385, .415)]
+def lagging(z0, z1, r, seed):
+    """Old canvas over the insulation, stained, held by tin bands."""
+    c = random.Random(seed); k = max(1, round((z1-z0)/.42)); step = (z1-z0)/k; tint(.55, IVORY); rev(PAINT, [(z0, r-.09), (z0, r)], 18); rev(PAINT, [(z1, r), (z1, r-.09)], 18)
+    for i in range(k): shell([(z0+step*i, r*c.uniform(.985, 1.02)), (z0+step*(i+1), r*c.uniform(.985, 1.02))], IVORY, 18, c.uniform(.62, .84), stain=.6)
+    if not far(): [(tint(c.uniform(.55, .85)), hoop(z0+.04+(z1-z0-.08)*i/k, r, .035, .010, ZINC, 18)) for i in range(k+1)]
+def stop_valve(x, y, z, r, tall):
+    """A gate valve in a pipe along X, its wheel on top."""
+    if far(): return
+    with spot((x, y, z), 'X'): flange_pair(-.27, r); flange_pair(.27, r); tint(.55, '56606a'); rev(PAINT, [(-.22, r+.01), (-.12, r+.09), (.12, r+.09), (.22, r+.01)], 18)
+    with spot((x, y, z)):
+        tint(.55, '56606a'); rev(PAINT, [(r, r*.75), (r+.20, r*.62), (r+.20, r*.95), (r+.26, r*.95), (r+.26, 0)], 16); bolts(r+.265, r*.78, 6, .03)
+        if not far(): tint(.55); [bar(IRON, (q*r*.6, 0, r+.26), (q*.045, 0, tall-.06), .035, .05) for q in (-1, 1)]
+        tint(.85); bar(ZINC, (0, 0, r+.2), (0, 0, tall+.05), .035)
+        with placed(Matrix.Translation(V((0, 0, tall)))): tint(.85, RED); handwheel(max(.17, r*1.35), 5, PAINT, .02) if not far() else rev(PAINT, [(-.02, r*1.35), (.02, r*1.35), (.02, 0)], 10)
+
+
+def outlets():
+    """Steam, hot water and smoke leave by pipes with a proper joint at the brickwork, down to the size of the game's own pipes at the edge."""
+    # Steam: a joint, bellows that take up the heat, lagging, the stop valve, and a safety valve that blows off over the yard.
+    y, z, r = 2., 3.08, .19; wall_joint((X1, y, z), 'X', r)
+    with spot((X1, y, z), 'X'):
+        tint(.62); rev(ZINC, [(0, r), (3.48, r), (3.76, .105), (3.80, .105)], 20)
+        if not far(): tint(.75); rev(ZINC, [(.50, r), *[(.54+.055*i, r+(.075 if i % 2 == 0 else .012)) for i in range(9)], (1.02, r)], 22); flange_pair(1.12, r); flange_pair(3.42, r)
+        lagging(1.26, 1.98, .27, 5); lagging(2.24, 2.68, .27, 8)
+    stop_valve(X1+3.02, y, z, r, .82)
+    with spot((X1+3.80, y, z), 'X'): tint(.62); pipe_end(.105, 10-X1-3.80, ZINC, .17)
+    if not far():
+        x = X1+2.11; tint(.6); tube(RUST, [(x, y, z), (x, y, z+.36)], .055, 10); tint(.8, 'a07a35')
+        with spot((x, y, z+.34)): rev(PAINT, [(0, .06), (.02, .11), (.06, .11), (.10, .075), (.30, .075), (.36, .04), (.44, .04), (.44, 0)], 14)
+        tint(.7); tube(ZINC, [(x, y, z+.50), (x, y+.24, z+.50), (x, y+.24, z+1.30)], .045, 8, .08)
+        x = X1+3.60; tint(.6); tube(RUST, [(x, y, z+.12), (x, y, z+.40)], .02, 6); gauge((x, y, z+.52), 'X', .13)
+    for x, at, reach in ((X1+.90, 1.82, 2.0), (9.74, 1.70, 2.0)): # Two posts carry it, one close to the wall and one at the edge.
+        h = z-(.21 if x < 8 else .12); tint(.6); ibeam(RUST, (x, at, T), (x, at, h-.04), .12, .11, .02); box(RUST, (x, at, T+.02), (.26, .26, .03)); bar(RUST, (x, at-.06, h-.02), (x, reach+.14, h-.02), .11, .05)
+        if near(): tint(.5); bar(RUST, (x, at, h-.40), (x, reach+.08, h-.05), .05, .03)
+    # Hot water: lower and thinner, round the fan, with a cock to drain it.
+    y, z, r = -.62, 1.05, .11; wall_joint((X1, y, z), 'X', r); tint(.66); tube(ZINC, [(X1, y, z), (9.36, y, z), (9.36, 0, z), (9.62, 0, z)], r, 14, .22); far() and bar(ZINC, (X1, y, z), (9.36, y, z), .2)
+    with spot((9.60, 0, z), 'X'): tint(.62); pipe_end(.105, .40, ZINC, .16)
+    with spot((X1, y, z), 'X'): lagging(.62, 1.40, .17, 21); lagging(2.42, 3.55, .17, 24); far() or flange_pair(.52, r)
+    stop_valve(X1+1.90, y, z, r, .46)
+    if not far():
+        x = X1+.47; tint(.8, 'a07a35'); tube(PAINT, [(x+1.03, y, z-.08), (x+1.03, y, z-.34), (x+1.03, y-.12, z-.42)], .028, 7, .05); tint(.7, RED); bar(PAINT, (x+1.03, y-.02, z-.22), (x+1.03, y+.14, z-.22), .025)
+        x = X1+2.32; tint(.6); tube(RUST, [(x, y, z+.08), (x, y, z+.30)], .016, 6); gauge((x, y, z+.39), 'X', .09)
+    for x in (6.72, 8.92): tint(.6); bar(RUST, (x, y, T), (x, y, z-.17), .09); box(RUST, (x, y, T+.02), (.24, .24, .03)); box(RUST, (x, y, z-.18), (.12, .36, .03)); far() or [bar(RUST, (x, y+q*.17, z-.18), (x, y+q*.185, z-.02), .05, .03) for q in (-1, 1)]
+    # Smoke: an iron smokebox on the far side, where the crown springs, and a riveted duct from its face.
+    x, z, r, face = 3., 3.2, .28, 3.98; tint(.55); box(RUST, (x, (face+3.05)/2, z-.02), (1.24, face-3.05, 1.24)); tint(.45)
+    for u, v in ((0, .60), (0, -.62)): box(RUST, (x, (face+3.05)/2, z+v), (1.34, face-3.05+.06, .07))
+    for u in (-.62, .62): box(RUST, (x+u, face-.02, z-.02), (.08, .10, 1.24))
+    if near(): tint(.4); [box(IRON, (x+u*.62, face+.035, z-.55+.18*k), (.035, .03, .035)) for u in (-1, 1) for k in range(7)]
+    if not far(): tint(.65); [bar(RUST, (x+u, 3.56, 2.0), (x+u, face-.06, z-.62), .09, .07) for u in (-.5, .5)]; tint(.62); box(BRICKS, (x, 3.66, 2.47), (1.0, .28, .16))
+    wall_joint((x, face, z), 'Y', r, False); ends = [face+.36, 4.55, 5.35, 6.15, 6.78]
+    with spot((x, 0, z), 'Y'):
+        for a, b in zip(ends, ends[1:]): tint(r and rnd.uniform(.58, .82)); rev(ZINC, [(a, r), (b, r)], 20); tint(.55); far() or (hoop(b, r, .07, .02, RUST, 20), bolts(b, r+.02, 14, .025))
+    with spot((x, 6.74, z), 'Y'): tint(.66); pipe_end(r-.02, .26, ZINC, .40)
+    if not far(): tint(.55); bar(IRON, (x-r-.16, 4.95, z), (x+r+.05, 4.95, z), .035); tint(.85, RED); bar(PAINT, (x-r-.15, 4.95, z), (x-r-.15, 4.72, z-.42), .05, .03)
+    tint(.6); ibeam(RUST, (x, 6.40, T), (x, 6.40, z-r-.05), .14, .12, .02); box(RUST, (x, 6.40, T+.02), (.30, .30, .03)); box(RUST, (x, 6.40, z-r-.03), (.46, .12, .05))
 
 
 # ------------------------------------------------------------------ what moves
@@ -378,7 +507,7 @@ PARTS = [('Steel', None, Matrix.Identity(4), fixed), ('HeatGate', None, Matrix.T
          ('HeatLever', None, Matrix.Translation(LEVER), lever), ('HeatRatchet', None, Matrix.Translation(LEVER), ratchet), ('HeatCrank', None, Matrix.Translation(TURN+V((.10, 0, 0))), fan_crank), ('HeatFanA', None, Matrix.Translation(FANS[0]+V((.50, 0, 0))), lambda: fan_blades(1.02)), ('HeatFanB', None, Matrix.Translation(FANS[1]+V((.66, 0, 0))), lambda: fan_blades(.86)), ('HeatFire', None, Matrix.Identity(4), fire)]
 def gate_chain_at(y, length=1.0):
     with placed(Matrix.Translation(V((0, y, -length)))): gate_chain(length)()
-MARKS = {'Port_heat_w': (-10, 0, 1.05), 'Port_fuel': (5, 7, .8), 'Port_fuel_s': (5, -7, .8)}
+MARKS = {'Port_steam_out': (10, 2, 3.08), 'Port_hot_water_out': (10, 0, 1.05), 'Port_exhaust': (3, 7, 3.2), 'Port_water_in': (10, -4, .65), 'Port_heat_w': (-10, 0, 1.05), 'Port_fuel': (5, 7, .8), 'Port_fuel_s': (5, -7, .8)}
 
 
 if __name__ == '__main__':

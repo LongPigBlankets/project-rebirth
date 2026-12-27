@@ -102,6 +102,7 @@ static func process_picture(good:String,grade:int) -> Control:
 	var cast:=good.begins_with("hot_cast_")
 	if good=="heat":
 		return picture("process/heat_g%d"%clampi(grade,1,4))
+	if good=="diesel" and grade==1: return picture("stale_diesel")
 	if good=="molten_glass" or not (cast or good.begins_with("molten_")): return picture(good)
 	var metal:=good.trim_prefix("hot_cast_").trim_prefix("molten_")
 	if metal=="hematite": metal="iron"

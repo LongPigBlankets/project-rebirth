@@ -227,6 +227,7 @@
 {"good_id":"oxygen","level":1,"name":"Standard","value_mult":1,"icon_modifier":""},
 {"good_id":"nitrogen","level":1,"name":"Standard","value_mult":1,"icon_modifier":""},
 {"good_id":"polluted_exhaust","level":1,"name":"Ducted stream","value_mult":1,"icon_modifier":""},
+{"good_id":"toxic_exhaust","level":1,"name":"Ducted stream","value_mult":1,"icon_modifier":""},
 {"good_id":"supercritical_co2","level":1,"name":"Closed-loop working fluid","value_mult":1,"icon_modifier":""},
 {"good_id":"acid","level":1,"name":"Sulfuric","value_mult":1,"icon_modifier":""},
 {"good_id":"acid","level":2,"name":"Hydrochloric","value_mult":1.5,"icon_modifier":""},

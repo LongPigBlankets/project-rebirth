@@ -39,12 +39,21 @@ static func stack(world,b,network,seen:=[]):
 		if found!=null: return found
 	return null
 
+## What a machine gives off an hour. Diesel in a Heat Source gives the milder Polluted Exhaust its recipe names, instead of the
+## Toxic Exhaust of solid fuel (owner, 2026-12-27).
+static func profile(b,recipe:Dictionary={}) -> Dictionary:
+	var usual:=DataSchema.dictionary(Definitions.BUILDING_TYPES.get(b.kind,{}).get("exhaust_profile"))
+	if usual.is_empty(): return usual
+	if recipe.is_empty(): recipe=Definitions.cached_recipe(b.kind,b.current_recipe)
+	for e in recipe.produces:
+		if e.good=="polluted_exhaust": return {"polluted":float(e.qty)*3600./float(recipe.duration)}
+	return usual
 ## What a machine that burns something says about its fumes.
 static func report(world,b) -> String:
-	var profile:=DataSchema.dictionary(Definitions.BUILDING_TYPES[b.kind].get("exhaust_profile"))
-	if not profile.has("toxic"): return ""
+	var fumes:=profile(b); var medium:="polluted" if fumes.has("polluted") else "toxic"
+	if not fumes.has(medium): return ""
 	var tower=world.get_building(int(b.stats.get("exhaust_destination",-1)))
-	return "\nToxic exhaust: %.0f an hour while it burns · %s"%[profile.toxic,"to the "+tower.display_name if tower!=null else "escapes here. Place an Exhaust against it, or lay a Gas Pipe to one"]
+	return "\n%s: %.0f an hour while it burns · %s"%[Definitions.GOODS[medium+"_exhaust"].name,fumes[medium],"to the "+tower.display_name if tower!=null else "escapes here. Place an Exhaust against it, or lay a Gas Pipe to one"]
 
 static func tick(world,network) -> void:
 	var towers:Array=[]
@@ -58,14 +67,14 @@ static func tick(world,network) -> void:
 		b.stats.exhaust_overflow_per_hour=0.0
 		if not b.under_construction: b.status="Ready · This building doesn't need workers" if world.usable_building(b) and b.mode=="production" else b.display_name+" unavailable"
 	for source in world.prioritized_buildings():
-		var profile:=DataSchema.dictionary(Definitions.BUILDING_TYPES.get(source.kind,{}).get("exhaust_profile"))
-		if profile.is_empty(): continue
+		var fumes:=profile(source)
+		if fumes.is_empty(): continue
 		var tower=stack(world,source,network)
 		source.stats.exhaust_destination=tower.id if tower!=null else -1
 		if not active(world,source,network): continue
 		var hourly:Dictionary={}
-		for medium in profile:
-			var amount:=maxf(0,DataSchema.number(profile[medium]))
+		for medium in fumes:
+			var amount:=maxf(0,DataSchema.number(fumes[medium]))
 			if amount>0: hourly[medium]=amount
 		source.stats.exhaust_flow=hourly
 		if tower==null: continue # Local vent remains a safe legacy fallback.

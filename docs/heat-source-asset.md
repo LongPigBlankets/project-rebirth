@@ -13,11 +13,20 @@ then the coal or solid fuel is fed in from the top". Recipes, rates, cost and st
 | --- | --- | --- | --- |
 | fuel | 7, 0 | north | 0.8 m |
 | fuel_s | 7, 6 | south | 0.8 m |
+| water_in | 9, 5 | east | 0.65 m, and 0.35 m for the Water Pipe |
+| steam_out | 9, 2 | east | 3.08 m |
+| hot_water_out | 9, 3 | east | 1.05 m |
 | heat_w | 0, 3 | west | 1.05 m |
 
 It used to give heat on three sides. Now it has one brick main, in the middle of the west side. Beside a 40 m Process Chamber
 at (0, 0) it stands at (3, -10), turned three quarters. The chamber's door for solid iron moved one tile west, to tile 2, so
 that the wider tunnel leaves it free.
+
+Behind the back wall stands the water barrel for burning diesel (owner, 27 December 2026): 4 m tall and 2.5 m across, on 2 m
+supports. The water pipe, the steam pipe and the hot water pipe each go through the brick in a joint of their own
+(`wall_joint`): a ring of bricks on end, a bolted iron plate and a packed gland. The steam pipe has bellows, lagging, a safety valve,
+a stop valve and a gauge; the hot water pipe has lagging, a stop valve, a gauge and a drain cock. Smoke leaves by an iron
+smokebox and a riveted duct. The ends are the size of the game's own pipes.
 
 ## How it works
 
@@ -44,6 +53,6 @@ Burning coal, hot brick and a small light at the main's mouth show only while th
 ## Files
 
 - `tools/blender/heat_source_tunnel_builder.py`, with the parts in `salvage_kit.py`, makes
-  `assets/buildings/steelworks/salvage/heat_source_tunnel.glb` (85,751 / 34,513 / 10,463 triangles near / medium / far). The
+  `assets/buildings/steelworks/salvage/heat_source_tunnel.glb` (114,239 / 43,463 / 12,867 triangles near / medium / far). The
   command is at the top of the file. It stops if anything crosses the plot edge.
 - `scripts/heat_model.gd` moves it. `tests/carbon_asset_test.gd` checks it with the Carbon Source and the lance.

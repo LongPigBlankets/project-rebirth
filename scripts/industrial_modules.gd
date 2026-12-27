@@ -378,8 +378,9 @@ func irrigate(world,pump,amount: float) -> float:
 		next.inventory_buffers.water=DataSchema.number(next.inventory_buffers.get("water"))+amount
 		Inventory.add(world.stock,"water",amount)
 		return 0.
-	if next==null or (next.kind not in Definitions.IRRIGATED_SITES and next.kind!=Definitions.HEAT_RECOVERY): return amount
-	var capacity: float=Definitions.BUILDING_TYPES[next.kind].ports[0].storage_capacity
+	if next==null: return amount
+	var capacity: float=Definitions.BUILDING_TYPES[next.kind].ports[0].storage_capacity if next.kind==Definitions.HEAT_RECOVERY else Coolant.basin(next.kind)
+	if capacity<=0.: return amount
 	var stored:=DataSchema.number(next.inventory_buffers.get("water"))
 	var delivered:=minf(amount,maxf(0,capacity-stored))
 	next.inventory_buffers.water=stored+delivered
@@ -512,35 +513,63 @@ func operate(world,b,domain: String) -> void:
 	for s in workers(world,b):
 		s.working=true; s.activity="Operating "+b.display_name
 		world.Skills.record(world,s,domain,Definitions.TICK)
+## Whether this Heat Source burns something that needs the water in its barrel.
+static func boils(b) -> bool:
+	return b.kind=="heat_source" and Definitions.recipe_for(b.kind,b.current_recipe).consumes.any(func(e): return e.good=="water")
+## Two batches of steam and hot water wait in the Heat Source. What no pipe takes after that blows off, so heat never waits for it.
+const STEAM_ROOM:=20.
 func supply(world,b) -> void:
 	if not staffed(world,b): return
 	var recipe:=Definitions.recipe_for(b.kind,b.current_recipe)
 	if recipe.placeholder or not world.recipe_unlocked(recipe.id): b.status="Research required"; return
 	var output: Dictionary=recipe.produces[0]
 	if b.kind=="carbon_feeder" and not connections(b).has("carbon") and Lines.leaving(world,self,b,"carbon",output.good).is_empty(): set_out(world,b,output.good)
-	if Inventory.quantity(b.inventory_buffers,output.good)+output.qty>Definitions.BUILDING_TYPES[b.kind].storage_capacity:
+	var steaming:=false # Somebody still wants its steam, so it burns on even when nobody takes the heat.
+	for e in recipe.produces:
+		if e.good=="steam" and links.get(b.id,{}).has("steam_out") and Inventory.quantity(b.inventory_buffers,e.good)+e.qty<=STEAM_ROOM: steaming=true
+	if not steaming and Inventory.quantity(b.inventory_buffers,output.good)+output.qty>Definitions.BUILDING_TYPES[b.kind].storage_capacity:
 		b.status="%s buffer full — waiting for connected chamber"%Definitions.GOODS[output.good].name; return
 	var batch:=DataSchema.dictionary(b.stats.get("industrial_batch"))
 	if batch.is_empty():
-		var plan:=Inventory.plan(world.stock,recipe.consumes)
-		if not plan.ok: b.status="Needs "+plan.missing+" — select an available fuel recipe"; return
+		# A Heat Source boils what is in its barrel, and the crew carry only what it lacks.
+		var wanted:Array=recipe.consumes; var boiled:=0.
+		if boils(b):
+			wanted=[]
+			for e in recipe.consumes:
+				var short:=e.duplicate() as Dictionary
+				if e.good=="water": boiled=float(e.qty); short.qty=ceilf(maxf(0.,boiled-Coolant.stored(b)))
+				if short.qty>0.: wanted.append(short)
+		var plan:=Inventory.plan(world.stock,wanted)
+		if not plan.ok:
+			b.status="Needs "+plan.missing+(" · pipe it to the barrel on the east side" if boiled>0. and plan.missing.begins_with("water ") else " — select an available fuel recipe"); return
 		Inventory.take(world.stock,plan.items)
 		for token in plan.items: Inventory.add(b.inventory_buffers,Inventory.good(token),plan.items[token],Inventory.grade(token))
+		if boiled>0.: plan.items["water"]=boiled
 		batch={"recipe":recipe.id,"inputs":plan.items}; b.stats.industrial_batch=batch
 	var power: float=world.Skills.crew_speed(workers(world,b),"metallurgy")
 	operate(world,b,"metallurgy")
 	b.status="Producing "+Definitions.GOODS[output.good].name
+	if recipe.produces.any(func(e): return e.good=="steam"):
+		b.status+=" and Steam"
+		if not links.get(b.id,{}).has("steam_out"): b.status+=" · the steam blows off: join a Steam Pipe to the east side"
 	b.note_recipe_work()
 	b.progress+=Definitions.TICK*power*b.condition
 	if b.progress<recipe.duration: return
 	Inventory.take(b.inventory_buffers,batch.inputs)
 	for token in batch.inputs: world.GoodsAccounting.record(world,Inventory.good(token),0,batch.inputs[token],Inventory.grade(token))
-	Inventory.add(b.inventory_buffers,output.good,output.qty,output.grade)
-	world.record_product(output.good,output.qty,output.grade)
-	# The primary utility stays in the connected module. Recover solid byproducts in stock.
+	var kept:=minf(output.qty,maxf(0.,float(Definitions.BUILDING_TYPES[b.kind].storage_capacity)-Inventory.quantity(b.inventory_buffers,output.good)))
+	Inventory.add(b.inventory_buffers,output.good,kept,output.grade)
+	world.record_product(output.good,kept,output.grade)
+	# The primary utility stays in the connected module. Steam and hot water wait there for their pipes, exhaust goes up the
+	# stack or to a scrubber, and the rest is recovered in stock.
 	for i in range(1,recipe.produces.size()):
-		var residue:Dictionary=recipe.produces[i]
-		Inventory.add(world.stock,residue.good,residue.qty,residue.grade)
+		var residue:Dictionary=recipe.produces[i].duplicate()
+		if residue.good in ["steam","hot_water"]:
+			residue.qty=minf(residue.qty,maxf(0.,STEAM_ROOM-Inventory.quantity(b.inventory_buffers,residue.good)))
+			Thermal.add(b,Inventory.key(residue.good,residue.grade),residue.qty,int(output.grade)*Thermal.STEP if residue.good=="steam" else 0)
+		elif residue.good=="polluted_exhaust":
+			if int(b.stats.get("exhaust_destination",-1))<0: Inventory.add(world.production_state,residue.good,residue.qty,residue.grade)
+		else: Inventory.add(world.stock,residue.good,residue.qty,residue.grade)
 		world.record_product(residue.good,residue.qty,residue.grade)
 	b.progress=0; b.batches+=1; b.stats.industrial_batch={}
 	DebugLog.write("INFO","production_batch",{"building":b.id,"kind":b.kind,"inputs":batch.inputs,"outputs":recipe.produces},world.elapsed)

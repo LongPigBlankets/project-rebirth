@@ -32,13 +32,28 @@ Tests: `tests/heat_rule_test.gd`, `tests/heat_channel_test.gd`.
 | 1 kg Metallurgical Coal | 1 High heat | 0.2 kg |
 | 1 kg Charcoal | 1 High heat | 0.05 kg |
 
+Diesel, with water (owner's amounts, 2026-12-27):
+
+| In an hour | Gives |
+|---|---|
+| 10 L Diesel (G2) + 10 L Water | 1 Medium heat, 10 Steam, 4 Polluted Exhaust |
+| 10 L Stale Diesel (G1) + 10 L Water | 1 Medium heat, 8 Steam, 2 Hot Water, 8 Polluted Exhaust, 2 Oil Waste |
+
+- The steam is as hot as the fire: it leaves with Medium heat, 2,000 m of range. A Steam Pipe (3.08 m up) and a Hot Water Pipe (1.05 m up) join the east side.
+- Two batches of steam wait inside. What no pipe takes after that blows off, so the heat never waits for the steam. With a pipe that still takes steam, it burns on although nobody takes the heat.
+- The number of heat units (1 an hour, as from other fuels) and these waiting rules are provisional.
+
 - High heat also does Medium work. One Heat Source keeps one furnace going.
 - The furnace takes the heat of one batch when it starts. Without it the status says what is missing: a Heat Source against the furnace, a hotter fuel, or only time.
 - The port slides to the shared wall (`goods-lines.md`).
 - The Heat Source is unlocked with the Basic Furnace and costs 20 Brick and 5 Iron, so that the first furnace is not stuck behind Steelmaking.
 - Wood Ash is now called Ash; its ID is still `wood_ash`.
 
-## Toxic exhaust
+The Water stands in a barrel behind the back wall (owner, 2026-12-27: "4m tall barrell, 2.5m diameter at max on 2m supports so 6m tall"). It holds 60 L, six batches (the amount is provisional). Its inlet (`water_in`, east side) takes a Water Pipe from a Pump or a Liquid Storage. The furnace boils what is in the barrel first, and the crew carry only what is missing from Storage.
+
+## Toxic and polluted exhaust
+
+Owner, 2026-12-27: Polluted Exhaust is "diff. from toxic exhaust which is worse and needs a skull and bones over the polluted icon". Toxic Exhaust now has that icon, over a darker cloud. It is shown among the outputs of every furnace and Heat Source job on solid fuel. Diesel gives Polluted Exhaust instead of the 25 Toxic Exhaust. A chimney takes either. Polluted Exhaust that no chimney takes waits for a scrubber, as with other recipes.
 
 A Basic Furnace gives off 75 an hour while it burns, a Heat Source 25. An Exhaust that touches either takes it. Several modules may share one stack. A Heat Source without a stack sends its fumes through the furnace or chamber it heats, and those send theirs through a Ventilation that has a stack. A Exhaust Chimney takes 100 an hour, a Large Exhaust Chimney 500.
 
@@ -46,4 +61,4 @@ Fumes with nowhere to go show as smoke over the machine and are named in its det
 
 ## Code
 
-`scripts/furnace_heat.gd` (levels, stoking), `scripts/exhaust_network.gd` (`stack`, `report`), `scripts/world_state.gd` (`_production_tick`, `_finish_batch`), `scripts/operation_view.gd` (smoke), `scripts/steel_factory.gd` (`STUBS`: the pipe ends). Test: `tests/furnace_heat_test.gd`.
+`scripts/furnace_heat.gd` (levels, stoking), `scripts/exhaust_network.gd` (`stack`, `report`), `scripts/world_state.gd` (`_production_tick`, `_finish_batch`), `scripts/operation_view.gd` (smoke). Tests: `tests/furnace_heat_test.gd`, `tests/diesel_heat_test.gd`.

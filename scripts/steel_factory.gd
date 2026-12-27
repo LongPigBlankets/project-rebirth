@@ -41,7 +41,6 @@ static func create(kind:String) -> Node3D:
 			mark.position=preload("res://scripts/asset_contract.gd").position(port,site.footprint)
 	if kind=="furnace": model.find_child("Yard_slag_se",true,false).hide() # Its iron runner lies there (molten_runners.gd).
 	if kind=="process_chamber": preload("res://scripts/carbon_trough.gd").fit_hopper(model)
-	if kind in STUBS: _stubs(model,kind)
 	if model.has_method("fit"): model.fit()
 	if model.has_method("sync_state"): model.sync_state(false,false,false)
 	if model.has_method("sync_cycle"): model.sync_cycle(0,0,false,false,0,false)
@@ -49,23 +48,6 @@ static func create(kind:String) -> Node3D:
 	var engine:=model.find_child("MountedEngine",true,false) as Node3D
 	if engine!=null: engine.visible=false
 	return model
-## The flanged pipe ends for heat and fumes: from the edge of the plot in to the machine, by port, in the model's own metres.
-const STUBS:={"heat_source":{"exhaust":[Vector3(3,3.2,-3.3)]}}
-static func _stubs(model:Node3D,kind:String) -> void:
-	var Pipes=preload("res://scripts/snap_pipes.gd"); var site:Dictionary=Definitions.BUILDING_TYPES[kind]
-	for port in site.ports:
-		if not STUBS[kind].has(port.id): continue
-		var from:Vector3=preload("res://scripts/asset_contract.gd").position(port,site.footprint); var tool:=SurfaceTool.new(); var radius:=.3
-		var anchor:=Marker3D.new(); anchor.name="Port_"+port.id; model.add_child(anchor); anchor.position=from
-		for to:Vector3 in STUBS[kind][port.id]:
-			var way:=(to-from).normalized(); var long:=from.distance_to(to); var turn:=Basis(Quaternion(Vector3.UP,way))
-			Pipes._rod(tool,(from+to)*.5,turn,radius,long)
-			for at in [.05,long*.6]: Pipes._rod(tool,from+way*at,turn,radius*1.45,.1)
-			var foot:=from+way*long*.6; Pipes._rod(tool,Vector3(foot.x,(foot.y-radius)*.5,foot.z),Basis.IDENTITY,.07,foot.y-radius)
-			if to!=STUBS[kind][port.id][-1]:
-				var bend:=SphereMesh.new(); bend.radius=radius*1.2; bend.height=radius*2.4; bend.radial_segments=16; bend.rings=8; tool.append_from(bend,0,Transform3D(Basis.IDENTITY,to))
-			from=to
-		var mesh:=MeshInstance3D.new(); mesh.name="Stub_"+port.id; mesh.mesh=tool.commit(); mesh.material_override=Pipes._finish("Pipe_ForgedIron"); mesh.visibility_range_end=160.; model.add_child(mesh)
 static func configure(node:Node) -> void:
 	if node is MeshInstance3D:
 		for i in range(node.mesh.get_surface_count()):
