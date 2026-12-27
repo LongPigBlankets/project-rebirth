@@ -216,7 +216,11 @@ The split below is a proposal. Nothing in it is in the game yet.
 
 ![The Gas Reactor with a Compressor and a Heat Exchanger beside it](plans/gas-reactor-attachments-draft.jpg)
 
-Mockups: [G1](plans/gas-reactor-g1-mockup.jpg), [G2](plans/gas-reactor-g2-mockup.jpg), [G3](plans/gas-reactor-g3-mockup.jpg), ordered 27 December and not yet approved. Their briefs are in [`plans/briefs`](plans/briefs).
+Mockups: [G1](plans/gas-reactor-g1-mockup.jpg), [G2](plans/gas-reactor-g2-mockup.jpg), [G3](plans/gas-reactor-g3-mockup.jpg), approved 27 December, with portholes twice as wide in the model as drawn. Their briefs are in [`plans/briefs`](plans/briefs).
+
+![The three Gas Reactors built in Blender, front and back, above their mockups](plans/gas-reactor-built.jpg)
+
+Built in Blender the same day, not yet in the game: `tools/blender/gas_reactor_builder.py` for all three grades. The glass is 1.2 m across in a rim of 1.9 m. Where the model differs from the mockups: the gas inlet ends in a flange on the west edge, two thick pipes join vessel and regenerator, the six bottles stand on one closed case, and the solids screw enters the vessel to the right of the ladder at G2 and to its left at G3, so that nothing passes through it.
 
 The Compressor only has to touch the reactor, so no invented good passes between them. Its G1 is 12 x 18 m and fits one side exactly. G2 to G4 are still the older 8 x 6 m models.
 
