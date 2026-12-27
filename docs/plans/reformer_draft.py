@@ -86,7 +86,7 @@ elif WHAT == "g2":     # Two boxes of the same size, welded from new plate, on o
     [deck(x0-1., x0, y, y+S0, Z1-.05, "W") for y in (1.9, 13.1)]; people((11.4, 2.2), (16.2, 2.6)); MARKS = dict(furnace=(5., 1.8, 8.), second=(x1, 17.4, 8.6), cooler=(13.2, 2.5, 2.6), drum=(18.7, 10., 10.7), stack=(6.7, 23.4, 15.), fans=(17.6, 18.6, 10.2))
 elif WHAT == "g3":     # The large box, Tech Level 5: flush panels between stainless edges, every corner cut back, pipework closed in.
     ground(20, 26); INOX = mat("stainless", "c6cbcd", .24, .95); BRUSH = mat("brushed", "a9afb2", .38, .95); SMOOTH = mat("enamel", "a4573f", .5, .05); LILA = mat("purple enamel", "46305a", .28, .05); PANE = mat("pane", "1b2a30", .08, .3)
-    x0, x1, y0, y1, cut = 1.2, 11.2, 2.6, 20.6, 1.3
+    x0, x1, y0, y1, cut = 1.2, 11.2, 4.6, 20.6, 1.3
     def loft(x0, x1, y0, y1, c, levels, m):
         """A closed body with cut corners in plan; levels are (height, how far it is drawn in)."""
         vs = []
@@ -97,27 +97,40 @@ elif WHAT == "g3":     # The large box, Tech Level 5: flush panels between stain
     loft(x0+1., x1-1., y0+1., y1-1., .8, [(.25, 0), (1.9, 0)], BRUSH); loft(*W, [(1.7, 1.1), (3.1, 0), (12.4, 0), (15.2, 2.2)], SMOOTH)                     # plinth, then the box with its sloping shoulders
     for z0, z1, m, t in ((3.1, 3.5, INOX, .10), (3.5, 4.8, LILA, .05), (10.5, 11.8, LILA, .05), (11.8, 12.4, INOX, .10)): loft(x0-t, x1+t, y0-t, y1+t, cut, [(z0, 0), (z1, 0)], m)
     loft(x0+2.1, x1-2.1, y0+2.1, y1-2.1, .6, [(15., 0), (15.5, 0)], INOX)
-    for y in (6.6, 9.6, 13.6, 16.6):               # flush stainless straps that run up the wall and over the shoulder
+    for y in (7.6, 10., 13.6, 16.6):               # flush stainless straps that run up the wall and over the shoulder
         for x, u in ((x0, -1), (x1, 1)): box(x-.07, x+.07, y-.16, y+.16, 4.8, 10.5, INOX); tube([(x+u*.02, y, 12.4), (x-u*2.15, y, 15.2)], .13, INOX)
     for x in (4.5, 7.9): box(x-.16, x+.16, y0-.07, y0+.07, 4.8, 10.5, INOX); tube([(x, y0-.02, 12.4), (x, y0+2.15, 15.2)], .13, INOX)
     for a in (7.1, 10.1, 14.1): box(x1-.02, x1+.06, a, a+2.6 if a != 10.1 else a+3., 5.6, 6.5, PANE); [box(x1+.03, x1+.075, a+.35+.65*i, a+.7+.65*i, 5.75, 6.3, GLOW) for i in range(4)]
     box(5., 7.4, y0-.06, y0+.02, 5.6, 6.5, PANE); [box(5.2+.75*i, 5.6+.75*i, y0-.075, y0-.03, 5.75, 6.3, GLOW) for i in range(3)]
     # The rows of tubes stay in sight, as the one thing that tells what it is, under a closed hood with a long window.
-    loft(3.7, 8.7, 5., 18.2, .8, [(15.5, 0), (16.2, 0), (17.9, .9)], INOX); loft(3.62, 8.78, 4.92, 18.28, .8, [(15.65, 0), (16.05, 0)], LILA)
+    loft(3.7, 8.7, 7., 18.2, .8, [(15.5, 0), (16.2, 0), (17.9, .9)], INOX); loft(3.62, 8.78, 6.92, 18.28, .8, [(15.65, 0), (16.05, 0)], LILA)
     slope = lambda t, y, o=0.: V((8.7-.9*t+o*.88, y, 16.2+1.7*t+o*.47))         # a place on the hood's east face, o metres proud of it
     def plate(t0, t1, a, b, o, m): me = bpy.data.meshes.new("plate"); me.from_pydata([slope(t, y, q) for q in (-.02, o) for t, y in ((t0, a), (t0, b), (t1, b), (t1, a))], [], [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)]); q = bpy.data.objects.new("plate", me); bpy.context.collection.objects.link(q); add(q, m)
-    plate(.08, .92, 6.1, 17.1, .05, BRUSH); plate(.16, .84, 6.3, 16.9, .07, PANE); [tube([slope(.18, 6.7+.7*k, .07), slope(.82, 6.7+.7*k, .07)], .09, LAG) for k in range(15)]
+    plate(.08, .92, 8.1, 17.1, .05, BRUSH); plate(.16, .84, 8.3, 16.9, .07, PANE); [tube([slope(.18, 8.75+.7*k, .07), slope(.82, 8.75+.7*k, .07)], .09, LAG) for k in range(12)]
     # Fumes: heat recovery in the same cut shape, then a slim stainless chimney.
     loft(2.8, 9.6, 20.3, 25.2, .9, [(.25, .5), (1.6, .5), (2.4, 0), (10.8, 0), (13.4, 1.4)], INOX); loft(2.74, 9.66, 20.24, 25.26, .9, [(4., 0), (5.2, 0)], LILA); [loft(2.76, 9.64, 20.26, 25.24, .9, [(z, 0), (z+.08, 0)], DARK) for z in (7.2, 9.)]
     revolve((6.2, 22.8), [(13.2, 1.5), (14.4, 1.2), (30., 1.05), (30., .88)], INOX, 64); revolve((6.2, 22.8), [(26.2, 1.14), (29.2, 1.12)], LILA, 64); [ring((6.2, 22.8), 1.1, 1.26, z, DARK, .15) for z in (18., 22.)]
     # Cooler: the heavy purple shell stays open below; steam drum, second shell and fans sit in and on one stainless housing.
-    tube([(11.1, 5.6, 7.4), (13.4, 5.6, 7.4)], .95, INOX); shell((16., 3.4, 2.7), (16., 20.4, 2.7), 1.7, LILA)
+    tube([(11.1, 6.9, 7.4), (13.4, 6.9, 7.4)], .95, INOX); shell((16., 3.4, 2.7), (16., 20.4, 2.7), 1.7, LILA)
     for y in (6., 12., 18.): [loft(x-.35, x+.35, y-.35, y+.35, .12, [(.25, 0), (6., 0)], BRUSH) for x in (13.6, 18.4)]
     loft(12.9, 19.4, 3.8, 20.4, 1., [(5., .7), (5.9, 0), (9.2, 0), (11., 1.3)], INOX); loft(12.84, 19.46, 3.74, 20.46, 1., [(8.2, 0), (9., 0)], LILA); box(19.36, 19.46, 7., 17., 6.6, 7.5, PANE); [loft(12.87, 19.43, y, y+.08, .02, [(5.95, 0), (8.2, 0)], DARK) for y in (8.6, 15.4)]
     [fan(16.9, 7.+2.9*k, 11., 1.05, INOX, .5) for k in range(4)]; drum((14.6, 5.6, 11.9), (14.6, 18.2, 11.9), .95, INOX, (.2, .8), 10.9)
-    [tube([(16., y, 4.), (16., y, 5.3)], .6, INOX) for y in (6.4, 17.4)]; tube([(16.1, 4.4, 6.9), (16.1, 1.8, 6.9), (16.1, 1.8, 1.3), (20., 1.8, 1.3)], .46, YEL, .9); tube([(0, 1.1, 1.2), (2.6, 1.1, 1.2), (2.6, 1.1, 4.), (3.4, 2.9, 4.)], .3, INOX, .8)
-    [loft(11.2+2.15*k, 13.1+2.15*k, 22.4, 25., .25, [(.25, 0), (2.5, 0), (2.9, .35)], INOX if k % 2 else WHITE) for k in range(4)]; deck(11.35, 12.7, 8., 19.2, 5.2, "E", BRUSH); stair(11.5, 13.2, .25, 5.2, 1)
-    people((12.6, 2.2), (18.4, 3.)); MARKS = dict(furnace=(3.2, y0, 8.4), hood=(8.35, 9.8, 17.1), cooler=(16., 3.4, 2.4), housing=(19.4, 12., 8.6), stack=(7.2, 22.4, 24.))
+    [tube([(16., y, 4.), (16., y, 5.3)], .6, INOX) for y in (6.4, 17.4)]; tube([(16.1, 4.4, 6.9), (16.1, 1.8, 6.9), (16.1, 1.8, 1.3), (20., 1.8, 1.3)], .46, YEL, .9); T = (2.15, 5.65, 9.15); tube([(0, 1.5, 1.2), (1.2, 1.5, 1.2)], .3, INOX)
+    # Three upright tanks along the front clean the gas before it reaches the furnace: in at the foot of the first, out over the top.
+    for x, h in zip(T, (7.6, 7.6, 6.)):
+        c = (x, 2.); revolve(c, [(.25, 1.65), (.55, 1.65), (.8, 1.42), (1.5, 1.42)], BRUSH, 64); revolve(c, [(1.5, 1.45)]+[(h+.85*math.sin(t*math.pi/16), 1.45*math.cos(t*math.pi/16)) for t in range(9)], INOX, 64)
+        for z in (2., h-1.2): revolve(c, [(z, 1.46), (z, 1.5), (z+.9, 1.5), (z+.9, 1.46)], LILA, 64)
+        tube([(x, 2., h+.7), (x, 2., 9.6)], .24, INOX); manway(c, 1.2, -1.2, 4.1)
+    tube([(T[0], 2., 9.6), (T[2], 2., 9.6)], .28, INOX); tube([(3.9, 2., 9.6), (3.9, 4.8, 9.6)], .28, INOX); [tube([(a+1.3, 2., 1.1), (a+2.2, 2., 1.1)], .22, INOX) for a in T[:2]]
+    # A process column in the north-east corner, 15 m to the top of its pipe: the overhead pipe comes down into a small drum, two pumps beside it.
+    C = (17.4, 23.3); R = 1.5; revolve(C, [(.25, R+.35), (.6, R+.35), (.9, R+.05), (1.7, R)], BRUSH, 64); revolve(C, [(1.7, R)]+[(12.2+1.25*math.sin(t*math.pi/16), R*math.cos(t*math.pi/16)) for t in range(9)], INOX, 64)
+    for z in (4.4, 8.2, 11.2): revolve(C, [(z, R+.01), (z, R+.05), (z+.9, R+.05), (z+.9, R+.01)], LILA, 64)
+    for z in (3.9, 7.7, 11.): ring(C, R, R+.75, z, GRATE); rail(C, R+.72, z+.1)
+    for a in (-1.2, -.1): manway(C, R-.25, a, 6.6)
+    tube([(*C, 13.2), (C[0], C[1], 14.65), (14.9, C[1], 14.65), (14.9, C[1], 2.6)], .34, INOX, .8); shell((10.6, 23.3, 1.9), (15.4, 23.3, 1.9), .85, LILA)
+    tube([(17.4, 19.6, 7.2), (17.4, 21.9, 7.2)], .3, INOX); [pump(x, 21.3, LILA) for x in (11.4, 14.)]; tube([(12.4, 23.3, 1.1), (12.4, 21.3, .9)], .16, INOX); tube([(14.6, 21.3, 2.), (15.6, 21.3, 2.), (15.9, 23., 2.)], .16, INOX, .4)
+    deck(11.35, 12.7, 8., 19.2, 5.2, "E", BRUSH); stair(11.5, 13.2, .25, 5.2, 1)
+    people((12.6, 2.2), (18.4, 3.)); MARKS = dict(furnace=(3.4, y0+1., 13.6), tanks=(2.15, .55, 5.), hood=(8.35, 9.8, 17.1), cooler=(16., 3.4, 2.4), housing=(19.4, 12., 8.6), stack=(7.2, 22.4, 24.), column=(18.4, 22.2, 9.8))
 if WHAT != "exchanger":
     bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); P = [o.matrix_world @ V(v) for o in bpy.data.objects if o.type in ("MESH", "CURVE") and max(o.dimensions) < 100 for v in [w.co for w in o.evaluated_get(dg).to_mesh().vertices]]
     print("ON THE PLOT", [round(f(p[i] for p in P), 2) for i in range(3) for f in (min, max)]); pickup(6, -5.2); shoot(OUT, AIM, SCALE, 1300, 1300, MARKS, samples=28, **VIEW)

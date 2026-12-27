@@ -151,7 +151,7 @@ Build them again with `python3 .claude/skills/project-rebirth-module-blender/scr
 |---|---|---|---|
 | G1 | 3 (*mine*, 4 in the game) | one small improvised box | Box 8 x 8 m of scrap plate, a boiler as heat exchanger, a tank wagon's barrel as steam drum, chimney 20 m |
 | G2 | 4 (*mine*, 6 in the game) | two boxes of the same size as G1's, better materials, more equipment nearby | Welded plate, two heat exchangers, fans, pumps, switchgear, one shared chimney of 24 m |
-| G3 | 5 (owner) | one large box in stainless steel and new materials, a sleeker shape with chamfers, same colours | Box 10 x 18 m of enamel panels between stainless edges, tubes behind one long window, steam drum and four air coolers on a stainless housing, heat recovery behind the box, chimney 30 m |
+| G3 | 5 (owner) | one large box in stainless steel and new materials, a sleeker shape with chamfers, same colours; a process column 15 m tall in the corner, upright tanks on the front side | Box 10 x 16 m (18 m before the tanks) of enamel panels between stainless edges, tubes behind one long window, steam drum and four air coolers on a stainless housing, heat recovery behind the box, chimney 30 m. Three tanks, 3 m across, clean the gas before the furnace |
 
 - **All three stand on 20 x 26 m**, and each makes twice as much as the one below.
 - **Colours** follow the big plants: a red box with a purple stripe at the top and bottom.
