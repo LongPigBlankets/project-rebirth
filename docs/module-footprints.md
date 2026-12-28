@@ -356,16 +356,42 @@ The owner's decisions, 28 December: a square tower with tall glass walls and wat
 
 ![Free drafts of the three grades](plans/gauntlet/rolling_mill/draft.jpg)
 
-The owner's decisions, 28 December: it rolls hot cast ingots straight from the casting wheel, without Cooling in between. Single ingots, not one endless band. It wastes more metal than the Press. Three grades at Tech Levels 2, 3 and 4; after that the Press takes over. In the steelworks it stands in the place of Cooling and its tanks.
+The owner's decisions, 28 December:
+- It rolls hot cast ingots straight from the casting wheel, without Cooling in between: single ingots, not one endless band. It wastes more metal than the Press. Three grades; after them the Press takes over.
+- It keeps the serpentine chosen on 24 December, with equipment between the turns and above them.
+- G1 looks like the old picture of 23 December, dark metal and brick, its machines rusty or salvaged, "so maybe" at Tech Level 1. The furnace, the casting wheel and the process chamber have no Tech Level, so nothing is missing for that.
+- No chimney in any grade. Smoke goes into the air or to an outlet; the space goes to other equipment.
+- It makes steel beams, copper plates and sheet from lead, copper, steel, iron and alloys.
 
 ![The steelworks today and with the mill](plans/gauntlet/rolling_mill/plan.jpg)
 
-That place is 20 x 24 m, and nothing else has to move ([`rolling_plan.py`](plans/rolling_plan.py) checks it). This replaces three rulings of 24 December: 40 x 40 m, "maybe" 20 x 38 m, and the looping mill with one long band.
+In the steelworks it stands in the place of Cooling and its tanks: 20 x 24 m, and nothing else has to move ([`rolling_plan.py`](plans/rolling_plan.py) checks it).
+
+**How it runs:** ingots come in at the middle of the back edge, turn west, then ride five lanes through five stands in one row, longer and thinner after each. The last lane has the shear and the bin for the ends; the cooling rack lies beside it.
 
 | Grade | Tech Level | Adds | Rolls |
 |---|---|---|---|
-| G1 | 2 | one stand with three rolls, a flywheel, a cooling rack | hot ingots only |
-| G2 | 3 | a furnace that heats cold metal again, a zinc bath, an electric motor | also cold steel, old sheet and copper |
-| G3 | 4 | a small stand for very thin sheet | also aluminium |
+| G1 | 1 | five stands with three rolls each on one shaft, a flywheel, a brick tunnel that keeps the ingots hot, an open smoke hood | hot steel, iron and copper; lead cold, because it is soft |
+| G2 | 3 | a motor for every stand, a tunnel furnace for cold metal, a zinc bath, an outlet for the smoke on the west edge | also cold metal and old sheet |
+| G3 | 4 | a finishing stand for very thin sheet, a smoke filter before the outlet | also aluminium and other alloys |
 
-**Not decided, *my* proposal for the waste:** 6 hot ingots make 20 sheets or 25 rebar and 1 Metal Scrap, instead of 24 or 30. The Press would make 16 sheets from 4 steel, instead of 12. Today the mill gets 4 sheets out of a piece of steel and the Press only 3, the wrong way round.
+G1's table climbs and falls in the turns, because three rolls one above the other roll north on the upper level and south on the lower one. G2 and G3 lie level.
+
+**Not decided, *my* proposal for the amounts.** Every batch is 6 ingots and also gives 1 Metal Scrap (alloys: 1 Alloy Scrap).
+
+| From | Product | Mill | Press |
+|---|---|---|---|
+| steel | Sheet | 20 (today 24) | 4 steel to 16 (today 12) |
+| steel | Rebar | 25 (today 30) | |
+| steel | light beams, Frame G1, from G1 | 6 | |
+| steel | structural beams, Frame G2, from G2 | 4 | |
+| copper | Copper Plates | 10 | 6 copper to 12, as today |
+| iron, lead | Sheet G1 | 10 | 4 to 8, as today |
+| aluminium | Sheet G3 | 20 | |
+| Lightweight Alloy, stainless steel (High-Temperature Alloy G1) | Sheet G3 | 10 | |
+| High-Temperature Alloy G2 | Sheet G4 | 10 | |
+
+- Beams need no lumber and no fasteners. The goods catalogue already calls Frame G2 a "rolled steel section".
+- Copper sheet is the good Copper Plates; there is no second one.
+- Copper Foil belongs to the thin stand of G3; today G1 makes it. Moving it makes new circuit boards wait for Tech Level 4.
+- Wooden roof tiles and insulators leave the mill; the Press makes both already.

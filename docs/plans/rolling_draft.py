@@ -1,5 +1,5 @@
 """Draft of the Rolling Mill, grades 1 to 3, on 20 x 24 m: the place of Cooling and its two tanks behind the casting wheel (owner, 28 December 2026).
-Hot ingots come in at the back, run under a hood to the line along the middle, go through the stand one by one and cool on the rack at the front. The drive stands behind the stand.
+Hot ingots come in at the back and ride a snaking roller table through five stands in a row (the serpentine the owner chose on 24 December, now with single pieces). Machines stand inside, between and above the turns.
 
     blender -b --factory-startup --python docs/plans/rolling_draft.py -- g2 OUT_FOLDER [front] [back] [plain]
     python3 docs/plans/rolling_draft.py sheet OUT_FOLDER
@@ -7,7 +7,7 @@ Hot ingots come in at the back, run under a hood to the line along the middle, g
 import sys, math
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); sys.dont_write_bytecode = True
-TO = HERE/"gauntlet/rolling_mill"; FD, BD = (.62, -1., .66), (-.62, 1., .66); AIM = (10, 12, 5.9); WIDE = 33.6; PW, PH = 1200, 1080
+TO = HERE/"gauntlet/rolling_mill"; FD, BD = (.62, -1., .66), (-.62, 1., .66); AIM = (10, 12, 3.7); WIDE = 33.6; PW, PH = 1200, 920
 
 
 def seen(p, d=FD):
@@ -16,16 +16,16 @@ def seen(p, d=FD):
     return .5+sum(a*b for a, b in zip(v, r))/WIDE, .5+sum(a*b for a, b in zip(v, u))/WIDE*PW/PH
 
 
-TEXT = (("G1, Tech Level 2", "One old stand with three rolls, turned by a flywheel 8 m high.", "Hot ingots only", dict(a1=("flywheel", 960, 150, (14.6, 17.4, 8.5)), a2=("three rolls", 420, 1010, (12.6, 7.2, 2.0)), a3=("rack where steel cools", 20, 900, (3.2, 3.6, 1.2)), a4=("metal waste", 900, 980, (18., 6.2, 1.6)), b0=("hot ingots come in", 60, 960, (9., 23.6, 1.6)), b1=("hood keeps them hot", 60, 180, (9., 18., 3.0)))),
-        ("G2, Tech Level 3", "Adds a furnace that heats cold steel and old sheet again, and a", "zinc bath. Electric motor instead of the flywheel", dict(a0=("+ reheating furnace", 20, 230, (2.6, 14., 5.5)), a1=("motor", 1010, 260, (13., 18.5, 6.4)), a2=("+ zinc bath", 20, 960, (2.4, 1.4, 1.2)), a3=("crane changes the rolls", 760, 130, (15.2, 6.3, 12.1)), a4=("metal waste", 940, 1000, (18.3, 6., 1.6)), b0=("cold steel goes in here", 800, 1010, (.2, 19.7, 1.7)), b1=("hot ingots", 60, 1010, (9., 23.6, 1.6)))),
-        ("G3, Tech Level 4", "Adds a small finishing stand that rolls each sheet once more,", "very thin. The main stand runs behind glass", dict(a0=("smoke filter", 960, 130, (17.8, 18.6, 10.9)), a1=("main stand behind glass", 20, 120, (12.2, 6.6, 7.6)), a2=("+ finishing stand", 860, 1010, (15.5, 2., 3.9)), a3=("thin sheets", 330, 1010, (12.0, 2.7, 2.4)), b0=("furnace", 900, 170, (3.8, 18., 5.7)))))
+TEXT = (("G1, Tech Level 1", "Dark iron and brick, all salvaged and rusty: five old stands on one", "shaft. Hot iron, steel and copper; lead goes in cold", dict(a0=("flywheel", 40, 90, (.75, 13.5, 8.6)), a1=("water tank over the turn", 860, 130, (16.5, 17.7, 7.8)), a2=("cabin between the turns", 20, 330, (9.15, 8.5, 4.7)), a3=("copper plates", 60, 860, (4.35, 3.4, 1.2)), a4=("steel beams cool here", 380, 860, (12.2, 2.4, 1.3)), a5=("metal waste", 960, 800, (19.1, 5.7, 1.4)), b0=("hot ingots come in", 340, 850, (9., 23.8, 1.5)), b1=("smoke rises from the hood", 20, 60, (9.2, 17.3, 6.8)), b2=("belt from outside", 880, 800, (.72, 21.4, 2.4)), b3=("brick tunnel keeps them hot", 760, 60, (6.3, 22.2, 3.2)))),
+        ("G2, Tech Level 3", "Adds a motor for every stand, a furnace that heats cold metal and old", "sheet again, and a zinc bath", dict(a0=("+ a motor for each stand", 60, 70, (5.85, 13.5, 5.)), a1=("tanks and coolers over the turns", 700, 40, (14.5, 17.8, 7.)), a2=("+ zinc bath", 40, 860, (3.2, 1.2, 1.1)), a3=("cold metal goes in here", 860, 800, (19.7, 22.2, 1.8)), b0=("+ tunnel furnace", 40, 800, (15.5, 23.6, 2.6)), b1=("hot ingots", 380, 850, (9., 23.6, 1.5)), b2=("+ outlet for the smoke", 860, 820, (.1, 19.5, 1.9)))),
+        ("G3, Tech Level 4", "Adds a finishing stand for thin sheet, also from alloys. Stands under", "covers, front turns under glass, smoke through a filter to the outlet", dict(a0=("turns under glass", 40, 120, (5.6, 8.2, 3.)), a1=("filter over the turn", 860, 40, (15.8, 17.8, 10.5)), a2=("+ finishing stand", 930, 800, (17.9, 9.4, 4.4)), a3=("thin sheets", 420, 860, (12.6, 2.2, 1.9)), b0=("furnace", 40, 800, (15.5, 23.6, 2.6)), b1=("oil and fans over the turn", 460, 90, (9.6, 18., 7.4)), b2=("outlet for the smoke", 880, 820, (.1, 19.6, 1.9)))))
 
 
 def sheet(D):
     import shutil
     from PIL import Image, ImageDraw, ImageFont
     F = lambda n, b=0: ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial%s.ttf" % (" Bold" if b else ""), n); INK, PAPER, GREY = "#22262a", "#f6f3ec", "#50555a"
-    W, H = PW, PH; o = Image.new("RGB", (W*3, H*2+350), PAPER); d = ImageDraw.Draw(o); d.text((40, 24), "Rolling Mill, grades 1 to 3", font=F(56, 1), fill=INK); d.text((40, 96), "Free drafts at one scale on 20 x 24 m, the place of Cooling and its tanks. Single ingots: in at the back, through the rolls, onto the rack at the front.", font=F(32), fill=GREY)
+    W, H = PW, PH; o = Image.new("RGB", (W*3, H*2+350), PAPER); d = ImageDraw.Draw(o); d.text((40, 24), "Rolling Mill, grades 1 to 3", font=F(56, 1), fill=INK); d.text((40, 96), "Free drafts at one scale on 20 x 24 m, the place of Cooling and its tanks. Single hot ingots snake through five stands; machines stand inside, between and above the turns.", font=F(32), fill=GREY)
     for i, (head, a, b, tags) in enumerate(TEXT):
         g = f"g{i+1}"; X = W*i; o.paste(Image.open(D/f"front_{g}.png").convert("RGB").resize((W, H), Image.LANCZOS), (X, 155)); o.paste(Image.open(D/f"back_{g}.png").convert("RGB").resize((W, H), Image.LANCZOS), (X, H+345)); (D/f"plain_{g}.png").exists() and shutil.copy(D/f"plain_{g}.png", TO/f"draft_{g}_plain.png")
         L = []
@@ -42,160 +42,246 @@ exec(R_[R_.index("\nOLD = "):R_.index("\ndef g1():")]); exec(C_[C_.index("\nE = 
 exec(W_[W_.index("\ndef slab_y_("):W_.index("\n\ndef g2():")])
 import random
 B = [paint(f"piece {i}", c, .6, 0, e, k) for i, (c, e, k) in enumerate((("ffc56a", (1., .55, .12), 1.), ("fba246", (1., .42, .07), .95), ("f07a2c", (1., .28, .04), .9)))]
-W2 = paint("hot metal 2", "b4582c", .6, 0, (.9, .2, .03), .4); W3 = mat("hot metal 3", "6d5049", .7, .2, .2); COLD = mat("new steel", "a3aaad", .32, .7); ALU = mat("bright coil", "cdd1d1", .22, .8); ZN = mat("liquid zinc", "dfe4e5", .08, .9); SHEETM = mat("shiny duct", "bcc2c4", .2, .85); PL = 1.15 if G == 1 else 1.6; XS, YL = 13., 9.5
+W2 = paint("hot metal 2", "b4582c", .6, 0, (.9, .2, .03), .4); W3 = mat("hot metal 3", "6d5049", .7, .2, .2); COLD = mat("new steel", "a3aaad", .32, .7); ALU = mat("bright coil", "cdd1d1", .22, .8); CUP = mat("copper plate", "c0754a", .3, .75); LEAD = mat("lead sheet", "6f767c", .55, .4); ZN = mat("liquid zinc", "dfe4e5", .08, .9); SHEETM = mat("shiny duct", "bcc2c4", .2, .85)
 
 
-def table(x0, x1, z, m, w=2., y=YL):
-    """Heavy roller table along the line, z its upper face."""
-    [box(x0, x1, y+s*w/2-.12, y+s*w/2+.12, z-.42, z+.1, m) for s in (-1, 1)]; n = int((x1-x0)/.52); [tube([(x0+(x1-x0)*(i+.5)/n, y-w/2, z-.15), (x0+(x1-x0)*(i+.5)/n, y+w/2, z-.15)], .15, STEEL) for i in range(n)]
-    k = max(1, round((x1-x0)/2.2)); [box(x-.13, x+.13, y+s*w/2-.13, y+s*w/2+.13, .25, z-.4, m) for x in [x0+.3+(x1-x0-.6)*i/k for i in range(k+1)] for s in (-1, 1)]
-def lane(z0, z1, m, n=5):
-    """The castings' way: a chain table from the back edge to the line, the castings lying across it."""
-    y0, y1 = YL+1.2, 23.9; k = 26; Q = lambda y: z0+(z1-z0)*(y1-y)/(y1-y0); [mesh([(x, y, z) for x in (8.+s*.0+(1.85 if s else 0), 8.15+(1.85 if s else 0)) for y, z in ((y0, z1-.4), (y1, z0-.4), (y1, z0-.02), (y0, z1-.02))], [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], m) for s in (0, 1)]
-    [tube([(8.05, y, Q(y)-.13), (9.95, y, Q(y)-.13)], .11, STEEL) for y in [y0+(y1-y0)*(i+.5)/k for i in range(k)]]; [box(x-.1, x+.1, y-.1, y+.1, .25, Q(y)-.35, m) for x in (8.1, 9.9) for y in (y0+.3, 14.5, 18.5, y1-.3)]
-    for i in range(n): y = y0+.7+(y1-y0-1.5)*i/(n-1); z = Q(y); box(8.2, 9.8, y-.28, y+.28, z, z+.5, B[0])
-def hood(y0, y1, zt, ms, rib):
-    """The hood that keeps them hot: arched sheets on ribs, open at the foot."""
-    P = [(7.72, 1.75), (7.72, zt-.75)]+[(9+1.28*math.cos(math.radians(a)), zt-.75+.75*math.sin(math.radians(a))) for a in range(170, 0, -10)]+[(10.28, zt-.75), (10.28, 1.75)]; n = max(1, round((y1-y0)/1.5)); k = len(P)
-    for i in range(n): a, b = y0+(y1-y0)*i/n, y0+(y1-y0)*(i+1)/n-.02; d = .03*(i % 2); mesh([(9+(x-9)*(1+d), y, z+d) for y in (a, b) for x, z in P], [(j, j+1, k+j+1, k+j) for j in range(k-1)], ms[i % len(ms)])
-    for i in range(n+1): y = y0+(y1-y0)*i/n; tube([(9+(x-9)*1.05, y, z+.05) for x, z in P], .07, rib); [tube([(9+s*1.34, y, .25), (9+s*1.34, y, 1.8)], .07, rib) for s in (-1, 1)]
-def frame_(y0, y1, hw, H, m, trim, post=.95, z0=.25):
-    """One of the stand's two frames: a closed ring of steel with the roll bearings in its window."""
-    slab_y([(XS-hw-.35, z0), (XS+hw+.35, z0), (XS+hw+.35, z0+.35), (XS+hw, z0+.7), (XS-hw, z0+.7), (XS-hw-.35, z0+.35)], y0-.04, y1+.04, m); [box(XS+s*(hw-post/2)-post/2, XS+s*(hw-post/2)+post/2, y0, y1, z0+.5, H-1.2, m) for s in (-1, 1)]
-    slab_y([(XS-hw, H-1.6), (XS-hw+post+.25, H-1.6), (XS-hw+post+.5, H-1.35), (XS+hw-post-.5, H-1.35), (XS+hw-post-.25, H-1.6), (XS+hw, H-1.6), (XS+hw, H-.55), (XS+hw-.6, H), (XS-hw+.6, H), (XS-hw, H-.55)], y0, y1, m); [box(XS+s*(hw+.02)-.05, XS+s*(hw+.02)+.05, y0+.15, y1-.15, z0+1., H-1.9, trim) for s in (-1, 1)]
-def rolls(Z, r, hd, m, cm, yd, groove=0, post=.95, hw=1.9):
-    """Rolls at the heights Z, their bearings in the windows, and the shafts to the drive at yd."""
-    for i, z in enumerate(Z):
-        q = hd-.62; P = [(-q, r)]+([(a, b) for k in range(groove) for a, b in ((-q+.35+.42*k, r), (-q+.42+.42*k, r-.1), (-q+.56+.42*k, r-.1), (-q+.63+.42*k, r))])+[(q, r)]; lathe((XS, YL, z), Nn, [(-q-.02, 0), *P, (q+.02, 0)], INOX, 64); lathe((XS, YL, z), Nn, [(-hd-.75, 0), (-hd-.75, r*.42), (-hd-.6, r*.5), (hd+.7, r*.5), (hd+.7, 0)], STEEL, 40)
-        for s in (-1, 1): h = min(r*.93, (abs(Z[1]-Z[0])/2-.02) if len(Z) > 1 else 9); box(XS-hw+post+.04, XS+hw-post-.04, YL+s*hd-.55, YL+s*hd+.55, z-h, z+h, cm[i % len(cm)]); lathe((XS, YL+s*(hd+.55), z), Nn*s, [(0, r*.72), (.1, r*.72), (.1, r*.55), (.16, r*.5)], STEEL, 32)
-        tube([(XS, YL+hd+.7, z), (XS, yd, z)], r*.36, m); [lathe((XS, y, z), Nn, [(0, 0), (0, r*.62), (.45, r*.62), (.45, 0)], STEEL, 24) for y in (YL+hd+.72, yd-.5)]
-def rack(x0, x1, y0, y1, z, m, kind, n=9):
-    """The cooling rack: rails from the line to the front edge; bright bars near the line, grey ones at the front."""
-    [box(x-.07, x+.07, y0, y1, z-.3, z, m) for x in [x0+.35+(x1-x0-.7)*i/7 for i in range(8)]]; [box(x0, x1, y-.09, y+.09, z-.5, z-.3, m) for y in (y0+.25, (y0+y1)/2, y1-.25)]; [box(x-.11, x+.11, y-.11, y+.11, .25, z-.5, m) for x in (x0+.2, (x0+x1)/2, x1-.2) for y in (y0+.25, (y0+y1)/2, y1-.25)]
-    H_ = (HOT, HOT, W2, W2, W3, W3, COLD, COLD, COLD, COLD, COLD)
-    for i in range(n):
-        y = y1-.45-(y1-y0-.9)*i/(n-1); q = H_[min(10, i*11//n)]
-        if kind == "bars": [tube([(x0+.25+.1*((i+j) % 3), y+.13*j, z+.055), (x1-.3-.12*((i*2+j) % 3), y+.13*j, z+.055)], .055, q) for j in range(-1, 2)]
-        else: box(x0+.4, x0+.4+(x1-x0-.8)*.47, y-.27, y+.27, z, z+.05, q); box(x1-.4-(x1-x0-.8)*.47, x1-.4, y-.27, y+.27, z, z+.05, q)
+from mathutils import Matrix
+def grooves(a, b, r, n, deep=.17):
+    """The grooves that give a beam its shape, along a roll from a to b."""
+    s = (b-a)/max(1, n); return [(a+s*i+s*u, r-v) for i in range(n) for u, v in ((.16, 0), (.27, deep), (.73, deep), (.84, 0))]
 def skip(x0, x1, y0, y1, h, m, n=26, seed=4):
     """The bin for cut-off ends, plainly full."""
     box(x0, x1, y0, y1, .25, .45, m); [box(a, b, c, d, .25, h, m) for a, b, c, d in ((x0, x0+.1, y0, y1), (x1-.1, x1, y0, y1), (x0, x1, y0, y0+.1), (x0, x1, y1-.1, y1))]; box(x0-.05, x1+.05, y0-.05, y0+.13, h-.12, h+.02, STEEL); box(x0-.05, x1+.05, y1-.13, y1+.05, h-.12, h+.02, STEEL); box(x0+.1, x1-.1, y0+.1, y1-.1, .45, h-.35, W3); e = random.Random(seed)
     for i in range(n): a, b = e.uniform(x0+.45, x1-.45), e.uniform(y0+.4, y1-.4); o = box(-.36, .36, -.13, .13, -.06, .06, (W3, COLD, W2, ROD, STEEL, W3)[i % 6]); o.location = (a, b, h-.28+e.uniform(0, .4)); o.rotation_euler = (e.uniform(-.5, .5), e.uniform(-.5, .5), e.uniform(0, 3))
-def shear(x, z, m, top, H=4.3):
-    """The shear that crops the ends: a gate across the line; the pieces slide to the bin in front."""
-    [box(x-.42, x+.42, YL+s*1.55-.28, YL+s*1.55+.28, .25, H, m) for s in (-1, 1)]; box(x-.5, x+.5, YL-1.9, YL+1.9, H-.75, H, m); box(x-.14, x+.14, YL-1.2, YL+1.2, z+.45, H-.7, STEEL); [tube([(x, YL+s*.8, H-.8), (x, YL+s*.8, z+1.2)], .1, INOX) for s in (-1, 1)]
-    mesh([(x-.45, YL-1., z-.45), (x+.45, YL-1., z-.45), (x+.45, YL-2.2, 1.0 if G > 1 else .95), (x-.45, YL-2.2, 1.0 if G > 1 else .95)], [(0, 1, 2, 3), (3, 2, 1, 0)], STEEL); top(x, H)
-def cab(x0, x1, y0, y1, z0, z1, m, trim, seat_=None):
-    """The rollers' cabin on a trestle over the hood, looking down on the line."""
-    loft(x0, x1, y0, y1, .18, [(z0, 0), (z0+1.05, 0)], m); loft(x0+.06, x1-.06, y0+.06, y1-.06, .15, [(z0+1.05, 0), (z1-.35, 0)], GLASS); loft(x0-.12, x1+.12, y0-.2, y1+.1, .18, [(z1-.35, 0), (z1-.1, 0), (z1, .2)], trim); [bar((a, b, z0+1.), (a, b, z1-.3), .1, .1, m) for a in (x0+.08, (x0+x1)/2, x1-.08) for b in (y0+.08, y1-.08)]
-    [tube([(a, b, .25), (a, b, z0)], .11, trim) for a in (x0-.22, x1+.22) for b in (y0+.3, y1-.3)]; [box(x0-.35, x1+.35, b-.1, b+.1, z0-.2, z0, trim) for b in (y0+.3, y1-.3)]
+def beam(x0, x1, y, z, m, h=.34, w=.30):
+    """A rolled steel beam lying on its lower flange, z its underside."""
+    [box(x0, x1, y-w/2, y+w/2, a, a+.055, m) for a in (z, z+h-.055)]; box(x0, x1, y-.028, y+.028, z+.05, z+h-.05, m)
+def beamstack(x0, x1, y, m, n=3, k=2, h=.34):
+    """Finished beams in a pile, timber between the layers."""
+    for j in range(k): z = .40+j*(h+.09); [box(x0+q, x0+q+.14, y-.24, y+.36*(n-1)+.24, z-.13, z, WOOD) for q in (.6, (x1-x0)*.5, x1-x0-.8)]; [beam(x0+.12*((i+j) % 2), x1-.1*((i*2+j) % 3), y+.36*i, z, m, h) for i in range(n)]
 def bundles(x, y, L, m, n=3):
     """Finished goods: bars tied in bundles."""
     for i in range(n): c = (y+.55*i, .62); [tube([(x, c[0]+a, c[1]+b), (x+L, c[0]+a, c[1]+b)], .065, m) for a in (-.14, 0, .14) for b in (-.14, 0, .14)]; [box(x+q, x+q+.07, c[0]-.23, c[0]+.23, c[1]-.23, c[1]+.23, DARK) for q in (.5, L-.6)]
     [box(x+q-.08, x+q+.08, y-.35, y+.55*(n-1)+.35, .25, .4, WOOD) for q in (.6, L/2, L-.6)]
 def plates(x0, x1, y0, y1, n, m): [box(x0+.03*(i % 3), x1-.03*((i+1) % 3), y0, y1, .42+.075*i, .475+.075*i, m if i % 4 else STEEL) for i in range(n)]; [box(x0+.1, x1-.1, y0+q, y0+q+.16, .25, .42, WOOD) for q in (.25, (y1-y0)-.4)]
-def spare(x, y0, y1, r, m, n=2):
-    """Spare rolls on a stand."""
-    for i in range(n): c = (x+(2*r+.12)*i, y0, .95); lathe(c, Nn, [(0, 0), (0, r*.5), (.5, r*.5), (.5, r), (y1-y0-.5, r), (y1-y0-.5, r*.5), (y1-y0, r*.5), (y1-y0, 0)], INOX if i % 2 else STEEL, 48)
+def spare(x, y0, y1, r, m, n=2, cut=9):
+    """Spare rolls on a stand: plain ones for sheet and plates; `cut` is one with grooves."""
+    for i in range(n): c = (x+(2*r+.12)*i, y0, .95); lathe(c, Nn, [(0, 0), (0, r*.5), (.5, r*.5), (.5, r), *(grooves(.5, y1-y0-.5, r, 3) if i == cut else ()), (y1-y0-.5, r), (y1-y0-.5, r*.5), (y1-y0, r*.5), (y1-y0, 0)], INOX if i % 2 else STEEL, 48)
     [box(x-r-.1, x+(2*r+.12)*(n-1)+r+.1, y-.1, y+.1, .25, .95-r*.45, m) for y in (y0+.25, y1-.25)]
 def crane(z, x0, x1, y0, y1, yb, m, hang=6.4, w=.42):
     """A yellow travelling crane over the stand, on rails between four columns."""
     [(box(x-w/2, x+w/2, y-w/2, y+w/2, .25, z-.7, m), box(x-w, x+w, y-w, y+w, .25, .4, m)) for x in (x0, x1) for y in (y0, y1)]; [(box(x-.2, x+.2, y0-.5, y1+.5, z-.7, z, m), box(x-.05, x+.05, y0-.5, y1+.5, z, z+.1, STEEL)) for x in (x0, x1)]; [bar((x, y+s*.1, z-2.1), (x, y+s*1.5, z-.7), .16, .16, m) for x in (x0, x1) for y, s in ((y0, 1), (y1, -1))]
     [box(x0-.35, x1+.35, yb+q-.17, yb+q+.17, z+.15, z+.85, YEL) for q in (-.75, .75)]; [box(x-.3, x+.3, yb-1.15, yb+1.15, z+.1, z+.5, YEL) for x in (x0, x1)]; xm = (x0+x1)/2-1.; box(xm-.7, xm+.7, yb-.95, yb+.95, z+.85, z+1.25, YEL); lathe((xm-.45, yb, z+1.5), E, [(0, 0), (0, .3), (.9, .3), (.9, 0)], MTEAL, 32); [tube([(xm+q, yb, z+.9), (xm+q, yb, hang+.5)], .03, DARK) for q in (-.16, .16)]; box(xm-.26, xm+.26, yb-.16, yb+.16, hang, hang+.6, YEL); lathe((xm, yb-.07, hang-.25), Nn, [(0, .12), (0, .22), (.14, .22), (.14, .12), (0, .12)], STEEL, 24)
-def pieces(west=1.2, east=15.7, thin=.09, w=1.15):
-    """Never an endless band: one ingot waits, one piece is in the rolls, one finished plate lies ready to go onto the rack."""
-    z = PL+.01; box(8.15, 9.85, YL-.36, YL+.36, z, z+.5, B[0]); box(11.35, east, YL-w*.46, YL+w*.46, z, z+.22, B[1]); box(west, west+5.6, YL-w/2, YL+w/2, z, z+thin, B[2])
+BRICK = mat("old brick", "8a5a48", .9, 0, .2)
+LX = (4.2, 7.5, 10.8, 14.1, 17.4); YS = 13.5; YA, YB, YR, RC = 7.9, 19.0, 22.2, 1.2          # five lanes, the row of stands, the front and rear turns, the run along the back
+LO, HI = {1: (1.05, 1.95), 2: (1.2, 1.2), 3: (1.75, 1.75)}[G]; RACK = LO+.02
+HEAT = [paint(f"heat {i}", c, .6, 0, e, k) for i, (c, e, k) in enumerate((("ffbe3c", (1., .46, .05), .55), ("ffa830", (1., .37, .035), .55), ("fb9028", (1., .29, .025), .55), ("f27722", (1., .22, .02), .55), ("e86222", (1., .17, .02), .55), ("d44e22", (1., .13, .015), .5)))]
 
 
+def route():
+    """The middle of the snaking roller table, every 10 cm: from the casting wheel at the back edge, west along the back, then five lanes with squarish turns. Three rolls one above the other let G1 roll north on the upper level, so there its turns climb and fall."""
+    S = []
+    def line(a, b, z0, z1): S.append([(a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, z0+(z1-z0)*t) for t in (i/24 for i in range(25))])
+    def turn(a, b, z0, z1, y, s): r = RC; P = [(a+r-r*math.cos(q), y+s*r-s*r*math.sin(q)) for q in (math.pi/2*i/10 for i in range(11))]+[(b-r+r*math.sin(q), y+s*r-s*r*math.cos(q)) for q in (math.pi/2*i/10 for i in range(11))]; k = len(P)-1; S.append([(*p, z0+(z1-z0)*i/k) for i, p in enumerate(P)])
+    arc = lambda c, a0, a1, z0, z1: S.append([(c[0]+RC*math.cos(math.radians(a0+(a1-a0)*i/10)), c[1]+RC*math.sin(math.radians(a0+(a1-a0)*i/10)), z0+(z1-z0)*i/10) for i in range(11)])
+    line((9., 23.95), (9., YR+RC), 1.05, 1.05); arc((9.-RC, YR+RC), 0, -90, 1.05, 1.05); line((9.-RC, YR), (LX[0]+RC, YR), 1.05, LO); arc((LX[0]+RC, YR-RC), 90, 180, LO, LO); y = YR-RC
+    for i, x in enumerate(LX):
+        z = HI if i % 2 else LO; e = 1.0 if i == 4 else (YA+RC if i % 2 == 0 else YB-RC); line((x, y), (x, e), z, z); y = e
+        if i < 4: turn(x, LX[i+1], z, LO if i % 2 else HI, YB if i % 2 else YA, -1 if i % 2 else 1)
+    P = [p for q in S for p in q]; P = [P[0]]+[b for a, b in zip(P, P[1:]) if (V(a)-V(b)).length > 1e-4]; D = [0.]
+    for a, b in zip(P, P[1:]): D.append(D[-1]+(V(a)-V(b)).length)
+    return P, D
+WAY, DIST = route(); LONG = DIST[-1]
+import bisect
+def at(s):
+    """Place, direction and left hand at the distance s along the table."""
+    i = max(1, min(len(DIST)-1, bisect.bisect_left(DIST, s))); a, b = V(WAY[i-1]), V(WAY[i]); t = (b-a).normalized(); return a+t*(s-DIST[i-1]), t, V((-t.y, t.x, 0)).normalized()
+def instand(p, d=.95): return abs(p.y-YS) < d and p.x > 3
+def snake(m, leg, roll=STEEL, w=1.4):
+    """Rollers, side beams and legs of the whole table, open where the stands are."""
+    F, W = [], []; n = 10; s = .2
+    while s < LONG-.1:
+        p, t, l = at(s); s += .40
+        if instand(p, .55): continue
+        k = len(W); u = l.cross(t); c = p-V((0, 0, .13)); W += [tuple(c+l*q*(w/2-.06)+(t*math.cos(a)+u*math.sin(a))*.125) for q in (-1, 1) for a in (math.tau*i/n for i in range(n))]; F += [(k+i, k+(i+1) % n, k+n+(i+1) % n, k+n+i) for i in range(n)]
+    o = mesh(W, F, roll); [setattr(q, "use_smooth", True) for q in o.data.polygons]
+    for side in (-1, 1):
+        run = []; runs = [run]; s = 0.
+        while s <= LONG:
+            p, t, l = at(s)
+            if instand(p, .98): (run and (run := [], runs.append(run)))
+            else: run.append((p, l))
+            s += .2
+        for r in runs:
+            if len(r) < 2: continue
+            Q = [tuple(p+l*side*o+V((0, 0, z))) for p, l in r for o, z in ((w/2-.05, -.36), (w/2+.07, -.36), (w/2+.07, .13), (w/2-.05, .13))]; k = len(r); mesh(Q, [(4*i+j, 4*i+(j+1) % 4, 4*i+4+(j+1) % 4, 4*i+4+j) for i in range(k-1) for j in range(4)]+[(0, 1, 2, 3), (4*k-1, 4*k-2, 4*k-3, 4*k-4)], m)
+    s = .5
+    while s < LONG:
+        p, t, l = at(s); s += 1.75
+        if not instand(p, 1.2): [box(q.x-.08, q.x+.08, q.y-.08, q.y+.08, .25, p.z-.3, leg) for q in (p+l*.7, p-l*.7)]
+def lump(s, L, w, h, m):
+    """One piece lying on the table at s, turned with it."""
+    p, t, l = at(s); u = t.cross(l).normalized(); u = u if u.z > 0 else -u; p = p+u*.012; mesh([tuple(p+t*a*L/2+l*b*w/2+u*c*h) for c in (0, 1) for b in (-1, 1) for a in (-1, 1)], [(0, 2, 3, 1), (4, 5, 7, 6), (0, 1, 5, 4), (2, 6, 7, 3), (0, 4, 6, 2), (1, 3, 7, 5)], m)
+def load(kind):
+    """Single pieces on their way, longer and thinner after each stand, and one finished length behind the last."""
+    size = ((.95, .46, .36), (1.1, .56, .25), (1.25, .64, .18), (1.4, .7, .13), (1.5, .76, .10)); s = .55
+    GATE = [DIST[k] for k in range(1, len(WAY)) if WAY[k][0] > 3 and WAY[k-1][1] != YS and (WAY[k-1][1]-YS)*(WAY[k][1]-YS) <= 0]
+    while s < GATE[4]-1.: n = sum(s > q for q in GATE); L, w, h = size[n]; lump(s, L, w, h, HEAT[n]); s += L+.62
+    if kind == "beams": beamy(LX[4], 8.1, 12.6, LO+.01, HEAT[4])
+    else: box(LX[4]-.56, LX[4]+.56, 7.9, 12.2, LO+.01, LO+.05, HEAT[4])
+def beamy(x, y0, y1, z, m, h=.34, w=.30): [box(x-w/2, x+w/2, y0, y1, a, a+.055, m) for a in (z, z+h-.055)]; box(x-.028, x+.028, y0, y1, z+.05, z+h-.05, m)
+def rack(x0, x1, y0, y1, z, m, kind, n=11):
+    """The cooling rack beside the last lane: finished lengths move west over it and turn from red to grey."""
+    [box(x0, x1, y-.07, y+.07, z-.28, z, m) for y in [y0+.4+(y1-y0-.8)*i/5 for i in range(6)]]; [box(x-.09, x+.09, y0, y1, z-.5, z-.28, m) for x in (x0+.3, (x0+x1)/2, x1-.3)]; [box(x-.11, x+.11, y-.11, y+.11, .25, z-.5, m) for x in (x0+.3, (x0+x1)/2, x1-.3) for y in (y0+.3, y1-.3)]
+    H_ = (HEAT[4], HEAT[5], HEAT[5], W2, W2, W3, W3, COLD, COLD, COLD, COLD); p = (x1-x0-.9)/(n-1)
+    for i in range(n):
+        x = x1-.45-p*i; q = H_[min(10, i*11//n)]
+        if kind == "beams": beamy(x, y0+.12+.1*(i % 2), y1-.12-.08*(i % 3), z, q)
+        else: box(x-p*.44, x+p*.44, y0+.15, y1-.15, z, z+.045, q if i < 7 else ALU)
+def turned(cx, cy, fn):
+    """Draw something made along the north axis, then turn it a quarter round the upright line through (cx, cy)."""
+    old = set(bpy.data.objects); fn(); M = Matrix.Translation((cx, cy, 0))@Matrix.Rotation(-math.pi/2, 4, "Z")@Matrix.Translation((-cx, -cy, 0))
+    for o in set(bpy.data.objects)-old: o.matrix_world = M@o.matrix_world
+def stand(x, H, m, trim, Z, r, cm, cut, hw=.92, half=.98):
+    """One roll stand: two closed frames left and right of the lane, the rolls lying across it between their bearings."""
+    for s in (-1, 1):
+        a, b = sorted((x+s*(half-.22), x+s*(half+.16))); [box(a, b, YS+q*(hw-.25)-.25, YS+q*(hw-.25)+.25, .25, H-.5, m) for q in (-1, 1)]; loft(a-.02, b+.02, YS-hw-.02, YS+hw+.02, .05, [(H-.85, 0), (H-.25, 0), (H, .16)], m); box(a-.03, b+.03, YS-hw-.12, YS+hw+.12, .25, .55, trim); [box(a-.02, b+.02, YS+q*hw-.04, YS+q*hw+.04, .9, H-1.1, trim) for q in (-1, 1)]
+        for i, z in enumerate(Z): h = min(r[i]*.92, .40); box(a+.03, b-.03, YS-hw+.52, YS+hw-.52, z-h, z+h, cm[i % len(cm)])
+    for i, z in enumerate(Z): q = half-.24; lathe((x, YS, z), E, [(-q-.02, 0), (-q, r[i]), *(grooves(-q, q, r[i], cut, .13) if cut else ()), (q, r[i]), (q+.02, 0)], INOX, 48)
+    [box(x-half, x+half, YS+q*(hw-.2)-.14, YS+q*(hw-.2)+.14, H-.7, H-.4, trim) for q in (-1, 1)]
+def deck(x0, x1, y0, y1, z, m, feet, rail=YEL, floor=None):
+    """A platform over the turns; its feet stand only between the lanes."""
+    box(x0, x1, y0, y1, z-.08, z, floor or GRATE); [box(x0, x1, y-.12, y+.12, z-.42, z-.08, m) for y in (y0+.14, y1-.14)]; [box(x-.1, x+.1, y0, y1, z-.36, z-.08, m) for x in [x0+.12+(x1-x0-.24)*i/4 for i in range(5)]]; [(box(x-.13, x+.13, y-.13, y+.13, .25, z-.4, m), box(x-.26, x+.26, y-.26, y+.26, .25, .36, m)) for x, y in feet]
+    rail and fence([(x0+.1, y0+.1), (x1-.1, y0+.1), (x1-.1, y1-.1), (x0+.1, y1-.1), (x0+.1, y0+.1)], z, rail)
+def cabin(x0, x1, y0, y1, z0, z1, m, trim, feet):
+    """The rollers' cabin between the front turns, looking down on both."""
+    loft(x0, x1, y0, y1, .15, [(z0, 0), (z0+.95, 0)], m); loft(x0+.06, x1-.06, y0+.06, y1-.06, .12, [(z0+.95, 0), (z1-.3, 0)], GLASS); loft(x0-.15, x1+.15, y0-.2, y1+.12, .15, [(z1-.3, 0), (z1-.08, 0), (z1, .2)], trim); [bar((a, b, z0+.9), (a, b, z1-.25), .1, .1, m) for a in (x0+.07, (x0+x1)/2, x1-.07) for b in (y0+.07, y1-.07)]; [tube([(a, b, .25), (a, b, z0)], .11, trim) for a, b in feet]
+def shear(m, top, y=7.55, H=3.5):
+    """The shear crops both ends of each finished length; the bits slide east into the bin."""
+    x = LX[4]; [box(x+s*1.1-.2, x+s*1.1+.2, y-.4, y+.4, .25, H, m) for s in (-1, 1)]; box(x-1.4, x+1.4, y-.45, y+.45, H-.7, H, m); box(x-.8, x+.8, y-.08, y+.08, LO+.5, H-.65, STEEL); [tube([(x+s*.5, y, H-.7), (x+s*.5, y, LO+1.)], .08, INOX) for s in (-1, 1)]; mesh([(x+.75, y-.35, LO-.35), (x+.75, y+.35, LO-.35), (x+1.7, y+.35, .9), (x+1.7, y-.35, .9)], [(0, 1, 2, 3), (3, 2, 1, 0)], STEEL); top(x, y, H)
+
+
+def brickwork(name, a, b, joint):
+    """Old brick with its courses, laid by height, so that it fits walls, vaults and chimneys alike."""
+    m = mat(name, a, .93); t = m.node_tree; n = t.nodes.new("ShaderNodeTexBrick"); c = t.nodes.new("ShaderNodeCombineXYZ"); s = t.nodes.new("ShaderNodeSeparateXYZ"); g = t.nodes.new("ShaderNodeNewGeometry"); k = t.nodes.new("ShaderNodeMath"); k.operation = "ADD"; rgb = lambda h: (*[((int(h[i:i+2], 16)/255+.055)/1.055)**2.4 for i in (0, 2, 4)], 1)
+    t.links.new(g.outputs["Position"], s.inputs[0]); t.links.new(s.outputs[0], k.inputs[0]); t.links.new(s.outputs[1], k.inputs[1]); t.links.new(k.outputs[0], c.inputs[0]); t.links.new(s.outputs[2], c.inputs[1]); t.links.new(c.outputs[0], n.inputs["Vector"]); n.inputs["Color1"].default_value = rgb(a); n.inputs["Color2"].default_value = rgb(b); n.inputs["Mortar"].default_value = rgb(joint); n.inputs["Scale"].default_value = 1.; n.inputs["Brick Width"].default_value = .46; n.inputs["Row Height"].default_value = .17; n.inputs["Mortar Size"].default_value = .018; t.links.new(n.outputs["Color"], t.nodes["Principled BSDF"].inputs["Base Color"]); return m
+if G == 1:
+    BRK = brickwork("brick courses", "7d4a3a", "633a30", "4b423b"); DK = mat("dark iron", "544f4a", .6, .4, .4); DK2 = mat("dark iron, rusty", "5f5044", .72, .25, .7); RU2 = mat("rust plate", "70472f", .88, .15, .5); OLDG = mat("old green", "5f6b58", .75, .1, .7); OLDL = mat("old blue", "566874", .75, .1, .65); TIN = mat("rusty tin", "7f7b75", .7, .3, .75)
+def arch(x, m):
+    """A lattice arch from a scrapped hall, over all the turns, on brick feet."""
+    a, b, n = 6.95, 9.1, 18; P = [(YS-.05-a*math.cos(math.pi*i/n), .9+(b-.9)*math.sin(math.pi*i/n)**.8) for i in range(n+1)]; I = [(YS-.05-(a-.55)*math.cos(math.pi*i/n), .9+(b-1.45)*math.sin(math.pi*i/n)**.8) for i in range(n+1)]
+    for q in (-.13, .13): [bar((x+q, *u), (x+q, *v), .08, .13, m) for L in (P, I) for u, v in zip(L, L[1:])]
+    [bar((x, *(P if i % 2 else I)[i]), (x, *(I if i % 2 else P)[i+1]), .09, .06, m) for i in range(n)]; [bar((x, *u), (x, *v), .24, .06, m) for u, v in zip(P, I)]
+    for y in (P[0][0]+.27, P[-1][0]-.27): box(x-.42, x+.42, y-.36, y+.36, .25, .85, BRK); box(x-.47, x+.47, y-.41, y+.41, .85, .95, CONC)
+    return P
 def g1():
-    """Salvage: castings in many old paints, timber, odd sheets. The flywheel is turned by a shaft from outside and carries the stand over the hard moment when the steel goes in."""
-    lane(1.05, PL, CAST2); hood(11.6, 23.4, 2.95, [FADE[i] for i in (0, 5, 3, 1, 7, 2, 4)]+[CORR], RUST); table(.5, 10.95, PL, CAST); table(15.05, 19.6, PL, CAST2); pieces(1.4, 16.2)
-    # The stand: two old castings, three grooved rolls, two hand wheels on top.
-    [frame_(YL+s*1.75-.5, YL+s*1.75+.5, 1.95, 6.9, CAST if s < 0 else CAST2, RUST) for s in (-1, 1)]; rolls((PL-.44, PL+.58, PL+1.6), .45, 1.75, RUST, (FADE[1], FADE[0], FADE[6]), 13.4, 4)
-    [box(XS+s*1.55-.3, XS+s*1.55+.3, YL-1.3, YL+1.3, 5.75, 6.5, FADE[3]) for s in (-1, 1)]
-    for s in (-1, 1): y = YL+s*1.75; revolve((XS, y), [(6.9, .55), (7.3, .5), (7.3, .2), (8.0, .2), (8.0, 0)], STEEL, 32); ring((XS, y), .95, 1.09, 7.75, FADE[4], .14); [tube([(XS, y, 7.82), (XS+1.0*math.cos(a), y+1.0*math.sin(a), 7.82)], .05, FADE[4]) for a in [math.tau*i/6 for i in range(6)]]
-    [box(XS-1.9, XS+1.9, YL+q, YL+q+.28, 6.9, 7.0, PLANK) for q in [-1.05+.3*i for i in range(7)]]; steps(XS+2.0, YL+.6, .25, 7.9, (1, 0), RUST)
-    # Drive: a case that splits the turning between the rolls, a gear case, the flywheel and the gears of the shaft from outside.
-    loft(11.9, 14.1, 13.4, 15.0, .15, [(.25, 0), (3.5, 0), (3.85, .25)], FADE[2]); [box(11.84, 14.16, 13.36, 15.04, z, z+.14, RUST) for z in (1.2, 2.35)]; loft(11.9, 16.1, 15.05, 16.2, .18, [(.25, 0), (5.6, 0), (6.1, .35)], CAST2); box(12.3, 15.7, 14.98, 15.06, 3.9, 5.2, FADE[7]); [tube([(x, 14.96, z), (x, 15.1, z)], .07, STEEL) for x in (12.2, 13.4, 14.6, 15.8) for z in (4.1, 5.4)]
-    c = (14.6, 17.55, 4.65); wheel(c, 4.1, .95, FADE[5], STEEL, 8, .75); tube([(14.6, 16.1, 4.65), (14.6, 22.1, 4.65)], .24, STEEL)
-    for y in (18.75, 21.95): slab_y_((13.5, 15.7), y-.35, y+.35, CONC); loft(14.0, 15.2, y-.32, y+.32, .06, [(1.8, 0), (4.3, 0)], CAST); lathe((14.6, y-.38, 4.65), Nn, [(0, 0), (0, .52), (.76, .52), (.76, 0)], FADE[1], 32)
-    gear((14.6, 20.4, 4.65), 2.45, .4, GUN, 48); gear((14.6, 20.4, 1.55), .56, .46, STEEL, 12); tube([(14.6, 19.9, 1.55), (14.6, 22.4, 1.55)], .14, STEEL); loft(14.0, 15.2, 22.2, 23.5, .1, [(.25, 0), (2.1, 0), (2.3, .15)], FADE[4]); tube([(15.1, 22.85, 1.55), (19.98, 22.85, 1.55)], .14, STEEL); [(box(q-.18, q+.18, 22.5, 23.2, .25, 1.35, CAST2), lathe((q-.22, 22.85, 1.55), E, [(0, 0), (0, .3), (.44, .3), (.44, 0)], RUST, 24)) for q in (17.2, 19.2)];      # the shaft from outside comes in at the east: the casting wheel stands against the back edge
-    [(box(14.2, 15., y-.2, y+.2, .25, 1.35, CAST2), lathe((14.6, y-.24, 1.55), Nn, [(0, 0), (0, .32), (.48, .32), (.48, 0)], RUST, 24)) for y in (21.6,)]
-    [mesh([(14.6+R_*math.cos(math.radians(a+q)), y, 4.65+R_*math.sin(math.radians(a+q))) for y in (19.9, 20.9) for q, R_ in ((0, 2.75), (28, 2.75))], [(0, 1, 3, 2), (2, 3, 1, 0)], FADE[k % 8]) for k, a in enumerate(range(10, 150, 28))]
-    # Water for the rolls: a patched tank on legs, its pump, a pipe over the hood to the stand.
-    x, y = 3.6, 20.4; [tube([(x+a*1.7, y+b*1.7, .25), (x+a*1.5, y+b*1.5, 4.9)], .15, RUST) for a in (-1, 1) for b in (-1, 1)]; [bar((x+a*1.65, y+b*1.65, .7), (x-b*1.55, y+a*1.55, 4.4), .1, .1, RUST) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; [box(x-1.9, x+1.9, y+q-.12, y+q+.12, 4.7, 4.95, WOOD) for q in (-1.6, -.8, 0, .8, 1.6)]
+    """Dark iron and brick, all of it salvaged and rusty: five old three-roll stands on one shaft under the arches of a scrapped hall. A belt from outside turns the flywheel."""
+    box(3.2, 18.4, 6.9, 20.0, .25, .29, DK); snake(DK2, DK); load("beams"); Z = (LO-.42, LO+.48, HI+.48); C5 = (DK, DK2, DK, OLDG, DK2)
+    for i, x in enumerate(LX):
+        box(x-1.2, x+1.2, YS-1.15, YS+1.15, .25, .48, BRK); stand(x, 3.6, C5[i], DK, Z, (.42,)*3, (DK2, RU2, DK), 2 if i > 1 else 0)
+        for s in (-1, 1): X = x+s*.95; revolve((X, YS), [(3.55, .32), (3.9, .28), (3.9, .12), (4.4, .12), (4.4, 0)], DK2, 24); ring((X, YS), .46, .57, 4.22, RU2 if (i+s) % 3 else DK, .1); [tube([(X, YS, 4.27), (X+.5*math.cos(a), YS+.5*math.sin(a), 4.27)], .035, DK) for a in [math.tau*k/4 for k in range(4)]]
+    [tube([(a, YS, z), (b, YS, z)], .15, STEEL) for a, b in ((2.9, 3.1), *((LX[i]+1.1, LX[i+1]-1.1) for i in range(4))) for z in Z]; [lathe((LX[i]+1.42, YS, z), E, [(0, 0), (0, .27), (.46, .27), (.46, 0)], RU2, 24) for i in range(4) for z in Z]
+    # The drive in the west strip.
+    c = (.72, YS, 4.65); turned(c[0], YS, lambda: wheel(c, 4.1, .7, DK2, DK, 8, .75)); tube([(.1, YS, 4.65), (2.3, YS, 4.65)], .22, STEEL); p = (.72, 21.4, 2.0); turned(p[0], p[1], lambda: wheel(p, .95, .72, DK2, STEEL, 5, .3)); tube([(0., 21.4, 2.0), (1.9, 21.4, 2.0)], .13, STEEL)
+    dy, dz = p[1]-c[1], p[2]-c[2]; L = math.hypot(dy, dz); phi = math.atan2(dz, dy); be = math.acos((4.12-.97)/L); Q = lambda c_, R, a: (c_[1]+R*math.cos(a), c_[2]+R*math.sin(a)); belt = [Q(p, .99, phi-be+2*be*i/10) for i in range(11)]+[Q(c, 4.14, phi+be+(math.tau-2*be)*i/40) for i in range(41)]; belt.append(belt[0]); LEATHER = mat("belt", "5a4030", .85, 0, .2); mesh([(x, y, z) for y, z in belt for x in (.42, 1.02)], [(2*i, 2*i+1, 2*i+3, 2*i+2) for i in range(len(belt)-1)]+[(2*i+2, 2*i+3, 2*i+1, 2*i) for i in range(len(belt)-1)], LEATHER)
+    turned(1.78, YS, lambda: gear((1.78, YS, 4.65), 2.2, .3, DK, 44)); turned(1.78, YS, lambda: gear((1.78, YS, Z[1]), .78, .34, STEEL, 16)); tube([(1.5, YS, Z[1]), (2.6, YS, Z[1])], .16, STEEL)
+    for x in (1.32, 2.2): box(x-.18, x+.18, YS-1.2, YS+1.2, .25, .9, BRK); turned(x, YS, lambda x=x: slab_y_((x-.95, x+.95), YS-.15, YS+.15, DK)); loft(x-.15, x+.15, YS-.32, YS+.32, .04, [(1.8, 0), (4.35, 0)], DK); lathe((x-.2, YS, 4.65), E, [(0, 0), (0, .42), (.4, .42), (.4, 0)], RU2, 28)
+    loft(2.42, 2.98, YS-.75, YS+.75, .08, [(.25, 0), (2.95, 0), (3.2, .15)], OLDL); [box(2.38, 3.02, YS-.79, YS+.79, z, z+.12, DK) for z in (1.05, 1.95)]; box(1.37, 1.73, 20.9, 21.9, .25, 1.0, BRK); box(1.4, 1.7, 21.1, 21.7, 1.0, 1.75, DK); lathe((1.35, 21.4, 2.0), E, [(0, 0), (0, .28), (.4, .28), (.4, 0)], RU2, 24)
+    # The brick tunnel keeps the ingots hot on their way round the corner: a vault with iron bands.
+    x0, x1, y0, y1 = 3.15, 9.95, 20.85, 23.55; ym = (y0+y1)/2; vault = [(y0, 1.95)]+[(ym-1.35*math.cos(math.pi*i/16), 1.95+1.25*math.sin(math.pi*i/16)) for i in range(17)]+[(y1, 1.95)]; k = len(vault)
+    mesh([(x, *q) for x in (x0, x1) for q in vault], [(j, j+1, k+j+1, k+j) for j in range(k-1)]+[tuple(range(k-1, -1, -1)), tuple(range(k, 2*k))], BRK); box(x0, x1, y0, y1, .25, 1.96, BRK); box(x0-.12, x1+.12, y0-.12, y1+.12, .25, .55, BRK)
+    for x in (3.35, 5.6, 7.75, 9.75): [bar((x, a[0]+(a[0]-ym)*.02, a[1]+.03), (x, b[0]+(b[0]-ym)*.02, b[1]+.03), .16, .08, DK) for a, b in zip(vault, vault[1:])]; [box(x-.09, x+.09, y-.07, y+.07, .25, 2.0, DK) for y in (y0-.03, y1+.03) if not (y < 21 and 3.3 < x < 5.2) and not (y > 23 and 8 < x < 9.9)]; box(9.66, 9.84, y1-.02, y1+.1, .25, 2., DK)
+    for a, y, s in ((LX[0], y0, -1), (9.0, y1, 1)): b0, b1 = sorted((y+s*.02, y+s*.16)); [box(q0, q1, b0, b1, .55, 2.15, DK) for q0, q1 in ((a-.95, a-.68), (a+.68, a+.95))]; box(a-.95, a+.95, b0, b1, 1.95, 2.3, DK); box(a-.68, a+.68, *sorted((y+s*.02, y+s*.05)), .95, 1.95, HEAT[0]); box(a-.72, a+.72, *sorted((y+s*.17, y+s*.27)), 1.95, 2.9, RU2)
+    # Over the first rear turn a rusty hood that lets the smoke out into the air; over the second a riveted water tank.
+    x0, x1, y0, y1 = 6.4, 11.9, 15.05, 19.3; m0, m1 = (x0+x1)/2, (y0+y1)/2; A_ = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]; B_ = [(m0-1.1, m1-.8), (m0+1.1, m1-.8), (m0+1.1, m1+.8), (m0-1.1, m1+.8)]; HM = (RU2, TIN, DK2, RU2, OLDL, TIN, RU2, DK2, OLDG)
+    for i in range(4):
+        a, b, c1, d1 = A_[i], A_[(i+1) % 4], B_[(i+1) % 4], B_[i]; n = 5; mix = lambda p_, q_, t: tuple(u+(v-u)*t for u, v in zip(p_, q_)); mesh([(*a, 3.5), (*b, 3.5), (*b, 3.95), (*a, 3.95)], [(0, 1, 2, 3)], DK); [mesh([(*mix(a, b, k/n), 3.95), (*mix(a, b, (k+1)/n), 3.95), (*mix(d1, c1, (k+1)/n), 5.7), (*mix(d1, c1, k/n), 5.7)], [(0, 1, 2, 3)], HM[(i*4+k*2) % 9]) for k in range(n)]
+    [box(m0-1.1, m0+1.1, m1+q-.05, m1+q+.05, 5.68, 6.0, DK) for q in (-.8, .8)]; [box(m0+q-.05, m0+q+.05, m1-.8, m1+.8, 5.68, 6.0, DK) for q in (-1.1, 1.1)]; [bar((m0+a, m1+b, 6.0), (m0+a, m1+b, 6.6), .08, .08, DK) for a in (-1.05, 1.05) for b in (-.75, .75)]; [mesh([(m0-1.45, m1+s*1.1, 6.55), (m0+1.45, m1+s*1.1, 6.55), (m0+1.45, m1, 7.0), (m0-1.45, m1, 7.0)], [(0, 1, 2, 3), (3, 2, 1, 0)], m) for s, m in ((-1, RU2), (1, TIN))]
+    [tube([(a, b, .25), (a, b, 3.6)], .12, DK) for a, b in ((6.5, 15.15), (11.78, 15.15), (6.5, 19.2), (11.78, 19.2))]
+    x, y = 16.5, 17.75; Rk = 2.2; TM = (DK2, RU2, DK, DK2, TIN, RU2, DK2, OLDL); deck(13.95, 19.05, 15.4, 20.05, 4.1, DK, ((15.75, 15.6), (18.75, 15.6), (18.75, 19.9), (14.1, 19.95)), None, PLANK); [box(a-.3, a+.3, b-.3, b+.3, .25, .7, BRK) for a, b in ((18.75, 15.6), (18.75, 19.9))]
     for j in range(3):
-        for i in range(8): a0, a1 = math.tau*i/8+.2*j, math.tau*(i+1)/8+.2*j; k = [a0+(a1-a0)*t/6 for t in range(7)]; mesh([(x+2.45*math.cos(a), y+2.45*math.sin(a), z) for z in (4.95+1.4*j, 6.35+1.4*j) for a in k], [(t, t+1, 8+t, 7+t) for t in range(6)], (*FADE, CORR, RUST)[(i*3+j*5) % 10])
-    [ring((x, y), 2.44, 2.54, z, RUST, .1) for z in (4.95, 6.3, 7.7, 9.05)]; revolve((x, y), [(9.12, 2.6), (10.0, .5), (10.15, .5), (10.2, 0)], CORR, 48); steps(x+2.5, y-.4, .25, 9.2, (1, 0), RUST)
-    pipe([(x, y-1.2, 4.85), (x, y-1.2, 3.25), (x, 11.75, 3.25), (10.75, 11.75, 3.25), (10.75, 11.75, 4.4)], .13, FADE[1], .3); body(1.9, 5.3, 17.0, 18.3, .25, .5, CONC, .05); tube([(2.2, 17.65, 1.05), (3.6, 17.65, 1.05)], .42, FADE[6]); tube([(3.6, 17.65, 1.05), (4.6, 17.65, 1.05)], .55, CAST)
-    # An old lathe turns worn rolls again.
-    loft(.8, 7.0, 12.6, 14.0, .1, [(.25, 0), (.95, 0), (1.05, .08)], CAST); loft(.8, 2.2, 12.5, 14.1, .12, [(.95, 0), (2.3, 0), (2.5, .2)], FADE[6]); loft(6.1, 6.9, 12.7, 13.9, .1, [(.95, 0), (2.0, 0), (2.2, .15)], CAST2); lathe((2.2, 13.3, 1.62), E, [(0, .5), (.16, .5), (.16, .2), (.6, .2), (.6, .42), (3.2, .42), (3.2, .2), (3.9, .2)], STEEL, 40); box(3.6, 4.4, 12.35, 13., .95, 1.5, RUST); steps(.55, 13.6, .25, .3, (-1, 0), RUST)
-    cab(7.75, 10.25, 12.6, 14.9, 3.6, 5.9, FADE[4], RUST); steps(7.35, 13.8, .25, 3.7, (-1, 0), RUST)
-    shear(17.9, PL, FADE[1], lambda x, H: (gear((x, YL+1.0, H+.75), .95, .22, GUN, 24), tube([(x, YL-1.3, H+.75), (x, YL+1.3, H+.75)], .12, STEEL), [box(x-.25, x+.25, YL+q-.15, YL+q+.15, H, H+.95, CAST) for q in (-1.2, 1.45)])); skip(16.6, 19.6, 4.9, 7.2, 1.55, FADE[2], 34)
-    rack(.7, 10.2, 1.9, 8.1, 1.05, RUST, "bars", 11); bundles(1.0, .55, 7.4, COLD, 2); plates(11.2, 14.4, .7, 2.8, 14, COLD); plates(15.6, 18.8, .9, 3.0, 9, COLD); spare(12.05, 4.3, 7.0, .42, WOOD, 3)
-    # A hoist for the rolls: a yellow beam on two timber trestles.
-    for y in (3.6, 12.35): [bar((XS+t*2.75, y, .25), (XS+t*2.75, y, 9.05), .3, .3, WOOD) for t in (-1, 1)]; box(XS-3.2, XS+3.2, y-.17, y+.17, 9.0, 9.32, WOOD); [bar((XS+t*2.75, y, 7.5), (XS+t*1.3, y, 9.0), .18, .18, WOOD) for t in (-1, 1)]; [box(XS+t*2.75-.24, XS+t*2.75+.24, y-.24, y+.24, .25, .6, RUST) for t in (-1, 1)]
-    box(XS-.14, XS+.14, 2.9, 13.0, 9.3, 9.72, YEL); box(XS-.3, XS+.3, 5.3, 6.1, 8.85, 9.3, YEL); tube([(XS, 5.7, 8.9), (XS, 5.7, 7.9)], .035, DARK); box(XS-.18, XS+.18, 5.55, 5.85, 7.5, 7.95, YEL)
+        for i in range(8): a0, a1 = math.tau*i/8+.2*j, math.tau*(i+1)/8+.2*j; k = [a0+(a1-a0)*t/6 for t in range(7)]; mesh([(x+Rk*math.cos(a), y+Rk*math.sin(a), z) for z in (4.2+1.05*j, 5.25+1.05*j) for a in k], [(t, t+1, 8+t, 7+t) for t in range(6)], TM[(i*3+j*5) % 8])
+    [ring((x, y), Rk-.01, Rk+.09, z, DK, .1) for z in (4.2, 5.2, 6.25, 7.27)]; revolve((x, y), [(7.32, Rk+.1), (7.85, .35), (8.0, .35), (8.0, 0)], RU2, 40); steps(16.5, 20.2, .25, 7.3, (0, 1), DK)
+    pipe([(14.4, 17.0, 4.5), (12.9, 17.0, 4.5), (12.9, 12.25, 4.5)], .13, DK2, .3); pipe([(3.6, 12.25, 4.5), (18.2, 12.25, 4.5)], .13, DK2); [(pipe([(q, 12.25, 4.5), (q, 12.25, 3.2), (q, 12.7, 2.9)], .07, DK2, .2)) for q in LX]
+    # In the front turns: the water pump, a brick hearth for tongs. Between them the cabin. Behind, spare rolls.
+    body(5.15, 6.55, 9.3, 11.9, .25, .55, BRK, .02); turned(5.85, 10.2, lambda: (tube([(5.85, 9.5, 1.0), (5.85, 10.7, 1.0)], .42, OLDL), lathe((5.85, 10.9, 1.0), Nn, [(0, 0), (0, .58), (.45, .58), (.45, 0)], DK2, 32))); pipe([(5.85, 11.2, 1.1), (5.85, 12.25, 1.1), (5.85, 12.25, 4.45)], .12, DK2, .25)
+    body(11.75, 13.15, 9.4, 11.3, .25, 1.15, BRK, .02); box(11.95, 12.95, 9.6, 11.1, 1.12, 1.18, HEAT[4]); mesh([(11.7, 9.35, 2.3), (13.2, 9.35, 2.3), (13.2, 11.35, 2.3), (11.7, 11.35, 2.3), (12.25, 10.1, 3.0), (12.65, 10.1, 3.0), (12.65, 10.6, 3.0), (12.25, 10.6, 3.0)], [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], RU2); [tube([(a, b, 1.1), (a, b, 2.35)], .05, DK) for a in (11.8, 13.1) for b in (9.45, 11.25)]; tube([(12.45, 10.35, 2.9), (12.45, 10.35, 5.2)], .2, TIN)
+    cabin(8.2, 10.1, 7.5, 9.6, 2.7, 4.8, TIN, RU2, ((8.45, 7.7), (9.85, 7.7), (8.45, 9.4), (9.85, 9.4))); box(8.14, 9.2, 7.44, 7.5, 2.75, 3.5, OLDG); steps(9.15, 9.75, .25, 2.8, (0, 1), DK)
+    spare(5.25, 15.6, 18.0, .38, WOOD, 2, 1); [tube([(.6+.32*(i % 4), 7.4+.1*(i % 3), .5+.28*(i//4)), (.6+.32*(i % 4), 9.0, .5+.28*(i//4))], .13, DK2 if i % 3 else INOX) for i in range(7)]
+    # An old lathe for worn rolls at the back; arches and the crane girder; shear, rack and goods.
+    y = 22.25; loff = lambda a, b, c1, d1, k, P, m: loft(a, b, y+c1, y+d1, k, P, m); loff(10.7, 19.5, -1.0, 1.0, .12, [(.25, 0), (1.05, 0), (1.15, .08)], DK2); loff(17.5, 19.5, -1.15, 1.15, .15, [(1.05, 0), (3.1, 0), (3.4, .25)], OLDG); loff(10.8, 11.9, -.85, .85, .12, [(1.05, 0), (2.5, 0), (2.75, .2)], DK)
+    lathe((11.9, y, 2.05), E, [(0, .25), (.7, .25), (.7, .5), (.95, .62), (1.5, .62), (1.75, .5), (2.1, .5), (2.35, .62), (2.9, .62), (3.15, .5), (3.6, .5), (3.6, .25), (5.2, .25), (5.2, .8), (5.6, .8)], STEEL, 48); box(13.9, 15.1, y-1.3, y-.45, 1.1, 1.9, RU2); [tube([(18.5, y-1.15, 2.2), (18.5, y-1.32, 2.2)], .5, DK)]; [tube([(11.5+.5*i, 23.55, .5+.0), (11.5+.5*i, 23.95, .5)], .2, DK2) for i in range(0)]
+    P = [arch(q, DK) for q in (2.95, 8.4, 13.7, 19.3)][0]; [tube([(2.7, *P[k]), (19.55, *P[k])], .06, DK) for k in (4, 7, 9)]; [tube([(2.7, *P[k]), (13.9, *P[k])], .06, DK) for k in (11, 14)]
+    for q in (-.3, .3): [box(2.5, 19.7, YS+q-.05, YS+q+.05, z, z+.1, YEL) for z in (6.6, 7.2)]; [bar((2.5+.86*i, YS+q, 6.65 if i % 2 else 7.25), (3.36+.86*i, YS+q, 7.25 if i % 2 else 6.65), .07, .07, YEL) for i in range(20)]
+    [bar((a, YS, 7.25), (a, YS, 8.45), .09, .09, DK) for a in (2.95, 8.4, 13.7, 19.3)]; box(9.9, 10.9, YS-.42, YS+.42, 6.2, 6.6, YEL); tube([(10.4, YS, 6.2), (10.4, YS, 5.5)], .035, DARK); box(10.23, 10.57, YS-.16, YS+.16, 5.1, 5.55, YEL)
+    shear(DK2, lambda x, y, H: (turned(x+.9, y, lambda: gear((x+.9, y, H+.6), .8, .2, DK, 22)), tube([(x-1.1, y, H+.6), (x+1.1, y, H+.6)], .1, STEEL), [box(x+q-.12, x+q+.12, y-.22, y+.22, H, H+.8, DK) for q in (-1., .5)])); skip(18.35, 19.85, 4.6, 6.7, 1.35, RU2, 24)
+    rack(8.3, 16.55, .7, 6.0, RACK, DK, "beams"); beamstack(.7, 7.4, .75, COLD, 3, 2); plates(.7, 2.9, 2.6, 4.6, 14, COLD); plates(3.3, 5.4, 2.6, 4.6, 11, CUP); plates(5.8, 7.7, 2.6, 4.6, 7, LEAD); bundles(.8, 5.35, 3.2, COLD, 2)
 
 
-def motor(y0, y1, z, r, m, trim, x=XS):
-    """The main motor, its axis north: ribs, end shields, feet, and a cooling house on its back."""
-    L = y1-y0; lathe((x, y0, z), Nn, [(0, 0), (0, .5), (.25, .5), (.4, r*.8), (.55, r), (L-.55, r), (L-.4, r*.8), (L-.2, .6), (L, .6), (L, 0)], m, 80); [lathe((x, y0+.75+q, z), Nn, [(0, r), (0, r+.09), (.09, r+.09), (.09, r)], trim, 80) for q in [(L-1.6)*i/5 for i in range(6)]]; box(x-r-.25, x+r+.25, y0+.5, y1-.5, .25, .75, CONC); [box(x+s*r*.72-.3, x+s*r*.72+.3, y0+.7, y1-.7, .7, z-r*.45, m) for s in (-1, 1)]
-def furnace(m, trim, glow, zt=5.4, soft=0):
-    """The reheating furnace: cold stock goes in at the back and comes out glowing onto the line."""
-    f = (lambda *a: rloft(a[0], a[1], a[2], a[3], .7, a[4], a[5])) if soft else (lambda *a: loft(a[0], a[1], a[2], a[3], .3, a[4], a[5])); f(.6, 7.0, 11.5, 22.4, [(.25, 0), (zt-.5, 0), (zt, .5)], m); f(.55, 7.05, 11.45, 22.45, [(.25, 0), (.7, 0)], trim)
-    [(box(x, x+.16, y-.12, y+.12, .7, zt-.6, trim)) for y in [12.3+1.85*i for i in range(6)] for x in ((.47, 6.97) if not soft else ())]; [box(.7, 6.9, y-.12, y+.12, zt-.03, zt+.12, trim) for y in [12.3+1.85*i for i in range(6)] if not soft]
-    box(1.6, 6.0, 11.3, 11.6, 1.2, 3.1, trim); box(1.85, 5.75, 11.24, 11.4, 1.45, 2.75, HOT); box(1.7, 5.9, 11.1, 11.3, 2.6, 3.5, STEEL); [box(6.96, 7.09, y-.45, y+.45, 1.7, 2.7, GUN if not soft else trim) for y in (14.2, 17.0, 19.8)]; [box(7.07, 7.13, y-.3, y+.3, 1.85, 2.5, HOT) for y in (14.2, 17.0, 19.8)]
-    box(.42, .75, 17.6, 21.8, 1.2, 2.7, trim); box(.36, .5, 17.85, 21.55, 1.35, 2.45, DARK); [box(.02, .5, q-.1, q+.1, .85, 1.35, trim) for q in (17.8, 21.6)]; [tube([(q, 17.8, 1.25), (q, 21.6, 1.25)], .1, STEEL) for q in (.12, .36)]; box(.02, .45, 18.1, 21.3, 1.35, 1.62, COLD)
+def furn(m, trim, zt, soft=0):
+    """The tunnel furnace on the run along the back: cold metal goes in at the east edge and meets the hot ingots at its mouth."""
+    x0, x1, y0, y1 = 10.9, 19.6, 20.75, 23.7; f = (lambda *a: rloft(*a[:4], .5, a[4], a[5])) if soft else (lambda *a: loft(*a[:4], .2, a[4], a[5])); f(x0, x1, y0, y1, [(.25, 0), (zt-.45, 0), (zt, .45)], m); f(x0-.04, x1+.04, y0-.04, y1+.04, [(.25, 0), (.65, 0)], trim)
+    for a, b, q in ((x0-.09, x0-.02, HEAT[0]), (x1+.02, x1+.09, DARK)): box(a, b, YR-.8, YR+.8, .95, 2.5, trim); box(a-.03, b+.03, YR-.62, YR+.62, 1.05, 2.25, q)
+    if not soft: [(box(x-.09, x+.09, y0-.12, y1+.1, .65, zt-.42, trim), box(x-.09, x+.09, y0+.4, y1-.4, zt-.05, zt+.1, trim)) for x in [x0+.7+1.46*i for i in range(6)]]
+    [(box(x-.42, x+.42, y0-.08, y0+.02, 1.5, 2.4, GUN), box(x-.26, x+.26, y0-.12, y0-.05, 1.66, 2.24, HEAT[1])) for x in (12.35, 15.25, 18.15)]
+    [tube([(x, YR-.6, 1.02), (x, YR+.6, 1.02)], .12, STEEL) for x in (10.7, 10.25, 9.8, 19.8)]; [box(9.4, 10.86, YR+s*.7-.06, YR+s*.7+.06, .8, 1.2, trim) for s in (-1, 1)]; box(9.75, 10.65, YR-.23, YR+.23, 1.16, 1.5, HEAT[0]); box(19.55, 19.95, YR-.4, YR+.4, 1.16, 1.4, COLD)
+def outlet(P, m, legs, trim):
+    """The smoke's way to the edge: a square duct on legs that ends in a flange, where an Exhaust can dock."""
+    duct(P, .95, m); x, y, z = P[-1]; box(0., .16, y-.72, y+.72, z-.72, z+.72, trim); box(-.02, .02, y-.42, y+.42, z-.42, z+.42, DARK); box(.3, 1., y-.5, y+.5, .25, z-.47, CONC); [(box(a-.1, a+.1, b-.1, b+.1, .25, h, trim), box(a-.24, a+.24, b-.24, b+.24, .25, .36, trim)) for a, b, h in legs]
 def g2():
-    """New machinery in pale paint and dark steel. The furnace at the left lets the mill roll cold steel and old sheet again."""
-    lane(1.05, PL, GUN); hood(11.6, 23.4, 3.3, [BEDW, OX], GUN); table(.5, 10.8, PL, GUN); table(15.2, 19.6, PL, GUN); pieces(1.2, 16.4)
-    [frame_(YL+s*1.95-.55, YL+s*1.95+.55, 2.05, 8.9, BEDW, GUN, 1.0) for s in (-1, 1)]; rolls((PL-.62, PL+.72), .6, 1.95, GUN, (GUN, CAST2), 14.0, 0, 1.0, 2.05); [box(XS-.75, XS+.75, YL+s*1.95-.5, YL+s*1.95+.5, 3.1, 5.4, GUN) for s in (-1, 1)]; [tube([(XS, YL+s*1.95, 5.3), (XS, YL+s*1.95, 7.6)], .34, INOX) for s in (-1, 1)]
-    box(XS-1.5, XS+1.5, YL-2.6, YL+2.6, 8.9, 9.35, GUN); [(loft(XS-.75, XS+.75, YL+s*1.95-.6, YL+s*1.95+.6, .12, [(9.35, 0), (10.0, 0), (10.2, .15)], BEDW), lathe((XS+.7, YL+s*1.95, 9.8), E, [(0, .3), (.1, .42), (1.35, .42), (1.45, .3), (1.45, 0)], MTEAL, 40)) for s in (-1, 1)]; fence([(XS-1.4, YL-2.5), (XS+2.2, YL-2.5), (XS+2.2, YL+2.5), (XS-1.4, YL+2.5), (XS-1.4, YL-2.5)], 9.35, YEL); box(XS+1.4, XS+2.25, YL-2.6, YL+2.6, 9.22, 9.35, GRATE); steps(XS+2.3, YL-1.2, .25+PL+.2, 10.4, (1, 0)); [box(XS+s*1.6-.3, XS+s*1.6+.3, YL-1.4, YL+1.4, 7.1, 8.3, OX) for s in (-1, 1)]
-    loft(11.4, 14.6, 14.0, 15.9, .2, [(.25, 0), (3.9, 0), (4.3, .35)], BEDW); [loft(11.36, 14.64, 13.96, 15.94, .2, [(z, 0), (z+.14, 0)], GUN) for z in (.25, 1.5, 2.9)]; lathe((XS, 15.9, 2.55), Nn, [(0, 0), (0, .95), (.3, .95), (.3, .7), (.7, .7), (.7, 0)], GUN, 48)
-    motor(16.5, 21.4, 2.55, 2.0, MTEAL, GUN); loft(11.3, 14.7, 17.3, 20.7, .2, [(4.3, 0), (5.9, 0), (6.2, .25)], BEDW); [box(11.24, 11.32, 17.6+.52*i, 17.98+.52*i, 4.6, 5.6, GUN) for i in range(6)]; [box(14.68, 14.76, 17.6+.52*i, 17.98+.52*i, 4.6, 5.6, GUN) for i in range(6)]; [bigfan(XS, y, 6.42, .72, GUN, BRUSH, STEEL) for y in (18.2, 19.9)]
-    loft(16.0, 19.5, 13.6, 23.4, .2, [(.25, 0), (4.3, 0), (4.6, .2)], OX); loft(15.97, 19.53, 13.57, 23.43, .2, [(.25, 0), (.65, 0)], GUN); [(box(19.48, 19.56, y, y+1.45, .8, 3.6, BRUSH), box(19.54, 19.6, y+.15, y+1.3, 2.9, 3.4, GUN)) for y in [14.0+1.8*i for i in range(5)]]; [box(16.4, 19.1, y, y+.9, 4.55, 5.1, GUN) for y in (14.6, 16.6, 18.6, 20.6)]; [box(14.7, 16.1, y-.16, y+.16, 3.7, 3.85, GUN) for y in (18.2, 19.6)]; [tube([(14.6, y+q, 3.9), (16.1, y+q, 3.9)], .055, DARK) for y in (18.2, 19.6) for q in (-.09, .09)]
-    furnace(BEDW, GUN, HOT); revolve((2.3, 20.8), [(5.3, .95), (6.0, .95), (6.3, .7), (14.6, .62), (14.6, .72), (14.9, .72), (14.9, .5)], INOX, 48); [ring((2.3, 20.8), .62, .76, z, GUN, .12) for z in (8.6, 11.6)]; loft(3.4, 6.6, 18.6, 21.9, .2, [(5.3, 0), (7.0, 0), (7.3, .25)], OX); pipe([(3.5, 20.8, 6.5), (2.7, 20.8, 6.5)], .5, INOX); lathe((5.0, 18.6, 6.2), -Nn, [(0, .5), (.7, .5), (.7, .62), (1.0, .62), (1.0, .3)], MTEAL, 40)
-    pipe([(7.35, 23.6, 3.9), (7.35, 13.2, 3.9)], .16, mat("gas blue", "4f7fa3", .45), .3); [pipe([(7.35, y, 3.9), (7.35, y, 2.95), (7.0, y, 2.95)], .09, mat("gas blue2", "4f7fa3", .45), .15) for y in (14.2, 17.0, 19.8)]; [box(7.0, 7.5, y-.08, y+.08, 3.6, 3.72, GUN) for y in (15.6, 18.4, 21.2)]
-    cab(7.75, 10.25, 12.8, 15.1, 3.95, 6.4, BEDW, GUN); steps(10.75, 14.4, .25, 4.0, (1, 0))
-    shear(17.9, PL, OX, lambda x, H: (loft(x-.6, x+.6, YL-1.5, YL+1.5, .12, [(H, 0), (H+.7, 0), (H+.85, .12)], GUN), lathe((x, YL+1.5, H+.45), Nn, [(0, .3), (.1, .38), (1.0, .38), (1.1, .28), (1.1, 0)], MTEAL, 36)), 4.8); skip(16.6, 19.6, 4.7, 7.1, 1.6, MTEAL, 34, 6)
-    rack(.7, 10.2, 2.7, 8.1, 1.25, GUN, "bars", 11); loft(.8, 8.2, .6, 2.1, .12, [(.25, 0), (1.05, 0), (1.05, .16), (.95, .16)], BRUSH); box(1.0, 8.0, .8, 1.9, .85, .98, ZN); [box(x-.12, x+.12, .5, 2.2, .25, 1.15, GUN) for x in (1.6, 4.5, 7.4)]; [box(x-.06, x+.06, 1.95, 2.9, 1.05, 1.25, GUN) for x in (2.2, 6.6)]
-    plates(11.5, 15.2, .8, 3.0, 18, COLD); spare(12.0, 4.0, 6.7, .5, GUN, 2); bundles(8.6, .75, 2.3, COLD, 2)
-    plates(15.9, 18.9, .8, 2.9, 11, COLD); crane(11.3, 10.75, 19.6, 3.4, 12.9, 5.6, GUN, 8.9)
+    """New machinery in pale paint and dark steel. Every stand has a motor of its own beside it, standing upright, so the table lies level. The tunnel furnace heats cold metal."""
+    box(3.2, 18.4, 6.9, 20.0, .25, .28, GUN); snake(GUN, GUN); load("beams"); Z = (LO-.5, LO+.58)
+    for i, x in enumerate(LX):
+        stand(x, 4.3, BEDW, GUN, Z, (.5, .5), (GUN, CAST2), 2 if i > 1 else 0); [(loft(x+s*.95-.3, x+s*.95+.3, YS-.5, YS+.5, .1, [(4.25, 0), (4.8, 0), (4.95, .12)], GUN), tube([(x+s*.95, YS, 3.0), (x+s*.95, YS, 4.3)], .2, INOX)) for s in (-1, 1)]
+        X = x+1.65; loft(X-.47, X+.47, YS-.75, YS+.75, .1, [(.25, 0), (2.35, 0), (2.55, .12)], OX); revolve((X, YS), [(2.5, .6), (2.62, .6), (2.62, .5), (4.7, .5), (4.7, .56), (4.85, .56), (5.05, .3), (5.05, 0)], MTEAL, 40); [box(X+.5*math.cos(a)-.03, X+.5*math.cos(a)+.03, YS+.5*math.sin(a)-.03, YS+.5*math.sin(a)+.03, 2.8, 4.55, GUN) for a in [math.tau*k/10 for k in range(10)]]; [tube([(X-.45, YS, z), (X-.75, YS, z)], .17, STEEL) for z in Z]
+    # Platform over both rear turns: water tanks, pumps, coolers.
+    deck(6.25, 18.65, 15.7, 19.95, 4.6, GUN, ((9.15, 15.95), (12.45, 15.95), (12.45, 19.75), (15.75, 15.95), (18.48, 15.95), (18.48, 19.75), (6.45, 19.75), (6.45, 15.95)))
+    for y, m in ((17.0, BEDW), (18.8, OX)): lathe((7.6, y, 5.75), E, [(0, 0), (.05, .5), (.35, .8), (4.4, .8), (4.7, .5), (4.75, 0)], m, 48); [lathe((q, y, 5.75), E, [(0, .8), (0, .84), (.12, .84), (.12, .8)], GUN, 48) for q in (8.3, 9.9, 11.4)]; [box(q-.15, q+.15, y-.6, y+.6, 4.6, 5.15, GUN) for q in (8.5, 11.2)]
+    loft(13.3, 17.9, 16.4, 19.3, .2, [(4.6, 0), (6.5, 0), (6.75, .2)], BEDW); [bigfan(q, 17.85, 6.95, .95, GUN, BRUSH, STEEL) for q in (14.5, 16.7)]; [box(13.24+.0, 13.31, 16.7+.42*i, 17.0+.42*i, 4.9, 6.2, GUN) for i in range(6)]; [box(13.7+.5*i, 14.06+.5*i, 16.33, 16.41, 4.9, 6.2, GUN) for i in range(8)]
+    pipe([(12.35, 17.0, 5.75), (12.8, 17.0, 5.75), (12.8, 15.2, 5.75), (12.8, 15.2, 3.6)], .14, INOX, .25); pipe([(3.4, 15.0, 3.6), (18.4, 15.0, 3.6)], .14, INOX); [pipe([(q, 15.0, 3.6), (q, 14.55, 3.6), (q, 14.4, 3.1)], .08, INOX, .15) for q in LX]; steps(18.75, 18.2, .25, 4.7, (1, 0))
+    # In the front turns: oil pumps under teal motors. Between them the cabin. In the west strip the switch house.
+    for X in (5.85, 12.45): body(X-.72, X+.72, 9.3, 11.9, .25, 1.35, OX, .1); lathe((X, 9.55, 1.75), Nn, [(0, 0), (0, .3), (1.0, .3), (1.05, .2), (1.4, .2), (1.4, 0)], MTEAL, 32); body(X-.55, X+.55, 11.1, 11.75, 1.35, 2.2, BEDW, .08); pipe([(X, 11.0, 1.75), (X, 12.2, 1.75), (X, 12.2, 3.4)], .09, INOX, .2)
+    cabin(8.15, 10.15, 7.4, 9.6, 2.9, 5.1, BEDW, GUN, ((8.45, 7.6), (9.85, 7.6), (8.45, 9.4), (9.85, 9.4))); steps(9.15, 9.75, .25, 3.0, (0, 1))
+    loft(.4, 2.68, 7.6, 15.6, .2, [(.25, 0), (3.4, 0), (3.7, .2)], OX); loft(.37, 2.71, 7.57, 15.63, .2, [(.25, 0), (.6, 0)], GUN); [(box(2.66, 2.74, y, y+1.2, .75, 3.0, BRUSH), box(2.72, 2.78, y+.12, y+1.08, 2.35, 2.8, GUN)) for y in [7.95+1.5*i for i in range(5)]]; [box(.8, 2.3, y, y+.8, 3.65, 4.15, GUN) for y in (8.4, 10.6, 12.8)]
+    revolve((1.6, 17.2), [(.25, 1.35), (.5, 1.35), (.5, 1.25), (5.6, 1.25), (6.05, .7), (6.05, 0)], INOX, 48); [ring((1.6, 17.2), 1.24, 1.33, z, GUN, .1) for z in (1.6, 3.4, 5.2)]; spare(5.3, 15.6, 18.0, .42, GUN, 2, 1)
+    furn(BEDW, GUN, 4.7); loft(11.7, 19.2, 21.25, 23.2, .18, [(4.6, 0), (6.2, 0), (6.5, .2)], OX); [box(12.2+.62*i, 12.6+.62*i, 21.19, 21.28, 4.95, 6.0, GUN) for i in range(7)]; [lathe((17.6, y, 5.5), E, [(0, 0), (0, .3), (1.75, .3), (1.75, .42), (2.05, .42), (2.05, .2)], MTEAL, 32) for y in (21.75, 22.7)]
+    outlet([(11.8, 22.2, 5.6), (1.35, 22.2, 5.6), (1.35, 19.5, 5.6), (1.35, 19.5, 1.5), (.1, 19.5, 1.5)], SHEETM, ((8.6, 23.3, 5.15), (3.2, 23.3, 5.15)), GUN); [box(q-.08, q+.08, 21.7, 23.4, 4.98, 5.14, GUN) for q in (8.6, 3.2)]
+    gas = mat("gas blue", "4f7fa3", .45); pipe([(19.0, 20.45, .5), (19.0, 20.45, 3.0), (11.6, 20.45, 3.0)], .11, gas, .2); [pipe([(q, 20.45, 3.0), (q, 20.45, 2.0), (q, 20.7, 2.0)], .07, gas, .12) for q in (12.35, 15.25, 18.15)]
+    shear(OX, lambda x, y, H: (loft(x-1.2, x+1.2, y-.55, y+.55, .1, [(H, 0), (H+.6, 0), (H+.75, .1)], GUN), lathe((x+1.2, y, H+.35), E, [(0, .28), (.1, .34), (.8, .34), (.9, .2), (.9, 0)], MTEAL, 32)), H=3.7); skip(18.35, 19.85, 5.9, 9.2, 1.35, MTEAL, 26, 6)
+    rack(8.3, 16.55, .7, 6.0, RACK, GUN, "beams"); loft(.7, 7.9, .5, 1.9, .12, [(.25, 0), (1.05, 0), (1.05, .16), (.95, .16)], BRUSH); box(.9, 7.7, .7, 1.7, .85, .98, ZN); [box(x-.12, x+.12, .4, 2.0, .25, 1.15, GUN) for x in (1.4, 4.3, 7.2)]
+    plates(.7, 2.9, 2.5, 4.5, 17, COLD); plates(3.3, 5.4, 2.5, 4.5, 14, CUP); plates(5.8, 7.7, 2.5, 4.5, 8, LEAD); beamstack(.7, 6.8, 5.2, COLD, 3, 1); crane(7.7, 3.05, 19.35, 10.95, 16.05, YS, GUN, 6.0, .32)
 
 
 def g3():
-    """Composite shells, stainless and glass. The main stand works in a closed room that catches its smoke; a small second stand rolls thin sheet and foil from coil to coil."""
-    lane(1.05, PL, GUN); hood(11.6, 23.4, 3.4, [SMOOTH], BRUSH); table(.5, 10.6, PL, GUN); table(15.6, 19.6, PL, GUN); pieces(1.2, 16.9, .07, 1.25)
-    [frame_(YL+s*1.95-.55, YL+s*1.95+.55, 2.05, 8.6, BRUSH, GUN, 1.0) for s in (-1, 1)]; rolls((PL-.62, PL+.70), .6, 1.95, GUN, (GUN, STEEL), 14.0, 0, 1.0, 2.05); [box(XS-.75, XS+.75, YL+s*1.95-.5, YL+s*1.95+.5, 3.1, 5.0, GUN) for s in (-1, 1)]; [(tube([(XS, YL+s*1.95, 4.9), (XS, YL+s*1.95, 7.4)], .4, INOX), revolve((XS, YL+s*1.95), [(8.4, .95), (10.3, .95), (10.5, .8), (10.5, 0)], INOX, 48), revolve((XS, YL+s*1.95), [(9.1, .95), (9.1, 1.02), (9.25, 1.02), (9.25, .95)], GUN, 48)) for s in (-1, 1)]
-    # The room round the stand: chamfered corner posts, a clear front, a roof that draws the smoke off.
-    x0, x1, y0, y1, k, zt = 10.5, 15.7, 6.6, 12.5, .7, 8.9; C = corners(x0, x1, y0, y1, k); loft(x0, x1, y0, y1, k, [(zt-.9, 0), (zt, 0), (zt+.55, .7)], SMOOTH); loft(x0-.03, x1+.03, y0-.03, y1+.03, k, [(zt-.9, 0), (zt-.6, 0)], GUN); [bar((*q, .25), (*q, zt-.7), .22, .22, SMOOTH) for q in C]
-    P_ = lambda a, b, z0, z1: mesh([(*a, z0), (*b, z0), (*b, z1), (*a, z1)], [(0, 1, 2, 3)], WGLASS); P_(C[0], C[1], 1.2, zt-.9); [P_(C[i], C[i+1], .9, zt-.9) for i in (1, 3, 5)]; P_(C[7], C[0], .9, zt-.9); P_((x0, y0+k), (x0, y1-k), 3.4, zt-.9); P_((x1, y0+k), (x1, y1-k), 3.4, zt-.9); [bar((*C[i], 4.6), (*C[(i+1) % 8], 4.6), .12, .12, BRUSH) for i in range(8)]; [bar((x, y0, 1.), (x, y0, zt-.8), .1, .1, BRUSH) for x in (12.3, 13.9)]; box(x0+k, x1-k, y0-.06, y0+.08, .25, 1.25, SMOOTH); [bar((x, y0+k, 3.4), (x, y1-k, 3.4), .16, .16, GUN) for x in (x0, x1)]
-    [tube([(XS+.8, YL+s*1.4, 9.9), (XS+1.6, YL+s*1.2, 10.6), (XS+2.3, YL+s*1.1, 10.0), (XS+2.4, YL+s*1.1, 9.2)], .09, DARK, .5) for s in (-1, 1)]
-    # Smoke: a polished duct to the filter house and its stack.
-    duct([(14.6, 12.0, 9.9), (14.6, 15.6, 9.9), (17.8, 15.6, 9.9), (17.8, 17.2, 9.9)], .62, SHEETM); box(13.9, 15.3, 10.9, 12.4, 9.1, 9.9, SMOOTH); loft(16.0, 19.6, 16.6, 20.8, .45, [(3.4, 0), (10.9, 0), (11.4, .5)], SMOOTH); [box(19.57, 19.66, 17.1+1.15*i, 18.0+1.15*i, 4.6, 10.3, BRUSH) for i in range(3)]; [loft(15.97, 19.63, 16.57, 20.83, .45, [(z, 0), (z+.2, 0)], GUN) for z in (3.4, 7.4)]
-    for y in (17.7, 19.7): lathe((17.8, y, 3.4), -U, [(0, 1.0), (1.5, .3), (1.8, .3)], BRUSH, 40)
-    [box(x-.16, x+.16, y-.16, y+.16, .25, 3.5, GUN) for x in (16.3, 19.3) for y in (16.9, 20.5)]; revolve((17.8, 22.3), [(.25, 1.05), (.6, 1.05), (.8, .8), (14.6, .7), (14.6, .82), (15.0, .82), (15.0, .55)], INOX, 48); [ring((17.8, 22.3), .7, .84, z, GUN, .12) for z in (6., 10., 13.)]; pipe([(17.8, 20.6, 9.2), (17.8, 21.8, 9.2)], .5, INOX)
-    rloft(11.3, 14.7, 14.0, 21.6, .5, [(.25, 0), (5.0, 0), (5.7, .6)], SMOOTH); rloft(11.27, 14.73, 13.97, 21.63, .5, [(.25, 0), (.7, 0)], GUN); [box(14.68, 14.77, 16.4+.42*i, 16.7+.42*i, 1.5, 4.3, GUN) for i in range(10)]; [bigfan(XS, y, 5.95, .8, GUN, BRUSH, STEEL) for y in (17.2, 19.4)]; box(12.0, 14.0, 13.9, 14.05, .8, 3.4, GUN)
-    furnace(SMOOTH, BRUSH, HOT, 5.6, 1); [revolve((x, 21.), [(5.4, .75), (6.2, .75), (6.4, .5), (12.6, .45), (12.6, .55), (12.9, .55), (12.9, .35)], INOX, 48) for x in (2.6, 5.0)]; [revolve((x, y), [(5.5, .42), (6.6, .42), (6.7, .3), (6.7, 0)], BRUSH, 40) for x in (2.0, 3.8, 5.6) for y in (13.6, 15.7, 17.8)]; [pipe([(2.0, y, 6.35), (5.6, y, 6.35)], .11, INOX) for y in (13.6, 15.7, 17.8)]
-    cab(7.75, 10.25, 12.9, 15.2, 4.05, 6.6, SMOOTH, BRUSH); steps(10.75, 14.4, .25, 4.1, (1, 0))
-    shear(18.0, PL, SMOOTH, lambda x, H: (loft(x-.62, x+.62, YL-1.6, YL+1.6, .2, [(H, 0), (H+.35, 0), (H+.6, .25)], GUN), [revolve((x, YL+s*.8), [(H+.5, .32), (H+1.5, .32), (H+1.6, .2), (H+1.6, 0)], INOX, 32) for s in (-1, 1)]), 4.6)
-    # Scrap leaves as pressed blocks.
-    e = random.Random(3); [box(17.0+.86*i+e.uniform(-.04, .04), 17.76+.86*i, 5.9+.86*j, 6.66+.86*j, .25+.72*z, .93+.72*z, (W3, STEEL, COLD, ROD)[(i+j*2+z) % 4]) for i in range(3) for j in range(2) for z in range(2 if i else 3)]
-    # The finishing stand: two thin rolls between two thick ones, a coil on either side.
-    xf, yf, z = 15.5, 3.2, 2.35; loft(11.0, 19.7, 1.6, 4.9, .3, [(.25, 0), (.55, 0), (.65, .1)], GUN)
-    for s in (-1, 1): y = yf+s*1.05; slab_y([(xf-1.15, .6), (xf+1.15, .6), (xf+1.15, 4.2), (xf+.8, 4.6), (xf-.8, 4.6), (xf-1.15, 4.2)], y-.28, y+.28, SMOOTH); box(xf-.55, xf+.55, y-.32, y+.32, .9, 3.95, GUN); [lathe((xf, y-.36, q), Nn, [(0, 0), (0, r_), (.72, r_), (.72, 0)], INOX, 40) for q, r_ in ((1.47, .4), (z-.17, .13), (z+.17, .13), (3.23, .4))]; revolve((xf, y), [(4.6, .36), (5.1, .36), (5.2, .25), (5.2, 0)], INOX, 32)
-    [lathe((xf, yf-.75, q), Nn, [(0, 0), (0, r_), (1.5, r_), (1.5, 0)], INOX, 56) for q, r_ in ((1.47, .7), (z-.17, .17), (z+.17, .17), (3.23, .7))]
-    for a, b in ((11.2, 14.1), (16.9, 19.5)):
-        [box(a, b, yf+t*.72-.07, yf+t*.72+.07, z-.4, z-.12, BRUSH) for t in (-1, 1)]; [lathe((a+.2+(b-a-.4)*i/6, yf-.7, z-.12), Nn, [(0, 0), (0, .1), (1.4, .1), (1.4, 0)], INOX, 20) for i in range(7)]; [box(q-.08, q+.08, yf+t*.72-.08, yf+t*.72+.08, .6, z-.4, GUN) for q in (a+.2, b-.2) for t in (-1, 1)]
-    box(13.2, 17.6, yf-.58, yf+.58, z-.015, z+.015, ALU); box(11.3, 12.9, yf-.58, yf+.58, z-.015, z+.03, COLD); [box(17.9+.02*(i % 2), 19.4, yf-.6, yf+.6, z+.0+.04*i, z+.03+.04*i, ALU) for i in range(5)]
-    for x in (12.1, 18.6): [bar((x, yf+t*1.15, .6), (x, yf+t*1.15, 4.0), .16, .16, SMOOTH) for t in (-1, 1)]; box(x-.16, x+.16, yf-1.3, yf+1.3, 3.85, 4.15, SMOOTH); tube([(x, yf, 3.9), (x, yf, 3.0)], .07, INOX); box(x-.5, x+.5, yf-.4, yf+.4, 2.88, 3.0, GUN)
-    lathe((14.85, 5.2, 1.5), -Nn*-1, [(0, .45), (.1, .55), (1.0, .55), (1.1, .4), (1.1, 0)], MTEAL, 40); lathe((16.15, 5.2, 1.5), Nn, [(0, .45), (.1, .55), (1.0, .55), (1.1, .4), (1.1, 0)], MTEAL, 40); [box(x-.4, x+.4, 5.2, 6.2, .25, 1.0, GUN) for x in (14.85, 16.15)]; box(14.3, 16.7, 4.5, 5.2, .6, 2.2, SMOOTH)
-    # The rack, its hot half under a glass cover with water sprays.
-    rack(.7, 9.9, 1.0, 8.1, 1.25, BRUSH, "sheets", 11); [bar((x, 5.1, .25), (x, 5.1, 3.2), .14, .14, BRUSH) for x in (.7, 3.8, 6.8, 9.9)]; [bar((x, 8.0, .25), (x, 8.0, 3.6), .14, .14, BRUSH) for x in (.7, 3.8, 6.8, 9.9)]; mesh([(.6, 4.95, 3.2), (10.0, 4.95, 3.2), (10.0, 8.1, 3.65), (.6, 8.1, 3.65)], [(0, 1, 2, 3)], WGLASS); [bar((x, 4.95, 3.24), (x, 8.1, 3.69), .12, .1, BRUSH) for x in (.7, 3.8, 6.8, 9.9)]; [tube([(.7, y, zz), (9.9, y, zz)], .08, INOX) for y, zz in ((5.8, 3.1), (7.2, 3.3))]
-    crane(11.9, 10.1, 19.65, 1.0, 13.3, 3.2, SMOOTH, 8.6, .4)
+    """Composite shells, stainless and glass. Every stand works under a cover, its smoke goes to a filter over the rear turn; the front turns run under glass; a small finishing stand makes thin sheet."""
+    box(3.2, 18.4, 6.9, 20.0, .25, .28, GUN); snake(BRUSH, GUN); load("sheets"); Z = (LO-.24-.5, LO-.2, LO+.24, LO+.24+.7); r = (.5, .2, .2, .5); Z = (LO-.92, LO-.2, LO+.25, LO+.97)
+    for i, x in enumerate(LX):
+        stand(x, 4.1, BRUSH, GUN, Z, r, (GUN, STEEL), 0); rloft(x-1.2, x+1.2, YS-1.15, YS+1.15, .35, [(3.35, 0), (4.9, 0), (5.35, .4)], SMOOTH); rloft(x-1.22, x+1.22, YS-1.17, YS+1.17, .35, [(3.35, 0), (3.55, 0)], GUN); [revolve((x+s*.6, YS-.35), [(5.2, .3), (5.75, .3), (5.85, .2), (5.85, 0)], INOX, 28) for s in (-1, 1)]
+        X = x+1.65; rloft(X-.42, X+.42, YS-.95, YS+.95, .2, [(.25, 0), (3.2, 0), (3.45, .2)], SMOOTH); [box(X-.3, X+.3, YS-1.0, YS-.93, .7+.3*k, .88+.3*k, GUN) for k in range(7)]
+    # Smoke: one duct over the row, a filter house over the second rear turn, a duct from there to the outlet.
+    duct([(3.6, 14.1, 6.5), (17.9, 14.1, 6.5)], .7, SHEETM); [box(x-.3, x+.3, 13.85, 14.35, 5.2, 6.2, GUN) for x in LX]; duct([(15.75, 14.1, 6.95), (15.75, 14.1, 8.6), (15.75, 17.0, 8.6)], .62, SHEETM)
+    loft(12.75, 19.7, 16.35, 20.35, .55, [(5.4, 0), (10.4, 0), (11.0, .6)], SMOOTH); [loft(12.72, 19.73, 16.32, 20.38, .55, [(z, 0), (z+.2, 0)], GUN) for z in (5.4, 8.3)]; [box(19.67, 19.76, 17.0+1.0*i, 17.75+1.0*i, 5.9, 9.9, BRUSH) for i in range(3)]; [box(13.5+1.15*i, 14.35+1.15*i, 16.29, 16.38, 5.9, 8.0, BRUSH) for i in range(5)]; [lathe((x, 18.35, 5.4), -U, [(0, 1.05), (1.2, .3), (1.5, .3)], BRUSH, 40) for x in (14.2, 16.2, 18.2)]
+    [box(x-.15, x+.15, y-.15, y+.15, .25, 5.45, GUN) for x, y in ((13.12, 16.6), (19.45, 16.6), (19.45, 20.1), (13.12, 20.1), (15.75, 16.6))]
+    outlet([(14.2, 20.2, 6.6), (14.2, 21.4, 6.6), (1.35, 21.4, 6.6), (1.35, 19.6, 6.6), (1.35, 19.6, 1.5), (.1, 19.6, 1.5)], SHEETM, ((10.3, 20.75, 6.15), (5.55, 20.9, 6.15)), GUN)
+    # Over the first rear turn: oil and water in one smooth block with fans on its back.
+    deck(6.25, 12.0, 15.7, 19.95, 4.5, GUN, ((6.45, 19.75), (9.15, 15.95), (11.8, 15.95), (11.8, 19.75), (6.45, 15.95)), BRUSH); rloft(7.5, 11.2, 16.4, 19.4, .5, [(4.5, 0), (6.6, 0), (7.1, .5)], SMOOTH); rloft(7.47, 11.23, 16.37, 19.43, .5, [(4.5, 0), (4.8, 0)], GUN); [bigfan(q, 17.9, 7.3, .78, GUN, BRUSH, STEEL) for q in (8.45, 10.25)]
+    # Glass over the front turns, on slim ribs.
+    for a, b in ((LX[0], LX[1]), (LX[2], LX[3])):
+        x0, x1, y0, y1 = a-.95, b+.95, 6.95, 11.3; loft(x0, x1, y0, y1, .9, [(LO+.15, 0), (LO+.95, 0), (LO+1.25, .55)], WGLASS); K_ = corners(x0, x1, y0, y1, .9); [bar((*K_[i], z), (*K_[(i+1) % 8], z), .1, .1, SMOOTH) for i in range(8) for z in (LO+.17, LO+.95)]; [bar((*q, LO+.15), (*q, LO+.95), .09, .09, SMOOTH) for q in K_]; [bar((x, y0, LO+.95), (x, y0, LO+.17), .07, .07, SMOOTH) for x in ((x0*2+x1)/3, (x0+x1*2)/3)]
+        xm = (a+b)/2; rloft(xm-.7, xm+.7, 9.4, 11.0, .2, [(.25, 0), (1.9, 0), (2.1, .2)], SMOOTH)
+    cabin(8.55, 9.75, 7.3, 9.8, 3.4, 5.6, SMOOTH, BRUSH, ((9.15, 7.6), (9.15, 9.5))); steps(9.15, 9.95, .25, 3.5, (0, 1))
+    rloft(.4, 2.68, 7.6, 16.6, .45, [(.25, 0), (4.2, 0), (4.7, .5)], SMOOTH); rloft(.37, 2.71, 7.57, 16.63, .45, [(.25, 0), (.65, 0)], GUN); [box(2.65, 2.74, 8.4+.5*i, 8.75+.5*i, 1.2, 3.6, GUN) for i in range(15)]; [bigfan(1.54, y, 4.95, .75, GUN, BRUSH, STEEL) for y in (9.4, 12.1, 14.8)]
+    furn(SMOOTH, BRUSH, 4.9, 1); [revolve((x, y), [(4.8, .42), (5.8, .42), (5.95, .28), (5.95, 0)], INOX if y > 22.5 else BRUSH, 36) for x in (15.6, 16.9, 18.2) for y in (22.0, 23.0)]; [pipe([(15.6, y, 5.6), (18.2, y, 5.6)], .12, INOX) for y in (22.0, 23.0)]; rloft(11.4, 14.6, 22.1, 23.4, .3, [(4.8, 0), (5.7, 0), (6., .3)], SMOOTH)
+    # The finishing stand in the last lane.
+    x, y = LX[4], 9.6
+    for s in (-1, 1): box(x+s*1.0-.2, x+s*1.0+.2, y-.75, y+.75, .25, 4.4, SMOOTH); box(x+s*1.0-.23, x+s*1.0+.23, y-.35, y+.35, .7, 3.7, GUN); revolve((x+s*1.0, y), [(4.4, .3), (5.0, .3), (5.1, .2), (5.1, 0)], INOX, 32)
+    loft(x-1.25, x+1.25, y-.8, y+.8, .15, [(4.0, 0), (4.35, 0), (4.5, .12)], SMOOTH); [lathe((x-.8, y, z), E, [(0, 0), (0, q), (1.6, q), (1.6, 0)], INOX, 48) for z, q in ((LO-.72, .42), (LO-.15, .13), (LO+.2, .13), (LO+.78, .42))]
+    e = random.Random(3); [box(18.45+.7*i, 19.08+.7*i, 5.0+.7*j, 5.63+.7*j, .25+.62*z, .82+.62*z, (W3, STEEL, COLD, ROD)[(i+j*2+z) % 4]) for i in range(2) for j in range(4) for z in range(2 if (i+j) % 3 else 3)]
+    rack(8.3, 16.55, .7, 6.0, RACK, BRUSH, "sheets", 8); [bar((x, y, .25), (x, y, 3.3), .12, .12, BRUSH) for x in (12.5, 16.7) for y in (.6, 6.1)]; mesh([(12.4, .5, 3.3), (16.8, .5, 3.3), (16.8, 6.2, 3.3), (12.4, 6.2, 3.3)], [(0, 1, 2, 3)], WGLASS); [bar((x, .5, 3.33), (x, 6.2, 3.33), .1, .1, BRUSH) for x in (12.4, 14.6, 16.8)]; [tube([(x, .6, 3.15), (x, 6.1, 3.15)], .07, INOX) for x in (13.6, 15.7)]
+    plates(.7, 2.9, 2.5, 4.5, 20, ALU); plates(3.3, 5.4, 2.5, 4.5, 17, CUP); plates(5.8, 7.7, 2.5, 4.5, 20, COLD); beamstack(.7, 6.8, .75, COLD, 3, 2); loft(.6, 7.8, 5.2, 6.2, .2, [(.25, 0), (1.0, 0), (1.1, .1)], SMOOTH)
+    crane(8.6, 3.05, 19.35, 10.95, 16.05, 12.4, SMOOTH, 7.2, .3)
 
 
-AIM = (10, 12, 5.9); FD, BD = (.62, -1., .66), (-.62, 1., .66); WIDE = 33.6; PW, PH = 1200, 1080         # the older drafts have used these names
-exec(OLD[OLD.index("\nbox(-400, 500, -400, 500"):].replace("(g1, g2, g3, g4)[G-1]()", "globals()['g%d' % G]() or {}").replace("pad(0, 12, 0, 18)", "pad(0, 20, 0, 24)").replace("people(*((5.9, .75), (11.3, 5.75 if G < 4 else 5.45)))", "people(*(((10.8, 3.4), (16., 5.7)) if G < 3 else ((10.5, 5.6),)))").replace("12-b.x, 18-b.y", "20-b.x, 24-b.y")
+AIM = (10, 12, 3.7); FD, BD = (.62, -1., .66), (-.62, 1., .66); WIDE = 33.6; PW, PH = 1200, 920         # the older drafts have used these names
+exec(OLD[OLD.index("\nbox(-400, 500, -400, 500"):].replace("(g1, g2, g3, g4)[G-1]()", "globals()['g%d' % G]() or {}").replace("pad(0, 12, 0, 18)", "pad(0, 20, 0, 24)").replace("people(*((5.9, .75), (11.3, 5.75 if G < 4 else 5.45)))", "people(*((7.98, 3.2), (9.15, 11.9)))").replace("12-b.x, 18-b.y", "20-b.x, 24-b.y")
      .replace("(.62, -1., .60)", "FD").replace("(-.62, 1., .60)", "BD").replace("(6, 9, 9.7)", "AIM").replace("scale=31., w=1040, h=1300", "scale=WIDE, w=PW, h=PH").replace("scale = max((max(a)-min(a)), (max(b)-min(b))*w/h)*1.13", "scale = max((max(a)-min(a))*max(1, h/w), (max(b)-min(b))*max(1, w/h))*1.13").replace("w=1536, h=1024, fit=True", "w=1536, h=1024, fit=True"))
