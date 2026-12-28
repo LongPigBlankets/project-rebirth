@@ -1,15 +1,15 @@
 # Contactor as a glass rain tower: the build
 
-Models `assets/buildings/contactor_rain_plant/contactor_rain_g1.glb` to `_g4.glb`, builder `tools/blender/contactor_rain_builder.py` (with `contactor_rain_g2_builder.py`, `_g3_`, `_g4_`), motion `scripts/contactor_rain_model.gd` (called by nothing). Built to the mockups `docs/plans/contactor-rain-g1..4-mockup.jpg`. Nothing is installed in the game.
+Models `assets/buildings/contactor_rain_plant/contactor_rain_g1.glb` to `_g4.glb`, builder `tools/blender/contactor_rain_builder.py` (with `contactor_rain_g2_builder.py`, `_g3_`, `_g4_`), motion `scripts/contactor_rain_model.gd`. Built to the mockups `docs/plans/contactor-rain-g1..4-mockup.jpg`. **Approved by the owner and in the game since 28 December.**
 
 ![Mockup, front and rear](review.jpg)
 
 | Grade | Height | Near | Middle | Far | Parts that hang | Places cut |
 |---|---|---|---|---|---|---|
-| G1 | 13.55 m | 80,888 | 26,854 | 9,626 | 0 | 90 |
-| G2 | 15.09 m | 99,282 | 36,678 | 14,080 | 0 | 87 |
-| G3 | 19.61 m | 110,360 | 42,276 | 18,008 | 0 | 88 |
-| G4 | 22.44 m | 93,856 | 44,784 | 14,956 | 0 | 101 |
+| G1 | 13.55 m | 80,888 | 26,854 | 9,626 | 0 | 86 |
+| G2 | 15.09 m | 100,956 | 37,630 | 14,600 | 0 | 83 |
+| G3 | 19.61 m | 110,712 | 42,660 | 18,008 | 0 | 82 |
+| G4 | 22.44 m | 94,334 | 45,312 | 14,956 | 0 | 94 |
 
 Limits: 130,000, 60,000 and 22,000 triangles. The places cut between different machines were read through, those within one machine only in part. What is left is meant: pipes entering vessels, ducts entering walls, beams in posts, rods that carry the trays.
 
@@ -62,3 +62,8 @@ Places are metres from the south-west corner. Tiles are 2 m, counted from the no
 - A frame now closes the slats round the gas duct (G2 to G4), a plate carries the side pipe on G4's belt, and G1's water deck is lined with dark timber instead of black.
 - Checked again on all four: nothing hangs, no new open pipe end, three distances alike. Not repeated: the rain's loop and the script (neither was touched).
 - Still open from the review: no cage on the stripping column's ladder at G4, the gallery's north-east part cannot be reached (G1 to G3), two silo posts end free (G3), the condenser house is dark from behind (G4).
+
+## For the game (owner, 28 December)
+- **Rain:** "fixed as textures or materials so they get less impacted by lighting". The colour now sits half in the picture that daylight lights and half in the water's own light. Measured on G2 in the running game: brightness 0.50 to 0.58 by day and 0.39 to 0.40 at 18:41 and 00:30, with the same hue.
+- **Ducts:** "stainless and shiny". Polished sheet with bands at G2 to G4. G1's riveted tin duct stays.
+- **Checked again:** pipes, clashes, `contactor_test` (615 checks), and the whole test run against the one before the installation: no new failure. **Not repeated after the ducts changed:** the pictures of the three distances.

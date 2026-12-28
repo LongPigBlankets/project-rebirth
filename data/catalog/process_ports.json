@@ -28,7 +28,13 @@
     ]
   },
   {
-    "hosts":["contactor_g1","contactor_g2","contactor_g3","contactor_g4","condenser_g2","condenser_g3"],
+    "hosts":["contactor_g1","contactor_g2","contactor_g3","contactor_g4"],
+    "ports":[
+      {"id":"liquor_out","offset":[5,7],"direction":"east","kind":"out","transport_class":"liquid","height":0.65}
+    ]
+  },
+  {
+    "hosts":["condenser_g2","condenser_g3"],
     "ports":[
       {"id":"liquor_out","offset":[2,2],"direction":"east","kind":"out","transport_class":"liquid","height":0.65}
     ]

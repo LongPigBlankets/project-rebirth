@@ -13,7 +13,7 @@ const CONCRETE_WEAR:="res://assets/materials/industrial/surface_wear_concrete.pn
 const DETAILED:=["salvage_","advanced_","Kiln_Brick","FiredBrick","Steelworks_Iron","Timber","weathering","baked albedo","_albedo","Canvas","timber_grain","timber_boards","slate_courses"]
 ## The brick picture holds 11 courses. Most models lay it once per 4.2 m, which makes a course 38 cm high.
 const BRICK_REPEAT:=3.7
-const BRICK_KINDS:=["boiler","burner_g2","process_chamber_g2","coking_furnace","water_wheel","piston_chamber","shaft_corner","shaft_tee","shaft_cross","rolling_mill","rolling_mill_g2","steam_engine","steam_turbine","drawing_extrusion","process_heat_recovery_g2","transmission_g2","transmission_g2_corner","transmission_g2_tee","transmission_g2_cross","heat_battery_g1","joining_g1","crusher_g1","gas_storage_g1","gas_storage_g2","retort","brick_retort","particulate_filter_g1","contactor_g1","workshop_room_electrical","workshop_room_forge","workshop_room_forge_g2","workshop_room_mechanical","workshop_room_tools","liquid_filter_g1","separator_g1","machine_works"]
+const BRICK_KINDS:=["boiler","burner_g2","process_chamber_g2","coking_furnace","water_wheel","piston_chamber","shaft_corner","shaft_tee","shaft_cross","rolling_mill","rolling_mill_g2","steam_engine","steam_turbine","drawing_extrusion","process_heat_recovery_g2","transmission_g2","transmission_g2_corner","transmission_g2_tee","transmission_g2_cross","heat_battery_g1","joining_g1","crusher_g1","gas_storage_g1","gas_storage_g2","retort","brick_retort","particulate_filter_g1","workshop_room_electrical","workshop_room_forge","workshop_room_forge_g2","workshop_room_mechanical","workshop_room_tools","liquid_filter_g1","separator_g1","machine_works"]
 ## Laid at a course of about 18 cm.
 const BRICK_HALF_KINDS:=["workshop","advanced_workshop"]
 ## Large and right-sized brick in one mesh: projected in metres instead of by UV.
@@ -54,8 +54,6 @@ const PAINTED:={
 	"compressor_g4":["CleanEnamel"],
 	"condenser_g2":["CleanEnamel"],
 	"condenser_g3":["CleanEnamel"],
-	"contactor_g3":["CleanEnamel"],
-	"contactor_g4":["CleanEnamel","SheetGrey"],
 	"fractionating_tray_g2":["CleanEnamel"],
 	"fractionating_tray_g3":["CleanEnamel"],
 	"fractionating_tray_g4":["NeutralEnamel"],
@@ -87,8 +85,6 @@ const DARKENED:={
 ## Single faults from the finish review of 2026-12-23. "Node/Part" names one node's part, "Part" every node's.
 const RECOATED:={
 	# Yellow is for safety only, but these access rails are plain steel (owner, 2026-12-23).
-	"contactor_g3":{"Access/SafetyYellow":"plate"},
-	"contactor_g4":{"Access/SafetyYellow":"plate"},
 	# Tech Level 1: wood where it had iron, sheet or paint.
 	"separator_g1":{"Static/ForgedIron":"timber","Vessels/ForgedIron":"timber","FeedHoppers/ForgedIron":"timber","DrawGates/ForgedIron":"timber"},
 	"workshop":{"Reclaimed_Roof":"boards"},

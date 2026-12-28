@@ -12708,24 +12708,29 @@
   },
   {
     "id": "contactor_g1",
+    "ladder": "contactor",
     "grade": 1,
     "tech_level": 2,
     "industry": "chemistry",
-    "name": "Contactor G1 · Basic scrubber",
+    "name": "Contactor G1",
     "footprint": [
-      3,
-      3
+      6,
+      9
     ],
-    "asset": "res://assets/buildings/reviewed/contactor_g1.glb",
-    "factory": "workshop",
+    "asset": "res://assets/buildings/contactor_rain_plant/contactor_rain_g1.glb",
+    "factory": "power",
     "prototype": true,
-    "hit_height": 7.1,
+    "hit_height": 13.6,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "piping": 10,
+      "wood": 60,
+      "brick": 24,
+      "iron": 20,
+      "vessel": 2,
+      "piping": 14,
       "moving_parts": 5
     },
     "construction_hours": 48,
@@ -12742,58 +12747,44 @@
     },
     "provisional": [
       "construction_cost",
+      "construction_hours",
       "research",
       "unlock"
     ],
-    "description": "Contactor G1 · Basic scrubber.",
+    "description": "Gas climbs an old timber tower behind salvaged windows while a cool liquid rains down through it and takes out what is not wanted. A brick retort beside it bakes coal into gas with coal of its own.",
     "ports": [
       {
         "id": "gas_in",
         "offset": [
           0,
-          1
+          6
         ],
         "direction": "west",
         "kind": "in",
         "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "coal_gas",
-          "fuel_gas",
-          "air_gas"
-        ]
+        "height": 0.45
       },
       {
         "id": "gas_out",
         "offset": [
-          2,
-          1
+          5,
+          6
         ],
         "direction": "east",
         "kind": "out",
         "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "coal_gas",
-          "fuel_gas",
-          "air_gas"
-        ]
+        "height": 0.45
       },
       {
         "id": "media_in",
         "offset": [
-          1,
-          2
+          3,
+          8
         ],
         "direction": "south",
         "kind": "in",
         "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "water",
-          "aromatics",
-          "solvent"
-        ]
+        "height": 0.65
       },
       {
         "id": "spent_out",
@@ -12804,12 +12795,7 @@
         "direction": "north",
         "kind": "out",
         "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "ammonia_liquor",
-          "black_water",
-          "sour_water"
-        ]
+        "height": 0.65
       }
     ],
     "port_areas": [],
@@ -12818,27 +12804,32 @@
   },
   {
     "id": "contactor_g2",
+    "ladder": "contactor",
     "grade": 2,
     "tech_level": 3,
     "industry": "chemistry",
-    "name": "Contactor G2 · Packed contactor",
+    "name": "Contactor G2",
     "footprint": [
-      3,
-      3
+      6,
+      9
     ],
-    "asset": "res://assets/buildings/reviewed/contactor_g2.glb",
-    "factory": "workshop",
+    "asset": "res://assets/buildings/contactor_rain_plant/contactor_rain_g2.glb",
+    "factory": "power",
     "prototype": true,
-    "hit_height": 8.7,
+    "hit_height": 15.1,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "piping": 10,
-      "iron": 5
+      "steel": 35,
+      "concrete_block": 14,
+      "frame": 5,
+      "vessel": 4,
+      "piping": 22,
+      "motor": 4
     },
-    "construction_hours": 48,
+    "construction_hours": 72,
     "research": "steelmaking",
     "unlock": {
       "room": "chemistry_room",
@@ -12847,64 +12838,50 @@
         "chemistry": 60
       },
       "practice": {
-        "industry": "chemistry"
+        "industry": "chemistry",
+        "prefer_ladder": "contactor"
       }
     },
     "provisional": [
       "construction_cost",
+      "construction_hours",
       "research",
       "unlock"
     ],
-    "description": "Contactor G2 · Packed contactor.",
+    "description": "A glass rain tower in white steel. Steam boils the loaded liquid clean in a second column, two filters dry the gas and the retort is closed. Treats sour gas, sour water and exhaust. Makes all that grade 1 makes, twice as fast.",
     "ports": [
       {
         "id": "gas_in",
         "offset": [
           0,
-          1
+          6
         ],
         "direction": "west",
         "kind": "in",
         "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "coal_gas",
-          "fuel_gas",
-          "air_gas"
-        ]
+        "height": 0.45
       },
       {
         "id": "gas_out",
         "offset": [
-          2,
-          1
+          5,
+          6
         ],
         "direction": "east",
         "kind": "out",
         "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "coal_gas",
-          "fuel_gas",
-          "air_gas"
-        ]
+        "height": 0.45
       },
       {
         "id": "media_in",
         "offset": [
-          1,
-          2
+          3,
+          8
         ],
         "direction": "south",
         "kind": "in",
         "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "water",
-          "aromatics",
-          "solvent",
-          "amine"
-        ]
+        "height": 0.65
       },
       {
         "id": "spent_out",
@@ -12915,13 +12892,29 @@
         "direction": "north",
         "kind": "out",
         "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "ammonia_liquor",
-          "sour_water",
-          "oil_waste",
-          "aromatics"
-        ]
+        "height": 0.65
+      },
+      {
+        "id": "heat_in",
+        "offset": [
+          3,
+          0
+        ],
+        "direction": "north",
+        "kind": "in",
+        "transport_class": "heat",
+        "height": 1.05
+      },
+      {
+        "id": "carbon_dioxide_out",
+        "offset": [
+          2,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "gas",
+        "height": 0.45
       }
     ],
     "port_areas": [],
@@ -12930,27 +12923,33 @@
   },
   {
     "id": "contactor_g3",
+    "ladder": "contactor",
     "grade": 3,
     "tech_level": 4,
     "industry": "chemistry",
-    "name": "Contactor G3 · Tray tower with regeneration",
+    "name": "Contactor G3",
     "footprint": [
-      3,
-      3
+      6,
+      9
     ],
-    "asset": "res://assets/buildings/reviewed/contactor_g3.glb",
-    "factory": "workshop",
+    "asset": "res://assets/buildings/contactor_rain_plant/contactor_rain_g3.glb",
+    "factory": "power",
     "prototype": true,
-    "hit_height": 10.5,
+    "hit_height": 19.7,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "piping": 10,
-      "steel": 5
+      "steel": 55,
+      "concrete_block": 18,
+      "frame": 8,
+      "vessel": 6,
+      "piping": 30,
+      "motor": 6,
+      "electrical_components": 5
     },
-    "construction_hours": 48,
+    "construction_hours": 96,
     "research": "steelmaking",
     "unlock": {
       "room": "chemistry_room",
@@ -12959,66 +12958,50 @@
         "chemistry": 120
       },
       "practice": {
-        "industry": "chemistry"
+        "industry": "chemistry",
+        "prefer_ladder": "contactor"
       }
     },
     "provisional": [
       "construction_cost",
+      "construction_hours",
       "research",
       "unlock"
     ],
-    "description": "Contactor G3 · Tray tower with regeneration.",
+    "description": "A taller tower in stainless steel, with a guard bed that takes the last traces out of the gas. Makes all that grade 2 makes, twice as fast.",
     "ports": [
       {
         "id": "gas_in",
         "offset": [
           0,
-          1
+          6
         ],
         "direction": "west",
         "kind": "in",
         "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "coal_gas",
-          "fuel_gas",
-          "carbon_dioxide",
-          "air_gas"
-        ]
+        "height": 0.45
       },
       {
         "id": "gas_out",
         "offset": [
-          2,
-          1
+          5,
+          6
         ],
         "direction": "east",
         "kind": "out",
         "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "coal_gas",
-          "fuel_gas",
-          "hydrogen",
-          "nitrogen"
-        ]
+        "height": 0.45
       },
       {
         "id": "media_in",
         "offset": [
-          1,
-          2
+          3,
+          8
         ],
         "direction": "south",
         "kind": "in",
         "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "amine",
-          "water",
-          "alkali",
-          "solvent"
-        ]
+        "height": 0.65
       },
       {
         "id": "spent_out",
@@ -13029,27 +13012,29 @@
         "direction": "north",
         "kind": "out",
         "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "sour_water",
-          "ammonia_liquor",
-          "oil_waste",
-          "acid"
-        ]
+        "height": 0.65
       },
       {
         "id": "heat_in",
         "offset": [
-          1,
+          3,
           0
         ],
         "direction": "north",
         "kind": "in",
         "transport_class": "heat",
-        "height": 1.05,
-        "carries": [
-          "medium_heat"
-        ]
+        "height": 1.05
+      },
+      {
+        "id": "carbon_dioxide_out",
+        "offset": [
+          2,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "gas",
+        "height": 0.45
       }
     ],
     "port_areas": [],
@@ -13058,27 +13043,33 @@
   },
   {
     "id": "contactor_g4",
+    "ladder": "contactor",
     "grade": 4,
     "tech_level": 5,
     "industry": "chemistry",
-    "name": "Contactor G4 · Catalytic reactor",
+    "name": "Contactor G4",
     "footprint": [
-      3,
-      3
+      6,
+      9
     ],
-    "asset": "res://assets/buildings/reviewed/contactor_g4.glb",
-    "factory": "workshop",
+    "asset": "res://assets/buildings/contactor_rain_plant/contactor_rain_g4.glb",
+    "factory": "power",
     "prototype": true,
-    "hit_height": 11.9,
+    "hit_height": 22.5,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "piping": 10,
-      "steel": 5
+      "steel": 65,
+      "durable_alloy": 20,
+      "concrete_block": 20,
+      "vessel": 8,
+      "piping": 36,
+      "motor": 6,
+      "integrated_electronics": 1
     },
-    "construction_hours": 48,
+    "construction_hours": 120,
     "research": "weapons_repair",
     "unlock": {
       "room": "chemistry_room",
@@ -13087,66 +13078,50 @@
         "chemistry": 200
       },
       "practice": {
-        "industry": "chemistry"
+        "industry": "chemistry",
+        "prefer_ladder": "contactor"
       }
     },
     "provisional": [
       "construction_cost",
+      "construction_hours",
       "research",
       "unlock"
     ],
-    "description": "Contactor G4 · Catalytic reactor.",
+    "description": "Two towers of rain one on the other, and twin polishing columns. Cleans gases for chips and special plastics. Makes all that grade 3 makes, twice as fast.",
     "ports": [
       {
         "id": "gas_in",
         "offset": [
           0,
-          1
+          6
         ],
         "direction": "west",
         "kind": "in",
         "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "fuel_gas",
-          "coal_gas",
-          "carbon_dioxide",
-          "methanol"
-        ]
+        "height": 0.45
       },
       {
         "id": "gas_out",
         "offset": [
-          2,
-          1
+          5,
+          6
         ],
         "direction": "east",
         "kind": "out",
         "transport_class": "gas",
-        "height": 0.45,
-        "carries": [
-          "olefins",
-          "fuel_gas",
-          "hydrogen",
-          "carbon_dioxide"
-        ]
+        "height": 0.45
       },
       {
         "id": "media_in",
         "offset": [
-          1,
-          2
+          3,
+          8
         ],
         "direction": "south",
         "kind": "in",
         "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "water",
-          "solvent",
-          "amine",
-          "acid"
-        ]
+        "height": 0.65
       },
       {
         "id": "spent_out",
@@ -13157,27 +13132,29 @@
         "direction": "north",
         "kind": "out",
         "transport_class": "liquid",
-        "height": 0.65,
-        "carries": [
-          "sour_water",
-          "sulfur",
-          "oil_waste",
-          "acid"
-        ]
+        "height": 0.65
       },
       {
         "id": "heat_in",
         "offset": [
-          1,
+          3,
           0
         ],
         "direction": "north",
         "kind": "in",
         "transport_class": "heat",
-        "height": 1.05,
-        "carries": [
-          "medium_heat"
-        ]
+        "height": 1.05
+      },
+      {
+        "id": "carbon_dioxide_out",
+        "offset": [
+          2,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "gas",
+        "height": 0.45
       }
     ],
     "port_areas": [],

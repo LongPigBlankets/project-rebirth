@@ -33,6 +33,12 @@ SPEC = {
     3: dict(L=(3.2, 6.45, 9.7, 12.95, 16.2), hg=2.40, head=18.2, panes=2, top=19.6, duct=(.95, 17.3), falls=((3.2, 16.2, 2.24, 0., 180), (3.2, 16.2, 1.90, 0., 130))),
     4: dict(L=(3.2, 5.7, 8.2, 10.7, 13.2), L2=(15.4, 17.5, 19.6), hg=2.40, kg=.62, top=22.4, duct=(.90, 20.4), falls=((3.2, 13.2, 2.25, .53, 135), (3.2, 13.2, 1.92, .34, 100), (15.4, 19.6, 1.48, .37, 130), (15.4, 19.6, 1.22, .22, 95)))}
 P = {}
+# The water keeps its colour in every light (owner, 28 December): (what its picture gives by itself, the share left to sun, moon and lamps).
+OWN = {CURTAIN: (.80, .22), FOAM: (.85, .22), POOL: (.62, .38), PACK: (.46, .50)}
+_faces = faces
+def faces(m, p, f, soft_=False, cols=None, uv=None, *rest):
+    if m in OWN: cols = [[x*OWN[m][1] for x in c] for c in cols] if cols else [[OWN[m][1]]*3]*len(p)
+    return _faces(m, p, f, soft_, cols, uv, *rest)
 
 
 # ------------------------------------------------------------------ parts of the first Contactor
@@ -59,13 +65,14 @@ def flat_steel(q, along=0.):
     n = (q[1]-q[0]).cross(q[2]-q[0]).normalized(); a = math.atan2(n.y, n.x); up = abs(n.z); side = .80+.17*math.cos(a+math.radians(118))+.10*math.cos(2*a+.6); level = 1.02 if n.z > 0 else .30
     return [(side*(1-up)+level*up)*(1+.20*math.sin(.9*(p.x+p.y)+.75*p.z+along)) for p in q]
 BANDS = ((0., 1.02), (.18, .88), (.30, .96), (.36, 1.48), (.43, 1.12), (.54, .64), (.76, .88))      # a stretch of brushed steel, as shares of its length: one narrow bright band beside a dark one
-def steel_face(m, q, base, light=(1., 1., 1., 1.), U=None, along=0.):
+SHEET = ((0., .74), (.16, .46), (.32, .88), (.40, 1.95), (.49, 1.40), (.62, .52), (.82, .66))      # polished duct sheet: harder light and dark than on brushed frames
+def steel_face(m, q, base, light=(1., 1., 1., 1.), U=None, along=0., table=BANDS):
     """A flat side of brushed steel. It is cut across its length, so that bands of light and dark can lie on it, slightly aslant; a long one repeats them every three metres."""
     q = [V(p) for p in q]; t = [a*b for a, b in zip(flat_steel(q, along), light)]; U = list(U) if U else None
     if (q[2]-q[1]).length > (q[1]-q[0]).length: q, t, U = q[1:]+q[:1], t[1:]+t[:1], U and U[1:]+U[:1]
     L, wide = (q[1]-q[0]).length, (q[2]-q[1]).length; show = lambda P_, F_, K_, U_: faces(m, P_, F_, False, K_, U_) if U_ else faces(m, P_, F_, False, K_)
     if L < .55 or wide < .07: show(q, [(0, 1, 2, 3)], [[min(1., c*w) for c in base] for w in t], U); return
-    n = (q[1]-q[0]).cross(q[2]-q[0]).normalized(); k = max(1, round(L/3.)); mid = (q[0]+q[2])/2; shift = .13*math.sin(2.1*mid.x+3.7*mid.y+1.3*mid.z+5*n.x+2*n.y); keys = BANDS if near() else tuple(BANDS[i] for i in (0, 3, 5)); slant = min(.16*wide, .10*L/k)/L
+    n = (q[1]-q[0]).cross(q[2]-q[0]).normalized(); k = max(1, round(L/3.)); mid = (q[0]+q[2])/2; shift = .13*math.sin(2.1*mid.x+3.7*mid.y+1.3*mid.z+5*n.x+2*n.y); keys = table if near() else tuple(table[i] for i in (0, 3, 5)); slant = min(.16*wide, .10*L/k)/L
     band = [(i+a+shift, v) for i in range(-1, k+1) for a, v in keys]
     def at(c):
         c *= k
@@ -181,20 +188,24 @@ def gallery(h, z, over, wide=.66, deep=.85, hue=None):
     if not far(): [bar(frame(.7), (x+i*HF, y+j*HF, z-1.05), (x+i*(b-.05), y+j*((d if j > 0 else b)-.05), z-.20), .10) for i in (-1, 1) for j in (-1, 1)]; [bar(frame(.7), p, q, .08) for p, q in (((x-1.1, y-HF, z-.85), (x-1.1, y-b+.04, z-.2)), ((x+1.1, y-HF, z-.85), (x+1.1, y-b+.04, z-.2)), ((x-HF, y, z-.85), (x-b+.04, y, z-.2)))]
     r = .05; rail([(x+b-r, y+over, z), (x+b-r, y+d-r, z), (HOLE[1]+r, y+d-r, z)], hue); rail([(HOLE[1]+r, y+h+.05, z), (HOLE[1]+r, y+d-r, z), (HOLE[0]-r, y+d-r, z), (x-b+r, y+d-r, z), (x-b+r, y-b+r, z), (x+b-r, y-b+r, z), (x+b-r, y-over, z)], hue)
 def trunk(pts, s, hue, joint, every=1.7, seed=1, last=True):
-    """A square duct along the axes: panels, a flange between every two, square bends."""
+    """A square duct along the axes: panels of polished stainless sheet, a flange between every two, square bends, a bright bead along every edge. `hue` and `joint` are no longer used."""
     pts = [V(p) for p in pts]; e = random.Random(seed); n = len(pts)-1
+    def sheet(a, b, v):
+        x, y, z = g.frame(a, b); p = [q+x*i*s/2+z*j*s/2 for q in (a, b) for i, j in SQUARE]; [steel_face(STAINLESS, [p[i] for i in f], lin(STEEL, v), along=7*a.x+5*a.y+3*a.z, table=SHEET) for f in g.CUBE]
+        if not far(): tint(1.5, STEEL); [bar(STAINLESS, a+(x*i+z*j)*(s/2-.004), b+(x*i+z*j)*(s/2-.004), .034) for i, j in SQUARE]
+    def flange(a, b): x, y, z = g.frame(a, b); w = s+.15; p = [q+x*i*w/2+z*j*w/2 for q in (a, b) for i, j in SQUARE]; [steel_face(STAINLESS, [p[i] for i in f], lin(STEEL, .82), along=5*a.x+9*a.z, table=SHEET) for f in g.CUBE]
     for i, (p, q) in enumerate(zip(pts, pts[1:])):
         u = (q-p).normalized(); a = p+u*(s/2 if i else 0); b = q-u*(s/2 if i < n-1 else 0); k = max(1, round((b-a).length/every))
-        if i < n-1: girder(q-u*s/2, q+u*s/2, s, s, hue, .98)
-        for j in range(k): girder(a.lerp(b, j/k), a.lerp(b, (j+1)/k), s, s, hue, e.uniform(.92, 1.04))
+        if i < n-1: sheet(q-u*s/2, q+u*s/2, 1.)
+        for j in range(k): sheet(a.lerp(b, j/k), a.lerp(b, (j+1)/k), e.uniform(.86, 1.14))
         for j in range(k+1):
             if (j == 0 and i == 0) or (j == k and i == n-1 and not last): continue
-            c = a.lerp(b, j/k); girder(c-u*.045, c+u*.045, s+.15, s+.15, joint, .75)
+            c = a.lerp(b, j/k); flange(c-u*.045, c+u*.045)
             if near():
                 x, _, z = g.frame(c-u, c+u); tint(.5, STEELP); [bar(ZINC, c+x*o*(s/2+.045)*(1 if f else 0)+z*o*(s/2+.045)*(0 if f else 1)+(z if f else x)*t-u*.07, c+x*o*(s/2+.045)*(1 if f else 0)+z*o*(s/2+.045)*(0 if f else 1)+(z if f else x)*t+u*.07, .04) for f in (0, 1) for o in (-1, 1) for t in (-s*.36, 0, s*.36)]
 def curb(s, z, hue):
     """Where the gas duct stands on the drum: a square neck let into the dome, whose crest is at `z`, with a bolted flange."""
-    x, y = D; m = RUST if hue is None else COAT; hue = FLAT if hue == STEELP else hue; e = s/2+.05; tint(.70 if hue is None else .90, hue); block(x-e, x+e, y-e, y+e, z-.32, z+.05, m); e += .055; tint(.58 if hue is None else .70, hue); block(x-e, x+e, y-e, y+e, z+.05, z+.12, m)
+    x, y = D; m = RUST if hue is None else STAINLESS; hue = hue and STEEL; e = s/2+.05; tint(.70 if hue is None else .90, hue); block(x-e, x+e, y-e, y+e, z-.32, z+.05, m); e += .055; tint(.58 if hue is None else .70, hue); block(x-e, x+e, y-e, y+e, z+.05, z+.12, m)
     if near(): tint(.5); [box(IRON, (x+i*(e-.03) if j is None else x+j*e*.7, y+j_*(e-.03) if j is not None else y+j_*e*.7, z+.135), (.045, .045, .035)) for i, j, j_ in [(i, None, k) for i in (-1, 1) for k in (-1, 0, 1)]+[(0, k, i) for i in (-1, 1) for k in (-1, 0, 1)]]
 def rain(z0, z1, h, k, fall, seed=0, sides=None):
     """One sheet of falling water round the core, as long as its shaft and `fall` metres more. Origin: the tower's middle at the foot of the panes."""
@@ -417,7 +428,7 @@ def paint_pool(path, n=512):
 def finishes_():
     """The timber and brick of the kit, and the five materials of the rain; their pictures lie beside the models."""
     FOLDER.mkdir(parents=True, exist_ok=True); con.stuff()
-    for name, made, colour, glow_, rough, holes in ((CURTAIN, paint_curtain, None, (.13, .16, .16), .35, True), (FOAM, paint_foam, None, (.12, .15, .15), .6, True), (PACK, paint_packing, None, .16, .45, False), (POOL, paint_pool, None, .05, .62, False), (CLEAR, paint_pane, None, None, .06, True)):
+    for name, made, colour, glow_, rough, holes in ((CURTAIN, paint_curtain, None, OWN[CURTAIN][0], .8, True), (FOAM, paint_foam, None, OWN[FOAM][0], .8, True), (PACK, paint_packing, None, OWN[PACK][0], .7, False), (POOL, paint_pool, None, OWN[POOL][0], .62, False), (CLEAR, paint_pane, None, None, .06, True)):
         m = drumkit.material(name, colour or (1, 1, 1), glow_ if isinstance(glow_, tuple) else None); t = m.node_tree; b = t.nodes['Principled BSDF']; b.inputs['Roughness'].default_value = rough; m.surface_render_method = 'BLENDED' if holes else 'DITHERED'
         stem = made.__name__.replace('paint_', 'contactor_rain_'); (FOLDER/f'{stem}.png').exists() or made(FOLDER/f'{stem}.png'); q = t.nodes.new('ShaderNodeTexImage'); q.image = plant_picture(FOLDER, stem); t.links.new(q.outputs['Color'], b.inputs['Base Color'])
         if holes: t.links.new(q.outputs['Alpha'], b.inputs['Alpha'])

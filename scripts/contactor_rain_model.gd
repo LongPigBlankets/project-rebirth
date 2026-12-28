@@ -1,5 +1,5 @@
 extends Node3D
-## Lets a Contactor of the rain-tower kind work. Made for tools/blender/contactor_rain_builder.py; nothing in the game calls it yet.
+## The Contactors at work: rain falls through a glass tower. The view calls run(); the parts come from tools/blender/contactor_rain_builder.py.
 ## Two sheets of falling water hang behind the panes, two more in the second stage of grade 4. A sheet's pattern repeats after the length that ends its node's name in centimetres
 ## (ContactorRain0Fall155), so it sinks by that much and starts again at the top, and the picture before and after is the same. When work stops, water, splashing and drives slow down;
 ## the water fades away and is hidden at rest.

@@ -1,6 +1,6 @@
 # The gauntlet: the remaining plant modules
 
-*Started in the night of 27 to 28 December 2026 at the owner's request. Nothing here is in the game. The owner reviews the pictures in the morning.*
+*Started in the night of 27 to 28 December 2026 at the owner's request. Of these sets only the Contactor is in the game.*
 
 One building set at a time goes through six stages. Every set has its own designer, draft reviewer, builder and two reviewers of the model; the
 orchestrator orders the mockups and does a last review from outside.
@@ -9,13 +9,14 @@ orchestrator orders the mockups and does a last review from outside.
 
 | | Set | Grades and Tech Levels | Plot, all grades | Height at most | State |
 |---|---|---|---|---|---|
-| 1 | Contactor | G1 2, G2 3, G3 4, G4 5 | 12 x 18 m | 14, 15, 20, 22 m | Glass rain towers built, reviewed once and mended 28 Dec (`contactor_rain/`); not yet judged by the owner. The first version is in the history. |
+| 1 | Contactor | G1 2, G2 3, G3 4, G4 5 | 12 x 18 m | 14, 15, 20, 22 m | Glass rain towers built, reviewed once and mended (`contactor_rain/`). Approved by the owner and **in the game** since 28 Dec. |
 | 2 | Electrolyser | G1 2, G2 3, G3 5 | 12 x 18 m | 8, 11, 14 m | Rebuilt with round hydrogen cells and a yellow gantry, passed its review, approved by the owner 28 Dec. Not installed. |
 | 3 | Granulator | G1 2, G2 4, G3 6 | 18 x 18 m | 11, 17, 21 m | G2 and G3 built and passed (their files still say g1 and g2). New G1 built, reviewed once and mended 28 Dec (`granulator_salvage/`); not yet judged by the owner. |
 | 4 | Settling Tank | G1 2, G2 4 | 20 x 26 m | 7, 11 m | Built and passed its review, 28 Dec. Not installed. |
-| 5 | Compressor | G2 3, G3 4, G4 5 (G1 exists) | 12 x 18 m, as G1 | 14, 16, 17 m | Mockups done 28 Dec, not yet judged by the owner. To build. |
+| 5 | Compressor | G2 3, G3 4, G4 5 (G1 exists) | 12 x 18 m, as G1 | 14, 16, 17 m | Built after the mockups, reviewed once and mended 28 Dec (`compressor/`); not yet judged by the owner. Not installed. |
 | 6 | Condenser | G2 4, G3 5 | 12 x 18 m | 14, 18 m | G3 redrawn to the owner's wishes with a new mockup, 28 Dec. To build. |
 | 7 | Drawing & Extrusion | G1 2, G2 4, G3 5 | 16 x 10 m | 9, 16, 24 m | Second draft approved by the owner 28 Dec (harp and drums 75 per cent taller, heating coils at G1). Mockups approved for building 28 Dec ("Yes build them"); being built (`drawing/`). |
+| 8 | Rolling Mill | G1 2, G2 3, G3 4 | 20 x 24 m | 10, 15, 15 m | Second free draft shown to the owner 28 Dec (`rolling_mill/`): single hot ingots, in the place of Cooling. Not approved yet. |
 
 As many sets as the night allows. **The plots are the orchestrator's proposal:** the Gas Reactor and the Liquid Reactor are 18 x 18 m and the Compressor G1 is
 12 x 18 m, so a helper with an 18 m side fits one side of a reactor exactly. In plot coordinates x runs east (12 m), y north (18 m). `<set>/facts.md` holds what the
@@ -162,7 +163,9 @@ The owner approved the mockups of the Electrolyser G2 and G3 on 28 December.
 
 **Cranes are yellow** (owner, 28 December, on the Electrolyser: "make the gantry yellow, that's the convention", "Motor can stay teal or blue"). The bridge, its trolley and the beams it runs on are yellow at every grade, faded and rusty at a salvage grade; upright posts stay dark or timber, motors teal. This holds for every module with a crane.
 
-**Order of work now:** Settling Tank, Electrolyser, Granulator G1, Contactor, Compressor, Condenser.
+**Rolling Mill** (owner, 28 December): "should handle hot cast ingots directly without the need for a cooling mill but it produces more metal waste than the press. And it should have three grades at tl2 and tl3 and tl4. Press takes over afterwards into the endgame". Then, on the size: "Would need to use ingots instead of continuous flow and also it would need to be a diff size because we would want it to slot in stead of the cooling and itself in the current layout". Draft `rolling_draft.py`, plan `rolling_plan.py`, folder `rolling_mill/`. Before drafting a module, look for what the owner decided about it earlier: the first draft had missed the choices of 24 December.
+
+**Order of work now:** Compressor, Condenser, Drawing & Extrusion, then the Rolling Mill once its draft is approved.
 
 ## How the work goes while the owner is here (owner, 28 December)
 
