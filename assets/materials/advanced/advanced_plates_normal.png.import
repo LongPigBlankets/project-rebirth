@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gjx66tx60bxs"
-path="res://.godot/imported/press_plates_rough.png-977fd88151fc3a8e8735eaff3102d04f.ctex"
+uid="uid://bgf43x6gje6kj"
+path="res://.godot/imported/advanced_plates_normal.png-6815c40aeecc9615d37c0a13340f777d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/buildings/press_plant/press_plates_rough.png"
-dest_files=["res://.godot/imported/press_plates_rough.png-977fd88151fc3a8e8735eaff3102d04f.ctex"]
+source_file="res://assets/materials/advanced/advanced_plates_normal.png"
+dest_files=["res://.godot/imported/advanced_plates_normal.png-6815c40aeecc9615d37c0a13340f777d.ctex"]
 
 [params]
 

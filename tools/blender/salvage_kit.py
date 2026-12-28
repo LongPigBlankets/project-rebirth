@@ -6,7 +6,7 @@ Drawing happens inside `placed(matrix)`; colours are vertex colours over the pic
 import json, math, os, random, sys
 from contextlib import contextmanager
 from pathlib import Path
-import bpy, bmesh
+import bpy, bmesh, wear_kit
 from mathutils import Matrix, Vector as V
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -241,9 +241,9 @@ def pane(name='Machine_Pane'):
 
 
 def mesh_of(name, world, draw, lod):
-    g.LOD, g.B = lod, {}; rnd.seed(name); PLACE[:] = [Matrix.Identity(4)]; BASE[0] = abs(world.determinant())**(1/3); draw(); parts = []
+    g.LOD, g.B = lod, {}; rnd.seed(name); PLACE[:] = [Matrix.Identity(4)]; BASE[0] = abs(world.determinant())**(1/3); draw(); wear_kit.dress(g.B, lod); parts = []
     for m, b in g.B.items():
-        bmesh.ops.recalc_face_normals(b, faces=[k for k in b.faces if not k.smooth and len(k.edges) == 4 and all(len(e.link_faces) == 2 for e in k.edges)]); bmesh.ops.triangulate(b, faces=b.faces[:])
+        m in wear_kit.SHEETS or wear_kit.outward(b); bmesh.ops.triangulate(b, faces=b.faces[:])
         t = bpy.data.meshes.new(name+'_'+lod); b.to_mesh(t); t.materials.append(bpy.data.materials[m]); o = bpy.data.objects.new('part', t); bpy.context.scene.collection.objects.link(o); parts.append(o)
     if not parts: return None
     with bpy.context.temp_override(active_object=parts[0], object=parts[0], selected_objects=parts, selected_editable_objects=parts): bpy.ops.object.join()
@@ -254,7 +254,7 @@ def mesh_of(name, world, draw, lod):
 
 def export(parts, marks, path, pictures, plot=(3., 3.), top=12.):
     """`parts` is a list of (name, parent, place inside the parent, drawing); `plot` is half its size and `top` the height it stays under."""
-    PLOT[0] = plot; TOP[0] = top
+    PLOT[0] = plot; TOP[0] = top; wear_kit.begin(path.stem)
     sys.path.insert(0, str(g.ROOT/'tools')); import dedupe_textures as D
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
     nodes, world, report = {}, {None: Matrix.Identity(4)}, {}; scene = bpy.context.scene.collection

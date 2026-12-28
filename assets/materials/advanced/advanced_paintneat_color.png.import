@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://da513ytul3x0w"
-path="res://.godot/imported/press_worn_g2_color.png-e8d35255c95a3b5d90b8444532868bf3.ctex"
+uid="uid://c3i4djcuj8y4y"
+path="res://.godot/imported/advanced_paintneat_color.png-d1c1d5a5c09a636d1a84f7df1ae07b64.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/buildings/press_plant/press_worn_g2_color.png"
-dest_files=["res://.godot/imported/press_worn_g2_color.png-e8d35255c95a3b5d90b8444532868bf3.ctex"]
+source_file="res://assets/materials/advanced/advanced_paintneat_color.png"
+dest_files=["res://.godot/imported/advanced_paintneat_color.png-d1c1d5a5c09a636d1a84f7df1ae07b64.ctex"]
 
 [params]
 

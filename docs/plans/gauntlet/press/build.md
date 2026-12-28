@@ -6,31 +6,35 @@ Models `assets/buildings/press_plant/press_plant_g1.glb` to `_g4.glb`, builder `
 
 | | Height | Near | Middle | Far | Surfaces |
 |---|---|---|---|---|---|
-| G1 | 13.4 m | 52,218 | 18,096 | 7,340 | 27 / 27 / 26 |
-| G2 | 12.97 m | 62,704 | 29,602 | 6,782 | 20 / 19 / 18 |
-| G3 | 15.32 m | 55,256 | 26,768 | 6,414 | 18 / 18 / 18 |
-| G4 | 17.44 m | 63,550 | 30,248 | 7,060 | 19 / 19 / 17 |
+| G1 | 13.4 m | 52,194 | 18,072 | 7,340 | 27 / 27 / 26 |
+| G2 | 12.97 m | 58,782 | 28,304 | 6,606 | 20 / 19 / 18 |
+| G3 | 15.32 m | 42,038 | 24,782 | 6,234 | 18 / 18 / 18 |
+| G4 | 17.44 m | 62,140 | 29,474 | 7,012 | 19 / 19 / 17 |
 
 Limits: 90,000, 36,000 and 12,000 triangles. Build again with
 `python3 .claude/skills/project-rebirth-module-blender/scripts/module.py build press_plant press_plant_g2 press_plant_g3 press_plant_g4 --out assets/buildings/press_plant`.
 
 Seen from near, middle distance and far: [`lod.jpg`](lod.jpg). The four `.glb.import` files switch off Godot's automatic mesh LODs, as at the Rolling Mill; keep them.
 
-## Materials and finish (second pass, 28 December)
-![Before and after](finish.jpg)
+## Materials and finish (third pass, 28 December)
+![Grades 2 to 4, before and now](finish.jpg)
 
-`tools/blender/press_finish.py` paints the pictures, once, when they are missing; delete a picture to have it painted again.
+Owner on the second pass: "g3 and g4 dont need to be that grimy. G2 needs fewer panels and less rust. Only a little bit." So Grade 2 has one tall plate on each column face, one wide plate on the crown and the bed, and a trace of rust; Grades 3 and 4 are clean. Grade 1 stays as it was.
+
+Then: "g3 still has too many plates with screws", with Machine Tool Grade 4 as the target. Grade 3 now has one white shell on each face of a column and of the crown, a small pale screw in each corner, dark bands between the shells, a drum roof of six plates instead of twelve, and no rows of rivets on the ram, the cabin or the drum ([comparison](g3-shells.jpg)). This departs from the mockup on purpose.
+
+`tools/blender/press_finish.py` paints the Press's own pictures and `wear_kit.py` the shared ones, once, when they are missing; delete a picture to have it painted again.
 
 | Picture | What it is for |
 |---|---|
-| `press_salvage` (G1), `press_plates` (G2 to G4) | sixteen worn plates of 2.4 m, four kinds by four samples. Every flat plate gets one of them, with its outer 0.16 m at true size, so chips, bolt rust and dirt sit on the real edges of that plate |
-| `press_worn_old`, `_g2`, `_g3`, `_g4` | the same paint for round and small parts |
+| `press_salvage` (G1), the shared `advanced_plates` (G2 to G4) | sixteen worn plates of 2.4 m, four kinds by four samples. Every flat plate gets one of them, with its outer 0.16 m at true size, so chips, bolt rust and dirt sit on the real edges of that plate |
+| `press_worn_old` (G1), the shared `advanced_paintused` (G2) and `advanced_paintneat` (G3, G4) | the same paint for round and small parts |
 | `press_yard_g1` to `_g4` | the slab of each grade, with oil under its own machines; the footings use it too |
 
-- Walls over 3.9 m tall are made of several plates with a lapped joint; floors and tops are plates of about 2.4 m.
-- Colours moved towards the mockups: G2 greyer blue, dark gear cases and hub, worn grey steel for the ring; G3 warm covers on darker grey; G4 ivory in place of white; a dark belt at G1.
+- At G1 walls over 3.9 m tall are made of several plates with a lapped joint; floors and tops are plates of about 2.4 m.
+- Colours moved towards the mockups: G2 greyer blue, dark gear cases and hub, worn grey steel for the ring; G3 warm covers on darker grey; G4 ivory in place of white.
 - G4 also got fine seams with small bolts, lit work lamps in front of the glass, two switch boxes with conduits, darker windings.
-- **When these go into the game:** `scripts/shared_finish.gd` lays its own wear over materials it does not know. Add the prefix `Press_` to those that `building_finish.gd` treats as finished, or the wear is drawn twice.
+- **When these go into the game:** `scripts/shared_finish.gd` lays its own wear over materials it does not know. The shared pictures start with `Advanced_` and are known; the Press's own (`Press_Yard`, `Press_Salvage`, `Press_Paint`) are not. Add the prefix `Press_` to those that `building_finish.gd` treats as finished, or the wear is drawn twice.
 
 Checked again after this pass: loose parts (only the known false alarms: caps on flat faces, a fan on its hub, a bar on its rollers, lamp faces), 64 moments of the motion for each grade, and the middle and far versions.
 

@@ -19,7 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rolling_mill_builder as mill
 from rolling_mill_builder import *
-import press_finish as skin; skin.salt = salt
+import press_finish as skin, wear_kit; skin.salt = salt
 FOLDER = g.ROOT/'assets/buildings/press_plant'; WIDE_, DEEP_ = 16., 10.
 YARDP, PLASMA, SALVAGE, PLATES, WORN_, LAMP = 'Press_Yard', 'Press_Plasma', 'Press_Salvage', 'Press_Plates', 'Press_Paint', 'Press_Lamp'      # materials whose pictures press_finish.py paints
 PX, PY = 5.3, 5.5                                             # the axis of the screw
@@ -38,7 +38,7 @@ def finishes1():
         t.links.new(pic('color'), b.inputs['Base Color'])
         if normal: n = t.nodes.new('ShaderNodeNormalMap'); t.links.new(pic('normal', 'Non-Color'), n.inputs['Color']); t.links.new(n.outputs['Normal'], b.inputs['Normal'])
         if shine_: n = t.nodes.new('ShaderNodeSeparateColor'); t.links.new(pic('rough', 'Non-Color'), n.inputs['Color']); t.links.new(n.outputs['Green'], b.inputs['Roughness'])
-    made(YARDP, f'yard_g{G}', 0., .92, False, False); made(*((SALVAGE, 'salvage') if G == 1 else (PLATES, 'plates')), .12, .6, True); made(WORN_, 'worn_'+('old', 'g2', 'g3', 'g4')[G-1], .10, .55)
+    made(YARDP, f'yard_g{G}', 0., .92, False, False); G == 1 and (made(SALVAGE, 'salvage', .12, .6, True), made(WORN_, 'worn_old', .10, .55))      # the later grades wear the shared paint of wear_kit.py
 def yard_p(k=.80, warm=.95):
     tint(.40, 'a59d90'); block(.004, 15.996, .004, 9.996, 0, T, CON); h = T+.003; faces(YARDP, [(.004, .004, h), (15.996, .004, h), (15.996, 9.996, h), (.004, 9.996, h)], [(0, 1, 2, 3)], False, [[k, k*warm, k*warm*warm]]*4, [(0, 0), (1, 0), (1, 1), (0, 1)])
 
@@ -50,19 +50,19 @@ def wall4(q, f, seed, mid=None, edge=.4, k=1.):
     if getattr(f, 'row', None) is None: return plain4(q, f, seed, mid, edge, k)
     q = [V(p) for p in q]; q = [q[1], q[0], q[3], q[2]] if mid is not None and (q[1]-q[0]).cross(q[3]-q[0]).dot((q[0]+q[2])/2-V(mid)) < 0 else q; la, lb = max((q[1]-q[0]).length, (q[2]-q[3]).length), max((q[3]-q[0]).length, (q[2]-q[1]).length)
     if min(la, lb) < .008: return
-    if lb > 3.9 and la > .5 and f.row != skin.NEAT:
+    if lb > 3.9 and la > .5 and G == 1:
         n = max(2, round(lb/2.7)); cut = [0, *((i+random.Random(round(lb*4)+i).uniform(-.12, .12))/n for i in range(1, n)), 1]; o = (q[1]-q[0]).cross(q[3]-q[0]).normalized()
         for i, (a, b) in enumerate(zip(cut, cut[1:])): wall4(part_of(q, 0, 1, a, b), f, seed+101*i, None, edge, k)
         if not far():
             for t in cut[1:-1]: a, b = (x.lerp(y, t) for x, y in ((q[0], q[3]), (q[1], q[2]))); u = (b-a).normalized(); m = f.on(.55*k); bar(m, a+u*.02+o*.004, b-u*.02+o*.004, .05, .016); near() and row(a+u*.12+o*.012, b-u*.12+o*.012, max(2, round(la/.34)), o, .045, f, 1.1)
         return
-    kind = f.row+(G > 1 and f.row < skin.NEAT and max(la, lb) < 1.5); S, T_, U, W = skin.mapped(la, lb, kind, seed, far() or max(la, lb) < .45); c = [min(1., x*k*random.Random(seed).uniform(.94, 1.04)) for x in f.plate]; n, m = len(S), len(T_)
+    kind = f.row+(G > 1 and f.row < wear_kit.CLEAN and max(la, lb) < 1.5); S, T_, U, W = skin.mapped(la, lb, kind, seed, far() or max(la, lb) < .45); c = [min(1., x*k*random.Random(seed).uniform(.94, 1.04)) for x in f.plate]; n, m = len(S), len(T_)
     faces(SALVAGE if G == 1 else PLATES, [q[0].lerp(q[1], s).lerp(q[3].lerp(q[2], s), t) for t in T_ for s in S], [(j*n+i, j*n+i+1, (j+1)*n+i+1, (j+1)*n+i) for j in range(m-1) for i in range(n-1)], False, [c]*(n*m), [(u, w) for w in W for u in U])
 mill.wall4 = wall4
 def level(x): return ((x+.055)/1.055)**2.4
 def enamel(hue, v=1., rust=.45):
-    """Paint of grades 2 to 4 with its wear: `rust` 1 is much, 0 is none."""
-    c = lin(hue, v); f = Paint(COAT, [x/level((.9, .88, .90, .93)[G-1]) for x in c], .25); f.row = skin.DARK if sum(c)/3 < .085 else skin.WORN if rust >= .8 else skin.USED if rust >= .4 else skin.NEAT; f.plate = [min(1., x/level(skin.LEVEL[f.row])) for x in c]; return f
+    """Paint of grades 2 to 4 with the wear of its grade; under `rust` .4 it is one step cleaner."""
+    c = lin(hue, v); f = Paint(COAT, [x/level(wear_kit.PAINT_LIGHT['used' if G == 2 else 'neat']) for x in c], .25); f.row = wear_kit.DARK if sum(c)/3 < .085 else min(wear_kit.CLEAN, G-2+(rust < .4)); f.plate = [min(1., x/level(wear_kit.LIGHT[f.row])) for x in c]; return f
 def worn(hue, v):
     """Old paint of grade 1: its plates come from the row whose colour is nearest."""
     c = lin(hue, v); f = Paint(WORN_, [min(1., x/level(.9)) for x in c], .25); near_ = lambda h: sum((a-b)**2 for a, b in zip(lin(h), lin(hue))); f.row = min(range(4), key=lambda i: near_(skin.HUES[i])); f.plate = [min(1., 1.12*x/y) for x, y in zip(c, lin(skin.HUES[f.row]))]; return f
@@ -324,7 +324,7 @@ def ram_(M, S_, k, zc, trim):
     """The ram with its upper die below and the screw above, drawn from the die's foot."""
     body(-2.02, 2.02, -2.0, 2.0, k, [(.62, 0), (3.0, 0), (3.36, .34)], M, 391, (), True, .5); body(-1.78, 1.78, -1.76, 1.76, k*.6, [(0, .10), (.08, 0), (.62, 0)], S_, 392, (), False, .4); faces(S_.m, [V((x*1.66, y*1.64, .002)) for x, y in SQUARE], [(3, 2, 1, 0)], False, [lin(GUN, .5)]*4)
     body(-2.06, 2.06, -2.04, 2.04, k, [(1.78, 0), (2.04, 0)], trim, 393, (), False, .3); spun([(3.30, 1.25), (3.46, 1.22), (3.62, 1.05), (3.62, .8)], S_, 34, 5, 1.1, False); [bx(*sorted((s*2.00, s*2.18)), y-.40, y+.40, z, z+.62, S_, 394, '') for s in (-1, 1) for y in (-1.15, 1.15) for z in (.75, 2.2)] if not far() else None
-    near() and [rivets([((x, -2.0, z), (0, -1, 0), (1, 0, 0)) for x in (-1.75+.35*i for i in range(11))], .05, S_, 1.6) for z in (.78, 1.62, 2.20, 2.86)]; thread(3.6, zc+.9-RAMZ, .80, S_, .30)
+    near() and G != 3 and [rivets([((x, -2.0, z), (0, -1, 0), (1, 0, 0)) for x in (-1.75+.35*i for i in range(11))], .05, S_, 1.6) for z in (.78, 1.62, 2.20, 2.86)]; thread(3.6, zc+.9-RAMZ, .80, S_, .30)
 def chute_(R):
     a, b = 1.80, .93; y0, y1 = 7.46, 8.50; [steel_at((PX-1.75, y0+(y1-y0)*(i+.5)/7, a+(b-a)*(i+.5)/7), 'X', [(0, .058), (3.5, .058)], .95, 12) for i in range(lod(7, 7, 3))]; [bar(R.on(1.1), (PX+s*1.80, y0-.06, a), (PX+s*1.80, y1, b), .10, .20) for s in (-1, 1)]
 def deck_plate(k, zt, f, m=.10):
@@ -375,16 +375,16 @@ def frame2():
     M, C, R, S_, W_ = P2(); zc = ZC[2]; giant(M, R, .10, zc); conv = 2.98
     for a, b in ((X0, X0+CW), (X1-CW, X1)):
         for side, at_, L, z0 in (('S', Y0, (a, b), .92), ('N', Y1, (a, b), 3.04)):
-            [strip_(wall(side, at_, u-.12, u+.12, z0, zc), R) for u in (a+.16, b-.16)]; [strip_(wall(side, at_, a+.28, b-.28, z-.10, z+.10), R, .05, .5) for z in ((BEDZ+.02, 5.0, zc-.62) if side == 'S' else (5.4, zc-.62))]
-            [plate_on(wall(side, at_, a+.38, b-.38, c, d), C, 410+round(a+c*3), .04, .40, .05, R) for c, d in (((2.12, 4.76), (5.24, zc-.86)) if side == 'S' else ((3.2, 5.18), (5.62, zc-.86)))]
+            [strip_(wall(side, at_, u-.12, u+.12, z0, zc), R) for u in (a+.16, b-.16)]; [strip_(wall(side, at_, a+.28, b-.28, z-.10, z+.10), R, .05, .5) for z in ((BEDZ+.02, zc-.62) if side == 'S' else (zc-.62,))]
+            [plate_on(wall(side, at_, a+.38, b-.38, c, d), C, 410+round(a+c*3), .04, .40, .05, R) for c, d in ((2.12 if side == 'S' else 3.2, zc-.86),)]
         # The sides that look into the mouth and through the press.
         o, i = ('W', 'E') if a < 5 else ('E', 'W')
         for side, x in ((o, a if a < 5 else b), (i, b if a < 5 else a)):
             for y0, y1, z0 in ((Y0, Y0+CD, .92 if side == o else BEDZ), (YR, Y1, 3.04)):
                 [strip_(wall(side, x, u-.12, u+.12, z0, zc), R) for u in (y0+.15, y1-.15)]
-                if side == o: [strip_(wall(side, x, y0+.27, y1-.27, z-.10, z+.10), R, .05, .5) for z in (5.0, zc-.62)]; [plate_on(wall(side, x, y0+.42, y1-.42, c, d), C, 430+round(y0*3+c), .04, .42, .05, R) for c, d in ((max(z0+1.1, 2.1) if y0 < 3 else 3.25, 4.78), (5.24, zc-.86))]
+                if side == o: [strip_(wall(side, x, y0+.27, y1-.27, z-.10, z+.10), R, .05, .5) for z in (zc-.62,)]; [plate_on(wall(side, x, y0+.42, y1-.42, c, d), C, 430+round(y0*3+c), .04, .42, .05, R) for c, d in ((max(z0+1.1, 2.1) if y0 < 3 else 3.25, zc-.86),)]
     # Bed: bolted plates to the front, dark lids to the sides; corner plates under the crown.
-    [plate_on(wall('S', Y0, a, b, 1.0, 1.66), C, 450+i, .035, .3, .045, R) for i, (a, b) in enumerate(((2.86, 4.42), (4.52, 6.08), (6.18, 7.74)))]; [plate_on(wall(s, x, a, b, .98, 1.64), C if a > 5 else R, 455, .035, .3, .045, R) for s, x in (('W', X0), ('E', X1)) for a, b in ((3.8, 4.95), (5.05, 6.2))]
+    [plate_on(wall('S', Y0, a, b, 1.0, 1.66), C, 450+i, .035, .3, .045, R) for i, (a, b) in enumerate(((2.90, 7.70),))]; [plate_on(wall(s, x, a, b, .98, 1.64), C if a > 5 else R, 455, .035, .3, .045, R) for s, x in (('W', X0), ('E', X1)) for a, b in ((3.8, 6.2),)]
     for s, x in ((1, X0+CW), (-1, X1-CW)):
         for y in (Y0+.16, Y1-.30): gusset((x, y, zc), s, 'X', 1.25, .14, R)
     for x in (X0+.10, X1-.24): gusset((x, Y0+CD, zc), 1, 'Y', 1.15, .14, R); gusset((x, YR, zc), -1, 'Y', 1.15, .14, R)
@@ -394,7 +394,7 @@ def gusset(p, s, d, L, t, f):
     ok = (P_[1]-P_[0]).cross(P_[2]-P_[0]).dot(w) < 0; faces(m, P_, F_ if ok else [q[::-1] for q in F_]); near() and [row(p+u*.16-UP*.15+w*h, p+u*.16-UP*(L-.1)+w*h, 5, w*o, .05, f, 1.6) for h, o in ((0, -1), (t, 1))]
 def crown2():
     M, C, R, S_, W_ = P2(); zc, zt = ZC[2], ZT[2]; crown_(M, .10, zc, zt); a, b, c, d = X0-.10, X1+.10, Y0-.12, Y1
-    for side, at_, lo, hi, posts, plates, vents in (('S', c, a, b, (a+.13, 2.86, 7.74, b-.13), ((3.08, 5.22), (5.38, 7.52)), ((.78, 2.42), (8.18, 9.82))), ('N', d, a, b, (a+.13, 2.86, 7.74, b-.13), ((3.08, 5.22), (5.38, 7.52)), ((.78, 2.42), (8.18, 9.82))), ('E', b, c, d, (c+.13, 3.86, 7.0, d-.13), ((4.08, 6.78),), ((1.42, 3.36), (7.46, 9.36))), ('W', a, c, d, (c+.13, 3.86, 7.0, d-.13), ((4.08, 6.78),), ((1.42, 3.36), (7.46, 9.36)))):
+    for side, at_, lo, hi, posts, plates, vents in (('S', c, a, b, (a+.13, 2.86, 7.74, b-.13), ((3.08, 7.52),), ((.78, 2.42), (8.18, 9.82))), ('N', d, a, b, (a+.13, 2.86, 7.74, b-.13), ((3.08, 7.52),), ((.78, 2.42), (8.18, 9.82))), ('E', b, c, d, (c+.13, 3.86, 7.0, d-.13), ((4.08, 6.78),), ((1.42, 3.36), (7.46, 9.36))), ('W', a, c, d, (c+.13, 3.86, 7.0, d-.13), ((4.08, 6.78),), ((1.42, 3.36), (7.46, 9.36)))):
         [strip_(wall(side, at_, lo-.02, hi+.02, z, z+.24), R, .085) for z in (zc, zt-.27)]; [strip_(wall(side, at_, u-.13, u+.13, zc+.24, zt-.27), R, .07) for u in posts]; [plate_on(wall(side, at_, u, v, zc+.38, zt-.42), C, 470+round(u*3), .04, .40, .055, R) for u, v in plates]
         for u, v in vents: plate_on(wall(side, at_, u-.1, v+.1, zc+.40, zt-.42), R, 480, .03, .45, .04, R, .8); p, q = {'S': ((u, at_-.03), (v, at_-.03)), 'N': ((v, at_+.03), (u, at_+.03)), 'E': ((at_+.03, u), (at_+.03, v)), 'W': ((at_-.03, v), (at_-.03, u))}[side]; vent(p, q, zc+.52, zt-.55, 9)
     deck_plate(.10, zt, enamel('6d7274', .66, .9))
@@ -428,13 +428,13 @@ def front2():
     cabin_(8.02, 10.16, .26, 1.10, 3.45, 5.55, M, R); [bar(R.on(1.), (x, Y0, 2.55), (x, .42, 3.38), .11, .13) for x in (8.25, 9.93)]
 def cabin_(x0, x1, y0, y1, z0, z1, f, R, roof=None):
     """The driver's cabin: a riveted sill, glass on three sides, a sloping roof. Its back is the press's column."""
-    zw = z0+.95; zr = z1-.18; bx(x0-.04, x1+.04, y0-.03, y1, z0-.12, z0+.06, R, 510, ''); bx(x0, x1, y0, y1, z0+.06, zw, f, 511, 'BNT'); tint(1., GUN2); faces(COAT, [(x0+.02, y0+.02, z0+.5), (x1-.02, y0+.02, z0+.5), (x1-.02, y1, z0+.5), (x0+.02, y1, z0+.5)], [(0, 1, 2, 3)]); near() and [row((x0+.1, y0, z), (x1-.1, y0, z), 9, (0, -1, 0), .045, R, 1.2) for z in (z0+.16, zw-.12)]
+    zw = z0+.95; zr = z1-.18; bx(x0-.04, x1+.04, y0-.03, y1, z0-.12, z0+.06, R, 510, ''); bx(x0, x1, y0, y1, z0+.06, zw, f, 511, 'BNT'); tint(1., GUN2); faces(COAT, [(x0+.02, y0+.02, z0+.5), (x1-.02, y0+.02, z0+.5), (x1-.02, y1, z0+.5), (x0+.02, y1, z0+.5)], [(0, 1, 2, 3)]); near() and G != 3 and [row((x0+.1, y0, z), (x1-.1, y0, z), 9, (0, -1, 0), .045, R, 1.2) for z in (z0+.16, zw-.12)]
     for i, (p, q) in enumerate((((x0, y1), (x0, y0)), ((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)))): p, q = V((*p, 0)), V((*q, 0)); pane((p+UP*zw, q+UP*zw, q+UP*zr, p+UP*zr), (.15+.2*i, .22, .16)); [rod(R.on(1.1), p+UP*z, q+UP*z, .09, .09) for z in (zw, zr)]; n = 3 if i == 1 else 1; [bar(R.on(1.1), p.lerp(q, j/n)+UP*zw, p.lerp(q, j/n)+UP*zr, .085) for j in range(n+1)]
     Q = [(y0-.20, zr+.02), (y1, zr+.22), (y1, zr+.36), (y0-.20, zr+.14)]; faces_x(Q, x0-.14, x1+.14, roof or R, 1.05)
     far() or (bx(x0+.25, x1-.25, y0+.01, y0+.40, zw-.10, zw+.10, coat(GUN2), 512, ''), near() and [box(coat(('c9a23a', '3f7f86', 'b9b6ab')[i % 3]).on(1.1), (x0+.4+.2*i, y0+.22, zw+.12), (.07, .07, .05)) for i in range(7)], bx((x0+x1)/2-.2, (x0+x1)/2+.2, y1-.18, y1, zw-.2, zw+.55, coat(GUN), 513, ''))
 def heater2():
     """The bar heater, docked to the opening: a bar inside a thick copper coil goes straight onto the bed."""
-    M, C, R, S_, W_ = P2(); y, z = BAR2; bx(10.62, 13.10, 3.74, 4.96, T, 1.72, M, 520, 'B'); bx(10.58, 13.14, 3.70, 5.0, T, .40, R, 521, 'B'); bx(10.56, 13.16, 3.68, 5.02, 1.70, 1.84, R, 522, ''); [strip_(wall('S', 3.74, u-.08, u+.08, .40, 1.70), R, .05, .3) for u in (10.74, 11.86, 12.98)]; [plate_on(wall('S', 3.74, a, b, .54, 1.56), C, 523, .03, .3, .045, R) for a, b in ((10.92, 11.70), (12.02, 12.80))]; plate_on(wall('E', 13.10, 3.95, 4.75, .54, 1.56), C, 524, .03, .3, .045, R)
+    M, C, R, S_, W_ = P2(); y, z = BAR2; bx(10.62, 13.10, 3.74, 4.96, T, 1.72, M, 520, 'B'); bx(10.58, 13.14, 3.70, 5.0, T, .40, R, 521, 'B'); bx(10.56, 13.16, 3.68, 5.02, 1.70, 1.84, R, 522, ''); [strip_(wall('S', 3.74, u-.08, u+.08, .40, 1.70), R, .05, .3) for u in (10.74, 12.98)]; plate_on(wall('S', 3.74, 10.92, 12.80, .54, 1.56), C, 523, .03, .3, .045, R); plate_on(wall('E', 13.10, 3.95, 4.75, .54, 1.56), C, 524, .03, .3, .045, R)
     f = Paint(ZINC, lin('c98a5a', 1.25), .4); n = lod(10, 7, 4); [torus_((10.98+1.78*i/(n-1), y, z), 'X', .47, lod(.078, .10, .18), f, lod(24, 14, 9), lod(6, 5, 4)) for i in range(n)]; far() or [line_pipe([(x, y+.45, z), (x, 4.90, z-.25), (x, 4.90, 1.84)], .06, f, 8, .12) for x in (10.98, 12.76)]
     far() or [bar(coat('b9ae93').on(1.), (10.74, y+a, z+b), (12.98, y+a, z+b), .07) for a, b in ((-.42, .33), (.42, .33), (-.42, -.33), (.42, -.33))]
     far() or [steel_at((x, y-.35, 2.35), 'Y', [(0, .07), (.70, .07)], .8, 12) for x in (10.72, 13.0)]
@@ -445,7 +445,7 @@ def rubber2():
     """The press for rubber: six heated plates between two riveted yokes on four rods, oil in rubber hoses, a cylinder on top; old air bottles beside it."""
     M, C, R, S_, W_ = P2(); x0, x1, y0, y1 = 12.42, 15.12, 5.50, 7.86; xm, ym = (x0+x1)/2, (y0+y1)/2
     for c, d in ((T, 1.32), (5.02, 6.04)):
-        body(x0, x1, y0, y1, .06, [(c, 0), (d, 0)], M, 530, (), True, .5); [bx(x0-.05, x1+.05, y0-.05, y1+.05, z, z+.13, R, 531, 'B' if z < .3 else '') for z in (c, d-.09)]; [plate_on(wall('S', y0, a, b, c+.24, d-.18), C, 532, .035, .3, .05, R) for a, b in ((x0+.2, xm-.08), (xm+.08, x1-.2))]; plate_on(wall('E', x1, y0+.2, y1-.2, c+.24, d-.18), C, 533, .035, .35, .05, R); plate_on(wall('N', y1, x0+.2, x1-.2, c+.24, d-.18), C, 534, .035, .4, .05, R)
+        body(x0, x1, y0, y1, .06, [(c, 0), (d, 0)], M, 530, (), True, .5); [bx(x0-.05, x1+.05, y0-.05, y1+.05, z, z+.13, R, 531, 'B' if z < .3 else '') for z in (c, d-.09)]; [plate_on(wall('S', y0, a, b, c+.24, d-.18), C, 532, .035, .3, .05, R) for a, b in ((x0+.2, x1-.2),)]; plate_on(wall('E', x1, y0+.2, y1-.2, c+.24, d-.18), C, 533, .035, .35, .05, R); plate_on(wall('N', y1, x0+.2, x1-.2, c+.24, d-.18), C, 534, .035, .4, .05, R)
         if c > 1: faces(COAT, [V((x, y, c+.002)) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))], [(3, 2, 1, 0)], False, [lin(GUN, .5)]*4)
     for x in (x0+.24, x1-.24):
         for y in (y0+.24, y1-.24): steel_at((x, y, 1.32), 'Z', [(0, .135), (3.74, .135)], .85, 16); spun_at((x, y, 6.08), 'Z', [(0, .24), (.20, .24), (.20, .14), (.34, .14), (.36, .08), (.36, 0)], S_, 8, 5, 1.05)
@@ -502,15 +502,18 @@ def yard3(): yard_p(.80, .965)
 def crates(L, f):
     for i, (a, b, h) in enumerate(L): bx(a, b, LINEY-.36, LINEY+.36, .79, .80+h, f, 601+i, ''); far() or [bar(coat(GUN).on(1.), (a+(b-a)*t, LINEY-.37, .80+h/2), (a+(b-a)*t, LINEY+.37, .80+h/2), .05, h+.03) for t in (.2, .8)]
 def line3(): conveyor(COAT, GUN, 1.05); crates([(11.4, 12.2, .62), (13.2, 14.0, .62)], P3()[1])
-def cover3(side, at, a, b, c, d, seed): M, W_, R, S_, B_ = P3(); t = .05 if side == 'N' and at > 9.5 else .085; plate_on(wall(side, at, a, b, c, d), W_, seed, t, .40, .05 if t < .06 else .075, R)
+def cover3(side, at, a, b, c, d, seed):
+    """One large white shell with a small screw in each corner, as on Machine Tool G4 (owner, 28 December 2026: "g3 still has too many plates with screws")."""
+    M, W_, R, S_, B_ = P3(); plate_on(wall(side, at, a, b, c, d), W_, seed, .05 if side == 'N' and at > 9.5 else .085, 99., .05, S_)
+def louvre3(side, x, c, d, z0, z1, n):
+    """A dark louvre that sits on such a shell."""
+    o = .115 if side == 'E' else -.115; plate_on(wall(side, x, c, d, z0, z1), P3()[2], 660, .11, 99., .04); p, q = (x+o, c+.08), (x+o, d-.08); vent(*((p, q) if o > 0 else (q, p)), z0+.08, z1-.08, n)
 def frame3():
     M, W_, R, S_, B_ = P3(); zc = ZC[3]; k = CUT3; giant(M, R, k, zc)
     for a, b in ((X0, X0+CW), (X1-CW, X1)):
         for y0, y1, cut in ((Y0, Y0+CD, k), (YR, Y1, k)): body(a-.05, b+.05, y0-.05, y1+.05, cut, [(8.38, 0), (8.62, 0), (8.67, .05)], R, 610, (), True, .4); L = gran.outline(a-.05, b+.05, y0-.05, y1+.05, cut, 8.38, 0); faces(R.m, L, [tuple(range(8))[::-1]], False, [lin(GUN, .4)]*8)
-        [cover3('S', Y0, a+.42, b-.42, c, d, 620+i) for i, (c, d) in enumerate(((2.05, 3.30), (3.52, 5.72), (5.94, 8.18)) if a < 5 else ((2.05, 3.18), (6.12, 8.18)))]; [cover3('N', Y1, a+.42, b-.42, c, d, 630+i) for i, (c, d) in enumerate(((3.25, 5.5), (5.72, 8.18)))]
-        side, x = ('W', a) if a < 5 else ('E', b); [cover3(side, x, Y0+.47, Y0+2.03, c, d, 640+i) for i, (c, d) in enumerate(((2.05, 4.28), (6.0, 8.18)))]; [cover3(side, x, 6.78, 9.42, c, d, 650+i) for i, (c, d) in enumerate(((3.25, 5.0), (6.5, 8.18)))]
-        for c, d, z0, z1 in ((Y0+.45, Y0+2.05, 4.50, 5.78), (6.80, 9.40, 5.22, 6.28)): o = .03 if a > 5 else -.03; plate_on(wall(side, x, c, d, z0, z1), R, 660, .03, 9., .04); vent(*(((x+o, c+.08), (x+o, d-.08)) if a > 5 else ((x+o, d-.08), (x+o, c+.08))), z0+.08, z1-.08, 8)
-    [plate_on(wall('S', Y0, a, b, 1.02, 1.62), M, 670+i, .045, .5, .05, R, .9) for i, (a, b) in enumerate(((2.95, 4.40), (4.55, 6.05), (6.20, 7.65)))]; [plate_on(wall(s, x, a, b, 1.0, 1.62), M, 675, .045, .5, .05, R, .9) for s, x in (('W', X0), ('E', X1)) for a, b in ((3.75, 4.92), (5.05, 6.2))]
+        side, x = ('W', a) if a < 5 else ('E', b); cover3('S', Y0, a+.40, b-.40, 2.02, 8.20, 620); cover3('N', Y1, a+.40, b-.40, 3.22, 8.20, 630); cover3(side, x, Y0+.45, Y0+2.05, 2.02, 8.20, 640); cover3(side, x, 6.76, 9.44, 3.22, 8.20, 650); louvre3(side, x, 7.05, 9.15, 5.10, 6.50, 9)
+    plate_on(wall('S', Y0, 2.95, 7.65, 1.02, 1.62), M, 670, .045, 99., .05, R, .9); [plate_on(wall(s, x, 3.75, 6.2, 1.0, 1.62), M, 675, .045, 99., .05, R, .9) for s, x in (('W', X0), ('E', X1))]
     for sg, x in ((1, X0+CW), (-1, X1-CW)):
         for y in (Y0+.42, Y1-.62): gusset((x, y, zc), sg, 'X', 1.25, .16, R)
     for x in (X0+.42, X1-.58): gusset((x, Y0+CD, zc), 1, 'Y', 1.1, .16, R); gusset((x, YR, zc), -1, 'Y', 1.1, .16, R)
@@ -519,30 +522,29 @@ def hoop3(z0, z1, f, o=.05):
     a, b, c, d = X0-.10-o, X1+.10+o, Y0-.12-o, Y1+o; body(a, b, c, d, CUT3, [(z0, 0), (z1, 0)], f, 680, (), True, .4); L = gran.outline(a, b, c, d, CUT3, z0, 0); faces(f.m, L, [tuple(range(8))[::-1]], False, [lin(GUN, .4)]*8)
 def crown3():
     M, W_, R, S_, B_ = P3(); zc, zt = ZC[3], ZT[3]; crown_(M, CUT3, zc, zt); hoop3(zc-.02, zc+.20, R); hoop3(zt-.26, zt-.05, R); a, b, c, d = X0-.10, X1+.10, Y0-.12, Y1
-    for side, at_ in (('S', c), ('N', d)): [cover3(side, at_, u, v, zc+.34, zt-.38, 690+i) for i, (u, v) in enumerate(((.68, 2.68), (3.10, 5.22), (5.38, 7.50), (7.92, 9.92)))]; [strip_(wall(side, at_, x-.12, x+.12, zc+.2, zt-.26), R) for x in (2.89, 7.71)]
-    for side, at_, o in (('E', b, 1), ('W', a, -1)): [cover3(side, at_, u, v, zc+.34, zt-.38, 700+i) for i, (u, v) in enumerate(((1.46, 3.48), (7.52, 9.50)))]; [strip_(wall(side, at_, y-.12, y+.12, zc+.2, zt-.26), R) for y in (3.70, 7.30)]; plate_on(wall(side, at_, 3.90, 7.10, zc+.34, zt-.38), R, 705, .03, 9., .04); p, q = (at_+o*.03, 4.0), (at_+o*.03, 7.0); vent(*((p, q) if o > 0 else (q, p)), zc+.44, zt-.48, 11)
+    [cover3(side, at_, .66, 9.94, zc+.32, zt-.36, 690) for side, at_ in (('S', c), ('N', d))]; [bx(x-.14, x+.14, *q, zc+.15, zt-.20, R, 691, '') for x in (X0+CW-.10, X1-CW+.10) for q in ((c-.12, c+.02), (d-.02, d+.075))]
+    for side, at_ in (('E', b), ('W', a)): cover3(side, at_, 1.44, 9.52, zc+.32, zt-.36, 700); louvre3(side, at_, 3.70, 7.26, zc+.52, zt-.56, 10)
     deck_plate(CUT3, zt, enamel('676562', .66, .9)); far() or [rod(R.on(.8), p, q, .03, .012) for p, q in ([((a+.1, y, zt+.004), (b-.1, y, zt+.004)) for y in (1.9, 9.1)]+[((x, c+.1, zt+.004), (x, d-.1, zt+.004)) for x in (1.8, 8.8)])]
     k = CUT3; a, b, c, d = a+.10, b-.10, c+.10, d-.10; P_ = [(a+k, c), (b-k, c), (b, c+k), (b, d-k), (b-k, d), (a+k, d), (a, d-k), (a, c+k)]; rail3([V((*p, zt)) for p in P_], coat(GUN2))
 def rail3(P_, f):
     """A dark rail all the way round; owner, 28 December 2026: no ladders at grades 3 and 4."""
     for p, q in zip(P_, P_[1:]+P_[:1]): k = max(1, round((q-p).length/lod(1.45, 1.45, 2.9))); m = f.on(1.); [rod(m, p.lerp(q, i/k), p.lerp(q, i/k)+UP*1.08, lod(.055, .06, .09)) for i in range(k)]; [rod(m, p+UP*h, q+UP*h, lod(.055, .06, .09)) for h in lod((1.06, .56), (1.06, .56), (1.06,))]; far() or bar(m, p+UP*.05, q+UP*.05, .025, .10)
 def drum3():
-    """The drum over the turning ring: a grey tub, bars all round, a roof of twelve white plates between grey ribs."""
+    """The drum over the turning ring: a grey tub, bars all round, a roof of six white plates between grey ribs."""
     M, W_, R, S_, B_ = P3(); zt = ZT[3]; z1, z2, zd = zt+.75, zt+1.95, zt+2.75; r_ = R3
     with here(PX, PY):
-        n = lod(72, 48, 24); spun([(zt, r_), (z1, r_), (z1, r_-.16), (zt+.52, r_-.16), (zt+.52, 0)], M, n, 710, 1.); spun([(zt, r_+.07), (zt+.22, r_+.07), (zt+.22, r_)], R, n, 711, 1.1); spun([(z1-.15, r_+.05), (z1, r_+.05), (z1, r_-.02)], R, n, 712, 1.1); near() and rivets([(polar(r_+.002, math.tau*i/48, zt+.42), polar(1, math.tau*i/48), polar(1, math.tau*i/48+math.pi/2)) for i in range(48)], .06, R)
+        n = lod(72, 48, 24); spun([(zt, r_), (z1, r_), (z1, r_-.16), (zt+.52, r_-.16), (zt+.52, 0)], M, n, 710, 1.); spun([(zt, r_+.07), (zt+.22, r_+.07), (zt+.22, r_)], R, n, 711, 1.1); spun([(z1-.15, r_+.05), (z1, r_+.05), (z1, r_-.02)], R, n, 712, 1.1)
         for i in range(lod(72, 36, 12)):
             a = math.tau*i/lod(72, 36, 12); big = i % lod(6, 3, 1) == 0; p, q = polar(r_-.06, a, z1-.05), polar(r_-.06, a, z2+.04); bar(S_.on(1.), p, q, .24, .20) if big else (rod(R.on(.9), p, q, .075) if near() else bar(R.on(.9), p, q, .08))
         spun([(z2, r_-.14), (z2-.02, r_+.09), (z2+.18, r_+.09), (z2+.18, r_)], R, n, 713, 1.1); top_ = lambda q: z2+.32+(r_+.02-q)/(r_-1.23)*(zd-z2-.32)
-        for i in range(12):
-            a0, a1 = math.tau*i/12, math.tau*(i+1)/12; am = (a0+a1)/2; k = lod(6, 3, 2); A_ = [a0+(a1-a0)*j/k for j in range(k+1)]; e = random.Random(i+5); v = e.uniform(.93, 1.05); cols = lod(5, 3, 2); P_, K, U = [], [], []
+        for i in range(6):
+            a0, a1 = math.tau*(i+.25)/6, math.tau*(i+1.25)/6; k = lod(12, 6, 4); A_ = [a0+(a1-a0)*j/k for j in range(k+1)]; e = random.Random(i+5); v = e.uniform(.93, 1.05); cols = lod(5, 3, 2); P_, K, U = [], [], []
             for j, a in enumerate(A_):
-                for u in range(cols): q = r_+.04+(1.22-r_-.04)*u/(cols-1); P_.append(polar(q, a, top_(min(q, r_+.02)))); w = max(0., .22*(1-u/(cols-1))**2*e.uniform(.2, 1.4)+.10*(j in (0, k))*e.random()); K.append([min(1., x) for x in blend(W_.on(1.) and [b_*v for b_ in W_.base], lin('6b4a36', .62), min(.5, w))]); U.append((P_[-1].x*.25+i*.13, P_[-1].y*.25))
+                for u in range(cols): q = r_+.04+(1.22-r_-.04)*u/(cols-1); P_.append(polar(q, a, top_(min(q, r_+.02)))); w = max(0., .22*(1-u/(cols-1))**2*e.uniform(.2, 1.4)+.05*(j in (0, k))*e.random()); K.append([min(1., x) for x in blend(W_.on(1.) and [b_*v for b_ in W_.base], lin('6b4a36', .62), min(.5, w))]); U.append((P_[-1].x*.25+i*.13, P_[-1].y*.25))
             faces(COAT, P_, [(j*cols+u, (j+1)*cols+u, (j+1)*cols+u+1, j*cols+u+1) for j in range(k) for u in range(cols-1)], False, K, U); far() or bar(S_.on(.95), polar(r_+.06, a0, z2+.36), polar(1.15, a0, zd+.05), .15, .12)
-            if near(): u = polar(1, a0+math.pi/2); [box(R.on(1.1), polar(q, a0, top_(q)+.03)+u*t, (.085, .085, .06)) for q in (3.35, 2.55, 1.75) for t in (-.19, .19)]
-        spun([(z2+.17, r_+.04), (z2+.33, r_+.04)], W_, n, 714, .95, False); spun([(zd-.06, 1.26), (zd+.30, 1.26), (zd+.36, 1.20), (zd+.36, 0)], S_, 48, 715); near() and gran.bolts(zd+.36, 1.0, 14, .12, R.on(1.2)); spun([(zd+.36, .72), (zd+.90, .72), (zd+.97, .65), (zd+.97, 0)], S_, 6, 716, 1.05)
+        spun([(z2+.17, r_+.04), (z2+.33, r_+.04)], W_, n, 714, .95, False); spun([(zd-.06, 1.26), (zd+.30, 1.26), (zd+.36, 1.20), (zd+.36, 0)], S_, 48, 715); near() and gran.bolts(zd+.36, 1.0, 8, .12, R.on(1.2)); spun([(zd+.36, .72), (zd+.90, .72), (zd+.97, .65), (zd+.97, 0)], S_, 6, 716, 1.05)
     for x, y in MOT3: u = V((x-PX, y-PY, 0)); d = u.length; o = V((PX, PY, zt+.20)); bar(R.on(1.15), o+u*((r_-.05)/d), o+u, .96, .40); far() or [bar(R.on(1.35), o+u*(q/d)-u.cross(UP).normalized()*.52+UP*.03, o+u*(q/d)+u.cross(UP).normalized()*.52+UP*.03, .10, .42) for q in (3.86, 4.30)]
-    for i, (x, y) in enumerate(MOT3): spun_at((x, y, zt), 'Z', [(0, .80), (.12, .80), (.12, .68), (.34, .68)], R, 24, 717+i); ribbed_motor((x, y, zt+.30), 'Z', .56, 1.42, NAVY, False); spun_at((x, y, zt+1.70), 'Z', [(0, .66), (.24, .66), (.36, .50), (.38, 0)], R, 24, 718+i, 1.15); near() and rivets([((x+.72*math.cos(a), y+.72*math.sin(a), zt+.12), (0, 0, 1), (1, 0, 0)) for a in (math.tau*j/8 for j in range(8))], .07, S_)
+    for i, (x, y) in enumerate(MOT3): spun_at((x, y, zt), 'Z', [(0, .80), (.12, .80), (.12, .68), (.34, .68)], R, 24, 717+i); ribbed_motor((x, y, zt+.30), 'Z', .56, 1.42, NAVY, False); spun_at((x, y, zt+1.70), 'Z', [(0, .66), (.24, .66), (.36, .50), (.38, 0)], R, 24, 718+i, 1.15); near() and rivets([((x+.72*math.cos(a), y+.72*math.sin(a), zt+.12), (0, 0, 1), (1, 0, 0)) for a in (math.tau*(j+.5)/4 for j in range(4))], .07, S_)
 MOT3 = [(PX+i*3.9, PY+j*3.35) for i in (-1, 1) for j in (-1, 1)]
 def wheel3(): ring_wheel(R3-.42, 1.05, 84)
 def bed3(): M, W_, R, S_, B_ = P3(); bolster(R, S_); guides(R, ZC[3]); chute_(R)
@@ -551,7 +553,7 @@ def front3():
     """The driver's cabin on the right-hand column; the carriage of the loading arm on the bed."""
     M, W_, R, S_, B_ = P3(); cabin_(8.02, 10.16, .26, 1.10, 3.55, 5.72, W_, R, M); [bar(R.on(1.), (x, Y0, 2.65), (x, .42, 3.48), .11, .13) for x in (8.25, 9.93)]
     for y in (1.42, 2.36): bx(2.82, 7.78, y, y+.12, BEDZ-.01, BEDZ+.11, S_, 720, ''); far() or [bx(x-.1, x+.1, y-.08, y+.20, BEDZ-.01, BEDZ+.03, R, 721, '') for x in (3.1, 4.6, 6.1, 7.5)]
-    bx(3.62, 5.18, 1.28, 2.62, BEDZ+.10, 2.22, R, 722, ''); bx(3.76, 5.04, 1.40, 2.50, 2.22, 3.18, M, 723, ''); plate_on(wall('S', 1.40, 3.88, 4.92, 2.32, 3.08), W_, 724, .05, .28, .05, R); [plate_on(wall(s, x, 1.52, 2.38, 2.32, 3.08), W_, 725, .05, .28, .05, R) for s, x in (('W', 3.76), ('E', 5.04))]; ribbed_motor((3.72, 1.95, 3.42), 'X', .20, .62, NAVY); far() or bx(3.78, 4.44, 1.80, 2.10, 3.17, 3.26, R, 726, '')
+    bx(3.62, 5.18, 1.28, 2.62, BEDZ+.10, 2.22, R, 722, ''); bx(3.76, 5.04, 1.40, 2.50, 2.22, 3.18, M, 723, ''); plate_on(wall('S', 1.40, 3.88, 4.92, 2.32, 3.08), W_, 724, .05, 99., .04, S_); [plate_on(wall(s, x, 1.52, 2.38, 2.32, 3.08), W_, 725, .05, 99., .04, S_) for s, x in (('W', 3.76), ('E', 5.04))]; ribbed_motor((3.72, 1.95, 3.42), 'X', .20, .62, NAVY); far() or bx(3.78, 4.44, 1.80, 2.10, 3.17, 3.26, R, 726, '')
     spun_at((4.40, 2.50, 2.76), 'Y', [(-.02, .30), (.08, .30), (.08, .16)], R, 18)
 def arm3():
     """The boom with its tongs, drawn from the carriage's front: it holds the piece and draws back before the stroke."""
@@ -567,7 +569,7 @@ def six_rams(c, R_, r_, M, dark, S_):
     for u in W6:
         spun_at(c, u, [(R_*.165, r_*.26), (R_*.28, r_*.42), (R_*.40, r_*.62), (R_*.40, r_), (R_*.80, r_), (R_*.80, r_*1.10), (R_*.95, r_*1.10), (R_*.99, r_*1.0), (R_*.99, 0)], M, lod(34, 20, 10), 740, 1.02); far() or spun_at(c, u, [(R_*.56, r_-.005), (R_*.56, r_*1.06), (R_*.64, r_*1.06), (R_*.64, r_-.005)], dark, lod(34, 20, 10), 741, 1.1)
         if near():
-            with spot(c, u): gran.bolts(R_*.99, r_*.80, 10, r_*.17, dark.on(1.2)); spun([(R_*.99, r_*.38), (R_*1.02, r_*.34), (R_*1.02, 0)], M, 18, 742, .9)
+            with spot(c, u): gran.bolts(R_*.99, r_*.80, 6 if G == 3 else 10, r_*.17, dark.on(1.2)); spun([(R_*.99, r_*.38), (R_*1.02, r_*.34), (R_*1.02, 0)], M, 18, 742, .9)
     for i, u in enumerate(W6):
         for v in W6[i+1:]:
             if abs(u.dot(v)) < .1: q = u.cross(v); p_ = c+(u+v)*(R_*.635); m = dark.on(1.25); rod(m, p_-q*(r_*.62), p_+q*(r_*.62), r_*.34); far() or [bar(M.on(.92), c+u*(R_*.62)+v*(r_*.80)+q*k, p_+q*k, r_*.26, r_*.40) for k in (-r_*.38, r_*.38)]; far() or bar(M.on(.92), c+v*(R_*.62)+u*(r_*.80), p_, r_*.30, r_*.40)
@@ -588,9 +590,9 @@ FAN3 = (14.25, 6.74, 5.62)
 def vacuum3():
     """The vacuum chamber for sealed windows and coated bolts: grey with white covers, a round door to the front, its pumps under one large fan."""
     M, W_, R, S_, B_ = P3(); x0, x1, y0, y1 = 12.72, 15.78, 5.20, 8.26; body(x0, x1, y0, y1, .42, [(T, 0), (4.20, 0), (4.66, .46)], M, 760); body(x0-.05, x1+.05, y0-.05, y1+.05, .42, [(T, 0), (.58, 0), (.63, .05)], R, 761); body(x0-.04, x1+.04, y0-.04, y1+.04, .42, [(4.02, 0), (4.20, 0), (4.24, .04)], R, 762)
-    [cover3('E', x1, c, d, .84, 3.84, 763) for c, d in ((5.70, 6.68), (6.80, 7.78))]; cover3('N', y1, 13.22, 14.20, .84, 3.84, 764); plate_on(wall('N', y1, 14.32, 15.28, .84, 3.84), R, 765, .03, .5, .04); vent((15.22, y1+.03), (14.38, y1+.03), 1.0, 3.68, 10); [cover3('W', x0, c, d, .84, 3.84, 766) for c, d in ((6.75, 7.75),)]
+    cover3('E', x1, 5.68, 7.78, .84, 3.84, 763); cover3('N', y1, 13.22, 14.20, .84, 3.84, 764); plate_on(wall('N', y1, 14.32, 15.28, .84, 3.84), R, 765, .03, 99., .04); vent((15.22, y1+.03), (14.38, y1+.03), 1.0, 3.68, 10); cover3('W', x0, 6.75, 7.75, .84, 3.84, 766)
     q = (14.25, y0, 2.35); spun_at(q, '-Y', [(-.02, 1.22), (.10, 1.22), (.10, 1.10), (.16, 1.12), (.28, 1.12), (.30, 1.06), (.36, .78), (.40, .40), (.40, 0)], S_, lod(44, 26, 14), 767, 1.05)
-    if near(): [box(R.on(1.2), (q[0]+1.17*math.cos(a), y0-.13, q[2]+1.17*math.sin(a)), (.09, .08, .09)) for a in (math.tau*i/18 for i in range(18))]; [box(R.on(1.2), (q[0]+.94*math.cos(a), y0-.34, q[2]+.94*math.sin(a)), (.08, .06, .08)) for a in (math.tau*(i+.5)/12 for i in range(12))]
+    if near(): [box(R.on(1.2), (q[0]+1.17*math.cos(a), y0-.13, q[2]+1.17*math.sin(a)), (.09, .08, .09)) for a in (math.tau*(i+.5)/10 for i in range(10))]
     bx(12.98, 13.24, y0-.34, y0+.02, 1.88, 2.82, R, 768, ''); far() or bar(R.on(1.1), (13.10, y0-.32, 2.35), (13.70, y0-.42, 2.35), .16, .12); wheel_((q[0], y0-.52, q[2]), .30, R, 5, .05) if near() else None; far() or spun_at((q[0], y0-.38, q[2]), '-Y', [(0, .07), (.18, .07), (.18, 0)], R, 10)
     x, y, z = FAN3; body(x-1.06, x+1.06, y-1.06, y+1.06, .22, [(4.64, 0), (5.62, 0), (5.68, .06)], R, 770); far() or plate_on(wall('S', y-1.06, x-.55, x+.55, 4.82, 5.46), R, 771, .04, 9., .05, None, 1.2); fan_ring(x, y, z, .88)
 def grade3():
@@ -732,7 +734,7 @@ def main(grade=1):
     style = {1: 1, 2: 3, 3: 3, 4: 4}[grade]
     for m in (con, gran, dr, rain, mill, *((salt, salt.elec, salt.tank) if grade == 1 else ())): m.plot(vars(m), style, WIDE_, DEEP_)
     plot(globals(), style, WIDE_, DEEP_); globals()['G'] = dr.G = mill.G = grade
-    if grade > 1: was = g.bm; g.bm = lambda m: was(WORN_ if m == COAT else m)      # everything that asks for the shared enamel gets the worn paint
+    if grade > 1: globals().update(PLATES=wear_kit.PLATES, WORN_='Advanced_PaintUsed' if grade == 2 else 'Advanced_PaintNeat'); was = g.bm; g.bm = lambda m: was(WORN_ if m == COAT else m)      # everything that asks for the shared enamel gets the worn paint
     if grade == 1: salt.tank.measure(1); gran.CLEAR, gran.GLARE = CLEAR, GLARE; con.WOOD = salt.tank.WOOD = salt.TIMBER; con.wood = salt.wood_
     else:
         gran.measure(2); gran.MOT, gran.DARK, gran.CLEAR, gran.GLARE = NAVY, GUN, CLEAR, GLARE; gran.lean(); lean_ = {k: vars(gran)[k] for k in ('bar', 'fence', 'ladder', 'collar', 'motor_up', 'motor_on')}; [vars(m).update(lean_) for m in (dr, mill)]; globals().update(lean_)

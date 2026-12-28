@@ -1,15 +1,13 @@
-"""The pictures on the Press: worn plates, worn paint for everything else, and one slab for each grade. press_plant_builder.py uses them; they lie beside the models and are painted once.
+"""The pictures on the Press: the worn plates and paint of grade 1, and one slab for each grade. Grades 2 to 4 share theirs with all other models (wear_kit.py, which paints them with the functions here). press_plant_builder.py uses them; they lie beside the models and are painted once.
 
 A plate picture holds sixteen plates of 2.4 x 2.4 m, four kinds (rows) by four samples (columns). The outer 0.16 m of a sample keeps its size on every plate, the middle is stretched to fit, so wear and rust sit on the
-real edges of the real plate. `press_salvage` has the old paints of grade 1 in their own colours; `press_plates` is colourless and takes the tint of the plate: much worn, worn, little worn, and dark steel rubbed bright at its edges.
+real edges of the real plate. `press_salvage` has the old paints of grade 1 in their own colours; the shared `advanced_plates` is colourless and takes the tint of the plate.
 """
 import math, random
 from pathlib import Path
 import numpy as np
-SIDE, RIM = 2.4, .16                                          # metres of one sample; how much of it is edge
+from wear_kit import SIDE, RIM, mapped                         # metres of one sample, how much of it is edge, and how it is laid on a plate
 HUES = ('62707a', '797d6b', 'b09f83', '7a5a3c')               # the rows of press_salvage: blue, green, cream, rusty ochre
-WORN, USED, NEAT, DARK = 0, 1, 2, 3                            # the rows of press_plates
-LEVEL = (.88, .90, .93, .58)                                   # how light the clean paint of each row is; the tint makes up for it
 salt = None                                                    # granulator_salvage_builder, for its noise
 
 
@@ -54,27 +52,17 @@ def paint_salvage(F, n=384):
         for i in range(4): w = plate(n, 1000+100*j+13*i, (.17, .11, .22, .30)[i] if j < 3 else .5, .90, .78, 14); a = lay(w, salt.rgb(hue)*1.06); row.append((a, height(w), np.clip(.66+.24*w['bare']+.12*w['soil']-.1*w['line'], 0, 1)))
         tiles.append(row)
     sheet(F, 'salvage', tiles)
-def paint_plates(F, n=384):
-    tiles = []
-    for j, (chips, dirt, runs, k) in enumerate(((.024, .80, .55, .95), (.011, .58, .46, .85), (.0020, .40, .34, .50))):
-        row = []
-        for i in range(4): w = plate(n, 3000+100*j+17*i, chips*(.7+.25*i), dirt, runs, (16, 10, 5)[j]); a = lay(w, np.full(3, LEVEL[j]), k); row.append((a, height(w), np.clip((.60, .56, .44)[j]+.26*w['bare']+.20*w['soil'], 0, 1)))
-        tiles.append(row)
-    row = []
-    for i in range(4):                                         # dark steel: rubbed bright along the edges, rust in the corners
-        w = plate(n, 3600+19*i, .05, .7, .6, 22); rub = np.clip((w['rim']+.55*w['fine']-.78)*3.2, 0, 1); a = np.full(3, LEVEL[3])*w['light'][..., None]; a = salt.mix(a, a*salt.rgb('8a7a6c'), .6*w['soil']); a = salt.mix(a, .93*salt.rgb('f4f1ea'), .55*rub+.35*w['line']); a = salt.mix(a, salt.rgb('9a6a48'), .50*w['ran']+.45*np.maximum(w['bare'], .5*w['halo'])); row.append((a, height(w), np.clip(.62-.2*rub+.2*w['soil'], 0, 1)))
-    sheet(F, 'plates', [*tiles, row])
-def paint_worn(F, name, seed, chips, dirt, light):
+def paint_worn(F, name, seed, chips, dirt, light, k=1., rough=.52):
     """Paint for round and small parts, 1024 points for 4 m; it runs on at all four sides. Colourless: the part gives the tint."""
     n = 1024; C = salt.cloud; big, mid = C(n, n, 9, 9, seed, 5), C(n, n, 40, 40, seed+1, 4); q1, q2 = over(big, chips*.6), over(mid, chips*.4); bare = np.maximum(np.clip((big-q1)*60, 0, 1), np.clip((mid-q2)*50, 0, 1)); halo = np.maximum(np.clip((big-q1+.05)*14, 0, 1), np.clip((mid-q2+.05)*12, 0, 1)); run = np.zeros((n, n))
     for i in range(0, 200, 3): run = np.maximum(run, np.roll(bare, i, 0)*(1-i/200)**1.4)
     run *= np.clip((C(n, n, 3, 190, seed+2, 1)-.28)*2.4, 0, 1); comb = np.clip((C(n, n, 2, 120, seed+3, 2)-.50)*4, 0, 1)*C(n, n, 4, 9, seed+4, 2); cloud = np.clip((C(n, n, 6, 6, seed+5, 4)-.52)*3.6, 0, 1); fine = C(n, n, 130, 130, seed+6, 2)
-    w = dict(bare=bare, halo=halo, ran=run, soil=np.clip(dirt*(.70*cloud+.42*comb), 0, 1), line=np.zeros((n, n)), light=1+.12*(C(n, n, 5, 5, seed+7, 3)-.5)+.08*(fine-.5), fine=fine); write = salt.KIT.write_png; write(F(name+'_color'), lay(w, np.full(3, light))); r = np.clip(.52+.26*bare+.22*w['soil'], 0, 1)[::2, ::2]; write(F(name+'_rough'), np.stack([np.ones_like(r), r, np.zeros_like(r)], -1))
+    w = dict(bare=bare, halo=halo, ran=run, soil=np.clip(dirt*(.70*cloud+.42*comb), 0, 1), line=np.zeros((n, n)), light=1+.12*(C(n, n, 5, 5, seed+7, 3)-.5)+.08*(fine-.5), fine=fine); write = salt.KIT.write_png; write(F(name+'_color'), lay(w, np.full(3, light), k)); r = np.clip(rough+.26*bare+.22*w['soil'], 0, 1)[::2, ::2]; write(F(name+'_rough'), np.stack([np.ones_like(r), r, np.zeros_like(r)], -1))
 # The slab of each grade: its concrete, how dirty it is, and ((x, y, reach), strength) of the oil under its machines.
 YARDS = {1: ('8a8074', 1.15, (((12.4, 1.9, 1.7), 1.), ((5.3, .8, 3.2), .7), ((14.3, 5.2, 1.6), .9), ((11.6, 7.2, 1.5), .75), ((11.8, 3.2, 1.6), .7), ((15., 1.8, 1.), .7), ((1.4, 5.5, 2.6), .7), ((14.2, 3.5, 1.4), .65), ((2.6, .5, 1.6), .8))),
-         2: ('918a7f', .85, (((5.3, .7, 2.8), .7), ((12., 1.2, 1.5), .9), ((14.6, 2.2, 1.6), .7), ((13.8, 5.2, 1.7), .8), ((11.4, 5.4, 1.3), .9), ((1.2, 5., 2.), .5), ((11.8, 8.4, 1.4), .6))),
-         3: ('98928a', .62, (((5.3, .6, 2.6), .6), ((13.2, 1.4, 2.0), .9), ((14.2, 4.8, 1.7), .7), ((11.4, 5.7, 1.3), .8), ((1.2, 5., 2.), .4), ((12.0, 8.3, 1.3), .5))),
-         4: ('9a958e', .42, (((5.3, .6, 2.4), .5), ((13.2, .8, 1.9), .7), ((14.2, 3.4, 1.7), .7), ((1.2, 5., 1.8), .4), ((12.0, 8.3, 1.3), .5)))}
+         2: ('918a7f', .60, (((5.3, .7, 2.8), .7), ((12., 1.2, 1.5), .9), ((14.6, 2.2, 1.6), .7), ((13.8, 5.2, 1.7), .8), ((11.4, 5.4, 1.3), .9), ((1.2, 5., 2.), .5), ((11.8, 8.4, 1.4), .6))),
+         3: ('98928a', .34, (((5.3, .6, 2.6), .6), ((13.2, 1.4, 2.0), .9), ((14.2, 4.8, 1.7), .7), ((11.4, 5.7, 1.3), .8), ((1.2, 5., 2.), .4), ((12.0, 8.3, 1.3), .5))),
+         4: ('9a958e', .18, (((5.3, .6, 2.4), .5), ((13.2, .8, 1.9), .7), ((14.2, 3.4, 1.7), .7), ((1.2, 5., 1.8), .4), ((12.0, 8.3, 1.3), .5)))}
 FEET = ((1.6, 2.4, 1.6), (9., 2.4, 1.6), (1.6, 8.2, 2.), (9., 8.2, 2.))      # the four columns: x, y, half their depth
 def paint_yard(F, grade):
     """The slab of 16 x 10 m: concrete cast in bays, patches and pits, oil below the machines, wheel marks along the front, rust that ran out from under the columns."""
@@ -87,21 +75,6 @@ def paint_yard(F, grade):
     a = salt.mix(a, a*salt.rgb('8b6a50'), .55*mk*np.clip(foot, 0, 1)*np.clip((N(16, 26, 12, 3)-.40)*4, 0, 1)); salt.KIT.write_png(F(f'yard_g{grade}_color'), a)
 def paint_all(folder, grade):
     """Paints what is missing."""
-    F = lambda n: Path(folder)/f'press_{n}.png'; Path(folder).mkdir(parents=True, exist_ok=True); n = ('old', 'g2', 'g3', 'g4')[grade-1]
-    if grade == 1: F('salvage_color').exists() or paint_salvage(F)
-    else: F('plates_color').exists() or paint_plates(F)
-    F(f'worn_{n}_color').exists() or paint_worn(F, f'worn_{n}', 5000+40*grade, (.045, .012, .005, .0006)[grade-1], (1., .72, .52, .28)[grade-1], (.90, .88, .90, .93)[grade-1]); F(f'yard_g{grade}_color').exists() or paint_yard(F, grade)
-
-
-# ------------------------------------------------------------------ a plate of the picture on a flat wall
-def slices(L):
-    """Where a wall of `L` metres is cut and where that lies in a sample: its two edges keep their size."""
-    r = min(RIM, .28*L); s = r/SIDE; return [0, r/L, 1-r/L, 1], [0, s, 1-s, 1]
-def across(L):
-    """The same for the width, where a wall over 4 m shows the middle more than once, every other time as in a mirror."""
-    if L < 4.: return slices(L)
-    r = RIM; n = max(2, round((L-2*r)/2.6)); s = r/SIDE; S = [0]+[(r+(L-2*r)*i/n)/L for i in range(n+1)]+[1]; U = [0]+[s if i % 2 == 0 else 1-s for i in range(n+1)]; return S, U+[0 if n % 2 == 0 else 1]
-def mapped(la, lb, row, seed, whole=False):
-    """Shares of width and height, and the picture's coordinates for them, for one sample of the row `row`."""
-    e = random.Random(seed*31+7); col, flip, q = e.randrange(4), e.random() < .5, lambda u: .004+.992*u; (S, U), (T_, W) = (([0, 1], [0, 1]), ([0, 1], [0, 1])) if whole else (across(la), slices(lb))
-    return S, T_, [(col+q(1-u if flip else u))/4 for u in U], [1-(row+1-q(w))/4 for w in W]
+    F = lambda n: Path(folder)/f'press_{n}.png'; Path(folder).mkdir(parents=True, exist_ok=True)
+    if grade == 1: F('salvage_color').exists() or paint_salvage(F); F('worn_old_color').exists() or paint_worn(F, 'worn_old', 5040, .045, 1., .90)
+    F(f'yard_g{grade}_color').exists() or paint_yard(F, grade)

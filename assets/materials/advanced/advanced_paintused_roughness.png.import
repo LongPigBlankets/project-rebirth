@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ba8w33iighrgh"
-path="res://.godot/imported/press_worn_g3_rough.png-4b66ba357ff1c17d89b8b98c2bf1bf41.ctex"
+uid="uid://26e5do3wjou4"
+path="res://.godot/imported/advanced_paintused_roughness.png-f2023fa7c35d67abb7647b6b7284a209.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/buildings/press_plant/press_worn_g3_rough.png"
-dest_files=["res://.godot/imported/press_worn_g3_rough.png-4b66ba357ff1c17d89b8b98c2bf1bf41.ctex"]
+source_file="res://assets/materials/advanced/advanced_paintused_roughness.png"
+dest_files=["res://.godot/imported/advanced_paintused_roughness.png-f2023fa7c35d67abb7647b6b7284a209.ctex"]
 
 [params]
 

@@ -67,3 +67,9 @@ Rulings up to 27 December 2026. A newer word from the owner wins over anything h
 - The owner sets batch quantities.
 - For each rebuilt module put a before/after pair in the Desktop folder "Project Rebirth Marketing Assets".
 - "Show me in the game" means the way Assembly was shown: every grade in the running game, two by two, with its name.
+
+## Wear and plates (owner, 28 December 2026)
+- Wear fades as the Tech Level rises: a trace of rust up to 3, faint dirt at 4, nearly new from 5. Only salvaged first grades are really rusty.
+- Few, large plates. From Tech Level 4 one shell covers a whole face, with one small pale screw in each corner and dark bands between shells (Machine Tool G4, Press G3). No rows of rivets there.
+- `tools/blender/wear_kit.py` does the wear at the export: add the model's file name to `LEVELS`, and draw liquids and goods in `advanced_kit.GOODS` so that they stay free of rust.
+- Kit materials show both sides, so a plate turned inside out looks right in every picture. Compare the area per direction with the last version by numbers when a step changes many models.
