@@ -77,7 +77,7 @@ static func build(parent:Node3D,b,world=null) -> void:
 		basin.metallic=.08
 	var asset:String=Definitions.BUILDING_TYPES[b.kind].asset
 	# Upgraded equipment follows the host grade and retains the same orders.
-	if world!=null and (b.kind in Definitions.METAL_ATTACHMENTS or b.kind in Definitions.REFINERY_LINES or b.kind in Definitions.PETROCHEMICAL_ATTACHMENTS or b.kind=="solvent_recovery"):
+	if world!=null and (b.kind in Definitions.METAL_ATTACHMENTS or b.kind in Definitions.REFINERY_LINES or b.kind in Definitions.PETROCHEMICAL_ATTACHMENTS or b.kind in ["solvent_recovery",Definitions.EXTRUSION]):
 		var core=world.get_building(int(b.stats.get("refinery_core",-1)))
 		if core!=null and core.kind in ["metal_refinery_g2","petroleum_refinery_g2","petrochemical_plant_g2","polymer_works_g2"]:
 			asset=asset.trim_suffix("_g1.glb")+"_g2.glb"

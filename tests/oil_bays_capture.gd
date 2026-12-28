@@ -421,12 +421,8 @@ func extrusion_cycle(viewport:SubViewport,camera:Camera3D) -> void:
 	Works.build(host,core,world)
 	var unit:=Node3D.new()
 	viewport.add_child(unit)
-	var doc:=GLTFDocument.new()
-	var state:=GLTFState.new()
-	var path:="res://art_source/industrial_cores/large/polymer/extrusion-granulation-g2/stage/extrusion_granulation/extrusion_granulation_g2.glb"
-	var status:=doc.append_from_file(path,state)
-	assert(status==OK)
-	Works.bind_model(unit,block,doc.generate_scene(state),world)
+	Works.build(unit,block,world)
+	assert(unit.get_child(0).scene_file_path=="res://assets/buildings/extrusion_granulation/extrusion_granulation_g2.glb")
 	var station:=host.find_child("Station_west_south",true,false) as Node3D
 	for i in 5:
 		var port:=unit.find_child("Port_service_"+str(i),true,false) as Node3D

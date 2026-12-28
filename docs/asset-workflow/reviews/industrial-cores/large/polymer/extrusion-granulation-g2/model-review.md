@@ -2,7 +2,7 @@
 
 [Approved A3](a3.png) · [Model](../../../../../../../art_source/industrial_cores/large/polymer/extrusion-granulation-g2/Overview.png) · [On Polymer Works](../../../../../../../art_source/industrial_cores/large/polymer/extrusion-granulation-g2/Plant.png) · [Godot preview](working-cycle.mp4)
 
-Author review of the staged model. The production catalogue still selects G1. This study leaves the two order slots and all recipe rules unchanged.
+Installed after owner approval. Polymer Works G1 retains two extrusion lines. G2 selects the three-line model automatically. Both keep two order slots and the same recipe rules.
 
 ## What changed from G1
 
@@ -14,8 +14,8 @@ The [six-sided glass hall](../../../../../../../art_source/industrial_cores/larg
 
 * Blender tested 63 equipment connections and checked the service lines and slurry routes for intersections. It traced all fourteen strands at the die, water and cutter. The glass check sampled 256 cells across the six faces, including the four angled sides.
 * The [attachment study](../../../../../../../art_source/industrial_cores/large/polymer/extrusion-granulation-g2/Attached-G2.blend) links both editable models by relative path. The [measurement file](../../../../../../../art_source/industrial_cores/large/polymer/extrusion-granulation-g2/Attached-G2.json) records all five flange rims for each of the four mounting positions.
-* Godot bound the staged GLB at the southwest socket of the installed G2 core. The test checks packed finishes, transparent glass, five service markers, all thirteen rotating assemblies, idle jet visibility, pause and the eight-second cycle. The recording hides the host for close views. The first capture revealed a fan parenting error. The repaired model keeps the housings and ducts separate and checks rotating mesh bounds in Blender.
-* The installed process attachment regression suite completed with zero failures. The source has 823,036 triangles including fine hardware. The staged GLB is 39.2 MB. Final imported LOD cost remains unmeasured.
+* The video uses the staged GLB. The byte-identical installed model passed the same checks at the southwest socket of the G2 core via the normal game loader. The test checks packed finishes, transparent glass, five service markers, all thirteen rotating assemblies, idle jet visibility, pause and the eight-second cycle. The recording hides the host for close views. The first capture revealed a fan parenting error. The repaired model keeps the housings and ducts separate and checks rotating mesh bounds in Blender.
+* The installed process attachment suite, all 18 orders on both core grades and the polymer heat recovery tests completed with zero failures. The source has 823,036 triangles including fine hardware. The staged GLB is 39.2 MB. Final imported LOD cost remains unmeasured.
 
 ## Rebuild and preview
 
