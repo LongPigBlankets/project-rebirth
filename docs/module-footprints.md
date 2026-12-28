@@ -18,7 +18,7 @@
 | Module | In the game | Earlier plan | Proposed | Why |
 |---|---|---|---|---|
 | Machine Tool, Assembly | 16 x 10 | 14 x 26, 32 x 22 | **keep** | Built; they set the 10 m depth |
-| Press | 12 x 6 | 26 x 16 | **16 x 10** | Same belt along the back edge; the owner accepted the G1 draft at this size |
+| Press | 12 x 6 | 26 x 16 | **16 x 10** | Same belt along the back edge; the owner accepted the G1 draft at this size. Four grades [drafted](plans/gauntlet/press/brief.md) on 28 December |
 | Drawing | 12 x 6 | 14 x 26 | **16 x 10** | as above |
 | Joining | 8 x 6 | 24 x 16 | **16 x 10** | as above |
 | Rolling Mill | 12 x 6 | 38 x 20 | **20 x 24** | Owner, 28 December: it takes the place of Cooling and its two tanks in the 80 x 80 m steelworks. The two site plans still show 32 x 10 |
