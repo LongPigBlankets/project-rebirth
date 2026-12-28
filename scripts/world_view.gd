@@ -618,6 +618,13 @@ func refresh_buildings() -> void:
 				[[Vector3(3.,18.,3.),Vector2(4.2,-.4)],[Vector3(3.6,17.6,3.6),Vector2(4.,-4.2)]],
 				[[Vector3(4.6,22.4,4.6),Vector2(-1.7,-.4)],[Vector3(3.2,20.8,4.6),Vector2(4.2,.8)],[Vector3(3.6,17.6,3.6),Vector2(4.,-4.2)]]][g])
 			for part in bodies: _collider(visual,part[0],Vector3(part[1].x,part[0].y*.5,part[1].y),"building",b.id)
+		elif not b.under_construction and b.kind in Definitions.ROLLING_MILLS:
+			# The yard with the winding table, then the row of stands under its crane or shaft, and the hood, the furnace or the closed finishing stand behind.
+			_collider(node,Vector3(footprint.x*2,2.2,footprint.y*2),Vector3.UP*1.1,"building",b.id)
+			for part in [[[Vector3(19.8,8.8,9.8),Vector2(0,-.6)],[Vector3(19.4,6.8,4.2),Vector2(0,-7.2)]],
+				[[Vector3(19.8,8.6,6.),Vector2(0,-1.6)],[Vector3(19.8,6.6,7.4),Vector2(0,-8.2)]],
+				[[Vector3(19.8,9.8,6.),Vector2(0,-1.6)],[Vector3(12.,7.4,7.),Vector2(-4.,-7.6)],[Vector3(8.,10.7,4.8),Vector2(6.,-7.)]]][Definitions.ROLLING_MILLS.find(b.kind)]:
+				_collider(visual,part[0],Vector3(part[1].x,part[0].y*.5,part[1].y),"building",b.id)
 		elif not b.under_construction and b.kind=="mixer_g1":
 			# The yard with the pan, and the shed and water tank behind it.
 			_collider(node,Vector3(footprint.x*2,2.4,footprint.y*2),Vector3.UP*1.2,"building",b.id)
@@ -931,7 +938,7 @@ func update_people(playback_delta:float=0.0,speed:float=1.0) -> void:
 				var batch:Dictionary=DataSchema.dictionary(b.stats.get("industrial_batch"))
 				var links:Dictionary=preload("res://scripts/industrial_modules.gd").port_matches(state,b)
 				var receiver=state.get_building(int(links.get("casting",{}).get("building",-1)))
-				var connected:bool=receiver!=null and receiver.kind=="cooling" and state.usable_building(receiver)
+				var connected:bool=receiver!=null and (receiver.kind=="cooling" or receiver.kind in Definitions.ROLLING_MILLS) and state.usable_building(receiver)
 				casting.sync_cycle(state.recipe_progress(b),b.batches,b.mode=="production" and b.status=="Casting",not batch.is_empty(),buffered,state.usable_building(b),connected)
 		if b.kind=="process_chamber" and building_nodes.has(b.id):
 			var chamber=building_nodes[b.id].find_child("DetailedSteel_process_chamber",true,false)
@@ -967,8 +974,9 @@ func update_people(playback_delta:float=0.0,speed:float=1.0) -> void:
 				var owner=state.get_building(int(b.stats.process_owner)) if b.stats.has("process_owner") else b
 				var order:Dictionary=Definitions.RECIPES.get(owner.current_recipe,{}) if owner!=null else {}
 				mixer.run(playback_delta,state.usable_building(b) and b.mode=="production" and (b.status.begins_with("Producing") or b.stats.has("process_owner") and b.operation_working),owner==b and not order.is_empty() and Definitions.GOODS[order.produces[0].good].transport_class=="bulk")
-		if (b.kind in ["compressor_g1","furnace_g3","furnace_g4"] or b.kind in Definitions.MACHINE_TOOLS or b.kind in Definitions.ASSEMBLIES or b.kind in Definitions.PROCESS_TOWERS or b.kind in Definitions.REFORMERS or b.kind in Definitions.COKERS or b.kind in Definitions.LIQUID_REACTORS or b.kind in Definitions.CONTACTORS) and building_nodes.has(b.id):
+		if (b.kind in ["compressor_g1","furnace_g3","furnace_g4"] or b.kind in Definitions.MACHINE_TOOLS or b.kind in Definitions.ASSEMBLIES or b.kind in Definitions.PROCESS_TOWERS or b.kind in Definitions.REFORMERS or b.kind in Definitions.COKERS or b.kind in Definitions.LIQUID_REACTORS or b.kind in Definitions.CONTACTORS or b.kind in Definitions.ROLLING_MILLS) and building_nodes.has(b.id):
 			var machine=building_nodes[b.id].find_child("DetailedPower_"+b.kind,true,false)
+			if machine!=null and machine.has_method("show_order"): machine.show_order(Definitions.RECIPES.get(b.current_recipe,{}))
 			if machine!=null and machine.has_method("run"): machine.run(playback_delta,state.usable_building(b) and b.mode=="production" and (b.status.begins_with("Producing") or b.stats.has("process_owner") and b.operation_working))
 		if b.kind=="heat_source" and building_nodes.has(b.id):
 			var tunnel=building_nodes[b.id].find_child("DetailedSteel_heat_source",true,false)

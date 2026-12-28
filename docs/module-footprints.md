@@ -18,7 +18,7 @@
 | Module | In the game | Earlier plan | Proposed | Why |
 |---|---|---|---|---|
 | Machine Tool, Assembly | 16 x 10 | 14 x 26, 32 x 22 | **keep** | Built; they set the 10 m depth |
-| Press | 12 x 6 | 26 x 16 | **16 x 10** | Same belt along the back edge; the owner accepted the G1 draft at this size |
+| Press | 12 x 6 | 26 x 16 | **16 x 10** | Same belt along the back edge; the owner accepted the G1 draft at this size. Four grades [drafted](plans/gauntlet/press/brief.md) on 28 December |
 | Drawing | 12 x 6 | 14 x 26 | **16 x 10** | as above |
 | Joining | 8 x 6 | 24 x 16 | **16 x 10** | as above |
 | Rolling Mill | 12 x 6 | 38 x 20 | **20 x 24** | Owner, 28 December: it takes the place of Cooling and its two tanks in the 80 x 80 m steelworks. The two site plans still show 32 x 10 |
@@ -352,20 +352,56 @@ The owner's decisions, 28 December: a square tower with tall glass walls and wat
 - **The ducts** of G2 to G4 are polished steel with painted bright and dark bands. G1 keeps its duct of old riveted tin, because it is salvage.
 - **Moves:** the rain, the ripples and the pumps, all hidden or still when work stops (`scripts/contactor_rain_model.gd`). [`contactor_test`](../tests/contactor_test.gd) checks models, openings, recipes and rain.
 
-## The Rolling Mill (draft)
+## The Rolling Mill
 
-![Free drafts of the three grades](plans/gauntlet/rolling_mill/draft.jpg)
+![The three Rolling Mills at work in the running game](plans/rolling-mills-in-game.jpg)
 
-The owner's decisions, 28 December: it rolls hot cast ingots straight from the casting wheel, without Cooling in between. Single ingots, not one endless band. It wastes more metal than the Press. Three grades at Tech Levels 2, 3 and 4; after that the Press takes over. In the steelworks it stands in the place of Cooling and its tanks.
+**In the game since 28 December.** [The three grades beside their mockups](plans/gauntlet/rolling_mill/review.jpg).
+
+The owner approved the draft on 28 December ("Ok create the mockups and them build it"). Built, reviewed and mended the same day: [`rolling_mill_builder.py`](../tools/blender/rolling_mill_builder.py), [build](plans/gauntlet/rolling_mill/build.md), [review](plans/gauntlet/rolling_mill/review.md), [goods on show](plans/gauntlet/rolling_mill/goods.jpg). Mockups: [G1](plans/rolling-g1-mockup.jpg), [G2](plans/rolling-g2-mockup.jpg), [G3](plans/rolling-g3-mockup.jpg).
+
+The owner's decisions, 28 December:
+- It rolls hot cast ingots straight from the casting wheel, without Cooling in between: single ingots, not one endless band. It wastes more metal than the Press. Three grades; after them the Press takes over.
+- It keeps the serpentine chosen on 24 December, with equipment between the turns and above them.
+- G1 looks like the old picture of 23 December, dark metal and brick, its machines rusty or salvaged, "so maybe" at Tech Level 1. The furnace, the casting wheel and the process chamber have no Tech Level, so nothing is missing for that.
+- No chimney in any grade. Smoke goes into the air or to an outlet; the space goes to other equipment.
+- It makes beams, copper plates and sheet from lead, copper, steel, iron and alloys.
+- Beams of iron are Frame G1, beams of steel are Frame G2.
+- The goods on show follow the recipe: when it makes frames, the yard and the rack show beams and beam joints, and no sheets or other goods.
 
 ![The steelworks today and with the mill](plans/gauntlet/rolling_mill/plan.jpg)
 
-That place is 20 x 24 m, and nothing else has to move ([`rolling_plan.py`](plans/rolling_plan.py) checks it). This replaces three rulings of 24 December: 40 x 40 m, "maybe" 20 x 38 m, and the looping mill with one long band.
+In the steelworks it stands in the place of Cooling and its tanks: 20 x 24 m, and nothing else has to move ([`rolling_plan.py`](plans/rolling_plan.py) checks it).
+
+**How it runs:** ingots come in at the middle of the back edge, turn west, then ride five lanes through five stands in one row, longer and thinner after each. The last lane has the shear and the bin for the ends; the cooling rack lies beside it.
 
 | Grade | Tech Level | Adds | Rolls |
 |---|---|---|---|
-| G1 | 2 | one stand with three rolls, a flywheel, a cooling rack | hot ingots only |
-| G2 | 3 | a furnace that heats cold metal again, a zinc bath, an electric motor | also cold steel, old sheet and copper |
-| G3 | 4 | a small stand for very thin sheet | also aluminium |
+| G1 | 1 | five stands with three rolls each on one shaft, a flywheel, a brick tunnel that keeps the ingots hot, an open smoke hood | hot steel, iron and copper; lead cold, because it is soft |
+| G2 | 3 | a motor for every stand, a tunnel furnace for cold metal, a zinc bath, an outlet for the smoke on the west edge | also cold metal and old sheet |
+| G3 | 4 | a finishing stand for very thin sheet, a smoke filter before the outlet | also aluminium and other alloys |
 
-**Not decided, *my* proposal for the waste:** 6 hot ingots make 20 sheets or 25 rebar and 1 Metal Scrap, instead of 24 or 30. The Press would make 16 sheets from 4 steel, instead of 12. Today the mill gets 4 sheets out of a piece of steel and the Press only 3, the wrong way round.
+G1's table climbs and falls in the turns, because three rolls one above the other roll north on the upper level and south on the lower one. G2 and G3 lie level.
+
+**What six ingots give** (the owner's amounts, 28 December; `rolling_mills()` in `tools/recipe_revisions.py`). A batch takes an hour at the first grade that can make it and half as long at the next. The soft metals lose most at the edges.
+
+| From 6 ingots | Product | Waste Metal | From grade |
+|---|---|---|---|
+| lead | 15 Sheet G1 | 10 | 1, cold |
+| iron | 10 Sheet G1, 15 Rebar G1 or 6 Frame G1 | 8 | 1 |
+| copper G2 or better | 10 Copper Plates | 6 | 1 |
+| steel | 30 Rebar G1 | 4 | 1 |
+| steel | 10 Sheet G2, 4 Frame G2, or 30 Rebar G2 with 1 zinc | 4 | 2 |
+| aluminium | 15 Sheet G3 | 4 | 3 |
+| Lightweight Alloy | 20 Sheet G3 | 2 (*mine*) | 3 |
+| Durable Alloy G1 or G2 | 20 Sheet G3 or 45 Rebar G3 | 2 or 1 | 3 |
+| High-Temperature Alloy G1, the game's stainless steel | 20 Sheet G3 or 45 Rebar G3 (*mine*, as for Durable Alloy) | 2 | 3 |
+| High-Temperature Alloy G2 or better | 15 Sheet G4 | 1 | 3 |
+
+- **The ingots glow** (`scripts/rolling_feed.gd`). The mill takes them first from the Casting Mould that touches its north side, then from any mould that casts to order. G2 and G3 also heat cold metal from Storage. G1 has no furnace: only lead goes in cold, and zinc for a coat.
+- **Its place** is behind the casting wheel instead of Cooling. The `steel mill` command builds it there and sets it to Rebar; `tests/dense_steelworks_test.gd` runs the whole works. The ruined works in the valley has a G3 mill, turned so that its inlet faces the casting line.
+- **Smoke:** G2 and G3 send theirs, 10 an hour (*mine*), to an Exhaust at their west outlet, or into the air. G1 lets it out through its open hood.
+- **What moved.** Sheet rolled a second time stays at the mill. Copper Foil needs the thin stand of G3, so new circuit boards wait for Tech Level 4. Wooden roof tiles and insulators are made at the Press and other modules only.
+- **Not built into the rules yet:** the gas for the furnaces of G2 and G3, the water and G1's belt drive. The openings are there.
+- Costs and the building times of 48, 96 and 120 hours are provisional.
+- **Goods on show** follow the recipe and take the colour of its metal (`LOOKS` in `scripts/rolling_plant_model.gd`). [`rolling_mill_test`](../tests/rolling_mill_test.gd) checks models, amounts, the feed, the smoke and the goods.

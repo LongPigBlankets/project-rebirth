@@ -13,6 +13,7 @@ const Skills = preload("res://scripts/skill_progression.gd")
 const Heat = preload("res://scripts/furnace_heat.gd")
 const Coolant = preload("res://scripts/coolant.gd")
 const Rest = preload("res://scripts/accommodation.gd")
+const Rolling = preload("res://scripts/rolling_feed.gd")
 const Catalog = preload("res://scripts/data/catalog.gd")
 static var FLOWS: Array = ["electricity","mechanical_power","steam","hot_water","heat","compute",
 	"supercritical_co2","polluted_exhaust","toxic_exhaust","molten_hematite","molten_glass","molten_steel","hot_cast_steel"] + Catalog.document("production").rules.phases.keys()
@@ -77,6 +78,7 @@ static func pool_for(world,b,recipe:Dictionary={}) -> Dictionary:
 		if Inventory.good(token) in FLOWS and Inventory.good(token)!="heat":
 			if token=="compute" and world.elapsed>=world.production_state.get("compute_expires",INF): continue
 			pool[token]=world.production_state[token]
+	if b.kind in Definitions.ROLLING_MILLS: Rolling.fill(world,b,pool)
 	if core!=null:
 		for token in core.inventory_buffers:
 			if token.begins_with("molten_"):
@@ -187,6 +189,7 @@ static func plan(world,b,recipe:Dictionary) -> Dictionary:
 			if line.good=="mixed_ore": line.qty=cut.mass
 	var choice:=Inventory.plan(pool,inputs)
 	if not cut.is_empty(): choice.cut=cut
+	if not choice.ok and b.kind in Definitions.ROLLING_MILLS: choice.site_issue=Rolling.issue(world,b,choice.missing)
 	if choice.ok and recipe.production.has("catalyst"):
 		Inventory.take(pool,choice.items)
 		var catalyst:=Inventory.plan(pool,[recipe.production.catalyst])
@@ -228,6 +231,8 @@ static func spend(world,b,items:Dictionary) -> void:
 		var good:=Inventory.good(token)
 		var grade:=Inventory.grade(token)
 		var amount:float=items[token]
+		if b.kind in Definitions.ROLLING_MILLS: amount=Rolling.take(world,b,token,amount)
+		if amount<=0.: continue
 		if core!=null and good.begins_with("molten_"):
 			var local:=minf(amount,core.inventory_buffers.get(token,0.))
 			if local>0: Inventory.take(core.inventory_buffers,{token:local})

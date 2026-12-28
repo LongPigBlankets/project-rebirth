@@ -1211,7 +1211,7 @@
     "footprint": [10,18],
     "worker_slots": 2,
     "color": "8a5a2e",
-    "description": "A 17 m casting wheel. Molten Steel fills a pan that is lifted by its counterweight, tipped, and led to the hub, where it fills 24 small ingots at a time. A hoist lifts each casting out and breaks it into ingots, which leave still glowing for Cooling. Needs one worker. The inlet must meet the Process Chamber, or a Molten Metal Channel from it, and the outlet must touch Cooling. Casts up to 12 Steel G1 an hour.",
+    "description": "A 17 m casting wheel. Molten Steel fills a pan that is lifted by its counterweight, tipped, and led to the hub, where it fills 24 small ingots at a time. A hoist lifts each casting out and breaks it into ingots, which leave still glowing for Cooling or a Rolling Mill. Needs one worker. The inlet must meet the Process Chamber, or a Molten Metal Channel from it, and the outlet must touch Cooling or a Rolling Mill. Casts up to 12 Steel G1 an hour.",
     "module": true,
     "ports": [{"id":"molten","offset":[0,3],"direction":"west","kind":"in","transport_class":"molten_steel","height":0.8},{"id":"casting","offset":[4,17],"direction":"south","kind":"out","transport_class":"hot_cast_steel","height":0.8}],
     "allowed_recipes": [
@@ -17570,24 +17570,26 @@
     "id": "rolling_mill",
     "ladder": "rolling_mill",
     "grade": 1,
-    "tech_level": 2,
+    "tech_level": 1,
     "industry": "manufacturing",
-    "name": "Rolling Mill",
+    "name": "Rolling Mill G1",
     "footprint": [
-      6,
-      3
+      10,
+      12
     ],
-    "asset": "res://assets/buildings/reviewed/rolling_mill.glb",
-    "factory": "workshop",
+    "asset": "res://assets/buildings/rolling_plant/rolling_g1.glb",
+    "factory": "power",
     "prototype": true,
-    "hit_height": 5.1,
+    "hit_height": 9.4,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "piping": 10,
-      "moving_parts": 10
+      "brick": 50,
+      "iron": 40,
+      "wood": 20,
+      "moving_parts": 8
     },
     "construction_hours": 48,
     "research": "basic_furnace",
@@ -17595,7 +17597,7 @@
       "room": "manufacturing_room",
       "room_grade": 1,
       "knowledge": {
-        "manufacturing": 20
+        "manufacturing": 10
       },
       "practice": {
         "industry": "manufacturing",
@@ -17604,65 +17606,58 @@
     },
     "provisional": [
       "construction_cost",
+      "construction_hours",
       "research",
       "unlock"
     ],
-    "description": "Rolling Mill.",
+    "description": "A long table winds back and forth through five stands of rolls, driven by a line shaft and a flywheel. Everything is dark iron, brick and salvage. It rolls ingots straight from the Casting Mould while they still glow, and lead cold. It has no furnace to heat cold metal again. What it trims off is Waste Metal, more than at a Press.",
     "ports": [
       {
-        "id": "mechanical_in",
+        "id": "casting_in",
         "offset": [
-          3,
+          4,
           0
         ],
         "direction": "north",
         "kind": "in",
-        "transport_class": "mechanical",
-        "height": 1.05
+        "transport_class": "hot_cast_steel",
+        "height": 0.8
       },
       {
-        "id": "stock_in",
+        "id": "goods_out",
+        "offset": [
+          8,
+          11
+        ],
+        "direction": "south",
+        "kind": "out",
+        "transport_class": "palletized",
+        "height": 0.8
+      },
+      {
+        "id": "mechanical_in",
         "offset": [
           0,
           1
         ],
         "direction": "west",
         "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8
+        "transport_class": "mechanical",
+        "height": 1.05
       },
       {
-        "id": "product_out",
+        "id": "water_in",
         "offset": [
-          5,
-          1
+          9,
+          3
         ],
         "direction": "east",
-        "kind": "out",
-        "transport_class": "palletized",
-        "height": 0.8
-      },
-      {
-        "id": "liquid_in",
-        "offset": [
-          1,
-          2
-        ],
-        "direction": "south",
         "kind": "in",
         "transport_class": "liquid",
         "height": 0.65
       }
     ],
-    "kind": "module",
-    "moving_groups": [
-      "InputRotor",
-      "BullGear",
-      "WestTable",
-      "EastTable",
-      "HotStock"
-    ],
-    "placeable": true
+    "kind": "module"
   },
   {
     "id": "rolling_mill_g2",
@@ -17670,26 +17665,31 @@
     "grade": 2,
     "tech_level": 3,
     "industry": "manufacturing",
-    "name": "Rolling Mill (G2)",
+    "name": "Rolling Mill G2",
     "footprint": [
-      6,
-      3
+      10,
+      12
     ],
-    "asset": "res://assets/buildings/reviewed/rolling_mill_g2.glb",
-    "factory": "workshop",
+    "asset": "res://assets/buildings/rolling_plant/rolling_g2.glb",
+    "factory": "power",
     "prototype": true,
-    "hit_height": 6.1,
+    "hit_height": 9.4,
+    "exhaust_profile": {
+      "smoke": 10
+    },
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "piping": 10,
-      "moving_parts": 5,
-      "iron": 5,
-      "motor": 1
+      "steel": 60,
+      "concrete_block": 30,
+      "frame": 8,
+      "motor": 5,
+      "moving_parts": 10,
+      "piping": 10
     },
-    "construction_hours": 48,
+    "construction_hours": 96,
     "research": "steelmaking",
     "unlock": {
       "room": "manufacturing_room",
@@ -17704,107 +17704,109 @@
     },
     "provisional": [
       "construction_cost",
+      "construction_hours",
       "research",
       "unlock"
     ],
-    "description": "Rolling Mill (G2).",
+    "description": "Every stand of rolls has a motor of its own, and a crane with yellow beams changes the rolls. A tunnel furnace heats cold metal from Storage again, so the mill also works away from the Casting Mould. It makes all that grade 1 makes, twice as fast, and also Sheet G2, zinc-coated Rebar and steel beams.",
     "ports": [
       {
-        "id": "electricity_in",
+        "id": "casting_in",
         "offset": [
-          3,
+          4,
           0
         ],
         "direction": "north",
-        "kind": "in",
-        "transport_class": "electricity",
-        "height": 1.05
-      },
-      {
-        "id": "stock_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
         "kind": "in",
         "transport_class": "hot_cast_steel",
         "height": 0.8
       },
       {
-        "id": "product_out",
+        "id": "goods_out",
         "offset": [
-          5,
-          1
+          8,
+          11
         ],
-        "direction": "east",
+        "direction": "south",
         "kind": "out",
         "transport_class": "palletized",
         "height": 0.8
       },
       {
-        "id": "liquid_in",
-        "offset": [
-          1,
-          2
-        ],
-        "direction": "south",
-        "kind": "in",
-        "transport_class": "liquid",
-        "height": 0.65
-      },
-      {
-        "id": "fuel_in",
+        "id": "exhaust",
         "offset": [
           0,
           2
         ],
         "direction": "west",
+        "kind": "out",
+        "transport_class": "exhaust",
+        "height": 3.2
+      },
+      {
+        "id": "gas_in",
+        "offset": [
+          9,
+          1
+        ],
+        "direction": "east",
         "kind": "in",
         "transport_class": "gas",
         "height": 0.45
+      },
+      {
+        "id": "water_in",
+        "offset": [
+          9,
+          2
+        ],
+        "direction": "east",
+        "kind": "in",
+        "transport_class": "liquid",
+        "height": 0.65
       }
     ],
-    "kind": "module",
-    "moving_groups": [
-      "Manipulator",
-      "ExitManipulator",
-      "CraneJib",
-      "ShearBlade"
-    ],
-    "placeable": true
+    "kind": "module"
   },
   {
     "id": "rolling_mill_g3",
     "ladder": "rolling_mill",
     "grade": 3,
-    "tech_level": 5,
+    "tech_level": 4,
     "industry": "manufacturing",
-    "name": "Rolling Mill (G3)",
+    "name": "Rolling Mill G3",
     "footprint": [
-      6,
-      3
+      10,
+      12
     ],
-    "asset": "res://assets/buildings/reviewed/rolling_mill_g3.glb",
-    "factory": "workshop",
+    "asset": "res://assets/buildings/rolling_plant/rolling_g3.glb",
+    "factory": "power",
     "prototype": true,
-    "hit_height": 6.1,
+    "hit_height": 10.9,
+    "exhaust_profile": {
+      "smoke": 10
+    },
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "piping": 10,
-      "moving_parts": 5,
-      "steel": 5
+      "steel": 80,
+      "durable_alloy": 12,
+      "concrete_block": 36,
+      "frame": 10,
+      "motor": 8,
+      "moving_parts": 14,
+      "piping": 14,
+      "electrical_components": 8
     },
-    "construction_hours": 48,
-    "research": "weapons_repair",
+    "construction_hours": 120,
+    "research": "steelmaking",
     "unlock": {
       "room": "manufacturing_room",
-      "room_grade": 4,
+      "room_grade": 3,
       "knowledge": {
-        "manufacturing": 150
+        "manufacturing": 120
       },
       "practice": {
         "industry": "manufacturing",
@@ -17813,63 +17815,69 @@
     },
     "provisional": [
       "construction_cost",
+      "construction_hours",
       "research",
       "unlock"
     ],
-    "description": "Rolling Mill (G3).",
+    "description": "Closed stands under a smooth white shell, and a finishing stand for the thinnest goods. It makes all that grade 2 makes, twice as fast, and also rolls aluminium and alloys into Sheet G3 and G4, stainless Rebar and Copper Foil.",
     "ports": [
       {
-        "id": "electricity_in",
+        "id": "casting_in",
         "offset": [
-          3,
+          4,
           0
         ],
         "direction": "north",
-        "kind": "in",
-        "transport_class": "electricity",
-        "height": 1.05
-      },
-      {
-        "id": "stock_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
         "kind": "in",
         "transport_class": "hot_cast_steel",
         "height": 0.8
       },
       {
-        "id": "product_out",
+        "id": "goods_out",
         "offset": [
-          5,
-          1
+          8,
+          11
         ],
-        "direction": "east",
+        "direction": "south",
         "kind": "out",
         "transport_class": "palletized",
         "height": 0.8
       },
       {
-        "id": "liquid_in",
+        "id": "exhaust",
         "offset": [
-          1,
+          0,
           2
         ],
-        "direction": "south",
+        "direction": "west",
+        "kind": "out",
+        "transport_class": "exhaust",
+        "height": 3.2
+      },
+      {
+        "id": "gas_in",
+        "offset": [
+          9,
+          0
+        ],
+        "direction": "east",
+        "kind": "in",
+        "transport_class": "gas",
+        "height": 0.45
+      },
+      {
+        "id": "water_in",
+        "offset": [
+          9,
+          1
+        ],
+        "direction": "east",
         "kind": "in",
         "transport_class": "liquid",
         "height": 0.65
       }
     ],
-    "kind": "module",
-    "moving_groups": [
-      "EntryReel",
-      "ExitReel",
-      "Downcoiler"
-    ],
-    "placeable": true
+    "kind": "module"
   },
   {
     "id": "steam_engine",

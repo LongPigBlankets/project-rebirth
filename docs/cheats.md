@@ -62,7 +62,7 @@ Watchtower); spotting selects 1× speed, the slowest level. If paused, the game 
 paused and resumes at 1×. The terminal still pauses the simulation until closed.
 
 `steel mill` builds the complete documented steelworks in the open
-(`enclosures.md`), with a Heat Source and a Exhaust Chimney against the furnace, a full Coolant Tank against Cooling, and a Water Wheel, a Magnetic
+(`enclosures.md`), with a Heat Source and a Exhaust Chimney against the furnace, a Rolling Mill against the casting wheel, set to Rebar, and a Water Wheel, a Magnetic
 Generator and Power Poles for its Ventilation (`power-lines.md`) if a river bank lies within 240 m. It needs Steelmaking (`unlock all`
 grants it) and costs nothing. It builds at the documented site when that is
 clear, otherwise on the nearest clear, dry, level ground within 100 tiles, and
