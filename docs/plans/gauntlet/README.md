@@ -9,7 +9,7 @@ orchestrator orders the mockups and does a last review from outside.
 
 | | Set | Grades and Tech Levels | Plot, all grades | Height at most | State |
 |---|---|---|---|---|---|
-| 1 | Contactor | G1 2, G2 3, G3 4, G4 5 | 12 x 18 m | 14, 17, 21, 24 m | |
+| 1 | Contactor | G1 2, G2 3, G3 4, G4 5 | 12 x 18 m | 14, 17, 21, 24 m | Built and passed all reviews, 28 Dec. Not installed. |
 | 2 | Electrolyser | G1 2, G2 3, G3 5 | 12 x 18 m | 8, 11, 14 m | |
 | 3 | Granulator | G1 4, G2 6 | 18 x 18 m | 17, 21 m | |
 | 4 | Settling Tank | G1 2, G2 4 | 20 x 26 m | 7, 11 m | |
@@ -72,3 +72,25 @@ These are things the owner has sent back before. A review names the grade, the p
 *Pipes:* square to the vessel and along the plot · every end is on something · flanges in pairs, supports, valves with a hand's room · nothing passes through a ladder, a walkway, a pillar, a window or another pipe · bends as wide as real ones · edge flanges exactly on the edge.
 
 *Finish and engineering:* nothing floats, nothing hangs over an edge or a roof, nothing cuts through anything · walkways round round vessels, on slim round pillars · a ladder to every roof · railings without gaps except at ladders · drives lead from a motor to what turns · every closed vessel has a safety valve · steam goes in high and its water comes out low · people are 1.8 m, railings 1.1 m, doors 2.1 m · the far version keeps outline and colours · at most about 130,000 triangles near, 60,000 at middle distance, 22,000 far.
+
+## Learned from the sets so far
+
+*Check these before handing over. Each cost a round.*
+
+- **Pumps and motors:** a pipe enters and leaves the pump's casing, never its motor or shaft. The motor stands beside the line or upright on top.
+- **Liquid climbs only with a pump.** Follow each liquid from edge to edge and name what lifts it wherever it goes up.
+- **What cools the cooler?** There is no opening for cooling water, so every condenser and cooler has fans and fins, or a stream inside the plant that takes its heat.
+- **Process gas never touches the open air.** No grilles, vents or intakes on a machine that moves it; a turning wheel is seen through a bolted pane of thick glass.
+- **A climber needs 0.7 m of free room** in front of a ladder all the way up: no pipe, strut, cooler or tank in it, no step over a pipe at its foot, and not over the edge of the plot, where a neighbour may stand.
+- **Long upright pipes** are held every 4 to 6 m.
+- **Nothing gets smaller at a higher grade.** Vessels that do the same work are at least as large as in the grade below.
+- **Legs and manholes** stay clear of what stands beside them: draw the part, then look at it from the side.
+- **The mockup text names every pipe that carries the main stream.** What the text leaves out, the painter drops or leads anywhere.
+- **Run the collision check before handing over:** `careful.py -- blender -b --python .claude/skills/project-rebirth-module-blender/scripts/collisions.py -- <builder> <grades> --full FILE`. It lists parts that hang in the air and parts that run through each other, with line numbers and places. Nothing may hang; judge every line of the rest.
+- **What stands on something reaches it:** beams on posts, feet on roofs, brackets on round walls, motors on flanges.
+- **Every closed vessel has a safety valve**, clear of flanges, fans and pipes, with an outlet that leads up or sideways into the free.
+- **Fans** stay inside the flat part of their roof and apart from each other.
+- **Stainless steel** needs its dark and its bright band towards the south and south-east, where the camera looks; a neutral grey, not blue.
+- **No two surfaces in one plane** (floors under windows, side panels on boxes): 2 to 3 cm apart, or they flicker.
+- **Salvage** has chips and narrow runs below hoops and bolts, soft-edged and never rectangular; timber is grey and differs from board to board.
+- **Look at the middle and far versions too:** no part may vanish, grow or turn into a collar there.

@@ -48,6 +48,10 @@ python3 $K/scripts/module.py test --related scripts/machine_tool_model.gd assets
 
 A view is `front`, `back`, `left`, `right`, `top`, or turn/tilt/width/x/y/z in metres from the plot's middle.
 
+## Finding what floats or cuts
+
+`blender -b --python $K/scripts/collisions.py -- BUILDER GRADE…` (for builders on `plant_kit.py`) tests every drawn part against every other: which hang in the air, and which run through each other. A pipe audit sees only pipes; this one found braces through motors, valves in fans and vats on nothing. Run it before showing a model and judge every line.
+
 ## Without endangering the computer
 
 `python3 $K/scripts/careful.py -- COMMAND` runs one heavy job at a time at low priority. It waits while memory or the processor is short, and stops the job it started before memory runs out. The owner's Mac crashed twice in December 2026 when locked memory reached 22.5 of its 24 GB, which only a restart gives back. Use it for every Blender, Godot and test run in long or unattended work, and always when several agents share the machine. `--show` prints the figures.
