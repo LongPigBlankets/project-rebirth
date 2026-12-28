@@ -9,12 +9,12 @@ orchestrator orders the mockups and does a last review from outside.
 
 | | Set | Grades and Tech Levels | Plot, all grades | Height at most | State |
 |---|---|---|---|---|---|
-| 1 | Contactor | G1 2, G2 3, G3 4, G4 5 | 12 x 18 m | 14, 17, 21, 24 m | Built and passed all reviews, 28 Dec. Not installed. |
-| 2 | Electrolyser | G1 2, G2 3, G3 5 | 12 x 18 m | 8, 11, 14 m | Built and passed all reviews, 28 Dec. Not installed. |
-| 3 | Granulator | G1 4, G2 6 | 18 x 18 m | 17, 21 m | Built and passed all reviews, 28 Dec. Not installed. |
+| 1 | Contactor | G1 2, G2 3, G3 4, G4 5 | 12 x 18 m | 14, 16, 20, 23 m | Redrawn as a glass rain tower, mockups approved 28 Dec. To build (`contactor_rain/`). The first version is in the history. |
+| 2 | Electrolyser | G1 2, G2 3, G3 5 | 12 x 18 m | 8, 11, 14 m | Redrawn with round hydrogen cells, being rebuilt 28 Dec (`electrolyser/brief-2.md`). |
+| 3 | Granulator | G1 2, G2 4, G3 6 | 18 x 18 m | 11, 17, 21 m | G2 and G3 built and passed (their files still say g1 and g2). New G1: mockup done, to build (`granulator_salvage/`). |
 | 4 | Settling Tank | G1 2, G2 4 | 20 x 26 m | 7, 11 m | Built and passed its review, 28 Dec. Not installed. |
-| 5 | Compressor | G2 3, G3 4, G4 5 (G1 exists) | 12 x 18 m, as G1 | 11, 12, 13 m | |
-| 6 | Condenser | G2 4, G3 5 | 12 x 18 m | 14, 17 m | |
+| 5 | Compressor | G2 3, G3 4, G4 5 (G1 exists) | 12 x 18 m, as G1 | 14, 16, 17 m | Mockups done 28 Dec, not yet judged by the owner. To build. |
+| 6 | Condenser | G2 4, G3 5 | 12 x 18 m | 14, 18 m | Mockups done 28 Dec, not yet judged by the owner. To build. |
 
 As many sets as the night allows. **The plots are the orchestrator's proposal:** the Gas Reactor and the Liquid Reactor are 18 x 18 m and the Compressor G1 is
 12 x 18 m, so a helper with an 18 m side fits one side of a reactor exactly. In plot coordinates x runs east (12 m), y north (18 m). `<set>/facts.md` holds what the
