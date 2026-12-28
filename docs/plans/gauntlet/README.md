@@ -145,7 +145,13 @@ My reading, open to a better one: the cell is a lying stack of round plates pres
 
 **Paid pictures approved for this:** three, for the Electrolyser G2 and G3 and the new Granulator G1. The Electrolyser G1 is changed from its present mockup and a draft, without a new picture.
 
+The owner approved the mockups of the Electrolyser G2 and G3 on 28 December.
+
 **Contactor, all four grades again** (approved by the owner on 28 December; after the Electrolyser and the Granulator G1, before set 5). It looked too much like the Gas Reactor, which stays as it is. New shape: a square tower in an open steel frame with tall glass walls and water raining down inside from top to bottom; a flat head with slats and water troughs, no dome and no pipe bent over the top; no purple, white and steel with the water as the only colour. G1: a slatted timber tower like an old gasworks scrubber, patched with salvaged window panes. Kept: the slim round column behind it, pumps, coolers, the 12 x 18 m plot, openings and recipes. Order: a free draft of all four grades beside the three Gas Reactors at one scale, shown to the owner; then four paid pictures, one per grade (approved); then the build. The first version stays in the history (commit 88b203b5).
+
+**Contactor and Granulator G1 redrawn:** drafts `contactor_rain_draft.py` and `granulator_salvage_draft.py`, folders `contactor_rain/` and `granulator_salvage/`, mockups `docs/plans/contactor-rain-g1..4-mockup.jpg` and `granulator-salvage-g1-mockup.jpg`. Both wait for the builder.
+
+**Contactor, corners** (owner, 28 December): "for contactor give it chamfered corners at the higher grade. This should show as cut off corners on the main building". G4's tower is a square with its four corners cut off, through basin, glass, frame, belt and head; it must not look like the old eight-sided casing. G1 to G3 stay square.
 
 **Order of work now:** Settling Tank, Electrolyser, Granulator G1, Contactor, Compressor, Condenser.
 
