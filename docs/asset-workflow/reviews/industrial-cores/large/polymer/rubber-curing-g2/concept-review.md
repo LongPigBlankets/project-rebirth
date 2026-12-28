@@ -9,3 +9,9 @@ Both concepts retain the central folded-sheet transfer, two rack banks and a gla
 **B** has the stronger architectural change from G1. The drum pair, curved hall and glazed dosing tower are easy to distinguish at game scale. The concept shows four pipe outlets. Restore the fifth, carry the conveyor through to the host transfer plane and connect the drum take-offs to the folding equipment.
 
 For either choice, verify the five service centres and the belt height against the mounted G2 core before export. Keep the ring stacks in threes and preserve a clear aisle to the racks.
+
+## Revised direction · [G1 yard and hall A](g1-hall-a.png)
+
+The owner selected the G1 arrangement with updated equipment and the flat-roofed hall from A. This supersedes the rotary drums and curved roof. The two four-roll calenders, insulated tunnels, three open ring moulds, folded sheet racks, mixer tower and tanks retain their positions. The glazed hall shows five press stations, a bridge crane and six rooftop fans. Guarded drives and local controls distinguish the new machines.
+
+The concept shows four flanges and four cavities per mould. Preserve the five-port interface below the raised belt and the G1 six-cavity tooling when modelling. This study is visual only.
