@@ -616,11 +616,15 @@ func rubber_cycle_g2(viewport:SubViewport,camera:Camera3D) -> void:
 		else:assert(Works._has_finish(mesh),str(mesh.name))
 	var pose:=func():return parts.values().map(func(part):return part.transform)
 	var start:Array=pose.call()
-	assert(parts.size()==36,str(parts.keys()))
+	assert(parts.size()==39,str(parts.keys()))
 	block.operation_working=true
 	var moved:Dictionary={}
 	for frame in 144:
 		Works.sync(unit,block,1./24.,world)
+		for i in 3:
+			var travel:float=parts["Dieshuttle"+str(i)].position.x
+			var drop:float=-parts["Ringram"+str(i)].position.y
+			assert(travel<.001 or drop<.001,"Die table moved before ram cleared")
 		for i in parts.size():
 			if not start[i].is_equal_approx(parts.values()[i].transform):
 				moved[parts.keys()[i]]=true
@@ -637,14 +641,15 @@ func rubber_cycle_g2(viewport:SubViewport,camera:Camera3D) -> void:
 	assert(moved.size()==parts.size(),str(moved.keys()))
 	print("G2 rubber verified all five pipes, transfer, glass, materials and ",moved.size()," moving parts, idle and disabled states.")
 	if "check" in OS.get_cmdline_user_args():return
-	var folder:="/tmp/rebirth-g2-rubber"
+	var folder:="/tmp/rebirth-g2-rubber-hydraulic"
 	DirAccess.make_dir_recursive_absolute(folder)
 	viewport.size=Vector2i(1280,880)
 	var shots:={
 		0:[Vector3(20,11,-26),Vector3(.56,1.61,1),190.],
-		36:[Vector3(0,9,0),Vector3(1,.65,.37),76.],
-		98:[Vector3(10,6.3,14.4),Vector3(1,.49,.43),29.],
-		165:[Vector3(3.9,4.3,-15.5),Vector3(1,.95,.46),27.],
+		36:[Vector3(0,10,0),Vector3(1,.65,.37),78.],
+		76:[Vector3(-12.2,15.9,21.7),Vector3(1,.45,.62),48.],
+		118:[Vector3(10,8.7,14.4),Vector3(1,.49,.43),36.],
+		165:[Vector3(5.2,8.4,-15.5),Vector3(.79,1.02,.35),34.],
 		236:[Vector3(-5.2,5.3,0),Vector3(.16,.28,-1),21.],
 		378:[Vector3(17,6.5,0),Vector3(-.5,.65,1),22.]}
 	for f in 450:

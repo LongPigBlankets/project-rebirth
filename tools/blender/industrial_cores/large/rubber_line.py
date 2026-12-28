@@ -51,16 +51,28 @@ def folded(m,x,y,z):
         m.m.vertices[index]=(u+.051*h*sin(h*7)+.03*v,v+.047*h*sin(u*3.7),w+.056*h*sin(u*2.58+v*.8)+.033*h*h*v)
 
 def shelves(m):
-    stock.LEVELS=(.43,1.97,3.51,5.05)
+    stock.HEIGHT=10.8 if m.g==2 else 6.
+    stock.LEVELS=tuple(.43+1.54*i for i in range(7 if m.g==2 else 4))
+    centre=16.1 if m.g==2 else 13.28
     stock.BAYS=5
     for i,first in enumerate((3.85,17.52)):
         stock.FIRST=first
-        stock.rack_bank(m,13.28,'north' if i else 'south')
+        stock.rack_bank(m,centre,'north' if i else 'south')
+        if m.g==2:
+            m.group('Store / high bay headers')
+            for s in SIDES:
+                u=centre+1.18*s
+                m.box(u,first+5.25,10.79,.27,10.79,.286,'pinePress',.054)
+                for j in range(6):
+                    v=first+j*2.1
+                    m.box(u,v,10.57,.31,.296,.63,'steel',.038)
+                    for h in (3.33,6.41,9.49):
+                        m.box(u,v,h,.24,.21,.26,'signal',.03)
         m.group('Store / fork guards')
         for s in SIDES:
-            m.box(13.28+1.59*s,first+5.25,.111,.085,10.8,.011,'yellow')
+            m.box(centre+1.59*s,first+5.25,.111,.085,10.8,.011,'yellow')
             for y in (first-.36,first+10.86):
-                x=13.28+s*1.18
+                x=centre+s*1.18
                 m.cyl(x,y,.11,.17,.14,'iron')
                 m.cyl(x,y,.25,.112,.91,'yellow')
                 for z in (.62,.95):m.cyl(x,y,z,.115,.09,'gun')
@@ -99,7 +111,7 @@ def load_shelves(sc):
                     if src in used:
                         ob=src.copy()
                         sc.collection.objects.link(ob)
-                    ob.location=(13.28,first+(j+.5)*2.1,z-.11)
+                    ob.location=(16.1 if sc['grade']==2 else 13.28,first+(j+.5)*2.1,z-.11)
                     if src==sheet:
                         ob.rotation_euler.z=(-.044,.053,-.014,.019)[(i*5+level+j)%4]+pi*((level//2+j)%2)
                         ob.location.x+=.067*sin(level+2*j)
@@ -407,13 +419,15 @@ def build_bay(m,game=False):
     if m.g==2:
         import rubber_g2
         rubber_g2.glass_hall(m)
-        rubber_g2.servo_controls(m)
+        rubber_g2.extruders(m)
     else:
         workshop(m)
     curing(m)
-    for i,y in enumerate(LINES):calender(m,i+1,y)
+    for i,y in enumerate(LINES):
+        if m.g==2:rubber_g2.large_calender(m,i+1,y)
+        else:calender(m,i+1,y)
     shelves(m)
-    mixer(m)
+    if m.g==1:mixer(m)
     receiver_skid(m)
     services(m)
     envelope_detail(m)
@@ -456,7 +470,7 @@ def mixer(m):
             m.beam((u,-28.6,lo+.25),(u,-26.21,hi-.17),.127,.107,'steel')
     for z in (5.52,11.62,15.6):rail(m,(-8.58,-26.23,z),(-7.5,-26.23,z))
     m.group('Mixer / twin feed hoppers')
-    tank='polished' if m.g==2 else 'linenPanel'
+    tank='linenPanel'
     for v in (y-1.53,y+1.53):
         m.cyl(x,v,15.23,.57,1.67,tank,48,1.31)
         m.cyl(x,v,16.89,1.31,2.35,tank,48)
@@ -467,7 +481,7 @@ def mixer(m):
         drive(m,x+1.14,v,13.94,'tealmotor',.95,.348)
         m.cyl(x,v,19.59,.56,.13,'graphite',36)
     m.group('Mixer / tangential rotors')
-    m.box(x,y,6.25,4.95,5.46,5.52,'polished' if m.g==2 else 'linenPanel',.42)
+    m.box(x,y,6.25,4.95,5.46,5.52,'linenPanel',.42)
     for s in SIDES:
         v=y+1.21*s
         m.rod((x-2.73,v,8.04),(x+2.84,v,8.04),1.388,'ivoryTrim',52)

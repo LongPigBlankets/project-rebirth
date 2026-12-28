@@ -72,7 +72,7 @@ def checks(sc):
     contact('Utility 3','Steam skid / circulation')
     contact('Utility 4','Steam skid / receivers')
     for name in ('Rubber / ring stacks','Rubber / accordion stack'):
-        assert sum(o.name.startswith(name) for o in sc.objects)==20
+        assert sum(o.name.startswith(name) for o in sc.objects)==(35 if sc['grade']==2 else 20)
     for tip in ('export belt','trestles','lift','collection','Belt cleats' if sc['grade']==2 else 'bundles'):
         piece=tip if tip=='Belt cleats' else 'Rubber transfer / '+tip
         for ob in sc.objects:
@@ -113,7 +113,6 @@ def build(game=False):
     finish()
     coatings()
     finish_materials()
-    load_shelves(bpy.context.scene)
     sc=stage(m)
     for k,mat in matcache.items():
         name=k.split(':')[0]
@@ -134,6 +133,7 @@ def build(game=False):
         if name=='clear':bs.inputs['Roughness'].default_value=.09
     sc['model']=KEY+'_g'+str(grade)
     sc['grade']=grade
+    load_shelves(sc)
     sc['tech_level']=m.t
     if grade==2: rubber_g2.finishes()
     sc['footprint_m']=[40,60]
@@ -175,6 +175,7 @@ def build(game=False):
     for view in VIEWS:camera(sc,*view)
     sc.camera=sc.objects['Overview']
     sc.objects['Workshop'].data.clip_start=232.5
+    if grade==2:sc.objects['Glass'].data.clip_start=234.31
     check_windows(sc,grade)
     if 'verify' in args:
         checks(sc)
@@ -265,8 +266,11 @@ if __name__=='__main__':
     args=sys.argv[sys.argv.index('--')+1:]
     if 'g2' in args:
         select_g2()
-        VIEWS.extend([('Presses',(3,15.24,4.21),(1,-.35,.93),29,(1480,980)),
-                      ('Glass',(-11,4,7.58),(1,-.1,.115),40,(1580,930))])
+        VIEWS[4]=('Lines',(10,-14.4,8.4),(1,-.38,.53),36,(1660,1270))
+        VIEWS[5]=('Racks',(16,16.12,5.6),(1,-.28,.32),34,(1600,950))
+        VIEWS.extend([('Presses',(4.2,15.24,8.7),(.89,.18,.68),34,(1580,1260)),
+                      ('Extruders',(-12.2,-21.83,16),(.94,-.53,.31),32,(1340,1510)),
+                      ('Glass',(-11,4,8.2),(1,-.1,.115),40,(1580,930))])
     DEST.mkdir(parents=True,exist_ok=True)
     if 'build' in args:build()
     if 'joint' in args:
