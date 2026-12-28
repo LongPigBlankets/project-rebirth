@@ -215,6 +215,10 @@ func check_ports(world,core,host,b,bay):
 		unit.free()
 		return
 	if b.kind==Definitions.RUBBER_CURING:
+		var grade:=2 if core.kind=="polymer_works_g2" else 1
+		check(unit.get_child(0).scene_file_path=="res://assets/buildings/rubber_curing/rubber_curing_g%d.glb"%grade,"Rubber line follows "+core.kind)
+		for prefix in ["Ringram","Dieshuttle"]:
+			check(unit.find_children(prefix+"*","MeshInstance3D",true,false).size()==(3 if grade==2 else 0),prefix+" count on "+core.kind)
 		check_rubber(unit,b,world)
 		unit.free()
 		return

@@ -2,7 +2,7 @@
 
 [Approved layout](g1-hall-a.png) · [Matched grade views](../../../../../../../art_source/industrial_cores/large/polymer/rubber-curing-g2/Grades.png) · [Overview](../../../../../../../art_source/industrial_cores/large/polymer/rubber-curing-g2/Overview.png) · [Mounted on Polymer Works](../../../../../../../art_source/industrial_cores/large/polymer/rubber-curing-g2/Attached-G2.png) · [Working cycle in Godot](working-cycle.mp4)
 
-The [editable attachment](../../../../../../../art_source/industrial_cores/large/polymer/rubber-curing-g2/rubber_curing_g2.blend) keeps the G1 footprint and transfer route. The [mounted study](../../../../../../../art_source/industrial_cores/large/polymer/rubber-curing-g2/Attached-G2.blend) links the G2 host and attachment with relative paths. The runtime export is staged for review. The normal game still selects G1.
+The [editable attachment](../../../../../../../art_source/industrial_cores/large/polymer/rubber-curing-g2/rubber_curing_g2.blend) keeps the G1 footprint and transfer route. The [mounted study](../../../../../../../art_source/industrial_cores/large/polymer/rubber-curing-g2/Attached-G2.blend) links the G2 host and attachment with relative paths. Installed after approval. Polymer Works G2 selects the TL6 hydraulic line and G1 retains the original machines. The approved preview and installed GLB are byte-identical.
 
 ## Scale and equipment
 
@@ -14,9 +14,11 @@ The G2 revision uses a taller rear tower, larger sheet rollers and a row of vert
 * [Twin lines](../../../../../../../art_source/industrial_cores/large/polymer/rubber-curing-g2/Lines.png) use 3 m rolls in place of 2.08 m rolls, along with new drives, guide roller geometry and inspection bars. Both lines retain the 4.39 m tunnel entry height. [Three outdoor presses](../../../../../../../art_source/industrial_cores/large/polymer/rubber-curing-g2/Presses.png) each have six cavities. Twin hydraulic rams move each upper tool through 4.37 m. The lower die travels 3.41 m towards the operator after the ram has retracted. The three machines operate two seconds apart. Blender checks all 18 mating centres and both Blender and Godot check the interlock every frame for one six-second cycle.
 * [Five pipe connections](../../../../../../../art_source/industrial_cores/large/polymer/rubber-curing-g2/Joint.png) were checked at all four stations on the core. The [measured maximum rim offset](../../../../../../../art_source/industrial_cores/large/polymer/rubber-curing-g2/Attached-G2.json) was 0.003815 mm. The geometry checks also cover utility-to-equipment contacts and both sheet paths.
 * The lift rises from 0.414 m to the [7.52 m belt](../../../../../../../art_source/industrial_cores/large/polymer/rubber-curing-g2/Handoff.png). The receiving table contacts the export belt on both sides of the plant. A six-second loading cycle circulates six folded packs in 36 seconds.
-* The attachment occupies 40 × 60 m, reaches 29.162 m and has 545,600 source triangles before instancing. The staged GLB is 27.7 MB. The capture uses the game controller to exercise all 39 moving parts through working, idle and disabled states. The process attachment tests and all 18 orders on both host grades passed.
+* The attachment occupies 40 × 60 m, reaches 29.162 m and has 545,600 source triangles before instancing. The installed GLB is 27.7 MB. The installed model check uses the game controller to exercise all 39 moving parts through working, idle and disabled states. The process attachment tests and all 18 orders on both host grades passed.
 
 ## Rebuild from the repository root
+
+The Blender export goes to the staging directory. The Godot checks below load the installed model through the host grade lookup.
 
 ```sh
 blender -b -t 5 --python-exit-code 1 --python tools/blender/industrial_cores/large/build_rubber_curing.py -- g2 build verify Overview Presses Extruders Lines Racks Glass attached
