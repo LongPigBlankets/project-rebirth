@@ -28,8 +28,8 @@ def sheet(D):
 
 TEXT = (("G2, Tech Level 4", "One finned tent with a 3.6 m fan in its front. A water cooler and a column", "take the last vapour out of the gas; the drum parts tar from liquor", dict(ridge=("vapour pipe", 300, 60), tent=("finned cooling tent", 20, 200), fan=("large fan", 20, 420), glass=("two liquids part behind glass", 560, 1200), after=("water cooler", 850, 760), column=("separator column", 760, 60)),
          dict(ridge=(4.35, 6., 11.8), tent=(6.4, 4., 8.2), fan=(3.6, 1.1, 7.4), glass=(11.3, 5.5, 2.3), after=(10.5, 7., 5.1), column=(10.6, 12.4, 10.))),
-        ("G3, Tech Level 5", "Two tents and two fans double the output. Adds a cold tower that parts", "olefins and a pair of solvent vessels. Runs without people", dict(ridge=("two vapour pipes", 300, 60), tent=("two finned tents", 20, 200), fan=("two fans", 20, 480), glass=("two liquids part behind glass", 560, 1200), cold=("+ cold tower", 800, 60)),
-         dict(ridge=(3.15, 6., 11.9), tent=(4.7, 3., 8.6), fan=(2.6, .8, 8.), glass=(11.3, 5.5, 2.4), cold=(10.8, 14., 14.))))
+        ("G3, Tech Level 5", "Two tents grown into one, a finned plate between them. Adds a cold tower that parts", "olefins and a pair of solvent vessels. Runs without people", dict(ridge=("two vapour pipes", 300, 60), tent=("deep fins", 20, 200), plate=("shared finned plate", 330, 1000), fan=("two fans", 20, 480), glass=("two liquids part behind glass", 560, 1200), cold=("+ cold tower", 800, 60)),
+         dict(ridge=(3.3, 6., 11.5), tent=(4.2, 3., 9.4), plate=(6., .4, 8.4), fan=(2.6, .4, 7.4), glass=(11.3, 5.5, 2.4), cold=(10.8, 14., 14.))))
 if "sheet" in sys.argv: sheet(Path(sys.argv[-1])); sys.exit()
 R_ = (HERE/"contactor_rain_draft.py").read_text(); exec(R_[R_.index("\nOLD = "):R_.index("\ndef g1():")]); exec(C_[C_.index("\nE = V((1, 0, 0))"):C_.index("\n\nZC = 3.0\n")])      # shapes and paints of the two drafts before
 FIN = mat("fins", "9ba3a5", .45, .55); AMBER = paint("liquor", "c9963a", .1, 0, (.95, .6, .15), .45); TAR = paint("tar", "1d1712", .15, 0, (.1, .06, .03), .1); FROST = paint("cold plates", "cfe6ee", .5, 0, (.55, .85, 1.), .55); FOGGY = paint("drum glass", "d8e2df", .05, 0, (.8, .85, .8), .05, .16)
@@ -76,20 +76,83 @@ def g2():
     drum((4.9, 16.7, 1.35), (8.1, 16.7, 1.35), .8, OX, FR, .3); [box(q-.15, q+.15, 16.1, 17.3, .25, .9, CONC) for q in (5.7, 7.3)]; pipe([(4.95, 16.7, LIQ), (3., 16.7, LIQ), (3., 18., LIQ)], .2, INOX, .35, (0, 1)); pipe([(5.75, 10., 1.6), (5.75, 13.9, 1.6), (6.5, 13.9, 1.6), (6.5, 15.95, 1.6)], .13, INOX, .25, (0, 1)); loft(8.75, 10.3, 16.9, 17.98, .06, [(.25, 0), (2.3, 0)], OX); box(8.8, 9.2, 17.9, 18., 1.1, 1.5, YEL)
 
 
+def rloft(x0, x1, y0, y1, r, prof, m, n=24):
+    """A closed body with round corners; the last step of its roof is rolled over instead of cut."""
+    if len(prof) > 2 and prof[-1][1] > prof[-2][1]: (za, ia), (zb, ib) = prof[-2:]; prof = [*prof[:-1], *[(za+(zb-za)*math.sin(t*math.pi/14), ia+(ib-ia)*(1-math.cos(t*math.pi/14))) for t in range(1, 8)]]
+    ring_ = []
+    for z, i in prof:
+        q = max(.04, r-i); C = ((x1-i-q, y0+i+q, -90), (x1-i-q, y1-i-q, 0), (x0+i+q, y1-i-q, 90), (x0+i+q, y0+i+q, 180)); ring_ += [(cx+q*math.cos(math.radians(a+90*k/n)), cy+q*math.sin(math.radians(a+90*k/n)), z) for cx, cy, a in C for k in range(n+1)]
+    k = 4*(n+1); j = len(prof); return mesh(ring_, [(b*k+a, b*k+(a+1) % k, b*k+k+(a+1) % k, b*k+k+a) for b in range(j-1) for a in range(k)]+[tuple(range((j-1)*k, j*k)), tuple(range(k-1, -1, -1))], m)
+def fillet(P, R, closed=True, n=12):
+    """A line in x and z with its corners rounded."""
+    P = [V((a, 0, b)) for a, b in P]; out = []; k = len(P)
+    for i, p in enumerate(P):
+        if not closed and i in (0, k-1): out.append((p.x, p.z)); continue
+        u, w = (P[i-1]-p).normalized(), (P[(i+1) % k]-p).normalized(); half = u.angle(w)/2; t = R[i]/math.tan(half); c = p+(u+w).normalized()*(R[i]/math.sin(half)); a, b = p+u*t-c, p+w*t-c; f = a.angle(b); out += [((c+(a*math.sin(f*(1-q/n))+b*math.sin(f*q/n))/math.sin(f)).x, (c+(a*math.sin(f*(1-q/n))+b*math.sin(f*q/n))/math.sin(f)).z) for q in range(n+1)]
+    return out
+def slab_y(Q, y0, y1, m):
+    """A flat shape in x and z, thick from y0 to y1."""
+    import bmesh
+    k = len(Q); o = mesh([(a, y, b) for y in (y0, y1) for a, b in Q], [tuple(range(k)), tuple(range(2*k-1, k-1, -1))]+[(i, (i+1) % k, k+(i+1) % k, k+i) for i in range(k)], m); b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.recalc_face_normals(b, faces=b.faces); b.to_mesh(o.data); b.free(); return o
+def off(Q, d):
+    """The open line Q moved out by d (to the left of its way)."""
+    o = []
+    for i, (a, b) in enumerate(Q): p, q = Q[max(0, i-1)], Q[min(len(Q)-1, i+1)]; l = math.hypot(q[0]-p[0], q[1]-p[1]); o.append((a-(q[1]-p[1])/l*d, b+(q[0]-p[0])/l*d))
+    return o
+def wfan(x, y, z, R, m, blade, guard):
+    """The Compressor's large fan, standing upright and looking south: deep collar, dark well, seven broad twisted blades, a light wire guard."""
+    o = V((x, y, z)); ax = -Nn; lathe(o, ax, [(.0, R), (.56, R), (.62, R+.05), (.62, R+.12), (.56, R+.17), (0, R+.17)], m, 80); lathe(o, ax, [(.015, R), (.015, 0)], DARK, 48); lathe(o, ax, [(0, .36), (.4, .36), (.5, .22), (.5, 0)], guard, 40)
+    for i in range(7):
+        a = math.tau*i/7+.2; u = V((math.cos(a), 0, math.sin(a))); w = V((-u.z, 0, u.x)); mesh([o+u*r_+w*t+ax*d for r_, t, d in ((.3, -.15, .14), (R-.05, -.38, .12), (R-.05, .38, .44), (.3, .17, .36))], [(0, 1, 2, 3)], blade)
+    [lathe(o+ax*.59, ax, [(0, r_), (0, r_+.03), (.03, r_+.03), (.03, r_), (0, r_)], guard, 48) for r_ in (R*.45, R*.75)]; [tube([o+ax*.6, o+ax*.6+V((math.cos(a), 0, math.sin(a)))*(R+.05)], .022, guard) for a in [math.tau*i/6+.3 for i in range(6)]]
+FINL = mat("bright fins", "c6cccb", .4, .35)
+def twin(X, hw, y0, y1, zd, h, n, R, zp, rp):
+    """Two tents grown into one: a rounded front of one piece, deep fins, and in the valley a shared upright plate from which every fin runs over into both tents."""
+    xm = sum(X)/2; L = math.hypot(hw, h); P = [(X[0]-hw, zd), (X[0], zd+h), (xm, zd), (X[1], zd+h), (X[1]+hw, zd)]; ra, rv = .7, 1.2; M = fillet(P, (.4, ra, rv, ra, .4)); O = fillet(P, (0, ra, rv, ra, 0), False); by = (y1-y0)/n; slab_y([(a, b-.02) for a, b in M], y0+.1, y1-.1, DARK)
+    for a, b, s in ((y0-.15, y0+.12, -1), (y1-.12, y1+.1, 1)):
+        slab_y(M, a, b, SMOOTH); f = a if s < 0 else b; tube([(q, f+.1*-s, w) for q, w in [*M, M[0]]], .17, BRUSH)
+        arch = lambda w, z0, z1: [(xm-w, z0), (xm+w, z0)]+[(xm+w*math.cos(math.pi*t/14), z1+w*math.sin(math.pi*t/14)) for t in range(15)]; slab_y(arch(.68, zd-.3, zd+3.45), min(f, f+s*.2), max(f, f+s*.2), BRUSH); slab_y(arch(.6, zd-.22, zd+3.45), min(f+s*.12, f+s*.24), max(f+s*.12, f+s*.24), DARK)
+        for i in range(5): e = (i-2)*.235; z1 = zd+3.4+math.sqrt(max(0, .58**2-e*e)); slab_y([(xm+e-.045, zd-.15), (xm+e+.045, zd-.15), (xm+e+.045, z1), (xm+e-.045, z1)], min(f+s*.1, f+s*.56), max(f+s*.1, f+s*.56), FINL)
+    i0 = min(range(len(O)), key=lambda i: math.hypot(O[i][0]-X[0], O[i][1]-zd-h)); lo, hi = zd+.42, zd+h-1.5; cut = lambda Q, za: [q for q in Q if q[1] <= za]
+    def way(a, b, k=24): return [(a[0]+(b[0]-a[0])*t/k, a[1]+(b[1]-a[1])*t/k) for t in range(k+1)]
+    at_ = lambda side, z: (X[side]+(1 if side else -1)*hw*(1-(z-zd)/h), z)
+    left = way(at_(0, lo), at_(0, hi)); right = way(at_(1, hi), at_(1, lo)); V_ = fillet([(X[0]+hw*(hi-zd)/h*0+hw*(1-(hi-zd)/h), hi), (xm, zd), (X[1]-hw*(1-(hi-zd)/h), hi)], (0, rv, 0), False, 20); D = .4
+    def fin(y):
+        t = .055
+        for Q in (left, right): T = off(Q, D); k = len(Q); T[0] = off(Q, D*.35)[0]; T[1] = off(Q, D*.85)[1]; T[-1] = off(Q, D*.35)[-1]; T[-2] = off(Q, D*.85)[-2]; slab_y(Q+T[::-1], y-t, y+t, FINL)
+        T = off(V_, D); T[0] = off(V_, D*.35)[0]; T[-1] = off(V_, D*.35)[-1]; w = .5; a = [q for q in T if q[0] < xm-w]; b = [q for q in T if q[0] > xm+w]; zt = zd+3.45; slab_y(V_+b[::-1]+[(xm+w*math.cos(math.pi*k/12), zt+w*math.sin(math.pi*k/12)) for k in range(13)]+a[::-1], y-t, y+t, FINL)
+    for j in range(n):
+        ya = y0+by*j; m_ = 7; [fin(ya+.2+(by-.4)*(i+.5)/m_) for i in range(m_)]; yc = ya+by/2
+        for side in (0, 1):
+            for s in (-1, 1):
+                q = (X[side]+s*hw*(1-(hi+.2-zd)/h), hi+.2); u = V((s*h/L, 0, hw/L)); e = V((q[0], yc, q[1])); tube([e+u*.16-Nn*(by/2-.25), e+u*.16+Nn*(by/2-.25)], .15, INOX); tube([(X[side], yc, zp), (X[side]+s*(rp+.42), yc, zp+.05), e+u*.16], .19, INOX, .3)
+        [tube([(x, ya+.2, zd+.12), (x, ya+by-.2, zd+.12)], .17, INOX) for x in (X[0]-hw-.26, X[1]+hw+.26)]; [tube([(x, yc, zd+.12), (x-s*.45, yc, zd+.3)], .09, INOX) for x, s in ((X[0]-hw-.26, -1), (X[1]+hw+.26, 1))]
+    slab_y([(xm-.09, zd+.9), (xm+.09, zd+.9), (xm+.09, zd+3.85), (xm-.09, zd+3.85)], y0, y1, BRUSH)
+    for j in range(1, n): tube([(a, y0+by*j, b) for a, b in off(O, .3)], .17, BRUSH)
+    for x in X:
+        wfan(x, y0-.15, zd+hw*h/(hw+L)+.02, R, INOX, INOX, STEEL); tube([(x, y0-.05, zp), (x, y1+.35, zp)], rp, INOX); lathe((x, y0-.03, zp), -Nn, [(-.04, rp+.12), (.1, rp+.12), (.16, rp*.95), (.3, rp*.6), (.34, 0)], BRUSH, 48)
+        [tube([(x, y, zp), (x, y+.12, zp)], rp+.11, BRUSH) for y in [y0+.02]+[y0+by*j-.06 for j in range(1, n+1)]]; [box(x-.2, x+.2, y-.09, y+.09, zd+h-1.2, zp-.2, BRUSH) for y in [y0+by*j for j in range(n+1)]]
+def wrap(P, d0, d1, z0, z1, m):
+    """A thin skin that follows the line P in the plan, from d0 to d1 outside it."""
+    a, b = off(P, -d0), off(P, -d1); k = len(P); return mesh([(*q, z) for z in (z0, z1) for q in a+b], [(i, i+1, k+i+1, k+i) for i in range(k-1)]+[(2*k+i, 3*k+i, 3*k+i+1, 2*k+i+1) for i in range(k-1)]+[(k+i, k+i+1, 3*k+i+1, 3*k+i) for i in range(k-1)]+[(i+1, i, 2*k+i, 2*k+i+1) for i in range(k-1)]+[(0, k, 3*k, 2*k), (2*k-1, k-1, 3*k-1, 4*k-1)], m)
+
+
 def g3():
     """Driverless: two tents side by side on pale beams, closed bodies below, a cold tower behind."""
-    zd = 6.2; X = (3.16, 8.84); deck_(.15, 11.85, .75, 12.15, zd-.05, (.55, 6., 11.45), (1.3, 6.45, 11.6), PALEF, BRUSH, .2); [tent(x, 5.2, 1.05, 11.85, zd, 4.8, 1.38, SMOOTH, BRUSH, 4, .48, INOX) for x in X]
-    [bar((x, a, p), (x, b, q), .13, .18, PALEF) for x in (.55, 11.45) for a, b in ((6.45, 11.6),) for p, q in ((.5, zd-.5), (zd-.5, .5))]; zp = zd+5.3
-    loft(.9, 3.0, 13.9, 16.1, .5, [(.25, 0), (3.6, 0), (4.0, .3)], SMOOTH); loft(.86, 3.04, 13.86, 16.14, .5, [(1.6, 0), (2.4, 0)], DARK); pipe([(0, 15., GAS), (.95, 15., GAS)], .42, INOX, None, (1, 1)); pipe([(1.95, 15., 4.0), (1.95, 15., 5.0), (1.95, 13.2, 5.0), (X[0], 13.2, 5.0), (X[0], 13.2, zp), (X[0], 12.2, zp)], .46, INOX, .6, (1, 1)); pipe([(X[0]+.4, 13.2, zp-1.6), (X[1], 13.2, zp-1.6), (X[1], 13.2, zp), (X[1], 12.2, zp)], .42, INOX, .6, (1, 1)); [arm((x, 12.1, zd-.2), (x, 13.2, zd-.2), BRUSH) for x in (X[0],)]
+    zd = 6.2; X = (3.3, 8.7); zp = 11.1; loft = lambda x0, x1, y0, y1, k, prof, m: rloft(x0, x1, y0, y1, k*1.35, prof, m); rloft(.3, 11.7, .8, 12.15, .5, [(zd-.5, .06), (zd-.44, 0), (zd-.1, 0), (zd-.04, .06)], PALEF); twin(X, 2.7, 1.1, 11.9, zd, 5.4, 4, 1.36, zp, .48)
+    for x in (.7, 6., 11.3):
+        for y in (1.4, 6.45, 11.5): tube([(x, y, .25), (x, y, zd-.45)], .21, PALEF); revolve((x, y), [(.25, .42), (.36, .42), (.46, .23)], BRUSH, 40); revolve((x, y), [(zd-1., .21), (zd-.5, .42)], PALEF, 40)
+    [tube([(x, a, p), (x, b, q)], .08, PALEF) for x in (.7, 11.3) for a, b in ((6.45, 11.5),) for p, q in ((.6, zd-.8), (zd-.8, .6))]
+    loft(.9, 3.0, 13.9, 16.1, .5, [(.25, 0), (3.6, 0), (4.0, .3)], SMOOTH); loft(.86, 3.04, 13.86, 16.14, .5, [(1.6, 0), (2.4, 0)], DARK); pipe([(0, 15., GAS), (.95, 15., GAS)], .42, INOX, None, (1, 1)); pipe([(1.95, 15., 4.0), (1.95, 15., 5.0), (1.95, 13.2, 5.0), (X[0], 13.2, 5.0), (X[0], 13.2, zp), (X[0], 12.2, zp)], .46, INOX, .6, (1, 1)); pipe([(X[0]+.4, 13.2, zp-1.6), (X[1], 13.2, zp-1.6), (X[1], 13.2, zp), (X[1], 12.2, zp)], .42, INOX, .6, (1, 1)); arm((X[0], 12.1, zd-.25), (X[0], 13.2, zd-.25), BRUSH)
     parter(9.75, 2.2, 10.2, 2.35, 1.25, INOX, BRUSH, 3.2, 9.2); drum((9.75, 2.6, 5.0), (9.75, 10.4, 5.0), .55, SMOOTH, BRUSH, .3); [box(9.3, 10.2, y-.1, y+.1, 3.4, 4.6, BRUSH) for y in (3.8, 9.)]; pipe([(9.75, 9.7, 3.5), (9.75, 9.7, 4.5)], .24, INOX); pipe([(9.75, 10.4, 5.0), (9.75, 13.75, 5.0)], .28, INOX)
-    loft(7.3, 11.7, 13.75, 17.35, .8, [(.25, 0), (16.0, 0), (16.6, .4)], SMOOTH); loft(7.25, 11.75, 13.7, 17.4, .8, [(.25, 0), (1., 0)], BRUSH); [loft(7.26, 11.74, 13.71, 17.39, .8, [(z, 0), (z+.12, 0)], BRUSH) for z in (6.0, 9.4, 15.2)]
-    for q in (0, 1):
-        if q == 0: box(8.3, 10.7, 13.66, 13.78, 9.9, 14.8, BRUSH); box(8.45, 10.55, 13.62, 13.7, 10.05, 14.65, FROST); [box(8.45, 10.55, 13.56, 13.68, z, z+.05, STEEL) for z in [10.2+.22*i for i in range(20)]]; box(8.45, 10.55, 13.54, 13.56, 10.05, 14.65, GLASS); [box(x-.05, x+.05, 13.5, 13.62, 9.95, 14.75, BRUSH) for x in (8.4, 9.5, 10.6)]
-        else: box(11.68, 11.8, 14.6, 16.5, 9.9, 14.8, BRUSH); box(11.76, 11.84, 14.72, 16.38, 10.05, 14.65, FROST); [box(11.78, 11.9, 14.72, 16.38, z, z+.05, STEEL) for z in [10.2+.22*i for i in range(20)]]; [box(11.82, 11.94, y-.05, y+.05, 9.95, 14.75, BRUSH) for y in (14.66, 15.55, 16.44)]
-    box(8.3, 10.7, 17.32, 17.44, 9.9, 14.8, BRUSH); box(8.45, 10.55, 17.4, 17.48, 10.05, 14.65, FROST); [box(8.45, 10.55, 17.42, 17.54, z, z+.05, STEEL) for z in [10.2+.22*i for i in range(20)]]; [box(x-.05, x+.05, 17.46, 17.58, 9.95, 14.75, BRUSH) for x in (8.4, 9.5, 10.6)]
+    q = 1.2; rloft(7.3, 11.7, 13.75, 17.35, q, [(.25, 0), (15.9, 0), (16.6, .6)], SMOOTH); rloft(7.25, 11.75, 13.7, 17.4, q+.05, [(.25, 0), (1., 0)], BRUSH); [rloft(7.25, 11.75, 13.7, 17.4, q+.05, [(z, 0), (z+.12, 0)], BRUSH) for z in (6.0, 9.4, 15.3)]
+    turn = lambda c, a: [(c[0]+q*math.cos(math.radians(a+90*k/16)), c[1]+q*math.sin(math.radians(a+90*k/16))) for k in range(17)]; line = lambda a, b: [(a[0]+(b[0]-a[0])*k/6, a[1]+(b[1]-a[1])*k/6) for k in range(6)]
+    for W_ in ([*line((8.9, 13.75), (10.5, 13.75)), *turn((10.5, 14.95), -90), *line((11.7, 14.95), (11.7, 16.1))[1:], (11.7, 16.1)], [*line((10.3, 17.35), (8.5, 17.35)), *turn((8.5, 16.15), 90)]):
+        wrap(W_, .0, .1, 9.85, 14.85, BRUSH); k = len(W_); G_ = off(W_, 0); wrap(W_[1:-1], .08, .14, 10.05, 14.65, FROST); [wrap(W_[1:-1], .12, .22, z, z+.05, STEEL) for z in [10.2+.22*i for i in range(20)]]; wrap(W_[1:-1], .23, .25, 10.05, 14.65, GLASS); [wrap(W_, .05, .29, z, z+.14, BRUSH) for z in (9.88, 14.68)]
+        T_ = off(W_, -.17); [tube([(*T_[i], 9.9), (*T_[i], 14.8)], .07, BRUSH) for i in (0, 6, 14, 22 if k > 24 else k-1, k-1)]
     loft(8.2, 10.9, 17.0, 17.86, .12, [(.25, 0), (2.0, 0)], SMOOTH); loft(8.16, 10.94, 16.96, 17.9, .12, [(1.1, 0), (1.45, 0)], DARK)
     for x, z in ((8.6, 5.2), (9.5, 7.2), (10.4, 9.0)): pipe([(x, 17.66, 1.95), (x, 17.66, z), (x, 17.2, z)], .16, INOX, .3); [box(x-.22, x+.22, 17.3, 17.84, q-.05, q+.05, BRUSH) for q in (3.2, 4.6, 6.4, 8.2) if q < z-.4]
-    pipe([(11.7, 15., GAS), (12., 15., GAS)], .3, INOX, None, (0, 1)); fence([*corners(7.75, 11.25, 14.2, 16.9, .6), corners(7.75, 11.25, 14.2, 16.9, .6)[0]], 16.6, BRUSH); steps(7.17, 15.5, .25, 17.7, (-1, 0))
+    pipe([(11.7, 15., GAS), (12., 15., GAS)], .3, INOX, None, (0, 1)); fence([*corners(8.0, 11.0, 14.45, 16.65, .7), corners(8.0, 11.0, 14.45, 16.65, .7)[0]], 16.6, BRUSH); steps(7.17, 15.45, .25, 17.7, (-1, 0))
     for c in ((3.95, 16.1), (5.6, 16.1)): skirt(c, .72, 6.6, INOX); revolve(c, [(2.2, .76), (5.4, .76)], SMOOTH, 56); tube([(*c, 6.9), (*c, 7.35)], .12, INOX)
     tube([(3.95, 16.1, 7.35), (5.6, 16.1, 7.35)], .12, INOX); pipe([(2.6, 16.9, LIQ), (2.6, 18., LIQ)], .2, INOX, None, (0, 1)); loft(2.15, 3.1, 16.35, 17.2, .15, [(.25, 0), (1.5, 0)], SMOOTH); tube([(3.0, 16.8, .8), (3.95, 16.8, .8), (3.95, 16.6, .8)], .12, INOX)
     drum((2.5, 3.6, 1.75), (2.5, 11.2, 1.75), 1.0, SMOOTH, BRUSH); [box(1.9, 3.1, y-.18, y+.18, .25, 1.1, BRUSH) for y in (4.9, 9.9)]; loft(4.6, 7.2, 3.4, 10.4, .5, [(.25, 0), (3.1, 0), (3.5, .3)], SMOOTH); loft(4.56, 7.24, 3.36, 10.44, .5, [(1.3, 0), (2.0, 0)], DARK); loft(1.2, 4.9, .95, 2.6, .4, [(.25, 0), (1.9, 0), (2.2, .25)], SMOOTH); loft(1.16, 4.94, .91, 2.64, .4, [(.8, 0), (1.3, 0)], DARK)

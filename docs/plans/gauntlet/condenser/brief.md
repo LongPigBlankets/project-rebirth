@@ -12,16 +12,26 @@ Two grades on 12 x 18 m (today 6 x 6 m): Tech Levels 4 and 5, 13.1 and 17.7 m ta
 
 **The outline is the tent.** It must never look like a house roof or solar panels: real round tubes standing off a dark ground, sloping beams proud of them, the thick ridge pipe with its flanges, a bent pipe in every bay.
 
+## G3 as the owner wants it (28 December)
+
+"make the g3 have chamfered or even rounded edges and make the two triangles merge and have a shared plate in the middle with extra fins. Also make the fins more pronounced on g3", and "make the fans in g3 more like the compressor ones at high grades". The draft is redrawn that way ([before and after](g3-before-after.jpg)); **the first G3 mockup is out of date in all of this, the draft wins:**
+
+- One body: a single rounded front plate for both tents; in the valley a shared upright plate, 0.18 m thick, top at z 9.9, and every fin of the inner slopes runs over it from one tent into the other. On the front and the back a finned panel, 1.4 m wide with a round top, stands between the fans.
+- Fins 0.4 m deep, 0.11 m thick, seven a bay, round at their ends; rounded beams between the bays.
+- Fans as on Compressor G4: deep stainless collar, dark well, seven broad twisted blades, hub, light wire guard with two rings and six spokes.
+- Rounded corners and rolled roof edges on every body, round legs, and one frosted window that wraps round the cold tower's south-east corner, another round its north-west corner.
+- **Metal:** pale satin aluminium fins on stainless tubes at G3, duller galvanised steel at G2. The fins must be lighter and softer than the shiny vapour pipes. No copper: ammonia eats it.
+
 ## Places, metres from the south-west corner (x east, y north, z over the ground, slab top 0.25)
 
 | Part | G2 | G3 |
 |---|---|---|
-| Tent | one, middle x 4.35, 7.3 m wide, y 1.25 to 13.15, foot z 5.4, ridge 10.75, five bays | two, middles x 3.16 and 8.84, 5.2 m wide, y 1.05 to 11.85, foot z 6.2, ridge 11.0, four bays |
-| Floor and legs | dark steel, legs x 0.85, 4.35, 7.85 at y 1.5, 5.3, 9.1, 12.9 | pale beams, legs x 0.55, 6.0, 11.45 at y 1.3, 6.45, 11.6 |
+| Tent | one, middle x 4.35, 7.3 m wide, y 1.25 to 13.15, foot z 5.4, ridge 10.75, five bays | two in one body, middles x 3.3 and 8.7, 5.4 m wide each, y 1.1 to 11.9, foot z 6.2, vapour pipes z 11.1, four bays |
+| Floor and legs | dark steel, legs x 0.85, 4.35, 7.85 at y 1.5, 5.3, 9.1, 12.9 | pale rounded floor, round legs x 0.7, 6.0, 11.3 at y 1.4, 6.45, 11.5 |
 | Vapour comes up | through the inlet drum (2, 15) | through the inlet body (1.95, 15), a branch to the second tent |
 | Parting drum | x 10.05, y 1.7 to 9.6, z 2.15, radius 1.15 | x 9.75, y 2.2 to 10.2, z 2.35, radius 1.25 |
 | Water cooler above it | z 4.85, radius 0.62 | z 5.0, radius 0.55 |
-| Column | separator (10.05, 13.2), radius 1, 12 m | cold tower x 7.3 to 11.7, y 13.75 to 17.35, 16.6 m, corners cut 0.8 m; frosted plates behind panes on the south, east and north |
+| Column | separator (10.05, 13.2), radius 1, 12 m | cold tower x 7.3 to 11.7, y 13.75 to 17.35, 16.6 m, corners rounded 1.2 m; frosted plates behind two windows that wrap round corners |
 | Condensate tank | x 2.4, y 2.4 to 11.4 | x 2.5, y 3.6 to 11.2 |
 | Others | two pumps, two small vessels under the tent, a day tank at the north edge | pump house, control cabinet, two solvent vessels at the north edge |
 
@@ -35,13 +45,12 @@ Vapour: west edge, inlet drum, up behind the tent, ridge pipe, tubes. Liquid: ea
 
 ## Look
 
-G2: stainless, white, dark steel; yellow only on rails and ladders; one teal motor. G3: off-white bodies with cut corners, brushed steel, pale beams, driverless; icy blue only behind the tower's glass. No purple, no terracotta. Amber and black only behind the drum's glass.
+G2: stainless, white, dark steel; yellow only on rails and ladders; one teal motor. G3: off-white bodies with round corners, brushed steel, pale beams, driverless; icy blue only behind the tower's glass. No purple, no terracotta. Amber and black only behind the drum's glass.
 
 ## Where the mockups are wrong
 
 - Two workers stand in both: no people in the model.
 - G3: a second pipe leaves beside `gas_out` at the tower's foot: there is only one.
-- G3: the mockup's front pane is wider than the tower's flat front allows: use the draft's 2.4 m.
 - The long pane's frame is one frame with four slim bars, all at one depth.
 
 ## Checks before you hand over
