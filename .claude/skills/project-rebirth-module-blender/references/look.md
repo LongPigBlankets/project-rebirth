@@ -55,6 +55,11 @@ Rulings up to 27 December 2026. A newer word from the owner wins over anything h
 - Moving parts have room to move. Two wheels on one belt turn at speeds that fit their sizes.
 - Hydraulic cylinders lengthen and shorten with what they push; hoses reach both ends.
 
+## A machine looks like what it is
+
+- The equipment people know from the real machine is there and can be seen: a hydrogen electrolyser has a long round cell with ridges, not a closed box behind something else (owner, 28 December 2026).
+- The first grade fits its recipes: simple work, such as boiling brine or sorting scrap, gets an early, improvised machine and does not wait for a modern plant.
+
 ## Working with the owner
 
 - Plain words, pictures first, one recommendation.

@@ -122,3 +122,22 @@ These are things the owner has sent back before. A review names the grade, the p
 - **Pale coats** go a step warm (cream), or they turn greenish in the game's light; neighbouring cases differ slightly in tone.
 - **`collisions.py` takes the main builder and then the grades** (`granulator_plant_builder 1 2`), never the file of one grade; read its PARTS line for every grade.
 - **Pictures of tall plants:** the Granulator needed `1:30/7 2:34/9`; check that chimney and near corner are both in frame.
+- **Streams that share an outlet** each have a valve before the joint; a standing pump holds nothing back, so a full tank needs a valve or a non-return valve towards everything lower.
+- **Arms on two sides of a turning axis** are the same arm turned by half a circle, never its mirror image: otherwise one half works against the other.
+- **Rods, ties and braces** are tested against motors and cases on the same moving part, not only against what stands still.
+
+## The owner's changes of 28 December (after set 4, before set 5)
+
+**Electrolyser, all three grades again.** The owner missed the round equipment that hydrogen electrolysers have. The owner's words decide:
+- **G1:** an improvised, immature hydrogen cell; most of the equipment is for the electrolysis of metals.
+- **G2:** brings in ONE long hydrogen cell, 12 m long and 2 m in diameter.
+- **G3:** adds a SECOND one, in better materials.
+- The ridges along the electrolyser get more emphasis and texture, and some of them have accents of gold-coloured metal.
+
+My reading, open to a better one: the cell is a lying stack of round plates pressed between thick end plates by long tie rods; its ridges are the rims of the plates. It lies raised on saddles, north to south, so that it shows above the copper cells; long gas drums lie over it. At G3 both cells must be visible from the front and the roof over them is glass. The travelling hoist with its copper plates stays. Plot 12 x 18 m and openings stay.
+
+**Granulator, a new first grade at Tech Level 2** (approved by the owner on 28 December): improvised, a small rusty drum over a firebox, a hopper filled by hand, a simple shaking screen. It makes the salts by itself. Beside the drum stands a visible shredder with a feed hopper, for salvaged plastic. The two finished models become G2 (Tech Level 4) and G3 (Tech Level 6).
+
+**Salvaged plastic** (rule approved by the owner on 28 December; goes into the game only when the Granulator is installed): Drawing & Extrusion melts and recovers it by itself from its first grade (Tech Level 2) at half speed, 2 salvaged plastic to 1 Thermoplastics G1 and 1 Thermoset Plastics G1. A Granulator of any grade attached to it shreds, washes and sorts the scrap and brings the recipe to full speed; the amounts stay the same. The Waste Treatment Plant is no longer part of this recipe. There is no good called pellets or granules: what leaves the Granulator is Thermoplastics. The shredded plastic leaves by `powder_out` (east, 0.8 m high), which stands opposite `stock_in` of Drawing & Extrusion (west, 0.8 m high). **For the installation:** the first is a bulk opening and the second a palletised one, so they do not join today; and every attached machine in a recipe is compulsory today, so an attached machine that only speeds a recipe up is a new kind of link (`tools/production_routes.py`, `link`).
+
+**Paid pictures approved for this:** three, for the Electrolyser G2 and G3 and the new Granulator G1. The Electrolyser G1 is changed from its present mockup and a draft, without a new picture.
