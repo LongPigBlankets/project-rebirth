@@ -6,7 +6,7 @@ The owner found the first Contactor too like the Gas Reactor. All four grades ar
 
 What stays from the first design, `../contactor/brief.md`: the recipes of each grade, the way of every stream, the openings and the notes for the builder on ladders and pipes. Its outline, its dome, its bent pipe over the top and its purple are gone.
 
-**Files.** `tools/blender/contactor_plant_builder.py` with `_g2`, `_g3`, `_g4` wrappers as at the Electrolyser, on `plant_kit.py`; models `assets/buildings/contactor_plant/contactor_g1..4.glb`; notes in `build.md` here. Do not touch the shared kit.
+**Files.** `tools/blender/contactor_rain_builder.py` with `_g2`, `_g3`, `_g4` wrappers (`contactor_rain_g2_builder.py` and so on) as at the Electrolyser, on `plant_kit.py`; models `assets/buildings/contactor_rain_plant/contactor_rain_g1..4.glb`; motion `scripts/contactor_rain_model.gd`; notes in `build.md` here. **Do not change `tools/blender/contactor_plant_builder.py`:** it draws the first version, and the Electrolyser and both Granulators borrow its parts (`con.beam`, `con.FADE`, `con.weighted` and more). Import it for the same purpose, as `electrolyser_plant_builder.py` does. The old models in `assets/buildings/contactor_plant` stay as they are. Do not touch the shared kit.
 
 **The mechanism: falling rain** behind real panes. Inside stand grey wet packing, thin slanting mist sheets and thousands of drops. The rain is one sheet (or two) of drops that sinks by exactly one pattern length and starts again; head and basin hide both ends. The blower turns with it. Nothing else moves, except the big cooler fans if they are cheap.
 
