@@ -493,9 +493,10 @@ static func sync(parent:Node3D,b,delta:float,world=null) -> void:
 		parent.set_meta("draw_clock",clock)
 		for i in ROLL_SPEEDS.size():
 			parts["Drawroll"+str(i)].rotation.z=-TAU*clock*ROLL_SPEEDS[i]
-		for i in 2:
-			parts["Line"+str(i+1)+"shaftcoupling"].rotation.z=-TAU*clock
-			parts["Pumpcoupling"+str(i)].rotation.x=TAU*clock
+		for key in parts:
+			if key.ends_with("shaftcoupling"): parts[key].rotation.z=-TAU*clock
+			elif key.begins_with("Pumpcoupling"): parts[key].rotation.x=TAU*clock
+			elif key.begins_with("Aircoolerrotor"): parts[key].rotation.y=TAU*clock
 		parts.Basinwatersurface.set_instance_shader_parameter("rake_angle",clock*TAU/8.)
 		return
 	if b.kind=="wet_refining":

@@ -36,6 +36,10 @@ func show_plant() -> void:
 	viewport.add_child(sun)
 	viewport.msaa_3d=Viewport.MSAA_4X
 	var options_g2:=OS.get_cmdline_user_args()
+	if "extrusion-g2" in options_g2:
+		await extrusion_cycle(viewport,camera)
+		quit()
+		return
 	for target in ["distillation-g2","finishing-g2","steam-cracker-g2","reformer-g2","gas-treatment-g2","synthesis-finishing-g2","solvent-recovery-g2"]:
 		if target in options_g2:
 			await oil_cycle_g2(viewport,camera,target)
@@ -400,6 +404,93 @@ func oil_cycle_g2(viewport:SubViewport,camera:Camera3D,target:String) -> void:
 		block.operation_working=true
 		for stop in stops:
 			if f>=stop[0] and f<stop[1]:block.operation_working=false
+		Works.sync(unit,block,1./30.,world)
+		await process_frame
+		RenderingServer.force_draw(false)
+		viewport.get_texture().get_image().save_png(folder+"/%03d.png"%f)
+
+# Review A3 against the installed Polymer Works without changing the live model.
+func extrusion_cycle(viewport:SubViewport,camera:Camera3D) -> void:
+	var world:=WorldState.new()
+	var core:=world.place_building("polymer_works_g2",Vector2i(69,110),0,true)
+	var site:=WorldState.Manufacturing.layout(core,"WS")
+	var block:=world.place_building(Definitions.EXTRUSION,site.tile,site.rotation,true)
+	var host:=Node3D.new()
+	viewport.add_child(host)
+	host.position=core.world_position()-block.world_position()
+	Works.build(host,core,world)
+	var unit:=Node3D.new()
+	viewport.add_child(unit)
+	var doc:=GLTFDocument.new()
+	var state:=GLTFState.new()
+	var path:="res://art_source/industrial_cores/large/polymer/extrusion-granulation-g2/stage/extrusion_granulation/extrusion_granulation_g2.glb"
+	var status:=doc.append_from_file(path,state)
+	assert(status==OK)
+	Works.bind_model(unit,block,doc.generate_scene(state),world)
+	var station:=host.find_child("Station_west_south",true,false) as Node3D
+	for i in 5:
+		var port:=unit.find_child("Port_service_"+str(i),true,false) as Node3D
+		assert(port.global_position.distance_to(station.global_position+Vector3.FORWARD*(i-2)*1.057)<.001)
+	var parts:Dictionary=unit.get_meta("mechanisms")
+	var axes:Dictionary={}
+	for mesh in unit.find_children("*","MeshInstance3D",true,false):
+		if mesh.name=="WindowPane":
+			assert(mesh.material_override==Works.glass and Works.glass.albedo_color.a<.25)
+		else:
+			assert(Works._has_finish(mesh),str(mesh.name))
+	for i in 4:
+		axes["Drawroll"+str(i)]=Vector3.FORWARD
+	for i in 3:
+		axes["Line"+str(i+1)+"shaftcoupling"]=Vector3.FORWARD
+	for i in 2:
+		axes["Pumpcoupling"+str(i)]=Vector3.RIGHT
+	for key in parts:
+		if key.begins_with("Aircoolerrotor"):
+			axes[key]=Vector3.UP
+			assert(parts[key].get_aabb().size.y<.55)
+	var fixed:=unit.find_child("Hallfixedairhandlers",true,false) as MeshInstance3D
+	var roof_pose:=fixed.transform
+	assert(axes.size()==13 and parts.Basinwatersurface.material_override==Works.drawing_water)
+	var pose:=func():return axes.keys().map(func(key):return parts[key].transform)
+	var start:Array=pose.call()
+	block.operation_working=true
+	Works.sync(unit,block,.125,world)
+	var running:Array=pose.call()
+	assert(parts.Basinreturnjet.visible)
+	for i in axes.size():
+		var axis:Vector3=axes.values()[i]
+		assert(not running[i].is_equal_approx(start[i]),str(axes.keys()[i]))
+		assert(running[i].origin.is_equal_approx(start[i].origin))
+		assert((running[i].basis*axis).is_equal_approx(axis))
+	block.operation_working=false
+	Works.sync(unit,block,.42,world)
+	assert(running==pose.call() and not parts.Basinreturnjet.visible)
+	block.operation_working=true
+	Works.sync(unit,block,7.875,world)
+	for i in axes.size():assert(pose.call()[i].is_equal_approx(start[i]))
+	assert(fixed.transform==roof_pose)
+	print("Verified G2 extrusion sockets, finishes, 3 drives, 4 fans, 4 draw rolls, 2 pump couplings, jet, pause and 8 s loop.")
+	if "check" in OS.get_cmdline_user_args():return
+	var folder:="/tmp/rebirth-extrusion-cycle"
+	DirAccess.make_dir_recursive_absolute(folder)
+	viewport.size=Vector2i(1280,960)
+	var shots:={
+		0:[Vector3(4,13,0),Vector3(-.34,1.31,1),103.],
+		42:[Vector3(0,14,0),Vector3(1,.53,.24),78.],
+		78:[Vector3(7,5,11),Vector3(1,1.06,.44),47.],
+		118:[Vector3(12.98,4.,21.15),Vector3(1,.55,.012),4.5],
+		174:[Vector3(9.1,2.53,-22.6),Vector3(.63,1.4,.92),25.],
+		236:[Vector3(-7,20,-13),Vector3(1,.65,.25),40.],
+		274:[Vector3(2,13,-2),Vector3(-.6,1.26,.64),106.]}
+	for f in 312:
+		if shots.has(f):
+			var shot:Array=shots[f]
+			camera.size=shot[2]
+			camera.position=shot[0]+shot[1]*96.
+			camera.look_at(shot[0])
+			host.visible=f<42 or f>=274
+			camera.near=camera.position.distance_to(shot[0])-2. if f==118 else .05
+		block.operation_working=not ((f>=137 and f<152) or (f>=197 and f<211))
 		Works.sync(unit,block,1./30.,world)
 		await process_frame
 		RenderingServer.force_draw(false)
