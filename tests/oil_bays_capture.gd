@@ -36,6 +36,10 @@ func show_plant() -> void:
 	viewport.add_child(sun)
 	viewport.msaa_3d=Viewport.MSAA_4X
 	var options_g2:=OS.get_cmdline_user_args()
+	if "blending-g2" in options_g2:
+		await blending_cycle_g2(viewport,camera)
+		quit()
+		return
 	if "rubber-g2" in options_g2:
 		await rubber_cycle_g2(viewport,camera)
 		quit()
@@ -656,6 +660,85 @@ func rubber_cycle_g2(viewport:SubViewport,camera:Camera3D) -> void:
 			camera.position=shot[0]+shot[1]*98.
 			camera.look_at(shot[0])
 			host.visible=f<36 or f>=378
+		Works.sync(unit,block,1./24.,world)
+		await process_frame
+		RenderingServer.force_draw(false)
+		viewport.get_texture().get_image().save_png(folder+"/%03d.png"%f)
+
+func blending_cycle_g2(viewport:SubViewport,camera:Camera3D) -> void:
+	var world:=WorldState.new()
+	var core:=world.place_building("chemical_plant_g2",Vector2i(69,110),0,true)
+	var site:=WorldState.Manufacturing.layout(core,"WS")
+	var block:=world.place_building(Definitions.BLENDING_FORMULATION,site.tile,site.rotation,true)
+	var host:=Node3D.new()
+	viewport.add_child(host)
+	host.position=core.world_position()-block.world_position()
+	Works.build(host,core,world)
+	var unit:=Node3D.new()
+	viewport.add_child(unit)
+	var doc:=GLTFDocument.new()
+	var state:=GLTFState.new()
+	var path:="res://art_source/industrial_cores/large/chemical/blending-formulation-g2/stage/blending_formulation/blending_formulation_g2.glb"
+	var err:=doc.append_from_file(path,state)
+	assert(err==OK,path)
+	Works.bind_model(unit,block,doc.generate_scene(state),world)
+	var station:=host.find_child("Station_west_south",true,false) as Node3D
+	var ports:Array[Node3D]=[]
+	for i in 5:
+		ports.append(unit.find_child("Port_service_"+str(i),true,false))
+	assert(unit.find_child("WindowPane",true,false).material_override==Works.glass)
+	for mesh in unit.find_children("*","MeshInstance3D",true,false):
+		if mesh.name!="WindowPane":assert(Works._has_finish(mesh),str(mesh.name))
+	var parts:=unit.find_children("Trunnion*","MeshInstance3D",true,false)
+	assert(parts.size()==8)
+	for key in ["Mixingdrum0","Mixingdrum1","Drumpinion0","Drumpinion1","Palletiserturret","Palletisergripper","Palletiserbag","Palletiserskid","Palletiserinfeed"]:
+		parts.append(unit.find_child(key,true,false))
+	var pose:=func():return parts.map(func(part):return part.transform)
+	var start:Array=pose.call()
+	var moved:Dictionary={}
+	block.operation_working=true
+	for f in 240:
+		Works.sync(unit,block,1./24.,world)
+		for i in parts.size():
+			if not start[i].is_equal_approx(parts[i].transform):moved[i]=true
+		for i in 5:
+			assert(ports[i].global_position.distance_to(station.global_position+Vector3.FORWARD*(i-2)*1.057)<.001)
+		if f%24==0:
+			var paused:Array=pose.call()
+			block.operation_working=false
+			Works.sync(unit,block,.15,world)
+			assert(paused==pose.call())
+			block.operation_working=true
+			block.enabled=false
+			Works.sync(unit,block,.3,world)
+			assert(paused==pose.call())
+			block.enabled=true
+		if f==59:
+			for i in [8,9]:
+				assert(parts[i].transform.is_equal_approx(start[i]*Transform3D(Basis(Vector3.RIGHT,PI*.5),Vector3.ZERO)))
+		if f==147:
+			assert(parts[13].position.y>1.35 and absf(parts[14].position.y)<.001,"Release sack on skid")
+	assert(moved.size()==parts.size(),str(moved))
+	for i in parts.size():assert(start[i].is_equal_approx(parts[i].transform),str(parts[i].name))
+	print("Blending G2 passed. Five fixed couplings, glass, packed finishes, 17 moving meshes, pause, release and wrap.")
+	if "check" in OS.get_cmdline_user_args():return
+	var folder:="/tmp/rebirth-bf2"
+	DirAccess.make_dir_recursive_absolute(folder)
+	viewport.size=Vector2i(1280,960)
+	var shots:={
+		0:[Vector3(20,11,-28),Vector3(-.53,1.35,1),175.],
+		57:[Vector3(0,15.6,0),Vector3(.29,.56,1),90.],
+		115:[Vector3(-4,5,6),Vector3(.37,.87,1),43.],
+		199:[Vector3(11,6,15),Vector3(.83,.72,1),34.],
+		240:[Vector3(-12.84,2.4,26.18),Vector3(.23,.82,1),16.5],
+		446:[Vector3(20,3,0),Vector3(.14,.41,1),17.]}
+	for f in 500:
+		if shots.has(f):
+			var shot:Array=shots[f]
+			camera.size=shot[2]
+			camera.position=shot[0]+shot[1]*98.
+			camera.look_at(shot[0])
+			host.visible=f<57 or f>=446
 		Works.sync(unit,block,1./24.,world)
 		await process_frame
 		RenderingServer.force_draw(false)

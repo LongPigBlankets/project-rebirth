@@ -164,7 +164,7 @@ def trunk(m,a,b,w,d):
         p=a.lerp(b,i/ceil((a-b).length/1.6))
         sleeve(p,p+axis*.061,w+.068,d+.08,'steel')
 
-def tower(m):
+def tower(m,feed=True):
     xs=(-15.8,-9.7,-3.6)
     y=20.5
     m.group('Silos / frame')
@@ -221,6 +221,7 @@ def tower(m):
         m.box(-3.6,26,z,1.64,1.79,.109,'steel')
         m.box(-3.6,24.95,z,1.13,1.44,.136,'graphite')
     trunk(m,(-3.6,26,32.24),(-3.6,y+1.74,32.24),.91,.82)
+    if not feed:return
     # The feed conveyor ends at the fixed inlet hood, clear of the driving tyre.
     m.group('Silos / feed conveyor')
     trunk(m,(-3.6,y,4.92),(-3.6,14,4.92),1.06,.86)
@@ -273,9 +274,12 @@ def packing(m):
                         m.m.solid([[(u+rx*cos(tau*k/16),v+ry*sin(tau*k/16),z+dz) for k in range(16)]
                                    for dz,rx,ry in [(0,.31,.34),(.053,.376,.397),(.14,.385,.419),(.23,.374,.388),(.262,.304,.331)]],m.vary('sacking'))
                         m.box(u,v-.39,z+.119,.58,.03,.019,'sackTie')
+    filling(m)
+
+def filling(m,trim=0):
     m.group('Filling / paint and detergent')
-    canopy(m,13.69,-24.48,8.76,7.03,4.51)
-    m.box(13.69,-21.51,.11,6.78,.17,4.28,'drumSkin')
+    canopy(m,13.69,-24.48-trim/2,8.76,7.03-trim,4.51)
+    m.box(13.69,-21.51-trim,.11,6.78,.17,4.28,'drumSkin')
     for i in (-1,1):
         x=13.75+i*1.99
         m.box(x,-23.66,.11,2.92,2.03,1.08,'jacket',.086)
@@ -360,7 +364,7 @@ def liquids(m):
             tee(m,x,y+2.55,4.54,.171)
             m.box(x,y+2.55,.29,.116,.116,4.15,'gun')
 
-def dry_filter(m):
+def dry_filter(m,hood=None):
     m.group('Filter / exhaust cyclone')
     x,y=12.58,8.67
     m.cyl(x,y,2.09,.34,3.26,'jacket',48,1.32)
@@ -369,7 +373,7 @@ def dry_filter(m):
     m.cyl(x,y,7.58,1.32,.54,'inox',48,.616)
     for q in SIDES:
         for s in SIDES:m.box(x+q*.89,y+s*.89,.11,.145,.145,5.48,'iron')
-    a=local(14,-2.76,5.58)
+    a=local(14,-2.76,5.58) if hood is None else hood
     run(m,[a,(x,a.y,a.z),(x,y,a.z)],.46,'brushed')
     run(m,[(x,y,7.99),(x,y,9.18),(16,y,9.18),(16,y,7.32)],.464)
     # Dust drops into a rotary airlock and a sealed pneumatic receiver.
@@ -425,13 +429,15 @@ def socket(m,centre,normal,radius):
         m.rod(p+n*.176,p+n*.351,.023,'steel',6)
     return face+n*.12
 
-def utility_lines(m):
+def utility_lines(m,liquid_feeds=None):
     station(m,False,exposed=True)
     for i in range(5):
         m.group('Utility %d'%i)
         v=(i-2)*1.057
         path=[(16.32,v,3.55)]
-        if i<2:
+        if i<2 and liquid_feeds:
+            path.extend(liquid_feeds[i])
+        elif i<2:
             y=(-20.36,-14.26)[i]
             x=(15.21,14.36)[i]
             path.extend([(x,v,3.55),(x,y,3.55)])
@@ -447,13 +453,13 @@ def utility_lines(m):
         run(m,path,.167)
         tee(m,16.51,v,3.55,.197)
     m.group('Pipe rack / cross supports')
-    for y in (-6,-11.26,-17.57):
+    for y in (() if liquid_feeds else (-6,-11.26,-17.57)):
         trestle(m,14.8,y,3.39,1.86)
     trestle(m,10.675,6.21,3.39,1.47)
     for y in (3.88,11.06):
         trestle(m,10.675,y,3.39,1.85)
     trestle(m,15.115,13.91,3.39,1.91)
-    for y in (-20.36,-14.26):
+    for y in (() if liquid_feeds else (-20.36,-14.26)):
         m.box(10.57,y,.11,.17,.17,3.14,'gun')
         m.box(10.57,y,3.21,.19,.91,.176,'steel')
 
@@ -481,6 +487,10 @@ def details(m):
     drive(m,-5.36,26,1.14,'pineMix',1.74,.53)
     m.box(-5.39,26,.11,2.21,1.34,.53,'concrete')
     m.rod((-4.62,26,1.14),(-3.6,26,1.14),.224,'iron')
+    filling_pumps(m)
+    hall_buffers(m)
+
+def filling_pumps(m):
     # Outdoor fill pumps at the base of the two independent product lines.
     for j in range(2):
         m.group('Filling / transfer pumps')
@@ -516,9 +526,11 @@ def details(m):
     for x,y,w in [(1.64,-9.65,7.25),(-13,-29.15,7.24),(10.55,14.39,6.21),(13.54,-28.64,6.62)]:
         m.box(x,y,.109,w,.315,.03,'iron')
         for j in range(int(w/.112)):m.box(x-w/2+.06+j*.112,y,.139,.051,.299,.016,'galv')
+
+def hall_buffers(m,height=7.71):
     for i,x in enumerate((5.6,15.61)):
         m.group('Hall / buffer '+str(i))
-        vessel(m,x,20.29,.165,1.87,7.71)
+        vessel(m,x,20.29,.165,1.87,height)
         m.group('Hall / supply '+str(i))
         u=14.72+.79*i
         tip=socket(m,(x,20.29,3.55),(.78,-1.7,0),1.87)
