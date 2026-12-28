@@ -10,7 +10,7 @@ orchestrator orders the mockups and does a last review from outside.
 | | Set | Grades and Tech Levels | Plot, all grades | Height at most | State |
 |---|---|---|---|---|---|
 | 1 | Contactor | G1 2, G2 3, G3 4, G4 5 | 12 x 18 m | 14, 17, 21, 24 m | Built and passed all reviews, 28 Dec. Not installed. |
-| 2 | Electrolyser | G1 2, G2 3, G3 5 | 12 x 18 m | 8, 11, 14 m | |
+| 2 | Electrolyser | G1 2, G2 3, G3 5 | 12 x 18 m | 8, 11, 14 m | Built and passed all reviews, 28 Dec. Not installed. |
 | 3 | Granulator | G1 4, G2 6 | 18 x 18 m | 17, 21 m | |
 | 4 | Settling Tank | G1 2, G2 4 | 20 x 26 m | 7, 11 m | |
 | 5 | Compressor | G2 3, G3 4, G4 5 (G1 exists) | 12 x 18 m, as G1 | 11, 12, 13 m | |
@@ -94,3 +94,18 @@ These are things the owner has sent back before. A review names the grade, the p
 - **No two surfaces in one plane** (floors under windows, side panels on boxes): 2 to 3 cm apart, or they flicker.
 - **Salvage** has chips and narrow runs below hoops and bolts, soft-edged and never rectangular; timber is grey and differs from board to board.
 - **Look at the middle and far versions too:** no part may vanish, grow or turn into a collar there.
+- **A moving part is one size everywhere.** What a hoist sets down fits the place it is set down in; carriages pass every post with at least 5 cm to spare; nothing goes through the roof when it is raised.
+- **Every stream has a beginning and an end:** electricity too (mast, insulators, cable, transformer, bars, load and back).
+- **Gases that burn together never share a pipe or a drain**; a water seal parts them.
+- **Posts and pipes on the same line** are the commonest clash: list both by their places before drawing.
+- **Glass must look like glass:** slim frames round every pane, a soft reflection, something lit behind it.
+- **Mockup texts have at most 5,900 characters**, the main things first; a painter also draws what is named but hidden, somewhere in view, so leave the hidden parts out.
+- **The part that names the module is drawn two steps lighter** than what stands behind it.
+- **Bare copper of opposite poles** never touches, nor comes within 5 cm, and passes steel only through porcelain.
+- **Machines that hold water need a way in and a way out for it**: rinsing places, wash pots, drip pots.
+- **Every crane shows its drive and its cable;** every screw, belt and lift its motor.
+- **A safety valve never blows into a hall.**
+- **A ladder can be reached on foot and left at the top:** no yard closed by pipes, 0.6 m to step off.
+- **Water is not a flat coloured board:** ripples, light streaks, darker at the walls. Drops are thin, partly clear and uneven, and vanish when work stops.
+- **Metals look like metal:** a dark and a bright band and thin worn edges; copper is brown, never orange paint, wood or card.
+- **The middle version is what players mostly see.** Cables, risers and thin plates must survive in it; save on bolts and bands instead.

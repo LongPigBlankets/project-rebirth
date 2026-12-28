@@ -22,6 +22,10 @@ Cased      soft(...) body with bevelled corners · octo eight-sided · cased(...
            roof_fans(x0, x1, y0, y1, z, nx, ny) the largest fans that stand inside a flat roof and apart; it returns the area of their blades
 Steel      Polished steel is painted: `glow` gives a broad dark band and a narrow bright one towards the south and south-east, where the game's camera stands. Every shape
            above uses it, in a neutral grey (STEEL). plot() also puts the shapes of this file into the older builders, so their columns, drums and pipes get them.
+Copper     copper_and_liquor(folder) in `prepare` paints and loads the pictures · copper(x0, x1, y0, y1, z0, z1) flat bar with bands and worn edges · copper_plate(x, y, z0, z1, w, t)
+Liquid     liquor(x0, x1, y0, y1, z) the surface of an open basin, with swirls, dark along the walls
+Further    wire(pts, r) a cable that stays in the middle and far versions · banded(...) cased body whose dark strip and frame lie in the wall · frame_posts(line, z0, z1)
+           steel_cover(...) / steel_lid(...) flat covers of neutral brushed steel with bands · pillow(...) a lid with round corners and shoulders in one smooth sheet
 Salvage    beam timber · brickwork · round_bricks · sheets coloured recovered plate · staves · strap · mended barrels as in liquid.product1 and liquid.feed_stand
 """
 import argparse, math, random, sys
@@ -246,6 +250,139 @@ def glazed(x0, x1, y0, y1, cut, z1, z2, back, strip, seed, open_, inside, m=COAT
     inside()
 
 
+# ------------------------------------------------------------------ bare copper, liquid surfaces and thin cables
+COPPER, LIQUOR_ = 'Plant_Copper', 'Plant_Liquor'
+EXTRA = {}                                            # pictures that lie with their own plant: name without ending -> folder
+SHEET_ = 1024                                         # the copper picture's side in pixels; a strip of it is 3 m of bar
+ROWS = {'bar': (0, 96), 'old': (96, 192), 'edge': (192, 224), 'rod': (224, 256), 'sheet': (256, 384), 'fresh': (384, 704), 'raw': (704, 1024)}      # strips that run on without end; the last two hold four plates side by side
+LIGHTER = dict(bar=1.08, old=1.12, edge=1.05, rod=1.10, sheet=1.0, fresh=1.42, raw=1.38)      # vertex colours can only darken, so the picture itself is light
+def write_png(path, a):
+    """Saves an array of rows x columns x 3 with values from 0 to 1."""
+    import struct, zlib
+    import numpy as np
+    a = (np.clip(a, 0, 1)*255+.5).astype(np.uint8); h, w = a.shape[:2]; raw = b''.join(b'\0'+a[i].tobytes() for i in range(h)); part = lambda k, d: struct.pack('>I', len(d))+k+d+struct.pack('>I', zlib.crc32(k+d))
+    Path(path).write_bytes(b'\x89PNG\r\n\x1a\n'+part(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0))+part(b'IDAT', zlib.compress(raw, 9))+part(b'IEND', b''))
+def puffs(h, w, ky, kx, seed):
+    """Soft noise from 0 to 1 with ky x kx cells that runs on at both sides."""
+    import numpy as np
+    q = np.random.default_rng(seed).random((ky+1, kx)); q = np.concatenate([q, q[:, :1]], 1); y, x = np.linspace(0, ky, h, endpoint=False), np.linspace(0, kx, w, endpoint=False); i, j = y.astype(int), x.astype(int); f = lambda t: t*t*(3-2*t); u, v = f(y-i)[:, None], f(x-j)[None]
+    return (q[i][:, j]*(1-v)+q[i][:, j+1]*v)*(1-u)+(q[i+1][:, j]*(1-v)+q[i+1][:, j+1]*v)*u
+def grain(h, w, ky, kx, seed, more=2):
+    """`puffs` in several sizes on top of each other, for spots with ragged edges."""
+    q = sum(puffs(h, w, ky*2**i, kx*2**i, seed+100*i)*.5**i for i in range(more+1)); return q/sum(.5**i for i in range(more+1))
+def paint_copper(path):
+    """Copper as metal, not as paint: a dark and a bright band along every bar, worn bright edges, dull spots, green in the old one; plates with upright streaks, bright rims and, if fresh, a wet dark foot."""
+    import numpy as np
+    A = np.zeros((SHEET_, SHEET_, 3)); col = lambda h: np.array([int(h[i:i+2], 16)/255 for i in (0, 2, 4)]); DEEP_, DULL, WARM, LIGHT, WORN, GREEN = map(col, ('2e1a12', '6d4330', '996444', 'd49a7c', 'f3cdb4', '6f8f7c'))
+    mix = lambda a, b, t: a*(1-t[..., None])+b*t[..., None]; hump = lambda t, at, w: np.exp(-((t-at)/w)**2); H = lambda k: ROWS[k][1]-ROWS[k][0]; down = lambda n: ((np.arange(n)+.5)/n)[:, None]
+    def bar_(k, seed, green):
+        h = H(k); t = 1-down(h); w = .05*(puffs(1, SHEET_, 1, 7, seed)-.5)+t; a = np.broadcast_to(DULL, (h, SHEET_, 3)).copy(); a = mix(a, DEEP_, .80*np.clip(hump(w, .14, .17)+.95*hump(w, .47, .10), 0, 1)); a = mix(a, LIGHT, np.clip((.72*hump(w, .68, .075)+.22*hump(w, .30, .05))*(.65+.7*puffs(h, SHEET_, 1, 11, seed+1)), 0, 1)); a = mix(a, WARM, .55*hump(w, .84, .07))
+        a = mix(a, DEEP_, .50*np.clip((grain(h, SHEET_, 3, 40, seed+2)-.60)*6, 0, 1))
+        if green: a = mix(a, GREEN*.8, .60*np.clip((grain(h, SHEET_, 3, 24, seed+4)-.57)*6, 0, 1)*(.30+.70*(1-t)))
+        return mix(a, WORN, .85*np.clip((t-.955)/.02, 0, 1)*(.55+.45*puffs(1, SHEET_, 1, 40, seed+6)))
+    def plate_(h, w, seed, fresh):
+        t = 1-down(h); x = ((np.arange(w)+.5)/w)[None]; n = lambda ky, kx, i: puffs(h, w, ky, kx, seed*10+i); a = np.broadcast_to(np.array(col('9c674d') if fresh else col('74493a')), (h, w, 3)).copy(); at = .30+.12*((seed*7) % 5)
+        a = mix(a, DEEP_, (.42 if fresh else .55)*np.clip(1.6*n(2, 13, 0)*n(1, 6, 1)+.55*hump(x, (at+.42) % 1, .13), 0, 1)); a = mix(a, LIGHT, np.clip((.85 if fresh else .50)*hump(x+.05*(n(3, 1, 2)-.5), at, .085)*(.45+.55*t)+.42*np.clip(n(1, 34, 3)-.62, 0, 1)*2, 0, 1))
+        if fresh: wet = np.clip((.40+.34*n(1, 11, 4)-t)/.22, 0, 1); a = mix(a, col('54301f'), .66*wet); a = mix(a, LIGHT, .35*wet*np.clip(n(1, 40, 5)-.74, 0, 1)*4)
+        else: a = mix(a, DEEP_, .45*np.clip((grain(h, w, 5, 4, seed*10+6, 3)-.56)*5, 0, 1)); a = mix(a, GREEN*.8, .34*np.clip((grain(h, w, 4, 4, seed*10+7, 3)-.62)*7, 0, 1))
+        d = np.minimum(np.minimum(x, 1-x)*w, np.minimum(t, 1-t)*h); return mix(a, WORN if fresh else LIGHT, (.9 if fresh else .8)*np.clip((5.5-d)/2.5, 0, 1))
+    put = lambda k, a: A.__setitem__(slice(*ROWS[k]), a); put('bar', bar_('bar', 3, False)); put('old', bar_('old', 40, True))
+    for k, seed in (('edge', 70), ('rod', 80)):
+        t = 1-down(H(k)); a = np.broadcast_to(DULL*.72, (H(k), SHEET_, 3)).copy(); a = mix(a, DEEP_, .5*np.clip((puffs(H(k), SHEET_, 2, 70, seed)-.55)*3, 0, 1)); e = np.minimum(t, 1-t) if k == 'edge' else 1-t; a = mix(a, WORN, .9*np.clip((.20-e)/.08, 0, 1)*(.45+.55*puffs(1, SHEET_, 1, 50, seed+1))); put(k, mix(a, LIGHT, .5*hump(t, .52, .10)) if k == 'rod' else a)
+    h = H('sheet'); a = np.broadcast_to(col('a2664a'), (h, SHEET_, 3)).copy(); x = np.arange(SHEET_)/SHEET_; a = mix(a, LIGHT, .62*np.clip(np.sin(math.tau*(x*1+.06*puffs(h, SHEET_, 2, 4, 91)))**4, 0, 1)); a = mix(a, DEEP_, .16*np.clip((grain(h, SHEET_, 3, 22, 92, 3)-.52)*5, 0, 1)); put('sheet', a)
+    for k, fresh in (('fresh', True), ('raw', False)): put(k, np.concatenate([plate_(H(k), SHEET_//4, i+1+4*fresh, fresh) for i in range(4)], 1))
+    for k, v in LIGHTER.items(): A[slice(*ROWS[k])] *= v
+    write_png(path, A)
+def paint_liquor(path, bumps):
+    """Dull blue-green liquor with slow swirls that catch the light, and the same swirls as bumps, so that the game's sky glints in them."""
+    import numpy as np
+    n = 512; y, x = np.meshgrid(np.arange(n)/n, np.arange(n)/n, indexing='ij'); w = lambda ky, kx, p: np.sin(math.tau*(ky*y+kx*x)+p); u = .16*w(1, 1, .4)+.11*w(2, -1, 2.1)+.06*w(-1, 3, 4.)+.035*w(4, 3, .8); v = .15*w(-1, 1, 1.1)+.10*w(1, 2, 3.2)+.06*w(3, -1, 5.)+.035*w(-3, 5, 2.6)
+    f = .30*w(1, 2, .3)+.26*w(2, -1, 1.9)+.20*w(-2, 3, 4.4)+.15*w(3, 2, 2.7)+.12*w(4, -3, .9)+.08*w(5, 5, 3.3)+.07*w(-7, 3, 5.1); f = np.roll(f, 40, 0)+u*.8        # lines of equal height of one field: they curl round each other and never cross
+    much = .5+.5*w(2, 1, 1.2)*w(1, -2, .5)+.25*w(3, -4, 2.2); ridge = lambda p: 1-np.abs(np.sin(math.pi*p)); lines = ridge(3.4*f+.7*v); height = .5*f+.5*lines**3
+    k = np.clip(lines**9*np.clip(much*1.5-.25, 0, 1)+.45*ridge(6.8*f+.5)**14*np.clip(much*2-1., 0, 1), 0, 1); c = lambda h_: np.array([int(h_[i:i+2], 16)/255 for i in (0, 2, 4)]); low = .5+.5*np.sin(math.tau*(u*3+v*2))*w(1, -1, .7); C = c('142f33')*(1-low[..., None])+c('375d60')*low[..., None]; k = k*.45; write_png(path, C*(1-.80*k[..., None])+c('cfe9e6')*.80*k[..., None])
+    gx, gy = (np.roll(height, -1, 1)-np.roll(height, 1, 1))*n*.010, (np.roll(height, -1, 0)-np.roll(height, 1, 0))*n*.010; m = np.stack([-gx, gy, np.ones_like(gx)], -1); write_png(bumps, m/np.linalg.norm(m, axis=-1, keepdims=True)*.5+.5)
+def plant_picture(folder, name, space='sRGB'):
+    EXTRA[name] = Path(folder); q = bpy.data.images.load(str(Path(folder)/(name+'.png')), check_existing=True); q.name = name; q.colorspace_settings.name = space; return q
+def copper_and_liquor(folder):
+    """The two materials, for `prepare`. Their pictures are painted once, into `folder` (the plant's own, below assets/buildings), and found there afterwards."""
+    folder = Path(folder); folder.mkdir(parents=True, exist_ok=True); P_ = [folder/f'plant_{k}.png' for k in ('copper_color', 'liquor_color', 'liquor_normal')]
+    P_[0].exists() or paint_copper(P_[0]); P_[1].exists() and P_[2].exists() or paint_liquor(*P_[1:])
+    for name, stem, metal, rough in ((COPPER, 'copper', .55, .50), (LIQUOR_, 'liquor', 0., .48)):
+        m = liquid.tunnel.drum.material(name, (1, 1, 1)); t = m.node_tree; b = t.nodes['Principled BSDF']; b.inputs['Metallic'].default_value = metal; b.inputs['Roughness'].default_value = rough
+        q = t.nodes.new('ShaderNodeTexImage'); q.image = plant_picture(folder, f'plant_{stem}_color'); t.links.new(q.outputs['Color'], b.inputs['Base Color'])
+        if stem == 'liquor': q = t.nodes.new('ShaderNodeTexImage'); q.image = plant_picture(folder, 'plant_liquor_normal', 'Non-Color'); n = t.nodes.new('ShaderNodeNormalMap'); t.links.new(q.outputs['Color'], n.inputs['Color']); t.links.new(n.outputs['Normal'], b.inputs['Normal'])
+def strip_uv(k, along, up):
+    """Where a point lies in the copper picture: `along` in metres, or 0 to 1 across one of the four plates; `up` from 0 to 1 across the strip."""
+    a, b = ROWS[k]; return along, 1-(b-1.5-(b-a-3)*up)/SHEET_
+def copper(x0, x1, y0, y1, z0, z1, v=1., skin='bar', open_=(), hue='ffffff', seed=0):
+    """A flat bar of bare copper along the axes. Its broad sides show the bands of `skin` ('bar', 'old' with some green, 'rod', 'sheet'), its narrow ones dull metal between two worn edges.
+    `open_` leaves out faces: 0 below, 1 above, 2 south, 3 east, 4 north, 5 west."""
+    lo, hi = (x0, y0, z0), (x1, y1, z1); e = random.Random(round(1e3*(x0+2*y0+3*z0))+seed); c = lin(hue, v)
+    for f, (n, s) in enumerate(((2, 0), (2, 1), (1, 0), (0, 1), (1, 1), (0, 0))):       # the axis across the face, and which end of it
+        if f in open_: continue
+        a, b = [i for i in range(3) if i != n]; L = lambda i: hi[i]-lo[i]
+        if L(b) > L(a): a, b = b, a                    # a runs along the bar
+        k = 'edge' if L(b) < .046 and skin != 'rod' else skin; flip = b != 2 and n != 2 and s; at = e.random(); q, uv = [], []
+        for i, j in ((0, 0), (1, 0), (1, 1), (0, 1)):
+            p = [0, 0, 0]; p[n] = hi[n] if s else lo[n]; p[a] = hi[a] if i else lo[a]; p[b] = hi[b] if j else lo[b]; q.append(V(p)); uv.append(strip_uv(k, at+i*L(a)/3, 1-j if flip else j))
+        out = V([(1 if s else -1) if i == n else 0 for i in range(3)]); w = (q[1]-q[0]).cross(q[2]-q[0]).dot(out) > 0; dark = .62 if f == 0 else 1.; faces(COPPER, q, [(0, 1, 2, 3) if w else (3, 2, 1, 0)], False, [[x*dark for x in c]]*4, uv)
+def copper_plate(x, y, z0, z1, w, t, fresh=False, v=1., seed=0, cut=0., shoulder=(0., 0.), foot=True):
+    """A thin upright plate across x, `w` broad along y. `cut` is the part of its height that lies out of sight below z0; `shoulder` = (in, down) takes its upper corners off, away from a bar beside them."""
+    k = 'fresh' if fresh else 'raw'; n = (seed*3+1) % 4; c = lin('ffffff', v); a, d = shoulder; up = lambda z: cut+(1-cut)*(z-z0)/(z1-z0); line = [(-w/2, z0), (w/2, z0), (w/2, z1)] if not a else [(-w/2, z0), (w/2, z0), (w/2, z1-d), (w/2-a, z1), (-w/2+a, z1), (-w/2, z1-d)]
+    if not a: line.append((-w/2, z1))
+    m = len(line); L = tuple(range(m))
+    for s in (-1, 1): faces(COPPER, [(x+s*t, y+q, z) for q, z in line], [L if s > 0 else L[::-1]], False, [c]*m, [strip_uv(k, (n+.006+.988*(.5+s*q/w))/4, up(z)) for q, z in line])
+    for i, ((q, z), (r, u)) in enumerate(zip(line, line[1:]+line[:1])):
+        if i or foot: d_ = math.hypot(r-q, u-z)/3; b = 1.5 if fresh else 1.; faces(COPPER, [(x-t, y+q, z), (x+t, y+q, z), (x+t, y+r, u), (x-t, y+r, u)], [(0, 1, 2, 3)], False, [[min(1., p*b) for p in c]]*4, [strip_uv('edge', o, j) for o, j in ((0, 0), (0, 1), (d_, 1), (d_, 0))])
+def liquor(x0, x1, y0, y1, z, v=1., wall=None, seed=0):
+    """An open liquid between four walls: swirls and streaks of light in the middle, dark along the walls; with the hue of a `wall`, that shows through at the very edge."""
+    c = [v]*3; dark = [v*.42]*3; rim = blend(lin(wall), [.02, .06, .07], .45) if wall else dark; e = random.Random(seed+round(17*x0+31*y0)); o = (e.random(), e.random()); w = min(x1-x0, y1-y0); D_ = (0., .02, min(.16, w*.16), min(.42, w*.38)) if not far() else (0., .16*w); K_ = (rim, dark, [v*.8]*3, c) if not far() else (dark, c)
+    P_, C_ = [], []
+    for d, k in zip(D_, K_): P_ += [(x0+d, y0+d, z), (x1-d, y0+d, z), (x1-d, y1-d, z), (x0+d, y1-d, z)]; C_ += [k]*4
+    n = len(D_); faces(LIQUOR_, P_, [(4*j+i, 4*j+(i+1) % 4, 4*j+4+(i+1) % 4, 4*j+4+i) for j in range(n-1) for i in range(4)]+[tuple(4*n-4+i for i in range(4))], False, C_, [(p[0]/1.3+o[0], p[1]/1.3+o[1]) for p in P_])
+def wire(pts, r, hue='3a3d3f', v=.4, m=None, fine=True):
+    """A cable at every distance: round from near, three-sided further away, where `tube` would leave it out. Without `fine` it is three-sided from near as well, for long thin loops."""
+    tint(v, hue)
+    if near() and fine: return tube(m or PAINT, pts, r, 6)
+    r = max(r, .028 if not far() else .045) if not near() else r; pts = [V(p) for p in (pts[::2]+([] if len(pts) % 2 else pts[-1:]) if len(pts) > 5 and not near() else pts)]; q = (pts[-1]-pts[0]).normalized(); a = q.cross(UP).normalized() if abs(q.z) < .98 else V((1, 0, 0)); b = q.cross(a); P_ = [p+(a*math.cos(t)+b*math.sin(t))*r for p in pts for t in (0, math.tau/3, 2*math.tau/3)]
+    faces(m or PAINT, P_, [(3*i+j, 3*i+(j+1) % 3, 3*i+3+(j+1) % 3, 3*i+3+j) for i in range(len(pts)-1) for j in range(3)], True)
+def banded(x0, x1, y0, y1, cut, z1, z2, back, hue, strip, m=None, seed=3, deep=.02, c=.16):
+    """`cased` with its dark strip only `deep` behind the wall and a frame that touches it all round, so that nothing shows between them at the corners. Returns the frame's outline."""
+    m = m or COAT; L = lambda lv, m_, h_, v_=1., skin=None, o=0., skip=(): soft(x0-o, x1+o, y0-o, y1+o, cut, lv, m_, h_, v_, skin, c, skip, seed); sk = (2.1, 1.5, .5, .05); a0, b0 = strip
+    L([(T, .05), (.75, .05)], STAINLESS, INOX, 1.15); a = L([(.75, 0), (a0, 0)], m, hue, 1., sk); g_ = L([(a0, deep), (b0, deep)], COAT, '1c2326', .9, None, 0., ('top', 'foot')); b = L([(b0, 0), (z1, 0), (z2, back)], m, hue, 1., sk); seam(a[1]); seam(b[0])
+    if not far(): frame_posts(g_[0], a0, b0)
+    return g_[0]
+def frame_posts(line, z0, z1, wide=1.5, w=.045):
+    """Slim posts on a dark strip: they stand on its own outline, half sunk in it, at both ends of every long side and in between."""
+    tint(.8, STEELP)
+    for p, q in zip(line, line[1:]+line[:1]):
+        L = (q-p).length; n = max(1, round(L/wide))
+        if L > .5: [bar(STAINLESS, V((*p.lerp(q, i/n).xy, z0)), V((*p.lerp(q, i/n).xy, z1)), w) for i in range(n+1)]
+def pillow(x0, x1, y0, y1, z0, z1, r, hue, v=1., m=None):
+    """A lid with round corners and a round shoulder of radius `r` in one smooth sheet: nothing of it is faceted."""
+    k, j = (6, 5) if near() else (3, 2) if not far() else (1, 1); c = lin(hue, v); C_ = [(x1-r, y1-r, 0), (x0+r, y1-r, 1), (x0+r, y0+r, 2), (x1-r, y0+r, 3)]
+    row = lambda d, z: [(x+(r-d)*math.cos(math.pi/2*(q+i/k)), y+(r-d)*math.sin(math.pi/2*(q+i/k)), z) for x, y, q in C_ for i in range(k+1)]; prof = [(0., z0)]+[(r*(1-math.cos(math.pi/2*i/j)), z1-r+r*math.sin(math.pi/2*i/j)) for i in range(j+1)]
+    d = min(r*.98, prof[-1][0]); prof[-1] = (d, z1); P_ = [p for q in prof for p in row(*q)]; n = 4*(k+1); T_ = [.86+.14*(q[1]-z0)/(z1-z0) for q in prof for _ in range(n)]
+    faces(m or COAT, P_, [(a*n+i, a*n+(i+1) % n, a*n+n+(i+1) % n, a*n+n+i) for a in range(len(prof)-1) for i in range(n)], True, [[x*t for x in c] for t in T_]); faces(m or COAT, P_[-n:], [tuple(range(n))], False, [c]*n)
+def steel_lid(x0, x1, y0, y1, z, cut=.05, v=1., along='x', at=.30, seed=1):
+    """The flat top of a steel cover: neutral brushed grey with a dark and a bright band across it, never the blue of the sky. `along` is the way the bands follow each other."""
+    if along == 'y':
+        def put(q): return [(b, a, h) for a, b, h in q][::-1]
+        x0, x1, y0, y1 = y0, y1, x0, x1
+    else: put = lambda q: q
+    L = x1-x0; tone = lambda t: .50+.13*math.sin(5.1*t+seed)+.50*math.exp(-((t-at)/.075)**2)-.26*math.exp(-((t-at-.20)/.085)**2)+.24*math.exp(-((t-at-.46)/.05)**2); n = 14 if near() else 7 if not far() else 1; X = sorted({x0, x0+cut, x1-cut, x1, *(x0+cut+(L-2*cut)*i/n for i in range(n+1))}); g_ = lin('cdc9c1', v)
+    back = lambda x: max(0., cut-(x-x0), cut-(x1-x)); P_ = [p for x in X for p in ((x, y0+back(x), z), (x, y1-back(x), z))]; C_ = [[q*(tone((x-x0)/L) if not far() else .55) for q in g_] for x in X for _ in (0, 1)]
+    for i in range(len(X)-1): faces(COAT, put([P_[2*i], P_[2*i+2], P_[2*i+3], P_[2*i+1]]), [(0, 1, 2, 3)], False, [C_[2*i], C_[2*i+2], C_[2*i+3], C_[2*i+1]])
+def steel_cover(x0, x1, y0, y1, z0, z1, cut=.05, v=1., along='x', at=.30, seed=1, fold=.022, grip=True):
+    """A flat cover of brushed steel: upright sides, a crisp folded edge that catches the light, a banded top and a handle."""
+    a = .62*v; line = lambda o, z: [(x0+cut+o*.4, y0+o, z), (x1-cut-o*.4, y0+o, z), (x1-o, y0+cut+o*.4, z), (x1-o, y1-cut-o*.4, z), (x1-cut-o*.4, y1-o, z), (x0+cut+o*.4, y1-o, z), (x0+o, y1-cut-o*.4, z), (x0+o, y0+cut+o*.4, z)]
+    rows = [(0., z0, a*.75), (0., z1-fold, a), (0., z1-fold, 1.15*v), (fold, z1, 1.25*v)]; g_ = lin('cdc9c1')
+    for (o, z, p), (u, w, q) in ((rows[0], rows[1]), (rows[2], rows[3])):
+        A_, B_ = line(o, z), line(u, w); [faces(COAT, [A_[i], A_[(i+1) % 8], B_[(i+1) % 8], B_[i]], [(0, 1, 2, 3)], False, [[min(1., c*p) for c in g_]]*2+[[min(1., c*q) for c in g_]]*2) for i in range(8)]
+    steel_lid(x0+fold, x1-fold, y0+fold, y1-fold, z1, cut*.9, v, along, at, seed)
+    if grip and not far():
+        x, y = (x0+x1)/2, (y0+y1)/2; w, d = ((min(.30, (x1-x0)*.3), 0) if x1-x0 >= y1-y0 else (0, min(.30, (y1-y0)*.3))); tint(.45, DARKP); bar(PAINT, (x-w, y-d, z1+.055), (x+w, y+d, z1+.055), .028); near() and [bar(PAINT, (x+s*w, y+s*d, z1), (x+s*w, y+s*d, z1+.055), .028) for s in (-1, 1)]
+
 # ------------------------------------------------------------------ the plot
 def port_at(edge, at, r, hue=None, z=None, inner=.7):
     """The last piece of a pipe at an edge of the plot, with its open flange exactly on the edge. `at` is the distance along that edge from the south-west."""
@@ -267,7 +404,7 @@ def ground(dirt=()):
         for _ in range(5): a += e.uniform(-.7, .7); q = p+V((math.cos(a), math.sin(a), 0))*e.uniform(.3, .8); q = V((max(.1, min(w-.1, q.x)), max(.1, min(d-.1, q.y)), T)); (q-p).length > .05 and e.random() < .75 and bar(CON, p, q, e.uniform(.008, .018), .010); p = q
 class Pictures(liquid.Pictures):
     """Finds a picture; the timber's lies with the stores."""
-    def __truediv__(self, name): return g.ROOT/'assets/buildings/storage'/name if name.startswith('timber_storage') else super().__truediv__(name)
+    def __truediv__(self, name): return EXTRA[name.removesuffix('.png')]/name if name.removesuffix('.png') in EXTRA else g.ROOT/'assets/buildings/storage'/name if name.startswith('timber_storage') else super().__truediv__(name)
 def grey_timber(name):
     """Weathered boards with their grain, for `prepare`. The shared timber is dark and warm before any tint; this one takes grey from the tint."""
     m = bpy.data.materials['Furnace_Iron'].copy(); m.name = name; m.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = 0.
