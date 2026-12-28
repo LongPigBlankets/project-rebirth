@@ -17,7 +17,7 @@ var quantities: Array[Label]=[]
 var all_inputs_ready: bool=false
 
 static func amount(value: float) -> String:
-	return str(int(value)) if is_equal_approx(value,roundf(value)) else str(snappedf(value,0.001))
+	return str(int(value)) if is_equal_approx(value,roundf(value)) else str(snappedf(value,0.0001))
 
 static func grade_text(entry: Dictionary,input: bool) -> String:
 	var minimum:=int(DataSchema.number(entry.get("min_grade" if input else "grade"),1))
@@ -76,7 +76,7 @@ static func availability(world,b,recipe: Dictionary) -> Dictionary:
 		source=batch_plan.missing
 	var required: Array=[]
 	var inputs: Array=[]
-	var lines:=DataSchema.array(recipe.get("consumes")).duplicate()
+	var lines:=preload("res://scripts/process_energy.gd").inputs(world,b,recipe).duplicate()
 	if (recipe.get("product_family")=="steam" or lines.any(func(t): return t.good=="steam")) and not recipe.get("production",{}).is_empty():
 		lines=Modules.Thermal.adjust_inputs(b,lines)
 	if b.stats.has("robot_grade"): lines.append({"good":"compute","min_grade":1,"qty":1})
@@ -86,6 +86,7 @@ static func availability(world,b,recipe: Dictionary) -> Dictionary:
 		var have:=Inventory.quantity(pool,e.good,int(e.get("min_grade",1)),int(e.get("max_grade",0)))
 		var location: String="Connected retort buffer" if e.good=="retort_gas" else source
 		if e.good=="heat" and not Modules.is_module(b): location="A module against it, or hot steam"
+		if e.good=="hot_water": location="Local hot water inlet · "+Modules.Thermal.summary(b)
 		if e.good=="steam": location="Local steam inlet · "+Modules.Thermal.summary(b)
 		if e.good.begins_with("molten_") and (b.kind in Definitions.METAL_REFINERIES or b.kind in Definitions.METAL_ATTACHMENTS):
 			location="Refinery ladle + standalone production"
@@ -159,6 +160,8 @@ func rebuild(recipe: Dictionary) -> void:
 	for i in range(inputs.size()):
 		if i>0: symbol("+")
 		term(inputs[i],true)
+		if inputs[i].good=="electricity" and not recipe.get("production",{}).is_empty() and recipe.duration>0:
+			quantities[-1].text=amount(inputs[i].qty*3600000./recipe.duration)+" kW"
 	symbol("=")
 	if recipe.id=="inspect_engine":
 		var knowledge:=preload("res://scripts/hud_icons.gd").badge("knowledge",Icons.size())
@@ -168,6 +171,11 @@ func rebuild(recipe: Dictionary) -> void:
 	for i in range(outputs.size()):
 		if i>0: symbol("+")
 		term(outputs[i],false)
+	for emission in recipe.get("emits",[]):
+		if emission.field=="air" and not emission.must_be_captured:
+			symbol("Emits")
+			term(emission,false)
+			equation.get_child(-1).tooltip_text="%s × %s released into the air per batch"%[amount(emission.qty),Definitions.GOODS[emission.good].name]
 
 func refresh(world,b,order_id:String="") -> void:
 	if b==null: hide(); return
@@ -176,9 +184,11 @@ func refresh(world,b,order_id:String="") -> void:
 	if not visible: return
 	var model:=availability(world,b,recipe)
 	var variant:=""
-	if (recipe.get("product_family")=="steam" or recipe.consumes.any(func(t): return t.good=="steam")) and not recipe.production.is_empty():
-		recipe.consumes=model.inputs.map(func(item): return item.entry)
-		variant=str(recipe.consumes)
+	if not recipe.production.is_empty() and not model.has("penalty") and not b.stats.has("robot_grade"):
+		var effective:Array=model.inputs.map(func(item): return item.entry)
+		if effective!=recipe.consumes:
+			recipe.consumes=effective
+			variant=str(effective)
 	if model.has("penalty"):
 		recipe=recipe.duplicate(true)
 		recipe.consumes=model.inputs.map(func(item): return item.entry)
@@ -202,6 +212,8 @@ func refresh(world,b,order_id:String="") -> void:
 		var item: Dictionary=model.inputs[i]
 		var e: Dictionary=item.entry
 		var text: String="%s %s — %s/%s\n%s%s"%[Definitions.GOODS.get(e.good,{}).get("name",str(e.good)),grade_text(e,true),amount(item.have),amount(item.need),item.source," · optional" if item.optional else ""]
+		if e.good=="electricity" and recipe.duration>0:
+			text+="\n%s MWh per batch · %s kW at base speed"%[amount(item.need),amount(item.need*3600000./recipe.duration)]
 		terms[i].tooltip_text=text
 		quantities[i].add_theme_color_override("font_color",GREEN if item.ready else AMBER)
 		summary.append(text)

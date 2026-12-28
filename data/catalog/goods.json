@@ -175,6 +175,7 @@
     "display_unit": "L",
     "id": "water",
     "name": "Water",
+    "transport_class": "liquid",
     "unit": "L"
   },
   {

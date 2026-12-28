@@ -12,6 +12,9 @@ uniform bool aged = false;
 uniform bool bare_iron = false;
 uniform float faded = 0.0;
 uniform bool polished = false;
+#include "res://shaders/industrial_detail.gdshaderinc"
+// Opaque building meshes carry original metalness and roughness in UV0.
+uniform bool packed_finish = false;
 varying vec3 local;
 varying vec3 axis;
 
@@ -72,9 +75,18 @@ void fragment() {
 			rough -= .09*pale;
 		}
 	}
+	if (packed_finish) {
+		rough = UV.y + .06 * patches;
+		int family = int(floor((1.0-COLOR.a)*16.0+.5));
+		vec2 projected = axis.y > max(axis.x,axis.z) ? face : vec2(face.x,-face.y);
+		industrial_detail(family,projected,VERTEX,NORMAL,paint,rough);
+		if (UV.x > .35) {
+			paint *= 1.08 + .045 * mottling(face * vec2(.55,9.0));
+		}
+	}
 	ALBEDO = paint;
-	METALLIC = polished ? .55 : 0.0;
+	METALLIC = packed_finish ? UV.x : (polished ? .55 : 0.0);
 	ROUGHNESS = polished ? .21 : clamp(rough+.09*grit-rain_wetness*.24,.28,1.);
-	sun_specular = polished ? .58 : .32;
+	sun_specular = packed_finish ? mix(.31,.61,UV.x) : (polished ? .58 : .32);
 	SPECULAR = sun_specular;
 }

@@ -132,6 +132,7 @@ func run() -> void:
 	expect(bay!=null and bunker!=null,"Two stores stand on the map")
 	expect(Loose.good(bay)=="coal","A new store holds Coal")
 	expect(not Loose.set_good(bay,"tool") and not Loose.set_good(bay,"water") and Loose.good(bay)=="coal","It takes only loose goods")
+	expect(Loose.set_good(bunker,"compost") and Loose.good(bunker)=="compost","Bulk Compost can be stored")
 	expect(Loose.set_good(bunker,"slag") and Loose.good(bunker)=="slag","Setting a store to Slag")
 	w.stock.erase("coal"); w.stock.slag=250.; w.stock.sand=5.
 	expect(is_equal_approx(Loose.level(w,bunker),.25) and Loose.level(w,bay)==0.,"250 kg of Slag fills a quarter of a 1,000 kg bunker; no Coal, no heap")

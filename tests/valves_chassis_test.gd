@@ -67,7 +67,28 @@ func outlet(kind:String,turn:int) -> void:
 	expect(flow!=null and not flow.visible,"Closed outlet")
 	n.free()
 
+func check_finish(item:Node3D) -> void:
+	for key in ["Cab","Saloon"]:
+		var part:=item.find_child(key,true,false) as MeshInstance3D
+		var surface:=part.material_override as ShaderMaterial
+		expect(surface!=null and surface.get_shader_parameter("packed_finish")==true,"Finish enabled "+key)
+		var arrays:=part.mesh.surface_get_arrays(0)
+		var pairs:PackedVector2Array=arrays[Mesh.ARRAY_TEX_UV]
+		var colors:PackedColorArray=arrays[Mesh.ARRAY_COLOR]
+		var enamel:=false
+		var steel:=false
+		for i in pairs.size():
+			var family:=roundi((1.-colors[i].a)*16.)
+			enamel=enamel or (family==7 and pairs[i].x<.35)
+			steel=steel or (family==6 and pairs[i].x>.6)
+			if enamel and steel: break
+		expect(enamel and steel,"Separate painted panels and metal trim "+key)
+
 func check_cargo() -> void:
+	var ground:=Node3D.new()
+	Cargo.pile(ground,"chassis",1)
+	check_finish(ground.get_child(0))
+	ground.free()
 	expect(preload("res://scripts/good_icons.gd").installed("chassis")!=null,"Installed icon")
 	for kind in ["pickup","lorry"]:
 		var count:=1 if kind=="pickup" else 12
@@ -78,6 +99,7 @@ func check_cargo() -> void:
 		Cargo.update_vehicle(vehicle,cart)
 		var load_root:=vehicle.get_node_or_null("Cargo")
 		expect(load_root!=null and load_root.get_child_count()==count,"Vehicle models "+kind)
+		check_finish(load_root.get_child(0))
 		for item in load_root.get_children():
 			expect(item.get_meta("good","")=="chassis" and item.find_child("Cab",true,false)!=null and item.find_child("Saloon",true,false)!=null,"Paired chassis shells "+kind)
 		vehicle.free()

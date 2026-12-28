@@ -98,7 +98,7 @@ if __name__=='__main__':
     args=sys.argv[sys.argv.index('--')+1:]
     base=OUT
     for arg in args:
-        if arg in ("source-only","layout-only","delivery-only","review","flow"):continue
+        if arg in ("source-only","layout-only","delivery-only","review","flow","north"):continue
         OUT=base.with_name("attachments-g2") if arg.endswith("_g2") else base
         OUT.mkdir(exist_ok=True,parents=True)
         if arg=="mounted_steelmaking_g2":

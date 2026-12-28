@@ -72,7 +72,11 @@ func exercise(kinds:Array,counts:Array,moving:Array,size:Vector2i) -> void:
 				var type:Dictionary=Definitions.BUILDING_TYPES[shop]
 				expect((id in type.allowed_recipes and id not in type.half_speed)==early_cart,"Full speed at a Workshop "+id)
 			w.stock.clear()
-			for line in r.consumes: Inventory.add(w.stock,line.good,line.qty,line.min_grade)
+			for line in r.consumes:
+				if line.good=="steam":
+					w.Industry.Thermal.add(b,Inventory.key("steam",line.min_grade),line.qty,100)
+				else:
+					Inventory.add(w.stock,line.good,line.qty,line.min_grade)
 			var fleet_size:=w.frontier.carts.size()
 			var before:=b.batches
 			b.progress=r.duration-1

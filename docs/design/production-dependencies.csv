@@ -1,1 +1,3 @@
 ﻿Type,Name,Status,Missing requirements,Example loop,ID
+Recipe,Heavy Oil Fraction · Visbreaking,Downstream,No source,,order_visbreaking
+Recipe,Medium Oil Fraction · Hydrocracking,Downstream,No source,,order_hydrocracking

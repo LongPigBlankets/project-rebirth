@@ -1,5 +1,6 @@
 extends RefCounted
 ## Crop templates and fixed plant share a GLB. One instanced crop is drawn per farm.
+const Works=preload("res://scripts/craft_works_view.gd")
 const Cart = preload("res://scripts/cart_logistics.gd")
 static var glass:StandardMaterial3D
 static var finish:ShaderMaterial
@@ -19,7 +20,7 @@ static func build(parent:Node3D,b) -> void:
 			crops[str(item.name).trim_prefix("FarmPlants_")]=item.mesh
 			item.free()
 		else:
-			item.material_override=glass if item.name=="FarmWindowglass" else preload("res://scripts/craft_works_view.gd")._well_finish(String(item.name).trim_prefix("Farm"),false)
+			item.material_override=glass if item.name=="FarmWindowglass" else Works._well_finish(String(item.name).trim_prefix("Farm"),false,Works._has_finish(item))
 	parent.add_child(model)
 	parent.set_meta("farm_crops",crops)
 	var field:=MultiMeshInstance3D.new()

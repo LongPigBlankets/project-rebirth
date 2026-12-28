@@ -277,7 +277,10 @@ def pump_house(m):
         flat(m,-5-wing/2,-3.135,4.088,6.265+wing,3.583,True)
     m.group('Pump set')
     R((-7.4-wing,-3.23,.55),(-2.83,-3.23,.55),.206,'gun')
-    R((-6.417,-2.36,2.307),(-3.583,-2.36,2.307),.184,'steel')
+    # All three discharges tee into a larger header with removable end caps.
+    R((-6.76,-2.36,2.307),(-3.24,-2.36,2.307),.184,'steel')
+    for x in (-6.76,-3.24):
+        flange(m,x,-2.36,2.307,.184,'X')
     m.roundpipe([(-5,-2.36,2.31),(-5,-2.36,.111)],.172,'steel')
     sleeve(m,-5,-2.36,.172)
     for x in (-6.417,-5,-3.583):

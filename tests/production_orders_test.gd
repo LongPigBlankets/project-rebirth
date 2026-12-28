@@ -50,15 +50,24 @@ func _init() -> void:
 			Fixture.assemble(w,b,{"line":[{"source":0,"port":"coolant_in","peer":"coolant_out","kinds":["coolant_tank_g1"]}]})
 			w.buildings[-1].inventory_buffers.water=500.
 		b.stats=b.stats.duplicate() if b.kind in Definitions.METAL_ATTACHMENTS else {}
+		if b.kind in Definitions.OIL_ATTACHMENTS:
+			var host:=BuildingData.new()
+			host.kind="petroleum_refinery_g1" if b.kind in Definitions.REFINERY_ATTACHMENTS else "petrochemical_plant_g1"
+			host.id=w.next_id+1
+			w.buildings.append(host)
+			var site:=w.Manufacturing.layout(host,"WS")
+			b.tile=site.tile
+			b.quarter_turns=site.rotation
+			b.stats=w.Manufacturing.mount(w,b.tile,b.quarter_turns,b.kind)
 		b.inventory_buffers={}
 		w.production_state={}
 		w.stock={"water":0.0}
 		expect(w.set_recipe(b,id),"Could not select "+id)
 		for t in r.consumes+r.produces:
 			expect(t.qty>0,"Missing quantity in "+id)
-		for t in Orders.required(r,b)+([spec.catalyst] if spec.has("catalyst") else []):
-			if t.good=="steam":
-				Orders.Thermal.add(b,Inventory.key("steam",t.min_grade),t.qty,100)
+		for t in Orders.required(r,b,w)+([spec.catalyst] if spec.has("catalyst") else []):
+			if t.good in ["steam","hot_water"]:
+				Orders.Thermal.add(b,Inventory.key(t.good,t.min_grade),t.qty,100 if t.good=="steam" else 0)
 			else:
 				Inventory.add(b.inventory_buffers if t.good=="heat" else w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
 		if spec.get("retort","") in ["burn","condense"]:
@@ -91,7 +100,7 @@ func _init() -> void:
 			for product in expected: total+=product.qty
 			expect(is_equal_approx(total,6.0),"Rubbish conservation")
 		if spec.has("installed"):
-			expect(Orders.required(r,b).size()==r.consumes.size(),id+" charged equipment twice")
+			expect(Orders.required(r,b,w).size()==r.consumes.size(),id+" charged equipment twice")
 		if spec.get("repair",false): robot_job=r
 		if id.begins_with("order_locomotive_1_"): site_job=r
 		if id=="order_cool_iron_3":

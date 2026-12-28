@@ -7,8 +7,8 @@ const ROUTES={"auto":"Automatic","stock":"Settlement stock","pickup":"Pickup bay
 	"belt_out_1":"Conveyor 1","belt_out_2":"Conveyor 2","belt_out_3":"Conveyor 3","belt_out_4":"Conveyor 4"}
 
 static func owner(world,b):
-	if b.kind in Definitions.MANUFACTURING_CORES or b.kind in Definitions.METAL_REFINERIES: return b
-	if b.kind in Definitions.METAL_ATTACHMENTS: return world.get_building(int(b.stats.get("refinery_core",-1)))
+	if b.kind in Definitions.JOB_CORES: return b
+	if b.kind in Definitions.METAL_ATTACHMENTS or b.kind in Definitions.PROCESS_ATTACHMENTS: return world.get_building(int(b.stats.get("refinery_core",-1)))
 	return world.get_building(int(b.stats.get("manufacturing_core",-1)))
 
 # Columns on the nearest walkable row beyond the dock, in core-local tiles.

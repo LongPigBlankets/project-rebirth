@@ -62,6 +62,7 @@ const MODELS := {
 	"solid_rubbish": preload("res://assets/goods/props/loose_solid_rubbish.glb"),
 	"wastewater": preload("res://assets/goods/props/loose_wastewater.glb"),
 	"sludge": preload("res://assets/goods/props/loose_sludge.glb"),
+	"toxic_waste": preload("res://assets/goods/props/loose_toxic_sludge.glb"),
 	"toxic_sludge": preload("res://assets/goods/props/loose_toxic_sludge.glb"),
 	"mining_equipment": preload("res://assets/goods/props/loose_mining_equipment.glb"),
 	"red_mud": preload("res://assets/goods/props/loose_red_mud.glb"),
@@ -150,6 +151,7 @@ const MODELS := {
 	"solid_biofuel": preload("res://assets/goods/props/loose_solid_biofuel.glb"),
 	"agricultural_waste": preload("res://assets/goods/props/loose_agricultural_waste.glb"),
 	"forestry_waste": preload("res://assets/goods/props/loose_forestry_waste.glb"),
+	"compost": preload("res://assets/goods/props/loose_lignin.glb"),
 	"lignin": preload("res://assets/goods/props/loose_lignin.glb"),
 	"window_frame": Joinery.FRAME,
 	"window_glazing": Joinery.GLAZING,
@@ -313,7 +315,7 @@ const GROUND_HEAPS := ["vanadium_ore","magnesium_ore","alumina","e_waste","solid
 	"cassiterite","galena","ilmenite","lithium_ore","manganese_ore",
 	"gold_ore","copper_ore","cobalt_ore","chromium_ore","bauxite","carbon","tungsten_ore","mixed_ore","salvaged_plastic","sulfur","wood_ash","perished_food","silicon","coal","fuel_coal","limestone","bog_iron_oxide","dirt","clay",
 	"spoil","sand","gypsum","charcoal","coke","waste_metal","starch_roots","sugar_beets",
-	"solid_biofuel","agricultural_waste","forestry_waste","lignin"]
+	"solid_biofuel","agricultural_waste","forestry_waste","lignin","compost"]
 ## A pile on the ground shows one load for each of these many units, up to PILE_MAX.
 const PILE_UNITS := 10
 const PILE_MAX := 3
@@ -332,7 +334,11 @@ static func create(good: String,grade: int = 1,compact: bool = true, amount:int 
 		if good=="air_gas": scene=Freight.air(grade,0)
 		var model := scene.instantiate() as Node3D
 		# Keep the original small-vehicle and handheld models for hopper freight.
-		if good=="thread": Textiles.fill_thread_box(model,amount)
+		if good=="chassis":
+			var finish:=preload("res://scripts/industrial_surface.gd").for_mesh("Chassis",false,true)
+			for shell:MeshInstance3D in model.find_children("*","MeshInstance3D",true,false):
+				shell.material_override=finish
+		elif good=="thread": Textiles.fill_thread_box(model,amount)
 		elif good in ["slag","alloy_scrap"]: model.scale *= .225
 		elif good in ["ferrochrome","ferromanganese"]: model.scale *= .64
 		elif compact and (good in Textiles.BOLTS or good=="insulation"): model.scale *= .5

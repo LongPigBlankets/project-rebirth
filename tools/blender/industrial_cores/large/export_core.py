@@ -6,7 +6,14 @@ import bpy
 import numpy as np
 
 ROOT=Path(__file__).resolve().parents[4]
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'production_pass'))
+from finish_channels import pack,output_dir,compact_large_glb
 sc=bpy.context.scene
+if sc['model']=='rubber_curing_g1':
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
+    from build_rubber_curing import build as rubber_scene
+    sc=rubber_scene(game=True)
 if sc['model']=='manufacturing_g2':
     import sys
     sys.path.insert(0,str(Path(__file__).resolve().parent))
@@ -33,16 +40,31 @@ if sc['model']=='robotics_automation':
     sys.path.insert(0,str(Path(__file__).resolve().parent))
     from robotics_line import mounted_dispatch
     mounted_dispatch(sc)
-animated=sc['model'] in ('manufacturing_g2','forming_drawing','electronics_assembly','robotics_automation')
+animated=sc['model'] in ('cracking_coking_g2','advanced_fractionating_tray_g1','blending_formulation_g1','catalyst_preparation_g1','salts_alkalis_g1','reaction_recovery_g1','manufacturing_g2','forming_drawing','electronics_assembly','robotics_automation')
 if animated:
     sc.frame_set(sc.frame_start)
-metal_bays={name+'_g1':(name,0) for name in ('smelting','steelmaking','wet_refining','electrolysis')}
-for name in ('smelting','steelmaking'):
-    metal_bays[name+'_g2']=(name,0)
-is_bay=sc['model'] in metal_bays
+process_bays={f'{name}_g{grade}':(name,0) for name in ('smelting','steelmaking','wet_refining','electrolysis')
+            for grade in (1,2)}
+oil_bays=('advanced_fractionating_tray','cracking_coking','steam_cracker','reformer','distillation','fuel_finishing_recovery','gas_treatment','synthesis_finishing')
+preserve_finish=sc['model'] not in ('valley_power','valley_scrubber')
+for name in oil_bays:
+    process_bays[name+'_g1']=(name,4 if name in ('advanced_fractionating_tray','fuel_finishing_recovery') else 6)
+process_bays['steam_cracker_g2']=('steam_cracker',9)
+process_bays['fuel_finishing_recovery_g2']=('fuel_finishing_recovery',6)
+process_bays['distillation_g2']=('distillation',8)
+process_bays['cracking_coking_g2']=('cracking_coking',4)
+process_bays['solvent_recovery_g1']=('solvent_recovery',8)
+process_bays['polymer_heat_recovery_g1']=('polymer_heat_recovery',0)
+process_bays['extrusion_granulation_g1']=('extrusion_granulation',0)
+process_bays['rubber_curing_g1']=('rubber_curing',0)
+process_bays['blending_formulation_g1']=('blending_formulation',0)
+process_bays['salts_alkalis_g1']=('salts_alkalis',0)
+process_bays['reaction_recovery_g1']=('reaction_recovery',0)
+process_bays['catalyst_preparation_g1']=('catalyst_preparation',0)
+is_bay=sc['model'] in process_bays
 casting=sc['model'] in ('casting_g1','casting_g2')
-if casting:metal_bays[sc['model']]=('refinery_casting',3 if sc['model']=='casting_g1' else 0)
-kind,fan_count={**metal_bays,'robotics_automation':('robotics_automation',0),'electronics_assembly':('electronics_assembly',0),'power_electrics':('power_electrics',0),'forming_drawing':('forming_drawing',0),'mechanical_assembly':('mechanical_assembly',0),'machining_attachment':('machining_fabrication',0),'polymer':('polymer_works',6),'polymer_g2':('polymer_works',6),'refinery':('petroleum_refinery',27),
+if casting:process_bays[sc['model']]=('refinery_casting',3 if sc['model']=='casting_g1' else 0)
+kind,fan_count={**process_bays,'robotics_automation':('robotics_automation',0),'electronics_assembly':('electronics_assembly',0),'power_electrics':('power_electrics',0),'forming_drawing':('forming_drawing',0),'mechanical_assembly':('mechanical_assembly',0),'machining_attachment':('machining_fabrication',0),'polymer':('polymer_works',6),'polymer_g2':('polymer_works',6),'refinery':('petroleum_refinery',27),
                 'refinery_g2':('petroleum_refinery',27),'cracker':('petrochemical_plant',16),'cracker_g2':('petrochemical_plant',24),'chemical':('chemical_plant',8),'chemical_g2':('chemical_plant',8),'metals':('metal_refinery',0),'metals_g2':('metal_refinery',4),
                 'manufacturing':('manufacturing_core',0),'manufacturing_g2':('manufacturing_core',0),'power':('gas_power_plant',0),'power_g2':('gas_power_plant',4),
                 'heat_recovery':('heat_recovery',0),'steam_turbine_block':('steam_turbine_block',8),
@@ -50,7 +72,9 @@ kind,fan_count={**metal_bays,'robotics_automation':('robotics_automation',0),'el
                 'valley_power':('valley_power',0),'valley_scrubber':('valley_scrubber',0),
                 'diverted_ducts':('diverted_ducts',0),'stack_generator':('stack_generator',0),'fuel_conditioner':('fuel_conditioner',0),'block':('gas_turbine_block',0),'returns':('gas_turbine_returns',0)}[sc['model']]
 grade=2 if sc['model'].endswith('_g2') else 1
-out=ROOT/'assets/buildings'/kind/f'{kind}_g{grade}.glb'
+# The standalone flow heater owns assets/buildings/reformer.
+asset_key='reformer_attachment' if kind=='reformer' else kind
+out=output_dir(ROOT,asset_key)/f'{asset_key}_g{grade}.glb'
 out.parent.mkdir(exist_ok=True,parents=True)
 # Preserve the separate finish for molten baths and polished tank lids
 # when the rest of each assembly is baked down to vertex colours.
@@ -161,8 +185,11 @@ for ob in list(sc.objects):
     if ob.get('catalog_good'):
         # Shared cargo meshes already have their baked vertex colours.
         assert mesh.color_attributes.active_color
+        while mesh.uv_layers:mesh.uv_layers.remove(mesh.uv_layers[0])
         mesh.materials.clear()
         continue
+    if kind=='extrusion_granulation' and ob.name=='Skylights / laminated glass':
+        ob.name='WindowPaneSkylights'
     if ob.name=='Window glass' or ob.name.startswith('WindowPane'):
         if ob.name=='Window glass':ob.name='WindowPane'
         else:ob.name=''.join(c for c in ob.name if c.isalnum())
@@ -171,7 +198,7 @@ for ob in list(sc.objects):
     label=ob.name
     ob.name=''.join(c for c in label if c.isalnum())
     # Bake vertex colours only once on linked robots and switchyard transformers.
-    if sc['model'] in ('robotics_automation','power_g2','manufacturing_g2') and mesh.color_attributes.get('Col'):
+    if sc['model'] in ('robotics_automation','power_g2','manufacturing_g2','solvent_recovery_g1','rubber_curing_g1') and mesh.color_attributes.get('Col'):
         continue
     transformer=ob.get('source_asset')=='assets/buildings/reviewed/transformer_g2.glb'
     colors=transformer_colors(ob) if transformer else np.array([mat.diffuse_color[:] for mat in mesh.materials],dtype='f')
@@ -187,9 +214,13 @@ for ob in list(sc.objects):
     # Keep variation in sheet metal, brick and paving when baking the shader.
     shade=1-.26*np.clip(1-z/1.25,0,1)+.047*np.sin(4.7*x+7.2*y)*np.sin(2.7*y+4.61*z)
     if label.startswith('Air cooler rotor'):shade[:]=1
-    paint=colors[np.repeat(slots,np.diff(np.append(starts,len(indices))))]
+    corners=np.repeat(slots,np.diff(np.append(starts,len(indices))))
+    paint=colors[corners]
     if transformer:transformer_paint(ob,paint,indices)
     paint[:,:3]*=shade[indices,None]
+    if preserve_finish:
+        # The oil bay kit sets explicit runtime lobes under its Cycles nodes.
+        pack(mesh,paint,corners,nominal=kind in oil_bays or kind in ('solvent_recovery','extrusion_granulation','polymer_heat_recovery','rubber_curing','blending_formulation','catalyst_preparation','salts_alkalis','reaction_recovery'))
     col=mesh.color_attributes.new(name='Col',type='BYTE_COLOR',domain='CORNER')
     col.data.foreach_set('color',paint.ravel())
     mesh.materials.clear()
@@ -295,6 +326,29 @@ if is_bay or casting or sc['model'] in ('refinery_g2','cracker_g2','chemical_g2'
         mesh.set_sharp_from_angle(angle=np.deg2rad(48.))
 bpy.ops.export_scene.gltf(filepath=str(out),export_format='GLB',export_materials='NONE',
     export_vertex_color='ACTIVE',export_active_vertex_color_when_no_material=True,
-    export_texcoords=False,export_animations=animated,export_yup=True,
+    export_texcoords=preserve_finish,export_animations=animated,export_yup=True,
+    export_anim_slide_to_zero=kind in ('cracking_coking','advanced_fractionating_tray','blending_formulation','catalyst_preparation','salts_alkalis','reaction_recovery'),
     **({'export_animation_mode':'SCENE','export_anim_scene_split_object':False,'export_frame_range':True} if animated else {}))
+if preserve_finish:compact_large_glb(out)
 print(out,out.stat().st_size)
+
+if sc['model']=='cracking_coking_g2':
+    # Scene baking linearises constant keys. The identical repeating flights
+    # wrap by a pitch each second. A linear blend would run them backwards
+    # for one frame at higher display rates.
+    import json,struct
+    blob=out.read_bytes()
+    end=20+struct.unpack_from('<I',blob,12)[0]
+    gltf=json.loads(blob[20:end])
+    clip=gltf['animations'][0]
+    belts=0
+    for c in clip['channels']:
+        t=c['target']
+        if gltf['nodes'][t['node']]['name'].startswith('Beltflights') and t['path']=='translation':
+            clip['samplers'][c['sampler']]['interpolation']='STEP'
+            belts+=1
+    assert belts==3
+    text=json.dumps(gltf,separators=(',',':')).encode()
+    text+=b' '*(-len(text)%4)
+    tail=blob[end:]
+    out.write_bytes(blob[:8]+struct.pack('<II',20+len(text)+len(tail),len(text))+b'JSON'+text+tail)

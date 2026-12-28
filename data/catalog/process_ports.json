@@ -1,5 +1,13 @@
 [
   {
+    "hosts":["mixer_g1"],
+    "ports":[{"id":"hot_water_in","offset":[0,2],"direction":"west","kind":"in","transport_class":"hot_water","height":1.05,"storage_capacity":8}]
+  },
+  {
+    "hosts":["mixer_g2"],
+    "ports":[{"id":"hot_water_in","offset":[0,3],"direction":"west","kind":"in","transport_class":"hot_water","height":1.05,"storage_capacity":8}]
+  },
+  {
     "hosts":["liquid_reactor_g1","liquid_reactor_g2","liquid_reactor_g3","liquid_reactor_g4"],
     "ports":[
       {"id":"process_in","offset":[0,8],"direction":"west","kind":"in","transport_class":"liquid","height":0.65},

@@ -1,8 +1,8 @@
 {
   "grade": 1,
   "TL": 4,
-  "parts": 30,
-  "triangles": 347408,
+  "parts": 32,
+  "triangles": 385224,
   "ports": {
     "service_0": [
       20,

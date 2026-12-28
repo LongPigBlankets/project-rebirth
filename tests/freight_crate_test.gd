@@ -19,7 +19,7 @@ func run() -> void:
 			expect(Cargo.Carts.load_cargo(carrier,"phosgene",1)==int(allowed),"Phosgene loading on "+method)
 	# Every catalogue good has a dedicated HUD texture. Utility flows and
 	# inspection progress do not form items on the ground or the truck bed.
-	var nonphysical:=["maintenance","compute","hot_water","steam","heat","electricity","mechanical_power","molten_glass","polluted_exhaust","toxic_exhaust","supercritical_co2"]
+	var nonphysical:=["retort_gas","maintenance","compute","hot_water","steam","heat","electricity","mechanical_power","molten_glass","polluted_exhaust","toxic_exhaust","supercritical_co2"]
 	var phases:Dictionary=preload("res://scripts/data/catalog.gd").document("production").rules.phases
 	for good in Definitions.GOODS:
 		expect(preload("res://scripts/good_icons.gd").installed(good)!=null,good+" installed HUD art")
@@ -60,7 +60,10 @@ func run() -> void:
 		expect(bounds.position.y>=-0.01 and bounds.position.y<=0.01,good+" rests on the deck")
 		if good=="silicon_wafer":
 			expect(bounds.size.y<.04 and bounds.size.x>.28 and bounds.size.z>.28,"Three flat silicon wafers")
-		if good=="leather":
+		if good=="chassis":
+			# Paired cab and saloon shells occupy one full pickup bed.
+			expect(bounds.size.is_equal_approx(Vector3(.663936,.79856,1.780144)),"Chassis retains its full-bed dimensions")
+		elif good=="leather":
 			expect(absf(bounds.size.x*bounds.size.z-2*0.51227*0.48)<0.001,"Double hide area")
 			expect(absf(bounds.size.y-0.11678)<0.001,"Unchanged hide thickness")
 		else:
@@ -68,14 +71,14 @@ func run() -> void:
 		model.free()
 	for good in ["biowaste","perished_food"]:
 		expect(SettlerData.new().can_carry(good),"Haul "+good)
-	for good in ["wastewater","sludge","toxic_sludge"]:
+	for good in ["wastewater","sludge","toxic_sludge","toxic_waste"]:
 		expect(Cargo.Freight.SHAPES.get(good)=="drum",good+" has a sealed drum")
-		expect(good in (Cargo.Freight.TANKER_LIQUIDS if good=="toxic_sludge" else Cargo.Freight.ROAD_LIQUIDS),good+" uses the correct tanker")
+		expect(good in (Cargo.Freight.TANKER_LIQUIDS if good in ["toxic_sludge","toxic_waste"] else Cargo.Freight.ROAD_LIQUIDS),good+" uses the correct tanker")
 	expect(Cargo.Freight.SHAPES.get("red_mud")=="drum" and "red_mud" in Cargo.Freight.TANKER_LIQUIDS,"Red Mud travels in drums and sealed tanks")
 	for good in ["maintenance","compute"]:
 		for method in ["settler","wheelbarrow","cart","pickup","lorry","conveyor","pipe"]:
 			expect(not Definitions.can_transport(good,method),good+" is a service, unavailable to "+method)
-	for stream in ["maintenance","compute","molten_glass","polluted_exhaust","supercritical_co2"]:
+	for stream in ["retort_gas","maintenance","compute","molten_glass","polluted_exhaust","supercritical_co2"]:
 		expect(Definitions.building_only(stream) and not Cargo.Freight.needs_tank(stream),stream+" stays inside the process")
 		expect(not Definitions.can_transport(stream,"cart") and not SettlerData.new().can_carry(stream),stream+" cannot be hauled")
 	check_tyres()
@@ -486,7 +489,7 @@ func check_liquids() -> void:
 func check_freight() -> void:
 	var rotated_bounds:Dictionary={}
 	var freight:=Cargo.Freight.SHAPES
-	expect(freight.size()==133 and freight.iron=="pallet" and not freight.has("pig_iron"),"All 133 metre-scale goods registered with one Iron pallet")
+	expect(freight.size()==135 and freight.iron=="pallet" and not freight.has("pig_iron"),"All 135 metre-scale goods registered with one Iron pallet")
 	var heaps:=["solid_rubbish","woodchips","platinum_group_ore","molybdenum_ore","nickel_ore","rare_earth_ore","silver_ore","tantalum_ore","zinc_ore",
 		"cassiterite","galena","ilmenite","lithium_ore","manganese_ore",
 		"bauxite","chromium_ore","cobalt_ore","copper_ore","gold_ore",

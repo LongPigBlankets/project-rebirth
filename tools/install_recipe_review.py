@@ -111,9 +111,6 @@ def compile_review(path):
             return (t['good'],t.get('grade',t.get('min_grade',1)),t.get('max_grade',0))
         identity = [desc, list(map(key,inputs)), list(map(key,out)), key(route['cat']) if route.get('cat') else None]
         token = hashlib.sha256(json.dumps(identity).encode()).hexdigest()[:12]
-        # One hour at 200 kW is 0.2 MWh in the production catalogue.
-        if token in ('7098bf9535d8','8e0b188e7114','a1a31aa7903a'):
-            inputs = [dict(t, qty=.2) if t['good']=='electricity' else t for t in inputs]
         recipes.append(dict(id=f'order_{k}_{g}_{token}', name=label, product_family=k,
                             duration=3600,
                             knowledge_domain='exploration' if field else DOMAINS.get(group,'mechanical'),
@@ -136,12 +133,12 @@ def compile_review(path):
     with audit.open(encoding='utf-8-sig') as fp:
         sources = {(r[3], int(r[1])): r[5] for r in list(csv.reader(fp))[1:] if r[7]=='True'}
     for (k,g), detail in sources.items():
-        # Wreck salvage already awards the actual chassis at its location.
-        if k == 'chassis': continue
+        # Wreck salvage awards these at the actual vehicle.
+        if k in {'chassis', 'rubber'}: continue
         y = items[k]['levels'][g-1]
         source = y['source'] if y['source'] not in ('','Salvage') else detail.split('.')[0]
         renewable = k in {'wood','clay','berries','mixed_ore','coal','fuel_coal','crude_oil','limestone','gypsum',
-                          'bog_iron_oxide','wool','honey','rubber','yeast','solid_rubbish'}
+                          'bog_iron_oxide','wool','honey','yeast','solid_rubbish'}
         products = [dict(good=k,grade=g,qty=4 if k in ('limestone','gypsum') else 1)]
         inputs = []
         if k == 'crude_oil':

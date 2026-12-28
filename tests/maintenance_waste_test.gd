@@ -24,7 +24,7 @@ func check_grade(kind:String,base:Vector2i,tl:int,bill:int,count:int) -> void:
 	b.tile=Vector2i(20,30)
 	var spec:Dictionary=Definitions.BUILDING_TYPES[kind]
 	var orders:Array=spec.allowed_recipes
-	expect(orders.size()==count+(0 if kind in Definitions.MAINTENANCE_CENTRES else 1) and spec.tech_level==tl,"Orders and tech "+kind)
+	expect(orders.size()==count and spec.tech_level==tl,"Orders and tech "+kind)
 	expect(Construction.requirements(kind).size()==bill,"Graded bill "+kind)
 	var n:=Node3D.new()
 	View.build(n,b)
@@ -98,7 +98,7 @@ func check_grade(kind:String,base:Vector2i,tl:int,bill:int,count:int) -> void:
 				expect(Inventory.quantity(w.stock,t.good,t.grade)>=t.qty,"Output "+t.good)
 		var key:String="Diagnosticturntable" if kind=="maintenance_g3" else "Hosereel"
 		if not service:
-			key={"heavy_oil_fraction":"Oilpumpcoupling","fertiliser":"Compostshaft0","thermoset_plastic":"Rotaryscreen","scrap":"Rotaryscreen"}[r.product_family]
+			key={"heavy_oil_fraction":"Oilpumpcoupling","compost":"Compostshaft0","rubber":"Rotaryscreen","thermoset_plastic":"Rotaryscreen","scrap":"Rotaryscreen"}[r.product_family]
 		var start:Transform3D=parts[key].transform
 		b.operation_working=true
 		View.sync(n,b,.34)
@@ -110,8 +110,8 @@ func check_grade(kind:String,base:Vector2i,tl:int,bill:int,count:int) -> void:
 	n.free()
 
 func _init() -> void:
-	check_grade("waste_g1",Vector2i(8,5),3,4,5)
-	check_grade("waste_g2",Vector2i(15,8),5,6,6)
+	check_grade("waste_g1",Vector2i(8,5),3,4,7)
+	check_grade("waste_g2",Vector2i(15,8),5,6,8)
 	check_grade("maintenance_g1",Vector2i(10,6),3,3,1)
 	check_grade("maintenance_g2",Vector2i(10,6),4,5,4)
 	check_grade("maintenance_g3",Vector2i(12,9),5,6,6)

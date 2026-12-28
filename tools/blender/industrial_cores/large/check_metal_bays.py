@@ -20,6 +20,14 @@ ELECTRIC = {
 }
 
 
+G2 = {
+    **ELECTRIC,
+    'wet_refining': ['Press head West','Press head East','Residue skip East','Precipitation / column 2'],
+    'electrolysis': ['Plating bath / solution','Robot handler 3','Cathode North / Travelling bridge 7.41',
+                     'Cathode South / Travelling bridge -6.17','Pulse rectifier 10.14'],
+}
+
+
 def check_line(sc,grade):
     # Test the swept envelope of the solid load against the original
     # hall, support columns, filters, silos, doors and pipework.
@@ -87,7 +95,7 @@ def check(key,grade=1):
         assert sc['tech_level'] == grade+3 and sc['grade'] == grade
         assert len(ports) == (6 if key in ('smelting','steelmaking') else 5)
         assert json.loads(sc['ports']) == data['ports']
-        parts = (ELECTRIC if grade==2 else DETAILS)[key]
+        parts = (G2 if grade==2 else DETAILS)[key]
         if key in ELECTRIC:
             check_route(sc,data)
             if grade==1:
@@ -114,7 +122,7 @@ def check(key,grade=1):
             assert len(series) == (6 if bay in ('smelting','steelmaking') else 5)
             assert max(c['max_delta_mm'] for c in series.values()) < .02
         groups=DETAILS.copy()
-        if key=='attached_g2':groups.update(ELECTRIC)
+        if key=='attached_g2':groups.update(G2)
         parts = [k for group in groups.values() for k in group] + ['Molten channel / station']
         check_line(sc,sc['core_grade'])
     for label in parts:
@@ -123,7 +131,7 @@ def check(key,grade=1):
 
 
 if __name__ == '__main__':
-    for name in ELECTRIC:
+    for name in G2:
         check(name,2)
     for name in [*DETAILS, 'attached', 'attached_g2']:
         check(name)

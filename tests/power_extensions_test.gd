@@ -63,7 +63,7 @@ func fuels() -> void:
 		var power:float=0.
 		for entry in r.consumes:
 			if entry.good=="electricity": power+=entry.qty*3600000./r.duration
-		close(power,200.,id)
+		close(power,700. if id=="order_heat_3_7098bf9535d8" else 800.,id)
 
 func combined(grade:int) -> void:
 	var w:=make_world()

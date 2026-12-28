@@ -1,4 +1,7 @@
 """Metre-scale bulk farm. South-west corner is the clear loading apron."""
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 from industry import *
 from fields import leaf
 from industrial_orders import SIZES,CROPS
@@ -244,7 +247,8 @@ def patch(m,crop):
 
 def runtime(m):
     # Export vertex colours instead of the heavy procedural review shaders.
-    out=ROOT/'assets/buildings/industrial_farm'
+    from finish_channels import output_dir,pack_existing
+    out=output_dir(ROOT,'industrial_farm')
     out.mkdir(parents=True,exist_ok=True)
     bpy.ops.object.select_all(action='DESELECT')
     copies=[]
@@ -256,16 +260,18 @@ def runtime(m):
         palette=[tuple(mat.diffuse_color) for mat in mesh.materials]
         cols=mesh.color_attributes.new(name='Col',type='BYTE_COLOR',domain='CORNER')
         cols.data.foreach_set('color',[v for face in mesh.polygons for _ in face.loop_indices for v in palette[face.material_index]])
+        if not obj.name.startswith(("Plants_","Distant_","Window glass")):
+            pack_existing(mesh,cols)
         mesh.materials.clear()
         ob.select_set(True);copies.append(ob)
         ob.name='Farm'+obj.name.replace(' ','')
     port=pipe_marker('water_in',bpy.data.objects['FarmWaterandnutrientmanifold'],(-50,4,.35),0)
     port.select_set(True)
     copies.append(port)
-    bpy.ops.export_scene.gltf(filepath=str(out/(m.name+'.glb')),use_selection=True,export_format='GLB',export_materials='NONE',export_vertex_color='ACTIVE',export_active_vertex_color_when_no_material=True,export_yup=True,export_texcoords=False,export_animations=False)
+    bpy.ops.export_scene.gltf(filepath=str(out/(m.name+'.glb')),use_selection=True,export_format='GLB',export_materials='NONE',export_vertex_color='ACTIVE',export_active_vertex_color_when_no_material=True,export_yup=True,export_texcoords=True,export_animations=False)
     for ob in copies:bpy.data.objects.remove(ob,do_unlink=True)
 
-def finish(m):
+def finish(m,export_only=False):
     for crop in CROPS:
         patch(m,crop)
         m.group('Distant_'+crop)
@@ -274,6 +280,7 @@ def finish(m):
             m.box(-2.56+.854*j,0,.169,.801,3.99,1.631 if crop in ('fruit','corn','sugarcane') else .974 if crop=='grains' else .51,m.vary(shade),.079,.64)
     count=m.finish()
     runtime(m)
+    if export_only:return count
     w,d=m.plantations
     templates={key:bpy.data.objects['Plants_'+key] for key in CROPS}
     for ob in list(templates.values())+[bpy.data.objects['Distant_'+key] for key in CROPS]:
@@ -291,3 +298,10 @@ def finish(m):
             ob.hide_render=False;ob.hide_set(False)
             count+=len(ob.data.loop_triangles)
     return count
+
+
+if __name__=='__main__':
+    for grade in (1,2):
+        farm=Studio('industrial_farm',grade)
+        build(farm)
+        finish(farm,export_only=True)

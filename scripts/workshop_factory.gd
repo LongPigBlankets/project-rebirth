@@ -6,6 +6,9 @@ const MODELS={
 }
 const RANGES={"near":Vector2(0,45),"medium":Vector2(45,110),"far":Vector2(110,0)}
 static var timber:StandardMaterial3D
+# Keep the per-industry overrides alive across instances and LOD teardown.
+# Godot can query their shader parameters as a mesh leaves the scene.
+static var finishes:Dictionary={}
 
 static func wood_material() -> StandardMaterial3D:
 	if timber!=null: return timber
@@ -37,12 +40,15 @@ static func configure(node:Node,_paint_industry:String="manufacturing") -> void:
 			var material:Material=node.mesh.surface_get_material(i)
 			if material.resource_name=="Workshop_Timber": node.set_surface_override_material(i,wood_material())
 			elif material is StandardMaterial3D:
-				var tinted:StandardMaterial3D=material.duplicate()
-				tinted.vertex_color_use_as_albedo=true
-				tinted.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
-				preload("res://scripts/building_finish.gd").polish_metal(tinted)
-				preload("res://scripts/building_finish.gd").paint_accent(tinted,_paint_industry)
-				node.set_surface_override_material(i,tinted)
+				var key:=[material,_paint_industry]
+				if not finishes.has(key):
+					var tinted:StandardMaterial3D=material.duplicate()
+					tinted.vertex_color_use_as_albedo=true
+					tinted.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+					preload("res://scripts/building_finish.gd").polish_metal(tinted)
+					preload("res://scripts/building_finish.gd").paint_accent(tinted,_paint_industry)
+					finishes[key]=tinted
+				node.set_surface_override_material(i,finishes[key])
 		var level:String=str(node.name).get_slice("_",str(node.name).count("_"))
 		var limits:Vector2=RANGES.get(level,Vector2.ZERO)
 		node.visibility_range_begin=limits.x; node.visibility_range_end=limits.y

@@ -2,14 +2,19 @@
 from firing import *
 from polymer_finish import union, wheel
 
-def gas_holder(m,x,y):
+def gas_holder(m,x,y,r=2.966,header=None):
     m.group('LPG sphere %.1f %.1f'%(x,y))
-    r=2.966
+    scale=r/2.966
     z=r+2.31
     # A smoother sphere than the small vessel kit. Weld meridians follow the same profile.
     def skin(a,t,d=r):
         return x+d*cos(a)*cos(t),y+d*sin(a)*cos(t),z+d*sin(t)
+    first_side=len(m.m.faces)+1  # Skip the lower cap of the loft.
     m.m.solid([[skin(tau*i/64,t*pi/40) for i in range(64)] for t in range(-19,20)],'tank')
+    if header:
+        # Colour the four equatorial courses directly so distant LODs have only one skin.
+        start=first_side+(19-2)*64
+        m.m.finishes[start:start+4*64]=['enamel']*(4*64)
     for j in range(12):
         a=(j+.5)*tau/12
         m.tube([skin(a,t*pi/40,r+.003) for t in range(-18,19)],.012,'galv',6)
@@ -19,7 +24,7 @@ def gas_holder(m,x,y):
     # Leave the approach side open beneath the ladder. Anchor the braced legs in concrete.
     def leg(i,h):
         a=(i+.5)*pi/4
-        return (x+2.86*cos(a),y+2.86*sin(a),h)
+        return (x+2.86*scale*cos(a),y+2.86*scale*sin(a),h)
     for i in range(8):
         u,v,_=leg(i,0)
         m.cyl(u,v,.11,.438,.55,'concrete',16)
@@ -29,10 +34,10 @@ def gas_holder(m,x,y):
             m.cyl(u+.264*cos(t),v+.264*sin(t),.749,.033,.051,'brass',6)
         m.cyl(u,v,.75,.156,z-.944,'ivory',20)
         m.cyl(u,v,z-.881,.184,.642,'tank',20)
-        for h in [1.006,3.84]:m.cyl(u,v,h,.18,.099,'steel',20)
+        for h in [1.006,3.84*scale]:m.cyl(u,v,h,.18,.099,'steel',20)
         if i==5:continue
         for s in SIDES:
-            m.rod(leg(i,1.06 if s<0 else 3.89),leg(i+1,3.89 if s<0 else 1.06),.043,'galv',8)
+            m.rod(leg(i,1.06 if s<0 else 3.89*scale),leg(i+1,3.89*scale if s<0 else 1.06),.043,'galv',8)
     # A real circular service deck and an open guard at the approach.
     level=z+r+.201
     m.cyl(x,y,z+r-.087,.559,.692,'steel',32)
@@ -48,38 +53,50 @@ def gas_holder(m,x,y):
     for i in range(-9,34,3):
         a=tau*i/48
         m.cyl(x+1.44*cos(a),y+1.44*sin(a),level,.039,1.067,'yellow',8)
-    ly=y-3.442
+    ly=y-r-.476
     deck(m,x-.55,x+.55,ly+.053,y-1.311,level,'lr')
     cage(m,x,ly,.113,level)
     for s in SIDES:
         m.box(x+s*.281,ly,.11,.166,.174,.107,'steel')
-        m.beam((x+s*.469,y-2.58,z+.995),(x+s*.469,ly+.145,level-.089),.121,.124,'gun')
-        for h in [1.254,3.46,5.286]:
-            m.beam((x+s*.278,ly,h),(x+s*1.092,y-2.643,h),.073,.067,'gun')
+        m.beam((x+s*.469,y-2.58*scale,z+.995*scale),(x+s*.469,ly+.145,level-.089),.121,.124,'gun')
+        for h in [1.254,3.46*scale,5.286*scale]:
+            m.beam((x+s*.278,ly,h),(x+s*1.092*scale,y-2.643*scale,h),.073,.067,'gun')
     # Rearward offset leaves the hatch and arrival side clear. Mirror the mockup's red riser.
-    u=x+3.434
+    u=x+r+.468
     v=y+.273
-    m.roundpipe([(x,v,level+.273),(x,v,level+1.65),(u,v,level+1.65),(u,v,.162)],.119,'inox',.439)
+    path=[(x,v,level+.273),(x,v,level+1.65),(u,v,level+1.65)]
+    if header:
+        # Terminate in the live compressor header instead of a buried riser.
+        hx,hz=header
+        path.extend([(u,v,hz),(hx,v,hz)])
+        union(m,((u+hx)/2,v,hz),(1,0,0),.119)
+    else:
+        path.append((u,v,.162))
+    m.roundpipe(path,.119,'inox',.439)
     union(m,(x,v,level+.643),(0,0,1),.156)
     union(m,(x+2.33,v,level+1.65),(1,0,0),.119)
     m.cyl(x,y-.15,level+.34,.275,.084,'iron')
     for i in range(8):
         t=tau*i/8
         m.cyl(x+.228*cos(t),y-.15+.228*sin(t),level+.423,.026,.056,'brass',6)
-    m.box(u,v,.109,.428,.397,.155,'gun')
-    for h in [1.038,1.818,5.231]:union(m,(u,v,h),(0,0,1),.119)
-    wheel(m,u,v,1.413,.188)
-    m.beam((x+2.76,y,z),(u,v,z),.142,.135,'gun')
-    m.beam((x+2.662,y,z+1.04),(u,v,z+2.026),.106,.107,'gun')
-    m.roundpipe([(u,v,1.12),(u,y-1.176,1.12),(u,y-1.176,.115)],.084,'railred')
-    m.box(u,y-1.176,.11,.318,.315,.14,'steel')
-    m.roundpipe([(x,y,2.47),(x,y,1.099),(x+.686,y,1.099),(x+.686,y-3.246,1.099),(x+.686,y-3.246,.122)],.117,'railred',.245)
-    m.box(x+.686,y-3.246,.11,.395,.428,.144,'steel')
-    union(m,(x+.686,y-2.839,1.099),(0,1,0),.117)
-    m.cyl(x+.686,y-3.246,.672,.157,.198,'gun')
-    wheel(m,x+.686,y-3.246,.783,.154)
-    m.roundpipe([(x-.78,y-2.73,z+.251),(x-.78,y-3.078,z+.251),(x-.78,y-3.078,z+.56)],.036,'brass')
-    dial(m,x-.78,y-3.078,z+.626,.13)
+    if header:
+        for h in (hz+.81,z+3.3,level+.38):union(m,(u,v,h),(0,0,1),.119)
+    else:
+        m.box(u,v,.109,.428,.397,.155,'gun')
+        for h in [1.038,1.818,5.231]:union(m,(u,v,h),(0,0,1),.119)
+        wheel(m,u,v,1.413,.188)
+    m.beam((x+2.76*scale,y,z),(u,v,z),.142,.135,'gun')
+    m.beam((x+2.662*scale,y,z+1.04*scale),(u,v,z+2.026),.106,.107,'gun')
+    if not header:
+        m.roundpipe([(u,v,1.12),(u,y-1.176,1.12),(u,y-1.176,.115)],.084,'railred')
+        m.box(u,y-1.176,.11,.318,.315,.14,'steel')
+    m.roundpipe([(x,y,2.47),(x,y,1.099),(x+.686,y,1.099),(x+.686,y-3.246*scale,1.099),(x+.686,y-3.246*scale,.122)],.117,'railred',.245)
+    m.box(x+.686,y-3.246*scale,.11,.395,.428,.144,'steel')
+    union(m,(x+.686,y-2.839*scale,1.099),(0,1,0),.117)
+    m.cyl(x+.686,y-3.246*scale,.672,.157,.198,'gun')
+    wheel(m,x+.686,y-3.246*scale,.783,.154)
+    m.roundpipe([(x-.78,y-2.73*scale,z+.251),(x-.78,y-3.078*scale,z+.251),(x-.78,y-3.078*scale,z+.56)],.036,'brass')
+    dial(m,x-.78,y-3.078*scale,z+.626,.13)
 
 def receiver(m,x,y):
     m.group('Naphtha and reflux drums %.2f %.2f'%(x,y))

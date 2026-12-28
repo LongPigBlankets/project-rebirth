@@ -14,6 +14,7 @@ static func fit(model:Node3D, kind:String) -> void:
 		if port.direction=="east": anchor.rotation.y=PI
 		var steel:=Color("58656a")
 		var collar:=Color("cf903f") if port.transport_class=="gas" else Color("40868c")
+		if port.transport_class=="hot_water": collar=Color("ce783c")
 		if port.transport_class=="palletized":
 			_piece(anchor,Vector3(1.35,-.09,0),Vector3(2.7,.18,1.36),steel)
 			for sign_z in [-1,1]:

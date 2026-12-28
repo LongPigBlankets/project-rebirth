@@ -16,7 +16,8 @@ def motor(m,x,y,z):
 def thickener(m,x,y):
     m.group('Clarifier / annular tank')
     m.cyl(x,y,.11,13.31,.43,'concrete',96)
-    m.cyl(x,y,.54,12.92,4.86,'steel',96)
+    m.cyl(x,y,.54,12.92,4.28,'steel',96)
+    m.cyl(x,y,4.82,12.79,.04,'settledMinerals',96)
     for i in range(64):
         a=i*tau/64;u,v=cos(a),sin(a)
         m.rot(x+12.935*u,y+12.935*v,3.11,.051,1.263,5.34,m.vary('galv'),(0,0,a))
@@ -28,9 +29,9 @@ def thickener(m,x,y):
         a=i*tau/96
         m.rot(x+12.84*cos(a),y+12.84*sin(a),5.57,.225,.853,.446,'gun',(0,0,a))
     m.ring(x,y,5.81,12.836,.117,'galv',n=96)
-    m.cyl(x,y,5.4,12.75,.113,'jade',96)
+    liquid(m,x,y)
     m.group('Rake bridge / centre')
-    m.cyl(x,y,5.49,1.34,1.56,'mill',52)
+    m.cyl(x,y,4.84,1.34,2.21,'mill',52)
     m.cyl(x,y,7.05,2.35,.281,'gun',48)
     for i in range(30):
         a=i*tau/30;b=a+tau/30
@@ -52,6 +53,7 @@ def thickener(m,x,y):
         for j in range(1,9):
             l=1.47+j*1.17
             m.rot(x+l*u,y+l*v,5.571,.102,1.127,.192,'steel',(0,0,a+.52))
+    froth(m,x,y)
     m.group('Overflow and sludge services')
     for s in SIDES:
         u=x+s*10.81
@@ -142,15 +144,97 @@ def build(m):
     precipitation(m)
     residue(m)
 
+palette.update(settledMinerals='122F32',clarified='27595A',wake='86B8AC',raffinate='80562B',
+               extract='267268',electrolyte='09708B')
+
+def froth(m,x,y):
+    # Carry thin, broken streaks of suspended solids behind the submerged teeth.
+    # Isolated seed keeps the rest of the weathering unchanged.
+    import random
+    rng=random.Random(23)
+    def fleck(a,r,z,w,d,k):
+        # Only the cap breaks the surface. Skip the submerged backs and sides.
+        start=len(m.m.vertices)
+        u,v=cos(a),sin(a)
+        for dr,dt in [(w,0),(.38*w,d),(-.55*w,.86*d),(-w,0),(-.36*w,-d),(.47*w,-.75*d)]:
+            m.m.vertices.append((x+(r+dr)*u-dt*v,y+(r+dr)*v+dt*u,z))
+        m.m.face(tuple(range(start,start+6)),k)
+    for arm in range(3):
+        for tooth in range(1,9):
+            r=1.47+tooth*1.17
+            for j in range(35):
+                t=rng.random()**2
+                a=.25+arm*tau/3-.055-t*.31
+                radius=r-.25+.39*t+rng.gauss(0,.074+.12*t)
+                fleck(a,radius,5.548+rng.uniform(-.018,.008),
+                      rng.uniform(.014,.054),rng.uniform(.021,.125)*(1-.58*t),
+                      'froth' if j%4==0 else 'wake')
+    m.group('Clarifier / annular tank')
+    for i in range(550):
+        a=rng.random()*tau
+        r=12.61-.24*abs(sin(5*a))*rng.random()
+        fleck(a,r,5.549,.064,.085,'wake')
+
+def liquid(m,x,y):
+    # Local origin at the shaft so the game can track each rake through the liquid.
+    m.group('Thickener liquor',(x,y,5.513))
+    count=192
+    rings=[1.28+i*.14 for i in range(82)]+[12.68,12.73,12.76]
+    for i,r in enumerate(rings):
+        for j in range(count):
+            a=tau*j/count
+            u,v=r*cos(a),r*sin(a)
+            z=.016*sin(7*v+1.7*sin(2*u))+.011*cos(5*u+3*v)
+            z+=.021*sin(9*r+.54*sin(8*a))*(.56+.44*cos(3*a+1))
+            # Liquid climbs the wall and shaft slightly.
+            z+=.043*max(0,1-min(12.76-r,r-1.28)/.16)**2
+            m.m.vertices.append((x+u,y+v,5.513+z))
+            if i:
+                k=(i-1)*count+j
+                l=(i-1)*count+(j+1)%count
+                m.m.face((k,k+count,l+count,l),'clarified')
+
 def finish():
-    bs=material('jade').node_tree.nodes.get('Principled BSDF')
-    bs.inputs['Roughness'].default_value=.204
-    bs.inputs['Metallic'].default_value=.215
+    # Short ripples break up the reflections of the bridge, rim and overhead pipes.
+    for name in ('clarified','raffinate','extract','electrolyte'):
+        mat=material(name)
+        tree=mat.node_tree
+        tree.nodes.clear()
+        def node(kind,x,y):
+            n=tree.nodes.new('ShaderNode'+kind)
+            n.location=(x,y)
+            return n
+        link=tree.links.new
+        b=node('BsdfPrincipled',0,0)
+        b.inputs['Base Color'].default_value=mat.diffuse_color
+        b.inputs['Roughness'].default_value=.075
+        b.inputs['IOR'].default_value=1.333
+        b.inputs['Transmission Weight'].default_value=.71
+        b.inputs['Coat Weight'].default_value=.85
+        b.inputs['Coat Roughness'].default_value=.074
+        coord=node('TexCoord',-1050,0)
+        scale=node('VectorMath',-820,0)
+        scale.operation='MULTIPLY'
+        scale.inputs[1].default_value=(.64,1.7,1.)
+        link(coord.outputs['Object'],scale.inputs[0])
+        noise=node('TexNoise',-580,0)
+        noise.inputs['Scale'].default_value=1.42
+        noise.inputs['Detail'].default_value=2.1
+        noise.inputs['Distortion'].default_value=.19
+        link(scale.outputs[0],noise.inputs['Vector'])
+        bump=node('Bump',-295,0)
+        bump.inputs['Distance'].default_value=.115
+        bump.inputs['Strength'].default_value=.69
+        link(noise.outputs['Fac'],bump.inputs['Height'])
+        b.inputs['Coat IOR'].default_value=1.72
+        link(bump.outputs[0],b.inputs['Normal'])
+        link(bump.outputs[0],b.inputs['Coat Normal'])
+        link(b.outputs[0],node('OutputMaterial',340,0).inputs['Surface'])
 
 DETAIL.extend([('solvent',(-16,-9,3.3),(-.92,-.53,.86),27),
                ('precipitation',(10,-8,6),(.84,-1,.54),29)])
 
-def solvent(m):
+def solvent(m, outlets=(-12.1,-6.17)):
     # Three baffled stages. The two phase headers run along the outer wall.
     x=-16.91
     m.group('Extraction / acid resistant bund')
@@ -166,7 +250,9 @@ def solvent(m):
         y=-16.61+7.14*j
         m.group('Mixer settler / stage %d'%(j+1))
         m.box(x,y,.3,3.84,6.87,2.04,'leach',.11)
-        m.box(x,y,2.34,3.69,6.74,.21,['liquor','jade','bath'][j])
+        m.group('Settler liquor')
+        m.box(x,y,2.34,3.69,6.74,.21,['raffinate','extract','electrolyte'][j])
+        m.group('Mixer settler / stage %d'%(j+1))
         for s in SIDES:
             m.box(x+s*1.84,y,2.34,.16,6.87,.49,'gun')
             m.box(x,y+s*3.34,2.34,3.69,.16,.49,'gun')
@@ -192,7 +278,7 @@ def solvent(m):
         m.box(-19.11,y,3.2,.131,.19,1,'steel')
     for i in range(2):
         z=3.34+.71*i
-        m.roundpipe([(-19.1,-19.5+4.61*i,z),(-19.1,2.16+i*.81,z),(-12.1+i*5.93,2.16+i*.81,z),(-12.1+i*5.93,2.16+i*.81,1.54),(-12.1+i*5.93,8,1.54)],.128,'inox',.59)
+        m.roundpipe([(-19.1,-19.5+4.61*i,z),(-19.1,2.16+i*.81,z),(outlets[i],2.16+i*.81,z),(outlets[i],2.16+i*.81,1.54),(outlets[i],8,1.54)],.128,'inox',.59)
     m.roundpipe([(x,-19.91,1.64),(x,-23.1,1.64),(-13.4,-23.1,1.64)],.218,'galv')
 
 def precipitation(m):

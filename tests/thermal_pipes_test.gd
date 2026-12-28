@@ -1,5 +1,6 @@
 extends SceneTree
 const T=preload("res://scripts/thermal_pipes.gd")
+const Lines=preload("res://scripts/process_lines.gd")
 const Orders=preload("res://scripts/production_orders.gd")
 const Row=preload("res://scripts/recipe_row.gd")
 var failures:=0
@@ -110,7 +111,48 @@ func working_route() -> void:
 	expect(T.adjust_inputs(receiver,bill).size()==2,"Low heat cannot pay for medium")
 	expect(bill[1].qty==1,"Authored recipe unmodified")
 
+func organic_blend(kind:String,inlet_y:int) -> void:
+	var w:=WorldState.new()
+	w.needs_enabled=false
+	w.research.cheat_unlock_all=true
+	var boiler:=part(w,"boiler",Vector2i(20,20))
+	part(w,"hot_water_pipe_elbow",Vector2i(21,19),2)
+	var line:=part(w,"hot_water_pipe",Vector2i(22,19))
+	var mixer:=part(w,kind,Vector2i(23,19-inlet_y))
+	w.industry.rebuild(w)
+	w.stock={"agricultural_waste":2,"compost":2,"dirt":1,"hot_water":999}
+	w.production_state={"hot_water":999}
+	expect(w.set_recipe(mixer,"order_organic_fertiliser_dry"),"Select dry blend "+kind)
+	var dry:=Definitions.recipe_for(kind,mixer.current_recipe)
+	expect(Orders.plan(w,mixer,dry).ok,"Dry blend works without a boiler "+kind)
+	expect(w.set_recipe(mixer,"order_organic_fertiliser_hot"),"Select warm blend "+kind)
+	var warm:=Definitions.recipe_for(kind,mixer.current_recipe)
+	var warm_seconds:=3600 if kind=="mixer_g1" else 1800
+	expect(dry.duration/Lines.rate(w,mixer,dry.production)==2*warm_seconds and dry.produces[0].qty==1,"Dry blend rate "+kind)
+	expect(warm.duration/Lines.rate(w,mixer,warm.production)==warm_seconds and warm.produces[0].qty==1,"Warm blend rate "+kind)
+	expect(not Orders.plan(w,mixer,warm).ok,"No remote hot water "+kind)
+	T.add(boiler,"hot_water",1,-4996)
+	T.route(w,w.industry,boiler,false)
+	expect(line.inventory_buffers.get("water")==1 and T.volume(mixer)==0,"Cooled water stays outside "+kind)
+	T.add(boiler,"hot_water",1,0)
+	T.route(w,w.industry,boiler,false)
+	expect(T.batches(mixer,"hot_water")==[{"qty":1.,"range":-4}],"Piped hot water reaches "+kind)
+	expect(Row.availability(w,mixer,warm).ready,"Inspector sees hot inlet "+kind)
+	var worker:=SettlerData.new()
+	worker.id=w.next_id
+	w.next_id+=1
+	worker.job="Work"
+	worker.workplace_id=mixer.id
+	worker.inside_building=mixer.id
+	w.settlers.append(worker)
+	mixer.progress=warm.duration-1
+	w._production_tick(mixer)
+	expect(w.stock.get("fertiliser")==1 and T.volume(mixer)==0,"Mixer finishes one local batch "+kind+" "+mixer.status)
+	expect(w.stock.hot_water==999 and w.production_state.hot_water==999,"Remote hot water unaffected")
+
 func _init() -> void:
+	organic_blend("mixer_g1",2)
+	organic_blend("mixer_g2",3)
 	boundaries()
 	long_line()
 	working_route()

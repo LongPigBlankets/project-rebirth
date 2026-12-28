@@ -31,6 +31,7 @@ func _init() -> void:
 			expect(mesh.visibility_range_fade_mode==GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED,"Opaque LOD transition")
 			for i in range(mesh.mesh.get_surface_count()):
 				var active:=mesh.get_active_material(i) as StandardMaterial3D
+				expect(active!=null and active==copy.get_active_material(i),"Shared workshop finish "+kind+" "+level+" "+str(i))
 				var vertices:PackedVector3Array=mesh.mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]
 				if active.resource_name=="Workshop_Reclaimed_Roof":
 					var front:=Vector2.ZERO; var back:=Vector2.ZERO
