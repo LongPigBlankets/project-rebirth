@@ -352,16 +352,20 @@ The owner's decisions, 28 December: a square tower with tall glass walls and wat
 - **The ducts** of G2 to G4 are polished steel with painted bright and dark bands. G1 keeps its duct of old riveted tin, because it is salvage.
 - **Moves:** the rain, the ripples and the pumps, all hidden or still when work stops (`scripts/contactor_rain_model.gd`). [`contactor_test`](../tests/contactor_test.gd) checks models, openings, recipes and rain.
 
-## The Rolling Mill (draft)
+## The Rolling Mill (being built)
 
 ![Free drafts of the three grades](plans/gauntlet/rolling_mill/draft.jpg)
+
+The owner approved the draft on 28 December ("Ok create the mockups and them build it"). Mockups: [G1](plans/rolling-g1-mockup.jpg), [G2](plans/rolling-g2-mockup.jpg), [G3](plans/rolling-g3-mockup.jpg).
 
 The owner's decisions, 28 December:
 - It rolls hot cast ingots straight from the casting wheel, without Cooling in between: single ingots, not one endless band. It wastes more metal than the Press. Three grades; after them the Press takes over.
 - It keeps the serpentine chosen on 24 December, with equipment between the turns and above them.
 - G1 looks like the old picture of 23 December, dark metal and brick, its machines rusty or salvaged, "so maybe" at Tech Level 1. The furnace, the casting wheel and the process chamber have no Tech Level, so nothing is missing for that.
 - No chimney in any grade. Smoke goes into the air or to an outlet; the space goes to other equipment.
-- It makes steel beams, copper plates and sheet from lead, copper, steel, iron and alloys.
+- It makes beams, copper plates and sheet from lead, copper, steel, iron and alloys.
+- Beams of iron are Frame G1, beams of steel are Frame G2.
+- The goods on show follow the recipe: when it makes frames, the yard and the rack show beams and beam joints, and no sheets or other goods.
 
 ![The steelworks today and with the mill](plans/gauntlet/rolling_mill/plan.jpg)
 
@@ -383,8 +387,8 @@ G1's table climbs and falls in the turns, because three rolls one above the othe
 |---|---|---|---|
 | steel | Sheet | 20 (today 24) | 4 steel to 16 (today 12) |
 | steel | Rebar | 25 (today 30) | |
-| steel | light beams, Frame G1, from G1 | 6 | |
-| steel | structural beams, Frame G2, from G2 | 4 | |
+| iron | beams, Frame G1, from G1 | 6 | |
+| steel | beams, Frame G2, from G2 | 4 | |
 | copper | Copper Plates | 10 | 6 copper to 12, as today |
 | iron, lead | Sheet G1 | 10 | 4 to 8, as today |
 | aluminium | Sheet G3 | 20 | |
