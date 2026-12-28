@@ -49,6 +49,9 @@ oil_bays=('advanced_fractionating_tray','cracking_coking','steam_cracker','refor
 preserve_finish=sc['model'] not in ('valley_power','valley_scrubber')
 for name in oil_bays:
     process_bays[name+'_g1']=(name,4 if name in ('advanced_fractionating_tray','fuel_finishing_recovery') else 6)
+process_bays['synthesis_finishing_g2']=('synthesis_finishing',6)
+process_bays['gas_treatment_g2']=('gas_treatment',8)
+process_bays['reformer_g2']=('reformer',6)
 process_bays['steam_cracker_g2']=('steam_cracker',9)
 process_bays['fuel_finishing_recovery_g2']=('fuel_finishing_recovery',6)
 process_bays['distillation_g2']=('distillation',8)

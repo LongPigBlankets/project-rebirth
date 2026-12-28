@@ -18,37 +18,40 @@ def finishes():
     heater_finishes()
     finish_panels()
 
-def fireboxes(m):
+def radiant_shell(m,raw,name,transform,burners='Burner ports',glow='hearth'):
+    for material,(pts,faces) in raw['groups'].items():
+        if material.startswith('Salvage_') and material!='Salvage_Black':continue
+        m.group(burners if material=='Advanced_Melt' else name)
+        cache={}
+        seen=set()
+        for a,b,c,col in faces:
+            idx=(a,b,c)
+            if max(pts[n][1] for n in idx)>20.65:continue
+            sig=tuple(sorted(idx))
+            if len(set(idx))<3 or sig in seen:continue
+            seen.add(sig)
+            for n in idx:
+                if n not in cache:
+                    u,v,h=pts[n]
+                    cache[n]=len(m.m.vertices)
+                    m.m.vertices.append(transform(u,v,h))
+            k=('RFS' if material=='Advanced_Stainless' else 'RFE')+col
+            if material=='Advanced_Melt':k=glow
+            elif material=='Salvage_Black':k='black'
+            elif k not in palette:
+                palette[k]=col
+                metals.add(k)
+            m.m.face(tuple(cache[n] for n in idx),k)
+
+def fireboxes(m,boxes=BOXES,stack_builder=None):
     # Keep the G3 casing, refractory, doors, seams, louvres and lit inspection slots.
     # The rear standalone exhaust tower is replaced by two roof breechings per cell.
     raw=json.loads(gzip.decompress((ROOT/'art_source/industrial_cores/large/oil_bays/coker-g2/reformer_firebox.json.gz').read_bytes()))
-    for i,x in enumerate(BOXES):
+    for i,x in enumerate(boxes):
         name='G3 firebox '+str(i)
         m.group(name)
         casing(m,x,21.7,.11,15.55,13.56,.38,.41,'concrete')
-        for material,(pts,faces) in raw['groups'].items():
-            if material.startswith('Salvage_') and material!='Salvage_Black':continue
-            m.group('Burner ports' if material=='Advanced_Melt' else name)
-            cache={}
-            seen=set()
-            for a,b,c,col in faces:
-                idx=(a,b,c)
-                if max(pts[n][1] for n in idx)>20.65:continue
-                sig=tuple(sorted(idx))
-                if len(set(idx))<3 or sig in seen:continue
-                seen.add(sig)
-                for n in idx:
-                    if n not in cache:
-                        u,v,h=pts[n]
-                        cache[n]=len(m.m.vertices)
-                        m.m.vertices.append((x+(u-6.2)*1.46,15.23+(v-4.6)*.8,.26+h*HOT))
-                k=('RFS' if material=='Advanced_Stainless' else 'RFE')+col
-                if material=='Advanced_Melt':k='hearth'
-                elif material=='Salvage_Black':k='black'
-                elif k not in palette:
-                    palette[k]=col
-                    metals.add(k)
-                m.m.face(tuple(cache[n] for n in idx),k)
+        radiant_shell(m,raw,name,lambda u,v,h:(x+(u-6.2)*1.46,15.23+(v-4.6)*.8,.26+h*HOT))
         m.group(name)
         # Insulated outlet plenum, closed at the removed rear duct.
         casing(m,x,27.92,.44,11.92,.57,14.96,.26,'cutRed')
@@ -80,19 +83,7 @@ def fireboxes(m):
         deck(m,x-5.57,x+5.57,16.54,17.58,19.66,'flr')
         for a in (-5.24,-2.5,0,2.5,5.24):
             m.beam((x+a,16.57,19.58),(x+a,17.88,17.59),.151,.156,'steel')
-        for u in (x-2.68,x+2.68):
-            m.cyl(u,21.53,23.02,2.18,.47,'steel',64)
-            m.cyl(u,21.53,23.46,1.98,1.32,'bright316',64,1.6)
-            m.cyl(u,21.53,24.77,1.6,12.77,'bright316',80)
-            m.cyl(u,21.53,32.94,1.615,2.46,STACK,80)
-            for z in (24.76,27.52,30.28,32.89,35.39,37.37):
-                m.cyl(u,21.53,z,1.65,.122,'steel',80)
-                m.cyl(u,21.53,z+.12,1.672,.045,'inox',80)
-            m.cyl(u,21.53,37.528,1.52,.03,'graphite',64)
-            for a in range(-7,8):
-                w=sqrt(1.49**2-(a*.2)**2)
-                m.rod((u+.2*a,21.53-w,37.57),(u+.2*a,21.53+w,37.57),.029,'steel',8)
-            collar(m,u,21.53,23.22,2.22,'brushed',.13,24)
+        (stack_builder or cracker_stacks)(m,x)
         # Operator access to doors and actuator cabinets.
         deck(m,x-7.19,x+7.19,13.73,15.21,5.48,'lr')
         rail(m,(x-7.19,13.73,5.48),(x+6.11,13.73,5.48))
@@ -105,6 +96,21 @@ def fireboxes(m):
         u=x+7.18
         m.rod((u,17.15,9.51),(u+.49,17.15,9.51),1.04,'steel',36)
         union(m,(u+.48,17.15,9.51),(1,0,0),.79,16)
+
+def cracker_stacks(m,x):
+    for u in (x-2.68,x+2.68):
+        m.cyl(u,21.53,23.02,2.18,.47,'steel',64)
+        m.cyl(u,21.53,23.46,1.98,1.32,'bright316',64,1.6)
+        m.cyl(u,21.53,24.77,1.6,12.77,'bright316',80)
+        m.cyl(u,21.53,32.94,1.615,2.46,STACK,80)
+        for z in (24.76,27.52,30.28,32.89,35.39,37.37):
+            m.cyl(u,21.53,z,1.65,.122,'steel',80)
+            m.cyl(u,21.53,z+.12,1.672,.045,'inox',80)
+        m.cyl(u,21.53,37.528,1.52,.03,'graphite',64)
+        for a in range(-7,8):
+            w=sqrt(1.49**2-(a*.2)**2)
+            m.rod((u+.2*a,21.53-w,37.57),(u+.2*a,21.53+w,37.57),.029,'steel',8)
+        collar(m,u,21.53,23.22,2.22,'brushed',.13,24)
 
 def tles(m):
     for i,x in enumerate(BOXES):

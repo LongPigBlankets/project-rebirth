@@ -77,10 +77,10 @@ static func build(parent:Node3D,b,world=null) -> void:
 		basin.metallic=.08
 	var asset:String=Definitions.BUILDING_TYPES[b.kind].asset
 	# Upgraded equipment follows the host grade and retains the same orders.
-	if world!=null and (b.kind in Definitions.METAL_ATTACHMENTS or b.kind in Definitions.REFINERY_LINES):
+	if world!=null and (b.kind in Definitions.METAL_ATTACHMENTS or b.kind in Definitions.REFINERY_LINES or b.kind in Definitions.PETROCHEMICAL_ATTACHMENTS):
 		var core=world.get_building(int(b.stats.get("refinery_core",-1)))
-		if core!=null and core.kind in ["metal_refinery_g2","petroleum_refinery_g2"]:
-			asset="res://assets/buildings/%s/%s_g2.glb"%[b.kind,b.kind]
+		if core!=null and core.kind in ["metal_refinery_g2","petroleum_refinery_g2","petrochemical_plant_g2"]:
+			asset=asset.trim_suffix("_g1.glb")+"_g2.glb"
 	bind_model(parent,b,load(asset).instantiate(),world)
 
 # Staged asset reviews use the same finish, coupling and working-state logic.
@@ -155,7 +155,7 @@ static func bind_model(parent:Node3D,b,model:Node3D,world=null) -> void:
 			if b.kind=="cracking_coking" and (key=="Beltflights1" or (key.begins_with("Coker") and key!="Cokergallery")):
 				parts[key]=part
 				if key=="Cokerpayload": part.visible=false
-			if key in ["Rotarykiln","Kilnpinion","Compressorcoupling","Burnerports"] or key.begins_with("Pumpcoupling"):
+			if key in ["Rotarykiln","Kilnpinion","Burnerports"] or key.begins_with("Compressorcoupling") or key.begins_with("Pumpcoupling"):
 				parts[key]=part
 			if b.kind==Definitions.RUBBER_CURING:
 				if key in ["Beltcleats","Sheetcarriage"] or key.begins_with("Transitbundle") or key.ends_with("swingguide") or key.match("Hallpress?") or key.match("Calender?drum?") or key.match("Calender?guide?"):
@@ -566,7 +566,7 @@ static func sync(parent:Node3D,b,delta:float,world=null) -> void:
 				# 48 teeth on the drum, 12 on the meshing drive.
 				var angle:=phase if part.name=="Rotarykiln" else -4.*phase
 				part.basis=Basis(Vector3(1,-.06,0).normalized(),angle)
-			elif part.name=="Compressorcoupling" or part.name.begins_with("Pumpcoupling"):
+			elif part.name.begins_with("Compressorcoupling") or part.name.begins_with("Pumpcoupling"):
 				if part.name.begins_with("Pumpcouplingaxial"):
 					# Longitudinal skids run along Blender +Y, Godot -Z.
 					part.rotation.z=-phase*7.

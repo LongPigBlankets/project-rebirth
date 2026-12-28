@@ -21,6 +21,12 @@ The 40 × 120 m plot retains the G1 transfer stations. The two shelters on each 
 
 Four 9.24 m columns replace the six in the first study. The highest return flange reaches 59.8 m. The four striped stacks reach 58 m. The two raised fan decks have 12 independent rotor pivots each. The three-storey control building has 328 transparent inset panes.
 
+### Heater banks
+
+[Blender close-up](../../../../../../art_source/industrial_cores/large/cracker_g2/hood.png) · [In-game close-up](../../../../../../art_source/industrial_cores/large/cracker_g2/godot-hood.png)
+
+Each of the four transition hoods has brushed stainless panels, chamfered corners and a folded joint around the middle. The exposed return bends use a blue-silver alloy finish with heat-tinted welds. Each side has two rows of recessed louvre panels with folded blades, rails and fasteners.
+
 ### Rear outlets
 
 [Tank bank](../../../../../../art_source/industrial_cores/large/cracker_g2/dispatch.png) · [Pipe mouths](../../../../../../art_source/industrial_cores/large/cracker_g2/pipes.png)
@@ -40,7 +46,7 @@ blender -b -t 4 --python-exit-code 1 --python tools/blender/industrial_cores/lar
 
 [Game capture](../../../../../../art_source/industrial_cores/large/cracker_g2/godot.png) · [Heaters and fans](../../../../../../art_source/industrial_cores/large/cracker_g2/godot-heaters.png) · [Rear pipe close-up](../../../../../../art_source/industrial_cores/large/cracker_g2/godot-dispatch.png)
 
-The installed G2 asset has 24 independently driven fans and shared cooler housings. Godot reports 132 mesh surfaces, 130 with generated levels of detail, and 2,180,144 triangles at full detail. The camera captures show the inset glass, stack galleries, tank saddles and separate outlet valves. This was a builder review.
+The installed G2 asset has 24 independently driven fans and shared cooler housings. The revised Blender source contains 2,207,304 triangles at full detail. The camera captures show the inset glass, stack galleries, tank saddles and separate outlet valves. This was a builder review.
 
 The five outlet markers match the catalogue in all four rotations. Two gas outlets cover the fuel and process gases. Two liquid outlets cover aromatics, methanol, lubricants and solvent. The pneumatic bulk pipe covers sulphur. These are connection points in the existing industrial network. The 15 recipes retain their existing output storage behaviour. The refinery test checks every order, double processing speed, idle and running fans, worker entry and rear connections.
 
