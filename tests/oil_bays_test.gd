@@ -113,6 +113,9 @@ func check_ports(world,core,host,b,bay):
 		check(unit.find_child("Drawingtautwhitefibres",true,false)!=null,"Installed drawing line")
 		check(unit.find_children("Drawroll*","MeshInstance3D",true,false).size()==4,"Four rollers")
 	if b.kind=="solvent_recovery":
+		var grade:=2 if core.kind=="polymer_works_g2" else 1
+		check(unit.get_child(0).scene_file_path=="res://assets/buildings/solvent_recovery/solvent_recovery_g%d.glb"%grade,"Solvent recovery follows "+core.kind)
+		check(unit.find_children("Aircoolerrotor*","MeshInstance3D",true,false).size()==(10 if grade==2 else 8),"Solvent fan deck "+core.kind)
 		for load in [["Storehardhats*",25],["Storeplasticbottles*",24],["Storelinednurdlebaskets*",21],["Pumpcoupling*",4]]:
 			check(unit.find_children(load[0],"MeshInstance3D",true,false).size()==load[1],"Exported "+load[0])
 		check(unit.find_child("WindowPane",true,false).material_override==View.glass,"Transparent pump hall")
@@ -220,7 +223,8 @@ func check_ports(world,core,host,b,bay):
 		unit.free()
 		return
 	var fans:=unit.find_children("Aircoolerrotor*","MeshInstance3D",true,false)
-	check(fans.size()==(0 if b.kind==Definitions.EXTRUSION else 8 if b.kind=="solvent_recovery" else 4 if b.kind=="fuel_finishing_recovery" else 6),"Fan count")
+	if b.kind!="solvent_recovery":
+		check(fans.size()==(0 if b.kind==Definitions.EXTRUSION else 4 if b.kind=="fuel_finishing_recovery" else 6),"Fan count")
 	b.operation_working=true
 	View.sync(unit,b,.31,world)
 	var burner:MeshInstance3D=unit.find_child("Burnerports",true,false)

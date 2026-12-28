@@ -273,19 +273,10 @@ func oil_cycle_g2(viewport:SubViewport,camera:Camera3D,target:String) -> void:
 	Works.build(host,core,world)
 	var unit:=Node3D.new()
 	viewport.add_child(unit)
-	if recovery:
-		var doc:=GLTFDocument.new()
-		var state:=GLTFState.new()
-		var path:="res://art_source/industrial_cores/large/polymer/recovery-g2/stage/solvent_recovery/solvent_recovery_g2.glb"
-		var status:=doc.append_from_file(path,state)
-		assert(status==OK)
-		Works.bind_model(unit,block,doc.generate_scene(state),world)
-	else:
-		Works.build(unit,block,world)
+	Works.build(unit,block,world)
 	var model:=unit.get_child(0)
-	if not recovery:
-		var asset_key:String="reformer_attachment" if reformer else block.kind
-		assert(model.scene_file_path=="res://assets/buildings/%s/%s_g2.glb"%[asset_key,asset_key])
+	var asset_key:String="reformer_attachment" if reformer else block.kind
+	assert(model.scene_file_path=="res://assets/buildings/%s/%s_g2.glb"%[asset_key,asset_key])
 	var parts:Dictionary=unit.get_meta("mechanisms")
 	var fans:=unit.find_children("Aircoolerrotor*","MeshInstance3D",true,false)
 	var pumps:=unit.find_children("Pumpcoupling*","MeshInstance3D",true,false)

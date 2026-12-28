@@ -2,7 +2,7 @@
 
 [Approved mockup](hybrid.png) · [Blender overview](../../../../../../../art_source/industrial_cores/large/polymer/recovery-g2/Overview.png) · [Attached to Polymer Works G2](../../../../../../../art_source/industrial_cores/large/polymer/recovery-g2/Attached-G2.png) · [Godot working cycle](working-cycle.mp4)
 
-The 40 × 60 m attachment reaches 39.10 m at the upper vapour pipe. The model is staged for review. The installed G1 and production rules are unchanged.
+The 40 × 60 m attachment reaches 39.10 m at the upper vapour pipe. Approved and installed on G2 Polymer Works. G1 retains its original model. Production rules are unchanged.
 
 ## Visual and connection checks
 
@@ -12,9 +12,9 @@ The 40 × 60 m attachment reaches 39.10 m at the upper vapour pipe. The model is
 * The stock aisle is 3.60 m wide. The two 6 m racks hold 25 hard-hat pallets, 24 bottle pallets and 21 pellet baskets.
 * The [five couplings](../../../../../../../art_source/industrial_cores/large/polymer/recovery-g2/Seam.png) use the installed core spacing. Blender checked flange vertices in all four positions, with a worst offset under 0.004 mm. The build also checks mesh contacts along the process path and clearance between the five service lines. These are geometric checks, not a flow simulation.
 
-## Preview
+## Installation and verification
 
-The Godot test loads the staged GLB on the southwest bay of the installed G2 core. It checks all five markers, material channels, glass, rotation axes, fixed pivots and stop/start behaviour for ten fans and four pump couplings. Close-ups temporarily hide the host to show the coupling side. The first and last shots show the full connection in place.
+The Godot test loads the installed GLB on the southwest bay of the installed G2 core. It checks all five markers, material channels, glass, rotation axes, fixed pivots and stop/start behaviour for ten fans and four pump couplings. The preview video was captured from the identical staged GLB before installation. The installed asset passed the headless capture checks, process attachment tests, both 18-order Polymer Works checks and heat recovery tests. Close-ups temporarily hide the host to show the coupling side. The first and last shots show the full connection in place.
 
 ```sh
 blender -b -t 7 --python-exit-code 1 --python tools/blender/industrial_cores/large/build_polymer_recovery.py -- g2 build Overview Hall Pumps Cooling attached
