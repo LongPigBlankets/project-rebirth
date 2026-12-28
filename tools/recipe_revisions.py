@@ -856,6 +856,58 @@ def contactors(orders):
     orders.insert(orders.index(baked)+1, own)
 
 
+# Owner, 28 December 2026: a Rolling Mill turns six ingots an hour into one product, and what it trims off is Waste Metal: most from the soft
+# metals, least from the alloys. It takes the ingots hot from the casting wheel (scripts/rolling_feed.gd). The waste from Lightweight Alloy
+# and the recipes for chromium steel are mine: that is what the game calls the metal of stainless bars, so it rolls like the owner's stainless.
+ROLLING_MILLS = ['rolling_mill', 'rolling_mill_g2', 'rolling_mill_g3']
+ROLLED = [
+    # id, good, its grade, label, the lowest grade of mill, inputs, amount, Waste Metal, listed after
+    ('sheet_1_rolled_iron', 'sheet', 1, 'Rolled iron', 1, [line('iron', 6)], 10, 8, 'sheet_1_04be13b6122f'),
+    ('sheet_1_rolled_lead', 'sheet', 1, 'Rolled lead', 1, [line('lead', 6)], 15, 10, 'sheet_1_3ae84e40b259'),
+    ('sheet_2_rolled_steel', 'sheet', 2, 'Rolled steel', 2, [line('steel', 6)], 10, 4, 'sheet_2_fbbcb13324b3'),
+    ('sheet_3_rolled_aluminium', 'sheet', 3, 'Rolled aluminium', 3, [line('aluminium', 6)], 15, 4, 'sheet_3_a9b3618d5ecb'),
+    ('sheet_3_rolled_light_alloy', 'sheet', 3, 'Rolled light alloy', 3, [line('lightweight_alloy', 6)], 20, 2, 'sheet_3_rolled_aluminium'),
+    ('sheet_3_rolled_durable_1', 'sheet', 3, 'Rolled hardened steel', 3, [line('durable_alloy', 6, 1, 1)], 20, 2, 'sheet_3_rolled_light_alloy'),
+    ('sheet_3_rolled_durable_2', 'sheet', 3, 'Rolled tool steel', 3, [line('durable_alloy', 6, 2, 2)], 20, 1, 'sheet_3_rolled_durable_1'),
+    ('sheet_3_rolled_chromium', 'sheet', 3, 'Rolled chromium steel', 3, [line('high_temperature_alloy', 6, 1, 1)], 20, 2, 'sheet_3_rolled_durable_2'),
+    ('sheet_4_rolled_nickel', 'sheet', 4, 'Rolled high-temperature alloy', 3, [line('high_temperature_alloy', 6, 2)], 15, 1, 'sheet_4_8fe661ede3e4'),
+    ('copper_plates_1_rolled', 'copper_plates', 1, 'Rolled copper', 1, [line('copper', 6, 2)], 10, 6, 'copper_plates_1_bd2e36c05265'),
+    ('rebar_1_rolled_iron', 'rebar', 1, 'From iron', 1, [line('iron', 6)], 15, 8, None),
+    ('rebar_1_a4b10d80c04d', 'rebar', 1, 'From steel', 1, [line('steel', 6)], 30, 4, 'rebar_1_rolled_iron'),
+    ('rebar_2_27786c6b24ee', 'rebar', 2, 'From steel, zinc-coated', 2, [line('steel', 6), line('zinc', 1)], 30, 4, 'rebar_1_a4b10d80c04d'),
+    ('rebar_3_rolled_durable_1', 'rebar', 3, 'From hardened steel', 3, [line('durable_alloy', 6, 1, 1)], 45, 2, 'rebar_2_27786c6b24ee'),
+    ('rebar_3_rolled_durable_2', 'rebar', 3, 'From tool steel', 3, [line('durable_alloy', 6, 2, 2)], 45, 1, 'rebar_3_rolled_durable_1'),
+    ('rebar_3_42eb1c3cf2b7', 'rebar', 3, 'From chromium steel', 3, [line('high_temperature_alloy', 6, 1, 1)], 45, 2, 'rebar_3_rolled_durable_2'),
+    ('frame_1_rolled_iron', 'frame', 1, 'Iron beams', 1, [line('iron', 6)], 6, 8, 'frame_1_77db5ca890b5'),
+    ('frame_2_rolled_steel', 'frame', 2, 'Steel beams', 2, [line('steel', 6)], 4, 4, 'frame_2_f3e775c7073d'),
+]
+NAMES_ROLLED = {'sheet': 'Sheet', 'copper_plates': 'Copper Plates', 'rebar': 'Rebar', 'frame': 'Frame'}
+
+
+def rolling_mills(orders):
+    """The orders of the table above. Of the older ones only foil (at the finest mill) and the re-rolling of sheets stay at the mills."""
+    ids = ['order_'+row[0] for row in ROLLED]
+    first = min(i for i, order in enumerate(orders) if order['product_family'] == 'rebar')
+    orders[:] = [order for order in orders if order['id'] not in [*ids, 'order_sheet_1_rolled_steel']]
+    for order in orders:
+        if not set(ROLLING_MILLS) & set(order['hosts']) or order['production'].get('upgrade') and order['product_family'] == 'sheet': continue
+        others = [host for host in order['hosts'] if host not in ROLLING_MILLS]
+        order['hosts'] = others or ROLLING_MILLS[2:]
+        if order['building_type'] in ROLLING_MILLS: order['building_type'] = order['hosts'][0]
+        if order['product_family'] == 'sheet':
+            order['production'].update(station='Press', label='Press')
+            order['name'] = order['name'].split(' · ')[0]+' · Press'
+        assert others or order['product_family'] == 'copper_foil', order['id']
+    for key, good, level, label, grade, consumes, qty, waste, after in ROLLED:
+        order = manufacture(good, NAMES_ROLLED[good], level, label, 'Construction', 'mechanical', ROLLING_MILLS[grade-1:], [dict(entry) for entry in consumes], '')
+        order.update(id='order_'+key, produces=[out(good, qty, level), out('waste_metal', waste)])
+        if good == 'copper_plates': order['name'] = 'Copper Plates · '+label
+        order['production']['station'] = 'Rolling mill'
+        if 'lead' in consumes[0]['good']: order['production']['detail'] = 'Lead is soft enough to roll cold.'
+        at = first if after is None else next(i for i, r in enumerate(orders) if r['id'] == 'order_'+after)+1
+        orders.insert(at, order)
+
+
 def leave_metals(orders):
     """What is still listed at a Liquid Reactor without a place in the table above is a metal, and has its bay by now."""
     kept = {'order_'+key for keys in LIQUID_ORDERS.values() for key in keys}
@@ -949,6 +1001,7 @@ def revise(export):
     grade_one_wire(orders)
     concrete(orders)
     materials(orders)
+    rolling_mills(orders)
     material_grades(export)
     arc_furnaces(orders)
     # Both core grades run the same orders.

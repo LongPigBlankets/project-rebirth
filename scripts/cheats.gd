@@ -1,9 +1,11 @@
 extends RefCounted
 ## Deliberately allowlisted game cheats, never shell commands or evaluated code.
-const COMMANDS={"unlock all":"Unlock every research topic. Does not grant goods or settler skills.","steel mill":"Build a steel mill on the nearest clear, level ground: the whole steelworks, with a full Coolant Tank beside Cooling. Free. Needs Steelmaking."}
+const COMMANDS={"unlock all":"Unlock every research topic. Does not grant goods or settler skills.","steel mill":"Build a steel mill on the nearest clear, level ground: the whole steelworks, from the furnaces to a Rolling Mill that rolls the glowing ingots into Rebar. Free. Needs Steelmaking."}
 const Enclosures=preload("res://scripts/enclosures.gd")
 ## The dense steelworks on 80 by 80 m (docs/steelworks-80.md): each module's tile from the corner of the 40 m chamber. They all touch, so nothing needs laying between them.
-const MILL:=[["process_chamber",Vector2i(0,0)],["furnace",Vector2i(-10,-10)],["furnace",Vector2i(-10,18)],["exhaust_chimneys",Vector2i(-5,3)],["rudimentary_ventilation",Vector2i(-10,8)],["heat_source",Vector2i(0,-7)],["heat_source",Vector2i(11,-10),3],["injection_lance",Vector2i(18,-10)],["carbon_feeder",Vector2i(24,-10)],["casting_mould",Vector2i(20,0)],["cooling",Vector2i(20,18)],["coolant_tank_g1",Vector2i(27,18),1],["liquid_storage_g1",Vector2i(27,24),1],["heat_source",Vector2i(0,20)],["loose_store_g1",Vector2i(0,-10)],["loose_store_g1",Vector2i(5,-10)],["loose_store_g1",Vector2i(5,27)],["loose_store_g1",Vector2i(12,27)],["exhaust_tower",Vector2i(0,27),2]]
+const MILL:=[["process_chamber",Vector2i(0,0)],["furnace",Vector2i(-10,-10)],["furnace",Vector2i(-10,18)],["exhaust_chimneys",Vector2i(-5,3)],["rudimentary_ventilation",Vector2i(-10,8)],["heat_source",Vector2i(0,-7)],["heat_source",Vector2i(11,-10),3],["injection_lance",Vector2i(18,-10)],["carbon_feeder",Vector2i(24,-10)],["casting_mould",Vector2i(20,0)],["rolling_mill",Vector2i(20,18)],["heat_source",Vector2i(0,20)],["loose_store_g1",Vector2i(0,-10)],["loose_store_g1",Vector2i(5,-10)],["loose_store_g1",Vector2i(5,27)],["loose_store_g1",Vector2i(12,27)],["exhaust_tower",Vector2i(0,27),2]]
+## What the mill rolls first: Rebar from the steel that the wheel casts.
+const MILL_ORDER:="order_rebar_1_a4b10d80c04d"
 const POWER_REACH:=120 # Tiles.
 const NO_POWER:=" No river bank near enough for a Water Wheel: its Ventilation needs an Engine."
 const MILL_HOME:=Vector2i(36,26)
@@ -193,7 +195,7 @@ static func spawn_location(world) -> Dictionary:
 							if reachable: return {"tile":tile,"description":"in front of the tent" if kind=="tent" else "beside the bridge"}
 	return {}
 
-## Quarter turns of a mill part: the coolant tank faces its station.
+## Quarter turns of a mill part.
 static func mill_turn(part: Array) -> int: return part[2] if part.size()>2 else 0
 
 static func _steel_mill(world) -> String:
@@ -205,11 +207,11 @@ static func _steel_mill(world) -> String:
 		if not error.is_empty(): return "Error: %s cannot stand at %d, %d: %s"%[Definitions.BUILDINGS[part[0]].name,origin.x+part[1].x,origin.y+part[1].y,error]
 	for part in MILL:
 		var b=world.place_building(part[0],origin+part[1],mill_turn(part),true)
-		if world.Industry.Coolant.vessel(b.kind): world.Industry.Coolant.fill(b,INF)
+		if b.kind=="rolling_mill": world.set_recipe(b,MILL_ORDER)
 	var power:=_mill_power(world,world.buildings.filter(func(b): return b.kind=="rudimentary_ventilation")[-1])
 	world.industry.rebuild(world)
 	DebugLog.write("CHEAT","steel_mill_built",{"origin":[origin.x,origin.y]},world.elapsed)
-	return "Built a steel mill at tiles %d, %d, on 80 by 80 m: the 40 m process chamber, two 30 m furnaces, three Heat Sources with coal stores, a Carbon Source with its Injection Lance, the Ventilation, a large and a small exhaust, the casting wheel, and Cooling with a full coolant tank and liquid storage. Everything touches, so nothing needs laying between.%s It needs workers; nothing was charged."%[origin.x,origin.y,power]
+	return "Built a steel mill at tiles %d, %d, on 80 by 80 m: the 40 m process chamber, two 30 m furnaces, three Heat Sources with coal stores, a Carbon Source with its Injection Lance, the Ventilation, a large and a small exhaust, the casting wheel, and a Rolling Mill in the place of Cooling, set to Rebar. Everything touches, so nothing needs laying between.%s It needs workers; nothing was charged."%[origin.x,origin.y,power]
 
 ## The mill's electricity: a Water Wheel in the nearest river, a Magnetic Generator on its shaft, and Power Poles to the
 ## Ventilation. Says what it built.

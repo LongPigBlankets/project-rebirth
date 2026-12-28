@@ -352,9 +352,11 @@ The owner's decisions, 28 December: a square tower with tall glass walls and wat
 - **The ducts** of G2 to G4 are polished steel with painted bright and dark bands. G1 keeps its duct of old riveted tin, because it is salvage.
 - **Moves:** the rain, the ripples and the pumps, all hidden or still when work stops (`scripts/contactor_rain_model.gd`). [`contactor_test`](../tests/contactor_test.gd) checks models, openings, recipes and rain.
 
-## The Rolling Mill (built, not in the game)
+## The Rolling Mill
 
-![The three grades beside their mockups](plans/gauntlet/rolling_mill/review.jpg)
+![The three Rolling Mills at work in the running game](plans/rolling-mills-in-game.jpg)
+
+**In the game since 28 December.** [The three grades beside their mockups](plans/gauntlet/rolling_mill/review.jpg).
 
 The owner approved the draft on 28 December ("Ok create the mockups and them build it"). Built, reviewed and mended the same day: [`rolling_mill_builder.py`](../tools/blender/rolling_mill_builder.py), [build](plans/gauntlet/rolling_mill/build.md), [review](plans/gauntlet/rolling_mill/review.md), [goods on show](plans/gauntlet/rolling_mill/goods.jpg). Mockups: [G1](plans/rolling-g1-mockup.jpg), [G2](plans/rolling-g2-mockup.jpg), [G3](plans/rolling-g3-mockup.jpg).
 
@@ -381,21 +383,25 @@ In the steelworks it stands in the place of Cooling and its tanks: 20 x 24 m, an
 
 G1's table climbs and falls in the turns, because three rolls one above the other roll north on the upper level and south on the lower one. G2 and G3 lie level.
 
-**Not decided, *my* proposal for the amounts.** Every batch is 6 ingots and also gives 1 Metal Scrap (alloys: 1 Alloy Scrap).
+**What six ingots give** (the owner's amounts, 28 December; `rolling_mills()` in `tools/recipe_revisions.py`). A batch takes an hour at the first grade that can make it and half as long at the next. The soft metals lose most at the edges.
 
-| From | Product | Mill | Press |
+| From 6 ingots | Product | Waste Metal | From grade |
 |---|---|---|---|
-| steel | Sheet | 20 (today 24) | 4 steel to 16 (today 12) |
-| steel | Rebar | 25 (today 30) | |
-| iron | beams, Frame G1, from G1 | 6 | |
-| steel | beams, Frame G2, from G2 | 4 | |
-| copper | Copper Plates | 10 | 6 copper to 12, as today |
-| iron, lead | Sheet G1 | 10 | 4 to 8, as today |
-| aluminium | Sheet G3 | 20 | |
-| Lightweight Alloy, stainless steel (High-Temperature Alloy G1) | Sheet G3 | 10 | |
-| High-Temperature Alloy G2 | Sheet G4 | 10 | |
+| lead | 15 Sheet G1 | 10 | 1, cold |
+| iron | 10 Sheet G1, 15 Rebar G1 or 6 Frame G1 | 8 | 1 |
+| copper G2 or better | 10 Copper Plates | 6 | 1 |
+| steel | 30 Rebar G1 | 4 | 1 |
+| steel | 10 Sheet G2, 4 Frame G2, or 30 Rebar G2 with 1 zinc | 4 | 2 |
+| aluminium | 15 Sheet G3 | 4 | 3 |
+| Lightweight Alloy | 20 Sheet G3 | 2 (*mine*) | 3 |
+| Durable Alloy G1 or G2 | 20 Sheet G3 or 45 Rebar G3 | 2 or 1 | 3 |
+| High-Temperature Alloy G1, the game's stainless steel | 20 Sheet G3 or 45 Rebar G3 (*mine*, as for Durable Alloy) | 2 | 3 |
+| High-Temperature Alloy G2 or better | 15 Sheet G4 | 1 | 3 |
 
-- Beams need no lumber and no fasteners. The goods catalogue already calls Frame G2 a "rolled steel section".
-- Copper sheet is the good Copper Plates; there is no second one.
-- Copper Foil belongs to the thin stand of G3; today G1 makes it. Moving it makes new circuit boards wait for Tech Level 4.
-- Wooden roof tiles and insulators leave the mill; the Press makes both already.
+- **The ingots glow** (`scripts/rolling_feed.gd`). The mill takes them first from the Casting Mould that touches its north side, then from any mould that casts to order. G2 and G3 also heat cold metal from Storage. G1 has no furnace: only lead goes in cold, and zinc for a coat.
+- **Its place** is behind the casting wheel instead of Cooling. The `steel mill` command builds it there and sets it to Rebar; `tests/dense_steelworks_test.gd` runs the whole works. The ruined works in the valley has a G3 mill, turned so that its inlet faces the casting line.
+- **Smoke:** G2 and G3 send theirs, 10 an hour (*mine*), to an Exhaust at their west outlet, or into the air. G1 lets it out through its open hood.
+- **What moved.** Sheet rolled a second time stays at the mill. Copper Foil needs the thin stand of G3, so new circuit boards wait for Tech Level 4. Wooden roof tiles and insulators are made at the Press and other modules only.
+- **Not built into the rules yet:** the gas for the furnaces of G2 and G3, the water and G1's belt drive. The openings are there.
+- Costs and the building times of 48, 96 and 120 hours are provisional.
+- **Goods on show** follow the recipe and take the colour of its metal (`LOOKS` in `scripts/rolling_plant_model.gd`). [`rolling_mill_test`](../tests/rolling_mill_test.gd) checks models, amounts, the feed, the smoke and the goods.

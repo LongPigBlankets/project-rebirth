@@ -39,6 +39,7 @@ func run() -> void:
 				# Steam and heat are never in stock: a neighbour hands them over.
 				if c.good=="steam": preload("res://scripts/thermal_pipes.gd").add(b,key,20.,1000*int(c.get("min_grade",1)))
 				elif c.good=="heat": b.inventory_buffers[key]=20.
+				elif kind=="rolling_mill": w.production_state["hot_cast_"+key]=1000. # The first grade takes ingots only while they glow.
 				else: w.stock[key]=1000.
 		for work in b.work_tiles():
 			var s:=SettlerData.new(); s.id=w.next_id; w.next_id+=1; w.settlers.append(s); s.job="Work"; s.workplace_id=b.id; s.inside_building=b.id; s.position=Definitions.tile_center(work)

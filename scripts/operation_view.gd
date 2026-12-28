@@ -33,6 +33,9 @@ const PROFILES = {
 const FUMES = {
 	"furnace": [SMOKE, Vector3(4.6,29.7,0), Vector2(5.2,7.)],
 	"heat_source": [SMOKE, Vector3(0,9.6,0), Vector2(4.,5.4)],
+	"rolling_mill": [SMOKE, Vector3(-.95,6.3,-5.2), Vector2(2.4,3.2)], # Under the cap of its hood, always: it has no outlet.
+	"rolling_mill_g2": [SMOKE, Vector3(-9.7,3.4,-7.), Vector2(1.6,2.2)],
+	"rolling_mill_g3": [SMOKE, Vector3(-9.7,3.4,-7.), Vector2(1.6,2.2)],
 }
 var seen: Dictionary = {}
 var active: Dictionary = {}

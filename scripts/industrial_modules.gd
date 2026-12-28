@@ -26,8 +26,8 @@ const FEED_TEXT := {"hand":"by hand","starter":"by the small lance","trough":"by
 ## smoke away, so the chamber runs without Ventilation. Each is taken down for good once the real modules do its work.
 const FLUE_AIR := .5
 static func starter(b,part: String) -> bool: return b!=null and part in b.stats.get("starter",[])
-## These burn or melt, so they give off Toxic Exhaust of their own.
-const FUME_SOURCES := ["furnace", "heat_source"]
+## These burn or melt, so they give off Toxic Exhaust of their own. The reheating furnace of a Rolling Mill gives a little Smoke.
+const FUME_SOURCES := ["furnace", "heat_source", "rolling_mill_g2", "rolling_mill_g3"]
 const VENTILATION_HOSTS := ["furnace", "furnace_g2", "furnace_g3", "furnace_g4", "exhaust_tower", "exhaust_chimneys"]
 var dirty:=true
 var links: Dictionary={}
@@ -604,7 +604,7 @@ func smelt(world,b) -> void:
 	if not hot and heat==null: b.status="Connect Heat Source to heat port"; return
 	if feed.by not in ["hand","starter"] and feed.sources.is_empty(): b.status="Connect a Carbon Source to the Injection Lance" if feed.by=="lance" else "No Carbon Source is working at the carbon inlet"; return
 	if vent==null and not flue: b.status="Connect Rudimentary Ventilation to air port"; return
-	if not moulds.any(func(mould): return connected(world,mould,"casting","cooling")!=null): b.status="Connect Casting Mould and Cooling"; return
+	if not moulds.any(func(mould): return receiver(world,mould)!=null): b.status="Connect a Casting Mould, and Cooling or a Rolling Mill behind it"; return
 	if not world.recipe_unlocked(recipe.id): b.status="Research required"; return
 	var blockers:=PackedStringArray()
 	# Source staff make utilities, but are not needed to use buffered outputs.
@@ -619,7 +619,7 @@ func smelt(world,b) -> void:
 	var stored:=Inventory.quantity(b.inventory_buffers,"molten_steel")
 	var output_size:=0.0
 	for entry in recipe.produces: output_size+=entry.qty
-	if stored+output_size>Definitions.BUILDING_TYPES[b.kind].storage_capacity: b.status="Molten buffer full — clear casting / cooling"; return
+	if stored+output_size>Definitions.BUILDING_TYPES[b.kind].storage_capacity: b.status="Molten buffer full — clear the Casting Mould"; return
 	var batch:=DataSchema.dictionary(b.stats.get("industrial_batch"))
 	if batch.is_empty():
 		var plan:=Inventory.plan(input_pool(world,b),recipe.consumes)
@@ -664,12 +664,17 @@ static func feed_limit(recipe: Dictionary,by: String) -> float:
 	for e in recipe.consumes:
 		if e.good=="carbon": carbon+=float(e.qty)*3600./float(recipe.duration)
 	return INF if carbon<=0. else CARBON_FEED[by]/carbon
+## What takes the glowing ingots from a Casting Mould: a Cooling Station, or a Rolling Mill that rolls them as they are.
+func receiver(world,mould):
+	for other in reached(world,mould,"casting"):
+		if other.kind=="cooling" or other.kind in Definitions.ROLLING_MILLS: return other
+	return null
 func finish_stage(world,b) -> void:
 	if not staffed(world,b): b.status="Needs 1 worker present"; return
 	var casting: bool=b.kind=="casting_mould"
 	var source=fullest(reached(world,b,"molten" if casting else "casting","process_chamber" if casting else "casting_mould"),"molten_steel" if casting else "hot_cast_steel")
 	if source==null: b.status="Connect upstream "+("Process Chamber" if casting else "Casting Mould"); return
-	if casting and connected(world,b,"casting","cooling")==null: b.status="Connect Cooling to casting outlet"; return
+	if casting and receiver(world,b)==null: b.status="Connect Cooling or a Rolling Mill to the casting outlet"; return
 	if not casting:
 		var dry:=Coolant.issue(world,b)
 		if not dry.is_empty(): b.status=dry; return
@@ -685,7 +690,7 @@ func finish_stage(world,b) -> void:
 			var output_size:=0.0
 			for entry in recipe.produces: output_size+=entry.qty
 			if casting and Inventory.quantity(b.inventory_buffers,"hot_cast_steel")+output_size>Definitions.BUILDING_TYPES[b.kind].storage_capacity:
-				b.status="Cast buffer full — clear Cooling"; return
+				b.status="Cast buffer full — clear %s"%receiver(world,b).display_name; return
 			var port:="molten" if casting else "casting"
 			if plan.items.keys().any(func(token): return Lines.pull(self,b,port,[source],token,plan.items[token]).is_empty()): b.status=Lines.FULL; return
 			for token in plan.items:

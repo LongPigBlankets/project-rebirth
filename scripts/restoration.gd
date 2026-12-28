@@ -63,7 +63,7 @@ static func _layout() -> Dictionary:
 					"bill":{"concrete_block":20,"brick":20,"wire":40,"electrical_components":20,"vessel@2":4}},
 				{"kind":"casting_mould_g2","tile":Vector2i(2,12),
 					"bill":{"concrete_block":10,"steel":20,"moving_parts":10}},
-				{"kind":"rolling_mill_g3","tile":Vector2i(7,17),
+				{"kind":"rolling_mill_g3","tile":Vector2i(7,13),"turns":3, # Its inlet faces the casting line.
 					"bill":{"concrete_block":15,"moving_parts@2":20,"motor@2":4,"hydraulic_equipment@2":1}},
 				{"kind":"press_g3","tile":Vector2i(7,24),
 					"bill":{"concrete_block":15,"steel":20,"motor@2":2,"hydraulic_equipment@2":2}},
@@ -79,7 +79,7 @@ static func _layout() -> Dictionary:
 				{"from":1,"start":Vector2i(5,18),"along":east,"sections":1,"model":"flat_conveyor_g2_single"},
 				{"from":1,"start":Vector2i(5,25),"along":east,"sections":1,"model":"flat_conveyor_g2_single"},
 				{"from":1,"start":Vector2i(5,32),"along":east,"sections":1,"model":"flat_conveyor_g2_single"},
-				{"from":2,"start":Vector2i(13,18),"along":east,"sections":9,"model":"flat_conveyor_g3_single"},
+				{"from":2,"start":Vector2i(19,14),"along":east,"sections":6,"model":"flat_conveyor_g3_single"},
 				{"from":3,"start":Vector2i(13,25),"along":east,"sections":1,"model":"flat_conveyor_g3_single"},
 				{"from":4,"start":Vector2i(13,32),"along":east,"sections":9,"model":"flat_conveyor_g3_single"},
 				{"from":6,"start":Vector2i(31,25),"along":east,"sections":1,"model":"flat_conveyor_g3_single"},
@@ -162,6 +162,7 @@ static func populate(world) -> void:
 				b.stats.merge({"power_core":core.id,"bay":spec.bay})
 			else:
 				b.tile=site.area.position+spec.tile
+				b.quarter_turns=spec.get("turns",0)
 				if b.kind in Definitions.GAS_POWER_PLANTS: core=b
 			b.status="Derelict"
 			world.buildings.append(b)

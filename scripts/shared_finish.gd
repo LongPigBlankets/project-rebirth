@@ -13,7 +13,7 @@ const CONCRETE_WEAR:="res://assets/materials/industrial/surface_wear_concrete.pn
 const DETAILED:=["salvage_","advanced_","Kiln_Brick","FiredBrick","Steelworks_Iron","Timber","weathering","baked albedo","_albedo","Canvas","timber_grain","timber_boards","slate_courses"]
 ## The brick picture holds 11 courses. Most models lay it once per 4.2 m, which makes a course 38 cm high.
 const BRICK_REPEAT:=3.7
-const BRICK_KINDS:=["boiler","burner_g2","process_chamber_g2","coking_furnace","water_wheel","piston_chamber","shaft_corner","shaft_tee","shaft_cross","rolling_mill","rolling_mill_g2","steam_engine","steam_turbine","drawing_extrusion","process_heat_recovery_g2","transmission_g2","transmission_g2_corner","transmission_g2_tee","transmission_g2_cross","heat_battery_g1","joining_g1","crusher_g1","gas_storage_g1","gas_storage_g2","retort","brick_retort","particulate_filter_g1","workshop_room_electrical","workshop_room_forge","workshop_room_forge_g2","workshop_room_mechanical","workshop_room_tools","liquid_filter_g1","separator_g1","machine_works"]
+const BRICK_KINDS:=["boiler","burner_g2","process_chamber_g2","coking_furnace","water_wheel","piston_chamber","shaft_corner","shaft_tee","shaft_cross","steam_engine","steam_turbine","drawing_extrusion","process_heat_recovery_g2","transmission_g2","transmission_g2_corner","transmission_g2_tee","transmission_g2_cross","heat_battery_g1","joining_g1","crusher_g1","gas_storage_g1","gas_storage_g2","retort","brick_retort","particulate_filter_g1","workshop_room_electrical","workshop_room_forge","workshop_room_forge_g2","workshop_room_mechanical","workshop_room_tools","liquid_filter_g1","separator_g1","machine_works"]
 ## Laid at a course of about 18 cm.
 const BRICK_HALF_KINDS:=["workshop","advanced_workshop"]
 ## Large and right-sized brick in one mesh: projected in metres instead of by UV.
@@ -42,7 +42,6 @@ const PAINTED:={
 	"generator_g4":["SheetGrey","CleanEnamel"],
 	"generator_g5":["CleanEnamel"],
 	"generator_g6":["CleanEnamel"],
-	"rolling_mill_g3":["CleanEnamel"],
 	"supercritical_turbine":["DarkAlloy"],
 	"supercritical_co2_turbine":["CleanEnamel"],
 	"boiler_g2":["CleanEnamel"],
@@ -64,7 +63,7 @@ const PAINTED:={
 }
 ## Tech Level 2 machines painted past the 10% limit go back to bare iron, except nodes whose name starts so.
 ## Four of them carry all their paint in one mesh, so none of it can stay.
-const PAINT_KEPT:={"process_chamber":[],"cooling":[],"casting_mould":[],"electric_turbine":[],"rolling_mill":[]}
+const PAINT_KEPT:={"process_chamber":[],"cooling":[],"casting_mould":[],"electric_turbine":[]}
 ## Tech Level 2 and 3 modules that were as pale as Tech Level 4 and 5. The owner keeps those levels darker than
 ## the new plants (2026-12-23): riveted iron and brass at 2, dark painted steel at 3. Material -> coat.
 const DARKENED:={
@@ -78,7 +77,6 @@ const DARKENED:={
 	"modern_workshop":{"SheetGrey":"grey","SatinSteel":"steel"},
 	"workshop_room_tools_g2":{"SheetGrey":"grey","NeutralEnamel":"steel","SatinSteel":"steel"},
 	"workshop_room_computer":{"SheetGrey":"grey","NeutralEnamel":"grey","CleanEnamel":"steel","SatinSteel":"steel"},
-	"rolling_mill_g2":{"CleanEnamel":"steel","SheetGrey":"steel","DarkAlloy":"gunmetal"},
 	"particulate_filter_g2":{"SheetGrey":"steel","CleanEnamel":"steel"},
 	"heat_battery_g1":{"HeatBatteryPaleCladding":"steel"},
 }
@@ -131,7 +129,6 @@ const CARVED:={
 ## [coat, centre, size] is a box; [coat, centre, height, lower radius, upper radius] a band round a stack.
 const FITTED:={
 	"advanced_workshop_g4":[["led",Vector3(0,4.75,3.8),Vector3(7.3,.06,.04)],["led",Vector3(0,4.88,-3.78),Vector3(7.3,.06,.04)],["led",Vector3(3.78,4.88,0),Vector3(.04,.06,7.3)],["led",Vector3(-3.78,4.88,0),Vector3(.04,.06,7.3)]],
-	"rolling_mill_g3":[["led",Vector3(3.15,1.93,1.97),Vector3(1.54,.06,.8)],["led",Vector3(-4.875,1.52,-1.83),Vector3(.88,.05,.5)]],
 	"supercritical_co2_turbine":[["led",Vector3(3.4,1.64,1.78),Vector3(.94,.05,.24)],["led",Vector3(-1.975,1.5,1.025),Vector3(1.19,.05,1.49)]],
 	"supercritical_turbine":[["led",Vector3(3.25,3.2,2.2),Vector3(3.94,.07,1.04)]],
 	"transformer_g2":[["led",Vector3(-1,2.03,2.8),Vector3(1.4,.05,.7)]],

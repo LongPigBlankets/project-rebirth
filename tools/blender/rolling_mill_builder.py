@@ -931,7 +931,7 @@ def moving23(Z, r, fans):
 def grade2():
     draws = [ground2, table2, stands2, water2, deck2, pumps2, cabin2, switch2, oven2, gas2, duct2, crane2, shear2, bin2, rack2, pushers2, bath2, spares23, lambda: water23([(19.996, 19., .65), (19.12, 19., .65), (19.12, 19., 5.36), (17.78, 19., 5.36)], None, .13)]
     moving = moving23(Z2, .26, [(x, 17.87, 6.62, .92) for x in (14.42, 16.58)])+[('RollingBlade', (LX[4], SHEARY, fall(SHEARY)+.44), None, lambda: blade(gun()))]
-    return draws, moving, {'Port_casting_in': (9., 24., EDGE), 'Port_goods_out': (17., 0, EDGE), 'Port_smoke_out': (0, 19., 3.2), 'Port_gas_in': (20., 21., .45), 'Port_water_in': (20., 19., .65)}
+    return draws, moving, {'Port_casting_in': (9., 24., EDGE), 'Port_goods_out': (17., 0, EDGE), 'Port_exhaust': (0, 19., 3.2), 'Port_gas_in': (20., 21., .45), 'Port_water_in': (20., 19., .65)}
 
 
 # ------------------------------------------------------------------ grade 3: bevelled composite shells, stainless steel and glass
@@ -1020,7 +1020,7 @@ def shaft_finish(): prism(clover(.11, .17), 1.225, 1.41, coat('8a8f91'), 1., not
 def grade3():
     draws = [ground3, table3, stands3, duct3, filter3, oil3, guards3, cabin3, drive3, oven3, finish3, lambda: crane23(8.60, 12.40, 6.75), bales3, rack3, pushers3, desk3, spares23, lambda: water23([(19.996, 21., .65), (19.76, 21., .65), (19.76, 20.50, .65), (10.80, 20.50, .65), (10.80, 20.50, 3.8), (10.80, 18.35, 3.8), (10.80, 18.35, 4.56)], None, .13)]
     fans = [(1.54, y, 4.40, .72) for y in (9.35, 12.1, 14.85)]+[(x, 17.52, 6.68, .72) for x in (8.66, 10.34)]
-    return draws, moving23(Z3, .17, fans)+[('RollingFinish', (LX[4], FINISH, fall(FINISH)+.18), (1, 0, 0), shaft_finish)], {'Port_casting_in': (9., 24., EDGE), 'Port_goods_out': (17., 0, EDGE), 'Port_smoke_out': (0, 19., 3.2), 'Port_gas_in': (20., 23., .45), 'Port_water_in': (20., 21., .65)}
+    return draws, moving23(Z3, .17, fans)+[('RollingFinish', (LX[4], FINISH, fall(FINISH)+.18), (1, 0, 0), shaft_finish)], {'Port_casting_in': (9., 24., EDGE), 'Port_goods_out': (17., 0, EDGE), 'Port_exhaust': (0, 19., 3.2), 'Port_gas_in': (20., 23., .45), 'Port_water_in': (20., 21., .65)}
 
 
 # ------------------------------------------------------------------ building

@@ -18,14 +18,12 @@ Tiles are 2 m, from the north-west corner of the plot. The third number is quart
 | Injection Lance | 28, 0 | 0 | 12 x 20 m |
 | Carbon Source | 34, 0 | 0 | 12 x 20 m |
 | Casting wheel | 30, 10 | 0 | 20 x 36 m |
-| Cooling | 30, 28 | 0 | 14 x 22 m |
-| Coolant Tank | 37, 28 | 1 | 6 x 12 m |
-| Liquid Storage | 37, 34 | 1 | 6 x 10 m |
+| Rolling Mill | 30, 28 | 0 | 20 x 24 m |
 | Loose Store, four | 10, 0 · 15, 0 · 15, 37 · 22, 37 | 0 | 10 x 6 m |
 | Exhaust Chimney | 10, 37 | 2 | 6 x 6 m |
 
-Cooling and its tanks stand one tile further north than in the first plan. They were 2 m short of the casting wheel, whose
-outlet for hot castings does not slide, so no steel came out.
+Since 28 December a Rolling Mill stands in the place of Cooling, its Coolant Tank and the Liquid Storage. It takes the ingots while they
+glow, so it must touch the casting wheel, whose outlet does not slide. To make cold Steel for Storage, build Cooling there instead.
 
 The fumes of the north furnace and its two Heat Sources go through the Process Chamber to the Large Exhaust Chimney. The south furnace
 and its Heat Source have the small one to themselves.

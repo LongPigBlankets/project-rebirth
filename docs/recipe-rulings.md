@@ -74,7 +74,7 @@ The first four are Machine Tool work, so a Workshop does them at half speed. Too
 ## Rules
 
 - **Heat** passes only between machines that touch, or through a pipe with steam. See `furnace-heat.md`.
-- The Rolling Mill's inlet takes cold steel. Motors count as palletised goods.
+- The Rolling Mill takes glowing ingots; from grade 2 on it also heats cold metal (owner, 28 December 2026, `module-footprints.md`). Motors count as palletised goods.
 - Electric orders for G1 goods take 0.01 MWh and for G2 goods 0.02.
 - Carbide can be made in Furnace G2. The newer copies of the G1 steel steps are hidden.
 - Ore Beneficiation takes 12 Mixed Ore at a time and needs Hydraulic Equipment G1.

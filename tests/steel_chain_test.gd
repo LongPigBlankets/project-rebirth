@@ -37,7 +37,7 @@ func catalogue() -> void:
 		"steel_g1":[{"molten_hematite":12,"carbon":2},{"molten_steel":6}],"cast_steel_g1":[{"molten_steel":6},{"hot_cast_steel":6}],
 		"cool_steel_g1":[{"hot_cast_steel":6},{"steel":6}],"order_molten_steel_1_2dccd52aa5da":[{"molten_hematite":12,"carbon":2},{"molten_steel":6}],
 		"order_hot_cast_steel_1_c81f80197cf7":[{"molten_steel":6},{"hot_cast_steel":6}],"order_steel_1_2bb4033f561c":[{"hot_cast_steel":6},{"steel":6}],
-		"order_rebar_1_a4b10d80c04d":[{"steel":6},{"rebar":30}],"order_sheet_1_rolled_steel":[{"steel":6},{"sheet":24}]}
+		"order_rebar_1_a4b10d80c04d":[{"steel":6},{"rebar":30,"waste_metal":4}],"order_sheet_2_rolled_steel":[{"steel":6},{"sheet":10,"waste_metal":4}]}
 	for id in wanted:
 		var r:Dictionary=Definitions.RECIPES[id]; near(r.duration,1800. if (r.building_type.begins_with("casting_mould") or r.building_type.begins_with("cooling")) else 3600.,"An hour each, casting and cooling half: "+id)
 		for side in [["consumes",0],["produces",1]]:
@@ -46,7 +46,7 @@ func catalogue() -> void:
 			expect(found.size()==wanted[id][side[1]].size() and found.keys().all(func(g): return is_equal_approx(found[g],float(wanted[id][side[1]].get(g,-1.)))),"%s %s: %s"%[id,side[0],found])
 	for id in Definitions.BUILDING_TYPES.rolling_mill.allowed_recipes:
 		var r:Dictionary=Definitions.RECIPES[id]
-		if r.consumes.size()==1 and r.consumes[0].good=="steel": expect(int(r.consumes[0].qty)==6 and int(r.produces[0].qty)%6==0,"The mill takes 6 steel and gives a multiple of 6: "+id)
+		if r.consumes[0].good!="sheet": expect(int(r.consumes[0].qty)==6 and r.produces[-1].good=="waste_metal","The mill takes the 6 ingots of one cast and trims some off: "+id)
 
 func pit() -> void:
 	var w:=fresh(); var dig:=w.place_building("digsite",Vector2i(69,56),0,true); hand(w,dig)
@@ -198,11 +198,11 @@ func belt_tool() -> void:
 	expect(built.size()>3 and w.industry.carbon_source(w,chamber)==source,"A belt laid from port to port joins them: %d sections"%built.size())
 
 func mill() -> void:
-	for job in [["order_rebar_1_a4b10d80c04d","rebar",30.],["order_sheet_1_rolled_steel","sheet",24.]]:
+	for job in [["order_rebar_1_a4b10d80c04d","rebar",30.],["order_sheet_1_rolled_lead","sheet",15.]]:
 		var w:=fresh(); var b:=w.place_building("rolling_mill",Vector2i(30,30),0,true); expect(b!=null and b.worker_capacity()==2,"A mill with two places"); hand(w,b)
-		expect(w.set_recipe(b,job[0]),"Select "+job[1]); w.stock.steel=18.
+		expect(w.set_recipe(b,job[0]),"Select "+job[1]); var metal:String=Definitions.RECIPES[job[0]].consumes[0].good; w.production_state["hot_cast_"+metal]=18.
 		for i in 3*HOUR+2: w._production_tick(b)
-		near(w.stock[job[1]]+loose(w,job[1]),3.*job[2],"Three hours of %s (%s)"%[job[1],b.status]); near(w.stock.steel,0.,"From 18 steel")
+		near(w.stock[job[1]]+loose(w,job[1]),3.*job[2],"Three hours of %s (%s)"%[job[1],b.status]); near(w.production_state["hot_cast_"+metal],0.,"From 18 glowing ingots")
 
 ## Whole world ticks, through the compiled core where it is built.
 func whole() -> void:

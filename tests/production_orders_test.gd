@@ -4,6 +4,8 @@ const Orders=preload("res://scripts/production_orders.gd")
 const Fixture=preload("res://tests/process_fixture.gd")
 var failures:=0
 var tested:=0
+## The first Rolling Mill has no furnace, so it takes these only as ingots that still glow.
+func glows(b:BuildingData,good:String) -> bool: return b.kind=="rolling_mill" and Orders.Rolling.cast(good) and good not in Orders.Rolling.COLD
 func expect(ok:bool,msg:String) -> void:
 	if not ok: failures+=1; push_error(msg)
 
@@ -60,7 +62,7 @@ func _init() -> void:
 			if t.good=="steam":
 				Orders.Thermal.add(b,Inventory.key("steam",t.min_grade),t.qty,100)
 			else:
-				Inventory.add(b.inventory_buffers if t.good=="heat" else w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
+				Inventory.add(b.inventory_buffers if t.good=="heat" else w.production_state if t.good in Orders.FLOWS or glows(b,t.good) else w.stock,"hot_cast_"+t.good if glows(b,t.good) else t.good,t.qty,t.min_grade)
 		if spec.get("retort","") in ["burn","condense"]:
 			var gas_port:="gas_in" if spec.retort=="condense" else "fuel_in"
 			var fixture=preload("res://tests/process_fixture.gd")

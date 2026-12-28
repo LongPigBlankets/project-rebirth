@@ -45,7 +45,7 @@ static func profile(b,recipe:Dictionary={}) -> Dictionary:
 	var usual:=DataSchema.dictionary(Definitions.BUILDING_TYPES.get(b.kind,{}).get("exhaust_profile"))
 	if usual.is_empty(): return usual
 	if recipe.is_empty(): recipe=Definitions.cached_recipe(b.kind,b.current_recipe)
-	for e in recipe.produces:
+	for e in recipe.get("produces",[]):
 		if e.good=="polluted_exhaust": return {"polluted":float(e.qty)*3600./float(recipe.duration)}
 	return usual
 ## What a machine that burns something says about its fumes.

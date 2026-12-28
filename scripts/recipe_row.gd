@@ -35,6 +35,7 @@ static func availability(world,b,recipe: Dictionary) -> Dictionary:
 	if not recipe.get("production",{}).is_empty() or b.stats.has("robot_grade"):
 		pool=preload("res://scripts/production_orders.gd").pool_for(world,b,recipe)
 		source="Fuel reserved for this hour" if b.stats.has("gas_charge") else "Production supply"
+		if b.kind in Definitions.ROLLING_MILLS: source="Glowing ingots first, then Storage" if b.kind!=Definitions.ROLLING_MILLS[0] else "Glowing ingots; lead and zinc from Storage"
 	elif not batch.is_empty() and batch.get("recipe")==recipe.id:
 		pool=DataSchema.dictionary(batch.get("inputs")).duplicate()
 		source="Reserved for this batch"

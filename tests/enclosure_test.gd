@@ -188,10 +188,10 @@ func cheat_checks() -> void:
 	w.apply_research()
 	var reply: String=cheats.execute(w,"steel mill")
 	check(reply.begins_with("Built a steel mill"),"The cheat builds the mill: "+reply)
-	check(w.enclosures.is_empty() and w.buildings.size()==19,"In the open: the nineteen modules of the 80 by 80 m plan (%d, %d)"%[w.enclosures.size(),w.buildings.size()])
-	var cooler:=building(w,"cooling"); check(w.Industry.Coolant.source(w,cooler)==building(w,"coolant_tank_g1") and w.industry.connected(w,building(w,"casting_mould"),"casting")==cooler,"The wheel and the tank join Cooling without a pipe between"); check(w.industry.connected(w,building(w,"coolant_tank_g1"),"liquid_in")==building(w,"liquid_storage_g1"),"And the Liquid Storage joins the tank")
+	check(w.enclosures.is_empty() and w.buildings.size()==17,"In the open: the seventeen modules of the 80 by 80 m plan (%d, %d)"%[w.enclosures.size(),w.buildings.size()])
+	var mill:=building(w,"rolling_mill"); check(w.industry.connected(w,building(w,"casting_mould"),"casting")==mill and mill.current_recipe==cheats.MILL_ORDER,"The wheel hands its ingots to the Rolling Mill, which is set to Rebar")
 	var again: String=cheats.execute(w,"steel mill")
-	check(again.begins_with("Built") and w.buildings.size()==38,"A second mill finds its own ground: "+again)
+	check(again.begins_with("Built") and w.buildings.size()==34,"A second mill finds its own ground: "+again)
 	var fresh:=open_ground(); fresh.research.cheat_unlock_all=true; fresh.apply_research() # Three works do not fit near one camp.
 	var session:=SimulationSession.new(fresh)
 	var ran:=session.submit("cheat",{"command":"steel mill"}); check(ran.ok,"The terminal runs it: %s"%[ran])

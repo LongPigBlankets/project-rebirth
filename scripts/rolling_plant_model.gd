@@ -1,7 +1,7 @@
 extends Node3D
 ## Lets a Rolling Mill run: hot ingots go one by one down the winding table and grow longer and flatter in every stand; every four seconds one finished length leaves the last stand, is trimmed by the shear and pushed onto the cooling rack, where walking beams carry it west, one place at a time, while it goes cold.
 ## `show_goods(group, metal)` chooses what lies on the last lane, the rack and in the yard: "frames", "sheet" or "rebar", in iron, steel, copper, lead or aluminium. A grade's own group is in its model; the two others are read from rolling_gN_goods.glb when they are first asked for.
-## Made for tools/blender/rolling_mill_builder.py, whose way of the table and sizes the constants repeat. Nothing in the game calls it yet. The pose depends on the clock alone; at 0 everything stands as the model is drawn.
+## Made for tools/blender/rolling_mill_builder.py, whose way of the table and sizes the constants repeat. The view calls run() and show_order(). The pose depends on the clock alone; at 0 everything stands as the model is drawn.
 const LANES:=[4.2,7.4,10.6,13.8,17.]; const STANDS:=13.5; const FRONTTURN:=7.9; const BACKTURN:=19.; const RUN:=22.2; const BEND:=1.2       # x of the five lanes, y of the stands, of the turns and of the run along the back; in the plot's metres from its south-west corner
 const EDGE:=.80; const FLAT:=12.4; const LEVEL:={1:[1.05,1.95],2:[1.2,1.2],3:[1.4,1.4]}       # height at both edges and of the table going south and going north
 const LONG:=[.95,1.10,1.25,1.40,1.50]; const MANY:=[7,7,6,6,5]       # length of the piece in each section, and how many are on the way there
@@ -137,7 +137,7 @@ func show_goods(kind:String,of:String="") -> bool:
 	if not parts.has(id+"Yard"):
 		var path:="res://assets/buildings/rolling_plant/rolling_g%d_goods.glb"%grade
 		if not ResourceLoader.exists(path): return false
-		var more:Node3D=load(path).instantiate(); more.name="Goods"; like(more); add_child(more); collect()
+		var more:Node3D=load(path).instantiate(); more.name="Goods"; load("res://scripts/power_factory.gd").configure(more,load("res://scripts/building_finish.gd").industry("rolling_mill")); like(more); add_child(more); collect()
 	if kind==group and of==metal: return true
 	group=kind; metal=of
 	for k in RACK:
@@ -145,6 +145,11 @@ func show_goods(kind:String,of:String="") -> bool:
 			var name_:String="Rolling"+k.capitalize()+part
 			if parts.has(name_): parts[name_][0].visible=k==kind
 	dress(); pose(clock); return true
+## What a recipe makes lies on show: beams and their joints for frames, bars for Rebar, sheets for the rest, in the metal it is rolled from.
+const LOOKS:={"iron":"iron","steel":"steel","copper":"copper","copper_plates":"copper","lead":"lead","aluminium":"aluminium","lightweight_alloy":"aluminium","durable_alloy":"aluminium","high_temperature_alloy":"aluminium","sheet":"steel"}
+func show_order(recipe:Dictionary) -> void:
+	if recipe.is_empty() or recipe.get("consumes",[]).is_empty(): return
+	show_goods({"frame":"frames","rebar":"rebar"}.get(recipe.product_family,"sheet"),LOOKS.get(recipe.consumes[0].good,"steel"))
 ## The goods that come later are seen from as far as the meshes the model has already.
 func like(more:Node3D) -> void:
 	var seen:={}
