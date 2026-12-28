@@ -170,6 +170,14 @@ static func bind_model(parent:Node3D,b,model:Node3D,world=null) -> void:
 				if key=="Basinreturnjet": part.visible=false
 				if key.begins_with("Drawroll") or key.ends_with("shaftcoupling") or key in ["Basinwatersurface","Basinreturnjet"]:
 					parts[key]=part
+			if b.kind==Definitions.POLYMER_HEAT and key in ["Thermalcore","Thermalreveal"]:
+				# Stored heat stays visible when the circulation drives pause.
+				var glow:=StandardMaterial3D.new()
+				glow.albedo_color=Color("fff0c8") if key=="Thermalcore" else Color("de5310")
+				glow.emission_enabled=true
+				glow.emission=glow.albedo_color
+				glow.emission_energy_multiplier=4.0 if key=="Thermalcore" else 1.65
+				part.material_override=glow
 			if key=="Burnerports":
 				var lit:=StandardMaterial3D.new()
 				lit.albedo_color=Color("fc843a")
@@ -571,7 +579,9 @@ static func sync(parent:Node3D,b,delta:float,world=null) -> void:
 				if part.name.begins_with("Pumpcouplingaxial"):
 					# Longitudinal skids run along Blender +Y, Godot -Z.
 					part.rotation.z=-phase*7.
-				elif b.kind==Definitions.POLYMER_HEAT: part.rotation.z=phase*7.
+				elif b.kind==Definitions.POLYMER_HEAT and not part.name.begins_with("PumpcouplingX") and not part.name.begins_with("CompressorcouplingX"):
+					# G1 has transverse drives. The G2 skids face the core along X.
+					part.rotation.z=phase*7.
 				else: part.rotation.x=phase*7.
 			elif part.name=="Burnerports":
 				part.material_override.emission_energy_multiplier=1.6+.22*sin(phase*9.)

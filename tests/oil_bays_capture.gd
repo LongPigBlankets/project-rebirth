@@ -36,6 +36,10 @@ func show_plant() -> void:
 	viewport.add_child(sun)
 	viewport.msaa_3d=Viewport.MSAA_4X
 	var options_g2:=OS.get_cmdline_user_args()
+	if "polymer-heat-g2" in options_g2:
+		await polymer_heat_cycle(viewport,camera)
+		quit()
+		return
 	if "extrusion-g2" in options_g2:
 		await extrusion_cycle(viewport,camera)
 		quit()
@@ -487,6 +491,85 @@ func extrusion_cycle(viewport:SubViewport,camera:Camera3D) -> void:
 			host.visible=f<42 or f>=274
 			camera.near=camera.position.distance_to(shot[0])-2. if f==118 else .05
 		block.operation_working=not ((f>=137 and f<152) or (f>=197 and f<211))
+		Works.sync(unit,block,1./30.,world)
+		await process_frame
+		RenderingServer.force_draw(false)
+		viewport.get_texture().get_image().save_png(folder+"/%03d.png"%f)
+
+func polymer_heat_cycle(viewport:SubViewport,camera:Camera3D) -> void:
+	var world:=WorldState.new()
+	var core:=world.place_building("polymer_works_g2",Vector2i(69,110),0,true)
+	var site:=WorldState.Manufacturing.layout(core,"WS")
+	var block:=world.place_building(Definitions.POLYMER_HEAT,site.tile,site.rotation,true)
+	var host:=Node3D.new()
+	viewport.add_child(host)
+	host.position=core.world_position()-block.world_position()
+	Works.build(host,core,world)
+	var unit:=Node3D.new()
+	viewport.add_child(unit)
+	var doc:=GLTFDocument.new()
+	var state:=GLTFState.new()
+	var path:="res://art_source/industrial_cores/large/polymer/heat-recovery-g2/stage/polymer_heat_recovery/polymer_heat_recovery_g2.glb"
+	var status:=doc.append_from_file(path,state)
+	assert(status==OK)
+	Works.bind_model(unit,block,doc.generate_scene(state),world)
+	var station:=host.find_child("Station_west_south",true,false) as Node3D
+	for i in 5:
+		var port:=unit.find_child("Port_service_"+str(i),true,false) as Node3D
+		assert(port.global_position.distance_to(station.global_position+Vector3.FORWARD*(i-2)*1.057)<.001)
+	var parts:Dictionary=unit.get_meta("mechanisms")
+	assert(parts.size()==9)
+	var fixed:Dictionary={}
+	for mesh in unit.find_children("*","MeshInstance3D",true,false):
+		if mesh.name=="WindowPane":assert(mesh.material_override==Works.glass)
+		else:assert(Works._has_finish(mesh),str(mesh.name))
+		if not parts.has(String(mesh.name)):fixed[mesh]=mesh.transform
+	assert(unit.find_child("Thermalcore",true,false).material_override.emission_enabled)
+	assert(unit.find_children("Aircoolerrotor*","MeshInstance3D",true,false).size()==4)
+	assert(unit.find_children("PumpcouplingX*","MeshInstance3D",true,false).size()==3)
+	assert(unit.find_children("CompressorcouplingX*","MeshInstance3D",true,false).size()==2)
+	var pose:=func():return parts.values().map(func(part):return part.transform)
+	var start:Array=pose.call()
+	block.operation_working=true
+	Works.sync(unit,block,.15,world)
+	var turning:Array=pose.call()
+	for i in parts.size():
+		var fan:bool=parts.keys()[i].begins_with("Aircoolerrotor")
+		var axis:=Vector3.UP if fan else Vector3.RIGHT
+		assert(not start[i].is_equal_approx(turning[i]))
+		assert(turning[i].origin.is_equal_approx(start[i].origin))
+		assert((turning[i].basis*axis).is_equal_approx(axis))
+	block.operation_working=false
+	Works.sync(unit,block,.46,world)
+	assert(pose.call()==turning)
+	block.operation_working=true
+	block.enabled=false
+	Works.sync(unit,block,.31,world)
+	assert(pose.call()==turning)
+	block.enabled=true
+	Works.sync(unit,block,3.45,world)
+	for i in parts.size():assert(pose.call()[i].is_equal_approx(start[i]))
+	for mesh in fixed:assert(mesh.transform==fixed[mesh])
+	print("G2 polymer heat recovery verified five services, finishes, inspection glow, four fans, three pumps, two compressors, idle, disabled and restart.")
+	if "check" in OS.get_cmdline_user_args():return
+	var folder:="/tmp/rebirth-g2-polymer-heat"
+	DirAccess.make_dir_recursive_absolute(folder)
+	viewport.size=Vector2i(1280,960)
+	var shots:={
+		0:[Vector3(19,12,-24),Vector3(.63,1.52,1),169.],
+		40:[Vector3(0,9.5,0),Vector3(1,.48,.08),70.],
+		80:[Vector3(-3.5,12.3,21.5),Vector3(1,1.36,.36),20.4],
+		144:[Vector3(11.9,2.1,21.6),Vector3(1,.42,.23),14.3],
+		208:[Vector3(1.34,17.32,.2),Vector3(1,.28,-.24),20.],
+		238:[Vector3(9,10,-2),Vector3(1,1.5,.56),87.]}
+	for f in 276:
+		if shots.has(f):
+			var shot:Array=shots[f]
+			camera.size=shot[2]
+			camera.position=shot[0]+shot[1]*96.
+			camera.look_at(shot[0])
+			host.visible=f<40 or f>=238
+		block.operation_working=not ((f>=102 and f<121) or (f>=166 and f<185))
 		Works.sync(unit,block,1./30.,world)
 		await process_frame
 		RenderingServer.force_draw(false)
