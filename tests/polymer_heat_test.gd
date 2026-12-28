@@ -38,7 +38,13 @@ func run() -> void:
 		var machine:=Node3D.new()
 		View.build(machine,bay,w)
 		check(machine.find_children("Port_service_*","Node3D",true,false).size()==5,"Service flanges")
-		var rotor:Node3D=machine.find_child("Pumpcoupling0",true,false)
+		var g2:bool=kind=="polymer_works_g2"
+		var grade:=2 if g2 else 1
+		check(machine.get_child(0).scene_file_path=="res://assets/buildings/polymer_heat_recovery/polymer_heat_recovery_g%d.glb"%grade,"Installed recovery on "+kind)
+		var shafts:=machine.find_children("Pumpcoupling*","MeshInstance3D",true,false)
+		var fans:=machine.find_children("Aircoolerrotor*","MeshInstance3D",true,false)
+		check(shafts.size()==(3 if g2 else 2),"Pump count "+kind)
+		check(fans.size()==(4 if g2 else 0),"Fan count "+kind)
 		bay.tile+=Vector2i.LEFT
 		check(w.Production.Energy.recovery(w,line)==null,"Disconnected recovery")
 		bay.tile-=Vector2i.LEFT
@@ -95,9 +101,17 @@ func run() -> void:
 		check(core.batches+line.batches==4 and bay.operation_working,"Four simultaneous completions and pump signal")
 		check(is_zero_approx(w.production_state.electricity) and is_zero_approx(core.inventory_buffers.heat+line.inventory_buffers.heat),"Charge discounted utilities once")
 		View.sync(machine,bay,.1,w)
-		check(rotor!=null and absf(rotor.rotation.z)>.01,"Coupling rotates")
+		for shaft in shafts:
+			check(absf(shaft.rotation.x if g2 else shaft.rotation.z)>.01,"Coupling rotates "+kind)
+		for fan in fans:
+			check(absf(fan.rotation.y)>.01,"Fans run on recovery signal")
+		var parts:=shafts+fans
+		var pose:=func():return parts.map(func(part):return part.transform)
+		var active:Array=pose.call()
 		w.advance(Definitions.TICK)
 		check(not bay.operation_working,"Idle")
+		View.sync(machine,bay,.1,w)
+		check(pose.call()==active,"Idle stops recovery "+kind)
 		machine.free()
 	print("Polymer recovery failures ",failures)
 	quit(int(failures>0))

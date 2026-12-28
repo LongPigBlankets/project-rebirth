@@ -2,7 +2,7 @@
 
 [Approved B3](b3.png) · [Blender overview](../../../../../../../art_source/industrial_cores/large/polymer/heat-recovery-g2/Overview.png) · [Mounted](../../../../../../../art_source/industrial_cores/large/polymer/heat-recovery-g2/Plant.png) · [Facing the battery](../../../../../../../art_source/industrial_cores/large/polymer/heat-recovery-g2/Overlook.png) · [Godot working cycle](working-cycle.mp4)
 
-Author review of the staged model. The game still selects the G1 attachment. The prototype keeps the existing heat recovery service, staffing, utility savings and orders. The storage media are represented visually. There is no new inventory or charge simulation.
+Installed after owner approval. Polymer Works G2 selects the TL6 heat battery. G1 retains its original tube-bank assembly. Both keep the existing heat recovery service, staffing, utility savings and orders. The storage media are represented visually. There is no new inventory or charge simulation.
 
 ## Model
 
@@ -23,7 +23,7 @@ Godot checks the three finish families on both the enclosure and its covers afte
 * Blender measured 40 × 60 m and 23.039 m high. There are 461,188 source triangles. The staged GLB is 24.9 MB. Final imported LOD cost has not been measured.
 * The build checks 67 mesh contacts, 199 clearances and 26 glazing samples. Corrections separated two pipe supports from the adjacent equipment and split the roof coil routes. These tests check geometry only.
 * All [five service flanges](../../../../../../../art_source/industrial_cores/large/polymer/heat-recovery-g2/Joint.png) match the G2 host at each of the four bay positions. The largest [measured rim error](../../../../../../../art_source/industrial_cores/large/polymer/heat-recovery-g2/Attached-G2.json) is 0.003815 mm. The [mounted study](../../../../../../../art_source/industrial_cores/large/polymer/heat-recovery-g2/Attached-G2.blend) links the editable models using relative paths.
-* Godot places the staged model at the southwest station of the installed G2 core. It checks the five ports, materials, pivot positions, axes and working, idle, disabled and resumed poses. The [capture](plant.png) shows the actual in-engine preview. The clip hides the host for close-ups. The process attachment suite, heat recovery tests and all 18 Polymer Works orders on each grade passed.
+* Godot loads the installed model at the southwest station of the G2 core using the normal host grade lookup. The preview used the byte-identical staged GLB. Production tests check the G1 and G2 pump axes and that the fans and pumps stop on idle. It checks the five ports, materials, pivot positions, axes and working, idle, disabled and resumed poses. The [capture](plant.png) shows the actual in-engine preview. The clip hides the host for close-ups. The process attachment suite, heat recovery tests and all 18 Polymer Works orders on each grade passed.
 
 ## Rebuild from the project root
 
