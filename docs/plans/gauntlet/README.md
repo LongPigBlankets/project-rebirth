@@ -15,7 +15,7 @@ orchestrator orders the mockups and does a last review from outside.
 | 4 | Settling Tank | G1 2, G2 4 | 20 x 26 m | 7, 11 m | Built and passed its review, 28 Dec. Not installed. |
 | 5 | Compressor | G2 3, G3 4, G4 5 (G1 exists) | 12 x 18 m, as G1 | 14, 16, 17 m | Built after the mockups, reviewed once and mended 28 Dec (`compressor/`); not yet judged by the owner. Not installed. |
 | 6 | Condenser | G2 4, G3 5 | 12 x 18 m | 14, 18 m | Built after the mockups, reviewed once and mended 28 Dec (`condenser/`); not yet judged by the owner. Not installed. |
-| 7 | Drawing & Extrusion | G1 2, G2 4, G3 5 | 16 x 10 m | 9, 16, 24 m | Built after the mockups 28 Dec (`drawing/`); its one review is running. Not installed. |
+| 7 | Drawing & Extrusion | G1 2, G2 4, G3 5 | 16 x 10 m | 9, 16, 24 m | Built after the mockups, reviewed once and mended 28 Dec (`drawing/`); not yet judged by the owner. Not installed. |
 | 8 | Rolling Mill | G1 2, G2 3, G3 4 | 20 x 24 m | 10, 15, 15 m | Second free draft shown to the owner 28 Dec (`rolling_mill/`): single hot ingots, in the place of Cooling. Not approved yet. |
 
 As many sets as the night allows. **The plots are the orchestrator's proposal:** the Gas Reactor and the Liquid Reactor are 18 x 18 m and the Compressor G1 is
@@ -165,7 +165,7 @@ The owner approved the mockups of the Electrolyser G2 and G3 on 28 December.
 
 **Rolling Mill** (owner, 28 December): "should handle hot cast ingots directly without the need for a cooling mill but it produces more metal waste than the press. And it should have three grades at tl2 and tl3 and tl4. Press takes over afterwards into the endgame". Then, on the size: "Would need to use ingots instead of continuous flow and also it would need to be a diff size because we would want it to slot in stead of the cooling and itself in the current layout". Draft `rolling_draft.py`, plan `rolling_plan.py`, folder `rolling_mill/`. Before drafting a module, look for what the owner decided about it earlier: the first draft had missed the choices of 24 December.
 
-**Order of work now:** Compressor, Condenser, Drawing & Extrusion, then the Rolling Mill once its draft is approved.
+**Order of work now:** the Rolling Mill, once its draft is approved. Sets 2 to 7 are built and wait for the owner's word before they go into the game.
 
 ## How the work goes while the owner is here (owner, 28 December)
 
