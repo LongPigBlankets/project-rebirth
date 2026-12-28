@@ -253,7 +253,7 @@ func coker_g2(viewport:SubViewport,camera:Camera3D) -> void:
 		RenderingServer.force_draw(false)
 		viewport.get_texture().get_image().save_png(folder+"/%03d.png"%f)
 
-# Use the standard mechanism driver for installed assets and staged petrochemical previews.
+# Use the standard mechanism driver for the installed G2 process attachments.
 func oil_cycle_g2(viewport:SubViewport,camera:Camera3D,target:String) -> void:
 	var synthesis:=target=="synthesis-finishing-g2"
 	var treatment:=target=="gas-treatment-g2"
@@ -272,17 +272,10 @@ func oil_cycle_g2(viewport:SubViewport,camera:Camera3D,target:String) -> void:
 	Works.build(host,core,world)
 	var unit:=Node3D.new()
 	viewport.add_child(unit)
-	if synthesis:
-		var doc:=GLTFDocument.new()
-		var state:=GLTFState.new()
-		var status:=doc.append_from_file(DIR+"synthesis-finishing-g2/stage/synthesis_finishing/synthesis_finishing_g2.glb",state)
-		assert(status==OK)
-		Works.bind_model(unit,block,doc.generate_scene(state),world)
-	else:
-		Works.build(unit,block,world)
-		var asset_key:String="reformer_attachment" if reformer else block.kind
-		assert(unit.get_child(0).scene_file_path=="res://assets/buildings/%s/%s_g2.glb"%[asset_key,asset_key])
+	Works.build(unit,block,world)
 	var model:=unit.get_child(0)
+	var asset_key:String="reformer_attachment" if reformer else block.kind
+	assert(model.scene_file_path=="res://assets/buildings/%s/%s_g2.glb"%[asset_key,asset_key])
 	var parts:Dictionary=unit.get_meta("mechanisms")
 	var fans:=unit.find_children("Aircoolerrotor*","MeshInstance3D",true,false)
 	var pumps:=unit.find_children("Pumpcoupling*","MeshInstance3D",true,false)
