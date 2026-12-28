@@ -155,6 +155,8 @@ The owner approved the mockups of the Electrolyser G2 and G3 on 28 December.
 
 **Compressor, G2 to G4** (28 December): draft `compressor_draft.py`, folder `compressor/`, mockups `docs/plans/compressor-g2..4-mockup.jpg`. The wheel names it at every grade: open flywheel with belts, cased wheel behind glass with two rows of pistons, power-storing wheel with four turbo stages on motors of their own. Owner, on the first draft: "if we need fans, i suggest an oversized 4 fan setup with a widened rectangular funnel above instead of the smaller fans to give the building 7-10m more height and indicate the compressor nature. Otherwise we could increase the size of the snail", then "put the fans at the top of the funnel so they re visible". Both are done: towers of 13, 15 and 17 m with four fans of 2.7 m level with the funnel's rim, snail shells of 3.2 m at G4. The funnel belongs to the Compressor; no other module gets one.
 
+**Condenser, G2 and G3** (28 December): draft `condenser_draft.py`, folder `condenser/`, mockups `docs/plans/condenser-g2-mockup.jpg` and `-g3-`. An air-cooled condenser as at power stations: a finned tent under a thick vapour pipe along the ridge, a large fan in the gable, a lying drum with a long pane behind which tar and liquor part; G3 has two tents and a cold tower with frosted panes. 12 x 18 m, 13.1 and 17.7 m tall. The tent belongs to the Condenser; no other module gets one. With this pair every set has its mockups; the owner has not yet spoken on the Compressor's and the Condenser's.
+
 **Order of work now:** Settling Tank, Electrolyser, Granulator G1, Contactor, Compressor, Condenser.
 
 ## How the work goes while the owner is here (owner, 28 December)
