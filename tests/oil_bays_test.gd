@@ -126,7 +126,7 @@ func check_ports(world,core,host,b,bay):
 		check(jobs.size()==39 and jobs.all(func(id): return id in core_jobs),"All plant orders available in synthesis bay")
 		for id in jobs:
 			check(Definitions.RECIPES[id].production.get("specialist","") in Definitions.PETROCHEMICAL_ATTACHMENTS,"Missing specialist "+id)
-	var services:MeshInstance3D=unit.find_child("Servicerack" if b.kind=="steam_cracker" and core.kind=="petrochemical_plant_g2" else "Feedpump0" if b.kind==Definitions.FRACTIONATING_TRAY else "Absorber" if b.kind==Definitions.REACTION_RECOVERY else "Mixershell" if b.kind==Definitions.SALTS_ALKALIS else "Presspowerpack" if b.kind==Definitions.CATALYST_PREPARATION else "Premixpump0" if b.kind==Definitions.BLENDING_FORMULATION else "Calender1castcheeksandbearings" if b.kind==Definitions.RUBBER_CURING else "Waterskidbaseandexchanger" if b.kind==Definitions.EXTRUSION else "Deliverypumpspressuremanifold" if b.kind=="solvent_recovery" else "Transfermanifold",true,false)
+	var services:MeshInstance3D=unit.find_child("Servicerack" if b.kind in ["steam_cracker","reformer"] and core.kind=="petrochemical_plant_g2" else "Feedpump0" if b.kind==Definitions.FRACTIONATING_TRAY else "Absorber" if b.kind==Definitions.REACTION_RECOVERY else "Mixershell" if b.kind==Definitions.SALTS_ALKALIS else "Presspowerpack" if b.kind==Definitions.CATALYST_PREPARATION else "Premixpump0" if b.kind==Definitions.BLENDING_FORMULATION else "Calender1castcheeksandbearings" if b.kind==Definitions.RUBBER_CURING else "Waterskidbaseandexchanger" if b.kind==Definitions.EXTRUSION else "Deliverypumpspressuremanifold" if b.kind=="solvent_recovery" else "Transfermanifold",true,false)
 	var apron:MeshInstance3D=unit.find_child("Pavingmovementjoints",true,false)
 	check(services!=null and apron!=null,"Material check meshes")
 	if services and apron:
@@ -215,7 +215,7 @@ func check_ports(world,core,host,b,bay):
 		check_coker_g2(unit,b,world)
 		unit.free()
 		return
-	if (b.kind in ["distillation","fuel_finishing_recovery"] and core.kind=="petroleum_refinery_g2") or (b.kind=="steam_cracker" and core.kind=="petrochemical_plant_g2"):
+	if (b.kind in ["distillation","fuel_finishing_recovery"] and core.kind=="petroleum_refinery_g2") or (b.kind in ["steam_cracker","reformer"] and core.kind=="petrochemical_plant_g2"):
 		check_cooling_g2(unit,b,world)
 		unit.free()
 		return
@@ -256,12 +256,15 @@ func check_ports(world,core,host,b,bay):
 
 func check_cooling_g2(unit:Node3D,b,world):
 	var finishing:bool=b.kind=="fuel_finishing_recovery"
-	check(unit.get_child(0).scene_file_path=="res://assets/buildings/%s/%s_g2.glb"%[b.kind,b.kind],"G2 model "+b.kind)
+	var asset_key:String="reformer_attachment" if b.kind=="reformer" else b.kind
+	check(unit.get_child(0).scene_file_path=="res://assets/buildings/%s/%s_g2.glb"%[asset_key,asset_key],"G2 model "+b.kind)
 	var fans:=unit.find_children("Aircoolerrotor*","MeshInstance3D",true,false)
 	var pumps:=unit.find_children("Pumpcoupling*","MeshInstance3D",true,false)
-	var shafts:=unit.find_children("Compressorcoupling","MeshInstance3D",true,false)
+	var shafts:=unit.find_children("Compressorcoupling*","MeshInstance3D",true,false)
 	var cracker:bool=b.kind=="steam_cracker"
-	if cracker:
+	if b.kind=="reformer":
+		check(fans.size()==6 and pumps.is_empty() and shafts.size()==2,"G2 Reformer drives")
+	elif cracker:
 		check(fans.size()==9 and pumps.is_empty() and shafts.size()==1,"G2 Steam Cracker equipment")
 	else:
 		check(fans.size()==(6 if finishing else 8) and pumps.size()==2 and shafts.size()==int(finishing),"G2 equipment "+b.kind)
@@ -274,7 +277,7 @@ func check_cooling_g2(unit:Node3D,b,world):
 	if not finishing: check(burner!=null and burner.visible,"G2 heater lit")
 	var running:Array=poses.call()
 	for i in moving.size():
-		var axis:=Vector3.UP if i<fans.size() else (Vector3.RIGHT if finishing or cracker else Vector3.FORWARD)
+		var axis:=Vector3.UP if i<fans.size() else (Vector3.RIGHT if finishing or cracker or b.kind=="reformer" else Vector3.FORWARD)
 		check(not running[i].is_equal_approx(start[i]) and running[i].origin.is_equal_approx(start[i].origin),"Fixed pivot "+moving[i].name)
 		check((running[i].basis*axis).is_equal_approx(axis),"Shaft direction "+moving[i].name)
 	b.operation_working=false

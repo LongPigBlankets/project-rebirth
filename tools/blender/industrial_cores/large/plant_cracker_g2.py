@@ -94,7 +94,21 @@ def build(m):
 
 
 def finish():
+    from oil_surface import grain_finish
+    from coker_g2 import firebox_finishes
     brushed()
+    firebox_finishes()
+    # Rolled cladding, powder coat, hot enamel and galvanized structural steel.
+    surfaces={
+        'shell':(5,.63,.31,(2.,2.,.33),.14),
+        'stainless':(6,.74,.274,(1.,1.,5.),.12),
+        'bluecoat':(7,.27,.34,(1.8,1.8,.42),.14),
+        'icebox':(7,.21,.41,(2.,2.,.38),.13),
+        'cutRed':(7,.2,.39,(1.26,1.26,.32),.18),
+        'galv':(5,.54,.46,(1.7,1.7,.67),.25),
+        'railred':(7,.19,.39,(1.45,1.45,.35),.18),
+        'frost':(7,.18,.42,(1.45,1.45,.35),.15)}
+    grain_finish({key:surfaces[key.split(':')[0]] for key in matcache if key.split(':')[0] in surfaces})
     for node in material('clear').node_tree.nodes:
         if node.type=='MIX_SHADER':node.inputs[0].default_value=.188
         if node.type=='BSDF_TRANSPARENT':node.inputs[0].default_value=(.742,.86,1,1)

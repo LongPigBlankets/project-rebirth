@@ -34,6 +34,14 @@ func check_cracker_outlets(parent:Node3D,site:Dictionary,probe:BuildingData) -> 
 	check(parent.find_children("Rearreceiver*","MeshInstance3D",true,false).size()==4,"Four horizontal tanks")
 	check(parent.find_child("Solidsfeeder",true,false)!=null,"Pneumatic solids feeder")
 	check(parent.find_children("Separationcolumn*","MeshInstance3D",true,false).size()==4,"Four separation columns")
+	# Both generations of G2 firebox use the same deck, recovery housing and stack elevations.
+	var heights:={"Furnace":18.16,"Convectionandcatalyst":30.809,"Chimney":58.}
+	for prefix in heights:
+		var bank:=parent.find_children(prefix+"*","MeshInstance3D",true,false)
+		check(bank.size()==4,"Four "+prefix+" assemblies")
+		for part in bank:
+			check(absf(part.get_aabb().end.y-heights[prefix])<.002,"Retain elevation "+part.name)
+			check(View._has_finish(part) and part.material_override.get_shader_parameter("packed_finish"),"Packed surface "+part.name)
 	check(site.ports.size()==5,"Five rear pipes")
 	for turn in 4:
 		probe.quarter_turns=turn

@@ -18,6 +18,31 @@ def finishes():
     heater_finishes()
     finish_panels()
 
+def radiant_shell(m,raw,name,transform,burners='Burner ports',glow='hearth'):
+    for material,(pts,faces) in raw['groups'].items():
+        if material.startswith('Salvage_') and material!='Salvage_Black':continue
+        m.group(burners if material=='Advanced_Melt' else name)
+        cache={}
+        seen=set()
+        for a,b,c,col in faces:
+            idx=(a,b,c)
+            if max(pts[n][1] for n in idx)>20.65:continue
+            sig=tuple(sorted(idx))
+            if len(set(idx))<3 or sig in seen:continue
+            seen.add(sig)
+            for n in idx:
+                if n not in cache:
+                    u,v,h=pts[n]
+                    cache[n]=len(m.m.vertices)
+                    m.m.vertices.append(transform(u,v,h))
+            k=('RFS' if material=='Advanced_Stainless' else 'RFE')+col
+            if material=='Advanced_Melt':k=glow
+            elif material=='Salvage_Black':k='black'
+            elif k not in palette:
+                palette[k]=col
+                metals.add(k)
+            m.m.face(tuple(cache[n] for n in idx),k)
+
 def fireboxes(m,boxes=BOXES,stack_builder=None):
     # Keep the G3 casing, refractory, doors, seams, louvres and lit inspection slots.
     # The rear standalone exhaust tower is replaced by two roof breechings per cell.
@@ -26,29 +51,7 @@ def fireboxes(m,boxes=BOXES,stack_builder=None):
         name='G3 firebox '+str(i)
         m.group(name)
         casing(m,x,21.7,.11,15.55,13.56,.38,.41,'concrete')
-        for material,(pts,faces) in raw['groups'].items():
-            if material.startswith('Salvage_') and material!='Salvage_Black':continue
-            m.group('Burner ports' if material=='Advanced_Melt' else name)
-            cache={}
-            seen=set()
-            for a,b,c,col in faces:
-                idx=(a,b,c)
-                if max(pts[n][1] for n in idx)>20.65:continue
-                sig=tuple(sorted(idx))
-                if len(set(idx))<3 or sig in seen:continue
-                seen.add(sig)
-                for n in idx:
-                    if n not in cache:
-                        u,v,h=pts[n]
-                        cache[n]=len(m.m.vertices)
-                        m.m.vertices.append((x+(u-6.2)*1.46,15.23+(v-4.6)*.8,.26+h*HOT))
-                k=('RFS' if material=='Advanced_Stainless' else 'RFE')+col
-                if material=='Advanced_Melt':k='hearth'
-                elif material=='Salvage_Black':k='black'
-                elif k not in palette:
-                    palette[k]=col
-                    metals.add(k)
-                m.m.face(tuple(cache[n] for n in idx),k)
+        radiant_shell(m,raw,name,lambda u,v,h:(x+(u-6.2)*1.46,15.23+(v-4.6)*.8,.26+h*HOT))
         m.group(name)
         # Insulated outlet plenum, closed at the removed rear duct.
         casing(m,x,27.92,.44,11.92,.57,14.96,.26,'cutRed')

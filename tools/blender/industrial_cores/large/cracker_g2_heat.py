@@ -1,40 +1,48 @@
 """TL6 cracking trains. Independent combustion, transfer and steam circuits."""
-from cracker_heaters import undercroft, radiant_box, access, bridges, BASE, SERVICE, ROOF
+from cracker_heaters import undercroft, access, bridges, BASE, SERVICE, ROOF
 from firing import *
 from polymer_finish import union
 
 
-def burner_faces(m,x,y):
-    # Offset the two banks towards the free half of the stair landing.
-    f=y-6.34
-    for z in (BASE,SERVICE):
-        for j in range(5):
-            u=x+(1 if x>0 else -1)*(j*1.54-.91)
-            h=z+1.681
-            for d,r,k in [(.144,.669,'graphite'),(.235,.571,'steel'),(.293,.445,'iron'),
-                          (.327,.318,'ember'),(.34,.211,'lamp')]:
-                m.rod((u,f+.038,h),(u,f-d,h),r,k,32)
-            for i in range(10):
-                a=tau*i/10
-                v=u+.519*cos(a);b=h+.519*sin(a)
-                m.rod((v,f-.233,b),(v,f-.279,b),.045,'silver',6)
-            m.cyl(u,f-.217,z+.327,.075,.868,'brass',12)
-            m.box(u,f-.22,z+.569,.274,.25,.218,'gun',.022)
-        m.rod((x-5.67,f-.223,z+.352),(x+5.81,f-.223,z+.352),.103,'bluecoat',16)
-        for s in SIDES:
-            union(m,(x+s*4.606,f-.223,z+.352),(1,0,0),.103)
-            m.rod((x+s*5.676,f-.223,z+.352),(x+s*5.676,f+.116,z+.352),.103,'bluecoat')
+def radiant_cell(m,x,y,raw,name):
+    from steam_g2 import radiant_shell,casing
+    # Fit the standalone G3 refractory and inspection doors between the original
+    # undercroft and recovery deck. The 29.22 m flue seat stays independent.
+    def fit(u,v,h):
+        return (x+(u-6.215)*1.178,y+(v-12.535)*.768,BASE+(h-.15)*(ROOF-BASE-.18)/17.9)
+    radiant_shell(m,raw,name,fit,name,'ember')
+    casing(m,x,y,ROOF-.185,12.94,12.94,.185,.26,'gun')
+    # Infill below the roof catwalk and cap the cut rear face of the casing.
+    casing(m,x,y+6.012,BASE,11.97,.457,10.58,.18,'cutRed')
+    for u in (-5.4,-3.6,-1.8,0,1.8,3.6,5.4):
+        m.box(x+u,y+6.252,BASE,.107,.14,10.57,'steel')
+    for d in SIDES:
+        # Steel runners support the outboard plates above the tapered shoulders.
+        for j in range(7):
+            a=(j-3)*1.89
+            m.beam((x+a,y+d*6.27,ROOF-.24),(x+a,y+d*4.53,ROOF-2.86),.147,.19,'steel')
+            m.beam((x+d*6.27,y+a,ROOF-.24),(x+d*4.53,y+a,ROOF-2.86),.147,.19,'steel')
+        m.box(x,y+d*6.36,ROOF-.38,12.78,.166,.212,'relay')
+        m.box(x+d*6.36,y,ROOF-.38,.166,12.78,.212,'relay')
+        # Instrumentation below the heater observation doors.
+        u=x+d*4.62
+        casing(m,u,y-6.26,BASE+.33,1.27,.37,1.59,.117,'steel')
+        m.box(u,y-6.463,BASE+1.16,.94,.064,.52,'graphite')
+        for j in (-1,0,1):
+            dial(m,u+j*.32,y-6.51,BASE+1.43,.12)
+        for j in range(4):
+            m.box(u,y-6.459,BASE+.48+j*.119,.91,.087,.042,'inox')
     for s in SIDES:
         u=x+6.355*s
         for i in range(4):
             v=y-.475+i*1.426
-            m.roundpipe([(u-.15*s,v,6.23),(u+.57*s,v,6.23),(u+.57*s,v,16.432),
-                         (u-.15*s,v,16.432)],.237,'inox',.372)
+            m.roundpipe([(u-.78*s,v,6.23),(u+.57*s,v,6.23),(u+.57*s,v,16.432),
+                         (u-2.52*s,v,16.432)],.237,'inox',.372)
             for h in (7.018,14.69):union(m,(u+.57*s,v,h),(0,0,1),.237,10)
             m.box(u+.308*s,v,11.06,.651,.141,.148,'gun')
         for i in range(4):
             v=y-4.61+i*.78;h=7.06+i*.579
-            m.rod((u-.206*s,v,h),(u+.193*s,v,h),.246,'gun',28)
+            m.rod((u-.86*s,v,h),(u+.193*s,v,h),.246,'gun',28)
             if x*s<0:m.rod((u+.183*s,v,h),(u+.238*s,v,h),.286,'steel',28)
 
 
@@ -131,12 +139,14 @@ def quench(m,x,y):
 
 
 def heaters(m):
+    import gzip
+    from pathlib import Path
+    raw=json.loads(gzip.decompress((Path(__file__).resolve().parents[4]/'art_source/industrial_cores/large/oil_bays/coker-g2/reformer_firebox.json.gz').read_bytes()))
     for y in (-17,0):
         for x in (-8.5,8.5):
             m.group('Furnace %g %g'%(x,y))
             undercroft(m,x,y)
-            radiant_box(m,x,y,single_manway=False)
-            burner_faces(m,x,y)
+            radiant_cell(m,x,y,raw,'Furnace %g %g'%(x,y))
             recovery(m,x,y)
             chimney(m,x,y)
             access(m,x,y,offset=-3.24 if x>0 else 3.24)
