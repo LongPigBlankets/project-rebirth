@@ -12,6 +12,11 @@ from verify import check_windows
 DEST=ROOT/'art_source/industrial_cores/large/polymer/rubber-curing'
 KEY='rubber_curing'
 MODEL=DEST/(KEY+'.blend')
+def select_g2():
+    global DEST,MODEL
+    DEST=DEST.with_name('rubber-curing-g2')
+    MODEL=DEST/(KEY+'_g2.blend')
+
 VIEWS=[
  ('Conveyor',(6,0,5.36),(.38,-1,.79),34,(1680,1010)),
  ('Collection',(-4,-10,3.7),(.001,-.008,1),32,(1350,1500)),
@@ -28,7 +33,20 @@ def render(sc,name):
     sc.render.resolution_percentage=54 if 'draft' in args else 100
     sc.cycles.samples=3 if 'draft' in args else (9 if name in ('Handoff','Overview','Conveyor') else 6)
     sc.render.filepath=str(DEST/(name+'.png'))
+    if name=='Joint' and sc['grade']==2:
+        # The cutaway camera is inside the service hood, below the deck.
+        light=bpy.data.lights.new('Inspection light','AREA')
+        light.shape='RECTANGLE'
+        light.size=2.5
+        light.size_y=4.4
+        light.energy=290
+        ob=bpy.data.objects.new(light.name,light)
+        ob.location=(-20,-30,3.18)
+        sc.collection.objects.link(ob)
     bpy.ops.render.render(write_still=True)
+    if name=='Joint' and sc['grade']==2:
+        bpy.data.objects.remove(ob,do_unlink=True)
+        bpy.data.lights.remove(light)
 
 def checks(sc):
     from mathutils.bvhtree import BVHTree
@@ -55,8 +73,8 @@ def checks(sc):
     contact('Utility 4','Steam skid / receivers')
     for name in ('Rubber / ring stacks','Rubber / accordion stack'):
         assert sum(o.name.startswith(name) for o in sc.objects)==20
-    for tip in ('export belt','trestles','lift','collection','bundles'):
-        piece='Rubber transfer / '+tip
+    for tip in ('export belt','trestles','lift','collection','Belt cleats' if sc['grade']==2 else 'bundles'):
+        piece=tip if tip=='Belt cleats' else 'Rubber transfer / '+tip
         for ob in sc.objects:
             if ob.name.startswith(('Utility ','Service flange ','Cure / insulated','Hall /','Calender ')):
                 assert not mesh(piece).overlap(mesh(ob.name)),(piece,ob.name)
@@ -65,11 +83,29 @@ def checks(sc):
     for i in (0,1):contact('Rubber transfer / collection','Folder %d / takeoff'%i)
     print('Verified equipment contacts',len(pairs),'and two clear sheet paths',flush=True)
 
+def animate_g1(sc,m):
+    for name in m.pivots:
+        ob=sc.objects[name]
+        for f in range(1,98,4):
+            phase=(f-1)*tau/96
+            if name.startswith('Hall press'):
+                ob.location.z=m.pivots[name][2]-.694*(1-cos(phase+int(name[-1])*.66))
+                ob.keyframe_insert('location',index=2,frame=f)
+            else:
+                if name.startswith('Folder'):
+                    angle=.26*sin(2*phase)
+                elif 'guide' in name:angle=-phase*3*(-1)**int(name[-1])
+                else:angle=phase*2*(-1)**int(name[-1])
+                ob.rotation_euler[1]=angle
+                ob.keyframe_insert('rotation_euler',index=1,frame=f)
+
 def build(game=False):
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    matcache.clear()
-    PLAN.append(dict(id=KEY,grades=[[4]],plot=[40,60,40],motion='Calenders, guides and moulding presses'))
-    m=Studio(KEY,1)
+    grade=2 if MODEL.stem.endswith('_g2') else 1
+    if grade==2:
+        import rubber_g2
+        rubber_g2.colours()
+    PLAN.append(dict(id=KEY,grades=[[4],[6]],plot=[40,60,40],motion='Calenders, guides and moulding presses'))
+    m=Studio(KEY,grade)
     build_bay(m,game)
     if game:receiving_head(m,True)
     tris=m.finish()
@@ -96,7 +132,10 @@ def build(game=False):
             bs.inputs['Coat Weight'].default_value=.24
             bs.inputs['Roughness'].default_value=.42
         if name=='clear':bs.inputs['Roughness'].default_value=.09
-    sc['model']=KEY+'_g1'
+    sc['model']=KEY+'_g'+str(grade)
+    sc['grade']=grade
+    sc['tech_level']=m.t
+    if grade==2: rubber_g2.finishes()
     sc['footprint_m']=[40,60]
     endpoints=dict(ports(KEY),rubber_out=[20,0,BELT_Z])
     sc['ports']=json.dumps(endpoints)
@@ -108,11 +147,12 @@ def build(game=False):
         marker.location=p
         marker.empty_display_size=.16
     bpy.context.view_layer.update()
-    if game:
+    if game or grade==2:
         # The receiver belongs to the bay so it appears on just the fitted
         # station, including mirrored slots. Reuse one folded stock mesh.
-        for key in ('rollers','housing'):
-            sc.objects['Rubber receiver / '+key].location.x=20
+        if game:
+            for key in ('rollers','housing'):
+                sc.objects['Rubber receiver / '+key].location.x=20
         template=sc.objects['Rubber / accordion stack']
         for j in range(6):
             bundle=template.copy()
@@ -120,7 +160,7 @@ def build(game=False):
             bundle.rotation_euler=(0,0,0)
             bundle.location=(0,0,0)
             sc.collection.objects.link(bundle)
-        return sc
+        if game:return sc
     pts=[ob.matrix_world@Vector(v) for ob in sc.objects if ob.get('assembly') for v in ob.bound_box]
     bounds=[(round(min(v[i] for v in pts),4),round(max(v[i] for v in pts),4)) for i in range(3)]
     print('Bounds',bounds,'triangles',tris,flush=True)
@@ -129,33 +169,23 @@ def build(game=False):
     sc.frame_start=1
     sc.frame_end=96
     sc.render.fps=24
-    for name in m.pivots:
-        ob=sc.objects[name]
-        for f in range(1,98,4):
-            phase=(f-1)*tau/96
-            if name.startswith('Hall press'):
-                ob.location.z=m.pivots[name][2]-.694*(1-cos(phase+int(name[-1])*.66))
-                ob.keyframe_insert('location',index=2,frame=f)
-            else:
-                if name.startswith('Folder'):
-                    angle=.26*sin(2*phase)
-                elif 'guide' in name:angle=-phase*3*(-1)**int(name[-1])
-                else:angle=phase*2*(-1)**int(name[-1])
-                ob.rotation_euler[1]=angle
-                ob.keyframe_insert('rotation_euler',index=1,frame=f)
+    if grade==2: rubber_g2.animate(sc,m)
+    else: animate_g1(sc,m)
     sc.frame_set(1)
     for view in VIEWS:camera(sc,*view)
     sc.camera=sc.objects['Overview']
     sc.objects['Workshop'].data.clip_start=232.5
-    check_windows(sc,1)
-    if 'verify' in args: checks(sc)
+    check_windows(sc,grade)
+    if 'verify' in args:
+        checks(sc)
+        if grade==2:rubber_g2.validate(sc)
     save(MODEL)
 
 def attach(grade):
     if not any(f['id']==KEY for f in PLAN):
         PLAN.append(dict(id=KEY,grades=[[4]],plot=[40,60,40],motion='Receiving table'))
     m=Studio(KEY,1)
-    receiving_head(m)
+    receiving_head(m,game=MODEL.stem.endswith("_g2"))
     m.finish()
     steel()
     finish()
@@ -167,6 +197,11 @@ def attach(grade):
     key='polymer' if grade==1 else 'polymer_g2'
     label='Attached-G'+str(grade)
     sc['model']=KEY+'_attached'
+    if MODEL.stem.endswith('_g2'):
+        sc.frame_end=864
+        sc.render.fps=24
+        sc['grade']=2
+        sc['tech_level']=6
     core=instance(sc,DEST.parents[1]/key/(key+'.blend'),'Polymer Works',(0,0,0))
     bay=instance(sc,MODEL,'Rubber and Curing',(-40,-30,0))
     fits=verify(bay,core)
@@ -220,20 +255,27 @@ def attach(grade):
     assert all(lib.filepath.startswith('//') and not lib.is_missing for lib in bpy.data.libraries)
     if 'check_fit' in args:return
     render(sc,label)
-    if grade==1:
+    if grade==1 or MODEL.stem.endswith('_g2'):
         render(sc,'Handoff')
-        render(sc,'Plant')
+        if grade==1:render(sc,'Plant')
         render(sc,'Joint')
         render(sc,'Courtyard')
 
 if __name__=='__main__':
     args=sys.argv[sys.argv.index('--')+1:]
+    if 'g2' in args:
+        select_g2()
+        VIEWS.extend([('Presses',(3,15.24,4.21),(1,-.35,.93),29,(1480,980)),
+                      ('Glass',(-11,4,7.58),(1,-.1,.115),40,(1580,930))])
     DEST.mkdir(parents=True,exist_ok=True)
     if 'build' in args:build()
+    if 'joint' in args:
+        bpy.ops.wm.open_mainfile(filepath=str(DEST/'Attached-G2.blend'))
+        render(bpy.context.scene,'Joint')
     if 'review' in args or any(name in args for name,*_ in VIEWS):
         bpy.ops.wm.open_mainfile(filepath=str(MODEL))
         sc=bpy.context.scene
         for name,*_ in VIEWS:
             if 'review' in args or name in args:render(sc,name)
     if 'attached' in args or 'check_fit' in args:
-        for grade in (1,2):attach(grade)
+        for grade in ((2,) if 'g2' in args else (1,2)):attach(grade)

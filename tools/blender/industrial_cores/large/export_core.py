@@ -10,10 +10,11 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'production_pass'))
 from finish_channels import pack,output_dir,compact_large_glb
 sc=bpy.context.scene
-if sc['model']=='rubber_curing_g1':
+if sc['model'] in ('rubber_curing_g1','rubber_curing_g2'):
     sys.path.insert(0,str(Path(__file__).resolve().parent))
-    from build_rubber_curing import build as rubber_scene
-    sc=rubber_scene(game=True)
+    import build_rubber_curing
+    if sc['model']=='rubber_curing_g2':build_rubber_curing.select_g2()
+    sc=build_rubber_curing.build(game=True)
 if sc['model']=='manufacturing_g2':
     import sys
     sys.path.insert(0,str(Path(__file__).resolve().parent))
@@ -63,6 +64,7 @@ process_bays['polymer_heat_recovery_g2']=('polymer_heat_recovery',4)
 process_bays['extrusion_granulation_g1']=('extrusion_granulation',0)
 process_bays['extrusion_granulation_g2']=('extrusion_granulation',4)
 process_bays['rubber_curing_g1']=('rubber_curing',0)
+process_bays['rubber_curing_g2']=('rubber_curing',6)
 process_bays['blending_formulation_g1']=('blending_formulation',0)
 process_bays['salts_alkalis_g1']=('salts_alkalis',0)
 process_bays['reaction_recovery_g1']=('reaction_recovery',0)
@@ -204,7 +206,7 @@ for ob in list(sc.objects):
     label=ob.name
     ob.name=''.join(c for c in label if c.isalnum())
     # Bake vertex colours only once on linked robots and switchyard transformers.
-    if sc['model'] in ('robotics_automation','power_g2','manufacturing_g2','solvent_recovery_g1','solvent_recovery_g2','rubber_curing_g1') and mesh.color_attributes.get('Col'):
+    if sc['model'] in ('robotics_automation','power_g2','manufacturing_g2','solvent_recovery_g1','solvent_recovery_g2','rubber_curing_g1','rubber_curing_g2') and mesh.color_attributes.get('Col'):
         continue
     transformer=ob.get('source_asset')=='assets/buildings/reviewed/transformer_g2.glb'
     colors=transformer_colors(ob) if transformer else np.array([mat.diffuse_color[:] for mat in mesh.materials],dtype='f')

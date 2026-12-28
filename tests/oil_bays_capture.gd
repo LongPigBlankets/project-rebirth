@@ -36,6 +36,10 @@ func show_plant() -> void:
 	viewport.add_child(sun)
 	viewport.msaa_3d=Viewport.MSAA_4X
 	var options_g2:=OS.get_cmdline_user_args()
+	if "rubber-g2" in options_g2:
+		await rubber_cycle_g2(viewport,camera)
+		quit()
+		return
 	if "polymer-heat-g2" in options_g2:
 		await polymer_heat_cycle(viewport,camera)
 		quit()
@@ -581,6 +585,76 @@ func polymer_heat_cycle(viewport:SubViewport,camera:Camera3D) -> void:
 			host.visible=f<40 or f>=238
 		block.operation_working=not ((f>=102 and f<121) or (f>=166 and f<185))
 		Works.sync(unit,block,1./30.,world)
+		await process_frame
+		RenderingServer.force_draw(false)
+		viewport.get_texture().get_image().save_png(folder+"/%03d.png"%f)
+
+func rubber_cycle_g2(viewport:SubViewport,camera:Camera3D) -> void:
+	var world:=WorldState.new()
+	var core:=world.place_building("polymer_works_g2",Vector2i(69,110),0,true)
+	var site:=WorldState.Manufacturing.layout(core,"WS")
+	var block:=world.place_building(Definitions.RUBBER_CURING,site.tile,site.rotation,true)
+	var host:=Node3D.new()
+	viewport.add_child(host)
+	host.position=core.world_position()-block.world_position()
+	Works.build(host,core,world)
+	var unit:=Node3D.new()
+	viewport.add_child(unit)
+	var doc:=GLTFDocument.new()
+	var state:=GLTFState.new()
+	var err:=doc.append_from_file("res://art_source/industrial_cores/large/polymer/rubber-curing-g2/stage/rubber_curing/rubber_curing_g2.glb",state)
+	assert(err==OK)
+	Works.bind_model(unit,block,doc.generate_scene(state),world)
+	var station:=host.find_child("Station_west_south",true,false) as Node3D
+	for i in 5:
+		var port:=unit.find_child("Port_service_"+str(i),true,false) as Node3D
+		assert(port.global_position.distance_to(station.global_position+Vector3.FORWARD*(i-2)*1.057)<.001)
+	assert(unit.find_child("Port_rubber_out",true,false).global_position.distance_to(station.global_position+Vector3.UP*6.)<.001)
+	var parts:Dictionary=unit.get_meta("mechanisms")
+	for mesh in unit.find_children("*","MeshInstance3D",true,false):
+		if mesh.name=="WindowPane":assert(mesh.material_override==Works.glass)
+		else:assert(Works._has_finish(mesh),str(mesh.name))
+	var pose:=func():return parts.values().map(func(part):return part.transform)
+	var start:Array=pose.call()
+	assert(parts.size()==36,str(parts.keys()))
+	block.operation_working=true
+	var moved:Dictionary={}
+	for frame in 144:
+		Works.sync(unit,block,1./24.,world)
+		for i in parts.size():
+			if not start[i].is_equal_approx(parts.values()[i].transform):
+				moved[parts.keys()[i]]=true
+		if frame%12==0:
+			var paused:Array=pose.call()
+			block.operation_working=false
+			Works.sync(unit,block,.15,world)
+			assert(paused==pose.call())
+			block.operation_working=true
+			block.enabled=false
+			Works.sync(unit,block,.15,world)
+			assert(paused==pose.call())
+			block.enabled=true
+	assert(moved.size()==parts.size(),str(moved.keys()))
+	print("G2 rubber verified all five pipes, transfer, glass, materials and ",moved.size()," moving parts, idle and disabled states.")
+	if "check" in OS.get_cmdline_user_args():return
+	var folder:="/tmp/rebirth-g2-rubber"
+	DirAccess.make_dir_recursive_absolute(folder)
+	viewport.size=Vector2i(1280,880)
+	var shots:={
+		0:[Vector3(20,11,-26),Vector3(.56,1.61,1),190.],
+		36:[Vector3(0,9,0),Vector3(1,.65,.37),76.],
+		98:[Vector3(10,6.3,14.4),Vector3(1,.49,.43),29.],
+		165:[Vector3(3.9,4.3,-15.5),Vector3(1,.95,.46),27.],
+		236:[Vector3(-5.2,5.3,0),Vector3(.16,.28,-1),21.],
+		378:[Vector3(17,6.5,0),Vector3(-.5,.65,1),22.]}
+	for f in 450:
+		if shots.has(f):
+			var shot:Array=shots[f]
+			camera.size=shot[2]
+			camera.position=shot[0]+shot[1]*98.
+			camera.look_at(shot[0])
+			host.visible=f<36 or f>=378
+		Works.sync(unit,block,1./24.,world)
 		await process_frame
 		RenderingServer.force_draw(false)
 		viewport.get_texture().get_image().save_png(folder+"/%03d.png"%f)

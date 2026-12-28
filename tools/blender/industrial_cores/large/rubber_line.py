@@ -118,6 +118,13 @@ def console(m,x,y,z):
 def roller(m,x,y,z,w,r,k):
     m.rod((x,y-w/2,z),(x,y+w/2,z),r,k,64)
     for s in SIDES:
+        if m.g==2:
+            # Asymmetric registration marks on the free shoulders make shaft
+            # motion legible without interrupting the rubber contact patch.
+            for j,k in ((0,'signal'),(1,'navyGuard')):
+                a=.21*j
+                m.rot(x+(r+.003)*sin(a),y+s*(w/2-.179),z+(r+.003)*cos(a),
+                      .142,.284,.011,k,(0,a,0))
         a=y+s*w/2
         m.rod((x,a,z),(x,a+.085*s,z),r*1.006,'darkRoll',56)
         m.rod((x,a+s*.08,z),(x,a+s*.19,z),r*.93,'silver',56)
@@ -154,7 +161,7 @@ def calender(m,i,y):
             for q in range(8):
                 u=X+.6*cos(tau*q/8);w=z+.6*sin(tau*q/8)
                 m.rod((u,v+.765*s,w),(u,v+.83*s,w),.063,'silver',6)
-            if s==-1 and row in (1,3):
+            if m.g==1 and s==-1 and row in (1,3):
                 m.rod((X,v-.86,z),(X,v-1.29,z),.108,'brass')
                 m.ring(X,v-1.27,z,.48,.059,'silver','Y',32)
                 for q in range(5):m.rod((X,v-1.27,z),(X+.47*cos(tau*q/5),v-1.27,z+.47*sin(tau*q/5)),.032,'steel')
@@ -397,7 +404,12 @@ def build_bay(m,game=False):
     floor(m,False)
     station(m,False,exposed=True)
     m.window_bays=[]
-    workshop(m)
+    if m.g==2:
+        import rubber_g2
+        rubber_g2.glass_hall(m)
+        rubber_g2.servo_controls(m)
+    else:
+        workshop(m)
     curing(m)
     for i,y in enumerate(LINES):calender(m,i+1,y)
     shelves(m)
@@ -405,7 +417,7 @@ def build_bay(m,game=False):
     receiver_skid(m)
     services(m)
     envelope_detail(m)
-    rubber_transfer(m,game)
+    rubber_transfer(m,game or m.g==2)
 
 def mixer(m):
     x,y=-11.64,-22.07
@@ -444,17 +456,18 @@ def mixer(m):
             m.beam((u,-28.6,lo+.25),(u,-26.21,hi-.17),.127,.107,'steel')
     for z in (5.52,11.62,15.6):rail(m,(-8.58,-26.23,z),(-7.5,-26.23,z))
     m.group('Mixer / twin feed hoppers')
+    tank='polished' if m.g==2 else 'linenPanel'
     for v in (y-1.53,y+1.53):
-        m.cyl(x,v,15.23,.57,1.67,'linenPanel',48,1.31)
-        m.cyl(x,v,16.89,1.31,2.35,'linenPanel',48)
-        m.cyl(x,v,19.23,1.31,.38,'linenPanel',48,.57)
+        m.cyl(x,v,15.23,.57,1.67,tank,48,1.31)
+        m.cyl(x,v,16.89,1.31,2.35,tank,48)
+        m.cyl(x,v,19.23,1.31,.38,tank,48,.57)
         for z in (17.,19.23):collar(m,x,v,z,1.33,'steel',.145,18)
         m.cyl(x,v,11.17,.555,4.16,'steel',36)
         m.box(x,v,13.47,1.45,1.41,.91,'pinePress',.13)
         drive(m,x+1.14,v,13.94,'tealmotor',.95,.348)
         m.cyl(x,v,19.59,.56,.13,'graphite',36)
     m.group('Mixer / tangential rotors')
-    m.box(x,y,6.25,4.95,5.46,5.52,'linenPanel',.42)
+    m.box(x,y,6.25,4.95,5.46,5.52,'polished' if m.g==2 else 'linenPanel',.42)
     for s in SIDES:
         v=y+1.21*s
         m.rod((x-2.73,v,8.04),(x+2.84,v,8.04),1.388,'ivoryTrim',52)
@@ -501,9 +514,10 @@ def mixer(m):
 
 def receiver_skid(m):
     m.group('Steam skid / receivers')
+    tank='polished' if m.g==2 else 'linenPanel'
     for j,a in enumerate((-14.91,-8.68)):
         plinth(m,a,25.46,5.62,5.68)
-        vessel(m,a,25.46,.494,2.04,9.87,'linenPanel','steel',legs=.914)
+        vessel(m,a,25.46,.494,2.04,9.87,tank,'steel',legs=.914)
         for z in (2.51,8.25):collar(m,a,25.46,z,2.069,'galv',.103)
         run(m,[(a,25.46,10.22),(a,25.46,11.57),(a,22.46,11.57),(a,22.46,2.16),(a,23.75,2.16)],.154)
         dial(m,a+.71,23.49,4.86,.28)
@@ -514,6 +528,10 @@ def receiver_skid(m):
     for y in (23.58,26.87):
         pump(m,-2.38,y,'tealmotor',1.14)
         run(m,[(-4.11,y,1.445),(-5.29,y,1.445),(-5.29,y,3.67),(-7.635,y,3.67)],.176)
+    if m.g==2:
+        from rubber_g2 import ring_presses
+        ring_presses(m)
+        return
     m.group('Cure / ring tooling and trim')
     for y in (9.44,15.37,21.3):
         plinth(m,4.38,y,6.48,4.67)

@@ -158,7 +158,7 @@ static func bind_model(parent:Node3D,b,model:Node3D,world=null) -> void:
 			if key in ["Rotarykiln","Kilnpinion","Burnerports"] or key.begins_with("Compressorcoupling") or key.begins_with("Pumpcoupling"):
 				parts[key]=part
 			if b.kind==Definitions.RUBBER_CURING:
-				if key in ["Beltcleats","Sheetcarriage"] or key.begins_with("Transitbundle") or key.ends_with("swingguide") or key.match("Hallpress?") or key.match("Calender?drum?") or key.match("Calender?guide?"):
+				if key.match("Ringlid?") or key in ["Beltcleats","Sheetcarriage"] or key.begins_with("Transitbundle") or key.ends_with("swingguide") or key.match("Hallpress?") or key.match("Calender?drum?") or key.match("Calender?guide?"):
 					parts[key]=part
 			if b.kind==Definitions.EXTRUSION:
 				if key=="Basinwatersurface":
@@ -414,6 +414,12 @@ static func _rubber_motion(parts:Dictionary,t:float) -> void:
 		load.scale=Vector3(1.,fraction,1.)
 		load.position=centre-Vector3.UP*(.32*fraction)
 	var phase:=t*TAU/4.
+	if parts.has("Ringlid0"):
+		for i in 3:
+			var stroke:=fposmod(t+i*2.,PERIOD)
+			parts["Ringlid"+str(i)].rotation.z=-PI*.5*(smoothstep(.5,1.85,stroke)-smoothstep(2.7,4.05,stroke))
+		for i in 6:
+			parts["Aircoolerrotor"+str(i)].rotation.y=t*TAU
 	for i in 5:
 		parts["Hallpress"+str(i)].position.y=5.08-.694*(1.-cos(phase+i*.66))
 	for line in 2:
