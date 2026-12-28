@@ -28,6 +28,28 @@ The owner's answers to the 28 points in `manufacturing-open-recipes.md`, now in 
 
 Limestone and lime are two goods in the game. The other input to lime is heat and the other output is CO2, as in a real lime kiln.
 
+## Alloys
+
+Owner, 28 December 2026: "multiple routes into each alloy grade. Process chamber should make all of those combos". Every grade now has two to four routes, and the Process Chamber of that grade runs all of them. A chamber one grade lower runs them at half speed.
+
+| Grade | Routes (those that give a molten alloy also take High heat) |
+|---|---|
+| Durable 1 | steel + carbon; steel + ferromanganese; **iron + ferrochrome** (white cast iron) |
+| Durable 2 | steel G3 + tungsten + carbon G3; tungsten + carbon + cobalt; Durable G1 + tungsten + ferrochrome; **steel G2 + ferrochrome + vanadium** (chrome-vanadium steel) |
+| Durable 3 | silicon + carbon; Durable G2 + molybdenum + cobalt |
+| Durable 4 | Durable G3 + diamond G2; tungsten + titanium + carbon G3 + cobalt |
+| Flexible 1 | copper G2 + zinc; copper G2 + tin |
+| Flexible 2 | Flexible G1 + tin; copper G3 + nickel; **copper G2 + aluminium** (aluminium bronze) |
+| Flexible 3 | steel G3 + nickel; Flexible G2 + nickel + titanium |
+| Flexible 4 | nickel + titanium; Flexible G3 + cobalt + molybdenum |
+
+- The three in bold are new. Their amounts, one of each metal to one of the alloy, follow the older recipes and are *mine*, as are their grades.
+- Lightweight, High-Temperature and Conductive Alloy already had two to four routes per grade and stay as they were.
+- Stainless steel is High-Temperature Alloy G1 from steel + ferrochrome.
+- The Rolling Mill keeps its rebar from Durable Alloy G2. All routes to a grade give the same good, so the mill also rolls white cast iron and carbide, which no real mill could.
+
+Check: `tests/alloy_routes_test.gd`.
+
 ## Vinegar and acid
 
 Owner, later the same day: "separate vinegar from acid and make acid have only 3 grades not 4". Vinegar no longer turns into acid.
@@ -84,4 +106,4 @@ The first four are Machine Tool work, so a Workshop does them at half speed. Too
 - Some old one-piece repairs cost more than a new piece, such as rebuilding a Magnetic Core. They were not on the list.
 - The new amounts were run in tests, not played.
 
-Code: `tools/recipe_revisions.py` (`shift_copper`, `materials`), `data/catalog/recipes.json` for the older recipes.
+Code: `tools/recipe_revisions.py` (`shift_copper`, `materials`, `alloys`), `data/catalog/recipes.json` for the older recipes.

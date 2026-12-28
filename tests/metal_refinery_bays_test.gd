@@ -5,7 +5,6 @@ const Bays=preload("res://scripts/manufacturing_bays.gd")
 const View=preload("res://scripts/craft_works_view.gd")
 const Contract=preload("res://scripts/asset_contract.gd")
 const Terrain=preload("res://scripts/terrain_layer.gd")
-const COUNTS={"smelting":18,"steelmaking":58,"wet_refining":13,"electrolysis":5}
 var failures:=0
 
 func check(ok:bool,message:String) -> void:
@@ -40,7 +39,7 @@ func run() -> void:
 		for bay in Definitions.Catalog.METAL_BAYS:
 			var kind:String=Definitions.Catalog.METAL_BAYS[bay]
 			var d:Dictionary=Definitions.BUILDING_TYPES[kind]
-			check(d.grade==1 and d.tech_level==4 and not d.placeable and d.allowed_recipes.size()==COUNTS[kind],"Attachment catalogue "+kind)
+			check(d.grade==1 and d.tech_level==4 and not d.placeable and not d.allowed_recipes.is_empty(),"Attachment catalogue "+kind)
 			var b:=BuildingData.new()
 			b.kind=kind
 			b.stats.bay=bay

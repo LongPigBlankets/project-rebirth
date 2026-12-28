@@ -77,7 +77,10 @@ VEHICLES = {
     ('military_vehicles', 4, 'Vehicle overhaul'): [DIESEL],
 }
 GRADES = {('piping', 1): 'Clay, lead or iron', ('piping', 2): 'Steel or copper',
-          ('wire', 1): 'Iron or salvaged'}
+          ('wire', 1): 'Iron or salvaged',
+          # The same metal has the same name while it is molten or glowing.
+          **{(state+good, level): name for state in ('', 'molten_', 'hot_cast_') for good, level, name in [
+              ('durable_alloy', 1, 'Hardened steel or white cast iron'), ('flexible_alloy', 2, 'Spring copper or aluminium bronze')]}}
 # Owner, 26 December 2026: stale diesel can be freshened from Tech Level 2.
 # Water settles out in the tank and clay filters take out the gums.
 FRESHEN = 'order_diesel_2_80027911464e'
@@ -908,6 +911,34 @@ def rolling_mills(orders):
         orders.insert(at, order)
 
 
+# Owner, 28 December 2026: several routes into every grade of alloy, all of them at the Process Chamber. These three were missing. The amounts
+# follow the older alloy recipes, one of each metal to one of the alloy, and are mine.
+ALLOYS = [
+    # id, good, its grade, label, metals, detail, listed after
+    ('durable_alloy_1_white_cast_iron', 'durable_alloy', 1, 'White cast iron', [line('iron', 1), line('ferrochrome', 1)],
+     'Hard, cheap and brittle. Made straight from iron, without steel.', 'durable_alloy_1_b7048ae4658e'),
+    ('durable_alloy_2_chrome_vanadium', 'durable_alloy', 2, 'Chrome-vanadium steel', [line('steel', 1, 2), line('ferrochrome', 1), line('vanadium', 1)],
+     'The steel of spanners and springs. The only route to this grade without tungsten.', 'durable_alloy_2_64a4ddfbac3e'),
+    ('flexible_alloy_2_aluminium_bronze', 'flexible_alloy', 2, 'Aluminium bronze', [line('copper', 1, 2), line('aluminium', 1)],
+     'For bearings, valves and ship propellers. Needs neither tin nor nickel.', 'flexible_alloy_2_324bcf19a3ee'),
+]
+NAMES_ALLOYS = {'durable_alloy': 'Molten Durable Alloy', 'flexible_alloy': 'Molten Flexible Alloy'}
+
+
+def alloys(orders):
+    """The orders of the table above, at the same machines as the recipe they are listed after."""
+    ids = ['order_'+row[0] for row in ALLOYS]
+    orders[:] = [order for order in orders if order['id'] not in ids]
+    for key, good, level, label, metals, detail, after in ALLOYS:
+        at, beside = next((i, r) for i, r in enumerate(orders) if r['id'] == 'order_'+after)
+        assert beside['building_type'].startswith('process_chamber') and beside['produces'][0]['grade'] == level, after
+        order = manufacture(good, NAMES_ALLOYS[good], level, label, 'Alloys and parts', 'metallurgy', list(beside['hosts']),
+                            [dict(entry) for entry in metals] + [line('heat', 1, 3)], detail)
+        order.update(id='order_'+key, produces=[out('molten_'+good, 1, level)])
+        order['production']['station'] = beside['production']['station']
+        orders.insert(at+1, order)
+
+
 def leave_metals(orders):
     """What is still listed at a Liquid Reactor without a place in the table above is a metal, and has its bay by now."""
     kept = {'order_'+key for keys in LIQUID_ORDERS.values() for key in keys}
@@ -1002,6 +1033,7 @@ def revise(export):
     concrete(orders)
     materials(orders)
     rolling_mills(orders)
+    alloys(orders)
     material_grades(export)
     arc_furnaces(orders)
     # Both core grades run the same orders.
