@@ -1,0 +1,46 @@
+{
+  "store": {
+    "banks": 2,
+    "height_m": 6.0,
+    "levels": 5,
+    "aisle_m": 3.598,
+    "pallets": {
+      "hard hats": 25,
+      "plastic bottles": 24,
+      "lined nurdle baskets": 21
+    }
+  },
+  "flange_errors_mm": {
+    "west_south": [
+      0.003815,
+      0.001907,
+      0.0,
+      0.001907,
+      0.0
+    ],
+    "west_north": [
+      0.0,
+      0.001907,
+      0.0,
+      0.001907,
+      0.003815
+    ],
+    "east_south": [
+      0.003815,
+      0.001907,
+      0.0,
+      0.001907,
+      0.0
+    ],
+    "east_north": [
+      0.0,
+      0.001907,
+      0.0,
+      0.001907,
+      0.003815
+    ]
+  },
+  "animated_fans": 10,
+  "glass_opacity_per_face": 0.027,
+  "animated_pump_couplings": 4
+}

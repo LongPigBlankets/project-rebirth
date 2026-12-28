@@ -36,7 +36,7 @@ func show_plant() -> void:
 	viewport.add_child(sun)
 	viewport.msaa_3d=Viewport.MSAA_4X
 	var options_g2:=OS.get_cmdline_user_args()
-	for target in ["distillation-g2","finishing-g2","steam-cracker-g2","reformer-g2","gas-treatment-g2","synthesis-finishing-g2"]:
+	for target in ["distillation-g2","finishing-g2","steam-cracker-g2","reformer-g2","gas-treatment-g2","synthesis-finishing-g2","solvent-recovery-g2"]:
 		if target in options_g2:
 			await oil_cycle_g2(viewport,camera,target)
 			quit()
@@ -255,6 +255,7 @@ func coker_g2(viewport:SubViewport,camera:Camera3D) -> void:
 
 # Use the standard mechanism driver for the installed G2 process attachments.
 func oil_cycle_g2(viewport:SubViewport,camera:Camera3D,target:String) -> void:
+	var recovery:=target=="solvent-recovery-g2"
 	var synthesis:=target=="synthesis-finishing-g2"
 	var treatment:=target=="gas-treatment-g2"
 	var cracker:=target=="steam-cracker-g2"
@@ -263,7 +264,7 @@ func oil_cycle_g2(viewport:SubViewport,camera:Camera3D,target:String) -> void:
 	var petrochemical:=cracker or reformer or treatment or synthesis
 	var kind:="fuel_finishing_recovery" if finishing else target.trim_suffix("-g2").replace("-","_")
 	var world:=WorldState.new()
-	var core:=world.place_building("petrochemical_plant_g2" if petrochemical else "petroleum_refinery_g2",Vector2i(69,110),0,true)
+	var core:=world.place_building("polymer_works_g2" if recovery else "petrochemical_plant_g2" if petrochemical else "petroleum_refinery_g2",Vector2i(69,110),0,true)
 	var site:=WorldState.Manufacturing.layout(core,"WS")
 	var block:=world.place_building(kind,site.tile,site.rotation,true)
 	var host:=Node3D.new()
@@ -272,16 +273,26 @@ func oil_cycle_g2(viewport:SubViewport,camera:Camera3D,target:String) -> void:
 	Works.build(host,core,world)
 	var unit:=Node3D.new()
 	viewport.add_child(unit)
-	Works.build(unit,block,world)
+	if recovery:
+		var doc:=GLTFDocument.new()
+		var state:=GLTFState.new()
+		var path:="res://art_source/industrial_cores/large/polymer/recovery-g2/stage/solvent_recovery/solvent_recovery_g2.glb"
+		var status:=doc.append_from_file(path,state)
+		assert(status==OK)
+		Works.bind_model(unit,block,doc.generate_scene(state),world)
+	else:
+		Works.build(unit,block,world)
 	var model:=unit.get_child(0)
-	var asset_key:String="reformer_attachment" if reformer else block.kind
-	assert(model.scene_file_path=="res://assets/buildings/%s/%s_g2.glb"%[asset_key,asset_key])
+	if not recovery:
+		var asset_key:String="reformer_attachment" if reformer else block.kind
+		assert(model.scene_file_path=="res://assets/buildings/%s/%s_g2.glb"%[asset_key,asset_key])
 	var parts:Dictionary=unit.get_meta("mechanisms")
 	var fans:=unit.find_children("Aircoolerrotor*","MeshInstance3D",true,false)
 	var pumps:=unit.find_children("Pumpcoupling*","MeshInstance3D",true,false)
 	var shafts:=unit.find_children("Compressorcoupling*","MeshInstance3D",true,false)
-	if synthesis:
-		assert(fans.size()==6 and pumps.size()==5 and shafts.size()==1)
+	if synthesis or recovery:
+		if recovery:assert(fans.size()==10 and pumps.size()==4 and shafts.is_empty())
+		else:assert(fans.size()==6 and pumps.size()==5 and shafts.size()==1)
 		var glazing:=unit.find_child("WindowPane",true,false) as MeshInstance3D
 		assert(glazing!=null and glazing.material_override==Works.glass and Works.glass.albedo_color.a<.25)
 	elif treatment:
@@ -301,25 +312,26 @@ func oil_cycle_g2(viewport:SubViewport,camera:Camera3D,target:String) -> void:
 		var socket:=unit.find_child("Port_service_"+str(i),true,false) as Node3D
 		assert(socket.global_position.distance_to(station.global_position+Vector3.FORWARD*(i-2)*1.057)<.001)
 	for part in model.find_children("*","MeshInstance3D",true,false):
-		assert(Works._has_finish(part) or (synthesis and part.name=="WindowPane"))
+		assert(Works._has_finish(part) or ((synthesis or recovery) and part.name=="WindowPane"))
 	block.operation_working=true
 	Works.sync(unit,block,.127,world)
 	var running:Array=pose.call()
 	for i in moving.size():
 		assert(not running[i].is_equal_approx(start[i]))
 		assert(running[i].origin.is_equal_approx(start[i].origin))
-		var axis:=Vector3.UP if i<fans.size() else (Vector3.RIGHT if finishing or petrochemical else Vector3.FORWARD)
+		var axis:=Vector3.UP if i<fans.size() else (Vector3.RIGHT if finishing or petrochemical or recovery else Vector3.FORWARD)
 		assert((running[i].basis*axis).is_equal_approx(axis))
 	block.operation_working=false
 	Works.sync(unit,block,.35,world)
-	assert((synthesis or treatment or finishing or not parts.Burnerports.visible) and running==pose.call())
+	assert((recovery or synthesis or treatment or finishing or not parts.Burnerports.visible) and running==pose.call())
 	block.operation_working=true
 	Works.sync(unit,block,3.473,world)
 	for i in moving.size():assert(moving[i].transform.is_equal_approx(start[i]))
 	print("Verified five coupled sockets, packed finishes, %d fans, %d pumps, %d compressor, pause and restart."%[fans.size(),pumps.size(),shafts.size()])
 	if "check" in OS.get_cmdline_user_args():return
 	var folder:="/tmp/rebirth-finishing-cycle" if finishing else "/tmp/rebirth-distillation-cycle"
-	if synthesis:folder="/tmp/rebirth-synthesis-cycle"
+	if recovery:folder="/tmp/rebirth-solvent-cycle"
+	elif synthesis:folder="/tmp/rebirth-synthesis-cycle"
 	elif treatment:folder="/tmp/rebirth-treatment-cycle"
 	elif reformer:folder="/tmp/rebirth-reformer-cycle"
 	elif cracker:folder="/tmp/rebirth-steam-cycle"
@@ -340,7 +352,16 @@ func oil_cycle_g2(viewport:SubViewport,camera:Camera3D,target:String) -> void:
 			[300,Vector3(11.73,2.35,8.9),Vector3(.03,.47,1),4.4],
 			[360,Vector3(-13.7,1.89,24.77),Vector3(-.11,.78,1),3.7]]
 		stops=[[90,112],[165,187],[240,262],[322,339],[382,399]]
-	if synthesis:
+	if recovery:
+		shots=[
+			[0,Vector3(5,14,-1),Vector3(-.35,.88,1),103.],
+			[60,Vector3(-12.5,16.4,-6),Vector3(.6,2.8,.21),45.],
+			[129,Vector3(12,9,-20),Vector3(1,.36,.42),31.],
+			[177,Vector3(10.4,3.8,1),Vector3(1,.69,.33),31.],
+			[215,Vector3(12.98,1.35,4.5),Vector3(.015,.32,1),1.76,1.11],
+			[265,Vector3(2,13,-2),Vector3(-.57,.86,.91),98.]]
+		stops=[[87,102],[233,247]]
+	elif synthesis:
 		shots=[
 			[0,Vector3(3,14,-1),Vector3(-.31,.78,1),99.],
 			[60,Vector3(-8,23,-14),Vector3(.14,2.65,1),21.],
@@ -371,12 +392,20 @@ func oil_cycle_g2(viewport:SubViewport,camera:Camera3D,target:String) -> void:
 			[210,Vector3(-2.7,3.44,24.51),Vector3(.09,.22,1),6.4]]
 		stops=[[94,117],[238,262]]
 	var first:=300 if finishing and "closeups" in OS.get_cmdline_user_args() else 0
-	for f in range(first,300 if petrochemical else (420 if finishing else 324)):
+	var last:=300 if petrochemical or recovery else (420 if finishing else 324)
+	if recovery and "closeups" in OS.get_cmdline_user_args():
+		first=129
+		last=265
+	for f in range(first,last):
 		for shot in shots:
 			if f==shot[0]:
 				camera.size=shot[3]
 				camera.position=shot[1]+shot[2]*(2.4 if finishing and f>=300 else 136.)
 				camera.look_at(shot[1])
+				if recovery:
+					# Look in from the coupling side without cutting through the core.
+					host.visible=f<129 or f>=265
+					camera.near=camera.position.distance_to(shot[1])-shot[4] if shot.size()>4 else .05
 		block.operation_working=true
 		for stop in stops:
 			if f>=stop[0] and f<stop[1]:block.operation_working=false

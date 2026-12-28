@@ -243,11 +243,13 @@ def pump_hall(m):
         m.box(17.24,17.14+i*7.3/26,.11+4.87*(i+1)/26-.075,1.53,.296,.075,'galv')
 
 
-def receivers(m):
+def receivers(m,advanced=False):
     # Condensate header enters from the west, individual drops to the three receivers.
     m.group('Condensate header')
-    run(m,[(-12.92,-8,3.1),(-12.92,-10.65,3.1),(-3.5,-10.65,3.1),
-           (-3.5,-10.65,8.23),(-3.5,6,8.23)],.325)
+    bend=-13.69 if advanced else -10.65
+    if advanced:trestle(m,-8.82,bend,2.77,1.08)
+    run(m,[(-12.92,-8,3.1),(-12.92,bend,3.1),(-3.5,bend,3.1),
+           (-3.5,bend,8.23),(-3.5,6,8.23)],.325)
     for y in (-10.2,-4.,2.,5.75):trestle(m,-3.5,y,7.9,1.08)
     for i,y in enumerate((-7.,-.5,6.)):
         m.group('Recovered solvent / receiver %d'%(i+1))
@@ -279,7 +281,7 @@ def receivers(m):
     for y in (-6.6,-.5,5.67):m.box(10.84,y,.11,.466,.34,1.23,'graphite')
 
 
-def transfer(m):
+def transfer(m,service_lines=None):
     station(m,False,exposed=True)
     m.group('Delivery pumps / pressure manifold')
     for i,v in enumerate((-4.5,-1.5,1.5,4.5)):
@@ -298,6 +300,17 @@ def transfer(m):
             m.rod((12.8,v+.285*cos(a),1.32+.285*sin(a)),(13.18,v+.285*cos(a),1.32+.285*sin(a)),.05,'steel')
         m.group('Delivery pumps / pressure manifold')
     run(m,[(12.42,-9.25,2.86),(12.42,9.25,2.86)],.265,'steel')
+    (service_lines or filter_skids)(m)
+    m.group('Safety lanes')
+    for u in (-19.36,19.25):
+        for v in (-14.46,14.46):m.box(u,v,.115,.085,21.95,.009,'ochre')
+    for v in (-28.96,29.2):
+        m.box(0,v,.115,34.7,.09,.008,'ochre')
+    for u in (16.47,9.79):
+        for v in (-7.64,7.64):m.box(u,v,.112,.079,6.77,.011,'ochre')
+
+
+def filter_skids(m):
     for s in SIDES:
         v=9.25*s
         for u in (11.7,14.65):
@@ -327,19 +340,16 @@ def transfer(m):
         v=11.37 if h<4 else 10.85
         run(m,[(u,12,h),(u,v,h),(u,v,.11)],.168)
         collar(m,u,v,.44,.28,'gun',.21,8)
-    m.group('Safety lanes')
-    for u in (-19.36,19.25):
-        for v in (-14.46,14.46):m.box(u,v,.115,.085,21.95,.009,'ochre')
-    for v in (-28.96,29.2):
-        m.box(0,v,.115,34.7,.09,.008,'ochre')
-    for u in (16.47,9.79):
-        for v in (-7.64,7.64):m.box(u,v,.112,.079,6.77,.011,'ochre')
 
 
-def build_bay(m):
+def recovery_palette():
     palette.update(navy='2D3F51',china='3B5063',peacock='364D62',duck='526C81',mill='354A5D',
                    hatAmber='FFB120',hatIvory='F7EFDA',capBlue='19549A',bottleAqua='65C9CD',
                    liner='507986',resinMilk='F2EDDC',resinHoney='DC9442',tank='E0DCCD')
+
+
+def build_bay(m):
+    recovery_palette()
     floor(m,False)
     stripper(m)
     gallery(m)

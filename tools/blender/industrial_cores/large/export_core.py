@@ -56,6 +56,7 @@ process_bays['steam_cracker_g2']=('steam_cracker',9)
 process_bays['fuel_finishing_recovery_g2']=('fuel_finishing_recovery',6)
 process_bays['distillation_g2']=('distillation',8)
 process_bays['cracking_coking_g2']=('cracking_coking',4)
+process_bays['solvent_recovery_g2']=('solvent_recovery',10)
 process_bays['solvent_recovery_g1']=('solvent_recovery',8)
 process_bays['polymer_heat_recovery_g1']=('polymer_heat_recovery',0)
 process_bays['extrusion_granulation_g1']=('extrusion_granulation',0)
@@ -201,7 +202,7 @@ for ob in list(sc.objects):
     label=ob.name
     ob.name=''.join(c for c in label if c.isalnum())
     # Bake vertex colours only once on linked robots and switchyard transformers.
-    if sc['model'] in ('robotics_automation','power_g2','manufacturing_g2','solvent_recovery_g1','rubber_curing_g1') and mesh.color_attributes.get('Col'):
+    if sc['model'] in ('robotics_automation','power_g2','manufacturing_g2','solvent_recovery_g1','solvent_recovery_g2','rubber_curing_g1') and mesh.color_attributes.get('Col'):
         continue
     transformer=ob.get('source_asset')=='assets/buildings/reviewed/transformer_g2.glb'
     colors=transformer_colors(ob) if transformer else np.array([mat.diffuse_color[:] for mat in mesh.materials],dtype='f')
