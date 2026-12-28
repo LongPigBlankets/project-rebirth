@@ -12,7 +12,9 @@ name, grades = args[0].removesuffix('.py'), [int(x) for x in args[1:]] or [1]
 import plant_kit, salvage_kit as sk
 from mathutils import Matrix, Vector as V
 from mathutils.bvhtree import BVHTree
-c = importlib.import_module(name); g, real, FILE = sk.g, sk.faces, os.path.basename(c.__file__); PART, last, WHO, FOUND = [], [None, None], [''], []
+c = importlib.import_module(name)
+if not hasattr(c, 'main'): print(f'WRONG BUILDER  {name} has no main(): name the main builder, then the grades, e.g. granulator_plant_builder 2', flush=True); sys.exit(2)
+g, real, FILE = sk.g, sk.faces, os.path.basename(c.__file__); PART, last, WHO, FOUND = [], [None, None], [''], []
 THIN = ('bar', 'beam', 'rail', 'rails', 'ladder', 'post', 'posts', 'brace', 'relief', 'valve', 'fan', 'fans', 'gauge', 'walk', 'cage', 'strut', 'hook'); QUIET = ('bolts', 'weld', 'ribbon', 'puddle', 'seam')
 
 def faces(m, pts, fs, *a, **k):

@@ -11,7 +11,7 @@ orchestrator orders the mockups and does a last review from outside.
 |---|---|---|---|---|---|
 | 1 | Contactor | G1 2, G2 3, G3 4, G4 5 | 12 x 18 m | 14, 17, 21, 24 m | Built and passed all reviews, 28 Dec. Not installed. |
 | 2 | Electrolyser | G1 2, G2 3, G3 5 | 12 x 18 m | 8, 11, 14 m | Built and passed all reviews, 28 Dec. Not installed. |
-| 3 | Granulator | G1 4, G2 6 | 18 x 18 m | 17, 21 m | |
+| 3 | Granulator | G1 4, G2 6 | 18 x 18 m | 17, 21 m | Built and passed all reviews, 28 Dec. Not installed. |
 | 4 | Settling Tank | G1 2, G2 4 | 20 x 26 m | 7, 11 m | |
 | 5 | Compressor | G2 3, G3 4, G4 5 (G1 exists) | 12 x 18 m, as G1 | 11, 12, 13 m | |
 | 6 | Condenser | G2 4, G3 5 | 12 x 18 m | 14, 17 m | |
@@ -109,3 +109,16 @@ These are things the owner has sent back before. A review names the grade, the p
 - **Water is not a flat coloured board:** ripples, light streaks, darker at the walls. Drops are thin, partly clear and uneven, and vanish when work stops.
 - **Metals look like metal:** a dark and a bright band and thin worn edges; copper is brown, never orange paint, wood or card.
 - **The middle version is what players mostly see.** Cables, risers and thin plates must survive in it; save on bolts and bands instead.
+- **Anything that pours needs a fall:** the lip stands at least 0.3 m above the rim it pours into, the heap stays below the lip, spouts and screens are joined to what they feed, chutes stand at 45 degrees or more.
+- **A turning drum** needs a sealing ring at both ends, thrust rollers on the lower tyre, and 5 cm of air to everything that stands still.
+- **Dirty air in below, clean air out above** in every filter; warm and cold air never enter one chamber.
+- **Look into the window you draw:** what one is meant to see stands behind the glass, not a flat disc or a wall.
+- **The telling part is the brightest or most contrasting thing on the plot,** above all at the cased grades.
+- **A round duct on a round or cut wall:** its whole end lies inside the wall, or it meets a flat box or neck. A half ring standing in the air was the commonest fault of the Granulator.
+- **Every overflow and drain ends in something,** every pump draws from below the water, every rail has a gap where a chute passes.
+- **Behind glass stands something real:** solid pedestals, machines, a dark back wall and a lamp, never pale trestles before a pale wall.
+- **Loose product** is round (balls, not double points), a tenth darker than white, and leaves the steel round it visible, so bed, fall and heap stay separate things.
+- **Legs end below what they carry;** they never run up through a hopper or a floor.
+- **Pale coats** go a step warm (cream), or they turn greenish in the game's light; neighbouring cases differ slightly in tone.
+- **`collisions.py` takes the main builder and then the grades** (`granulator_plant_builder 1 2`), never the file of one grade; read its PARTS line for every grade.
+- **Pictures of tall plants:** the Granulator needed `1:30/7 2:34/9`; check that chimney and near corner are both in frame.

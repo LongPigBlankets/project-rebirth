@@ -383,6 +383,34 @@ def steel_cover(x0, x1, y0, y1, z0, z1, cut=.05, v=1., along='x', at=.30, seed=1
     if grip and not far():
         x, y = (x0+x1)/2, (y0+y1)/2; w, d = ((min(.30, (x1-x0)*.3), 0) if x1-x0 >= y1-y0 else (0, min(.30, (y1-y0)*.3))); tint(.45, DARKP); bar(PAINT, (x-w, y-d, z1+.055), (x+w, y+d, z1+.055), .028); near() and [bar(PAINT, (x+s*w, y+s*d, z1), (x+s*w, y+s*d, z1+.055), .028) for s in (-1, 1)]
 
+# ------------------------------------------------------------------ small parts: bars without ends, toothed wheels, springs, bolted lids, loose grains
+def rod(m, a, b, w, h=None):
+    """A bar whose ends lie in other parts, so that they need no faces."""
+    a, b = V(a), V(b); x, y, z = g.frame(a, b); h = (h or w)/2; w /= 2; faces(m, [e+x*u*w+z*v*h for e in (a, b) for u, v in SQUARE], [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])
+def gear(r0, r1, hub, n, z0, z1, turn, hue, worn, m=PAINT):
+    """A toothed wheel round the local z axis from the radius `hub` outwards, a tooth at the angle `turn`."""
+    if far(): tint(1., hue); return rev(m, [(z0, hub), (z0, (r0+r1)/2), (z1, (r0+r1)/2), (z1, hub)], 76 if n > 40 else 30)
+    k = n; p = math.tau/k; line = [(r, turn+p*(i+q)) for i in range(k) for q, r in ((-.29, r0), (-.13, r1), (.13, r1), (.29, r0))]; k_ = len(line); c, w = lin(hue), lin(worn); low = [polar(hub, a, 0) for _, a in line]
+    for z, up in ((z0, 0), (z1, 1)): P_ = [polar(r, a, z) for r, a in line]+[q+UP*z for q in low]; faces(m, P_, [((i, (i+1) % k_, k_+(i+1) % k_, k_+i) if not up else (k_+i, k_+(i+1) % k_, (i+1) % k_, i)) for i in range(k_)], False, [c]*(2*k_))
+    P_ = [polar(r, a, z) for z in (z0, z1) for r, a in line]; faces(m, P_, [(i, (i+1) % k_, k_+(i+1) % k_, k_+i) for i in range(k_)], False, [w if i % 4 in (1, 2) else c for i in range(k_)]*2)
+def spring(c, z0, z1, r, m=PAINT):
+    """A coil spring, dark, as a stack of rings with gaps between them."""
+    n = 3 if near() else 2; h = (z1-z0)/n; tint(.9, '3a3f42')
+    with here(*c): [rev(m or PAINT, [(z0+h*(i+.22), r), (z0+h*(i+.70), r), (z0+h*(i+.70), r*.5)], 10) for i in range(n)]; tint(.5, '2b2f31'); rod(m or PAINT, (0, 0, z0), (0, 0, z1), r*.8)
+def manhole(p, d, r):
+    """A small bolted lid on a wall, with a handle."""
+    if far(): return
+    with spot(p, d): tint(.7, STEELP); rev(ZINC, [(-.06, r), (.05, r), (.05, r+.05), (.08, r+.05)], 16); tint(.95, STEELP); rev(ZINC, [(.085, r+.05), (.12, r+.05), (.15, r*.8), (.15, 0)], 16); near() and (bolts(.13, r+.01, 10, .035), tint(.6, STEELP), bar(ZINC, (-r*.4, 0, .19), (r*.4, 0, .19), .03))
+_P = (1+5**.5)/2; ICO = [V(q).normalized() for q in ((-1, _P, 0), (1, _P, 0), (-1, -_P, 0), (1, -_P, 0), (0, -1, _P), (0, 1, _P), (0, -1, -_P), (0, 1, -_P), (_P, 0, -1), (_P, 0, 1), (-_P, 0, -1), (-_P, 0, 1))]       # a ball of 20 faces
+ICF = ((0, 11, 5), (0, 5, 1), (0, 1, 7), (0, 7, 10), (0, 10, 11), (1, 5, 9), (5, 11, 4), (11, 10, 2), (10, 7, 6), (7, 1, 8), (3, 9, 4), (3, 4, 2), (3, 2, 6), (3, 6, 8), (3, 8, 9), (4, 9, 5), (2, 4, 11), (6, 2, 10), (8, 6, 7), (9, 8, 1))
+OCT = [V(q) for q in ((1, 0, 0), (0, 1, 0), (-1, 0, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))]; OCF = ((0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4), (1, 0, 5), (2, 1, 5), (3, 2, 5), (0, 3, 5))
+def grains(P_, r=(.036, .056), seed=1, v=1., m=PAINT):
+    """Single round grains at these places, `r` their smallest and largest radius; fewer and larger ones from further away."""
+    e = random.Random(seed); D, F = (ICO, ICF) if near() else (OCT, OCF); P_ = P_ if near() else P_[::2] if not far() else P_[::12]; k = 1. if near() else 1.3 if not far() else 2.; vs, fs, cs, uv = [], [], [], []
+    for p in P_: q = e.uniform(*r)*k; n = len(vs); t = v*e.uniform(.86, 1.); vs += [V(p)+d*q for d in D]; cs += [[t*(.72+.28*max(-.4, d.z)) for _ in range(3)] for d in D]; uv += [(.5+d.x*.012, .5+d.y*.012) for d in D]; fs += [tuple(n+j for j in f) for f in F]
+    vs and faces(m, vs, fs, True, cs, uv)
+
+
 # ------------------------------------------------------------------ the plot
 def port_at(edge, at, r, hue=None, z=None, inner=.7):
     """The last piece of a pipe at an edge of the plot, with its open flange exactly on the edge. `at` is the distance along that edge from the south-west."""
