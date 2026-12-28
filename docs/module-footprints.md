@@ -352,11 +352,11 @@ The owner's decisions, 28 December: a square tower with tall glass walls and wat
 - **The ducts** of G2 to G4 are polished steel with painted bright and dark bands. G1 keeps its duct of old riveted tin, because it is salvage.
 - **Moves:** the rain, the ripples and the pumps, all hidden or still when work stops (`scripts/contactor_rain_model.gd`). [`contactor_test`](../tests/contactor_test.gd) checks models, openings, recipes and rain.
 
-## The Rolling Mill (being built)
+## The Rolling Mill (built, not in the game)
 
-![Free drafts of the three grades](plans/gauntlet/rolling_mill/draft.jpg)
+![The three grades beside their mockups](plans/gauntlet/rolling_mill/review.jpg)
 
-The owner approved the draft on 28 December ("Ok create the mockups and them build it"). Mockups: [G1](plans/rolling-g1-mockup.jpg), [G2](plans/rolling-g2-mockup.jpg), [G3](plans/rolling-g3-mockup.jpg).
+The owner approved the draft on 28 December ("Ok create the mockups and them build it"). Built, reviewed and mended the same day: [`rolling_mill_builder.py`](../tools/blender/rolling_mill_builder.py), [build](plans/gauntlet/rolling_mill/build.md), [review](plans/gauntlet/rolling_mill/review.md), [goods on show](plans/gauntlet/rolling_mill/goods.jpg). Mockups: [G1](plans/rolling-g1-mockup.jpg), [G2](plans/rolling-g2-mockup.jpg), [G3](plans/rolling-g3-mockup.jpg).
 
 The owner's decisions, 28 December:
 - It rolls hot cast ingots straight from the casting wheel, without Cooling in between: single ingots, not one endless band. It wastes more metal than the Press. Three grades; after them the Press takes over.
