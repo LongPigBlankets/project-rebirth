@@ -2,7 +2,17 @@
 
 ![Free drafts, front and rear](draft.jpg)
 
-Picked on 28 December after the Rolling Mill, because the owner wants the Press to take over from the mill later in the game. **G1 is approved (28 December); G2 to G4 wait for the owner's word.** No mockups yet; they cost money and need a yes. Draft: `docs/plans/press_draft.py`.
+Picked on 28 December after the Rolling Mill, because the owner wants the Press to take over from the mill later in the game. The owner approved draft G1 on 28 December and then ordered all four mockups. **The mockups wait for the owner's word; nothing is modelled yet.** Draft: `docs/plans/press_draft.py`.
+
+![The four mockups](mockups.jpg)
+
+Mockups: `docs/plans/press-g1-mockup.jpg` to `-g4-`, order texts `docs/plans/briefs/press_g1.md` to `_g4.md`; one paid picture per grade, each with the Assembly mockup of the same grade as its model for the finish.
+
+**Where the model must not copy its mockup:**
+- G2 and G4: the gas cylinder beside a worker was a pin for a person in the draft. Leave it out.
+- G3: the conveyor sticks out past the slab. It ends at the plot's edge, 0.8 m high, at every grade.
+- G4: the conveyor and most argon bottles are missing at the back. There are seven bottles, as in the draft.
+- G1: old grey-brown brick for the furnace, not the redder brick of the picture (owner: no terracotta).
 
 **Plot:** 16 x 10 m at every grade, as Assembly, Machine Tool and Drawing (today 12 x 6). Stock and goods run along the back edge, 0.8 m high, so one belt serves all of them in a row.
 
