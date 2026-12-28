@@ -15,7 +15,7 @@ Rulings up to 27 December 2026. A newer word from the owner wins over anything h
 - Stores, tanks and other passive modules stay plain.
 - Round vessels get round walkways. Slim round pillars stand against the edge of the walkways and link them; no square frame that sticks out round a drum. Tall upright vessels under pressure may stand in a square derrick.
 - Bodies of Tech Level 5 have bevelled corners **and** bevelled roof edges. Check the export: bevels have come out sharp before.
-- Every roof or deck that can be walked on has a ladder or stair that can be seen.
+- Every roof or deck that can be walked on has a ladder or stair that can be seen. The owner makes exceptions: the Press G3 and G4 have none ("remove the stairs on G3 and G4", 28 December).
 - No huts, no open water boxes, no loose sheds on a plant.
 - What stands on a roof (fans, towers, their flanges) fits on its flat part and never hangs over an edge.
 

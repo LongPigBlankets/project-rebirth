@@ -2,13 +2,15 @@
 
 ![Free drafts, front and rear](draft.jpg)
 
-Picked on 28 December after the Rolling Mill, because the owner wants the Press to take over from the mill later in the game. The owner approved draft G1 on 28 December and then ordered all four mockups. **The mockups wait for the owner's word; nothing is modelled yet.** Draft: `docs/plans/press_draft.py`.
+Picked on 28 December after the Rolling Mill, because the owner wants the Press to take over from the mill later in the game. The owner approved draft G1 on 28 December and then ordered all four mockups. On seeing them, the owner said: "build them, but remove the stairs on G3 and G4. And also make the rubber press on G1 larger and give it no roof." All four are built, see [`build.md`](build.md); **they are not in the game and wait for the owner's word.** Draft: `docs/plans/press_draft.py`.
 
 ![The four mockups](mockups.jpg)
 
 Mockups: `docs/plans/press-g1-mockup.jpg` to `-g4-`, order texts `docs/plans/briefs/press_g1.md` to `_g4.md`; one paid picture per grade, each with the Assembly mockup of the same grade as its model for the finish.
 
 **Where the model must not copy its mockup:**
+- G3 and G4 have no ladders at all, not even up to the cabin (owner). G1 and G2 keep theirs.
+- G1: the tyre mould is 2.7 m across instead of 2.0 and 6 m tall instead of 3.9. It stands in the open between two posts, with no roof over it (owner).
 - G2 and G4: the gas cylinder beside a worker was a pin for a person in the draft. Leave it out.
 - G3: the conveyor sticks out past the slab. It ends at the plot's edge, 0.8 m high, at every grade.
 - G4: the conveyor and most argon bottles are missing at the back. There are seven bottles, as in the draft.
@@ -35,7 +37,7 @@ The recipes are today's; each grade keeps those of the grade below. Nothing in t
 
 **True to life.** Friction screw presses made tiles, bricks and forgings for a century: the wheel's leather rim touches one disc on the way down and the other on the way up. Later ones have motors on the wheel's gear ring. Synthetic diamond comes from presses with six rams that close on a cube. A hot isostatic press squeezes hot powder with argon; a frame wound with steel band holds the two plugs of its vessel.
 
-**Moves:** the wheel, the screw and the ram at every grade; the discs and the belt at G1; the punch, its coil and the hoist at G2; the loading arm and the fan at G3; two robots at G4.
+**Moves:** the wheel, the screw and the ram at every grade; the discs and the belt at G1; the pinions and the punch at G2 (the hoist stands still); the loading arm and the fan at G3; two robots at G4.
 
 **To settle with the owner, not decided:**
 - The amounts. The Press now makes less than the mill from lead (4 to 8) and from the better alloys (1 to 1). *My* proposal is to give it more sheet from each ingot and less Waste Metal, at a slower pace.
