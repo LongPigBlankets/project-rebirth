@@ -2,7 +2,7 @@
 
 ![Free drafts, front and rear](draft.jpg)
 
-Picked on 28 December, when the owner asked for one more petrochemical or manufacturing module; it is both. The owner approved the second draft on 28 December ("New draft approved"). **Build to the mockups** `docs/plans/drawing-g1..3-mockup.jpg` for finish and detail, to the draft `docs/plans/drawing_draft.py` for places and sizes. Where they differ, the draft wins unless this page says otherwise.
+Picked on 28 December, when the owner asked for one more petrochemical or manufacturing module; it is both. The owner approved the second draft on 28 December ("New draft approved"). They approved building from the three mockups the same day ("Yes build them"). **Build to the mockups** `docs/plans/drawing-g1..3-mockup.jpg` for finish and detail, to the draft `docs/plans/drawing_draft.py` for places and sizes. Where they differ, the draft wins unless this page says otherwise.
 
 **What the owner asked for:** "make the harp and drums of wire more prominent. Let them get taller by 75pc. Give the harp support by making the main machine taller. And add a heating resistor at g1 with a visible shape to show how iron and plastic are melted."
 

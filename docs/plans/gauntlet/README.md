@@ -15,7 +15,7 @@ orchestrator orders the mockups and does a last review from outside.
 | 4 | Settling Tank | G1 2, G2 4 | 20 x 26 m | 7, 11 m | Built and passed its review, 28 Dec. Not installed. |
 | 5 | Compressor | G2 3, G3 4, G4 5 (G1 exists) | 12 x 18 m, as G1 | 14, 16, 17 m | Mockups done 28 Dec, not yet judged by the owner. To build. |
 | 6 | Condenser | G2 4, G3 5 | 12 x 18 m | 14, 18 m | G3 redrawn to the owner's wishes with a new mockup, 28 Dec. To build. |
-| 7 | Drawing & Extrusion | G1 2, G2 4, G3 5 | 16 x 10 m | 9, 16, 24 m | Second draft approved by the owner 28 Dec (harp and drums 75 per cent taller, heating coils at G1). Mockups done, to build after the Condenser (`drawing/`). |
+| 7 | Drawing & Extrusion | G1 2, G2 4, G3 5 | 16 x 10 m | 9, 16, 24 m | Second draft approved by the owner 28 Dec (harp and drums 75 per cent taller, heating coils at G1). Mockups approved for building 28 Dec ("Yes build them"); waits for a free builder (`drawing/`). |
 
 As many sets as the night allows. **The plots are the orchestrator's proposal:** the Gas Reactor and the Liquid Reactor are 18 x 18 m and the Compressor G1 is
 12 x 18 m, so a helper with an 18 m side fits one side of a reactor exactly. In plot coordinates x runs east (12 m), y north (18 m). `<set>/facts.md` holds what the
