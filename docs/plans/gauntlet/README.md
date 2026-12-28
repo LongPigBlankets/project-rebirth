@@ -157,6 +157,8 @@ The owner approved the mockups of the Electrolyser G2 and G3 on 28 December.
 
 **Condenser, G2 and G3** (28 December): draft `condenser_draft.py`, folder `condenser/`, mockups `docs/plans/condenser-g2-mockup.jpg` and `-g3-`. An air-cooled condenser as at power stations: a finned tent under a thick vapour pipe along the ridge, a large fan in the gable, a lying drum with a long pane behind which tar and liquor part; G3 has two tents and a cold tower with frosted panes. 12 x 18 m, 13.1 and 17.7 m tall. The tent belongs to the Condenser; no other module gets one. The owner then had G3 redrawn: one merged body with a shared finned plate in the valley, deeper fins, rounded edges and the Compressor's fans (details in `condenser/brief.md`). G3's mockup is older than that. With this pair every set has its mockups; the owner has not yet spoken on the Compressor's and the Condenser's.
 
+**Cranes are yellow** (owner, 28 December, on the Electrolyser: "make the gantry yellow, that's the convention", "Motor can stay teal or blue"). The bridge, its trolley and the beams it runs on are yellow at every grade, faded and rusty at a salvage grade; upright posts stay dark or timber, motors teal. This holds for every module with a crane.
+
 **Order of work now:** Settling Tank, Electrolyser, Granulator G1, Contactor, Compressor, Condenser.
 
 ## How the work goes while the owner is here (owner, 28 December)

@@ -33,6 +33,7 @@ PORC = {1: '6a4d3d', 2: 'bdbbb2', 3: 'bdbbb2'}         # porcelain: brown glaze 
 SHOE = {1: '5f4638', 2: '8e8b82', 3: '96938a'}         # the shoes under the rods' insulated ends, duller, so that the copper stays the accent
 RUBBER = '2d2b29'                                     # what the rods lie on where no current may pass
 GOLD = 'cb8a3b'                                       # the gold-coloured ribs of G3: metal with bands of light, not paint
+CRANE1 = 'a58443'                                     # the faded crane yellow of the salvage modules; G2 and G3 take the yellow of the railings (owner: a gantry is yellow, its motors may stay teal)
 INSU = '8e8d86'                                       # boards of hard insulating sheet
 X0, X1, HX, XW, BZ, FY = 4.3, 6.7, 5.5, 3.62, 2.3, 11.88      # the plate cells, the hook, the runway's western side, foot of the main bars, the feed pipe that comes from the west
 YP, YM, XN, XP = .75, 1.05, 6.9, 7.15                 # the main bars: plus outside (first along YP, then along XP), minus inside (YM, XN)
@@ -592,7 +593,7 @@ def runway2():
         for y in POSTS:
             frame(.62); girder((x, y, T), (x, y, z-.48), .24, .20, .03) if not far() else bar(COAT, (x, y, T), (x, y, z-.48), .20, .24); frame(.95); far() or (box(METAL, (x, y, T+.03), (.21, .42, .06)), box(METAL, (x, y, z-.50), (.26, .34, .04))); near() and [box(IRON, (x+a*.07, y+b*.17, T+.08), (.05, .05, .05)) for a, b in SQUARE]
             far() or [bar(METAL, (x, y+s*.10, z-1.30), (x, y+s*.78, z-.46), .09) for s in (-1, 1) if 1. < y+s*.78 < 17.8]
-        frame(.60); girder((x, .85, z-.29), (x, 17.8, z-.29), .38, .20, .035);      # plain paint: the picture of METAL would repeat like a zip on narrow faces
+        tint(1., YELLOW); girder((x, .85, z-.29), (x, 17.8, z-.29), .38, .20, .035);      # plain paint: the picture of METAL would repeat like a zip on narrow faces
         tint(.62, STEELP); bar(ZINC, (x, .85, z-.05), (x, 17.8, z-.05), .06, .10); frame(.6); [box(METAL, (x, y, z+.14), (.16, .10, .28)) for y in (.90, 17.75)]; tint(1., YELLOW); far() or [box(COAT, (x, y, z+.14), (.12, .06, .12)) for y in (.98, 17.67)]
     post_ladder(XE+.20, 14.4, T, z-.06, 'E', .20); festoon(XE-.24, z-.13, STEELP, METAL)
 def festoon(x, w, hue, m):
@@ -604,14 +605,14 @@ def bridge2():
     """The travelling bridge. Origin: the hook's line on the rails. It passes every column by at least 5 cm and everything on the plot from above."""
     L0, L1 = XW-HX, XE-HX
     for x in (L0, L1):
-        tint(.9, '4c5254'); box(METAL, (x, 0, .24), (.26, 1.90, .28)); far() or [cyl((x-.05, s*.72, .165), 'X', .16, .10) for s in (-1, 1)]; far() or [box(METAL, (x, s*.98, .24), (.12, .06, .12)) for _ in (tint(.35),) for s in (-1, 1)]
+        tint(.97, YELLOW); box(COAT, (x, 0, .24), (.26, 1.90, .28)); far() or [cyl((x-.05, s*.72, .165), 'X', .16, .10) for s in (-1, 1)]; far() or [box(METAL, (x, s*.98, .24), (.12, .06, .12)) for _ in (tint(.35),) for s in (-1, 1)]
     for s in (-1, 1):
-        soft(L0-.20, L1+.20, s*.55-.16, s*.55+.16, .05, [(.38, 0), (.96, 0)], COAT, WHITE, 1., None, .035); frame(.7); far() or [box(METAL, (x, s*.55, .37), (.20, .26, .06)) for x in (L0, L1)]; tint(.55, STEELP); far() or bar(ZINC, (L0+.3, s*.55, .98), (L1-.3, s*.55, .98), .05, .04)
+        soft(L0-.20, L1+.20, s*.55-.16, s*.55+.16, .05, [(.38, 0), (.96, 0)], COAT, YELLOW, 1., None, .035); frame(.7); far() or [box(METAL, (x, s*.55, .37), (.20, .26, .06)) for x in (L0, L1)]; tint(.55, STEELP); far() or bar(ZINC, (L0+.3, s*.55, .98), (L1-.3, s*.55, .98), .05, .04)
     tint(1., '4b5153'); block(L0-.1, L1+.1, .72, 1.05, .86, .90, PAINT); frame(.7); far() or [bar(METAL, (x, .70, .82), (x, 1.05, .84), .05) for x in (L0+.1+i*(L1-L0-.2)/3 for i in range(4))]; ref.fence([(L0-.05, 1.01, .90), (L1+.05, 1.01, .90)], 1.0)
     for x, s in ((L0, 1), (L1, -1)): motor_on((x+s*.13, .72, .27), (s, 0, 0), .10, .26, TEALP); frame(.7); far() or box(METAL, (x+s*.16, .72, .27), (.08, .22, .22))      # each end drives one of its wheels
     tint(.35, '33302e'); far() or (tube(PAINT, sag((L1-.27, -.10, .02), (.55, -.10, 1.16), .12, 8 if near() else 4), .022, 6), bar(METAL, (L1-.27, -.10, .0), (L1-.10, -.10, .30), .05))
     # The trolley: a frame with a gap for the ropes, the winch, its motor and a brake.
-    frame(.85); [block(-.62, .66, s*.42-.24 if s < 0 else .27, -.27 if s < 0 else s*.42+.24, 1.00, 1.10, METAL) for s in (-1, 1)]; [block(x-.05, x+.05, -.27, .27, 1.0, 1.10, METAL) for x in (-.57, .61)]; far() or [block(x-.04, x+.04, -.26, .26, 1.10, 1.62, METAL) for x in (-.50, .30)]
+    tint(.97, YELLOW); [block(-.62, .66, s*.42-.24 if s < 0 else .27, -.27 if s < 0 else s*.42+.24, 1.00, 1.10, COAT) for s in (-1, 1)]; [block(x-.05, x+.05, -.27, .27, 1.0, 1.10, COAT) for x in (-.57, .61)]; far() or [block(x-.04, x+.04, -.26, .26, 1.10, 1.62, COAT) for x in (-.50, .30)]
     motor_on((.36, 0, 1.40), (1, 0, 0), .20, .42, TEALP); tint(.7, '4c5254'); far() or box(METAL, (.55, -.02, 1.13), (.30, .34, .08)); tint(.95, 'aeb2b0'); box(COAT, (-.62, 0, 1.34), (.20, .34, .42))
 def cyl(p, axis, r, L, hue='3a3d3f', m=None, n=18):
     with spot(p, axis): tint(.9, hue); rev(m or PAINT, [(0, 0), (0, r), (L, r), (L, 0)], n)
@@ -802,15 +803,15 @@ def runway3():
     """The crane's two beams on brackets of the ribs."""
     z = RAIL_; y0, y1 = 1.20, 13.46; tint(.7, '30373a'); block(7.085, 7.122, 1.4, 13.2, z-.36, z-.24, PAINT)      # the slim conductor rail from which the bridge takes its current
     for x, a, b in ((3.83, 3.74, 3.92), (7.22, 7.12, 7.31)):
-        tint(1., WHITE); block(a, b, y0, y1, z-.45, z-.12, COAT); tint(.62, STEELP); block(x-.035, x+.035, y0, y1, z-.12, z, ZINC); far() or [block(*((3.66, b) if x < 5 else (a, 7.34)), y-.10, y+.10, z-.62, z-.45, COAT) for _ in (tint(.9, WHITE),) for y in POSTS]
+        tint(1., YELLOW); block(a, b, y0, y1, z-.45, z-.12, COAT); tint(.62, STEELP); block(x-.035, x+.035, y0, y1, z-.12, z, ZINC); far() or [block(*((3.66, b) if x < 5 else (a, 7.34)), y-.10, y+.10, z-.62, z-.45, COAT) for _ in (tint(.9, WHITE),) for y in POSTS]
         tint(.6, DARKP); [block(x-.09, x+.09, *q, z-.12, z+.26, PAINT) for q in ((y0, y0+.08), (y1-.08, y1))]
 def bridge3():
     """The travelling bridge with its trolley and the fixed outer tubes of the two masts. No cab, no driver."""
     L0, L1 = 3.83-HX, 7.22-HX
-    for x in (L0, L1): tint(.75, DARKP); block(x-.08, x+.08, -.78, .78, .10, .36, PAINT); tint(.6, STEELP); far() or [cyl((x-.05, s*.55, .115), 'X', .115, .10, STEELP, ZINC) for s in (-1, 1)]; far() or [block(x-.07, x+.07, *sorted((s*.78, s*.83)), .14, .30, PAINT) for s in (-1, 1)]
+    for x in (L0, L1): tint(.97, YELLOW); block(x-.08, x+.08, -.78, .78, .10, .36, COAT); tint(.6, STEELP); far() or [cyl((x-.05, s*.55, .115), 'X', .115, .10, STEELP, ZINC) for s in (-1, 1)]; far() or [block(x-.07, x+.07, *sorted((s*.78, s*.83)), .14, .30, PAINT) for s in (-1, 1)]
     for x, s in ((L0, 1), (L1, -1)): motor_on((x+s*.08, .57, .22), (s, 0, 0), .08, .20, STEELP)      # each end drives one of its wheels
     tint(.7, DARKP); block(L1-.17, L1-.14, -.06, .06, -.36, .24, PAINT); far() or block(L1-.17, L1-.08, -.06, .06, .12, .24, PAINT)
-    pr = [(3.75, .28), (7.26, .28), (7.26, .40), (6.66, .90), (4.34, .90), (3.75, .62)]; tint(1., WHITE); [slab_(COAT, [(x-HX, z) for x, z in pr], s*.45-.11, s*.45+.11) for s in (-1, 1)]; tint(.7, '30373a'); far() or [block(-1.15, 1.15, *sorted((s*.555, s*.572)), .46, .72, COAT) for s in (-1, 1)]; tint(.6, STEELP); [bar(ZINC, (-1.12, s*.45, .925), (1.12, s*.45, .925), .05) for s in (-1, 1)]
+    pr = [(3.75, .28), (7.26, .28), (7.26, .40), (6.66, .90), (4.34, .90), (3.75, .62)]; tint(1., YELLOW); [slab_(COAT, [(x-HX, z) for x, z in pr], s*.45-.11, s*.45+.11) for s in (-1, 1)]; tint(.7, '30373a'); far() or [block(-1.15, 1.15, *sorted((s*.555, s*.572)), .46, .72, COAT) for s in (-1, 1)]; tint(.6, STEELP); [bar(ZINC, (-1.12, s*.45, .925), (1.12, s*.45, .925), .05) for s in (-1, 1)]
     soft(-.62, .62, -.66, .66, .16, [(.95, 0), (1.32, 0), (1.52, .15)], COAT, WHITE, 1., None, .06); soft(-.635, .635, -.675, .675, .16, [(1.06, 0), (1.20, 0)], COAT, '1c2326', .9, None, .06); soft(-.36, .36, -.40, .40, .08, [(1.50, 0), (1.60, 0), (1.63, .04)], STAINLESS, INOX, 1.1, None, .03)
     tint(.8, STEELP); [block(q-.085, q+.085, -.085, .085, -.60, .97, STAINLESS) for q in (-.32, .32)]; tint(.6, DARKP); far() or [block(q-.105, q+.105, -.105, .105, -.62, -.54, PAINT) for q in (-.32, .32)]; far() or bar(PAINT, (-.24, 0, .10), (.24, 0, .10), .07, .10)
 def mast3():
@@ -973,15 +974,20 @@ def runway1():
         near() and [(old(.5), box(RUST, (x+s*.075, .8+.85*i, z-.115), (.05, .06, .04))) for i in range(20) for s in (-1, 1)]
     festoon(XE-.27, z-.13, STEELP, RUST)
     y = 7.45; con.wood_ladder(3.37, y, T, z+.85, 'W', ()); far() or [(con.beam((3.44, y-.32, q), (3.44, y+.32, q), .07, .09, .85, e), old(.55), bar(RUST, (3.44, y, q), (XW, y, q), .06)) for q in (5.36,)]
+def worn(a, b, h, w, e):
+    """An old crane girder: its yellow paint has faded in stretches of different tone, and both ends are rust."""
+    a, b = V(a), V(b); n = 1 if far() else 5; q = b-a
+    for k in range(n): tint(e.uniform(.72, 1.0), CRANE1); girder(a+q*(.03+.94*k/n), a+q*(.03+.94*(k+1)/n), h, w, .035)
+    old(.55); [box(RUST, a+q*t, (abs(q.x)*.062+.01, w+.012, h+.012)) for t in (.03, .97)]; near() and [(old(e.uniform(.5, .7)), box(RUST, a+q*t, (e.uniform(.12, .34), w+.008, h+.008))) for t in (.27, .46, .71)]
 def bridge1():
     """The bridge: two old rails on timbers and wagon wheels. On its trolley sits the winch with its teal motor; the green motor at the east end drives the wheels."""
     L0, L1 = XW-HX, XE-HX; e = random.Random(6)
-    for x in (L0, L1): con.beam((x, -.98, .36), (x, .98, .36), .24, .24, .85, e); far() or [cyl((x-.055, s*.70, .19), 'X', .19, .11, '4a4340', RUST) for s in (-1, 1)]; old(.52); far() or [block(x-.14, x+.14, s*.70-.10, s*.70+.10, .30, .50, RUST) for s in (-1, 1)]
+    for x in (L0, L1): tint(.80, CRANE1); box(COAT, (x, 0, .36), (.24, 1.96, .24)); old(.55); [box(RUST, (x, s*.95, .36), (.25, .08, .25)) for s in (-1, 1)]; far() or [cyl((x-.055, s*.70, .19), 'X', .19, .11, '4a4340', RUST) for s in (-1, 1)]; old(.52); far() or [block(x-.14, x+.14, s*.70-.10, s*.70+.10, .30, .50, RUST) for s in (-1, 1)]
     for s in (-1, 1):
-        q = s*.45; con.beam((L0-.22, q, .57), (L1+.20, q, .57), .17, .20, .9, e); tint(.85, '7d756e'); bar(RUST, (L0-.20, q, .685), (L1+.16, q, .685), .12, .03); bar(RUST, (L0-.20, q, .74), (L1+.16, q, .74), .03, .08); tint(.95, '8f9294'); bar(ZINC, (L0-.20, q, .80), (L1+.16, q, .80), .065, .045)
+        q = s*.45; worn((L0-.22, q, .57), (L1+.20, q, .57), .20, .17, e); tint(.85, '7d756e'); bar(RUST, (L0-.20, q, .685), (L1+.16, q, .685), .12, .03); bar(RUST, (L0-.20, q, .74), (L1+.16, q, .74), .03, .08); tint(.95, '8f9294'); bar(ZINC, (L0-.20, q, .80), (L1+.16, q, .80), .065, .045)
         if not far(): old(.55); [bar(RUST, (a, q, -.02), (a, q, .47), .06) for a in (1.3, 2.9)]; pts = [(L0+.15, q, .52), (1.3, q, -.02), (2.9, q, -.02), (L1-.15, q, .52)]; [bar(RUST, u, v, .035) for u, v in zip(pts, pts[1:])]
-    e = random.Random(9); [con.plank(x, x+.145, -.62, .62, .93, 1.0, 'y', e.uniform(.75, 1.15), e) for x in (-.62, -.46, .34, .50)]; [con.beam((-.62, s*.45, .88), (.66, s*.45, .88), .10, .09, .8, e) for s in (-1, 1)]; far() or [cyl((a, s*.45-.04, .885), 'Y', .062, .08, '4a4340', RUST) for a in (-.42, .42) for s in (-1, 1)]
-    old(.55); [block(a-.03, a+.03, -.27, .27, 1.0, 1.52, RUST) for a in (-.50, .31)]; con.motor_on((.36, 0, 1.36), (1, 0, 0), .20, .44, '4b7876'); old(.55); far() or block(.40, .78, -.16, .16, 1.0, 1.15, RUST); con.plank(.66, .84, -.40, .40, .93, 1.0, 'y', .9, e)
+    e = random.Random(9); [con.plank(x, x+.145, -.62, .62, .93, 1.0, 'y', e.uniform(.75, 1.15), e) for x in (-.62, -.46, .34, .50)]; [(tint(.85, CRANE1), bar(COAT, (-.62, s*.45, .88), (.66, s*.45, .88), .10, .09)) for s in (-1, 1)]; far() or [cyl((a, s*.45-.04, .885), 'Y', .062, .08, '4a4340', RUST) for a in (-.42, .42) for s in (-1, 1)]
+    tint(.9, CRANE1); [block(a-.03, a+.03, -.27, .27, 1.0, 1.52, COAT) for a in (-.50, .31)]; con.motor_on((.36, 0, 1.36), (1, 0, 0), .20, .44, '4b7876'); old(.55); far() or block(.40, .78, -.16, .16, 1.0, 1.15, RUST); con.plank(.66, .84, -.40, .40, .93, 1.0, 'y', .9, e)
     y = .78; old(.55); block(L1-.36, L1+.10, y-.16, y+.18, .48, .54, RUST); con.motor_on((L1-.02, y, .70), (-1, 0, 0), .145, .34, '6d8068'); old(.5); block(L1-.02, L1+.13, y-.14, y+.14, .30, .86, RUST)
     tint(.35, '33302e'); far() or (tube(PAINT, sag((L1-.27, -.10, .02), (.78, -.05, 1.30), .10, 8 if near() else 4), .022, 6), tube(PAINT, sag((L1-.27, -.10, .02), (L1-.32, y, .62), .12, 6 if near() else 3), .020, 6)); old(.5); far() or bar(RUST, (L1-.27, -.10, .0), (L1-.10, -.10, .30), .05)
 def g1(): return [ground1, mainbars, board1, plate_cells1, hydrogen1, pots1, current1, feed1, tank1, yard1, rinse1, walk1, runway1, lines1]
