@@ -387,6 +387,15 @@ def measure(key):
                         ('Air cooler bridge ',2),('Coalescer ',6),('Cold box headers ',2),
                         ('Column galleries ',4),('Separation column ',4),('Overhead return ',4)]:
             assert len(group(label))==n,(label,len(group(label)))
+        for bank in group('Convection and catalyst '):
+            mesh=bank.data
+            for finish in ('heaterAlloy','ventSteel','stainless'):
+                assert mesh.materials[finish]['industrial_family']==6
+            # Four broad corner facets between the flat faces of the tapered hood.
+            steel=mesh.materials.find('stainless')
+            corners=[f for f in mesh.polygons if f.material_index==steel and f.area>1
+                     and 26<f.center.z<27 and min(abs(f.normal.x),abs(f.normal.y))>.42]
+            assert len(corners)==4,(bank.name,len(corners))
         for stack in group('Chimney '):
             assert abs(max(v.co.z for v in stack.data.vertices)-58)<.001
         rotors=group('Air cooler rotor ')

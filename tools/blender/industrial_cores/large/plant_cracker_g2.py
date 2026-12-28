@@ -6,9 +6,9 @@ from cracker_g2_dispatch import dispatch, dock_markers
 from cracker_g2_inlet import inlet
 from cracker_g2_rear import tower, cold_box, control, AXES, ROWS, HEADS
 
-palette.update(bluecoat='2D6080',relay='164255',anodised='9BA9B4',icebox='81ABCC',
+palette.update(heaterAlloy='A4C1D3',temper='957453',ventSteel='8197A4',bluecoat='2D6080',relay='164255',anodised='9BA9B4',icebox='81ABCC',
                coldseam='A4C6DC',chinaivory='DFD8C3')
-metals.update(('bluecoat','relay','anodised','icebox','coldseam'))
+metals.update(('heaterAlloy','temper','ventSteel','bluecoat','relay','anodised','icebox','coldseam'))
 
 
 def separator_banks(m):
@@ -100,6 +100,9 @@ def finish():
     firebox_finishes()
     # Rolled cladding, powder coat, hot enamel and galvanized structural steel.
     surfaces={
+        'heaterAlloy':(6,.86,.204,(5.,5.,.51),.107),
+        'temper':(6,.73,.32,(1.,1.,4.),.13),
+        'ventSteel':(6,.58,.377,(3.,.45,6.),.235),
         'shell':(5,.63,.31,(2.,2.,.33),.14),
         'stainless':(6,.74,.274,(1.,1.,5.),.12),
         'bluecoat':(7,.27,.34,(1.8,1.8,.42),.14),
@@ -124,6 +127,7 @@ def cameras(scene,draft):
             ('pipes',(-.203,1,.219),(-7.84,58,2.68),21),
             ('rear',(-1.4,1,.876),(0,0,25),158),
             ('inlet',(.43,-1,.354),(0,-49,6),45),
+            ('hood',(.77,-1,.552),(8.5,-17,23.61),22),
             ('heat',(.455,-1,.369),(0,-14,16.2),51),
             ('columns',(1,-.295,.57),(-2.85,26,39),76),
             ('office',(1,1,.59),(8.09,51.28,7.34),36),
@@ -140,4 +144,4 @@ def cameras(scene,draft):
         ob.rotation_euler=(-Vector(direction)).to_track_quat('-Z','Y').to_euler()
         if name=='plan':ob.rotation_euler=(0,0,pi/2)
     scene['review']='docs/asset-workflow/reviews/industrial-cores/large/grade-two/petrochemical-v2.md'
-    return ['dispatch','pipes'] if draft else ['front','dispatch','pipes','rear','plan','office','columns','heat','inlet','purification']
+    return ['dispatch','pipes'] if draft else ['front','dispatch','pipes','rear','plan','office','columns','heat','hood','inlet','purification']

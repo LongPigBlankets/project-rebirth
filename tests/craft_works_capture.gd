@@ -152,6 +152,13 @@ func go():
 			for i in 3:RenderingServer.force_draw(false)
 			root.get_texture().get_image().save_png(path+"godot-heaters.png")
 			if kind=="petrochemical_plant_g2":
+				var hood:=Vector3(8.5,23.61,17)
+				camera.size=25
+				camera.position=hood+Vector3(.77,.552,1)*96
+				camera.look_at(hood)
+				await process_frame
+				for i in 3:RenderingServer.force_draw(false)
+				root.get_texture().get_image().save_png(path+"godot-hood.png")
 				camera.size=32
 				camera.position=Vector3(-25,27,-93)
 				camera.look_at(Vector3(-8,3,-52))
