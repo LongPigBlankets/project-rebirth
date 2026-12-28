@@ -11,9 +11,12 @@ const POCKET:=8.35; const DOWN:=.45; const EDGEX:=9.30; const FACE:=17.60; const
 const OWN:={1:"frames",2:"frames",3:"sheet"}
 const METAL:={"iron":"474039","steel":"6d7479","copper":"6c4532","lead":"53585f","aluminium":"8f9598"}
 const ROLLS:={1:1.6,2:1.4,3:3.5}; const FAN:=9.; const FINISHING:=8.; const SETTLE:=.4
+const COOLS:=8.; const SCALE:=Color(.46,.72,1.5)       # seconds until metal that lies still has lost its glow; the tint that makes the glowing picture dark mill scale
 var parts:={}
 var grade:=0
 var speed:=0.
+var heat:=1.                         # 1 while the metal glows as it is drawn, 0 when it is cold: the mill stands idle, or is a ruin
+var shown:=-1.
 var clock:=0.
 var group:=""
 var metal:=""
@@ -30,6 +33,8 @@ func collect() -> void:
 		if not n is MeshInstance3D and not parts.has(str(n.name)): parts[str(n.name)]=[n,n.transform]
 func rest() -> void: speed=0.; clock=0.; pose(0.)
 func run(delta:float,working:bool) -> void:
+	heat=0. if clock==0. and not working else move_toward(heat,1. if working else 0.,delta/COOLS)
+	if heat!=shown: glow()
 	speed=move_toward(speed,1. if working else 0.,delta*SETTLE); clock+=delta*speed; pose(clock)
 func pose(at:float) -> void:
 	if grade==0: return
@@ -165,6 +170,13 @@ func dress() -> void:
 	for part in [["Rack","Cool"],["Last","Cool"],["RunA","RunA"],["RunB","RunB"],["Yard","Yard"],["Pocket","Yard"]]: paint(id+part[0],part[1],ratio)
 	for name_ in parts:
 		if name_.begins_with("RollingPiece"): paint(name_,"Piece",now.linear_to_srgb()*1.3)
+	for m in find_children("*","MeshInstance3D",true,false):       # What glows in the frame itself cools too.
+		if str(m.get_parent().name).begins_with("Rolling") or str(m.name).begins_with("Rolling"): continue
+		for i in m.mesh.get_surface_count():
+			if not origin.has([m,i]): origin[[m,i]]=m.get_active_material(i)
+			var from:=origin[[m,i]] as BaseMaterial3D
+			if from!=null and from.resource_name=="Rolling_Hot": m.set_surface_override_material(i,fire("Frame",from))
+	glow()
 func paint(id:String,key:String,colour:Color) -> void:
 	if not parts.has(id): return
 	for m in parts[id][0].find_children("*","MeshInstance3D",true,false):
@@ -174,16 +186,26 @@ func paint(id:String,key:String,colour:Color) -> void:
 			var from:=origin[slot] as BaseMaterial3D
 			if from==null or not str(from.resource_name) in ["Rolling_Goods","Rolling_Stock","Rolling_Hot"]: continue
 			var hot:=from.resource_name=="Rolling_Hot"
-			if hot and metal!="lead": m.set_surface_override_material(i,from); continue
+			if hot and metal!="lead": m.set_surface_override_material(i,fire("Piece",from)); continue
 			var k:=key+str(from.resource_name)
 			if not materials.has(k):
 				var own:=from.duplicate() as BaseMaterial3D; own.albedo_color=colour; own.uv1_offset=Vector3.ZERO
 				if metal=="lead": own.emission_enabled=false; own.albedo_texture=null; own.metallic=.3; own.roughness=.5
 				materials[k]=own
 			m.set_surface_override_material(i,materials[k])
+func fire(key:String,from:BaseMaterial3D) -> BaseMaterial3D:
+	if not materials.has(key+"Fire"): materials[key+"Fire"]=from.duplicate()
+	return materials[key+"Fire"]
+## The finished goods run from cold to hot along their picture, so a cold one shows its cold end only; the glowing pieces turn dark.
+func glow() -> void:
+	shown=heat
+	for k in materials:
+		var m:BaseMaterial3D=materials[k]
+		if k.ends_with("Fire"): m.emission_energy_multiplier=1.15*heat; m.albedo_color=SCALE.lerp(Color.WHITE,heat)
+		elif k.ends_with("Rolling_Goods"): m.uv1_scale=Vector3(heat,1.,1.); m.uv1_offset.x=.02*(1.-heat)       # a little off the edge, where the picture would run over into its hot end
 func warm(key:String,shift:float) -> void:
 	var m:=materials.get(key+"Rolling_Goods") as BaseMaterial3D
-	if m!=null: m.uv1_offset=Vector3(-shift,0.,0.)
+	if m!=null: m.uv1_offset=Vector3(-shift*heat+.02*(1.-heat),0.,0.)
 func turn(id:String,by:float) -> void:
 	if parts.has(id): var t:Transform3D=parts[id][1]; parts[id][0].transform=Transform3D(t.basis*Basis(Vector3.UP,fposmod(by,TAU)),t.origin)
 func put(id:String,by:Vector3) -> void:
