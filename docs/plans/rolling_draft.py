@@ -16,7 +16,7 @@ def seen(p, d=FD):
     return .5+sum(a*b for a, b in zip(v, r))/WIDE, .5+sum(a*b for a, b in zip(v, u))/WIDE*PW/PH
 
 
-TEXT = (("G1, Tech Level 1", "Dark iron and brick, all salvaged and rusty: five old stands on one", "shaft. Hot iron, steel and copper; lead goes in cold", dict(a0=("flywheel", 40, 90, (.75, 13.5, 8.6)), a1=("water tank over the turn", 860, 130, (16.5, 17.7, 7.8)), a2=("cabin between the turns", 20, 330, (9.15, 8.5, 4.7)), a3=("copper plates", 60, 860, (4.35, 3.4, 1.2)), a4=("steel beams cool here", 380, 860, (12.2, 2.4, 1.3)), a5=("metal waste", 960, 800, (19.1, 5.7, 1.4)), b0=("hot ingots come in", 340, 850, (9., 23.8, 1.5)), b1=("smoke rises from the hood", 20, 60, (9.2, 17.3, 6.8)), b2=("belt from outside", 880, 800, (.72, 21.4, 2.4)), b3=("brick tunnel keeps them hot", 760, 60, (6.3, 22.2, 3.2)))),
+TEXT = (("G1, Tech Level 1", "Dark iron and brick, all salvaged and rusty: five old stands on one", "shaft. Hot iron, steel and copper; lead goes in cold", dict(a0=("flywheel", 40, 90, (.75, 13.5, 8.6)), a1=("water tank over the turn", 860, 130, (16.5, 17.7, 7.8)), a2=("cabin between the turns", 20, 330, (9.15, 8.5, 4.7)), a3=("beam joints", 60, 860, (4.1, 3.6, 1.2)), a4=("iron beams cool here", 380, 860, (12.2, 2.4, 1.3)), a5=("metal waste", 960, 800, (19.1, 5.7, 1.4)), b0=("hot ingots come in", 340, 850, (9., 23.8, 1.5)), b1=("smoke rises from the hood", 20, 60, (9.2, 17.3, 6.8)), b2=("belt from outside", 880, 800, (.72, 21.4, 2.4)), b3=("brick tunnel keeps them hot", 760, 60, (6.3, 22.2, 3.2)))),
         ("G2, Tech Level 3", "Adds a motor for every stand, a furnace that heats cold metal and old", "sheet again, and a zinc bath", dict(a0=("+ a motor for each stand", 60, 70, (5.85, 13.5, 5.)), a1=("tanks and coolers over the turns", 700, 40, (14.5, 17.8, 7.)), a2=("+ zinc bath", 40, 860, (3.2, 1.2, 1.1)), a3=("cold metal goes in here", 860, 800, (19.7, 22.2, 1.8)), b0=("+ tunnel furnace", 40, 800, (15.5, 23.6, 2.6)), b1=("hot ingots", 380, 850, (9., 23.6, 1.5)), b2=("+ outlet for the smoke", 860, 820, (.1, 19.5, 1.9)))),
         ("G3, Tech Level 4", "Adds a finishing stand for thin sheet, also from alloys. Stands under", "covers, front turns under glass, smoke through a filter to the outlet", dict(a0=("turns under glass", 40, 120, (5.6, 8.2, 3.)), a1=("filter over the turn", 860, 40, (15.8, 17.8, 10.5)), a2=("+ finishing stand", 930, 800, (17.9, 9.4, 4.4)), a3=("thin sheets", 420, 860, (12.6, 2.2, 1.9)), b0=("furnace", 40, 800, (15.5, 23.6, 2.6)), b1=("oil and fans over the turn", 460, 90, (9.6, 18., 7.4)), b2=("outlet for the smoke", 880, 820, (.1, 19.6, 1.9)))))
 
@@ -59,6 +59,17 @@ def beam(x0, x1, y, z, m, h=.34, w=.30):
 def beamstack(x0, x1, y, m, n=3, k=2, h=.34):
     """Finished beams in a pile, timber between the layers."""
     for j in range(k): z = .40+j*(h+.09); [box(x0+q, x0+q+.14, y-.24, y+.36*(n-1)+.24, z-.13, z, WOOD) for q in (.6, (x1-x0)*.5, x1-x0-.8)]; [beam(x0+.12*((i+j) % 2), x1-.1*((i*2+j) % 3), y+.36*i, z, m, h) for i in range(n)]
+def joint(x, y, z, kind, m, g, L=.98, h=.36):
+    """A beam joint lying flat: short beam ends that meet in a plated corner, tee or cross, with a bolted plate at each open end."""
+    for u, v in {"knee": ((1, 0), (0, 1)), "tee": ((1, 0), (-1, 0), (0, 1)), "cross": ((1, 0), (-1, 0), (0, 1), (0, -1))}[kind]:
+        flat = lambda a, b, w, z0, z1, m: box(*sorted((x+u*a-v*w, x+u*b+v*w)), *sorted((y+v*a-u*w, y+v*b+u*w)), z0, z1, m); [flat(.1, L, .17, a, a+.055, m) for a in (z, z+h-.05)]; flat(.1, L, .028, z+.05, z+h-.05, m); flat(L, L+.06, .27, z-.06, z+h+.06, g); [flat(L+.05, L+.085, .03, z+q, z+q+.05, DARK) for q in (.06, h-.11)]
+    [box(x-.3, x+.3, y-.3, y+.3, a, a+.04, g) for a in (z-.04, z+h)]
+    for u, v in {"knee": ((1, 1),), "tee": ((1, 1), (-1, 1)), "cross": ((1, 1), (-1, 1), (1, -1), (-1, -1))}[kind]: mesh([(x+u*a, y+v*b, zz) for zz in (z+h, z+h+.04) for a, b in ((.1, .1), (.72, .1), (.1, .72))], [(0, 1, 2), (3, 5, 4), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)], g)
+def joints(m, g, y0=2.5):
+    """The yard when the mill rolls for frames: beam joints of three kinds in two layers on timbers."""
+    for q in (y0-.45, y0+.45): box(.7, 7.6, q-.08, q+.08, .25, .42, WOOD)
+    for k, x in (("cross", 1.8), ("tee", 4.05), ("knee", 5.5), ("knee", 6.45)):
+        for j in range(3 if k == "knee" else 2): joint(x, y0-(0 if k == "cross" else .55), .48+.5*j, k, m, g, .98 if k != "knee" else .82)
 def bundles(x, y, L, m, n=3):
     """Finished goods: bars tied in bundles."""
     for i in range(n): c = (y+.55*i, .62); [tube([(x, c[0]+a, c[1]+b), (x+L, c[0]+a, c[1]+b)], .065, m) for a in (-.14, 0, .14) for b in (-.14, 0, .14)]; [box(x+q, x+q+.07, c[0]-.23, c[0]+.23, c[1]-.23, c[1]+.23, DARK) for q in (.5, L-.6)]
@@ -215,7 +226,7 @@ def g1():
     for q in (-.3, .3): [box(2.5, 19.7, YS+q-.05, YS+q+.05, z, z+.1, YEL) for z in (6.6, 7.2)]; [bar((2.5+.86*i, YS+q, 6.65 if i % 2 else 7.25), (3.36+.86*i, YS+q, 7.25 if i % 2 else 6.65), .07, .07, YEL) for i in range(20)]
     [bar((a, YS, 7.25), (a, YS, 8.45), .09, .09, DK) for a in (2.95, 8.4, 13.7, 19.3)]; box(9.9, 10.9, YS-.42, YS+.42, 6.2, 6.6, YEL); tube([(10.4, YS, 6.2), (10.4, YS, 5.5)], .035, DARK); box(10.23, 10.57, YS-.16, YS+.16, 5.1, 5.55, YEL)
     shear(DK2, lambda x, y, H: (turned(x+.9, y, lambda: gear((x+.9, y, H+.6), .8, .2, DK, 22)), tube([(x-1.1, y, H+.6), (x+1.1, y, H+.6)], .1, STEEL), [box(x+q-.12, x+q+.12, y-.22, y+.22, H, H+.8, DK) for q in (-1., .5)])); skip(18.35, 19.85, 4.6, 6.7, 1.35, RU2, 24)
-    rack(8.3, 16.55, .7, 6.0, RACK, DK, "beams"); beamstack(.7, 7.4, .75, COLD, 3, 2); plates(.7, 2.9, 2.6, 4.6, 14, COLD); plates(3.3, 5.4, 2.6, 4.6, 11, CUP); plates(5.8, 7.7, 2.6, 4.6, 7, LEAD); bundles(.8, 5.35, 3.2, COLD, 2)
+    rack(8.3, 16.55, .7, 6.0, RACK, DK, "beams"); IRONB = mat("wrought iron", "5f5f60", .55, .5, .2); beamstack(.7, 7.4, .75, IRONB, 3, 2); joints(IRONB, mat("iron plate", "807c76", .5, .5, .25), 3.6); beamstack(.7, 6.6, 5.35, IRONB, 2, 1)
 
 
 def furn(m, trim, zt, soft=0):
@@ -249,7 +260,7 @@ def g2():
     gas = mat("gas blue", "4f7fa3", .45); pipe([(19.0, 20.45, .5), (19.0, 20.45, 3.0), (11.6, 20.45, 3.0)], .11, gas, .2); [pipe([(q, 20.45, 3.0), (q, 20.45, 2.0), (q, 20.7, 2.0)], .07, gas, .12) for q in (12.35, 15.25, 18.15)]
     shear(OX, lambda x, y, H: (loft(x-1.2, x+1.2, y-.55, y+.55, .1, [(H, 0), (H+.6, 0), (H+.75, .1)], GUN), lathe((x+1.2, y, H+.35), E, [(0, .28), (.1, .34), (.8, .34), (.9, .2), (.9, 0)], MTEAL, 32)), H=3.7); skip(18.35, 19.85, 5.9, 9.2, 1.35, MTEAL, 26, 6)
     rack(8.3, 16.55, .7, 6.0, RACK, GUN, "beams"); loft(.7, 7.9, .5, 1.9, .12, [(.25, 0), (1.05, 0), (1.05, .16), (.95, .16)], BRUSH); box(.9, 7.7, .7, 1.7, .85, .98, ZN); [box(x-.12, x+.12, .4, 2.0, .25, 1.15, GUN) for x in (1.4, 4.3, 7.2)]
-    plates(.7, 2.9, 2.5, 4.5, 17, COLD); plates(3.3, 5.4, 2.5, 4.5, 14, CUP); plates(5.8, 7.7, 2.5, 4.5, 8, LEAD); beamstack(.7, 6.8, 5.2, COLD, 3, 1); crane(7.7, 3.05, 19.35, 10.95, 16.05, YS, GUN, 6.0, .32)
+    joints(COLD, STEEL, 3.5); beamstack(.7, 6.8, 5.2, COLD, 3, 1); crane(7.7, 3.05, 19.35, 10.95, 16.05, YS, GUN, 6.0, .32)
 
 
 def g3():
@@ -278,7 +289,7 @@ def g3():
     loft(x-1.25, x+1.25, y-.8, y+.8, .15, [(4.0, 0), (4.35, 0), (4.5, .12)], SMOOTH); [lathe((x-.8, y, z), E, [(0, 0), (0, q), (1.6, q), (1.6, 0)], INOX, 48) for z, q in ((LO-.72, .42), (LO-.15, .13), (LO+.2, .13), (LO+.78, .42))]
     e = random.Random(3); [box(18.45+.7*i, 19.08+.7*i, 5.0+.7*j, 5.63+.7*j, .25+.62*z, .82+.62*z, (W3, STEEL, COLD, ROD)[(i+j*2+z) % 4]) for i in range(2) for j in range(4) for z in range(2 if (i+j) % 3 else 3)]
     rack(8.3, 16.55, .7, 6.0, RACK, BRUSH, "sheets", 8); [bar((x, y, .25), (x, y, 3.3), .12, .12, BRUSH) for x in (12.5, 16.7) for y in (.6, 6.1)]; mesh([(12.4, .5, 3.3), (16.8, .5, 3.3), (16.8, 6.2, 3.3), (12.4, 6.2, 3.3)], [(0, 1, 2, 3)], WGLASS); [bar((x, .5, 3.33), (x, 6.2, 3.33), .1, .1, BRUSH) for x in (12.4, 14.6, 16.8)]; [tube([(x, .6, 3.15), (x, 6.1, 3.15)], .07, INOX) for x in (13.6, 15.7)]
-    plates(.7, 2.9, 2.5, 4.5, 20, ALU); plates(3.3, 5.4, 2.5, 4.5, 17, CUP); plates(5.8, 7.7, 2.5, 4.5, 20, COLD); beamstack(.7, 6.8, .75, COLD, 3, 2); loft(.6, 7.8, 5.2, 6.2, .2, [(.25, 0), (1.0, 0), (1.1, .1)], SMOOTH)
+    plates(.7, 2.9, 2.5, 4.5, 20, ALU); plates(3.3, 5.4, 2.5, 4.5, 17, ALU); plates(5.8, 7.7, 2.5, 4.5, 20, ALU); plates(.7, 3.9, .6, 2.0, 9, ALU); plates(4.3, 7.5, .6, 2.0, 13, ALU); loft(.6, 7.8, 5.2, 6.2, .2, [(.25, 0), (1.0, 0), (1.1, .1)], SMOOTH)
     crane(8.6, 3.05, 19.35, 10.95, 16.05, 12.4, SMOOTH, 7.2, .3)
 
 
