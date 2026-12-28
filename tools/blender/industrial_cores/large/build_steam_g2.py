@@ -1,4 +1,4 @@
-"""Background Blender. Arguments after -- : [reformer] build [audit] Overview Drive Heaters Routes G2 Coupling Mounted [draft]."""
+"""Background Blender. Arguments after -- : [reformer | gas_treatment] build [audit] Overview Drive Heaters Routes G2 Coupling Mounted [draft]."""
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
@@ -9,16 +9,18 @@ from steam_g2 import build_equipment,finishes
 from mathutils.bvhtree import BVHTree
 from functools import lru_cache
 
+GAS='gas_treatment' in sys.argv[sys.argv.index('--')+1:]
 REFORMER='reformer' in sys.argv[sys.argv.index('--')+1:]
 if REFORMER:from reformer_g2 import build_equipment,connections
-KEY='reformer' if REFORMER else 'steam_cracker'
+if GAS:from gas_treatment_g2 import build_equipment,connections,finishes
+KEY='gas_treatment' if GAS else 'reformer' if REFORMER else 'steam_cracker'
 TICKS=96
-DEST=ROOT/'art_source/industrial_cores/large/oil_bays'/('reformer-g2' if REFORMER else 'steam-cracker-g2')
+DEST=ROOT/'art_source/industrial_cores/large/oil_bays'/(KEY.replace('_','-')+'-g2')
 MODEL=DEST/(KEY+'_g2.blend')
 VIEWS=[
- ('Overview',(0,0,14),(.32,-1,.69),81,(1680,1740)),
- ('Drive',(0,-21,3) if REFORMER else (-7.8,-22.6,3.8),(.09,-1,.73),39 if REFORMER else 28,(1620,960)),
- ('Heaters',(0,17,19),(.229,-1,.45),55,(1640,1440)),
+ ('Overview',(0,0,14),(.166,-1,.78) if GAS else (.32,-1,.69),81,(1680,1740)),
+ ('Drive',(0,-24,2) if GAS else (0,-21,3) if REFORMER else (-7.8,-22.6,3.8),(.09,-1,.73),39 if GAS or REFORMER else 28,(1620,960)),
+ ('Treatment' if GAS else 'Heaters',(0,17,19),(.229,-1,.45),55,(1640,1440)),
  ('Rear',(0,0,14),(-.43,1,.64),87,(1560,1560)),
  ('Routes',(0,0,10),(.01,-.05,1),67,(1280,1790))]
 
@@ -34,7 +36,7 @@ def check(sc):
     if 'audit' in args:
         for o in sc.objects:
             if o.get('assembly'):print('HIT',o.name,contacts(o.name),flush=True)
-    if REFORMER:links=list(connections())
+    if REFORMER or GAS:links=list(connections())
     else:
         links=[]
         for i,key in enumerate(['Air bank','Fractionator 2','Fractionator 1','Steam header','Firebox feed']):
@@ -66,9 +68,16 @@ def check(sc):
     assert not errors
     for i in range(5):
         for j in range(i):assert not touches('Service line '+str(i),'Service line '+str(j))
-    if REFORMER:
-        for k in ('LP','HP'):
-            assert not touches('Compressor coupling '+k,'Guard '+k)
+    if GAS or REFORMER:
+        if GAS:
+            for k in ('0','1'):
+                assert set(contacts('Pump coupling '+k))=={'Pump '+k,'Motor '+k}
+                assert not touches('Delivery '+k,'Purge main')
+                assert not touches('Suction '+k,'Drying header')
+            assert not touches('Condensate','Fan deck • shrouds and guards')
+        else:
+            for k in ('LP','HP'):
+                assert not touches('Compressor coupling '+k,'Guard '+k)
         for i in range(5):
             name='Service line '+str(i)
             permitted={b if a==name else a for a,b in links if name in (a,b)}
@@ -83,7 +92,7 @@ def check(sc):
 def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     matcache.clear()
-    PLAN.append(dict(id=KEY+"_g2",grades=[[4],[6]],plot=[40,60,40],motion='Six fans, twin shafts and burner ports' if REFORMER else 'Nine fans, compressor shaft and furnace ports'))
+    PLAN.append(dict(id=KEY+"_g2",grades=[[4],[6]],plot=[40,60,40],motion='Eight fans and twin pump shafts' if GAS else 'Six fans, twin shafts and burner ports' if REFORMER else 'Nine fans, compressor shaft and furnace ports'))
     m=Studio(KEY+"_g2",2)
     floor(m,False)
     build_equipment(m)
@@ -114,7 +123,7 @@ def build():
     sc['bounds']=json.dumps(bounds)
     check(sc)
     for spec in VIEWS:camera(sc,*spec)
-    oil_distillation.working_preview(sc,burners=True)
+    oil_distillation.working_preview(sc,burners=not GAS)
     rotors=[o for o in sc.objects if o.get('cycle_cue')]
     assert len(rotors)==(8 if REFORMER else 10)
     for tick in (1,6,37,97):
@@ -148,7 +157,7 @@ def attach(grade):
     sc.frame_end=TICKS+1
     sc.render.fps=24
     core=instance(sc,DEST.parents[1]/key/(key+'.blend'),'Petrochemical Plant',(0,0,0))
-    bay=instance(sc,MODEL,'Reformer' if REFORMER else 'Steam Cracker',(-40,-30,0))
+    bay=instance(sc,MODEL,'Gas Treatment' if GAS else 'Reformer' if REFORMER else 'Steam Cracker',(-40,-30,0))
     errs=verify(bay,core)
     print('Measured mating faces',label,errs,flush=True)
     (DEST/(label+'.json')).write_text(json.dumps(dict(flange_errors_mm=errs),indent=2)+'\n')

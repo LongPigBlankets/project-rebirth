@@ -2,7 +2,7 @@
 from firing import *
 from polymer_finish import union, wheel
 
-def gas_holder(m,x,y,r=2.966,header=None):
+def gas_holder(m,x,y,r=2.966,header=None,*,access=None):
     m.group('LPG sphere %.1f %.1f'%(x,y))
     scale=r/2.966
     z=r+2.31
@@ -53,14 +53,16 @@ def gas_holder(m,x,y,r=2.966,header=None):
     for i in range(-9,34,3):
         a=tau*i/48
         m.cyl(x+1.44*cos(a),y+1.44*sin(a),level,.039,1.067,'yellow',8)
-    ly=y-r-.476
-    deck(m,x-.55,x+.55,ly+.053,y-1.311,level,'lr')
-    cage(m,x,ly,.113,level)
-    for s in SIDES:
-        m.box(x+s*.281,ly,.11,.166,.174,.107,'steel')
-        m.beam((x+s*.469,y-2.58*scale,z+.995*scale),(x+s*.469,ly+.145,level-.089),.121,.124,'gun')
-        for h in [1.254,3.46*scale,5.286*scale]:
-            m.beam((x+s*.278,ly,h),(x+s*1.092*scale,y-2.643*scale,h),.073,.067,'gun')
+    if access:access(m,x,y,r,level)
+    else:
+        ly=y-r-.476
+        deck(m,x-.55,x+.55,ly+.053,y-1.311,level,'lr')
+        cage(m,x,ly,.113,level)
+        for s in SIDES:
+            m.box(x+s*.281,ly,.11,.166,.174,.107,'steel')
+            m.beam((x+s*.469,y-2.58*scale,z+.995*scale),(x+s*.469,ly+.145,level-.089),.121,.124,'gun')
+            for h in [1.254,3.46*scale,5.286*scale]:
+                m.beam((x+s*.278,ly,h),(x+s*1.092*scale,y-2.643*scale,h),.073,.067,'gun')
     # Rearward offset leaves the hatch and arrival side clear. Mirror the mockup's red riser.
     u=x+r+.468
     v=y+.273
