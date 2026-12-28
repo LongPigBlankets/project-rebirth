@@ -41,7 +41,7 @@ if sc['model']=='robotics_automation':
     sys.path.insert(0,str(Path(__file__).resolve().parent))
     from robotics_line import mounted_dispatch
     mounted_dispatch(sc)
-animated=sc['model'] in ('cracking_coking_g2','advanced_fractionating_tray_g1','blending_formulation_g1','catalyst_preparation_g1','salts_alkalis_g1','reaction_recovery_g1','manufacturing_g2','forming_drawing','electronics_assembly','robotics_automation')
+animated=sc['model'] in ('cracking_coking_g2','advanced_fractionating_tray_g1','blending_formulation_g1','blending_formulation_g2','catalyst_preparation_g1','salts_alkalis_g1','reaction_recovery_g1','manufacturing_g2','forming_drawing','electronics_assembly','robotics_automation')
 if animated:
     sc.frame_set(sc.frame_start)
 process_bays={f'{name}_g{grade}':(name,0) for name in ('smelting','steelmaking','wet_refining','electrolysis')
@@ -66,6 +66,7 @@ process_bays['extrusion_granulation_g2']=('extrusion_granulation',4)
 process_bays['rubber_curing_g1']=('rubber_curing',0)
 process_bays['rubber_curing_g2']=('rubber_curing',6)
 process_bays['blending_formulation_g1']=('blending_formulation',0)
+process_bays['blending_formulation_g2']=('blending_formulation',0)
 process_bays['salts_alkalis_g1']=('salts_alkalis',0)
 process_bays['reaction_recovery_g1']=('reaction_recovery',0)
 process_bays['catalyst_preparation_g1']=('catalyst_preparation',0)
