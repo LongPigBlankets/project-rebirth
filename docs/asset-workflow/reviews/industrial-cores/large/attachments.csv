@@ -1,4 +1,4 @@
-Core,Order,Order ID,Standalone host,Proposed speed bonus options
+Core,Order,Order ID,Standalone host,Specialist or exclusive attachment
 metal_refinery,Iron G1 · Sort and remelt waste metal,order_iron_1_01f2481c7182,furnace,Smelting
 metal_refinery,Molten Iron G2 · Furnace,order_iron_2_48be6e3add13,furnace_g2,Smelting
 metal_refinery,Molten Iron G2 · Remelt and cast,order_iron_2_30c67e01030b,furnace_g2,Smelting
@@ -140,81 +140,125 @@ metal_refinery,High-Temperature Alloy G1 · Cast and cool,order_refinery_cast_hi
 metal_refinery,High-Temperature Alloy G2 · Cast and cool,order_refinery_cast_high_temperature_alloy_2,casting_mould + cooling,Core casting and cooling
 metal_refinery,High-Temperature Alloy G3 · Cast and cool,order_refinery_cast_high_temperature_alloy_3,casting_mould + cooling,Core casting and cooling
 metal_refinery,High-Temperature Alloy G4 · Cast and cool,order_refinery_cast_high_temperature_alloy_4,casting_mould + cooling,Core casting and cooling
-petroleum_refinery,Light Oil · Heavy cut,order_light_oil_1_84032542c276,process_column_g1,Distillation
-petroleum_refinery,Light Oil · Light cut,order_light_oil_1_452b021af265,process_column_g1,Distillation
-petroleum_refinery,Light Oil · Medium cut,order_light_oil_1_5fce48a365b0,process_column_g1,Distillation
-petroleum_refinery,Light Oil · Advanced light cut,order_light_oil_1_edd13a08469d,process_column_g2,Distillation
-petroleum_refinery,Light Oil · Advanced medium cut,order_light_oil_1_dd33bd723405,process_column_g2,Distillation
-petroleum_refinery,Fuel Gas G1 · Catalytic cracking,order_fuel_gas_1_0e0e7d85650f,gas_reactor_g1,Fuel conversion
-petroleum_refinery,Vacuum Residue · Vacuum separation,order_vacuum_residue_1_30c375e46c25,process_column_g2,Distillation
-petroleum_refinery,Naphtha G2 · Salvage / column,order_naphtha_2_1d252230ba1d,process_column_g2,Fuel recovery
-petroleum_refinery,Naphtha G2 · Recover stale naphtha,order_naphtha_2_66f9d8544c1e,process_column_g2,Fuel recovery
-petroleum_refinery,Kerosene · Refinery,order_kerosene_1_75bb21ee5323,process_column_g1,Fuel conversion
-petroleum_refinery,Diesel G2 · Hydrotreat sour distillate,order_diesel_2_890c4fe6ca89,liquid_reactor_g1,Fuel conversion
-petroleum_refinery,Diesel G2 · Recover stale fuel,order_diesel_2_80027911464e,settling_tank_g1,Fuel recovery
-petroleum_refinery,Lubricant G1 · Refinery / synthesis,order_lubricant_1_37065c111875,liquid_reactor_g1,Fuel conversion
-petrochemical_plant,Fuel Gas G2 · Blend synthesis gas,order_fuel_gas_2_3d74df7029a8,gas_reactor_g2,Gas treatment
-petrochemical_plant,Fuel Gas G3 · Gas plant,order_fuel_gas_3_c9b2428cc27a,contactor_g1,Gas treatment
-petrochemical_plant,Fuel Gas G3 · Sour gas treatment,order_fuel_gas_3_e997c910b350,contactor_g1,Gas treatment
-petrochemical_plant,Olefins G2 · Cracker / separator,order_olefins_2_8af84d49d12a,gas_reactor_g3,Cracking
-petrochemical_plant,Olefins G3 · Cracker / separator,order_olefins_3_fce1d387e76a,gas_reactor_g3,Cracking
-petrochemical_plant,Aromatics · Naphtha reforming,order_aromatics_1_b1f083cc1541,process_column_g1,Reforming
-petrochemical_plant,Hydrogen · Steam reforming,order_hydrogen_1_4e9ac772eeef,gas_reactor_g1,Reforming
-petrochemical_plant,Hydrogen · Shift and separate,order_hydrogen_1_0d9dab7ade51,gas_reactor_g1,Reforming
-petrochemical_plant,Methanol · Methanol synthesis,order_methanol_1_b54e56d83f36,gas_reactor_g1,Synthesis
-petrochemical_plant,Lubricant G2 · Refinery / synthesis,order_lubricant_2_604be0e270b5,liquid_reactor_g1,Synthesis
-petrochemical_plant,Solvent G2 · Distillery / chemical plant,order_solvent_2_5b42ede540b1,process_column_g2,Synthesis
-petrochemical_plant,Fuel Gas G2 · Gas plant,order_petrochemical_plant_fuel_gas_2_6e84b8688a1e,flow_heater_g1,Gas treatment
-petrochemical_plant,Fuel Gas G2 · Reform light fuel gas,order_petrochemical_plant_fuel_gas_2_a6af2b673920,flow_heater_g1,Gas treatment
-petrochemical_plant,Olefins G1 · Steam cracking,order_petrochemical_plant_olefins_1_5ef62f189478,flow_heater_g1,Cracking
-petrochemical_plant,Olefins G2 · Ethane steam cracking and separation,order_petrochemical_plant_olefins_2_6289d6061530,flow_heater_g1,Cracking
-chemical_plant,Lithium Salt G1 · Concentrate lithium brine,order_lithium_salt_1_11d38d8f4a77,liquid_reactor_g1,Salt separation
-chemical_plant,Lithium Salt G2 · Hard-rock alternative,order_lithium_salt_2_41243b43cb71,liquid_reactor_g1,Salt separation
-chemical_plant,Lithium Salt G2 · Recover brine carbonate,order_lithium_salt_2_cb8568095cb1,liquid_reactor_g1,Salt separation
-chemical_plant,Lithium Salt G3 · Convert carbonate to hydroxide,order_lithium_salt_3_12887af9b499,liquid_reactor_g1,Salt separation
-chemical_plant,Acid G4 · Specialist chemical works,order_acid_4_d9f2181136f2,liquid_reactor_g1,Reactor train
-chemical_plant,Fluorine · Fluorine supply,order_fluorine_1_df766d233d80,liquid_reactor_g1,Reactor train
-chemical_plant,Solvent G3 · Closed solvent plant,order_solvent_3_4abc5d77fc98,liquid_reactor_g1,Reactor train
-chemical_plant,Solvent G3 · Solvent recovery plant,order_solvent_3_3e04636f89a4,liquid_reactor_g1,Reactor train
-chemical_plant,Cleaning Products G1 · Compounding,order_cleaning_products_1_5eb958ddc7de,mixer_g1,Blending
-chemical_plant,Cleaning Products G1 · Blend limescale cleaner,order_cleaning_products_1_22cf361b307e,mixer_g1,Blending
-chemical_plant,Cleaning Products G2 · Compounding,order_cleaning_products_2_232c29ad5b48,mixer_g1,Blending
-chemical_plant,Cleaning Products G3 · Compounding,order_cleaning_products_3_42a8fd2a9de0,mixer_g1,Blending
-chemical_plant,Cleaning Products G4 · Specialist cleaning line,order_cleaning_products_4_933f1f6d78d3,liquid_reactor_g1,Blending
-chemical_plant,Cleaning Products G4 · Detergent blending,order_cleaning_products_4_a2964d24be03,mixer_g1,Blending
-chemical_plant,Iron Catalyst G1 · Catalyst works,order_catalyst_iron_1_416da9955eae,liquid_reactor_g1,Catalyst preparation
-chemical_plant,Iron Catalyst G2 · Catalyst works,order_catalyst_iron_2_48259b0a3aa9,liquid_reactor_g1,Catalyst preparation
-chemical_plant,Iron Catalyst G2 · Promote iron catalyst,order_catalyst_iron_2_d29bab57ce9f,liquid_reactor_g1,Catalyst preparation
-chemical_plant,Fischer-Tropsch Catalyst · Catalyst works,order_catalyst_fischer_tropsch_1_974358ea7383,liquid_reactor_g1,Catalyst preparation
-chemical_plant,Cu-Zn Catalyst · Catalyst works,order_catalyst_cu_zn_1_02b7bdefbc04,liquid_reactor_g1,Catalyst preparation
-chemical_plant,Vanadium Catalyst · Make vanadium catalyst,order_catalyst_vanadium_1_07c34ec4f9d2,liquid_reactor_g1,Catalyst preparation
-chemical_plant,Platinum Catalyst · Catalyst works,order_catalyst_platinum_1_a7069f9817a2,liquid_reactor_g1,Catalyst preparation
-chemical_plant,Zeolite Catalyst · Catalyst works,order_catalyst_zeolite_1_bf70ff9e1976,liquid_reactor_g1,Catalyst preparation
-chemical_plant,Co-Mo Catalyst · Catalyst works,order_catalyst_co_mo_1_3eaccf71da31,liquid_reactor_g1,Catalyst preparation
-chemical_plant,Alumina Catalyst · Activate alumina,order_catalyst_alumina_1_c809a9300d47,liquid_reactor_g1,Catalyst preparation
-chemical_plant,Ziegler-Natta Catalyst · Catalyst works,order_catalyst_ziegler_natta_1_f8814a99676d,liquid_reactor_g1,Catalyst preparation
-chemical_plant,Paint · Blend oil paint,order_paint_1_0f6c15142435,mixer_g1,Blending
-chemical_plant,Phosgene · Chemical plant,order_chemical_plant_phosgene_1_c364e48dd3d4,gas_reactor_g1,Reactor train
-chemical_plant,Formaldehyde · Chemical plant,order_chemical_plant_formaldehyde_1_719cb6a7dc4b,gas_reactor_g1,Reactor train
-chemical_plant,Acid G1 · Chemical plant,order_chemical_plant_acid_1_bcdc1f766cb3,process_column_g1,Reactor train
-chemical_plant,Acid G2 · Contact process,order_chemical_plant_acid_2_c71fc5ae44d0,gas_reactor_g1,Reactor train
-chemical_plant,Acid G3 · Acid works,order_chemical_plant_acid_3_b4b40ef60dfa,gas_reactor_g1,Reactor train
-chemical_plant,Acid G3 · Recover hydrochloric acid from mineral chlorides,order_chemical_plant_acid_3_b482fe55033e,flow_heater_g1,Reactor train
-chemical_plant,Alkali G2 · Chemical plant,order_chemical_plant_alkali_2_d5c7fc0abb81,mixer_g1,Salt separation
-chemical_plant,Alkali G3 · Chemical plant,order_chemical_plant_alkali_3_bad13a1d0697,electrolyser_g1,Salt separation
-chemical_plant,Alkali G3 · Press bauxite residue,order_chemical_plant_alkali_3_24fb8a66c50a,liquid_filter_g2,Salt separation
-chemical_plant,Alkali G4 · Chemical plant,order_chemical_plant_alkali_4_5ab606ec36a5,process_column_g1,Salt separation
-chemical_plant,Amine · Chemical plant,order_chemical_plant_amine_1_4ceea3acc31d,liquid_reactor_g1,Reactor train
-polymer_works,Thermoset Plastics G1 · Polymer plant,order_polymer_works_thermoset_plastic_1_4f2cbe9ed8cb,mixer_g1,Blending
-polymer_works,Thermoset Plastics G1 · Coal-tar phenolics,order_polymer_works_thermoset_plastic_1_3b686a9f6e30,process_column_g1,Solvent recovery / Blending
-polymer_works,Thermoset Plastics G2 · Polymer plant,order_polymer_works_thermoset_plastic_2_206aa0b8d49c,mixer_g1,Blending / Granulation
-polymer_works,Thermoset Plastics G3 · Polymer plant,order_polymer_works_thermoset_plastic_3_e2e696e10fa8,mixer_g1,Blending / Solvent recovery
-polymer_works,Thermoset Plastics G4 · Polymer plant,order_polymer_works_thermoset_plastic_4_b89d2b2cb98d,mixer_g1,Blending / Purification
-polymer_works,Thermoplastics G1 · Polymer plant,order_polymer_works_thermoplastic_1_82b7a1106756,liquid_reactor_g1,Granulation
-polymer_works,Thermoplastics G2 · Polyolefin line,order_polymer_works_thermoplastic_2_e6961a562aba,gas_reactor_g2,Granulation
-polymer_works,Thermoplastics G3 · Polymer plant,order_polymer_works_thermoplastic_3_469377636e76,liquid_reactor_g1,Solvent recovery / Granulation
-polymer_works,Thermoplastics G3 · Polycarbonate line,order_polymer_works_thermoplastic_3_2cebfd5b9927,liquid_reactor_g1,Purification
-polymer_works,Thermoplastics G4 · Specialist polymer line,order_polymer_works_thermoplastic_4_ea3876caa7af,liquid_reactor_g1,Purification
+petroleum_refinery,Petroleum Coke G1 · Delayed coking and water separation,order_coke_1_4ddba6c06e55,coking_furnace,Cracking & Coking
+petroleum_refinery,Petroleum Coke G2 · Calcine green petroleum coke,order_coke_2_368b880e9a0e,kiln,Cracking & Coking
+petroleum_refinery,Petroleum Coke G3 · Needle coke,order_coke_3_34784e2d57d1,kiln,Cracking & Coking
+petroleum_refinery,Light Oil · Heavy cut,order_light_oil_1_84032542c276,process_column_g1,Crude & Vacuum Distillation
+petroleum_refinery,Light Oil · Light cut,order_light_oil_1_452b021af265,process_column_g1,Crude & Vacuum Distillation
+petroleum_refinery,Light Oil · Medium cut,order_light_oil_1_5fce48a365b0,process_column_g1,Crude & Vacuum Distillation
+petroleum_refinery,Light Oil · Advanced light cut,order_light_oil_1_edd13a08469d,process_column_g2,Crude & Vacuum Distillation
+petroleum_refinery,Light Oil · Advanced medium cut,order_light_oil_1_dd33bd723405,process_column_g2,Crude & Vacuum Distillation
+petroleum_refinery,Fuel Gas G1 · Catalytic cracking,order_fuel_gas_1_0e0e7d85650f,gas_reactor_g1,Cracking & Coking
+petroleum_refinery,Vacuum Residue · Vacuum separation,order_vacuum_residue_1_30c375e46c25,process_column_g2,Crude & Vacuum Distillation
+petroleum_refinery,Naphtha G2 · Salvage / column,order_naphtha_2_1d252230ba1d,process_column_g2,Fuel Finishing & Recovery
+petroleum_refinery,Naphtha G2 · Recover stale naphtha,order_naphtha_2_66f9d8544c1e,process_column_g2,Fuel Finishing & Recovery
+petroleum_refinery,Kerosene · Refinery,order_kerosene_1_75bb21ee5323,process_column_g1,Fuel Finishing & Recovery
+petroleum_refinery,Diesel G2 · Hydrotreat sour distillate,order_diesel_2_890c4fe6ca89,liquid_reactor_g1,Fuel Finishing & Recovery
+petroleum_refinery,Diesel G2 · Recover stale fuel,order_diesel_2_80027911464e,settling_tank_g1,Fuel Finishing & Recovery
+petroleum_refinery,Lubricant G1 · Refinery / synthesis,order_lubricant_1_37065c111875,liquid_reactor_g1,Fuel Finishing & Recovery
+petroleum_refinery,Medium Oil Fraction · Hydrocracking,order_hydrocracking,cracking_coking,Cracking & Coking
+petroleum_refinery,Heavy Oil Fraction · Visbreaking,order_visbreaking,cracking_coking,Cracking & Coking
+petroleum_refinery,Looped Heavy Fraction Targeting,order_looped_heavy_fraction,advanced_fractionating_tray,Advanced Fractionating Tray (exclusive)
+petroleum_refinery,Looped Medium Fraction Targeting,order_looped_medium_fraction,advanced_fractionating_tray,Advanced Fractionating Tray (exclusive)
+petroleum_refinery,Looped Light Fraction Targeting,order_looped_light_fraction,advanced_fractionating_tray,Advanced Fractionating Tray (exclusive)
+petrochemical_plant,Olefins G1 · Ethanol dehydration,order_olefins_1_a58865f6104c,gas_reactor_g2,Steam Cracker
+petrochemical_plant,Methanol · CO₂ hydrogenation,order_methanol_1_d22ba507dd7f,gas_reactor_g1,Synthesis & Finishing
+petrochemical_plant,Fuel Gas G2 · Blend synthesis gas,order_fuel_gas_2_3d74df7029a8,gas_reactor_g2,Gas Treatment & Purification
+petrochemical_plant,Fuel Gas G3 · Gas plant,order_fuel_gas_3_c9b2428cc27a,contactor_g1,Gas Treatment & Purification
+petrochemical_plant,Fuel Gas G3 · Sour gas treatment,order_fuel_gas_3_e997c910b350,contactor_g1,Gas Treatment & Purification
+petrochemical_plant,Olefins G2 · Cracker / separator,order_olefins_2_8af84d49d12a,gas_reactor_g3,Steam Cracker
+petrochemical_plant,Olefins G3 · Cracker / separator,order_olefins_3_fce1d387e76a,gas_reactor_g3,Steam Cracker
+petrochemical_plant,Aromatics · Naphtha reforming,order_aromatics_1_b1f083cc1541,process_column_g1,Reformer
+petrochemical_plant,Hydrogen · Steam reforming,order_hydrogen_1_4e9ac772eeef,gas_reactor_g1,Reformer
+petrochemical_plant,Hydrogen · Shift and separate,order_hydrogen_1_0d9dab7ade51,gas_reactor_g1,Reformer
+petrochemical_plant,Methanol · Methanol synthesis,order_methanol_1_b54e56d83f36,gas_reactor_g1,Synthesis & Finishing
+petrochemical_plant,Lubricant G2 · Refinery / synthesis,order_lubricant_2_604be0e270b5,liquid_reactor_g1,Synthesis & Finishing
+petrochemical_plant,Solvent G2 · Distillery / chemical plant,order_solvent_2_5b42ede540b1,process_column_g2,Synthesis & Finishing
+petrochemical_plant,Hydrogen · Reform ethane,order_ethane_reforming,gas_reactor_g3,Reformer
+petrochemical_plant,Hydrogen · Reform LPG for hydrogen,order_lpg_reforming,gas_reactor_g3,Reformer
+petrochemical_plant,Hydrogen · Reform naphtha for hydrogen,order_naphtha_reforming_hydrogen,gas_reactor_g3,Reformer
+petrochemical_plant,Hydrogen · Partially oxidise methane,order_methane_partial_oxidation,gas_reactor_g3,Reformer
+petrochemical_plant,Hydrogen · Split methane into hydrogen and solid carbon,order_methane_pyrolysis,gas_reactor_g3,Reformer
+petrochemical_plant,Hydrogen · Dry reform methane with CO₂,order_methane_dry_reforming,gas_reactor_g3,Reformer
+petrochemical_plant,Hydrogen · Steam reform methanol,order_methanol_reforming,gas_reactor_g3,Reformer
+petrochemical_plant,Hydrogen · Steam reform ethanol,order_ethanol_reforming,gas_reactor_g3,Reformer
+petrochemical_plant,Fuel Gas G2 · Reform ethanol to syngas,order_ethanol_syngas,gas_reactor_g3,Reformer
+petrochemical_plant,Carbon Monoxide · Separate syngas,order_syngas_separation,separator_g3,Gas Treatment & Purification
+petrochemical_plant,Hydrogen · Shift and scrub syngas,order_syngas_shift,contactor_g3,Gas Treatment & Purification
+petrochemical_plant,Hydrogen · Recover hydrogen from purified gas,order_hydrogen_recovery,separator_g3,Gas Treatment & Purification
+petrochemical_plant,Methane · Shift and methanate syngas,order_syngas_methanation,gas_reactor_g3,Gas Treatment & Purification
+petrochemical_plant,Methane · Methanate carbon monoxide,order_co_methanation,gas_reactor_g3,Gas Treatment & Purification
+petrochemical_plant,Methane · Methanate captured CO₂,order_co2_methanation,gas_reactor_g3,Gas Treatment & Purification
+petrochemical_plant,Carbon Monoxide · Reverse water-gas shift,order_reverse_shift,gas_reactor_g3,Gas Treatment & Purification
+petrochemical_plant,Ethane · Oxidatively couple methane,order_methane_coupling,gas_reactor_g3,Steam Cracker
+petrochemical_plant,Methane · Split ethane with hydrogen,order_ethane_hydrogenolysis,gas_reactor_g3,Reformer
+petrochemical_plant,Ethane · Hydrogenate light olefins,order_olefin_hydrogenation,gas_reactor_g3,Steam Cracker
+petrochemical_plant,Olefins G1 · Convert methanol to mixed olefins,order_methanol_to_olefins,gas_reactor_g3,Steam Cracker
+petrochemical_plant,Ethanol · Hydrate the ethylene-rich cut,order_olefin_hydration,gas_reactor_g3,Synthesis & Finishing
+petrochemical_plant,Ethanol · Extend methanol to ethanol,order_methanol_homologation,gas_reactor_g3,Synthesis & Finishing
+petrochemical_plant,Fuel Gas G2 · Gas plant,order_petrochemical_plant_fuel_gas_2_6e84b8688a1e,flow_heater_g1,Reformer
+petrochemical_plant,Fuel Gas G2 · Reform light fuel gas,order_petrochemical_plant_fuel_gas_2_a6af2b673920,flow_heater_g1,Reformer
+petrochemical_plant,Olefins G1 · Steam cracking,order_petrochemical_plant_olefins_1_5ef62f189478,flow_heater_g1,Steam Cracker
+petrochemical_plant,Olefins G2 · Ethane steam cracking and separation,order_petrochemical_plant_olefins_2_6289d6061530,flow_heater_g1,Steam Cracker
+chemical_plant,Lithium Salt G1 · Concentrate lithium brine,order_lithium_salt_1_11d38d8f4a77,liquid_reactor_g1,Salts & Alkalis (installed)
+chemical_plant,Lithium Salt G2 · Hard-rock alternative,order_lithium_salt_2_41243b43cb71,liquid_reactor_g1,Salts & Alkalis (installed)
+chemical_plant,Lithium Salt G2 · Recover brine carbonate,order_lithium_salt_2_cb8568095cb1,liquid_reactor_g1,Salts & Alkalis (installed)
+chemical_plant,Lithium Salt G3 · Convert carbonate to hydroxide,order_lithium_salt_3_12887af9b499,liquid_reactor_g1,Salts & Alkalis (installed)
+chemical_plant,Acid G4 · Specialist chemical works,order_acid_4_d9f2181136f2,liquid_reactor_g1,Reaction & Recovery (installed)
+chemical_plant,Fluorine · Fluorine supply,order_fluorine_1_df766d233d80,liquid_reactor_g1,Reaction & Recovery (installed)
+chemical_plant,Solvent G3 · Closed solvent plant,order_solvent_3_4abc5d77fc98,liquid_reactor_g1,Reaction & Recovery (installed)
+chemical_plant,Solvent G3 · Solvent recovery plant,order_solvent_3_3e04636f89a4,liquid_reactor_g1,Reaction & Recovery (installed)
+chemical_plant,Cleaning Products G1 · Compounding,order_cleaning_products_1_5eb958ddc7de,mixer_g1,Blending & Formulation (installed)
+chemical_plant,Cleaning Products G1 · Blend limescale cleaner,order_cleaning_products_1_22cf361b307e,mixer_g1,Blending & Formulation (installed)
+chemical_plant,Cleaning Products G2 · Compounding,order_cleaning_products_2_232c29ad5b48,mixer_g1,Blending & Formulation (installed)
+chemical_plant,Cleaning Products G3 · Compounding,order_cleaning_products_3_42a8fd2a9de0,mixer_g1,Blending & Formulation (installed)
+chemical_plant,Cleaning Products G4 · Specialist cleaning line,order_cleaning_products_4_933f1f6d78d3,liquid_reactor_g1,Blending & Formulation (installed)
+chemical_plant,Cleaning Products G4 · Detergent blending,order_cleaning_products_4_a2964d24be03,mixer_g1,Blending & Formulation (installed)
+chemical_plant,Iron Catalyst G1 · Catalyst works,order_catalyst_iron_1_416da9955eae,liquid_reactor_g1,Catalyst Preparation (installed)
+chemical_plant,Iron Catalyst G2 · Catalyst works,order_catalyst_iron_2_48259b0a3aa9,liquid_reactor_g1,Catalyst Preparation (installed)
+chemical_plant,Iron Catalyst G2 · Promote iron catalyst,order_catalyst_iron_2_d29bab57ce9f,liquid_reactor_g1,Catalyst Preparation (installed)
+chemical_plant,Fischer-Tropsch Catalyst · Catalyst works,order_catalyst_fischer_tropsch_1_974358ea7383,liquid_reactor_g1,Catalyst Preparation (installed)
+chemical_plant,Cu-Zn Catalyst · Catalyst works,order_catalyst_cu_zn_1_02b7bdefbc04,liquid_reactor_g1,Catalyst Preparation (installed)
+chemical_plant,Vanadium Catalyst · Make vanadium catalyst,order_catalyst_vanadium_1_07c34ec4f9d2,liquid_reactor_g1,Catalyst Preparation (installed)
+chemical_plant,Platinum Catalyst · Catalyst works,order_catalyst_platinum_1_a7069f9817a2,liquid_reactor_g1,Catalyst Preparation (installed)
+chemical_plant,Zeolite Catalyst · Catalyst works,order_catalyst_zeolite_1_bf70ff9e1976,liquid_reactor_g1,Catalyst Preparation (installed)
+chemical_plant,Co-Mo Catalyst · Catalyst works,order_catalyst_co_mo_1_3eaccf71da31,liquid_reactor_g1,Catalyst Preparation (installed)
+chemical_plant,Alumina Catalyst · Activate alumina,order_catalyst_alumina_1_c809a9300d47,liquid_reactor_g1,Catalyst Preparation (installed)
+chemical_plant,Ziegler-Natta Catalyst · Catalyst works,order_catalyst_ziegler_natta_1_f8814a99676d,liquid_reactor_g1,Catalyst Preparation (installed)
+chemical_plant,Paint · Blend oil paint,order_paint_1_0f6c15142435,mixer_g1,Blending & Formulation (installed)
+chemical_plant,Phosgene · Chemical plant,order_chemical_plant_phosgene_1_c364e48dd3d4,gas_reactor_g1,Reaction & Recovery (installed)
+chemical_plant,Formaldehyde · Chemical plant,order_chemical_plant_formaldehyde_1_719cb6a7dc4b,gas_reactor_g1,Reaction & Recovery (installed)
+chemical_plant,Acid G1 · Chemical plant,order_chemical_plant_acid_1_bcdc1f766cb3,process_column_g1,Reaction & Recovery (installed)
+chemical_plant,Acid G2 · Contact process,order_chemical_plant_acid_2_c71fc5ae44d0,gas_reactor_g1,Reaction & Recovery (installed)
+chemical_plant,Acid G3 · Acid works,order_chemical_plant_acid_3_b4b40ef60dfa,gas_reactor_g1,Reaction & Recovery (installed)
+chemical_plant,Acid G3 · Recover hydrochloric acid from mineral chlorides,order_chemical_plant_acid_3_b482fe55033e,flow_heater_g1,Reaction & Recovery (installed)
+chemical_plant,Alkali G2 · Chemical plant,order_chemical_plant_alkali_2_d5c7fc0abb81,mixer_g1,Salts & Alkalis (installed)
+chemical_plant,Alkali G3 · Chemical plant,order_chemical_plant_alkali_3_bad13a1d0697,electrolyser_g1,Salts & Alkalis (installed)
+chemical_plant,Alkali G3 · Press bauxite residue,order_chemical_plant_alkali_3_24fb8a66c50a,liquid_filter_g2,Salts & Alkalis (installed)
+chemical_plant,Alkali G4 · Chemical plant,order_chemical_plant_alkali_4_5ab606ec36a5,process_column_g1,Salts & Alkalis (installed)
+chemical_plant,Fertiliser G2 · Compound mineral fertiliser,order_chemical_plant_fertiliser_2_d83bb8b965b5,granulator_g1,Blending & Formulation (installed)
+chemical_plant,Fertiliser G2 · Ammonium sulfate fertiliser,order_chemical_plant_fertiliser_2_08bb09a04c8e,granulator_g1,Blending & Formulation (installed)
+chemical_plant,Fertiliser G2 · Compound fertiliser from liquor,order_chemical_plant_fertiliser_2_5a51f4badbcc,granulator_g1,Blending & Formulation (installed)
+chemical_plant,Fertiliser G3 · Controlled-release fertiliser,order_chemical_plant_fertiliser_3_357dc428cee6,granulator_g1,Blending & Formulation (installed)
+chemical_plant,Amine · Chemical plant,order_chemical_plant_amine_1_4ceea3acc31d,liquid_reactor_g1,Reaction & Recovery (installed)
+polymer_works,Solvent G1 · Distillery / chemical plant,order_solvent_1_001ec56bcbec,process_column_g1,Solvent Recovery & Purification (installed)
+polymer_works,Solvent G2 · Distillery / chemical plant,order_solvent_2_5b42ede540b1,process_column_g2,Solvent Recovery & Purification (installed)
+polymer_works,Solvent G3 · Closed solvent plant,order_solvent_3_4abc5d77fc98,liquid_reactor_g1,Solvent Recovery & Purification (installed)
+polymer_works,Solvent G3 · Solvent recovery plant,order_solvent_3_3e04636f89a4,liquid_reactor_g1,Solvent Recovery & Purification (installed)
+polymer_works,Solvent G4 · Precision distillation,order_solvent_4_2067fbbbbfd7,process_column_g3,Solvent Recovery & Purification (installed)
+polymer_works,Rubber G2 · Standard · SBR / butyl,order_rubber_2_066f33d361e7,press_g2,Rubber & Curing (installed)
+polymer_works,Rubber G3 · High-performance · Neoprene / nitrile,order_rubber_3_8bfa565aab53,press_g3,Rubber & Curing (installed)
+polymer_works,Rubber G3 · High-performance · Silicone,order_rubber_3_4bb07f299f74,press_g4,Rubber & Curing (installed)
+polymer_works,Thermoset Plastics G1 · Polymer plant,order_polymer_works_thermoset_plastic_1_4f2cbe9ed8cb,mixer_g1,Solvent Recovery & Purification (installed)
+polymer_works,Thermoset Plastics G1 · Coal-tar phenolics,order_polymer_works_thermoset_plastic_1_3b686a9f6e30,process_column_g1,Solvent Recovery & Purification (installed)
+polymer_works,Thermoset Plastics G2 · Polymer plant,order_polymer_works_thermoset_plastic_2_206aa0b8d49c,mixer_g1,Solvent Recovery & Purification (installed)
+polymer_works,Thermoset Plastics G3 · Polymer plant,order_polymer_works_thermoset_plastic_3_e2e696e10fa8,mixer_g1,Solvent Recovery & Purification (installed)
+polymer_works,Thermoset Plastics G4 · Polymer plant,order_polymer_works_thermoset_plastic_4_b89d2b2cb98d,mixer_g1,Solvent Recovery & Purification (installed)
+polymer_works,Thermoplastics G1 · Polymer plant,order_polymer_works_thermoplastic_1_82b7a1106756,liquid_reactor_g1,Extrusion & Granulation (installed)
+polymer_works,Thermoplastics G2 · Polyolefin line,order_polymer_works_thermoplastic_2_e6961a562aba,gas_reactor_g2,Extrusion & Granulation (installed)
+polymer_works,Thermoplastics G3 · Polymer plant,order_polymer_works_thermoplastic_3_469377636e76,liquid_reactor_g1,Extrusion & Granulation (installed)
+polymer_works,Thermoplastics G3 · Polycarbonate line,order_polymer_works_thermoplastic_3_2cebfd5b9927,liquid_reactor_g1,Extrusion & Granulation (installed)
+polymer_works,Thermoplastics G4 · Specialist polymer line,order_polymer_works_thermoplastic_4_ea3876caa7af,liquid_reactor_g1,Extrusion & Granulation (installed)
 manufacturing_core,Magnetic Core G1 · Lamination,order_magnetic_core_1_ae0c203be139,press_g1,Forming and drawing
 manufacturing_core,Magnetic Core G2 · Lamination,order_magnetic_core_2_11e07fd59a0c,press_g2,Forming and drawing
 manufacturing_core,Magnetic Core G2 · Rebuild magnetic core,order_magnetic_core_2_fc4b02b8877e,press_g2,Forming and drawing

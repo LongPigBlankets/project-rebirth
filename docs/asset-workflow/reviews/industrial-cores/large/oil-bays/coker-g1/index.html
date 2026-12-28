@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cracking &amp; Coking · G1 review</title><style>
+body{max-width:1550px;margin:auto;padding:3vw;font:16px/1.48 system-ui;background:#f6f3ed;color:#173c36}a{color:#146354}h1{font-size:clamp(2rem,4vw,3.6rem);letter-spacing:-.04em;line-height:1.1;margin:.4em 0}small{font-weight:700;letter-spacing:.12em}nav{display:flex;flex-wrap:wrap;gap:1rem}section{border-top:2px solid #174d42;margin:2em 0}div{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#e6e5e1}h2{margin-bottom:.2em}figure{margin:0}figcaption{margin:.5em 0;font-weight:600}p{max-width:92ch} @media(max-width:680px){div{grid-template-columns:1fr}}
+img{aspect-ratio:auto}div{align-items:center}li{margin:.6em 0;max-width:95ch}section{padding-top:.5em}nav a{padding:.4em 0} h2{margin-top:.3em} 
+</style>
+<small>PROJECT REBIRTH · PETROLEUM REFINERY · TL4</small>
+<h1>Cracking &amp; Coking G1</h1>
+<p>40 × 60 m · 39.589 m high · Six specialist recipes · 50% speed bonus</p>
+<nav><a href="#motion">Working cycle</a><a href="#design">Coker reference</a><a href="#engineering">Equipment</a><a href="#pipes">Pipework</a><a href="#game">In game</a><a href="../petroleum-g2/index.html#cracking_coking">G2 proposal ↗</a></nav>
+<div><figure><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/coker-review/Before.png"><img loading="lazy" src="../../../../../../../art_source/industrial_cores/large/oil_bays/coker-review/Before.png" alt="Previous G1 · tapered derricks"></a><figcaption>Previous G1 · tapered derricks</figcaption></figure>
+<figure><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/coker-review/Overview.png"><img loading="lazy" src="../../../../../../../art_source/industrial_cores/large/oil_bays/coker-review/Overview.png" alt="Installed G1 · shared cutting deck"></a><figcaption>Installed G1 · shared cutting deck</figcaption></figure>
+</div>
+<section id="motion"><h2>Working cycle in Godot</h2>
+<div><video style="width:100%;max-height:75vh;background:#dbd8d5" controls loop muted playsinline preload="metadata" src="working-cycle.mp4"></video>
+<article><h3>Two cuts and two loads in 25.2 seconds</h3><p>The foreground machinery is hidden for this view. Follow the yellow heads inside the square towers. The stems extend as the overhead cables pay out.</p>
+<p>At ground level the grab alternates between the piles, closes around a load and lifts it clear before crossing to the hopper at the left. The game pauses the mechanism with the recipe. This cycle illustrates production and does not determine throughput.</p>
+<a href="working-cycle.mp4">Open the full recording</a></article></div></section>
+<section id="design"><h2>What carried over from the delayed coker</h2>
+<p>The middle study from Claude’s module-footprints worktree provided the square derricks, violet bands, control gallery and grab crane. The standalone study has its own grade scale. This attachment remains G1.</p>
+<div><figure><a href="coker-built.jpg"><img loading="lazy" src="coker-built.jpg" alt="Delayed coker · three standalone grades"></a><figcaption>Delayed coker · three standalone grades</figcaption></figure>
+<figure><a href="coker-kiln.jpg"><img loading="lazy" src="coker-kiln.jpg" alt="Standalone kiln · shaped barrel with geared drive"></a><figcaption>Standalone kiln · shaped barrel with geared drive</figcaption></figure>
+</div>
+</section>
+<section id="engineering"><h2>Drums, reclaim and calcination</h2>
+<div><figure><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/coker-review/Detail.png"><img loading="lazy" src="../../../../../../../art_source/industrial_cores/large/oil_bays/coker-review/Detail.png" alt="Isolated drum structure and coke pit · foreground equipment hidden"></a><figcaption>Isolated drum structure and coke pit · foreground equipment hidden</figcaption></figure>
+<figure><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/coker-review/Derricks.png"><img loading="lazy" src="../../../../../../../art_source/industrial_cores/large/oil_bays/coker-review/Derricks.png" alt="Rear view · vapour manifold, gallery and access ladders"></a><figcaption>Rear view · vapour manifold, gallery and access ladders</figcaption></figure>
+</div>
+<p>The two cutting heads alternate through a 3.83 m stroke. External columns support the cutting deck. Each lower gate empties into a chute above the pit. The grab transfers coke to the covered conveyor along the outside edge, leading to the kiln.</p>
+<div><figure><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/coker-review/Kiln.png"><img loading="lazy" src="../../../../../../../art_source/industrial_cores/large/oil_bays/coker-review/Kiln.png" alt="Isolated kiln · 2.7 m ends, 3.7 m centre and guarded drive"></a><figcaption>Isolated kiln · 2.7 m ends, 3.7 m centre and guarded drive</figcaption></figure>
+<figure><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/coker-review/Rear.png"><img loading="lazy" src="../../../../../../../art_source/industrial_cores/large/oil_bays/coker-review/Rear.png" alt="Complete assembly · kiln and covered transfer on the right"></a><figcaption>Complete assembly · kiln and covered transfer on the right</figcaption></figure>
+</div>
+<p>The kiln has two steel tyres on paired support rollers. The 12-tooth pinion turns four times per revolution of the 48-tooth ring, in the opposite direction. The inspection port clears the discharge chute.</p>
+<p>Engineering references include the <a href="https://www.epa.gov/sites/default/files/2013-11/documents/delayed_coker.pdf">EPA and OSHA overview of alternating drum operation</a> and the equipment illustrations in <a href="https://coking.refiningcommunity.com/wp-content/uploads/sites/2/2013/11/DelayedCokingFundamentals.pdf#page=12">Delayed Coking Fundamentals</a>. The 40 m limit calls for compressed cutting headroom and implied telescoping stems. The crane and cutting heads pause in place when production stops. The attachment combines several processes for gameplay.</p></section>
+<section id="pipes"><h2>Five services and separate exhaust</h2>
+<ol><li>The cooling header supplies both fan banks and meets the booster branch.</li>
+<li>The feed splits to the cyclone reactor and fired heater. The hot line along the outside edge feeds both drums.</li>
+<li>The middle line enters the hydrogen reactor. The compressor has its own recycle circuit.</li>
+<li>The product line connects to the fractionator. The regenerator now vents separately.</li>
+<li>The overhead draw returns to its own flange. Both drums return vapour to the fractionator through the supported rear manifold.</li></ol>
+<div><figure><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/coker-review/Routes.png"><img loading="lazy" src="../../../../../../../art_source/industrial_cores/large/oil_bays/coker-review/Routes.png" alt="Plan · core interface on the right"></a><figcaption>Plan · core interface on the right</figcaption></figure>
+<figure><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/coker-review/Coupling.png"><img loading="lazy" src="../../../../../../../art_source/industrial_cores/large/oil_bays/coker-review/Coupling.png" alt="Mating faces · canopy cut away"></a><figcaption>Mating faces · canopy cut away</figcaption></figure>
+</div>
+<p>Blender checked each service against its expected mesh contacts. Five flanges in four slots on two core grades gave 40 matches, with a maximum face discrepancy of 0.003815 mm. The lower fractionator draws end at sleeved slab penetrations. The pipework depicts process connections and does not simulate fluid flow.</p>
+</section>
+<section id="game"><h2>Installed in Godot</h2>
+<p>Ivory cladding, violet enamel, zinc framing, polished steel and wet coke have separate surface finishes. The export carries vertex colours, normals and packed finish data on all 72 meshes. Godot verified the running and idle drive positions.</p>
+<div><figure><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/petroleum_refinery_g1-coker.png"><img loading="lazy" src="../../../../../../../art_source/industrial_cores/large/oil_bays/petroleum_refinery_g1-coker.png" alt="G1 core · operating attachment"></a><figcaption>G1 core · operating attachment</figcaption></figure>
+<figure><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/petroleum_refinery_g2-coker.png"><img loading="lazy" src="../../../../../../../art_source/industrial_cores/large/oil_bays/petroleum_refinery_g2-coker.png" alt="G2 core · same G1 attachment"></a><figcaption>G2 core · same G1 attachment</figcaption></figure>
+</div>
+<div><figure><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/petroleum_refinery_g1-coker-site.png"><img loading="lazy" src="../../../../../../../art_source/industrial_cores/large/oil_bays/petroleum_refinery_g1-coker-site.png" alt="G1 refinery · full site"></a><figcaption>G1 refinery · full site</figcaption></figure>
+<figure><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/petroleum_refinery_g2-coker-site.png"><img loading="lazy" src="../../../../../../../art_source/industrial_cores/large/oil_bays/petroleum_refinery_g2-coker-site.png" alt="G2 refinery · full site"></a><figcaption>G2 refinery · full site</figcaption></figure>
+</div>
+</section>
+<details><summary>Blender mounting views</summary><div><figure><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/coker-review/Attached-G1.png"><img loading="lazy" src="../../../../../../../art_source/industrial_cores/large/oil_bays/coker-review/Attached-G1.png" alt="G1 refinery"></a><figcaption>G1 refinery</figcaption></figure>
+<figure><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/coker-review/Attached-G2.png"><img loading="lazy" src="../../../../../../../art_source/industrial_cores/large/oil_bays/coker-review/Attached-G2.png" alt="G2 refinery"></a><figcaption>G2 refinery</figcaption></figure>
+</div></details></html>

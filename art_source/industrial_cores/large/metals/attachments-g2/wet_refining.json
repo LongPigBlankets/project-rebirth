@@ -1,0 +1,53 @@
+{
+  "grade": 2,
+  "TL": 5,
+  "parts": 42,
+  "triangles": 493800,
+  "ports": {
+    "service_0": [
+      20,
+      -2.114,
+      1.52
+    ],
+    "service_1": [
+      20,
+      -1.057,
+      1.52
+    ],
+    "service_2": [
+      20,
+      0.0,
+      1.52
+    ],
+    "service_3": [
+      20,
+      1.057,
+      1.52
+    ],
+    "service_4": [
+      20,
+      2.114,
+      1.52
+    ]
+  },
+  "bounds": [
+    [
+      -20.0,
+      20.0
+    ],
+    [
+      -30.0,
+      30.0
+    ],
+    [
+      0.0,
+      22.1352
+    ]
+  ],
+  "geometry": {
+    "leach_vessels": 8,
+    "presses": 2,
+    "precipitation_columns": 3,
+    "rake_arms": 3
+  }
+}

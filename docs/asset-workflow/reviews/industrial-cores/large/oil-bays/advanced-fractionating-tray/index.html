@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advanced Fractionating Tray · Project Rebirth</title>
+<style>
+body{margin:0 auto;max-width:1750px;padding:3vw;background:#f6f3ed;color:#173c36;font:16px/1.45 system-ui}
+header{border-bottom:2px solid #174d42;padding-bottom:1rem} small{font-weight:700;letter-spacing:.12em} h1{margin:.2em 0;font-size:clamp(26px,3vw,46px)}
+a{color:#146354}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(350px,100%),1fr));gap:1.45vw}figure{margin:1.2rem 0}img{width:100%;aspect-ratio:1;object-fit:contain;background:#ebe7df;display:block}h2{font-size:1.22rem;margin:.7em 0 .2em}p{margin:0}footer{margin-top:1rem}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5vw}.pair img{aspect-ratio:auto}.pair figure{align-self:center}@media(max-width:700px){.pair{grid-template-columns:1fr}}
+#pass{margin:1rem 0 2rem;padding-top:.25rem}
+.compare{position:relative;--edge:35%;isolation:isolate}
+.compare img{aspect-ratio:auto}
+.compare img+img{position:absolute;inset:0;clip-path:inset(0 0 0 var(--edge))}
+.compare:after{content:"";position:absolute;top:0;bottom:0;left:var(--edge);width:2px;background:white;box-shadow:0 0 4px #14302888}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;z-index:1}
+.compare:focus-within{outline:3px solid #146354}
+.compare:before{content:"↔";background:#173c36;color:white;border:2px solid white;border-radius:50%;position:absolute;left:var(--edge);top:50%;transform:translate(-50%,-50%);font:bold 1.4rem/2.1rem system-ui;width:2.1rem;text-align:center;z-index:1;pointer-events:none}
+.cap{display:flex;justify-content:space-between;margin:.45em 0}
+.note{max-width:78ch;margin:.8rem 0}
+#pass h3{margin-bottom:.33em}
+.key{display:inline-block;width:.84em;height:.84em;border-radius:50%;margin-right:.4em}
+table{border-collapse:collapse;width:100%;margin:.6rem 0}
+th,td{text-align:left;padding:.52em .45em;border-bottom:1px solid #c5d0c8}
+th{white-space:nowrap} .tip{font-size:.92rem}
+</style>
+<header><small>PETROLEUM REFINERY &nbsp; / &nbsp; G1 · TL5 &nbsp; / &nbsp; 40 × 60 M</small>
+<h1>Advanced Fractionating Tray</h1><p>One active loop per attachment. Select an image for the full render.</p></header>
+<section id="model">
+<section id="pass">
+<h2>C · Pipework and material review</h2>
+<p>Drag the divider or focus the image and use the arrow keys. Select a caption to open the full render.</p>
+<div class="pair">
+<figure><div class="compare">
+<img src="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/Before.png" alt="Original front">
+<img src="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/Overview.png" alt="Revised front">
+<input type="range" value="35" min="0" max="100" aria-label="Original share of front" oninput="this.parentElement.style.setProperty('--edge',this.value+'%')"></div>
+<figcaption class="cap"><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/Before.png">Before · front</a><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/Overview.png">Revised · front</a></figcaption></figure><figure><div class="compare">
+<img src="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/BeforeRear.png" alt="Original rear">
+<img src="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/Rear.png" alt="Revised rear">
+<input type="range" value="35" min="0" max="100" aria-label="Original share of rear" oninput="this.parentElement.style.setProperty('--edge',this.value+'%')"></div>
+<figcaption class="cap"><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/BeforeRear.png">Before · rear</a><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/Rear.png">Revised · rear</a></figcaption></figure></div>
+<div class="pair"><div>
+<h3>Follow a cut</h3>
+<p>Each line descends through its own control valve beside the stairs. The colour band repeats at the receiver and the service canopy. Ports are numbered from the front of the plot.</p>
+<table><thead><tr><th>Port</th><th>Stream</th><th>Route</th></tr></thead><tbody>
+<tr><th>0</th><td><span class="key" style="background:#e2bd68"></span>Light</td><td>Upper stage → right receiver → core</td></tr>
+<tr><th>1</th><td><span class="key" style="background:#b46a36"></span>Medium</td><td>Middle stage → centre receiver → core</td></tr>
+<tr><th>2</th><td><span class="key" style="background:#703b32"></span>Heavy</td><td>Lower stage → left receiver → core</td></tr>
+<tr><th>3</th><td>Feed</td><td>Core → common inlet → three pumps → lower stage</td></tr>
+<tr><th>4</th><td>Bottoms</td><td>Rear kettle → core for further processing</td></tr>
+</tbody></table>
+<p class="tip">This is the visual routing for the model. The game uses shared service ports. The dark blue perimeter lines carry cooling fluid between the jacket connections on the left and the four rear air coolers.</p>
+</div><figure><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/Valves.png"><img src="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/Valves.png" alt="Separate takeoffs, three inlet pumps and individual receiver outlets"></a><figcaption>Separate takeoffs, three inlet pumps and individual receiver outlets</figcaption></figure>
+<figure><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/Boiler.png"><img src="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/Boiler.png" alt="Rear reboiler and stage connections with the air cooler bank hidden"></a><figcaption>Rear reboiler and stage connections with the air cooler bank hidden</figcaption></figure>
+<div><h3>How the stack works</h3>
+<p class="note">The kettle returns vapour to the bottom stage. Broad pipes carry vapour up the rear of the stack and smaller downcomers return liquid. Each left-hand exchanger has a separate process loop and cooling connections.</p>
+<p class="note">A stationary casing and an internal rotor follow the principle of <a href="https://www.andritz.com/products-en/group/separation/filter-centrifuges/rotating-packed-bed-centrifuge-rpb">rotating packed beds</a>. The oversized drive and three housings make the process readable at game scale.</p>
+<p class="note">The <a href="https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php">EIA distinguishes separation from conversion</a>. A real crude assay constrains the available cuts. The selectable 96/2/2 split represents the whole refinery working with this attachment. No recipe or balance values changed.</p>
+<h3>Materials and export</h3><p class="note">Tension bands and standing seams break up the lagging. Brushed pipes, enamel, weathered steel and insulation use distinct finish settings. The installed asset passed a headless import with 69 meshes, five port markers and eight animation tracks.</p>
+<details><summary>Surface values measured after import</summary>
+<table><thead><tr><th>Surface</th><th>Texture</th><th>Metallic</th><th>Roughness</th></tr></thead>
+<tbody><tr><td>Separator casing</td><td>Jacket</td><td>0.57</td><td>0.34</td></tr>
+<tr><td>Brushed pipe</td><td>Alloy</td><td>0.72</td><td>0.28</td></tr>
+<tr><td>Blue enclosure</td><td>Paint</td><td>0.24</td><td>0.33</td></tr>
+<tr><td>Steel frame</td><td>Paint</td><td>0.34</td><td>0.49</td></tr>
+<tr><td>Receiver shell</td><td>Jacket</td><td>0.15</td><td>0.43</td></tr></tbody></table>
+<p class="tip">Values are rounded to two decimal places. The game shader uses the existing refinery colour and normal maps. These previews use procedural materials in Blender.</p></details>
+</div>
+</div></section>
+<h2>Selected concept and revised model</h2>
+<p>The three fixed housings share a vertical drive. Each stage has a separate condenser on the left. Follow the blue return pipes to the four cooling fans at the rear. The plant occupies 40 × 60 m and stands 29.32 m tall.</p>
+<div class="pair">
+<figure><a href="c.png"><img src="c.png" alt="C concept"></a><figcaption>Selected concept</figcaption></figure>
+<figure><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/Overview.png"><img src="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/Overview.png" alt="Model with three stacked separators and overhead motor"></a><figcaption><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/advanced_fractionating_tray.blend">Editable Blender model</a> · Four-second drive and cooling cycle</figcaption></figure>
+</div>
+<h2 id="installed">Installed in game</h2><p>Single grade at TL5. The pumps, drive and cooling fans run while processing and pause in place when idle. <a href="../petroleum-g2/index.html">Review the three G2 proposals</a></p><div class="pair"><figure><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/petroleum_refinery_g1-rotary-tray.png"><img src="../../../../../../../art_source/industrial_cores/large/oil_bays/petroleum_refinery_g1-rotary-tray.png" alt="Godot · Petroleum Refinery G1 · tray"></a><figcaption>Godot · Petroleum Refinery G1 · tray</figcaption></figure><figure><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/petroleum_refinery_g2-rotary-tray.png"><img src="../../../../../../../art_source/industrial_cores/large/oil_bays/petroleum_refinery_g2-rotary-tray.png" alt="Godot · Petroleum Refinery G2 · tray"></a><figcaption>Godot · Petroleum Refinery G2 · tray</figcaption></figure><figure><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/petroleum_refinery_g1-rotary-site.png"><img src="../../../../../../../art_source/industrial_cores/large/oil_bays/petroleum_refinery_g1-rotary-site.png" alt="Godot · Petroleum Refinery G1 · site"></a><figcaption>Godot · Petroleum Refinery G1 · site</figcaption></figure><figure><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/petroleum_refinery_g2-rotary-site.png"><img src="../../../../../../../art_source/industrial_cores/large/oil_bays/petroleum_refinery_g2-rotary-site.png" alt="Godot · Petroleum Refinery G2 · site"></a><figcaption>Godot · Petroleum Refinery G2 · site</figcaption></figure></div><h2>Refinery fit in Blender</h2>
+<p>The same TL5 attachment fits both grades. All five flange pairs aligned within 0.004 mm in every bay. The dedicated rotary model is installed.</p>
+<div class="pair">
+<figure><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/Attached-G1.png"><img loading="lazy" src="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/Attached-G1.png" alt="Petroleum Refinery G1"></a><figcaption>Petroleum Refinery G1</figcaption></figure>
+<figure><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/Attached-G2.png"><img loading="lazy" src="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/Attached-G2.png" alt="Petroleum Refinery G2"></a><figcaption>Petroleum Refinery G2</figcaption></figure>
+<figure><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/Mounted.png"><img loading="lazy" src="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/Mounted.png" alt="Mounted at the front left"></a><figcaption>Mounted at the front left</figcaption></figure>
+<figure><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/Coupling.png"><img loading="lazy" src="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/Coupling.png" alt="Five mating flanges with the canopy cut away"></a><figcaption>Five mating flanges with the canopy cut away</figcaption></figure>
+<figure><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/Rear.png"><img loading="lazy" src="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/Rear.png" alt="Cooling bank and return lines"></a><figcaption>Cooling bank and return lines</figcaption></figure>
+<figure><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/Detail.png"><img loading="lazy" src="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/Detail.png" alt="Housings and drive"></a><figcaption>Housings and drive</figcaption></figure>
+</div><p><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/Routes.png">Overhead layout</a> · Measured flange errors in millimetres for <a href="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/Attached-G1.json">G1</a> and <a href="../../../../../../../art_source/industrial_cores/large/oil_bays/advanced_fractionating_tray/Attached-G2.json">G2</a> · <a href="../../paths.html#crude-waste">Waste per 100 crude</a></p>
+</section><h2>Concepts and current distillation attachment</h2>
+<section class="grid">
+<figure><a href="a.png"><img src="a.png" alt="Silver column with five prominent side pipes"></a><figcaption><h2>A · Single column</h2>Five side draws lead to a row of exchangers.</figcaption></figure>
+<figure><a href="b.png"><img src="b.png" alt="Four stepped blue-capped fractionators"></a><figcaption><h2>B · Stepped columns</h2>Four columns share a continuous staircase and overhead pipework.</figcaption></figure>
+<figure><a href="c.png"><img src="c.png" alt="Three stacked drum housings and a large blue motor"></a><figcaption><h2>C · Rotary stack</h2>Three wide stages share an overhead drive and a low return loop.</figcaption></figure>
+<figure><a href="../../../../../../../art_source/industrial_cores/large/oil_bays/distillation.png"><img src="../../../../../../../art_source/industrial_cores/large/oil_bays/distillation.png" alt="Installed green vacuum vessel and tall pale distillation column"></a><figcaption><h2>Existing · Crude &amp; Vacuum Distillation</h2>The green stepped vessel and separate tall column are the current baseline.</figcaption></figure>
+</section><footer><a href="brief.md">Brief and prompts</a> · <a href="concept-review.md">Concept review</a> · <a href="../../paths.html#fractionating-tray">Recipes</a></footer></html>

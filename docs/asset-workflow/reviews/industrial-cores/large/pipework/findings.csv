@@ -1,0 +1,214 @@
+Source under art_source,Original candidate,Assembly,X m,Y m,Z m,Outside diameter mm,Other OD mm,Other assembly,Disposition,Reason
+industrial_cores/large/chemical/chemical.blend,end,Supply returns -10.4,-11.016,-3.89,1.25,362.0,,,Corrected,Blind flange on return header
+industrial_cores/large/chemical_g2/chemical_g2.blend,end,Supply returns -10.4,-11.016,-3.89,1.25,362.0,,,Corrected,Blind flange on return header
+industrial_cores/large/chemical_g2/chemical_g2.blend,inline,Dosing skid -10.446,-12.868,-2.82,12.984,268.0,282.0,Dosing skid -10.446,Corrected,Tapered reducer and collars
+industrial_cores/large/chemical_g2/chemical_g2.blend,inline,Dosing skid -10.446,-8.024,-2.82,12.984,268.0,282.0,Dosing skid -10.446,Corrected,Tapered reducer and collars
+industrial_cores/large/chemical_g2/chemical_g2.blend,inline,Dosing skid 0,-2.422,-2.82,12.984,268.0,282.0,Dosing skid 0,Corrected,Tapered reducer and collars
+industrial_cores/large/chemical_g2/chemical_g2.blend,inline,Dosing skid 0,2.422,-2.82,12.984,268.0,282.0,Dosing skid 0,Corrected,Tapered reducer and collars
+industrial_cores/large/chemical_g2/chemical_g2.blend,inline,Dosing skid 10.446,8.024,-2.82,12.984,268.0,282.0,Dosing skid 10.446,Corrected,Tapered reducer and collars
+industrial_cores/large/chemical_g2/chemical_g2.blend,inline,Dosing skid 10.446,12.868,-2.82,12.984,268.0,282.0,Dosing skid 10.446,Corrected,Tapered reducer and collars
+industrial_cores/large/cracker/cracker.blend,turn,Vertical separator -14.03,-14.03,-44.64,4.856,386.0,464.0,Compression headers and shoes,Corrected,Reducing elbow and collars
+industrial_cores/large/cracker/cracker.blend,turn,Vertical separator 14.03,14.03,-44.64,4.856,386.0,464.0,Compression headers and shoes,Corrected,Reducing elbow and collars
+industrial_cores/large/cracker_g2/cracker_g2.blend,turn,Interstage drum -8.18,-12.05,-57.94,1.26,686.0,556.0,Turbo compressor -8.18,Corrected,Reducing elbow and collars
+industrial_cores/large/cracker_g2/cracker_g2.blend,turn,Interstage drum 8.18,4.31,-57.94,1.26,686.0,556.0,Turbo compressor 8.18,Corrected,Reducing elbow and collars
+industrial_cores/large/cracker_g2/cracker_g2.blend,inline,Gas filter rack,10.752,-44.09,1.79,380.0,386.0,Gas filter rack,Corrected,Tapered reducer and collars
+industrial_cores/large/cracker_g2/cracker_g2.blend,turn,Dryer beds,-10.014,-42.329,12.287,450.0,440.0,Dryer beds,Corrected,Reducing elbow and collars
+industrial_cores/large/cracker_g2/cracker_g2.blend,turn,Dryer beds,-10.014,-42.329,2.187,450.0,386.0,Dryer beds,Corrected,Reducing elbow and collars
+industrial_cores/large/cracker_g2/cracker_g2.blend,end,Overhead return 3.49 16.8,5.16,12.822,35.123,372.0,,,Corrected,Extended to column nozzle
+industrial_cores/large/cracker_g2/cracker_g2.blend,branch,Cracked gas spine,-0.191,-21.91,10.055,274.0,272.0,Cracked gas spine,Kept,Shared branch or casing junction
+industrial_cores/large/cracker_g2/cracker_g2.blend,branch,Cracked gas spine,0.191,-21.91,10.078,320.0,272.0,Cracked gas spine,Kept,Shared branch or casing junction
+industrial_cores/large/cracker_g2/cracker_g2.blend,branch,Cracked gas spine,0.573,-21.91,10.076,316.0,272.0,Cracked gas spine,Kept,Shared branch or casing junction
+industrial_cores/large/cracker_g2/cracker_g2.blend,branch,Cracked gas spine,-0.573,-21.91,10.026,272.0,216.0,Cracked gas spine,Kept,Shared branch or casing junction
+industrial_cores/large/cracker_g2/cracker_g2.blend,branch,Cracked gas spine,-0.573,-21.91,10.026,272.0,216.0,Cracked gas spine,Kept,Shared branch or casing junction
+industrial_cores/large/cracker_g2/cracker_g2.blend,branch,Cracked gas spine,-0.191,-21.91,10.055,272.0,274.0,Cracked gas spine,Kept,Shared branch or casing junction
+industrial_cores/large/cracker_g2/cracker_g2.blend,branch,Cracked gas spine,0.191,-21.91,10.078,272.0,320.0,Cracked gas spine,Kept,Shared branch or casing junction
+industrial_cores/large/cracker_g2/cracker_g2.blend,branch,Cracked gas spine,0.573,-21.91,10.076,272.0,316.0,Cracked gas spine,Kept,Shared branch or casing junction
+industrial_cores/large/manufacturing/manufacturing.blend,end,Drainage / monitor -1 -1,-11.831,44.3767,14.709,190.0,,,Kept,Rainwater outlet over sloped apron
+industrial_cores/large/manufacturing/manufacturing.blend,end,Drainage / monitor -1 1,-7.929,44.3767,14.709,190.0,,,Kept,Rainwater outlet over sloped apron
+industrial_cores/large/manufacturing/manufacturing.blend,end,Drainage / monitor 1 -1,7.929,44.3767,14.709,190.0,,,Kept,Rainwater outlet over sloped apron
+industrial_cores/large/manufacturing/manufacturing.blend,end,Drainage / monitor 1 1,11.831,44.3767,14.709,190.0,,,Kept,Rainwater outlet over sloped apron
+industrial_cores/large/manufacturing/mechanical-assembly/mechanical-assembly.blend,turn,Four test cells,1.8,23.0,5.36,380.0,586.0,Four test cells,Kept,Individual test cell drop on shared silencer header
+industrial_cores/large/manufacturing/mechanical-assembly/mechanical-assembly.blend,turn,Four test cells,9.6,23.0,5.36,380.0,586.0,Four test cells,Kept,Individual test cell drop on shared silencer header
+industrial_cores/large/manufacturing/mechanical-assembly/mechanical-assembly.blend,turn,Four test cells,17.4,23.0,5.36,380.0,586.0,Four test cells,Kept,Individual test cell drop on shared silencer header
+industrial_cores/large/manufacturing/mechanical-assembly/mechanical-assembly.blend,turn,Four test cells,-15.8,23.0,5.36,640.0,586.0,Four test cells,Corrected,Reducing elbow and collars
+industrial_cores/large/manufacturing/robotics-automation/robotics-automation.blend,end,Chilled water manifold,-16.89,-12.0,28.31,274.0,,,Corrected,Chilled water roof penetration
+industrial_cores/large/manufacturing/robotics-automation/robotics-automation.blend,end,Chilled water manifold,-16.89,-0.1,28.34,274.0,,,Corrected,Chilled water roof penetration
+industrial_cores/large/manufacturing/robotics-automation/robotics-automation.blend,end,Chilled water manifold,-16.89,12.0,28.31,274.0,,,Corrected,Chilled water roof penetration
+industrial_cores/large/manufacturing/robotics-automation/robotics-automation.blend,end,Chilled water manifold,-16.89,19.21,28.34,274.0,,,Corrected,Chilled water roof penetration
+industrial_cores/large/manufacturing/robotics-automation/robotics-automation.blend,end,Chilled water manifold,-16.12,-12.0,28.31,274.0,,,Corrected,Chilled water roof penetration
+industrial_cores/large/manufacturing/robotics-automation/robotics-automation.blend,end,Chilled water manifold,-16.12,-0.1,28.34,274.0,,,Corrected,Chilled water roof penetration
+industrial_cores/large/manufacturing/robotics-automation/robotics-automation.blend,end,Chilled water manifold,-16.12,12.0,28.31,274.0,,,Corrected,Chilled water roof penetration
+industrial_cores/large/manufacturing/robotics-automation/robotics-automation.blend,end,Chilled water manifold,-16.12,19.21,28.34,274.0,,,Corrected,Chilled water roof penetration
+industrial_cores/large/manufacturing/robotics-automation/robotics-automation.blend,end,Chilled water manifold,-15.35,-12.0,28.31,274.0,,,Corrected,Chilled water roof penetration
+industrial_cores/large/manufacturing/robotics-automation/robotics-automation.blend,end,Chilled water manifold,-15.35,-0.1,28.34,274.0,,,Corrected,Chilled water roof penetration
+industrial_cores/large/manufacturing/robotics-automation/robotics-automation.blend,end,Chilled water manifold,-15.35,12.0,28.31,274.0,,,Corrected,Chilled water roof penetration
+industrial_cores/large/manufacturing/robotics-automation/robotics-automation.blend,end,Chilled water manifold,-15.35,19.21,28.34,274.0,,,Corrected,Chilled water roof penetration
+industrial_cores/large/metals/attachments-g1/casting_g2.blend,end,Casting chamber 6.6,6.94,0.45,26.3,1220.0,,,Kept,Chamber vent
+industrial_cores/large/metals/attachments-g1/electrolysis.blend,end,Acid mist collection -1,-12.57,-16.1,3.72,476.0,,,Corrected,Blind flange on extraction header
+industrial_cores/large/metals/attachments-g1/electrolysis.blend,end,Rinse return -1,-8.67,-25.0,3.21,248.0,,,Kept,Air gap over plating bath
+industrial_cores/large/metals/attachments-g1/electrolysis.blend,end,Acid mist collection 1,12.57,-16.1,3.72,476.0,,,Corrected,Blind flange on extraction header
+industrial_cores/large/metals/attachments-g1/electrolysis.blend,end,Rinse return 1,8.67,-25.0,3.21,248.0,,,Kept,Air gap over plating bath
+industrial_cores/large/metals/attachments-g1/smelting.blend,end,Baghouse / steelwork,13.32,25.0,22.3,1880.0,,,Kept,Baghouse discharge stack
+industrial_cores/large/metals/attachments-g1/smelting.blend,turn,Hot blast / distribution,7.3054,-1.1444,6.54,540.0,1240.0,Regenerative air heater 1,Kept,Smaller tuyere on hot blast ring
+industrial_cores/large/metals/attachments-g1/smelting.blend,turn,Hot blast / distribution,9.2214,2.4306,6.54,540.0,1240.0,Hot blast / distribution,Kept,Smaller tuyere on hot blast ring
+industrial_cores/large/metals/attachments-g1/smelting.blend,end,Condensate knockout and tar receivers,-14.0,24.0,2.12,440.0,,,Kept,Inside horizontal receiver
+industrial_cores/large/metals/attachments-g1/steelmaking.blend,turn,Blast furnace / wind belt,-3.81,22.0,7.61,832.0,792.0,Blast furnace / wind belt,Corrected,Reducing elbow and collars
+industrial_cores/large/metals/attachments-g1/wet_refining.blend,end,Process lines / feed and return,4.5,5.87,4.73,426.0,,,Corrected,Joined to press inlet
+industrial_cores/large/metals/attachments-g1/wet_refining.blend,end,Process lines / feed and return,5.72,5.87,4.73,426.0,,,Corrected,Joined to press inlet
+industrial_cores/large/metals/attachments-g1/wet_refining.blend,turn,Process lines / feed and return,-14.0,21.66,18.32,344.0,444.0,Process lines / feed and return,Corrected,Reducing elbow and collars
+industrial_cores/large/metals/attachments-g1/wet_refining.blend,turn,Process lines / feed and return,14.0,21.66,18.32,344.0,444.0,Process lines / feed and return,Corrected,Reducing elbow and collars
+industrial_cores/large/metals/attachments-g1/wet_refining.blend,end,Plate press / filtrate trough,0.46,11.53,4.91,452.0,,,Corrected,Elbow and return to filtrate collector
+industrial_cores/large/metals/attachments-g1/wet_refining.blend,turn,Mixer settler / stage 3,-19.1,-19.5,3.34,256.0,250.0,Mixer settler / stage 1,Corrected,Reducing elbow and collars
+industrial_cores/large/metals/attachments-g1/wet_refining.blend,turn,Mixer settler / stage 3,-19.1,-14.89,4.05,256.0,250.0,Mixer settler / stage 1,Corrected,Reducing elbow and collars
+industrial_cores/large/metals/attachments-g1/wet_refining.blend,turn,Reagent service / 12,-13.74,13.86,13.3,290.0,194.0,Reagent service / -12,Corrected,Reducing elbow and collars
+industrial_cores/large/metals/attachments-g2/electrolysis.blend,end,Acid mist collection -1,-12.57,-16.1,3.72,476.0,,,Corrected,Blind flange on extraction header
+industrial_cores/large/metals/attachments-g2/electrolysis.blend,end,Rinse return -1,-8.67,-25.0,3.21,248.0,,,Kept,Air gap over plating bath
+industrial_cores/large/metals/attachments-g2/electrolysis.blend,end,Acid mist collection 1,12.57,-16.1,3.72,476.0,,,Corrected,Blind flange on extraction header
+industrial_cores/large/metals/attachments-g2/electrolysis.blend,end,Rinse return 1,8.67,-25.0,3.21,248.0,,,Kept,Air gap over plating bath
+industrial_cores/large/metals/attachments-g2/wet_refining.blend,branch,Reagent / crossfeed 0,-13.68,21.52,20.01,476.0,358.0,Agitated leach 0 -12,Kept,Shared branch or casing junction
+industrial_cores/large/metals/attachments-g2/wet_refining.blend,branch,Reagent / crossfeed 0,-13.68,21.52,20.01,476.0,358.0,Agitated leach 1 -12,Kept,Shared branch or casing junction
+industrial_cores/large/metals/attachments-g2/wet_refining.blend,end,Reagent / crossfeed 1,-13.68,20.74,21.65,476.0,,,Corrected,Blind flange on crossfeed
+industrial_cores/large/metals/attachments-g2/wet_refining.blend,end,Press lines West,-2.18,7.74,5.14,340.0,,,Corrected,Joined to press inlet
+industrial_cores/large/metals/attachments-g2/wet_refining.blend,end,Press lines East,12.14,7.74,5.14,340.0,,,Corrected,Joined to press inlet
+industrial_cores/large/metals/attachments-g2/wet_refining.blend,turn,Mixer settler / stage 3,-19.1,-19.5,3.34,256.0,250.0,Mixer settler / stage 1,Corrected,Reducing elbow and collars
+industrial_cores/large/metals/attachments-g2/wet_refining.blend,turn,Mixer settler / stage 3,-19.1,-14.89,4.05,256.0,250.0,Mixer settler / stage 1,Corrected,Reducing elbow and collars
+industrial_cores/large/metals/attachments-g2/wet_refining.blend,inline,Extraction / transfer lines,-13.7,8.0,1.54,280.0,256.0,Mixer settler / stage 3,Corrected,Tapered reducer and collars
+industrial_cores/large/metals/attachments-g2/wet_refining.blend,turn,Extraction / transfer lines,-13.7,13.41,4.03,280.0,618.0,Reagent / line supports,Corrected,Reducing elbow and collars
+industrial_cores/large/metals/attachments-g2/wet_refining.blend,inline,Extraction / transfer lines,-2.27,8.0,1.54,280.0,256.0,Mixer settler / stage 3,Corrected,Tapered reducer and collars
+industrial_cores/large/metals/attachments-g2/wet_refining.blend,turn,Precipitation / column 2,17.6,-6.52,1.41,420.0,306.0,Precipitation / column 2,Corrected,Reducing elbow and collars
+industrial_cores/large/metals_g2/metals_g2.blend,inline,Leach mixer 24.31,-11.76,25.75,9.26,386.0,298.0,Leach mixer 24.31,Kept,Liquor stream below nozzle
+industrial_cores/large/metals_g2/metals_g2.blend,inline,Leach mixer 30.71,-11.76,32.15,9.26,386.0,298.0,Leach mixer 30.71,Kept,Liquor stream below nozzle
+industrial_cores/large/metals_g2/metals_g2.blend,end,Roof transformer 36.12,-5.99,34.75,34.21,182.0,,,Corrected,Cable sleeve seated in roof
+industrial_cores/large/metals_g2/metals_g2.blend,end,Roof transformer 36.12,-5.99,36.12,34.21,182.0,,,Corrected,Cable sleeve seated in roof
+industrial_cores/large/metals_g2/metals_g2.blend,end,Roof transformer 36.12,-5.99,37.49,34.21,182.0,,,Corrected,Cable sleeve seated in roof
+industrial_cores/large/metals_g2/metals_g2.blend,end,Roof transformer 42.36,-5.99,40.99,34.21,182.0,,,Corrected,Cable sleeve seated in roof
+industrial_cores/large/metals_g2/metals_g2.blend,end,Roof transformer 42.36,-5.99,42.36,34.21,182.0,,,Corrected,Cable sleeve seated in roof
+industrial_cores/large/metals_g2/metals_g2.blend,end,Roof transformer 42.36,-5.99,43.73,34.21,182.0,,,Corrected,Cable sleeve seated in roof
+industrial_cores/large/oil_bays/cracking_coking.blend,branch,Coke drum -11.3,-11.3,14.2,8.5,460.0,540.0,Coker gallery,Kept,Shared branch or casing junction
+industrial_cores/large/oil_bays/cracking_coking.blend,turn,Coke drum -0.7,-0.7,14.2,8.5,460.0,540.0,Coker gallery,Corrected,Reducing elbow and collars
+industrial_cores/large/oil_bays/cracking_coking.blend,turn,Coker gallery,-11.3,25.94,23.1,980.0,820.0,Coke drum -11.3,Corrected,Reducing elbow and collars
+industrial_cores/large/oil_bays/cracking_coking.blend,branch,Hot feed to coker,-11.3,14.2,8.5,560.0,460.0,Coke drum -11.3,Kept,Shared branch or casing junction
+industrial_cores/large/oil_bays/cracking_coking.blend,branch,Hot feed to coker,-11.3,14.2,8.5,560.0,540.0,Coker gallery,Kept,Shared branch or casing junction
+industrial_cores/large/oil_bays/cracking_coking.blend,inline,Transfer manifold,11.15,-23.14,3.36,334.0,360.0,Transfer manifold,Corrected,Tapered reducer and collars
+industrial_cores/large/oil_bays/distillation.blend,turn,Vacuum condenser and ejector station,-2.01,-2.75,5.88,354.0,432.0,Vacuum condenser and ejector station,Corrected,Reducing elbow and collars
+industrial_cores/large/oil_bays/distillation.blend,turn,Vacuum condenser and ejector station,-0.29,-2.75,5.88,354.0,432.0,Vacuum condenser and ejector station,Corrected,Reducing elbow and collars
+industrial_cores/large/oil_bays/distillation.blend,turn,Air cooling lines,-15.26,-17.21,3.36,462.0,332.0,Air cooling lines,Corrected,Reducing elbow and collars
+industrial_cores/large/oil_bays/reformer.blend,turn,Hydrogen purification 0,2.6,15.96,19.2,580.0,374.0,Hydrogen purification 0,Corrected,Reducing elbow and collars
+industrial_cores/large/oil_bays/reformer.blend,turn,Hydrogen purification 1,2.6,23.96,19.2,580.0,374.0,Hydrogen purification 1,Corrected,Reducing elbow and collars
+industrial_cores/large/oil_bays/reformer.blend,turn,Hydrogen purification 1,15.99,23.96,8.42,580.0,532.0,Hydrogen delivery,Corrected,Reducing elbow and collars
+industrial_cores/large/oil_bays/reformer.blend,turn,Hydrogen delivery,11.68,8.1,9.8,532.0,334.0,Transfer manifold,Corrected,Reducing elbow and collars
+industrial_cores/large/oil_bays/reformer.blend,branch,Hydrogen delivery,-0.24,21.29,1.15,446.0,324.0,Hydrogen purification 1,Kept,Shared branch or casing junction
+industrial_cores/large/oil_bays/reformer.blend,branch,Hydrogen delivery,-0.24,21.29,1.15,446.0,306.0,Hydrogen delivery,Kept,Shared branch or casing junction
+industrial_cores/large/oil_bays/reformer.blend,inline,Catalytic reforming,7.31,-23.14,3.36,604.0,360.0,Transfer manifold,Corrected,Tapered reducer and collars
+industrial_cores/large/oil_bays/reformer.blend,turn,Aromatics manifold,-16.94,-5.77,7.8,482.0,334.0,Transfer manifold,Corrected,Reducing elbow and collars
+industrial_cores/large/oil_bays/reformer.blend,inline,Transfer manifold,11.15,-23.14,3.36,334.0,360.0,Transfer manifold,Corrected,Tapered reducer and collars
+industrial_cores/large/oil_bays/steam_cracker.blend,branch,Transfer line exchanger -1,0.0,10.15,7.55,730.0,620.0,Steam recovery drum,Kept,Shared branch or casing junction
+industrial_cores/large/oil_bays/steam_cracker.blend,branch,Transfer line exchanger 1,0.0,10.15,7.55,730.0,620.0,Steam recovery drum,Kept,Shared branch or casing junction
+industrial_cores/large/oil_bays/steam_cracker.blend,turn,Overhead condenser,-11.54,6.12,13.52,740.0,624.0,Overhead condenser,Corrected,Reducing elbow and collars
+industrial_cores/large/oil_bays/steam_cracker.blend,turn,Overhead condenser,11.7,8.1,9.8,740.0,334.0,Transfer manifold,Corrected,Reducing elbow and collars
+industrial_cores/large/oil_bays/steam_cracker.blend,turn,Feed dryer manifold,-13.605,-8.2,7.8,474.0,334.0,Transfer manifold,Corrected,Reducing elbow and collars
+industrial_cores/large/oil_bays/steam_cracker.blend,turn,Feed dryer manifold,-16.87,-6.32,8.9,660.0,382.0,Feed dryer manifold,Corrected,Reducing elbow and collars
+industrial_cores/large/oil_bays/steam_cracker.blend,inline,Transfer manifold,11.15,-23.14,3.36,334.0,360.0,Transfer manifold,Corrected,Tapered reducer and collars
+industrial_cores/large/polymer/polymer.blend,branch,Circulation -7.56 5,-7.56,5.0,1.71,1494.0,1100.0,Circulation -7.56 5,Kept,Shared branch or casing junction
+industrial_cores/large/polymer/polymer.blend,branch,Circulation -7.56 5,-7.56,5.0,1.71,1494.0,1100.0,Circulation -7.56 5,Kept,Shared branch or casing junction
+industrial_cores/large/polymer/polymer.blend,branch,Circulation -7.56 18,-7.56,18.0,1.71,1494.0,1100.0,Circulation -7.56 18,Kept,Shared branch or casing junction
+industrial_cores/large/polymer/polymer.blend,branch,Circulation -7.56 18,-7.56,18.0,1.71,1494.0,1100.0,Circulation -7.56 18,Kept,Shared branch or casing junction
+industrial_cores/large/polymer/polymer.blend,branch,Circulation 7.56 5,7.56,5.0,1.71,1494.0,1100.0,Circulation 7.56 5,Kept,Shared branch or casing junction
+industrial_cores/large/polymer/polymer.blend,branch,Circulation 7.56 5,7.56,5.0,1.71,1494.0,1100.0,Circulation 7.56 5,Kept,Shared branch or casing junction
+industrial_cores/large/polymer/polymer.blend,branch,Circulation 7.56 18,7.56,18.0,1.71,1494.0,1100.0,Circulation 7.56 18,Kept,Shared branch or casing junction
+industrial_cores/large/polymer/polymer.blend,branch,Circulation 7.56 18,7.56,18.0,1.71,1494.0,1100.0,Circulation 7.56 18,Kept,Shared branch or casing junction
+industrial_cores/large/polymer_g2/polymer_g2.blend,branch,Circulation -7.56 5,-7.56,-7.0,1.71,1494.0,1100.0,Circulation -7.56 5,Kept,Shared branch or casing junction
+industrial_cores/large/polymer_g2/polymer_g2.blend,branch,Circulation -7.56 5,-7.56,-7.0,1.71,1494.0,1100.0,Circulation -7.56 5,Kept,Shared branch or casing junction
+industrial_cores/large/polymer_g2/polymer_g2.blend,branch,Circulation -7.56 18,-7.56,6.0,1.71,1494.0,1100.0,Circulation -7.56 18,Kept,Shared branch or casing junction
+industrial_cores/large/polymer_g2/polymer_g2.blend,branch,Circulation -7.56 18,-7.56,6.0,1.71,1494.0,1100.0,Circulation -7.56 18,Kept,Shared branch or casing junction
+industrial_cores/large/polymer_g2/polymer_g2.blend,branch,Circulation 7.56 5,7.56,-7.0,1.71,1494.0,1100.0,Circulation 7.56 5,Kept,Shared branch or casing junction
+industrial_cores/large/polymer_g2/polymer_g2.blend,branch,Circulation 7.56 5,7.56,-7.0,1.71,1494.0,1100.0,Circulation 7.56 5,Kept,Shared branch or casing junction
+industrial_cores/large/polymer_g2/polymer_g2.blend,branch,Circulation 7.56 18,7.56,6.0,1.71,1494.0,1100.0,Circulation 7.56 18,Kept,Shared branch or casing junction
+industrial_cores/large/polymer_g2/polymer_g2.blend,branch,Circulation 7.56 18,7.56,6.0,1.71,1494.0,1100.0,Circulation 7.56 18,Kept,Shared branch or casing junction
+industrial_cores/large/power/conditioning/fuel_conditioner.blend,turn,Front couplings,15.55,-14.42,0.8,532.0,478.0,Feed pumps,Corrected,Reducing elbow and collars
+industrial_cores/large/power/conditioning/fuel_conditioner.blend,turn,High pressure discharge,0.0,-17.17,7.31,826.0,798.0,Centrifugal casing 0,Corrected,Reducing elbow and collars
+industrial_cores/large/power/conditioning/fuel_conditioner.blend,turn,Separator -1.24,-16.63,24.0,3.12,666.0,616.0,Pressure filter 3,Corrected,Reducing elbow and collars
+industrial_cores/large/power/conditioning/fuel_conditioner.blend,turn,Pressure filter 3,-18.11,24.0,5.82,678.0,636.0,Service manifold,Corrected,Reducing elbow and collars
+industrial_cores/large/power/conditioning/fuel_conditioner.blend,turn,Feed pumps,9.08,-9.87,1.63,420.0,412.0,Feed pumps,Corrected,Reducing elbow and collars
+industrial_cores/large/power/conditioning/fuel_conditioner.blend,turn,Feed pumps,18.36,22.15,1.63,420.0,404.0,Buffer roof 2,Corrected,Reducing elbow and collars
+industrial_cores/large/power/conditioning/fuel_conditioner.blend,turn,Feed pumps,4.36,22.15,1.63,420.0,404.0,Buffer roof 2,Corrected,Reducing elbow and collars
+industrial_cores/large/power/extensions/diverted_ducts.blend,end,HighWN,8.48,8.64,11.04,2640.0,,,Kept,Separate power plant duct connection
+industrial_cores/large/power/extensions/heat_recovery_runtime.blend,end,Economiser 3,8.13,13.3,2.83,442.0,,,Corrected,Shortened unused header after last riser and capped
+industrial_cores/large/power/extensions/heat_recovery_runtime.blend,end,Economiser 3,8.96,13.3,3.45,442.0,,,Corrected,Shortened unused header after last riser and capped
+industrial_cores/large/power/extensions/heat_recovery_runtime.blend,end,Feed set -2.72,-2.72,12.69,4.55,332.0,,,Corrected,Riser to tube bank
+industrial_cores/large/power/extensions/heat_recovery_runtime.blend,end,Feed set 0.64,0.64,12.69,4.55,332.0,,,Corrected,Riser to tube bank
+industrial_cores/large/power/extensions/stack_generator.blend,end,Exhaust bypass and heat recovery,13.0,59.93,3.2,1280.0,,,Kept,External service face
+industrial_cores/large/power/extensions/stack_generator.blend,end,Exhaust bypass and heat recovery,15.0,59.947,1.05,354.0,,,Kept,External service face
+industrial_cores/large/power/extensions/stack_generator.blend,end,Exhaust bypass and heat recovery,17.0,59.947,0.65,354.0,,,Kept,External service face
+industrial_cores/large/power/heat-recovery/heat_recovery.blend,end,Economiser 3,8.13,13.3,2.83,442.0,,,Corrected,Shortened unused header after last riser and capped
+industrial_cores/large/power/heat-recovery/heat_recovery.blend,end,Economiser 3,8.96,13.3,3.45,442.0,,,Corrected,Shortened unused header after last riser and capped
+industrial_cores/large/power/heat-recovery/heat_recovery.blend,end,Feed set -2.72,-2.72,12.69,4.55,332.0,,,Corrected,Riser to tube bank
+industrial_cores/large/power/heat-recovery/heat_recovery.blend,end,Feed set 0.64,0.64,12.69,4.55,332.0,,,Corrected,Riser to tube bank
+industrial_cores/large/power/power.blend,turn,Gas treatment,8.16,-51.49,3.284,428.0,450.0,Gas treatment,Corrected,Reducing elbow and collars
+industrial_cores/large/power/power.blend,turn,Gas treatment,8.16,-56.15,1.67,340.0,480.0,Gas treatment,Corrected,Reducing elbow and collars
+industrial_cores/large/power/power.blend,branch,Gas treatment,14.36,-51.49,3.284,428.0,450.0,Gas treatment,Kept,Shared branch or casing junction
+industrial_cores/large/power/power.blend,branch,Gas treatment,14.36,-51.49,3.284,428.0,370.0,Gas treatment,Kept,Shared branch or casing junction
+industrial_cores/large/power/power.blend,turn,Gas treatment,14.36,-56.15,1.67,340.0,480.0,Gas treatment,Corrected,Reducing elbow and collars
+industrial_cores/large/power/power.blend,branch,Gas treatment,14.36,-51.49,3.284,370.0,450.0,Gas treatment,Kept,Shared branch or casing junction
+industrial_cores/large/power/power.blend,turn,Gas treatment,14.36,-12.66,1.225,370.0,228.0,Gas treatment,Corrected,Reducing elbow and collars
+industrial_cores/large/power/power.blend,inline,Gas treatment,-5.46,-48.16,4.42,230.0,128.0,Combustors -8.4 -34.2,Kept,Combustor takeoff from larger fuel manifold
+industrial_cores/large/power/power.blend,inline,Gas treatment,5.19,-48.16,4.42,230.0,128.0,Combustors 2.25 -34.2,Kept,Combustor takeoff from larger fuel manifold
+industrial_cores/large/power/power.blend,inline,Gas treatment,-5.46,-12.66,4.42,230.0,128.0,Combustors -8.4 1.3,Kept,Combustor takeoff from larger fuel manifold
+industrial_cores/large/power/power.blend,inline,Gas treatment,5.19,-12.66,4.42,230.0,128.0,Combustors 2.25 1.3,Kept,Combustor takeoff from larger fuel manifold
+industrial_cores/large/power/power.blend,turn,Boiler feed manifold,-12.43,10.59,1.24,348.0,396.0,Boiler feed manifold,Corrected,Reducing elbow and collars
+industrial_cores/large/power/power.blend,turn,Boiler feed manifold,1.57,10.59,1.24,348.0,396.0,Boiler feed manifold,Corrected,Reducing elbow and collars
+industrial_cores/large/power/turbine-block/gas_turbine_block.blend,turn,LP turbine / block -6.65,-8.69,-5.61,1.37,232.0,322.0,LP turbine / block -6.65,Corrected,Reducing elbow and collars
+industrial_cores/large/power/turbine-block/gas_turbine_block.blend,turn,LP turbine / block -6.65,-8.69,-2.31,1.37,232.0,322.0,LP turbine / block -6.65,Corrected,Reducing elbow and collars
+industrial_cores/large/power/turbine-block/gas_turbine_block.blend,turn,LP turbine / block -6.65,-4.61,-5.61,1.37,232.0,322.0,LP turbine / block -6.65,Corrected,Reducing elbow and collars
+industrial_cores/large/power/turbine-block/gas_turbine_block.blend,turn,LP turbine / block -6.65,-4.61,-2.31,1.37,232.0,322.0,LP turbine / block -6.65,Corrected,Reducing elbow and collars
+industrial_cores/large/power/turbine-block/gas_turbine_block.blend,turn,LP turbine / block 7.15,5.11,-5.61,1.37,232.0,322.0,LP turbine / block 7.15,Corrected,Reducing elbow and collars
+industrial_cores/large/power/turbine-block/gas_turbine_block.blend,turn,LP turbine / block 7.15,5.11,-2.31,1.37,232.0,322.0,LP turbine / block 7.15,Corrected,Reducing elbow and collars
+industrial_cores/large/power/turbine-block/gas_turbine_block.blend,turn,LP turbine / block 7.15,9.19,-5.61,1.37,232.0,322.0,LP turbine / block 7.15,Corrected,Reducing elbow and collars
+industrial_cores/large/power/turbine-block/gas_turbine_block.blend,turn,LP turbine / block 7.15,9.19,-2.31,1.37,232.0,322.0,LP turbine / block 7.15,Corrected,Reducing elbow and collars
+industrial_cores/large/power/turbine-block/gas_turbine_block.blend,turn,Fuel conditioning skid,0.25,-26.81,1.169,308.0,234.0,Fuel conditioning skid,Corrected,Reducing elbow and collars
+industrial_cores/large/power_g2/power_g2.blend,turn,Water circulation,-12.43,10.59,1.24,348.0,396.0,Water circulation,Corrected,Reducing elbow and collars
+industrial_cores/large/power_g2/power_g2.blend,turn,Water circulation,1.57,10.59,1.24,348.0,396.0,Water circulation,Corrected,Reducing elbow and collars
+industrial_cores/large/power_g2/power_g2.blend,branch,Front fuel metering,11.0,-49.238,1.752,362.0,432.0,Front fuel metering,Kept,Shared branch or casing junction
+industrial_cores/large/power_g2/power_g2.blend,branch,Front fuel metering,11.0,-49.238,1.752,362.0,432.0,Front fuel metering,Kept,Shared branch or casing junction
+industrial_cores/large/power_g2/power_g2.blend,branch,Front fuel metering,11.0,-53.922,1.688,394.0,318.0,Front fuel metering,Kept,Shared branch or casing junction
+industrial_cores/large/power_g2/power_g2.blend,branch,Front fuel metering,11.0,-53.922,1.688,394.0,318.0,Front fuel metering,Kept,Shared branch or casing junction
+industrial_cores/large/refinery/refinery.blend,turn,Receiver cross tie,-9.31,-39.25,5.64,320.0,282.0,Receiver cross tie,Corrected,Reducing elbow and collars
+industrial_cores/large/refinery/refinery.blend,turn,Receiver cross tie,8.93,-39.25,5.64,320.0,282.0,Receiver cross tie,Corrected,Reducing elbow and collars
+industrial_cores/large/refinery_g2/refinery_g2.blend,inline,Process filters 13.44 12.41,10.16,8.89,6.28,338.0,502.0,Process filters 13.44 12.41,Corrected,Tapered reducer and collars
+industrial_cores/large/refinery_g2/refinery_g2.blend,inline,Process filters 13.44 12.41,10.16,17.99,6.28,338.0,502.0,Process filters 13.44 12.41,Corrected,Tapered reducer and collars
+industrial_cores/large/refinery_g2/refinery_g2.blend,inline,Process filters 26.32 12.41,10.16,21.77,6.28,338.0,502.0,Process filters 26.32 12.41,Corrected,Tapered reducer and collars
+industrial_cores/large/refinery_g2/refinery_g2.blend,inline,Process filters 26.32 12.41,10.16,30.87,6.28,338.0,502.0,Process filters 26.32 12.41,Corrected,Tapered reducer and collars
+industrial_cores/large/refinery_g2/refinery_g2.blend,inline,Process filters 39.26 12.41,10.16,34.71,6.28,338.0,502.0,Process filters 39.26 12.41,Corrected,Tapered reducer and collars
+industrial_cores/large/refinery_g2/refinery_g2.blend,inline,Process filters 39.26 12.41,10.16,43.81,6.28,338.0,502.0,Process filters 39.26 12.41,Corrected,Tapered reducer and collars
+production_pass/mixer/mixer_g1.blend,end,Feed pumps,-4.518,4.997,0.986,226.0,,,Kept,Inside buffer vessel
+production_pass/mixer/mixer_g1.blend,end,Feed pumps,4.518,4.997,0.986,226.0,,,Kept,Inside buffer vessel
+production_pass/mixer/mixer_g2.blend,end,Feed pumps,-9.345,5.839,0.986,226.0,,,Kept,Inside buffer vessel
+production_pass/mixer/mixer_g2.blend,end,Feed pumps,9.345,5.839,0.986,226.0,,,Kept,Inside buffer vessel
+production_pass/heat_exchanger/heat_exchanger_g1.blend,end,Feed pumps,-4.518,4.997,0.986,226.0,,,Kept,Inside buffer vessel
+production_pass/heat_exchanger/heat_exchanger_g1.blend,end,Feed pumps,4.518,4.997,0.986,226.0,,,Kept,Inside buffer vessel
+production_pass/heat_exchanger/heat_exchanger_g2.blend,end,Feed pumps,-9.345,5.839,0.986,226.0,,,Kept,Inside buffer vessel
+production_pass/heat_exchanger/heat_exchanger_g2.blend,end,Feed pumps,9.345,5.839,0.986,226.0,,,Kept,Inside buffer vessel
+production_pass/flow_heater/flow_heater_g1.blend,end,Feed pumps,-4.518,4.997,0.986,226.0,,,Kept,Inside buffer vessel
+production_pass/flow_heater/flow_heater_g1.blend,end,Feed pumps,4.518,4.997,0.986,226.0,,,Kept,Inside buffer vessel
+production_pass/flow_heater/flow_heater_g2.blend,end,Feed pumps,-9.345,5.839,0.986,226.0,,,Kept,Inside buffer vessel
+production_pass/flow_heater/flow_heater_g2.blend,end,Feed pumps,9.345,5.839,0.986,226.0,,,Kept,Inside buffer vessel
+production_pass/settling_tank/settling_tank_g2.blend,end,Buffer vessels,-9.032,5.58,1.192,282.0,,,Kept,Inside buffer vessel
+production_pass/settling_tank/settling_tank_g2.blend,end,Buffer vessels,9.032,5.58,1.192,282.0,,,Kept,Inside buffer vessel
+production_pass/granulator/granulator_g1.blend,end,Feed pumps,-4.518,4.997,0.986,226.0,,,Kept,Inside buffer vessel
+production_pass/granulator/granulator_g1.blend,end,Feed pumps,4.518,4.997,0.986,226.0,,,Kept,Inside buffer vessel
+production_pass/granulator/granulator_g2.blend,end,Feed pumps,-9.345,5.839,0.986,226.0,,,Kept,Inside buffer vessel
+production_pass/granulator/granulator_g2.blend,end,Feed pumps,9.345,5.839,0.986,226.0,,,Kept,Inside buffer vessel
+production_pass/oil/oil_g1.blend,end,Pump house walls,3.994,3.906,1.072,222.0,,,Corrected,Floor sleeve
+production_pass/oil/oil_g1.blend,end,Pump house walls,10.766,3.906,1.072,222.0,,,Corrected,Floor sleeve
+production_pass/oil/oil_g1.blend,end,Oil outlet,15.0,-6.0,0.45,290.0,,,Kept,Boundary connection
+production_pass/oil/oil_g1.blend,end,Heating jacket,-15.0,0.0,0.45,274.0,,,Kept,Boundary connection
+production_pass/oil/oil_g2.blend,end,Closed gas header,8.0,15.0,0.45,300.0,,,Kept,Boundary connection
+production_pass/oil/oil_g2.blend,end,Produced water and condensate,14.0,15.0,0.45,222.0,,,Kept,External water connection
+production_pass/oil/oil_g2.blend,end,Produced water and condensate,8.0,5.12,2.139,184.0,,,Kept,Inside scrubber
+production_pass/oil/oil_g2.blend,end,Level control and relief,12.0,15.0,0.45,178.0,,,Kept,Boundary connection
+production_pass/oil/oil_g2.blend,end,Oil outlet,15.0,-6.0,0.45,290.0,,,Kept,Boundary connection
+production_pass/oil/oil_g2.blend,end,Heating jacket,-15.0,0.0,0.45,208.0,,,Kept,Boundary connection
+production_pass/water/water_g1.blend,turn,Pump set,-6.417,-2.36,2.307,290.0,368.0,Pump set,Corrected,Three pump outlets tee into capped header
+production_pass/water/water_g1.blend,turn,Pump set,-3.583,-2.36,2.307,290.0,368.0,Pump set,Corrected,Three pump outlets tee into capped header
+production_pass/water/water_g2.blend,turn,Pump set,-4.417,-5.36,2.307,290.0,368.0,Pump set,Corrected,Three pump outlets tee into capped header
+production_pass/water/water_g2.blend,turn,Pump set,-1.583,-5.36,2.307,290.0,368.0,Pump set,Corrected,Three pump outlets tee into capped header
