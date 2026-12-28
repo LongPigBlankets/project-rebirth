@@ -19,48 +19,62 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rolling_mill_builder as mill
 from rolling_mill_builder import *
+import press_finish as skin; skin.salt = salt
 FOLDER = g.ROOT/'assets/buildings/press_plant'; WIDE_, DEEP_ = 16., 10.
-YARDP, PLASMA = 'Press_Yard', 'Press_Plasma'
+YARDP, PLASMA, SALVAGE, PLATES, WORN_, LAMP = 'Press_Yard', 'Press_Plasma', 'Press_Salvage', 'Press_Plates', 'Press_Paint', 'Press_Lamp'      # materials whose pictures press_finish.py paints
 PX, PY = 5.3, 5.5                                             # the axis of the screw
 LINEY = 9.0                                                   # the conveyor's middle
 TOP = {1: 13.5, 2: 13.2, 3: 15.4, 4: 17.6}
-NAVY = '34495c'
+NAVY = '2a3a4b'
 
 
 # ------------------------------------------------------------------ pictures
-def paint_yard(F):
-    """The slab of grade 1, 16 x 10 m: old concrete in bays, cracks, oil under the engine and the press, tyre black in the corner of the mould."""
-    import numpy as np
-    w, h = 1536, 960; y, x = np.mgrid[0:h, 0:w]; x, y = (x+.5)/w*16, 10-(y+.5)/h*10; e = np.random.default_rng(57); N = lambda ky, kx, s, k=3: salt.cloud(h, w, ky, kx, s, k); near_ = lambda px, py, r: np.exp(-((x-px)**2+(y-py)**2)/r**2)
-    bay = e.uniform(.82, 1.06, (5, 6))[np.clip((y/2.5).astype(int), 0, 4), np.clip((x/3.2).astype(int), 0, 5)]; fine = N(110, 170, 32, 1); a = salt.ramp(.55*N(6, 10, 33, 4)+.45*fine, [(.25, '77716a'), (.5, '938c83'), (.75, 'a9a298')])*bay[..., None]; pits = np.clip((N(60, 96, 34, 2)-.62)*8, 0, 1); a = salt.mix(a, salt.rgb('655f57'), .55*pits)
-    wob = (N(20, 30, 35, 2)-.5)*.03; dj = np.minimum(np.abs(((x+1.6) % 3.2)-1.6), np.abs(((y+1.25) % 2.5)-1.25))+wob; a = salt.mix(a, salt.rgb('3a3631'), .85*np.clip(1.3-dj/.026, 0, 1)); crack = np.clip(1-np.abs(N(5, 8, 36, 3)-.5)*200, 0, 1)*np.clip((N(3, 5, 37, 1)-.48)*7, 0, 1); a = salt.mix(a, salt.rgb('413c36'), .8*crack)
-    oil = np.clip(sum(k*near_(*p) for p, k in (((12.4, 1.9, 1.7), 1.), ((5.3, 1.0, 3.2), .45), ((14.3, 6.4, 2.2), .8), ((11.6, 7.2, 1.5), .75), ((11.8, 4.4, 1.6), .6), ((15., 1.8, 1.), .6), ((1.4, 5.5, 2.6), .6), ((14.2, 3.5, 1.4), .55))), 0, 1.2); k = .62*N(12, 19, 38, 4)+.38*N(70, 112, 39, 2)
-    grime = np.clip((k-(.70-.24*oil))*8, 0, 1); a = salt.mix(a, a*salt.rgb('5b5047'), .88*grime); a = salt.mix(a, a*salt.rgb('b08a68'), .55*np.clip((N(8, 12, 40, 4)-.52)*5, 0, 1)); KIT.write_png(F('yard_color'), a)
 def finishes1():
-    mill.finishes_(); FOLDER.mkdir(parents=True, exist_ok=True); F = lambda n: FOLDER/f'press_{n}.png'
-    if G == 4: m = drumkit.material(PLASMA, (.46, .26, .95), (.46, .20, 1.)); m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 1.1
-    if G > 1: return
-    F('yard_color').exists() or paint_yard(F); m = drumkit.material(YARDP, (1, 1, 1), None); t = m.node_tree; b = t.nodes['Principled BSDF']; b.inputs['Metallic'].default_value = 0.; b.inputs['Roughness'].default_value = .92; q = t.nodes.new('ShaderNodeTexImage'); q.image = plant_picture(FOLDER, 'press_yard_color'); t.links.new(q.outputs['Color'], b.inputs['Base Color'])
+    mill.finishes_(); skin.paint_all(FOLDER, G)
+    if G == 4: m = drumkit.material(PLASMA, (.46, .26, .95), (.46, .20, 1.)); m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 1.1; m = drumkit.material(LAMP, (.62, .40, .16), (1., .62, .24)); m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = .75
+    def made(name, stem, metal, rough, normal=False, shine_=True):
+        m = drumkit.material(name, (1, 1, 1), None); t = m.node_tree; b = t.nodes['Principled BSDF']; b.inputs['Metallic'].default_value = metal; b.inputs['Roughness'].default_value = rough
+        def pic(k, space='sRGB'): q = t.nodes.new('ShaderNodeTexImage'); q.image = plant_picture(FOLDER, f'press_{stem}_{k}', space); return q.outputs['Color']
+        t.links.new(pic('color'), b.inputs['Base Color'])
+        if normal: n = t.nodes.new('ShaderNodeNormalMap'); t.links.new(pic('normal', 'Non-Color'), n.inputs['Color']); t.links.new(n.outputs['Normal'], b.inputs['Normal'])
+        if shine_: n = t.nodes.new('ShaderNodeSeparateColor'); t.links.new(pic('rough', 'Non-Color'), n.inputs['Color']); t.links.new(n.outputs['Green'], b.inputs['Roughness'])
+    made(YARDP, f'yard_g{G}', 0., .92, False, False); made(*((SALVAGE, 'salvage') if G == 1 else (PLATES, 'plates')), .12, .6, True); made(WORN_, 'worn_'+('old', 'g2', 'g3', 'g4')[G-1], .10, .55)
+def yard_p(k=.80, warm=.95):
+    tint(.40, 'a59d90'); block(.004, 15.996, .004, 9.996, 0, T, CON); h = T+.003; faces(YARDP, [(.004, .004, h), (15.996, .004, h), (15.996, 9.996, h), (.004, 9.996, h)], [(0, 1, 2, 3)], False, [[k, k*warm, k*warm*warm]]*4, [(0, 0), (1, 0), (1, 1), (0, 1)])
 
 
 # ------------------------------------------------------------------ shapes that all grades use
 plain4 = mill.wall4
 def wall4(q, f, seed, mid=None, edge=.4, k=1.):
-    """The Rolling Mill's flat plate; old paint also gets rust in broad patches, most of it along the edges and at the foot."""
-    much = getattr(f, 'rust', 1. if f.m == OLDP else 0.)
-    if not much or far(): return plain4(q, f, seed, mid, edge, k)
-    q = [V(p) for p in q]; q = [q[1], q[0], q[3], q[2]] if mid is not None and (q[1]-q[0]).cross(q[3]-q[0]).dot((q[0]+q[2])/2-V(mid)) < 0 else q; e = random.Random(seed*7+3); la, lb = max((q[1]-q[0]).length, (q[2]-q[3]).length), max((q[3]-q[0]).length, (q[2]-q[1]).length)
+    """The Rolling Mill's flat plate, but a paint that names a row of the plate picture gets one of its samples: worn along its own edges, dirty at its foot. A wall taller than 3.9 m is made of several plates with a lap between them; a wide one repeats the middle, mirrored each time."""
+    if getattr(f, 'row', None) is None: return plain4(q, f, seed, mid, edge, k)
+    q = [V(p) for p in q]; q = [q[1], q[0], q[3], q[2]] if mid is not None and (q[1]-q[0]).cross(q[3]-q[0]).dot((q[0]+q[2])/2-V(mid)) < 0 else q; la, lb = max((q[1]-q[0]).length, (q[2]-q[3]).length), max((q[3]-q[0]).length, (q[2]-q[1]).length)
     if min(la, lb) < .008: return
-    st = lod(.24 if f.m == OLDP else .32, .7, 9.); nx, ny = min(26, max(1, round(la/st))), min(30, max(1, round(lb/st))); u0, w0 = e.random(), e.random(); base = [min(1., c*k*e.uniform(.94, 1.05)) for c in f.base]; rust = dr.painted_hue('5f3b26', .74*k) if f.m == OLDP else lin('6b4a36', .62*k); P_, K, U = [], [], []
-    B_ = [(e.uniform(0, la), e.uniform(0, lb)*e.random(), e.uniform(.10, .30), e.uniform(.35, .95)) for _ in range(max(1, round(la*lb*.55)))]; S_ = [(e.uniform(0, la), lb*(1-e.random()**2*.7), e.uniform(.05, .13), e.uniform(.3, 1.4), e.uniform(.3, .75)) for _ in range(round(la*lb*.45))]
-    for j in range(ny+1):
-        for i in range(nx+1):
-            s, t = i/nx, j/ny; x, y = s*la, t*lb; d = min(x, la-x, y*1.0, (lb-y)*1.4); w = .62*edge*max(0., 1-d/.22)*e.uniform(.1, 1.3)+sum(a*math.exp(-((x-bx_)**2+(y-by_)**2)/r**2) for bx_, by_, r, a in B_)+sum(a*math.exp(-((x-sx)/r)**2)*max(0., 1-(sy-y)/L) for sx, sy, r, L, a in S_ if y <= sy)
-            w = min(.88, w*much*e.uniform(.7, 1.2)); P_.append(q[0].lerp(q[1], s).lerp(q[3].lerp(q[2], s), t)); K.append([min(1., c) for c in blend(base, rust, w)]); U.append((x*f.uv+u0, y*f.uv+w0))
-    faces(f.m, P_, [(j*(nx+1)+i, j*(nx+1)+i+1, (j+1)*(nx+1)+i+1, (j+1)*(nx+1)+i) for j in range(ny) for i in range(nx)], False, K, U)
+    if lb > 3.9 and la > .5 and f.row != skin.NEAT:
+        n = max(2, round(lb/2.7)); cut = [0, *((i+random.Random(round(lb*4)+i).uniform(-.12, .12))/n for i in range(1, n)), 1]; o = (q[1]-q[0]).cross(q[3]-q[0]).normalized()
+        for i, (a, b) in enumerate(zip(cut, cut[1:])): wall4(part_of(q, 0, 1, a, b), f, seed+101*i, None, edge, k)
+        if not far():
+            for t in cut[1:-1]: a, b = (x.lerp(y, t) for x, y in ((q[0], q[3]), (q[1], q[2]))); u = (b-a).normalized(); m = f.on(.55*k); bar(m, a+u*.02+o*.004, b-u*.02+o*.004, .05, .016); near() and row(a+u*.12+o*.012, b-u*.12+o*.012, max(2, round(la/.34)), o, .045, f, 1.1)
+        return
+    kind = f.row+(G > 1 and f.row < skin.NEAT and max(la, lb) < 1.5); S, T_, U, W = skin.mapped(la, lb, kind, seed, far() or max(la, lb) < .45); c = [min(1., x*k*random.Random(seed).uniform(.94, 1.04)) for x in f.plate]; n, m = len(S), len(T_)
+    faces(SALVAGE if G == 1 else PLATES, [q[0].lerp(q[1], s).lerp(q[3].lerp(q[2], s), t) for t in T_ for s in S], [(j*n+i, j*n+i+1, (j+1)*n+i+1, (j+1)*n+i) for j in range(m-1) for i in range(n-1)], False, [c]*(n*m), [(u, w) for w in W for u in U])
 mill.wall4 = wall4
-def enamel(hue, v=1., rust=.45): f = Paint(COAT, lin(hue, v), .25); f.rust = rust; return f
-def worn(hue, v): return Paint(OLDP, dr.painted_hue(hue, v), 1/4.6)
+def level(x): return ((x+.055)/1.055)**2.4
+def enamel(hue, v=1., rust=.45):
+    """Paint of grades 2 to 4 with its wear: `rust` 1 is much, 0 is none."""
+    c = lin(hue, v); f = Paint(COAT, [x/level((.9, .88, .90, .93)[G-1]) for x in c], .25); f.row = skin.DARK if sum(c)/3 < .085 else skin.WORN if rust >= .8 else skin.USED if rust >= .4 else skin.NEAT; f.plate = [min(1., x/level(skin.LEVEL[f.row])) for x in c]; return f
+def worn(hue, v):
+    """Old paint of grade 1: its plates come from the row whose colour is nearest."""
+    c = lin(hue, v); f = Paint(WORN_, [min(1., x/level(.9)) for x in c], .25); near_ = lambda h: sum((a-b)**2 for a, b in zip(lin(h), lin(hue))); f.row = min(range(4), key=lambda i: near_(skin.HUES[i])); f.plate = [min(1., 1.12*x/y) for x, y in zip(c, lin(skin.HUES[f.row]))]; return f
+def spun(prof, f, n=40, seed=1, k=1., lit=True):
+    """The Rolling Mill's turned shell; its light and dark streaks stay in one tone here and do not shift the colour."""
+    e = random.Random(seed); n = max(6, round(n*lod(1., .55, .36))); u0 = e.random()
+    for j, ((z0, r0), (z1, r1)) in enumerate(zip(prof, prof[1:])):
+        L = math.hypot(z1-z0, r1-r0); big = max(r0, r1); lift = e.random(); wall_ = abs(z1-z0) > .4*L; P_, K, U = [], [], []
+        for t, z, r in ((0, z0, r0), (1, z1, r1)):
+            for i in range(n+1): a = math.tau*i/n; s = ((.80+.22*min(1.5, back(polar(1, a)))) if wall_ and lit else 1.)*k*(1. if far() or i == n else e.uniform(.93, 1.04)); P_.append(polar(r, a, z)); K.append([min(1., c*s) for c in f.base]); U.append((a*big*f.uv+u0, (lift+t*L)*f.uv))
+        faces(f.m, P_, [(i, i+1, n+2+i, n+1+i) for i in range(n)], wall_, K, U)
+mill.spun = spun
 def wall(side, at, a, b, c, d):
     """The corners of a flat wall seen from outside: foot left, foot right, head right, head left. `a` to `b` runs along it, `c` to `d` is its height."""
     return [V(p) for p in {'S': ((a, at, c), (b, at, c), (b, at, d), (a, at, d)), 'E': ((at, a, c), (at, b, c), (at, b, d), (at, a, d)), 'N': ((b, at, c), (a, at, c), (a, at, d), (b, at, d)), 'W': ((at, b, c), (at, a, c), (at, a, d), (at, b, d))}[side]]
@@ -85,7 +99,15 @@ def across(lo, hi, z0, z1, z):
     t = (z-z0)/(z1-z0); return [a+(b-a)*t for a, b in zip(lo, hi)]
 def disc_(p, d, r, f, k=1., n=28):
     with spot(p, d): cover(0, r, f.clad or '555555', f.m) if f.clad else spun([(0, r), (0, 0)], f, n, 1, k, False)
-def ember_(x0, x1, y0, y1, z0, z1, c=0, v=1.):
+def footing(x0, x1, y0, y1, z0, z1, k=.70):
+    """A concrete footing with the slab's own concrete on it: stains and pits go on over its top and down its sides."""
+    P_ = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]; faces(YARDP, [V((*p, z1)) for p in P_], [(0, 1, 2, 3)], False, [[k*1.06, k*1.02, k*.97]]*4, [(p[0]/16, p[1]/10) for p in P_])
+    for i, (p, q) in enumerate(zip(P_, P_[1:]+P_[:1])):
+        a, b = ((p[0]/16, q[0]/16) if i % 2 == 0 else (p[1]/16, q[1]/16)); w = (y0 if i == 0 else y1 if i == 2 else 5.)/10+.02; h = (z1-z0)/10; faces(YARDP, [V((*p, z0)), V((*q, z0)), V((*q, z1)), V((*p, z1))], [(0, 1, 2, 3)], False, [[k*.72, k*.68, k*.63]]*2+[[k, k*.96, k*.90]]*2, [(a, w), (b, w), (b, w+h), (a, w+h)])
+def vent(p, q, z0, z1, n):
+    """The Rolling Mill's louvre with darker slats."""
+    return mill.vent(p, q, z0, z1, n) if far() or G == 1 else louvre(p, q, z0, z1, n, '2f3336', '43484b')
+def ember_(x0, x1, y0, y1, z0, z1, c=1, v=1.):
     """The glowing piece: bright sides, its top under a thin skin of scale."""
     e = .05; q = lambda a, z: [V((x0+a, y0+a, z)), V((x1-a, y0+a, z)), V((x1-a, y1-a, z)), V((x0+a, y1-a, z))]; A_, B_, C_ = q(0, z0), q(0, z1-e), q(e, z1)
     for i in range(4): j = (i+1) % 4; glow([A_[i], A_[j], B_[j], B_[i]], c, v); glow([B_[i], B_[j], C_[j], C_[i]], c, v*1.05)
@@ -113,9 +135,8 @@ RAM1, SLIDE = 3.28, .06
 MX, MY, MR, MZ = 14.22, 6.45, 1.36, 2.62                      # the tyre mould: its middle, radius, where its lid closes on the tyre when it is up
 def P1():
     B_, G_, C_, O_ = worn('62737b', .74), worn('6e7a69', .80), worn('b0a690', .82), worn('8a7350', .66); return B_, G_, C_, O_
-LEA, RUB = iron_(.24, 1.42, .60), iron_(.105, 1., 1.)
-def yard_p():
-    tint(.40, 'a59d90'); block(.004, 15.996, .004, 9.996, 0, T, CON); h = T+.003; faces(YARDP, [(.004, .004, h), (15.996, .004, h), (15.996, 9.996, h), (.004, 9.996, h)], [(0, 1, 2, 3)], False, [[.80, .76, .71]]*4, [(0, 0), (1, 0), (1, 1), (0, 1)])
+LEA, RUB = iron_(.215, 1.40, .66), iron_(.105, 1., 1.)
+def yard1(): yard_p()
 def line1(): dr.roller_table(0, 16, LINEY, RUST, None, 1.15); goods([(12.7, 13.25, .22), (13.4, 13.95, .24), (14.75, 15.3, .2)], RU2); goods([(10.95, 11.6, .40)], P1()[2])
 F1, F1T = (.36, 2.86, 1.12, 3.78), (.86, 2.72, 1.72, 3.42)     # front column at foot and head; the right one is its mirror
 R1, R1T = (.36, 2.86, 6.45, 9.95), (.86, 2.72, 6.75, 8.95)     # rear column above the conveyor
@@ -124,7 +145,7 @@ def columns1():
     B_, G_, C_, O_ = P1(); ZH = 7.15
     for s in (-1, 1):
         m = (lambda b: b) if s < 0 else mirror; f, h = (B_, G_) if s < 0 else (G_, B_); o = 'W' if s < 0 else 'E'; i = 'E' if s < 0 else 'W'
-        lo, hi = m(F1), m(F1T); block(lo[0]-.10, lo[1]+.10, lo[2]-.10, lo[3]+.10, T, .50, CON) if tint(.62, 'a59d90') is None else 0; q = leg(lo, hi, .50, ZH, f, 3+s, '')
+        lo, hi = m(F1), m(F1T); footing(lo[0]-.10, lo[1]+.10, lo[2]-.10, lo[3]+.10, T, .50); q = leg(lo, hi, .50, ZH, f, 3+s, '')
         # The rear column straddles the conveyor on two feet and is whole above it.
         z = 2.35; k = m(across(R1, R1T, .15, ZH, z)); k_ = m(R1T); qr = leg(k, k_, z, ZH, f, 13+s, '', .8); bx(k[0]-.05, k[1]+.05, k[2]-.05, min(9.97, k[3]+.05), z-.34, z+.02, DK2, 33+s, '', .8)
         a0 = m(R1); bx(a0[0], a0[1], 6.45, 8.36, T, z-.33, DK2, 43+s, 'B', .8); bx(a0[0], a0[1], 9.62, 9.95, T, z-.33, DK2, 53+s, 'B', .8)
@@ -184,7 +205,7 @@ def ram1():
     B_, G_, C_, O_ = P1(); body(-1.95, 1.95, -1.95, 1.95, .16, [(.26, 0), (1.62, 0), (1.82, .18)], G_, 171, (), True, .8); block(-1.7, 1.7, -1.7, 1.7, .22, .27, DK.on(.8)); body(-1.62, 1.62, -1.62, 1.62, .06, [(0, .06), (.05, 0), (.27, 0)], RU, 172, (), False, .8); faces(PLATE, [V((x*1.56, y*1.56, .002)) for x, y in SQUARE], [(3, 2, 1, 0)], False, [[.12, .08, .06]]*4)
     plate_on(wall('S', -1.95, -1.45, 1.45, .48, 1.42), C_, 173, .06, .36, .07, RU); [plate_on(wall(s, a, -1.3, 1.3, .5, 1.4), p, 174, .05, .5, .06, RU) for s, a, p in (('E', 1.95, B_), ('W', -1.95, O_), ('N', 1.95, C_))]
     far() or [bx(*sorted((s*1.94, s*2.07)), y-.24, y+.24, .55, 1.45, DK2, 175, '') for s in (-1, 1) for y in (-1.15, 1.15)]; near() and [spun_at((x, y, 1.80), 'Z', [(0, .13), (.12, .13), (.12, .08), (.22, .08), (.22, 0)], RU, 6) for x in (-1.45, 1.45) for y in (-1.45, 1.45)]; spun([(1.80, .92), (2.02, .86), (2.10, .60), (2.10, .4)], DK2, 28, 9, 1.2, False)
-def piece1(): ember_(-1.32, 1.32, -1.36, 1.36, 0, .27, 0)
+def piece1(): ember_(-1.32, 1.32, -1.36, 1.36, 0, .27)
 def shaft1():
     """The shaft with its two discs, drawn round its middle; local z runs east."""
     G2_, C_ = worn('868f7e', .80), worn('b4ab97', .84); bright([(-4.42, 0), (-4.42, .15), (-4.0, .15), (-4.0, .17), (4.4, .17), (4.4, .15), (5.16, .15)], None, .72, 22)
@@ -199,10 +220,10 @@ def belt_p():
     """The belt from the engine up to the shaft."""
     c, p = V((PY, ZS)), V((ENG.y, ENG.z)); ra, rb = RPU+.022, REN+.022; d = p-c; L = d.length; phi = math.atan2(d.y, d.x); be = math.acos((ra-rb)/L); Q = lambda c_, r, a: V((c_.x+r*math.cos(a), c_.y+r*math.sin(a))); n1, n2 = lod(9, 6, 3), lod(26, 14, 8)
     line = [Q(p, rb, phi-be+2*be*i/n1) for i in range(n1+1)]+[Q(c, ra, phi+be+(math.tau-2*be)*i/n2) for i in range(n2+1)]; line.append(line[0]); x0, x1 = PULX-.20, PULX+.20; P_, K, U, s = [], [], [], 0.; e = random.Random(4)
-    for i, q in enumerate(line): s += (q-line[i-1]).length if i else 0; v = e.uniform(.85, 1.1); P_ += [V((x, *q)) for x in (x0, x1)]; K += [[.20*v, .165*v, .145*v]]*2; U += [(x*.3, s*.3) for x in (x0, x1)]
+    for i, q in enumerate(line): s += (q-line[i-1]).length if i else 0; v = e.uniform(.85, 1.1); P_ += [V((x, *q)) for x in (x0, x1)]; K += [[.085*v, .079*v, .074*v]]*2; U += [(x*.3, s*.3) for x in (x0, x1)]
     n = len(line)-1; mid = [(p if i <= n1 else c) for i in range(n+1)]; In = [q+(V((q.x, *mid[i//2]))-q).normalized()*.018 for i, q in enumerate(P_)]; F_ = [(2*i, 2*i+2, 2*i+3, 2*i+1) for i in range(n)]
     ok = (P_[F_[0][1]]-P_[F_[0][0]]).cross(P_[F_[0][2]]-P_[F_[0][0]]).dot(P_[0]-V((0, *p))) > 0; F_ = F_ if ok else [f[::-1] for f in F_]; faces(PLATE, P_, F_, False, K, U); faces(PLATE, In, [f[::-1] for f in F_], False, [[x*.6 for x in q] for q in K], U)
-    far() or [faces(PLATE, [P_[2*i+j], P_[2*i+2+j], In[2*i+2+j], In[2*i+j]], [(0, 1, 2, 3), (3, 2, 1, 0)], False, [[.12, .10, .09]]*4) for i in range(n) for j in (0, 1)]
+    far() or [faces(PLATE, [P_[2*i+j], P_[2*i+2+j], In[2*i+2+j], In[2*i+j]], [(0, 1, 2, 3), (3, 2, 1, 0)], False, [[.05, .047, .045]]*4) for i in range(n) for j in (0, 1)]
 def engine1():
     """A lorry's engine on skids, with its gearbox end towards the belt and its radiator in front."""
     B_, G_, C_, O_ = P1(); y = ENG.y; [timber(10.62, 14.12, y+q-.11, y+q+.11, T, .42, 'x') for q in (-.52, .52)]; [bx(x-.09, x+.09, y-.72, y+.72, .42, .56, RU, 180, '') for x in (11.45, 12.95)]
@@ -232,7 +253,7 @@ def furnace1():
     with here(x, 4.95, 2.095): [ember_(-.62, .62, q-.11, q+.11, 0, .20, 1, .95) for q in (-.18, .16)]
 def mould1():
     """The rubber press: a steam-heated mould for lorry and tractor tyres, once the end of a boiler, in the open between two posts of channel iron."""
-    B_, G_, C_, O_ = P1(); R_ = MR; tint(.62, 'a59d90'); block(MX-1.55, MX+1.55, MY-1.45, MY+1.45, T, .38, CON)
+    B_, G_, C_, O_ = P1(); R_ = MR; footing(MX-1.55, MX+1.55, MY-1.45, MY+1.45, T, .38)
     with here(MX, MY): spun([(.38, R_*.78), (.60, R_*.78), (.60, R_), (1.62, R_), (1.62, R_+.12), (1.80, R_+.12), (1.80, R_-.16), (1.55, R_-.34), (1.55, 0)], C_, 44, 210, 1.05); far() or [spun([(z, R_-.005), (z, R_+.045), (z+.10, R_+.045), (z+.10, R_-.005)], RU, 44, 211, 1.) for z in (.70, 1.18)]; near() and gran.bolts(1.80, R_, 34, .10, RU.on(1.2)); near() and [rivets([(polar(R_+.002, math.tau*i/30, z), polar(1, math.tau*i/30), polar(1, math.tau*i/30+math.pi/2)) for i in range(30)], .05, RU) for z in (.95, 1.45)]
     far() or [plate_on([V((MX+math.cos(a+s*.16)*(R_+.01), MY+math.sin(a+s*.16)*(R_+.01), z)) for s, z in ((-1, .84), (1, .84), (1, 1.14), (-1, 1.14))], f, 212+i, .03, .3, .05, RU) for i, (a, f) in enumerate(((-2.1, B_), (-1.1, RU2), (-.2, G_)))]
     tyre_(MX, MY, 1.62, 1.12, .62)
@@ -269,7 +290,7 @@ def crank1():
     """The bolt maker's flywheel; local z runs north."""
     spun([(-.09, .56), (-.09, .70), (.09, .70), (.09, .56), (-.09, .56)], RU2, 30, 1, 1., False); spoked(.10, .58, .09, 5, .13, .10, RU2, .9); spun([(-.13, 0), (-.13, .14), (.13, .14), (.13, .08), (.30, .08)], DK2, 12, 2, 1.3, False)
 def grade1():
-    draws = [yard_p, line1, columns1, bed1, chute1, crown1, ladder1, belt_p, engine1, furnace1, mould1, tyres1, bolts1]; X = (1, 0, 0)
+    draws = [yard1, line1, columns1, bed1, chute1, crown1, ladder1, belt_p, engine1, furnace1, mould1, tyres1, bolts1]; X = (1, 0, 0)
     moving = [('PressWheel', (PX, PY, ZW), None, wheel1), ('PressRam', (PX, PY, RAM1), None, ram1), ('PressPiece', (PX, PY, 2.37), None, piece1), ('PressShaft', (PX, PY, ZS), X, shaft1), ('PressPulley', (PULX, PY, ZS), X, lambda: pulley(RPU, .24)), ('PressEngine', tuple(ENG), X, lambda: pulley(REN, .24)), ('PressMould', (MX, MY, MZ), None, lid1), ('PressCrank', (11.75, 6.50, 2.05), (0, 1, 0), crank1)]
     return draws, moving, {'Port_goods_in': (0, LINEY, EDGE), 'Port_goods_out': (16., LINEY, EDGE)}
 
@@ -285,7 +306,7 @@ def strip_(q, f, t=.07, gap=.42, s=.055, k=1., rv=None):
     if near(): a, b = ((o[0]+o[1])/2, (o[3]+o[2])/2) if (o[3]-o[0]).length > (o[1]-o[0]).length else ((o[0]+o[3])/2, (o[1]+o[2])/2); row(a, b, max(1, round((b-a).length/gap)), n, s, rv or f, 1.5 if rv is None else 1.1)
 def giant(M, R, k, zc, top=False):
     """Bed, four columns, the feet that stand astride the conveyor."""
-    k2 = min(k, .3); tint(.60, 'a9a59d'); block(X0-.14, X1+.14, Y0-.14, 8.36, T, .42, CON)
+    k2 = min(k, .3); footing(X0-.14, X1+.14, Y0-.14, 8.36, T, .42)
     body(X0, X1, Y0, 7.40, k, [(.42, 0), (BEDZ-.12, 0), (BEDZ, .10)], M, 301, (), True, .5); body(X0-.05, X1+.05, Y0-.05, 7.45, k, [(.42, 0), (.86, 0), (.92, .05)], R, 302, (), False, .4)
     for a, b in ((X0, X0+CW), (X1-CW, X1)):
         q = round(a*7); d = max(0., k-.12); body(a, b, Y0, Y0+CD, k, [(BEDZ-.1, 0), (zc+.05-.095*top, 0)], M, 310+q, (), top, .5); body(a+.02, b-.02, YR+.02, FOOT, k2, [(T, 0), (2.70, 0)], R, 320+q, (), False, .5); bx(a+d, b-d, 9.60, Y1-.02, T, 2.70, R, 330+q, 'BT')
@@ -308,18 +329,36 @@ def chute_(R):
     a, b = 1.80, .93; y0, y1 = 7.46, 8.50; [steel_at((PX-1.75, y0+(y1-y0)*(i+.5)/7, a+(b-a)*(i+.5)/7), 'X', [(0, .058), (3.5, .058)], .95, 12) for i in range(lod(7, 7, 3))]; [bar(R.on(1.1), (PX+s*1.80, y0-.06, a), (PX+s*1.80, y1, b), .10, .20) for s in (-1, 1)]
 def deck_plate(k, zt, f, m=.10):
     L = gran.outline(X0-.10+m, X1+.10-m, Y0-.12+m, Y1-m, k, zt+.006, 0); wall4_top(L, f)
-def wall4_top(L, f):
-    c = sum(L, V((0, 0, 0)))/len(L); n = len(L); far() or faces(f.m, L, [tuple(range(n))], False, [[min(1., q*.8) for q in f.base]]*n, [(p.x*f.uv, p.y*f.uv) for p in L])
+def wall4_top(L, f, k=.86, seed=3):
+    """A flat top or floor: plates of about 2.4 m side by side, cut to the outline `L`, which runs against the clock."""
+    L = [V(p) for p in L]; z = L[0].z; x0, x1, y0, y1 = min(p.x for p in L), max(p.x for p in L), min(p.y for p in L), max(p.y for p in L); nx, ny = (1, 1) if far() else (max(1, round((x1-x0)/2.4)), max(1, round((y1-y0)/2.4))); m = SALVAGE if G == 1 else PLATES
+    def clip(Q, a, b):
+        out = []; d = lambda p: (b.x-a.x)*(p.y-a.y)-(b.y-a.y)*(p.x-a.x)
+        for p, q in zip(Q, Q[1:]+Q[:1]):
+            if d(p) >= -1e-9: out.append(p)
+            if (d(p) >= -1e-9) != (d(q) >= -1e-9): out.append(p.lerp(q, d(p)/(d(p)-d(q))))
+        return out
+    for i in range(nx):
+        for j in range(ny):
+            a, b, c, d = x0+(x1-x0)*i/nx, x0+(x1-x0)*(i+1)/nx, y0+(y1-y0)*j/ny, y0+(y1-y0)*(j+1)/ny; Q = [V((a, c, z)), V((b, c, z)), V((b, d, z)), V((a, d, z))]
+            for p, q in zip(L, L[1:]+L[:1]): Q = clip(Q, p, q) if (q-p).length > 1e-6 and len(Q) > 2 else Q
+            Q = [p for n, p in enumerate(Q) if (p-Q[n-1]).length > 1e-5]
+            if len(Q) < 3: continue
+            _, _, U, W = skin.mapped(b-a, d-c, f.row, seed+7*i+13*j, True); v = k*random.Random(seed+i+9*j).uniform(.92, 1.05); t = [min(1., x*v) for x in f.plate]; faces(m, Q, [tuple(range(len(Q)))], False, [t]*len(Q), [(U[0]+(U[1]-U[0])*(p.x-a)/(b-a), W[0]+(W[1]-W[0])*(p.y-c)/(d-c)) for p in Q])
+def body(x0, x1, y0, y1, cut, levels, f, seed=1, skip=(), top=True, edge=.45, k=1.):
+    """The Rolling Mill's body with cut corners, with a floor of plates for its top."""
+    if getattr(f, 'row', None) is None: return mill.body(x0, x1, y0, y1, cut, levels, f, seed, skip, top, edge, k)
+    rows = mill.body(x0, x1, y0, y1, cut, levels, f, seed, skip, False, edge, k); top and wall4_top(rows[-1], f, .95*k, seed); return rows
 def ring_wheel(R_, h, n, spokes=8):
     """The gear ring on top of the screw, drawn from its foot."""
-    f = enamel('8b8a86', .80, .5); gear(R_-.05, R_+.10, R_-.50, n, 0, h, 0, '7c7b78', 'a9a69f', COAT); spun([(h, R_-.50), (0, R_-.50)], f, 60, 3, .75, False)
+    f = enamel('77736d', .62, .5); gear(R_-.05, R_+.10, R_-.50, n, 0, h, 0, '625f5a', 'a09b92', COAT); spun([(h, R_-.50), (0, R_-.50)], f, 60, 3, .75, False)
     if not far():
         for i in range(spokes): a = math.tau*(i+.3)/spokes; u, w = polar(1, a), polar(1, a+math.pi/2); [g.hexa(f.on(v), [u*r+w*(q*x_)+UP*(h*.5+t*y_) for r, q in ((.6, w0), (R_-.46, w1)) for x_, y_ in SQUARE]) for w0, w1, t, v in ((.09, .07, h*.42, .8), (.27, .21, .06, 1.), )]
     else: spoked(.6, R_-.48, h*.6, spokes, .5, .4, f)
 def cap_(z, f, S_):
     """The dark hub and the hexagon on the screw's end."""
     spun([(-.10, .95), (z, .95), (z+.10, .85), (z+.34, .85), (z+.40, .78), (z+.40, 0)], f, 36, 4, 1.05, False); spun([(z+.40, .58), (z+.88, .58), (z+.94, .52), (z+.94, 0)], S_, 6, 5, 1.1, False); near() and gran.bolts(z+.405, .69, 16, .08, S_.on(1.4))
-def piece_(): ember_(-1.32, 1.32, -1.38, 1.30, 0, .33, 0)
+def piece_(): ember_(-1.32, 1.32, -1.38, 1.30, 0, .33)
 def hinge_box(x0, x1, y0, y1, z0, z1, f, seed, doors=1):
     """A switch cabinet: a pale case with doors, a slot of louvres and a handle on each."""
     bx(x0, x1, y0, y1, z0, z1, f, seed, 'B'); w = (x1-x0)/doors
@@ -328,10 +367,9 @@ def hinge_box(x0, x1, y0, y1, z0, z1, f, seed, doors=1):
 
 
 # ------------------------------------------------------------------ grade 2: riveted plate in the blue-grey of Assembly G2, machinery in the open
-def P2(): return enamel('7b929c', .80, 1.), enamel('889fa9', .86, .9), enamel('43494e', .70, .9), enamel('8f918f', .85, .4), enamel('c6c8c0', .92, .22)      # frame, covers, ribs, bare iron, pale cases
+def P2(): return enamel('717e83', .70, 1.), enamel('818e93', .78, .9), enamel('43474a', .72, .9), enamel('85847f', .74, .5), enamel('c3bfb2', .88, .5)      # frame, covers, ribs, bare iron, pale cases
 RR2, BAR2 = 3.05, (4.35, 2.62)
-def ground_p(L): ground(L)
-def yard2(): ground_p([((5.3, .9), 2.6, .20), ((12., 1.9), 1.6, .30), ((14.6, 2.), 1.5, .22), ((13.8, 6.7), 1.9, .30), ((11.8, 4.4), 1.4, .28), ((1.4, 5.), 2.2, .15)])
+def yard2(): yard_p(.78)
 def line2(): conveyor(COAT, GUN, 1.05); L = [(11.55, 12.25, .50), (13.2, 13.9, .44), (14.7, 15.25, .30)]; [salt.plank(a, b, LINEY-.32, LINEY+.32, .795, .80+h, 'x', .8) if False else bx(a, b, LINEY-.32, LINEY+.32, .79, .80+h, enamel('9a8a70', .7, .3), 401, '') for a, b, h in L]; far() or [bar(coat(GUN).on(1.), (a+(b-a)*t, LINEY-.33, .82+h), (a+(b-a)*t, LINEY+.33, .82+h), .06, .02) for a, b, h in L for t in (.25, .75)]
 def frame2():
     M, C, R, S_, W_ = P2(); zc = ZC[2]; giant(M, R, .10, zc); conv = 2.98
@@ -359,28 +397,28 @@ def crown2():
     for side, at_, lo, hi, posts, plates, vents in (('S', c, a, b, (a+.13, 2.86, 7.74, b-.13), ((3.08, 5.22), (5.38, 7.52)), ((.78, 2.42), (8.18, 9.82))), ('N', d, a, b, (a+.13, 2.86, 7.74, b-.13), ((3.08, 5.22), (5.38, 7.52)), ((.78, 2.42), (8.18, 9.82))), ('E', b, c, d, (c+.13, 3.86, 7.0, d-.13), ((4.08, 6.78),), ((1.42, 3.36), (7.46, 9.36))), ('W', a, c, d, (c+.13, 3.86, 7.0, d-.13), ((4.08, 6.78),), ((1.42, 3.36), (7.46, 9.36)))):
         [strip_(wall(side, at_, lo-.02, hi+.02, z, z+.24), R, .085) for z in (zc, zt-.27)]; [strip_(wall(side, at_, u-.13, u+.13, zc+.24, zt-.27), R, .07) for u in posts]; [plate_on(wall(side, at_, u, v, zc+.38, zt-.42), C, 470+round(u*3), .04, .40, .055, R) for u, v in plates]
         for u, v in vents: plate_on(wall(side, at_, u-.1, v+.1, zc+.40, zt-.42), R, 480, .03, .45, .04, R, .8); p, q = {'S': ((u, at_-.03), (v, at_-.03)), 'N': ((v, at_+.03), (u, at_+.03)), 'E': ((at_+.03, u), (at_+.03, v)), 'W': ((at_-.03, v), (at_-.03, u))}[side]; vent(p, q, zc+.52, zt-.55, 9)
-    deck_plate(.10, zt, enamel('6f7f86', .82, .8))
+    deck_plate(.10, zt, enamel('6d7274', .66, .9))
     # Its deck: sheets with joints, tie rods in the corners, the yellow rail.
     far() or [rod(R.on(.8), p, q, .03, .012) for p, q in ([((a+.1, y, zt+.004), (b-.1, y, zt+.004)) for y in (3.2, 5.5, 7.8)]+[((x, c+.1, zt+.004), (x, d-.1, zt+.004)) for x in (2.8, 5.3, 7.8)])]
     far() or [spun_at((x, y, zt), 'Z', [(0, .34), (.24, .34), (.24, .18), (.46, .18), (.50, .10), (.50, 0)], R, 6, 7, 1.3) for x in (X0+.42, X1-.42) for y in (Y0+.42, Y1-.42) if not (x < 3 and y < 3)]
     A_ = [V(p) for p in ((a+.08, c+.08, zt), (b-.08, c+.08, zt), (b-.08, d-.08, zt), (a+.08, d-.08, zt))]; fence([(1.80, c+.08, zt), A_[1], A_[2], A_[3], A_[0], (1.20, c+.08, zt)]); ladder((1.26, .80, 0), (1.74, .80, 0), T, zt+1.10, YELLOW, COAT); far() or [bar(coat(YELLOW).on(.9), (1.5+s*.24, .80, z), (1.5+s*.24, y, z), .05) for s in (-1, 1) for z, y in ((2.0, Y0), (4.6, Y0), (7.2, Y0), (zt-.4, c), (zt+1.06, c+.08))]
 def drives2():
     """Two motors on the crown, each behind a gearbox whose small wheel turns the ring; the cooler, the white duct."""
-    M, C, R, S_, W_ = P2(); zt = ZT[2]; spun_at((PX, PY, zt), 'Z', [(0, 1.45), (.34, 1.45), (.40, 1.38), (.40, .7)], R, 44, 8, 1.)
+    M, C, R, S_, W_ = P2(); zt = ZT[2]; N_ = enamel('3a4249', .66, .5); spun_at((PX, PY, zt), 'Z', [(0, 1.45), (.34, 1.45), (.40, 1.38), (.40, .7)], R, 44, 8, 1.)
     for s in (-1, 1):
-        f = lambda u: PX+s*u; X = lambda u, v: sorted((f(u), f(v))); Y_ = lambda u, v: sorted((PY+s*u, PY+s*v)); bx(*X(2.95, 4.95), *Y_(-.85, 3.62), zt, zt+.16, R, 490, 'B'); bx(*X(4.20, 4.88), *Y_(-.78, .62), zt+.16, zt+1.52, R, 491, 'B'); body(*X(2.74, 4.96), *Y_(-.86, .70), .22, [(zt+1.46, 0), (zt+2.20, 0), (zt+2.48, .28)], R, 492, (), True, .5); L = gran.outline(*X(2.74, 4.96), *Y_(-.86, .70), .22, zt+1.465, 0); faces(COAT, L, [tuple(range(8))[::-1]], False, [lin(GUN, .5)]*8)
+        f = lambda u: PX+s*u; X = lambda u, v: sorted((f(u), f(v))); Y_ = lambda u, v: sorted((PY+s*u, PY+s*v)); bx(*X(2.95, 4.95), *Y_(-.85, 3.62), zt, zt+.16, R, 490, 'B'); bx(*X(4.20, 4.88), *Y_(-.78, .62), zt+.16, zt+1.52, N_, 491, 'B'); body(*X(2.74, 4.96), *Y_(-.86, .70), .22, [(zt+1.46, 0), (zt+2.20, 0), (zt+2.48, .28)], N_, 492, (), True, .5); L = gran.outline(*X(2.74, 4.96), *Y_(-.86, .70), .22, zt+1.465, 0); faces(COAT, L, [tuple(range(8))[::-1]], False, [lin(GUN, .5)]*8)
         near() and [row((X(2.74, 4.96)[0]+.3, PY+s*o, zt+z), (X(2.74, 4.96)[1]-.3, PY+s*o, zt+z), 7, (0, s*n, 0), .055, S_) for o, n in ((-.86, -1),) for z in (1.60, 2.10)]
         bx(*X(3.52, 4.56), *Y_(1.10, 3.30), zt+.16, zt+.86, R, 493, 'B'); ribbed_motor((f(4.04), PY+s*.68, zt+1.55), (0, s, 0), .78, 2.42, NAVY); lug((f(3.94), PY+s*2.0, zt+2.42)) if False else lug((f(3.84), PY-s*.08, zt+2.47)); near() and lug((f(4.04), PY+s*2.75, zt+2.35))
     cooler(7.72, 1.42, zt, W_, R)
-    w = enamel('cfcfc8', .95, .25); line_pipe([(1.30, 8.75, zt-.02), (1.30, 8.75, zt+1.15), (3.05, 8.75, zt+1.15), (3.05, 8.75, zt-.02)], .29, w, 16, .42); far() or [ring_of(p, d, .29, .09, .06, w, 20, .9) for p, d in (((1.30, 8.75, zt+.05), 'Z'), ((3.05, 8.75, zt+.05), 'Z'), ((1.30, 8.75, zt+.70), 'Z'), ((3.05, 8.75, zt+.70), 'Z'), ((2.17, 8.75, zt+1.15), 'X'))]
+    w = enamel('c4c0b4', .86, .4); line_pipe([(1.30, 8.75, zt-.02), (1.30, 8.75, zt+1.15), (3.05, 8.75, zt+1.15), (3.05, 8.75, zt-.02)], .29, w, 16, .42); far() or [ring_of(p, d, .29, .09, .06, w, 20, .9) for p, d in (((1.30, 8.75, zt+.05), 'Z'), ((3.05, 8.75, zt+.05), 'Z'), ((1.30, 8.75, zt+.70), 'Z'), ((3.05, 8.75, zt+.70), 'Z'), ((2.17, 8.75, zt+1.15), 'X'))]
 def cooler(x, y, z, W_, R):
     """A pale cooler with a fan on top, 1.74 x 1.5 m."""
     bx(x, x+1.74, y, y+1.50, z, z+.10, R, 494, 'B'); body(x+.12, x+1.62, y+.12, y+1.38, .06, [(z+.10, 0), (z+.98, 0), (z+1.02, .04)], W_, 495, (), True, .5); fan_ring(x+.87, y+.75, z+.98, .46); vent((x+.27, y+.12), (x+1.47, y+.12), z+.30, z+.84, 5); vent((x+1.62, y+.28), (x+1.62, y+1.22), z+.30, z+.84, 5)
     with here(x+.87, y+.75, z+.98): fan_blades(.44)()
 def pinion_(r, h, n=14):
-    def draw(): gear(r-.06, r+.07, .10, n, 0, h, math.pi/n, '747370', 'a9a69f', COAT); spun([(-.30, .13), (h+.20, .13)], coat(STEEL), 12, 1, .9, False)
+    def draw(): gear(r-.06, r+.07, .10, n, 0, h, math.pi/n, '625f5a', 'a09b92', COAT); spun([(-.30, .13), (h+.20, .13)], coat(STEEL), 12, 1, .9, False)
     return draw
-def wheel2(): M, C, R, S_, W_ = P2(); ring_wheel(RR2, .80, 84); cap_(.80, R, S_)
+def wheel2(): M, C, R, S_, W_ = P2(); ring_wheel(RR2, .80, 84); cap_(.80, enamel('34383b', .70, .5), enamel('4a4e50', .74, .5))
 def bed2(): M, C, R, S_, W_ = P2(); bolster(R, S_); guides(R, ZC[2]); chute_(R)
 def ram2(): M, C, R, S_, W_ = P2(); ram_(R, enamel('585c5e', .8, .3), .10, ZC[2], S_)
 def front2():
@@ -458,9 +496,9 @@ def grade2():
 
 
 # ------------------------------------------------------------------ grade 3: a grey frame under white covers
-def P3(): return enamel('7d7d79', .74, .75), enamel('cfcdc3', .92, .95), enamel('3b4147', .64, .6), enamel('949490', .84, .45), enamel('d2d0c8', .94, .3)      # frame, covers, bands, cast iron, bottles
+def P3(): return enamel('75736e', .68, .85), enamel('c9c2b4', .86, .6), enamel('3b3f43', .66, .6), enamel('8c8a85', .78, .45), enamel('cfcabd', .90, .5)      # frame, covers, bands, cast iron, bottles
 CUT3, R3, SIX3 = .35, 3.6, (13.2, 2.65, 2.95)
-def yard3(): ground_p([((5.3, .9), 2.4, .18), ((13.2, 2.5), 1.9, .30), ((14.2, 6.7), 2.0, .24), ((11.4, 5.7), 1.4, .28), ((1.4, 5.), 2.2, .15)])
+def yard3(): yard_p(.80, .965)
 def crates(L, f):
     for i, (a, b, h) in enumerate(L): bx(a, b, LINEY-.36, LINEY+.36, .79, .80+h, f, 601+i, ''); far() or [bar(coat(GUN).on(1.), (a+(b-a)*t, LINEY-.37, .80+h/2), (a+(b-a)*t, LINEY+.37, .80+h/2), .05, h+.03) for t in (.2, .8)]
 def line3(): conveyor(COAT, GUN, 1.05); crates([(11.4, 12.2, .62), (13.2, 14.0, .62)], P3()[1])
@@ -483,7 +521,7 @@ def crown3():
     M, W_, R, S_, B_ = P3(); zc, zt = ZC[3], ZT[3]; crown_(M, CUT3, zc, zt); hoop3(zc-.02, zc+.20, R); hoop3(zt-.26, zt-.05, R); a, b, c, d = X0-.10, X1+.10, Y0-.12, Y1
     for side, at_ in (('S', c), ('N', d)): [cover3(side, at_, u, v, zc+.34, zt-.38, 690+i) for i, (u, v) in enumerate(((.68, 2.68), (3.10, 5.22), (5.38, 7.50), (7.92, 9.92)))]; [strip_(wall(side, at_, x-.12, x+.12, zc+.2, zt-.26), R) for x in (2.89, 7.71)]
     for side, at_, o in (('E', b, 1), ('W', a, -1)): [cover3(side, at_, u, v, zc+.34, zt-.38, 700+i) for i, (u, v) in enumerate(((1.46, 3.48), (7.52, 9.50)))]; [strip_(wall(side, at_, y-.12, y+.12, zc+.2, zt-.26), R) for y in (3.70, 7.30)]; plate_on(wall(side, at_, 3.90, 7.10, zc+.34, zt-.38), R, 705, .03, 9., .04); p, q = (at_+o*.03, 4.0), (at_+o*.03, 7.0); vent(*((p, q) if o > 0 else (q, p)), zc+.44, zt-.48, 11)
-    deck_plate(CUT3, zt, enamel('6d6e6c', .74, .9)); far() or [rod(R.on(.8), p, q, .03, .012) for p, q in ([((a+.1, y, zt+.004), (b-.1, y, zt+.004)) for y in (1.9, 9.1)]+[((x, c+.1, zt+.004), (x, d-.1, zt+.004)) for x in (1.8, 8.8)])]
+    deck_plate(CUT3, zt, enamel('676562', .66, .9)); far() or [rod(R.on(.8), p, q, .03, .012) for p, q in ([((a+.1, y, zt+.004), (b-.1, y, zt+.004)) for y in (1.9, 9.1)]+[((x, c+.1, zt+.004), (x, d-.1, zt+.004)) for x in (1.8, 8.8)])]
     k = CUT3; a, b, c, d = a+.10, b-.10, c+.10, d-.10; P_ = [(a+k, c), (b-k, c), (b, c+k), (b, d-k), (b-k, d), (a+k, d), (a, d-k), (a, c+k)]; rail3([V((*p, zt)) for p in P_], coat(GUN2))
 def rail3(P_, f):
     """A dark rail all the way round; owner, 28 December 2026: no ladders at grades 3 and 4."""
@@ -562,20 +600,24 @@ def grade3():
 
 
 # ------------------------------------------------------------------ grade 4: cut white shells, glass, two robots
-def P4(): return enamel('cbc9c0', .92, .30), enamel('d6d4cc', .95, .22), enamel('33383c', .62, .15), enamel('a3a4a2', .88, .15), enamel('b9bab6', .92, .1)      # shells, covers, bands, bare steel, pale parts
-ORANGE4 = 'd8560f'
+def P4(): return enamel('cdc2b1', .75, .30), enamel('d2c9ba', .78, .22), enamel('33373a', .64, .15), enamel('a09f9b', .84, .3), enamel('b9b8b3', .90, .1)      # shells, covers, bands, bare steel, pale parts
+ORANGE4 = 'cb470c'
 CUT4, SKIRT, OVAL = .85, 1.05, (13.15, 6.75, 2.45, 3.75, .75, 5.25, 7.35)      # OVAL: its middle in x and z, half width, half height of its straight sides, thickness, from y to y
 BOTS = ((3.45, 2.12, -.30), (7.15, 2.12, .30))                # x and y of the robots, and how far each looks aside towards the piece
-def yard4(): ground_p([((5.3, .9), 2.2, .10), ((13.2, 1.5), 1.8, .12), ((14.2, 6.3), 2.0, .16), ((1.4, 5.), 2.0, .10)])
+def yard4(): yard_p(.84, .975)
 def line4(): conveyor(COAT, GUN, 1.05); crates([(11.5, 12.3, .62), (13.4, 14.2, .62)], P4()[1])
-def seam(p, q): near() and rod(coat(GUN2).on(.9), p, q, .022, .012)
+def seam(p, q, out=None, side=None):
+    """The joint of two shells; with `out` also the small bolts beside it, on the `side` where the shell goes on."""
+    if not near(): return
+    p, q = V(p), V(q); rod(coat('8a8071').on(.52), p, q, .020, .010); L = (q-p).length
+    if out is not None and L > .3: o = V(out).normalized(); w = V(side).normalized()*.085; row(p+w+o*.004, q+w+o*.004, max(2, round(L/.52)), o, .042, coat('8b7a66'), .75)
 def hatch(q, f, seed, t=.03): plate_on(q, f, seed, t, 9., .035, coat(GUN))
 def frame4():
     M, W_, R, S_, B_ = P4(); zc = ZC[4]; k = CUT4; giant(M, R, k, zc, True)
     for a, b in ((X0, X0+CW), (X1-CW, X1)):
         for y0, y1 in ((Y0, Y0+CD), (YR, Y1)):
             for z0, z1, o in ((8.30, 8.66, .045), (2.20, 2.34, .035)) if y0 < 3 else ((8.30, 8.66, .045),): body(a-o, b+o, y0-o, y1+o, k, [(z0, 0), (z1, 0), (z1+.04, o)], R, 810, (), True, .3); L = gran.outline(a-o, b+o, y0-o, y1+o, k, z0, 0); faces(R.m, L, [tuple(range(8))[::-1]], False, [lin(GUN, .4)]*8)
-            z = 5.45; L = gran.outline(a-.004, b+.004, y0-.004, y1+.004, k, z, 0); [seam(p, q) for p, q in zip(L, L[1:]+L[:1])]
+            [[seam(p, q, (q-p).cross(UP), UP*w) for p, q in zip(L, L[1:]+L[:1])] for z, w in ((4.02, -1), (6.10, 1)) for L in (gran.outline(a-.004, b+.004, y0-.004, y1+.004, k, z, 0),)]
         # Dark strips on the front, tall vents on the outer sides and at the back, cable boxes.
         m = (a+b)/2; plate_on(wall('S', Y0, m-.26, m+.26, 2.62, 8.02), R, 820, .035, .6, .04, S_); side, x = ('W', a) if a < 5 else ('E', b); plate_on(wall('N', Y1, m-.30, m+.30, 3.5, 7.9), R, 821, .03, 9., .04); vent((m+.24, Y1+.03), (m-.24, Y1+.03), 3.6, 7.8, 18)
         for c, d, z0, z1 in ((Y0+k+.08, Y0+CD-k-.08, 2.62, 8.02), (YR+k+.12, Y1-k-.12, 3.5, 7.9)): o = .03 if a > 5 else -.03; plate_on(wall(side, x, c, d, z0, z1), R, 822, .03, 9., .04); vent(*(((x+o, c+.06), (x+o, d-.06)) if a > 5 else ((x+o, d-.06), (x+o, c+.06))), z0+.08, z1-.08, lod(20, 9, 1))
@@ -585,11 +627,10 @@ def crown4():
     M, W_, R, S_, B_ = P4(); zc, zt = ZC[4], ZT[4]; a, b, c, d = X0-.22, X1+.22, Y0-.20, Y1; lo = body(a, b, c, d, SKIRT, [(zc-.05, .10), (zc+.80, 0), (zt-.85, 0), (zt, .80)], M, 840, (), True, .4); faces(COAT, lo[0], [tuple(range(8))[::-1]], False, [lin(GUN, .5)]*8)
     body(a-.04, b+.04, c-.04, d+.04, SKIRT, [(zc+1.12, 0), (zc+1.48, 0), (zc+1.52, .04)], R, 841, (), True, .3); L = gran.outline(a-.04, b+.04, c-.04, d+.04, SKIRT, zc+1.12, 0); faces(R.m, L, [tuple(range(8))[::-1]], False, [lin(GUN, .4)]*8)
     plate_on(wall('S', c, 3.35, 7.25, zc+1.74, zc+2.32), R, 842, .03, 9., .04); vent((3.45, c-.03), (7.15, c-.03), zc+1.80, zc+2.26, 5); plate_on(wall('N', d, 3.35, 7.25, zc+1.74, zc+2.32), R, 843, .03, 9., .04); vent((7.15, d+.03), (3.45, d+.03), zc+1.80, zc+2.26, 5)
-    A_, B_2, C_ = (gran.outline(a-.004, b+.004, c-.004, d+.004, SKIRT, z, i) for z, i in ((zc+.80, 0), (zt-.85, 0), (zt+.004, .80))); [(seam(A_[i], B_2[i]), seam(B_2[i], C_[i]), seam(B_2[i], B_2[(i+1) % 8])) for i in range(8)]
+    A_, B_2, C_ = (gran.outline(a-.004, b+.004, c-.004, d+.004, SKIRT, z, i) for z, i in ((zc+.80, 0), (zt-.85, 0), (zt+.004, .80))); [(seam(A_[i], B_2[i]), seam(B_2[i], C_[i]), seam(B_2[i], B_2[(i+1) % 8], (B_2[(i+1) % 8]-B_2[i]).cross(UP), -UP)) for i in range(8)]; [seam(B_2[i].lerp(B_2[i+1], t), A_[i].lerp(A_[i+1], t), (B_2[i+1]-B_2[i]).cross(UP), B_2[i+1]-B_2[i]) for i in (0, 2, 4, 6) for t in (.16, .84)]; [seam(B_2[i].lerp(B_2[i+1], t), C_[i].lerp(C_[i+1], t)) for i in (0, 2, 4, 6) for t in (.16, .84)]
     for t, L_, k in ((.5, .30, 0), (.27, .16, 2), (.73, .16, 2), (.5, .30, 4), (.27, .16, 6), (.73, .16, 6), (.5, .30, 1), (.5, .30, 7)): far() or hatch(part_of([B_2[k], B_2[(k+1) % 8], C_[(k+1) % 8], C_[k]], t-L_/2, t+L_/2, .30, .72), W_, 845+k)
-    near() and [row(B_2[i].lerp(B_2[(i+1) % 8], .03)+UP*.09-(B_2[i]-C_[i])*.09, B_2[i].lerp(B_2[(i+1) % 8], .97)+UP*.09-(B_2[i]-C_[i])*.09, 6 if i % 2 else 14, (0, 0, 1), .035, coat(GUN2), 1.) for i in range(8)] if False else None
-    # Work lamps under the skirt, over the glass.
-    for x in (3.45, 7.15): far() or (bx(x-.42, x+.42, Y0-.06, Y0+.12, zc-.20, zc-.04, coat(GUN), 846, ''), faces(ARM if False else GLARE, [V(q) for q in ((x-.36, Y0-.065, zc-.185), (x+.36, Y0-.065, zc-.185), (x+.36, Y0-.065, zc-.06), (x-.36, Y0-.065, zc-.06))], [(0, 1, 2, 3)]), bx(x-.36, x+.36, Y0-.075, Y0-.055, zc-.18, zc-.07, Paint(COAT, [1., .97, .86], .25), 847, ''))
+    # Work lamps on brackets under the skirt, in front of the glass.
+    for x in (3.55, 7.05): far() or (bx(x-.44, x+.44, Y0-.20, Y0+.14, zc-.50, zc-.30, coat(GUN), 846, 'B'), faces(LAMP, [(x-.38, Y0-.205, zc-.47), (x+.38, Y0-.205, zc-.47), (x+.38, Y0-.205, zc-.33), (x-.38, Y0-.205, zc-.33)], [(0, 1, 2, 3)], False, [[1.]*3]*4), faces(LAMP, [(x-.38, Y0+.10, zc-.505), (x+.38, Y0+.10, zc-.505), (x+.38, Y0-.17, zc-.505), (x-.38, Y0-.17, zc-.505)], [(0, 1, 2, 3)], False, [[1.]*3]*4), [bar(coat(GUN).on(1.), (x+t, Y0-.02, zc-.32), (x+t, Y0-.02, zc-.02), .06) for t in (-.3, .3)])
 R4, ZD4 = 3.6, 16.0
 def drum4():
     """The glass drum over the ring, twelve dark posts, a white lid with the bright cap of the screw."""
@@ -599,11 +640,17 @@ def drum4():
         for i in range(12):
             a0, a1 = math.tau*i/12, math.tau*(i+1)/12; bar(R.on(1.1), polar(r_-.01, a0, z0-.08), polar(r_-.01, a0, z1+.08), .16, .15); k = lod(2, 1, 1)
             for j in range(k): p, q = polar(r_-.06, a0+(a1-a0)*j/k), polar(r_-.06, a0+(a1-a0)*(j+1)/k); pane((p+UP*z0, q+UP*z0, q+UP*z1, p+UP*z1), (.2, .3, .16) if (i+j) % 2 else None)
-        spun([(z1, r_-.12), (z1, r_+.03), (z1+.13, r_+.03), (z1+.13, r_)], R, n, 853, 1.1); spun([(z1+.13, r_+.02), (ZD4+.06, r_+.02), (ZD4+.34, r_-.32), (ZD4+.46, r_*.42), (ZD4+.46, 0)], M, n, 854); near() and [rod(coat(GUN2).on(.9), polar(r_-.32, a, ZD4+.345), polar(r_*.42, a, ZD4+.465), .022, .012) for a in (math.tau*(i+.5)/6 for i in range(6))]
+        spun([(z1, r_-.12), (z1, r_+.03), (z1+.13, r_+.03), (z1+.13, r_)], R, n, 853, 1.1); spun([(z1+.13, r_+.02), (ZD4+.06, r_+.02), (ZD4+.34, r_-.32), (ZD4+.46, r_*.42), (ZD4+.46, 0)], M, n, 854); [seam(polar(r_-.32, a, ZD4+.345), polar(r_*.42, a, ZD4+.465), UP, polar(1, a+math.pi/2)) for a in (math.tau*(i+.5)/6 for i in range(6))]
         far() or [plate_on([polar(q, a+s*w, ZD4+.35+(3.28-q)*.066) for s, q, w in ((-1, 3.0, .13), (1, 3.0, .13), (1, 2.35, .15), (-1, 2.35, .15))], W_, 855+i, .025, 9., .035, coat(GUN)) for i, a in enumerate((-.9, 1.2, 3.3))]
         spun([(ZD4+.44, .98), (ZD4+.56, .98), (ZD4+.58, .82)], R, 40, 856, 1.1); steel_at((0, 0, 0), 'Z', [(ZD4+.50, .84), (ZD4+1.24, .84), (ZD4+1.44, .62), (ZD4+1.44, 0)], 1.0, 44); spun([(ZD4+.84, .845), (ZD4+.84, .87), (ZD4+.94, .87), (ZD4+.94, .845)], R, 40, 857, 1.1)
 def wheel4(): ring_wheel(R4-.56, 1.10, 72, 8); spun([(-.40, 1.0), (1.30, 1.0), (1.36, .94), (1.36, 0)], coat(GUN2), 34, 3, 1.1, False)
-def bed4(): M, W_, R, S_, B_ = P4(); bolster(R, S_); guides(R, ZC[4]); chute_(R)
+def bed4(): M, W_, R, S_, B_ = P4(); bolster(R, S_); guides(R, ZC[4]); chute_(R); switch4()
+def switch4():
+    """The switch box of the robots on the right front column, its conduit goes into the dark band below; a second box feeds the lamps."""
+    if far(): return
+    f = coat('5a6063'); x = X1-CW/2; y = Y0-.035; bx(x-.19, x+.19, y-.17, y, 3.30, 3.95, f, 861, 'N'); near() and [box(coat(h).on(1.1), (x+u, y-.18, z), (.07, .04, .07)) for h, u, z in (('b3342a', -.09, 3.80), ('4f8f58', .09, 3.80), ('c9a23a', -.09, 3.64), ('c9ccca', .09, 3.64))]; near() and bx(x-.12, x+.12, y-.185, y-.165, 3.38, 3.55, coat('20272b'), 862, '')
+    line_pipe([(x+.05, y-.08, 3.32), (x+.05, y-.08, 2.30)], .035, 'steel', 6); line_pipe([(x-.07, y-.08, 3.32), (x-.07, y-.08, 2.30)], .028, 'steel', 6)
+    x = X0+CW/2; bx(x-.15, x+.15, y-.13, y, 5.30, 5.72, f, 863, 'N'); line_pipe([(x, y-.07, 5.70), (x, y-.07, 8.32)], .03, 'steel', 6); line_pipe([(x, y-.07, 5.32), (x, y-.07, 2.30)], .03, 'steel', 6); near() and [ring_of((x, y-.07, z), 'Z', .03, .025, .06, coat(GUN), 8) for z in (3.2, 4.4, 6.4, 7.4)]
 def ram4():
     """The ram: one bright steel block with cut edges, a dark band, the die under it."""
     M, W_, R, S_, B_ = P4(); body(-2.02, 2.02, -2.0, 2.0, .55, [(.62, .10), (.74, 0), (3.0, 0), (3.36, .34)], Paint(COAT, lin('a09f9b', 1.0), .25), 860, (), True, .0); body(-1.78, 1.78, -1.76, 1.76, .30, [(0, .08), (.08, 0), (.64, 0)], R, 861, (), False, .2); faces(R.m, [V((x*1.5, y*1.48, .002)) for x, y in SQUARE], [(3, 2, 1, 0)], False, [lin(GUN, .5)]*4)
@@ -633,7 +680,7 @@ def robot4(turn):
 def rev_orange(prof):
     n = lod(22, 14, 8); c = lin(ORANGE4)
     for (z0, r0), (z1, r1) in zip(prof, prof[1:]): faces(dr.ARM, [polar(r, math.tau*i/n, z) for z, r in ((z0, r0), (z1, r1)) for i in range(n)], [(i, (i+1) % n, n+(i+1) % n, n+i) for i in range(n)], False, [c]*(2*n))
-def track(a, b, prof, f, n, dark=.30):
+def track(a, b, prof, f, n, dark=.16):
     """Sweeps a cross-section round the oval: `prof` has (how far in from the outer edge, y, 1 for a ridge and 0 for a groove)."""
     cx, cz = OVAL[0], OVAL[1]; A_ = [(math.pi*i/n, 1) for i in range(n+1)]+[(math.pi+math.pi*i/n, -1) for i in range(n+1)]; k = len(prof); P_, K = [], []
     for t, s in A_:
@@ -642,7 +689,7 @@ def track(a, b, prof, f, n, dark=.30):
     m = len(A_); faces(f.m, P_, [(i*k+j, i*k+(j+1) % k, ((i+1) % m)*k+(j+1) % k, ((i+1) % m)*k+j) for i in range(m) for j in range(k)], False, K)
 def oval4():
     """The press that squeezes with gas from all sides: a vessel wound with steel strip stands in an oval wound with steel band, which holds its lids shut."""
-    M, W_, R, S_, B_ = P4(); cx, cz, a, b, w, ya, yb = OVAL; f = Paint(STAINLESS, lin('c4c8ca', 1.05), .25); nr, nl = lod(11, 7, 0), lod(7, 5, 0); prof = []
+    M, W_, R, S_, B_ = P4(); cx, cz, a, b, w, ya, yb = OVAL; f = Paint(STAINLESS, lin('b1b1ae', .90), .25); nr, nl = lod(11, 7, 0), lod(7, 5, 0); prof = []
     # Outer edge with its turns, back, inner edge, front with its layers.
     if far(): prof = [(0, ya, 1), (0, yb, 1), (w, yb, 1), (w, ya, 1)]
     else:
@@ -685,6 +732,7 @@ def main(grade=1):
     style = {1: 1, 2: 3, 3: 3, 4: 4}[grade]
     for m in (con, gran, dr, rain, mill, *((salt, salt.elec, salt.tank) if grade == 1 else ())): m.plot(vars(m), style, WIDE_, DEEP_)
     plot(globals(), style, WIDE_, DEEP_); globals()['G'] = dr.G = mill.G = grade
+    if grade > 1: was = g.bm; g.bm = lambda m: was(WORN_ if m == COAT else m)      # everything that asks for the shared enamel gets the worn paint
     if grade == 1: salt.tank.measure(1); gran.CLEAR, gran.GLARE = CLEAR, GLARE; con.WOOD = salt.tank.WOOD = salt.TIMBER; con.wood = salt.wood_
     else:
         gran.measure(2); gran.MOT, gran.DARK, gran.CLEAR, gran.GLARE = NAVY, GUN, CLEAR, GLARE; gran.lean(); lean_ = {k: vars(gran)[k] for k in ('bar', 'fence', 'ladder', 'collar', 'motor_up', 'motor_on')}; [vars(m).update(lean_) for m in (dr, mill)]; globals().update(lean_)

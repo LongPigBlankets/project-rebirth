@@ -6,15 +6,33 @@ Models `assets/buildings/press_plant/press_plant_g1.glb` to `_g4.glb`, builder `
 
 | | Height | Near | Middle | Far | Surfaces |
 |---|---|---|---|---|---|
-| G1 | 13.4 m | 62,370 | 16,574 | 7,314 | 25 / 25 / 25 |
-| G2 | 12.97 m | 72,944 | 22,346 | 6,772 | 16 / 16 / 15 |
-| G3 | 15.32 m | 63,316 | 20,628 | 6,360 | 14 / 14 / 14 |
-| G4 | 17.44 m | 67,366 | 24,812 | 7,060 | 15 / 15 / 14 |
+| G1 | 13.4 m | 52,218 | 18,096 | 7,340 | 27 / 27 / 26 |
+| G2 | 12.97 m | 62,704 | 29,602 | 6,782 | 20 / 19 / 18 |
+| G3 | 15.32 m | 55,256 | 26,768 | 6,414 | 18 / 18 / 18 |
+| G4 | 17.44 m | 63,550 | 30,248 | 7,060 | 19 / 19 / 17 |
 
 Limits: 90,000, 36,000 and 12,000 triangles. Build again with
 `python3 .claude/skills/project-rebirth-module-blender/scripts/module.py build press_plant press_plant_g2 press_plant_g3 press_plant_g4 --out assets/buildings/press_plant`.
 
 Seen from near, middle distance and far: [`lod.jpg`](lod.jpg). The four `.glb.import` files switch off Godot's automatic mesh LODs, as at the Rolling Mill; keep them.
+
+## Materials and finish (second pass, 28 December)
+![Before and after](finish.jpg)
+
+`tools/blender/press_finish.py` paints the pictures, once, when they are missing; delete a picture to have it painted again.
+
+| Picture | What it is for |
+|---|---|
+| `press_salvage` (G1), `press_plates` (G2 to G4) | sixteen worn plates of 2.4 m, four kinds by four samples. Every flat plate gets one of them, with its outer 0.16 m at true size, so chips, bolt rust and dirt sit on the real edges of that plate |
+| `press_worn_old`, `_g2`, `_g3`, `_g4` | the same paint for round and small parts |
+| `press_yard_g1` to `_g4` | the slab of each grade, with oil under its own machines; the footings use it too |
+
+- Walls over 3.9 m tall are made of several plates with a lapped joint; floors and tops are plates of about 2.4 m.
+- Colours moved towards the mockups: G2 greyer blue, dark gear cases and hub, worn grey steel for the ring; G3 warm covers on darker grey; G4 ivory in place of white; a dark belt at G1.
+- G4 also got fine seams with small bolts, lit work lamps in front of the glass, two switch boxes with conduits, darker windings.
+- **When these go into the game:** `scripts/shared_finish.gd` lays its own wear over materials it does not know. Add the prefix `Press_` to those that `building_finish.gd` treats as finished, or the wear is drawn twice.
+
+Checked again after this pass: loose parts (only the known false alarms: caps on flat faces, a fan on its hub, a bar on its rollers, lamp faces), 64 moments of the motion for each grade, and the middle and far versions.
 
 ## What differs from the mockups on purpose
 - Owner, 28 December: no ladders at G3 and G4; the tyre mould of G1 is larger and has no roof.

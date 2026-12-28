@@ -122,6 +122,7 @@ These are things the owner has sent back before. A review names the grade, the p
 - **Loose product** is round (balls, not double points), a tenth darker than white, and leaves the steel round it visible, so bed, fall and heap stay separate things.
 - **Legs end below what they carry;** they never run up through a hopper or a floor.
 - **Pale coats** go a step warm (cream), or they turn greenish in the game's light; neighbouring cases differ slightly in tone.
+- **Give each flat plate its own worn sample instead of one repeating picture** (`tools/blender/press_finish.py`, 28 December): wear then sits on the real edges and needs fewer triangles than wear painted into the mesh.
 - **`collisions.py` takes the main builder and then the grades** (`granulator_plant_builder 1 2`), never the file of one grade; read its PARTS line for every grade.
 - **Own pictures need smaller steps for a distance** (`mipmaps/generate=true` in the `.import` file), or brick and timber turn into flickering speckle at the game's 90 m. Godot leaves them out by itself; `module.py build` now switches them on. 1024 points are enough, 2048 only for one picture that covers a whole yard.
 - **Flat brushed steel** (square ducts, posts, casings) looks like painted concrete when its brightness is reckoned only at the corners of each face. Cut long faces across and give each stretch of about 3 m one narrow bright band beside a dark one: `steel_face` in `contactor_rain_builder.py`.
