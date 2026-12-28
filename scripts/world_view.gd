@@ -340,8 +340,13 @@ func _apply_look_response() -> void:
 			if layer!=null and layer.material_override!=null: layer.material_override.set_shader_parameter("look_saturation",lighting.terrain_saturation)
 	if is_equal_approx(applied_emissive_boost,lighting.emissive_boost): return
 	applied_emissive_boost=lighting.emissive_boost
-	for key in emissive_materials: emissive_materials[key][0].emission_energy_multiplier=emissive_materials[key][1]*applied_emissive_boost
+	for key in emissive_materials:
+		var material:BaseMaterial3D=emissive_materials[key][0]
+		# Falling water in the Contactors carries its own colour so that it looks alike at every hour. It is no lamp: at night it gets just enough to keep that colour, less than what truly glows.
+		var boost:=lerpf(1.,WATER_AT_NIGHT,lighting.night_weight) if material.resource_name.begins_with("Machine_Rain") else applied_emissive_boost
+		material.emission_energy_multiplier=emissive_materials[key][1]*boost
 
+const WATER_AT_NIGHT:=1.7
 func _collect_emissives(node:Node) -> void:
 	if node is MeshInstance3D and node.mesh!=null:
 		for i in range(node.mesh.get_surface_count()):
@@ -602,6 +607,16 @@ func refresh_buildings() -> void:
 				[[Vector3(3.6,12.2,3.6),Vector2(-6.,-6.9)],[Vector3(4.2,9.,8.8),Vector2(6.3,-3.4)],[Vector3(7.4,5.4,2.6),Vector2(1.4,6.)]],
 				[[Vector3(4.,17.2,4.),Vector2(-6.3,-6.7)],[Vector3(5.6,18.,5.6),Vector2(5.9,-5.7)],[Vector3(5.8,9.,5.8),Vector2(6.,.8)],[Vector3(7.4,7.,3.2),Vector2(.6,6.6)],[Vector3(3.,6.,3.),Vector2(6.,7.)]],
 				[[Vector3(3.6,20.4,3.6),Vector2(-6.2,-7.1)],[Vector3(5.4,21.6,3.2),Vector2(6.2,-6.1)],[Vector3(5.8,9.2,5.8),Vector2(5.8,-.3)],[Vector3(10.,5.9,4.),Vector2(.7,6.5)],[Vector3(4.2,13.,1.9),Vector2(-1.6,6.5)],[Vector3(2.4,8.,5.2),Vector2(7.4,5.9)]]][g])
+			for part in bodies: _collider(visual,part[0],Vector3(part[1].x,part[0].y*.5,part[1].y),"building",b.id)
+		elif not b.under_construction and b.kind in Definitions.CONTACTORS:
+			# The yard, then the rain tower with its wider head, and the columns and vessels on its east side; at grade 4 the upper tower is narrower.
+			var g:=Definitions.CONTACTORS.find(b.kind)
+			_collider(node,Vector3(footprint.x*2,3.2,footprint.y*2),Vector3.UP*1.6,"building",b.id)
+			var bodies:=[[Vector3(6.,[13.4,15.,19.6,14.8][g],6.),Vector2(-1.7,-.4)]]
+			bodies.append_array([[[Vector3(2.6,12.6,2.6),Vector2(4.2,-.4)],[Vector3(4.4,4.6,6.8),Vector2(3.7,-5.6)]],
+				[[Vector3(2.6,13.6,2.6),Vector2(4.2,-.4)],[Vector3(3.,13.4,3.),Vector2(4.,-4.2)]],
+				[[Vector3(3.,18.,3.),Vector2(4.2,-.4)],[Vector3(3.6,17.6,3.6),Vector2(4.,-4.2)]],
+				[[Vector3(4.6,22.4,4.6),Vector2(-1.7,-.4)],[Vector3(3.2,20.8,4.6),Vector2(4.2,.8)],[Vector3(3.6,17.6,3.6),Vector2(4.,-4.2)]]][g])
 			for part in bodies: _collider(visual,part[0],Vector3(part[1].x,part[0].y*.5,part[1].y),"building",b.id)
 		elif not b.under_construction and b.kind=="mixer_g1":
 			# The yard with the pan, and the shed and water tank behind it.
@@ -952,7 +967,7 @@ func update_people(playback_delta:float=0.0,speed:float=1.0) -> void:
 				var owner=state.get_building(int(b.stats.process_owner)) if b.stats.has("process_owner") else b
 				var order:Dictionary=Definitions.RECIPES.get(owner.current_recipe,{}) if owner!=null else {}
 				mixer.run(playback_delta,state.usable_building(b) and b.mode=="production" and (b.status.begins_with("Producing") or b.stats.has("process_owner") and b.operation_working),owner==b and not order.is_empty() and Definitions.GOODS[order.produces[0].good].transport_class=="bulk")
-		if (b.kind in ["compressor_g1","furnace_g3","furnace_g4"] or b.kind in Definitions.MACHINE_TOOLS or b.kind in Definitions.ASSEMBLIES or b.kind in Definitions.PROCESS_TOWERS or b.kind in Definitions.REFORMERS or b.kind in Definitions.COKERS or b.kind in Definitions.LIQUID_REACTORS) and building_nodes.has(b.id):
+		if (b.kind in ["compressor_g1","furnace_g3","furnace_g4"] or b.kind in Definitions.MACHINE_TOOLS or b.kind in Definitions.ASSEMBLIES or b.kind in Definitions.PROCESS_TOWERS or b.kind in Definitions.REFORMERS or b.kind in Definitions.COKERS or b.kind in Definitions.LIQUID_REACTORS or b.kind in Definitions.CONTACTORS) and building_nodes.has(b.id):
 			var machine=building_nodes[b.id].find_child("DetailedPower_"+b.kind,true,false)
 			if machine!=null and machine.has_method("run"): machine.run(playback_delta,state.usable_building(b) and b.mode=="production" and (b.status.begins_with("Producing") or b.stats.has("process_owner") and b.operation_working))
 		if b.kind=="heat_source" and building_nodes.has(b.id):

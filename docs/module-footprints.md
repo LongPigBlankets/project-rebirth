@@ -21,7 +21,7 @@
 | Press | 12 x 6 | 26 x 16 | **16 x 10** | Same belt along the back edge; the owner accepted the G1 draft at this size |
 | Drawing | 12 x 6 | 14 x 26 | **16 x 10** | as above |
 | Joining | 8 x 6 | 24 x 16 | **16 x 10** | as above |
-| Rolling Mill | 12 x 6 | 38 x 20 | **32 x 10** | Exactly two shops long |
+| Rolling Mill | 12 x 6 | 38 x 20 | **20 x 24** | Owner, 28 December: it takes the place of Cooling and its two tanks in the 80 x 80 m steelworks. The two site plans still show 32 x 10 |
 | Stores | 10 x 6 | 10 x 6 | **keep, turned** | The 6 m side faces the lane, so 5 fit in 30 m instead of 3 |
 | Gas holder | 10 x 10 at G1, 12 x 12 above | 12 x 12 | **10 x 10** | Fits the row of stores |
 | Flare | none | 12 x 12 | **10 x 10** | Like the Large Exhaust Chimney |
@@ -330,3 +330,42 @@ How the liquid flows, after the owner's pass for engineering realism (27 Decembe
 Two rules from the owner's next review, the same day. **Pipes run straight along the plot and meet a vessel square on**: through its middle line, into the middle of a flat face, or upright into a lid. For this G4's eight-sided casings were turned so that their faces look along the pipes. **What stands on a roof fits on its flat part**, flange included: the fan house is wider now, and the washing towers are slimmer on a broader roof.
 
 Checked: `--audit` on the builder follows every pipe from end to end. `AUDIT LEAN` names the ends that meet a wall at a slant and `AUDIT SLANT` the runs that leave the grid; the powder chutes and some of G1's hand-bent pipes remain. What it still lists is there on purpose: branches, brackets, spouts, the vent and the exhaust. The turning parts touch only their bearings, and at G1 the mix; the versions for a distance were looked at, and all four were seen at work in the running game.
+
+## The Contactor
+
+The owner's decisions, 28 December: a square tower with tall glass walls and water raining down inside, because the first version looked too much like the Gas Reactor. G4 has four cut-off corners. The rain keeps its own colour in any light, the square ducts are shiny stainless steel, and all four go into the game.
+
+![The four Contactors at work in the running game, by day and by night](plans/contactors-in-game.jpg)
+
+**In the game since 28 December**, on 12 x 18 m at every grade. Builder: `tools/blender/contactor_rain_builder.py`, models in `assets/buildings/contactor_rain_plant/`. How it was built: [`gauntlet/contactor_rain/build.md`](plans/gauntlet/contactor_rain/build.md).
+
+| Grade | Tech Level | Height | Adds | Opens |
+|---|---|---|---|---|
+| G1 | 2 | 13.6 m | a timber tower with salvaged panes, a retort with a coal fire of its own | Coal Gas G1; washing Acid G1 and G2 and formaldehyde beside a Gas Reactor |
+| G2 | 3 | 15.1 m | stripping column, filters, closed retort | carbon dioxide, sour gas and sour water, Coal Gas G2, Fuel Gas G3, carbon monoxide, washing phosgene |
+| G3 | 4 | 19.6 m | guard bed | Coal Gas G3, washing one more plastic |
+| G4 | 5 | 22.4 m | polishing columns | semiconductor gases, washing the specialist plastic |
+
+- **The split of the recipes is *mine*** and follows the equipment (`contactors()` in `tools/recipe_revisions.py`). So are the costs and the building times of 48, 72, 96 and 120 hours. Every grade makes twice as much as the one below and keeps its recipes.
+- **G1 burns its own coal:** 2 coal, half of it for the fire. It has no opening for heat.
+- **The rain** carries its colour as its own light, so that sun and shade change it little. At night it gets a little more of it (`WATER_AT_NIGHT` in `scripts/world_view.gd`), but it does not shine like a lamp.
+- **The ducts** of G2 to G4 are polished steel with painted bright and dark bands. G1 keeps its duct of old riveted tin, because it is salvage.
+- **Moves:** the rain, the ripples and the pumps, all hidden or still when work stops (`scripts/contactor_rain_model.gd`). [`contactor_test`](../tests/contactor_test.gd) checks models, openings, recipes and rain.
+
+## The Rolling Mill (draft)
+
+![Free drafts of the three grades](plans/gauntlet/rolling_mill/draft.jpg)
+
+The owner's decisions, 28 December: it rolls hot cast ingots straight from the casting wheel, without Cooling in between. Single ingots, not one endless band. It wastes more metal than the Press. Three grades at Tech Levels 2, 3 and 4; after that the Press takes over. In the steelworks it stands in the place of Cooling and its tanks.
+
+![The steelworks today and with the mill](plans/gauntlet/rolling_mill/plan.jpg)
+
+That place is 20 x 24 m, and nothing else has to move ([`rolling_plan.py`](plans/rolling_plan.py) checks it). This replaces three rulings of 24 December: 40 x 40 m, "maybe" 20 x 38 m, and the looping mill with one long band.
+
+| Grade | Tech Level | Adds | Rolls |
+|---|---|---|---|
+| G1 | 2 | one stand with three rolls, a flywheel, a cooling rack | hot ingots only |
+| G2 | 3 | a furnace that heats cold metal again, a zinc bath, an electric motor | also cold steel, old sheet and copper |
+| G3 | 4 | a small stand for very thin sheet | also aluminium |
+
+**Not decided, *my* proposal for the waste:** 6 hot ingots make 20 sheets or 25 rebar and 1 Metal Scrap, instead of 24 or 30. The Press would make 16 sheets from 4 steel, instead of 12. Today the mill gets 4 sheets out of a piece of steel and the Press only 3, the wrong way round.

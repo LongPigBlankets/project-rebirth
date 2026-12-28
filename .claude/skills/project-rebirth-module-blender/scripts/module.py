@@ -36,9 +36,13 @@ def run(command, cap, window=False, log=None):
     except subprocess.TimeoutExpired: late = True; os.killpg(p.pid, signal.SIGKILL); p.wait()
     out.seek(0); return p.returncode, late, out.read()
 def trouble(text): return [l[:240] for l in text.splitlines() if re.search(r'SCRIPT ERROR|Parse Error|NO MODEL|TIMED OUT|Failed to load', l)]
-def import_all():
+def import_all(folder=None):
+    """Imports everything new. Pictures in `folder` get their smaller steps for a distance, which Godot leaves out by itself: without them brick and timber turn into speckle that flickers."""
     code, late, text = run(['godot', '--headless', '--path', '.', '--import'], 600)
     bad = [l[:200] for l in text.splitlines() if l.startswith(('ERROR', 'SCRIPT ERROR'))]
+    flat = [p for p in Path(folder).glob('*.png.import') if 'mipmaps/generate=false' in p.read_text()] if folder else []
+    for p in flat: p.write_text(p.read_text().replace('mipmaps/generate=false', 'mipmaps/generate=true'))
+    if flat: print(f'SMALLER STEPS for {len(flat)} pictures'); return import_all()
     print('IMPORTED' if not late and not bad else 'IMPORT PROBLEMS', *bad[:6], sep='\n  ')
 def buildings():
     return {b['id']: b for b in json.loads((ROOT/'data/catalog/buildings.json').read_text())}
@@ -66,7 +70,7 @@ def build(a):
             good = [l for l in text.splitlines() if l.startswith('SALVAGE')]; ok = code == 0 and good and not late; failed |= not ok
             print(f"{'BUILT ' if ok else 'FAILED'} {name}", *(good if ok else text.splitlines()[-12:]), sep='\n  ')
     if failed: sys.exit(1)
-    import_all()
+    import_all(ROOT/a.out)
 def photographs(shots, name):
     """shots = [(model, kind, view)]; returns the pictures' paths, all taken in one window."""
     folder = WORK/'photo'; folder.mkdir(parents=True, exist_ok=True); args, files, all_ = [], [], buildings()

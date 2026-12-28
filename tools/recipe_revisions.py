@@ -823,6 +823,39 @@ def liquid_reactors(orders):
         edges[0]['kinds'] = LIQUID_REACTORS[grade-1:]
 
 
+CONTACTORS = [f'contactor_g{g}' for g in (1, 2, 3, 4)]
+# The lowest grade that has the equipment for each order. Orders that another machine leads only name which Contactors can wash for it.
+CONTACTOR_ORDERS = {
+    'carbon_dioxide_1_2e766f39115e': (2, 'stripping column'), 'fuel_gas_3_e997c910b350': (2, 'stripping column'), 'water_1_5ef912b72df5': (2, 'stripping column'),
+    'coal_gas_2_4d73c8a3a483': (2, 'filters'), 'fuel_gas_3_c9b2428cc27a': (2, 'filters'), 'carbon_monoxide_1_d43f39b686d4': (2, 'closed retort'),
+    'coal_gas_3_c8a0aebcd737': (3, 'guard bed'), 'semiconductor_gases_1_18de54195050': (4, 'polishing columns')}
+WASHED = {'phosgene_1_c364e48dd3d4': 2, 'thermoplastic_3_2cebfd5b9927': 3, 'thermoplastic_4_ea3876caa7af': 4,
+          'formaldehyde_1_719cb6a7dc4b': 1, 'acid_1_c71fc5ae44d0': 1, 'acid_2_b4b40ef60dfa': 1, 'acid_2_b482fe55033e': 1}
+
+
+def contactors(orders):
+    """Owner, 28 December 2026: the Contactors go in as glass rain towers. Each grade adds equipment and keeps what the one below makes.
+    Which order needs which equipment is provisional. The first grade has no opening for heat: its retort burns coal of its own."""
+    by_id = {order['id']: order for order in orders}
+    for key, (grade, equipment) in CONTACTOR_ORDERS.items():
+        order = by_id['order_'+key]
+        others = [h for h in order['hosts'] if h not in CONTACTORS]
+        order['hosts'] = [*CONTACTORS[grade-1:], *others]
+        if order['building_type'] in CONTACTORS: order['building_type'] = CONTACTORS[grade-1]
+        order['production'].update(equipment=equipment, equipment_of='contactor')
+    for key, grade in WASHED.items():
+        edges = [edge for edge in by_id['order_'+key]['production']['line'] if set(CONTACTORS) & set(edge['kinds'])]
+        assert len(edges) == 1
+        edges[0]['kinds'] = CONTACTORS[grade-1:]
+    baked = by_id['order_coal_gas_1_8a7d5951a7fd']
+    baked['hosts'] = [h for h in baked['hosts'] if h != CONTACTORS[0]]
+    own = json.loads(json.dumps(baked))
+    own.update(id='order_coal_gas_1_own_fire', name='Coal Gas G1 · Retort with its own fire', hosts=CONTACTORS[:1], building_type=CONTACTORS[0], consumes=[line('coal', 2, 2)])
+    own['production'].update(label='Retort with its own fire', detail='Half the coal bakes in the retort, the other half keeps its fire going.')
+    orders[:] = [order for order in orders if order['id'] != own['id']]
+    orders.insert(orders.index(baked)+1, own)
+
+
 def leave_metals(orders):
     """What is still listed at a Liquid Reactor without a place in the table above is a metal, and has its bay by now."""
     kept = {'order_'+key for keys in LIQUID_ORDERS.values() for key in keys}
@@ -841,6 +874,7 @@ def revise(export):
     gas_reactors(export['recipes'])
     cokers(export['recipes'])
     liquid_reactors(export['recipes'])
+    contactors(export['recipes'])
     pending = dict(RECIPES)
     vehicles = dict(VEHICLES)
     for recipe in export['recipes']:

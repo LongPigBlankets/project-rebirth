@@ -32,6 +32,9 @@ func run() -> void:
 			for m in model.find_children("*","MeshInstance3D",true,false):
 				if m.visibility_range_begin>0 or str(m.name).ends_with("_medium") or str(m.name).ends_with("_far"): m.hide()
 				else: m.visibility_range_end=0.
+				for i in m.mesh.get_surface_count(): # This stage has no exposure curve as the game has: water that carries its own light would come out white.
+					var rain:=m.get_active_material(i) as BaseMaterial3D
+					if rain!=null and rain.resource_name.begins_with("Machine_Rain"): rain.emission_energy_multiplier=.34
 			if model.has_method("fit"): model.fit()
 			models[key]=model
 		var it:Node3D=models[key]; it.show()
