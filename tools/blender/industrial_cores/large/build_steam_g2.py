@@ -1,4 +1,4 @@
-"""Background Blender. Arguments after -- : build Overview Rear G2 Coupling [draft]."""
+"""Background Blender. Arguments after -- : [reformer] build [audit] Overview Drive Heaters Routes G2 Coupling Mounted [draft]."""
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
@@ -9,13 +9,15 @@ from steam_g2 import build_equipment,finishes
 from mathutils.bvhtree import BVHTree
 from functools import lru_cache
 
-KEY='steam_cracker'
+REFORMER='reformer' in sys.argv[sys.argv.index('--')+1:]
+if REFORMER:from reformer_g2 import build_equipment,connections
+KEY='reformer' if REFORMER else 'steam_cracker'
 TICKS=96
-DEST=ROOT/'art_source/industrial_cores/large/oil_bays'/'steam-cracker-g2'
+DEST=ROOT/'art_source/industrial_cores/large/oil_bays'/('reformer-g2' if REFORMER else 'steam-cracker-g2')
 MODEL=DEST/(KEY+'_g2.blend')
 VIEWS=[
  ('Overview',(0,0,14),(.32,-1,.69),81,(1680,1740)),
- ('Drive',(-7.8,-22.6,3.8),(.19,-1,.73),28,(1620,960)),
+ ('Drive',(0,-21,3) if REFORMER else (-7.8,-22.6,3.8),(.09,-1,.73),39 if REFORMER else 28,(1620,960)),
  ('Heaters',(0,17,19),(.229,-1,.45),55,(1640,1440)),
  ('Rear',(0,0,14),(-.43,1,.64),87,(1560,1560)),
  ('Routes',(0,0,10),(.01,-.05,1),67,(1280,1790))]
@@ -32,22 +34,24 @@ def check(sc):
     if 'audit' in args:
         for o in sc.objects:
             if o.get('assembly'):print('HIT',o.name,contacts(o.name),flush=True)
-    links=[]
-    for i,key in enumerate(['Air bank','Fractionator 2','Fractionator 1','Steam header','Firebox feed']):
-        links.extend([('Service flange '+str(i),'Service line '+str(i)),('Service line '+str(i),key)])
-    for i in range(2):
-        n=str(i)
-        for chain in [['Firebox feed','G3 firebox '+n,'Coils '+n,'Quench '+n,'Quench leg '+n,'Hot header'],
-                      ['Quench staging '+n,'Steam drum '+n],
-                      ['Quench '+n,'Steam loop '+n,'Steam drum '+n,'Steam header'],
-                      ['Fractionator '+n,'Side draw '+n,'Fractionator '+str(i+1)]]:
-            links.extend(zip(chain,chain[1:]))
-    chain=['Fractionator 2','Suction drop','Intercooler 0','Compressor inlet','Blue compressor',
-           'Compressor coupling','Blue motor']
-    links.append(('Hot header','Fractionator 0'))
-    links.extend(zip(chain,chain[1:]))
-    chain=['Blue compressor','Compressor discharge','Intercooler 1','Air bank feed','Air bank']
-    links.extend(zip(chain,chain[1:]))
+    if REFORMER:links=list(connections())
+    else:
+        links=[]
+        for i,key in enumerate(['Air bank','Fractionator 2','Fractionator 1','Steam header','Firebox feed']):
+            links.extend([('Service flange '+str(i),'Service line '+str(i)),('Service line '+str(i),key)])
+        for i in range(2):
+            n=str(i)
+            for chain in [['Firebox feed','G3 firebox '+n,'Coils '+n,'Quench '+n,'Quench leg '+n,'Hot header'],
+                          ['Quench staging '+n,'Steam drum '+n],
+                          ['Quench '+n,'Steam loop '+n,'Steam drum '+n,'Steam header'],
+                          ['Fractionator '+n,'Side draw '+n,'Fractionator '+str(i+1)]]:
+                links.extend(zip(chain,chain[1:]))
+        chain=['Fractionator 2','Suction drop','Intercooler 0','Compressor inlet','Blue compressor',
+               'Compressor coupling','Blue motor']
+        links.append(('Hot header','Fractionator 0'))
+        links.extend(zip(chain,chain[1:]))
+        chain=['Blue compressor','Compressor discharge','Intercooler 1','Air bank feed','Air bank']
+        links.extend(zip(chain,chain[1:]))
     if 'audit' in args:
         for i,o in enumerate(sc.objects):
             if not o.get('assembly') or o.name.startswith(('Paving','Air cooler','Service')):continue
@@ -62,16 +66,24 @@ def check(sc):
     assert not errors
     for i in range(5):
         for j in range(i):assert not touches('Service line '+str(i),'Service line '+str(j))
-    assert not touches('Compressor coupling','Shaft guard')
-    for a,b in [('Compressor discharge','Compressor inlet'),('Service rack','Fractionator 1'),
-                ('Service line 0','Cooler stair'),('Steam header','Hot header')]:
-        assert not touches(a,b),(a,b)
+    if REFORMER:
+        for k in ('LP','HP'):
+            assert not touches('Compressor coupling '+k,'Guard '+k)
+        for i in range(5):
+            name='Service line '+str(i)
+            permitted={b if a==name else a for a,b in links if name in (a,b)}
+            assert set(contacts(name))<=permitted|{'Service rack'},contacts(name)
+    else:
+        assert not touches('Compressor coupling','Shaft guard')
+        for a,b in [('Compressor discharge','Compressor inlet'),('Service rack','Fractionator 1'),
+                    ('Service line 0','Cooler stair'),('Steam header','Hot header')]:
+            assert not touches(a,b),(a,b)
     surface.cache_clear()
 
 def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     matcache.clear()
-    PLAN.append(dict(id=KEY+"_g2",grades=[[4],[6]],plot=[40,60,40],motion='Nine fans, compressor shaft and furnace ports'))
+    PLAN.append(dict(id=KEY+"_g2",grades=[[4],[6]],plot=[40,60,40],motion='Six fans, twin shafts and burner ports' if REFORMER else 'Nine fans, compressor shaft and furnace ports'))
     m=Studio(KEY+"_g2",2)
     floor(m,False)
     build_equipment(m)
@@ -104,7 +116,7 @@ def build():
     for spec in VIEWS:camera(sc,*spec)
     oil_distillation.working_preview(sc,burners=True)
     rotors=[o for o in sc.objects if o.get('cycle_cue')]
-    assert len(rotors)==10
+    assert len(rotors)==(8 if REFORMER else 10)
     for tick in (1,6,37,97):
         sc.frame_set(tick)
         for ob in rotors:
@@ -136,7 +148,7 @@ def attach(grade):
     sc.frame_end=TICKS+1
     sc.render.fps=24
     core=instance(sc,DEST.parents[1]/key/(key+'.blend'),'Petrochemical Plant',(0,0,0))
-    bay=instance(sc,MODEL,'Steam Cracker',(-40,-30,0))
+    bay=instance(sc,MODEL,'Reformer' if REFORMER else 'Steam Cracker',(-40,-30,0))
     errs=verify(bay,core)
     print('Measured mating faces',label,errs,flush=True)
     (DEST/(label+'.json')).write_text(json.dumps(dict(flange_errors_mm=errs),indent=2)+'\n')
