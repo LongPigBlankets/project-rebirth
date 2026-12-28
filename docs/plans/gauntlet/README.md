@@ -12,7 +12,7 @@ orchestrator orders the mockups and does a last review from outside.
 | 1 | Contactor | G1 2, G2 3, G3 4, G4 5 | 12 x 18 m | 14, 17, 21, 24 m | Built and passed all reviews, 28 Dec. Not installed. |
 | 2 | Electrolyser | G1 2, G2 3, G3 5 | 12 x 18 m | 8, 11, 14 m | Built and passed all reviews, 28 Dec. Not installed. |
 | 3 | Granulator | G1 4, G2 6 | 18 x 18 m | 17, 21 m | Built and passed all reviews, 28 Dec. Not installed. |
-| 4 | Settling Tank | G1 2, G2 4 | 20 x 26 m | 7, 11 m | |
+| 4 | Settling Tank | G1 2, G2 4 | 20 x 26 m | 7, 11 m | Built and passed its review, 28 Dec. Not installed. |
 | 5 | Compressor | G2 3, G3 4, G4 5 (G1 exists) | 12 x 18 m, as G1 | 11, 12, 13 m | |
 | 6 | Condenser | G2 4, G3 5 | 12 x 18 m | 14, 17 m | |
 
@@ -125,6 +125,7 @@ These are things the owner has sent back before. A review names the grade, the p
 - **Streams that share an outlet** each have a valve before the joint; a standing pump holds nothing back, so a full tank needs a valve or a non-return valve towards everything lower.
 - **Arms on two sides of a turning axis** are the same arm turned by half a circle, never its mirror image: otherwise one half works against the other.
 - **Rods, ties and braces** are tested against motors and cases on the same moving part, not only against what stands still.
+- **Every module has an outline of its own.** Before a draft goes to review, put it beside the modules it will stand next to, at one scale. The owner found the Contactor and the Gas Reactor too alike (28 December): both have a round tower with a dome, a purple band, ring walkways on pillars, a bent pipe over the top and a blower at the front left, and both turn eight-sided at the top grade. A different window is not enough.
 
 ## The owner's changes of 28 December (after set 4, before set 5)
 
@@ -143,3 +144,15 @@ My reading, open to a better one: the cell is a lying stack of round plates pres
 **Salvaged plastic** (rule approved by the owner on 28 December; goes into the game only when the Granulator is installed): Drawing & Extrusion melts and recovers it by itself from its first grade (Tech Level 2) at half speed, 2 salvaged plastic to 1 Thermoplastics G1 and 1 Thermoset Plastics G1. A Granulator of any grade attached to it shreds, washes and sorts the scrap and brings the recipe to full speed; the amounts stay the same. The Waste Treatment Plant is no longer part of this recipe. There is no good called pellets or granules: what leaves the Granulator is Thermoplastics. The shredded plastic leaves by `powder_out` (east, 0.8 m high), which stands opposite `stock_in` of Drawing & Extrusion (west, 0.8 m high). **For the installation:** the first is a bulk opening and the second a palletised one, so they do not join today; and every attached machine in a recipe is compulsory today, so an attached machine that only speeds a recipe up is a new kind of link (`tools/production_routes.py`, `link`).
 
 **Paid pictures approved for this:** three, for the Electrolyser G2 and G3 and the new Granulator G1. The Electrolyser G1 is changed from its present mockup and a draft, without a new picture.
+
+**Contactor, all four grades again** (approved by the owner on 28 December; after the Electrolyser and the Granulator G1, before set 5). It looked too much like the Gas Reactor, which stays as it is. New shape: a square tower in an open steel frame with tall glass walls and water raining down inside from top to bottom; a flat head with slats and water troughs, no dome and no pipe bent over the top; no purple, white and steel with the water as the only colour. G1: a slatted timber tower like an old gasworks scrubber, patched with salvaged window panes. Kept: the slim round column behind it, pumps, coolers, the 12 x 18 m plot, openings and recipes. Order: a free draft of all four grades beside the three Gas Reactors at one scale, shown to the owner; then four paid pictures, one per grade (approved); then the build. The first version stays in the history (commit 88b203b5).
+
+**Order of work now:** Settling Tank, Electrolyser, Granulator G1, Contactor, Compressor, Condenser.
+
+## How the work goes while the owner is here (owner, 28 December)
+
+1. The orchestrator designs and drafts each set and shows the owner the draft or the mockup at once.
+2. One reviewer looks at each finished model once; only serious faults are mended.
+3. The next set is designed while the present one is built. The limit stays: one heavy job at a time, through `careful.py`.
+
+The long form with two review rounds is for nights and other times when the owner is away.
