@@ -265,6 +265,8 @@ def board1():
     for q in (7.60, 7.84, 8.32, 8.56):
         for h in (1.02, 1.76): cu(q-.05, q+.05, f-.105, f, h, h+.10, 1.)
         cu(q-.022, q+.022, f-.14, f-.09, 1.00, 1.90, 1., (), 'rod')
+    for a, b, hue in ((7.51, 7.93, con.FADE[2]), (8.23, 8.65, con.FADE[4])):      # tin boxes over the contacts, which spark: the first gas churn stands only a metre away
+        tint(.85, hue); block(a, b, f-.20, f-.004, .95, 1.85, COAT); old(.55); far() or [block(a-.012, b+.012, f-.212, f-.002, *q, RUST) for q in ((1.83, 1.87), (.93, .97))]; near() and [box(RUST, ((a+b)/2, f-.205, 1.10+.07*i), (.26, .012, .025)) for i in range(4)]
     tint(.45, '4a3a30'); [bar(PAINT, (a, f-.14, 1.93), (b, f-.14, 1.93), .05) for a, b in ((7.54, 7.90), (8.26, 8.62))]; gauge((8.08, f, 1.42), '-Y', .12); near() and gauge((8.08, f, 1.80), '-Y', .07)
     y = 3.60; q = 7.72; cu(q-.17, q+.17, f-.045, f, 1.87, 2.04, .9); cu(q-.05, q+.05, y-.022, f-.02, 2.0, 2.04, .95); cu(q-.05, q+.05, y-.022, y+.022, 2.0, BZ+.14, .95); cu(XP+.094, q+.05, y-.022, y+.022, BZ+.04, BZ+.14, 1.05)
     q = 8.44; cu(q-.17, q+.17, f-.045, f, 1.87, 2.04, .9); cu(q-.05, q+.05, y-.022, f-.02, 2.0, 2.04, .95); cu(q-.05, q+.05, y-.022, y+.022, 2.0, 3.06, .95); cu(q-.05, q+.05, 3.344, y+.022, 3.02, 3.06, 1.05)
@@ -692,8 +694,9 @@ def hot_current():
     for q in (-.075, 0, .075): cu(XP+q-.019, XP+q+.019, y-.17, y+.01, BZ+.28, z, 1.+q)
     x = 8.86; busbar([(XP, y-.17, z), (XP, 14.62, z), (x, 14.62, z), (x, 16.24, z)], .24, joints_=1.6); porcelain((XE-.10, 13.3, z+.12), .08, .085, 1, '-X'); [porcelain((x, q, ROOF-.02), z-ROOF+.02, .10, 3) for q in (14.80, 15.90)]; tint(1., INSU); stand(XP, 12.95, (XP,), 'x', z=z) if False else None
 def plug(p, out, r):
-    """A manhole from further away."""
-    with spot(p, out): tint(.8, STEELP); rev(ZINC, [(-.1, r), (.46, r), (.54, r*.7), (.55, 0)], 16)
+    """A flat bolted manhole: a short neck, a flange and its cover, 14 cm deep in all, so that it stays inside the deck's railing."""
+    with spot(p, out):
+        tint(.72, STEELP); rev(ZINC, [(-.1, r), (.06, r), (.06, r+.07)], 16); tint(.95, STEELP); rev(ZINC, [(.06, r+.07), (.14, r+.07), (.14, 0)], 16); tint(.4, DARKP); near() and [bar(PAINT, ((r+.035)*math.cos(a), (r+.035)*math.sin(a), .135), ((r+.035)*math.cos(a), (r+.035)*math.sin(a), .165), .035) for a in (math.tau*i/6 for i in range(6))]
 def washers3():
     """A washer and, behind it, a drying column filled with beads for each gas. Two decks and one ladder serve all four."""
     top, r = 12.0, WASH[2]; X_, Y_ = WASH[:2], (13.9, 15.6)
@@ -701,7 +704,7 @@ def washers3():
         c = (x, 13.9); d = (x, 15.6); n = 3 if near() else 2; sd = 32 if near() else 26 if not far() else 16; h = upright(c, r, top, STEELP, .5, .22, n, (9.3,), (9.45, 10.1), int(port), sd, .10, WHITE); k = upright(d, r, top, WHITE, .5, .22, n, (9.3,), None, int(port)+4, sd, .10)
         run([(x, 13.9, h-.03), (x, 13.9, 13.0), (x, 15.6, 13.0), (x, 15.6, k-.03)], .19, STEELP, (False, False), .42); ring_joint([((x, 13.9, h+.10), UP), ((x, 15.6, k+.10), UP)], .19, STEELP)
         gasbox3(port, x); a = math.radians(-100 if x < 2 else -132); hatch(at_c(c, r-.02, a, 1.75), polar(1, a), .26)
-        [plug(at_c(d, r-.02, math.radians(q), z), polar(1, math.radians(q)), .22) for q, z in ((65 if x < 2 else 115, 1.9), (90, 8.0))]; small_relief(tuple(at_c(c, .36, 2.3, on_dome(r, top, r*.5, .36)-.02)), 2.3, .7); small_relief(tuple(at_c(d, .36, 2.3, on_dome(r, top, r*.5, .36)-.02)), 2.3, .7)
+        [plug(at_c(d, r-.02, math.radians(q), z), polar(1, math.radians(q)), .22) for q, z in ((90, 1.9), (90, 8.0))]; small_relief(tuple(at_c(c, .36, 2.3, on_dome(r, top, r*.5, .36)-.02)), 2.3, .7); small_relief(tuple(at_c(d, .36, 2.3, on_dome(r, top, r*.5, .36)-.02)), 2.3, .7)
         [con.arm((x, 13.9+r-.03, z), (x, 15.6-r+.03, z), .09) for z in (3.4, 8.9)]
     y0, y1, a, b = 12.89, 16.40, .27, 3.32
     for z in (6.6, 11.2):

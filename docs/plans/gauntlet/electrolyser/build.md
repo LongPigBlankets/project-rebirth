@@ -4,9 +4,9 @@ Models `assets/buildings/electrolyser_plant/electrolyser_g1.glb` to `_g3.glb`, b
 
 | Grade | Height | Near | Middle | Far | Parts that hang | Places cut |
 |---|---|---|---|---|---|---|
-| G1 | 7.4 m | 125,333 | 40,069 | 15,106 | 0 | 235 |
+| G1 | 7.4 m | 126,005 | 40,573 | 15,274 | 0 | 236 |
 | G2 | 10.4 m | 120,813 | 51,725 | 19,146 | 0 | 268 |
-| G3 | 13.2 m | 129,445 | 54,722 | 21,291 | 0 | 276 |
+| G3 | 13.2 m | 129,861 | 54,794 | 21,339 | 0 | 276 |
 
 Limits: 130,000, 60,000 and 22,000 triangles; 8, 11 and 14 m. The lists of places cut were read through. What is left is meant: pipes entering vessels, flanges, braces in posts, bars on porcelain, brackets on walls.
 
@@ -35,8 +35,14 @@ Limits: 130,000, 60,000 and 22,000 triangles; 8, 11 and 14 m. The lists of place
 - G3: the glass is paler than in the mockup, so that the crane shows through.
 
 ## Still weak
-- G3 has only 555 triangles to spare near and 709 far.
+- G3 has only 139 triangles to spare near and 661 far.
 - The ribs of the far version are coarse when seen from close by.
 - The rinsed rack does not change colour.
 - The crane's way to the plate store (G2) and the copper yard (G1) was not played; only the way between cell and rinse was.
 - Not seen in the running game, at night or beside other buildings.
+
+## After the review (28 December)
+- **Owner:** gantry yellow at every grade (bridge, trolley, metal runway beams), motors teal, posts dark. G1's bridge has faded, rusty yellow girders in place of timbers; its runway stays timber.
+- **Review, MUST 1:** the four stubs behind G3's drying columns are bolted manholes now, 14 cm deep, square to the north and inside the railing.
+- **Review, LATER 1:** tin boxes over G1's knife switches, because the first gas churn stands a metre away.
+- Clash check, pipe audit and the three distances (`lod.jpg`) run again: nothing hangs, no new open pipe end, all three versions look alike. The five other LATER points in `review.md` are open. Motion was not run again; the crane kept its sizes.
