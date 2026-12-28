@@ -91,19 +91,19 @@ def deck(m,x1,x2,y1,y2,z,edges='fb'):
             rail(m,(u,v,z),(a,b,z))
             m.beam((u,v,z+.057),(a,b,z+.057),.05,.114,'yellow')
 
-def stairs(m,x,y,z,n=4,sign=1):
+def stairs(m,x,y,z,n=4,sign=1,base=.11,through=False):
     """Alternating parallel flights, open on the inside at the top. x,y is centre."""
-    h=(z-.11)/n
+    h=(z-base)/n
     run=round(h/.185)*.26
     half=run/2
     for s in [-1,1]:
         for q in [-1,1]:
-            m.box(x+s*1.045,y+q*(half+.94),.11,.13,.14,z-.11-(h if q!=sign else 0),'graphite')
-            m.box(x+s*1.045,y+q*(half+.94),.11,.34,.34,.28,'concrete')
+            m.box(x+s*1.045,y+q*(half+.94),base,.13,.14,z-base-(h if q!=sign else 0),'graphite')
+            m.box(x+s*1.045,y+q*(half+.94),base,.34,.34,.28,'concrete')
     for i in range(n):
         s=(-1)**(n-1-i)*sign
         cx=x+s*.52
-        lo=.11+h*i;hi=lo+h
+        lo=base+h*i;hi=lo+h
         a=y-s*half;b=y+s*half
         for u in [cx-.46,cx+.46]:
             m.beam((u,a,lo-.03),(u,b,hi-.12),.085,.145,'iron')
@@ -111,7 +111,8 @@ def stairs(m,x,y,z,n=4,sign=1):
         steps=round(h/.185)
         for j in range(1,steps+1):
             m.box(cx,a+s*run*(j-.48)/steps,lo+h*j/steps-.064,.94,.28,.064,'steel')
-        deck(m,x-1.08,x+1.08,min(b,b+s),max(b,b+s),hi,('b' if s>0 else 'f')+'r'+('l' if i<n-1 else ''))
+        deck(m,x-1.08,x+1.08,min(b,b+s),max(b,b+s),hi,
+             'lr' if through and s==sign else ('b' if s>0 else 'f')+'r'+('l' if i<n-1 else ''))
         for u in [x-1.045,x+1.045]:
             m.beam((u,b,hi-.14),(u,b+s*.94,hi-min(1,h)),.087,.1,'iron')
         if i==n-1:

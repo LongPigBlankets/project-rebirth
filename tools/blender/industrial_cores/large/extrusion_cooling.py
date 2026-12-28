@@ -114,7 +114,7 @@ def water_finish():
     link(node('BsdfTransparent',92,-386).outputs[0],mix.inputs[2])
     link(mix.outputs[0],node('OutputMaterial',550,55).inputs[0])
 
-def coolant(m):
+def coolant(m,drop_y=6.89):
     m.group('Water skid / base and exchanger')
     m.box(9.25,11.87,.11,7.76,7.93,.43,'concrete',.134)
     for y in (8.24,15.48):m.box(9.25,y,.54,7.58,.23,.24,'gun')
@@ -146,7 +146,8 @@ def coolant(m):
             a=t*tau/8
             m.rod((10.09,y+.27*cos(a),1.594+.27*sin(a)),(10.47,y+.27*cos(a),1.594+.27*sin(a)),.048,'brass')
     m.group('Water skid / outlet connections')
-    trunk(m,[(9.86,9.28,2.07),(9.86,9.28,3.44),(9.86,6.89,3.44),(9.86,6.89,1.25)],.224)
+    trunk(m,[(9.86,9.28,2.07),(9.86,9.28,3.44),(9.86,drop_y,3.44),(9.86,drop_y,1.25)],.224)
+    if drop_y>6.89:trunk(m,[(9.86,drop_y,1.25),(9.86,6.89,1.25)],.224)
     # Split the pump discharge between both die heads on the low cross-header.
     m.rod((7.44,6.89,1.25),(9.86,6.89,1.25),.224,'stainless',32)
     m.rod((7.02,6.89,1.25),(7.86,6.89,1.25),.282,'gun',32)

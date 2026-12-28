@@ -36,7 +36,19 @@ func show_plant() -> void:
 	viewport.add_child(sun)
 	viewport.msaa_3d=Viewport.MSAA_4X
 	var options_g2:=OS.get_cmdline_user_args()
-	for target in ["distillation-g2","finishing-g2","steam-cracker-g2","reformer-g2","gas-treatment-g2","synthesis-finishing-g2"]:
+	if "rubber-g2" in options_g2:
+		await rubber_cycle_g2(viewport,camera)
+		quit()
+		return
+	if "polymer-heat-g2" in options_g2:
+		await polymer_heat_cycle(viewport,camera)
+		quit()
+		return
+	if "extrusion-g2" in options_g2:
+		await extrusion_cycle(viewport,camera)
+		quit()
+		return
+	for target in ["distillation-g2","finishing-g2","steam-cracker-g2","reformer-g2","gas-treatment-g2","synthesis-finishing-g2","solvent-recovery-g2"]:
 		if target in options_g2:
 			await oil_cycle_g2(viewport,camera,target)
 			quit()
@@ -255,6 +267,7 @@ func coker_g2(viewport:SubViewport,camera:Camera3D) -> void:
 
 # Use the standard mechanism driver for the installed G2 process attachments.
 func oil_cycle_g2(viewport:SubViewport,camera:Camera3D,target:String) -> void:
+	var recovery:=target=="solvent-recovery-g2"
 	var synthesis:=target=="synthesis-finishing-g2"
 	var treatment:=target=="gas-treatment-g2"
 	var cracker:=target=="steam-cracker-g2"
@@ -263,7 +276,7 @@ func oil_cycle_g2(viewport:SubViewport,camera:Camera3D,target:String) -> void:
 	var petrochemical:=cracker or reformer or treatment or synthesis
 	var kind:="fuel_finishing_recovery" if finishing else target.trim_suffix("-g2").replace("-","_")
 	var world:=WorldState.new()
-	var core:=world.place_building("petrochemical_plant_g2" if petrochemical else "petroleum_refinery_g2",Vector2i(69,110),0,true)
+	var core:=world.place_building("polymer_works_g2" if recovery else "petrochemical_plant_g2" if petrochemical else "petroleum_refinery_g2",Vector2i(69,110),0,true)
 	var site:=WorldState.Manufacturing.layout(core,"WS")
 	var block:=world.place_building(kind,site.tile,site.rotation,true)
 	var host:=Node3D.new()
@@ -280,8 +293,9 @@ func oil_cycle_g2(viewport:SubViewport,camera:Camera3D,target:String) -> void:
 	var fans:=unit.find_children("Aircoolerrotor*","MeshInstance3D",true,false)
 	var pumps:=unit.find_children("Pumpcoupling*","MeshInstance3D",true,false)
 	var shafts:=unit.find_children("Compressorcoupling*","MeshInstance3D",true,false)
-	if synthesis:
-		assert(fans.size()==6 and pumps.size()==5 and shafts.size()==1)
+	if synthesis or recovery:
+		if recovery:assert(fans.size()==10 and pumps.size()==4 and shafts.is_empty())
+		else:assert(fans.size()==6 and pumps.size()==5 and shafts.size()==1)
 		var glazing:=unit.find_child("WindowPane",true,false) as MeshInstance3D
 		assert(glazing!=null and glazing.material_override==Works.glass and Works.glass.albedo_color.a<.25)
 	elif treatment:
@@ -301,25 +315,26 @@ func oil_cycle_g2(viewport:SubViewport,camera:Camera3D,target:String) -> void:
 		var socket:=unit.find_child("Port_service_"+str(i),true,false) as Node3D
 		assert(socket.global_position.distance_to(station.global_position+Vector3.FORWARD*(i-2)*1.057)<.001)
 	for part in model.find_children("*","MeshInstance3D",true,false):
-		assert(Works._has_finish(part) or (synthesis and part.name=="WindowPane"))
+		assert(Works._has_finish(part) or ((synthesis or recovery) and part.name=="WindowPane"))
 	block.operation_working=true
 	Works.sync(unit,block,.127,world)
 	var running:Array=pose.call()
 	for i in moving.size():
 		assert(not running[i].is_equal_approx(start[i]))
 		assert(running[i].origin.is_equal_approx(start[i].origin))
-		var axis:=Vector3.UP if i<fans.size() else (Vector3.RIGHT if finishing or petrochemical else Vector3.FORWARD)
+		var axis:=Vector3.UP if i<fans.size() else (Vector3.RIGHT if finishing or petrochemical or recovery else Vector3.FORWARD)
 		assert((running[i].basis*axis).is_equal_approx(axis))
 	block.operation_working=false
 	Works.sync(unit,block,.35,world)
-	assert((synthesis or treatment or finishing or not parts.Burnerports.visible) and running==pose.call())
+	assert((recovery or synthesis or treatment or finishing or not parts.Burnerports.visible) and running==pose.call())
 	block.operation_working=true
 	Works.sync(unit,block,3.473,world)
 	for i in moving.size():assert(moving[i].transform.is_equal_approx(start[i]))
 	print("Verified five coupled sockets, packed finishes, %d fans, %d pumps, %d compressor, pause and restart."%[fans.size(),pumps.size(),shafts.size()])
 	if "check" in OS.get_cmdline_user_args():return
 	var folder:="/tmp/rebirth-finishing-cycle" if finishing else "/tmp/rebirth-distillation-cycle"
-	if synthesis:folder="/tmp/rebirth-synthesis-cycle"
+	if recovery:folder="/tmp/rebirth-solvent-cycle"
+	elif synthesis:folder="/tmp/rebirth-synthesis-cycle"
 	elif treatment:folder="/tmp/rebirth-treatment-cycle"
 	elif reformer:folder="/tmp/rebirth-reformer-cycle"
 	elif cracker:folder="/tmp/rebirth-steam-cycle"
@@ -340,7 +355,16 @@ func oil_cycle_g2(viewport:SubViewport,camera:Camera3D,target:String) -> void:
 			[300,Vector3(11.73,2.35,8.9),Vector3(.03,.47,1),4.4],
 			[360,Vector3(-13.7,1.89,24.77),Vector3(-.11,.78,1),3.7]]
 		stops=[[90,112],[165,187],[240,262],[322,339],[382,399]]
-	if synthesis:
+	if recovery:
+		shots=[
+			[0,Vector3(5,14,-1),Vector3(-.35,.88,1),103.],
+			[60,Vector3(-12.5,16.4,-6),Vector3(.6,2.8,.21),45.],
+			[129,Vector3(12,9,-20),Vector3(1,.36,.42),31.],
+			[177,Vector3(10.4,3.8,1),Vector3(1,.69,.33),31.],
+			[215,Vector3(12.98,1.35,4.5),Vector3(.015,.32,1),1.76,1.11],
+			[265,Vector3(2,13,-2),Vector3(-.57,.86,.91),98.]]
+		stops=[[87,102],[233,247]]
+	elif synthesis:
 		shots=[
 			[0,Vector3(3,14,-1),Vector3(-.31,.78,1),99.],
 			[60,Vector3(-8,23,-14),Vector3(.14,2.65,1),21.],
@@ -371,16 +395,268 @@ func oil_cycle_g2(viewport:SubViewport,camera:Camera3D,target:String) -> void:
 			[210,Vector3(-2.7,3.44,24.51),Vector3(.09,.22,1),6.4]]
 		stops=[[94,117],[238,262]]
 	var first:=300 if finishing and "closeups" in OS.get_cmdline_user_args() else 0
-	for f in range(first,300 if petrochemical else (420 if finishing else 324)):
+	var last:=300 if petrochemical or recovery else (420 if finishing else 324)
+	if recovery and "closeups" in OS.get_cmdline_user_args():
+		first=129
+		last=265
+	for f in range(first,last):
 		for shot in shots:
 			if f==shot[0]:
 				camera.size=shot[3]
 				camera.position=shot[1]+shot[2]*(2.4 if finishing and f>=300 else 136.)
 				camera.look_at(shot[1])
+				if recovery:
+					# Look in from the coupling side without cutting through the core.
+					host.visible=f<129 or f>=265
+					camera.near=camera.position.distance_to(shot[1])-shot[4] if shot.size()>4 else .05
 		block.operation_working=true
 		for stop in stops:
 			if f>=stop[0] and f<stop[1]:block.operation_working=false
 		Works.sync(unit,block,1./30.,world)
+		await process_frame
+		RenderingServer.force_draw(false)
+		viewport.get_texture().get_image().save_png(folder+"/%03d.png"%f)
+
+# Review A3 against the installed Polymer Works without changing the live model.
+func extrusion_cycle(viewport:SubViewport,camera:Camera3D) -> void:
+	var world:=WorldState.new()
+	var core:=world.place_building("polymer_works_g2",Vector2i(69,110),0,true)
+	var site:=WorldState.Manufacturing.layout(core,"WS")
+	var block:=world.place_building(Definitions.EXTRUSION,site.tile,site.rotation,true)
+	var host:=Node3D.new()
+	viewport.add_child(host)
+	host.position=core.world_position()-block.world_position()
+	Works.build(host,core,world)
+	var unit:=Node3D.new()
+	viewport.add_child(unit)
+	Works.build(unit,block,world)
+	assert(unit.get_child(0).scene_file_path=="res://assets/buildings/extrusion_granulation/extrusion_granulation_g2.glb")
+	var station:=host.find_child("Station_west_south",true,false) as Node3D
+	for i in 5:
+		var port:=unit.find_child("Port_service_"+str(i),true,false) as Node3D
+		assert(port.global_position.distance_to(station.global_position+Vector3.FORWARD*(i-2)*1.057)<.001)
+	var parts:Dictionary=unit.get_meta("mechanisms")
+	var axes:Dictionary={}
+	for mesh in unit.find_children("*","MeshInstance3D",true,false):
+		if mesh.name=="WindowPane":
+			assert(mesh.material_override==Works.glass and Works.glass.albedo_color.a<.25)
+		else:
+			assert(Works._has_finish(mesh),str(mesh.name))
+	for i in 4:
+		axes["Drawroll"+str(i)]=Vector3.FORWARD
+	for i in 3:
+		axes["Line"+str(i+1)+"shaftcoupling"]=Vector3.FORWARD
+	for i in 2:
+		axes["Pumpcoupling"+str(i)]=Vector3.RIGHT
+	for key in parts:
+		if key.begins_with("Aircoolerrotor"):
+			axes[key]=Vector3.UP
+			assert(parts[key].get_aabb().size.y<.55)
+	var fixed:=unit.find_child("Hallfixedairhandlers",true,false) as MeshInstance3D
+	var roof_pose:=fixed.transform
+	assert(axes.size()==13 and parts.Basinwatersurface.material_override==Works.drawing_water)
+	var pose:=func():return axes.keys().map(func(key):return parts[key].transform)
+	var start:Array=pose.call()
+	block.operation_working=true
+	Works.sync(unit,block,.125,world)
+	var running:Array=pose.call()
+	assert(parts.Basinreturnjet.visible)
+	for i in axes.size():
+		var axis:Vector3=axes.values()[i]
+		assert(not running[i].is_equal_approx(start[i]),str(axes.keys()[i]))
+		assert(running[i].origin.is_equal_approx(start[i].origin))
+		assert((running[i].basis*axis).is_equal_approx(axis))
+	block.operation_working=false
+	Works.sync(unit,block,.42,world)
+	assert(running==pose.call() and not parts.Basinreturnjet.visible)
+	block.operation_working=true
+	Works.sync(unit,block,7.875,world)
+	for i in axes.size():assert(pose.call()[i].is_equal_approx(start[i]))
+	assert(fixed.transform==roof_pose)
+	print("Verified G2 extrusion sockets, finishes, 3 drives, 4 fans, 4 draw rolls, 2 pump couplings, jet, pause and 8 s loop.")
+	if "check" in OS.get_cmdline_user_args():return
+	var folder:="/tmp/rebirth-extrusion-cycle"
+	DirAccess.make_dir_recursive_absolute(folder)
+	viewport.size=Vector2i(1280,960)
+	var shots:={
+		0:[Vector3(4,13,0),Vector3(-.34,1.31,1),103.],
+		42:[Vector3(0,14,0),Vector3(1,.53,.24),78.],
+		78:[Vector3(7,5,11),Vector3(1,1.06,.44),47.],
+		118:[Vector3(12.98,4.,21.15),Vector3(1,.55,.012),4.5],
+		174:[Vector3(9.1,2.53,-22.6),Vector3(.63,1.4,.92),25.],
+		236:[Vector3(-7,20,-13),Vector3(1,.65,.25),40.],
+		274:[Vector3(2,13,-2),Vector3(-.6,1.26,.64),106.]}
+	for f in 312:
+		if shots.has(f):
+			var shot:Array=shots[f]
+			camera.size=shot[2]
+			camera.position=shot[0]+shot[1]*96.
+			camera.look_at(shot[0])
+			host.visible=f<42 or f>=274
+			camera.near=camera.position.distance_to(shot[0])-2. if f==118 else .05
+		block.operation_working=not ((f>=137 and f<152) or (f>=197 and f<211))
+		Works.sync(unit,block,1./30.,world)
+		await process_frame
+		RenderingServer.force_draw(false)
+		viewport.get_texture().get_image().save_png(folder+"/%03d.png"%f)
+
+func polymer_heat_cycle(viewport:SubViewport,camera:Camera3D) -> void:
+	var world:=WorldState.new()
+	var core:=world.place_building("polymer_works_g2",Vector2i(69,110),0,true)
+	var site:=WorldState.Manufacturing.layout(core,"WS")
+	var block:=world.place_building(Definitions.POLYMER_HEAT,site.tile,site.rotation,true)
+	var host:=Node3D.new()
+	viewport.add_child(host)
+	host.position=core.world_position()-block.world_position()
+	Works.build(host,core,world)
+	var unit:=Node3D.new()
+	viewport.add_child(unit)
+	Works.build(unit,block,world)
+	assert(unit.get_child(0).scene_file_path=="res://assets/buildings/polymer_heat_recovery/polymer_heat_recovery_g2.glb")
+	var station:=host.find_child("Station_west_south",true,false) as Node3D
+	for i in 5:
+		var port:=unit.find_child("Port_service_"+str(i),true,false) as Node3D
+		assert(port.global_position.distance_to(station.global_position+Vector3.FORWARD*(i-2)*1.057)<.001)
+	var parts:Dictionary=unit.get_meta("mechanisms")
+	assert(parts.size()==9)
+	var fixed:Dictionary={}
+	for mesh in unit.find_children("*","MeshInstance3D",true,false):
+		if mesh.name=="WindowPane":assert(mesh.material_override==Works.glass)
+		else:assert(Works._has_finish(mesh),str(mesh.name))
+		if not parts.has(String(mesh.name)):fixed[mesh]=mesh.transform
+	# Confirm the GLB retained the ceramic, alloy and coated metal channels.
+	for panel in ["Batteryceramiccassettes","Batteryremovableinsulatedcovers"]:
+		var shell:=unit.find_child(panel,true,false) as MeshInstance3D
+		var arrays:=shell.mesh.surface_get_arrays(0)
+		var coats:PackedColorArray=arrays[Mesh.ARRAY_COLOR]
+		var properties:PackedVector2Array=arrays[Mesh.ARRAY_TEX_UV]
+		var families:Dictionary={}
+		for i in coats.size():
+			var family:=roundi((1.-coats[i].a)*16.)
+			var finish:=properties[i]
+			if family==5 and finish.x<.3 and finish.y>.3:families[5]=true
+			if family==6 and finish.x>.65 and finish.y<.32:families[6]=true
+			if family==7:families[7]=true
+		assert(families.size()==3,panel+" missing finish "+str(families))
+	assert(unit.find_child("Thermalcore",true,false).material_override.emission_enabled)
+	assert(unit.find_children("Aircoolerrotor*","MeshInstance3D",true,false).size()==4)
+	assert(unit.find_children("PumpcouplingX*","MeshInstance3D",true,false).size()==3)
+	assert(unit.find_children("CompressorcouplingX*","MeshInstance3D",true,false).size()==2)
+	var pose:=func():return parts.values().map(func(part):return part.transform)
+	var start:Array=pose.call()
+	block.operation_working=true
+	Works.sync(unit,block,.15,world)
+	var turning:Array=pose.call()
+	for i in parts.size():
+		var fan:bool=parts.keys()[i].begins_with("Aircoolerrotor")
+		var axis:=Vector3.UP if fan else Vector3.RIGHT
+		assert(not start[i].is_equal_approx(turning[i]))
+		assert(turning[i].origin.is_equal_approx(start[i].origin))
+		assert((turning[i].basis*axis).is_equal_approx(axis))
+	block.operation_working=false
+	Works.sync(unit,block,.46,world)
+	assert(pose.call()==turning)
+	block.operation_working=true
+	block.enabled=false
+	Works.sync(unit,block,.31,world)
+	assert(pose.call()==turning)
+	block.enabled=true
+	Works.sync(unit,block,3.45,world)
+	for i in parts.size():assert(pose.call()[i].is_equal_approx(start[i]))
+	for mesh in fixed:assert(mesh.transform==fixed[mesh])
+	print("G2 polymer heat recovery verified five services, finishes, inspection glow, four fans, three pumps, two compressors, idle, disabled and restart.")
+	if "check" in OS.get_cmdline_user_args():return
+	var folder:="/tmp/rebirth-g2-polymer-heat"
+	DirAccess.make_dir_recursive_absolute(folder)
+	viewport.size=Vector2i(1280,960)
+	var shots:={
+		0:[Vector3(19,12,-24),Vector3(.63,1.52,1),169.],
+		40:[Vector3(0,9.5,0),Vector3(1,.48,.08),70.],
+		80:[Vector3(-3.5,12.3,21.5),Vector3(1,1.36,.36),20.4],
+		144:[Vector3(11.9,2.1,21.6),Vector3(1,.42,.23),14.3],
+		208:[Vector3(-8.96,14.5,2),Vector3(1,.66,-.44),40.],
+		238:[Vector3(9,10,-2),Vector3(1,1.5,.56),87.]}
+	for f in 276:
+		if shots.has(f):
+			var shot:Array=shots[f]
+			camera.size=shot[2]
+			camera.position=shot[0]+shot[1]*96.
+			camera.look_at(shot[0])
+			host.visible=f<40 or f>=238
+		block.operation_working=not ((f>=102 and f<121) or (f>=166 and f<185))
+		Works.sync(unit,block,1./30.,world)
+		await process_frame
+		RenderingServer.force_draw(false)
+		viewport.get_texture().get_image().save_png(folder+"/%03d.png"%f)
+
+func rubber_cycle_g2(viewport:SubViewport,camera:Camera3D) -> void:
+	var world:=WorldState.new()
+	var core:=world.place_building("polymer_works_g2",Vector2i(69,110),0,true)
+	var site:=WorldState.Manufacturing.layout(core,"WS")
+	var block:=world.place_building(Definitions.RUBBER_CURING,site.tile,site.rotation,true)
+	var host:=Node3D.new()
+	viewport.add_child(host)
+	host.position=core.world_position()-block.world_position()
+	Works.build(host,core,world)
+	var unit:=Node3D.new()
+	viewport.add_child(unit)
+	Works.build(unit,block,world)
+	assert(unit.get_child(0).scene_file_path=="res://assets/buildings/rubber_curing/rubber_curing_g2.glb")
+	var station:=host.find_child("Station_west_south",true,false) as Node3D
+	for i in 5:
+		var port:=unit.find_child("Port_service_"+str(i),true,false) as Node3D
+		assert(port.global_position.distance_to(station.global_position+Vector3.FORWARD*(i-2)*1.057)<.001)
+	assert(unit.find_child("Port_rubber_out",true,false).global_position.distance_to(station.global_position+Vector3.UP*6.)<.001)
+	var parts:Dictionary=unit.get_meta("mechanisms")
+	for mesh in unit.find_children("*","MeshInstance3D",true,false):
+		if mesh.name=="WindowPane":assert(mesh.material_override==Works.glass)
+		else:assert(Works._has_finish(mesh),str(mesh.name))
+	var pose:=func():return parts.values().map(func(part):return part.transform)
+	var start:Array=pose.call()
+	assert(parts.size()==39,str(parts.keys()))
+	block.operation_working=true
+	var moved:Dictionary={}
+	for frame in 144:
+		Works.sync(unit,block,1./24.,world)
+		for i in 3:
+			var travel:float=parts["Dieshuttle"+str(i)].position.x
+			var drop:float=-parts["Ringram"+str(i)].position.y
+			assert(travel<.001 or drop<.001,"Die table moved before ram cleared")
+		for i in parts.size():
+			if not start[i].is_equal_approx(parts.values()[i].transform):
+				moved[parts.keys()[i]]=true
+		if frame%12==0:
+			var paused:Array=pose.call()
+			block.operation_working=false
+			Works.sync(unit,block,.15,world)
+			assert(paused==pose.call())
+			block.operation_working=true
+			block.enabled=false
+			Works.sync(unit,block,.15,world)
+			assert(paused==pose.call())
+			block.enabled=true
+	assert(moved.size()==parts.size(),str(moved.keys()))
+	print("G2 rubber verified all five pipes, transfer, glass, materials and ",moved.size()," moving parts, idle and disabled states.")
+	if "check" in OS.get_cmdline_user_args():return
+	var folder:="/tmp/rebirth-g2-rubber-hydraulic"
+	DirAccess.make_dir_recursive_absolute(folder)
+	viewport.size=Vector2i(1280,880)
+	var shots:={
+		0:[Vector3(20,11,-26),Vector3(.56,1.61,1),190.],
+		36:[Vector3(0,10,0),Vector3(1,.65,.37),78.],
+		76:[Vector3(-12.2,15.9,21.7),Vector3(1,.45,.62),48.],
+		118:[Vector3(10,8.7,14.4),Vector3(1,.49,.43),36.],
+		165:[Vector3(5.2,8.4,-15.5),Vector3(.79,1.02,.35),34.],
+		236:[Vector3(-5.2,5.3,0),Vector3(.16,.28,-1),21.],
+		378:[Vector3(17,6.5,0),Vector3(-.5,.65,1),22.]}
+	for f in 450:
+		if shots.has(f):
+			var shot:Array=shots[f]
+			camera.size=shot[2]
+			camera.position=shot[0]+shot[1]*98.
+			camera.look_at(shot[0])
+			host.visible=f<36 or f>=378
+		Works.sync(unit,block,1./24.,world)
 		await process_frame
 		RenderingServer.force_draw(false)
 		viewport.get_texture().get_image().save_png(folder+"/%03d.png"%f)

@@ -12,7 +12,12 @@ from extrusion_line import BINS
 
 DEST=ROOT/'art_source/industrial_cores/large/polymer/extrusion-granulation'
 KEY='extrusion_granulation'
-MODEL=DEST/(KEY+'.blend')
+G2='g2' in sys.argv
+if G2:
+    import extrusion_g2 as g2
+    build_bay=g2.build_bay
+    DEST=DEST.with_name('extrusion-granulation-g2')
+MODEL=DEST/(KEY+('_g2' if G2 else '')+'.blend')
 VIEWS=[
     ('Overview',(0,0,10),(1,-.374,.51),77,(1820,1340)),
     ('Clearance',(-9.6,-13.25,18.5),(1,.016,1.24),34,(1480,1160)),
@@ -23,13 +28,33 @@ VIEWS=[
     ('Lines',(6.1,-7.41,4.03),(.93,-.52,1.21),40,(1500,1140)),
     ('Roof',(-8.91,8,18.44),(.5,.34,1.64),50,(1380,1040))]
 
+if G2:
+    VIEWS=[('Overview',(0,0,14.3),(1,-.14,.467),74,(1950,1540)),
+           ('Lines',(6.8,-10.6,5.7),(1,-.45,.969),48,(1640,1160)),
+           ('Glazing',(-6,14,12),(1,-.215,.085),41,(1530,1310)),
+           ('Plan',(0,0,10),(.005,0,1),66,(1680,1200)),
+           ('Reverse',(0,0,14),(-1,.48,.754),83,(1620,1280)),
+           VIEWS[2]]
+
+
 def render(sc,name):
     sc.camera=sc.objects[name]
     sc.render.resolution_x,sc.render.resolution_y=sc.camera['size']
     sc.render.resolution_percentage=54 if 'draft' in args else 100
-    sc.cycles.samples=3 if 'draft' in args else 9
+    sc.cycles.samples=3 if 'draft' in args else (7 if G2 else 9)
     sc.render.filepath=str(DEST/(name+'.png'))
-    bpy.ops.render.render(write_still=True)
+    # Remove the outdoor equipment in the architectural elevation only.
+    hidden=[]
+    if G2 and name=='Glazing':
+        for obj in sc.objects:
+            if obj.get('assembly') and not obj.hide_render and not obj.name.startswith((
+                'Hall /','Window glass','Bagging /','Dryer','Air cooler','Cooler gallery')):
+                obj.hide_render=True
+                hidden.append(obj)
+    try:
+        bpy.ops.render.render(write_still=True)
+    finally:
+        for obj in hidden:obj.hide_render=False
 
 def check_tower(sc):
     # Compare actual vertex extents along Y, including eaves, gutters and footings.
@@ -107,8 +132,8 @@ def check_pipework(sc):
 def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     matcache.clear()
-    PLAN.append(dict(id=KEY,grades=[[4]],plot=[40,60,40],motion='Screw drives, circulation pumps and draw rolls'))
-    m=Studio(KEY,1)
+    PLAN.append(dict(id=KEY,grades=[[4],[6]],plot=[40,60,40],motion='Screw drives, circulation pumps and draw rolls'))
+    m=Studio(KEY,2 if G2 else 1)
     build_bay(m)
     tris=m.finish()
     steel()
@@ -134,7 +159,11 @@ def build():
         if name=='foam':
             bs.inputs['Emission Color'].default_value=(.55,.96,1,1)
             bs.inputs['Emission Strength'].default_value=.6
-    sc['model']=KEY+'_g1'
+    sc['model']=KEY+('_g2' if G2 else '_g1')
+    if G2:
+        sc['grade']=2
+        sc['tech_level']=6
+        g2.finishes()
     sc['footprint_m']=[40,60]
     sc['ports']=json.dumps(ports(KEY))
     sc['window_bays']=json.dumps(m.window_bays)
@@ -151,22 +180,31 @@ def build():
     assert bounds[:2]==[(-20.,20.),(-30.,30.)] and 0<=bounds[2][0] and bounds[2][1]<=40,bounds
     sc['bounds']=json.dumps(bounds)
     sc.frame_start=1
-    sc.frame_end=96
+    sc.frame_end=192 if G2 else 96
     sc.render.fps=24
     for name in m.pivots:
         ob=sc.objects[name]
-        axis=0 if name.startswith('Pump') else 1
+        axis=0 if name.startswith('Pump') else 2 if name.startswith('Air cooler') else 1
         speed={'Draw roll 0':.5,'Draw roll 1':-.625,'Draw roll 2':-.75,'Draw roll 3':1}.get(name,1)
-        for f in range(1,98,4):
+        for f in range(1,sc.frame_end+2,4):
             ob.rotation_euler[axis]=(f-1)*tau/24*speed
             ob.keyframe_insert('rotation_euler',index=axis,frame=f)
+        if G2:
+            for layer in ob.animation_data.action.layers:
+                for strip in layer.strips:
+                    for bag in strip.channelbags:
+                        for curve in bag.fcurves:
+                            for point in curve.keyframe_points:point.interpolation='LINEAR'
     sc.frame_set(1)
     for view in VIEWS:camera(sc,*view)
     sc.camera=sc.objects['Overview']
-    sc.objects['Glazing'].data.clip_start=211
-    check_windows(sc,1)
-    check_tower(sc)
-    check_pipework(sc)
+    if not G2:sc.objects['Glazing'].data.clip_start=211
+    check_windows(sc,2 if G2 else 1)
+    if G2:
+        g2.check(sc,m)
+    else:
+        check_tower(sc)
+        check_pipework(sc)
     save(MODEL)
 
 def attach(grade):
@@ -183,6 +221,11 @@ def attach(grade):
     mix=next(n for n in glass.data.materials[0].node_tree.nodes if n.type=='MIX_SHADER')
     assert mix.inputs[1].links[0].from_node.type=='BSDF_TRANSPARENT' and mix.inputs[0].default_value<.1
     data=dict(flange_errors_mm=fits,glass_opacity_per_face=round(mix.inputs[0].default_value,3))
+    if G2:
+        for prefix,count in [('Draw roll',4),('Pump coupling',2),('Line ',3),('Air cooler rotor',4)]:
+            moving=[o for o in bay if o.name.startswith(prefix) and o.animation_data]
+            assert len(moving)==count,(prefix,len(moving))
+            data[prefix.strip()]=len(moving)
     (DEST/(label+'.json')).write_text(json.dumps(data,indent=2)+'\n')
     print('Verified',label,data,flush=True)
     camera(sc,'Joint',(-20,-30,1.52),(0,-.001,1),11,(1300,880))
@@ -193,7 +236,7 @@ def attach(grade):
     save(DEST/(label+'.blend'))
     assert all(lib.filepath.startswith('//') and not lib.is_missing for lib in bpy.data.libraries)
     render(sc,label)
-    if grade==1:
+    if grade==1 or G2:
         render(sc,'Plant')
         render(sc,'Joint')
         render(sc,'Courtyard')
@@ -208,4 +251,4 @@ if __name__=='__main__':
         for name,*_ in VIEWS:
             if 'review' in args or name in args:render(sc,name)
     if 'attached' in args:
-        for grade in (1,2):attach(grade)
+        for grade in ((2,) if G2 else (1,2)):attach(grade)

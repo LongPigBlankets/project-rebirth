@@ -107,12 +107,19 @@ func check_ports(world,core,host,b,bay):
 			if recipe.product_family=="solvent" and recipe.produces[0].grade==2:
 				check(Bays.matches(recipe,"synthesis_finishing"),"Preserve petrochemical solvent bonus")
 	if b.kind==Definitions.EXTRUSION:
-		for key in ["WindowPane","WindowPaneSkylights"]:
+		var grade:=2 if core.kind=="polymer_works_g2" else 1
+		check(unit.get_child(0).scene_file_path=="res://assets/buildings/extrusion_granulation/extrusion_granulation_g%d.glb"%grade,"Extrusion follows "+core.kind)
+		check(unit.find_children("Line*shaftcoupling","MeshInstance3D",true,false).size()==grade+1,"Extruder drives "+core.kind)
+		check(unit.find_children("Aircoolerrotor*","MeshInstance3D",true,false).size()==(4 if grade==2 else 0),"Extrusion fan deck "+core.kind)
+		for key in (["WindowPane","WindowPaneSkylights"] if grade==1 else ["WindowPane"]):
 			check(unit.find_child(key,true,false).material_override==View.glass,"Transparent drying hall "+key)
 		check(unit.find_child("Basinwatersurface",true,false).material_override.get_shader_parameter("surface_alpha")<.6,"Visible submerged strands")
 		check(unit.find_child("Drawingtautwhitefibres",true,false)!=null,"Installed drawing line")
 		check(unit.find_children("Drawroll*","MeshInstance3D",true,false).size()==4,"Four rollers")
 	if b.kind=="solvent_recovery":
+		var grade:=2 if core.kind=="polymer_works_g2" else 1
+		check(unit.get_child(0).scene_file_path=="res://assets/buildings/solvent_recovery/solvent_recovery_g%d.glb"%grade,"Solvent recovery follows "+core.kind)
+		check(unit.find_children("Aircoolerrotor*","MeshInstance3D",true,false).size()==(10 if grade==2 else 8),"Solvent fan deck "+core.kind)
 		for load in [["Storehardhats*",25],["Storeplasticbottles*",24],["Storelinednurdlebaskets*",21],["Pumpcoupling*",4]]:
 			check(unit.find_children(load[0],"MeshInstance3D",true,false).size()==load[1],"Exported "+load[0])
 		check(unit.find_child("WindowPane",true,false).material_override==View.glass,"Transparent pump hall")
@@ -208,6 +215,10 @@ func check_ports(world,core,host,b,bay):
 		unit.free()
 		return
 	if b.kind==Definitions.RUBBER_CURING:
+		var grade:=2 if core.kind=="polymer_works_g2" else 1
+		check(unit.get_child(0).scene_file_path=="res://assets/buildings/rubber_curing/rubber_curing_g%d.glb"%grade,"Rubber line follows "+core.kind)
+		for prefix in ["Ringram","Dieshuttle"]:
+			check(unit.find_children(prefix+"*","MeshInstance3D",true,false).size()==(3 if grade==2 else 0),prefix+" count on "+core.kind)
 		check_rubber(unit,b,world)
 		unit.free()
 		return
@@ -220,7 +231,8 @@ func check_ports(world,core,host,b,bay):
 		unit.free()
 		return
 	var fans:=unit.find_children("Aircoolerrotor*","MeshInstance3D",true,false)
-	check(fans.size()==(0 if b.kind==Definitions.EXTRUSION else 8 if b.kind=="solvent_recovery" else 4 if b.kind=="fuel_finishing_recovery" else 6),"Fan count")
+	if b.kind not in ["solvent_recovery",Definitions.EXTRUSION]:
+		check(fans.size()==(4 if b.kind=="fuel_finishing_recovery" else 6),"Fan count")
 	b.operation_working=true
 	View.sync(unit,b,.31,world)
 	var burner:MeshInstance3D=unit.find_child("Burnerports",true,false)
@@ -242,8 +254,8 @@ func check_ports(world,core,host,b,bay):
 		for i in 4:
 			var roll:Node3D=unit.find_child("Drawroll"+str(i),true,false)
 			check(is_equal_approx(roll.rotation.z,-TAU*.31*View.ROLL_SPEEDS[i]),"Drawing roll "+str(i))
-		for i in [1,2]:
-			check(absf(unit.find_child("Line"+str(i)+"shaftcoupling",true,false).rotation.z)>.1,"Extruder shaft")
+		for shaft in unit.find_children("Line*shaftcoupling","MeshInstance3D",true,false):
+			check(absf(shaft.rotation.z)>.1,"Extruder shaft "+str(shaft.name))
 	var pose:=rotor.transform
 	b.operation_working=false
 	View.sync(unit,b,.31,world)

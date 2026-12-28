@@ -69,7 +69,7 @@ def walk(m,x,y,r,z,leave_east=False,ladder=False,bridge_side=0):
         for h in (.055,.53,1.03):
             m.rod(p(a,outer,h),p(b,outer,h),.041,'yellow',8)
 
-def switchback(m,center=A,radius=3.35,levels=6,label='Atmospheric stair tower',radii=None,bridge_level=-1,landings=None):
+def switchback(m,center=A,radius=3.35,levels=6,label='Atmospheric stair tower',radii=None,bridge_level=-1,landings=None,through_levels=0):
     # Twin alternating 1.14 m flights. Each pair has a gated landing.
     x,y=center[0]+radius+3.2,center[1]-2.64
     if landings is None:landings=[.11+(j+1)*5.58 for j in range(levels)]
@@ -100,7 +100,7 @@ def switchback(m,center=A,radius=3.35,levels=6,label='Atmospheric stair tower',r
             m.box(u,a+d*(step+.5)*.272,z+(step+1)*rise/15-.068,1.14,.286,.068,'galv')
         top=z+rise
         near,far=sorted((b,b+d*1.2))
-        deck(m,x-1.29,x+1.29,near,far,top,'br' if d==1 else 'flr')
+        deck(m,x-1.29,x+1.29,near,far,top,('b' if j//2<through_levels else 'br') if d==1 else 'flr')
         if d==1:
             r=radius if radii is None else radii[j//2]
             start=center[0]+r+1.04

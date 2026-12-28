@@ -77,9 +77,9 @@ static func build(parent:Node3D,b,world=null) -> void:
 		basin.metallic=.08
 	var asset:String=Definitions.BUILDING_TYPES[b.kind].asset
 	# Upgraded equipment follows the host grade and retains the same orders.
-	if world!=null and (b.kind in Definitions.METAL_ATTACHMENTS or b.kind in Definitions.REFINERY_LINES or b.kind in Definitions.PETROCHEMICAL_ATTACHMENTS):
+	if world!=null and (b.kind in Definitions.METAL_ATTACHMENTS or b.kind in Definitions.REFINERY_LINES or b.kind in Definitions.PETROCHEMICAL_ATTACHMENTS or b.kind in Definitions.POLYMER_ATTACHMENTS):
 		var core=world.get_building(int(b.stats.get("refinery_core",-1)))
-		if core!=null and core.kind in ["metal_refinery_g2","petroleum_refinery_g2","petrochemical_plant_g2"]:
+		if core!=null and core.kind in ["metal_refinery_g2","petroleum_refinery_g2","petrochemical_plant_g2","polymer_works_g2"]:
 			asset=asset.trim_suffix("_g1.glb")+"_g2.glb"
 	bind_model(parent,b,load(asset).instantiate(),world)
 
@@ -158,7 +158,7 @@ static func bind_model(parent:Node3D,b,model:Node3D,world=null) -> void:
 			if key in ["Rotarykiln","Kilnpinion","Burnerports"] or key.begins_with("Compressorcoupling") or key.begins_with("Pumpcoupling"):
 				parts[key]=part
 			if b.kind==Definitions.RUBBER_CURING:
-				if key in ["Beltcleats","Sheetcarriage"] or key.begins_with("Transitbundle") or key.ends_with("swingguide") or key.match("Hallpress?") or key.match("Calender?drum?") or key.match("Calender?guide?"):
+				if key.match("Ringram?") or key.match("Dieshuttle?") or key in ["Beltcleats","Sheetcarriage"] or key.begins_with("Transitbundle") or key.ends_with("swingguide") or key.match("Hallpress?") or key.match("Calender?drum?") or key.match("Calender?guide?"):
 					parts[key]=part
 			if b.kind==Definitions.EXTRUSION:
 				if key=="Basinwatersurface":
@@ -170,6 +170,14 @@ static func bind_model(parent:Node3D,b,model:Node3D,world=null) -> void:
 				if key=="Basinreturnjet": part.visible=false
 				if key.begins_with("Drawroll") or key.ends_with("shaftcoupling") or key in ["Basinwatersurface","Basinreturnjet"]:
 					parts[key]=part
+			if b.kind==Definitions.POLYMER_HEAT and key in ["Thermalcore","Thermalreveal"]:
+				# Stored heat stays visible when the circulation drives pause.
+				var glow:=StandardMaterial3D.new()
+				glow.albedo_color=Color("fff0c8") if key=="Thermalcore" else Color("de5310")
+				glow.emission_enabled=true
+				glow.emission=glow.albedo_color
+				glow.emission_energy_multiplier=4.0 if key=="Thermalcore" else 1.65
+				part.material_override=glow
 			if key=="Burnerports":
 				var lit:=StandardMaterial3D.new()
 				lit.albedo_color=Color("fc843a")
@@ -406,6 +414,13 @@ static func _rubber_motion(parts:Dictionary,t:float) -> void:
 		load.scale=Vector3(1.,fraction,1.)
 		load.position=centre-Vector3.UP*(.32*fraction)
 	var phase:=t*TAU/4.
+	if parts.has("Ringram0"):
+		for i in 3:
+			var stroke:=fposmod(t+i*2.+1.,PERIOD)
+			parts["Ringram"+str(i)].position.y=-4.37*(smoothstep(.5,1.85,stroke)-smoothstep(2.7,4.05,stroke))
+			parts["Dieshuttle"+str(i)].position.x=3.41*(smoothstep(4.25,5.05,stroke)-smoothstep(5.16,5.99,stroke))
+		for i in 6:
+			parts["Aircoolerrotor"+str(i)].rotation.y=t*TAU
 	for i in 5:
 		parts["Hallpress"+str(i)].position.y=5.08-.694*(1.-cos(phase+i*.66))
 	for line in 2:
@@ -493,9 +508,10 @@ static func sync(parent:Node3D,b,delta:float,world=null) -> void:
 		parent.set_meta("draw_clock",clock)
 		for i in ROLL_SPEEDS.size():
 			parts["Drawroll"+str(i)].rotation.z=-TAU*clock*ROLL_SPEEDS[i]
-		for i in 2:
-			parts["Line"+str(i+1)+"shaftcoupling"].rotation.z=-TAU*clock
-			parts["Pumpcoupling"+str(i)].rotation.x=TAU*clock
+		for key in parts:
+			if key.ends_with("shaftcoupling"): parts[key].rotation.z=-TAU*clock
+			elif key.begins_with("Pumpcoupling"): parts[key].rotation.x=TAU*clock
+			elif key.begins_with("Aircoolerrotor"): parts[key].rotation.y=TAU*clock
 		parts.Basinwatersurface.set_instance_shader_parameter("rake_angle",clock*TAU/8.)
 		return
 	if b.kind=="wet_refining":
@@ -570,7 +586,9 @@ static func sync(parent:Node3D,b,delta:float,world=null) -> void:
 				if part.name.begins_with("Pumpcouplingaxial"):
 					# Longitudinal skids run along Blender +Y, Godot -Z.
 					part.rotation.z=-phase*7.
-				elif b.kind==Definitions.POLYMER_HEAT: part.rotation.z=phase*7.
+				elif b.kind==Definitions.POLYMER_HEAT and not part.name.begins_with("PumpcouplingX") and not part.name.begins_with("CompressorcouplingX"):
+					# G1 has transverse drives. The G2 skids face the core along X.
+					part.rotation.z=phase*7.
 				else: part.rotation.x=phase*7.
 			elif part.name=="Burnerports":
 				part.material_override.emission_energy_multiplier=1.6+.22*sin(phase*9.)
