@@ -11,11 +11,11 @@ orchestrator orders the mockups and does a last review from outside.
 |---|---|---|---|---|---|
 | 1 | Contactor | G1 2, G2 3, G3 4, G4 5 | 12 x 18 m | 14, 16, 20, 23 m | Redrawn as a glass rain tower, mockups approved 28 Dec. To build (`contactor_rain/`). The first version is in the history. |
 | 2 | Electrolyser | G1 2, G2 3, G3 5 | 12 x 18 m | 8, 11, 14 m | Rebuilt with round hydrogen cells and a yellow gantry, passed its review, approved by the owner 28 Dec. Not installed. |
-| 3 | Granulator | G1 2, G2 4, G3 6 | 18 x 18 m | 11, 17, 21 m | G2 and G3 built and passed (their files still say g1 and g2). New G1: mockup done, to build (`granulator_salvage/`). |
+| 3 | Granulator | G1 2, G2 4, G3 6 | 18 x 18 m | 11, 17, 21 m | G2 and G3 built and passed (their files still say g1 and g2). New G1 built, reviewed once and mended 28 Dec (`granulator_salvage/`); not yet judged by the owner. |
 | 4 | Settling Tank | G1 2, G2 4 | 20 x 26 m | 7, 11 m | Built and passed its review, 28 Dec. Not installed. |
 | 5 | Compressor | G2 3, G3 4, G4 5 (G1 exists) | 12 x 18 m, as G1 | 14, 16, 17 m | Mockups done 28 Dec, not yet judged by the owner. To build. |
 | 6 | Condenser | G2 4, G3 5 | 12 x 18 m | 14, 18 m | G3 redrawn to the owner's wishes with a new mockup, 28 Dec. To build. |
-| 7 | Drawing & Extrusion | G1 2, G2 4, G3 5 | 16 x 10 m | 7, 9, 14 m | Picked 28 Dec, free drafts shown (`drawing/`). Not yet judged by the owner. |
+| 7 | Drawing & Extrusion | G1 2, G2 4, G3 5 | 16 x 10 m | 9, 16, 24 m | Second draft approved by the owner 28 Dec (harp and drums 75 per cent taller, heating coils at G1). Mockups done, to build after the Condenser (`drawing/`). |
 
 As many sets as the night allows. **The plots are the orchestrator's proposal:** the Gas Reactor and the Liquid Reactor are 18 x 18 m and the Compressor G1 is
 12 x 18 m, so a helper with an 18 m side fits one side of a reactor exactly. In plot coordinates x runs east (12 m), y north (18 m). `<set>/facts.md` holds what the
@@ -122,6 +122,7 @@ These are things the owner has sent back before. A review names the grade, the p
 - **Legs end below what they carry;** they never run up through a hopper or a floor.
 - **Pale coats** go a step warm (cream), or they turn greenish in the game's light; neighbouring cases differ slightly in tone.
 - **`collisions.py` takes the main builder and then the grades** (`granulator_plant_builder 1 2`), never the file of one grade; read its PARTS line for every grade.
+- **Own pictures need smaller steps for a distance** (`mipmaps/generate=true` in the `.import` file), or brick and timber turn into flickering speckle at the game's 90 m. Godot leaves them out by itself; `module.py build` now switches them on. 1024 points are enough, 2048 only for one picture that covers a whole yard.
 - **Pictures of tall plants:** the Granulator needed `1:30/7 2:34/9`; check that chimney and near corner are both in frame.
 - **Streams that share an outlet** each have a valve before the joint; a standing pump holds nothing back, so a full tank needs a valve or a non-return valve towards everything lower.
 - **Arms on two sides of a turning axis** are the same arm turned by half a circle, never its mirror image: otherwise one half works against the other.
