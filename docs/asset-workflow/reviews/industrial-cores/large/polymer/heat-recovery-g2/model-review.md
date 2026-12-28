@@ -10,10 +10,18 @@ The insulated enclosure represents a graphite store with a contained molten lead
 
 The [plate packs](../../../../../../../art_source/industrial_cores/large/polymer/heat-recovery-g2/Exchange.png) have separate battery-side and salt-side connections. The [machinery hall](../../../../../../../art_source/industrial_cores/large/polymer/heat-recovery-g2/Machines.png) carries two compressors behind recessed glazing and four roof fans. The three pumps in the foreground each have a coupling and motor fan on the same shaft. The guards stay fixed.
 
+## TL5–6 battery finish
+
+[Battery close-up](../../../../../../../art_source/industrial_cores/large/polymer/heat-recovery-g2/Battery.png) · [Godot preview](battery.png) · [Installed G2 Polymer Works materials](../../../../../../../art_source/industrial_cores/large/polymer_g2/reactors.png)
+
+The battery uses ceramic-coated panels with folded silver edges, enamelled vertical framing, nickel bands and instrument boxes below the inspection gallery. The six insulated roof covers have raised ribs, dark gasket seams, clamps and lifting eyes. The perimeter stays clear at the top stair landing. These are fixed details. Geometry carries the main seams at strategy zoom, while the existing industrial shader supplies the jacket, brushed alloy and painted metal texture maps up close.
+
+Godot checks the three finish families on both the enclosure and its covers after export. The checks distinguish the ceramic and alloy surfaces by their metallic and roughness values. The new geometry adds 53,948 source triangles and roughly 2.4 MB to the staged GLB.
+
 ## Verification
 
-* Blender measured 40 × 60 m and 23.039 m high. There are 407,240 source triangles. The staged GLB is 22.5 MB. Final imported LOD cost has not been measured.
-* The build checks 66 mesh contacts, 188 clearances and 26 glazing samples. Corrections separated two pipe supports from the adjacent equipment and split the roof coil routes. These tests check geometry only.
+* Blender measured 40 × 60 m and 23.039 m high. There are 461,188 source triangles. The staged GLB is 24.9 MB. Final imported LOD cost has not been measured.
+* The build checks 67 mesh contacts, 199 clearances and 26 glazing samples. Corrections separated two pipe supports from the adjacent equipment and split the roof coil routes. These tests check geometry only.
 * All [five service flanges](../../../../../../../art_source/industrial_cores/large/polymer/heat-recovery-g2/Joint.png) match the G2 host at each of the four bay positions. The largest [measured rim error](../../../../../../../art_source/industrial_cores/large/polymer/heat-recovery-g2/Attached-G2.json) is 0.003815 mm. The [mounted study](../../../../../../../art_source/industrial_cores/large/polymer/heat-recovery-g2/Attached-G2.blend) links the editable models using relative paths.
 * Godot places the staged model at the southwest station of the installed G2 core. It checks the five ports, materials, pivot positions, axes and working, idle, disabled and resumed poses. The [capture](plant.png) shows the actual in-engine preview. The clip hides the host for close-ups. The process attachment suite, heat recovery tests and all 18 Polymer Works orders on each grade passed.
 

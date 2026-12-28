@@ -31,10 +31,132 @@ def collar_x(m,x,y,z,r,k='gun'):
         u,v=y+.88*r*cos(a),z+.88*r*sin(a)
         m.rod((x+.13,u,v),(x+.21,u,v),.055,'galv',6)
 
+# Insulated removable panels use the existing refinery material families.
+# The coarse folds and seams are geometry so they survive the GLB bake.
+palette.update(heatPearl='E2E8E5',heatAlloy='B9C9CF',heatNickel='8DA4B1',
+               heatSeal='253742',heatJade='147A79',heatSpine='194655')
+metals.update(('heatPearl','heatAlloy','heatNickel','heatSeal','heatJade','heatSpine'))
+
+def battery_finishes():
+    from oil_surface import grain_finish
+    spec={
+        'heatPearl': (5,.21,.342,(1.42,1.42,.41),.128),
+        'heatAlloy': (6,.74,.259,(.84,.84,6.1),.151),
+        'heatNickel': (6,.69,.315,(5.6,5.6,.55),.166),
+        'heatSeal': (7,.16,.54,(1.,1.,.8),.094),
+        'heatJade': (7,.34,.286,(1.8,1.8,.4),.155),
+        'heatSpine': (7,.45,.32,(2.,2.,.419),.124)}
+    grain_finish({k:spec[k.split(':')[0]] for k in matcache if k.split(':')[0] in spec})
+
+def panel_wall(m,axis,sign):
+    # u runs left to right looking at each elevation. d is depth outside the jacket.
+    def point(u,h,d):
+        if axis==0:return (-9+sign*(10+d),-2+sign*u,h)
+        return (-9-sign*u,-2+sign*(10+d),h)
+    def strip(u,h,d,width,height,depth,k):
+        m.box(*point(u,h,d),*((depth,width) if axis==0 else (width,depth)),height,k)
+    def stud(u,h,d):
+        m.rod(point(u,h,d),point(u,h,d+.046),.085,'heatSeal',12)
+        m.rod(point(u,h,d+.04),point(u,h,d+.092),.057,'heatAlloy',6)
+    m.group('Battery / ceramic cassettes')
+    for i in range(6):
+        u=-8+3.2*i
+        for row in range(10):
+            z=2.29+2*row
+            # Drawn metal returns around a ceramic-coated, shallow crowned face.
+            def edge(w,h,cut,d):
+                return [point(u+a,z+b,d) for a,b in (
+                    (-w+cut,-h),(w-cut,-h),(w,-h+cut),(w,h-cut),
+                    (w-cut,h),(-w+cut,h),(-w,h-cut),(-w,-h+cut))]
+            skin='heatNickel' if row in (0,9) else 'heatPearl'
+            tone=skin+':'+str(m.rand.choice((.94,.98,1.,1.04)))
+            m.m.solid([edge(1.576,.979,.097,-.046),edge(1.576,.979,.097,.029),
+                       edge(1.505,.913,.14,.075),edge(1.433,.853,.148,.075),
+                       edge(1.37,.79,.162,.107)],'heatAlloy',tone)
+            # A pressed bead and a pair of locks across the bottom fold.
+            for dz in (-.61,-.49):
+                strip(u,z+dz,.113,2.39,.038,.025,'heatAlloy')
+            for s in SIDES:
+                strip(u+1.22*s,z+.692,.113,.182,.063,.025,'heatNickel')
+        # Deep reveals divide the long sides into three pairs of removable panels.
+        if i%2==1 and i!=5:
+            strip(u+1.6,1.3,.057,.245,20.,.15,'heatSpine')
+            strip(u+1.6,1.3,.136,.114,20.,.037,'heatAlloy')
+    # Expansion bands with stainless slip joints and a protected instrument raceway.
+    m.group('Battery / tension bands')
+    for h in (1.29,5.29,9.29,13.29,19.29,21.26):
+        accent=h in (13.29,19.29)
+        width=.499 if accent else .21
+        strip(0,h-width/2,.093,19.5,width,.129,'heatJade' if accent else 'heatNickel')
+        for s in SIDES:
+            strip(0,h+s*width*.48-.022,.165,19.51,.048,.046,'heatAlloy')
+        for u in (-6.4,-3.2,0,3.2,6.4):
+            strip(u,h-width/2-.04,.165,.489,width+.08,.064,'heatSpine')
+            for s in SIDES:stud(u+s*.136,h,.195)
+    for s in SIDES:
+        u=s*9.16
+        strip(u,.91,.086,.67,20.65,.196,'heatSpine')
+        strip(u,1.28,.196,.33,20.04,.046,'heatJade')
+        for v in (u-.262,u+.262):strip(v,1.31,.198,.072,20.,.05,'heatAlloy')
+        for h in (1.29,5.29,9.29,13.29,19.29,21.26):
+            strip(u,h-.272,.236,.733,.544,.1,'heatNickel')
+            for v in (u-.218,u+.218):stud(v,h,.28)
+    # Strap-on temperature transmitters on the service side, linked by conduit.
+    if axis==0 and sign==1:
+        m.group('Battery / temperature monitor rail')
+        for z in (12.61,12.743):
+            m.rod(point(-8.96,z,.179),point(8.96,z,.179),.046,'heatAlloy',10)
+        for u in (-6.4,-3.2,0,3.2,6.4):
+            strip(u,12.24,.195,.947,.85,.24,'heatSpine')
+            strip(u,12.31,.335,.82,.706,.071,'heatNickel')
+            strip(u,12.57,.381,.613,.268,.037,'heatSeal')
+            strip(u,12.652,.406,.451,.089,.019,'heatJade')
+            for v in (-.22,0,.22):
+                m.rod(point(u+v,12.434,.37),point(u+v,12.434,.423),.039,'brass',8)
+
+def covers(m):
+    from distillation_g2 import casing
+    m.group('Battery / roof deck')
+    # Perimeter service path and drainage channels, clear of the stair landing.
+    m.box(-9,-2,21.91,20.,20.,.055,'heatNickel',.12)
+    for s in SIDES:
+        for j in range(32):
+            m.box(-18.6875+j*.625,-2+s*9.12,21.963,.6,1.556,.024,'heatAlloy')
+            m.box(-9+s*9.12,-10.06+j*.52,21.963,1.556,.494,.024,'heatAlloy')
+        for j in range(4):
+            d=s*(8.1+.057*j)
+            m.box(-9,-2+d,21.965,16.61,.032,.048,'heatSeal')
+            m.box(-9+d,-2,21.965,.032,16.22,.048,'heatSeal')
+    for x in (-11.76,-6.24):
+        m.box(x,-2,21.96,.595,16.29,.086,'heatSeal')
+        for j in range(97):m.box(x,-10+j/6,22.041,.574,.077,.057,'heatNickel')
+    # Six sealed lift-out lids. A bolted curb and captive latches keep the
+    # raised covers independent of the surrounding inspection path.
+    m.group('Battery / removable insulated covers')
+    for x in (-14.52,-9,-3.48):
+        for y in (-6.12,2.12):
+            casing(m,x,y,21.951,4.94,7.84,.18,.394,'heatSpine')
+            casing(m,x,y,22.116,4.75,7.634,.148,.38,'heatJade')
+            casing(m,x,y,22.25,4.65,7.53,.117,.373,'heatSeal')
+            casing(m,x,y,22.35,4.62,7.52,.362,.416,'heatAlloy',.15)
+            casing(m,x,y,22.691,3.971,6.89,.073,.317,'heatPearl')
+            for j in range(-3,4):
+                casing(m,x+j*.521,y,22.758,.191,5.64,.091,.082,'heatAlloy',.031)
+            for s in SIDES:
+                for t in SIDES:
+                    u,v=x+s*1.495,y+t*3.114
+                    m.box(u,v,22.758,.54,.351,.061,'heatSpine',.063)
+                    m.ring(u,v,22.851,.131,.045,'heatNickel','Y',16)
+                for j in range(-2,3):
+                    u,v=x+s*2.348,y+j*1.411
+                    m.box(u,v,22.085,.253,.412,.415,'heatNickel',.044)
+                    m.box(u-.085*s,v,22.495,.396,.23,.196,'heatAlloy',.033)
+                    m.cyl(u,v,22.659,.083,.099,'heatSpine',6)
+
 def battery(m):
     m.group('Battery / base and corner iron')
     m.box(-9,-2,.11,20.69,20.69,.58,'concrete',.17)
-    m.box(-9,-2,.69,19.94,19.94,20.96,'steel',.19)
+    m.box(-9,-2,.69,19.94,19.94,20.96,'heatSeal',.19)
     for s in SIDES:
         for t in SIDES:
             x,y=-9+s*9.84,-2+t*9.84
@@ -46,44 +168,14 @@ def battery(m):
     for z in (.7,21.32):
         m.box(-9,-2,z,20.49,20.49,.59,'deepTeal',.14)
         m.box(-9,-2,z+.51,20.6,20.6,.09,'brushed',.12)
-    # Standing seams and cross-crimping on insulated cassettes.
-    m.group('Battery / quilted insulation')
-    for s in SIDES:
-        for side in (0,1):
-            def point(t,h,offset=0):
-                return (-9+s*(10+offset),-2+t,h) if side==0 else (-9+t,-2+s*(10+offset),h)
-            for i in range(12):
-                t=-8.8+i*1.6
-                for j in range(10):
-                    h=1.29+2*j
-                    m.box(*point(t,h),*( (.14,1.584) if not side else (1.584,.14)),1.982,
-                          'jacket:'+str(m.rand.choice((.954,1.,1.04))))
-                    for sig in SIDES:
-                        m.beam(point(t-.775,h+.99-.97*sig,.067),point(t+.775,h+.99+.97*sig,.067),
-                               .028,.028,'brushed')
-            for i in range(7):
-                t=-9.6+3.2*i
-                m.box(*point(t,1.29,.089),.079,.079,20.,'brushed')
-            for h in (1.29,5.29,9.29,13.29,19.29,21.29):
-                m.beam(point(-9.6,h,.11),point(9.6,h,.11),.092,.092,'steel')
-                for j in range(7):
-                    p=3.2*j-9.6
-                    m.rod(point(p,h,.12),point(p,h,.24),.112,'gun',12)
-                    m.rod(point(p,h,.23),point(p,h,.285),.067,'stainless',6)
+    for axis in (0,1):
+        for sign in SIDES:panel_wall(m,axis,sign)
+    covers(m)
     m.group('Battery / roof deck')
-    for i in range(16):
-        for j in range(5):
-            m.box(-18.375+1.25*i,-10+4*j,21.91,1.231,3.979,.055,m.vary('jacket'))
     for s in SIDES:
         rail(m,(-18.89,-2+s*9.91,21.97),(.89,-2+s*9.91,21.97))
         rail(m,(-9+s*9.89,-11.91 if s<0 else -7.01,21.97),(-9+s*9.89,7.91,21.97))
     rail(m,(.89,-11.91,21.97),(.89,-8.12,21.97))
-    for v in (-11.49,7.49):
-        m.box(-9,v,21.968,19.,.186,.063,'steel')
-        for i in range(20):
-            m.cyl(-18.36+i*.98,v,22.026,.049,.058,'brushed',6)
-    for x in (-18.51,.51):m.box(x,-2,21.968,.186,18.87,.063,'steel')
-    for i in range(5):m.box(-16.5+3.75*i,-2,21.968,.076,18.87,.048,'brushed')
     m.group('Battery / access')
     # The same right-hand landing serves the inspection gallery and roof.
     y=stairs(m,2.3,-10.01,21.97,n=8,through=True)
@@ -403,6 +495,7 @@ def circulation(m):
 
 VIEWS=[('Overview',(0,0,9.55),(1,-.095,.444),68.8,(1950,1320)),
        ('Plan',(0,0,9),(0.001,0,1),65,(1620,1170)),
+       ('Battery',(-8.96,-2,12.58),(1,.432,.61),40,(1840,1570)),
        ('Inspection',(1.1,-.21,17.8),(1,.22,.19),21,(1540,880)),
        ('Machines',(7.12,-17.5,5.),(1,.566,.46),34,(1510,1170)),
        ('Exchange',(7.67,-.27,4.81),(1,.658,.81),36,(1540,1200))]
@@ -450,9 +543,9 @@ def check_routes(sc):
                 join(tap,'Plate pack '+str(j))
                 join(tap,line)
                 net.append(tap)
-            join(line,'Salt buffer '+str(i) if service=='Salt' else 'Battery / quilted insulation')
+            join(line,'Salt buffer '+str(i) if service=='Salt' else 'Battery / ceramic cassettes')
             networks.append(net)
-        join('Hall exchange '+str(i),'Battery / quilted insulation')
+        join('Hall exchange '+str(i),'Battery / ceramic cassettes')
         for j in range(2):join('Hall exchange '+str(i),'Roof / V coil '+str((-24.74,-18.26)[j]))
         for name in ('Compressor feed ','Compressor discharge '):
             join(name+str(i),'Drive skid '+str(i+3))
@@ -478,6 +571,12 @@ def check_routes(sc):
         for r in ['Battery / access','Window glass','Plate pack 0','Plate pack 1','Plate pack 2']:
             separate.append((l,r))
     separate.extend([('Pump feed','Pump return'),('Hall exchange 0','Hall exchange 1')])
+    join('Battery / removable insulated covers','Battery / roof deck')
+    for part in ('Thermal core','Thermal reveal','Battery / access'):
+        separate.append(('Battery / removable insulated covers',part))
+    for part in ('Battery / tension bands','Battery / temperature monitor rail'):
+        for other in ('Thermal core','Thermal reveal','Battery line 0','Battery line 1'):
+            separate.append((part,other))
     errors=[('gap',a,b) for a,b in pairs if not mesh(a).overlap(mesh(b))]
     errors.extend(('clash',a,b) for a,b in separate if mesh(a).overlap(mesh(b)))
     print('Contacts',len(pairs),'clearances',len(separate),errors,flush=True)
@@ -501,6 +600,7 @@ def build():
     coatings()
     finish_materials()
     finishes()
+    battery_finishes()
     for k,power,c in [('incandescent',7.,(1.,.79,.45,1.)),('hearth',3.7,(1.,.24,.014,1.))]:
         bs=matcache[k].node_tree.nodes['Principled BSDF']
         bs.inputs['Emission Color'].default_value=c

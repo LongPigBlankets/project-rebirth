@@ -524,6 +524,20 @@ func polymer_heat_cycle(viewport:SubViewport,camera:Camera3D) -> void:
 		if mesh.name=="WindowPane":assert(mesh.material_override==Works.glass)
 		else:assert(Works._has_finish(mesh),str(mesh.name))
 		if not parts.has(String(mesh.name)):fixed[mesh]=mesh.transform
+	# Confirm the GLB retained the ceramic, alloy and coated metal channels.
+	for panel in ["Batteryceramiccassettes","Batteryremovableinsulatedcovers"]:
+		var shell:=unit.find_child(panel,true,false) as MeshInstance3D
+		var arrays:=shell.mesh.surface_get_arrays(0)
+		var coats:PackedColorArray=arrays[Mesh.ARRAY_COLOR]
+		var properties:PackedVector2Array=arrays[Mesh.ARRAY_TEX_UV]
+		var families:Dictionary={}
+		for i in coats.size():
+			var family:=roundi((1.-coats[i].a)*16.)
+			var finish:=properties[i]
+			if family==5 and finish.x<.3 and finish.y>.3:families[5]=true
+			if family==6 and finish.x>.65 and finish.y<.32:families[6]=true
+			if family==7:families[7]=true
+		assert(families.size()==3,panel+" missing finish "+str(families))
 	assert(unit.find_child("Thermalcore",true,false).material_override.emission_enabled)
 	assert(unit.find_children("Aircoolerrotor*","MeshInstance3D",true,false).size()==4)
 	assert(unit.find_children("PumpcouplingX*","MeshInstance3D",true,false).size()==3)
@@ -560,7 +574,7 @@ func polymer_heat_cycle(viewport:SubViewport,camera:Camera3D) -> void:
 		40:[Vector3(0,9.5,0),Vector3(1,.48,.08),70.],
 		80:[Vector3(-3.5,12.3,21.5),Vector3(1,1.36,.36),20.4],
 		144:[Vector3(11.9,2.1,21.6),Vector3(1,.42,.23),14.3],
-		208:[Vector3(1.34,17.32,.2),Vector3(1,.28,-.24),20.],
+		208:[Vector3(-8.96,14.5,2),Vector3(1,.66,-.44),40.],
 		238:[Vector3(9,10,-2),Vector3(1,1.5,.56),87.]}
 	for f in 276:
 		if shots.has(f):
