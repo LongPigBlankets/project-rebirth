@@ -264,16 +264,9 @@ func oil_cycle_g2(viewport:SubViewport,camera:Camera3D,finishing:bool,cracker:bo
 	Works.build(host,core,world)
 	var unit:=Node3D.new()
 	viewport.add_child(unit)
-	if cracker:
-		var doc:=GLTFDocument.new()
-		var state:=GLTFState.new()
-		var status:=doc.append_from_file(DIR+"steam-cracker-g2/stage/steam_cracker/steam_cracker_g2.glb",state)
-		assert(status==OK)
-		Works.bind_model(unit,block,doc.generate_scene(state),world)
-	else:
-		Works.build(unit,block,world)
+	Works.build(unit,block,world)
 	var model:=unit.get_child(0)
-	if not cracker:assert(model.scene_file_path=="res://assets/buildings/%s/%s_g2.glb"%[block.kind,block.kind])
+	assert(model.scene_file_path=="res://assets/buildings/%s/%s_g2.glb"%[block.kind,block.kind])
 	var parts:Dictionary=unit.get_meta("mechanisms")
 	var fans:=unit.find_children("Aircoolerrotor*","MeshInstance3D",true,false)
 	var pumps:=unit.find_children("Pumpcoupling*","MeshInstance3D",true,false)
