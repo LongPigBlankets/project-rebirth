@@ -1,4 +1,4 @@
-"""Background Blender. Arguments after -- : [reformer | gas_treatment] build [audit] Overview Drive Heaters Routes G2 Coupling Mounted [draft]."""
+"""Background Blender. Arguments after -- : [reformer | gas_treatment | synthesis_finishing] build [audit] Overview Drive Heaters Routes G2 Coupling Mounted [draft]."""
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
@@ -9,20 +9,26 @@ from steam_g2 import build_equipment,finishes
 from mathutils.bvhtree import BVHTree
 from functools import lru_cache
 
+SYN='synthesis_finishing' in sys.argv[sys.argv.index('--')+1:]
 GAS='gas_treatment' in sys.argv[sys.argv.index('--')+1:]
 REFORMER='reformer' in sys.argv[sys.argv.index('--')+1:]
 if REFORMER:from reformer_g2 import build_equipment,connections
 if GAS:from gas_treatment_g2 import build_equipment,connections,finishes
-KEY='gas_treatment' if GAS else 'reformer' if REFORMER else 'steam_cracker'
+if SYN:from synthesis_g2 import build_equipment,connections,finishes
+KEY='synthesis_finishing' if SYN else 'gas_treatment' if GAS else 'reformer' if REFORMER else 'steam_cracker'
 TICKS=96
 DEST=ROOT/'art_source/industrial_cores/large/oil_bays'/(KEY.replace('_','-')+'-g2')
 MODEL=DEST/(KEY+'_g2.blend')
 VIEWS=[
- ('Overview',(0,0,14),(.166,-1,.78) if GAS else (.32,-1,.69),81,(1680,1740)),
- ('Drive',(0,-24,2) if GAS else (0,-21,3) if REFORMER else (-7.8,-22.6,3.8),(.09,-1,.73),39 if GAS or REFORMER else 28,(1620,960)),
+ ('Overview',(0,0,14),(.211,-1,.548) if SYN else (.166,-1,.78) if GAS else (.32,-1,.69),75 if SYN else 81,(1680,1740)),
+ ('Drive',(0,-20,5) if SYN else (0,-24,2) if GAS else (0,-21,3) if REFORMER else (-7.8,-22.6,3.8),(.09,-1,.73),43 if SYN else 39 if GAS or REFORMER else 28,(1620,960)),
  ('Treatment' if GAS else 'Heaters',(0,17,19),(.229,-1,.45),55,(1640,1440)),
  ('Rear',(0,0,14),(-.43,1,.64),87,(1560,1560)),
  ('Routes',(0,0,10),(.01,-.05,1),67,(1280,1790))]
+
+if SYN:
+    VIEWS.extend([('Hall',(-8,7,13),(.24,-1,.24),31,(1640,1480)),
+                  ('Process',(-1,-7,6.1),(.28,-1,.58),35,(1560,1200))])
 
 def check(sc):
     @lru_cache(None)
@@ -36,7 +42,7 @@ def check(sc):
     if 'audit' in args:
         for o in sc.objects:
             if o.get('assembly'):print('HIT',o.name,contacts(o.name),flush=True)
-    if REFORMER or GAS:links=list(connections())
+    if REFORMER or GAS or SYN:links=list(connections())
     else:
         links=[]
         for i,key in enumerate(['Air bank','Fractionator 2','Fractionator 1','Steam header','Firebox feed']):
@@ -68,8 +74,17 @@ def check(sc):
     assert not errors
     for i in range(5):
         for j in range(i):assert not touches('Service line '+str(i),'Service line '+str(j))
-    if GAS or REFORMER:
-        if GAS:
+    if GAS or REFORMER or SYN:
+        if SYN:
+            for i in range(5):
+                assert not touches('Pump coupling '+str(i),'Pump '+str(i)+' guard')
+            assert not touches('Compressor coupling','Recycle guard')
+            assert len(sc.objects['Window glass'].data.vertices)==64
+            for name in ('Column feed','Recycle arch','Reactor link','Return','Service line 3'):
+                assert not touches('Window glass',name)
+                assert not touches('Catalyst service galleries',name)
+            assert not touches('Return','Stacked exchangers')
+        elif GAS:
             for k in ('0','1'):
                 assert set(contacts('Pump coupling '+k))=={'Pump '+k,'Motor '+k}
                 assert not touches('Delivery '+k,'Purge main')
@@ -81,6 +96,7 @@ def check(sc):
         for i in range(5):
             name='Service line '+str(i)
             permitted={b if a==name else a for a,b in links if name in (a,b)}
+            if SYN and i==3:permitted.update(('Hall rails','Insulated ribbed walls'))
             assert set(contacts(name))<=permitted|{'Service rack'},contacts(name)
     else:
         assert not touches('Compressor coupling','Shaft guard')
@@ -92,7 +108,7 @@ def check(sc):
 def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     matcache.clear()
-    PLAN.append(dict(id=KEY+"_g2",grades=[[4],[6]],plot=[40,60,40],motion='Eight fans and twin pump shafts' if GAS else 'Six fans, twin shafts and burner ports' if REFORMER else 'Nine fans, compressor shaft and furnace ports'))
+    PLAN.append(dict(id=KEY+"_g2",grades=[[4],[6]],plot=[40,60,40],motion='Six fans, five pumps and a recycle compressor' if SYN else 'Eight fans and twin pump shafts' if GAS else 'Six fans, twin shafts and burner ports' if REFORMER else 'Nine fans, compressor shaft and furnace ports'))
     m=Studio(KEY+"_g2",2)
     floor(m,False)
     build_equipment(m)
@@ -123,9 +139,9 @@ def build():
     sc['bounds']=json.dumps(bounds)
     check(sc)
     for spec in VIEWS:camera(sc,*spec)
-    oil_distillation.working_preview(sc,burners=not GAS)
+    oil_distillation.working_preview(sc,burners=not (GAS or SYN))
     rotors=[o for o in sc.objects if o.get('cycle_cue')]
-    assert len(rotors)==(8 if REFORMER else 10)
+    assert len(rotors)==(12 if SYN else 8 if REFORMER else 10)
     for tick in (1,6,37,97):
         sc.frame_set(tick)
         for ob in rotors:
@@ -157,7 +173,7 @@ def attach(grade):
     sc.frame_end=TICKS+1
     sc.render.fps=24
     core=instance(sc,DEST.parents[1]/key/(key+'.blend'),'Petrochemical Plant',(0,0,0))
-    bay=instance(sc,MODEL,'Gas Treatment' if GAS else 'Reformer' if REFORMER else 'Steam Cracker',(-40,-30,0))
+    bay=instance(sc,MODEL,'Synthesis and Finishing' if SYN else 'Gas Treatment' if GAS else 'Reformer' if REFORMER else 'Steam Cracker',(-40,-30,0))
     errs=verify(bay,core)
     print('Measured mating faces',label,errs,flush=True)
     (DEST/(label+'.json')).write_text(json.dumps(dict(flange_errors_mm=errs),indent=2)+'\n')
