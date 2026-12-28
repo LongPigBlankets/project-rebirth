@@ -35,7 +35,7 @@ func check_model(kind:String) -> void:
 		expect(b.entrance_tile() in b.entry_tiles(),"Access "+kind)
 		var center:=Definitions.tile_center(b.tile)+Vector3(size.x-1,0,size.y-1)
 		var endpoints:=Modules.ports(b)
-		expect(endpoints.size()==(4 if family=="heat_exchanger_g1" else 3 if family=="settling_tank_g1" else 2),"Port count "+kind)
+		expect(endpoints.size()==(4 if family=="heat_exchanger_g1" else 3 if family in ["settling_tank_g1","flow_heater_g1","mixer_g1"] else 2),"Port count "+kind)
 		for p in endpoints:
 			var local:Vector3=(p.position-center).rotated(Vector3.UP,turn*PI*.5)
 			var marker:Node3D=n.find_child("Port_"+p.id,true,false)
@@ -69,6 +69,12 @@ func fixture(w:WorldState,kind:String,at:Vector2i,turn:int) -> BuildingData:
 	w.industry.dirty=true
 	return b
 
+func supply(w:WorldState,b:BuildingData,t:Dictionary) -> void:
+	if t.good in ["steam","hot_water"]:
+		Orders.Thermal.add(b,Inventory.key(t.good,t.min_grade),t.qty,100 if t.good=="steam" else 0)
+	else:
+		Inventory.add(b.inventory_buffers if t.good=="heat" else w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
+
 func check_order(kind:String,id:String,turn:int,mixed:=false) -> void:
 	var w:=WorldState.new()
 	w.needs_enabled=false
@@ -94,8 +100,7 @@ func check_order(kind:String,id:String,turn:int,mixed:=false) -> void:
 	w.settlers.append(s)
 	w.stock={}
 	for t in Orders.required(r,b)+([r.production.catalyst] if r.production.has("catalyst") else []):
-		if t.good=="steam": Orders.Thermal.add(b,Inventory.key("steam",t.min_grade),t.qty,Orders.Thermal.STEP)
-		else: Inventory.add(b.inventory_buffers if t.good=="heat" else w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
+		supply(w,b,t)
 	var partner:BuildingData
 	b.progress=r.duration-1
 	if r.production.has("line"):
@@ -181,8 +186,7 @@ func check_line(primary:String,helper:String) -> void:
 		s.path.clear()
 		w.stock={}
 		for t in Orders.required(r,b):
-			if t.good=="steam": Orders.Thermal.add(b,Inventory.key("steam",t.min_grade),t.qty,Orders.Thermal.STEP)
-			else: Inventory.add(b.inventory_buffers if t.good=="heat" else w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
+			supply(w,b,t)
 		var speed:=2 if primary in Definitions.PROCESS_G2 else 1
 		var minutes:=ceili(r.duration/(Definitions.TICK*speed))
 		for tick in minutes-1:w.advance(Definitions.TICK)

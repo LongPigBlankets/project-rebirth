@@ -115,6 +115,7 @@ func run() -> void:
 		var site:Dictionary=Frontier.RUINS[id]
 		var parts:Dictionary=Frontier.District.vehicle_parts(site.wreck,id)
 		check(Factory.available(site,restored).vehicle==parts,"Same parts on every load %d"%id)
+		check(parts.has("tyre")!=parts.has("rubber"),"Wrecks yield intact tyres or salvaged rubber")
 		check(not (parts.has("motor") and (parts.has("engine") or parts.has("diesel"))),"Electric cars have no engine or diesel %d"%id)
 		for good in parts: found[good]=true
 		if id==64: continue
@@ -139,7 +140,7 @@ func run() -> void:
 			recovered.merge(pickup.cargo)
 		check(recovered==site.stock.vehicle,"Correct grade-one cargo %d"%id)
 		check(w.walkable(site.area.position),"Clear road %d"%id)
-	for good in ["engine","battery","tyre"]: check(found.has(good),"Some street wrecks hold "+good)
+	for good in ["engine","battery","tyre","rubber"]: check(found.has(good),"Some street wrecks hold "+good)
 	for crater in Streets.CRATERS:
 		check(not w.walkable(Streets.global_rect(crater).position),"Crater stays blocked")
 	DirAccess.remove_absolute(SAVE)

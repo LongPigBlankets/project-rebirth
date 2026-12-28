@@ -26,7 +26,7 @@ def cut_ground(sc,x,y,sign):
     plane.data.from_pydata(verts,[],faces)
     plane.data.update()
 
-def floor(m,pit):
+def floor(m,pit,*,drain_offsets=None):
     m.group('Paving / movement joints')
     for i in range(10):
         x=i*4-18
@@ -41,11 +41,12 @@ def floor(m,pit):
             m.box(x0,y,.088,w-.026,3.974,.022,m.vary('paving'),.008)
     for x in [-17.9,17.9]:
         for y in [-26,26]:
+            y+=(drain_offsets or {}).get((x,y),0)
             m.box(x,y,.11,2.24,.44,.014,'iron')
             for j in range(20):m.box(x-.998+.105*j,y,.124,.04,.42,.01,'steel')
         for y in range(-21,22,3):m.box(x,y,.111,.105,1.6,.009,'ochre')
 
-def station(m,hot):
+def station(m,hot,exposed=False):
     m.group('Service hood / canopy and anchors')
     m.box(18,0,.11,4,6,.24,'concrete',.035)
     for s in SIDES:
@@ -68,8 +69,11 @@ def station(m,hot):
         m.group('Service flange %d'%(i+2))
         m.rod((19.81,y,1.52),(20,y,1.52),.296,'gun',24)
         m.rod((19.857,y,1.52),(19.925,y,1.52),.321,'yellow',24)
-        m.roundpipe([(19.81,y,1.52),(x,y,1.52),(x,y,.37)],.157,'inox',.38)
-        m.cyl(x,y,.35,.23,.15,'iron',24)
+        if exposed:
+            m.roundpipe([(19.81,y,1.52),(x,y,1.52),(x,y,3.55),(16.25,y,3.55)],.167,'inox',.38)
+        else:
+            m.roundpipe([(19.81,y,1.52),(x,y,1.52),(x,y,.37)],.157,'inox',.38)
+            m.cyl(x,y,.35,.23,.15,'iron',24)
         m.rod((18.83,y,1.52),(19.18,y,1.52),.212,'steel',24)
         m.cyl(19,y,1.63,.037,.31,'brass')
         m.ring(19,y,1.93,.176,.027,'railred',n=24)
@@ -136,7 +140,7 @@ def stand(m,x,y,w,h):
         for q in SIDES:m.cyl(x+s*w*.54,y+q*w*.46,.69,.059,.09,'steel',6)
     m.box(x,y,h-.19,w+.14,w+.16,.19,'steel')
 
-def gantry(m,y,x,h,plates=False):
+def gantry(m,y,x,h,plates=False,tracks_only=False):
     m.group('Crane track / stanchions')
     m.window_bays=[]
     for s in SIDES:
@@ -161,7 +165,7 @@ def gantry(m,y,x,h,plates=False):
             m.box(a+s*.82,v,10.65,1.67,.16,.156,'steel')
             m.beam((a,v,10.09),(a+s*1.45,v,10.69),.093,.112,'gun')
         cage(m,a+s*.99,-21.46,.11,10.92)
-    lifting_bridge(m,y,x,h,plates)
+    if not tracks_only: lifting_bridge(m,y,x,h,plates)
 
 def lifting_bridge(m,y,x,h,plates=False):
     bridge.girders(m,y,x)

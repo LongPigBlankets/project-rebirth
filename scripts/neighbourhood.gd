@@ -52,6 +52,8 @@ static func vehicle_parts(kind:String,id:int,index:int=0) -> Dictionary:
 	if electric: parts.erase("diesel")
 	for good in ["motor" if electric else "engine","battery","tyre"]:
 		if rng.randf()<PART_CHANCE[good]: parts[good]=TYRES[kind] if good=="tyre" else 1
+	# Damaged tyres give the same yield as reclaiming intact tyres at the waste plant.
+	if not parts.has("tyre"): parts.rubber=TYRES[kind] >> 1
 	return parts
 
 ## Every wreck with a record of its own in Frontier.

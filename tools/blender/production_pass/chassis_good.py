@@ -288,6 +288,16 @@ def icon():
     bpy.ops.render.render(write_still=True)
 
 def cargo():
+    from finish_channels import pack_existing
+    # Freight uses the icon palette but not its flat emission or outlines.
+    # Keep the bare rails, zinc ribs and tin trim distinct from body enamel.
+    for key,mat in matcache.items():
+        name=key.split(':')[0]
+        metal,roughness={iron:(.66,.49),zinc:(.72,.40),tin:(.78,.31),
+                         ink:(.02,.84)}.get(name,(.24,.37))
+        bs=mat.node_tree.nodes.get('Principled BSDF')
+        bs.inputs['Metallic'].default_value=metal
+        bs.inputs['Roughness'].default_value=roughness
     for ob,y in zip(shells,(-.339,.625)):
         ob.rotation_euler=(0,0,0)
         ob.scale=(.224,)*3
@@ -296,9 +306,10 @@ def cargo():
         ob.modifiers.clear()
         colors=mesh.color_attributes.new(name='Col',type='BYTE_COLOR',domain='CORNER')
         colors.data.foreach_set('color',[v for f in mesh.polygons for _ in f.loop_indices for v in mesh.materials[f.material_index].diffuse_color])
+        pack_existing(mesh,colors)
         mesh.materials.clear()
         assert all(abs(v.co.y*.224+y)<.94 and abs(v.co.x*.224)<.562 for v in mesh.vertices)
-    bpy.ops.export_scene.gltf(filepath=str(ROOT/'assets/goods/props/loose_chassis.glb'),export_format='GLB',export_materials='NONE',export_vertex_color='ACTIVE',export_active_vertex_color_when_no_material=True,export_animations=False)
+    bpy.ops.export_scene.gltf(filepath=str(ROOT/'assets/goods/props/loose_chassis.glb'),export_format='GLB',export_materials='NONE',export_texcoords=True,export_vertex_color='ACTIVE',export_active_vertex_color_when_no_material=True,export_animations=False)
 
 if freight:cargo()
 else:icon()

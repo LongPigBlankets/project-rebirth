@@ -8,7 +8,7 @@ const TOTE := preload("res://assets/goods/props/freight_tote_lod0.glb")
 const ROAD_TANKER := preload("res://assets/goods/props/road_tanker_lod0.glb")
 const ROAD_LIQUIDS := ["wastewater","sludge","water","diesel","kerosene","naphtha","crude_oil","light_oil","medium_oil_fraction",
 	"heavy_oil_fraction","vacuum_residue","tar","oil_waste","black_water","milk","beer","wine","carbonated_beverage"]
-const TANKER_LIQUIDS := ["toxic_sludge","red_mud","methanol","ethanol","sour_water"]
+const TANKER_LIQUIDS := ["toxic_waste","toxic_sludge","red_mud","methanol","ethanol","sour_water"]
 # Shell and frame, sampled from the subject and trim of each freight poster.
 # Keep fittings in bare steel and avoid repainting a shared mesh across goods.
 const TANK_COLOURS := {
@@ -31,6 +31,7 @@ const TANK_COLOURS := {
 	"naphtha":["eddb91","698299"], "ethanol":["acdad7","618093"],
 	"sludge":["814420","52758d"],
 	"wastewater":["827b69","52758d"],
+	"toxic_waste":["e17326","253240"],
 	"toxic_sludge":["ffc939","192e40"],
 	"red_mud":["b82e0d","15536a"],
 	"black_water":["1c202c","8194a2"], "sour_water":["22324b","5e8796"],
@@ -85,6 +86,7 @@ const SHAPES := {
 	"agricultural_waste":"ore",
 	"forestry_waste":"ore",
 	"lignin":"ore",
+	"compost":"ore",
 	"starch_roots":"ore",
 	"waste_metal":"ore",
 	"coke":"ore",
@@ -144,6 +146,7 @@ const SHAPES := {
 	"solid_rubbish":"ore",
 	"sludge":"drum",
 	"toxic_sludge":"drum",
+	"toxic_waste":"drum",
 	"wastewater":"drum",
 	"red_mud":"drum",
 	"crude_oil":"drum",
@@ -197,7 +200,7 @@ const ORE_HOPPER := preload("res://assets/vehicles/trailer_trucks/ore_hopper.glb
 # Load the current fill on demand. Each heap stays resident for the life
 # of its visible instances, so unused haulage variants cost no mesh memory.
 static func heap_path(good:String,kind:String,quarter:int) -> String:
-	good={"vanadium_ore":"tantalum_ore","magnesium_ore":"gypsum","alumina":"gypsum","e_waste":"scrap"}.get(good,good)
+	good={"vanadium_ore":"tantalum_ore","magnesium_ore":"gypsum","alumina":"gypsum","e_waste":"scrap","compost":"lignin"}.get(good,good)
 	return "res://assets/goods/props/%s_%s_%d.glb" % [good,kind,25*quarter]
 
 const CARRY_SCALE := {"rods":0.82,"pallet":0.64,"can":1.0,"bottle":0.69,"tall":0.49,"drum":0.52,"tank":0.395,"ore":1.0,"slabs":1.0}

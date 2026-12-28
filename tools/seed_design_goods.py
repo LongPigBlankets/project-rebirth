@@ -75,7 +75,7 @@ GOODS = [
     ('thermoset_plastic', 'Thermoset Plastics', 'solid', 'polymer', G('Phenolic', 'Urea-formaldehyde / melamine', 'Unsaturated polyester', 'Epoxy')),
     ('thermoplastic', 'Thermoplastics', 'solid', 'polymer', G('PVC, polystyrene', 'Polyethylene, polypropylene', 'Acetal, polycarbonate, nylon, ABS', 'PTFE, polyimide')),
     ('salvaged_plastic', 'Salvaged Plastic', 'solid', 'polymer', None),
-    ('rubber', 'Rubber', 'solid', 'polymer', G('Natural / reclaimed', 'SBR / butyl', 'Neoprene / nitrile', 'Silicone')),
+    ('rubber', 'Rubber', 'solid', 'polymer', G('Salvaged', 'Standard', 'High-performance')),
     ('aramid', 'Aramid', 'solid', 'polymer', None),
     # 6 Consumables and media
     ('filter_media', 'Filter Media', 'solid', 'consumable', G("Clay / fuller's earth", 'Activated carbon', 'Ion exchange resin', 'Membrane')),

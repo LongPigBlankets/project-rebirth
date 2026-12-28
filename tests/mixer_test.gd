@@ -1,6 +1,6 @@
 extends SceneTree
 ## The three Mixers as installed: they fill their plots, their ports are where the pipes end, they move without leaving the plot, and
-## they mix concrete at the owner's pace. The wheel pan never takes a liquid good.
+## they mix concrete at the owner's pace. The wheel pan takes no process liquids other than water.
 const Factory:=preload("res://scripts/power_factory.gd")
 const Routes:=preload("res://scripts/module_routes.gd")
 const Contract:=preload("res://scripts/asset_contract.gd")
@@ -30,6 +30,7 @@ func models() -> void:
 		for port in row.ports:
 			var mark:=model.find_child("Port_"+port.id,true,false) as Node3D
 			expect(mark!=null and mark.position.distance_to(Contract.position(port,row.footprint))<.01,kind+" "+port.id)
+		model.free()
 	var pan:=Factory.create("mixer_g1")
 	expect(not pan.node("Fresh").visible,"An idle pan is empty")
 	# The beam lies along x at rest, so its box gives the true length that then goes round.
@@ -58,6 +59,7 @@ func models() -> void:
 	var shaft:float=tower.node("Shaft").rotation.x
 	for i in 20: tower.run(.2,true,false)
 	expect(tower.node("Shaft").rotation.x==shaft and tower.node("Arms").rotation.y>1. and not tower.node("Belt").visible,"A liquid turns the arms of the vat")
+	pan.free(); pot.free(); tower.free()
 func pace() -> void:
 	for i in 3:
 		var kind:String=Definitions.MIXERS[i]; var types:Dictionary=Definitions.BUILDING_TYPES[kind]; var w:=WorldState.new(false); w.research.cheat_unlock_all=true
@@ -65,7 +67,7 @@ func pace() -> void:
 		expect(CONCRETE in types.allowed_recipes and w.set_recipe(b,CONCRETE),kind+" mixes concrete")
 		var recipe:Dictionary=Definitions.RECIPES[CONCRETE]; var hourly:float=Lines.rate(w,b,recipe.production)*3600./recipe.duration*recipe.produces[0].qty
 		expect(hourly==[12.,24.,48.][i],"%s mixes %s an hour"%[kind,hourly]); expect(types.tech_level==[1,3,5][i],kind+" Tech Level")
-	for id in Definitions.BUILDING_TYPES.mixer_g1.allowed_recipes: expect(Definitions.RECIPES[id].product_family=="concrete","The wheel pan makes only concrete, not "+id)
+	for id in Definitions.BUILDING_TYPES.mixer_g1.allowed_recipes: expect(Definitions.RECIPES[id].product_family in ["concrete","fertiliser"],"Wheel pan recipe scope "+id)
 	expect("order_concrete_2_6cc1944e40c7" in Definitions.BUILDING_TYPES.mixer_g1.half_speed,"The wheel pan makes Concrete G2 at half speed")
 	for id in ["order_paint_1_0f6c15142435","order_lubricant_3_09c27ef8a3b5"]: expect(id in Definitions.BUILDING_TYPES.mixer_g2.allowed_recipes and id in Definitions.BUILDING_TYPES.mixer_g3.allowed_recipes,"Mixers G2 and G3 take "+id)
 	for kind in Definitions.BUILDING_TYPES:

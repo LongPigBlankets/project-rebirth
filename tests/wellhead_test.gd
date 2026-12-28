@@ -83,7 +83,7 @@ func _init() -> void:
 		var r:Dictionary=Definitions.RECIPES[id]
 		if r.production.is_empty():continue
 		if r.product_family=="crude_oil":crude.append(id)
-		if r.product_family=="methane" or r.product_family=="ethane":
+		if r.product_family in ["methane","ethane"] and "oil_g2" in hosts(id):
 			gases.append(id)
 			expect(r.production.get("field",false),"Direct field extraction")
 			expect(hosts(id)==["oil_g2"],"No water pump or refinery step")

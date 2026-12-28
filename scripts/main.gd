@@ -1900,8 +1900,10 @@ func _show_building(b) -> void:
 	if not b.under_construction:
 		building_facts.maintenance=_paragraph(inspector,"")
 		if Fields.supports(b.kind): building_facts.deposit=_paragraph(inspector,"")
-		if b.kind not in Definitions.POWER_ATTACHMENTS and b.kind!=Definitions.SCRUBBER: _recipe_controls(b)
-		if b.kind in Definitions.DUAL_JOB_SITES:
+		if b.kind not in Definitions.POWER_ATTACHMENTS and b.kind not in [Definitions.SCRUBBER,Definitions.POLYMER_HEAT]: _recipe_controls(b)
+		if b.kind==Definitions.POLYMER_HEAT and b.stats.has("refinery_core"):
+			_button(inspector,"Inspect Polymer Works",_select.bind("building",int(b.stats.refinery_core)))
+		if b.kind in Definitions.CORE_JOB_SITES:
 			preload("res://scripts/manufacturing_bays.gd").panel(self,b)
 		if b.kind in Definitions.GAS_POWER_PLANTS:
 			preload("res://scripts/gas_turbine_bays.gd").panel(self,b)

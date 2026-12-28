@@ -1,0 +1,100 @@
+"""Petroleum refinery conversion yard. Rear is +Y, east is the service edge."""
+from oil_services import *
+
+from coker_train import delayed_coker, kiln, coker_finish
+
+def cracking_pair(m):
+    m.group('Catalyst regenerator')
+    m.cyl(-2,1,.11,4.52,.65,'concrete',56)
+    m.cyl(-2,1,.76,3.66,7.24,'graphite',56)
+    m.cyl(-2,1,8,3.66,3,'cokeShell',56,4.3)
+    m.cyl(-2,1,11,4.3,10.8,'lagging',56)
+    m.oval(-2,1,21.8,4.3,4.3,2.48,'cokeShell',48)
+    for j in range(17):m.cyl(-2,1,11.25+.64*j,4.33,.044,'steel',56)
+    for z in [11.3,20.47]:
+        collar(m,-2,1,z,4.38,'oxide',.77,20)
+        ring_walk(m,-2,1,z+.58,4.3,1.1,.2)
+    cage(m,2.28,4,.12,21.09)
+    m.group('Cyclone reactor')
+    vessel(m,-11.8,1,.11,2.85,28.6,'brushed','oxide',legs=8.72)
+    frame(m,-14.1,-9.5,-1.3,3.3,[4.6,9.43],ends=(0,))
+    for z in [11,19,26.9]:
+        ring_walk(m,-11.8,1,z,2.86,1.05,.27)
+        collar(m,-11.8,1,z-.71,2.88,'oxide',.8)
+    cage(m,-15.16,1,.11,26.9)
+    m.group('Catalyst loop')
+    run(m,[(-2,-2.44,14),(-2,-5.38,14),(-5,-5.38,14),(-10.64,-5.38,24),(-12.6,-5.38,24),(-12.6,-1.55,24)],.73,'lagging')
+    run(m,[(-11.8,1,9),(-11.8,1,6.1),(-8.2,1,6.1),(-5.1,1,11.46)],.55,'steel')
+    run(m,[(-11.8,1,28.5),(-11.8,1,30.15),(-11.8,9,30.15),(-11.8,9,20),(-11.8,9,16.75),(8.68,9,16.75),(8.68,18.65,16.75)],.39,'inox')
+    m.group('Regenerator flue')
+    run(m,[(-2,1,24),(-2,1,26),(-2,6.94,26),(-2,6.94,31.28)],.45,'steel')
+    for z in (28,30.76):collar(m,-2,6.94,z,.57,'oxide',.42)
+    m.cyl(-2,6.94,31.28,.41,.02,'black')
+    m.group('Riser supports')
+    for x in [-8,4]:trestle(m,x,9,16.36)
+    for z in (16.1,22.3):
+        m.box(-2,6.94,z,1.45,1.52,.13,'ckFrame')
+    frame(m,-2.67,-1.33,6.3,7.58,[8.1,16.2,22.4,26],back=False)
+    for j in range(4):
+        a=Vector((-5,-5.38,14)); b=Vector((-10.64,-5.38,24)); v=(b-a).normalized()
+        pos=a.lerp(b,.2+j*.2)
+        m.rod(pos-v*.104,pos+v*.104,.79,'oxide',32)
+
+def coke_line(m):
+    m.group('Covered coke transfer')
+    for y in range(-12,14,5):trestle(m,-16.84,y,3.71,1.48)
+    m.box(-16.84,.5,3.7,1.53,26.7,.48,'gun')
+    for y in range(-12,14,2):
+        m.box(-16.84,y,4.18,1.58,1.96,.55,'galv',.09,.72)
+        m.box(-16.84,y,4.64,1.2,.13,.14,'gun')
+    m.box(-16.84,12.84,4.72,1.31,1.24,.63,'ckZinc',.08,1.77)
+    m.box(-16.84,12.84,5.35,2.12,1.99,.025,'ckCoal')
+    m.beam((-16.84,-12,4.27),(-12.55,-12,6.36),1.32,1.25,'steel')
+    m.box(-12.36,-12,.11,3.07,4.21,6.75,'ckIvory',.23)
+    m.box(-12.36,-12,6.86,3.21,4.36,.45,'gun')
+    m.cyl(-12.36,-12,7.31,.82,6.3,'steel',32)
+    run(m,[(-12.36,-12,13.5),(-12.36,-12,15.3),(-9,-12,15.3),(-9,-12,11.4),(-9,-18.8,10.22)],.61,'steel')
+    m.group('Kiln discharge hood')
+    m.box(2.31,-12,.11,2.69,4.6,5.71,'ckIvory',.12)
+    m.box(2.31,-12,5.82,2.98,4.87,.42,'gun')
+    kiln(m)
+    m.group('Coke takeoff')
+    run(m,[(2.4,-14,2.65),(2.4,-16.7,2.65),(2.4,-16.7,.2)],.64,'iron')
+    m.box(2.4,-16.7,.11,2.27,2.4,.54,'graphite')
+    for i in range(8):m.oval(2.4+m.rand.uniform(-.96,.96),-16.7+m.rand.uniform(-.96,.96),.66,.39,.41,.29,'debris')
+
+def cracking_coking(m):
+    delayed_coker(m)
+    cracking_pair(m)
+    furnace(m,-10.78,-22,26,False)
+    coke_line(m)
+    m.group('Hydrogen reactor')
+    vessel(m,8.65,1.66,.12,2.88,20.4,'jacket','china',legs=1.88)
+    for z in (3.44,10,18.56):
+        collar(m,8.65,1.66,z,2.975,'fuelblue',.57,24)
+    ring_walk(m,8.65,1.66,17.85,2.9,1.09,.21)
+    cage(m,12,1.66,.111,17.85)
+    vessel(m,5.42,-4.93,.11,1.51,10.8,'brushed','china',legs=1.46)
+    run(m,[(8.65,1.66,20.42),(8.65,1.66,22.25),(8.65,-4.93,22.25),(5.42,-4.93,22.25),(5.42,-4.93,10.8)],.294)
+    run(m,[(5.42,-6.33,5),(5.42,-6.97,5),(5.42,-6.97,6.86),(-.86,-6.97,6.86),(-.86,-25.25,6.86),(-.86,-25.25,2.4)],.22,'china')
+    for y in [-8.1,-16.5]:trestle(m,-.86,y,6.64)
+    compressor(m,-.26,-25.25)
+    m.group('Recycle loop')
+    run(m,[(-3.96,-25.25,3.45),(-3.96,-25.25,9.24),(14.31,-25.25,9.24),(14.31,-11.9,9.24),(12.94,-11.9,9.24),(12.94,-1.52,9.24),(9.68,-1.52,9.24),(9.68,-.83,9.24)],.247,'jacket')
+    for y in [-22,-15,-5]:trestle(m,14.31 if y < -11 else 12.94,y,8.99,1.02)
+    m.group('Cooling booster')
+    pump(m,10.05,-26.81,'viridian',1.2)
+    run(m,[(8.502,-25.226,2.85),(8.502,-25.226,5.75),(9.26,-25.226,5.75),(9.26,-23.15,5.75),(9.26,-23.15,3.36)],.16,'china')
+    m.group('Feed rack')
+    for x in (-4.24,9.89):trestle(m,x,-8.2,7.59,1.33)
+    for x in (-4.24,9.89):m.box(x,-8.2,7.59,.28,.29,.05,'gun')
+    m.group('Heater branch')
+    run(m,[(-6.32,-8.2,7.8),(-6.32,-17.31,7.8),(-7.47,-17.31,7.8),(-7.47,-18.17,7.8)],.21)
+    trestle(m,-6.32,-16.32,7.59,1.45)
+    m.group('Column side draws')
+    # Three separate side draw lines and sealed penetrations to the buried
+    # battery limit, leaving the fourth draw dedicated to the service port.
+    for x,y in [(9.777,16.013),(10.5,15.583),(11.223,16.013)]:
+        m.cyl(x,y,.11,.319,.223,'ckFrame')
+        m.cyl(x,y,.333,.237,.091,'yellow')
+    utilities(m,[(12.4,8.1,9.8),(12.4,18.65,9.8)],[(-10.66,-8.2,7.8),(-10.66,-8.2,12.75),(-10.66,-1.43,12.75)],[(10.67,0,3.55)],coker=True)

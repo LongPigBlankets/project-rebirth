@@ -95,10 +95,8 @@ def build(stage,camera,save,render,grades=(1,2)):
             s=-1 if slot.startswith('west') else 1
             y=30 if slot.endswith('north') else -30
             T=Matrix.Translation((40*s,y,0))@Matrix.Diagonal((-s,1,1,1))
-            hot=name in ('smelting','steelmaking')
-            version=grade if hot else 1
-            source=OUT.with_name('attachments-g%d'%version)
-            bays[name]=append(sc,source/(name+'.blend'),name.replace('_',' ').title()+' G%d'%version,T)
+            source=OUT.with_name('attachments-g%d'%grade)
+            bays[name]=append(sc,source/(name+'.blend'),name.replace('_',' ').title()+' G%d'%grade,T)
             connections[name]=verify(core,bays[name],name)
         sc['verified_mouths']=json.dumps(connections)
         label='attached' if grade==1 else 'attached_g2'
@@ -118,9 +116,14 @@ def build(stage,camera,save,render,grades=(1,2)):
         camera(sc,'front_bays'+str(grade),(0,-30,8),(.054,-1,1.62),132,(2280,1250))
         camera(sc,'west_melt'+str(grade),(-33,-33,6),(.37,-1,1.87),60,(1536,1480))
         camera(sc,'east_melt'+str(grade),(33,-30,7),(-.23,-1,1.87),62,(1536,1480))
+        if grade==2:
+            camera(sc,'rear_bays2',(0,30,7),(.043,-1,1.81),132,(2280,1300))
         sc.camera=sc.objects[label]
         save(OUT/(label+'.blend'))
         sc.cycles.samples=4
+        if 'north' in sys.argv:
+            render(sc,['rear_bays2',label] if grade==2 else [label,'overhead','reverse'])
+            continue
         if 'flow' in sys.argv:
             render(sc,[k+str(grade) for k in ('front_bays','west_melt','east_melt')]+[label])
             if grade==1:render(sc,['hearths','overhead','channel','reverse'])

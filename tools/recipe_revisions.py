@@ -77,7 +77,8 @@ VEHICLES = {
     ('military_vehicles', 4, 'Vehicle overhaul'): [DIESEL],
 }
 GRADES = {('piping', 1): 'Clay, lead or iron', ('piping', 2): 'Steel or copper',
-          ('wire', 1): 'Iron or salvaged'}
+          ('wire', 1): 'Iron or salvaged', ('rubber', 1): 'Salvaged',
+          ('rubber', 2): 'Standard', ('rubber', 3): 'High-performance'}
 # Owner, 26 December 2026: stale diesel can be freshened from Tech Level 2.
 # Water settles out in the tank and clay filters take out the gums.
 FRESHEN = 'order_diesel_2_80027911464e'
@@ -529,6 +530,9 @@ def manufacture(good, name, level, label, group, domain, hosts, consumes, detail
 
 
 ADDED = [
+    manufacture('rubber', 'Rubber', 1, 'Reclaim discarded tyres', 'Chemicals',
+                'mechanical', ['waste_g1', 'waste_g2'], [dict(need('tyre'), qty=2)],
+                'Separate the rubber from two tyres. Damaged tyres on wrecks yield salvaged rubber directly.'),
     # Owner: Ranged Weapons G2 must not depend on finding or making a G1.
     manufacture('ranged_weapons', 'Ranged Weapons', 2, 'Armoury production', 'Defence and fieldwork',
                 'weaponry', ['armoury_g2', 'armoury_g3', 'armoury_g4'],
@@ -608,6 +612,122 @@ PETROCHEMICAL_TRAINS = {
 }
 
 
+# Each batch is a game-scale net bill, including separation losses. Feed
+# grades identify different substances here, not merely better substitutes.
+def gas_order(key, label, feeds, products, *, host='gas_reactor_g3', catalyst=None, detail=''):
+    def item(row, output):
+        good, qty, *levels = row
+        grade = levels[0] if levels else 1
+        if output:
+            return dict(good=good, qty=qty, grade=grade)
+        exact = good in ('fuel_gas','olefins','steam')
+        return dict(need(good,grade,grade if exact else None),qty=qty)
+    family = products[0][0]
+    title = {'carbon_monoxide':'Carbon Monoxide','fuel_gas':'Fuel Gas G2',
+             'olefins':'Olefins G1'}.get(family,family.title())
+    spec = dict(group='Oil and gases',station='Gas conversion',label=label,detail=detail,source='')
+    if catalyst:
+        spec['catalyst']=need(catalyst)
+    return dict(id='order_'+key,name=title+' · '+label,product_family=family,
+                building_type=host,hosts=[host],duration=3600,knowledge_domain='mechanical',
+                consumes=[item(f,False) for f in feeds],produces=[item(p,True) for p in products],
+                production=spec,requires=[dict(capability='production_orders',min_level=1)])
+
+
+STEAM=('steam',10)
+HOT=('heat',1,2)
+POWER=('electricity',1)
+HYDROGEN_ROUTES = [
+    gas_order('ethane_reforming','Reform ethane',
+              [('ethane',10),('steam',14),HOT],[('hydrogen',3),('carbon_monoxide',16)]),
+    gas_order('lpg_reforming','Reform LPG for hydrogen',
+              [('fuel_gas',10,1),('steam',14),HOT],[('hydrogen',3),('carbon_monoxide',17)]),
+    gas_order('naphtha_reforming_hydrogen','Reform naphtha for hydrogen',
+              [('naphtha',12,2),('steam',13),HOT],[('hydrogen',2),('carbon_monoxide',15)]),
+    gas_order('methane_partial_oxidation','Partially oxidise methane',
+              [('methane',8),('oxygen',8),POWER],[('hydrogen',1.5),('carbon_monoxide',13)]),
+    gas_order('methane_pyrolysis','Split methane into hydrogen and solid carbon',
+              [('methane',10),('heat',2,3),POWER],[('hydrogen',2),('carbon',7)]),
+    gas_order('methane_dry_reforming','Dry reform methane with CO₂',
+              [('methane',8),('carbon_dioxide',22),('heat',2,2)],[('hydrogen',1.5),('carbon_monoxide',25)]),
+    gas_order('methanol_reforming','Steam reform methanol',
+              [('methanol',10),('steam',5),('heat',1)],[('hydrogen',1.25),('carbon_dioxide',10)],
+              catalyst='catalyst_cu_zn'),
+    gas_order('ethanol_reforming','Steam reform ethanol',
+              [('ethanol',10),STEAM,HOT],[('hydrogen',1.75),('carbon_dioxide',14)]),
+    gas_order('ethanol_syngas','Reform ethanol to syngas',
+              [('ethanol',10),('steam',4),HOT],[('fuel_gas',9,2)]),
+]
+GAS_RECOVERY = [
+    gas_order('syngas_separation','Separate syngas',
+              [('fuel_gas',10,2),POWER],[('carbon_monoxide',8),('hydrogen',1)],host='separator_g3'),
+    gas_order('syngas_shift','Shift and scrub syngas',
+              [('fuel_gas',10,2),('steam',6),('amine',1)],[('hydrogen',1.5),('carbon_dioxide',12)],
+              host='contactor_g3'),
+    gas_order('hydrogen_recovery','Recover hydrogen from purified gas',
+              [('fuel_gas',10,3),('filter_media',1,2),POWER],[('hydrogen',1),('carbon_dioxide',3)],
+              host='separator_g3',detail='Recover the hydrogen fraction and capture CO₂ from the spent tail gas.'),
+    gas_order('syngas_methanation','Shift and methanate syngas',
+              [('fuel_gas',16,2),('steam',2),POWER],[('methane',5),('carbon_dioxide',6),('water',4)]),
+    gas_order('co_methanation','Methanate carbon monoxide',
+              [('carbon_monoxide',14),('hydrogen',3),POWER],[('methane',7),('water',8)]),
+    gas_order('co2_methanation','Methanate captured CO₂',
+              [('carbon_dioxide',11),('hydrogen',2),POWER],[('methane',3),('water',8)]),
+    gas_order('reverse_shift','Reverse water-gas shift',
+              [('carbon_dioxide',22),('hydrogen',1),HOT],[('carbon_monoxide',13),('water',8)]),
+]
+CARBON_CHAINS = [
+    gas_order('methane_coupling','Oxidatively couple methane',
+              [('methane',12),('oxygen',12),HOT],[('ethane',5),('olefins',2),('carbon_dioxide',5),('water',8)],
+              detail='Advanced route. Separate the mixed C₂ products. Carbon lost to oxidation leaves as CO₂.'),
+    gas_order('ethane_hydrogenolysis','Split ethane with hydrogen',
+              [('ethane',15),('hydrogen',1),HOT],[('methane',14)]),
+    gas_order('olefin_hydrogenation','Hydrogenate light olefins',
+              [('olefins',14,2),('hydrogen',1),POWER],[('ethane',13)],
+              detail='Uses the ethylene-rich light cut, not the heavy fraction.'),
+    gas_order('methanol_to_olefins','Convert methanol to mixed olefins',
+              [('methanol',12),HOT],[('olefins',3),('water',5)],catalyst='catalyst_zeolite'),
+    gas_order('olefin_hydration','Hydrate the ethylene-rich cut',
+              [('olefins',14,2),STEAM,POWER],[('ethanol',25)]),
+    gas_order('methanol_homologation','Extend methanol to ethanol',
+              [('methanol',10),('carbon_monoxide',7),('hydrogen',1),HOT,POWER],
+              [('ethanol',11),('water',4)],detail='Advanced synthesis. The additional carbon comes from carbon monoxide.'),
+]
+GAS_ORDERS = HYDROGEN_ROUTES + GAS_RECOVERY + CARBON_CHAINS
+for section, rows in [('Hydrogen and reforming',HYDROGEN_ROUTES),
+                      ('Gas recovery and conversion',GAS_RECOVERY),
+                      ('Hydrocarbons and alcohols',CARBON_CHAINS)]:
+    PETROCHEMICAL_TRAINS[section]=[(r['id'].removeprefix('order_'),r['production']['label']) for r in rows]
+PETROCHEMICAL_TRAINS['Olefin production and separation'].append(('olefins_1_a58865f6104c','Dehydrate ethanol'))
+PETROCHEMICAL_TRAINS['Refined products'].append(('methanol_1_d22ba507dd7f','Hydrogenate captured CO₂'))
+
+PURIFICATION_ORDERS = {r['id'] for r in GAS_RECOVERY} | {
+    'order_fuel_gas_2_3d74df7029a8','order_fuel_gas_3_c9b2428cc27a','order_fuel_gas_3_e997c910b350'}
+
+
+def gas_conversions(orders):
+    ids={r['id'] for r in GAS_ORDERS}
+    orders[:]=[r for r in orders if r['id'] not in ids]
+    orders.extend(dict(r,hosts=r['hosts'].copy(),production=r['production'].copy()) for r in GAS_ORDERS)
+    # Old one-for-one placeholders would breed hydrogen when reversed.
+    # Change the standalone bills before generating their integrated copies.
+    quantities={
+        'order_hydrogen_1_4e9ac772eeef': ([8,10,1],[2.5,13]),
+        'order_hydrogen_1_0d9dab7ade51': ([14,10],[0.9,20]),
+        'order_olefins_2_6289d6061530': ([2,1,1,1],[1.6,0.1]),
+        'order_olefins_1_a58865f6104c': ([10],[4,3]),
+    }
+    for r in orders:
+        if r['id'] in quantities:
+            inputs,outputs=quantities.pop(r['id'])
+            for terms,amounts in [(r['consumes'],inputs),(r['produces'],outputs)]:
+                assert len(terms)==len(amounts)
+                for term,qty in zip(terms,amounts):
+                    term['qty']=qty
+    assert not quantities
+
+
+
 # Distinguish e.g. heavy-oil lubricant from the later olefin-based route.
 PETROLEUM_PROCESSES = {(product, frozenset(feeds.split())) for product, feeds in [
     ('light_oil', 'crude_oil'),  # five distillation cuts
@@ -632,6 +752,8 @@ CHEMICAL_STATIONS = {
 
 def chemical_order(order):
     station = order['production']['station']
+    if order['product_family']=='fertiliser':
+        return station=='Granulator' and order['produces'][0]['grade'] in (2,3)
     return (station in CHEMICAL_STATIONS or
             (station == 'Mixer' and order['product_family'] in {'paint','cleaning_products'}))
 
@@ -703,11 +825,15 @@ def metal_refining(orders):
         feed = mould['consumes'][0]
         assert len(mould['produces']) == 1 and mould['produces'][0]['qty'] == cooler['consumes'][0]['qty']
         assert feed['good'].startswith('molten_') and feed['min_grade'] == feed['max_grade'] == metal['grade'] == key[1]
+        cooling_feed = cooler['consumes'][1:]
+        # Standalone steel coolers have a coolant tank. The core still needs
+        # the water in its combined order when rebuilding the catalogue.
+        if metal['good'] == 'steel' and not cooling_feed:
+            cooling_feed = [line('water', STEEL_WATER[metal['grade']])]
         name = cooler['name'].removeprefix('Cool ').split(' · ')[0]
         orders.append(dict(cooler, id=f"order_refinery_cast_{metal['good']}_{metal['grade']}",
                            name=name+' · Cast and cool', building_type=core, hosts=[core],
-                           consumes=mould['consumes'] + cooler['consumes'][1:] + (
-                               [line('water', STEEL_WATER[metal['grade']])] if metal['good'] == 'steel' else []),
+                           consumes=mould['consumes'] + cooling_feed,
                            duration=mould['duration'] + cooler['duration'],
                            production=dict(group='Metals', station='Metal Refinery', label='Cast and cool',
                                            casting=[mould['id'], cooler['id']])))
@@ -774,6 +900,7 @@ def cokers(orders):
                                        detail='Filters and a feed tower clean the aromatics, so that the coke grows in needles. It becomes the best graphite.')
     # A batch of 12 in and 12 out, as for residue, with less coke and more light cut. The amounts are provisional.
     heavy = json.loads(json.dumps(by_id[green]))
+    heavy['production'].pop('specialist', None)
     heavy.update(id='order_coke_1_heavy_oil', name='Petroleum Coke G1 · Coke heavy oil',
                  consumes=[line('heavy_oil_fraction', 10), line('steam', 2, 1, 1), line('heat', 1), line('electricity', .01)],
                  produces=[out('coke', 2), out('naphtha', 5, 2), out('fuel_gas', 3), out('sour_water', 2)])
@@ -833,6 +960,262 @@ def leave_metals(orders):
         order['building_type'] = 'wet_refining'
 
 
+
+# Keep shared orders on their original machines. The refinery and gas plant
+# attachments also take ordinary jobs, but only their own specialties get 1.5x.
+# Additional game units per 100 crude, outside the three saleable cuts.
+# Columns are oil waste, vacuum residue, sour water and airborne exhaust.
+CRUDE_WASTE = {
+    'order_light_oil_1_84032542c276': (1, 2, 3, 1),  # heavy
+    'order_light_oil_1_452b021af265': (2, 3, 2, 2),  # light
+    'order_light_oil_1_5fce48a365b0': (2, 3, 2, 2),  # medium
+    'order_light_oil_1_edd13a08469d': (4, 6, 6, 6),  # advanced light
+    'order_light_oil_1_dd33bd723405': (4, 6, 4, 6),  # advanced medium
+}
+LOOP_WASTE = {
+    'heavy': (6, 12, 10, 8),
+    'medium': (10, 12, 8, 12),
+    'light': (10, 12, 12, 12),
+}
+
+OIL_SPECIALTIES = {
+    'distillation': {*CRUDE_WASTE, 'order_vacuum_residue_1_30c375e46c25'},
+    'fuel_finishing_recovery': {
+        'order_naphtha_2_1d252230ba1d',
+        'order_naphtha_2_66f9d8544c1e',
+        'order_kerosene_1_75bb21ee5323',
+        'order_diesel_2_890c4fe6ca89',
+        'order_diesel_2_80027911464e',
+        'order_lubricant_1_37065c111875'},
+    'cracking_coking': {'order_fuel_gas_1_0e0e7d85650f', 'order_hydrocracking',
+                        'order_coke_1_4ddba6c06e55', 'order_coke_2_368b880e9a0e',
+                        'order_coke_3_34784e2d57d1', 'order_visbreaking'},
+    'steam_cracker': {'order_'+key for key,_ in PETROCHEMICAL_TRAINS['Olefin production and separation']} |
+                     {'order_methane_coupling','order_methanol_to_olefins','order_olefin_hydrogenation'},
+    'gas_treatment': PURIFICATION_ORDERS,
+    'synthesis_finishing': {
+        'order_methanol_1_d22ba507dd7f', 'order_methanol_1_b54e56d83f36',
+        'order_lubricant_2_604be0e270b5', 'order_solvent_2_5b42ede540b1',
+        'order_olefin_hydration', 'order_methanol_homologation'},
+    'reformer': {'order_fuel_gas_2_6e84b8688a1e', 'order_fuel_gas_2_a6af2b673920',
+                 'order_aromatics_1_b1f083cc1541', 'order_hydrogen_1_4e9ac772eeef',
+                 'order_hydrogen_1_0d9dab7ade51', 'order_ethane_hydrogenolysis'} | {r['id'] for r in HYDROGEN_ROUTES},
+}
+
+
+# A shared solvent recipe can also have a petrochemical specialist. Only
+# the bay where it is running supplies a bonus.
+POLYMER_SPECIALISTS = {
+    'solvent': 'solvent_recovery',
+    'thermoset_plastic': 'solvent_recovery',
+    'thermoplastic': 'extrusion_granulation',
+    'rubber': 'rubber_curing',
+}
+
+
+def polymer_attachments(orders):
+    for r in orders:
+        hosts = r['hosts']
+        if r['product_family'] == 'solvent':
+            for kind in ('polymer_works_g1', 'polymer_works_g2'):
+                if kind not in hosts:
+                    hosts.append(kind)
+        if 'polymer_works_g1' not in hosts:
+            continue
+        for bay in dict.fromkeys(POLYMER_SPECIALISTS.values()):
+            if bay not in hosts:
+                hosts.append(bay)
+        if r['product_family'] in POLYMER_SPECIALISTS:
+            r['production']['polymer_specialist'] = POLYMER_SPECIALISTS[r['product_family']]
+
+
+def toxic_waste(export):
+    """Only these wet gold and chlorinated solvent processes need pretreatment."""
+    if not any(g['id']=='toxic_waste' for g in export['goods']):
+        export['goods'].append(dict(id='toxic_waste', name='Toxic Waste', category='volume',
+                                    unit='L', display_unit='L', transport_class='liquid',
+                                    tags=['waste','catalogue']))
+        export['grades'].append(dict(good_id='toxic_waste', level=1, name='Standard',
+                                     value_mult=1, icon_modifier=''))
+    sources = {
+        'order_gold_ore_1_a5b1d6815bf6': 'Wet concentration leaves Toxic Waste. Dry mining produces none.',
+        'order_gold_1_a9a49296273f': 'Refining gold concentrate leaves Toxic Waste for filtration.',
+        'order_solvent_3_4abc5d77fc98': 'Make chlorinated degreaser. Send Toxic Waste for filtration.',
+        'order_solvent_3_3e04636f89a4': 'Recover degreaser from machine shop returns. The residue is Toxic Waste.',
+        'order_moving_parts_2_01cca660fef0': 'Degrease scrap for reuse. Collect the contaminated wash as Toxic Waste.',
+    }
+    orders=export['recipes']
+    by_id={r['id']:r for r in orders}
+    for key, detail in sources.items():
+        r=by_id[key]
+        r['production']['detail']=detail
+        # Replace the old direct sludge output on gold, keeping the metal first.
+        r['produces']=[t for t in r['produces'] if t['good'] not in ('toxic_sludge','toxic_waste')]
+        r['produces'].append(dict(good='toxic_waste',grade=1,qty=1))
+    key='order_filter_toxic_waste'
+    orders[:]=[r for r in orders if r['id']!=key]
+    orders.append(dict(
+        id=key, name='Toxic Sludge · Filter toxic waste', product_family='toxic_sludge',
+        duration=3600, knowledge_domain='mining', hosts=['water_g2'], building_type='water_g2',
+        consumes=[dict(need('toxic_waste'),qty=5), need('filter_media',2), need('electricity')],
+        produces=[dict(good='toxic_sludge',grade=1,qty=1),dict(good='wastewater',grade=1,qty=4)],
+        production=dict(group='Water treatment', station='Water Treatment Facility',
+                        label='Filter toxic waste', gate='Water Treatment Facility G2',
+                        detail='Collect the concentrated sludge. Return the wastewater for ordinary treatment.'),
+        requires=[dict(capability='production_orders',min_level=1)]))
+
+
+TRAY = 'advanced_fractionating_tray'
+
+
+def crude_waste(order, rates):
+    crude = next(t['qty'] for t in order['consumes'] if t['good']=='crude_oil')
+    oil, residue, water, exhaust = rates
+    streams = {'vacuum_residue':residue, 'oil_waste':oil, 'sour_water':water}
+    products = [t for t in order['produces'] if t['good'] not in streams]
+    assert sum(t['qty'] for t in products)==crude
+    def per_batch(qty):
+        return qty * crude / 100 if crude != 100 else qty
+    order['produces'] = products + [dict(good=good,grade=1,qty=per_batch(qty))
+                                    for good,qty in streams.items()]
+    order['emits'] = [dict(good='polluted_exhaust',field='air',qty=per_batch(exhaust),must_be_captured=False)]
+
+
+def fractionating_loops(orders):
+    # A closed recycle train occupies the entire bay. Never share these
+    # recipes with the core, the ordinary columns, or other refinery lines.
+    orders[:] = [r for r in orders if r['building_type'] != TRAY]
+    for order in orders:
+        if order['id'] in CRUDE_WASTE:
+            crude_waste(order, CRUDE_WASTE[order['id']])
+    cuts = {'heavy':'heavy_oil_fraction', 'medium':'medium_oil_fraction', 'light':'light_oil'}
+    for target, good in cuts.items():
+        products = [dict(good=good, grade=1, qty=96)]
+        products.extend(dict(good=other, grade=1, qty=2) for other in cuts.values() if other != good)
+        label = f'Looped {target.title()} Fraction Targeting'
+        orders.append(dict(
+            id='order_looped_'+target+'_fraction', name=label, product_family=good,
+            building_type=TRAY, hosts=[TRAY], duration=3600, knowledge_domain='mechanical',
+            consumes=[dict(need('crude_oil'),qty=100),dict(need('electricity'),qty=.3)],
+            produces=products,
+            production=dict(group='Oil and gases',station='Advanced Fractionating Tray',
+                            label=label,split=True,gate='Advanced Fractionating Tray G1 · TL5',
+                            detail='One target per tray. Reprocess the residue and oil waste. Strip sour water for sulphur and ammonia.'),
+            requires=[dict(capability='production_orders',min_level=1)]))
+        crude_waste(orders[-1], LOOP_WASTE[target])
+
+
+def oil_attachments(orders):
+    orders[:] = [r for r in orders if r['id'] not in ('order_hydrocracking','order_visbreaking')]
+    orders.append(dict(
+        id='order_hydrocracking', name='Medium Oil Fraction · Hydrocracking',
+        product_family='medium_oil_fraction', building_type='cracking_coking', hosts=['cracking_coking'],
+        duration=3600, knowledge_domain='mechanical',
+        consumes=[dict(need('heavy_oil_fraction'),qty=10),dict(need('hydrogen'),qty=2),need('heat',2)],
+        produces=[dict(good='medium_oil_fraction',grade=1,qty=7),
+                  dict(good='light_oil',grade=1,qty=3)],
+        production=dict(group='Oil and gases',station='Cracking & Coking',label='Hydrocracking',
+                        detail='Use hydrogen to favour the middle fraction for diesel and kerosene.'),
+        requires=[dict(capability='production_orders',min_level=1)]))
+    orders.append(dict(
+        id='order_visbreaking', name='Heavy Oil Fraction · Visbreaking',
+        product_family='heavy_oil_fraction', building_type='cracking_coking', hosts=['cracking_coking'],
+        duration=3600, knowledge_domain='mechanical',
+        consumes=[dict(need('vacuum_residue'),qty=10),need('heat')],
+        produces=[dict(good='heavy_oil_fraction',grade=1,qty=7),
+                  dict(good='medium_oil_fraction',grade=1,qty=2),
+                  dict(good='naphtha',grade=2,qty=1)],
+        production=dict(group='Oil and gases',station='Cracking & Coking',label='Visbreaking',
+                        detail='Convert vacuum residue to liquid fractions and fresh naphtha instead of coke.'),
+        requires=[dict(capability='production_orders',min_level=1)]))
+    fractionating_loops(orders)
+    # Share the existing coker order, including its inputs and grade.
+    needle=next(r for r in orders if r['id']=='order_coke_3_34784e2d57d1')
+    needle['name']='Petroleum Coke G3 · Needle coke'
+    needle['production']['label']='Produce needle coke'
+    for r in orders:
+        hosts=r['hosts']
+        spec=r['production']
+        original=spec.get('derived_from',r['id'])
+        # Never give a self-contained bay the standalone linked-line version.
+        if 'petrochemical_plant_g1' in hosts:
+            options=['steam_cracker','reformer','gas_treatment','synthesis_finishing']
+        elif 'petroleum_refinery_g1' in hosts or r['id'] in OIL_SPECIALTIES['cracking_coking']:
+            options=['cracking_coking']
+            if 'petroleum_refinery_g1' in hosts:
+                options.extend(['distillation','fuel_finishing_recovery'])
+        else:
+            continue
+        for bay in options:
+            if bay not in hosts: hosts.append(bay)
+            if original in OIL_SPECIALTIES[bay]: spec['specialist']=bay
+    for bay,expected in OIL_SPECIALTIES.items():
+        found=[r for r in orders if r['production'].get('specialist')==bay]
+        assert len(found)==len(expected) and all(bay in r['hosts'] and 'line' not in r['production'] for r in found)
+
+def rubber_orders(export):
+    """Recovery replaces gathering. The silicone and chlorinated routes share a grade."""
+    export['grades'] = [g for g in export['grades'] if (g['good_id'], g['level']) != ('rubber', 4)]
+    orders = export['recipes']
+    for order in orders:
+        family = order['product_family']
+        spec = order['production']
+        inputs = {line['good']: line for line in order['consumes']}
+        if family == 'rubber':
+            if 'tyre' in inputs:
+                spec['station'] = 'Waste Treatment Plant'
+                continue
+            product = order['produces'][0]
+            if 'silicon' in inputs:
+                product['grade'] = 3
+                order['id'] = order['id'].replace('order_rubber_4_', 'order_rubber_3_')
+                label = 'High-performance · Silicone'
+            elif 'chlorine' in inputs:
+                label = 'High-performance · Neoprene / nitrile'
+            else:
+                label = 'Standard · SBR / butyl'
+            spec['label'] = label
+            order['name'] = f"Rubber G{product['grade']} · {label}"
+        elif family == 'tyre' and ('steel' in inputs or 'fabric' in inputs):
+            inputs['rubber']['min_grade'] = 2
+        elif family == 'industrial_protective_equipment' and order['produces'][0]['grade'] >= 3:
+            inputs['rubber']['min_grade'] = 3
+        elif family == 'insulator' and 'thermoplastic' in inputs and 'rubber' not in inputs:
+            order['consumes'].append(need('rubber', 3))
+
+
+def organic_fertiliser(export):
+    """Waste sites mature feedstock, mixers finish the organic blend."""
+    if not any(g['id']=='compost' for g in export['goods']):
+        export['goods'].append(dict(id='compost', name='Compost', category='mass', unit='kg',
+                                    display_unit='kg', transport_class='bulk', tags=['haulable','catalogue','residue']))
+        export['grades'].append(dict(good_id='compost', level=1, name='Mature compost',
+                                     value_mult=1, icon_modifier=''))
+    rows=export['recipes']
+    compost={
+        'Compost spoiled food': ('food', 'Screen spoiled food and crop residues. Recover dirt alongside the compost.'),
+        'Compost plant waste': ('plants', 'Moisten crop residues and let the compost mature.'),
+        'Treat organic waste': ('biowaste', 'Heat-treat biowaste before composting it with crop residues.'),
+    }
+    for r in rows:
+        label=r['production'].get('label','')
+        if label not in compost or 'waste_g1' not in r['hosts']: continue
+        key,detail=compost[label]
+        r.update(id='order_compost_'+key,product_family='compost',name='Compost · '+label)
+        r['produces'][0]['good']='compost'
+        r['production']['detail']=detail
+    for key,label,seconds in [('dry','Blend mature compost',7200),('hot','Warm blend with piped hot water',3600)]:
+        inputs=[dict(need('agricultural_waste'),qty=2),dict(need('compost'),qty=2),need('dirt')]
+        if key=='hot': inputs.append(need('hot_water'))
+        recipe=manufacture('fertiliser','Fertiliser',1,label,'Chemicals','mechanical',
+                           ['mixer_g1','mixer_g2'],inputs,
+                           'Each batch makes one unit of organic fertiliser in a Mixer. One unit of piped hot water halves the mixing time.')
+        recipe.update(id='order_organic_fertiliser_'+key,duration=seconds)
+        recipe['production']['station']='Mixer'
+        rows[:]=[r for r in rows if r['id']!=recipe['id']]
+        rows.append(recipe)
+
+
 def revise(export):
     shift_copper(export['recipes'])
     shift_acid(export['recipes'])
@@ -856,7 +1239,8 @@ def revise(export):
                 recipe['consumes'].append(dict(line))
     assert not pending and not vehicles, f'The review no longer contains {[*pending, *vehicles]}'
     added = {recipe['id']: recipe for recipe in ADDED}
-    export['recipes'] = [r for r in export['recipes'] if r['id'] not in added]
+    export['recipes'] = [r for r in export['recipes'] if r['id'] not in added
+                         and not (r['product_family'] == 'rubber' and r['production'].get('field'))]
     for recipe in added.values():
         family = [i for i, r in enumerate(export['recipes']) if r['product_family'] == recipe['product_family']]
         export['recipes'].insert(family[-1]+1, recipe)
@@ -866,6 +1250,9 @@ def revise(export):
     at = next(i for i, g in enumerate(export['grades']) if g['good_id'] == 'concrete_block')
     export['grades'][at:at] = [dict(good_id='concrete', level=i+1, name=n, value_mult=v, icon_modifier='')
                                for i, (n, v) in enumerate([('Lime concrete', 1), ('Slag concrete', 1.5), ('Portland concrete', 2.3)])]
+
+
+    rubber_orders(export)
     for grade in export['grades']:
         grade['name'] = GRADES.get((grade['good_id'], grade['level']), grade['name'])
     # A self-contained facility can run the same processes internally.
@@ -886,8 +1273,9 @@ def revise(export):
     chemical='chemical_plant_g1'
     polymer='polymer_works_g1'
     orders[:]=[r for r in orders if r['building_type'] not in (plant,chemical,polymer)]
+    gas_conversions(orders)
     approved={'order_'+key for rows in PETROCHEMICAL_TRAINS.values() for key,_ in rows}
-    assert len(approved)==15
+    assert len(approved)==39
     for original in list(orders):
         spec=original['production']
         if original['id'] in approved:
@@ -895,6 +1283,8 @@ def revise(export):
             host,station=plant,'Petrochemical Plant'
         elif chemical_order(original):
             host,station=chemical,'Chemical Plant'
+        elif original['product_family']=='rubber' and spec['station']=='Rubber works':
+            host,station=polymer,'Polymer Works'
         elif spec.get('station')=='Polymer plant' and spec.get('line') and 'waste_g1' not in original['hosts']:
             host,station=polymer,'Polymer Works'
         else:
@@ -924,12 +1314,27 @@ def revise(export):
     core_hosts={plant,chemical,polymer,'petroleum_refinery_g1','metal_refinery_g1',factory}
     for order in orders:
         hosts=order['hosts']
+        if chemical in hosts:
+            family=order['product_family']
+            if family in ('paint','cleaning_products') or (family=='fertiliser' and order['produces'][0]['grade'] in (2,3)):
+                order['production']['chemical_specialist']='blending_formulation'
+            elif family.startswith('catalyst_'):
+                order['production']['chemical_specialist']='catalyst_preparation'
+            elif family in ('alkali','lithium_salt'):
+                order['production']['chemical_specialist']='salts_alkalis'
+            elif family in ('acid','amine','fluorine','formaldehyde','phosgene') or (family=='solvent' and order['produces'][0]['grade']==3):
+                order['production']['chemical_specialist']='reaction_recovery'
+            else:
+                raise ValueError(f"Missing Chemical Plant specialist for {order['id']}")
         if manufacturing_order(order) and factory not in hosts:
             hosts.append(factory)
         for site in list(hosts):
             if site in core_hosts:
                 advanced=site.removesuffix('_g1')+'_g2'
                 if advanced not in hosts:hosts.append(advanced)
+        if chemical in hosts:
+            for attachment in ('blending_formulation','catalyst_preparation','salts_alkalis','reaction_recovery'):
+                if attachment not in hosts:hosts.append(attachment)
     # Power is displayed in kW. Electricity recipes use MWh per game-hour.
     # These are dedicated generator orders, independent of shaft generators.
     for grade,kw in ((1,5000),(2,10000)):
@@ -944,6 +1349,12 @@ def revise(export):
             production=dict(group='Heat and fuels',station='Gas Power Plant',
                             label='Gas turbine generation',detail='Continuous supply. Unused power is discarded.'),
             requires=[dict(capability='production_orders',min_level=1)]))
+    oil_attachments(orders)
+    polymer_attachments(orders)
+    toxic_waste(export)
+    organic_fertiliser(export)
+    import process_energy
+    process_energy.apply(orders)
     return export
 
 

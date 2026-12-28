@@ -4,23 +4,26 @@ const Casting=preload("res://scripts/refinery_casting.gd")
 static var surface:StandardMaterial3D
 static var glass:StandardMaterial3D
 static var basin:StandardMaterial3D
-static var well_finishes:Dictionary={}
+static var refinery_liquids:Dictionary={}
+static var drawing_water:ShaderMaterial
+const ROLL_SPEEDS := [0.5, -0.625, -0.75, 1.0]
 
-static func _well_finish(key:String,aged:bool) -> Material:
+static func _refinery_liquid(thickener:bool) -> ShaderMaterial:
+	if not refinery_liquids.has(thickener):
+		var liquid:=ShaderMaterial.new()
+		liquid.shader=preload("res://shaders/refinery_liquid.gdshader")
+		liquid.set_shader_parameter("thickener",thickener)
+		refinery_liquids[thickener]=liquid
+	return refinery_liquids[thickener]
+
+# The industrial exporters reserve UV0 for physical finish data. Glass,
+# crop templates and imported cargo keep their dedicated surfaces instead.
+static func _has_finish(part:MeshInstance3D) -> bool:
+	return part.mesh!=null and part.mesh.get_surface_count()>0 and (part.mesh.surface_get_format(0) & Mesh.ARRAY_FORMAT_TEX_UV)!=0
+
+static func _well_finish(key:String,aged:bool,packed_finish:bool=false) -> Material:
 	if key.begins_with("WindowPane"): return glass
-	var sheet:=key=="Roofsheets"
-	var yard:=key=="Pavingandfalls"
-	var polished:=key=="PolishedLids"
-	var id:=int(polished)*8+int(aged)*4+int(sheet)*2+int(yard)
-	if not well_finishes.has(id):
-		var finish:=ShaderMaterial.new()
-		finish.shader=preload("res://shaders/wellhead.gdshader")
-		finish.set_shader_parameter("aged",aged)
-		finish.set_shader_parameter("sheet",sheet)
-		finish.set_shader_parameter("yard",yard)
-		finish.set_shader_parameter("polished",polished)
-		well_finishes[id]=finish
-	return well_finishes[id]
+	return preload("res://scripts/industrial_surface.gd").for_mesh(key,aged,packed_finish)
 
 # Keep working machinery shared with the intact plant. Only the failed
 # structures and the vegetation are replaced when each repair completes.
@@ -73,12 +76,15 @@ static func build(parent:Node3D,b,world=null) -> void:
 		basin.roughness=.32
 		basin.metallic=.08
 	var asset:String=Definitions.BUILDING_TYPES[b.kind].asset
-	# Hot equipment is fitted to the host. The production orders stay the same.
-	if b.kind in Casting.HOT_BAYS and world!=null:
+	# Upgraded equipment follows the host grade and retains the same orders.
+	if world!=null and (b.kind in Definitions.METAL_ATTACHMENTS or b.kind in Definitions.REFINERY_LINES):
 		var core=world.get_building(int(b.stats.get("refinery_core",-1)))
-		if core!=null and core.kind=="metal_refinery_g2":
+		if core!=null and core.kind in ["metal_refinery_g2","petroleum_refinery_g2"]:
 			asset="res://assets/buildings/%s/%s_g2.glb"%[b.kind,b.kind]
-	var model:Node3D=load(asset).instantiate()
+	bind_model(parent,b,load(asset).instantiate(),world)
+
+# Staged asset reviews use the same finish, coupling and working-state logic.
+static func bind_model(parent:Node3D,b,model:Node3D,world=null) -> void:
 	var damaged:bool=b.stats.get("yard","")=="valley_power" and (b.under_construction or b.stats.has("derelict"))
 	if damaged: _valley_damage(model,b.kind in Definitions.GAS_POWER_PLANTS)
 	if b.kind in Definitions.MANUFACTURING_CORES: _receivers(model,b,world)
@@ -88,7 +94,7 @@ static func build(parent:Node3D,b,world=null) -> void:
 	parent.add_child(model)
 	# East bays turn 180 degrees to put the coupling on the left.
 	# Undo the depth reversal so both yards face the refinery front.
-	if b.kind in Definitions.METAL_ATTACHMENTS and b.stats.get("bay","").begins_with("E"):
+	if (b.kind in Definitions.METAL_ATTACHMENTS or b.kind in Definitions.PROCESS_ATTACHMENTS) and b.stats.get("bay","").begins_with("E"):
 		model.transform=Transform3D(Basis.FLIP_Z,Vector3.ZERO)*model.transform
 	if b.kind in Definitions.FACTORY_ATTACHMENTS and preload("res://scripts/manufacturing_bays.gd").mirror_depth(b.stats.get("bay","WN")):
 		model.transform=Transform3D(Basis.FLIP_Z,Vector3.ZERO)*model.transform
@@ -140,16 +146,49 @@ static func build(parent:Node3D,b,world=null) -> void:
 	var parts:Dictionary={}
 	for part in model.find_children("*","MeshInstance3D",true,false):
 		var key:=String(part.name)
-		part.material_override=_well_finish(key,false)
+		part.material_override=_well_finish(key,b.kind=="oil_g1",_has_finish(part))
+		if b.kind in Definitions.PROCESS_ATTACHMENTS:
+			if key.begins_with("PowderGrain") or key=="Powderimpact":
+				if not parts.has("powder_feed"): parts.powder_feed=[]
+				parts.powder_feed.append(part)
+				part.visible=false
+			if b.kind=="cracking_coking" and (key=="Beltflights1" or (key.begins_with("Coker") and key!="Cokergallery")):
+				parts[key]=part
+				if key=="Cokerpayload": part.visible=false
+			if key in ["Rotarykiln","Kilnpinion","Compressorcoupling","Burnerports"] or key.begins_with("Pumpcoupling"):
+				parts[key]=part
+			if b.kind==Definitions.RUBBER_CURING:
+				if key in ["Beltcleats","Sheetcarriage"] or key.begins_with("Transitbundle") or key.ends_with("swingguide") or key.match("Hallpress?") or key.match("Calender?drum?") or key.match("Calender?guide?"):
+					parts[key]=part
+			if b.kind==Definitions.EXTRUSION:
+				if key=="Basinwatersurface":
+					if not drawing_water:
+						drawing_water=_refinery_liquid(false).duplicate()
+						drawing_water.set_shader_parameter("surface_alpha",.46)
+					part.material_override=drawing_water
+					part.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				if key=="Basinreturnjet": part.visible=false
+				if key.begins_with("Drawroll") or key.ends_with("shaftcoupling") or key in ["Basinwatersurface","Basinreturnjet"]:
+					parts[key]=part
+			if key=="Burnerports":
+				var lit:=StandardMaterial3D.new()
+				lit.albedo_color=Color("fc843a")
+				lit.emission_enabled=true
+				lit.emission=Color("ff590e")
+				part.material_override=lit
+				part.visible=false
 		if b.kind in Definitions.JOB_ATTACHMENTS or b.kind==Definitions.SCRUBBER or b.kind in Definitions.INDUSTRIAL_CORES or b.kind in Definitions.POWER_ATTACHMENTS:
 			if damaged:
 				part.material_override=glass if key=="WindowPane" else preload("res://scripts/valley_finish.gd").for_mesh(key,b.kind in Definitions.GAS_POWER_PLANTS)
 				part.set_meta("ruin_finish",true)
 			if b.kind in Definitions.METAL_ATTACHMENTS:
-				if key=="Pavingmovementjoints": part.material_override=_well_finish("Pavingandfalls",false)
-				if key.begins_with("Agitatedleach"): part.material_override=_well_finish("PolishedLids",false)
+				if key.begins_with("Agitatedleach"): part.material_override=_well_finish("PolishedLids",false,_has_finish(part))
+				if key in ["Thickenerliquor","Settlerliquor"]:
+					part.material_override=_refinery_liquid(key=="Thickenerliquor")
+					part.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+					parts[key]=part
 				if key=="Platingbathsolution": part.material_override=basin
-				if key in ["Slurrysweep","Platingbathsurface"]:
+				if key in ["Slurrysweep","Platingbathsurface","PressheadWest","PressheadEast"] or key.begins_with("CathodeNorth") or key.begins_with("CathodeSouth") or key.begins_with("Robothandler"):
 					parts[key]=part
 					if key=="Platingbathsurface": part.visible=false
 			if b.kind==Definitions.CONDITIONER and key.begins_with("FuelShell"):
@@ -187,11 +226,10 @@ static func build(parent:Node3D,b,world=null) -> void:
 		if b.kind in Definitions.PROCESS_EQUIPMENT:
 			var mechanism:=key.trim_suffix("Twin")
 			part.material_override=basin if mechanism in ["Settledwater","Slurry"] else _well_finish(key,false)
-			if mechanism in ["Agitator","Needlehot","Needlecold","Rakebridge","Meter","Impeller"]:
+			if mechanism in ["Agitator","Needlehot","Needlecold","Rakebridge","Glow","Meter","Impeller"]:
 				parts[key]=part
 			continue
 		if b.kind=="data_centre_g1":
-			part.material_override=_well_finish(key,false)
 			if key.begins_with("Rack"):
 				if not parent.has_meta("rack_lights"):
 					var leds:=ShaderMaterial.new()
@@ -201,21 +239,19 @@ static func build(parent:Node3D,b,world=null) -> void:
 			if key.match("Fan?_?_?"): parts[key]=part
 			continue
 		if b.kind in Definitions.WASTE_TREATMENT or b.kind in Definitions.MAINTENANCE_CENTRES:
-			part.material_override=_well_finish(key,false)
 			if key in ["Feedroller","Rotaryscreen","Compostshaft0","Compostshaft1","Oilpumpcoupling",
 					"Hosereel","Slings","Gearbox","Diagnosticturntable"] or key.begins_with("Testrobot") or key.trim_prefix("Roof") in ["Overheadcrane","Winch","Liftinghook"]:
 				parts[key]=part
 				part.set_meta("home",part.position)
 			continue
 		if b.kind in Definitions.WATER_TREATMENT:
-			part.material_override=basin if key=="Settledwater" else _well_finish(key,false)
+			if key=="Settledwater": part.material_override=basin
 			if key in ["Clarifierrake","Pressfollower","Airplumes"]:
 				parts[key]=part
 				part.set_meta("home",part.position)
 				if key=="Airplumes": part.visible=false
 			continue
 		if b.kind in Definitions.WELLHEADS:
-			part.material_override=_well_finish(key,b.kind=="oil_g1")
 			if key in ["PitmanL","PitmanR","Crosshead","Walkingbeam","Counterweights","Polishedrod","Bridle","Rodclamp","Wellheadvalve"]:
 				parts[key]=part
 				part.set_meta("home",part.position)
@@ -239,7 +275,8 @@ static func build(parent:Node3D,b,world=null) -> void:
 		if key in ["Gatewheel","Risingstem","Discharge"] or key.begins_with("Woolroll") or key in ["Screwplaten","Feltroller1","Feltroller2","Panelcutter"] or key.begins_with("Dryerroll") or key in ["Circularsaw","Bindingplaten","Chipperdrive","Finishedreel","Feeddrum"] or key.begins_with("Reed") or key.begins_with("Clothtakeup") or key in ["Feedroll","Flywheel","Cuttingcarriage","Liftcradle","Vatpaddle","Tanningdrum","Drivepinion"]:
 			parts[key]=part
 			part.set_meta("home",part.position)
-	if b.kind in [Definitions.FORMING_DRAWING,Definitions.ELECTRONICS_ASSEMBLY,Definitions.ROBOTICS_AUTOMATION,"manufacturing_core_g2"]:
+	if b.kind==Definitions.RUBBER_CURING: _rubber_motion(parts,0.)
+	if parts.has("Beltflights1") or parts.has("powder_feed") or b.kind in [Definitions.FORMING_DRAWING,Definitions.ELECTRONICS_ASSEMBLY,Definitions.ROBOTICS_AUTOMATION,Definitions.BLENDING_FORMULATION,Definitions.CATALYST_PREPARATION,Definitions.REACTION_RECOVERY,Definitions.FRACTIONATING_TRAY,"manufacturing_core_g2"]:
 		var transfer:AnimationPlayer=model.find_child("AnimationPlayer",true,false)
 		transfer.callback_mode_process=AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 		transfer.play(&"Scene")
@@ -339,6 +376,46 @@ static func _forming_motion(parts:Dictionary,delta:float) -> void:
 	parts.Millflywheel.rotation.x=phase*4.
 	for i in 4: parts["Drawingcapstan0"+str(i)].rotation.y=phase*4.
 
+# A new folded pack enters every six seconds. Each of the six meshes follows
+# the same path from the folder, through the lift, into the core's covered intake.
+static func _rubber_motion(parts:Dictionary,t:float) -> void:
+	const BOTTOM:=.414
+	const TOP:=7.52
+	const LIFT_X:=-5.21
+	const PERIOD:=6.
+	const PITCH:=.52
+	const SPEED:=10.*PITCH/PERIOD
+	var cycle:=fposmod(t+2.3,PERIOD)
+	# Let the previous load clear the table before lowering it. The next
+	# pack is fully on the carriage before it rises to the export belt.
+	var height:=lerpf(BOTTOM,TOP,1.-smoothstep(.18,1.44,cycle)+smoothstep(2.23,3.65,cycle))
+	parts.Sheetcarriage.position.y=height-TOP
+	parts.Beltcleats.position.x=fposmod(t*SPEED,PITCH)
+	for i in 6:
+		var load:Node3D=parts["Transitbundle"+str(i)]
+		var age:=fposmod(t+2.3+i*PERIOD,6.*PERIOD)
+		var centre:=Vector3(LIFT_X,BOTTOM,5.74*maxf(0.,1.-age/2.23))
+		if age>=3.65:
+			centre.x+=(age-3.65)*SPEED
+			centre.y=TOP
+		elif age>=2.23:
+			centre.y=height
+		# The instanced rack mesh has a 32 cm skid offset in local space.
+		# Form and withdraw each stack inside its respective hood.
+		var fraction:=maxf(.01,smoothstep(0.,.19,age)*(1.-smoothstep(35.52,36.,age)))
+		load.scale=Vector3(1.,fraction,1.)
+		load.position=centre-Vector3.UP*(.32*fraction)
+	var phase:=t*TAU/4.
+	for i in 5:
+		parts["Hallpress"+str(i)].position.y=5.08-.694*(1.-cos(phase+i*.66))
+	for line in 2:
+		var prefix:="Calender"+str(line+1)
+		for i in 4:
+			parts[prefix+"drum"+str(i)].rotation.z=phase*(-2. if i%2==0 else 2.)
+		for i in 2:
+			parts[prefix+"guide"+str(i)].rotation.z=phase*(3. if i==0 else -3.)
+		parts["Folder"+str(line)+"swingguide"].rotation.z=-.26*sin(phase*2.)
+
 static func sync(parent:Node3D,b,delta:float,world=null) -> void:
 	if not parent.has_meta("mechanisms"): return
 	if parent.has_meta("stack_generator"): _stack(parent,b)
@@ -348,7 +425,19 @@ static func sync(parent:Node3D,b,delta:float,world=null) -> void:
 		return
 	if delta<=0: return
 	var working:bool=b.operation_working and b.enabled and not b.under_construction and b.hp>0
-	if b.kind in Definitions.MANUFACTURING_SITES and (b.condition<=0 or b.mode!="production"): return
+	if b.kind in Definitions.PROCESS_ATTACHMENTS:
+		var equipment:Dictionary=parent.get_meta("mechanisms")
+		if equipment.has("powder_feed"):
+			# Pause the mixer in place, but never leave salt suspended in midair.
+			var feeding:bool=working and b.condition>0 and b.mode=="production"
+			if equipment.powder_feed[0].visible!=feeding:
+				for batch in equipment.powder_feed: batch.visible=feeding
+			if feeding: _advance_transfer(equipment,delta)
+			return
+		if b.kind==Definitions.EXTRUSION:
+			equipment.Basinreturnjet.visible=working and b.condition>0 and b.mode=="production"
+		if equipment.has("Burnerports"): equipment.Burnerports.visible=working and b.condition>0 and b.mode=="production"
+	if (b.kind in Definitions.MANUFACTURING_SITES or b.kind in Definitions.PROCESS_CORES or b.kind in Definitions.PROCESS_ATTACHMENTS) and (b.condition<=0 or b.mode!="production"): return
 	if b.kind in Definitions.METAL_REFINERIES or b.kind in Definitions.METAL_ATTACHMENTS:
 		working=working and b.condition>0 and b.mode=="production"
 		var metal:Dictionary=parent.get_meta("mechanisms")
@@ -373,6 +462,11 @@ static func sync(parent:Node3D,b,delta:float,world=null) -> void:
 	if not working:
 		if b.kind=="data_centre_g1": parent.get_meta("rack_lights").set_shader_parameter("activity",-1.)
 		return
+	if b.kind==Definitions.RUBBER_CURING:
+		var rubber_time:=fposmod(float(parent.get_meta("mechanisms_time"))+delta,36.)
+		parent.set_meta("mechanisms_time",rubber_time)
+		_rubber_motion(parent.get_meta("mechanisms"),rubber_time)
+		return
 	if b.kind==Definitions.POWER_ELECTRICS:
 		# One skid spans both tracks. Hold at either end of the six-second cycle.
 		var electrical:Dictionary=parent.get_meta("mechanisms")
@@ -382,7 +476,7 @@ static func sync(parent:Node3D,b,delta:float,world=null) -> void:
 			spindle.rotation.y=clock*PI
 		electrical.Transformeronshippingskid.position.x=lerpf(7.3,21.98,smoothstep(23./24.,5.,clock))
 		return
-	if b.kind in [Definitions.ELECTRONICS_ASSEMBLY,Definitions.ROBOTICS_AUTOMATION]:
+	if b.kind in [Definitions.ELECTRONICS_ASSEMBLY,Definitions.ROBOTICS_AUTOMATION,Definitions.BLENDING_FORMULATION,Definitions.CATALYST_PREPARATION,Definitions.REACTION_RECOVERY,Definitions.FRACTIONATING_TRAY]:
 		_advance_transfer(parent.get_meta("mechanisms"),delta)
 		return
 	if b.kind==Definitions.FORMING_DRAWING:
@@ -392,11 +486,39 @@ static func sync(parent:Node3D,b,delta:float,world=null) -> void:
 	parent.set_meta("mechanisms_time",t)
 	var parts:Dictionary=parent.get_meta("mechanisms")
 	var phase:=TAU*t/3.6
+	if b.kind==Definitions.EXTRUSION:
+		# Blender's roll axis +Y becomes -Z in Godot. The submerged guides
+		# contact the underside of the tow, so they turn the other way.
+		var clock:=fposmod(float(parent.get_meta("draw_clock",0.0))+delta,8.0)
+		parent.set_meta("draw_clock",clock)
+		for i in ROLL_SPEEDS.size():
+			parts["Drawroll"+str(i)].rotation.z=-TAU*clock*ROLL_SPEEDS[i]
+		for i in 2:
+			parts["Line"+str(i+1)+"shaftcoupling"].rotation.z=-TAU*clock
+			parts["Pumpcoupling"+str(i)].rotation.x=TAU*clock
+		parts.Basinwatersurface.set_instance_shader_parameter("rake_angle",clock*TAU/8.)
+		return
 	if b.kind=="wet_refining":
 		parts.Slurrysweep.rotation.y=phase/7.
+		for surface_key in ["Thickenerliquor","Settlerliquor"]:
+			parts[surface_key].set_instance_shader_parameter("rake_angle",phase/7.)
+		if parts.has("PressheadWest"):
+			# Each hydraulic ram retracts while the other press stays closed.
+			var stroke:=sin(phase)
+			parts.PressheadWest.position.x=.85*pow(maxf(0.,stroke),2.)
+			parts.PressheadEast.position.x=.85*pow(maxf(0.,-stroke),2.)
 		return
 	if b.kind=="electrolysis":
 		parts.Platingbathsurface.position.y=.009*sin(phase*5.)
+		if parts.has("Robothandler0"):
+			# One cell pitch per trip. The two bridges travel away from the
+			# centre so the suspended load always stays in its own zone.
+			var travel:=6.79*smoothstep(.05,.95,.5-.5*cos(phase*2./7.))
+			for key in parts:
+				if key.begins_with("CathodeNorth"): parts[key].position.z=-travel
+				elif key.begins_with("CathodeSouth"): parts[key].position.z=travel
+				elif key.begins_with("Robothandler"):
+					parts[key].rotation.y=.12*sin(phase+int(key.right(1))*PI*.5)
 		return
 	if b.kind in Definitions.METAL_REFINERIES or b.kind in ["smelting","steelmaking"]:
 		if parts.has("Dispatchliftinggear"):
@@ -433,13 +555,30 @@ static func sync(parent:Node3D,b,delta:float,world=null) -> void:
 			if shaft.name.begins_with("Aircoolerrotor"): shaft.rotation.y=phase*4.
 			else: shaft.rotation.z=phase*3.
 		return
-	if b.kind in Definitions.INDUSTRIAL_CORES:
+	if b.kind in Definitions.INDUSTRIAL_CORES or b.kind in Definitions.PROCESS_ATTACHMENTS:
+		if b.kind=="cracking_coking":
+			if parts.has("transfer"):
+				_advance_transfer(parts,delta)
+				return
+			_coker_motion(parts,t)
 		for part in parts.values():
-			if part.name.begins_with("Plateshifter"):
+			if part.name in ["Rotarykiln","Kilnpinion"]:
+				# 48 teeth on the drum, 12 on the meshing drive.
+				var angle:=phase if part.name=="Rotarykiln" else -4.*phase
+				part.basis=Basis(Vector3(1,-.06,0).normalized(),angle)
+			elif part.name=="Compressorcoupling" or part.name.begins_with("Pumpcoupling"):
+				if part.name.begins_with("Pumpcouplingaxial"):
+					# Longitudinal skids run along Blender +Y, Godot -Z.
+					part.rotation.z=-phase*7.
+				elif b.kind==Definitions.POLYMER_HEAT: part.rotation.z=phase*7.
+				else: part.rotation.x=phase*7.
+			elif part.name=="Burnerports":
+				part.material_override.emission_energy_multiplier=1.6+.22*sin(phase*9.)
+			elif part.name.begins_with("Plateshifter"):
 				# Keep the carriage between its two rail stops. The idle gate pauses the stroke.
 				var home:Vector3=part.get_meta("home")
 				part.position.z=home.z-6.7*smoothstep(.05,.95,.5-.5*cos(phase/7.))
-			else:
+			elif not part.name.begins_with("Coker"):
 				part.rotation.y=phase*4.
 		return
 	if b.kind=="data_centre_g1":
@@ -462,7 +601,7 @@ static func sync(parent:Node3D,b,delta:float,world=null) -> void:
 		var product:String=Definitions.cached_recipe(b.kind,b.current_recipe).product_family
 		if product=="heavy_oil_fraction":
 			parts.Oilpumpcoupling.rotation.x=phase*5.
-		elif product=="fertiliser":
+		elif product=="compost":
 			parts.Compostshaft0.rotation.x=phase
 			parts.Compostshaft1.rotation.x=-phase
 		else:
@@ -551,6 +690,44 @@ static func sync(parent:Node3D,b,delta:float,world=null) -> void:
 					if product in ["paper","cardboard"]: part.rotation.x=phase*3
 				elif key.begins_with("Reed"): part.position.z=home.z+.078*sin(phase*4+int(key.right(1)))
 				else: part.rotation.x=phase
+
+static func _coker_motion(parts:Dictionary,t:float) -> void:
+	# Two alternating cuts per 25.2 s plant clock. The return hose and
+	# stem extend from the deck, while the suspension pays out from above.
+	for i in 2:
+		var suffix:=str(i)
+		var cut:=fposmod(t+12.6*i+18.9,25.2)
+		var stroke:=smoothstep(0.,5.4,cut)-smoothstep(7.2,12.6,cut)
+		var high:=32.57
+		var home:=high-3.83*i
+		var height:=high-3.83*stroke
+		parts["Cokerhead"+suffix].position.y=height
+		parts["Cokerstem"+suffix].scale.y=(height-26.55)/(home-26.55)
+		parts["Cokerhose"+suffix].scale.y=(height-27.98)/(home-27.98)
+		parts["Cokercables"+suffix].scale.y=(37.81-height)/(37.81-home)
+
+	# Lower into the pile, close, raise clear of the wall and cross to
+	# the west hopper. Never traverse with the bucket below the lip.
+	var time:=fposmod(t,12.6)
+	var source:float=parts.Cokerhead0.position.x if t<12.6 else parts.Cokerhead1.position.x
+	var other:float=parts.Cokerhead1.position.x if t<12.6 else parts.Cokerhead0.position.x
+	var x:=lerpf(source,-16.84,smoothstep(4.3,7.7,time))
+	x=lerpf(x,other,smoothstep(9.,12.6,time))
+	var lowering:=smoothstep(.35,1.95,time)-smoothstep(2.5,4.2,time)
+	var y:=6.98-lowering*4.04
+	var opening:=smoothstep(0.,.6,time)-smoothstep(1.95,2.5,time)
+	opening+=smoothstep(7.75,8.25,time)-smoothstep(8.55,8.95,time)
+	parts.Cokerbridge.position.x=x
+	parts.Cokerropes.position.x=x
+	parts.Cokerropes.scale.y=(7.55-y)/(7.55-6.98)
+	parts.Cokeryoke.position=Vector3(x,y,-12.84)
+	parts.Cokerjaw0.position=parts.Cokeryoke.position-Vector3.RIGHT*.245
+	parts.Cokerjaw1.position=parts.Cokeryoke.position+Vector3.RIGHT*.245
+	parts.Cokerjaw0.rotation.z=-.66*opening
+	parts.Cokerjaw1.rotation.z=.66*opening
+	parts.Cokerpayload.visible=time>=2.39 and time<8.49
+	var fall:=maxf(time-8.,0.)
+	parts.Cokerpayload.position=Vector3(x,y-.73-4.905*fall*fall,-12.84)
 
 static func _service_motion(parts:Dictionary,phase:float) -> void:
 	var travel:=.5-.5*cos(phase)

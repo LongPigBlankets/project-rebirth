@@ -1,4 +1,5 @@
 extends RefCounted
+const Energy=preload("res://scripts/process_energy.gd")
 const Casting=preload("res://scripts/refinery_casting.gd")
 ## Additional catalogue orders use the same worker clock and graded stock as
 ## authored recipes. Both the native and reference scheduler call this path
@@ -46,10 +47,10 @@ static func supply_power(world, amount:float) -> float:
 		var r:Dictionary=Definitions.RECIPES.get(building.current_recipe,{})
 		if r.get("production",{}).is_empty(): continue
 		if not Fields.site_issue(world,building,r.production).is_empty(): continue
-		for t in r.consumes:
+		for t in Energy.inputs(world,building,r):
 			if t.good=="electricity": demand+=t.qty
 		if building.kind in Definitions.DUAL_JOB_SITES and building.stats.has("second_recipe"):
-			for t in Definitions.cached_recipe(building.kind,building.stats.second_recipe).consumes:
+			for t in Energy.inputs(world,building,Definitions.cached_recipe(building.kind,building.stats.second_recipe)):
 				if t.good=="electricity": demand+=t.qty
 	var supplied:=minf(amount,maxf(0,demand-world.production_state.get("electricity",0.0)))
 	if supplied>0: Inventory.add(world.production_state,"electricity",supplied)
@@ -82,11 +83,14 @@ static func pool_for(world,b,recipe:Dictionary={}) -> Dictionary:
 			if token.begins_with("molten_"):
 				pool[token]=pool.get(token,0.)+core.inventory_buffers[token]
 	if recipe.get("consumes",[]).any(func(t): return t.good=="heat"): pool.merge(Heat.pool(world,b),true)
-	if recipe.get("consumes",[]).any(func(t): return t.good=="steam"):
+	# Both thermal fluids must actually reach the machine. Neither settlement
+	# stock nor the global utility ledger can supply a disconnected inlet.
+	for item in recipe.get("consumes",[]):
+		if item.good not in ["steam","hot_water"]: continue
 		for token in pool.keys():
-			if Inventory.good(token)=="steam": pool.erase(token)
+			if Inventory.good(token)==item.good: pool.erase(token)
 		for token in b.inventory_buffers:
-			if Inventory.good(token)=="steam": pool[token]=b.inventory_buffers[token]
+			if Inventory.good(token)==item.good: pool[token]=b.inventory_buffers[token]
 	if recipe.get("production",{}).get("retort","") in ["burn","condense"]:
 		# Never substitute global stock or another machine's gas.
 		pool.retort_gas=RetortGas.amount(RetortGas.source(world,b))
@@ -144,8 +148,8 @@ static func qualification(world,b,recipe:Dictionary,workers:Array) -> String:
 		return "Requires G2+ attachment or L3+ Mechanic"
 	return ""
 
-static func required(recipe:Dictionary,b) -> Array:
-	var entries:Array=recipe.consumes.duplicate()
+static func required(recipe:Dictionary,b,world=null) -> Array:
+	var entries:Array=(Energy.inputs(world,b,recipe) if world!=null else recipe.consumes).duplicate()
 	if b.stats.has("robot_grade"):
 		entries.append({"good":"compute","min_grade":1,"qty":1})
 	var spec:Dictionary=recipe.production
@@ -170,7 +174,7 @@ static func plan(world,b,recipe:Dictionary) -> Dictionary:
 		var issue:=RetortGas.issue(world,b,recipe)
 		if not issue.is_empty(): return {"ok":false,"missing":issue,"items":{},"site_issue":issue}
 	var pool:=pool_for(world,b,recipe)
-	var inputs:=required(recipe,b)
+	var inputs:=required(recipe,b,world)
 	if b.kind in Thermal.BOILERS and recipe.product_family in ["steam","hot_water"]:
 		if Inventory.quantity(b.inventory_buffers,recipe.product_family)+recipe.produces[0].qty>8.:
 			return {"ok":false,"items":{},"missing":"output space","site_issue":"Output full · check the pipe"}
@@ -233,7 +237,7 @@ static func spend(world,b,items:Dictionary) -> void:
 			if local>0: Inventory.take(core.inventory_buffers,{token:local})
 			if amount>local: Inventory.take(world.production_state,{token:amount-local})
 			world.GoodsAccounting.record(world,good,0,amount,grade)
-		elif good=="steam":
+		elif good in ["steam","hot_water"]:
 			Thermal.take(b,token,amount)
 			world.GoodsAccounting.record(world,good,0,amount,grade)
 		elif good=="heat":
@@ -319,6 +323,8 @@ static func run_order(world,b,recipe:Dictionary,workers:Array,speed:float=-1.,se
 	if flow<=0.: b.status="Its Coolant Tank already gives all it can"; return
 	for s in workers: world._work_recipe(s,b,recipe)
 	b.note_recipe_work()
+	var device=Energy.recovery(world,b)
+	if device!=null: device.operation_working=true
 	Casting.note_work(b,recipe,secondary)
 	if speed<0.: speed=Lines.rate(world,b,recipe.production)
 	speed*=flow

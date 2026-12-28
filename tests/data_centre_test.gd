@@ -51,11 +51,11 @@ func _init() -> void:
 	b.progress=r.duration-1
 	w._production_tick(b)
 	check(b.batches==0 and not w.production_state.has("compute"),"Needs electricity")
-	w.production_state.electricity=2
+	w.production_state.electricity=.48
 	for i in 2:
 		b.progress=r.duration-1
 		w.advance(Definitions.TICK)
-		check(b.batches==i+1 and w.production_state.get("compute")==100*(i+1) and w.production_state.electricity==1-i,"100 Compute per powered cycle "+b.status)
+		check(b.batches==i+1 and w.production_state.get("compute")==100*(i+1) and is_equal_approx(w.production_state.electricity,.24*(1-i)),"100 Compute per powered cycle "+b.status)
 	check(not w.stock.has("compute") and w.stock["computers@2"]==100,"No freight or recurring server charge")
 	w.elapsed+=r.duration
 	check(Orders.pool_for(w,b).get("compute",0)==0,"Compute expires")

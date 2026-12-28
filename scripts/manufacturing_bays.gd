@@ -16,16 +16,37 @@ static func layout(core,bay:String) -> Dictionary:
 	site.rotation=(site.rotation+2)%4
 	return site
 
-static func mount(world,tile:Vector2i,rotation:int,kind:String="") -> Dictionary:
+static func process_host(kind:String) -> String:
+	if kind in Definitions.CHEMICAL_ATTACHMENTS: return "Chemical Plant"
+	if kind in Definitions.POLYMER_ATTACHMENTS: return "Polymer Works"
+	if kind in Definitions.REFINERY_ATTACHMENTS: return "Petroleum Refinery"
+	return "Petrochemical Plant"
+
+static func options(core_kind:String) -> Array:
+	if core_kind in Definitions.CHEMICAL_PLANTS: return Definitions.CHEMICAL_ATTACHMENTS
+	if core_kind in Definitions.POLYMER_WORKS: return Definitions.POLYMER_ATTACHMENTS
+	if core_kind in Definitions.PETROLEUM_REFINERIES: return Definitions.REFINERY_ATTACHMENTS
+	if core_kind in Definitions.PETROCHEMICAL_PLANTS: return Definitions.PETROCHEMICAL_ATTACHMENTS
+	if core_kind in Definitions.METAL_REFINERIES: return Definitions.METAL_ATTACHMENTS
+	if core_kind in Definitions.MANUFACTURING_CORES: return Definitions.FACTORY_ATTACHMENTS
+	return []
+
+static func recovery(world,core):
+	if core==null or core.kind not in Definitions.POLYMER_WORKS: return null
+	for b in world.buildings:
+		if b.kind==Definitions.POLYMER_HEAT and b.stats.get("refinery_core",-1)==core.id: return b
+	return null
+
+static func mount(world,tile:Vector2i,rotation:int,kind:String) -> Dictionary:
 	var metal:=kind in Definitions.METAL_ATTACHMENTS
-	var hosts:=Definitions.METAL_REFINERIES if metal else Definitions.MANUFACTURING_CORES
 	for core in world.buildings:
-		if core.kind not in hosts or core.under_construction or core.stats.has("derelict"): continue
+		if kind not in options(core.kind) or core.under_construction or core.stats.has("derelict"): continue
+		if kind==Definitions.POLYMER_HEAT and recovery(world,core)!=null: continue
 		for bay in Bays.BAYS:
 			if metal and Definitions.Catalog.METAL_BAYS[bay]!=kind: continue
 			var site:=layout(core,bay)
 			if site.tile==tile and site.rotation==rotation:
-				if metal: return {"refinery_core":core.id,"bay":bay}
+				if metal or kind in Definitions.PROCESS_ATTACHMENTS: return {"refinery_core":core.id,"bay":bay}
 				return {"manufacturing_core":core.id,"bay":bay}
 	return {}
 
@@ -37,6 +58,9 @@ static func blocks(world,id:int) -> Dictionary:
 	return result
 
 static func matches(recipe:Dictionary,kind:String) -> bool:
+	if kind in Definitions.CHEMICAL_ATTACHMENTS: return recipe.production.get("chemical_specialist","")==kind
+	if kind in Definitions.POLYMER_ATTACHMENTS: return recipe.production.get("polymer_specialist","")==kind
+	if kind in Definitions.OIL_ATTACHMENTS: return recipe.production.get("specialist","")==kind
 	var machine:String=recipe.building_type.get_slice("_g",0)
 	if kind in Definitions.METAL_ATTACHMENTS or kind in Definitions.METAL_REFINERIES:
 		return recipe.id in Definitions.BUILDING_TYPES[kind].allowed_recipes
@@ -71,6 +95,9 @@ static func tick(world,b) -> void:
 		return
 	var core=Dispatch.owner(world,b)
 	if not world.usable_building(core) or core.mode!="production" or core.stats.has("derelict"):
+		if b.kind in Definitions.PROCESS_ATTACHMENTS:
+			b.status="Waiting for the "+process_host(b.kind)
+			return
 		b.status="Waiting for the metal refinery" if b.kind in Definitions.METAL_ATTACHMENTS else "Waiting for the manufacturing core"
 		return
 	if b.kind in Casting.HOT_BAYS and Casting.port(core,b)=="":
@@ -81,7 +108,7 @@ static func tick(world,b) -> void:
 		b.status=destination.blocked+" blocked"
 		return
 	var jobs:=[Definitions.cached_recipe(b.kind,b.current_recipe)]
-	if b.stats.has("second_recipe"): jobs.append(Definitions.cached_recipe(b.kind,b.stats.second_recipe))
+	if b.kind in Definitions.DUAL_JOB_SITES and b.stats.has("second_recipe"): jobs.append(Definitions.cached_recipe(b.kind,b.stats.second_recipe))
 	var ready:=[]
 	var crews:=[[],[]]
 	var status:=[]
@@ -102,7 +129,8 @@ static func tick(world,b) -> void:
 		if slot>=0: crews[slot].append(s)
 	for i in jobs.size():
 		if not ready[i]: continue
-		var rate:=float(Definitions.BUILDING_TYPES[core.kind].grade)
+		# The TL5 tray has its own 100 crude/h rating on either host grade.
+		var rate:=1.0 if b.kind==Definitions.FRACTIONATING_TRAY else float(Definitions.BUILDING_TYPES[core.kind].grade)
 		if matches(jobs[i],b.kind): rate*=1.5
 		# Re-plan at dispatch so two simultaneous completions cannot spend the same stock.
 		world.Production.run_order(world,b,jobs[i],crews[i],rate,i==1)
@@ -125,6 +153,16 @@ static func melt_summary(world,b) -> String:
 
 static func panel(ui,b) -> void:
 	Dispatch.panel(ui,b)
+	if b.kind==Definitions.FRACTIONATING_TRAY:
+		ui._hint(ui.inspector,"One target at a time. Both refinery grades process 100 crude per hour at base speed. Each batch uses 0.3 MWh. Recover sulphur and ammonia from the sour water.")
+		ui._button(ui.inspector,"Inspect Petroleum Refinery",ui._select.bind("building",int(b.stats.refinery_core)))
+		return
+	if b.kind in Definitions.PETROLEUM_REFINERIES:
+		ui._hint(ui.inspector,"Standard bays run two jobs with a 50% specialist bonus. Each TL5 Advanced Fractionating Tray runs one exclusive loop instead. Choose heavy, medium or light.")
+	elif b.kind in Definitions.POLYMER_WORKS:
+		ui._hint(ui.inspector,"Production bays add two jobs each. Specialists run 50% faster. One Heat Recovery bay can cut plant heat and electricity by 25% instead.")
+	elif b.kind in Definitions.PROCESS_CORES:
+		ui._hint(ui.inspector,"Each attachment adds two jobs. Matching jobs run 50% faster in that attachment. You can fit the same type more than once.")
 	if b.kind in Definitions.METAL_REFINERIES or b.kind in Definitions.METAL_ATTACHMENTS:
 		ui.building_facts.melt=ui._paragraph(ui.inspector,melt_summary(ui.state,b))
 		if b.kind in Definitions.METAL_REFINERIES:
@@ -153,6 +191,10 @@ static func panel(ui,b) -> void:
 		ui.building_facts.second_equation=row
 		ui.building_facts.second_job=ui._paragraph(ui.inspector,"")
 		ui._button(ui.inspector,"Clear second job",change.bind(ui,b.id,""))
+	if b.kind in Definitions.PROCESS_ATTACHMENTS:
+		var title:=process_host(b.kind)
+		ui._button(ui.inspector,"Inspect "+title,ui._select.bind("building",int(b.stats.refinery_core)))
+		return
 	if b.kind in Definitions.METAL_ATTACHMENTS:
 		ui._button(ui.inspector,"Inspect metal refinery",ui._select.bind("building",int(b.stats.refinery_core)))
 		return
@@ -162,9 +204,14 @@ static func panel(ui,b) -> void:
 	var fitted:=blocks(ui.state,b.id)
 	var metal:bool=b.kind in Definitions.METAL_REFINERIES
 	var category:="Refinery" if metal else "Manufacturing"
+	if b.kind in Definitions.CHEMICAL_PLANTS: category="Chemical Plant"
+	elif b.kind in Definitions.POLYMER_WORKS: category="Polymer Works"
+	elif b.kind in Definitions.OIL_CORES: category="Refinery" if b.kind in Definitions.PETROLEUM_REFINERIES else "Petrochemical"
+	var available:=options(b.kind).duplicate()
+	if recovery(ui.state,b)!=null: available.erase(Definitions.POLYMER_HEAT)
 	ui._label(ui.inspector,"%s attachments  ·  %d / 4"%[category,fitted.size()],15,ui.GOLD)
 	if fitted.size()<4:
-		for kind in (Definitions.METAL_ATTACHMENTS if metal else Definitions.FACTORY_ATTACHMENTS):
+		for kind in available:
 			if metal and fitted.has(Definitions.Catalog.METAL_BAYS.find_key(kind)): continue
 			ui._goods_line(Definitions.BUILDINGS[kind].name,Construction.cost(kind))
 	for bay in Bays.BAYS:
@@ -173,7 +220,7 @@ static func panel(ui,b) -> void:
 			var block=fitted[bay]
 			ui._button(ui.inspector,label+" · "+Definitions.BUILDINGS[block.kind].name+(" (building)" if block.under_construction else ""),ui._select.bind("building",block.id))
 		else:
-			for kind in ([Definitions.Catalog.METAL_BAYS[bay]] if metal else Definitions.FACTORY_ATTACHMENTS):
+			for kind in ([Definitions.Catalog.METAL_BAYS[bay]] if metal else available):
 				ui._button(ui.inspector,label+" · "+Definitions.BUILDINGS[kind].name+" · TL%d"%int(Definitions.BUILDING_TYPES[kind].tech_level),install.bind(ui,b.id,bay,kind))
 
 static func change(ui,id:int,recipe:String) -> void:

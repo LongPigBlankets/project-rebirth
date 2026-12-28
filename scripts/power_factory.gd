@@ -77,8 +77,10 @@ static func configure(node:Node,paint_industry:String="power") -> void:
 		for index in range(node.mesh.get_surface_count()):
 			var original:StandardMaterial3D=node.mesh.surface_get_material(index)
 			var id:String=original.resource_name
-			# Two models may use one name for two finishes, so the name alone is not enough.
-			var key:String="%s|%s|%.2f|%.2f|%s"%[id,paint_industry,original.metallic,original.roughness,original.albedo_color.to_html()]
+			# A named finish may have different PBR maps on different exports.
+			# In particular, a plain Power_Concrete imported first must not
+			# replace the lance foundation material on every later instance.
+			var key:=[original,paint_industry]
 			if not materials.has(key):
 				var material:StandardMaterial3D=original.duplicate()
 				material.vertex_color_use_as_albedo=true

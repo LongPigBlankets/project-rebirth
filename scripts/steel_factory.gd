@@ -88,8 +88,10 @@ static func configure(node:Node) -> void:
 				material.albedo_color=Color(.82,.60,.40)
 			if not maps.is_empty():
 				material.albedo_texture=load(maps+"_color.png")
+				material.normal_enabled=true
 				material.normal_texture=load(maps+"_normal.png")
 				material.roughness_texture=load(maps+"_roughness.png")
+				material.roughness_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_GREEN
 			if material.resource_name.begins_with("Vault_") or material.resource_name.begins_with("Vent_") or material.resource_name.begins_with("Carbon_") or material.resource_name.begins_with("Chamber_") or material.resource_name.begins_with("Cast_") or material.resource_name.begins_with("Cool_") or material.resource_name.begins_with("Exhaust_"):
 				material.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 				material.vertex_color_use_as_albedo=true

@@ -122,7 +122,7 @@ func check_site(kind:String) -> void:
 		w._production_tick(b)
 		if minute==1:check(is_equal_approx(w.production_state.get("electricity",0.),kw/60000.),"First minute supply")
 	check(is_equal_approx(b.stats.generated_mwh,kw/1000.) and b.batches==1,"Energy per hour")
-	check(is_equal_approx(w.production_state.get("electricity",0.),1.),"Cap supply at consumer demand")
+	check(is_equal_approx(w.production_state.get("electricity",0.),.24),"Cap supply at consumer demand")
 	check(not w.stock.has("electricity"),"No haulable electricity")
 	w._production_tick(b)
 	check(b.stats.electrical_kw==0 and b.progress==0,"End of fuel")

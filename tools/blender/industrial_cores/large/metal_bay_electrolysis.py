@@ -84,7 +84,7 @@ def plating(m):
             m.beam((s*10.71,v,2.092),(s*14.12,v,.064),.104,.142,'gun')
             rail(m,(s*10.71,v,2.22),(s*14.12,v,.19))
 
-def build(m):
+def build(m,advanced=False):
     plating(m)
     for x in COLUMNS:
         m.group('Copper cell bank %g'%x)
@@ -105,7 +105,7 @@ def build(m):
             u=x+s*1.543
             m.roundpipe([(u,17.53,2.917),(u,19.36,2.917),(u,19.36,5.334),(u,22.17,5.334)],.147,'copper')
             for j in range(4):m.cyl(u,19.36,3.47+j*.217,.224,.121,'ivory')
-        rectifier(m,x,24.84)
+        if not advanced:rectifier(m,x,24.84)
     for u in [-6.76,0,6.76]:
         m.group('Electrode access %g'%u)
         deck(m,u-.901,u+.901,-16.26,17.01,2.22,'lr')
@@ -113,8 +113,8 @@ def build(m):
             for x in [u-.65,u+.65]:stand(m,x,y,.266,2.091)
         cage(m,u,-16.37,.11,2.22)
         cage(m,u,17.11,.11,2.22,1)
-    gantry(m,ROWS[1],COLUMNS[1],8.54,True)
-    power(m)
+    gantry(m,ROWS[1],COLUMNS[1],8.54,True,tracks_only=advanced)
+    power(m,advanced)
 
 def finish():
     bs=material('bath').node_tree.nodes.get('Principled BSDF')
@@ -131,7 +131,7 @@ def check(sc):
 
 DETAIL.append(('busbars',(9,17,4),(.58,-1,.63),19))
 
-def power(m):
+def power(m,advanced=False):
     # Protected copper returns and separate collection lines along the outer banks.
     for s in SIDES:
         x=s*12.57
@@ -204,6 +204,7 @@ def power(m):
             x=j*1.237
             m.box(x,Y+s*2.954,3.717,.211,.25,.045,'brassTap')
             m.cyl(x,Y+s*2.954,3.762,.055,.064,'steel',6)
+    if advanced:return
     m.group('Cathode bridge / power festoons')
     v=ROWS[1]-2.87
     m.box(4.86,v,12.62,17.62,.15,.17,'gun')

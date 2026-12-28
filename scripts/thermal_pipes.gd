@@ -73,12 +73,17 @@ static func heat_used(items:Dictionary) -> int:
 	return 1
 
 static func steam_demand(b) -> Dictionary:
-	if b.kind==Definitions.STEAM_BLOCK: return {"good":"steam","min_grade":1}
-	for item in Definitions.RECIPES.get(b.current_recipe,{}).get("consumes",[]):
-		if item.good=="steam": return item
-	# Steam also brings plain heat to a machine that asks for heat alone.
-	for item in Definitions.RECIPES.get(b.current_recipe,{}).get("consumes",[]):
-		if item.good=="heat" and b.kind not in SOURCES: return {"good":"steam","min_grade":1,"heat":int(item.get("min_grade",1))}
+	return inlet_demand(b,"steam")
+
+static func inlet_demand(b,fluid:String) -> Dictionary:
+	if fluid=="steam" and b.kind==Definitions.STEAM_BLOCK: return {"good":"steam","min_grade":1}
+	for id in [b.current_recipe,b.stats.get("second_recipe","")]:
+		for item in Definitions.RECIPES.get(id,{}).get("consumes",[]):
+			if item.good==fluid: return item
+	if fluid=="steam":
+		# Steam also brings plain heat to a machine that asks for heat alone.
+		for item in Definitions.RECIPES.get(b.current_recipe,{}).get("consumes",[]):
+			if item.good=="heat" and b.kind not in SOURCES: return {"good":"steam","min_grade":1,"heat":int(item.get("min_grade",1))}
 	return {}
 ## Steam at hand by the grade of heat it still carries.
 static func hot_steam(b) -> Dictionary:
@@ -130,7 +135,8 @@ static func move(world,source,dest,token:String,amount:float,remaining:int,metre
 		world.GoodsAccounting.record(world,target,amount,0)
 
 static func send(world,source,line:Array,start:int,steam:bool,sink,last_open:int) -> int:
-	var demand:=steam_demand(sink) if sink!=null else {}
+	var fluid:="steam" if steam else "hot_water"
+	var demand:=inlet_demand(sink,fluid) if sink!=null else {}
 	for token in source.inventory_buffers.keys():
 		if start==0:
 			if Inventory.good(token)!=("steam" if steam else "hot_water"): continue
@@ -138,8 +144,8 @@ static func send(world,source,line:Array,start:int,steam:bool,sink,last_open:int
 		for parcel in batches(source,token):
 			var qty:float=parcel.qty
 			var distance:=(line.size()-start)*int(Definitions.TILE_SIZE)
-			if sink!=null and parcel.range>distance+(int(demand.get("heat",1))-1)*STEP and accepts(demand,Inventory.grade(token)):
-				var room:=maxf(0,8.-Inventory.quantity(sink.inventory_buffers,"steam"))
+			if sink!=null and advance_range(parcel.range,distance).fluid==fluid and (fluid!="steam" or parcel.range>distance+(int(demand.get("heat",1))-1)*STEP) and accepts(demand,Inventory.grade(token)):
+				var room:=maxf(0,8.-Inventory.quantity(sink.inventory_buffers,fluid))
 				var sent:=minf(room,qty)
 				if sent>0:
 					move(world,source,sink,token,sent,parcel.range,distance)
@@ -213,6 +219,8 @@ static func route(world,network,boiler,steam:bool) -> void:
 			sink=next
 		elif next==null and not line.is_empty() and not network.links[previous.id].has(port):
 			sink=receiver(world,previous,port)
+	elif next!=null and network.direct.get(previous.id,{}).get(port,"")=="hot_water_in":
+		if world.usable_building(next) and next.mode=="production": sink=next
 	# Empty downstream buffers first. A parcel in pipe i has already crossed
 	# that tile. Charge only additional distance when it moves again.
 	var initial:=outlet_range(world,boiler,steam)

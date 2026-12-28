@@ -122,7 +122,11 @@ def main():
         for edge in r['production'].get('line', []):
             source = stages[edge['source']]
             target = shorthand(edge['kinds'])
-            result.append(f"{source} ({edge['port']}) ↔ {target} ({edge['peer']})")
+            if edge.get('beside'):
+                exception = ' unless using ' + shorthand(edge['unless']) if edge.get('unless') else ''
+                result.append(f"{source} beside {target}{exception}")
+            else:
+                result.append(f"{source} ({edge['port']}) ↔ {target} ({edge['peer']})")
             stages.append(target)
         return result
 
@@ -153,6 +157,8 @@ def main():
         for r in sorted(rows,key=lambda x:x['name']):
             spec=r['production']
             out=terms(r['produces'])
+            for emission in r.get('emits',[]):
+                out+=f" + {emission['qty']} × {goods[emission['good']]} to {emission['field']}"
             if spec.get('pool'):out='8 total across five alloy families + 2 slag'
             if spec.get('randomMix'):out='6 kg total in random proportions'
             if spec.get('chance'):out=f"{spec['chance']['percent']}% {out}, otherwise "+terms(spec['chance']['otherwise'])

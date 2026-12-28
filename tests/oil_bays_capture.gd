@@ -1,0 +1,349 @@
+extends SceneTree
+const Works=preload("res://scripts/craft_works_view.gd")
+const DIR="res://art_source/industrial_cores/large/oil_bays/"
+
+func _init() -> void:
+	show_plant.call_deferred()
+
+func show_plant() -> void:
+	# Offscreen render dimensions independent of the game window or monitor aspect.
+	var viewport:=SubViewport.new()
+	viewport.size=Vector2i(1760,1430)
+	viewport.render_target_update_mode=SubViewport.UPDATE_ALWAYS
+	viewport.own_world_3d=true
+	root.add_child(viewport)
+	var camera:=Camera3D.new()
+	camera.projection=Camera3D.PROJECTION_ORTHOGONAL
+	camera.keep_aspect=Camera3D.KEEP_WIDTH
+	viewport.add_child(camera)
+	var sky:=WorldEnvironment.new()
+	sky.environment=Environment.new()
+	# A flat card behind the plant should not mean a black sky in its metalwork.
+	sky.environment.sky=Sky.new()
+	sky.environment.sky.sky_material=ProceduralSkyMaterial.new()
+	sky.environment.reflected_light_source=Environment.REFLECTION_SOURCE_SKY
+	sky.environment.background_mode=Environment.BG_COLOR
+	sky.environment.background_color=Color("d8d6d3")
+	sky.environment.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
+	sky.environment.ambient_light_color=Color("dddfe4")
+	sky.environment.ambient_light_energy=.77
+	viewport.add_child(sky)
+	var sun:=DirectionalLight3D.new()
+	sun.rotation=Vector3(-1.,-.51,0)
+	sun.light_energy=1.81
+	sun.shadow_enabled=true
+	sun.directional_shadow_max_distance=370
+	viewport.add_child(sun)
+	viewport.msaa_3d=Viewport.MSAA_4X
+	var options_g2:=OS.get_cmdline_user_args()
+	if "distillation-g2" in options_g2 or "finishing-g2" in options_g2 or "steam-cracker-g2" in options_g2:
+		await oil_cycle_g2(viewport,camera,"finishing-g2" in options_g2,"steam-cracker-g2" in options_g2)
+		quit()
+		return
+	if "coker-g2" in OS.get_cmdline_user_args():
+		await coker_g2(viewport,camera)
+		quit()
+		return
+	if "coker-cycle" in OS.get_cmdline_user_args():
+		await coker_cycle(viewport,camera)
+		quit()
+		return
+	if "chassis" in OS.get_cmdline_user_args():
+		await chassis_comparison(viewport,camera)
+		quit()
+		return
+	if "finishes" in OS.get_cmdline_user_args():
+		await finish_comparison(viewport,camera)
+		quit()
+		return
+	for kind in ["petroleum_refinery_g1","petrochemical_plant_g1","petroleum_refinery_g2","petrochemical_plant_g2","polymer_works_g1","polymer_works_g2","chemical_plant_g1","chemical_plant_g2"]:
+		if not OS.get_cmdline_user_args().is_empty() and kind not in OS.get_cmdline_user_args(): continue
+		var core:=BuildingData.new()
+		core.kind=kind
+		core.id=1
+		var world:=WorldState.new()
+		world.buildings.append(core)
+		var nodes:=[core]
+		var options:=WorldState.Manufacturing.options(kind)
+		if "tray" in OS.get_cmdline_user_args() and kind in Definitions.PETROLEUM_REFINERIES:
+			options=[Definitions.FRACTIONATING_TRAY]
+		elif "coker" in OS.get_cmdline_user_args() and kind in Definitions.PETROLEUM_REFINERIES:
+			options=["cracking_coking"]
+		for i in options.size():
+			var block:=BuildingData.new()
+			block.kind=options[i]
+			block.stats.refinery_core=core.id
+			block.stats.bay=["WS","ES","WN","EN"][i]
+			var site:=WorldState.Manufacturing.layout(core,block.stats.bay)
+			block.tile=site.tile
+			block.quarter_turns=site.rotation
+			nodes.append(block)
+		var plant:=Node3D.new()
+		viewport.add_child(plant)
+		var rubber:Node3D
+		var line:BuildingData
+		for b in nodes:
+			var model:=Node3D.new()
+			plant.add_child(model)
+			model.position=b.world_position()-core.world_position()
+			model.rotation.y=-PI*.5*b.quarter_turns
+			Works.build(model,b,world)
+			b.operation_working=true
+			Works.sync(model,b,.25)
+			if b.kind==Definitions.RUBBER_CURING:
+				rubber=model
+				line=b
+		var focus:=Vector3(-17 if nodes.size()==2 else 0,18,0)
+		var shots=[["installed",focus,Vector3(-.31,1.25,1),184. if nodes.size()==2 else 187.],["station",Vector3(-20,3,30),Vector3(.23,1.61,1),31.],["bays",Vector3(-19 if nodes.size()==2 else 0,14,29),Vector3(.09,.98,1),108. if nodes.size()==2 else 140.]]
+		if "tray" in OS.get_cmdline_user_args() and kind in Definitions.PETROLEUM_REFINERIES:
+			options=[Definitions.FRACTIONATING_TRAY]
+		for i in options.size():
+			var sign_x:= -1. if i%2==0 else 1.
+			var tall:bool=kind=="petroleum_refinery_g2" and options[i]=="fuel_finishing_recovery"
+			shots.append([options[i],Vector3(sign_x*34,21 if tall else 14,-29 if i>=2 else 29),Vector3(sign_x*.31,.83,-1 if i>=2 else 1),107. if tall else 97.])
+		if "synthesis_finishing" in options:
+			shots.append(["synthesis-front",Vector3(40,12,-30),Vector3(.61,1.,.66),82.])
+		if kind in Definitions.POLYMER_WORKS:
+			shots=[["recovery",Vector3(-37,13,30),Vector3(-.88,1.06,.65),95.],["installed",Vector3(0,12,4),Vector3(.24,1.35,1),172.],
+				["extrusion",Vector3(40,10,30),Vector3(-1,1.28,-.41),79.],
+				["drawing",Vector3(31,2.7,7.4),Vector3(-.38,1.2,1),26.],
+				["rubber",Vector3(-40,6,-30),Vector3(.51,1.42,-1),87.],
+				["rubber-transfer",Vector3(-32,5.3,-30),Vector3(.245,.81,-1),38.]]
+			if "rubber" in OS.get_cmdline_user_args(): shots=shots.slice(4)
+		if kind in Definitions.CHEMICAL_PLANTS:
+			shots=[["installed",focus,Vector3(-.38,1.26,1),172.],
+				["blending",Vector3(-29,11,28),Vector3(-.37,1.36,1),106.],
+				["pumps",Vector3(-32,4,45),Vector3(.52,1.05,1),42.],
+				["catalyst",Vector3(27,10,29),Vector3(.42,1.17,1),106.],
+				["catalyst-yard",Vector3(29,5,51),Vector3(-.61,.85,1),31.],
+				["salts",Vector3(-34,11,-30),Vector3(-.41,1.2,.86),91.],
+				["salts-feed",Vector3(-42,13,-28),Vector3(.19,.84,1),23.],
+				["salts-inlet",Vector3(-26,3,-21),Vector3(.18,2,1),37.]]
+			shots.append(["reaction",Vector3(31,11,-27),Vector3(.34,1.16,1),93.])
+			if "salts" in OS.get_cmdline_user_args(): shots=[shots[0]]+shots.slice(5,8)
+			if "reaction" in OS.get_cmdline_user_args(): shots=[shots[0],shots[-1]]
+		if "tray" in OS.get_cmdline_user_args() and kind in Definitions.PETROLEUM_REFINERIES:
+			shots=[["rotary-tray",Vector3(-37,11,30),Vector3(.27,.71,1),78.],
+				["rotary-site",focus,Vector3(-.48,1.27,1),187.]]
+		elif "coker" in OS.get_cmdline_user_args() and kind in Definitions.PETROLEUM_REFINERIES:
+			shots=[["coker",Vector3(-40,14,30),Vector3(-.35,.73,1),89.],
+				["coker-site",focus,Vector3(-.48,1.27,1),187.]]
+		for shot in shots:
+			camera.size=shot[3]
+			camera.position=shot[1]+shot[2]*138
+			camera.look_at(shot[1])
+			for i in 3: await process_frame
+			RenderingServer.force_draw(false)
+			viewport.get_texture().get_image().save_png(DIR+kind+"-"+shot[0]+".png")
+		if rubber and "rubber-cycle" in OS.get_cmdline_user_args():
+			viewport.size=Vector2i(1152,720)
+			camera.size=37.
+			DirAccess.make_dir_recursive_absolute("/tmp/rebirth-rubber-capture")
+			for frame in 144:
+				Works.sync(rubber,line,1./24.)
+				await process_frame
+				RenderingServer.force_draw(false)
+				viewport.get_texture().get_image().save_png("/tmp/rebirth-rubber-capture/rubber-%03d.png"%frame)
+			print(ProjectSettings.globalize_path("/tmp/rebirth-rubber-capture/rubber-000.png"))
+		plant.free()
+	quit()
+
+# Compare identical meshes, light and camera with and without the extra channels.
+func finish_comparison(viewport:SubViewport,camera:Camera3D) -> void:
+	viewport.size=Vector2i(1320,1040)
+	for shot in [["maintenance_g3",Vector3(0,4,0),38.],["chemical_plant_g2",Vector3(0,10,22),74.],["textiles_g2",Vector3(0,3,0),29.],["oil_g1",Vector3(0,5,0),46.]]:
+		var b:=BuildingData.new()
+		b.kind=shot[0]
+		var model:=Node3D.new()
+		viewport.add_child(model)
+		Works.build(model,b)
+		camera.size=shot[2]
+		camera.position=shot[1]+Vector3(.48,.78,1)*115.
+		camera.look_at(shot[1])
+		for mode in ["restored","previous"]:
+			if mode=="previous":
+				for part in model.find_children("*","MeshInstance3D",true,false):
+					var surface:=part.material_override as ShaderMaterial
+					if surface and surface.shader==preload("res://shaders/wellhead.gdshader"):
+						part.material_override=Works._well_finish(String(part.name),b.kind=="oil_g1",false)
+			for i in 3: await process_frame
+			await RenderingServer.frame_post_draw
+			viewport.get_texture().get_image().save_png(DIR+b.kind+"-"+mode+".png")
+		model.free()
+
+func chassis_comparison(viewport:SubViewport,camera:Camera3D) -> void:
+	viewport.size=Vector2i(1120,860)
+	camera.size=2.65
+	camera.position=Vector3(6.5,4.2,4.2)
+	camera.look_at(Vector3(0,.28,0))
+	var model:=Node3D.new()
+	viewport.add_child(model)
+	preload("res://scripts/cargo_visual.gd").pile(model,"chassis",1)
+	for mode in ["restored","previous"]:
+		if mode=="previous":
+			for part:MeshInstance3D in model.find_children("*","MeshInstance3D",true,false):
+				part.material_override=null
+		for i in 3: await process_frame
+		await RenderingServer.frame_post_draw
+		viewport.get_texture().get_image().save_png(DIR+"chassis-"+mode+".png")
+	model.free()
+
+
+func coker_cycle(viewport:SubViewport,camera:Camera3D) -> void:
+	# Isolate the rear of the installed GLB. Keep the foreground clear so the
+	# travelling grab, load and hoist cables can all be inspected in one shot.
+	var block:=BuildingData.new()
+	block.kind="cracking_coking"
+	block.operation_working=true
+	var unit:=Node3D.new()
+	viewport.add_child(unit)
+	Works.build(unit,block)
+	for part in unit.find_children("*","MeshInstance3D",true,false):
+		var key:=String(part.name)
+		var show_part:=key.begins_with("Coker") or key.begins_with("Cokedrum") or key.begins_with("Drumframe") or key.begins_with("Cuttingtower") or key in ["Wetcokepit","Reclaimbridge","Coveredcoketransfer","Pavingmovementjoints"]
+		part.layers=1 if show_part else 2
+	camera.cull_mask=1
+	viewport.size=Vector2i(816,1020)
+	camera.size=36.
+	var target:=Vector3(-7.6,19.,-18.5)
+	camera.position=target+Vector3(-.24,.27,1.)*92.
+	camera.near=90.
+	camera.look_at(target)
+	var folder:="/tmp/rebirth-coker-cycle"
+	DirAccess.make_dir_recursive_absolute(folder)
+	for frame in 504:
+		Works.sync(unit,block,1./20.)
+		await process_frame
+		RenderingServer.force_draw(false)
+		viewport.get_texture().get_image().save_png(folder+"/%03d.png"%frame)
+
+
+func coker_g2(viewport:SubViewport,camera:Camera3D) -> void:
+	var world:=WorldState.new()
+	var core:=world.place_building("petroleum_refinery_g2",Vector2i(69,110),0,true)
+	var site:=WorldState.Manufacturing.layout(core,"WS")
+	var block:=world.place_building("cracking_coking",site.tile,site.rotation,true)
+	var unit:=Node3D.new()
+	viewport.add_child(unit)
+	var host:=Node3D.new()
+	viewport.add_child(host)
+	host.position=core.world_position()-block.world_position()
+	Works.build(host,core,world)
+	Works.build(unit,block,world)
+	assert(unit.get_meta("mechanisms").has("Beltflights1"))
+	block.operation_working=true
+	var folder:="/tmp/rebirth-g2-coker"
+	DirAccess.make_dir_recursive_absolute(folder)
+	viewport.size=Vector2i(1280,960)
+	var shots:=[
+		[0,Vector3(4,13,-4),Vector3(-.35,.74,1),94.],
+		[72,Vector3(-5,30,-20),Vector3(.29,.22,1),32.],
+		[168,Vector3(-16.5,6,-2),Vector3(-1,.84,.27),37.],
+		[264,Vector3(-7,5,11),Vector3(.22,1,1),32.],
+		[324,Vector3(19,20,-27),Vector3(-.49,1.2,1),200.]]
+	for f in 384:
+		for shot in shots:
+			if f==shot[0]:
+				camera.size=shot[3]
+				camera.position=shot[1]+shot[2]*154.
+				camera.look_at(shot[1])
+		Works.sync(unit,block,1./24.)
+		await process_frame
+		RenderingServer.force_draw(false)
+		viewport.get_texture().get_image().save_png(folder+"/%03d.png"%f)
+
+# Use the standard mechanism driver for installed assets and staged petrochemical previews.
+func oil_cycle_g2(viewport:SubViewport,camera:Camera3D,finishing:bool,cracker:bool) -> void:
+	var world:=WorldState.new()
+	var core:=world.place_building("petrochemical_plant_g2" if cracker else "petroleum_refinery_g2",Vector2i(69,110),0,true)
+	var site:=WorldState.Manufacturing.layout(core,"WS")
+	var block:=world.place_building("steam_cracker" if cracker else ("fuel_finishing_recovery" if finishing else "distillation"),site.tile,site.rotation,true)
+	var host:=Node3D.new()
+	viewport.add_child(host)
+	host.position=core.world_position()-block.world_position()
+	Works.build(host,core,world)
+	var unit:=Node3D.new()
+	viewport.add_child(unit)
+	if cracker:
+		var doc:=GLTFDocument.new()
+		var state:=GLTFState.new()
+		var status:=doc.append_from_file(DIR+"steam-cracker-g2/stage/steam_cracker/steam_cracker_g2.glb",state)
+		assert(status==OK)
+		Works.bind_model(unit,block,doc.generate_scene(state),world)
+	else:
+		Works.build(unit,block,world)
+	var model:=unit.get_child(0)
+	if not cracker:assert(model.scene_file_path=="res://assets/buildings/%s/%s_g2.glb"%[block.kind,block.kind])
+	var parts:Dictionary=unit.get_meta("mechanisms")
+	var fans:=unit.find_children("Aircoolerrotor*","MeshInstance3D",true,false)
+	var pumps:=unit.find_children("Pumpcoupling*","MeshInstance3D",true,false)
+	var shafts:=unit.find_children("Compressorcoupling","MeshInstance3D",true,false)
+	if cracker:
+		assert(fans.size()==9 and pumps.is_empty() and shafts.size()==1)
+	else:
+		assert(fans.size()==(6 if finishing else 8) and pumps.size()==2 and shafts.size()==int(finishing))
+	var moving:=fans+pumps+shafts
+	var pose:=func():return moving.map(func(part):return part.transform)
+	var start:Array=pose.call()
+	var station:=host.find_child("Station_west_south",true,false) as Node3D
+	for i in 5:
+		var socket:=unit.find_child("Port_service_"+str(i),true,false) as Node3D
+		assert(socket.global_position.distance_to(station.global_position+Vector3.FORWARD*(i-2)*1.057)<.001)
+	for part in model.find_children("*","MeshInstance3D",true,false):
+		assert(Works._has_finish(part))
+	block.operation_working=true
+	Works.sync(unit,block,.127,world)
+	var running:Array=pose.call()
+	for i in moving.size():
+		assert(not running[i].is_equal_approx(start[i]))
+		assert(running[i].origin.is_equal_approx(start[i].origin))
+		var axis:=Vector3.UP if i<fans.size() else (Vector3.RIGHT if finishing or cracker else Vector3.FORWARD)
+		assert((running[i].basis*axis).is_equal_approx(axis))
+	block.operation_working=false
+	Works.sync(unit,block,.35,world)
+	assert((finishing or not parts.Burnerports.visible) and running==pose.call())
+	block.operation_working=true
+	Works.sync(unit,block,3.473,world)
+	for i in moving.size():assert(moving[i].transform.is_equal_approx(start[i]))
+	print("Verified five coupled sockets, packed finishes, %d fans, %d pumps, %d compressor, pause and restart."%[fans.size(),pumps.size(),shafts.size()])
+	if "check" in OS.get_cmdline_user_args():return
+	var folder:="/tmp/rebirth-finishing-cycle" if finishing else "/tmp/rebirth-distillation-cycle"
+	if cracker:folder="/tmp/rebirth-steam-cycle"
+	DirAccess.make_dir_recursive_absolute(folder)
+	viewport.size=Vector2i(1280,960)
+	var shots:=[
+		[0,Vector3(3,13,-2),Vector3(-.42,.85,1),96.],
+		[72,Vector3(-10,7,22),Vector3(.13,1.45,1),22.],
+		[180,Vector3(11.9,2.4,21.45),Vector3(.71,1.17,.58),14.],
+		[288,Vector3(4,13,-2),Vector3(-.42,.85,1),96.]]
+	var stops:=[[105,132],[213,240]]
+	if finishing:
+		shots=[
+			[0,Vector3(4,21,-2),Vector3(-.42,.85,1),112.],
+			[60,Vector3(-7.85,13,-20.68),Vector3(.05,1.6,1),21.],
+			[135,Vector3(11.9,2.4,8.9),Vector3(.07,1.4,1),15.5],
+			[210,Vector3(-9.7,1.85,22.75),Vector3(.12,1.33,1),18.],
+			[300,Vector3(11.73,2.35,8.9),Vector3(.03,.47,1),4.4],
+			[360,Vector3(-13.7,1.89,24.77),Vector3(-.11,.78,1),3.7]]
+		stops=[[90,112],[165,187],[240,262],[322,339],[382,399]]
+	if cracker:
+		shots=[
+			[0,Vector3(3,13,-1),Vector3(-.33,.8,1),96.],
+			[60,Vector3(12.18,6.35,20.),Vector3(.03,1.66,1),22.],
+			[150,Vector3(-7.83,3.48,24.51),Vector3(.084,.78,1),24.],
+			[210,Vector3(-2.7,3.44,24.51),Vector3(.09,.22,1),6.4]]
+		stops=[[94,117],[238,262]]
+	var first:=300 if finishing and "closeups" in OS.get_cmdline_user_args() else 0
+	for f in range(first,300 if cracker else (420 if finishing else 324)):
+		for shot in shots:
+			if f==shot[0]:
+				camera.size=shot[3]
+				camera.position=shot[1]+shot[2]*(2.4 if finishing and f>=300 else 136.)
+				camera.look_at(shot[1])
+		block.operation_working=true
+		for stop in stops:
+			if f>=stop[0] and f<stop[1]:block.operation_working=false
+		Works.sync(unit,block,1./30.,world)
+		await process_frame
+		RenderingServer.force_draw(false)
+		viewport.get_texture().get_image().save_png(folder+"/%03d.png"%f)

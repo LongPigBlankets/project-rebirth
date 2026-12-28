@@ -113,8 +113,35 @@ func run() -> void:
 				if parts.has("SecondTapPour"): check(parts.SecondTapPour.visible and not parts.TapPour.visible,"Alternating taps")
 			if kind=="wet_refining": check(absf(parts.Slurrysweep.rotation.y)>.01,"Running rake")
 			if kind=="electrolysis": check(parts.Platingbathsurface.visible,"Active plating")
+			var advanced:bool=k=="metal_refinery_g2"
+			if kind=="wet_refining":
+				for key in ["Thickenerliquor","Settlerliquor"]:
+					var fluid:MeshInstance3D=parts[key]
+					var liquid:=fluid.material_override as ShaderMaterial
+					check(liquid.shader==preload("res://shaders/refinery_liquid.gdshader"),"Dedicated liquid surface "+key)
+					check(liquid.get_shader_parameter("thickener")==(key=="Thickenerliquor"),"Rake wake only in thickener")
+				check(parts.has("PressheadWest")==advanced,"Wet refining grade "+k)
+				if advanced:
+					check(parts.PressheadWest.position.x>.7 and is_zero_approx(parts.PressheadEast.position.x),"West press opens alone")
+					View.sync(unit,b,1.8)
+					check(parts.PressheadEast.position.x>.7 and is_zero_approx(parts.PressheadWest.position.x),"East press opens alone")
+			if kind=="electrolysis":
+				check(parts.has("Robothandler0")==advanced,"Electrolysis grade "+k)
+				if advanced:
+					View.sync(unit,b,5.3)
+					var moving:=0
+					for key in parts:
+						if key.begins_with("CathodeNorth") or key.begins_with("CathodeSouth"):
+							moving+=1
+							check(is_equal_approx(parts[key].position.z,-6.79 if key.begins_with("CathodeNorth") else 6.79),"Travel "+key)
+					check(moving==6 and absf(parts.Robothandler0.rotation.y)>.1,"Both gantries and handling arms")
+			var pose:Dictionary={}
+			if not hot:
+				for key in parts: pose[key]=parts[key].transform
 			b.operation_working=false
 			View.sync(unit,b,1.)
+			for key in pose: check(parts[key].transform==pose[key],"Idle "+key)
+			if kind=="electrolysis": check(not parts.Platingbathsurface.visible,"Plating stops")
 			if hot:
 				check(not parts.LiquidMetal.visible and not parts.TapPour.visible and not parts.LiftPour.visible and not parts.LiftBath.visible,"Idle transfer")
 			sample.buildings.pop_back()
@@ -165,7 +192,7 @@ func simulate(k:String) -> void:
 			check(w.set_recipe(b,id) and Bays.select_second(w,b,id),"Select both orders "+id)
 			w.stock={}
 			w.production_state.clear()
-			for item in w.Production.required(recipe,b):
+			for item in w.Production.required(recipe,b,w):
 				w.Inventory.add(b.inventory_buffers if item.good=="heat" else w.production_state if item.good in w.Production.FLOWS else w.stock,item.good,2*item.qty,item.min_grade)
 			b.progress=0.
 			b.stats.second_progress=0.
@@ -189,7 +216,7 @@ func simulate(k:String) -> void:
 		var jobs:Array=Definitions.BUILDING_TYPES[b.kind].allowed_recipes
 		check(w.set_recipe(b,jobs[0]) and Bays.select_second(w,b,jobs[1]),"Choose distinct jobs")
 		for id in jobs.slice(0,2):
-			for item in w.Production.required(Definitions.RECIPES[id],b):
+			for item in w.Production.required(Definitions.RECIPES[id],b,w):
 				w.Inventory.add(b.inventory_buffers if item.good=="heat" else w.production_state if item.good in w.Production.FLOWS else w.stock,item.good,item.qty,item.min_grade)
 		b.progress=Definitions.RECIPES[jobs[0]].duration-1
 		b.stats.second_progress=Definitions.RECIPES[jobs[1]].duration-1
@@ -266,7 +293,9 @@ func chain(w,core,smelter,chamber) -> void:
 	check(Casting.links(w,core)=={"WS":smelter.id},"Smelting alone")
 	chamber.hp=100
 	w.stock={"hematite":12,"charcoal":1,"oxygen":1,"limestone":0.05}
-	smelter.inventory_buffers["heat@2"]=2.; chamber.inventory_buffers["heat@2"]=1.; chamber.inventory_buffers["heat@3"]=1.
+	if core.kind=="metal_refinery_g2": w.production_state={"electricity":.7}
+	else:
+		smelter.inventory_buffers["heat@2"]=2.; chamber.inventory_buffers["heat@2"]=1.; chamber.inventory_buffers["heat@3"]=1.
 	smelter.tile+=Vector2i.LEFT
 	check(w.set_recipe(smelter,iron),"Choose smelting")
 	smelter.progress=Definitions.RECIPES[iron].duration-1
@@ -303,6 +332,7 @@ func chain(w,core,smelter,chamber) -> void:
 	check(parts.PourWS.visible and not parts.PourES.visible,"Light only the working caster")
 	model.free()
 	check(w.stock.get("steel@2")==1 and w.stock.water==1 and core.inventory_buffers["molten_steel@2"]==0,"Charge the ladle and water once")
+	if core.kind=="metal_refinery_g2": w.production_state.electricity=2.15
 	w.stock.copper_ore=24; smelter.inventory_buffers["heat@2"]=2.
 	for i in 2: finish(w,smelter,"order_copper_2_19cd0602ba42")
 	finish(w,core,"order_refinery_cast_copper_2")
@@ -310,6 +340,7 @@ func chain(w,core,smelter,chamber) -> void:
 	chamber.inventory_buffers["heat@3"]=1.
 	finish(w,chamber,"order_flexible_alloy_1_0f900a015a57")
 	finish(w,core,"order_refinery_cast_flexible_alloy_1")
+	if core.kind=="metal_refinery_g2": check(is_zero_approx(w.production_state.electricity),"Three arc heats, no imported heat")
 	check(w.stock.get("flexible_alloy")==1 and w.stock["copper@2"]==7 and w.stock.zinc==0,"Copper to finished alloy")
 
 func paid_build() -> void:

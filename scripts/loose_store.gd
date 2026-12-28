@@ -29,7 +29,7 @@ const COLOURS:={"coal":"2b2b2e","fuel_coal":"2d2c2c","coke":"3a3a3d","charcoal":
 	"bauxite":"a85c3e","chromium_ore":"4b4844","cobalt_ore":"6a6470","copper_ore":"5f8a74","gold_ore":"a08a58","cassiterite":"54483f","galena":"70757c","ilmenite":"45423f","lithium_ore":"cbbfc4","manganese_ore":"4d4650",
 	"nickel_ore":"74805f","rare_earth_ore":"9c7a62","silver_ore":"8d8f92","tantalum_ore":"4f4a48","zinc_ore":"8c7250","molybdenum_ore":"6e747c","platinum_group_ore":"82807c","tungsten_ore":"6b6052",
 	"grains":"d2ae62","rice":"e2d8be","starch_roots":"b98f62","sugar_beets":"c2ab8e","sugarcane":"a4a456","grasses":"8f9a50","legumes":"9aa05a","oilseed":"6a5a3a","animal_feed":"b59660","flour":"e8e0cc","perished_food":"5f5638",
-	"agricultural_waste":"a8904f","forestry_waste":"7d6143","lignin":"5a4232","fibre_crops":"b8ab7a","woodchips":"c09a68","solid_biofuel":"8a6a44","salvaged_plastic":"8a96a0","solid_rubbish":"74706a"}
+	"agricultural_waste":"a8904f","forestry_waste":"7d6143","lignin":"5a4232","compost":"493723","fibre_crops":"b8ab7a","woodchips":"c09a68","solid_biofuel":"8a6a44","salvaged_plastic":"8a96a0","solid_rubbish":"74706a"}
 static var heaps:={}
 static var finishes:={}
 static var streams:={}

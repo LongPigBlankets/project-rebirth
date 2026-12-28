@@ -17,8 +17,8 @@ func check(ok:bool,label:String) -> void:
 
 func _init() -> void:
 	check_site("petroleum_refinery_g1",27,13)
-	check_site(CRACKER,16,15)
-	check_site(CHEMICAL,8,36)
+	check_site(CRACKER,16,39)
+	check_site(CHEMICAL,8,40)
 	check_site(METAL,0,46)
 	check_site(FACTORY,0,160)
 	quit(int(failures>0))
@@ -158,6 +158,12 @@ func check_grade(base:String,kind:String,fans:int,orders:int) -> void:
 		if base==CHEMICAL:
 			var family:String="catalyst" if r.product_family.begins_with("catalyst_") else r.product_family
 			products[family]=products.get(family,0)+1
+			check((r.production.get("chemical_specialist")=="blending_formulation")==(family in ["cleaning_products","paint","fertiliser"]),"Blending coverage "+id)
+			check((r.production.get("chemical_specialist")=="catalyst_preparation")==(family=="catalyst"),"Catalyst coverage "+id)
+			check((r.production.get("chemical_specialist")==Definitions.SALTS_ALKALIS)==(family in ["alkali","lithium_salt"]),"Salt and alkali coverage "+id)
+			check((r.production.get("chemical_specialist")==Definitions.REACTION_RECOVERY)==(family in ["acid","amine","fluorine","formaldehyde","phosgene","solvent"]),"Reactions and recovery coverage "+id)
+			if family=="fertiliser":
+				check(r.produces[0].grade in [2,3] and original.building_type=="granulator_g1","Only mineral and advanced fertilisers "+id)
 		if base==CRACKER:
 			products[r.product_family]=products.get(r.product_family,0)+1
 			for t in r.consumes+r.produces:
@@ -178,10 +184,12 @@ func check_grade(base:String,kind:String,fans:int,orders:int) -> void:
 		check(b.batches==before+1,id+" "+b.status)
 		if r.product_family=="light_oil":
 			cuts+=1
-			check(r.produces.size()==3,"All three fractions")
+			check(r.produces.size()==6 and r.emits.size()==1,"Three fractions, three recovery streams and an emission")
 		for item in r.produces:
 			var got:=Inventory.quantity(w.production_state if item.good in Orders.FLOWS else w.stock,item.good,item.grade,item.grade)
 			check(got==item.qty,id+" "+item.good+" output "+str(got))
+		if r.product_family=="light_oil":
+			check_crude_batch(w,b,r)
 	if base==FACTORY:
 		for key in ["wire","fastener","moving_parts","electrical_components","motor","integrated_electronics"]:
 			check(products.has(key),"Factory order "+key)
@@ -191,10 +199,10 @@ func check_grade(base:String,kind:String,fans:int,orders:int) -> void:
 		for id in Definitions.BUILDING_TYPES.flow_heater_g1.allowed_recipes:
 			if Definitions.RECIPES[id].product_family in ["fuel_gas","olefins","hydrogen"] and Definitions.RECIPES[id].consumes.all(func(line): return line.good!="ethanol"):
 				check(Definitions.BUILDING_TYPES[kind].allowed_recipes.any(func(own): return Definitions.RECIPES[own].production.get("derived_from",own)==id),kind+" makes "+id)
-		check(products=={"fuel_gas":5,"olefins":4,"hydrogen":2,"aromatics":1,"methanol":1,"solvent":1,"lubricant":1},"Approved recipe families")
+		check(products=={"fuel_gas":6,"olefins":6,"hydrogen":12,"aromatics":1,"methanol":2,"solvent":1,"lubricant":1,"methane":4,"ethane":2,"ethanol":2,"carbon_monoxide":2},"Approved recipe families")
 	elif base==CHEMICAL:
-		check(integrated==10,"Integrated reactor and filter lines")
-		check(products=={"acid":4,"alkali":4,"amine":1,"phosgene":1,"formaldehyde":1,"fluorine":1,"catalyst":11,"lithium_salt":4,"solvent":2,"cleaning_products":6,"paint":1},"Chemical plant scope")
+		check(integrated==14,"Integrated reactor, filter and fertiliser lines")
+		check(products=={"acid":4,"alkali":4,"amine":1,"phosgene":1,"formaldehyde":1,"fluorine":1,"catalyst":11,"lithium_salt":4,"solvent":2,"cleaning_products":6,"paint":1,"fertiliser":4},"Chemical plant scope")
 	elif base==METAL:
 		check(integrated==0,"Core casting orders")
 		check(ids.all(func(id):return Definitions.RECIPES[id].production.group=="Metals"),"Only metals")
@@ -251,3 +259,26 @@ func check_grade(base:String,kind:String,fans:int,orders:int) -> void:
 				check(part.position.is_equal_approx(part.get_meta("home")),"Shifter pauses and returns")
 	parent.free()
 	print(kind," orders ",ids.size()," failures ",failures)
+
+# Run the actual 10- and 20-crude batches so fractional streams cannot
+# silently round away or change with refinery grade.
+func check_crude_batch(w,b,r:Dictionary) -> void:
+	var expected:Dictionary={
+		"Heavy cut":[60,20,20,1,2,3,1],
+		"Medium cut":[20,60,20,2,3,2,2],
+		"Light cut":[20,20,60,2,3,2,2],
+		"Advanced medium cut":[5,85,10,4,6,4,6],
+		"Advanced light cut":[5,10,85,4,6,6,6],
+	}
+	var amounts:Array=expected[r.production.label]
+	var goods:=["heavy_oil_fraction","medium_oil_fraction","light_oil","oil_waste","vacuum_residue","sour_water"]
+	w.stock={"crude_oil":100.}
+	var pos:Vector2i=b.pollution_cell()
+	var air:float=w.get_cell(pos).pollution_fields.get("air",0.)
+	for i in int(100/r.consumes[0].qty):
+		b.progress=r.duration-1
+		w._production_tick(b)
+	check(is_zero_approx(Inventory.quantity(w.stock,"crude_oil")),r.id+" crude consumed")
+	for i in goods.size():
+		check(is_equal_approx(Inventory.quantity(w.stock,goods[i]),amounts[i]),r.id+" per 100 crude "+goods[i])
+	check(is_equal_approx(w.get_cell(pos).pollution_fields.get("air",0.)-air,amounts[-1]),r.id+" air pollution")

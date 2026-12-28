@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from kit import *
+from finish_channels import output_dir,pack_existing
 from envelope import SLATES
 import textiles,leather,paper,insulation,valve,garage,rail,marine,hangar,oil,water,waste,maintenance,data
 import bmesh
@@ -73,7 +74,7 @@ def export(builder,grade):
     export_model(m,grade)
 
 def export_model(m,grade):
-    out=ROOT/'assets/buildings'/m.key
+    out=output_dir(ROOT,m.key)
     out.mkdir(exist_ok=True,parents=True)
     for obj in list(bpy.context.scene.objects):
         if obj.type!="MESH" or obj.name.startswith("Shore water"):
@@ -90,6 +91,7 @@ def export_model(m,grade):
                     for value in attr.data:
                         r,g,b,a=value.color
                         value.color=(.39*r,.89*g,1.39*b,a)
+            while mesh.uv_layers:mesh.uv_layers.remove(mesh.uv_layers[0])
             obj.name='HoistedPickup'+obj.name
             mesh.materials.clear()
             continue
@@ -126,6 +128,7 @@ def export_model(m,grade):
             col.data.foreach_set('color',envelope_colours(mesh,colours,(grade,obj.name,obj.location) if m.key=='oil' else None))
         else:
             col.data.foreach_set('color',[v for f in mesh.polygons for _ in f.loop_indices for v in colours[f.material_index]])
+        pack_existing(mesh,col)
         mesh.materials.clear()
     if m.key=='oil':
         pipe_marker('heat_in',bpy.data.objects['Heatingjacket'],(-15,0,.45),0)
@@ -157,7 +160,7 @@ def export_model(m,grade):
         bpy.context.collection.objects.link(marker)
     bpy.ops.export_scene.gltf(filepath=str(out/(m.name+'.glb')),export_format='GLB',export_materials='NONE',
         export_vertex_color='ACTIVE',export_active_vertex_color_when_no_material=True,export_yup=True,
-        export_texcoords=False,export_animations=False)
+        export_texcoords=True,export_animations=False)
 
 if __name__=='__main__':
     for builder in (leather,textiles,paper,insulation,valve,garage,rail,marine,hangar,oil,water,waste,maintenance,data):

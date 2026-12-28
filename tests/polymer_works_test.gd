@@ -74,17 +74,26 @@ func check_grade(core:String) -> void:
 	s.skills.mechanical=3
 	w.settlers.append(s)
 	var ids:Array=Definitions.BUILDING_TYPES[core].allowed_recipes
-	check(ids.size()==10,"Ten integrated orders")
+	check(ids.size()==18,"Ten plastics, five solvent and three rubber orders")
+	var rubber_grades:=[]
+	var solvent_grades:=[]
+	var pickups:=0
 	for id in ids:
 		var r:Dictionary=Definitions.RECIPES[id]
-		var source:Dictionary=Definitions.RECIPES[r.production.derived_from]
-		check(source.production.has("line") and not r.production.has("line"),"Integrated "+id)
-		check(r.consumes==source.consumes and r.produces==source.produces and r.production.get("catalyst")==source.production.get("catalyst"),"Bill "+id)
+		if r.product_family=="solvent":
+			solvent_grades.append(int(r.produces[0].grade))
+		elif r.produces[0].good=="rubber":
+			rubber_grades.append(int(r.produces[0].grade))
+			check(id in Definitions.BUILDING_TYPES.press_g4.allowed_recipes,"Shared press order "+id)
+		else:
+			var source:Dictionary=Definitions.RECIPES[r.production.derived_from]
+			check(source.production.has("line") and not r.production.has("line"),"Integrated "+id)
+			check(r.consumes==source.consumes and r.produces==source.produces and r.production.get("catalyst")==source.production.get("catalyst"),"Bill "+id)
 		check(w.set_recipe(b,id),"Select "+id)
 		w.ground_goods.clear()
 		w.stock={}
 		for t in Orders.required(r,b)+([r.production.catalyst] if r.production.has("catalyst") else []):
-			Inventory.add(w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
+			Inventory.add(b.inventory_buffers if t.good=="heat" else w.production_state if t.good in Orders.FLOWS else w.stock,t.good,t.qty,t.min_grade)
 		b.progress=0
 		w._production_tick(b)
 		if core=="polymer_works_g1": baseline[id]=b.progress
@@ -92,17 +101,24 @@ func check_grade(core:String) -> void:
 		b.progress=r.duration-1
 		var before:=b.batches
 		w._production_tick(b)
-		check(b.batches==before+1 and w.ground_goods.size()==1,id+" "+b.status)
+		check(b.batches==before+1,id+" "+b.status)
+		if r.product_family=="solvent":
+			check(w.ground_goods.is_empty(),"No liquid piles "+id)
+			for item in r.produces:
+				check(Inventory.quantity(w.stock,item.good,item.grade,item.grade)==item.qty,"Liquid output "+id+" "+item.good)
+			continue
+		check(w.ground_goods.size()==1,"One solid output "+id)
 		if w.ground_goods.size()!=1: continue
 		var pile:Dictionary=w.ground_goods[0]
 		check(pile.cell in [b.local_tile(7,-1),b.local_tile(4,-1)] and pile.grade==r.produces[0].grade and pile.good==r.produces[0].good,"Local output "+id)
-		if before>=2: continue
+		if pickups>=2: continue
 		var driver:=SettlerData.new()
 		driver.id=w.next_id
 		w.next_id+=1
 		driver.position=Definitions.tile_center(b.entrance_tile())
 		w.settlers.append(driver)
-		var kind:="lorry" if before==0 else "pickup"
+		var kind:="lorry" if pickups==0 else "pickup"
+		pickups+=1
 		var cart:=Trucks.create(w,b.entrance_tile(),kind)
 		cart.driver=driver.id
 		cart.fuel_metres=200
@@ -113,6 +129,11 @@ func check_grade(core:String) -> void:
 		driver.position=Definitions.tile_center(pile.cell)
 		Trucks.collect(w,cart,driver)
 		check(Trucks.count(cart)>0,"Load "+kind)
+	solvent_grades.sort()
+	check(solvent_grades==[1,2,3,3,4],"All solvent routes")
+	check(pickups==2,"Both dock vehicles tested")
+	rubber_grades.sort()
+	check(rubber_grades==[2,3,3],"Standard and two high-performance routes")
 	b.operation_working=true
 	View.sync(parent,b,.33)
 	for fan in mechanisms.values(): check(absf(fan.rotation.y)>.01,"Active cooling")

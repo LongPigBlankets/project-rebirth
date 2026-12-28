@@ -8,10 +8,10 @@ Build and recipe tooltips flag these paths. The warnings are static catalogue no
 
 | Result | Affected entries |
 |---|---|
-| Blocked before map salvage | 58 buildings · 239 goods grades · 369 recipes |
-| Still blocked with salvage | 0 buildings · 0 goods grades · 0 recipes |
+| Blocked before map salvage | 58 buildings · 235 goods grades · 401 recipes |
+| Still blocked with salvage | 0 buildings · 0 goods grades · 2 recipes |
 | On a circular path | 0 buildings · 0 goods grades · 0 recipes |
-| Blocked downstream | 0 buildings · 0 goods grades · 0 recipes |
+| Blocked downstream | 0 buildings · 0 goods grades · 2 recipes |
 
 ## What existing salvage can supply
 
@@ -83,6 +83,14 @@ With those potential sources, the following buildings have a route to all their 
 - Waste Treatment Plant G2
 - Water Treatment Facility G2
 
-## Blocked routes
+## Construction loops after salvage
 
-Nothing in the catalogue is blocked once map salvage is included.
+Each row follows an unmet requirement back to the same building. No salvage, grade or host edits are applied by this audit.
+
+| Building | Example path |
+|---|---|
+
+## Other blocked buildings
+
+| Building | Still needs |
+|---|---|

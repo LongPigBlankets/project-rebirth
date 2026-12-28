@@ -15,6 +15,6 @@ Sixteen catalogue orders still refer to geology or surface material without test
 | Limestone, Gypsum, Clay and Bog Iron Oxide | 4 | The gather orders do not check an outcrop, clay bed or bog. |
 | Raw Coal G1–G3 and Fuel Coal G3 | 4 | The gather orders do not check a coal node or seam. |
 
-The field orders for Wood, Berries, Wild Starter, Honey, Rubber, Wool and Solid Rubbish also rely on descriptions of a source. These are gathering or husbandry jobs. They are separate from the 16 geological orders and from direct gathering at existing map nodes.
+The field orders for Wood, Berries, Wild Starter, Honey, Wool and Solid Rubbish also rely on descriptions of a source. These are gathering or husbandry jobs. They are separate from the 16 geological orders and from direct gathering at existing map nodes.
 
 A location check on a workshop, crusher or separator would force that machine onto the resource. A future change could move the source check to a collection job or an extraction module and let the processing building consume delivered material.

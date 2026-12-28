@@ -366,17 +366,16 @@ Progression axis: **chemistry** (chlorine → cracking → ammonia → fluorine)
 
 ## 5. Rubbers
 
-One good, **Rubber**, four grades; as with plastics the named rubbers are examples that guide the recipes for each grade.
+**Rubber** has three grades. Both Polymer Works grades share the three synthetic recipes with the presses.
 
-| Example | Grade | Chain | Modules |
-|---|---|---|---|
-| Natural rubber | G1 | Latex plantation | 3 — cheapest polymer in the game |
-| Reclaimed rubber | G1 | Scrap tyres | 4 |
-| SBR | G2 | Coal or wood ethanol (Lebedev) | 8 |
-| Butyl | G2 | Oil | 7 |
-| Neoprene | G3 | Carbide + salt | 7 |
-| Nitrile | G3 | Ethanol + ammonia | 9 |
-| Silicone | G4 | Sand + coal + salt | 7 |
+| Grade | Source or inputs | Where |
+|---|---|---|
+| G1 (Salvaged) | Damaged tyres on wrecks, or two intact Tyres per unit | Vehicle salvage or Waste Treatment Plant G1–G2 |
+| G2 (Standard) | Olefins + Aromatics | Polymer Works or Press G2+ |
+| G3 (High-performance) | Olefins + Chlorine | Polymer Works or Press G3+ |
+| G3 (High-performance) | Silicon + Methanol | Polymer Works or Press G4 |
+
+Basic tyres accept salvaged rubber. Steel belts and textile cords require standard rubber or better. G3–G4 protective gear and G3–G4 polymer insulators require high-performance rubber. Ceramic insulators have separate recipes.
 
 ---
 

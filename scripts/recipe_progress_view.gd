@@ -7,8 +7,8 @@ const HIGH:=.30
 const RUNNING:=Color("a9cdb8") # The mint of the selection plates.
 const HELD:=Color("f0ad4e") # Begun, but waiting for something.
 const ON_SCREEN:=.055 # Metres of width for each metre to the camera, about 90 pixels.
-var fill:=MeshInstance3D.new()
-var picture:=MeshInstance3D.new()
+var fill:MeshInstance3D
+var picture:MeshInstance3D
 var widest:=8. # Metres; world_view.gd sets the building's own width.
 var last_progress: float=-1
 var shown_good:="-"

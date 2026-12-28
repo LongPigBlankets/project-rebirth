@@ -147,7 +147,7 @@ func exercise(r:Dictionary,kind:String,choices:Array,turn:int) -> void:
 		var pool:=w.production_state if product.good in Orders.FLOWS else w.stock
 		expect(Inventory.quantity(pool,product.good,product.grade)>=product.qty,"Output "+product.good+" "+tag)
 	b.enabled=false
-	expect(Orders.line_owner(w,nodes[1])==null,"Release "+tag)
+	if nodes.size()>1: expect(Orders.line_owner(w,nodes[1])==null,"Release "+tag)
 	layouts+=1
 	exercised[r.id]=true
 
@@ -198,13 +198,13 @@ func live_line() -> void:
 	var done:float=b.progress
 	nodes[-1].enabled=false
 	w.advance(Definitions.TICK)
-	expect(b.progress==done and w.stock.ethane==1 and b.status.contains("Process Tower"),"Disconnected column pauses batch "+b.status)
+	expect(b.progress==done and w.stock.ethane==2 and b.status.contains("Process Tower"),"Disconnected column pauses batch "+b.status)
 	for node in nodes.slice(1):
 		expect(not node.stats.has("process_owner") and not node.operation_working,"Release "+node.kind)
 	nodes[-1].enabled=true
 	b.progress=r.duration-1
 	w.advance(Definitions.TICK)
-	expect(b.batches==1 and w.stock.ethane==0 and w.stock["olefins@2"]==1 and w.stock.hydrogen==1,"One batch on restart "+b.status)
+	expect(b.batches==1 and w.stock.ethane==0 and is_equal_approx(w.stock["olefins@2"],1.6) and is_equal_approx(w.stock.hydrogen,.1),"One batch on restart "+b.status)
 	var session:=SimulationSession.new(w)
 	session.publish()
 	for node in nodes.slice(1):

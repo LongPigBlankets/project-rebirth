@@ -414,6 +414,8 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 	if kind in Definitions.JOB_ATTACHMENTS:
 		if ignore_id>=0: return "Mounted attachments stay with their core."
 		if Manufacturing.mount(self,tile,rotation,kind).is_empty():
+			if kind==Definitions.POLYMER_HEAT: return "Choose a bay on a completed Polymer Works without Heat Recovery."
+			if kind in Definitions.PROCESS_ATTACHMENTS: return "Choose a bay on a completed "+Manufacturing.process_host(kind)+"."
 			if kind in Definitions.METAL_ATTACHMENTS: return "Choose the matching bay on a completed Metal Refinery."
 			return "Choose an empty bay on a completed Manufacturing Core."
 	elif kind in Definitions.POWER_ATTACHMENTS:
@@ -425,7 +427,7 @@ func placement_error(kind: String, tile: Vector2i, rotation: int, ignore_id: int
 		if kind in [Definitions.HEAT_RECOVERY,Definitions.EXHAUST_TREATMENT] and not TurbineBays.available(TurbineBays.blocks(self,get_building(mount.power_core)),kind):
 			return "One exhaust treatment block serves the whole plant." if kind==Definitions.EXHAUST_TREATMENT else "Up to two heat recovery blocks per plant."
 	elif not Definitions.BUILDING_TYPES[kind].get("placeable",true): return "This part mounts on a compatible host."
-	if ignore_id>=0 and (kind in Definitions.MANUFACTURING_CORES or kind in Definitions.METAL_REFINERIES) and not Manufacturing.blocks(self,ignore_id).is_empty():
+	if ignore_id>=0 and kind in Definitions.JOB_CORES and not Manufacturing.blocks(self,ignore_id).is_empty():
 		return "This core has mounted attachments."
 	if ignore_id>=0 and kind in Definitions.GAS_POWER_PLANTS and get_building(ignore_id)!=null and not TurbineBays.blocks(self,get_building(ignore_id)).is_empty():
 		return "This plant has attached power blocks."
@@ -600,7 +602,7 @@ func _set_down(kind: String, tile: Vector2i, rotation: int, scenario: bool) -> B
 	b.under_construction=not scenario
 	b.status="Construction needs 2 builders present · 0/2" if b.under_construction else "Unstaffed"
 	b.current_recipe = Definitions.recipe_for(kind).id
-	if kind in Definitions.METAL_ATTACHMENTS:
+	if kind in Definitions.METAL_ATTACHMENTS or kind in Definitions.PROCESS_ATTACHMENTS:
 		for order in Definitions.BUILDING_TYPES[kind].allowed_recipes:
 			if Manufacturing.matches(Definitions.RECIPES[order],kind) and recipe_unlocked(order):
 				b.current_recipe=order
@@ -1509,8 +1511,11 @@ func _tick() -> void:
 	for b:BuildingData in ordered:
 		if b.operation_working and b.kind in Definitions.JOB_ATTACHMENTS:
 			var factory=Manufacturing.Dispatch.owner(self,b)
-			if factory!=null and (factory.kind==Manufacturing.Dispatch.CORE or b.kind=="steelmaking"):
+			if factory!=null and (factory.kind==Manufacturing.Dispatch.CORE or b.kind=="steelmaking" or b.kind in Definitions.PROCESS_ATTACHMENTS):
 				factory.operation_working=true
+		if b.kind==Definitions.POLYMER_HEAT and not b.under_construction:
+			var host=Manufacturing.Dispatch.owner(self,b)
+			b.status="Recovering heat · −25% heat and power" if b.operation_working else ("Standby" if host!=null and Production.Energy.recovery(self,host)==b else "Unavailable")
 		var previous_status:=b._view_before_status
 		if b.status!=previous_status:
 			DebugLog.write("INFO","building_status",{"building":b.id,"previous":previous_status,"status":b.status},elapsed)
@@ -1520,7 +1525,7 @@ func _tick() -> void:
 	Keepers.tick(self)
 	for b in buildings:
 		var progressed:=b.progress!=b._view_before_progress or b.batches!=b._view_before_batches
-		b.stats.phase_state="active" if progressed or (b.operation_working and (b.kind in Definitions.DUAL_JOB_SITES or b.kind in Definitions.PROCESS_EQUIPMENT or b.stats.has("process_owner"))) or b.stats.get("power_running")==true else ("blocked" if b.progress>0 or not b.stats.get("industrial_batch",{}).is_empty() else "idle")
+		b.stats.phase_state="active" if progressed or (b.operation_working and (b.kind in Definitions.CORE_JOB_SITES or b.kind==Definitions.POLYMER_HEAT or b.kind in Definitions.PROCESS_EQUIPMENT or b.stats.has("process_owner"))) or b.stats.get("power_running")==true else ("blocked" if b.progress>0 or not b.stats.get("industrial_batch",{}).is_empty() else "idle")
 	if _profile!=null: _profile.mark(&"combat")
 	combat.watch_tick(self,Definitions.TICK)
 	_lookup.crews_ready=false
@@ -1708,8 +1713,8 @@ func _production_tick(b: BuildingData) -> void:
 		b.operation_working=false
 	if _core!=null and (b.under_construction or b.kind=="digsite" or b.kind in Definitions.INDUSTRIAL_FARMS or b.current_recipe.begins_with("order_") or b.stats.has("robot_grade")): _core.factory.flush(self)
 	if Construction.tick(self,b,Definitions.TICK): return
-	if b.kind in Definitions.POWER_ATTACHMENTS: return
-	if b.kind in Definitions.DUAL_JOB_SITES:
+	if b.kind in Definitions.POWER_ATTACHMENTS or b.kind==Definitions.POLYMER_HEAT: return
+	if b.kind in Definitions.CORE_JOB_SITES:
 		Manufacturing.tick(self,b)
 		return
 	if b.kind==Definitions.SCRUBBER:
@@ -1841,9 +1846,10 @@ func _deliver_product(b:BuildingData,entry:Dictionary,amount:float,committed:flo
 	Skills.Manuals.manufactured(self,entry.good,entry.grade,amount)
 	record_product(entry.good,amount,entry.grade)
 	if (b.kind in Definitions.MANUFACTURING_SITES or b.kind in Definitions.METAL_REFINERIES) and Manufacturing.Dispatch.deliver(self,b,entry,amount): return
-	if b.kind in Definitions.POLYMER_WORKS and entry.good in ["thermoplastic","thermoset_plastic"]:
+	if (b.kind in Definitions.POLYMER_WORKS or b.kind in Definitions.POLYMER_ATTACHMENTS) and entry.good in ["thermoplastic","thermoset_plastic","rubber"]:
 		# Consolidate each grade at a reachable dock. Either vehicle can collect it.
-		var docks:=[b.local_tile(7,-1),b.local_tile(4,-1)]
+		var works=Manufacturing.Dispatch.owner(self,b)
+		var docks:=[works.local_tile(7,-1),works.local_tile(4,-1)]
 		var bay:Vector2i=docks[b.batches%2]
 		for pile in ground_goods:
 			if pile.cell in docks and pile.quantity>0 and pile.good==entry.good and int(pile.get("grade",1))==entry.grade:
