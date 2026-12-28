@@ -14,7 +14,7 @@ Two grades on 12 x 18 m (today 6 x 6 m): Tech Levels 4 and 5, 13.1 and 17.7 m ta
 
 ## G3 as the owner wants it (28 December)
 
-"make the g3 have chamfered or even rounded edges and make the two triangles merge and have a shared plate in the middle with extra fins. Also make the fins more pronounced on g3", and "make the fans in g3 more like the compressor ones at high grades". The draft is redrawn that way ([before and after](g3-before-after.jpg)); **the first G3 mockup is out of date in all of this, the draft wins:**
+"make the g3 have chamfered or even rounded edges and make the two triangles merge and have a shared plate in the middle with extra fins. Also make the fins more pronounced on g3", and "make the fans in g3 more like the compressor ones at high grades". The draft is redrawn that way ([before and after](g3-before-after.jpg)); and `docs/plans/condenser-g3-mockup.jpg` is the new mockup of exactly this (the first one is in the history):
 
 - One body: a single rounded front plate for both tents; in the valley a shared upright plate, 0.18 m thick, top at z 9.9, and every fin of the inner slopes runs over it from one tent into the other. On the front and the back a finned panel, 1.4 m wide with a round top, stands between the fans.
 - Fins 0.4 m deep, 0.11 m thick, seven a bay, round at their ends; rounded beams between the bays.
@@ -50,7 +50,7 @@ G2: stainless, white, dark steel; yellow only on rails and ladders; one teal mot
 ## Where the mockups are wrong
 
 - Two workers stand in both: no people in the model.
-- G3: a second pipe leaves beside `gas_out` at the tower's foot: there is only one.
+- G3: a second pipe leaves beside `gas_out` at the tower's foot: there is only one. The many small wall boxes and lamps on poles are too many: keep about a third, each with a cable that ends somewhere.
 - The long pane's frame is one frame with four slim bars, all at one depth.
 
 ## Checks before you hand over
