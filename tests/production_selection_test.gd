@@ -40,7 +40,7 @@ func run() -> void:
 	var loaded:=WorldState.load_from("user://production-selection-test.json")
 	expect(loaded.production_state.get(spec.reserve)==1 and loaded.stock.locomotive==1,"Save retains the wreck and depletion")
 	var lines:=OptionButton.new()
-	app._fill_recipe_picker(lines,Definitions.BUILDING_TYPES.flow_heater_g1.allowed_recipes,"","cryogenic","flow_heater_g1")
+	app._fill_recipe_picker(lines,Definitions.BUILDING_TYPES.flow_heater_g1.allowed_recipes,"","condenser ethane","flow_heater_g1")
 	expect(lines.item_count==1 and lines.get_item_metadata(0)=="order_olefins_2_6289d6061530","Find order by supporting module")
 	var guide:String=lines.get_popup().get_item_tooltip(0)
 	expect(guide.contains("Reformer") and guide.contains("Condenser G3") and guide.contains("Process Tower"),"Tooltip lists every stage")

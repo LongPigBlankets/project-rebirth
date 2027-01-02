@@ -87,7 +87,7 @@ func batches() -> void:
 			expect(is_equal_approx(b.progress,step) and b.operation_working,"%s runs %s: %s"%[kind,id,b.status])
 			b.progress=r.duration-step*.5; w._production_tick(b)
 			expect(b.batches==1,"%s delivers %s: %s"%[kind,id,b.status])
-	var pressed:Array=Definitions.RECIPES.values().filter(func(r): return r.get("production",{}).get("line",[]).any(func(edge): return edge.get("beside",false)))
+	var pressed:Array=Definitions.RECIPES.values().filter(func(r): return r.get("production",{}).get("line",[]).any(func(edge): return edge.get("beside",false) and not edge.get("optional",false)))
 	expect(pressed.size()>1 and pressed.all(func(r): return Lines.edges("gas_reactor_g3",r.production).is_empty()),"Grade 3 presses its own gas")
 	for r in pressed: expect(Lines.guide("gas_reactor_g3",Lines.edges("gas_reactor_g3",r.production)).is_empty() and "Compressor" in Lines.guide("gas_reactor_g1",Lines.edges("gas_reactor_g1",r.production)),"The screen says what "+r.id+" needs")
 func _init() -> void:

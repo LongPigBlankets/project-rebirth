@@ -43,7 +43,7 @@ def finish(stem, grade, draws, marks, top, moving=(), prepare=None):
             idx = {}
             for i in range(a, b):
                 q = []
-                for v in g.B[m].faces[i].verts:
+                for v in g.bm(m).faces[i].verts:
                     if v.index not in idx: idx[v.index] = len(P); P.append(v.co.copy())
                     q.append(idx[v.index])
                 quads.append(q)

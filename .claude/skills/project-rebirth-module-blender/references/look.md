@@ -15,7 +15,7 @@ Rulings up to 27 December 2026. A newer word from the owner wins over anything h
 - Stores, tanks and other passive modules stay plain.
 - Round vessels get round walkways. Slim round pillars stand against the edge of the walkways and link them; no square frame that sticks out round a drum. Tall upright vessels under pressure may stand in a square derrick.
 - Bodies of Tech Level 5 have bevelled corners **and** bevelled roof edges. Check the export: bevels have come out sharp before.
-- Every roof or deck that can be walked on has a ladder or stair that can be seen.
+- Every roof or deck that can be walked on has a ladder or stair that can be seen. The owner makes exceptions: the Press G3 and G4 have none ("remove the stairs on G3 and G4", 28 December).
 - No huts, no open water boxes, no loose sheds on a plant.
 - What stands on a roof (fans, towers, their flanges) fits on its flat part and never hangs over an edge.
 
@@ -67,3 +67,9 @@ Rulings up to 27 December 2026. A newer word from the owner wins over anything h
 - The owner sets batch quantities.
 - For each rebuilt module put a before/after pair in the Desktop folder "Project Rebirth Marketing Assets".
 - "Show me in the game" means the way Assembly was shown: every grade in the running game, two by two, with its name.
+
+## Wear and plates (owner, 28 December 2026)
+- Wear fades as the Tech Level rises: a trace of rust up to 3, faint dirt at 4, nearly new from 5. Only salvaged first grades are really rusty.
+- Few, large plates. From Tech Level 4 one shell covers a whole face, with one small pale screw in each corner and dark bands between shells (Machine Tool G4, Press G3). No rows of rivets there.
+- `tools/blender/wear_kit.py` does the wear at the export: add the model's file name to `LEVELS`, and draw liquids and goods in `advanced_kit.GOODS` so that they stay free of rust.
+- Kit materials show both sides, so a plate turned inside out looks right in every picture. Compare the area per direction with the last version by numbers when a step changes many models.

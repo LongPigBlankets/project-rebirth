@@ -12074,28 +12074,29 @@
     "grade": 2,
     "tech_level": 3,
     "industry": "chemistry",
-    "name": "Compressor G2",
+    "name": "Compressor G2 · Belt-driven pistons",
     "footprint": [
-      4,
-      3
+      6,
+      9
     ],
-    "asset": "res://assets/buildings/reviewed/compressor_g2.glb",
-    "factory": "workshop",
-    "prototype": true,
-    "hit_height": 5.1,
+    "asset": "res://assets/buildings/compressor_plant/compressor_g2.glb",
+    "factory": "power",
+    "hit_height": 13.36,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "piping": 10,
-      "iron": 5,
-      "motor": 1,
-      "compressor": 1,
-      "vessel": 1,
-      "moving_parts": 5
+      "steel": 40,
+      "concrete_block": 14,
+      "frame": 5,
+      "vessel": 3,
+      "piping": 14,
+      "motor": 4,
+      "moving_parts": 10,
+      "compressor": 1
     },
-    "construction_hours": 48,
+    "construction_hours": 72,
     "research": "steelmaking",
     "unlock": {
       "room": "chemistry_room",
@@ -12110,16 +12111,17 @@
     },
     "provisional": [
       "construction_cost",
+      "construction_hours",
       "research",
       "unlock"
     ],
-    "description": "Compressor G2.",
+    "description": "A motor drives a great flywheel by belts, and its crank moves the pistons. Four large fans at the top of the funnel cool the air between the stages. Stand it against a Gas Reactor to make ammonia and methanol.",
     "ports": [
       {
         "id": "electricity_in",
         "offset": [
           0,
-          1
+          5
         ],
         "direction": "west",
         "kind": "in",
@@ -12129,8 +12131,8 @@
       {
         "id": "air_out",
         "offset": [
-          3,
-          1
+          5,
+          7
         ],
         "direction": "east",
         "kind": "out",
@@ -12140,8 +12142,8 @@
       {
         "id": "coolant_in",
         "offset": [
-          2,
-          2
+          3,
+          8
         ],
         "direction": "south",
         "kind": "in",
@@ -12150,7 +12152,6 @@
       }
     ],
     "kind": "module",
-    "moving_groups": [],
     "placeable": true
   },
   {
@@ -12159,29 +12160,30 @@
     "grade": 3,
     "tech_level": 4,
     "industry": "chemistry",
-    "name": "Compressor G3",
+    "name": "Compressor G3 · Cased flywheel",
     "footprint": [
-      4,
-      3
+      6,
+      9
     ],
-    "asset": "res://assets/buildings/reviewed/compressor_g3.glb",
-    "factory": "workshop",
-    "prototype": true,
-    "hit_height": 5.6,
+    "asset": "res://assets/buildings/compressor_plant/compressor_g3.glb",
+    "factory": "power",
+    "hit_height": 15.16,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "piping": 10,
-      "steel": 5,
-      "motor": 1,
+      "steel": 55,
+      "concrete_block": 18,
+      "frame": 8,
+      "vessel": 4,
+      "piping": 18,
+      "motor": 6,
+      "moving_parts": 12,
       "compressor": 1,
-      "vessel": 1,
-      "moving_parts": 5,
       "electrical_components": 5
     },
-    "construction_hours": 48,
+    "construction_hours": 96,
     "research": "steelmaking",
     "unlock": {
       "room": "chemistry_room",
@@ -12196,16 +12198,17 @@
     },
     "provisional": [
       "construction_cost",
+      "construction_hours",
       "research",
       "unlock"
     ],
-    "description": "Compressor G3.",
+    "description": "Two rows of pistons on a flywheel behind glass. A heated stage also makes supercritical CO₂. Stand it against a Gas Reactor to make ammonia and methanol.",
     "ports": [
       {
         "id": "electricity_in",
         "offset": [
           0,
-          1
+          5
         ],
         "direction": "west",
         "kind": "in",
@@ -12215,8 +12218,8 @@
       {
         "id": "air_out",
         "offset": [
-          3,
-          1
+          5,
+          7
         ],
         "direction": "east",
         "kind": "out",
@@ -12226,17 +12229,49 @@
       {
         "id": "coolant_in",
         "offset": [
-          2,
-          2
+          3,
+          8
         ],
         "direction": "south",
         "kind": "in",
         "transport_class": "liquid",
         "height": 0.65
+      },
+      {
+        "id": "gas_in",
+        "offset": [
+          0,
+          8
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "gas",
+        "height": 0.45
+      },
+      {
+        "id": "heat_in",
+        "offset": [
+          2,
+          8
+        ],
+        "direction": "south",
+        "kind": "in",
+        "transport_class": "heat",
+        "height": 1.05
+      },
+      {
+        "id": "supercritical_out",
+        "offset": [
+          4,
+          8
+        ],
+        "direction": "south",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65
       }
     ],
     "kind": "module",
-    "moving_groups": [],
     "placeable": true
   },
   {
@@ -12245,26 +12280,30 @@
     "grade": 4,
     "tech_level": 5,
     "industry": "chemistry",
-    "name": "Compressor G4",
+    "name": "Compressor G4 · Turbo stages",
     "footprint": [
-      4,
-      3
+      6,
+      9
     ],
-    "asset": "res://assets/buildings/reviewed/compressor_g4.glb",
-    "factory": "workshop",
-    "prototype": true,
-    "hit_height": 5.6,
+    "asset": "res://assets/buildings/compressor_plant/compressor_g4.glb",
+    "factory": "power",
+    "hit_height": 16.96,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "piping": 10,
-      "steel": 5,
-      "motor": 1,
-      "compressor": 1
+      "steel": 65,
+      "durable_alloy": 18,
+      "concrete_block": 20,
+      "vessel": 5,
+      "piping": 24,
+      "motor": 8,
+      "moving_parts": 12,
+      "compressor": 1,
+      "integrated_electronics": 1
     },
-    "construction_hours": 48,
+    "construction_hours": 120,
     "research": "weapons_repair",
     "unlock": {
       "room": "chemistry_room",
@@ -12279,16 +12318,17 @@
     },
     "provisional": [
       "construction_cost",
+      "construction_hours",
       "research",
       "unlock"
     ],
-    "description": "Compressor G4.",
+    "description": "Four turbo stages, each in its own snail-shaped shell, and a heavy wheel that stores power for them. Also makes supercritical CO₂. Stand it against a Gas Reactor to make ammonia and methanol.",
     "ports": [
       {
         "id": "electricity_in",
         "offset": [
           0,
-          1
+          5
         ],
         "direction": "west",
         "kind": "in",
@@ -12298,8 +12338,8 @@
       {
         "id": "air_out",
         "offset": [
-          3,
-          1
+          5,
+          7
         ],
         "direction": "east",
         "kind": "out",
@@ -12309,17 +12349,49 @@
       {
         "id": "coolant_in",
         "offset": [
-          2,
-          2
+          3,
+          8
         ],
         "direction": "south",
         "kind": "in",
         "transport_class": "liquid",
         "height": 0.65
+      },
+      {
+        "id": "gas_in",
+        "offset": [
+          0,
+          8
+        ],
+        "direction": "west",
+        "kind": "in",
+        "transport_class": "gas",
+        "height": 0.45
+      },
+      {
+        "id": "heat_in",
+        "offset": [
+          2,
+          8
+        ],
+        "direction": "south",
+        "kind": "in",
+        "transport_class": "heat",
+        "height": 1.05
+      },
+      {
+        "id": "supercritical_out",
+        "offset": [
+          4,
+          8
+        ],
+        "direction": "south",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65
       }
     ],
     "kind": "module",
-    "moving_groups": [],
     "placeable": true
   },
   {
@@ -12458,25 +12530,28 @@
     "grade": 2,
     "tech_level": 4,
     "industry": "chemistry",
-    "name": "Condenser G2 · Electric condenser",
+    "name": "Condenser G2 · Finned tent",
     "footprint": [
-      3,
-      3
+      6,
+      9
     ],
-    "asset": "res://assets/buildings/reviewed/condenser_g2.glb",
-    "factory": "workshop",
-    "prototype": true,
-    "hit_height": 6.8999999999999995,
+    "asset": "res://assets/buildings/condenser_plant/condenser_g2.glb",
+    "factory": "power",
+    "hit_height": 13.1,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "piping": 10,
-      "moving_parts": 5,
-      "steel": 5
+      "steel": 50,
+      "concrete_block": 16,
+      "frame": 8,
+      "vessel": 5,
+      "piping": 40,
+      "motor": 4,
+      "electrical_components": 4
     },
-    "construction_hours": 48,
+    "construction_hours": 96,
     "research": "basic_furnace",
     "unlock": {
       "room": "chemistry_room",
@@ -12491,10 +12566,11 @@
     },
     "provisional": [
       "construction_cost",
+      "construction_hours",
       "research",
       "unlock"
     ],
-    "description": "Condenser G2 · Electric condenser.",
+    "description": "A large fan blows through a tent of finned tubes and cools the vapour inside. Tar and liquor part in the drum behind its window.",
     "ports": [
       {
         "id": "gas_in",
@@ -12515,8 +12591,8 @@
       {
         "id": "coolant_in",
         "offset": [
-          1,
-          2
+          3,
+          8
         ],
         "direction": "south",
         "kind": "in",
@@ -12530,7 +12606,7 @@
       {
         "id": "gas_out",
         "offset": [
-          2,
+          5,
           1
         ],
         "direction": "east",
@@ -12544,9 +12620,20 @@
         ]
       },
       {
+        "id": "liquor_out",
+        "offset": [
+          5,
+          7
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65
+      },
+      {
         "id": "condensate_out",
         "offset": [
-          0,
+          1,
           0
         ],
         "direction": "north",
@@ -12562,7 +12649,7 @@
       {
         "id": "electricity_in",
         "offset": [
-          1,
+          4,
           0
         ],
         "direction": "north",
@@ -12573,13 +12660,6 @@
       }
     ],
     "kind": "module",
-    "slot_form": "A 2.4 m section with a full-height cooling jacket in two half-shells, bellows-jointed jacket nozzles low on the west face and high on the east so the coolant runs counter to the vapour, a lagged band across the top third, a 0.25 m condensate seal-leg pipe running down the outside of the sections below it to the chassis base, a sight glass beside the manway and a frost-white patch on the jacket when the refrigeration is running.",
-    "motion": "articulated",
-    "moving_groups": [
-      "Compressor",
-      "CondenserFan",
-      "CoolantPump"
-    ],
     "placeable": true
   },
   {
@@ -12588,24 +12668,29 @@
     "grade": 3,
     "tech_level": 5,
     "industry": "chemistry",
-    "name": "Condenser G3 · Cryogenic condenser",
+    "name": "Condenser G3 · Twin tent and cold tower",
     "footprint": [
-      3,
-      3
+      6,
+      9
     ],
-    "asset": "res://assets/buildings/reviewed/condenser_g3.glb",
-    "factory": "workshop",
-    "prototype": true,
-    "hit_height": 6.8999999999999995,
+    "asset": "res://assets/buildings/condenser_plant/condenser_g3.glb",
+    "factory": "power",
+    "hit_height": 17.74,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "piping": 10,
-      "steel": 5
+      "steel": 60,
+      "durable_alloy": 18,
+      "concrete_block": 18,
+      "vessel": 8,
+      "piping": 55,
+      "motor": 6,
+      "compressor": 1,
+      "integrated_electronics": 1
     },
-    "construction_hours": 48,
+    "construction_hours": 120,
     "research": "basic_furnace",
     "unlock": {
       "room": "chemistry_room",
@@ -12620,10 +12705,11 @@
     },
     "provisional": [
       "construction_cost",
+      "construction_hours",
       "research",
       "unlock"
     ],
-    "description": "Condenser G3 · Cryogenic condenser.",
+    "description": "Two tents share one finned plate, and a cold tower behind frosted windows separates gases. It recovers solvents and cools the gas of an Olefins G2 line. It makes all that the grade below makes, twice as fast.",
     "ports": [
       {
         "id": "gas_in",
@@ -12644,8 +12730,8 @@
       {
         "id": "coolant_in",
         "offset": [
-          1,
-          2
+          3,
+          8
         ],
         "direction": "south",
         "kind": "in",
@@ -12659,7 +12745,7 @@
       {
         "id": "gas_out",
         "offset": [
-          2,
+          5,
           1
         ],
         "direction": "east",
@@ -12673,9 +12759,20 @@
         ]
       },
       {
+        "id": "liquor_out",
+        "offset": [
+          5,
+          7
+        ],
+        "direction": "east",
+        "kind": "out",
+        "transport_class": "liquid",
+        "height": 0.65
+      },
+      {
         "id": "condensate_out",
         "offset": [
-          0,
+          1,
           0
         ],
         "direction": "north",
@@ -12691,7 +12788,7 @@
       {
         "id": "electricity_in",
         "offset": [
-          1,
+          4,
           0
         ],
         "direction": "north",
@@ -12702,8 +12799,6 @@
       }
     ],
     "kind": "module",
-    "motion": "static",
-    "moving_groups": [],
     "placeable": true
   },
   {
@@ -19329,21 +19424,24 @@
     "grade": 1,
     "tech_level": 2,
     "industry": "manufacturing",
-    "name": "Drawing & Extrusion G1 · Draw bench and screw press",
+    "name": "Drawing & Extrusion G1 · Draw bench",
     "footprint": [
-      6,
-      3
+      8,
+      5
     ],
-    "asset": "res://assets/buildings/reviewed/drawing_extrusion.glb",
-    "factory": "workshop",
-    "prototype": true,
-    "hit_height": 5.1,
+    "asset": "res://assets/buildings/drawing_plant/drawing_g1.glb",
+    "factory": "power",
+    "hit_height": 8.72,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "moving_parts": 15
+      "iron": 45,
+      "wood": 25,
+      "brick": 10,
+      "moving_parts": 14,
+      "wire": 10
     },
     "construction_hours": 48,
     "research": "basic_furnace",
@@ -19360,27 +19458,17 @@
     },
     "provisional": [
       "construction_cost",
+      "construction_hours",
       "research",
       "unlock"
     ],
-    "description": "Drawing & Extrusion G1 · Draw bench and screw press.",
+    "description": "A glowing coil melts iron and plastic, a chain pulls rods through a die, and four drums draw them into wire over a tall harp. Makes wire and pipes, and recovers salvaged plastic: at full speed with a Granulator standing against it, at half speed alone.",
     "ports": [
       {
-        "id": "mechanical_in",
-        "offset": [
-          2,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "mechanical",
-        "height": 1.05
-      },
-      {
-        "id": "stock_in",
+        "id": "solids_in",
         "offset": [
           0,
-          1
+          0
         ],
         "direction": "west",
         "kind": "in",
@@ -19388,10 +19476,10 @@
         "height": 0.8
       },
       {
-        "id": "product_out",
+        "id": "goods_out",
         "offset": [
-          5,
-          1
+          7,
+          0
         ],
         "direction": "east",
         "kind": "out",
@@ -19400,15 +19488,7 @@
       }
     ],
     "kind": "module",
-    "moving_groups": [
-      "InputRotor",
-      "BlockRotor",
-      "SwiftRotor",
-      "PressRam",
-      "AccumulatorLoad"
-    ],
-    "placeable": true,
-    "visual_approval": "owner-approved-2026-11-03"
+    "placeable": true
   },
   {
     "id": "drawing_extrusion_g2",
@@ -19418,22 +19498,26 @@
     "industry": "manufacturing",
     "name": "Drawing & Extrusion G2 · Hydraulic extrusion press",
     "footprint": [
-      6,
-      3
+      8,
+      5
     ],
-    "asset": "res://assets/buildings/reviewed/drawing_extrusion_g2.glb",
-    "factory": "workshop",
-    "prototype": true,
-    "hit_height": 3.7,
+    "asset": "res://assets/buildings/drawing_plant/drawing_g2.glb",
+    "factory": "power",
+    "hit_height": 16.37,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "moving_parts": 10,
-      "steel": 5
+      "steel": 70,
+      "concrete_block": 22,
+      "frame": 8,
+      "motor": 6,
+      "moving_parts": 12,
+      "piping": 10,
+      "electrical_components": 5
     },
-    "construction_hours": 48,
+    "construction_hours": 96,
     "research": "steelmaking",
     "unlock": {
       "room": "manufacturing_room",
@@ -19448,27 +19532,17 @@
     },
     "provisional": [
       "construction_cost",
+      "construction_hours",
       "research",
       "unlock"
     ],
-    "description": "Drawing & Extrusion G2 · Hydraulic extrusion press.",
+    "description": "A ram presses hot billets through a die, and five drums draw copper wire behind glass. It makes all that the grade below makes, twice as fast.",
     "ports": [
       {
-        "id": "electricity_in",
-        "offset": [
-          2,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "electricity",
-        "height": 1.05
-      },
-      {
-        "id": "stock_in",
+        "id": "solids_in",
         "offset": [
           0,
-          1
+          0
         ],
         "direction": "west",
         "kind": "in",
@@ -19476,10 +19550,10 @@
         "height": 0.8
       },
       {
-        "id": "product_out",
+        "id": "goods_out",
         "offset": [
-          5,
-          1
+          7,
+          0
         ],
         "direction": "east",
         "kind": "out",
@@ -19488,12 +19562,7 @@
       }
     ],
     "kind": "module",
-    "moving_groups": [
-      "PressRam",
-      "Puller"
-    ],
-    "placeable": true,
-    "visual_approval": "owner-approved-2026-11-03"
+    "placeable": true
   },
   {
     "id": "drawing_extrusion_g3",
@@ -19501,24 +19570,28 @@
     "grade": 3,
     "tech_level": 5,
     "industry": "manufacturing",
-    "name": "Drawing & Extrusion G3 · Automated extrusion line",
+    "name": "Drawing & Extrusion G3 · Robot extrusion line",
     "footprint": [
-      6,
-      3
+      8,
+      5
     ],
-    "asset": "res://assets/buildings/reviewed/drawing_extrusion_g3.glb",
-    "factory": "workshop",
-    "prototype": true,
-    "hit_height": 3.3,
+    "asset": "res://assets/buildings/drawing_plant/drawing_g3.glb",
+    "factory": "power",
+    "hit_height": 23.89,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "moving_parts": 10,
-      "steel": 5
+      "steel": 80,
+      "durable_alloy": 18,
+      "concrete_block": 26,
+      "motor": 7,
+      "moving_parts": 14,
+      "piping": 12,
+      "integrated_electronics": 2
     },
-    "construction_hours": 48,
+    "construction_hours": 120,
     "research": "weapons_repair",
     "unlock": {
       "room": "manufacturing_room",
@@ -19533,27 +19606,17 @@
     },
     "provisional": [
       "construction_cost",
+      "construction_hours",
       "research",
       "unlock"
     ],
-    "description": "Drawing & Extrusion G3 · Automated extrusion line.",
+    "description": "A robot feeds the press under its hood, and a harp of 24 m tensions insulated cable. It makes all that the grade below makes, twice as fast.",
     "ports": [
       {
-        "id": "electricity_in",
-        "offset": [
-          2,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "electricity",
-        "height": 1.05
-      },
-      {
-        "id": "stock_in",
+        "id": "solids_in",
         "offset": [
           0,
-          1
+          0
         ],
         "direction": "west",
         "kind": "in",
@@ -19561,10 +19624,10 @@
         "height": 0.8
       },
       {
-        "id": "product_out",
+        "id": "goods_out",
         "offset": [
-          5,
-          1
+          7,
+          0
         ],
         "direction": "east",
         "kind": "out",
@@ -19573,13 +19636,7 @@
       }
     ],
     "kind": "module",
-    "moving_groups": [
-      "PressRam",
-      "Puller",
-      "BilletLoader"
-    ],
-    "placeable": true,
-    "visual_approval": "owner-approved-2026-11-03"
+    "placeable": true
   },
   {
     "id": "machine_works",
@@ -22103,27 +22160,26 @@
     "grade": 1,
     "tech_level": 2,
     "industry": "chemistry",
-    "name": "Electrolyser G1 · Early cell bank",
+    "name": "Electrolyser G1 · Salvaged cells",
     "footprint": [
-      4,
-      3
+      6,
+      9
     ],
-    "asset": "res://assets/buildings/electrolyser/electrolyser_g1.glb",
+    "asset": "res://assets/buildings/electrolyser_plant/electrolyser_g1.glb",
     "factory": "power",
-    "prototype": true,
-    "hit_height": 5.5,
+    "hit_height": 7.4,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "brick": 10,
-      "copper_plates": 5,
-      "iron": 5,
-      "piping": 5,
-      "moving_parts": 10,
-      "vessel": 1,
-      "frame": 5
+      "iron": 25,
+      "brick": 20,
+      "wood": 20,
+      "copper_plates": 20,
+      "vessel": 2,
+      "piping": 14,
+      "moving_parts": 5
     },
     "construction_hours": 48,
     "research": "basic_furnace",
@@ -22140,57 +22196,24 @@
     },
     "provisional": [
       "construction_cost",
+      "construction_hours",
       "research",
       "unlock"
     ],
-    "description": "Electrolyser G1 · Early cell bank.",
-    "port_areas": [
-      {
-        "id": "gas_area",
-        "kind": "out",
-        "area": "pipe",
-        "offset": [
-          1,
-          0
-        ],
-        "direction": "north",
-        "connections": [
-          {
-            "id": "hydrogen_out",
-            "transport_class": "gas",
-            "carries": [
-              "hydrogen"
-            ]
-          },
-          {
-            "id": "anode_gas_out",
-            "transport_class": "gas",
-            "carries": [
-              "chlorine",
-              "oxygen"
-            ]
-          }
-        ]
-      }
-    ],
+    "description": "Open copper cells under a yellow hoist, and a first hydrogen cell put together from salvage. Refines copper to Copper G3, splits water into hydrogen and oxygen, and makes Alkali G3 at half speed.",
     "kind": "module",
-    "motion": "articulated",
-    "moving_groups": [
-      "ManualElectrodeLift"
-    ],
-    "metrics": "res://art_source/electrolyser/electrolyser_g1_metrics.json",
     "placeable": true,
     "ports": [
       {
         "id": "brine_in",
         "offset": [
           0,
-          1
+          4
         ],
         "direction": "west",
         "kind": "in",
         "transport_class": "liquid",
-        "height": 1.05,
+        "height": 0.65,
         "carries": [
           "new:brine",
           "water",
@@ -22200,8 +22223,8 @@
       {
         "id": "liquor_out",
         "offset": [
-          3,
-          1
+          5,
+          2
         ],
         "direction": "east",
         "kind": "out",
@@ -22210,6 +22233,35 @@
         "carries": [
           "alkali",
           "water"
+        ]
+      },
+      {
+        "id": "hydrogen_out",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "gas",
+        "height": 0.45,
+        "carries": [
+          "hydrogen"
+        ]
+      },
+      {
+        "id": "anode_gas_out",
+        "offset": [
+          0,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "gas",
+        "height": 0.45,
+        "carries": [
+          "chlorine",
+          "oxygen"
         ]
       }
     ]
@@ -22220,33 +22272,30 @@
     "grade": 2,
     "tech_level": 3,
     "industry": "chemistry",
-    "name": "Electrolyser G2 · Industrial paired cell bank",
+    "name": "Electrolyser G2 · Long hydrogen cell",
     "footprint": [
-      4,
-      3
+      6,
+      9
     ],
-    "asset": "res://assets/buildings/electrolyser/electrolyser_g2.glb",
+    "asset": "res://assets/buildings/electrolyser_plant/electrolyser_g2.glb",
     "factory": "power",
-    "prototype": true,
-    "hit_height": 6.6,
+    "hit_height": 10.45,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "wire": 5,
-      "steel": 10,
-      "copper_plates": 5,
-      "iron": 10,
-      "brick": 5,
-      "piping": 5,
-      "moving_parts": 5,
-      "motor": 1,
-      "vessel": 1,
+      "steel": 35,
+      "concrete_block": 14,
+      "copper_plates": 20,
       "frame": 5,
+      "vessel": 4,
+      "piping": 20,
+      "motor": 2,
+      "wire": 20,
       "electrical_components": 5
     },
-    "construction_hours": 48,
+    "construction_hours": 72,
     "research": "basic_furnace",
     "unlock": {
       "room": "chemistry_room",
@@ -22261,58 +22310,24 @@
     },
     "provisional": [
       "construction_cost",
+      "construction_hours",
       "research",
       "unlock"
     ],
-    "description": "Electrolyser G2 · Industrial paired cell bank.",
-    "port_areas": [
-      {
-        "id": "gas_area",
-        "kind": "out",
-        "area": "pipe",
-        "offset": [
-          1,
-          0
-        ],
-        "direction": "north",
-        "connections": [
-          {
-            "id": "hydrogen_out",
-            "transport_class": "gas",
-            "carries": [
-              "hydrogen"
-            ]
-          },
-          {
-            "id": "anode_gas_out",
-            "transport_class": "gas",
-            "carries": [
-              "chlorine",
-              "oxygen"
-            ]
-          }
-        ]
-      }
-    ],
+    "description": "One hydrogen cell, 12 m long, lies over the copper cells. Tight sheets between its plates keep the gases apart, so that it also makes chlorine and Alkali G3. It makes all that the grade below makes, twice as fast.",
     "kind": "module",
-    "motion": "articulated",
-    "moving_groups": [
-      "CellCoverLift",
-      "CirculationPump"
-    ],
-    "metrics": "res://art_source/electrolyser/electrolyser_g2_metrics.json",
     "placeable": true,
     "ports": [
       {
         "id": "brine_in",
         "offset": [
           0,
-          1
+          4
         ],
         "direction": "west",
         "kind": "in",
         "transport_class": "liquid",
-        "height": 1.05,
+        "height": 0.65,
         "carries": [
           "new:brine",
           "water",
@@ -22322,8 +22337,8 @@
       {
         "id": "liquor_out",
         "offset": [
-          3,
-          1
+          5,
+          2
         ],
         "direction": "east",
         "kind": "out",
@@ -22332,6 +22347,35 @@
         "carries": [
           "alkali",
           "water"
+        ]
+      },
+      {
+        "id": "hydrogen_out",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "gas",
+        "height": 0.45,
+        "carries": [
+          "hydrogen"
+        ]
+      },
+      {
+        "id": "anode_gas_out",
+        "offset": [
+          0,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "gas",
+        "height": 0.45,
+        "carries": [
+          "chlorine",
+          "oxygen"
         ]
       }
     ]
@@ -22342,30 +22386,30 @@
     "grade": 3,
     "tech_level": 5,
     "industry": "chemistry",
-    "name": "Electrolyser G3 · Automated process-cell line",
+    "name": "Electrolyser G3 · Twin hydrogen cells",
     "footprint": [
       6,
-      3
+      9
     ],
-    "asset": "res://assets/buildings/electrolyser/electrolyser_g3.glb",
+    "asset": "res://assets/buildings/electrolyser_plant/electrolyser_g3.glb",
     "factory": "power",
-    "prototype": true,
-    "hit_height": 6.0,
+    "hit_height": 13.2,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "electrical_components": 5,
-      "steel": 15,
-      "brick": 5,
-      "durable_alloy": 5,
-      "piping": 5,
-      "moving_parts": 5,
-      "vessel": 1,
-      "frame": 5
+      "steel": 60,
+      "durable_alloy": 20,
+      "concrete_block": 20,
+      "copper_plates": 30,
+      "vessel": 7,
+      "piping": 30,
+      "motor": 4,
+      "electrical_components": 10,
+      "integrated_electronics": 1
     },
-    "construction_hours": 48,
+    "construction_hours": 120,
     "research": "basic_furnace",
     "unlock": {
       "room": "chemistry_room",
@@ -22380,59 +22424,24 @@
     },
     "provisional": [
       "construction_cost",
+      "construction_hours",
       "research",
       "unlock"
     ],
-    "description": "Electrolyser G3 · Automated process-cell line.",
-    "port_areas": [
-      {
-        "id": "gas_area",
-        "kind": "out",
-        "area": "pipe",
-        "offset": [
-          2,
-          0
-        ],
-        "direction": "north",
-        "connections": [
-          {
-            "id": "hydrogen_out",
-            "transport_class": "gas",
-            "carries": [
-              "hydrogen"
-            ]
-          },
-          {
-            "id": "anode_gas_out",
-            "transport_class": "gas",
-            "carries": [
-              "chlorine",
-              "oxygen"
-            ]
-          }
-        ]
-      }
-    ],
+    "description": "Two hydrogen cells under a glass roof, and a hot cell that melts salts and pulls aluminium, lithium, sodium, silver, gold and the purest copper out of them. Sealed cells make fluorine and Acid G3. It makes all that the grade below makes, twice as fast.",
     "kind": "module",
-    "motion": "articulated",
-    "moving_groups": [
-      "CassetteLift",
-      "FeedDrive",
-      "TappingCover"
-    ],
-    "metrics": "res://art_source/electrolyser/electrolyser_g3_metrics.json",
     "placeable": true,
     "ports": [
       {
         "id": "brine_in",
         "offset": [
           0,
-          1
+          4
         ],
         "direction": "west",
         "kind": "in",
         "transport_class": "liquid",
-        "height": 1.05,
+        "height": 0.65,
         "carries": [
           "new:brine",
           "water",
@@ -22443,7 +22452,7 @@
         "id": "liquor_out",
         "offset": [
           5,
-          0
+          2
         ],
         "direction": "east",
         "kind": "out",
@@ -22452,6 +22461,35 @@
         "carries": [
           "alkali",
           "water"
+        ]
+      },
+      {
+        "id": "hydrogen_out",
+        "offset": [
+          1,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "gas",
+        "height": 0.45,
+        "carries": [
+          "hydrogen"
+        ]
+      },
+      {
+        "id": "anode_gas_out",
+        "offset": [
+          0,
+          0
+        ],
+        "direction": "north",
+        "kind": "out",
+        "transport_class": "gas",
+        "height": 0.45,
+        "carries": [
+          "chlorine",
+          "oxygen"
         ]
       },
       {
@@ -22490,13 +22528,13 @@
       {
         "id": "inert_gas_in",
         "offset": [
-          4,
-          2
+          5,
+          8
         ],
         "direction": "south",
         "kind": "in",
-        "transport_class": "air",
-        "height": 1.05,
+        "transport_class": "gas",
+        "height": 0.45,
         "carries": [
           "new:argon"
         ]
@@ -23045,25 +23083,24 @@
     "grade": 1,
     "tech_level": 2,
     "industry": "manufacturing",
-    "name": "Press G1 · Hand hammer and helve",
+    "name": "Press G1 · Friction screw press",
     "footprint": [
-      6,
-      3
+      8,
+      5
     ],
-    "asset": "res://assets/buildings/press/press_g1.glb",
+    "asset": "res://assets/buildings/press_plant/press_plant_g1.glb",
     "factory": "power",
     "prototype": true,
-    "hit_height": 4.5,
+    "hit_height": 13.5,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "steel": 10,
-      "brick": 5,
-      "wood": 5,
-      "moving_parts": 10,
-      "frame": 5
+      "iron": 50,
+      "wood": 20,
+      "brick": 15,
+      "moving_parts": 14
     },
     "construction_hours": 48,
     "research": "basic_furnace",
@@ -23080,99 +23117,34 @@
     },
     "provisional": [
       "construction_cost",
+      "construction_hours",
       "research",
       "unlock"
     ],
-    "description": "Press G1 · Hand hammer and helve.",
+    "description": "A giant screw press built from salvage. A lorry's engine turns two upright discs; they lean on a lying wheel in turn and drive the screw and its ram down and up. Beside it stand a brick furnace, a mould for tyres and a small bolt maker. Presses sheet, tiles, blocks, fasteners, tyres and fuel slabs. Concrete Blocks also need a Heat Source that touches it.",
     "kind": "module",
-    "motion": "articulated",
-    "moving_groups": [
-      "Helve",
-      "CamWheel",
-      "LineShaft",
-      "OliverPole"
-    ],
-    "metrics": "res://art_source/press/press_g1_metrics.json",
-    "placeable": true,
     "ports": [
       {
-        "id": "stock_in",
+        "id": "goods_in",
         "offset": [
           0,
-          1
+          0
         ],
         "direction": "west",
         "kind": "in",
         "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "steel",
-          "iron",
-          "lightweight_alloy",
-          "durable_alloy",
-          "high_temperature_alloy"
-        ]
+        "height": 0.8
       },
       {
-        "id": "heat_in",
+        "id": "goods_out",
         "offset": [
-          0,
+          7,
           0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
-      },
-      {
-        "id": "mechanical_in",
-        "offset": [
-          4,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "product_out",
-        "offset": [
-          5,
-          1
         ],
         "direction": "east",
         "kind": "out",
         "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "frame",
-          "sheet",
-          "vessel",
-          "fastener",
-          "moving_parts",
-          "tool",
-          "insulator"
-        ]
-      },
-      {
-        "id": "scrap_out",
-        "offset": [
-          4,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "waste_metal",
-          "scrap"
-        ]
+        "height": 0.8
       }
     ]
   },
@@ -23182,30 +23154,28 @@
     "grade": 2,
     "tech_level": 3,
     "industry": "manufacturing",
-    "name": "Press G2 · Board drop hammer",
+    "name": "Press G2 · Geared screw press",
     "footprint": [
-      6,
-      3
+      8,
+      5
     ],
-    "asset": "res://assets/buildings/press/press_g2.glb",
+    "asset": "res://assets/buildings/press_plant/press_plant_g2.glb",
     "factory": "power",
     "prototype": true,
-    "hit_height": 7.3,
+    "hit_height": 13.2,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "wire": 10,
-      "steel": 5,
-      "brick": 5,
-      "wood": 5,
-      "moving_parts": 5,
-      "iron": 5,
-      "motor": 1,
-      "frame": 5
+      "steel": 55,
+      "concrete_block": 18,
+      "frame": 6,
+      "moving_parts": 12,
+      "motor": 3,
+      "wire": 10
     },
-    "construction_hours": 48,
+    "construction_hours": 72,
     "research": "steelmaking",
     "unlock": {
       "room": "manufacturing_room",
@@ -23220,99 +23190,34 @@
     },
     "provisional": [
       "construction_cost",
+      "construction_hours",
       "research",
       "unlock"
     ],
-    "description": "Press G2 · Board drop hammer.",
+    "description": "Two motors turn a great gear ring on the screw. A coil heats the bars, heated plates press rubber, and a punch cuts magnetic cores from steel strip. It makes all that grade 1 makes, twice as fast, and also Sheet G2, rubber, reinforced blocks and double glazing.",
     "kind": "module",
-    "motion": "articulated",
-    "moving_groups": [
-      "Tup",
-      "FrictionRolls",
-      "TrimSlide",
-      "CoolingBelt"
-    ],
-    "metrics": "res://art_source/press/press_g2_metrics.json",
-    "placeable": true,
     "ports": [
       {
-        "id": "stock_in",
+        "id": "goods_in",
         "offset": [
           0,
-          1
+          0
         ],
         "direction": "west",
         "kind": "in",
         "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "steel",
-          "iron",
-          "lightweight_alloy",
-          "durable_alloy",
-          "high_temperature_alloy"
-        ]
+        "height": 0.8
       },
       {
-        "id": "heat_in",
+        "id": "goods_out",
         "offset": [
-          0,
+          7,
           0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
-      },
-      {
-        "id": "mechanical_in",
-        "offset": [
-          4,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "product_out",
-        "offset": [
-          5,
-          1
         ],
         "direction": "east",
         "kind": "out",
         "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "frame",
-          "sheet",
-          "vessel",
-          "fastener",
-          "moving_parts",
-          "tool",
-          "insulator"
-        ]
-      },
-      {
-        "id": "scrap_out",
-        "offset": [
-          4,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "waste_metal",
-          "scrap"
-        ]
+        "height": 0.8
       }
     ]
   },
@@ -23322,31 +23227,30 @@
     "grade": 3,
     "tech_level": 4,
     "industry": "manufacturing",
-    "name": "Press G3 · Hydraulic forging press",
+    "name": "Press G3 · Closed screw press and six-ram press",
     "footprint": [
-      6,
-      3
+      8,
+      5
     ],
-    "asset": "res://assets/buildings/press/press_g3.glb",
+    "asset": "res://assets/buildings/press_plant/press_plant_g3.glb",
     "factory": "power",
     "prototype": true,
-    "hit_height": 6.4,
+    "hit_height": 15.4,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "electrical_components": 5,
-      "steel": 15,
-      "glass": 5,
-      "brick": 5,
-      "moving_parts": 5,
-      "motor": 1,
-      "vessel": 1,
-      "piping": 5,
-      "frame": 5
+      "steel": 75,
+      "concrete_block": 24,
+      "durable_alloy": 8,
+      "frame": 8,
+      "motor": 5,
+      "piping": 8,
+      "vessel": 2,
+      "electrical_components": 6
     },
-    "construction_hours": 48,
+    "construction_hours": 96,
     "research": "steelmaking",
     "unlock": {
       "room": "manufacturing_room",
@@ -23361,86 +23265,34 @@
     },
     "provisional": [
       "construction_cost",
+      "construction_hours",
       "research",
       "unlock"
     ],
-    "description": "Press G3 · Hydraulic forging press.",
+    "description": "Four motors drive the wheel under a closed drum, and an arm loads the bed. Six rams close on one small cube in which diamond forms, and sealed glass and coated bolts are made in a vacuum chamber. It makes all that grade 2 makes, twice as fast, and also Sheet G3, ceramic insulators and the first diamonds.",
     "kind": "module",
-    "motion": "articulated",
-    "moving_groups": [
-      "Crosshead",
-      "Manipulator",
-      "FurnaceDoor",
-      "DieCar",
-      "FlashConveyor"
-    ],
-    "metrics": "res://art_source/press/press_g3_metrics.json",
-    "placeable": true,
     "ports": [
       {
-        "id": "stock_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "steel",
-          "iron",
-          "lightweight_alloy",
-          "durable_alloy",
-          "high_temperature_alloy"
-        ]
-      },
-      {
-        "id": "heat_in",
+        "id": "goods_in",
         "offset": [
           0,
           0
         ],
-        "direction": "north",
+        "direction": "west",
         "kind": "in",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
+        "transport_class": "palletized",
+        "height": 0.8
       },
       {
-        "id": "product_out",
+        "id": "goods_out",
         "offset": [
-          5,
-          1
+          7,
+          0
         ],
         "direction": "east",
         "kind": "out",
         "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "frame",
-          "sheet",
-          "vessel",
-          "fastener",
-          "moving_parts",
-          "tool",
-          "insulator"
-        ]
-      },
-      {
-        "id": "scrap_out",
-        "offset": [
-          4,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "waste_metal",
-          "scrap"
-        ]
+        "height": 0.8
       }
     ]
   },
@@ -23450,33 +23302,30 @@
     "grade": 4,
     "tech_level": 5,
     "industry": "manufacturing",
-    "name": "Press G4 · Hot isostatic press",
+    "name": "Press G4 · Robot screw press and isostatic press",
     "footprint": [
-      6,
-      3
+      8,
+      5
     ],
-    "asset": "res://assets/buildings/press/press_g4.glb",
+    "asset": "res://assets/buildings/press_plant/press_plant_g4.glb",
     "factory": "power",
     "prototype": true,
-    "hit_height": 8.1,
+    "hit_height": 17.6,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "electrical_components": 5,
-      "steel": 15,
-      "glass": 5,
-      "brick": 5,
-      "moving_parts": 5,
-      "motor": 1,
-      "compressor": 1,
-      "vessel": 1,
-      "piping": 5,
-      "frame": 5,
-      "high_temperature_alloy": 5
+      "steel": 85,
+      "durable_alloy": 20,
+      "high_temperature_alloy": 8,
+      "concrete_block": 28,
+      "vessel": 4,
+      "motor": 6,
+      "piping": 12,
+      "integrated_electronics": 2
     },
-    "construction_hours": 48,
+    "construction_hours": 120,
     "research": "weapons_repair",
     "unlock": {
       "room": "manufacturing_room",
@@ -23491,86 +23340,34 @@
     },
     "provisional": [
       "construction_cost",
+      "construction_hours",
       "research",
       "unlock"
     ],
-    "description": "Press G4 · Hot isostatic press.",
+    "description": "Two robots load the press, whose wheel turns behind glass. A vessel wound with steel band squeezes hot powder from all sides, and diamond grows under three domes. It makes all that grade 3 makes, twice as fast, and also Sheet G4, nickel cores and better diamond.",
     "kind": "module",
-    "motion": "articulated",
-    "moving_groups": [
-      "ClosureLift",
-      "LoadCar",
-      "RobotArm",
-      "CompressorHead",
-      "CoolingFan"
-    ],
-    "metrics": "res://art_source/press/press_g4_metrics.json",
-    "placeable": true,
     "ports": [
       {
-        "id": "stock_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "steel",
-          "iron",
-          "lightweight_alloy",
-          "durable_alloy",
-          "high_temperature_alloy"
-        ]
-      },
-      {
-        "id": "heat_in",
+        "id": "goods_in",
         "offset": [
           0,
           0
         ],
-        "direction": "north",
+        "direction": "west",
         "kind": "in",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
+        "transport_class": "palletized",
+        "height": 0.8
       },
       {
-        "id": "product_out",
+        "id": "goods_out",
         "offset": [
-          5,
-          1
+          7,
+          0
         ],
         "direction": "east",
         "kind": "out",
         "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "frame",
-          "sheet",
-          "vessel",
-          "fastener",
-          "moving_parts",
-          "tool",
-          "insulator"
-        ]
-      },
-      {
-        "id": "scrap_out",
-        "offset": [
-          4,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "waste_metal",
-          "scrap"
-        ]
+        "height": 0.8
       }
     ]
   },
@@ -29912,13 +29709,14 @@
   {"id":"mixer_g3","name":"Mixer G3 · Vat and tower","grade":3,"tech_level":5,"industry":"chemistry","footprint":[8,10],"color":"797c51","module":true,"kind":"module","factory":"power","asset":"res://assets/buildings/mixer/mixer_tower.glb","hit_height":18.5,"worker_slots":2,"allowed_recipes":[],"capabilities":{},"construction_cost":{"steel":60,"durable_alloy":15,"concrete_block":40,"vessel":6,"piping":12,"motor":4,"integrated_electronics":1},"construction_hours":96,"provisional":["construction_cost"],"description":"2× processing speed. Linked machines run at the slower grade. An open vat stirs paint, cleaners, lubricants and feeds. A sealed drum under two silos mixes 48 concrete an hour.","ports":[{"id":"loose_in","offset":[0,3],"direction":"west","kind":"in","transport_class":"bulk","height":0.8},{"id":"feed_in","offset":[6,0],"direction":"north","kind":"in","transport_class":"liquid","height":0.65},{"id":"additive_in","offset":[7,0],"direction":"north","kind":"in","transport_class":"liquid","height":0.65},{"id":"mix_out","offset":[7,9],"direction":"east","kind":"out","transport_class":"liquid","height":0.65},{"id":"batch_out","offset":[7,2],"direction":"east","kind":"out","transport_class":"bulk","height":0.8}],"unlock":{"room":"chemistry_room","room_grade":4,"knowledge":{"chemistry":200},"practice":{"industry":"chemistry"}}},
   {"id":"heat_exchanger_g1","name":"Heat Exchanger G1","grade":1,"tech_level":4,"footprint":[8,8],"color":"89a5ac","worker_slots":0,"allowed_recipes":[],"asset":"res://assets/buildings/heat_exchanger/heat_exchanger_g1.glb","capabilities":{},"construction_hours":72,"construction_cost":{"concrete_block":2,"vessel":1,"piping":6},"hit_height":4.497,"ports":[{"id":"gas_in","offset":[0,3],"direction":"west","kind":"in","transport_class":"gas","height":0.45},{"id":"gas_out","offset":[7,3],"direction":"east","kind":"out","transport_class":"gas","height":0.45},{"id":"water_in","offset":[7,4],"direction":"east","kind":"in","transport_class":"liquid","height":0.65},{"id":"water_out","offset":[0,4],"direction":"west","kind":"out","transport_class":"liquid","height":0.65}],"description":"Connect the gas inlet to a Heating Container or Gas Reactor. Use the gas outlet for downstream separation or absorption.","footprint_m":[15,15]},
   {"id":"heat_exchanger_g2","name":"Heat Exchanger G2","grade":2,"tech_level":6,"footprint":[13,10],"color":"89a5ac","worker_slots":0,"allowed_recipes":[],"asset":"res://assets/buildings/heat_exchanger/heat_exchanger_g2.glb","capabilities":{},"construction_hours":108,"construction_cost":{"concrete_block":3,"vessel":2,"piping":9},"hit_height":5.105,"ports":[{"id":"gas_in","offset":[0,4],"direction":"west","kind":"in","transport_class":"gas","height":0.45},{"id":"gas_out","offset":[12,4],"direction":"east","kind":"out","transport_class":"gas","height":0.45},{"id":"water_in","offset":[12,5],"direction":"east","kind":"in","transport_class":"liquid","height":0.65},{"id":"water_out","offset":[0,5],"direction":"west","kind":"out","transport_class":"liquid","height":0.65}],"description":"2× processing speed. Linked machines run at the slower grade. Connect the gas inlet to a Heating Container or Gas Reactor. Use the gas outlet for downstream separation or absorption.","footprint_m":[25,20]},
-  {"id":"settling_tank_g1","name":"Settling Tank G1","grade":1,"tech_level":2,"footprint":[8,8],"color":"74847a","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/settling_tank/settling_tank_g1.glb","capabilities":{},"construction_hours":36,"construction_cost":{"concrete_block":6,"piping":3,"motor":1,"moving_parts":1},"hit_height":3.596,"ports":[{"id":"feed_in","offset":[0,3],"direction":"west","kind":"in","transport_class":"liquid","height":0.65},{"id":"clear_out","offset":[7,3],"direction":"east","kind":"out","transport_class":"liquid","height":0.65},{"id":"sludge_out","offset":[4,7],"direction":"south","kind":"out","transport_class":"liquid","height":0.65}],"description":"Settle suspended solids, wash sand or recover fines. The separate sludge drain faces the operator aisle.","footprint_m":[15,15]},
-  {"id":"settling_tank_g2","name":"Settling Tank G2","grade":2,"tech_level":4,"footprint":[13,10],"color":"74847a","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/settling_tank/settling_tank_g2.glb","capabilities":{},"construction_hours":54,"construction_cost":{"concrete_block":9,"piping":5,"motor":2,"moving_parts":2},"hit_height":5.127,"ports":[{"id":"feed_in","offset":[0,4],"direction":"west","kind":"in","transport_class":"liquid","height":0.65},{"id":"clear_out","offset":[12,4],"direction":"east","kind":"out","transport_class":"liquid","height":0.65},{"id":"sludge_out","offset":[6,9],"direction":"south","kind":"out","transport_class":"liquid","height":0.65}],"description":"2× processing speed. Linked machines run at the slower grade. Settle suspended solids, wash sand or recover fines. The separate sludge drain faces the operator aisle.","footprint_m":[25,20]},
+  {"id":"settling_tank_g1","name":"Settling Tank G1 · Open basin","grade":1,"tech_level":2,"footprint":[10,13],"unlock":{"room":"chemistry_room","room_grade":1,"knowledge":{"chemistry":20},"practice":{"industry":"chemistry"}},"color":"74847a","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/settling_tank_plant/settling_tank_g1.glb","capabilities":{},"construction_hours":48,"construction_cost":{"concrete_block":40,"iron":20,"wood":15,"vessel":1,"piping":12,"motor":1,"moving_parts":4},"hit_height":6.91,"ports":[{"id":"feed_in","offset":[0,11],"direction":"west","kind":"in","transport_class":"liquid","height":0.65},{"id":"clear_out","offset":[9,11],"direction":"east","kind":"out","transport_class":"liquid","height":0.65},{"id":"sludge_out","offset":[5,12],"direction":"south","kind":"out","transport_class":"liquid","height":0.65},{"id":"solids_in","offset":[0,0],"direction":"west","kind":"in","transport_class":"bulk","height":0.8},{"id":"solids_out","offset":[9,2],"direction":"east","kind":"out","transport_class":"bulk","height":0.8}],"description":"A slow bridge turns over a round basin and pushes the sludge to the middle, while clear water runs over the rim. Washes sand, cleans wastewater, recovers coal dust and freshens stale diesel.","provisional":["construction_cost","construction_hours"],"industry":"chemistry","factory":"power","module":true,"kind":"module","placeable":true},
+  {"id":"settling_tank_g2","name":"Settling Tank G2 · Basin and closed settler","grade":2,"tech_level":4,"footprint":[10,13],"unlock":{"room":"chemistry_room","room_grade":3,"knowledge":{"chemistry":120},"practice":{"industry":"chemistry"}},"color":"74847a","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/settling_tank_plant/settling_tank_g2.glb","capabilities":{},"construction_hours":96,"construction_cost":{"concrete_block":60,"steel":35,"frame":5,"vessel":3,"piping":24,"motor":4,"moving_parts":6,"electrical_components":4},"hit_height":10.77,"ports":[{"id":"feed_in","offset":[0,11],"direction":"west","kind":"in","transport_class":"liquid","height":0.65},{"id":"clear_out","offset":[9,11],"direction":"east","kind":"out","transport_class":"liquid","height":0.65},{"id":"sludge_out","offset":[5,12],"direction":"south","kind":"out","transport_class":"liquid","height":0.65},{"id":"solids_in","offset":[0,0],"direction":"west","kind":"in","transport_class":"bulk","height":0.8},{"id":"solids_out","offset":[9,2],"direction":"east","kind":"out","transport_class":"bulk","height":0.8}],"description":"A closed settler with slanted plates handles plastics in solvent, and a covered press takes lye out of red mud. It makes all that the grade below makes, twice as fast.","provisional":["construction_cost","construction_hours"],"industry":"chemistry","factory":"power","module":true,"kind":"module","placeable":true},
   {"id":"flow_heater_g1","name":"Reformer G1","grade":1,"tech_level":3,"industry":"chemistry","footprint":[10,13],"color":"5b4470","module":true,"kind":"module","factory":"power","asset":"res://assets/buildings/reformer/reformer_g1.glb","hit_height":20.5,"worker_slots":2,"allowed_recipes":[],"capabilities":{},"construction_cost":{"brick":40,"steel":20,"concrete_block":12,"vessel":3,"piping":12},"construction_hours":72,"provisional":["construction_cost","unlock","tech_level"],"description":"A firebox of patched plate and brick heats gas and steam in hanging tubes. Its own heat exchanger cools the product, so nothing else is needed to make synthesis gas or olefins.","ports":[{"id":"gas_in","offset":[0,12],"direction":"west","kind":"in","transport_class":"gas","height":0.45},{"id":"gas_out","offset":[9,12],"direction":"east","kind":"out","transport_class":"gas","height":0.45}],"unlock":{"room":"chemistry_room","room_grade":2,"knowledge":{"chemistry":60},"practice":{"industry":"chemistry"}}},
   {"id":"flow_heater_g2","name":"Reformer G2","grade":2,"tech_level":4,"industry":"chemistry","footprint":[10,13],"color":"5b4470","module":true,"kind":"module","factory":"power","asset":"res://assets/buildings/reformer/reformer_g2.glb","hit_height":24.05,"worker_slots":2,"allowed_recipes":[],"capabilities":{},"construction_cost":{"steel":50,"concrete_block":24,"frame":6,"vessel":5,"piping":18,"motor":2},"construction_hours":96,"provisional":["construction_cost","unlock","tech_level"],"description":"2× processing speed. Two fireboxes share one chimney, with fans, a steam drum and a heat exchanger beside them.","ports":[{"id":"gas_in","offset":[0,12],"direction":"west","kind":"in","transport_class":"gas","height":0.45},{"id":"gas_out","offset":[9,12],"direction":"east","kind":"out","transport_class":"gas","height":0.45}],"unlock":{"room":"chemistry_room","room_grade":3,"knowledge":{"chemistry":80},"practice":{"industry":"chemistry"}}},
   {"id":"flow_heater_g3","name":"Reformer G3","grade":3,"tech_level":5,"industry":"chemistry","footprint":[10,13],"color":"5b4470","module":true,"kind":"module","factory":"power","asset":"res://assets/buildings/reformer/reformer_g3.glb","hit_height":30.03,"worker_slots":2,"allowed_recipes":[],"capabilities":{},"construction_cost":{"steel":80,"durable_alloy":25,"concrete_block":40,"vessel":8,"piping":26,"motor":4,"integrated_electronics":1},"construction_hours":120,"provisional":["construction_cost","unlock"],"description":"4× processing speed. One large box in stainless steel, with a 15 m process column, three gas-cleaning tanks and a covered heat exchanger.","ports":[{"id":"gas_in","offset":[0,12],"direction":"west","kind":"in","transport_class":"gas","height":0.45},{"id":"gas_out","offset":[9,12],"direction":"east","kind":"out","transport_class":"gas","height":0.45}],"unlock":{"room":"chemistry_room","room_grade":4,"knowledge":{"chemistry":200},"practice":{"industry":"chemistry"}}},
-  {"id":"granulator_g1","name":"Granulator G1","grade":1,"tech_level":4,"footprint":[8,8],"color":"699c98","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/granulator/granulator_g1.glb","capabilities":{},"construction_hours":72,"construction_cost":{"concrete_block":3,"vessel":2,"piping":4,"motor":2,"moving_parts":2},"hit_height":7.339,"ports":[{"id":"slurry_in","offset":[0,3],"direction":"west","kind":"in","transport_class":"liquid","height":0.65},{"id":"powder_out","offset":[7,3],"direction":"east","kind":"out","transport_class":"bulk","height":0.8}],"description":"Dry salts and powders independently, or connect the slurry inlet for fertiliser, polymer and alkali production.","footprint_m":[15,15]},
-  {"id":"granulator_g2","name":"Granulator G2","grade":2,"tech_level":6,"footprint":[13,10],"color":"699c98","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/granulator/granulator_g2.glb","capabilities":{},"construction_hours":108,"construction_cost":{"concrete_block":5,"vessel":3,"piping":6,"motor":3,"moving_parts":3},"hit_height":7.339,"ports":[{"id":"slurry_in","offset":[0,4],"direction":"west","kind":"in","transport_class":"liquid","height":0.65},{"id":"powder_out","offset":[12,4],"direction":"east","kind":"out","transport_class":"bulk","height":0.8}],"description":"2× processing speed. Linked machines run at the slower grade. Dry salts and powders independently, or connect the slurry inlet for fertiliser, polymer and alkali production.","footprint_m":[25,20]},
+  {"id":"granulator_g1","name":"Granulator G1 · Fired drum","grade":1,"tech_level":2,"footprint":[9,9],"unlock":{"room":"chemistry_room","room_grade":1,"knowledge":{"chemistry":20},"practice":{"industry":"chemistry"}},"color":"699c98","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/granulator_plant/granulator_salvage.glb","capabilities":{},"construction_hours":48,"construction_cost":{"iron":35,"brick":30,"wood":20,"vessel":1,"piping":6,"moving_parts":10},"hit_height":11.0,"ports":[{"id":"slurry_in","offset":[0,7],"direction":"west","kind":"in","transport_class":"liquid","height":0.65},{"id":"powder_out","offset":[8,2],"direction":"east","kind":"out","transport_class":"bulk","height":0.8},{"id":"heat_in","offset":[8,3],"direction":"east","kind":"in","transport_class":"heat","height":1.05},{"id":"solids_in","offset":[6,8],"direction":"south","kind":"in","transport_class":"bulk","height":0.8}],"description":"An old boiler shell turns over a firebox and dries salts and Alkali G2. Its shredder and washing bath sort salvaged plastic: stand it against Drawing & Extrusion and that recipe runs at full speed.","provisional":["construction_cost","construction_hours"],"industry":"chemistry","factory":"power","module":true,"kind":"module","placeable":true},
+  {"id":"granulator_g2","name":"Granulator G2 · Steam-heated drum","grade":2,"tech_level":4,"footprint":[9,9],"unlock":{"room":"chemistry_room","room_grade":3,"knowledge":{"chemistry":120},"practice":{"industry":"chemistry"}},"color":"699c98","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/granulator_plant/granulator_g1.glb","capabilities":{},"construction_hours":96,"construction_cost":{"steel":60,"concrete_block":24,"frame":8,"vessel":5,"piping":22,"motor":6,"moving_parts":8,"electrical_components":4},"hit_height":16.6,"ports":[{"id":"slurry_in","offset":[0,7],"direction":"west","kind":"in","transport_class":"liquid","height":0.65},{"id":"powder_out","offset":[8,2],"direction":"east","kind":"out","transport_class":"bulk","height":0.8},{"id":"heat_in","offset":[8,4],"direction":"east","kind":"in","transport_class":"heat","height":1.05},{"id":"ammonia_in","offset":[1,8],"direction":"south","kind":"in","transport_class":"gas","height":0.45}],"description":"A closed steel drum in hot air, with a screen and a cooling bed. Makes grains of fertiliser and plastics and dries Alkali G4. It makes all that the grade below makes, twice as fast.","provisional":["construction_cost","construction_hours"],"industry":"chemistry","factory":"power","module":true,"kind":"module","placeable":true},
+  {"id":"granulator_g3","name":"Granulator G3 · Coating drum and fluid bed","grade":3,"tech_level":6,"footprint":[9,9],"unlock":{"room":"chemistry_room","room_grade":4,"knowledge":{"chemistry":200},"practice":{"industry":"chemistry"}},"color":"699c98","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/granulator_plant/granulator_g2.glb","capabilities":{},"construction_hours":144,"construction_cost":{"steel":80,"durable_alloy":25,"concrete_block":28,"vessel":8,"piping":32,"motor":8,"moving_parts":10,"integrated_electronics":1},"hit_height":20.5,"ports":[{"id":"slurry_in","offset":[0,7],"direction":"west","kind":"in","transport_class":"liquid","height":0.65},{"id":"powder_out","offset":[8,2],"direction":"east","kind":"out","transport_class":"bulk","height":0.8},{"id":"heat_in","offset":[8,4],"direction":"east","kind":"in","transport_class":"heat","height":1.05},{"id":"ammonia_in","offset":[1,8],"direction":"south","kind":"in","transport_class":"gas","height":0.45}],"description":"A coating drum gives Fertiliser G3 its shell of sulfur and wax, and a fluid bed dries Thermoset Plastics G2, which would harden in the hot drum. It makes all that the grade below makes, twice as fast.","provisional":["construction_cost","construction_hours"],"industry":"chemistry","factory":"power","module":true,"kind":"module","placeable":true},
   {"id":"water_g1","name":"Water Treatment Facility G1","grade":1,"tech_level":3,"footprint":[9,7],"color":"95553e","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/water/water_g1.glb","capabilities":{},"construction_hours":72,"construction_cost":{"concrete_block":6,"piping":2,"vessel":1,"motor":1,"moving_parts":1},"hit_height":5.53,"ports":[{"id":"dirty_in","offset":[0,5],"direction":"west","kind":"in","transport_class":"liquid","height":0.45,"lateral_m":-0.13,"carries":["wastewater","black_water","sludge","water"]},{"id":"water_out","offset":[8,5],"direction":"east","kind":"out","transport_class":"liquid","height":0.45,"lateral_m":0.13,"carries":["water"]},{"id":"sludge_out","offset":[4,0],"direction":"north","kind":"out","transport_class":"liquid","height":0.45,"lateral_m":-0.095,"carries":["sludge","wastewater"]}],"description":"TL3 · 18 × 14 m. Treat wastewater and black water, recover coal fines and press sludge."},
   {"id":"water_g2","name":"Water Treatment Facility G2","grade":2,"tech_level":4,"footprint":[11,10],"color":"548073","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/water/water_g2.glb","capabilities":{},"construction_hours":120,"construction_cost":{"concrete_block":12,"piping":4,"vessel":2,"motor":2,"integrated_electronics":1,"moving_parts":1},"hit_height":5.16,"ports":[{"id":"dirty_in","offset":[0,8],"direction":"west","kind":"in","transport_class":"liquid","height":0.45,"lateral_m":-0.13,"carries":["wastewater","black_water","sludge","water","ammonia_liquor"]},{"id":"water_out","offset":[10,8],"direction":"east","kind":"out","transport_class":"liquid","height":0.45,"lateral_m":0.13,"carries":["water"]},{"id":"sludge_out","offset":[5,0],"direction":"north","kind":"out","transport_class":"liquid","height":0.45,"lateral_m":-0.095,"carries":["sludge","wastewater","toxic_sludge"]}],"description":"TL4 · 22 × 20 m. Larger clarifier and twin aeration lanes. Adds biological and nutrient-assisted treatment."},
   {"id":"oil_g1","name":"Oil and Gas Wellhead G1","grade":1,"tech_level":3,"footprint":[15,15],"color":"965739","worker_slots":2,"allowed_recipes":[],"asset":"res://assets/buildings/oil/oil_g1.glb","capabilities":{},"construction_hours":96,"construction_cost":{"brick":32,"steel":22,"concrete_block":25,"moving_parts":8,"motor":1,"wire":5,"piping":8},"hit_height":15,"ports":[{"id":"heat_in","offset":[0,7],"direction":"west","kind":"in","transport_class":"heat","height":0.45,"carries":["heat"]},{"id":"oil_out","offset":[14,10],"direction":"east","kind":"out","transport_class":"liquid","height":0.45,"carries":["crude_oil"]}],"description":"TL3 · 30 × 30 m. Beam pump for all four crude grades. Supply electricity and add heat for sour heavy crude."},

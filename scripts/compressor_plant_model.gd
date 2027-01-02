@@ -1,5 +1,5 @@
 extends Node3D
-## Lets a Compressor of grade 2 to 4 work. Made for tools/blender/compressor_plant_builder.py; nothing in the game calls it yet.
+## Lets a Compressor of grade 2 to 4 work. Made for tools/blender/compressor_plant_builder.py. The view calls run().
 ## The great wheel turns; at grade 2 the small pulley on the motor's shaft turns with it, faster by as much as it is smaller. At grades 2 and 3 the piston rods slide in and out with the wheel's
 ## crank: the rods of one row move apart and together, the second row a quarter turn behind the first. The four fans turn slowly enough that one can follow their blades.
 ## At rest everything stands exactly as the model is drawn. The pose depends on the clock alone.

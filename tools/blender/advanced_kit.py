@@ -7,6 +7,7 @@ from salvage_kit import *
 import salvage_kit as kit
 
 CARBON, CERAMIC, ALLOY, COAT, GLASS, MELT, EMBER, TEAL = ('Advanced_'+x for x in ('Carbon', 'Ceramic', 'Turned', 'Enamel', 'Glass', 'Melt', 'Ember', 'Teal'))
+GOODS = 'Advanced_Goods'                 # enamel without wear, for liquids and goods; see wear_kit.py
 PANE = 'Machine_Pane'                    # glass one can see through
 SLATE, WHITE, BRONZE, STEEL, COPPER, ORANGE, SAFETY, BLUEP, REDP, DARK = '5b5e60', 'e2ded5', 'c2ab80', 'bfc4c7', 'c4764c', 'd0621f', 'e0a020', '2f74a8', 'b0392c', '4a5056'
 
@@ -18,7 +19,7 @@ class Pictures:
 
 def advanced_materials():
     materials(g.ROOT/'assets/materials/salvage'); folder = g.ROOT/'assets/materials/advanced'
-    for name, stem, metal in ((CARBON, 'carbon', .10), (CERAMIC, 'ceramic', 0.), (ALLOY, 'turned', .60), (COAT, 'enamel', .04)):
+    for name, stem, metal in ((CARBON, 'carbon', .10), (CERAMIC, 'ceramic', 0.), (ALLOY, 'turned', .60), (COAT, 'enamel', .04), (GOODS, 'enamel', .04)):
         m = bpy.data.materials['Furnace_Iron'].copy(); m.name = name; m.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = metal
         for n in m.node_tree.nodes:
             if n.type != 'TEX_IMAGE': continue

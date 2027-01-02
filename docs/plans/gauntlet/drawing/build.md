@@ -1,6 +1,8 @@
 # Drawing & Extrusion, grades 1 to 3: the build
 
-Models `assets/buildings/drawing_plant/drawing_g1.glb` to `_g3.glb`, builder `tools/blender/drawing_plant_builder.py` with the wrappers `drawing_plant_g2_builder.py` and `_g3_builder.py`, motion `scripts/drawing_plant_model.gd` (called by nothing). Seven pictures `drawing_*.png` lie beside the models. The shared kit and the other builders are unchanged. Nothing is installed.
+**In the game since 2 January 2027:** see [`../installed.md`](../installed.md).
+
+Models `assets/buildings/drawing_plant/drawing_g1.glb` to `_g3.glb`, builder `tools/blender/drawing_plant_builder.py` with the wrappers `drawing_plant_g2_builder.py` and `_g3_builder.py`, motion `scripts/drawing_plant_model.gd`. Seven pictures `drawing_*.png` lie beside the models. The shared kit and the other builders are unchanged. Nothing is installed.
 
 | | Height (brief) | Near | Middle | Far | Surfaces | Parts that hang | Places cut |
 |---|---|---|---|---|---|---|---|
@@ -65,7 +67,7 @@ The plot grows from 12 x 6 to 16 x 10 m, ports move to the back edge, G1's shaft
 
 ## Weak or not proven
 
-- The models have never stood in the game; all pictures are from the photo studio. Nothing calls the script, and all speeds are mine.
+- All speeds are mine.
 - **From the game's usual side (south-east) the harp stands in front:** it hides part of the drums' east end, at G2 and G3 also part of the press. The mockups look from the south-west. G1's coils are seen from both.
 - G1 has 37 surfaces near, among the most of all sets: many old materials.
 - The studio's light is stronger than the mockups', so cream and steel come out paler.

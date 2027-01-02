@@ -86,8 +86,8 @@ def surface(R_, z, hue, arms, seed=4, light=1.):
         for i in range(n):
             t = math.tau*i/n; ph = t*arms+5.4*r/R_; s = max(0, math.cos(ph))**7*(.25+.75*min(1, r/R_*1.4)); v = (.80+.20*r/R_)*r_.uniform(.97, 1.03)
             pts.append((r*math.cos(t), r*math.sin(t), z-.10*(1-r/R_)**2+.035*s)); cols.append([(a*(1-.6*s)+b*.6*s)*v for a, b in zip(c, hi)])
-    faces(COAT, pts, [(j*n+i, (j+1)*n+i, (j+1)*n+(i+1) % n, j*n+(i+1) % n) for j in range(k) for i in range(n)], True, cols)
-    tint(.6, hue); rev(COAT, [(z-.09, R_*.065), (z-.09, 0)], n)
+    faces(GOODS, pts, [(j*n+i, (j+1)*n+i, (j+1)*n+(i+1) % n, j*n+(i+1) % n) for j in range(k) for i in range(n)], True, cols)
+    tint(.6, hue); rev(GOODS, [(z-.09, R_*.065), (z-.09, 0)], n)
 
 
 def arms_(R_, z, n=4, hue=ORANGE):

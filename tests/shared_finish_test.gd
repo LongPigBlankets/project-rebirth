@@ -77,7 +77,7 @@ func faults() -> void:
 		var visual:=model(kind)
 		var before:=triangles(visual)
 		var after:=named(visual,kind)
-		expect(kind in Shared.NO_FAR_VERSION or triangles(visual)==before,"%s keeps every triangle"%kind)
+		expect(triangles(visual)==before,"%s keeps every triangle"%kind)
 		for id:String in Shared.CARVED[kind]:
 			expect(after.any(func(row): return row[0]=="Carved_"+str(Shared.CARVED[kind][id][0])),"%s: %s has a carved part"%[kind,id])
 		visual.free()
@@ -86,17 +86,6 @@ func faults() -> void:
 		named(visual,kind)
 		expect(visual.find_children("FinishFittings","MeshInstance3D",true,false).size()==1,"%s takes its fittings once"%kind)
 		visual.free()
-	var compressor:=model("compressor_g3")
-	var rows:=named(compressor,"compressor_g3")
-	expect(rows.any(func(row): return row[0]=="Carved_paint" and row[1].albedo_color.is_equal_approx(Tokens.kind_paint("compressor_g3","chemistry"))),"compressor_g3: the tall receiver is compressor blue")
-	expect(rows.any(func(row): return row[0].contains("SignalRed")),"compressor_g3: the stop button stays red")
-	compressor.free()
-	expect(Tokens.section("industries").chemistry.exceptions.keys()==["compressor_g3"],"the colour exception is written down")
-	var press:=model("drawing_extrusion_g3")
-	var parts:=named(press,"drawing_extrusion_g3")
-	var far:=parts.filter(func(row): return row[2]=="Static_far")
-	expect(not far.is_empty() and far[0][3].mesh==press.find_child("Static_medium",true,false).mesh,"drawing_extrusion_g3 keeps its guards at a distance")
-	press.free()
 
 func run() -> void:
 	var steel:=plain("Power_SatinSteel",Color(.5,.5,.5))

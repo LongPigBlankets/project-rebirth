@@ -40,7 +40,7 @@ def import_all(folder=None):
     """Imports everything new. Pictures in `folder` get their smaller steps for a distance, which Godot leaves out by itself: without them brick and timber turn into speckle that flickers."""
     code, late, text = run(['godot', '--headless', '--path', '.', '--import'], 600)
     bad = [l[:200] for l in text.splitlines() if l.startswith(('ERROR', 'SCRIPT ERROR'))]
-    flat = [p for p in Path(folder).glob('*.png.import') if 'mipmaps/generate=false' in p.read_text()] if folder else []
+    flat = [p for p in [*Path(folder).glob('*.png.import'), *(ROOT/'assets/materials/advanced').glob('advanced_p*.png.import')] if 'mipmaps/generate=false' in p.read_text()] if folder else []
     for p in flat: p.write_text(p.read_text().replace('mipmaps/generate=false', 'mipmaps/generate=true'))
     if flat: print(f'SMALLER STEPS for {len(flat)} pictures'); return import_all()
     print('IMPORTED' if not late and not bad else 'IMPORT PROBLEMS', *bad[:6], sep='\n  ')

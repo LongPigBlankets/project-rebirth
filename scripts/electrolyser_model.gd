@@ -1,6 +1,6 @@
 extends Node3D
 ## Lets an Electrolyser work: the crane lifts the rack of copper plates out of the open cell, lets it drip, carries it to the rinsing place in the south, lowers it, rinses it and brings it back.
-## Made for tools/blender/electrolyser_plant_builder.py, whose LIFT, FALL and way from the open cell to RINSE these numbers repeat. Nothing in the game calls it yet. The pose depends on the clock alone.
+## Made for tools/blender/electrolyser_plant_builder.py, whose LIFT, FALL and way from the open cell to RINSE these numbers repeat. The view calls run(). The pose depends on the clock alone.
 ## At rest the rack hangs high over its cell, as the model is drawn: that is the clock's beginning. Drops and rings fade with the speed, so that nothing hangs in the air when work stops.
 const GRADES:={"electrolyser_g1":{"lift":2.17,"way":4.25625,"fall":.55,"travel":.62,"pool":.04},"electrolyser_g2":{"lift":2.37,"way":4.6125,"fall":.95,"travel":.70},"electrolyser_g3":{"lift":2.52,"way":4.46667,"fall":.95,"travel":.75}}
 const HOIST:=.32        # metres a second, up and down
@@ -13,6 +13,7 @@ var parts:={}
 var grade:={}
 var speed:=0.
 var clock:=0.
+var glow:RefCounted
 func fit() -> void:
 	parts={}
 	for n in find_children("Electrolyser*","Node3D",true,false):
@@ -20,10 +21,12 @@ func fit() -> void:
 	grade=GRADES.electrolyser_g1 if parts.has("ElectrolyserDrum") else GRADES.electrolyser_g3
 	var load_:Vector3=parts.ElectrolyserLoad[1].origin if parts.has("ElectrolyserLoad") else Vector3.ZERO
 	if parts.has("ElectrolyserDrum") and load_.y>3.: grade=GRADES.electrolyser_g2
+	if glow==null: glow=preload("res://scripts/cooling_glow.gd").new(self)
 	rest()
 func rest() -> void:
 	speed=0.; clock=0.; pose(0.)
 func run(delta:float,working:bool) -> void:
+	glow.run(delta,working,clock==0.)
 	speed=move_toward(speed,1. if working else 0.,delta*SETTLE); clock+=delta*speed; pose(clock)
 static func eased(t:float) -> float:
 	return smoothstep(0.,1.,clampf(t,0.,1.))

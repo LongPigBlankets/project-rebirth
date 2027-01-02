@@ -338,9 +338,9 @@ def blind(c, top, r):
     with here(*c): steel([(top-.08, r+.05), (top+.04, r+.05)], 24, .85); cover(top+.04, r+.05, '8d9294', METAL); near() and bolts(top+.045, r+.02, 6, .03)
     near() and dial((*c, top+.03))
 def catch2():
-    """What the column catches runs into this pot and from there back into the drum."""
-    c = CATCH; r = .42; top = upright(c, r, 2.35, STEELP, .5, .09, 1, (), None, 3, 32, .12); near() and manhole((c[0], c[1]-r*.99, 1.5), (0, -1, 0), .15); x, y = COLUMN
-    run([(x-.97, y, 1.32), (c[0], y, 1.32), (c[0], c[1]+r-.02, 1.32)], .11, STEELP, bend=.22, ends=(False, True)); z = 1.62; run([(c[0]+r-.02, c[1], z), (x, c[1], z), (x, 9.52, z)], .11, STEELP, bend=.22); blind(c, top, .12)
+    """What the column catches runs over into this pot and from there back into the drum, above the liquid that stands in it."""
+    c = CATCH; r = .42; top = upright(c, r, 3.45, STEELP, .5, .09, 1, (), None, 3, 32, .12); near() and manhole((c[0], c[1]-r*.99, 1.5), (0, -1, 0), .15); x, y = COLUMN
+    run([(x-.97, y, 2.90), (c[0], y, 2.90), (c[0], c[1]+r-.02, 2.90)], .11, STEELP, bend=.22, ends=(False, True)); z = 2.68; run([(c[0]+r-.02, c[1], z), (x, c[1], z), (x, 9.52, z)], .11, STEELP, bend=.22); blind(c, top, .12)
 def tank():
     """The condensate tank under the west side of the tent."""
     if GR == 2:
@@ -365,6 +365,9 @@ def day():
         tint(.74); block(x-.30, x+.30, y-.72, y+.72, T, .40, CON)
         with here(x, y, 0, math.pi/2): cradle((0, z), r-.012, r*.7, -.15, .15, DARK_, METAL, .9)
     relief((6.5, y, z+r-.02)); dial((5.9, y, z+r)); q = .17; run([(x0+.10, y, z), (3., y, z), (3., y, LOW), (3., 17.32, LOW)], q, STEELP, (True, False), .30); port_at('N', 3., q, STEELP, LOW)
+def drops(a, y, z):
+    """The drops that the inlet catches run south into the condensate tank."""
+    run([(*a, z), (a[0], y, z)], .11, STEELP, (False, False)); far() or [flange((a[0], q, z), N, .11, .07, .05, 8) for q in (a[1]-.16,)]; valve((a[0], (a[1]+y)/2, z), UP, .11, .24)
 def inlet2():
     """The vapour's own way: edge, inlet drum, up behind the tent and into the ridge pipe."""
     c = (2., 15.); r = .85; xc, zp = P['X'][0], P['zp']; port_at('W', 15., SMALL, STEELP, PORT, .20); pipe([(.18, 15., PORT), (.55, 15., PORT), (.55, 15., .92)], SMALL, STEELP, bend=.24, ends=False); taper((.55, 15., .90), (.55, 15., 1.25), SMALL, .28); run([(.55, 15., 1.25), (.55, 15., 2.05), (c[0]-r+.02, 15., 2.05)], .28, STEELP, (False, True), .40)
@@ -372,6 +375,7 @@ def inlet2():
     with here(*c): ring_(2.75, r, .06, .05, 0, DARK_)
     run([(2., 15., top-.05), (2., 15., 4.35), (xc, 15., 4.35), (xc, 15., zp), (xc, P['y1']+.38, zp)], .48, STEELP, (False, True), .78); flange((2., 15., top+.05), UP, .48, .12, .07, 18, DARK_, .06); far() or [flange((xc, 15., z), UP, .48, .12, .07, 18, DARK_, .06) for z in (6.6, 9.4)]
     clamp((xc, DECK[3]-.1, Z2-.2), (xc, 15., Z2-.2), .48, .14); clamp((xc, P['y1']+.02, 8.4), (xc, 15., 8.4), .48, .12); near() and manhole((2., 15.-r+.01, 1.7), (0, -1, 0), .24)
+    drops((2.3, 14.22), 11.2, 1.0)
 def drains():
     """From the eaves down: west into the tank, east into the parting drum; from the drum out to the east edge."""
     h = STEELP; D_ = DRUM[GR]; x, z, r = D_['x'], D_['z'], D_['r']; q = .16 if GR == 2 else .15; hw = P['hw']; ze = P['zd']+(.13 if GR == 2 else .12); o = .28 if GR == 2 else .26; xe, xw = P['X'][-1]+hw+o, P['X'][0]-hw-o; zf = 3.78 if GR == 2 else 4.15; tx, tz = (2.4, 1.6+.95) if GR == 2 else (2.5, 1.75+1.0)
@@ -555,6 +559,7 @@ def window3(W_, lo, hi, posts):
 def cold3():
     """The cold machine on the tower's north wall and the three pipes that bring its cold to the plates."""
     L = body(8.2, 10.9, 17.02, 17.88, .16, 2.05, .13, (1.25, 1.62), 5, .30); dark(.9); box(METAL, (9., 17.925, AIR), (.52, .13, .40)); tint(.25); [box(BLACK, (9.+.15*i, 17.988, AIR), (.10, .024, .24)) for i in (-1, 0, 1)]
+    dark(.45); box(METAL, (10.22, 17.885, .74), (1.08, .03, .68)); m = bare(.85); [box(m, (10.22, 17.91, .44+.10*i), (1.0, .05, .035)) for i in range(7)]; [box(m, (10.22+k*.53, 17.905, .74), (.05, .05, .68)) for k in (-1, 1)]       # where it gives its heat to the air
     for x, z in ((8.6, 5.2), (9.55, 7.2), (10.5, 9.0)):
         run([(x, 17.66, 2.0), (x, 17.66, z), (x, 17.30, z)], .13, STEELP, bend=.20, ends=(True, False)); tongue((x, 17.35, z), N, .13, 8); [clamp((x, 17.33, q), (x, 17.66, q), .13, .06) for q in (3.4, 5.9, 7.9) if q < z-.5]
 SOLVENT = ((4.40, 16.15), (5.94, 16.15))
@@ -565,13 +570,14 @@ def solvents3():
         top = upright(c, r, 6.3, STEELP, .5, .10, 3, (), None, 7+i, 40, .12)
         with here(*c): wall(r+.03, 2.2, 5.4, OX, 2, 3+i, None, 40); far() or [steel([(q-.03, r), (q-.03, r+.05), (q+.03, r+.05), (q+.03, r)], 40, .85) for q in (2.2, 5.4)]
         near() and manhole((c[0], c[1]-r*.99, 1.6), (0, -1, 0), .20)
-    (a, y), (b, _) = SOLVENT; z = 7.25; run([(a, y, top-.05), (a, y, z), (b, y, z), (b, y, top-.05)], .11, STEELP, bend=.22); relief(((a+b)/2, y, z+.08)); run([(b+r-.02, y, 1.45), (7.32, y, 1.45)], .11, STEELP); run([(b+r-.02, y, 5.75), (7.32, y, 5.75)], .11, STEELP); near() and inline(b+r+.36, y, 1.45, .11); far() or [flange((7.275, y, z), E, .11, .06, .03) for z in (1.45, 5.75)]
+    (a, y), (b, _) = SOLVENT; z = 7.25; run([(a, y, top-.05), (a, y, z), (b, y, z), (b, y, top-.05)], .11, STEELP, bend=.22); relief(((a+b)/2, y, z+.08)); run([(a+r-.02, y, .95), (b-r+.02, y, .95)], .11, STEELP, (False, False)); run([(b+r-.02, y, 1.45), (7.32, y, 1.45)], .11, STEELP); run([(b+r-.02, y, 5.75), (7.32, y, 5.75)], .11, STEELP); near() and inline(b+r+.36, y, 1.45, .11); far() or [flange((7.275, y, z), E, .11, .06, .03) for z in (1.45, 5.75)]
 def inline(x, y, z, r): quarter((x, y, z), (1, 0, 0), r)
 def vapour3():
     """The vapour's own way: edge, inlet body, up behind the tents, a branch to the second ridge pipe."""
     X, zp, y1 = P['X'], P['zp'], P['y1']; h = STEELP; r = .46; q = .40; y = 13.13; port_at('W', 15., SMALL, h, PORT, .60); pipe([(.55, 15., PORT), (1.16, 15., PORT)], SMALL, h, ends=False); tongue((1.13, 15., PORT), -E, SMALL)
     run([(1.95, 15., 3.92), (1.95, 15., 5.0), (1.95, y, 5.0), (X[0], y, 5.0), (X[0], y, zp), (X[0], y1+.36, zp)], r, h, (True, True), .58); zb = 9.5; run([(X[0]+.2, y, zb), (X[1], y, zb), (X[1], y, zp), (X[1], y1+.36, zp)], q, h, (False, True), .54); flange((X[0]+r+.10, y, zb), E, q, .10, .06, 14); far() or (flange((7.5, y, zb), E, q, .10, .06, 14), flange((X[0], y, 7.4), UP, r, .10, .06, 16))
     clamp((X[0], FLOOR3[3]-.05, 5.93), (X[0], y, 5.93), r, .13)
+    drops((2.3, 13.95), 11.05, 1.3); tongue((2.3, 13.94, 1.3), -N, .11, 8)
 def cooler3():
     x = 9.70; z = 5.0; r = .55; lie(x, 2.6, 10.4, z, r, 'paint', .22); [cradle_up(x, y, z, r, 3.40, .38, .09) for y in (4.0, 8.6)]; run([(x, 9.5, 3.50), (x, 9.5, z-r+.04)], .22, STEELP); run([(x, 10.38, z), (x, 13.78, z)], .27, STEELP); tongue((x, 13.75, z), -N, .27, 12); far() or (flange((x, 12.0, z), N, .27, .09, .055, 12), dial((x, 5.6, z+r)))
 def pipes3():
@@ -579,7 +585,7 @@ def pipes3():
     h = STEELP; run([(3.48, 5.6, 1.75), (4.63, 5.6, 1.75)], .15, h, (True, False)); far() or plate((4.60, 5.6, 1.75), -E, .62, .66, .05, bare(.8)); tongue((4.55, 5.6, 1.75), -E, .15, 8); run([(7.18, 6.5, 2.35), (8.52, 6.5, 2.35)], .15, h, (False, True)); tongue((7.2, 6.5, 2.35), E, .15, 8)
     run([(5.2, 10.38, LOW), (5.2, 12.95, LOW), (3., 12.95, LOW), (3., 17.32, LOW)], .15, h, (False, False), .32); tongue((5.2, 10.4, LOW), N, .15, 8); port_at('N', 3., .15, h, LOW); quarter((3., 17.0, LOW), N, .15); far() or joints([((3., 13.6, LOW), N), ((4.2, 12.95, LOW), E)], .15, h)
     run([(6., 9.4, 5.75), (6., 9.4, 3.46)], .14, h, (False, False)); through((6., 9.4, (5.69,)), .14); tongue((6., 9.4, 3.5), UP, .14, 8)       # the valley's own condensate
-    port_at('E', 15., SMALL, h, PORT, .34)
+    port_at('E', 15., SMALL, h, PORT, .34); tongue((11.68, 15., PORT), E, SMALL)
 def electric3():
     """The cable duct in the slab from the cold machine to a leg and to the pump house, and a few boxes, each at the end of its own conduit."""
     if far(): return

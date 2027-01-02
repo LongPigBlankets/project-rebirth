@@ -54,7 +54,7 @@ static func _layout() -> Dictionary:
 				{"from":1,"start":Vector2i(13,2),"along":east,"sections":2,"model":"flat_conveyor_g1_single"},
 			]},
 		"works":{
-			"title":"Manufacturing works","area":Rect2i(_tile(Vector2(-2880,9800),Vector2i(-19,-21)),Vector2i(40,35)),
+			"title":"Manufacturing works","area":Rect2i(_tile(Vector2(-2880,9800),Vector2i(-19,-21)),Vector2i(40,36)),
 			"skill":"metallurgy","level":3,"hours":48,"dock":Vector2i(35,18),
 			# The last belt runs into the west side of the collapsed storehouse.
 			"storehouse":Vector2i(33,22),
@@ -65,7 +65,7 @@ static func _layout() -> Dictionary:
 					"bill":{"concrete_block":10,"steel":20,"moving_parts":10}},
 				{"kind":"rolling_mill_g3","tile":Vector2i(7,13),"turns":3, # Its inlet faces the casting line.
 					"bill":{"concrete_block":15,"moving_parts@2":20,"motor@2":4,"hydraulic_equipment@2":1}},
-				{"kind":"press_g3","tile":Vector2i(7,24),
+				{"kind":"press_g3","tile":Vector2i(7,25), # Its goods go straight into the Machine Tool beside it.
 					"bill":{"concrete_block":15,"steel":20,"motor@2":2,"hydraulic_equipment@2":2}},
 				{"kind":"drawing_extrusion_g3","tile":Vector2i(7,31),
 					"bill":{"concrete_block":15,"moving_parts@2":10,"motor@2":2,"hydraulic_equipment@2":1}},
@@ -78,10 +78,9 @@ static func _layout() -> Dictionary:
 				{"from":1,"start":Vector2i(3,15),"along":south,"sections":9,"merges":[1,5,8],"model":"flat_conveyor_g2_double"},
 				{"from":1,"start":Vector2i(5,18),"along":east,"sections":1,"model":"flat_conveyor_g2_single"},
 				{"from":1,"start":Vector2i(5,25),"along":east,"sections":1,"model":"flat_conveyor_g2_single"},
-				{"from":1,"start":Vector2i(5,32),"along":east,"sections":1,"model":"flat_conveyor_g2_single"},
+				{"from":1,"start":Vector2i(5,31),"along":east,"sections":1,"model":"flat_conveyor_g2_single"},
 				{"from":2,"start":Vector2i(19,14),"along":east,"sections":6,"model":"flat_conveyor_g3_single"},
-				{"from":3,"start":Vector2i(13,25),"along":east,"sections":1,"model":"flat_conveyor_g3_single"},
-				{"from":4,"start":Vector2i(13,32),"along":east,"sections":9,"model":"flat_conveyor_g3_single"},
+				{"from":4,"start":Vector2i(15,31),"along":east,"sections":8,"model":"flat_conveyor_g3_single"},
 				{"from":6,"start":Vector2i(31,25),"along":east,"sections":1,"model":"flat_conveyor_g3_single"},
 			]},
 		# Builders finish this one as soon as they and the parts are on site.

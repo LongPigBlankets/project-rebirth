@@ -130,6 +130,7 @@ func exercise(r:Dictionary,kind:String,choices:Array,turn:int) -> void:
 	# Each grade doubles, and the slowest machine that comes in grades sets the pace.
 	var paces:=[]
 	for i in nodes.size():
+		if i>0 and edges[i-1].get("optional",false): continue # It only brings the other to full speed.
 		var among:Dictionary=r.production.paces if i==0 else edges[i-1].paces
 		if among.has(nodes[i].kind): paces.append(among[nodes[i].kind])
 	var pace:float=paces.min() if not paces.is_empty() else 1.
@@ -147,7 +148,7 @@ func exercise(r:Dictionary,kind:String,choices:Array,turn:int) -> void:
 		var pool:=w.production_state if product.good in Orders.FLOWS else w.stock
 		expect(Inventory.quantity(pool,product.good,product.grade)>=product.qty,"Output "+product.good+" "+tag)
 	b.enabled=false
-	expect(Orders.line_owner(w,nodes[1])==null,"Release "+tag)
+	expect(nodes.slice(1).all(func(node): return Orders.line_owner(w,node)==null),"Release "+tag)
 	layouts+=1
 	exercised[r.id]=true
 
@@ -235,6 +236,21 @@ func contention() -> void:
 	expect(Orders.Lines.reservation(w,column).get("reason","").begins_with("Already in use"),"Report contention")
 	w.settlers.clear()
 	expect(Orders.line_owner(w,mixer)==null and Orders.line_owner(w,reactor)==null,"No unstaffed reservation")
+	# An order that needs no second machine lets go of the one the order before it held.
+	var dryer:=BuildingData.new()
+	dryer.kind="granulator_g2"
+	dryer.id=40
+	w.buildings.append(dryer)
+	var wet:Array=Definitions.BUILDING_TYPES.granulator_g2.allowed_recipes.filter(func(id): return Definitions.RECIPES[id].production.has("line"))
+	var dry:Array=Definitions.BUILDING_TYPES.granulator_g2.allowed_recipes.filter(func(id): return not Definitions.RECIPES[id].production.has("line"))
+	expect(w.set_recipe(dryer,wet[0]),"Select fertiliser")
+	var feeder=Fixture.assemble(w,dryer,Definitions.RECIPES[wet[0]].production)[1]
+	var hand:=SettlerData.new()
+	hand.id=90
+	hand.workplace_id=dryer.id
+	w.settlers.append(hand)
+	expect(Orders.line_owner(w,feeder)==dryer,"The dryer holds its mixer")
+	expect(w.set_recipe(dryer,dry[0]) and Orders.line_owner(w,feeder)==null,"Drying salt frees the mixer")
 
 func _init() -> void:
 	live_line()
@@ -249,6 +265,6 @@ func _init() -> void:
 			for kind in edge.kinds: expect(available.has(kind),"Build menu "+kind)
 		for host in entry.hosts: variants(r,host,[])
 	expect(exercised.size()>20 and exercised.size()==Definitions.RECIPES.values().filter(func(r): return r.get("production",{}).has("line")).size(),"Every line was laid out: %d"%exercised.size())
-	expect(slid>0 and slid<layouts/4,"A few turned machines still join by a moved port: %d"%slid)
+	expect(slid<layouts/4,"Few turned machines still join by a moved port: %d"%slid) # What moves, and when, is in port_slide_test.
 	print("PROCESS_LINES_TEST: %d orders, %d layouts, %d checks, %d failures"%[exercised.size(),layouts,checks,failures])
 	quit(1 if failures else 0)

@@ -2,7 +2,7 @@ extends Node3D
 ## Lets a Drawing & Extrusion works run: the drums pull the wire, each a little faster than the one before, and the harp's two wheels turn with the last of them.
 ## Grade 1: the chain draws the carriage east and with it a rod through the die; the finished rod falls into the trough and rolls beside the others, the carriage comes back, a new end is pushed through.
 ## Grade 2: the ram presses a billet into the container while the loader sinks, backs away into the oven and brings the next one. Grade 3: a robot does the loader's work from a hatch; the cable reel and the roof fan turn.
-## Made for tools/blender/drawing_plant_builder.py, whose sizes the constants repeat. Nothing in the game calls it yet. The pose depends on the clock alone; at 0 everything stands as the model is drawn.
+## Made for tools/blender/drawing_plant_builder.py, whose sizes the constants repeat. The view calls run(). The pose depends on the clock alone; at 0 everything stands as the model is drawn.
 const WIRE:={1:.8,2:1.2,3:1.5}                           # metres a second behind the last drum
 const DRAW:=1.16                                         # so much faster runs the wire behind each die
 const DRUM:={1:.81,2:.68,3:.61}                          # radius of the wound wire
@@ -22,15 +22,18 @@ var parts:={}
 var grade:=0
 var speed:=0.
 var clock:=0.
+var glow:RefCounted
 func fit() -> void:
 	parts={}
 	for n in find_children("Drawing*","Node3D",true,false):
 		if not n is MeshInstance3D: parts[str(n.name)]=[n,n.transform]
 	grade=1 if parts.has("DrawingCarriage") else 2 if parts.has("DrawingLoader") else 3 if parts.has("DrawingRobot") else 0
+	if glow==null: glow=preload("res://scripts/cooling_glow.gd").new(self)
 	rest()
 func rest() -> void:
 	speed=0.; clock=0.; pose(0.)
 func run(delta:float,working:bool) -> void:
+	glow.run(delta,working,clock==0.)
 	speed=move_toward(speed,1. if working else 0.,delta*SETTLE); clock+=delta*speed; pose(clock)
 func pose(at:float) -> void:
 	if grade==0: return

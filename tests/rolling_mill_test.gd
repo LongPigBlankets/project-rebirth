@@ -49,10 +49,10 @@ func models() -> void:
 		moves(model,kind); shows(model,kind); model.free()
 func moves(model:Node3D,kind:String) -> void:
 	var one:Node3D=model.parts["RollingPiece0_0"][0]; model.pose(0.); var from:=one.position; model.pose(1.); expect(one.position.distance_to(from)>.05,kind+": the ingots ride down the table")
-	model.rest(); model.run(0.,false); expect(model.heat==0. and fires(model).all(func(m): return m.emission_energy_multiplier==0.),kind+": nothing glows in a mill where nobody has worked")
+	model.rest(); model.run(0.,false); expect(model.heat==0. and fires(model).all(func(m): return m.emission.r==0.),kind+": nothing glows in a mill where nobody has worked")
 	expect(model.materials.keys().filter(func(k): return k.ends_with("Rolling_Goods")).all(func(k): return model.materials[k].uv1_scale.x==0. and model.materials[k].uv1_offset.x>.01),kind+": all its goods are cold")
 	for i in 30: model.run(.4,true)
-	expect(model.clock>5.,kind+" works"); expect(model.heat==1. and not fires(model).is_empty() and fires(model).all(func(m): return m.emission_energy_multiplier>1.),kind+" glows at work")
+	expect(model.clock>5.,kind+" works"); expect(model.heat==1. and not fires(model).is_empty() and fires(model).all(func(m): return m.emission.r>.9),kind+" glows at work")
 	for i in 12: model.run(.5,false)
 	expect(model.heat>0. and model.heat<1.,kind+": the metal cools slowly once the work stops")
 	var stopped:float=model.clock; model.run(1.,false); expect(model.clock==stopped and model.speed==0.,kind+" stands still when work stops")

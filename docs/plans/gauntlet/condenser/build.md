@@ -1,6 +1,8 @@
 # Condenser, G2 and G3: the build
 
-Models `assets/buildings/condenser_plant/condenser_g2.glb` and `condenser_g3.glb`, builder `tools/blender/condenser_plant_builder.py` (with `condenser_plant_g3_builder.py`), motion `scripts/condenser_plant_model.gd` (called by nothing). Places after `brief.md` and `docs/plans/condenser_draft.py`, finish after the mockups. Nothing is installed in the game. Pictures: `front_g*.jpg`, `rear_g*.jpg`, `review.jpg` (beside the mockups), `lod.jpg` (near, middle, far).
+**In the game since 2 January 2027:** see [`../installed.md`](../installed.md).
+
+Models `assets/buildings/condenser_plant/condenser_g2.glb` and `condenser_g3.glb`, builder `tools/blender/condenser_plant_builder.py` (with `condenser_plant_g3_builder.py`), motion `scripts/condenser_plant_model.gd`. Places after `brief.md` and `docs/plans/condenser_draft.py`, finish after the mockups.  Pictures: `front_g*.jpg`, `rear_g*.jpg`, `review.jpg` (beside the mockups), `lod.jpg` (near, middle, far).
 
 | Grade | Height | Near | Middle | Far | Parts that hang | Places cut |
 |---|---|---|---|---|---|---|
@@ -61,4 +63,5 @@ Tiles are 2 m, counted east and south from the north-west corner. **Heights coun
 - **Also mended:** the flange that touched the rear fins, the two solvent vessels' foot rings (G3); fan blades of metal, a blue motor on the reserve pump, a safety cage on the column's ladder (G2).
 - **Now:** G2 110,090 triangles close up, G3 127,931 (limit 130,000); middle and far as before. Nothing hangs in the air (190 and 180 places cut), nothing outside the plot, no open pipe end reported.
 - **Not repeated:** the pictures of the three distances (`lod.jpg` shows the paler fins) and the clearance of the turning fans.
-- **Left as they are:** points 6 to 12 of the review's second list, among them no drain on the inlet vessels, G2's catch pot below the drum's liquid, and G3's cold machine with nothing to give its heat to. To be mended before the set goes into the game.
+- **Mended on 2 January 2027, before the set went into the game:** points 6 to 9 and 11 of the review's second list. The inlets drain into the condensate tank, G2's catch pot is taller and its pipes lie above the drum's liquid, G3's solvent vessels are joined at the foot, the cold machine has a grille, `gas_out` has a flange on the wall. G2 now has 111,736 triangles close up, G3 129,567.
+- **Left as they are:** no valves on G3's coolant pipes, and the frosted plates a little darker from the middle distance.
