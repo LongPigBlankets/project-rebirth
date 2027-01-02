@@ -38,6 +38,13 @@ static func create_from(kind:String,path:String) -> Node3D:
 	elif kind in Definitions.CONTACTORS: works=preload("res://scripts/contactor_rain_model.gd")
 	elif kind in Definitions.ROLLING_MILLS: works=preload("res://scripts/rolling_plant_model.gd")
 	elif kind in Definitions.PRESSES: works=preload("res://scripts/press_plant_model.gd")
+	elif kind in Definitions.ELECTROLYSERS: works=preload("res://scripts/electrolyser_model.gd")
+	elif kind=="granulator_g1": works=preload("res://scripts/granulator_salvage_model.gd")
+	elif kind in Definitions.GRANULATORS: works=preload("res://scripts/granulator_model.gd")
+	elif kind in Definitions.SETTLING_TANKS: works=preload("res://scripts/settling_tank_model.gd")
+	elif kind in Definitions.COMPRESSORS: works=preload("res://scripts/compressor_plant_model.gd") # the first grade, with its beam, is above
+	elif kind in Definitions.CONDENSERS: works=preload("res://scripts/condenser_plant_model.gd")
+	elif kind in Definitions.DRAWING: works=preload("res://scripts/drawing_plant_model.gd")
 	elif kind.begins_with("assembly_g"): works=preload("res://scripts/assembly_model.gd")
 	elif model.find_child("MixerRotor",true,false)!=null or model.find_child("MixerPot",true,false)!=null or model.find_child("MixerShaft",true,false)!=null: works=preload("res://scripts/mixer_model.gd")
 	model.set_script(works)

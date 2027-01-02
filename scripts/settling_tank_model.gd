@@ -1,6 +1,6 @@
 extends Node3D
 ## Lets a Settling Tank work: the bridge turns slowly round the basin, its four wheels roll on the rim, the large pulley of its drive runs (grade 1), and the spiral carries sand up its trough.
-## Made for tools/blender/settling_tank_plant_builder.py, whose places (the basin's middle, the wheels' radius) these numbers repeat. Nothing in the game calls it yet.
+## Made for tools/blender/settling_tank_plant_builder.py, whose places (the basin's middle, the wheels' radius) these numbers repeat. The view calls run().
 ## The pose depends on the clock alone; the clock begins with the model as it is drawn, with the bridge's west end at the platform's gate.
 const TURN:=80.         # seconds for one turn of the bridge, counter-clockwise seen from above: 0.6 m a second at the rim
 const PIVOT:=Vector3(1.,0.,4.)      # the middle of the basin, metres from the middle of the plot

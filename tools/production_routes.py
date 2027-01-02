@@ -114,7 +114,7 @@ def link(port, kinds, peer, source=0):
 
 REFORMERS = ladder('flow_heater', 3)   # Each has its own heat exchanger (owner, 27 December 2026).
 MIXERS = ('mixer_g2', 'mixer_g3')   # Grade 1 is an open pan for concrete only.
-DRYERS = ladder('granulator', 2)
+DRYERS = ladder('granulator', 3)
 SETTLERS = ladder('settling_tank', 2)
 ABSORB = link('product_out', CONTACT, 'gas_in')
 COOLED = (link('product_out', ladder('heat_exchanger', 2), 'gas_in'),
@@ -125,7 +125,7 @@ CLOSED = link('vapour_out', CONTACT, 'gas_in')
 
 
 # Keyed by family, product grade and the reviewed route (including alternatives).
-# The split reclamation batch has two independent outlets on the sorting plant.
+# tools/recipe_revisions.py (new_works) then says which grades have the equipment for it.
 PROCESS_LINES = {
     ('olefins', 1, 'Steam cracking'): (REFORMERS,),
     ('olefins', 2, 'Ethane steam cracking and separation'): (
@@ -134,8 +134,8 @@ PROCESS_LINES = {
     ('thermoset_plastic', 1, 'Polymer plant'): (MIXERS, RESIN),
     ('thermoset_plastic', 1, 'Coal-tar phenolics'): (
         COLUMNS, link('fraction_out', MIXERS, 'feed_in'), link('mix_out', LIQUID, 'process_in', 1)),
-    ('thermoset_plastic', 1, 'Sort and reclaim · 50 / 50'): (
-        ladder('waste', 2), link('filler_out', DRYERS, 'slurry_in'), link('stock_out', DRAWING, 'stock_in')),
+    ('thermoset_plastic', 1, 'Sort and reclaim · 50 / 50'): (   # Without the Granulator beside it: half speed.
+        DRAWING, dict(source=0, beside=True, optional=True, kinds=list(DRYERS))),
     ('thermoset_plastic', 2, 'Polymer plant'): (
         MIXERS, RESIN, link('liquor_out', DRYERS, 'slurry_in', 1)),
     ('thermoset_plastic', 3, 'Polymer plant'): (
@@ -209,7 +209,7 @@ def resolve(r):
         return (*hosts,'settling_tank_g1','settling_tank_g2')
     if (k=='industrial_salt' and label=='Evaporate salt from brine'
             or k=='lithium_salt' and label=='Concentrate lithium brine'):
-        return (*hosts,'granulator_g1','granulator_g2')
+        return (*hosts,*DRYERS)
     return hosts
 
 def base_hosts(r):

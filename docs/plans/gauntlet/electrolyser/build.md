@@ -1,6 +1,8 @@
 # Electrolyser: the build, second version
 
-Models `assets/buildings/electrolyser_plant/electrolyser_g1.glb` to `_g3.glb`, builder `tools/blender/electrolyser_plant_builder.py` (with `_g2_builder.py`, `_g3_builder.py`), motion `scripts/electrolyser_model.gd` (called by nothing). Layout after `brief-2.md` and `docs/plans/electrolyser_draft.py`. Nothing is installed in the game.
+**In the game since 2 January 2027:** see [`../installed.md`](../installed.md).
+
+Models `assets/buildings/electrolyser_plant/electrolyser_g1.glb` to `_g3.glb`, builder `tools/blender/electrolyser_plant_builder.py` (with `_g2_builder.py`, `_g3_builder.py`), motion `scripts/electrolyser_model.gd`. Layout after `brief-2.md` and `docs/plans/electrolyser_draft.py`. 
 
 | Grade | Height | Near | Middle | Far | Parts that hang | Places cut |
 |---|---|---|---|---|---|---|

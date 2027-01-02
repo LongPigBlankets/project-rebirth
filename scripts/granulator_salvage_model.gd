@@ -1,7 +1,7 @@
 extends Node3D
 ## Lets the salvage-built Granulator work: the old boiler shell turns about its sloping axis with its two tyres and its gear ring, the small toothed wheel turns against the ring together with
 ## its shaft and belt wheel, grains fall from the shell's lip onto the tray, the shredder's flywheel spins and two paddles push the plastic north through the bath.
-## Made for tools/blender/granulator_salvage_builder.py, whose TEETH, PIN, DROP and FALL these numbers repeat. Nothing in the game calls it yet.
+## Made for tools/blender/granulator_salvage_builder.py, whose TEETH, PIN, DROP and FALL these numbers repeat. The view calls run().
 ## The pose depends on the clock alone; the clock begins with the model as it is drawn.
 const TURN:=9.          # seconds for one turn of the drum, counter-clockwise seen from the east
 const TEETH:=44         # teeth of the gear ring
@@ -15,15 +15,18 @@ const SETTLE:=.35       # share of full speed gained or lost in a second
 var parts:={}
 var speed:=0.
 var clock:=0.
+var glow:RefCounted
 func fit() -> void:
 	for id in parts: if is_instance_valid(parts[id][0]): parts[id][0].transform=parts[id][1]       # called again while it runs: back to rest first
 	parts={}
 	for n in find_children("Granulator*","Node3D",true,false):
 		if not n is MeshInstance3D: parts[str(n.name)]=[n,n.transform]
+	if glow==null: glow=preload("res://scripts/cooling_glow.gd").new(self)
 	rest()
 func rest() -> void:
 	speed=0.; clock=0.; pose(0.)
 func run(delta:float,working:bool) -> void:
+	glow.run(delta,working,clock==0.)
 	speed=move_toward(speed,1. if working else 0.,delta*SETTLE); clock+=delta*speed; pose(clock)
 func pose(at:float) -> void:
 	var angle:=at*TAU/TURN

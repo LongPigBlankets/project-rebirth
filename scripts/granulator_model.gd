@@ -1,7 +1,7 @@
 extends Node3D
 ## Lets a Granulator work: the drum turns about its sloping axis and drives its bed up the north wall, the pinion turns against it, buckets rise behind the lift's window,
 ## and grains fall from the lip onto the heap. Made for tools/blender/granulator_plant_builder.py, whose TEETH, PIN, STEP, DROP and FALL these numbers repeat.
-## Nothing in the game calls it yet. The pose depends on the clock alone; the clock begins with the model as it is drawn.
+## The view calls run(). The pose depends on the clock alone; the clock begins with the model as it is drawn.
 const TURN:=7.          # seconds for one turn of the drum
 const PIN:=13           # teeth of the pinion; the ring has 80 at grade 1 and 88 at grade 2
 const STEP:=.5          # metres from one bucket to the next

@@ -13,7 +13,7 @@ const CONCRETE_WEAR:="res://assets/materials/industrial/surface_wear_concrete.pn
 const DETAILED:=["salvage_","advanced_","Kiln_Brick","FiredBrick","Steelworks_Iron","Timber","weathering","baked albedo","_albedo","Canvas","timber_grain","timber_boards","slate_courses"]
 ## The brick picture holds 11 courses. Most models lay it once per 4.2 m, which makes a course 38 cm high.
 const BRICK_REPEAT:=3.7
-const BRICK_KINDS:=["boiler","burner_g2","process_chamber_g2","coking_furnace","water_wheel","piston_chamber","shaft_corner","shaft_tee","shaft_cross","steam_engine","steam_turbine","drawing_extrusion","process_heat_recovery_g2","transmission_g2","transmission_g2_corner","transmission_g2_tee","transmission_g2_cross","heat_battery_g1","joining_g1","crusher_g1","gas_storage_g1","gas_storage_g2","retort","brick_retort","particulate_filter_g1","workshop_room_electrical","workshop_room_forge","workshop_room_forge_g2","workshop_room_mechanical","workshop_room_tools","liquid_filter_g1","separator_g1","machine_works"]
+const BRICK_KINDS:=["boiler","burner_g2","process_chamber_g2","coking_furnace","water_wheel","piston_chamber","shaft_corner","shaft_tee","shaft_cross","steam_engine","steam_turbine","process_heat_recovery_g2","transmission_g2","transmission_g2_corner","transmission_g2_tee","transmission_g2_cross","heat_battery_g1","joining_g1","crusher_g1","gas_storage_g1","gas_storage_g2","retort","brick_retort","particulate_filter_g1","workshop_room_electrical","workshop_room_forge","workshop_room_forge_g2","workshop_room_mechanical","workshop_room_tools","liquid_filter_g1","separator_g1","machine_works"]
 ## Laid at a course of about 18 cm.
 const BRICK_HALF_KINDS:=["workshop","advanced_workshop"]
 ## Large and right-sized brick in one mesh: projected in metres instead of by UV.
@@ -49,10 +49,6 @@ const PAINTED:={
 	"hydro_turbine":["CleanEnamel"],
 	"gas_storage_g3":["DarkAlloy"],
 	"workshop_room_chemical_g2":["CleanEnamel"],
-	"compressor_g3":["CleanEnamel"],
-	"compressor_g4":["CleanEnamel"],
-	"condenser_g2":["CleanEnamel"],
-	"condenser_g3":["CleanEnamel"],
 	"fractionating_tray_g2":["CleanEnamel"],
 	"fractionating_tray_g3":["CleanEnamel"],
 	"fractionating_tray_g4":["NeutralEnamel"],
@@ -92,7 +88,6 @@ const RECOATED:={
 	# Tech Level 2 and 3: near-black iron that hid its shape, fresh paint and sheet roofs.
 	"advanced_workshop":{"Reclaimed_Roof":"slate"},
 	"boiler":{"Shell":"cast","Iron":"cast"},
-	"drawing_extrusion":{"Static/Iron":"cast","Iron":"gunmetal","Blue":"brass"},
 	"joining_g1":{"ForgedIron":"cast","JoiningG1CastIron":"gunmetal","JoiningG1Concrete":"paving"},
 	"particulate_filter_g1":{"ForgedIron":"cast"},
 	"gas_storage_g1":{"ForgedIron":"cast"},
@@ -103,8 +98,6 @@ const RECOATED:={
 	"workshop_room_forge_g2":{"SheetGrey":"steel","SatinSteel":"gunmetal"},
 	"gas_storage_g2":{"CleanEnamel":"steel"},
 	# Tech Level 4 and 5: pale painted steel and dull stainless instead of iron and mirrors.
-	"drawing_extrusion_g2":{"Static/Iron":"plate","Iron":"gunmetal","Stone":"yard"},
-	"drawing_extrusion_g3":{"Iron":"plate"},
 	"alloy_retort":{"Blue":"paint","Fittings":"plate","Stone":"yard","Brick":"yard"},
 	"gas_storage_g3":{"SatinSteel":"stainless"},
 }
@@ -117,10 +110,7 @@ const DULLED:={
 ## Most models merge everything of one material, so one rail or tank inside it is picked out by where it stands:
 ## part -> [coat, boxes in the model's metres]. Triangles wholly inside a box move to a surface of their own.
 const CARVED:={
-	# The stop button in the same red stays red.
-	"compressor_g3":{"SignalRed":["paint",[AABB(Vector3(2.5,.2,-2.3),Vector3(1.1,3.4,1.1))]]},
 	"kaplan_turbine":{"ForgedIron":["rail",[AABB(Vector3(.86,.17,.54),Vector3(1.88,1.27,.08)),AABB(Vector3(.86,.17,-.62),Vector3(1.88,1.27,.08))]]},
-	"drawing_extrusion_g2":{"Iron":["rail",[AABB(Vector3(2.05,2.98,-.63),Vector3(3.8,.24,.16)),AABB(Vector3(.98,1.29,1.15),Vector3(4.6,.22,.16))]]},
 	"crusher_g2":{"Iron":["yard",[AABB(Vector3(-15.1,.14,-10.1),Vector3(30.2,.08,20.2))]]},
 	"boiler":{"Iron":["brass",[AABB(Vector3(-1.42,.7,-.45),Vector3(.12,2.2,2.2)),AABB(Vector3(1.08,.7,-.45),Vector3(.12,2.2,2.2)),AABB(Vector3(-.16,.7,-.45),Vector3(.12,2.2,2.2))]]},
 }
@@ -135,11 +125,8 @@ const FITTED:={
 	"boiler_g2":[["rail",Vector3(-1,1.25,1.84),Vector3(3.3,.05,.05)],["rail",Vector3(-1,.75,1.84),Vector3(3.3,.04,.04)],["rail",Vector3(-1,.28,1.84),Vector3(3.3,.12,.02)],["rail",Vector3(-2.62,.74,1.84),Vector3(.05,1.08,.05)],["rail",Vector3(-1.54,.74,1.84),Vector3(.05,1.08,.05)],["rail",Vector3(-.46,.74,1.84),Vector3(.05,1.08,.05)],["rail",Vector3(.62,.74,1.84),Vector3(.05,1.08,.05)]],
 }
 const FITTED_RANGE:=300.
-## The far version left out the guards that make up most of what this machine looks like.
-const NO_FAR_VERSION:=["drawing_extrusion_g3"]
 ## Models coloured per vertex, whose shader takes the change instead: node prefix -> its settings.
 const GRAINED:={
-	"settling_tank_g1":{"":{"bare_iron":true}},
 	"valve_g1":{"":{"bare_iron":true}},
 	"marine_g1":{"Cargobay":{"faded":.42,"aged":true},"Stockracks":{"faded":.3,"aged":true}},
 }
@@ -158,7 +145,6 @@ static var fittings:Dictionary={}
 
 static func refine(root:Node,kind:String) -> void:
 	if preload("res://scripts/coolant.gd").vessel(kind) and preload("res://scripts/coolant.gd").view(kind)==null: return # tank_finish.gd made these
-	if kind in NO_FAR_VERSION: _hold_medium(root)
 	for mesh in root.find_children("*","MeshInstance3D",true,false):
 		if mesh.mesh==null: continue
 		if mesh.material_override!=null:
@@ -304,13 +290,6 @@ static func _grained(mesh:MeshInstance3D,kind:String) -> void:
 			shared[key]=source.duplicate()
 			for setting:String in GRAINED[kind][prefix]: shared[key].set_shader_parameter(setting,GRAINED[kind][prefix][setting])
 		mesh.material_override=shared[key]
-
-static func _hold_medium(root:Node) -> void:
-	for far:MeshInstance3D in root.find_children("*_far*","MeshInstance3D",true,false):
-		var medium:=far.get_parent().get_node_or_null(NodePath(String(far.name).replace("_far","_medium"))) as MeshInstance3D
-		if medium==null: continue
-		far.mesh=medium.mesh
-		for i in medium.get_surface_override_material_count(): far.set_surface_override_material(i,medium.get_surface_override_material(i))
 
 static func _place(mesh:Node3D,root:Node) -> Transform3D:
 	var at:=Transform3D.IDENTITY

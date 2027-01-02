@@ -1,6 +1,8 @@
 # Granulator: the build
 
-Models `assets/buildings/granulator_plant/granulator_g1.glb` and `granulator_g2.glb`, builder `tools/blender/granulator_plant_builder.py` (with `granulator_plant_g2_builder.py`), motion `scripts/granulator_model.gd` (called by nothing). Two pictures of granules lie beside the models. Nothing is installed.
+**In the game since 2 January 2027:** see [`../installed.md`](../installed.md).
+
+Models `assets/buildings/granulator_plant/granulator_g1.glb` and `granulator_g2.glb`, builder `tools/blender/granulator_plant_builder.py` (with `granulator_plant_g2_builder.py`), motion `scripts/granulator_model.gd`. Two pictures of granules lie beside the models. Nothing is installed.
 
 | Grade | Height (limit) | Near | Middle | Far | Parts that hang | Places cut | Open pipe ends in the audit |
 |---|---|---|---|---|---|---|---|
@@ -65,7 +67,7 @@ The bed in the drum and the heap stand still. The rollers under the tyres do not
 - The model has not stood in the game: neither light at night, nor weather, nor the joining of its openings with neighbours is tested.
 - The free way on foot to each ladder was checked in the draft, not again on the model.
 - The speed of the drum (7 s) and of the buckets is a guess by eye, and I judged the motion from still pictures, not from a film.
-- **Same ids as an older building:** the game already has `granulator_g1` and `granulator_g2`, 16 x 16 and 26 x 20 m, with models in `assets/buildings/granulator/`. The new models lie in `granulator_plant/`, so nothing is overwritten, but the installation has to change plots, openings, and the places in `scripts/main.gd` and `tests/` that name `granulator_g1`.
+- **File names and grades differ by one:** in the game `granulator_g1.glb` is Granulator G2 and `granulator_g2.glb` is Granulator G3, since the salvaged drum (`granulator_salvage.glb`) became the first grade. The older models lie in `assets/buildings/granulator/` and are no longer used.
 
 ## Added to `plant_kit.py`
 

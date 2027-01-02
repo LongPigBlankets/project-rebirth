@@ -859,6 +859,69 @@ def contactors(orders):
     orders.insert(orders.index(baked)+1, own)
 
 
+# Owner, 28 December 2026 and 2 January 2027: the Electrolyser, Granulator, Settling Tank, Compressor, Condenser and Drawing & Extrusion go in as
+# new models. Each grade adds equipment and keeps what the grade below makes. Which recipe needs which equipment is provisional, except where
+# the owner is named. The Compressor, the Condenser and Drawing & Extrusion keep their recipes.
+ELECTROLYSERS = [f'electrolyser_g{g}' for g in (1, 2, 3)]
+GRANULATORS = [f'granulator_g{g}' for g in (1, 2, 3)]
+SETTLING_TANKS = [f'settling_tank_g{g}' for g in (1, 2)]
+DRAWING = ['drawing_extrusion', 'drawing_extrusion_g2', 'drawing_extrusion_g3']
+# Alkali G3 and Copper G4 stay out of this list: the grade below makes them at half speed, as every grade does with goods of the next one.
+# Without that copper there is no Cu-Zn catalyst, and so no methanol, before Tech Level 4.
+CELL_ORDERS = {
+    'chlorine_1_7b4b98bd5c97': (2, 'tight sheets between the plates'),
+    'aluminium_1_a1a31aa7903a': (3, 'hot cell'), 'lithium_1_27a4a871ca50': (3, 'hot cell'), 'sodium_metal_1_cc5de845fa57': (3, 'hot cell'),
+    'silver_1_c086b0dd3837': (3, 'hot cell'), 'gold_1_a9a49296273f': (3, 'hot cell'),
+}
+# Made in the Liquid Reactor's sealed section too, which their `equipment` already names.
+SEALED_CELLS = ['fluorine_1_df766d233d80', 'acid_3_d9f2181136f2']
+# The lowest grade of Granulator, and what it has that the grade below lacks. Alkali G4 from the second grade on: owner, 28 December.
+GRAINED = {
+    'industrial_salt_1_69d652139670': (1, None), 'lithium_salt_1_11d38d8f4a77': (1, None),
+    'fertiliser_2_d83bb8b965b5': (2, 'closed steel drum'), 'fertiliser_2_08bb09a04c8e': (2, 'closed steel drum'), 'fertiliser_2_5a51f4badbcc': (2, 'closed steel drum'),
+    'fertiliser_3_357dc428cee6': (3, 'coating drum'),
+}
+GRAINED_LINES = {'alkali_2_d5c7fc0abb81': 1, 'alkali_4_5ab606ec36a5': 2, 'thermoplastic_1_82b7a1106756': 2, 'thermoplastic_2_e6961a562aba': 2,
+                 'thermoplastic_3_469377636e76': 2, 'thermoset_plastic_2_206aa0b8d49c': 3}
+# The closed settler with slanted plates, and the covered press.
+SETTLED_LINES = ['thermoset_plastic_4_b89d2b2cb98d', 'thermoplastic_3_2cebfd5b9927', 'alkali_3_24fb8a66c50a']
+SALVAGED_PLASTIC = 'order_thermoset_plastic_1_1d9fee221a56'
+
+
+def lowest_grade(order, ladder, grade, equipment, family):
+    """Keep `order` from `grade` of `ladder` on. Other buildings that make it stay."""
+    at = min((i for i, h in enumerate(order['hosts']) if h in ladder), default=len(order['hosts']))
+    others = [h for h in order['hosts'] if h not in ladder]
+    order['hosts'] = [*others[:at], *ladder[grade-1:], *others[at:]]
+    if order['building_type'] in ladder: order['building_type'] = ladder[grade-1]
+    if equipment: order['production'].update(equipment=equipment, equipment_of=family)
+
+
+def partners(order, ladder, grade):
+    """Which grades of `ladder` can stand in the line of `order`."""
+    edges = [edge for edge in order['production']['line'] if set(ladder) & set(edge['kinds'])]
+    assert len(edges) == 1, order['id']
+    edges[0]['kinds'] = ladder[grade-1:]
+
+
+def new_works(orders):
+    by_id = {order['id']: order for order in orders}
+    for key, (grade, equipment) in CELL_ORDERS.items(): lowest_grade(by_id['order_'+key], ELECTROLYSERS, grade, equipment, 'electrolyser')
+    for key in SEALED_CELLS: lowest_grade(by_id['order_'+key], ELECTROLYSERS, 3, None, None)
+    for key, (grade, equipment) in GRAINED.items(): lowest_grade(by_id['order_'+key], GRANULATORS, grade, equipment, 'granulator')
+    for key, grade in GRAINED_LINES.items(): partners(by_id['order_'+key], GRANULATORS, grade)
+    for key in SETTLED_LINES: partners(by_id['order_'+key], SETTLING_TANKS, 2)
+    # The gas line runs through the closed extruder of the second grade on.
+    partners(by_id['order_thermoplastic_2_e6961a562aba'], DRAWING, 2)
+    # Owner, 28 December 2026: Drawing & Extrusion recovers salvaged plastic by itself at half speed. A Granulator of any grade that
+    # touches it shreds, washes and sorts the scrap and brings it to full speed. The amounts stay. Waste Treatment is out of it.
+    scrap = by_id[SALVAGED_PLASTIC]
+    scrap.update(name='Thermoset Plastics G1 · Recover salvaged plastic', hosts=list(DRAWING), building_type=DRAWING[0])
+    scrap['production'].update(label='Recover salvaged plastic', station='Drawing & Extrusion',
+                               detail='The soft plastic melts and runs off. What does not melt is ground to filler.',
+                               line=[dict(source=0, beside=True, optional=True, kinds=list(GRANULATORS))])
+
+
 # Owner, 28 December 2026: a Rolling Mill turns six ingots an hour into one product, and what it trims off is Waste Metal: most from the soft
 # metals, least from the alloys. It takes the ingots hot from the casting wheel (scripts/rolling_feed.gd). The waste from Lightweight Alloy
 # and the recipes for chromium steel are mine: that is what the game calls the metal of stainless bars, so it rolls like the owner's stainless.
@@ -958,6 +1021,7 @@ def revise(export):
     cokers(export['recipes'])
     liquid_reactors(export['recipes'])
     contactors(export['recipes'])
+    new_works(export['recipes'])
     pending = dict(RECIPES)
     vehicles = dict(VEHICLES)
     for recipe in export['recipes']:
@@ -1012,7 +1076,7 @@ def revise(export):
             host,station=plant,'Petrochemical Plant'
         elif chemical_order(original):
             host,station=chemical,'Chemical Plant'
-        elif spec.get('station')=='Polymer plant' and spec.get('line') and 'waste_g1' not in original['hosts']:
+        elif spec.get('station')=='Polymer plant' and spec.get('line'):
             host,station=polymer,'Polymer Works'
         else:
             continue

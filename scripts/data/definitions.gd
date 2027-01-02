@@ -26,7 +26,7 @@ const WELLHEADS := ["oil_g1","oil_g2"]
 const WATER_TREATMENT := ["water_g1","water_g2"]
 const WASTE_TREATMENT := ["waste_g1","waste_g2"]
 const MAINTENANCE_CENTRES := ["maintenance_g1","maintenance_g2","maintenance_g3"]
-const PROCESS_G2 := ["heat_exchanger_g2","settling_tank_g2","granulator_g2"]
+const PROCESS_G2 := ["heat_exchanger_g2"]
 ## The wheel pan mixes concrete only. The other two work in lines with the process equipment (docs/mixer.md).
 const MACHINE_TOOLS := ["machine_tool_g1","machine_tool_g2","machine_tool_g3","machine_tool_g4","machine_tool_g5"]
 const ASSEMBLIES := ["assembly_g1","assembly_g2","assembly_g3","assembly_g4"]
@@ -38,8 +38,19 @@ const LIQUID_REACTORS := ["liquid_reactor_g1","liquid_reactor_g2","liquid_reacto
 const CONTACTORS := ["contactor_g1","contactor_g2","contactor_g3","contactor_g4"]
 const ROLLING_MILLS := ["rolling_mill","rolling_mill_g2","rolling_mill_g3"]
 const PRESSES := ["press_g1","press_g2","press_g3","press_g4"]
+const ELECTROLYSERS := ["electrolyser_g1","electrolyser_g2","electrolyser_g3"]
+const GRANULATORS := ["granulator_g1","granulator_g2","granulator_g3"]
+const SETTLING_TANKS := ["settling_tank_g1","settling_tank_g2"]
+const COMPRESSORS := ["compressor_g1","compressor_g2","compressor_g3","compressor_g4"]
+const CONDENSERS := ["condenser_g2","condenser_g3"]
+const DRAWING := ["drawing_extrusion","drawing_extrusion_g2","drawing_extrusion_g3"]
+## Modules whose higher grades have equipment that some recipes need: production.equipment.
+const EQUIPPED := GAS_REACTORS+COKERS+LIQUID_REACTORS+CONTACTORS+ELECTROLYSERS+GRANULATORS+SETTLING_TANKS
+## Modules whose model moves by itself: its script has run(seconds, working).
+const ARC_FURNACES := ["furnace_g3","furnace_g4"]
+const MOVING := ARC_FURNACES+COMPRESSORS+MACHINE_TOOLS+ASSEMBLIES+PROCESS_TOWERS+REFORMERS+COKERS+LIQUID_REACTORS+CONTACTORS+ROLLING_MILLS+PRESSES+ELECTROLYSERS+GRANULATORS+SETTLING_TANKS+CONDENSERS+DRAWING
 const MIXERS := ["mixer_g1","mixer_g2","mixer_g3"]
-const PROCESS_G1 := ["heat_exchanger_g1","settling_tank_g1","granulator_g1"]
+const PROCESS_G1 := ["heat_exchanger_g1"]
 const PROCESS_EQUIPMENT := PROCESS_G1 + PROCESS_G2
 const DATA_CENTRES := ["data_centre_g1"]
 const METAL_REFINERIES := ["metal_refinery_g1","metal_refinery_g2"]

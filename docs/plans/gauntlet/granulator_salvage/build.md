@@ -1,6 +1,8 @@
 # Granulator, the new first grade: the build
 
-Model `assets/buildings/granulator_plant/granulator_salvage.glb`, builder `tools/blender/granulator_salvage_builder.py`, motion `scripts/granulator_salvage_model.gd` (called by nothing). Eighteen pictures `saltworks_*.png` lie beside the model; the builder paints a picture only when it is missing. `plant_kit.py` and the two finished Granulators are unchanged. Nothing is installed.
+**In the game since 2 January 2027:** see [`../installed.md`](../installed.md).
+
+Model `assets/buildings/granulator_plant/granulator_salvage.glb`, builder `tools/blender/granulator_salvage_builder.py`, motion `scripts/granulator_salvage_model.gd`. Eighteen pictures `saltworks_*.png` lie beside the model; the builder paints a picture only when it is missing. `plant_kit.py` and the two finished Granulators are unchanged. Nothing is installed.
 
 | Height (limit) | Near | Middle | Far | Surfaces | Parts that hang | Places cut | Open pipe ends |
 |---|---|---|---|---|---|---|---|
@@ -61,7 +63,7 @@ The audit ran before the last small moves (a pier, two log stakes, a motor's pla
 ## Weak or not proven
 
 - The model has never stood in the game. The pictures come from the photo studio, each version on its own and without the game's finish; one earlier trial with the finish of the first Liquid Reactor looked the same.
-- Nothing calls the script. All speeds but the drum's are mine.
+- All speeds but the drum's are mine.
 - The studio's light is stronger than the mockup's: salt, sacks and cream paint come out paler, and the timber cleaner and more striped, than in the painting.
 - The trough from the silo falls only 4 degrees; real salt would have to be raked along it.
 - The rain barrel has no visible inlet.

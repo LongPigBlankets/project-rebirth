@@ -1,5 +1,5 @@
 extends Node3D
-## Lets a Condenser of grade 2 or 3 work. Made for tools/blender/condenser_plant_builder.py; nothing in the game calls it yet.
+## Lets a Condenser of grade 2 or 3 work. Made for tools/blender/condenser_plant_builder.py. The view calls run().
 ## The large fans in the front gable turn slowly enough that one can follow their blades. Behind the glass of the lying drum the two liquids rise and
 ## fall together by 3 cm, as slowly as a full drum does. At rest everything stands exactly as the model is drawn. The pose depends on the clock alone.
 const SETTLE:=4.          # seconds to reach full speed, and to run down

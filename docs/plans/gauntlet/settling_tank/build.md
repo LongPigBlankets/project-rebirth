@@ -1,6 +1,8 @@
 # Settling Tank: the build
 
-Models `assets/buildings/settling_tank_plant/settling_tank_g1.glb` and `settling_tank_g2.glb`, builder `tools/blender/settling_tank_plant_builder.py` (with `settling_tank_plant_g2_builder.py`), motion `scripts/settling_tank_model.gd` (called by nothing). Nine pictures for water, slab and timber lie beside the models. `plant_kit.py` is unchanged. Nothing is installed.
+**In the game since 2 January 2027:** see [`../installed.md`](../installed.md).
+
+Models `assets/buildings/settling_tank_plant/settling_tank_g1.glb` and `settling_tank_g2.glb`, builder `tools/blender/settling_tank_plant_builder.py` (with `settling_tank_plant_g2_builder.py`), motion `scripts/settling_tank_model.gd`. Nine pictures for water, slab and timber lie beside the models. `plant_kit.py` is unchanged. Nothing is installed.
 
 | Grade | Height (limit) | Near | Middle | Far | Parts that hang | Places cut | Open pipe ends |
 |---|---|---|---|---|---|---|---|
@@ -81,7 +83,7 @@ The rest of the review's LATER list is untouched.
 ## Not proven
 
 - The models have never stood in the game. The pictures come from the photo studio with the game's finish on the materials.
-- Nothing calls the script. All speeds (80 s, 6 s) are mine.
+- All speeds (80 s, 6 s) are mine.
 - What the missing automatic LODs cost in the game is not measured; the three versions of the model itself remain.
 - G1's near version has 32 surfaces, G2's 26.
 

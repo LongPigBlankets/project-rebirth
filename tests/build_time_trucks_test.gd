@@ -83,6 +83,7 @@ func _init() -> void:
 		for wide in ["single","double"]: hours["flat_conveyor_g%d_%s_half"%[grade,wide]]=24
 	hours["molten_channel_g1_half"]=24
 	hours.merge({"gas_pipe":2,"gas_pipe_half":1,"gas_pipe_corner":1,"gas_pipe_splitter":1,"power_pole_g1":6,"mixer_g1":36,"mixer_g2":72,"mixer_g3":96,"basic_oven":24,"machine_tool_g1":36,"machine_tool_g3":72,"machine_tool_g4":96,"machine_tool_g5":108,"flow_heater_g1":72,"flow_heater_g2":96,"flow_heater_g3":120,"gas_reactor_g1":72,"gas_reactor_g2":96,"gas_reactor_g3":120,"press_g2":72,"press_g3":96,"press_g4":120,"rolling_mill_g2":96,"rolling_mill_g3":120,"coker_g1":96,"coker_g2":120,"coker_g3":144,"liquid_reactor_g1":48,"liquid_reactor_g2":72,"liquid_reactor_g3":96,"liquid_reactor_g4":120,"contactor_g1":48,"contactor_g2":72,"contactor_g3":96,"contactor_g4":120})
+	hours.merge({"compressor_g2":72,"compressor_g3":96,"compressor_g4":120,"condenser_g2":96,"condenser_g3":120,"drawing_extrusion_g2":96,"drawing_extrusion_g3":120,"electrolyser_g2":72,"electrolyser_g3":120,"settling_tank_g2":96,"granulator_g2":96,"granulator_g3":144})
 	for kind in Definitions.BUILDING_TYPES:
 		var expected: int = hours.get(kind, 48)
 		expect(preload("res://scripts/construction.gd").duration(kind)==expected*3600,"Duration: "+kind)

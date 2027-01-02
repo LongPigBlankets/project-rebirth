@@ -2,6 +2,7 @@ class_name WorldView
 extends Node3D
 ## A replaceable visual representation of WorldState.
 
+const Shapes:=preload("res://scripts/plant_shapes.gd")
 var belt_parts:={} # Which part of a run each joined conveyor draws.
 var state:WorldSnapshot
 var people_nodes: Dictionary = {}
@@ -625,6 +626,10 @@ func refresh_buildings() -> void:
 				[[Vector3(19.8,8.6,6.),Vector2(0,-1.6)],[Vector3(19.8,6.6,7.4),Vector2(0,-8.2)]],
 				[[Vector3(19.8,9.8,6.),Vector2(0,-1.6)],[Vector3(12.,7.4,7.),Vector2(-4.,-7.6)],[Vector3(8.,10.7,4.8),Vector2(6.,-7.)]]][Definitions.ROLLING_MILLS.find(b.kind)]:
 				_collider(visual,part[0],Vector3(part[1].x,part[0].y*.5,part[1].y),"building",b.id)
+		elif not b.under_construction and Shapes.BODIES.has(b.kind):
+			# The yard, then the larger machines on it.
+			_collider(node,Vector3(footprint.x*2,Shapes.YARD,footprint.y*2),Vector3.UP*Shapes.YARD*.5,"building",b.id)
+			for part in Shapes.BODIES[b.kind]: _collider(visual,part[0],Vector3(part[1].x,part[0].y*.5,part[1].y),"building",b.id)
 		elif not b.under_construction and b.kind in Definitions.PRESSES:
 			# The yard, then the great press with its wheel on top, and the smaller machines on the east side.
 			var g:=Definitions.PRESSES.find(b.kind)
@@ -984,7 +989,7 @@ func update_people(playback_delta:float=0.0,speed:float=1.0) -> void:
 				var owner=state.get_building(int(b.stats.process_owner)) if b.stats.has("process_owner") else b
 				var order:Dictionary=Definitions.RECIPES.get(owner.current_recipe,{}) if owner!=null else {}
 				mixer.run(playback_delta,state.usable_building(b) and b.mode=="production" and (b.status.begins_with("Producing") or b.stats.has("process_owner") and b.operation_working),owner==b and not order.is_empty() and Definitions.GOODS[order.produces[0].good].transport_class=="bulk")
-		if (b.kind in ["compressor_g1","furnace_g3","furnace_g4"] or b.kind in Definitions.MACHINE_TOOLS or b.kind in Definitions.ASSEMBLIES or b.kind in Definitions.PROCESS_TOWERS or b.kind in Definitions.REFORMERS or b.kind in Definitions.COKERS or b.kind in Definitions.LIQUID_REACTORS or b.kind in Definitions.CONTACTORS or b.kind in Definitions.ROLLING_MILLS or b.kind in Definitions.PRESSES) and building_nodes.has(b.id):
+		if b.kind in Definitions.MOVING and building_nodes.has(b.id):
 			var machine=building_nodes[b.id].find_child("DetailedPower_"+b.kind,true,false)
 			if machine!=null and machine.has_method("show_order"): machine.show_order(Definitions.RECIPES.get(b.current_recipe,{}))
 			if machine!=null and machine.has_method("run"): machine.run(playback_delta,state.usable_building(b) and b.mode=="production" and (b.status.begins_with("Producing") or b.stats.has("process_owner") and b.operation_working))

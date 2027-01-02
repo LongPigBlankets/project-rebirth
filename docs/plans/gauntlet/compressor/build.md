@@ -1,6 +1,8 @@
 # Compressor, G2 to G4: the build
 
-Models `assets/buildings/compressor_plant/compressor_g2.glb` to `_g4.glb`, builder `tools/blender/compressor_plant_builder.py` (with `_g3_builder.py`, `_g4_builder.py`), motion `scripts/compressor_plant_model.gd` (called by nothing). Layout after `brief.md` and `docs/plans/compressor_draft.py`, finish after the mockups. Nothing is installed in the game. Pictures: `front_g*.jpg`, `rear_g*.jpg`, `review.jpg`.
+**In the game since 2 January 2027:** see [`../installed.md`](../installed.md).
+
+Models `assets/buildings/compressor_plant/compressor_g2.glb` to `_g4.glb`, builder `tools/blender/compressor_plant_builder.py` (with `_g3_builder.py`, `_g4_builder.py`), motion `scripts/compressor_plant_model.gd`. Layout after `brief.md` and `docs/plans/compressor_draft.py`, finish after the mockups.  Pictures: `front_g*.jpg`, `rear_g*.jpg`, `review.jpg`.
 
 | Grade | Height | Near | Middle | Far | Parts that hang | Places cut |
 |---|---|---|---|---|---|---|

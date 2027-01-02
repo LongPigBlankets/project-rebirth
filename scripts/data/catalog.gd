@@ -45,7 +45,8 @@ static func document(section: String) -> Variant:
 								building.capabilities.production_orders=1
 								if host!="garden_g4" and building.get("worker_slots",0)==0:
 									building.worker_slots=2
-								if building.get("prototype",false) or host in ["retort","brick_retort","alloy_retort","condenser"] or host.begins_with("burner_g") or host.begins_with("process_chamber_g"):
+								var told:=str(building.get("description",""))
+								if (building.get("prototype",false) and (told in ["",building.name+"."] or told.contains("not configured"))) or host in ["retort","brick_retort","alloy_retort","condenser"] or host.begins_with("burner_g") or host.begins_with("process_chamber_g"):
 									building.description=building.name+" · Select a production recipe and assign a worker."
 								building.prototype=false
 							# Default to the centre's full service radius, never a finite robot salvage order.

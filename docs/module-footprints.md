@@ -231,7 +231,7 @@ Built the same day: `tools/blender/gas_reactor_builder.py` for all three grades.
 - **Not done:** the Compressor needs no power for this work yet, and the Separator still makes the olefins it made before.
 - [`gas_reactor_test`](../tests/gas_reactor_test.gd) covers all this; [`process_lines_test`](../tests/process_lines_test.gd) lays out every line.
 
-The Compressor only has to touch the reactor, so no invented good passes between them. Its G1 is 12 x 18 m and fits one side exactly. G2 to G4 are still the older 8 x 6 m models.
+The Compressor only has to touch the reactor, so no invented good passes between them. Every grade is 12 x 18 m and fits one side exactly (G2 to G4 since 2 January 2027).
 
 ## What does not work yet
 

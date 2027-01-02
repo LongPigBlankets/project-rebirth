@@ -24,7 +24,7 @@ func check_grade(kind:String,base:Vector2i,tl:int,bill:int,count:int) -> void:
 	b.tile=Vector2i(20,30)
 	var spec:Dictionary=Definitions.BUILDING_TYPES[kind]
 	var orders:Array=spec.allowed_recipes
-	expect(orders.size()==count+(0 if kind in Definitions.MAINTENANCE_CENTRES else 1) and spec.tech_level==tl,"Orders and tech "+kind)
+	expect(orders.size()==count and spec.tech_level==tl,"Orders and tech "+kind)
 	expect(Construction.requirements(kind).size()==bill,"Graded bill "+kind)
 	var n:=Node3D.new()
 	View.build(n,b)
@@ -33,9 +33,6 @@ func check_grade(kind:String,base:Vector2i,tl:int,bill:int,count:int) -> void:
 	if service:
 		expect(Definitions.recipe_for(kind).production.get("radius")==10*(1<<int(spec.grade)),"Default coverage "+kind)
 	var ports:={"oil_in":Vector3(-15,.45,1.756),"heavy_out":Vector3(-15,.45,-2.123),"toxic_out":Vector3(-11.125,.45,-7.5)}
-	if not service:
-		ports.stock_out=Vector3(8,.8,0) if kind=="waste_g1" else Vector3(15,.8,-1)
-		ports.filler_out=Vector3(-8,.65,-2) if kind=="waste_g1" else Vector3(-15,.65,-5)
 	for turn in 4:
 		b.quarter_turns=turn
 		var size:=base if turn%2==0 else Vector2i(base.y,base.x)
@@ -43,7 +40,7 @@ func check_grade(kind:String,base:Vector2i,tl:int,bill:int,count:int) -> void:
 		expect(w.placement_error(kind,b.tile,turn,-1,true).is_empty(),"Placement "+kind)
 		expect(b.entrance_tile() in b.entry_tiles(),"Reachable door "+kind)
 		var center:=Definitions.tile_center(b.tile)+Vector3(size.x-1,0,size.y-1)
-		expect(Modules.ports(b).size()==(5 if kind=="waste_g2" else (0 if service else 2)),"Pipe count "+kind)
+		expect(Modules.ports(b).size()==(3 if kind=="waste_g2" else 0),"Pipe count "+kind)
 		var endpoints:=Modules.ports(b)
 		for i in endpoints.size():
 			var endpoint:Dictionary=endpoints[i]
@@ -98,7 +95,7 @@ func check_grade(kind:String,base:Vector2i,tl:int,bill:int,count:int) -> void:
 				expect(Inventory.quantity(w.stock,t.good,t.grade)>=t.qty,"Output "+t.good)
 		var key:String="Diagnosticturntable" if kind=="maintenance_g3" else "Hosereel"
 		if not service:
-			key={"heavy_oil_fraction":"Oilpumpcoupling","fertiliser":"Compostshaft0","thermoset_plastic":"Rotaryscreen","scrap":"Rotaryscreen"}[r.product_family]
+			key={"heavy_oil_fraction":"Oilpumpcoupling","fertiliser":"Compostshaft0","scrap":"Rotaryscreen"}[r.product_family]
 		var start:Transform3D=parts[key].transform
 		b.operation_working=true
 		View.sync(n,b,.34)

@@ -18,10 +18,12 @@ static func names(kinds:Array) -> String:
 	return " / ".join(labels)
 
 ## The machines an order needs beside the one it is given to. A better grade may have some of them built in.
+## An optional one stands last in its line: without it the order runs at half speed.
 static func edges(kind:String,spec:Dictionary) -> Array:
 	return DataSchema.array(spec.get("line")).filter(func(edge): return kind not in edge.get("unless",[]))
 
 static func instruction(source,edge:Dictionary) -> String:
+	if edge.get("optional",false): return "Stand %s against this module for full speed: alone it runs at half speed" % names(edge.kinds)
 	if edge.get("beside",false): return "Connect %s: it must touch %s" % [names(edge.kinds),names([source])]
 	if edge.get("touch",false): return "Connect %s: it must touch %s, %s to %s" % [names(edge.kinds),names([source]),edge.port.replace("_"," "),edge.peer.replace("_"," ")]
 	return "Connect %s (%s) to %s (%s)" % [names(edge.kinds),edge.peer.replace("_"," "),
@@ -34,6 +36,7 @@ static func guide(kind:String,needs:Array) -> String:
 		hints.append(instruction(kind,edge) if edge.source==0 else
 			"Then join %s on that module to %s (%s)" % [edge.port.replace("_"," "),names(edge.kinds),edge.peer.replace("_"," ")])
 	var piped:=needs.any(func(edge): return edge.has("peer") and not edge.get("touch",false) and edge.kinds.any(func(to): return gas_port(to,edge.peer)))
+	if needs.all(func(edge): return edge.get("optional",false)): return ".\n".join(hints)+"."
 	return ".\n".join(hints)+"."+("\nGas goes from one to the next where they touch, or by Gas Pipe"+(", but not in the first step." if needs[0].get("touch",false) else ".") if piped else "")+"\nAssign workers here for the whole line."
 
 static func gas_port(kind:String,id:String) -> bool:
@@ -79,6 +82,9 @@ static func plan(world,ordered:Array) -> Dictionary:
 		for edge in edges(b.kind,spec):
 			var source=nodes[int(edge.source)]
 			var ready:=choices(world,source,edge).filter(func(one): return one[0] not in nodes)
+			if edge.get("optional",false): # Without it, or while another order uses it, this one goes on slowly.
+				ready=ready.filter(func(one): return not reservations.get(one[0].id,{}).has("owner"))
+				if ready.is_empty(): continue
 			if ready.is_empty():
 				reason=instruction(source.kind,edge)
 				break
@@ -131,10 +137,12 @@ static func rate(world,b,spec:Dictionary) -> float:
 	for i in range(1,members.size()):
 		var member=world.get_building(members[i])
 		var among:Dictionary=needs[i-1].get("paces",{})
-		if among.has(member.kind): paces.append(among[member.kind])
+		if among.has(member.kind) and not needs[i-1].get("optional",false): paces.append(among[member.kind])
 		member.operation_working=true
 		member.status="Running with "+Definitions.BUILDINGS[b.kind].name
-	return paces.min() if not paces.is_empty() else 1.
+	var speed:float=paces.min() if not paces.is_empty() else 1.
+	# Only an optional machine can be missing here.
+	return speed if members.size()>needs.size() else speed*.5
 
 ## The gas one batch sends down the line: what it uses or makes of gas, whichever is more. A line with steam or vapour
 ## only between its machines counts as one.
