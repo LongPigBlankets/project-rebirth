@@ -23045,25 +23045,24 @@
     "grade": 1,
     "tech_level": 2,
     "industry": "manufacturing",
-    "name": "Press G1 · Hand hammer and helve",
+    "name": "Press G1 · Friction screw press",
     "footprint": [
-      6,
-      3
+      8,
+      5
     ],
-    "asset": "res://assets/buildings/press/press_g1.glb",
+    "asset": "res://assets/buildings/press_plant/press_plant_g1.glb",
     "factory": "power",
     "prototype": true,
-    "hit_height": 4.5,
+    "hit_height": 13.5,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "steel": 10,
-      "brick": 5,
-      "wood": 5,
-      "moving_parts": 10,
-      "frame": 5
+      "iron": 50,
+      "wood": 20,
+      "brick": 15,
+      "moving_parts": 14
     },
     "construction_hours": 48,
     "research": "basic_furnace",
@@ -23080,99 +23079,34 @@
     },
     "provisional": [
       "construction_cost",
+      "construction_hours",
       "research",
       "unlock"
     ],
-    "description": "Press G1 · Hand hammer and helve.",
+    "description": "A giant screw press built from salvage. A lorry's engine turns two upright discs; they lean on a lying wheel in turn and drive the screw and its ram down and up. Beside it stand a brick furnace, a mould for tyres and a small bolt maker. Presses sheet, tiles, blocks, fasteners, tyres and fuel slabs. Concrete Blocks also need a Heat Source that touches it.",
     "kind": "module",
-    "motion": "articulated",
-    "moving_groups": [
-      "Helve",
-      "CamWheel",
-      "LineShaft",
-      "OliverPole"
-    ],
-    "metrics": "res://art_source/press/press_g1_metrics.json",
-    "placeable": true,
     "ports": [
       {
-        "id": "stock_in",
+        "id": "goods_in",
         "offset": [
           0,
-          1
+          0
         ],
         "direction": "west",
         "kind": "in",
         "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "steel",
-          "iron",
-          "lightweight_alloy",
-          "durable_alloy",
-          "high_temperature_alloy"
-        ]
+        "height": 0.8
       },
       {
-        "id": "heat_in",
+        "id": "goods_out",
         "offset": [
-          0,
+          7,
           0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
-      },
-      {
-        "id": "mechanical_in",
-        "offset": [
-          4,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "product_out",
-        "offset": [
-          5,
-          1
         ],
         "direction": "east",
         "kind": "out",
         "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "frame",
-          "sheet",
-          "vessel",
-          "fastener",
-          "moving_parts",
-          "tool",
-          "insulator"
-        ]
-      },
-      {
-        "id": "scrap_out",
-        "offset": [
-          4,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "waste_metal",
-          "scrap"
-        ]
+        "height": 0.8
       }
     ]
   },
@@ -23182,30 +23116,28 @@
     "grade": 2,
     "tech_level": 3,
     "industry": "manufacturing",
-    "name": "Press G2 · Board drop hammer",
+    "name": "Press G2 · Geared screw press",
     "footprint": [
-      6,
-      3
+      8,
+      5
     ],
-    "asset": "res://assets/buildings/press/press_g2.glb",
+    "asset": "res://assets/buildings/press_plant/press_plant_g2.glb",
     "factory": "power",
     "prototype": true,
-    "hit_height": 7.3,
+    "hit_height": 13.2,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "wire": 10,
-      "steel": 5,
-      "brick": 5,
-      "wood": 5,
-      "moving_parts": 5,
-      "iron": 5,
-      "motor": 1,
-      "frame": 5
+      "steel": 55,
+      "concrete_block": 18,
+      "frame": 6,
+      "moving_parts": 12,
+      "motor": 3,
+      "wire": 10
     },
-    "construction_hours": 48,
+    "construction_hours": 72,
     "research": "steelmaking",
     "unlock": {
       "room": "manufacturing_room",
@@ -23220,99 +23152,34 @@
     },
     "provisional": [
       "construction_cost",
+      "construction_hours",
       "research",
       "unlock"
     ],
-    "description": "Press G2 · Board drop hammer.",
+    "description": "Two motors turn a great gear ring on the screw. A coil heats the bars, heated plates press rubber, and a punch cuts magnetic cores from steel strip. It makes all that grade 1 makes, twice as fast, and also Sheet G2, rubber, reinforced blocks and double glazing.",
     "kind": "module",
-    "motion": "articulated",
-    "moving_groups": [
-      "Tup",
-      "FrictionRolls",
-      "TrimSlide",
-      "CoolingBelt"
-    ],
-    "metrics": "res://art_source/press/press_g2_metrics.json",
-    "placeable": true,
     "ports": [
       {
-        "id": "stock_in",
+        "id": "goods_in",
         "offset": [
           0,
-          1
+          0
         ],
         "direction": "west",
         "kind": "in",
         "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "steel",
-          "iron",
-          "lightweight_alloy",
-          "durable_alloy",
-          "high_temperature_alloy"
-        ]
+        "height": 0.8
       },
       {
-        "id": "heat_in",
+        "id": "goods_out",
         "offset": [
-          0,
+          7,
           0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
-      },
-      {
-        "id": "mechanical_in",
-        "offset": [
-          4,
-          0
-        ],
-        "direction": "north",
-        "kind": "in",
-        "transport_class": "mechanical",
-        "height": 1.05,
-        "carries": [
-          "mechanical_power"
-        ]
-      },
-      {
-        "id": "product_out",
-        "offset": [
-          5,
-          1
         ],
         "direction": "east",
         "kind": "out",
         "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "frame",
-          "sheet",
-          "vessel",
-          "fastener",
-          "moving_parts",
-          "tool",
-          "insulator"
-        ]
-      },
-      {
-        "id": "scrap_out",
-        "offset": [
-          4,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "waste_metal",
-          "scrap"
-        ]
+        "height": 0.8
       }
     ]
   },
@@ -23322,31 +23189,30 @@
     "grade": 3,
     "tech_level": 4,
     "industry": "manufacturing",
-    "name": "Press G3 · Hydraulic forging press",
+    "name": "Press G3 · Closed screw press and six-ram press",
     "footprint": [
-      6,
-      3
+      8,
+      5
     ],
-    "asset": "res://assets/buildings/press/press_g3.glb",
+    "asset": "res://assets/buildings/press_plant/press_plant_g3.glb",
     "factory": "power",
     "prototype": true,
-    "hit_height": 6.4,
+    "hit_height": 15.4,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "electrical_components": 5,
-      "steel": 15,
-      "glass": 5,
-      "brick": 5,
-      "moving_parts": 5,
-      "motor": 1,
-      "vessel": 1,
-      "piping": 5,
-      "frame": 5
+      "steel": 75,
+      "concrete_block": 24,
+      "durable_alloy": 8,
+      "frame": 8,
+      "motor": 5,
+      "piping": 8,
+      "vessel": 2,
+      "electrical_components": 6
     },
-    "construction_hours": 48,
+    "construction_hours": 96,
     "research": "steelmaking",
     "unlock": {
       "room": "manufacturing_room",
@@ -23361,86 +23227,34 @@
     },
     "provisional": [
       "construction_cost",
+      "construction_hours",
       "research",
       "unlock"
     ],
-    "description": "Press G3 · Hydraulic forging press.",
+    "description": "Four motors drive the wheel under a closed drum, and an arm loads the bed. Six rams close on one small cube in which diamond forms, and sealed glass and coated bolts are made in a vacuum chamber. It makes all that grade 2 makes, twice as fast, and also Sheet G3, ceramic insulators and the first diamonds.",
     "kind": "module",
-    "motion": "articulated",
-    "moving_groups": [
-      "Crosshead",
-      "Manipulator",
-      "FurnaceDoor",
-      "DieCar",
-      "FlashConveyor"
-    ],
-    "metrics": "res://art_source/press/press_g3_metrics.json",
-    "placeable": true,
     "ports": [
       {
-        "id": "stock_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "steel",
-          "iron",
-          "lightweight_alloy",
-          "durable_alloy",
-          "high_temperature_alloy"
-        ]
-      },
-      {
-        "id": "heat_in",
+        "id": "goods_in",
         "offset": [
           0,
           0
         ],
-        "direction": "north",
+        "direction": "west",
         "kind": "in",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
+        "transport_class": "palletized",
+        "height": 0.8
       },
       {
-        "id": "product_out",
+        "id": "goods_out",
         "offset": [
-          5,
-          1
+          7,
+          0
         ],
         "direction": "east",
         "kind": "out",
         "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "frame",
-          "sheet",
-          "vessel",
-          "fastener",
-          "moving_parts",
-          "tool",
-          "insulator"
-        ]
-      },
-      {
-        "id": "scrap_out",
-        "offset": [
-          4,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "waste_metal",
-          "scrap"
-        ]
+        "height": 0.8
       }
     ]
   },
@@ -23450,33 +23264,30 @@
     "grade": 4,
     "tech_level": 5,
     "industry": "manufacturing",
-    "name": "Press G4 · Hot isostatic press",
+    "name": "Press G4 · Robot screw press and isostatic press",
     "footprint": [
-      6,
-      3
+      8,
+      5
     ],
-    "asset": "res://assets/buildings/press/press_g4.glb",
+    "asset": "res://assets/buildings/press_plant/press_plant_g4.glb",
     "factory": "power",
     "prototype": true,
-    "hit_height": 8.1,
+    "hit_height": 17.6,
     "color": "7f8b8d",
     "module": true,
     "worker_slots": 0,
     "allowed_recipes": [],
     "construction_cost": {
-      "electrical_components": 5,
-      "steel": 15,
-      "glass": 5,
-      "brick": 5,
-      "moving_parts": 5,
-      "motor": 1,
-      "compressor": 1,
-      "vessel": 1,
-      "piping": 5,
-      "frame": 5,
-      "high_temperature_alloy": 5
+      "steel": 85,
+      "durable_alloy": 20,
+      "high_temperature_alloy": 8,
+      "concrete_block": 28,
+      "vessel": 4,
+      "motor": 6,
+      "piping": 12,
+      "integrated_electronics": 2
     },
-    "construction_hours": 48,
+    "construction_hours": 120,
     "research": "weapons_repair",
     "unlock": {
       "room": "manufacturing_room",
@@ -23491,86 +23302,34 @@
     },
     "provisional": [
       "construction_cost",
+      "construction_hours",
       "research",
       "unlock"
     ],
-    "description": "Press G4 · Hot isostatic press.",
+    "description": "Two robots load the press, whose wheel turns behind glass. A vessel wound with steel band squeezes hot powder from all sides, and diamond grows under three domes. It makes all that grade 3 makes, twice as fast, and also Sheet G4, nickel cores and better diamond.",
     "kind": "module",
-    "motion": "articulated",
-    "moving_groups": [
-      "ClosureLift",
-      "LoadCar",
-      "RobotArm",
-      "CompressorHead",
-      "CoolingFan"
-    ],
-    "metrics": "res://art_source/press/press_g4_metrics.json",
-    "placeable": true,
     "ports": [
       {
-        "id": "stock_in",
-        "offset": [
-          0,
-          1
-        ],
-        "direction": "west",
-        "kind": "in",
-        "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "steel",
-          "iron",
-          "lightweight_alloy",
-          "durable_alloy",
-          "high_temperature_alloy"
-        ]
-      },
-      {
-        "id": "heat_in",
+        "id": "goods_in",
         "offset": [
           0,
           0
         ],
-        "direction": "north",
+        "direction": "west",
         "kind": "in",
-        "transport_class": "heat",
-        "height": 1.05,
-        "carries": []
+        "transport_class": "palletized",
+        "height": 0.8
       },
       {
-        "id": "product_out",
+        "id": "goods_out",
         "offset": [
-          5,
-          1
+          7,
+          0
         ],
         "direction": "east",
         "kind": "out",
         "transport_class": "palletized",
-        "height": 0.8,
-        "carries": [
-          "frame",
-          "sheet",
-          "vessel",
-          "fastener",
-          "moving_parts",
-          "tool",
-          "insulator"
-        ]
-      },
-      {
-        "id": "scrap_out",
-        "offset": [
-          4,
-          2
-        ],
-        "direction": "south",
-        "kind": "out",
-        "transport_class": "bulk",
-        "height": 0.8,
-        "carries": [
-          "waste_metal",
-          "scrap"
-        ]
+        "height": 0.8
       }
     ]
   },

@@ -2,7 +2,7 @@
 
 ![All four, front and rear](models.jpg)
 
-Models `assets/buildings/press_plant/press_plant_g1.glb` to `_g4.glb`, builder `tools/blender/press_plant_builder.py` with a wrapper for each grade from 2 to 4, motion `scripts/press_plant_model.gd`. The old 6 x 3 m Press in `assets/buildings/press/` is untouched and still the one in the game.
+Models `assets/buildings/press_plant/press_plant_g1.glb` to `_g4.glb`, builder `tools/blender/press_plant_builder.py` with a wrapper for each grade from 2 to 4, motion `scripts/press_plant_model.gd`. In the game since 2 January 2027 (owner: "Yes, install them"). The old Press, 12 x 6 m, stays in `assets/buildings/press/` and is no longer used.
 
 | | Height | Near | Middle | Far | Surfaces |
 |---|---|---|---|---|---|
@@ -34,7 +34,7 @@ Then: "g3 still has too many plates with screws", with Machine Tool Grade 4 as t
 - At G1 walls over 3.9 m tall are made of several plates with a lapped joint; floors and tops are plates of about 2.4 m.
 - Colours moved towards the mockups: G2 greyer blue, dark gear cases and hub, worn grey steel for the ring; G3 warm covers on darker grey; G4 ivory in place of white.
 - G4 also got fine seams with small bolts, lit work lamps in front of the glass, two switch boxes with conduits, darker windings.
-- **When these go into the game:** `scripts/shared_finish.gd` lays its own wear over materials it does not know. The shared pictures start with `Advanced_` and are known; the Press's own (`Press_Yard`, `Press_Salvage`, `Press_Paint`) are not. Add the prefix `Press_` to those that `building_finish.gd` treats as finished, or the wear is drawn twice.
+- `building_finish.gd` treats paints whose name starts with `Press` as finished, so `shared_finish.gd` lays no second wear over them.
 
 Checked again after this pass: loose parts (only the known false alarms: caps on flat faces, a fan on its hub, a bar on its rollers, lamp faces), 64 moments of the motion for each grade, and the middle and far versions.
 
@@ -60,4 +60,15 @@ The finished piece tips onto the chute and is gone when it touches the conveyor.
 
 `PressHoist` (G2) is a part of its own but stands still.
 
-Not checked: the models in the running game, night light, and the motion as a film. Only single moments of it were photographed, and 64 moments of each cycle were tested for parts that hit each other.
+Not checked: the motion as a film. Only single moments of it were photographed, and 64 moments of each cycle were tested for parts that hit each other.
+
+## In the game (2 January 2027)
+![The four Presses at work, front and back](../../presses-in-game.jpg)
+
+- Plot 16 x 10 m, goods in at the west and out at the east (0.8 m high, on the front lane). Heat comes from a Heat Source that touches the Press, or by heat channel or steam.
+- **The recipes and their amounts are the old ones.** Each grade keeps those of the grade below and works twice as fast.
+- Build costs and hours (48, 72, 96, 120) are my own, scaled from the Rolling Mills and the Machine Tools; the owner has not set them.
+- The metal glows only while the Press works, and is dark after 8 seconds without work and in a ruin. Only the colour of the light fades: the view sets its strength again and again for the night, and would light a cold piece up. The Rolling Mill had that fault and got the same change.
+- Every grade has its own slab. The game used to share paints by name alone, so Grades 2 to 4 first stood on Grade 1's oily slab; `power_factory.gd` now looks at the picture too.
+- In the derelict works the Press G3 stands right against the Machine Tool G4, and the belt between them is gone: the larger plot left no room for it.
+- Tests: `tests/press_test.gd`.

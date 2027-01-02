@@ -625,6 +625,16 @@ func refresh_buildings() -> void:
 				[[Vector3(19.8,8.6,6.),Vector2(0,-1.6)],[Vector3(19.8,6.6,7.4),Vector2(0,-8.2)]],
 				[[Vector3(19.8,9.8,6.),Vector2(0,-1.6)],[Vector3(12.,7.4,7.),Vector2(-4.,-7.6)],[Vector3(8.,10.7,4.8),Vector2(6.,-7.)]]][Definitions.ROLLING_MILLS.find(b.kind)]:
 				_collider(visual,part[0],Vector3(part[1].x,part[0].y*.5,part[1].y),"building",b.id)
+		elif not b.under_construction and b.kind in Definitions.PRESSES:
+			# The yard, then the great press with its wheel on top, and the smaller machines on the east side.
+			var g:=Definitions.PRESSES.find(b.kind)
+			_collider(node,Vector3(footprint.x*2,2.4,footprint.y*2),Vector3.UP*1.2,"building",b.id)
+			var bodies:=[[Vector3(10.,[9.,10.4,11.7,12.8][g],8.8),Vector2(-2.7,-.5)],[[Vector3(10.,13.4,5.9),Vector3(8.4,12.9,6.6),Vector3(8.6,15.3,7.6),Vector3(7.4,17.4,7.4)][g],Vector2(-2.7,-.5)]]
+			bodies.append_array([[[Vector3(3.4,6.,2.8),Vector2(6.2,-1.45)],[Vector3(2.2,5.9,2.2),Vector2(3.6,.05)]],
+				[[Vector3(2.9,7.2,2.6),Vector2(5.8,-1.7)],[Vector3(2.,4.8,2.),Vector2(3.7,3.1)]],
+				[[Vector3(3.2,6.,3.2),Vector2(6.25,-1.75)],[Vector3(1.6,6.4,1.9),Vector2(3.3,-2.3)],[Vector3(3.6,5.,3.6),Vector2(5.2,2.35)]],
+				[[Vector3(5.,13.2,2.3),Vector2(5.15,-1.3)],[Vector3(5.2,4.4,3.4),Vector2(5.1,2.6)]]][g])
+			for part in bodies: _collider(visual,part[0],Vector3(part[1].x,part[0].y*.5,part[1].y),"building",b.id)
 		elif not b.under_construction and b.kind=="mixer_g1":
 			# The yard with the pan, and the shed and water tank behind it.
 			_collider(node,Vector3(footprint.x*2,2.4,footprint.y*2),Vector3.UP*1.2,"building",b.id)
@@ -974,7 +984,7 @@ func update_people(playback_delta:float=0.0,speed:float=1.0) -> void:
 				var owner=state.get_building(int(b.stats.process_owner)) if b.stats.has("process_owner") else b
 				var order:Dictionary=Definitions.RECIPES.get(owner.current_recipe,{}) if owner!=null else {}
 				mixer.run(playback_delta,state.usable_building(b) and b.mode=="production" and (b.status.begins_with("Producing") or b.stats.has("process_owner") and b.operation_working),owner==b and not order.is_empty() and Definitions.GOODS[order.produces[0].good].transport_class=="bulk")
-		if (b.kind in ["compressor_g1","furnace_g3","furnace_g4"] or b.kind in Definitions.MACHINE_TOOLS or b.kind in Definitions.ASSEMBLIES or b.kind in Definitions.PROCESS_TOWERS or b.kind in Definitions.REFORMERS or b.kind in Definitions.COKERS or b.kind in Definitions.LIQUID_REACTORS or b.kind in Definitions.CONTACTORS or b.kind in Definitions.ROLLING_MILLS) and building_nodes.has(b.id):
+		if (b.kind in ["compressor_g1","furnace_g3","furnace_g4"] or b.kind in Definitions.MACHINE_TOOLS or b.kind in Definitions.ASSEMBLIES or b.kind in Definitions.PROCESS_TOWERS or b.kind in Definitions.REFORMERS or b.kind in Definitions.COKERS or b.kind in Definitions.LIQUID_REACTORS or b.kind in Definitions.CONTACTORS or b.kind in Definitions.ROLLING_MILLS or b.kind in Definitions.PRESSES) and building_nodes.has(b.id):
 			var machine=building_nodes[b.id].find_child("DetailedPower_"+b.kind,true,false)
 			if machine!=null and machine.has_method("show_order"): machine.show_order(Definitions.RECIPES.get(b.current_recipe,{}))
 			if machine!=null and machine.has_method("run"): machine.run(playback_delta,state.usable_building(b) and b.mode=="production" and (b.status.begins_with("Producing") or b.stats.has("process_owner") and b.operation_working))

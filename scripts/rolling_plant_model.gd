@@ -196,12 +196,13 @@ func paint(id:String,key:String,colour:Color) -> void:
 func fire(key:String,from:BaseMaterial3D) -> BaseMaterial3D:
 	if not materials.has(key+"Fire"): materials[key+"Fire"]=from.duplicate()
 	return materials[key+"Fire"]
-## The finished goods run from cold to hot along their picture, so a cold one shows its cold end only; the glowing pieces turn dark.
+## The finished goods run from cold to hot along their picture, so a cold one shows its cold end only; the glowing pieces turn dark. Only the
+## colour of their light fades: its strength belongs to the view, which raises it at night.
 func glow() -> void:
 	shown=heat
 	for k in materials:
 		var m:BaseMaterial3D=materials[k]
-		if k.ends_with("Fire"): m.emission_energy_multiplier=1.15*heat; m.albedo_color=SCALE.lerp(Color.WHITE,heat)
+		if k.ends_with("Fire"): m.emission=Color.WHITE*heat; m.albedo_color=SCALE.lerp(Color.WHITE,heat)
 		elif k.ends_with("Rolling_Goods"): m.uv1_scale=Vector3(heat,1.,1.); m.uv1_offset.x=.02*(1.-heat)       # a little off the edge, where the picture would run over into its hot end
 func warm(key:String,shift:float) -> void:
 	var m:=materials.get(key+"Rolling_Goods") as BaseMaterial3D

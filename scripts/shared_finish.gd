@@ -94,7 +94,6 @@ const RECOATED:={
 	"boiler":{"Shell":"cast","Iron":"cast"},
 	"drawing_extrusion":{"Static/Iron":"cast","Iron":"gunmetal","Blue":"brass"},
 	"joining_g1":{"ForgedIron":"cast","JoiningG1CastIron":"gunmetal","JoiningG1Concrete":"paving"},
-	"press_g1":{"ForgedIron":"cast"},
 	"particulate_filter_g1":{"ForgedIron":"cast"},
 	"gas_storage_g1":{"ForgedIron":"cast"},
 	"surface_treatment_g1":{"Blue":"cast","ForgedIron":"cast"},

@@ -10,18 +10,34 @@ const HALF:=1.32; const SLIDE:=.06; const SHAFT:=3.4; const BELT:=2.3; const PIN
 const CHUTE:=[[0.,0.,0.],[1.75,0.,0.],[2.,-.25,38.],[2.4,-.66,42.]]      # the way of the finished piece: metres to the rear, metres up, degrees that its front end dips; it is gone when it touches the conveyor
 const LID:=.36; const PUNCH:=.13; const SPIN:=8.
 const AWAY:=.62; const ASIDE:=.54                                 # how far the arm draws back, how far a robot turns
+const GLOWS:=["Rolling_Hot","Press_Plasma"]; const COOLS:=8.; const SCALE:=Color(.46,.72,1.5)      # what glows; seconds until it has lost its glow; the tint of cold metal
 var parts:={}
 var grade:=0
 var speed:=0.
 var clock:=0.
+var heat:=1.                         # 1 while the metal glows as it is drawn, 0 when it is cold: nobody works at the Press, or it is a ruin
+var shown:=1.
+var fires:={}                        # this Press's own copies of what glows, and the colour of each one's light
 func fit() -> void:
 	for n in find_children("Press*","Node3D",true,false):
 		if not n is MeshInstance3D and not parts.has(str(n.name)): parts[str(n.name)]=[n,n.transform]
 	grade=1 if parts.has("PressShaft") else 2 if parts.has("PressPunch") else 3 if parts.has("PressArm") else 4 if parts.has("PressRobot1") else 0
+	for m in find_children("*","MeshInstance3D",true,false):
+		for i in m.mesh.get_surface_count():
+			var from:=m.get_active_material(i) as BaseMaterial3D
+			if from==null or not str(from.resource_name) in GLOWS: continue
+			if not fires.has(str(from.resource_name)): fires[str(from.resource_name)]=[from.duplicate(),from.emission]
+			m.set_surface_override_material(i,fires[str(from.resource_name)][0])
 	rest()
 func rest() -> void: speed=0.; clock=0.; pose(0.)
 func run(delta:float,working:bool) -> void:
+	heat=0. if clock==0. and not working else move_toward(heat,1. if working else 0.,delta/COOLS)
+	if heat!=shown: glow()
 	speed=move_toward(speed,1. if working else 0.,delta*.4); clock+=delta*speed; pose(clock)
+## The glowing picture turns into dark mill scale as the metal cools, as at the Rolling Mill. Only the colour of the light fades: the strength belongs to the view, which raises it at night.
+func glow() -> void:
+	shown=heat
+	for id in fires: fires[id][0].emission=fires[id][1]*heat; fires[id][0].albedo_color=SCALE.lerp(Color.WHITE,heat)
 ## How far the ram is down at the moment `t` of the cycle, and whether it is going up.
 func depth(t:float) -> Array:
 	var i:=int(t/BLOW)

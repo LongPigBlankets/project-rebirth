@@ -2,7 +2,7 @@
 
 ![Free drafts, front and rear](draft.jpg)
 
-Picked on 28 December after the Rolling Mill, because the owner wants the Press to take over from the mill later in the game. The owner approved draft G1 on 28 December and then ordered all four mockups. On seeing them, the owner said: "build them, but remove the stairs on G3 and G4. And also make the rubber press on G1 larger and give it no roof." All four are built, see [`build.md`](build.md); **they are not in the game and wait for the owner's word.** Draft: `docs/plans/press_draft.py`.
+Picked on 28 December after the Rolling Mill, because the owner wants the Press to take over from the mill later in the game. The owner approved draft G1 on 28 December and then ordered all four mockups. On seeing them, the owner said: "build them, but remove the stairs on G3 and G4. And also make the rubber press on G1 larger and give it no roof." All four are built, see [`build.md`](build.md); **in the game since 2 January 2027.** Draft: `docs/plans/press_draft.py`.
 
 ![The four mockups](mockups.jpg)
 
@@ -33,7 +33,7 @@ Mockups: `docs/plans/press-g1-mockup.jpg` to `-g4-`, order texts `docs/plans/bri
 | Adds | tyre mould, bolt maker, brick furnace docked to the side opening | heated rubber press with six plates, punch and steel coil, heating coil docked to the side opening, air bottles, a driver's cabin, a yellow hoist | press with six rams on one cube, vacuum chamber, air bottles, a loading arm on rails | hot isostatic press: a wound vessel in a wound steel oval, 13 m tall and so lower than the press; three domes in which diamond grows; two robots |
 | Opens | tiles, blocks, plain glazing, sheet, bolts, tyres, briquettes, oil | rubber goods, silicon steel cores, steel sheet, reinforced blocks, double glazing | Sheet G3, coated bolts, ceramic insulators, first diamond | Sheet G4, nickel cores and bolts, better diamond |
 
-The recipes are today's; each grade keeps those of the grade below. Nothing in the game changes until the owner says so.
+The recipes and their amounts are the ones the game already had (owner, 2 January 2027); each grade keeps those of the grade below.
 
 **True to life.** Friction screw presses made tiles, bricks and forgings for a century: the wheel's leather rim touches one disc on the way down and the other on the way up. Later ones have motors on the wheel's gear ring. Synthetic diamond comes from presses with six rams that close on a cube. A hot isostatic press squeezes hot powder with argon; a frame wound with steel band holds the two plugs of its vessel.
 

@@ -26,10 +26,10 @@ static func paint_accent(material: BaseMaterial3D, industry_name: String) -> voi
 	if not (Tokens.paintable(material.resource_name) if known else material.resource_name.contains("Blue")): return
 	material.albedo_color = Tokens.paint(industry_name)
 
-## The salvage and advanced kits draw a finish of their own, colour, polish and wear, so the game adds nothing to it:
+## The salvage and advanced kits, and the Presses, draw a finish of their own, colour, polish and wear, so the game adds nothing to it:
 ## polishing their steel a second time made it paler and glassier than the model. tests/finish_carried_over_test.gd compares them.
 static func finished_in_blender(material_name: String) -> bool:
-	return material_name.get_slice("_", 0) in ["Salvage", "Advanced", "Machine"]
+	return material_name.get_slice("_", 0) in ["Salvage", "Advanced", "Machine", "Press"]
 
 ## Metallic building surfaces otherwise import at roughness 1.0 and read as matte grey paint.
 ## Token materials say whether they are metal; older per-asset materials fall back to their metallic value.
